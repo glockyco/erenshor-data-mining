@@ -123,6 +123,22 @@ Comparison baseline: [script review](script-changes.md) and [data review](data-c
 
 Brian said on Nov 13 that the playtest build current on release day would become retail. This is not a promise that build 26769622 is the release build. Re-export the final depot and preserve the distinction between known planned work and suggestions below.
 
+### Patches after Nov 19
+
+Source: the developer's patch posts in `#playtest-build` from Nov 19 to Nov 30, exported to `output/0.8/refresh-27022561/discord-playtest-since-nov19.json`. Build 27022561 holds the patches through Nov 30 03:40 UTC. [The script review](script-changes.md#playtest-build-27022561) and [the data review](data-changes.md#6-playtest-build-27022561) record what that build changed.
+
+- Nov 19: gamepad keyboard and camera fixes, "some adjustments in Brake to the scenery and feel", and Bard auras and songs no longer carried through zone lines.
+- Nov 20: the restored gods are named "Spirit of ...", spell flavor text moved to the Spell Emotes chat filter, and over 70 combat-formula bug fixes from one auditing player.
+- Nov 23: Sim attack delay, Innate Dodge and Combat Proficiency fixed, Sim Bards use Amplified Pain, cooldown reduction applies to Sim attack spells, Coup de Grace misses less and scales properly, Priel Strike lowered, and critical chance capped at 90%.
+- Nov 24: raid UI button text, kicking dead group members, gamepad mouse controls, the raid song window's Bard name, a vendor purchase highlight and a buyback that persists across vendors.
+- Nov 25: lower Windblade hidden bonuses and high-end weapon ratios, Bards cannot play songs while channeling, Sim Bards use Caesura, and Glowmere has a music track.
+- Nov 27: Arcanist wand changes including Singularity's proc, a lower Reckless Strike cooldown with more damage, small raid two-hander buffs, and Bard nerfs to Refreshing Finale, the haste cap raise, the armor songs and Channeling.
+- Nov 28: Shift and Control clicks fall back to Shift, the big minimap names the zone, Sim guild names hide with their nametags, and four more high-end melee weapons change.
+- Nov 29: Faerie's Brake has an in-game map, Sim loadout fixes, more high-end Bard balance, Mana Regen Hum selection for Sims, and Bard damage counts toward a group's XP claim.
+- Nov 30: standalone chords have a range of 30, hitting yourself no longer turns friends hostile, ARPEGGIO is spelled correctly, and the splash screen no longer passes clicks through.
+
+On Nov 28 Brian called Monday, Nov 30, the cleanup day, and on Nov 29 he asked beta-branch players for issues "before go-live". The release build can still differ from 27022561.
+
 ### Announced or open at the cutoff
 
 - Faerie's Brake minimap and geometry (Nov 18 to 19) [Gap]: Brian explicitly said the rebuilt zone still needed a minimap, expected to shrink the Azure zone-line area, and was giving the overall scale a few days. Refresh tiles, spawn and path placements, entrances, and the world-map overlay against the final scene. Check the lower-level mobs, collision fixes and whether old saved positions still need Unstuck.

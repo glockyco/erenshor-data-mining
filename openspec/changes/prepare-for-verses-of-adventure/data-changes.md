@@ -470,3 +470,32 @@ Ran `uv run erenshor -V main progression show --gaps` and `uv run erenshor -V pl
 - The graph includes the four unplaced character resource copies in section 4 even though separate copies carry the real placements. Review their grouping or eligibility before publishing them as encounterable entities. Do not infer that separate copies were removed or are inaccessible in-game from these graph rows alone.
 - Several comparisons measure identity churn, not removals. Besides the replacement keys in section 2, the diff reports all 28 authored Sims, 93 equipment rows and 28 reference rows as replaced. The 28 Sim prefab paths and names are identical and all Sim keys include a Unity prefab GUID that changed across rips. Likewise, the knowledge compendium changes 852 of 892 rows when joined by position, but loses no distinct prefab path. Only four original distinct `(name, zone, level, boss flag, prefab path)` tuples are absent after dropping the position. Neither count supports a mass content removal.
 - No broad gameplay NULL regression was found on common entity keys in characters, items, item stats, quests, quest variants, skills, spells or zones, excluding catalog-dependent image hashes. The only non-image non-null-to-null field in that check is Impact's self-proc reference. Both raw and clean spell rows lose it and its chance drops from 90 to 0, so it is an asset change rather than evidence of a clean-build loss.
+
+## 6. Playtest build 27022561
+
+Compared the clean databases of playtest builds 26769622 and 27022561 with `uv run erenshor -V playtest extract changes --since 26769622 --limit 0`. The report is at `output/0.8/refresh-27022561/changes.txt`. 27 of 136 tables change. No zone, quest, item or class is added or removed, and the progression graph has the same 226 nodes without a way.
+
+### Renamed content
+
+- The four restored gods are now named Spirit of Brax, Spirit of Fernalla, Spirit of Soluna and Spirit of Vitheo. Each gets its own generated article. Until now each was a second root on its boss's live article (Brax, God of Elements, Fernalla, Goddess of Nature, Soluna and Vitheo the Tactician). The playtest generation has no fetched pages, so it does not show what happens to those live roots.
+- Note: Flowing Apreggio and Chord: Flowing Apreggio become Note: Flowing Arpeggio and Chord: Flowing Arpeggio. Their stable keys keep the old spelling, and the icon titles follow the new name. Neither title is live yet.
+
+### Balance
+
+- Reckless Strike deals 400% instead of 200% melee damage, with `skill_power` 4 instead of 2 and a cooldown of 600 instead of 720. Backstab's cooldown rises from 540 to 600, Priel Strike's `skill_power` falls from 4 to 2, and Arterial Razor's bleed falls from 3% to 2% of current life.
+- Bard tuning: the aura conversions fall to 5, 7, 9 and 11% for auras 2 to 5, Refreshing Finale's cooldown reduction from 20 to 10%, Inspiring Melody's haste cap raise from 10 to 5%, Channeling Minor and Major from 10 and 20% to 5 and 10%. The Percussive chords give 15, 30, 60 and 100 armor instead of 25, 75, 100 and 250, Insisting Legato +3 instead of +4 melee damage, and Penetrating Hammer-On -220 instead of -300 armor. Note: Amplified Pain moves from level 33 to 35 and costs 1 mana instead of 900. Bards now also learn Hydrated and Nourished.
+- Thirteen wands change delay, damage, proc chance or proc spell. Staff of the Warder falls from 50 to 28 damage, Flaming Staff from 42 to 30 with a proc chance of 50 instead of 6%, and Singularity, Vessel of Creation now procs Soluna's Smite II at 25% instead of Aetherstorm at 33%. Among melee weapons, Gladiator's Axe falls from 45 to 42 damage and Willowcutter rises from 35 to 38. King's Gambit, Spear of True North, Blade of Grace and Obsidian Edge change delay or proc chance.
+- Seven spells change `resist_modifier`. Devour, Soul Tap and Theft of Life go from -25 to 25, and Aetherstorm, Void Touch, Fracture and Frozen Breath Stun go to 0.
+- Eldoth Molorai's base HP rises from 300,000 to 420,000. Five ascension descriptions change: Coup de Grace 10% per level, Critical Backstab and Double Backstab 12.5% per rank, Frisson for all status effects, and Innate Taunt on all threat.
+- Caesura's description now says it restores 50% of total mana, which matches what it restored in the game under task 3.1.
+
+### Placements and keys
+
+- Bassalt Valanno's spawn point in Faerie's Brake moves from `(344.90, 25.12, 767.26)` to `(350.55, 25.00, 754.55)`.
+- The eight Expert Training dummies in the Reliquary move up from `y=-2.12` to `y=-0.14`, so their position-based keys change.
+- Glowmere and Faerie's Brake each gain root objects, which shifts sibling indices. The Glowmere hidden wall's key changes from `[68]` to `[70]`, and `barriers.toml` follows it. See [the scene record](scene-changes.md#playtest-build-27022561).
+
+### Not game changes
+
+- 814 character and 28 authored Sim prefab GUIDs change, as they did between 0.7 and 26769622.
+- The picture tables differ because the reviewed captures and portrait lighting changed after the 26769622 backup was built. The four Spirit of characters have no render because no capture uses their new names. That accounts for 4 of the 11 fewer renders.

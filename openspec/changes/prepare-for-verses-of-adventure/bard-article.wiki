@@ -170,7 +170,7 @@ For a damage-over-time effect, the song passes its base damage (at least 1) × '
 |
 |-
 |23
-|{{ItemLink|stablekey=item:song scroll - chord flowing appregio|image=Chord Flowing Apreggio icon.png}}
+|{{ItemLink|stablekey=item:song scroll - chord flowing appregio|image=Chord Flowing Arpeggio icon.png}}
 |
 |-
 |24

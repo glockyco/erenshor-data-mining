@@ -36,3 +36,9 @@ Resolved terrain, mesh and navigation references through each rip's `.meta` file
 | `LoadScene`, `Menu` | Both have real backdrop geometry edits, including new terrain. Neither is a mapped zone. | No zone tiles, barriers or zone pages. |
 
 The remaining scenes had no walkable geometry change in this comparison and need no tile or barrier work from this asset diff: `Abyssal`, `Azynthi`, `AzynthiClear`, `Blight`, `BloomingSepulcher`, `Bonepits`, `Braxonia`, `Detention`, `DuskenPortal`, `Duskenlight`, `Elderstone`, `FernallaPortal`, `Jaws`, `Krakengard`, `PlaneOfBrax`, `PlaneOfFernalla`, `PlaneOfSoluna`, `PrielPlateau`, `RipperPortal`, `Rockshade`, `Rottenfoot`, `SaltedStrand`, `ShiveringStep`, `ShiveringTomb`, `ShiveringTomb2`, `Silkengrass`, `StowawayPortal`, `SummerEvent`, `Undercity`, `Underspine` and `Windwashed`. Review unrelated game data changes separately.
+
+## Playtest build 27022561
+
+The old 26769622 scene files are gone, because the rip replaces the Unity project. Comparing the sibling indices of keyed root objects in the raw databases shows where root objects were added. Glowmere gains four root objects and Faerie's Brake eleven. No keyed object was removed, and no other scene's keys moved. In Faerie's Brake, one added root is `SM_Env_Rubble_Plank_01`, and Bassalt Valanno's spawn moved. The other additions sit among rocks, cliffs, wagons and ruins, so this comparison cannot name them.
+
+The developer's posts after Nov 19 describe a new in-game map for Faerie's Brake and a music track for Glowmere, not a new layout. Before the map deploy on release day, capture Faerie's Brake and Glowmere again and compare them with the task 5.3 tiles.
