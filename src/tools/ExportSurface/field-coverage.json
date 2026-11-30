@@ -1,5 +1,5 @@
 {
-  "tracks_build": "26769622",
+  "tracks_build": "27022561",
   "types": [
     "AchievementTrigger",
     "Ascension",
@@ -2207,6 +2207,12 @@
         "status": "ignored",
         "type": "UnityEngine.AudioClip"
       },
+      "BigZoneName": {
+        "by": null,
+        "reason": "GameData.Misc UI/audio/effect singleton reference not exported",
+        "status": "ignored",
+        "type": "TMPro.TextMeshProUGUI"
+      },
       "ButtonClickSFX": {
         "by": null,
         "reason": "GameData.Misc UI/audio/effect singleton reference not exported",
@@ -3228,6 +3234,12 @@
         "reason": "NPC visual/runtime fields are not exported",
         "status": "ignored",
         "type": "UnityEngine.Transform"
+      },
+      "NamePlateSubtext": {
+        "by": null,
+        "reason": "NPC visual/runtime fields are not exported",
+        "status": "ignored",
+        "type": "TMPro.TextMeshPro"
       },
       "NamePlateTxt": {
         "by": null,
@@ -4856,6 +4868,18 @@
         "reason": "runtime combat state, not authored base-stat data",
         "status": "ignored",
         "type": "System.Single"
+      },
+      "AscCombatBonus": {
+        "by": null,
+        "reason": "runtime copy of an ascension rank that CalcStats sets, not authored base-stat data",
+        "status": "ignored",
+        "type": "System.Int32"
+      },
+      "AscDodgeBonus": {
+        "by": null,
+        "reason": "runtime copy of an ascension rank that CalcStats sets, not authored base-stat data",
+        "status": "ignored",
+        "type": "System.Int32"
       },
       "AscensionXPtoLevelUp": {
         "by": null,
@@ -9150,6 +9174,12 @@
         "reason": "loot distribution interaction outside native UI grant slots",
         "status": "ignored",
         "type": "System.Boolean"
+      },
+      "VendorWindowHighlightStrip": {
+        "by": null,
+        "reason": "UI highlight of the slot selected in the vendor window",
+        "status": "ignored",
+        "type": "UnityEngine.GameObject"
       }
     },
     "ReplenishTMOGHide": {
