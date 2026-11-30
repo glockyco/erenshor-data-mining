@@ -127,7 +127,7 @@
       "args": {
         "condition": "_skill.Id == \"1361600\"",
         "branch": "true",
-        "shape": "{ MyStats.CurrentMana += Mathf.RoundToInt ((float)MyStats.GetCurrentMaxMana () * 0.5f); MyChar.MyAudio.PlayOneShot (GameData.Misc.SongLand, GameData.SpellVol * GameData.MasterVol); GameData.CamControl.ShakeScreen (0.2f, 0.5f); foreach (Hotkeys allHotkey in GameData.GM.HKManager.AllHotkeys) { if (allHotkey.AssignedSkill == _skill) { allHotkey.Cooldown = _skill.Cooldown * MyStats.seCDR; } else { allHotkey.Cooldown = 200f; } } return true; }"
+        "shape": "{ MyStats.CurrentMana += Mathf.RoundToInt ((float)MyStats.GetCurrentMaxMana () * 0.5f); MyChar.MyAudio.PlayOneShot (GameData.Misc.SongLand, GameData.SpellVol * GameData.MasterVol); GameData.CamControl.ShakeScreen (0.2f, 0.5f); foreach (Hotkeys allHotkey in GameData.GM.HKManager.AllHotkeys) { if (allHotkey.AssignedSkill == _skill) { allHotkey.Cooldown = _skill.Cooldown * MyStats.seCDR; } else { allHotkey.Cooldown = 240f; } } return true; }"
       }
     },
     {
@@ -3295,7 +3295,7 @@
       "matcher": "node_shape",
       "args": {
         "kind": "BlockStatement",
-        "shape": "{ if (ECrystal1 != null) { ECrystal1.SpawnOnDeath = null; ECrystal1.MyStats.CurrentHP = 0; } if (ECrystal2 != null) { ECrystal2.SpawnOnDeath = null; ECrystal2.MyStats.CurrentHP = 0; } if (ECrystal3 != null) { ECrystal3.SpawnOnDeath = null; ECrystal3.MyStats.CurrentHP = 0; } if (ECrystal4 != null) { ECrystal4.SpawnOnDeath = null; ECrystal4.MyStats.CurrentHP = 0; } GodBraxRestored.SetActive (value: true); phase = 0; Dead = true; Engaged = false; CheckedIn = false; Brax = null; BraxStats = null; BraxNPC = null; BraxAE = null; ECrystal1 = null; ECrystal2 = null; ECrystal3 = null; ECrystal4 = null; SpawnedCrystals = false; livingCrystalCount = 4; AELvl = 1; beginFinalPhase = false; stopFinalSpawn = false; if (Spawned.Count > 0) { UpdateSocialLog.LogAdd (new ChatLogLine (\"Without Brax, the constructs fall to pieces.\", ChatLogLine.LogType.BattleMechanicText, \"red\")); } foreach (Character item in Spawned) { if (item != null && item.MyStats != null && item.Alive) { item.MyStats.CurrentHP = 0; } } if (PlayerPrefs.GetInt (\"CURRENTRAIDTIER\", 0) < 4) { PlayerPrefs.SetInt (\"CURRENTRAIDTIER\", 4); } Spawned.Clear (); }"
+        "shape": "{ if (ECrystal1 != null) { ECrystal1.SpawnOnDeath = null; ECrystal1.MyStats.CurrentHP = 0; } if (ECrystal2 != null) { ECrystal2.SpawnOnDeath = null; ECrystal2.MyStats.CurrentHP = 0; } if (ECrystal3 != null) { ECrystal3.SpawnOnDeath = null; ECrystal3.MyStats.CurrentHP = 0; } if (ECrystal4 != null) { ECrystal4.SpawnOnDeath = null; ECrystal4.MyStats.CurrentHP = 0; } GodBraxRestored.SetActive (value: true); phase = 0; Dead = true; Engaged = false; CheckedIn = false; Brax = null; BraxStats = null; BraxNPC = null; BraxAE = null; ECrystal1 = null; ECrystal2 = null; ECrystal3 = null; ECrystal4 = null; SpawnedCrystals = false; livingCrystalCount = 4; AELvl = 1; beginFinalPhase = false; stopFinalSpawn = false; if (Spawned.Count > 0) { UpdateSocialLog.LogAdd (new ChatLogLine (\"Without Brax, the constructs fall to pieces.\", ChatLogLine.LogType.BattleMechanicText, \"red\")); } foreach (Character item in Spawned) { if (item != null && item.MyStats != null && item.Alive) { item.MyStats.CurrentHP = 0; } } if (PlayerPrefs.GetInt (\"CURRENTRAIDTIER\", 0) < 4) { PlayerPrefs.SetInt (\"CURRENTRAIDTIER\", 4); GameData.PlayerRaidTier = 4; } Spawned.Clear (); }"
       }
     },
     {
@@ -3428,7 +3428,7 @@
       "matcher": "branch_shape",
       "args": {
         "condition": "SolunaChar.Alive",
-        "shape": "if (eventInit && eventBegun) {\n\tRestoredSoluna.SetActive (value: true);\n\teventInit = false;\n\teventBegun = false;\n\tSolunaNPC = null;\n\tSolunaChar = null;\n\tSolunaStats = null;\n\tSolunaAE = null;\n\tfirstCorruptor = false;\n\tsecondCorrupter = false;\n\tthirdCorrupter = false;\n\tConstellationWaves = 600f;\n\talertPhase1 = false;\n\talertPhase2 = false;\n\talertPhase3 = false;\n\talertPhase4 = false;\n\talertPhase5 = false;\n\tif (PlayerPrefs.GetInt (\"CURRENTRAIDTIER\", 0) < 3) {\n\t\tPlayerPrefs.SetInt (\"CURRENTRAIDTIER\", 3);\n\t}\n}",
+        "shape": "if (eventInit && eventBegun) {\n\tRestoredSoluna.SetActive (value: true);\n\teventInit = false;\n\teventBegun = false;\n\tSolunaNPC = null;\n\tSolunaChar = null;\n\tSolunaStats = null;\n\tSolunaAE = null;\n\tfirstCorruptor = false;\n\tsecondCorrupter = false;\n\tthirdCorrupter = false;\n\tConstellationWaves = 600f;\n\talertPhase1 = false;\n\talertPhase2 = false;\n\talertPhase3 = false;\n\talertPhase4 = false;\n\talertPhase5 = false;\n\tif (PlayerPrefs.GetInt (\"CURRENTRAIDTIER\", 0) < 3) {\n\t\tPlayerPrefs.SetInt (\"CURRENTRAIDTIER\", 3);\n\t\tGameData.PlayerRaidTier = 3;\n\t}\n}",
         "branch": "false"
       }
     },

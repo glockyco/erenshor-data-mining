@@ -304,7 +304,7 @@
         "SpawnPoint.MyNPCAlive"
       ],
       "classification": "excluded",
-      "reason": "Only the Eldoth Molorai prefab binds this script. Update counts living wards to scale HP, damage, and level and restore HP out of combat. It does not set invulnerability, activate content, or prevent damage while wards live."
+      "reason": "Only the Eldoth Molorai prefab binds this script. Update counts living wards to scale damage and level. It does not set invulnerability, activate content, or prevent damage while wards live."
     },
     "HonsusScript": {
       "apis": [

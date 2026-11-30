@@ -24,7 +24,7 @@ def format_bard_skill_details(skill: Skill) -> str:
         return "Repeats one note or chord every 10 seconds without spending mana. Cannot use Dissonance."
     if skill.id == "1361600":
         # code-fact: bard.caesura
-        return "Restores 50% of maximum mana and sets other hotkeys to a 3.33-second cooldown."
+        return "Restores 50% of maximum mana and sets other hotkeys to a 4-second cooldown."
     return ""
 
 
