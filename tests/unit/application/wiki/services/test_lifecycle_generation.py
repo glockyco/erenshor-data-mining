@@ -144,14 +144,22 @@ def test_renamed_spell_does_not_gain_an_item_former_name_field() -> None:
     assert result == content
 
 
+def _renamed_pages(lifecycle: ContentLifecycle) -> dict[str, list[str]]:
+    """Every recorded rename and split generated under its current titles, as a complete generation does."""
+    pages: dict[str, list[str]] = {}
+    for rename in lifecycle.renames.values():
+        pages.setdefault(rename.current_title, []).append(rename.stable_key)
+    for split in lifecycle.splits.values():
+        for title, key in zip(split.current_titles, split.stable_keys, strict=True):
+            pages.setdefault(title, []).append(key)
+    return pages
+
+
 def test_full_generation_rejects_a_revived_old_title() -> None:
     lifecycle = load_content_lifecycle(ROOT / "content-lifecycle.json")
     with pytest.raises(ValueError, match="Skill Book: Reckless Stance: renamed title is still generated"):
         validate_generated_lifecycle(
-            {
-                "Skill Book: Reckless Stance": ["item:skillbook - stance - reckless"],
-                "Skill Book: Reckless Strike": ["item:skillbook - stance - reckless"],
-            },
+            {**_renamed_pages(lifecycle), "Skill Book: Reckless Stance": ["item:skillbook - stance - reckless"]},
             lifecycle,
         )
 
@@ -208,19 +216,9 @@ def test_reviewed_split_links_both_current_variants() -> None:
     )
     validate_generated_lifecycle(
         {
+            **_renamed_pages(lifecycle),
             "Braxonian Planar Guard (Fire)": [split.stable_keys[0]],
             "Braxonian Planar Guard (Ice)": [split.stable_keys[1]],
-            "Skill Book: Reckless Strike": ["item:skillbook - stance - reckless"],
-            "Aura: Rising Shadows I": ["spell:aura - reaver 1"],
-            "Aura: Rising Shadows II": ["spell:aura - reaver 2"],
-            "Aura: Rising Shadows III": ["spell:aura - reaver 3"],
-            "Aura: Rising Shadows IV": ["spell:aura - reaver 4"],
-            "Rune of Elements": ["item:gen - raid rune of brax"],
-            "Enterprising Spirit": ["character:ghostly figure:shiveringstep:701.36:24.78:439.97"],
-            "Invader of Dreams": ["character:dream invader:fernallaportal:343.45:0.52:405.94"],
-            "Bridgekeeper": ["character:watchman:shiveringstep:508.96:68.49:659.72"],
-            "Gatekeeper": ["character:gatekeeper:shiveringstep:672.15:29.53:421.14"],
-            "Torin Much": ["character:cecil threbb"],
         },
         lifecycle,
     )
