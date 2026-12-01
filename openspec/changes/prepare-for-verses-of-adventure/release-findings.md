@@ -18,3 +18,29 @@ Issues found while publishing 0.8 on 2026-12-01. Each one names its cause, its s
 | 12 | One picture update failed with "database locked while replicas catch up". | Transient wiki read-only state. | Retried by hand. | Publisher retries a read-only refusal after a pause. |
 | 13 | The tooltip parity check ran eight times in one evening. | Any change to any generated page or stylesheet invalidates the whole report, and every run re-renders all ~3,000 pages. | Vault tasks to narrow inputs and make it incremental. | Not a content defect. |
 | 14 | Karsith's drop reads "in Jaws of Sivakaya (requires A and B) or Jaws of Sivakaya (requires A and B and C)". | Two spawn places in one zone, the second needing everything the first needs and more. | Fixed locally, needs regeneration and deploy. The nested parentheses remain. | Generation check: no source entry names one zone twice. Reader trial on boss drop entries. |
+| 15 | 483 item infoboxes list sources with full conditions, up to 22,743 characters in one field (Star Stone). Most repeat a zone's entry quests for every enemy. | `unify-item-provenance` states each source's conditions in the infobox. Today is the first deploy that publishes it. Before, the infobox showed `Source (chance)`. | Decision pending (Plannotator). Post-release: a sources table in the article body, as on the OSRS, Terraria and Minecraft wikis. | Reader trial on item pages with many sources. Length limit per infobox field. |
+| 16 | Recipes print one term per slot ("+ 1x Bronze Ore + 1x Bronze Ore"). The live page said "2x". | Recipe materials were listed per slot. | Fixed locally. | Generation check against the live form of unchanged recipes. |
+| 17 | 54 item pages show identical drop lines, such as two "A Seafiend (14.9% per kill ...)". | Character variants with different keys link one page and render alike. | Fixed locally (identical entries merge). | Generation check: no list field repeats an entry. |
+
+## Found by the reviewer agents
+
+Five reviewers read all generated pages by type. These findings predate today's round or come from the game's own text, unless the row says otherwise. Each needs its own fix after the release.
+
+| Area | Finding | Pages |
+|---|---|---|
+| Characters | Raid boss pages keep stale, unkeyed chest boxes (Tojokom omits Screeching Lute, Gladiator's Axe 50% against 33.3%). Vitheo the Tactician keeps a second box with level 42 and 1 health. | 8 |
+| Characters | The Spirit of pages have no dialogue, so players miss the keywords for the runes and the Celestine Portal. Planned for this release. | 3 |
+| Characters | Vendors with stock but no inventory on the page, and store tables that disagree with current stock. | 12 and 6 |
+| Characters | Leads that name another NPC ("Pierson is an NPC" on Peony Shalmo). Unclosed dialogue tables and broken keyword markup. | 8, 20, 5 |
+| Characters | Same-title infoboxes with different drop odds and nothing to tell the variants apart (Gloopa (Quarter) 1.7% and 35.3%). | 14 |
+| Items | Sell prices on items the game will not let players sell (Vithean Arena Fee (8) at 2,600,000). | 19 |
+| Items | Several loot tables for one enemy name with very different odds (Soul Linked Spider 50% and 2%), indistinguishable to readers. | 62 |
+| Items | Quest returns listed as a way to get the item ("requires Artisinal Bag" on Artisinal Bag). | 7 |
+| Items | Helmet of Clarity shows its activatable spell but not the worn 13% haste, and loses its cast time. | 1 |
+| Items | Chest loot reads "per kill". | 81 |
+| Abilities | Stance skill pages give old modifiers (Aggressive 50% against the stance's 40%). | 2 |
+| Abilities | Weapon-scaled skill multipliers shown as flat "Target Damage" (Reckless Strike: 4). | 8 |
+| Abilities | Minor Regeneration loses its classes because its level is -1. | 1 |
+| Abilities | Game descriptions that contradict the game's own numbers (Moon Bolt 10 against 5, Enlightened Path "60 minutes" against 3000 seconds). Shown as the game ships them. | about 20 |
+| Zones | Walkthrough prose with missing or circular steps (Vitheo's Rest, Jaws of Sivakaya candle, Stowaway's Step return ferry). Editor content. | 6 |
+| Zones | `connects` fields that miss Glowmere Grotto and other routes. | 4 |
