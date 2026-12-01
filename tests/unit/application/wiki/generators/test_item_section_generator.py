@@ -522,6 +522,28 @@ def test_item_source_shows_only_the_chance_of_each_world_drop() -> None:
     assert "enemy level" not in result
 
 
+def test_vendor_entry_names_its_zone_without_conditions() -> None:
+    item = Item(stable_key="item:test", item_name="Test")
+    fact = replace(
+        _source("acq:vendor", item.stable_key, "vendor", "character:vendor"),
+        conditions=(PublicCondition(0, 0, 0, "unlock", "quest_done", "quest:a"),),
+        place_set_key="places:fixture",
+    )
+    sources = SourceInfo(
+        acquisitions=(fact,),
+        places={"places:fixture": (_place("place:stall", "spawn", zone_stable_key="zone:hall"),)},
+        links={
+            "character:vendor": CharacterLink("Vendor", "Vendor", stable_key="character:vendor"),
+            "zone:hall": ZoneLink("Hall", "Hall", stable_key="zone:hall"),
+            "quest:a": QuestLink("Quest A", "Quest A", stable_key="quest:a"),
+        },
+    )
+    text = ItemSectionGenerator()._format_vendor_sources(
+        EnrichedItemData(item=item, stats=[], classes=[], sources=sources)
+    )
+    assert text == "{{CharacterLink|stablekey=character:vendor}} (in {{ZoneLink|stablekey=zone:hall}})"
+
+
 def test_common_world_bounds_and_distinct_copy_sources_survive_folding() -> None:
     item = Item(stable_key="item:food", item_name="Food")
     links = {

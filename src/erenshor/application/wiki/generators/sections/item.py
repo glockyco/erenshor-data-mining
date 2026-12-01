@@ -910,7 +910,7 @@ class ItemSectionGenerator(SectionGeneratorBase):
     def _source_entry(
         self, facts: list[PublicSource], sources: SourceInfo, places: tuple[PublicPlace, ...] | None = None
     ) -> str:
-        """One source with its chance, or one zone's gathering sites with their chance range.
+        """One source with its chance or a vendor's zone, or one zone's gathering sites with their chance range.
 
         An infobox entry names only the source and its chance, because conditions and
         quantities repeated for every source made the field unreadable.
@@ -951,6 +951,16 @@ class ItemSectionGenerator(SectionGeneratorBase):
                 high = max(copy.probability_max or copy.probability_min or 0 for copy in facts)
                 fact = replace(fact, probability_min=low, probability_max=high)
         chance = self._chance(fact, basis=False)
+        if fact.kind == "vendor":
+            # A vendor stands in one place, so its zone tells the reader where to buy.
+            zones = dict.fromkeys(
+                self._link(sources, place.zone_stable_key, place.scene or "")
+                for copy in facts
+                for place in sources.places.get(copy.place_set_key or "", ())
+                if place.zone_stable_key or place.scene
+            )
+            if zones:
+                return f"{entry} (in {' or '.join(zones)})"
         return f"{entry} ({chance})" if chance else entry
 
     def _condition_details(
