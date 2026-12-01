@@ -743,12 +743,18 @@ class ProvenanceBuilder:
                 str(row["item_stable_key"]),
                 row["required_slot"],
             )
+            evidence = self.evidence("quest_required_items", variant, slot)
+            # Only a trade turn-in checks required items, so a variant that no character in
+            # the game accepts never uses them.
+            if not routes[variant]:
+                self.input_exclusions[(evidence.input_relation, evidence.input_primary_key)] = "no_executed_item_turnin"
+                continue
             self.use(
                 "quest_requirement",
                 item,
                 variants[variant],
                 primary=(variant, slot),
-                evidence=(self.evidence("quest_required_items", variant, slot),),
+                evidence=(evidence,),
                 quantity=row["quantity"],
                 variant_key=variant,
                 material_slot=slot,

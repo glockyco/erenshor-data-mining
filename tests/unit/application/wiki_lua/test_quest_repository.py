@@ -376,6 +376,7 @@ def test_requirement_provenance_resolves_to_a_real_quest_identity(panel_db: tupl
             }
         ]
     )
+    _turnin(writer)
 
     _panel_rows(writer, repo)
     sources = ItemPublicViewRepository(repo.db).uses_for_item("item:eye")

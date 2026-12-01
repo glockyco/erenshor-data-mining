@@ -885,6 +885,21 @@ def test_quest_turnin_duplicate_slots_are_aggregated_only_in_the_gate(
     assert {(use.material_slot, use.quantity_min, use.quantity_max) for use in uses} == {(0, 2, 2), (1, 3, 3)}
 
 
+def test_required_items_of_a_turnin_no_character_accepts_are_not_uses(native_inputs: sqlite3.Connection) -> None:
+    _insert(
+        native_inputs,
+        "quest_required_items",
+        quest_variant_resource_name="Unrouted",
+        required_slot=0,
+        item_stable_key="item:material",
+        quantity=1,
+    )
+    builder = ProvenanceBuilder(native_inputs)
+    builder.select()
+    assert {use.variant_key for use in builder.uses if use.kind == "quest_requirement"} == {"One"}
+    assert builder.input_exclusions["quest_required_items", '["Unrouted",0]'] == "no_executed_item_turnin"
+
+
 _OFFERING_COLUMNS = (
     "first_item_stable_key, second_item_stable_key, chance_per_stone_pair, chance_per_improvement_level, "
     "enhance_chance_per_stone_pair, result_quality, enhanced_quality"
