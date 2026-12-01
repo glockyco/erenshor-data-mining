@@ -273,9 +273,16 @@
   font-style: italic;
 }
 
+/* The game prints a book's requirement, details and description as one text
+   block: a blank line before the first detail, consecutive details without a
+   gap, and on spell scrolls a blank line before the description. */
+.item-tooltip-book-requirement {
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
 .item-tooltip-book-class-requirements {
-  margin-top: 4px;
-  line-height: 1.4;
+  line-height: 1.2;
 }
 
 .item-tooltip-book-class-req {
@@ -284,14 +291,21 @@
 
 .item-tooltip-book-detail {
   color: inherit;
-  margin-top: 8px;
+  margin-top: 1.2em;
   line-height: 1.2;
+}
+
+.item-tooltip-book-detail + .item-tooltip-book-detail {
+  margin-top: 0;
 }
 
 .item-tooltip-book-description {
   color: inherit;
-  margin-top: 12px;
-  line-height: 1.3;
+  line-height: 1.2;
+}
+
+.item-tooltip-spellscroll .item-tooltip-book-description {
+  margin-top: 1.2em;
 }
 
 .item-tooltip-book-warning {

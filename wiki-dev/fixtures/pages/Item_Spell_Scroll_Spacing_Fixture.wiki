@@ -1,0 +1,10 @@
+{{Item/SpellScroll
+|name=Spacing Scroll
+|value=1100
+|classes=Bard
+|lore=Right Click to permanently learn this spell.
+|required_level=10
+|mana_cost=125
+|spell_type=SongDissonance
+|spell_desc=Put nearby targets into a sleep-like state.
+}}

@@ -71,6 +71,26 @@ def test_effect_line_keeps_a_gap_below_the_description(browser_page: Page, title
     assert gap >= 6
 
 
+def test_spell_scroll_lines_keep_the_game_blank_lines(browser_page: Page) -> None:
+    browser_page.goto(
+        f"{WIKI_BASE_URL}/index.php?title=Item_Spell_Scroll_Spacing_Fixture", wait_until="domcontentloaded"
+    )
+    browser_page.locator(".item-tooltip-book-description").first.wait_for()
+
+    requirement, mana, spell_type, description = browser_page.evaluate(
+        """() => ['.item-tooltip-book-requirement', '.item-tooltip-book-detail',
+                  '.item-tooltip-book-detail + .item-tooltip-book-detail', '.item-tooltip-book-description']
+            .map(selector => { const r = document.querySelector(selector).getBoundingClientRect();
+                               return { top: r.top, bottom: r.bottom }; })"""
+    )
+
+    # The game leaves a blank line before Mana Cost and before the description, none between the details.
+    line = mana["bottom"] - mana["top"]
+    assert mana["top"] - requirement["bottom"] >= line * 0.8
+    assert spell_type["top"] - mana["bottom"] < 2
+    assert description["top"] - spell_type["bottom"] >= line * 0.8
+
+
 def test_historical_notice_does_not_push_item_tooltip_below_infobox(browser_page: Page) -> None:
     browser_page.goto(f"{WIKI_BASE_URL}/index.php?title=Historical_Layout_Item", wait_until="domcontentloaded")
     notice = browser_page.locator(".navbox").first

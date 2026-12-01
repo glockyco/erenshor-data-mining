@@ -1,4 +1,4 @@
-<includeonly>{| class="item-tooltip item-tooltip-book"
+<includeonly>{| class="item-tooltip item-tooltip-book item-tooltip-spellscroll"
 |
 {{Item/Header
  |icon={{#if:{{{icon|}}}|{{Icon|{{{icon}}}|kind=item|size=48}}}}
