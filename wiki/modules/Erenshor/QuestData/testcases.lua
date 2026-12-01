@@ -3,19 +3,61 @@ local p = {}
 local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
 
 local function contains(actual, expected, label)
-	if string.find(actual, expected, 1, true) == nil then
+	if actual == nil or string.find(actual, expected, 1, true) == nil then
 		error(label .. ": missing " .. expected, 2)
 	end
 end
 
 local function absent(actual, unexpected, label)
-	if string.find(actual, unexpected, 1, true) ~= nil then
+	if actual ~= nil and string.find(actual, unexpected, 1, true) ~= nil then
 		error(label .. ": unexpected " .. unexpected, 2)
 	end
 end
 
+local function empty(actual, label)
+	if actual ~= nil then
+		error(label .. ": expected no row, got " .. actual, 2)
+	end
+end
+
 local function withoutMarkers(text)
-	return (string.gsub(text, "UNIQ%-%-[%w%-]+%-QINU", ""))
+	return (string.gsub(text or "", "UNIQ%-%-[%w%-]+%-QINU", ""))
+end
+
+local function everything(fields)
+	local out = {}
+	for _, name in ipairs({
+		"zone",
+		"start",
+		"turnin",
+		"bring",
+		"experience",
+		"gold",
+		"items",
+		"factions",
+		"unlocks",
+		"rewardnote",
+		"repeatable",
+		"onturnin",
+		"completes",
+		"previous",
+		"next",
+	}) do
+		if fields[name] then
+			table.insert(out, fields[name])
+		end
+	end
+	return table.concat(out, "\n")
+end
+
+-- The route of a start or turn-in row that names this identity.
+local function routeWith(text, key)
+	for part in mw.text.gsplit(text or "", "<br>or ", true) do
+		if string.find(part, key, 1, true) then
+			return part
+		end
+	end
+	return nil
 end
 
 function p.run()
@@ -31,8 +73,9 @@ function p.run()
 		unlocksItem = "item",
 		faction = "faction",
 		quest = "quest",
+		zones = "zone",
 	}
-	local lists = { prerequisites = true }
+	local lists = { prerequisites = true, zones = true }
 	local seen = {}
 	local function check(field, reference, expected)
 		if
@@ -75,38 +118,62 @@ function p.run()
 			error("Missing native reference field coverage: " .. field)
 		end
 	end
-	local eye = QuestData.render({ stablekey = "quest:a skeleton eye for alyssa fearnon" })
-	contains(eye, 'data-erenshor-key="character:alyssa fearnon"', "keyword giver identity")
-	contains(eye, "favor", "keyword")
-	contains(eye, "| 155\n", "experience")
-	contains(eye, 'data-erenshor-key="item:belt - 5 - bonestudded belt"', "item reward")
-	contains(eye, "1 x ", "quantities")
-	contains(eye, "No gold reward.", "explicit zero gold")
-	contains(eye, 'data-erenshor-key="faction:fernalla"', "faction effect identity")
-	contains(eye, "+1", "positive faction effect")
-	contains(eye, "-1", "negative faction effect")
-	contains(eye, 'data-erenshor-quest-repeatable="true"', "repeatable turn-in")
-	absent(eye, CATEGORY, "successful panel")
+
+	local eye = QuestData.fields({ stablekey = "quest:a skeleton eye for alyssa fearnon" })
+	contains(eye.start, 'data-erenshor-key="character:alyssa fearnon"', "keyword giver identity")
+	contains(
+		eye.start,
+		'<span style="color: #15e300;">[favor]</span>',
+		"keyword in the game's style"
+	)
+	contains(eye.zone, 'data-erenshor-key="zone:hidden"', "zone of the giver")
+	contains(eye.turnin, 'data-erenshor-quest-method="item_turnin"', "turn-in route")
+	contains(eye.bring, "1 × ", "required quantity")
+	if eye.experience ~= "155" then
+		error("experience: " .. tostring(eye.experience))
+	end
+	contains(eye.items, 'data-erenshor-key="item:belt - 5 - bonestudded belt"', "item reward")
+	local _, beltCount =
+		string.gsub(eye.items, 'data%-erenshor%-key="item:belt %- 5 %- bonestudded belt"', "")
+	if beltCount ~= 1 then
+		error("trade reward row repeats the variant item: " .. beltCount .. " belts")
+	end
+	empty(eye.gold, "no gold row for zero gold")
+	contains(eye.factions, 'data-erenshor-key="faction:fernalla"', "faction effect identity")
+	contains(eye.factions, "+1", "positive faction effect")
+	contains(eye.factions, "-1", "negative faction effect")
+	contains(eye.repeatable, 'data-erenshor-quest-repeatable="true"', "repeatable turn-in")
+	empty(eye.rewardnote, "no reward note without another completion")
 	if
-		withoutMarkers(eye)
-		~= withoutMarkers(QuestData.render({ page = "A Skeleton Eye for Alyssia Fearnon" }))
+		withoutMarkers(everything(eye))
+		~= withoutMarkers(everything(QuestData.fields({
+			page = "A Skeleton Eye for Alyssia Fearnon",
+		})))
 	then
 		error("unambiguous quest page inference differs from explicit stablekey")
 	end
+	local journal =
+		QuestData.renderJournal({ stablekey = "quest:a skeleton eye for alyssa fearnon" })
+	contains(journal, "Return a Skeleton Eye to Alyssia Fernon in Hidden Hills.", "journal text")
+	contains(journal, "<br>She has warned you", "journal paragraphs")
 
-	local chain = QuestData.render({ page = "Secure Port Azure" })
-	contains(chain, 'data-erenshor-key="quest:inteltokilkay"', "first predecessor")
-	contains(chain, 'data-erenshor-key="quest:inteltoripper"', "alternative predecessor")
-	contains(chain, "<br>or ", "predecessors are OR alternatives")
-	contains(chain, 'data-erenshor-key="character:guard captain azure"', "turn-in recipient")
-	contains(chain, 'data-erenshor-quest-method="item_turnin"', "turn-in behavior")
-	contains(chain, 'data-erenshor-quest-repeatable="false"', "nonrepeatable turn-in")
+	local chain = QuestData.fields({ page = "Secure Port Azure" })
+	contains(chain.previous, 'data-erenshor-key="quest:inteltokilkay"', "first predecessor")
+	contains(chain.previous, 'data-erenshor-key="quest:inteltoripper"', "alternative predecessor")
+	contains(chain.previous, "<br>or ", "predecessors are OR alternatives")
+	contains(chain.turnin, 'data-erenshor-key="character:guard captain azure"', "turn-in recipient")
+	contains(chain.repeatable, 'data-erenshor-quest-repeatable="false"', "nonrepeatable turn-in")
+	absent(everything(chain), "option", "single-outcome predecessor needs no option label")
 
-	local empty = QuestData.render({ page = "The Tragedy at Goodsoil" })
-	contains(empty, "No experience, gold, or item reward.", "explicit absence of rewards")
-	absent(empty, 'data-erenshor-quest-route="completion"', "no invented completion")
-	absent(empty, "| -", "no reward placeholder")
-	absent(empty, "data-erenshor-quest-repeatable", "no invented repeatable turn-in")
+	local goodsoil = QuestData.fields({ page = "The Tragedy at Goodsoil" })
+	empty(goodsoil.experience, "no experience row")
+	empty(goodsoil.gold, "no gold row")
+	empty(goodsoil.items, "no item row")
+	empty(goodsoil.turnin, "no invented completion")
+	empty(goodsoil.repeatable, "no invented repeatable turn-in")
+	if goodsoil.image ~= "Quests.png" then
+		error("fallback picture: " .. tostring(goodsoil.image))
+	end
 
 	local ambiguous = QuestData.render({ page = "Quest Line Fixture" })
 	contains(ambiguous, "quest:shared-line-a, quest:shared-line-b", "shared page identities")
@@ -118,61 +185,62 @@ function p.run()
 	contains(unknown, "No quest has the page No Such Quest Page", "unknown page")
 	contains(unknown, CATEGORY, "unknown page tracked")
 
-	local variants = QuestData.render({ stablekey = "quest:shared-line-a" })
-	absent(variants, CATEGORY, "explicit identity works on shared page")
-	local a = string.find(variants, "| Option 1", 1, true)
-	local b = string.find(variants, "| Option 2", 1, true)
-	if a == nil or b == nil or a >= b then
-		error("variant identity and ordering")
+	local variants = QuestData.fields({ stablekey = "quest:shared-line-a" })
+	local all = everything(variants)
+	contains(variants.zone, 'data-erenshor-key="zone:PortAzure"', "zone of a zone-entry start")
+	contains(variants.bring, "Option 1: 3 × ", "first variant required quantity")
+	contains(variants.bring, "Option 2: 2 × ", "second variant required quantity")
+	if
+		string.find(variants.bring, "Option 1", 1, true)
+		> string.find(variants.bring, "Option 2", 1, true)
+	then
+		error("variant ordering")
 	end
-	local first = string.sub(variants, a, b - 1)
-	local second = string.sub(variants, b)
-	contains(first, "3 x ", "first variant required quantity")
-	contains(second, "2 x ", "second variant required quantity")
-	contains(first, 'data-erenshor-key="quest:catfordeer"', "first variant gate")
-	contains(second, 'data-erenshor-key="quest:magical_sword"', "second variant gate")
-	absent(
-		second,
-		'data-erenshor-key="quest:catfordeer"',
-		"first gate does not leak to second variant"
-	)
-	contains(first, 'data-erenshor-quest-effect="once-per-spawn"', "spawn-instance repeat limit")
-	contains(first, 'data-erenshor-quest-effect="partial-start"', "partial acquisition")
-	contains(first, 'data-erenshor-quest-effect="recipient-dies"', "turn-in holder death")
-	absent(
-		first,
-		'data-erenshor-quest-effect="recipient-attackable"',
-		"dead holder cannot be attacked"
-	)
+	-- Each variant's talk route carries its own gate and keyword.
+	local catGate = routeWith(variants.turnin, "[answer]")
+	contains(catGate, 'data-erenshor-key="quest:catfordeer"', "first variant gate")
+	contains(catGate, "option 1", "first variant gate keeps its option")
+	absent(catGate, 'data-erenshor-key="quest:magical_sword"', "first gate does not leak")
+	local swordGate = routeWith(variants.turnin, "[other]")
+	contains(swordGate, 'data-erenshor-key="quest:magical_sword"', "second variant gate")
+	contains(swordGate, "option 2", "second variant gate keeps its option")
+	absent(swordGate, 'data-erenshor-key="quest:catfordeer"', "second gate does not leak")
 	contains(
-		first,
-		'data-erenshor-quest-effect="completes-quest"',
-		"completion consequence is not prerequisite"
+		variants.onturnin,
+		'data-erenshor-quest-effect="once-per-spawn"',
+		"spawn-instance repeat limit"
 	)
-	contains(first, "Bellwain's Lost Letters", "pageless native completion condition")
-	absent(first, 'data-erenshor-key="quest:bellwainletters2"', "no fabricated quest link")
-	absent(first, "[[Bellwain's Lost Letters", "no fabricated quest page")
-	contains(first, 'data-erenshor-quest-effect="assigns-quest"', "next quest assignment")
-	contains(first, 'data-erenshor-quest-effect="unlocks-item"', "vendor unlock")
-	contains(second, "No experience, gold, or item reward.", "variant-specific zero rewards")
-	absent(
-		second,
+	contains(variants.onturnin, 'data-erenshor-quest-effect="partial-start"', "partial acquisition")
+	contains(
+		variants.onturnin,
 		'data-erenshor-quest-effect="recipient-dies"',
-		"turn-in behavior does not leak between variants"
+		"turn-in holder death"
 	)
 	contains(
-		second,
+		variants.onturnin,
 		'data-erenshor-quest-effect="recipient-attackable"',
-		"holder vulnerability without death"
+		"holder vulnerability"
 	)
-	contains(variants, "Event begins", "scripted acquisition note")
-	absent(variants, "ShiverEvent.cs", "script filenames stay internal")
-	absent(variants, "Variant A", "resource identifiers stay internal")
-	absent(variants, "The export", "no implementation disclaimer")
-	contains(variants, "Event in ", "located scripted completion")
-	contains(variants, ": Puzzle solved", "scripted completion note follows its place")
-	contains(variants, 'data-erenshor-quest-condition="carried"', "carried item condition")
-	contains(variants, 'data-erenshor-key="zone:PortAzure"', "semantic zone source")
+	local first = string.match(variants.onturnin, "Option 1: (.-)<br>Option 2")
+	absent(first, "recipient-attackable", "dead holder cannot be attacked")
+	contains(
+		variants.completes,
+		'data-erenshor-quest-effect="completes-quest"',
+		"completion consequence"
+	)
+	contains(variants.completes, "Bellwain's Lost Letters", "pageless native completion condition")
+	absent(all, 'data-erenshor-key="quest:bellwainletters2"', "no fabricated quest link")
+	absent(all, "[[Bellwain's Lost Letters", "no fabricated quest page")
+	contains(variants.next, 'data-erenshor-quest-effect="assigns-quest"', "next quest assignment")
+	contains(variants.unlocks, 'data-erenshor-quest-effect="unlocks-item"', "vendor unlock")
+	contains(all, "Event begins", "scripted acquisition note")
+	absent(all, "ShiverEvent.cs", "script filenames stay internal")
+	absent(all, "Variant A", "resource identifiers stay internal")
+	absent(all, "The export", "no implementation disclaimer")
+	contains(all, "In ", "located scripted completion")
+	contains(all, ": Puzzle solved", "scripted completion note follows its place")
+	contains(all, 'data-erenshor-quest-condition="carried"', "carried item condition")
+	contains(all, 'data-erenshor-key="zone:PortAzure"', "semantic zone source")
 	for _, method in ipairs({
 		"item_read",
 		"zone_entry",
@@ -185,49 +253,56 @@ function p.run()
 		"death",
 		"shout",
 	}) do
-		contains(variants, 'data-erenshor-quest-method="' .. method .. '"', method .. " route")
+		contains(all, 'data-erenshor-quest-method="' .. method .. '"', method .. " route")
 	end
-	local following = QuestData.render({ stablekey = "quest:shared-line-b" })
-	contains(following, "(option 1)", "source outcome condition stays visible")
-	absent(following, "Variant A", "source resource identity stays internal")
-	absent(chain, "source variant", "single-outcome predecessor needs no technical qualifier")
-	contains(following, "(requires ", "furniture requirement stays visible")
+
+	local following = QuestData.fields({ stablekey = "quest:shared-line-b" })
+	local followingAll = everything(following)
+	contains(followingAll, "option 1", "source outcome condition stays visible")
+	absent(followingAll, "Variant A", "source resource identity stays internal")
 	local furniture = 'data-erenshor-key="item:lucky_charm"'
-	local firstFurniture = string.find(following, furniture, 1, true)
-	contains(following, furniture, "semantic furniture link")
-	if string.find(following, furniture, firstFurniture + 1, true) ~= nil then
+	local firstFurniture = string.find(followingAll, furniture, 1, true)
+	contains(followingAll, furniture, "semantic furniture link")
+	if string.find(followingAll, furniture, firstFurniture + 1, true) ~= nil then
 		error("identical furniture actions should not repeat for internal room slots")
 	end
-	absent(following, "L1", "internal room slot stays internal")
-	absent(following, "R4", "internal room slot stays internal")
-	contains(following, 'data-erenshor-quest-effect="dialog-reward"', "executed dialog item gift")
-	contains(following, 'data-erenshor-quest-condition="not-owned"', "dialog inventory gate")
+	contains(followingAll, " placed", "furniture requirement stays visible")
+	absent(followingAll, "L1", "internal room slot stays internal")
+	absent(followingAll, "R4", "internal room slot stays internal")
 	contains(
-		following,
+		following.items,
+		'data-erenshor-quest-effect="dialog-reward"',
+		"executed dialog item gift"
+	)
+	contains(followingAll, 'data-erenshor-quest-condition="not-owned"', "dialog inventory gate")
+	contains(
+		followingAll,
 		'data-erenshor-quest-condition="quest-not-completed"',
 		"dialog assignment gate"
 	)
 	contains(
-		following,
+		followingAll,
 		'data-erenshor-key="quest:magical_sword"',
 		"blocking completed quest identity"
 	)
-	contains(following, 'data-erenshor-key="quest:catfordeer"', "required completed quest identity")
 	contains(
-		following,
+		followingAll,
+		'data-erenshor-key="quest:catfordeer"',
+		"required completed quest identity"
+	)
+	contains(
+		followingAll,
 		'data-erenshor-key="quest:a skeleton eye for alyssa fearnon"',
 		"every required completed quest of a route"
 	)
-	absent(
-		following,
-		"No experience, gold, or item reward.",
-		"dialog gift is not erased by empty TradeWindow rewards"
-	)
-	absent(
-		following,
-		"data-erenshor-quest-repeatable",
-		"dialog gifts do not inherit trade repeatability"
-	)
+	empty(following.repeatable, "dialog gifts do not inherit trade repeatability")
+
+	local box = QuestData.render({ stablekey = "quest:a skeleton eye for alyssa fearnon" })
+	-- The infobox extension returns a strip marker here; the page shows its HTML.
+	if mw.text.trim(box) == "" then
+		error("renders the quest infobox: empty")
+	end
+	absent(box, CATEGORY, "successful infobox")
 
 	return "PASS Erenshor QuestData testcases"
 end

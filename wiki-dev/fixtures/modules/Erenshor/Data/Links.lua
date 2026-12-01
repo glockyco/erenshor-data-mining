@@ -872,6 +872,13 @@ return {
 			["page"] = "The Elderstone Mines",
 			["subtype"] = "Dungeon",
 		},
+		["zone:hidden"] = {
+			["key"] = "zone:hidden",
+			["kind"] = "zone",
+			["name"] = "Hidden Hills",
+			["page"] = "Hidden Hills",
+			["subtype"] = "Zone",
+		},
 		["zone:PortAzure"] = {
 			["key"] = "zone:PortAzure",
 			["kind"] = "zone",
@@ -1116,6 +1123,9 @@ return {
 		},
 		["Planar Stone"] = {
 			"item:ore - planar stone",
+		},
+		["Hidden Hills"] = {
+			"zone:hidden",
 		},
 		["Port Azure"] = {
 			"zone:PortAzure",
@@ -1826,6 +1836,13 @@ return {
 			["name"] = "Planar Stone",
 			["page"] = "Planar Stone",
 			["subtype"] = "general",
+		},
+		{
+			["key"] = "zone:hidden",
+			["kind"] = "zone",
+			["name"] = "Hidden Hills",
+			["page"] = "Hidden Hills",
+			["subtype"] = "Zone",
 		},
 		{
 			["key"] = "zone:PortAzure",

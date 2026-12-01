@@ -1,0 +1,1 @@
+<includeonly>{{#invoke:Erenshor/QuestData|journal}}</includeonly><noinclude>The quest's text from the game's journal, filled from [[Module:Erenshor/Data/Quests]]. A quest with several journal texts shows each once. On a page that several quests share, name the quest: <code><nowiki>{{Quest journal|stablekey=quest:...}}</nowiki></code>.</noinclude>

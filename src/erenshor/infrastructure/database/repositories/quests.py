@@ -133,6 +133,8 @@ class QuestRepository(BaseRepository[Quest]):
                     "killsHolder": bool(grants_rewards and variant["kill_turn_in_holder"]),
                     "dropsInvulnerability": bool(grants_rewards and variant["drop_invuln_on_holder"]),
                 }
+                if variant["quest_desc"] and str(variant["quest_desc"]).strip():
+                    row["journal"] = [part.strip() for part in str(variant["quest_desc"]).splitlines() if part.strip()]
                 if grants_rewards:
                     row["rewardMethod"] = "item_turnin"
                 item_rewards = rewards.get((quest_key, str(variant["resource_name"])), [])
@@ -264,6 +266,16 @@ class QuestRepository(BaseRepository[Quest]):
                 else {}
             )
             placements.setdefault(str(placement["character_stable_key"]), []).append(qualifier)
+        # Where each route's character copy stands, so a page can name the quest's zone.
+        zones: dict[str, list[str]] = {}
+        for placement in self._execute_raw(
+            "SELECT DISTINCT character_stable_key, zone_stable_key FROM character_spawns "
+            "WHERE zone_stable_key IS NOT NULL AND character_stable_key IN ("
+            "SELECT source_stable_key FROM quest_routes WHERE source_kind = 'character') "
+            "ORDER BY character_stable_key, zone_stable_key",
+            (),
+        ):
+            zones.setdefault(str(placement["character_stable_key"]), []).append(str(placement["zone_stable_key"]))
         conditions: dict[str, dict[str, object]] = {}
         fields = {
             "quest_done": "prerequisites",
@@ -321,6 +333,8 @@ class QuestRepository(BaseRepository[Quest]):
                 if not representative and not rewards:
                     continue
                 row.update(sourceCopy=source, source=representative or group, sourceKind="character")
+                if zones.get(str(source)):
+                    row["zones"] = zones[str(source)]
             elif source:
                 row.update(source=source, sourceKind=route["source_kind"])
             for column, field in (("dialog_index", "dialogIndex"), ("keywords", "keywords"), ("note", "note")):
@@ -345,6 +359,7 @@ class QuestRepository(BaseRepository[Quest]):
                                 "acquisitionKey": fact.source_key,
                                 "item": fact.item_stable_key,
                                 "quantity": self._reward_quantity(fact),
+                                **({"zones": zones[str(source)]} if zones.get(str(source)) else {}),
                             },
                             fact,
                         )
@@ -354,7 +369,12 @@ class QuestRepository(BaseRepository[Quest]):
                 # The panel collapses resource variants without item grants to one source row.
                 if (quest, source) in rewarded_sources:
                     continue
-                identity = (quest, *tuple(sorted(row.items())))
+                identity = (
+                    quest,
+                    *sorted(
+                        (field, tuple(value) if isinstance(value, list) else value) for field, value in row.items()
+                    ),
+                )
                 if identity in generic_rows:
                     continue
                 generic_rows.add(identity)

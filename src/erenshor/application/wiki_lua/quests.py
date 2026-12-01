@@ -56,6 +56,10 @@ QUESTS = DataView(
         ),
         ViewField("room", "text", "Exported Reliquary room slot of the furniture condition.", optional=True),
         ViewField("note", "text", "Exported condition or scripted-source explanation.", optional=True),
+        ViewField("zones", "references", "Zones where the route's character copy stands.", optional=True),
+        ViewField(
+            "journal", "texts", "The paragraphs of this resource's journal text, as the game shows it.", optional=True
+        ),
         ViewField(
             "item",
             "reference",
@@ -140,6 +144,7 @@ _REFERENCE_KINDS = {
     "unlocksItem": "item",
     "faction": "faction",
     "quest": "quest",
+    "zones": "zone",
 }
 
 

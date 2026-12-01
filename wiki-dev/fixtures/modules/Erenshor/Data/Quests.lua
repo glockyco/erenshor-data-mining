@@ -21,6 +21,11 @@ return {
 			partialAssigns = false,
 			killsHolder = false,
 			dropsInvulnerability = false,
+			journal = {
+				"Return a Skeleton Eye to Alyssia Fernon in Hidden Hills.",
+				"She has warned you that they're hard to come by, but every now and then you'll find one on a skeleton of any sort.",
+				"She suggested searching in the cave on the north side of Hidden Hills.",
+			},
 		},
 		{
 			type = "required",
@@ -48,6 +53,7 @@ return {
 			sourceCopy = "character:alyssa fearnon",
 			dialogIndex = 1,
 			keywords = "favor",
+			zones = { reference("zone:hidden") },
 		},
 		{
 			type = "completion",
@@ -55,6 +61,18 @@ return {
 			source = reference("character:alyssa fearnon"),
 			sourceKind = "character",
 			sourceCopy = "character:alyssa fearnon",
+		},
+		{
+			type = "completion",
+			method = "item_turnin",
+			variant = "A Skeleton Eye",
+			source = reference("character:alyssa fearnon"),
+			sourceKind = "character",
+			sourceCopy = "character:alyssa fearnon",
+			mechanic = 'trade_reward:["A Skeleton Eye","character:alyssa fearnon",1]',
+			item = reference("item:belt - 5 - bonestudded belt"),
+			quantity = 1,
+			zones = { reference("zone:hidden") },
 		},
 	},
 	["quest:findazynthi"] = {

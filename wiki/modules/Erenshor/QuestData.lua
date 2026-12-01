@@ -6,6 +6,10 @@ local Link = require("Module:Erenshor/Link")
 
 local p = {}
 local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
+-- Shown when no character starts or completes the quest. It is the scroll that the
+-- Main Page uses for quests.
+local FALLBACK_IMAGE = "Quests.png"
+local KEYWORD = '<span style="color: #15e300;">[%s]</span>'
 
 local function message(text)
 	return '<span class="erenshor-missing-data">' .. Format.escape(text) .. "</span>" .. CATEGORY
@@ -50,85 +54,119 @@ local function entity(kind, reference)
 	return Format.escape(reference.name)
 end
 
-local function route(row, data)
-	local source = row.source and entity(row.sourceKind, row.source) or nil
-	local methods = {
-		dialog = "Talk to ",
-		item_read = "Read ",
-		zone_entry = "Enter ",
-		quest_chain = "Complete ",
-		partial_turnin = "Make a partial item turn-in to ",
-		item_turnin = "Turn in the required items to ",
-		talk = "Talk to ",
-		read = "Read ",
-		zone = "Enter ",
-		chain = "Complete ",
-		death = "Defeat ",
-		shout = "Shout to ",
-	}
-	local text = (methods[row.method] or "Event: ") .. (source or "")
+-- The game shows a dialog keyword as green text in brackets.
+local function keywords(text)
+	local out = {}
+	for keyword in mw.text.gsplit(text, ",%s*") do
+		if keyword ~= "" then
+			table.insert(out, string.format(KEYWORD, Format.escape(keyword)))
+		end
+	end
+	return table.concat(out, " or ")
+end
+
+local function optionIndex(row, data)
+	if not row.sourceVariant then
+		return nil
+	end
+	local index, count = nil, 0
+	for _, sourceRow in ipairs(data[row.source.key] or {}) do
+		if sourceRow.type == "variant" then
+			count = count + 1
+			if sourceRow.variant == row.sourceVariant then
+				index = count
+			end
+		end
+	end
+	return count > 1 and index or nil
+end
+
+local STARTS = {
+	dialog = "%s, say %s",
+	item_read = "Read %s",
+	zone_entry = "Enter %s",
+	quest_chain = "Complete %s",
+	partial_turnin = "Give part of the items to %s",
+}
+
+local FINISHES = {
+	item_turnin = "%s",
+	talk = "Talk to %s",
+	read = "Read %s",
+	zone = "Enter %s",
+	chain = "Complete %s",
+	death = "Defeat %s",
+	shout = "Shout to %s",
+}
+
+-- One route as the infobox reads it: who or what, then its conditions.
+local function route(row, data, resource)
+	local source = row.source and entity(row.sourceKind, row.source) or ""
 	local note = row.note and string.gsub(row.note, "^[%w_]+%.cs %- ", "") or nil
-	if row.method == "scripted" and source then
-		-- A located event leads with what happens there, then its conditions.
-		text = "Event in " .. source .. (note and (": " .. Format.escape(note)) or "")
+	local text
+	if row.method == "scripted" then
+		-- A located event leads with its place, then what happens there.
+		text = (source ~= "" and ("In " .. source .. ": ") or "") .. Format.escape(note or "Event")
 		note = nil
+	elseif row.type == "acquisition" then
+		local pattern = STARTS[row.method] or "%s"
+		if row.method == "dialog" then
+			text = row.keywords and string.format(pattern, source, keywords(row.keywords))
+				or ("Talk to " .. source)
+		else
+			text = string.format(pattern, source)
+		end
+	else
+		text = string.format(FINISHES[row.method] or "%s", source)
+		if row.keywords then
+			text = text .. ", say " .. keywords(row.keywords)
+		end
 	end
-	if row.keywords then
-		local label = string.find(row.keywords, ",", 1, true) and "keywords" or "keyword"
-		text = text .. " (" .. label .. ': "' .. Format.escape(row.keywords) .. '")'
-	end
+	local conditions = {}
 	if row.prerequisites then
 		local quests = {}
 		for _, reference in ipairs(row.prerequisites) do
 			table.insert(quests, entity("quest", reference))
 		end
-		text = text .. ". Requires " .. mw.text.listToText(quests)
+		table.insert(conditions, "after " .. mw.text.listToText(quests))
 	end
 	if row.requiredItem then
-		text = text
-			.. ' (<span data-erenshor-quest-condition="carried">requires '
-			.. entity("item", row.requiredItem)
-			.. "</span>)"
+		table.insert(
+			conditions,
+			'<span data-erenshor-quest-condition="carried">while carrying '
+				.. entity("item", row.requiredItem)
+				.. "</span>"
+		)
 	end
 	if row.notOwnedItem then
-		text = text
-			.. ' (<span data-erenshor-quest-condition="not-owned">only if you don\'t have '
-			.. entity("item", row.notOwnedItem)
-			.. "</span>)"
+		table.insert(
+			conditions,
+			'<span data-erenshor-quest-condition="not-owned">only without '
+				.. entity("item", row.notOwnedItem)
+				.. "</span>"
+		)
 	end
 	if row.blockedByQuest then
-		text = text
-			.. ' (<span data-erenshor-quest-condition="quest-not-completed">before completing '
-			.. entity("quest", row.blockedByQuest)
-			.. "</span>)"
+		table.insert(
+			conditions,
+			'<span data-erenshor-quest-condition="quest-not-completed">before completing '
+				.. entity("quest", row.blockedByQuest)
+				.. "</span>"
+		)
 	end
-	if row.item then
-		text = text
-			.. ' (receive <span data-erenshor-quest-effect="dialog-reward">'
-			.. tostring(row.quantity)
-			.. " x "
-			.. entity("item", row.item)
-			.. "</span>)"
-	end
-	if row.sourceVariant then
-		local index, count = nil, 0
-		for _, sourceRow in ipairs(data[row.source.key] or {}) do
-			if sourceRow.type == "variant" then
-				count = count + 1
-				if sourceRow.variant == row.sourceVariant then
-					index = count
-				end
-			end
-		end
-		if index and count > 1 then
-			text = text .. " (option " .. tostring(index) .. ")"
-		end
+	-- A route of one quest resource names its option, as the reward rows do.
+	local option = optionIndex(row, data) or resource
+	if option then
+		table.insert(conditions, "option " .. tostring(option))
 	end
 	if row.furniture then
-		text = text .. " (requires " .. entity("item", row.furniture) .. ")"
+		table.insert(conditions, "with " .. entity("item", row.furniture) .. " placed")
 	end
 	if note then
-		text = text .. " (" .. Format.escape(note) .. ")"
+		table.insert(conditions, Format.escape(note))
+	end
+	if #conditions > 0 then
+		text = text .. " (" .. table.concat(conditions, ", ") .. ")"
 	end
 	return '<span data-erenshor-quest-route="'
 		.. row.type
@@ -151,8 +189,7 @@ local ROUTE_FIELDS = {
 	"notOwnedItem",
 	"blockedByQuest",
 	"requiredItem",
-	"item",
-	"quantity",
+	"variant",
 }
 
 -- A reference compares by its key and a list of references by its keys in order.
@@ -170,13 +207,12 @@ local function identity(value)
 	return table.concat(keys, "\n")
 end
 
-local function appendRoute(routes, row, data)
+local function appendRoute(routes, row, data, resource)
 	-- Compare facts before rendering, since icon strip markers differ per call.
-	for _, existing in ipairs(routes.rows or {}) do
+	for _, existing in ipairs(routes.rows) do
 		local same = true
 		for _, field in ipairs(ROUTE_FIELDS) do
-			local left, right = identity(existing[field]), identity(row[field])
-			if left ~= right then
+			if identity(existing[field]) ~= identity(row[field]) then
 				same = false
 				break
 			end
@@ -185,197 +221,260 @@ local function appendRoute(routes, row, data)
 			return
 		end
 	end
-	routes.rows = routes.rows or {}
 	table.insert(routes.rows, row)
-	table.insert(routes, route(row, data))
-end
-
-local function cell(out, label, text)
-	table.insert(out, "|-")
-	table.insert(out, '! scope="row" | ' .. label)
-	table.insert(out, "| " .. text)
-end
-
-local function variantsAndRoutes(rows, data)
-	local variants, acquisition, completion = {}, {}, {}
-	for _, row in ipairs(rows) do
-		if row.type == "variant" then
-			table.insert(variants, row)
-		elseif row.type == "acquisition" and row.variant == nil then
-			appendRoute(acquisition, row, data)
-		elseif row.type == "completion" and row.variant == nil then
-			appendRoute(completion, row, data)
-		end
-	end
-	return variants, acquisition, completion
+	table.insert(routes.text, route(row, data, resource))
 end
 
 local function effect(kind, text)
 	return '<span data-erenshor-quest-effect="' .. kind .. '">' .. text .. "</span>"
 end
 
-local function variantPanel(out, variant, rows, option, data)
-	if option then
-		table.insert(out, "|-")
-		table.insert(out, '! colspan="2" | Option ' .. tostring(option))
-	end
-	local required, factions, completes, acquisition, completion = {}, {}, {}, {}, {}
-	local hasDialogReward, hasOtherCompletion = false, false
-	for _, row in ipairs(rows) do
-		if row.type == "completion" and (row.variant == nil or row.variant == variant.variant) then
-			hasDialogReward = hasDialogReward or row.item ~= nil
-			hasOtherCompletion = hasOtherCompletion or row.method ~= "item_turnin"
+local function quantity(count, reference)
+	return tostring(count) .. " × " .. entity("item", reference)
+end
+
+-- Values that differ by quest resource carry "Option N"; equal values show once.
+local function combine(values, count)
+	local first, same, any = nil, true, false
+	for index = 1, count do
+		local value = values[index]
+		if value ~= nil then
+			any = true
 		end
-		if row.variant == variant.variant then
-			if row.type == "required" then
-				table.insert(required, tostring(row.quantity) .. " x " .. entity("item", row.item))
-			elseif row.type == "faction" then
-				local amount = row.amount > 0 and "+" .. tostring(row.amount)
-					or tostring(row.amount)
-				table.insert(factions, entity("faction", row.faction) .. " " .. amount)
-			elseif row.type == "completes" then
-				table.insert(completes, entity("quest", row.quest))
-			elseif row.type == "acquisition" then
-				appendRoute(acquisition, row, data)
-			elseif row.type == "completion" then
-				appendRoute(completion, row, data)
+		if index == 1 then
+			first = value
+		elseif value ~= first then
+			same = false
+		end
+	end
+	if not any then
+		return nil
+	end
+	if same then
+		return first
+	end
+	local out = {}
+	for index = 1, count do
+		if values[index] ~= nil then
+			table.insert(out, "Option " .. tostring(index) .. ": " .. values[index])
+		end
+	end
+	return table.concat(out, "<br>")
+end
+
+local function list(values, separator)
+	return #values > 0 and table.concat(values, separator or "<br>") or nil
+end
+
+local function characterImage(rows)
+	for _, row in ipairs(rows) do
+		if row.sourceKind == "character" and row.source then
+			local record = Link.resolve("character", { stablekey = row.source.key }).record
+			if record and record.image then
+				local file = mw.title.new("File:" .. record.image)
+				if file and file.file and file.file.exists then
+					return record.image, row.source.name
+				end
 			end
 		end
 	end
-	if #acquisition > 0 then
-		cell(out, "Start", table.concat(acquisition, "<br>or "))
-	end
-	if #completion > 0 then
-		cell(out, "Turn in", table.concat(completion, "<br>or "))
-	end
-	cell(
-		out,
-		"Required items",
-		#required > 0 and table.concat(required, "<br>and ") or "No required items."
-	)
-	if
-		variant.rewardMethod == "item_turnin"
-		and hasOtherCompletion
-		and (variant.experience ~= 0 or variant.gold ~= 0 or variant.item ~= nil)
-	then
-		cell(out, "Reward condition", "Turn in the required items.")
-	end
-	if
-		variant.experience == 0
-		and variant.gold == 0
-		and variant.item == nil
-		and not hasDialogReward
-	then
-		cell(out, "Rewards", "No experience, gold, or item reward.")
-	else
-		cell(
-			out,
-			"Experience",
-			variant.experience == 0 and "No experience reward." or tostring(variant.experience)
-		)
-		cell(out, "Gold", variant.gold == 0 and "No gold reward." or tostring(variant.gold))
-		if variant.item ~= nil or not hasDialogReward then
-			cell(
-				out,
-				"Item reward",
-				variant.item
-						and (tostring(variant.quantity) .. " x " .. entity("item", variant.item))
-					or "No item reward."
-			)
-		end
-	end
-	cell(
-		out,
-		"Faction effects on first completion",
-		#factions > 0 and table.concat(factions, "<br>") or "No faction effects recorded."
-	)
-	if variant.rewardMethod == "item_turnin" then
-		cell(
-			out,
-			"Repeatable",
-			'<span data-erenshor-quest-repeatable="'
-				.. tostring(variant.repeatable)
-				.. '">'
-				.. (variant.repeatable and "Yes" or "No")
-				.. "</span>"
-		)
-	end
-	local behavior = {}
-	if variant.oncePerSpawn then
-		table.insert(behavior, effect("once-per-spawn", "Once per spawn."))
-	end
-	if variant.partialAssigns then
-		table.insert(behavior, effect("partial-start", "A partial turn-in starts the quest."))
-	end
-	if variant.killsHolder then
-		table.insert(behavior, effect("recipient-dies", "The recipient dies after turn-in."))
-	elseif variant.dropsInvulnerability then
-		table.insert(
-			behavior,
-			effect("recipient-attackable", "The recipient can be attacked after turn-in.")
-		)
-	end
-	if #behavior > 0 then
-		cell(out, "On turn-in", table.concat(behavior, "<br>"))
-	end
-	if variant.nextQuest then
-		cell(
-			out,
-			"Assigns next quest on first completion",
-			effect("assigns-quest", entity("quest", variant.nextQuest))
-		)
-	end
-	if #completes > 0 then
-		cell(
-			out,
-			"Also completes if active",
-			effect("completes-quest", table.concat(completes, "<br>"))
-		)
-	end
-	if variant.unlocksItem then
-		cell(
-			out,
-			"Vendor item unlocked",
-			effect("unlocks-item", entity("item", variant.unlocksItem))
-		)
-	end
+	return nil
 end
 
-function p.render(args)
+-- Returns the infobox parameters of one quest, or nil and the problem.
+function p.fields(args)
 	local key, problem = questKey(args or {})
 	if key == nil then
-		return message(problem)
+		return nil, problem
 	end
 	local data = mw.loadData("Module:Erenshor/Data/Quests")
 	local rows = data[key]
 	if rows == nil or rows[1] == nil then
+		return nil, "Missing quest data: " .. key
+	end
+	local variants = {}
+	for _, row in ipairs(rows) do
+		if row.type == "variant" then
+			table.insert(variants, row)
+		end
+	end
+	if #variants == 0 then
+		return nil, "Missing quest variant data: " .. key
+	end
+	local count = #variants
+	local starts = { rows = {}, text = {} }
+	local finishes = { rows = {}, text = {} }
+	local zones, zoneSeen, previous = {}, {}, {}
+	local bring, experience, gold, items, factions, unlocks, repeatable, onTurnIn, completes, nextQuest =
+		{}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+	local hasOtherCompletion, turnInRewards = false, false
+	for index, variant in ipairs(variants) do
+		local required, factionList, completeList, itemList = {}, {}, {}, {}
+		if variant.item then
+			table.insert(itemList, quantity(variant.quantity, variant.item))
+		end
+		for _, row in ipairs(rows) do
+			local mine = row.variant == nil or row.variant == variant.variant
+			if row.type == "acquisition" and mine then
+				appendRoute(starts, row, data, row.variant and count > 1 and index or nil)
+			elseif row.type == "completion" and mine then
+				hasOtherCompletion = hasOtherCompletion or row.method ~= "item_turnin"
+				appendRoute(finishes, row, data, row.variant and count > 1 and index or nil)
+				-- A trade reward row repeats the variant's own item; only a dialog gift adds one.
+				if row.item and row.mechanic == nil then
+					table.insert(
+						itemList,
+						effect("dialog-reward", quantity(row.quantity, row.item))
+					)
+				end
+			elseif row.variant == variant.variant then
+				if row.type == "required" then
+					table.insert(required, quantity(row.quantity, row.item))
+				elseif row.type == "faction" then
+					local amount = row.amount > 0 and "+" .. tostring(row.amount)
+						or tostring(row.amount)
+					table.insert(factionList, entity("faction", row.faction) .. " " .. amount)
+				elseif row.type == "completes" then
+					table.insert(completeList, entity("quest", row.quest))
+				end
+			end
+		end
+		bring[index] = list(required)
+		experience[index] = variant.experience > 0 and tostring(variant.experience) or nil
+		gold[index] = variant.gold > 0 and tostring(variant.gold) or nil
+		items[index] = list(itemList)
+		factions[index] = list(factionList)
+		completes[index] = #completeList > 0 and effect("completes-quest", list(completeList))
+			or nil
+		unlocks[index] = variant.unlocksItem
+				and effect("unlocks-item", entity("item", variant.unlocksItem))
+			or nil
+		nextQuest[index] = variant.nextQuest
+				and effect("assigns-quest", entity("quest", variant.nextQuest))
+			or nil
+		if variant.rewardMethod == "item_turnin" then
+			turnInRewards = turnInRewards
+				or variant.experience > 0
+				or variant.gold > 0
+				or variant.item ~= nil
+			repeatable[index] = '<span data-erenshor-quest-repeatable="'
+				.. tostring(variant.repeatable)
+				.. '">'
+				.. (variant.repeatable and "Yes" or "No")
+				.. "</span>"
+		end
+		local behavior = {}
+		if variant.oncePerSpawn then
+			table.insert(behavior, effect("once-per-spawn", "Once per spawn"))
+		end
+		if variant.partialAssigns then
+			table.insert(
+				behavior,
+				effect("partial-start", "Giving part of the items starts the quest")
+			)
+		end
+		if variant.killsHolder then
+			table.insert(behavior, effect("recipient-dies", "The recipient dies"))
+		elseif variant.dropsInvulnerability then
+			table.insert(behavior, effect("recipient-attackable", "The recipient can be attacked"))
+		end
+		onTurnIn[index] = list(behavior)
+	end
+	for _, rowsOf in ipairs({ starts.rows, finishes.rows }) do
+		if #zones == 0 then
+			for _, row in ipairs(rowsOf) do
+				-- A character stands in its zones; an event or zone entry is its own zone.
+				local own = row.sourceKind == "zone" and row.source and { row.source } or nil
+				for _, zone in ipairs(row.zones or own or {}) do
+					if not zoneSeen[zone.key] then
+						zoneSeen[zone.key] = true
+						table.insert(zones, entity("zone", zone))
+					end
+				end
+			end
+		end
+	end
+	for _, row in ipairs(starts.rows) do
+		if row.method == "quest_chain" and row.source then
+			table.insert(previous, entity("quest", row.source))
+		end
+	end
+	local image, caption = characterImage(starts.rows)
+	if image == nil then
+		image, caption = characterImage(finishes.rows)
+	end
+	local record = Link.resolve("quest", { stablekey = key }).record
+	return {
+		title = record and record.name or mw.title.getCurrentTitle().text,
+		image = image or FALLBACK_IMAGE,
+		imagecaption = caption,
+		zone = list(zones, ", "),
+		start = list(starts.text, "<br>or "),
+		turnin = list(finishes.text, "<br>or "),
+		bring = combine(bring, count),
+		experience = combine(experience, count),
+		gold = combine(gold, count),
+		items = combine(items, count),
+		factions = combine(factions, count),
+		unlocks = combine(unlocks, count),
+		rewardnote = (turnInRewards and hasOtherCompletion)
+				and "Only the item turn-in gives these rewards."
+			or nil,
+		repeatable = combine(repeatable, count),
+		onturnin = combine(onTurnIn, count),
+		completes = combine(completes, count),
+		previous = list(previous, "<br>or "),
+		next = combine(nextQuest, count),
+	}
+end
+
+function p.render(args)
+	local fields, problem = p.fields(args)
+	if fields == nil then
+		return message(problem)
+	end
+	return mw.getCurrentFrame():expandTemplate({ title = "Quest data/Infobox", args = fields })
+end
+
+-- The journal text of each quest resource, as the game's journal shows it.
+function p.renderJournal(args)
+	local key, problem = questKey(args or {})
+	if key == nil then
+		return message(problem)
+	end
+	local rows = mw.loadData("Module:Erenshor/Data/Quests")[key]
+	if rows == nil then
 		return message("Missing quest data: " .. key)
 	end
-	local variants, acquisition, completion = variantsAndRoutes(rows, data)
-	if #variants == 0 then
-		return message("Missing quest variant data: " .. key)
+	local out, seen = {}, {}
+	for _, row in ipairs(rows) do
+		if row.type == "variant" and row.journal then
+			local paragraphs = {}
+			for _, paragraph in ipairs(row.journal) do
+				table.insert(paragraphs, Format.escape(paragraph))
+			end
+			local text = table.concat(paragraphs, "<br>")
+			if not seen[text] then
+				seen[text] = true
+				table.insert(
+					out,
+					'<div class="erenshor-quest-journal" style="border-left:3px solid #b8860b;padding:0.2em 0 0.2em 0.8em;margin:0.6em 0 1em">'
+						.. "''"
+						.. text
+						.. "''<br><small>Journal</small></div>"
+				)
+			end
+		end
 	end
-	local out = { '{| class="wikitable erenshor-quest-data"', "|+ Quest details" }
-	cell(
-		out,
-		"Start",
-		#acquisition > 0 and table.concat(acquisition, "<br>or ")
-			or "No formal acquisition source recorded."
-	)
-	cell(
-		out,
-		"Turn in",
-		#completion > 0 and table.concat(completion, "<br>or ") or "No completion source recorded."
-	)
-	for index, variant in ipairs(variants) do
-		variantPanel(out, variant, rows, #variants > 1 and index or nil, data)
-	end
-	table.insert(out, "|}")
 	return table.concat(out, "\n")
 end
 
-function p.panel(frame)
+function p.infobox(frame)
 	return p.render(Args.parentArgs(frame))
+end
+
+function p.journal(frame)
+	return p.renderJournal(Args.parentArgs(frame))
 end
 
 return p

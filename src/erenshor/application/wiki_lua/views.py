@@ -20,7 +20,7 @@ from typing import Literal
 
 from erenshor.application.wiki_lua.lua_writer import module_text
 
-FieldType = Literal["key", "keys", "reference", "references", "text", "integer", "number", "boolean"]
+FieldType = Literal["key", "keys", "reference", "references", "text", "texts", "integer", "number", "boolean"]
 
 _TYPE_NAMES: Mapping[FieldType, str] = {
     "key": "stable key",
@@ -28,6 +28,7 @@ _TYPE_NAMES: Mapping[FieldType, str] = {
     "reference": "native identity with a label and optional page",
     "references": "list of native identities with labels and optional pages",
     "text": "text",
+    "texts": "list of texts",
     "integer": "integer",
     "number": "number",
     "boolean": "boolean",
@@ -109,6 +110,16 @@ def _check_row(
             raise ViewDataError(f"{where}: field {field.name!r} {problem}")
 
 
+def _list_problem(field_type: FieldType, value: object, known_keys: Collection[str]) -> str | None:
+    """Check a list of stable keys or of texts, each item by its own rule."""
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        return f"must be a {_TYPE_NAMES[field_type]}, not {value!r}"
+    if field_type == "texts" and not value:
+        return f"must be a non-empty {_TYPE_NAMES[field_type]}"
+    check = _text_problem if field_type == "texts" else lambda item: _key_problem(item, known_keys)
+    return next((problem for item in value if (problem := check(item))), None)
+
+
 def _value_problem(
     field_type: FieldType,
     value: object,
@@ -117,10 +128,8 @@ def _value_problem(
 ) -> str | None:
     if field_type in {"reference", "references"}:
         return _reference_values_problem(field_type, value, known_keys, reference_catalog)
-    if field_type == "keys":
-        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
-            return f"must be a {_TYPE_NAMES[field_type]}, not {value!r}"
-        return next((problem for item in value if (problem := _key_problem(item, known_keys))), None)
+    if field_type in {"keys", "texts"}:
+        return _list_problem(field_type, value, known_keys)
     if not _has_type(field_type, value):
         return f"must be {_TYPE_NAMES[field_type]}, not {type(value).__name__} {value!r}"
     if field_type == "key":
