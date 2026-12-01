@@ -40,6 +40,7 @@ selectors => selectors.flatMap(selector =>
             [".item-tooltip-activatable-name", ".item-tooltip .item-spell-flag"],
         ),
         ("Abyssal_Plate", [".item-tooltip-worn-name", ".item-tooltip-proc-usage"]),
+        ("Ember_Longsword", [".item-tooltip-proc-name"]),
     ],
 )
 def test_effect_lines_are_centered_in_the_card(browser_page: Page, title: str, selectors: list[str]) -> None:

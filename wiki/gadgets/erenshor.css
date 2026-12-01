@@ -490,6 +490,9 @@
 
 .item-tooltip-proc-name {
   color: #00F9FF;
+  margin-top: 8px;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .item-tooltip-proc-desc {
