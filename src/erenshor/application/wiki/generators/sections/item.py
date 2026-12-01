@@ -970,12 +970,27 @@ class ItemSectionGenerator(SectionGeneratorBase):
         for location in places:
             slots = tuple(atom.reference_slot for atom in location.conditions if atom.predicate == "room_furnished")
             rooms.setdefault(_without_rooms(location), set()).add(slots)
+        candidates = []
         for location in places:
-            place = self._link(sources, location.zone_stable_key, location.scene or "")
             key = _without_rooms(location)
             needs = key[2] if len(rooms[key]) > 1 else location.conditions
+            candidates.append((self._link(sources, location.zone_stable_key, location.scene or ""), needs))
+        # A place in the same zone that needs everything another place needs and more adds nothing.
+        conjunctive = {
+            index: frozenset(self._condition(atom, sources, fact) for atom in needs)
+            for index, (_place, needs) in enumerate(candidates)
+            if len({(atom.gate_index, atom.alternative_index) for atom in needs})
+            == len({atom.gate_index for atom in needs})
+        }
+        for index, (link, needs) in enumerate(candidates):
+            if index in conjunctive and any(
+                other != index and candidates[other][0] == link and atoms < conjunctive[index]
+                for other, atoms in conjunctive.items()
+            ):
+                continue
+            place = link
             if condition := self._conditions(needs, sources, fact):
-                place = f"{place} ({condition})" if place else condition
+                place = f"{link} ({condition})" if link else condition
             if place and place not in locations:
                 locations.append(place)
         if locations:

@@ -586,6 +586,32 @@ def test_vendor_gate_alternatives_and_furniture_location_are_not_erased() -> Non
     assert re.search(r"\{\{ItemLink\|stablekey=item:furniture\}\} in room L1", result)
 
 
+def test_a_place_needing_more_than_another_in_its_zone_is_left_out() -> None:
+    item = Item(stable_key="item:test", item_name="Test")
+    links = {
+        "character:boss": CharacterLink("Boss", "Boss", stable_key="character:boss"),
+        **{f"quest:{q}": QuestLink(f"Quest {q}", f"Quest {q}", stable_key=f"quest:{q}") for q in "abc"},
+        **{f"zone:{z}": ZoneLink(z, z, stable_key=f"zone:{z}") for z in ("jaws", "garden")},
+    }
+
+    def needs(*quests: str) -> tuple[PublicCondition, ...]:
+        return tuple(PublicCondition(i, 0, 0, f"gate{i}", "quest_done", f"quest:{q}") for i, q in enumerate(quests))
+
+    places = (
+        _place("place:1", "spawn", zone_stable_key="zone:jaws", conditions=needs("a", "b")),
+        _place("place:2", "spawn", zone_stable_key="zone:jaws", conditions=needs("a", "b", "c")),
+        _place("place:3", "spawn", zone_stable_key="zone:garden", conditions=needs("a", "b", "c")),
+    )
+    fact = replace(_source("acq:boss", item.stable_key, "character_drop", "character:boss"), place_set_key="p")
+    details = ItemSectionGenerator()._condition_details(fact, SourceInfo(links=links, places={"p": places}))
+
+    assert details == [
+        "in {{ZoneLink|stablekey=zone:jaws}} (requires {{QuestLink|stablekey=quest:a}} and "
+        "{{QuestLink|stablekey=quest:b}}) or {{ZoneLink|stablekey=zone:garden}} (requires "
+        "{{QuestLink|stablekey=quest:a}}, {{QuestLink|stablekey=quest:b}} and {{QuestLink|stablekey=quest:c}})"
+    ]
+
+
 def test_public_inventory_transfer_route_is_rendered_on_the_item_article() -> None:
     item = Item(stable_key="item:portals", item_name="Box of Portals")
     source = replace(
