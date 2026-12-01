@@ -900,6 +900,21 @@ def test_required_items_of_a_turnin_no_character_accepts_are_not_uses(native_inp
     assert builder.input_exclusions["quest_required_items", '["Unrouted",0]'] == "no_executed_item_turnin"
 
 
+def test_a_turnin_that_returns_its_required_item_is_not_a_source(native_inputs: sqlite3.Connection) -> None:
+    _insert(
+        native_inputs,
+        "quest_required_items",
+        quest_variant_resource_name="One",
+        required_slot=2,
+        item_stable_key="item:reward",
+        quantity=1,
+    )
+    builder = ProvenanceBuilder(native_inputs)
+    builder.select()
+    assert [fact for fact in builder.acquisitions if fact.kind == "quest_reward"] == []
+    assert builder.input_exclusions["quest_variants", '["One"]'] == "returns_required_item"
+
+
 _OFFERING_COLUMNS = (
     "first_item_stable_key, second_item_stable_key, chance_per_stone_pair, chance_per_improvement_level, "
     "enhance_chance_per_stone_pair, result_quality, enhanced_quality"

@@ -695,6 +695,11 @@ class ProvenanceBuilder:
         for row in self.rows("character_quest_manager_quests"):
             if row["character_stable_key"] in self._encountered:
                 routes[str(row["quest_variant_resource_name"])].append(row)
+        required_by_variant: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+        for material in self.rows("quest_required_items"):
+            required_by_variant[str(material["quest_variant_resource_name"])][str(material["item_stable_key"])] += int(
+                material["quantity"]
+            )
         for row in self.rows("quest_variants"):
             if not row["item_on_complete_stable_key"]:
                 continue
@@ -707,16 +712,17 @@ class ProvenanceBuilder:
             if not routes[variant]:
                 self.input_exclusions[(evidence.input_relation, evidence.input_primary_key)] = "no_executed_item_grant"
                 continue
+            required = required_by_variant[variant]
+            # A turn-in that hands back an item it takes never gives the player one.
+            if item in required:
+                self.input_exclusions[(evidence.input_relation, evidence.input_primary_key)] = "returns_required_item"
+                continue
             for route in routes[variant]:
                 copy = str(route["character_stable_key"])
                 mechanic = identity("trade_reward", variant, copy, route["quest_slot"])
                 conditions = self.gate_conditions("character", copy)
                 if not row["repeatable"]:
                     conditions += (ProvenanceCondition("quest_available", 0, 0, "quest_not_done", quest),)
-                required: dict[str, int] = defaultdict(int)
-                for material in self.rows("quest_required_items"):
-                    if material["quest_variant_resource_name"] == variant:
-                        required[str(material["item_stable_key"])] += int(material["quantity"])
                 conditions += tuple(
                     ProvenanceCondition("turnin_items", 0, index, "item_held", key, minimum=quantity)
                     for index, (key, quantity) in enumerate(sorted(required.items()))
