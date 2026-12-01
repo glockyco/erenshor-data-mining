@@ -87,6 +87,9 @@ class TemplateMerge:
     kept_roots: tuple[str, ...]
 
 
+REWARD_CHEST_TEMPLATE = "Reward chest"
+
+
 # Companion templates that belong to the root before them. Generation owns
 # them: a merged root takes the companions of its generated root.
 ROOT_COMPANIONS: Mapping[str, frozenset[str]] = MappingProxyType(
@@ -159,6 +162,23 @@ def _param(template: Template, name: str) -> str | None:
         return None
     value = str(template.get(name).value).strip()
     return value or None
+
+
+def _merge_reward_chests(old_code: Wikicode, new_code: Wikicode) -> None:
+    """Replace page-wide chest boxes by chest key, independently of the Character roots."""
+    generated = {
+        _param(template, "chestkey"): template
+        for template in new_code.ifilter_templates(recursive=False)
+        if str(template.name).strip() == REWARD_CHEST_TEMPLATE
+    }
+    for template in old_code.filter_templates(recursive=False):
+        if str(template.name).strip() == REWARD_CHEST_TEMPLATE:
+            replacement = generated.pop(_param(template, "chestkey"), "")
+            old_code.replace(template, replacement)
+    if generated:
+        last_character = _root_blocks(old_code, "Character")[-1]
+        extra = "\n\n" + "\n\n".join(map(str, generated.values()))
+        old_code.insert(old_code.index(_block_end(old_code, last_character)) + 1, extra)
 
 
 def _root_label(template: Template, template_name: str) -> str:
@@ -609,6 +629,9 @@ class FieldPreservationHandler:
         end of the page. A live root that matches no generated root stays
         unchanged with its companions and is reported in ``kept_roots``. Text
         outside roots and companions stays unchanged.
+        Reward chest boxes belong to a Character page, not to the nearest
+        Character root. A live box takes the generated box with its chest key.
+        Obsolete generated boxes go, and new ones follow the Character roots.
 
         Raises:
             AmbiguousRootsError: Live roots cannot be matched safely.
@@ -668,6 +691,8 @@ class FieldPreservationHandler:
                 for block in old_blocks
                 if id(block.root) not in paired_old
             )
+            if template_name == "Character":
+                _merge_reward_chests(old_code, new_code)
 
         return TemplateMerge(text=self._parser.render(old_code), kept_roots=tuple(kept_roots))
 

@@ -7,6 +7,7 @@ Handles multi-entity pages where multiple entities share the same wiki_page_name
 from __future__ import annotations
 
 from collections.abc import Iterator
+from functools import cached_property
 from itertools import chain
 from typing import TYPE_CHECKING
 
@@ -64,6 +65,7 @@ class EntityPageGenerator(PageGenerator):
 
         self._cached_entities: list[Item | Character | Spell | Skill | Stance] | None = None
         self.item_provenance_manifest: dict[str, object] = {}
+        self._reward_chest_boxes: dict[str, str] = {}
 
     def _load_entities(self) -> list[Item | Character | Spell | Skill | Stance]:
         if self._cached_entities is not None:
@@ -155,6 +157,13 @@ class EntityPageGenerator(PageGenerator):
             entity_content = (
                 "\n\n----\n\n".join(templates) if len(templates) > 1 else (templates[0] if templates else "")
             )
+            boss_keys = {
+                entity.stable_key
+                for entity in entities
+                if isinstance(entity, Character) and entity.encounter_tier == "boss"
+            }
+            if boss_keys:
+                entity_content = "\n\n".join((entity_content, *self._reward_boxes_for(boss_keys)))
 
             all_categories: list[str] = []
             for enriched in enriched_entities:
@@ -208,6 +217,22 @@ class EntityPageGenerator(PageGenerator):
             loot_drops=loot_drops,
             spells=spells,
         )
+
+    @cached_property
+    def _reward_chests(self) -> dict[CharacterLink, tuple[CharacterLink, ...]]:
+        return self.context.character_repo.get_reward_chests()
+
+    def _reward_boxes_for(self, boss_keys: set[str]) -> Iterator[str]:
+        for chest, bosses in self._reward_chests.items():
+            chest_key = chest.stable_key
+            if chest_key is None or not any(boss.stable_key in boss_keys for boss in bosses):
+                continue
+            if chest_key not in self._reward_chest_boxes:
+                loot_drops = self.context.character_repo.get_character_loot_drops(chest_key)
+                self._reward_chest_boxes[chest_key] = self.character_generator.generate_reward_chest(
+                    chest, bosses, loot_drops
+                )
+            yield self._reward_chest_boxes[chest_key]
 
     def _assemble_item(self, item: Item) -> EnrichedItemData:
         stats = self.context.item_repo.get_item_stats(item.stable_key)

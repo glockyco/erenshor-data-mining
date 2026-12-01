@@ -1,0 +1,15 @@
+<includeonly><infobox type="Character">
+    <title source="chest" />
+    <data source="openedby"><label>Defeat:</label></data>
+    <data source="guaranteeddrops"><label>Guaranteed {{#if:{{{guaranteedrolls|}}}|{{{guaranteedrolls}}}|One}} Of:</label></data>
+    <data source="droprates"><label>Overall Drop Rates:</label></data>
+</infobox></includeonly><noinclude>
+Shows the loot from a reward chest on the pages of the bosses that award it.
+
+* <code>chestkey</code>: Chest identity used by article generation.
+* <code>chest</code>: Link to the chest page, with the chest's display name as the link text.
+* <code>openedby</code>: Linked bosses to defeat for the chest.
+* <code>guaranteeddrops</code>: Items in the guaranteed selection. Leave blank when no selection is listed.
+* <code>guaranteedrolls</code>: Number of guaranteed selections if more than one.
+* <code>droprates</code>: Items with their overall drop chances.
+</noinclude>

@@ -18,6 +18,7 @@ from typing import Any, cast
 from erenshor.application.wiki.generators.field_preservation import (
     DEFAULT_PRESERVATION_RULES,
     LIST_SEPARATORS,
+    REWARD_CHEST_TEMPLATE,
     AmbiguousRootsError,
     FieldPreservationConfig,
     FieldPreservationHandler,
@@ -625,6 +626,7 @@ _REQUIRED_TEMPLATE_FIELDS_RAW: Mapping[str, list[str]] = MappingProxyType(
         "SkillTooltip": ["stablekey"],
         "StanceTooltip": ["stablekey"],
         "TreasureGuardianStats": ["stablekey"],
+        REWARD_CHEST_TEMPLATE: ["chestkey", "chest", "openedby", "guaranteeddrops", "droprates"],
     }
 )
 
@@ -636,7 +638,7 @@ REQUIRED_TEMPLATE_FIELDS: Mapping[str, tuple[str, ...]] = MappingProxyType(
 ROOT_TEMPLATES = frozenset(("Item", "Character", "Ability", "Stance", "Zone"))
 ITEM_COMPANIONS = frozenset(name for name in REQUIRED_TEMPLATE_FIELDS if name.startswith("Item/")) | {"ItemTooltip"}
 ABILITY_COMPANIONS = frozenset(("SpellTooltip", "SkillTooltip", "StanceTooltip"))
-CHARACTER_COMPANIONS = frozenset(("TreasureGuardianStats",))
+CHARACTER_COMPANIONS = frozenset(("TreasureGuardianStats", REWARD_CHEST_TEMPLATE))
 SEMANTIC_LINK_TEMPLATES = frozenset(
     ("ItemLink", "AbilityLink", "CharacterLink", "QuestLink", "ZoneLink", "FactionLink", "ClassLink")
 )
@@ -1002,6 +1004,25 @@ def _entry_identity(
     return entry
 
 
+def _validate_reward_chests(
+    findings: _Findings, parsed: _ParsedPage, parser: TemplateParser, catalog: _Catalog
+) -> None:
+    seen: set[str] = set()
+    for template, name in zip(parsed.templates, parsed.names, strict=True):
+        if name != REWARD_CHEST_TEMPLATE:
+            continue
+        key = parser.get_param(template, "chestkey")
+        if not key:
+            findings.add("required_schema", parsed.title, f"{name} requires a nonblank chestkey")
+            continue
+        entry = catalog.by_key.get(key)
+        if entry is None or entry.kind != "character" or entry.subtype != "Chest":
+            findings.add("stable_identity", parsed.title, f"{name} chestkey {key!r} is not a public chest identity")
+        if key in seen:
+            findings.add("required_schema", parsed.title, f"duplicate {name} with chestkey {key!r}")
+        seen.add(key)
+
+
 def _validate_structure(
     findings: _Findings,
     parsed: _ParsedPage,
@@ -1101,7 +1122,8 @@ def _validate_structure(
             owned_indices.update(
                 index
                 for index, (template, name) in enumerate(zip(templates, names, strict=True))
-                if name == "Character" and _keyed_value(parser, template) in character_keys
+                if (name == "Character" and _keyed_value(parser, template) in character_keys)
+                or name == REWARD_CHEST_TEMPLATE
             )
 
     for index, (template, name) in enumerate(zip(templates, names, strict=True)):
@@ -1302,6 +1324,7 @@ def _validate_structure(
                     f"expected one Character root with stablekey {key!r}, found {count}",
                 )
             _entry_identity(findings, parsed.title, key, "character", catalog)
+        _validate_reward_chests(findings, parsed, parser, catalog)
 
     elif schema == "zone":
         zone_root_count = names.count("Zone")

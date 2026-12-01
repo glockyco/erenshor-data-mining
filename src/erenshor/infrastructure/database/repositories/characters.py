@@ -594,6 +594,38 @@ class CharacterRepository(BaseRepository[Character]):
         except Exception as e:
             raise RepositoryError(f"Failed to retrieve faction modifiers: {e}") from e
 
+    def get_reward_chests(self) -> dict[CharacterLink, tuple[CharacterLink, ...]]:
+        """Return each public raid chest and the public bosses that must be defeated for it.
+
+        Arena rounds award their chest after the round's enemies die. Event scripts
+        such as RewardListener spawn their chest once every summoner is defeated.
+        """
+        query = """
+            SELECT r.award_chest_character_stable_key, e.enemy_character_stable_key
+            FROM arena_rounds r
+            JOIN arena_round_enemies e ON e.arena_round_stable_key = r.stable_key
+            JOIN characters boss ON boss.stable_key = e.enemy_character_stable_key
+            WHERE boss.encounter_tier = 'boss' AND boss.wiki_page_name IS NOT NULL
+            UNION
+            SELECT s.character_stable_key, s.summoner_stable_key
+            FROM character_summons s
+            JOIN characters chest ON chest.stable_key = s.character_stable_key
+            JOIN characters boss ON boss.stable_key = s.summoner_stable_key
+            WHERE s.summon = 'defeated' AND chest.encounter_tier = 'chest'
+                AND boss.encounter_tier = 'boss' AND boss.wiki_page_name IS NOT NULL
+        """
+        pairs = {(str(row[0]), str(row[1])) for row in self._execute_raw(query)}
+        links = {key: self.get_character_link(key) for key in {key for pair in pairs for key in pair}}
+        chests: dict[CharacterLink, set[CharacterLink]] = {}
+        for chest_key, boss_key in sorted(pairs):
+            chest, boss = links[chest_key], links[boss_key]
+            if chest and chest.page_title and boss and boss.page_title:
+                chests.setdefault(chest, set()).add(boss)
+        return {
+            chest: tuple(sorted(bosses, key=lambda boss: (boss.display_name.casefold(), boss.stable_key or "")))
+            for chest, bosses in chests.items()
+        }
+
     def get_character_link(self, stable_key: str) -> CharacterLink | None:
         """Get a pre-built CharacterLink for a single character by stable key.
 

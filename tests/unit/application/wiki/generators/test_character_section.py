@@ -11,6 +11,7 @@ from erenshor.domain.enriched_data.character import EnrichedCharacterData
 from erenshor.domain.value_objects.loot import LootDropDisplayInfo
 from erenshor.domain.value_objects.spawn import CharacterSpawnInfo
 from erenshor.domain.value_objects.wiki_link import ItemLink, ZoneLink
+from erenshor.infrastructure.wiki.template_parser import TemplateParser
 
 
 def _spawn(
@@ -207,17 +208,44 @@ def test_treasure_guardian_scales_with_the_player_and_takes_its_stats_table() ->
     assert content.endswith("|spells=\n}}\n\n{{TreasureGuardianStats|stablekey=character:ancient horror}}\n")
 
 
-def test_treasure_chest_keeps_its_level_but_shows_no_combat_stats() -> None:
-    character = make_character(display_name="Lost Treasure (1-10)", encounter_tier="chest", treasure_chest=1)
+@pytest.mark.parametrize("treasure", [False, True])
+def test_chest_roots_leave_combat_rows_blank(treasure: bool) -> None:
+    name = "Lost Treasure (1-10)" if treasure else "Vithean Chest (Round 2)"
+    character = make_character(display_name=name, encounter_tier="chest", treasure_chest=int(treasure))
+    spawn_infos = [_treasure_site("Hidden Hills", "chest")] if treasure else []
     content = CharacterSectionGenerator().generate_template(
-        EnrichedCharacterData(character=character, spawn_infos=[_treasure_site("Hidden Hills", "chest")], spells=[]),
-        page_title="Lost Treasure (1-10)",
+        EnrichedCharacterData(character=character, spawn_infos=spawn_infos, spells=[]),
+        page_title=name,
     )
 
-    assert "|spawntype=[[Treasure Hunting|Treasure hunt]]\n" in content
-    assert "|level=12\n" in content
-    assert "|health=\n" in content
-    assert "|poison=\n" in content
+    parser = TemplateParser()
+    [root] = parser.parse(content).filter_templates(recursive=False)
+    fields = parser.get_params(root)
+    if treasure:
+        assert fields["spawntype"] == "[[Treasure Hunting|Treasure hunt]]"
+    combat_fields = (
+        "level",
+        "levelmodmin",
+        "levelmodmax",
+        "levelvariancemin",
+        "levelvariancemax",
+        "xpmultiplier",
+        "health",
+        "mana",
+        "ac",
+        "strength",
+        "endurance",
+        "dexterity",
+        "agility",
+        "intelligence",
+        "wisdom",
+        "charisma",
+        "magic",
+        "poison",
+        "elemental",
+        "void",
+    )
+    assert all(fields[field] == "" for field in combat_fields)
     assert "TreasureGuardianStats" not in content
 
 

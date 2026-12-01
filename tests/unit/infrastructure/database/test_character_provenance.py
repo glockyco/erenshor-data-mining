@@ -69,6 +69,65 @@ def _drop(key: str, copy: str, chance: float, *, guaranteed: bool = False) -> It
     )
 
 
+def test_reward_chests_follow_named_arena_bosses_and_defeated_summoners(
+    database: tuple[Writer, DatabaseConnection],
+) -> None:
+    writer, db = database
+    characters = [
+        ("character:round-boss", "Round Boss", "Round Boss", "boss"),
+        ("character:round-reward", "Arena Chest (Round 23)", "Arena Chest", "chest"),
+        ("character:gladiator", "Gladiator", "Gladiator", "enemy"),
+        ("character:undocumented", "Hidden Boss", None, "boss"),
+        ("character:frost", "Frost", "Frost", "boss"),
+        ("character:inferno", "Inferno", "Inferno", "boss"),
+        ("character:braxbridgechest", "Braxonian Chest", "Braxonian Chest", "chest"),
+        ("character:zenith", "Zenith", "Zenith", "boss"),
+        ("character:nadir", "Nadir", "Nadir", "boss"),
+        ("character:zenithchest", "Solunarian Chest", "Solunarian Chest", "chest"),
+        ("character:syzygy", "Syzygy", "Syzygy", "enemy"),
+    ]
+    writer.conn.executemany(
+        "INSERT INTO characters "
+        "(stable_key, display_name, wiki_page_name, encounter_tier, "
+        "image_name, is_wiki_generated, level_scales_with_player) "
+        "VALUES (?, ?, ?, ?, '', 1, 0)",
+        characters,
+    )
+    writer.conn.executemany(
+        "INSERT INTO character_deduplications (group_key, member_stable_key) VALUES (?, ?)",
+        [(key, key) for key, _, title, _ in characters if title is not None],
+    )
+    writer.conn.execute(
+        "INSERT INTO arena_rounds (stable_key, round_index, coin_item_stable_key, award_chest_character_stable_key)"
+        " VALUES ('arena:23', 23, 'item:fee', 'character:round-reward')"
+    )
+    writer.conn.executemany(
+        "INSERT INTO arena_round_enemies VALUES ('arena:23', ?, ?)",
+        enumerate(["character:round-boss", "character:gladiator", "character:undocumented"]),
+    )
+    writer.conn.executemany(
+        "INSERT INTO character_summons VALUES (?, ?, ?, 'Chest', ?, ?, ?)",
+        [
+            ("character:braxbridgechest", "spawn:brax", "RewardListener", "defeated", 0, "character:frost"),
+            ("character:braxbridgechest", "spawn:brax", "RewardListener", "defeated", 1, "character:inferno"),
+            ("character:zenithchest", "spawn:soluna", "ZenithNadirScript", "defeated", 0, "character:zenith"),
+            ("character:zenithchest", "spawn:soluna", "ZenithNadirScript", "defeated", 1, "character:nadir"),
+            # A summoner that is not a boss, or a summon that is not a defeat, awards no box.
+            ("character:zenithchest", "spawn:soluna", "ZenithNadirScript", "defeated", 2, "character:syzygy"),
+            ("character:braxbridgechest", "spawn:other", "Other", "alive", 0, "character:zenith"),
+        ],
+    )
+    writer.conn.commit()
+
+    chests = CharacterRepository(db).get_reward_chests()
+
+    assert {chest.stable_key: tuple(boss.stable_key for boss in bosses) for chest, bosses in chests.items()} == {
+        "character:round-reward": ("character:round-boss",),
+        "character:braxbridgechest": ("character:frost", "character:inferno"),
+        "character:zenithchest": ("character:nadir", "character:zenith"),
+    }
+
+
 def test_character_loot_keeps_differing_copy_outcomes(database: tuple[Writer, DatabaseConnection]) -> None:
     writer, db = database
     _persist(

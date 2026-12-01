@@ -21,6 +21,24 @@ def _quest(key: str, name: str, page: str) -> LinkCatalogEntry:
     return LinkCatalogEntry(key=key, kind="quest", subtype=None, name=name, page=page, image=None)
 
 
+def test_reward_chests_refresh_by_chest_key_without_removing_legacy_character_boxes() -> None:
+    boss = "{{Character|name=Boss|stablekey=character:boss}}"
+    legacy = "{{Character|name=Old Chest|droprates=Hand-copied}}"
+    reward = "{{Reward chest|chestkey=character:reward|chest=[[New title]]|droprates=33.3%}}"
+    old_matched = "{{Reward chest|chestkey=character:reward|chest=[[Old title]]|droprates=50%}}"
+    old_unmatched = "{{Reward chest|chestkey=character:retired|droprates=100%}}"
+    old = "\n\n".join((boss, "Editor loot note.", legacy, old_matched, old_unmatched))
+
+    merged = FieldPreservationHandler().merge_templates(old, f"{boss}\n\n{reward}", ["Character"])
+
+    assert legacy in merged.text
+    assert "Editor loot note." in merged.text
+    assert merged.kept_roots == ("Character: Old Chest",)
+    assert merged.text.count("{{Reward chest") == 1
+    assert "|chest=[[New title]]|droprates=33.3%" in merged.text
+    assert "character:retired" not in merged.text
+
+
 @pytest.mark.parametrize(
     ("template_name", "picture_fields"),
     [

@@ -26,7 +26,7 @@ from erenshor.domain.value_objects.loot import LootDropDisplayInfo
 from erenshor.domain.value_objects.npc_level import npc_level_bounds
 from erenshor.domain.value_objects.spawn import CharacterSpawnInfo
 from erenshor.domain.value_objects.wiki_filename import picture_file_title
-from erenshor.domain.value_objects.wiki_link import FactionLink, ZoneLink
+from erenshor.domain.value_objects.wiki_link import CharacterLink, FactionLink, StandardLink, ZoneLink
 from erenshor.shared.game_constants import WIKITEXT_LINE_SEPARATOR
 
 _TREASURE_HUNT_SPAWN_TYPE = "[[Treasure Hunting|Treasure hunt]]"
@@ -61,59 +61,49 @@ class CharacterSectionGenerator(SectionGeneratorBase):
         display_name = character.display_name or character.npc_name or ""
         image_name = character.image_name or display_name
 
-        enemy_type = self._format_enemy_type(character)
-        faction = self._format_faction(character)
-        faction_change = self._format_faction_modifiers(character.faction_modifiers or [])
-        zones = self._format_zones(enriched.spawn_infos)
-        coordinates = self._format_coordinates(enriched.spawn_infos)
-        spawn_chance = self._format_spawn_chance(enriched.spawn_infos, character.encounter_tier)
-        spawn_type = self._format_spawn_type(enriched.spawn_infos)
-        respawn = self._format_respawn(enriched.spawn_infos)
-        drop_rates = self._format_loot_drops(enriched.loot_drops)
-        spells = format_visible_links(enriched.spells)
-        level_mod_min, level_mod_max = self._calculate_level_mod_range(enriched.spawn_infos)
-
-        base_level = character.level or 0
-        low_level = base_level + level_mod_min
-        high_level = base_level + level_mod_max
-        level_min, _ = npc_level_bounds(low_level, bool(character.group_encounter))
-        _, level_max = npc_level_bounds(high_level, bool(character.group_encounter))
-        variance_min = level_min - low_level
-        variance_max = level_max - high_level
-
-        # A treasure chest never takes damage, so it has no combat stats.
-        # code-fact: treasure.chest_immune.damage
-        # code-fact: treasure.chest_immune.magic
-        # code-fact: treasure.chest_immune.bleed
-        has_combat_stats = not character.treasure_chest
-
-        context = self._build_character_template_context(
-            character=character,
-            display_name=display_name,
-            image_name=image_name,
-            enemy_type=enemy_type,
-            faction=faction,
-            faction_change=faction_change,
-            zones=zones,
-            coordinates=coordinates,
-            spawn_chance=spawn_chance,
-            spawn_type=spawn_type,
-            respawn=respawn,
-            drop_rates=drop_rates,
-            spells=spells,
-            level_mod_min=level_mod_min,
-            level_mod_max=level_mod_max,
-            variance_min=variance_min,
-            variance_max=variance_max,
-            level=_SCALES_WITH_PLAYER_LEVEL if character.level_scales_with_player else safe_str(character.level),
-            has_combat_stats=has_combat_stats,
-        )
+        context = {
+            "name": display_name,
+            "stable_key": character.stable_key,
+            "render": picture_file_title("render", image_name, display_name),
+            "screenshot": picture_file_title("screenshot", image_name, display_name),
+            # The hidden Needs Image category differs for summons and chests.
+            "imagekind": "summon" if character.is_summon else "",
+            "imagecaption": "",
+            "type": self._format_enemy_type(character),
+            "faction": self._format_faction(character),
+            "faction_change": self._format_faction_modifiers(character.faction_modifiers or []),
+            "zones": self._format_zones(enriched.spawn_infos),
+            "coordinates": self._format_coordinates(enriched.spawn_infos),
+            # Editor-owned landmark description. The export has no source for it.
+            "location": "",
+            "spawn_chance": self._format_spawn_chance(enriched.spawn_infos, character.encounter_tier),
+            "spawn_type": self._format_spawn_type(enriched.spawn_infos),
+            "respawn": self._format_respawn(enriched.spawn_infos),
+            **self._loot_context(enriched.loot_drops),
+            "combat": self._combat_stats(character, enriched.spawn_infos),
+            "spells": format_visible_links(enriched.spells),
+        }
 
         template_wikitext = self.render_template("character.jinja2", context)
         if any(info.treasure_role == "guardian" for info in enriched.spawn_infos):
             companion = f"{{{{{TREASURE_GUARDIAN_STATS_TEMPLATE}|stablekey={character.stable_key}}}}}"
             template_wikitext = f"{template_wikitext.rstrip()}\n\n{companion}\n"
         return self.normalize_wikitext(template_wikitext)
+
+    def generate_reward_chest(
+        self,
+        chest: CharacterLink,
+        bosses: tuple[CharacterLink, ...],
+        loot_drops: list[LootDropDisplayInfo],
+    ) -> str:
+        """Show the same chest loot on the pages of the bosses that award it."""
+        context = {
+            "chest_key": chest.stable_key,
+            "chest_link": str(StandardLink(chest.page_title, chest.display_name)),
+            "opened_by": " and ".join(str(boss) for boss in bosses),
+            **self._loot_context(loot_drops),
+        }
+        return self.normalize_wikitext(self.render_template("reward_chest.jinja2", context))
 
     def _format_ac(self, character: Character) -> str:
         """The AC, and for a training dummy with a hand-set AC, when that AC applies.
@@ -346,6 +336,13 @@ class CharacterSectionGenerator(SectionGeneratorBase):
             return "1 minute"
         return f"{minutes} minutes"
 
+    def _loot_context(self, loot_drops: list[LootDropDisplayInfo]) -> dict[str, str]:
+        return {
+            "guaranteed_drops": "",
+            "guaranteed_rolls": "",
+            "drop_rates": self._format_loot_drops(loot_drops),
+        }
+
     def _format_loot_drops(self, loot_drops: list[LootDropDisplayInfo]) -> str:
         """Format a character's public item drop rates.
 
@@ -378,84 +375,45 @@ class CharacterSectionGenerator(SectionGeneratorBase):
         level_mods = [info.level_mod for info in spawn_infos]
         return (min(level_mods), max(level_mods))
 
-    def _build_character_template_context(
-        self,
-        character: Character,
-        display_name: str,
-        image_name: str,
-        enemy_type: str,
-        faction: str,
-        *,
-        faction_change: str,
-        zones: str,
-        coordinates: str,
-        spawn_chance: str,
-        spawn_type: str,
-        respawn: str,
-        drop_rates: str,
-        spells: str,
-        level_mod_min: int,
-        level_mod_max: int,
-        variance_min: int,
-        variance_max: int,
-        level: str,
-        has_combat_stats: bool,
-    ) -> dict[str, str]:
-        """Build context for {{Character}} template."""
-        xp_multiplier = character.boss_xp_multiplier if character.boss_xp_multiplier else 1.0
-        if xp_multiplier == 0.0:
-            xp_multiplier = 1.0
+    def _combat_stats(self, character: Character, spawn_infos: list[CharacterSpawnInfo]) -> dict[str, str]:
+        # Chests are not combatants. In particular, treasure chests cannot take damage.
+        # code-fact: treasure.chest_immune.damage
+        # code-fact: treasure.chest_immune.magic
+        # code-fact: treasure.chest_immune.bleed
+        if character.encounter_tier == "chest":
+            return {}
+
+        level_mod_min, level_mod_max = self._calculate_level_mod_range(spawn_infos)
+        base_level = character.level or 0
+        low_level = base_level + level_mod_min
+        high_level = base_level + level_mod_max
+        level_min, _ = npc_level_bounds(low_level, bool(character.group_encounter))
+        _, level_max = npc_level_bounds(high_level, bool(character.group_encounter))
 
         def _format_resistance(min_val: int | None, max_val: int | None) -> str:
-            if not has_combat_stats or min_val is None or max_val is None:
+            if min_val is None or max_val is None:
                 return ""
             return f"{min_val}-{max_val}" if min_val != max_val else str(min_val)
 
-        def _stat(value: int | None) -> str:
-            return safe_str(value) if has_combat_stats else ""
-
         return {
-            "name": display_name,
-            "stable_key": character.stable_key,
-            "render": picture_file_title("render", image_name, display_name),
-            "screenshot": picture_file_title("screenshot", image_name, display_name),
-            # The hidden Needs Image category of a missing image: a summon's
-            # differs from a character's, and the Chest type sorts chests.
-            "imagekind": "summon" if character.is_summon else "",
-            "imagecaption": "",
-            "type": enemy_type,
-            "faction": faction,
-            "faction_change": faction_change,
-            "zones": zones,
-            "coordinates": coordinates,
-            # Editor-owned landmark description. The export has no source for it, so the
-            # parameter is emitted empty and only ever filled on the wiki.
-            "location": "",
-            "spawn_chance": spawn_chance,
-            "spawn_type": spawn_type,
-            "respawn": respawn,
-            "guaranteed_drops": "",
-            "guaranteed_rolls": "",
-            "drop_rates": drop_rates,
-            "level": level,
+            "level": _SCALES_WITH_PLAYER_LEVEL if character.level_scales_with_player else safe_str(character.level),
             "level_mod_min": str(level_mod_min),
             "level_mod_max": str(level_mod_max),
-            "variance_min": str(variance_min),
-            "variance_max": str(variance_max),
-            "xp_multiplier": str(xp_multiplier),
-            "health": _stat(character.effective_hp),
-            "mana": _stat(character.base_mana),
-            "ac": self._format_ac(character) if has_combat_stats else "",
-            "strength": _stat(character.base_str),
-            "endurance": _stat(character.base_end),
-            "dexterity": _stat(character.base_dex),
-            "agility": _stat(character.base_agi),
-            "intelligence": _stat(character.base_int),
-            "wisdom": _stat(character.base_wis),
-            "charisma": _stat(character.base_cha),
+            "variance_min": str(level_min - low_level),
+            "variance_max": str(level_max - high_level),
+            "xp_multiplier": str(character.boss_xp_multiplier or 1.0),
+            "health": safe_str(character.effective_hp),
+            "mana": safe_str(character.base_mana),
+            "ac": self._format_ac(character),
+            "strength": safe_str(character.base_str),
+            "endurance": safe_str(character.base_end),
+            "dexterity": safe_str(character.base_dex),
+            "agility": safe_str(character.base_agi),
+            "intelligence": safe_str(character.base_int),
+            "wisdom": safe_str(character.base_wis),
+            "charisma": safe_str(character.base_cha),
             "magic": _format_resistance(character.effective_min_mr, character.effective_max_mr),
             "poison": _format_resistance(character.effective_min_pr, character.effective_max_pr),
             "elemental": _format_resistance(character.effective_min_er, character.effective_max_er),
             "void": _format_resistance(character.effective_min_vr, character.effective_max_vr),
-            "spells": spells,
         }

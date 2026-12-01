@@ -136,6 +136,33 @@ def test_mixed_corpus_passes_and_report_is_immutable_and_deterministic() -> None
         ).raise_for_errors()
 
 
+@pytest.mark.parametrize("key_is_chest", [True, False])
+def test_reward_chest_key_can_target_a_different_character_page(key_is_chest: bool) -> None:
+    chest_key = "character:arena reward"
+    catalog = (
+        *_catalog(),
+        LinkCatalogEntry(chest_key, "character", "Chest", "Arena Chest (Round 2)", "Arena Chest", None),
+    )
+    boss = _template("Character", name="Guard", stablekey="character:guard", type="Boss")
+    reward = _template(
+        "Reward chest",
+        chestkey=chest_key if key_is_chest else "character:guard",
+        chest="[[Arena Chest|Arena Chest (Round 2)]]",
+        openedby="{{CharacterLink|stablekey=character:guard}}",
+    )
+    report = validate_wiki_pages(
+        {"Guard": f"{boss}\n\n{reward}"},
+        expectations={"Guard": _expectation("Guard", ["character:guard"], ())},
+        catalog_entries=catalog,
+        known_generated_titles=["Guard", "Arena Chest"],
+    )
+
+    if key_is_chest:
+        assert report.findings == ()
+    else:
+        assert {finding.code for finding in report.findings} == {"stable_identity"}
+
+
 @pytest.mark.parametrize("eligible", [False, True])
 def test_auction_house_source_is_optional_generated_data(eligible: bool) -> None:
     pages, expectations = _valid_corpus()
