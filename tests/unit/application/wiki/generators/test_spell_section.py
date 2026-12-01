@@ -30,6 +30,20 @@ def test_spell_cooldowns_are_seconds_not_ticks() -> None:
     assert _cooldown_line(8.0) == "|cooldown=8 seconds"
 
 
+def test_classes_stay_listed_when_the_spell_level_is_not_positive() -> None:
+    class_display = Mock()
+    class_display.get_display_name.side_effect = lambda name: name
+    spell = make_spell(stable_key="spell:minor_regen", display_name="Minor Regeneration", required_level=-1)
+    wikitext = SpellSectionGenerator(class_display).generate_template(
+        EnrichedSpellData(
+            spell=spell, classes=["Druid", "Windblade"], items_with_effect=[], teaching_items=[], used_by_characters=[]
+        ),
+        "Minor Regeneration",
+    )
+    classes = next(line for line in wikitext.splitlines() if line.startswith("|classes="))
+    assert classes == "|classes={{ClassLink|stablekey=class:druid}}<br>{{ClassLink|stablekey=class:windblade}}"
+
+
 def test_spell_article_keeps_base_values_and_status_modifiers_separate() -> None:
     spell = make_spell(
         display_name="Test Spell",

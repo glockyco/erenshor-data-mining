@@ -74,9 +74,10 @@ class SpellSectionGenerator(SectionGeneratorBase):
         if spell.spell_duration_in_ticks:
             duration = self._format_duration(spell.spell_duration_in_ticks)
 
-        # Format class restrictions with level, preserving one line per class.
+        # Format class restrictions, one line per class. A level that is not positive
+        # restricts no level, so the line names the class alone.
         classes_list = []
-        if enriched.classes and spell.required_level and spell.required_level > 0:
+        if enriched.classes:
             class_links = []
             for internal_name in enriched.classes:
                 display_name = self._class_display.get_display_name(internal_name)
@@ -93,7 +94,8 @@ class SpellSectionGenerator(SectionGeneratorBase):
                     )
                 )
             class_links.sort(key=lambda item: item[0])
-            classes_list = [f"{link} ({spell.required_level})" for _, link in class_links]
+            level = f" ({spell.required_level})" if spell.required_level and spell.required_level > 0 else ""
+            classes_list = [f"{link}{level}" for _, link in class_links]
         classes = "<br>".join(classes_list)
 
         cast_time_str = self._format_cast_time(spell.spell_charge_time)
