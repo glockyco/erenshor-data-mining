@@ -62,3 +62,18 @@ def test_an_unused_prefab_placed_nowhere_sells_nothing(main_clean_db: Path) -> N
 
     # Only unused prefabs list it: Shopkeeper Treven, Lucian Revald, and TestDummy.
     assert sellers == []
+
+
+def test_a_placed_copy_that_players_never_meet_adds_no_facts(main_clean_db: Path) -> None:
+    with sqlite3.connect(main_clean_db) as clean:
+        sources = clean.execute(
+            "SELECT COUNT(*) FROM character_fact_sources WHERE member_stable_key IN "
+            "(SELECT stable_key FROM characters_never_met)"
+        ).fetchone()[0]
+        turnins = clean.execute(
+            "SELECT COUNT(*) FROM quest_routes WHERE source_stable_key LIKE 'character:receptacle-sand:%'"
+        ).fetchone()[0]
+
+    # The rune receptacles stay inactive, so Portal of Sands has no turn-in.
+    assert sources == 0
+    assert turnins == 0

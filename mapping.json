@@ -1199,7 +1199,8 @@
       "mapping_type": "exclude",
       "reason": "Directly placed at unreachable coordinates in ShiveringTomb2; only Tutorial instance is accessible in-game",
       "is_wiki_generated": 0,
-      "is_map_visible": 0
+      "is_map_visible": 0,
+      "never_met": true
     },
     "character:lighthouse demon:shiveringtomb:75.44:6.85:101.72": {
       "wiki_page_name": null,
@@ -1208,7 +1209,8 @@
       "mapping_type": "exclude",
       "reason": "Directly placed at unreachable coordinates in ShiveringTomb; only Tutorial instance is accessible in-game",
       "is_wiki_generated": 0,
-      "is_map_visible": 0
+      "is_map_visible": 0,
+      "never_met": true
     },
     "character:lighthouse demon:tutorial:-64.96:22.26:149.12": {
       "wiki_page_name": "Occuphage, Eater of Eyes",
@@ -4403,7 +4405,8 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "mapping_type": "exclude",
-      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive."
+      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive.",
+      "never_met": true
     },
     "character:receptacle-ripper:reliquary:258.39:1.06:328.61": {
       "wiki_page_name": null,
@@ -4412,7 +4415,8 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "mapping_type": "exclude",
-      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive."
+      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive.",
+      "never_met": true
     },
     "character:receptacle-sand:reliquary:291.14:1.06:367.86": {
       "wiki_page_name": null,
@@ -4421,7 +4425,8 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "mapping_type": "exclude",
-      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive."
+      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive.",
+      "never_met": true
     },
     "character:receptacle-silken:reliquary:291.14:1.06:348.36": {
       "wiki_page_name": null,
@@ -4430,7 +4435,8 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "mapping_type": "exclude",
-      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive."
+      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive.",
+      "never_met": true
     },
     "character:receptacle-soluna:reliquary:258.39:1.06:367.86": {
       "wiki_page_name": null,
@@ -4439,7 +4445,8 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "mapping_type": "exclude",
-      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive."
+      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive.",
+      "never_met": true
     },
     "character:receptacle-wind:reliquary:258.39:1.06:348.36": {
       "wiki_page_name": null,
@@ -4448,7 +4455,8 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "mapping_type": "exclude",
-      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive."
+      "reason": "Placed in the Reliquary but inactive at load, and nothing in the scene or the game code turns it on. The rune portals of the planning table hold only zone lines. In game on 2026-10-06, with all six runes placed and the planning desk built, every rune receptacle stayed inactive.",
+      "never_met": true
     },
     "item:gen - a strange artifact (vith)": {
       "wiki_page_name": "A Strange Artifact",

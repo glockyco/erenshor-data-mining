@@ -1919,21 +1919,32 @@ CREATE VIEW map_character_spawns AS
 -- from the junction tables across a whole group.
 -- -------------------------------------------------------------------------
 
+-- Placed copies that a review found players can never meet, with the reason,
+-- from the never_met rules of mapping.json.
+CREATE TABLE characters_never_met (
+    stable_key  TEXT PRIMARY KEY NOT NULL REFERENCES characters (stable_key),
+    reason      TEXT NOT NULL
+);
+
 -- Characters that a player can meet: placed or spawned, summoned by a spell,
--- a possible treasure chest, or a zone-wide candidate with a potential scene.
+-- a possible treasure chest, or a zone-wide candidate with a potential scene,
+-- unless a review found the copy unreachable.
 CREATE VIEW characters_in_game AS
     SELECT c.stable_key
     FROM characters c
-    WHERE EXISTS (SELECT 1 FROM character_spawns s WHERE s.character_stable_key = c.stable_key)
-       OR EXISTS (SELECT 1 FROM spells sp WHERE sp.pet_to_summon_stable_key = c.stable_key)
-       OR EXISTS (
+    WHERE c.stable_key NOT IN (SELECT stable_key FROM characters_never_met)
+      AND (
+           EXISTS (SELECT 1 FROM character_spawns s WHERE s.character_stable_key = c.stable_key)
+        OR EXISTS (SELECT 1 FROM spells sp WHERE sp.pet_to_summon_stable_key = c.stable_key)
+        OR EXISTS (
             SELECT 1 FROM treasure_chest_possible_spawns t WHERE t.chest_character_stable_key = c.stable_key
-       )
-       OR EXISTS (
+        )
+        OR EXISTS (
             SELECT 1 FROM zone_wide_spawn_candidates candidate
             JOIN zone_wide_spawn_zones zone ON zone.rule_id = candidate.rule_id
             WHERE candidate.character_stable_key = c.stable_key
-       );
+        )
+      );
 
 -- The copies whose facts a dedup group shows: its copies in the game, or,
 -- when the export places none of them, its copies that the mapping generates.
@@ -1945,7 +1956,9 @@ CREATE VIEW character_fact_sources AS
     SELECT d.group_key, d.member_stable_key
     FROM character_deduplications d
     WHERE d.member_stable_key IN (SELECT stable_key FROM characters_in_game)
-       OR d.is_wiki_generated = 1 AND NOT EXISTS (
+       OR d.is_wiki_generated = 1
+      AND d.member_stable_key NOT IN (SELECT stable_key FROM characters_never_met)
+      AND NOT EXISTS (
             SELECT 1
             FROM character_deduplications other
             JOIN characters_in_game g ON g.stable_key = other.member_stable_key
@@ -2464,6 +2477,9 @@ class Writer:
 
     def insert_character_deduplications(self, rows: list[dict[str, object]]) -> int:
         return self._insert("character_deduplications", rows)
+
+    def insert_characters_never_met(self, rows: list[dict[str, object]]) -> int:
+        return self._insert("characters_never_met", rows)
 
     def insert_knowledge_entries(self, rows: list[dict[str, object]]) -> int:
         return self._insert("knowledge_entries", rows)

@@ -331,6 +331,7 @@ def processed_db(tmp_path):
                 "expected_npc_name": None,
                 "encounter_tier": None,
                 "loot_unreachable": False,
+                "never_met": None,
             },
             "character:demented": {
                 "display_name": "Demented Malaroth",
@@ -341,6 +342,7 @@ def processed_db(tmp_path):
                 "expected_npc_name": None,
                 "encounter_tier": None,
                 "loot_unreachable": False,
+                "never_met": None,
             },
         },
         {"item:coin", "item:mal-food", "item:bad-food"},

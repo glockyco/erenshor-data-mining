@@ -169,6 +169,13 @@ def build(
 
         logger.info("Processing characters...")
         process_characters(raw, writer, mapping, item_keys, spawn_mapping)
+        writer.insert_characters_never_met(
+            [
+                {"stable_key": key, "reason": rule["never_met"]}
+                for key, rule in sorted(mapping.items())
+                if rule["never_met"] is not None
+            ]
+        )
 
         logger.info("Processing combat eligibility...")
         process_combat_eligibility(raw, writer)

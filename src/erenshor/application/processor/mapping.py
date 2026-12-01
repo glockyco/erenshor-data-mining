@@ -59,6 +59,7 @@ class MappingOverride(TypedDict):
     is_map_visible: int
     encounter_tier: str | None
     loot_unreachable: bool
+    never_met: str | None
     zone_type: NotRequired[str]
 
 
@@ -136,6 +137,10 @@ def load_mapping(
     character that game data classifies wrongly, and requires a ``reason``.
     ``loot_unreachable`` drops the loot rows of a character that the game
     never kills, and also requires a ``reason``.
+    ``never_met`` marks a placed character copy that players can never meet,
+    such as one that stays inactive or sits out of reach. Its copy adds no
+    facts to its group. The rule requires a ``reason``, which the override
+    carries as its ``never_met`` value.
     ``zone_type`` retains a reviewed public area classification when the native
     task flag is insufficient and requires a ``reason``. Raid classification
     comes from the exported encounter controllers.
@@ -232,6 +237,16 @@ def load_mapping(
             if loot_unreachable and (not isinstance(rule.get("reason"), str) or not rule["reason"].strip()):
                 errors.append(f"{stable_key}: 'loot_unreachable' requires a 'reason'")
                 continue
+            never_met = rule.get("never_met", False)
+            if not isinstance(never_met, bool):
+                errors.append(f"{stable_key}: 'never_met' must be true or false")
+                continue
+            if never_met and not stable_key.startswith("character:"):
+                errors.append(f"{stable_key}: 'never_met' applies only to a character")
+                continue
+            if never_met and (not isinstance(rule.get("reason"), str) or not rule["reason"].strip()):
+                errors.append(f"{stable_key}: 'never_met' requires a 'reason'")
+                continue
             zone_type = rule.get("zone_type")
             if "zone_type" in rule:
                 if (
@@ -256,6 +271,7 @@ def load_mapping(
                 is_map_visible=int(rule.get("is_map_visible", 1)),
                 encounter_tier=encounter_tier,
                 loot_unreachable=loot_unreachable,
+                never_met=rule["reason"].strip() if never_met else None,
             )
             if zone_type is not None:
                 character_result[stable_key]["zone_type"] = zone_type

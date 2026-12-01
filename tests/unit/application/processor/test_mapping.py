@@ -22,6 +22,7 @@ def _override(*, display_name: str, expected_npc_name: str | None) -> MappingOve
         is_map_visible=1,
         encounter_tier=None,
         loot_unreachable=False,
+        never_met=None,
     )
 
 
@@ -105,6 +106,23 @@ def test_unreachable_loot_requires_a_reason(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="'loot_unreachable' requires a 'reason'"):
         load_mapping(_write_rule(tmp_path, loot_unreachable=True))
+
+
+def test_a_never_met_copy_carries_its_reason(tmp_path: Path) -> None:
+    characters, _, _ = load_mapping(_write_rule(tmp_path, never_met=True, reason="Inactive at load."))
+    assert characters["character:catnip"]["never_met"] == "Inactive at load."
+
+    with pytest.raises(ValueError, match="'never_met' requires a 'reason'"):
+        load_mapping(_write_rule(tmp_path, never_met=True))
+
+
+def test_only_a_character_can_be_never_met(tmp_path: Path) -> None:
+    path = _write_rules(
+        tmp_path,
+        {"item:catnip": {"display_name": "Catnip", "image_name": "Catnip", "never_met": True, "reason": "Unused."}},
+    )
+    with pytest.raises(ValueError, match="'never_met' applies only to a character"):
+        load_mapping(path)
 
 
 def test_a_stance_rule_cannot_set_the_image(tmp_path: Path) -> None:
