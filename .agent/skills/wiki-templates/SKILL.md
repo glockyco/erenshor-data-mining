@@ -65,7 +65,7 @@ Only a human may approve the reviewed digest for live apply or resume. Changed s
    A live root that matches no generated entity stays unchanged. Generation lists it as a warning and records it for the deploy review.
    Generation fails a page when equal pairings give different pages. The error names the stable keys to add to the live roots.
    Generation owns item icons, which the tooltip templates show. Item `othersource` is preserved.
-   Item `type`, `questsource`, and `relatedquest` merge by link target: a generated link replaces live links to the same page.
+   Item `type`, `questsource`, and `relatedquest` merge by link target: a generated link replaces live links to the same page. A live entry that leads with a stable-key link came from generation, so it goes when generation no longer produces its page.
    Character `type` comes from the database. Character `zones`, `coordinates`, and `respawn` use database values when present.
    Character `imagecaption` and `location` are preserved, and so is Stance `imagecaption`. Generation owns every picture parameter: `icon` on Item, Ability, and Stance, and `render` and `screenshot` on Character. Each holds a full file title, and no template or module appends `.png` to a name.
    The Character infobox shows the render first and the screenshot as a second tab. The Character and Item galleries list only files that exist, checked with `#ifexist`, because a gallery line of a missing file puts the page in the tracking category `Pages with broken file links`. A lone file shows without tabs. A character page joins the hidden `Needs Image` category when neither file exists, and an item infobox shows its icon then. Infoboxes of summoned creatures also carry `imagekind=summon`.

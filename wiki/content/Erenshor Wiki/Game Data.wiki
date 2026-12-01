@@ -73,7 +73,7 @@ In an infobox that the bot makes, the bot replaces each field with the game data
 * '''Kept''': the bot does not change your value.
 * '''Kept, filled when blank''': the bot keeps your value. When the field is blank, the bot fills it from the game data.
 * '''Replaced, kept when the game has no value''': the game data replaces your value. When the game data has no value, the bot keeps yours.
-* '''Merged''': the field is a list. The bot adds its entries. When one of your entries links the same page as a bot entry, the bot entry replaces it. Your other entries stay.
+* '''Merged''': the field is a list. The bot adds its entries. When one of your entries links the same page as a bot entry, the bot entry replaces it. Your other entries stay. A bot entry goes when the game data no longer supports it.
 
 On character pages, the type (Boss, Elite, Enemy, NPC, or Chest) comes from the game data. To correct a type, report it.
 

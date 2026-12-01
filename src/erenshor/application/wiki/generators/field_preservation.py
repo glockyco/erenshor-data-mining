@@ -296,8 +296,10 @@ class LinkListMerge:
     The result keeps the live order. The generated entries that
     link a page take the place of the first live entry that links the same page,
     and later live entries for that page are dropped. Live entries for other
-    pages and live text stay. Generated entries without a live counterpart
-    follow at the end. The result uses the separator of the field.
+    pages and live text stay, except an entry that leads with a stable-key link:
+    generation wrote it, so it goes once generation no longer produces its page.
+    Generated entries without a live counterpart follow at the end. The result
+    uses the separator of the field.
     """
 
     def __init__(self, link_targets: LinkTargets) -> None:
@@ -310,14 +312,17 @@ class LinkListMerge:
         target = self._link_targets.node_target(lead) if lead is not None else None
         return ("link", target) if target is not None else ("text", " ".join(entry.split()))
 
+    def _generated_before(self, entry: str) -> bool:
+        """Whether ``entry`` leads with a stable-key link, the form that only generation writes."""
+        lead = next((node for node in self._parser.parse(entry).nodes if str(node).strip()), None)
+        return isinstance(lead, Template) and lead.has("stablekey") and bool(str(lead.get("stablekey").value).strip())
+
     def __call__(self, old_value: str, new_value: str, context: dict[str, Any]) -> str:
         if not old_value.strip():
             return new_value
-        if not new_value.strip():
-            return old_value
         separator = LIST_SEPARATORS[context["field_name"]]
         generated: dict[tuple[str, str], list[str]] = {}
-        for entry in list_entries(new_value, separator):
+        for entry in list_entries(new_value, separator) if new_value.strip() else []:
             group = generated.setdefault(self.identity(entry), [])
             if entry not in group:
                 group.append(entry)
@@ -329,7 +334,7 @@ class LinkListMerge:
                 if identity not in placed:
                     merged.extend(generated[identity])
                     placed.add(identity)
-            elif entry not in merged:
+            elif entry not in merged and not self._generated_before(entry):
                 merged.append(entry)
         for identity, group in generated.items():
             if identity not in placed:

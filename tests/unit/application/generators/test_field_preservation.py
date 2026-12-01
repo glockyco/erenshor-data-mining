@@ -181,6 +181,15 @@ class TestLinkListMerge:
 
         assert _merge("questsource", old, detailed) == f"{detailed}<br>Mentioned in a book"
 
+    def test_an_entry_generation_wrote_goes_when_generation_drops_its_page(self) -> None:
+        stale = (
+            "{{QuestLink|stablekey=quest:captiveartisan1}} (requires {{ItemLink|stablekey=item:gen - artisinal bag}})"
+        )
+        old = f"{stale}<br>{{{{QuestLink|Editor Quest}}}}"
+
+        assert _merge("questsource", old, "") == "{{QuestLink|Editor Quest}}"
+        assert _merge("questsource", old, RITUAL) == f"{{{{QuestLink|Editor Quest}}}}<br>{RITUAL}"
+
     def test_merge_rule_requires_link_targets(self) -> None:
         with pytest.raises(HandlerNotFoundError, match="link targets"):
             FieldPreservationHandler().apply_preservation("Item", {"type": "A"}, {"type": "B"})
