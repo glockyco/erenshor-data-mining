@@ -509,3 +509,7 @@ Compared playtest builds 27022561 and 27049081 with `uv run erenshor -V playtest
 - Xander Zaxtrough in Hidden Hills adds Bash, Double Attack, Reckless Stance and Stunning Strike skill books. Skill Book: Reckless Stance costs 5,000 instead of 8,500.
 - Eldoth Molorai shouts on death, and Eldoth's Writings page 6 has new lore.
 - Soot is renamed Snoot. Neither title is live on the wiki, so no redirect is needed. The rename reorders the knowledge entries alphabetically, which accounts for the churn in `knowledge_entries` and `knowledge_entry_drops`.
+
+## 8. Retail build 27063703
+
+Compared playtest 27049081 with retail 27063703 with `uv run erenshor extract compare-variants --base-variant playtest --new-variant main --limit 0`. The report is at `output/0.8/main-27063703/playtest-vs-main.md`. No gameplay table differs. The differences are prefab GUIDs, the three critical-strike code facts that only `main` records, and the picture tables, because `main` does not yet hold the approved 0.8 captures of task 5.4.

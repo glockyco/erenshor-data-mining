@@ -107,10 +107,11 @@ Each task below adds the data at its source (export, code fact or reviewed file)
 
 ## 7. Release day runbook (design D7)
 
-- [ ] 7.1 Once 0.8 is live, update `main` in Steam and run the refresh skill end to end for `-V main`. Verify: the clean database records the 0.8 build ID.
-  - Enable the `bard.*` code facts for `main` once 0.8 is installed, before running the refresh. The facts are playtest-only while the main build lacks the Bard.
-- [ ] 7.2 Run `extract compare-variants` between main and the playtest, and review each difference from the last prepared playtest build.
+- [x] 7.1 Once 0.8 is live, update `main` in Steam and run the refresh skill end to end for `-V main`. Verify: the clean database records the 0.8 build ID.
+  - Retail is build 27063703, a release-compiled assembly. Its decompiled syntax differs from the playtest builds, so 22 code facts keep one matcher shape per variant with the same assertion. The `bard.*` facts apply to both variants. The clean database and its backup exist for build 27063703.
+- [x] 7.2 Run `extract compare-variants` between main and the playtest, and review each difference from the last prepared playtest build.
   - The last prepared playtest build is 27049081. Its differences from 26769622 are in the `Playtest build 27022561` and `Playtest build 27049081` sections of [script-changes.md](script-changes.md#playtest-build-27022561), [data-changes.md](data-changes.md#6-playtest-build-27022561) and [scene-changes.md](scene-changes.md#playtest-build-27022561).
+  - Retail matches playtest 27049081 in every gameplay table ([data-changes.md](data-changes.md#8-retail-build-27063703)). Its scripts add six small behaviour changes, recorded in [script-changes.md](script-changes.md#retail-build-27063703). None changes a wiki or guide statement.
 - [ ] 7.3 Regenerate every consumer from `main` and review the previews: wiki pages and Lua, the lifecycle actions from 4.2, Sheets, map with tiles, pictures, and guide data.
   - Compare the [Bard draft](bard-article.wiki) with the shipped starter gear and teaching items. Check the item targets and taught ability icons against D13.
   - Review a guarded Ripper's Keep roster replacement and refreshed pictures separately from the generated article. Keep the existing text outside the approved edit.
