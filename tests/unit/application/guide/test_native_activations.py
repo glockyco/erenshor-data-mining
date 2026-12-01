@@ -190,7 +190,7 @@ def test_chest_fee_level_follows_previous_offering_without_cycle(native):
 def test_shipped_resource_has_exact_native_controller_coverage():
     path = Path(__file__).resolve().parents[4] / "quest_guides/quest-guide.json"
     payload = decode_mod_guide(path.read_text())
-    assert len(payload["quests"]) == 190
+    assert len(payload["quests"]) == 195
     for quest in payload["quests"]:
         assert quest["stable_key"].startswith("quest:")
         assert "guide_only" not in quest["flags"]
@@ -207,10 +207,10 @@ def test_shipped_resource_has_exact_native_controller_coverage():
             if placement.get("source_script") in counts:
                 assert placement["activations"]
                 counts[placement["source_script"]] += 1
-    assert counts == {"VithArena": 20, "MalarothFeed": 2, "Chessboard": 12}
+    assert counts == {"VithArena": 20, "MalarothFeed": 2, "Chessboard": 13}
     [board] = [controller for controller in controllers.values() if controller["script"] == "Chessboard"]
     [random] = [offer for offer in board["offerings"] if offer.get("random", False)]
-    assert len(random["spawns"]) == 6
+    assert len(random["spawns"]) == 7
     assert board["display_name"] == "game board"
     assert board["site"]["bounds"]["extents"]["x"] > 0
     arena_key = "activation:VithArena:PlaneOfVitheo:ARENA EVENT"
