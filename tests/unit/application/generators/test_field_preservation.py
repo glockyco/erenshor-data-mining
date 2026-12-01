@@ -175,6 +175,12 @@ class TestLinkListMerge:
             "[[A Quest|Generated entry]]"
         )
 
+    def test_a_quest_with_requirements_replaces_a_bare_link_to_the_same_quest(self) -> None:
+        detailed = f"{RITUAL} (requires {{{{ItemLink|Ear of Ripper}}}} and once per character)"
+        old = f"{RITUAL}<br>{detailed}<br>Mentioned in a book"
+
+        assert _merge("questsource", old, detailed) == f"{detailed}<br>Mentioned in a book"
+
     def test_merge_rule_requires_link_targets(self) -> None:
         with pytest.raises(HandlerNotFoundError, match="link targets"):
             FieldPreservationHandler().apply_preservation("Item", {"type": "A"}, {"type": "B"})

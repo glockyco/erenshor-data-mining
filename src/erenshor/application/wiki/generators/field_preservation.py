@@ -290,8 +290,10 @@ def list_entries(value: str, separator: str) -> list[str]:
 class LinkListMerge:
     """Merge a live list field with its generated value by link target.
 
-    Each entry is identified by the page that it links, or by its text when it
-    is not a link. The result keeps the live order. The generated entries that
+    Each entry is identified by the page that its leading link targets, or by
+    its text when it does not start with a link. An entry such as a quest link
+    followed by its requirements therefore matches a bare link to that quest.
+    The result keeps the live order. The generated entries that
     link a page take the place of the first live entry that links the same page,
     and later live entries for that page are dropped. Live entries for other
     pages and live text stay. Generated entries without a live counterpart
@@ -300,10 +302,12 @@ class LinkListMerge:
 
     def __init__(self, link_targets: LinkTargets) -> None:
         self._link_targets = link_targets
+        self._parser = TemplateParser()
 
     def identity(self, entry: str) -> tuple[str, str]:
-        """Return the page that ``entry`` links, or its whitespace-normalized text."""
-        target = self._link_targets.target(entry)
+        """Return the page that ``entry``'s leading link targets, or its whitespace-normalized text."""
+        lead = next((node for node in self._parser.parse(entry).nodes if str(node).strip()), None)
+        target = self._link_targets.node_target(lead) if lead is not None else None
         return ("link", target) if target is not None else ("text", " ".join(entry.split()))
 
     def __call__(self, old_value: str, new_value: str, context: dict[str, Any]) -> str:
