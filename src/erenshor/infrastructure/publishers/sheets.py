@@ -15,7 +15,7 @@ import hashlib
 import json
 import logging
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, ClassVar
@@ -733,26 +733,63 @@ class GoogleSheetsPublisher:
         response: dict[str, Any] = request.execute(num_retries=0)
         return response
 
-    def inspect_workbook(self, spreadsheet_id: str) -> dict[str, Any]:
-        """Capture stable workbook inputs, including unselected dependencies.
+    def inspect_workbook(
+        self, spreadsheet_id: str, titles: Collection[str], *, include_tables: bool = False
+    ) -> dict[str, Any]:
+        """Capture what writes to the selected tabs can touch.
 
-        Effective values, displayed text, effective formats and hyperlink output
-        are derived from retained CellData inputs. Execution status is volatile.
-        Formula text and named ranges are retained, not locally interpreted.
+        Reads workbook metadata without cells, every cell of each selected tab
+        outside its first table, and with ``include_tables`` the table cells'
+        values and text runs. Other tabs' cells are not read: Google rebases
+        references to a resized table. Calculated values and formats, and
+        execution status, are volatile and excluded.
         """
-        response = (
-            self._get_service()
-            .spreadsheets()
-            .get(
-                spreadsheetId=spreadsheet_id,
-                includeGridData=True,
-            )
-            .execute(num_retries=0)
-        )
+        service = self._get_service()
+        response = service.spreadsheets().get(spreadsheetId=spreadsheet_id).execute(num_retries=0)
         if not isinstance(response, dict) or response.get("spreadsheetId") != spreadsheet_id:
             raise ValueError("Cannot identify the workbook before Sheets publication")
         if not isinstance(response.get("sheets"), list):
-            raise ValueError("Cannot inspect complete workbook content before Sheets publication")
+            raise ValueError("Cannot inspect workbook metadata before Sheets publication")
+        by_id = {sheet["properties"]["sheetId"]: sheet for sheet in response["sheets"]}
+        outside: list[str] = []
+        owned: list[str] = []
+        for sheet in response["sheets"]:
+            title = sheet["properties"]["title"]
+            tables = sheet.get("tables") or []
+            if title not in titles or not tables or "range" not in tables[0]:
+                continue
+            grid = sheet["properties"].get("gridProperties", {})
+            rows, columns = grid.get("rowCount", 0), grid.get("columnCount", 0)
+            bounds = tables[0]["range"]
+            top, bottom = bounds.get("startRowIndex", 0), bounds.get("endRowIndex", rows)
+            left, right = bounds.get("startColumnIndex", 0), bounds.get("endColumnIndex", columns)
+            regions = (
+                (0, 0, top, columns),
+                (bottom, 0, rows, columns),
+                (top, 0, bottom, left),
+                (top, right, bottom, columns),
+            )
+            outside.extend(_a1_range(title, *area) for area in regions if area[0] < area[2] and area[1] < area[3])
+            if include_tables:
+                owned.append(_a1_range(title, top, left, bottom, right))
+        reads: list[tuple[list[str], str | None]] = [(outside, None)]
+        if owned:
+            reads.append(
+                (
+                    owned,
+                    "sheets(properties(sheetId),data(startRow,startColumn,"
+                    "rowData(values(userEnteredValue,textFormatRuns,chipRuns))))",
+                )
+            )
+        for ranges, fields in reads:
+            if not ranges:
+                continue
+            arguments: dict[str, Any] = {"spreadsheetId": spreadsheet_id, "ranges": ranges, "includeGridData": True}
+            if fields is not None:
+                arguments["fields"] = fields
+            cells = service.spreadsheets().get(**arguments).execute(num_retries=0)
+            for sheet in cells.get("sheets", []):
+                by_id[sheet["properties"]["sheetId"]].setdefault("data", []).extend(sheet.get("data", []))
         response = _stable_content(response)
         return {
             "metadata": _prune({key: value for key, value in response.items() if key != "sheets"}),
@@ -769,7 +806,7 @@ class GoogleSheetsPublisher:
             raise ValueError("Sheets publication requires selected tabs")
         if self._prepared_requests is not None:
             raise RuntimeError("Nested table preparation is not supported")
-        base = self.inspect_workbook(spreadsheet_id)
+        base = self.inspect_workbook(spreadsheet_id, tabs)
         by_title = {sheet["metadata"]["properties"]["title"]: sheet for sheet in base["sheets"].values()}
         for title, sheet in by_title.items():
             _reject_unknown_cells(sheet, title)
@@ -835,20 +872,20 @@ class GoogleSheetsPublisher:
             "base_snapshot": base,
             "base_sha256": _snapshot_digest(base),
             "affected_region": {
-                "scope": "full workbook preimage and provider-rebased references, exact selected-tab writes only",
+                "scope": "workbook metadata, selected tabs outside their tables, exact selected-tab writes only",
                 "sheet_ids": sorted(sheet_ids),
             },
-            "guard": "full-workbook-preflight-owned-postflight-observed-receipt",
+            "guard": "scoped-preflight-owned-postflight-observed-receipt",
             "limitations": [
                 "Sheets has no atomic compare-and-set guard. A concurrent writer can race preflight.",
                 "Google applies this batch atomically and owns formula and named-range rebasing.",
-                "Only owned values, table ranges and stable preservation invariants are asserted after writing.",
+                "Owned values and table ranges are asserted after writing. Cells of unselected tabs are not read.",
                 "Retained cell content, explicit dimensions, table settings and identities are checked.",
                 "Non-owned formula text, pivot source ranges and reference-bearing metadata are provider-managed.",
                 "Stable connected-anchor identities and remaining definitions are checked.",
                 "Inserted-row inherited formatting is a provider-managed effect.",
                 "Unexposed dynamic-output extents are delegated to native validation and are not inferred locally.",
-                "The complete observed stable workbook postimage is retained for exact resume reconciliation.",
+                "The observed postimage of metadata, owned cells and selected-tab surroundings is retained for resume.",
                 "Calculated outputs, execution status, threaded comments and derived formatting are excluded.",
                 "No automatic retry, request splitting or transactional rollback is available.",
             ],
@@ -857,7 +894,7 @@ class GoogleSheetsPublisher:
     def check_prepared(self, prepared: dict[str, Any]) -> dict[str, Any]:
         """Recheck the exact stable workbook preimage without projecting formulas."""
         _check_batch_body(prepared)
-        snapshot = self.inspect_workbook(prepared["spreadsheet_id"])
+        snapshot = self.inspect_workbook(prepared["spreadsheet_id"], _prepared_titles(prepared))
         if _snapshot_digest(snapshot) != prepared["base_sha256"]:
             raise ValueError(f"Spreadsheet '{prepared['spreadsheet_id']}' base snapshot changed")
         return snapshot
@@ -915,7 +952,9 @@ class GoogleSheetsPublisher:
         if outcome_sink is not None:
             outcome_sink(evidence)
         try:
-            observed = self.inspect_workbook(prepared["spreadsheet_id"])
+            observed = self.inspect_workbook(
+                prepared["spreadsheet_id"], _prepared_titles(prepared), include_tables=True
+            )
             _check_owned_postimage(prepared, observed)
         except BaseException as exc:
             evidence["postflight_error"] = str(exc)
@@ -955,7 +994,7 @@ class GoogleSheetsPublisher:
         if not isinstance(observed, dict) or receipt.get("postflight_sha256") != _snapshot_digest(observed):
             raise ValueError("Sheets receipt has no intact observed postimage")
         _check_owned_postimage(prepared, observed)
-        current = self.inspect_workbook(prepared["spreadsheet_id"])
+        current = self.inspect_workbook(prepared["spreadsheet_id"], _prepared_titles(prepared), include_tables=True)
         if _snapshot_digest(current) != receipt["postflight_sha256"]:
             raise ValueError("Spreadsheet completed state changed from its observed receipt")
 
@@ -984,12 +1023,25 @@ def _quote_sheet(name: str) -> str:
 
 
 def _a1_cell(sheet_name: str, column: int, row: int) -> str:
+    return f"{_quote_sheet(sheet_name)}!{_column_label(column)}{row + 1}"
+
+
+def _column_label(column: int) -> str:
     label = ""
     column += 1
     while column:
         column, remainder = divmod(column - 1, 26)
         label = chr(65 + remainder) + label
-    return f"{_quote_sheet(sheet_name)}!{label}{row + 1}"
+    return label
+
+
+def _a1_range(sheet_name: str, top: int, left: int, bottom: int, right: int) -> str:
+    """Address the half-open grid rectangle [top, bottom) x [left, right)."""
+    return f"{_quote_sheet(sheet_name)}!{_column_label(left)}{top + 1}:{_column_label(right - 1)}{bottom}"
+
+
+def _prepared_titles(prepared: dict[str, Any]) -> set[str]:
+    return {tab["sheet_name"] for tab in prepared["tabs"]}
 
 
 def _snapshot_digest(value: Any) -> str:

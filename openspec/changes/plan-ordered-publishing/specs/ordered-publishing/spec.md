@@ -31,13 +31,13 @@ Preparation SHALL produce a deterministic immutable plan and review artifacts li
 #### Scenario: Preview contains wiki, map, and sheet operations
 - **WHEN** an operator dry-runs a prepared plan
 - **THEN** the report provides complete wiki diffs, map artifact manifests, and typed sheet row payloads
-- **AND** it includes exact atomic Sheets body bytes and size, the complete stable workbook preimage, typed owned values and final table ranges, and structural effects on surrounding content
+- **AND** it includes exact atomic Sheets body bytes and size, the scoped stable preimage, typed owned values and final table ranges, and structural effects on surrounding content
 - **AND** it records fixed bases or explicit predecessor-receipt references
 - **AND** no live write occurs
 
 ### Requirement: Prepared spreadsheet operations preserve the exact native batch
 
-Selected tabs for one spreadsheet SHALL form one native atomic operation with a complete stable workbook preimage and exact request-body bytes. Provider-managed reference rebasing SHALL NOT be represented as a locally predicted formula postimage.
+Selected tabs for one spreadsheet SHALL form one native atomic operation with a scoped stable preimage and exact request-body bytes. The preimage holds workbook metadata without cells and every cell of each selected tab outside its table, because only those can change when the table is rewritten or resized. Cells of unselected tabs SHALL NOT be read. Provider-managed reference rebasing SHALL NOT be represented as a locally predicted formula postimage.
 
 #### Scenario: A workbook payload is too large for terminal review
 - **WHEN** preparation or dry-run inspection includes a large stable workbook or typed row payload
@@ -106,7 +106,7 @@ A live apply or resume SHALL require an explicit human approval declaration nami
 - **AND** neither rollback nor resume treats the operation as zero writes
 
 #### Scenario: A chip target changes without changing its placeholder
-- **WHEN** a smart-chip target changes after the stable workbook preimage was captured
+- **WHEN** a smart-chip target beside a selected table changes after the scoped preimage was captured
 - **THEN** the spreadsheet operation rejects the changed preimage before mutation
 - **AND** the review and retained preimage include the original chip identity
 

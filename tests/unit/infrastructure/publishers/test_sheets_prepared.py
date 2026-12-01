@@ -404,7 +404,7 @@ def test_width_expansion_rejects_overlapping_nonowned_content(publisher: GoogleS
     publisher._service.spreadsheets.assert_not_called()
 
 
-def test_inspection_reads_full_stable_workbook_and_chip_identity(publisher: GoogleSheetsPublisher) -> None:
+def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: GoogleSheetsPublisher) -> None:
     native = publisher._service.spreadsheets()
     sheet = {
         **snapshot()["metadata"],
@@ -457,21 +457,46 @@ def test_inspection_reads_full_stable_workbook_and_chip_identity(publisher: Goog
             }
         ],
     }
-    native.get.return_value.execute.return_value = {
+    grid = sheet.pop("data")
+    other = {"properties": {"sheetId": 8, "title": "other", "gridProperties": {"rowCount": 5, "columnCount": 2}}}
+    metadata_response = {
         "spreadsheetId": "spreadsheet",
         "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/spreadsheet/edit",
         "namedRanges": [{"name": "footer", "range": {"sheetId": 7, "endRowIndex": 6}}],
         "dataSourceSchedules": [{"enabled": True, "nextRun": {"startTime": "volatile"}}],
         "futureWorkbookField": {"dataExecutionStatus": "stable user content"},
-        "sheets": [sheet],
+        "sheets": [sheet, other],
     }
-    captured = GoogleSheetsPublisher.inspect_workbook(publisher, "spreadsheet")
+    owned_cell = {"userEnteredValue": {"stringValue": "owned"}}
+    responses = {
+        "metadata": metadata_response,
+        "outside": {"sheets": [{"properties": {"sheetId": 7}, "data": grid}]},
+        "owned": {
+            "sheets": [
+                {
+                    "properties": {"sheetId": 7},
+                    "data": [{"startRow": 1, "startColumn": 1, "rowData": [{"values": [owned_cell]}]}],
+                }
+            ]
+        },
+    }
+
+    def get(**arguments: object) -> Mock:
+        kind = "metadata" if "ranges" not in arguments else "owned" if "fields" in arguments else "outside"
+        request = Mock()
+        request.execute.return_value = copy.deepcopy(responses[kind])
+        return request
+
+    native.get.side_effect = get
+    captured = GoogleSheetsPublisher.inspect_workbook(publisher, "spreadsheet", {"items"}, include_tables=True)
     cell = captured["sheets"]["7"]["cells"]["0:0"]
     assert cell["chipRuns"][0]["chip"]["richLinkProperties"] == {"uri": "file:one", "mimeType": "text/plain"}
     assert cell["dataSourceTable"] == {"dataSourceId": "source"}
     assert cell["dataSourceFormula"] == {"dataSourceId": "formula-source"}
     assert cell["futureCellField"] == {"dataExecutionStatus": "stable user content"}
     assert not {"effectiveValue", "formattedValue", "effectiveFormat", "hyperlink"} & cell.keys()
+    assert captured["sheets"]["7"]["cells"]["1:1"] == owned_cell
+    assert captured["sheets"]["8"]["cells"] == {}
     metadata = captured["sheets"]["7"]["metadata"]
     assert metadata["charts"][0]["spec"]["dataSourceChartProperties"] == {"dataSourceId": "chart-source"}
     for field in ("slicers", "rowGroups", "columnGroups", "developerMetadata"):
@@ -481,11 +506,16 @@ def test_inspection_reads_full_stable_workbook_and_chip_identity(publisher: Goog
     assert captured["metadata"]["spreadsheetUrl"].endswith("/spreadsheet/edit")
     assert captured["metadata"]["dataSourceSchedules"] == [{"enabled": True}]
     assert captured["metadata"]["futureWorkbookField"] == {"dataExecutionStatus": "stable user content"}
-    arguments = native.get.call_args.kwargs
-    assert "ranges" not in arguments
-    assert "fields" not in arguments
-    assert arguments["includeGridData"] is True
-    native.get.return_value.execute.assert_called_once_with(num_retries=0)
+    calls = [call.kwargs for call in native.get.call_args_list]
+    assert calls[0] == {"spreadsheetId": "spreadsheet"}
+    assert calls[1] == {
+        "spreadsheetId": "spreadsheet",
+        "ranges": ["'items'!A1:H1", "'items'!A5:H12", "'items'!A2:A4", "'items'!D2:H4"],
+        "includeGridData": True,
+    }
+    assert calls[2]["ranges"] == ["'items'!B2:C4"]
+    assert "userEnteredFormat" not in calls[2]["fields"]
+    assert len(calls) == 3
 
 
 def test_native_transport_preserves_exact_batch_body_without_retries(publisher: GoogleSheetsPublisher) -> None:

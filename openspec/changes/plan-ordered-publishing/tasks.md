@@ -35,7 +35,7 @@
 
 ## 5. feat(sheets) connect exact existing table operations to publishing
 
-- [x] 5.1 Reuse the native table builder to freeze exact selected rows, full stable workbook preimage, table metadata and one atomic structural/value batch. Translate RAW values to typed value-only cells without a new client, formula engine or resizing implementation.
+- [x] 5.1 Reuse the native table builder to freeze exact selected rows, scoped stable preimage (workbook metadata and selected tabs outside their tables), table metadata and one atomic structural/value batch. Translate RAW values to typed value-only cells without a new client, formula engine or resizing implementation.
 - [x] 5.2 Recheck the stable workbook before mutation. Execute one native atomic batch with exact serialized body bytes and an appropriate owning-transport timeout. Verify owned outputs and preservation invariants, then retain the full observed stable postimage for resume.
 - [x] 5.3 Group only explicitly selected tabs into one spreadsheet operation in the fixed executor. Bind selected cross-surface dependencies, approval, fail-fast behavior, durable intent/acknowledgement and provider concurrency limits without fictional per-tab successes.
 - [x] 5.4 Verify missing tables, exact scalar types and body bytes, chip identity changes, cross-tab formulas/named ranges, provider-managed rebasing, destructive non-owned overlaps, atomic rejection, lost acknowledgement and observed-postimage reconciliation. Retain standalone fail-soft behavior and update existing Sheets guidance.
