@@ -51,7 +51,7 @@ For direct damage and healing, the game applies ''C'' twice. It rounds each part
 
 The critical multiplier is 1.33 on a critical performance and 1 otherwise. With 500 effective Charisma and no Volume Increase ranks, Chord: Sonic Wave's 10 base damage contributes round(10 × 2.5) = 25. In the 1.71 Dissonance song above, that comes to round(25 × 2.5 × 1.71) = 107 damage before mitigation on a noncritical performance.
 
-For a damage-over-time effect, the song passes its base damage (at least 1) × ''C'' × Dissonance × critical multiplier to the effect. For an applied buff, it passes ''C'' × Harmony × critical multiplier as the strength modifier.
+For a damage-over-time effect, each tick deals the effect's own damage (at least 1) × ''C'' × Dissonance × critical multiplier before mitigation. For an applied buff, the song passes ''C'' × Harmony × critical multiplier as the strength modifier.
 
 == Starting gear ==
 {| class="wikitable"
