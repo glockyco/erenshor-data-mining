@@ -39,6 +39,8 @@ from erenshor.domain.value_objects.wiki_link import AbilityLink
 from erenshor.shared.game_constants import WIKITEXT_LINE_SEPARATOR
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from erenshor.application.wiki.services.class_display_service import ClassDisplayNameService
     from erenshor.domain.enriched_data.item import EnrichedItemData
     from erenshor.domain.entities.item import Item
@@ -46,6 +48,7 @@ if TYPE_CHECKING:
     from erenshor.domain.entities.spell import Spell
     from erenshor.domain.value_objects.item_public_view import PublicCondition, PublicPlace, PublicSource, PublicUse
     from erenshor.domain.value_objects.source_info import SourceInfo
+    from erenshor.domain.value_objects.wiki_link import ItemLink
 
 _QUALITY_RUNTIME_IDS = (
     ("Standard", 1),
@@ -77,6 +80,15 @@ def _without_rooms(place: PublicPlace) -> tuple[str | None, str | None, tuple[Pu
         for atom in place.conditions
     )
     return (place.zone_stable_key, place.scene, conditions)
+
+
+def _totals(materials: Sequence[tuple[ItemLink, int]]) -> list[tuple[ItemLink, int]]:
+    """Sum a recipe's quantities per material, in slot order, since a reader cares about totals."""
+    totals: dict[str, tuple[ItemLink, int]] = {}
+    for link, quantity in materials:
+        previous = totals.get(str(link))
+        totals[str(link)] = (link, quantity + (previous[1] if previous else 0))
+    return list(totals.values())
 
 
 def _copy_identity(fact: PublicSource) -> tuple[object, ...]:
@@ -1039,7 +1051,8 @@ class ItemSectionGenerator(SectionGeneratorBase):
         entries.extend(
             self._source_entry(facts, enriched.sources, tuple(places)) for facts, places in gathering.values()
         )
-        return WIKITEXT_LINE_SEPARATOR.join(entries)
+        # Copies with different keys can render alike, such as two variants that link one page.
+        return WIKITEXT_LINE_SEPARATOR.join(dict.fromkeys(entries))
 
     def _format_guaranteed_drops(self, enriched: EnrichedItemData) -> str:
         """A guaranteed pool roll does not guarantee an individual item."""
@@ -1107,7 +1120,9 @@ class ItemSectionGenerator(SectionGeneratorBase):
         if enriched.sources is None:
             return ("", "")
         recipe_entries = {
-            mold.stable_key: " + ".join([str(mold), *(f"{quantity}x {link}" for link, quantity in recipe.materials)])
+            mold.stable_key: " + ".join(
+                [str(mold), *(f"{quantity}x {link}" for link, quantity in _totals(recipe.materials))]
+            )
             for mold, recipe in enriched.sources.recipes
         }
         recipes = []

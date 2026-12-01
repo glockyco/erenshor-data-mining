@@ -1162,6 +1162,20 @@ def test_each_crafting_source_keeps_its_own_quality_conditions() -> None:
     assert "Improved +1" in text
 
 
+def test_a_recipe_sums_a_material_that_fills_several_slots() -> None:
+    mold = ItemLink("Mold", "Mold", stable_key="item:mold")
+    ore = ItemLink("Ore", "Ore", stable_key="item:ore")
+    coal = ItemLink("Coal", "Coal", stable_key="item:coal")
+    sources = SourceInfo(
+        acquisitions=(_source("source:craft", "item:reward", "crafting", mold.stable_key),),
+        recipes=[(mold, CraftingRecipe(materials=[(ore, 1), (coal, 1), (ore, 2)]))],
+    )
+    text, _components = ItemSectionGenerator()._format_crafting_sources(
+        EnrichedItemData(item=Item(stable_key="item:reward"), stats=[], classes=[], sources=sources)
+    )
+    assert text == f"{mold} + 3x {ore} + 1x {coal}"
+
+
 @pytest.mark.parametrize(
     "kind",
     ["crafting_material", "spell_created", "item_conversion"],
