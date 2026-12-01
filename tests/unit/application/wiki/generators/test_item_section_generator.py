@@ -503,7 +503,7 @@ def test_auction_house_row_depends_on_canonical_listing_source(
     assert ("|auctionhousesource=yes" in merged) == eligible
 
 
-def test_item_source_preserves_small_world_chances_and_enemy_gate() -> None:
+def test_item_source_shows_only_the_chance_of_each_world_drop() -> None:
     item = Item(stable_key="item:balance", item_name="Crystallized Balance")
     facts = (
         replace(
@@ -517,10 +517,9 @@ def test_item_source_preserves_small_world_chances_and_enemy_gate() -> None:
     )
     enriched = EnrichedItemData(item=item, stats=[], classes=[], sources=SourceInfo(acquisitions=facts))
     result = ItemSectionGenerator().generate_template(enriched, "Crystallized Balance")
-    assert "0.05% per kill" in result
-    assert "enemy level above 30" in result
-    assert "0.625% per kill" in result
-    assert "0.002% per kill" in result
+    for chance in ("0.05%", "0.625%", "0.002%"):
+        assert f"Any enemy ({chance})" in result
+    assert "enemy level" not in result
 
 
 def test_common_world_bounds_and_distinct_copy_sources_survive_folding() -> None:
@@ -547,43 +546,10 @@ def test_common_world_bounds_and_distinct_copy_sources_survive_folding() -> None
     generator = ItemSectionGenerator()
     result = generator.generate_template(enriched, "Food")
     assert 'data-expandtext="3 more"' in result
-    assert result.count("Any enemy with common drops (0.1% to 0.9% per kill)") == 1
+    assert result.count("Any enemy with common drops (0.1% to 0.9%)") == 1
     for link in links.values():
         assert result.count(str(link)) == 1
     assert generator.provenance_manifest(sources)["acquisitions"] == [asdict(fact) for fact in facts]
-
-
-def test_vendor_gate_alternatives_and_furniture_location_are_not_erased() -> None:
-    item = Item(stable_key="item:test", item_name="Test")
-    links = {
-        "character:vendor": CharacterLink("Vendor", "Vendor", stable_key="character:vendor"),
-        "quest:a": QuestLink("Quest A", "Quest A", stable_key="quest:a"),
-        "quest:b": QuestLink("Quest B", "Quest B", stable_key="quest:b"),
-        "item:furniture": ItemLink("Furniture", "Furniture", stable_key="item:furniture"),
-        "zone:hall": ZoneLink("Hall", "Hall", stable_key="zone:hall"),
-    }
-    fact = replace(
-        _source("acq:vendor", item.stable_key, "vendor", "character:vendor"),
-        conditions=(
-            PublicCondition(0, 0, 0, "unlock", "quest_done", "quest:a"),
-            PublicCondition(0, 1, 0, "unlock", "quest_done", "quest:b"),
-        ),
-        place_set_key="places:fixture",
-    )
-    place = _place(
-        "placement:room",
-        "spawn",
-        zone_stable_key="zone:hall",
-        conditions=(PublicCondition(0, 0, 0, "furniture", "room_furnished", "item:furniture", "L1"),),
-    )
-    sources = SourceInfo(acquisitions=(fact,), links=links, places={"places:fixture": (place,)})
-    result = ItemSectionGenerator().generate_template(
-        EnrichedItemData(item=item, stats=[], classes=[], sources=sources),
-        "Test",
-    )
-    # Both alternatives of one gate survive as an "or", and the furnished room keeps its slot.
-    assert re.search(r"stablekey=quest:a\}\}.* or .*stablekey=quest:b\}\}", result)
-    assert re.search(r"\{\{ItemLink\|stablekey=item:furniture\}\} in room L1", result)
 
 
 def test_a_place_needing_more_than_another_in_its_zone_is_left_out() -> None:
@@ -610,20 +576,6 @@ def test_a_place_needing_more_than_another_in_its_zone_is_left_out() -> None:
         "{{QuestLink|stablekey=quest:b}}) or {{ZoneLink|stablekey=zone:garden}} (requires "
         "{{QuestLink|stablekey=quest:a}}, {{QuestLink|stablekey=quest:b}} and {{QuestLink|stablekey=quest:c}})"
     ]
-
-
-def test_public_inventory_transfer_route_is_rendered_on_the_item_article() -> None:
-    item = Item(stable_key="item:portals", item_name="Box of Portals")
-    source = replace(
-        _source("source:portals", item.stable_key, "ui_grant"),
-        conditions=(PublicCondition(0, 0, 0, "route", "route", value="normal_pointer_inventory_transfer"),),
-    )
-    text = ItemSectionGenerator().generate_template(
-        EnrichedItemData(item=item, stats=[], classes=[], sources=SourceInfo(acquisitions=(source,))),
-        "Box of Portals",
-    )
-    assert "inventory" in text
-    assert "normal_pointer_inventory_transfer" not in text
 
 
 @pytest.mark.parametrize(
@@ -661,31 +613,11 @@ def test_public_quality_bounds_render_runtime_ids_in_progression_order(
     assert ItemSectionGenerator()._quality_range(condition) == expected
 
 
-def test_fishing_keeps_public_day_night_rates() -> None:
-    item = Item(stable_key="item:fish", item_name="Fish")
-    facts = tuple(
-        replace(
-            _source(f"acq:{period}", item.stable_key, "fishing", chance=chance),
-            probability_basis="per_successful_catch",
-            conditions=(PublicCondition(0, 0, 0, "time", "time_of_day", value=period),),
-        )
-        for period, chance in (("day", 10), ("night", 30))
-    )
-    sources = SourceInfo(acquisitions=facts)
-    result = ItemSectionGenerator().generate_template(
-        EnrichedItemData(item=item, stats=[], classes=[], sources=sources),
-        "Fish",
-    )
-    # Each period keeps its own rate.
-    assert re.search(r"10% per catch, [^,)]*day", result)
-    assert re.search(r"30% per catch, [^,)]*night", result)
-
-
 @pytest.mark.parametrize(
     ("kind", "basis", "noun"),
     (("mining", "per_node", "node"), ("fishing", "per_successful_catch", "spot"), ("item_bag", None, "bag")),
 )
-def test_gathering_groups_sites_by_zone_and_every_displayed_detail(kind: str, basis: str | None, noun: str) -> None:
+def test_gathering_sites_of_a_zone_read_as_one_chance_range(kind: str, basis: str | None, noun: str) -> None:
     item = Item(stable_key="item:gathered", item_name="Gathered")
     night = PublicCondition(0, 0, 0, "time", "time_of_day", value="night")
     facts = []
@@ -736,18 +668,14 @@ def test_gathering_groups_sites_by_zone_and_every_displayed_detail(kind: str, ba
     manifest = generator.provenance_manifest(sources)
     text = generator._format_sources(EnrichedItemData(item=item, stats=[], classes=[], sources=sources), (kind,))
 
-    chance_basis = {"per_node": " per node", "per_successful_catch": " per catch"}.get(basis or "", "")
-    # Sites of a zone with the same conditions and amount share one entry and a chance range.
-    assert f"{{{{ZoneLink|stablekey=zone:azure}}}} (3 {noun}s, 10.5% to 18.3%{chance_basis})" in text
-    assert f"{{{{ZoneLink|stablekey=zone:bellwain}}}} (1 {noun}, 10.5% to 14%" in text
-    # A condition on the source and the same condition on its place read the same.
-    assert text.count("only at night (10 PM to 6 AM)") == 1
-    assert f"(2 {noun}s, 10.5% to 14%{chance_basis}, only at night" in text
-    assert "2 items" in text
+    # A zone's sites share one entry with their chance range, whatever their conditions or amounts.
+    assert text == (
+        "{{ZoneLink|stablekey=zone:azure}} (10.5% to 18.3%)<br>{{ZoneLink|stablekey=zone:bellwain}} (10.5% to 14%)"
+    )
     assert generator.provenance_manifest(sources) == manifest
 
 
-def test_ground_bags_show_zone_and_count_without_a_chance() -> None:
+def test_ground_bags_without_a_chance_show_only_their_zone() -> None:
     item = Item(stable_key="item:coal", item_name="Coal")
     fact = replace(_source("source:bag", item.stable_key, "item_bag"), place_set_key="places:fixture")
     sources = SourceInfo(
@@ -758,30 +686,11 @@ def test_ground_bags_show_zone_and_count_without_a_chance() -> None:
 
     assert (
         ItemSectionGenerator()._format_item_bags(EnrichedItemData(item=item, stats=[], classes=[], sources=sources))
-        == "{{ZoneLink|stablekey=zone:bellwain}} (1 bag)"
+        == "{{ZoneLink|stablekey=zone:bellwain}}"
     )
 
 
-def test_ground_bag_can_require_a_spoken_word_at_the_wall() -> None:
-    item = Item(stable_key="item:ledger", item_name="Pirate's Ledger")
-    zone = "zone:glowmere"
-    fact = replace(_source("source:bag", item.stable_key, "item_bag"), place_set_key="places:fixture")
-    place = _place(
-        "place:bag",
-        "fixed",
-        zone_stable_key=zone,
-        conditions=(PublicCondition(0, 0, 0, "wall", "spoken_word", reference_stable_key=zone, value="respite"),),
-    )
-    sources = SourceInfo(
-        acquisitions=(fact,),
-        places={"places:fixture": (place,)},
-        links={zone: ZoneLink("Glowmere Grotto", "Glowmere Grotto", stable_key=zone)},
-    )
-    text = ItemSectionGenerator()._format_item_bags(EnrichedItemData(item=item, stats=[], classes=[], sources=sources))
-    assert text == '{{ZoneLink|stablekey=zone:glowmere}} (1 bag, say "respite" at the wall)'
-
-
-def test_gathering_counts_each_marker_once_and_separates_one_sources_zones() -> None:
+def test_one_source_in_two_zones_reads_as_one_entry_per_zone() -> None:
     item = Item(stable_key="item:ore", item_name="Ore")
     fact = replace(
         _source("source:node", item.stable_key, "mining", chance=18.3),
@@ -801,7 +710,7 @@ def test_gathering_counts_each_marker_once_and_separates_one_sources_zones() -> 
     )
     text = ItemSectionGenerator()._format_mining(EnrichedItemData(item=item, stats=[], classes=[], sources=sources))
 
-    assert text.count("(1 node, 18.3% per node)") == 2
+    assert text.count("(18.3%)") == 2
     assert text.count("{{ZoneLink|stablekey=zone:a}}") == 1
     assert text.count("{{ZoneLink|stablekey=zone:b}}") == 1
 
@@ -940,17 +849,16 @@ def _global_fishing_sources() -> SourceInfo:
     )
 
 
-def test_global_fishing_roll_has_one_summary_while_native_overlap_keeps_local_time_rates() -> None:
+def test_global_fishing_roll_has_one_summary_and_a_zone_merges_its_time_rates() -> None:
     sources = _global_fishing_sources()
     item = Item(stable_key="item:map", item_name="Map")
     text = ItemSectionGenerator()._format_fishing(
         EnrichedItemData(item=item, stats=[], classes=[], sources=sources),
     )
-    assert text.count("Any water (1.25% per catch)") == 1
+    assert text.count("Any water (1.25%)") == 1
     assert text.count("1.25%") == 1
-    assert re.search(r"7\.19% per catch, [^,)]*day", text)
-    assert re.search(r"7\.58% per catch, [^,)]*night", text)
-    assert text.count("{{ZoneLink|stablekey=zone:brake}}") == 2
+    # Day and night rates of one zone read as one range.
+    assert text.count("{{ZoneLink|stablekey=zone:brake}} (7.19% to 7.58%)") == 1
 
 
 def test_public_fishing_sources_and_places_keep_their_identities_in_the_manifest() -> None:
@@ -1017,53 +925,6 @@ def test_noncurrent_public_status_without_sources_keeps_empty_source_fields(stat
     assert generator._format_vendor_sources(enriched) == ""
     assert generator._format_fishing(enriched) == ""
     assert generator.provenance_manifest(sources)["disposition"] == asdict(sources.disposition)
-
-
-@pytest.mark.parametrize(
-    ("value", "expected"),
-    [("false", "before"), ("true", "claimed")],
-)
-def test_account_availability_uses_familiar_state_label_without_exposing_metadata(
-    value: str,
-    expected: str,
-) -> None:
-    item = Item(stable_key="item:arbitrary", item_name="Arbitrary")
-    location_key = "location:account-gated-vendor"
-    condition = PublicCondition(
-        0,
-        0,
-        0,
-        "account",
-        "account_state",
-        "account_state:reliquary_claimed",
-        actor="account",
-        value=value,
-    )
-    fact = replace(
-        _source("acq:account", item.stable_key, "vendor", "character:vendor"),
-        place_set_key="places:fixture",
-    )
-    sources = SourceInfo(
-        acquisitions=(fact,),
-        places={
-            "places:fixture": (
-                _place(location_key, "interaction", zone_stable_key="zone:hall", conditions=(condition,)),
-            )
-        },
-        links={
-            "character:vendor": CharacterLink("Vendor", "Vendor", stable_key="character:vendor"),
-            "zone:hall": ZoneLink("Hall", "Hall", stable_key="zone:hall"),
-        },
-    )
-    generator = ItemSectionGenerator()
-    text = generator._format_vendor_sources(
-        EnrichedItemData(item=item, stats=[], classes=[], sources=sources),
-    )
-    assert expected in text and "Reliquary" in text
-    assert "account_state" not in text
-    assert location_key not in text
-    assert "availability" not in text
-    assert generator.provenance_manifest(sources)["acquisitions"] == [asdict(fact)]
 
 
 def test_blessing_removal_byproduct_is_not_an_ordinary_recipe_and_resolves_its_actual_outcome() -> None:

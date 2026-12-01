@@ -168,7 +168,7 @@ Canonical loot acquisition SHALL honor the game's actual host predicate before c
 
 ### Requirement: Visitor-facing source text is concise
 
-Wiki and map acquisition displays SHALL use established concise terms and brief actionable conditions. Exact technical semantics SHALL remain preserved in data and offline validation without requiring public implementation labels or explanatory caveats about conventional drop chances.
+Wiki and map acquisition displays SHALL use established concise terms. A wiki item infobox entry SHALL name only the source and its chance, because conditions and quantities repeated for every source make the field unreadable. Exact technical semantics, including conditions, SHALL remain preserved in data and offline validation without requiring public implementation labels or explanatory caveats about conventional drop chances.
 
 #### Scenario: A global drop needs a rate annotation
 
@@ -179,7 +179,8 @@ Wiki and map acquisition displays SHALL use established concise terms and brief 
 #### Scenario: A source has an actionable condition
 
 - WHEN obtaining an item requires a quest, furnished room, time period or player level
-- THEN the display states that condition briefly in player-facing language
+- THEN the item infobox entry still names only the source and its chance
+- AND the provenance data keeps the condition for a display outside the infobox
 - AND internal access-state names and audit dispositions remain developer evidence
 
 ### Requirement: Quest acquisition follows executed reward routes

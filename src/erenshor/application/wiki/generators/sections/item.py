@@ -893,24 +893,28 @@ class ItemSectionGenerator(SectionGeneratorBase):
         return join_requirements(parts)
 
     @staticmethod
-    def _chance(fact: PublicSource) -> str:
+    def _chance(fact: PublicSource, *, basis: bool = True) -> str:
         if fact.probability_min is None or fact.probability_kind not in ("exact", "bounded"):
             return ""
         chance = f"{fact.probability_min:.3g}%"
         if fact.probability_max is not None and fact.probability_max != fact.probability_min:
             chance += f" to {fact.probability_max:.3g}%"
-        basis = {
+        basis_text = {
             "per_kill": "per kill",
             "per_use": "per use",
             "per_node": "per node",
             "per_successful_catch": "per catch",
         }.get(fact.probability_basis or "", "")
-        return f"{chance} {basis}".strip()
+        return f"{chance} {basis_text}".strip() if basis else chance
 
     def _source_entry(
         self, facts: list[PublicSource], sources: SourceInfo, places: tuple[PublicPlace, ...] | None = None
     ) -> str:
-        """One source entry, or one zone's gathering sites with the same displayed details."""
+        """One source with its chance, or one zone's gathering sites with their chance range.
+
+        An infobox entry names only the source and its chance, because conditions and
+        quantities repeated for every source made the field unreadable.
+        """
         fact = facts[0]
         fallback = {
             "character_drop": "Enemy drop",
@@ -938,35 +942,16 @@ class ItemSectionGenerator(SectionGeneratorBase):
         if fact.mechanic == "fishing_global_replacement":
             fallback = "Any water"
         entry = self._link(sources, fact.source_stable_key, fallback)
-        details = []
         if places is not None:
             location = places[0]
             entry = self._link(sources, location.zone_stable_key, location.scene or "")
-            noun = {"mining": "node", "fishing": "spot", "item_bag": "bag"}[fact.kind]
-            count = len({place.marker_stable_key or place.place_key for place in places})
-            details.append(f"{count} {noun}{'' if count == 1 else 's'}")
-        if places is not None and fact.probability_min is not None:
-            # A zone's sites can differ in chance, so the entry gives their range.
-            low = min(copy.probability_min or 0 for copy in facts)
-            high = max(copy.probability_max or copy.probability_min or 0 for copy in facts)
-            fact = replace(fact, probability_min=low, probability_max=high)
-        if chance := self._chance(fact):
-            details.append(chance)
-        if fact.quantity_min is not None:
-            quantity = f"{fact.quantity_min:g}"
-            if fact.quantity_max is not None and fact.quantity_max != fact.quantity_min:
-                quantity += f" to {fact.quantity_max:g}"
-            if quantity != "1":
-                details.append(f"{quantity} items")
-        if places is None:
-            locations = tuple(place for copy in facts for place in sources.places.get(copy.place_set_key or "", ()))
-            details.extend(self._condition_details(fact, sources, locations))
-        else:
-            if conditions := self._conditions(fact.conditions, sources, fact):
-                details.append(conditions)
-            if conditions := self._conditions(places[0].conditions, sources, fact):
-                details.append(conditions)
-        return f"{entry} ({', '.join(details)})" if details else entry
+            if fact.probability_min is not None:
+                # A zone's sites can differ in chance, so the entry gives their range.
+                low = min(copy.probability_min or 0 for copy in facts)
+                high = max(copy.probability_max or copy.probability_min or 0 for copy in facts)
+                fact = replace(fact, probability_min=low, probability_max=high)
+        chance = self._chance(fact, basis=False)
+        return f"{entry} ({chance})" if chance else entry
 
     def _condition_details(
         self, fact: PublicSource | PublicUse, sources: SourceInfo, places: tuple[PublicPlace, ...] | None = None
@@ -1030,18 +1015,8 @@ class ItemSectionGenerator(SectionGeneratorBase):
                 and all(place.zone_stable_key or place.scene for place in places)
             ):
                 for place in places:
-                    # Sites of one zone share an entry when they need the same and give the same amount.
-                    needs = join_requirements(
-                        [
-                            text
-                            for text in (
-                                self._conditions(fact.conditions, enriched.sources, fact),
-                                self._conditions(place.conditions, enriched.sources, fact),
-                            )
-                            if text
-                        ]
-                    )
-                    key = (fact.kind, place.zone_stable_key, needs, fact.quantity_min, fact.quantity_max)
+                    # A zone's gathering sites share one entry with their chance range.
+                    key = (fact.kind, place.zone_stable_key)
                     facts, locations = gathering.setdefault(key, ([], []))
                     facts.append(fact)
                     locations.append(place)
