@@ -51,6 +51,18 @@ def test_item_cast_time_replaces_or_adds_the_cast_time_line() -> None:
     ]
 
 
+def test_item_cast_time_keeps_the_face_of_the_details_window() -> None:
+    italic = [
+        ObservedLine("w", "SpellDetailsDesc", 1, (Span(text, Tone.NORMAL, italic=True),))
+        for text in (
+            "Spell Line: Generic",
+            "Cast Time: 4.0 sec",
+        )
+    ]
+    assert all(span.italic for entry in item_cast_time(italic, "0.0") for span in entry.spans)
+    assert all(span.italic for entry in item_cast_time(italic[:1], "6.3") for span in entry.spans)
+
+
 def test_item_worn_line_follows_the_activatable_lines() -> None:
     window = [
         ObservedLine("w", "Lore", 1, (Span("A helm", Tone.NORMAL),)),

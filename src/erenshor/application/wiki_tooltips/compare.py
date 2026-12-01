@@ -113,8 +113,7 @@ def item_cast_time(details: list[ObservedLine], seconds: str) -> list[ObservedLi
     lines = list(details)
     for index, line in enumerate(lines):
         if _CAST_TIME.fullmatch(line.text):
-            tone = line.spans[0].tone if line.spans else Tone.NORMAL
-            lines[index] = ObservedLine(line.source, line.field, line.index, (Span(wanted, tone),))
+            lines[index] = ObservedLine(line.source, line.field, line.index, (_styled_like(line, wanted),))
             return lines
     anchor = max(
         (index for index, line in enumerate(lines) if line.text.startswith(("Damage:", "Spell Line:"))),
@@ -123,8 +122,15 @@ def item_cast_time(details: list[ObservedLine], seconds: str) -> list[ObservedLi
     if anchor is None:
         raise ValueError("Item spell details have no spell line to place the cast time after")
     source = lines[anchor]
-    lines.insert(anchor + 1, ObservedLine(source.source, source.field, 0, label(wanted)))
+    italic = source.spans[0].italic if source.spans else False
+    lines.insert(anchor + 1, ObservedLine(source.source, source.field, 0, (Span(wanted, Tone.NORMAL, italic),)))
     return lines
+
+
+def _styled_like(line: ObservedLine, text: str) -> Span:
+    """A span of new text in the tone and face of the line it stands for, which the game styles per field."""
+    first = line.spans[0] if line.spans else Span("", Tone.NORMAL)
+    return Span(text, first.tone, first.italic)
 
 
 def item_worn_line(window: list[ObservedLine], spell_name: str) -> list[ObservedLine]:
@@ -133,8 +139,7 @@ def item_worn_line(window: list[ObservedLine], spell_name: str) -> list[Observed
     if not click:
         raise ValueError("Item window has no activatable line for the worn effect to follow")
     first = window[click[0]]
-    tone = first.spans[0].tone if first.spans else Tone.NORMAL
-    worn = ObservedLine(first.source, "ClickSpell", 0, (Span(f"Worn Effect: {spell_name}", tone),))
+    worn = ObservedLine(first.source, "ClickSpell", 0, (_styled_like(first, f"Worn Effect: {spell_name}"),))
     return [*window[: click[-1] + 1], worn, *window[click[-1] + 1 :]]
 
 
