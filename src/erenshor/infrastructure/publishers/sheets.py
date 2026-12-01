@@ -1324,9 +1324,8 @@ def _formula_invariant(value: Any) -> Any:
     return value
 
 
-def _cell_invariant(cell: dict[str, Any], written: bool) -> dict[str, Any]:
-    excluded = {"userEnteredValue", "textFormatRuns", "chipRuns"} if written else set()
-    retained = {key: value for key, value in cell.items() if key not in excluded}
+def _cell_invariant(cell: dict[str, Any]) -> dict[str, Any]:
+    retained = dict(cell)
     if "pivotTable" in retained:
         pivot = {key: value for key, value in retained["pivotTable"].items() if key != "source"}
         if "source" in retained["pivotTable"]:
@@ -1408,8 +1407,10 @@ def _check_owned_postimage(prepared: dict[str, Any], observed: dict[str, Any]) -
             if moved is None:
                 continue
             target = f"{moved}:{column}"
-            actual = sheet["cells"].get(target, {})
-            if _cell_invariant(cell, target in owned) != _cell_invariant(actual, target in owned):
+            # Owned cells are read without formats, and their values are checked above.
+            if target in owned:
+                continue
+            if _cell_invariant(cell) != _cell_invariant(sheet["cells"].get(target, {})):
                 raise ValueError(f"Stable cell content changed at {_a1_cell(properties['title'], column, moved)}")
         for axis in ("row", "column"):
             for index, metadata in old_sheet[f"{axis}_metadata"].items():

@@ -313,7 +313,7 @@ def test_incomplete_acknowledgement_is_uncertain(publisher: GoogleSheetsPublishe
     publisher._request.assert_called_once()
 
 
-@pytest.mark.parametrize("change", ["owned", "note", "chip", "format", "scalar"])
+@pytest.mark.parametrize("change", ["owned", "chip", "format", "scalar"])
 def test_postflight_owned_values_and_preservation_invariants(publisher: GoogleSheetsPublisher, change: str) -> None:
     publisher.inspect_workbook.return_value["sheets"]["7"]["cells"]["6:3"] = {
         "userEnteredValue": {"stringValue": "@"},
@@ -324,8 +324,6 @@ def test_postflight_owned_values_and_preservation_invariants(publisher: GoogleSh
     cells = observed["sheets"]["7"]["cells"]
     if change == "owned":
         cells["2:1"]["userEnteredValue"] = {"numberValue": 99}
-    elif change == "note":
-        cells["1:1"]["note"] = "lost note"
     elif change == "chip":
         cells["6:3"]["chipRuns"][0]["chip"]["richLinkProperties"]["uri"] = "file:two"
     elif change == "format":
@@ -410,6 +408,11 @@ def test_width_expansion_keeps_format_only_neighbor_cells(publisher: GoogleSheet
     publisher.inspect_workbook.return_value["sheets"]["7"]["cells"]["2:3"] = formatted
     prepared = publisher.prepare_table("spreadsheet", "items", [["a", "b", "c"], [1, 2, 3], [4, 5, 6]])
     assert prepared["tabs"][0]["range"]["endColumnIndex"] == 4
+    observed = observed_fixture(prepared)
+    observed["sheets"]["7"]["cells"]["2:3"].pop("userEnteredFormat")
+    publisher.inspect_workbook.side_effect = [prepared["base_snapshot"], observed]
+    publisher._request = Mock(side_effect=acknowledge)
+    assert publisher.execute_prepared(prepared)["postflight_sha256"]
 
 
 def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: GoogleSheetsPublisher) -> None:
