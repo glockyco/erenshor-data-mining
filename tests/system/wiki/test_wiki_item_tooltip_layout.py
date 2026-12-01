@@ -41,6 +41,7 @@ selectors => selectors.flatMap(selector =>
         ),
         ("Abyssal_Plate", [".item-tooltip-worn-name", ".item-tooltip-proc-usage"]),
         ("Ember_Longsword", [".item-tooltip-proc-name"]),
+        ("Item_Consumable_Effect_Fixture", [".item-tooltip-activatable-name", ".item-tooltip-proc-usage"]),
     ],
 )
 def test_effect_lines_are_centered_in_the_card(browser_page: Page, title: str, selectors: list[str]) -> None:
@@ -51,6 +52,23 @@ def test_effect_lines_are_centered_in_the_card(browser_page: Page, title: str, s
 
     assert {line["selector"] for line in lines} == set(selectors)
     assert [line for line in lines if abs(line["offset"]) > 2] == []
+
+
+@pytest.mark.parametrize("title", ["Item_Effect_Lines_Fixture", "Item_Consumable_Effect_Fixture"])
+def test_effect_line_keeps_a_gap_below_the_description(browser_page: Page, title: str) -> None:
+    browser_page.goto(f"{WIKI_BASE_URL}/index.php?title={title}", wait_until="domcontentloaded")
+    browser_page.locator(".item-tooltip-activatable-name").first.wait_for()
+
+    gap = browser_page.evaluate(
+        """() => {
+            const text = node => { const r = document.createRange(); r.selectNodeContents(node); return r; };
+            const description = document.querySelector('.item-tooltip-description').firstChild;
+            const effect = document.querySelector('.item-tooltip-activatable-name');
+            return text(effect).getBoundingClientRect().top - text(description).getBoundingClientRect().bottom;
+        }"""
+    )
+
+    assert gap >= 6
 
 
 def test_historical_notice_does_not_push_item_tooltip_below_infobox(browser_page: Page) -> None:

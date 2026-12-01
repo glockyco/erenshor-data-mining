@@ -258,19 +258,6 @@
   text-align: center;
 }
 
-.item-tooltip-consumable-type {
-  font-size: 1.2em;
-  font-weight: 600;
-  color: #16EC00;
-  line-height: 1.1;
-}
-
-.item-tooltip-consumable-usage {
-  color: #a7abba;
-  margin-top: 8px;
-  line-height: 1.2;
-}
-
 /* ============================================================================
    BOOK-SPECIFIC SECTIONS (Spell Books & Skill Books)
    ============================================================================ */

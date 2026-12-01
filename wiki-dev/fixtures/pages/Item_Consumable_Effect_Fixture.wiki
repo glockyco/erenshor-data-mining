@@ -1,0 +1,7 @@
+{{Item/Consumable
+|name=Effect Lines Fish
+|value=25
+|description=A fish that tests how consumable effect lines line up.
+|disposable=True
+|effect_spell_name=Minor Lightning
+}}
