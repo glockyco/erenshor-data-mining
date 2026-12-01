@@ -312,7 +312,7 @@ class LinkListMerge:
         target = self._link_targets.node_target(lead) if lead is not None else None
         return ("link", target) if target is not None else ("text", " ".join(entry.split()))
 
-    def _generated_before(self, entry: str) -> bool:
+    def generated_before(self, entry: str) -> bool:
         """Whether ``entry`` leads with a stable-key link, the form that only generation writes."""
         lead = next((node for node in self._parser.parse(entry).nodes if str(node).strip()), None)
         return isinstance(lead, Template) and lead.has("stablekey") and bool(str(lead.get("stablekey").value).strip())
@@ -334,7 +334,7 @@ class LinkListMerge:
                 if identity not in placed:
                     merged.extend(generated[identity])
                     placed.add(identity)
-            elif entry not in merged and not self._generated_before(entry):
+            elif entry not in merged and not self.generated_before(entry):
                 merged.append(entry)
         for identity, group in generated.items():
             if identity not in placed:

@@ -1433,10 +1433,15 @@ def _validate_root_overrides(
         old = old_fields.get(field, "")
         actual = new_fields.get(field, "")
         if rule == "merge":
-            # Every live entry stays, or a generated entry links its page.
+            # Every live entry stays, or a generated entry links its page. An entry that
+            # generation wrote itself may go with its page.
             separator = LIST_SEPARATORS[field]
             kept = {merge.identity(entry) for entry in list_entries(actual, separator)}
-            lost = [entry for entry in list_entries(old, separator) if merge.identity(entry) not in kept]
+            lost = [
+                entry
+                for entry in list_entries(old, separator)
+                if merge.identity(entry) not in kept and not merge.generated_before(entry)
+            ]
             if lost:
                 findings.add(
                     "manual_overrides",
