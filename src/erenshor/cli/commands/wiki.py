@@ -71,6 +71,7 @@ from erenshor.application.wiki_deploy.page_edits import (
     load_page_edit_requests,
     plan_page_edits,
     render_problems,
+    unrecorded_creations,
 )
 from erenshor.application.wiki_deploy.pages import (
     RepoPageDrift,
@@ -945,9 +946,21 @@ def apply_page_edits_command(
     """Apply reviewed one-time text edits and new pages with revision guards."""
     cli_ctx: CLIContext = ctx.obj
     wiki_dir = cli_ctx.config.variants[cli_ctx.variant].resolved_wiki(cli_ctx.repo_root)
+    try:
+        requests = load_page_edit_requests(edits_file)
+        lifecycle = load_content_lifecycle(cli_ctx.repo_root / "content-lifecycle.json")
+    except (OSError, ValueError) as error:
+        console.print(f"[red]Page edits cannot be planned: {escape(str(error))}[/red]")
+        raise typer.Exit(1) from error
+    if unrecorded := unrecorded_creations(requests, lifecycle.authored.keys()):
+        console.print(
+            "[red]Record each page to create under authored in content-lifecycle.json first:[/red] "
+            + escape(", ".join(unrecorded))
+        )
+        raise typer.Exit(1)
     reader = create_readonly_mediawiki_client(cli_ctx)
     try:
-        edits = plan_page_edits(load_page_edit_requests(edits_file), reader)
+        edits = plan_page_edits(requests, reader)
         problems = {edit.title: render_problems(edit, reader) for edit in edits}
     except (OSError, PageEditError, MediaWikiAPIError) as error:
         console.print(f"[red]Page edits cannot be planned: {escape(str(error))}[/red]")

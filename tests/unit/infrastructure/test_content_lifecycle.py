@@ -189,6 +189,23 @@ def test_a_title_cannot_be_both_removed_and_renamed(tmp_path: Path) -> None:
         load_content_lifecycle(path)
 
 
+def test_authored_pages_load_and_cannot_also_be_retired(tmp_path: Path) -> None:
+    path = tmp_path / "content-lifecycle.json"
+    data: dict[str, object] = {
+        "pages": {},
+        "renames": {},
+        "splits": {},
+        "authored": {"New Quest": {"source": "Written from a reviewed draft"}},
+    }
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert dict(load_content_lifecycle(path).authored) == {"New Quest": "Written from a reviewed draft"}
+
+    data["renames"] = {"New Quest": {"stable_key": "quest:new", "current_title": "Other", "source": "notes"}}
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"authored\['New Quest'\].*also a page, rename, or split"):
+        load_content_lifecycle(path)
+
+
 @pytest.mark.parametrize(
     ("titles", "keys", "message"),
     [

@@ -54,6 +54,9 @@ class ContentLifecycle:
     pages: Mapping[str, LifecyclePage]
     renames: Mapping[str, LifecycleRename]
     splits: Mapping[str, LifecycleSplit]
+    # Pages that people own although WoWBot wrote their first revision, by title, with the reason.
+    # The retired page audit treats every other WoWBot creation as generated content.
+    authored: Mapping[str, str] = MappingProxyType({})
 
 
 def _required_string(value: object, entry: str, field: str) -> str:
@@ -80,12 +83,18 @@ def _record(value: object, entry: str, fields: set[str], optional: frozenset[str
 def load_content_lifecycle(path: Path) -> ContentLifecycle:
     """Read reviewed facts and reject malformed or contradictory records."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    root = _record(data, str(path), {"pages", "renames", "splits"})
+    root = _record(data, str(path), {"pages", "renames", "splits"}, frozenset({"authored"}))
     raw_pages = root["pages"]
     raw_renames = root["renames"]
     raw_splits = root["splits"]
-    if not isinstance(raw_pages, dict) or not isinstance(raw_renames, dict) or not isinstance(raw_splits, dict):
-        raise ValueError(f"{path}: pages, renames, and splits must be objects")
+    raw_authored = root.get("authored", {})
+    if (
+        not isinstance(raw_pages, dict)
+        or not isinstance(raw_renames, dict)
+        or not isinstance(raw_splits, dict)
+        or not isinstance(raw_authored, dict)
+    ):
+        raise ValueError(f"{path}: pages, renames, splits, and authored must be objects")
 
     pages: dict[str, LifecyclePage] = {}
     for title, value in raw_pages.items():
@@ -156,7 +165,17 @@ def load_content_lifecycle(path: Path) -> ContentLifecycle:
         source = _required_string(record["source"], entry, "source")
         splits[old_title] = LifecycleSplit(old_title, titles, keys, source)
 
-    return ContentLifecycle(MappingProxyType(pages), MappingProxyType(renames), MappingProxyType(splits))
+    authored: dict[str, str] = {}
+    for title, value in raw_authored.items():
+        entry = f"authored[{title!r}]"
+        _required_string(title, entry, "title")
+        if title in pages or title in renames or title in splits:
+            raise ValueError(f"{entry}: title is also a page, rename, or split")
+        authored[title] = _required_string(_record(value, entry, {"source"})["source"], entry, "source")
+
+    return ContentLifecycle(
+        MappingProxyType(pages), MappingProxyType(renames), MappingProxyType(splits), MappingProxyType(authored)
+    )
 
 
 def validate_generated_lifecycle(pages: Mapping[str, Sequence[str]], lifecycle: ContentLifecycle) -> None:

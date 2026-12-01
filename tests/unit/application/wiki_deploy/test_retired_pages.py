@@ -72,6 +72,18 @@ def test_person_created_page_is_not_reported() -> None:
     assert report.unexplained == 0
 
 
+def test_bot_created_page_that_people_own_is_not_retired() -> None:
+    client = _client({"New Quest": "{{Quest data}}\nWritten by people"}, ("Current", "New Quest"))
+    generated = {"Current": "{{Item|stablekey=item:current}}"}
+    unrecorded = audit_retired_pages(client, generated, ContentLifecycle(pages={}, renames={}, splits={}))
+    assert [(page.title, page.state) for page in unrecorded.pages] == [("New Quest", "unexplained")]
+
+    authored = ContentLifecycle(pages={}, renames={}, splits={}, authored={"New Quest": "Written from a draft"})
+    report = audit_retired_pages(client, generated, authored)
+    assert report.pages == ()
+    assert not report.has_errors
+
+
 def test_rename_uses_stable_key_and_reports_pending_then_resolved() -> None:
     pages = {"Skill Book: Old": "{{Item|stablekey=item:book}}"}
     client = _client(pages, ("Skill Book: Old",))

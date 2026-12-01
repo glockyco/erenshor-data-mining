@@ -437,5 +437,169 @@
       ],
       "source": "The prefabs Watchman and Gatekeeper are both named Watchman and have no reference in any asset. Their scene copies in Shivering Step match them in every exported field except the name: Bridgekeeper and Gatekeeper. The quest SHIVER-WATCHMAN is titled The Bridgekeeper. Simulated-player chat still says that watchman is in Shivering Step."
     }
+  },
+  "authored": {
+    "A Fernallan Rune": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "A Key to Ripper's Keep": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "A Solunarian Rune": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "A Vithean Rune": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "An Arena Token": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Ancient Bones for Finkle": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Apprentice: Shards to Stones": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Bard": {
+      "source": "Class article written from the reviewed Bard draft for 0.8. Editors own its text."
+    },
+    "Bellwain Isle": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Claiming the Reliquary": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Azynthian Dining Room": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Azynthian Living Room": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Azynthian Resting Place": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Enchanted Smithy": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Expert Training Room": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Game Room": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Loomingwood Market": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Loomingwood Shrine": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Stone Auctions": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Stone Bank": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Stone Dining Room": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Stone Fountain": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Stone Training Room": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Crafting: Stone Vendor": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Find The Watcher": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Journeyman: Shards to Stones": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Kilkay's Questline": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Lost Faith (Quest)": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Malaroth Food": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Maps for Prichard": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Meet Shivering Step": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Meet the Fisherman": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Molorai Axes for Finkle": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Old Bonepits Songbook": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Passage off the Island": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Priel Rings for Finkle": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Ripper's Questline": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Stand, Angel!": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Ta'Dah's Shadows": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Captive Artisan": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Captive Artisan (Ripper)": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Eldrich Crystal": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Flame Warder": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Ice Warder": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Island Tomb": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "The Legend of Wishlan": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena I": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena II": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena III": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena IV": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena V": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena VI": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena VII": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Arena VIII": {
+      "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    }
   }
 }

@@ -174,6 +174,7 @@ Only a human may approve the reviewed digest for live apply or resume. Changed s
 - `pages` gives a page the state `removed`, `unobtainable`, or `unused`, with its `source` evidence. Generation shows the notice of `Template:Historical Content` on that page. The notice of an unused page also says that simulated players can name it in chat when its knowledge entry has a zone. The file holds no chat flag: the retired-page commands read it from the clean database.
 - `renames` sends an old title to the current title of the same stable key. `apply-retired-pages` writes the redirect.
 - `splits` lists the current titles of one old page. `apply-retired-pages` writes a disambiguation page.
+- `authored` lists pages that people own although WoWBot wrote their first revision, such as a class or quest article created from a reviewed draft, each with its `source`. The audit skips them, because it treats every other WoWBot creation as generated content.
 
 1. After a game update, run `uv run erenshor wiki audit-retired-pages`. It lists each live page that WoWBot created and generation no longer writes. An unexplained page, one with no record, makes it fail. A pending page has a record that is not live yet.
 2. Record each unexplained page in `content-lifecycle.json`. Use the renamed copies of `skill://auditing-spawn-coverage` for characters. Never record a state that the game files do not show.
@@ -183,9 +184,9 @@ Only a human may approve the reviewed digest for live apply or resume. Changed s
 
 Generation never rewrites prose or templates outside the generated roots. When such text is wrong, or when a page must give up a legacy template before generation can add its root, write a reviewed one-time edit.
 
-1. Write a TOML file under the variant's wiki directory, never in the repository, because it quotes text that people wrote. Each `[[pages]]` entry has a `title`, an edit `summary`, and one or more `[[pages.replace]]` entries with the exact `old` live text and its `new` text.
+1. Write a TOML file under the variant's wiki directory, never in the repository, because it quotes text that people wrote. Each `[[pages]]` entry has a `title`, an edit `summary`, and either one or more `[[pages.replace]]` entries with the exact `old` live text and its `new` text, or the `create` text of a page that does not exist yet. Record each page to create under `authored` in `content-lifecycle.json` first. The command refuses an unrecorded one.
 2. Run `uv run erenshor --dry-run wiki apply-page-edits <file>`. Each `old` text must occur exactly once on the live page. The dry run prints a diff for each page and parses the new text: a script error, a missing template, or a new category without a page blocks the run.
-3. Apply it only after approval: `uv run erenshor wiki apply-page-edits <file>`. Each write is guarded by the revision that the run read, and the run keeps a rollback manifest in `page-edit-deploys/` in the variant's wiki directory. Restore it with `wiki rollback-repo-pages --manifest`.
+3. Apply it only after approval: `uv run erenshor wiki apply-page-edits <file>`. Each edit is guarded by the revision that the run read, and each creation fails if the page appeared after the run read it. The run keeps a rollback manifest in `page-edit-deploys/` in the variant's wiki directory. Restore it with `wiki rollback-repo-pages --manifest`, which lists created pages for deletion instead of deleting them.
 
 ## Interface gadgets and dependent pages
 

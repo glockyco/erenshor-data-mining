@@ -234,7 +234,10 @@ def audit_retired_pages(
     lifecycle: ContentLifecycle,
     creator: str = "WoWBot",
 ) -> RetiredPageReport:
-    """Check every live bot creation and every reviewed old page without writing."""
+    """Check every live bot creation and every reviewed old page without writing.
+
+    A bot creation that the lifecycle records as authored belongs to people and is not retired.
+    """
     parser = TemplateParser()
     identities: dict[str, set[str]] = {}
     for title, source in generated_pages.items():
@@ -242,7 +245,7 @@ def audit_retired_pages(
             identities.setdefault(key, set()).add(title)
 
     created = set(client.list_user_created_pages(creator))
-    retired = created - generated_pages.keys()
+    retired = created - generated_pages.keys() - lifecycle.authored.keys()
     reviewed = (set(lifecycle.pages) | set(lifecycle.renames) | set(lifecycle.splits)) - generated_pages.keys()
     candidates = sorted(retired | reviewed, key=lambda title: (title.casefold(), title))
     targets = {lifecycle.renames[title].current_title for title in candidates if title in lifecycle.renames}

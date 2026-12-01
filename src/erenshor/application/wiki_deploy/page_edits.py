@@ -16,7 +16,7 @@ from erenshor.application.wiki_deploy.articles import parse_problems
 from erenshor.application.wiki_deploy.guarded_edits import GuardedPageEdit
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Collection, Mapping, Sequence
     from pathlib import Path
 
     from erenshor.application.wiki_deploy.manifest import ContentModel
@@ -140,6 +140,15 @@ def plan_page_edits(requests: Sequence[PageEditRequest], client: PageEditClient)
             )
         )
     return tuple(edits)
+
+
+def unrecorded_creations(requests: Sequence[PageEditRequest], authored: Collection[str]) -> tuple[str, ...]:
+    """Return the pages to create that content-lifecycle.json does not record as authored.
+
+    The retired page audit treats an unrecorded page that WoWBot created as generated
+    content that generation no longer writes, and stops every later deploy.
+    """
+    return tuple(request.title for request in requests if request.create is not None and request.title not in authored)
 
 
 def render_problems(edit: GuardedPageEdit, client: PageEditClient) -> tuple[str, ...]:

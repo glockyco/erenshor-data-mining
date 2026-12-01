@@ -15,6 +15,7 @@ from erenshor.application.wiki_deploy.page_edits import (
     parse_page_edit_requests,
     plan_page_edits,
     render_problems,
+    unrecorded_creations,
 )
 
 
@@ -162,6 +163,12 @@ def test_a_page_created_after_planning_keeps_its_text(tmp_path: Path) -> None:
     assert result.failed
     assert result.created == ()
     assert wiki.pages["New Quest"] == "Editor text"
+
+
+def test_only_pages_to_create_must_be_recorded_as_authored() -> None:
+    edit = _request(("{{Enemy}}", ""))
+    assert unrecorded_creations([edit, _create()], authored=()) == ("New Quest",)
+    assert unrecorded_creations([edit, _create()], authored={"New Quest"}) == ()
 
 
 @pytest.mark.parametrize(
