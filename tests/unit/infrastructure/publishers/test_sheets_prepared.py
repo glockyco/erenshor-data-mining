@@ -405,6 +405,13 @@ def test_width_expansion_rejects_overlapping_nonowned_content(publisher: GoogleS
     publisher._service.spreadsheets.assert_not_called()
 
 
+def test_width_expansion_keeps_format_only_neighbor_cells(publisher: GoogleSheetsPublisher) -> None:
+    formatted = {"userEnteredFormat": {"textFormat": {"fontFamily": "Arial"}}}
+    publisher.inspect_workbook.return_value["sheets"]["7"]["cells"]["2:3"] = formatted
+    prepared = publisher.prepare_table("spreadsheet", "items", [["a", "b", "c"], [1, 2, 3], [4, 5, 6]])
+    assert prepared["tabs"][0]["range"]["endColumnIndex"] == 4
+
+
 def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: GoogleSheetsPublisher) -> None:
     native = publisher._service.spreadsheets()
     sheet = {

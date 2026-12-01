@@ -72,6 +72,14 @@ _OUTSIDE_FIELDS = (
 _OWNED_FIELDS = (
     "sheets(properties(sheetId),data(startRow,startColumn,rowData(values(userEnteredValue,textFormatRuns,chipRuns))))"
 )
+_REPLACED_FIELDS = {
+    "userEnteredValue",
+    "textFormatRuns",
+    "chipRuns",
+    "pivotTable",
+    "dataSourceTable",
+    "dataSourceFormula",
+}
 
 
 class GoogleSheetsPublisher:
@@ -1258,7 +1266,8 @@ def _check_owned_footprint(sheet: dict[str, Any], table: dict[str, Any], rows: l
                 f"Cannot prepare '{title}': deleting whole rows would destroy non-owned cell "
                 f"{_a1_cell(title, column, row)} outside the exported table"
             )
-        if start <= row < min(end, old_end) and old_right <= column < right and cell:
+        # Value writes keep formatting and notes, so only content the write replaces blocks growth.
+        if start <= row < min(end, old_end) and old_right <= column < right and cell.keys() & _REPLACED_FIELDS:
             raise ValueError(
                 f"Cannot prepare '{title}': table width expansion overlaps non-owned cell "
                 f"{_a1_cell(title, column, row)}"
