@@ -11,7 +11,6 @@
     {
       "id": "bard.song_capacity",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "BardSong",
       "method": ".ctor",
       "parameters": ["bool", "Skill"],
@@ -21,7 +20,23 @@
     {
       "id": "bard.song_order",
       "mode": "assert",
-      "variants": ["playtest"],
+      "variants": [
+        "main"
+      ],
+      "type": "BardSong",
+      "method": "AddChord",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "BlockStatement",
+        "shape": "{ Chords.Add (_spell); if (Chords.Count > MaxChords) { Chords.RemoveAt (0); } if (FromPlayer) { songManager.AddChordToWindow (Chords.Count - 1, Chords [Chords.Count - 1]); } if (Chords.Count == MaxChords) { return true; } return false; }"
+      }
+    },
+    {
+      "id": "bard.song_order",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "BardSong",
       "method": "AddChord",
       "matcher": "node_shape",
@@ -33,7 +48,6 @@
     {
       "id": "bard.charisma_curve",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "BardSong",
       "method": "CalcCharismaBonus",
       "matcher": "node_shape",
@@ -45,7 +59,6 @@
     {
       "id": "bard.charisma_at_song_base",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "BardSong",
       "method": "ProcessSong",
       "matcher": "node_shape",
@@ -58,7 +71,23 @@
     {
       "id": "bard.charisma_at_song_commit",
       "mode": "assert",
-      "variants": ["playtest"],
+      "variants": [
+        "main"
+      ],
+      "type": "UseSkill",
+      "method": "CommitBardSong",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "InvocationExpression",
+        "shape": "character2.MagicDamageMe (Mathf.RoundToInt ((float)Mathf.Max (1, _song.baseTargDmg) * (_song.calcDissMod * _song.charismaBonus * num)), isPlayer, GameData.DamageType.Magic, MyChar, resistMod, _song.baseTargDmg)"
+      }
+    },
+    {
+      "id": "bard.charisma_at_song_commit",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "UseSkill",
       "method": "CommitBardSong",
       "matcher": "node_shape",
@@ -70,7 +99,6 @@
     {
       "id": "bard.charisma_at_song_commit_ae",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "UseSkill",
       "method": "CommitBardSong",
       "matcher": "node_shape",
@@ -82,7 +110,6 @@
     {
       "id": "bard.aura_charisma",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "Stats",
       "method": "CountStatusEffects",
       "matcher": "node_shape",
@@ -94,7 +121,6 @@
     {
       "id": "bard.hum_repeat",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "UseSkill",
       "method": "Update",
       "matcher": "node_shape",
@@ -106,7 +132,6 @@
     {
       "id": "bard.hum_only_inspiration",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "SongMngr",
       "method": "AddChordToWindow",
       "parameters": ["int", "Spell"],
@@ -120,7 +145,6 @@
     {
       "id": "bard.caesura",
       "mode": "assert",
-      "variants": ["playtest"],
       "type": "UseSkill",
       "method": "DoSkill",
       "matcher": "branch_shape",
@@ -1236,6 +1260,23 @@
     {
       "id": "auction.gear_primary_storage",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayer",
+      "method": "CheckGearProgress",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if ((item.WeaponDmg > 0 && item.ThisWeaponType != Item.WeaponType.TwoHandMelee && item.ThisWeaponType != Item.WeaponType.TwoHandStaff) || ((item.ThisWeaponType == Item.WeaponType.TwoHandMelee || item.ThisWeaponType == Item.WeaponType.TwoHandStaff) && item.ItemLevel - simInvSlot4.MyItem.ItemLevel > 3)) { if (item3.MyItem.ItemLevel < item.ItemLevel && (float)item3.MyItem.ItemLevel < num7 && !CheckRelic (item)) { simInvSlot5 = item3; num7 = item3.MyItem.ItemLevel; } else if (StoredItems.Count < 18) { StoredItems.Add (item); } else { StoredItems [UnityEngine.Random.Range (0, 17)] = item; } } else if (StoredItems.Count < 18) { StoredItems.Add (item); } else { StoredItems [UnityEngine.Random.Range (0, 17)] = item; }"
+      }
+    },
+    {
+      "id": "auction.gear_primary_storage",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayer",
       "method": "CheckGearProgress",
       "matcher": "node_shape",
@@ -1247,6 +1288,23 @@
     {
       "id": "auction.gear_secondary_storage",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayer",
+      "method": "CheckGearProgress",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (item.Shield && simInvSlot3.MyItem.ThisWeaponType != Item.WeaponType.TwoHandMelee && simInvSlot3.MyItem.ThisWeaponType != Item.WeaponType.TwoHandStaff) { if (item3.MyItem.ItemLevel < item.ItemLevel && (float)item3.MyItem.ItemLevel < num7 && !CheckRelic (item) && CheckForUpgradeVsBuildTendency (item, 1, item3.MyItem, item3.Quant)) { simInvSlot5 = item3; num7 = item3.MyItem.ItemLevel; } else if (StoredItems.Count < 18) { StoredItems.Add (item); } else { StoredItems [UnityEngine.Random.Range (0, 17)] = item; } } else if (StoredItems.Count < 18) { StoredItems.Add (item); } else { StoredItems [UnityEngine.Random.Range (0, 17)] = item; }"
+      }
+    },
+    {
+      "id": "auction.gear_secondary_storage",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayer",
       "method": "CheckGearProgress",
       "matcher": "node_shape",
@@ -1258,6 +1316,24 @@
     {
       "id": "auction.gear_bard_secondary_storage",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayer",
+      "method": "CheckGearProgress",
+      "matcher": "branch_shape",
+      "args": {
+        "condition": "MyStats.CharacterClass == GameData.ClassDB.Bard",
+        "branch": "true",
+        "shape": "{ if (item.Instrument) { if (item3.MyItem.ItemLevel < item.ItemLevel && (float)item3.MyItem.ItemLevel < num7 && !CheckRelic (item)) { simInvSlot5 = item3; num7 = item3.MyItem.ItemLevel; } else if (StoredItems.Count < 18) { StoredItems.Add (item); } else { StoredItems [UnityEngine.Random.Range (0, 17)] = item; } } else if (StoredItems.Count < 18) { StoredItems.Add (item); } else { StoredItems [UnityEngine.Random.Range (0, 17)] = item; } }"
+      }
+    },
+    {
+      "id": "auction.gear_bard_secondary_storage",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayer",
       "method": "CheckGearProgress",
       "matcher": "branch_shape",
@@ -1698,6 +1774,24 @@
     {
       "id": "npc.base_resists",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "Stats",
+      "method": "ReturnBaseResitances",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "BlockStatement",
+        "shape": "{ return Mathf.RoundToInt ((float)Level * UnityEngine.Random.Range (0.5f, 1.2f)); }"
+      },
+      "note": "An NPC without hand-set resistances rolls each resist as level x 0.5 to 1.2. Re-implemented by resist_range in src/erenshor/application/processor/npc_spawn.py."
+    },
+    {
+      "id": "npc.base_resists",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "Stats",
       "method": "ReturnBaseResitances",
       "matcher": "node_shape",
@@ -2003,6 +2097,24 @@
     {
       "id": "test_dummy.reset_ac",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "TestDummy",
+      "method": "FixedUpdate",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (cooldown > 0f) { cooldown -= Time.fixedDeltaTime; if (cooldown <= 0f) { StatusEffect[] statusEffects = MyStats.StatusEffects; foreach (StatusEffect obj in statusEffects) { obj.Effect = null; obj.Duration = 0f; obj.fromPlayer = false; } UpdateSocialLog.LogAdd (new ChatLogLine (\"READY\", ChatLogLine.LogType.SystemMessages, \"yellow\")); MyStats.CalcStats (); MyStats.CurrentHP = MyStats.CurrentMaxHP; if (HandSetAC != 0) { MyStats.BaseAC = HandSetAC; MyStats.CurrentAC = HandSetAC; } } }"
+      },
+      "note": "A training dummy resets after its cooldown, recalculates its stats, and gets its hand-set AC again. Stated by the AC note of the character infobox."
+    },
+    {
+      "id": "test_dummy.reset_ac",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "TestDummy",
       "method": "FixedUpdate",
       "matcher": "node_shape",
@@ -2392,6 +2504,23 @@
     {
       "id": "sim.authored_gender",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (actualSim.GetComponent<Inventory> ().isMale) { simPlayerTracking.Gender = \"Male\"; } else { simPlayerTracking.Gender = \"Female\"; }"
+      }
+    },
+    {
+      "id": "sim.authored_gender",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2403,6 +2532,23 @@
     {
       "id": "sim.authored_skin_color",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "AssignmentExpression",
+        "shape": "simPlayerTracking.SkinColor = component.SkinColor"
+      }
+    },
+    {
+      "id": "sim.authored_skin_color",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2414,6 +2560,23 @@
     {
       "id": "sim.authored_rival_flag",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (component.Rival) { simPlayerTracking.Rival = true; }"
+      }
+    },
+    {
+      "id": "sim.authored_rival_flag",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2425,6 +2588,23 @@
     {
       "id": "sim.authored_hair",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (!string.IsNullOrEmpty (component.HairName)) { simPlayerTracking.HairIndex = component.HairName; }"
+      }
+    },
+    {
+      "id": "sim.authored_hair",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2436,6 +2616,23 @@
     {
       "id": "sim.save_level_selects_zone",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "InvocationExpression",
+        "shape": "ZoneAtlas.FindSuitableSpawnZone (simPlayerSaveData.MyLevel)"
+      }
+    },
+    {
+      "id": "sim.save_level_selects_zone",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2447,6 +2644,23 @@
     {
       "id": "sim.authored_hair_color",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "AssignmentExpression",
+        "shape": "simPlayerTracking.HairColor = component.HairColor"
+      }
+    },
+    {
+      "id": "sim.authored_hair_color",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2458,6 +2672,23 @@
     {
       "id": "sim.authored_gm_flag",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (component.IsGMCharacter) { simPlayerTracking.IsGMCharacter = true; }"
+      }
+    },
+    {
+      "id": "sim.authored_gm_flag",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2469,6 +2700,23 @@
     {
       "id": "sim.authored_class",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "AssignmentExpression",
+        "shape": "simPlayerTracking.ClassName = component2.CharacterClass.ClassName"
+      }
+    },
+    {
+      "id": "sim.authored_class",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2491,6 +2739,23 @@
     {
       "id": "sim.authored_seed_load",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayerMngr",
+      "method": "LoadActualSims",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "InvocationExpression",
+        "shape": "SimPlayerDataManager.CheckLoadData (actualSim.GetComponent<NPC> ().NPCName, actualSim.GetComponent<Inventory> ().EquippedItems, actualSim.GetComponent<Stats> ().Level, actualSim.GetComponent<SimPlayer> ().SkillLevel)"
+      }
+    },
+    {
+      "id": "sim.authored_seed_load",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayerMngr",
       "method": "LoadActualSims",
       "matcher": "node_shape",
@@ -2702,6 +2967,24 @@
     {
       "id": "sim.generated_equipment_nonweapon_gate",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayer",
+      "method": "CheckGearProgress",
+      "matcher": "branch_shape",
+      "args": {
+        "condition": "item3.ThisSlotType != Item.SlotType.Primary && item3.ThisSlotType != Item.SlotType.Secondary",
+        "branch": "true",
+        "shape": "{ if (GetClassModItemLvl (item3.MyItem) < GetClassModItemLvl (item) && GetClassModItemLvl (item3.MyItem) < num7 && !CheckRelic (item) && CheckForUpgradeVsBuildTendency (item, 1, item3.MyItem, item3.Quant)) { if (item3 == simInvSlot && !flag2) { simInvSlot5 = item3; num7 = GetClassModItemLvl (item3.MyItem); flag2 = true; } else if (item3 == simInvSlot2 && !flag3) { simInvSlot5 = item3; num7 = GetClassModItemLvl (item3.MyItem); flag3 = true; } else { simInvSlot5 = item3; num7 = GetClassModItemLvl (item3.MyItem); } } continue; }"
+      }
+    },
+    {
+      "id": "sim.generated_equipment_nonweapon_gate",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayer",
       "method": "CheckGearProgress",
       "matcher": "branch_shape",
@@ -2714,6 +2997,23 @@
     {
       "id": "sim.generated_equipment_build_gate",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayer",
+      "method": "CheckForUpgradeVsBuildTendency",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "BlockStatement",
+        "shape": "{ if (MyStats.CharacterClass == GameData.ClassDB.Bard) { return _incoming.GetItemScore (Item.AllStats.Cha, _incomingQual) * 2 + _incoming.GetItemScore (Item.AllStats.Dex, _incomingQual) > _currentEquip.GetItemScore (Item.AllStats.Cha, _currentEquipQual) * 2 + _currentEquip.GetItemScore (Item.AllStats.Dex, _currentEquipQual); } switch (MyBuildTendency) { case BuildTendency.Tank: return _incoming.GetItemScore (Item.AllStats.AC, _incomingQual) + _incoming.GetItemScore (Item.AllStats.HP, _incomingQual) > _currentEquip.GetItemScore (Item.AllStats.HP, _currentEquipQual) + _currentEquip.GetItemScore (Item.AllStats.AC, _currentEquipQual); case BuildTendency.PhysDPS: return _incoming.GetItemScore (Item.AllStats.Dex, _incomingQual) + _incoming.GetItemScore (Item.AllStats.Str, _incomingQual) > _currentEquip.GetItemScore (Item.AllStats.Str, _currentEquipQual) + _currentEquip.GetItemScore (Item.AllStats.Dex, _currentEquipQual); case BuildTendency.IntDPS: return _incoming.GetItemScore (Item.AllStats.Int, _incomingQual) + _incoming.GetItemScore (Item.AllStats.Res, _incomingQual) > _currentEquip.GetItemScore (Item.AllStats.Int, _currentEquipQual) + _currentEquip.GetItemScore (Item.AllStats.Res, _currentEquipQual); case BuildTendency.Heals: return _incoming.GetItemScore (Item.AllStats.Wis, _incomingQual) + _incoming.GetItemScore (Item.AllStats.HP, _incomingQual) > _currentEquip.GetItemScore (Item.AllStats.Wis, _currentEquipQual) + _currentEquip.GetItemScore (Item.AllStats.HP, _currentEquipQual); default: if (_currentEquipQual > 1) { _ = 4; } _ = 10; return _incoming.ItemLevel > _currentEquip.ItemLevel + _currentEquipQual; } }"
+      }
+    },
+    {
+      "id": "sim.generated_equipment_build_gate",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayer",
       "method": "CheckForUpgradeVsBuildTendency",
       "matcher": "node_shape",
@@ -2804,6 +3104,22 @@
     {
       "id": "sim.generated_equipment_assignment",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "SimPlayer",
+      "method": "CheckGearProgress",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "simInvSlot5.MyItem = item;"
+      }
+    },
+    {
+      "id": "sim.generated_equipment_assignment",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "SimPlayer",
       "method": "CheckGearProgress",
       "matcher": "statement_shape",
@@ -3125,6 +3441,23 @@
     {
       "id": "combat.release.trade_items",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "TradeWindow",
+      "method": "CompleteTrade",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "ForeachStatement",
+        "shape": "foreach (Quest item in list3) { List<Item> list4 = new List<Item> (item.GetRequiredItems ()); int count = list4.Count; int num = 0; List<TradeEntry> list5 = CopyTradeEntries (list2); foreach (Item item2 in list4) { for (int j = 0; j < list5.Count; j++) { TradeEntry tradeEntry = list5 [j]; if (tradeEntry.Item == item2 && tradeEntry.HasQuestCount ()) { tradeEntry.ConsumeOneForQuest (); num++; break; } } } if (num == count) { if (item.QuestAvailable ()) { if (!flag) { GameData.PlayerAud.PlayOneShot (GameData.Misc.QuestComplete, GameData.PlayerAud.volume * GameData.SFXVol * GameData.MasterVol); flag = true; } if (!GameData.Misc.LocalChatLog.activeSelf && GameData.UsePrivateWindow) { GameData.Misc.EnableLocalChatLog (); if (GameData.LocalLog.DialogHeader.text != parent.name) { GameData.LocalLog.StartLocalDialog (parent.name, parent.transform.position); } } if (item.GoldOnComplete != 0) { UpdateSocialLog.LogAdd (new ChatLogLine (\"Received a quest reward: \" + item.GoldOnComplete + \" gold!\", ChatLogLine.LogType.SystemMessages, \"green\")); UpdateSocialLog.LocalLogAdd (\"Received a quest reward: \" + item.GoldOnComplete + \" gold!\", \"green\"); GameData.PlayerInv.Gold += item.GoldOnComplete; } if (item.ItemOnComplete != null) { bool flag6 = GameData.PlayerInv.AddItemToInv (item.ItemOnComplete); UpdateSocialLog.LogAdd (new ChatLogLine (\"Received a quest reward: \" + item.ItemOnComplete.ItemName + \"!\", ChatLogLine.LogType.SystemMessages, \"green\")); UpdateSocialLog.LocalLogAdd (\"Received a quest reward: \" + item.ItemOnComplete.ItemName + \"!\", \"green\"); if (!flag6) { GameData.PlayerInv.ForceItemToInv (item.ItemOnComplete); } } GameData.AddExperience (item.XPonComplete, useMod: false); UpdateSocialLog.LogAdd (new ChatLogLine (parent.name + \" says: \" + item.DialogOnSuccess)); UpdateSocialLog.LocalLogAdd (parent.name + \" says: \" + item.DialogOnSuccess); if (!string.IsNullOrEmpty (item.DBName)) { GameData.FinishQuest (item.DBName); } if (item.CompleteOtherQuests.Count > 0) { foreach (Quest completeOtherQuest in item.CompleteOtherQuests) { if (GameData.HasQuest.Contains (completeOtherQuest.DBName)) { GameData.FinishQuest (completeOtherQuest.DBName); } } } if (item.DropInvulnOnHolder) { parent.GetComponent<Character> ().Invulnerable = false; } if (item.KillTurnInHolder) { parent.GetComponent<Stats> ().CurrentHP = -1; } list2 = list5; if (item.OncePerSpawnInstance) { OncePerInstance = true; ReturnRemainingTradeItems (list2); ClearTradeSlots (); CloseWindow (null); return; } if (!item.repeatable) { flag4 = true; } flag5 = true; flag3 = true; break; } UpdateSocialLog.LogAdd (new ChatLogLine (parent.name + \" says: \" + item.DisableText)); UpdateSocialLog.LocalLogAdd (parent.name + \" says: \" + item.DisableText); flag2 = true; } else if (num > 0 && !string.IsNullOrEmpty (item.DialogOnPartialSuccess)) { text = item.DialogOnPartialSuccess; if (item.AssignThisQuestOnPartialComplete) { GameData.AssignQuest (item.DBName); } } }"
+      }
+    },
+    {
+      "id": "combat.release.trade_items",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "TradeWindow",
       "method": "CompleteTrade",
       "matcher": "node_shape",
@@ -3792,6 +4125,23 @@
     {
       "id": "guide.gates.reliquary_claim_loaded",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "GameManager",
+      "method": "LoadReliquary",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "BlockStatement",
+        "shape": "{ ReliquarySave reliquarySave = new ReliquarySave (); string text = \"ReliquaryData\"; string path = Path.Combine (Application.persistentDataPath, text); string path2 = Path.Combine (Path.Combine (Application.persistentDataPath, \"ESSaveData\"), text); string path3 = Path.Combine (Application.persistentDataPath, \"backups\", text + \".bak\"); if (!File.Exists (path2)) { if (File.Exists (path)) { reliquarySave = JsonUtility.FromJson<ReliquarySave> (File.ReadAllText (path)); } else { if (!File.Exists (path3)) { return; } reliquarySave = JsonUtility.FromJson<ReliquarySave> (File.ReadAllText (path3)); } } else { string json = File.ReadAllText (path2); try { reliquarySave = JsonUtility.FromJson<ReliquarySave> (json); } catch { if (File.Exists (path3)) { try { reliquarySave = JsonUtility.FromJson<ReliquarySave> (File.ReadAllText (path3)); } catch { reliquarySave = new ReliquarySave (); } } else { reliquarySave = new ReliquarySave (); } } } GameData.PlanningUI.InitToEmpty (); GameData.PlanningUI.L1.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.L1); GameData.PlanningUI.L2.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.L2); GameData.PlanningUI.L3.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.L3); GameData.PlanningUI.L4.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.L4); GameData.PlanningUI.R1.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.R1); GameData.PlanningUI.R2.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.R2); GameData.PlanningUI.R3.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.R3); GameData.PlanningUI.R4.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.R4); GameData.PlanningUI.Rune1.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.Rune1); GameData.PlanningUI.Rune2.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.Rune2); GameData.PlanningUI.Rune3.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.Rune3); GameData.PlanningUI.Rune4.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.Rune4); GameData.PlanningUI.Rune5.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.Rune5); GameData.PlanningUI.Rune6.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.Rune6); GameData.PlanningUI.StatueBL.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.StatueBL); GameData.PlanningUI.StatueBR.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.StatueBR); GameData.PlanningUI.StatueFL.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.StatueFL); GameData.PlanningUI.StatueFR.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.StatueFR); GameData.PlanningUI.PlanarFern.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.FernStone); GameData.PlanningUI.PlanarBrax.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.BraxStone); GameData.PlanningUI.PlanarVith.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.VithStone); GameData.PlanningUI.PlanarSol.MyItem = GameData.ItemDB.GetItemByID (reliquarySave.SolStone); if (reliquarySave.ReliqClaimed == 1) { GameData.AccountClaimedReliquary = true; } }"
+      }
+    },
+    {
+      "id": "guide.gates.reliquary_claim_loaded",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "GameManager",
       "method": "LoadReliquary",
       "matcher": "node_shape",
@@ -4051,6 +4401,24 @@
     {
       "id": "faction.kill_hits",
       "mode": "assert",
+      "variants": [
+        "main"
+      ],
+      "type": "Character",
+      "method": "DoDeath",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (factionMods.Length != 0) { if (MyNPC.CurrentAggroTarget == GameData.PlayerControl || damagedByPlayerEver) { affectPlayer = true; } if (affectPlayer) { ModifyFaction[] array = factionMods; for (int i = 0; i < array.Length; i++) { array [i].SubmitForModification (); } } }"
+      },
+      "note": "Every death of a character that the player fought or damaged applies its faction changes."
+    },
+    {
+      "id": "faction.kill_hits",
+      "mode": "assert",
+      "variants": [
+        "playtest"
+      ],
       "type": "Character",
       "method": "DoDeath",
       "matcher": "node_shape",
