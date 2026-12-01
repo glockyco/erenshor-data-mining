@@ -63,6 +63,17 @@ class SheetsRequestError(Exception):
         self.uncertain = uncertain
 
 
+# Stored cell content the guard compares. Computed values and formats are left out.
+_OUTSIDE_FIELDS = (
+    "sheets(properties(sheetId),data(startRow,startColumn,rowMetadata,columnMetadata,"
+    "rowData(values(userEnteredValue,userEnteredFormat,note,textFormatRuns,chipRuns,"
+    "dataValidation,pivotTable,dataSourceTable,dataSourceFormula))))"
+)
+_OWNED_FIELDS = (
+    "sheets(properties(sheetId),data(startRow,startColumn,rowData(values(userEnteredValue,textFormatRuns,chipRuns))))"
+)
+
+
 class GoogleSheetsPublisher:
     """Publish data to Google Sheets via Google Sheets API.
 
@@ -772,22 +783,19 @@ class GoogleSheetsPublisher:
             outside.extend(_a1_range(title, *area) for area in regions if area[0] < area[2] and area[1] < area[3])
             if include_tables:
                 owned.append(_a1_range(title, top, left, bottom, right))
-        reads: list[tuple[list[str], str | None]] = [(outside, None)]
+        # A field mask is required: unmasked reads return computed formats for
+        # every empty cell, about 15 MB for the blank rows below the items table.
+        reads = [(outside, _OUTSIDE_FIELDS)]
         if owned:
-            reads.append(
-                (
-                    owned,
-                    "sheets(properties(sheetId),data(startRow,startColumn,"
-                    "rowData(values(userEnteredValue,textFormatRuns,chipRuns))))",
-                )
-            )
+            reads.append((owned, _OWNED_FIELDS))
         for ranges, fields in reads:
             if not ranges:
                 continue
-            arguments: dict[str, Any] = {"spreadsheetId": spreadsheet_id, "ranges": ranges, "includeGridData": True}
-            if fields is not None:
-                arguments["fields"] = fields
-            cells = service.spreadsheets().get(**arguments).execute(num_retries=0)
+            cells = (
+                service.spreadsheets()
+                .get(spreadsheetId=spreadsheet_id, ranges=ranges, includeGridData=True, fields=fields)
+                .execute(num_retries=0)
+            )
             for sheet in cells.get("sheets", []):
                 by_id[sheet["properties"]["sheetId"]].setdefault("data", []).extend(sheet.get("data", []))
         response = _stable_content(response)
@@ -808,8 +816,6 @@ class GoogleSheetsPublisher:
             raise RuntimeError("Nested table preparation is not supported")
         base = self.inspect_workbook(spreadsheet_id, tabs)
         by_title = {sheet["metadata"]["properties"]["title"]: sheet for sheet in base["sheets"].values()}
-        for title, sheet in by_title.items():
-            _reject_unknown_cells(sheet, title)
         batch: list[dict[str, Any]] = []
         selected = []
         sheet_ids: set[int] = set()
@@ -1101,27 +1107,6 @@ def _sheet_snapshot(sheet: dict[str, Any]) -> dict[str, Any]:
         "row_metadata": snapshot["row_metadata"],
         "column_metadata": snapshot["column_metadata"],
     }
-
-
-def _reject_unknown_cells(snapshot: dict[str, Any], sheet_name: str) -> None:
-    supported = {
-        "userEnteredValue",
-        "userEnteredFormat",
-        "note",
-        "textFormatRuns",
-        "chipRuns",
-        "dataValidation",
-        "pivotTable",
-        "dataSourceTable",
-        "dataSourceFormula",
-    }
-    for address, cell in snapshot["cells"].items():
-        for field in cell.keys() - supported:
-            row, column = map(int, address.split(":"))
-            raise ValueError(
-                f"Cannot prepare sheet '{sheet_name}': unsupported {field} at "
-                f"{_a1_cell(sheet_name, column, row)} has no supported RAW-write preservation contract"
-            )
 
 
 def _check_anchor_footprint(sheet: dict[str, Any], requests: list[dict[str, Any]], title: str) -> None:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 from unittest.mock import MagicMock, Mock
 
@@ -448,7 +449,6 @@ def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: Google
                                 "formattedValue": "1",
                                 "effectiveFormat": {"textFormat": {"bold": True}},
                                 "hyperlink": "https://example.invalid",
-                                "futureCellField": {"dataExecutionStatus": "stable user content"},
                             }
                         ]
                     }
@@ -482,7 +482,10 @@ def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: Google
     }
 
     def get(**arguments: object) -> Mock:
-        kind = "metadata" if "ranges" not in arguments else "owned" if "fields" in arguments else "outside"
+        if "ranges" not in arguments:
+            kind = "metadata"
+        else:
+            kind = "outside" if "userEnteredFormat" in str(arguments["fields"]) else "owned"
         request = Mock()
         request.execute.return_value = copy.deepcopy(responses[kind])
         return request
@@ -493,7 +496,6 @@ def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: Google
     assert cell["chipRuns"][0]["chip"]["richLinkProperties"] == {"uri": "file:one", "mimeType": "text/plain"}
     assert cell["dataSourceTable"] == {"dataSourceId": "source"}
     assert cell["dataSourceFormula"] == {"dataSourceId": "formula-source"}
-    assert cell["futureCellField"] == {"dataExecutionStatus": "stable user content"}
     assert not {"effectiveValue", "formattedValue", "effectiveFormat", "hyperlink"} & cell.keys()
     assert captured["sheets"]["7"]["cells"]["1:1"] == owned_cell
     assert captured["sheets"]["8"]["cells"] == {}
@@ -508,11 +510,9 @@ def test_inspection_reads_metadata_and_only_selected_tab_cells(publisher: Google
     assert captured["metadata"]["futureWorkbookField"] == {"dataExecutionStatus": "stable user content"}
     calls = [call.kwargs for call in native.get.call_args_list]
     assert calls[0] == {"spreadsheetId": "spreadsheet"}
-    assert calls[1] == {
-        "spreadsheetId": "spreadsheet",
-        "ranges": ["'items'!A1:H1", "'items'!A5:H12", "'items'!A2:A4", "'items'!D2:H4"],
-        "includeGridData": True,
-    }
+    assert calls[1]["ranges"] == ["'items'!A1:H1", "'items'!A5:H12", "'items'!A2:A4", "'items'!D2:H4"]
+    assert calls[1]["includeGridData"] is True
+    assert not {"effectiveValue", "formattedValue", "effectiveFormat"} & set(re.findall(r"\w+", calls[1]["fields"]))
     assert calls[2]["ranges"] == ["'items'!B2:C4"]
     assert "userEnteredFormat" not in calls[2]["fields"]
     assert len(calls) == 3
@@ -597,19 +597,6 @@ def test_retained_table_column_types_are_checked_after_atomic_write(publisher: G
     with pytest.raises(SheetsRequestError, match="postflight"):
         publisher.execute_prepared(prepared)
     publisher._request.assert_called_once()
-
-
-@pytest.mark.parametrize("selected", [False, True])
-def test_unknown_stable_cell_field_fails_before_approval(publisher: GoogleSheetsPublisher, selected: bool) -> None:
-    base = publisher.inspect_workbook.return_value
-    sheet = base["sheets"]["7"] if selected else copy.deepcopy(base["sheets"]["7"])
-    if not selected:
-        sheet["metadata"]["properties"].update(sheetId=8, title="unselected")
-        base["sheets"]["8"] = sheet
-    sheet["cells"]["5:1"]["futureCellField"] = {"stableIdentity": "editor"}
-    with pytest.raises(ValueError, match="unsupported futureCellField"):
-        publisher.prepare_table("spreadsheet", "items", same_rows())
-    publisher._service.spreadsheets.assert_not_called()
 
 
 def add_unselected_anchor(publisher: GoogleSheetsPublisher, field: str, definition: dict) -> None:
