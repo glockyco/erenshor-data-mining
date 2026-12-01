@@ -315,8 +315,9 @@
   line-height: 1.3;
 }
 
+/* The game leaves its empty stat area above this line. The wiki drops it, because the space shows nothing. */
 .item-tooltip-book-learn {
-  margin-top: 28px;
+  margin-top: 12px;
   font-weight: 600;
 }
 

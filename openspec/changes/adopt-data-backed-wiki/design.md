@@ -246,12 +246,15 @@ Before this decision, the requestor waited 1 second before every request, reads 
 
 Alternative considered: keep fixed delays and lower them. Rejected: a fixed number is a guess that is too slow for one account and too fast for another, and it does not follow when the wiki changes its limits.
 
-### D14. Tooltips show what the game shows
+### D14. Tooltips show what the game shows, presented well
 
-A wiki tooltip shows the lines of the game window that it copies: the item window, the skill book, or the spell details window. A difference is a defect, with two exceptions that the wiki keeps on purpose:
+A wiki tooltip shows the facts, lines and order of the game window that it copies: the item window, the skill book, or the spell details window. Players recognize the window, so a missing or changed fact is a defect. The wiki does not copy the game's presentation defects, such as empty space or misleading layout. Each deliberate difference is listed here:
 
 - An equipment tooltip shows a card for each quality, where the game shows one card for the item in hand.
 - Damage over time reads `/ 3 sec`, where the game reads `/ tick`. The wiki states times in seconds (decided on 2026-06-06).
+- A spell scroll or skill book starts with its learn line, where the game leaves its empty stat area above it.
+
+Game terms stay as the game prints them, such as the spell type `SongDissonance`, because players search for and compare them.
 
 A stance has no icon in the game. The skill book shows the icon of the skill that switches to the stance, and the stance page uses that icon. Generation derives it from the skill and owns it on the page, because no person chooses it. A stance that no skill switches to cannot be entered and gets no page. Reckless is the only such stance: the Planar March update (2026-07-13) removed its skill, and `SkillDB.RecklessStance` is never read.
 
