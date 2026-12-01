@@ -353,6 +353,21 @@
     }
   },
   "renames": {
+    "A Faerie Drone": {
+      "stable_key": "character:faerie drone",
+      "current_title": "Faerie Drone",
+      "source": "Erenshor 0.8 renames the character to Faerie Drone. The article moved there with its history, and the old title redirects."
+    },
+    "Lifeflame Brazier": {
+      "stable_key": "character:sm_prop_brazier_01:vitheosend:246.80:0.52:101.17",
+      "current_title": "Life Flame Brazier",
+      "source": "Erenshor 0.8 renames the character to Life Flame Brazier. The article moved there with its history, and the old title redirects."
+    },
+    "Creeping Waistband": {
+      "stable_key": "item:belt - 44 - creeping waistband",
+      "current_title": "Observer's Waistband",
+      "source": "Erenshor 0.8 renames the item to Observer's Waistband and moves its resource key from level 42 to 44 with the same item ID. The article moved there with its history, and the old title redirects."
+    },
     "Skill Book: Reckless Stance": {
       "stable_key": "item:skillbook - stance - reckless",
       "current_title": "Skill Book: Reckless Strike",
