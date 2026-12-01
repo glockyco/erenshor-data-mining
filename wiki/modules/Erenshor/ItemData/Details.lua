@@ -203,7 +203,8 @@ local function spellArgs(frame, effect)
 		args[target] = value(spell[source])
 	end
 	args.spell_duration_ticks = value((spell.durationSeconds or 0) / 3)
-	local castTenths = math.floor((spell.castTimeSeconds or 0) * 10 + 0.5)
+	-- An activatable casts for the item's own time, which the game's window misstates (design D14).
+	local castTenths = math.floor((effect.castTimeSeconds or spell.castTimeSeconds or 0) * 10 + 0.5)
 	args.cast_time = string.format("%.1f", castTenths / 10)
 	if spell.statusEffectStableKey then
 		args.status_effect_name = ability(spell.statusEffectStableKey)

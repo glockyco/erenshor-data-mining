@@ -19,6 +19,7 @@ _QUALITY_NAMES = dict(
 _TICK_DAMAGE = re.compile(r"^Damage: [0-9]+(?:\.[0-9]+)? / tick$")
 _KNOWN = re.compile(r"^YOU ALREADY KNOW THIS (?:SKILL|SPELL)$")
 _HINTS = re.compile(r"^\(Hold (?:RIGHT MOUSE|CONTROL|DPAD DOWN) for details\)$")
+_CAST_TIME = re.compile(r"^Cast Time: [0-9]+(?:\.[0-9]+)? sec$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,6 +101,41 @@ def normalize_damage(line: ObservedLine) -> ObservedLine:
         raise ValueError(f"Damage units cross differently styled spans: {line.text}")
     spans[-1] = Span(tail.text.removesuffix(" / tick") + " / 3 sec", tail.tone, tail.italic)
     return ObservedLine(line.source, line.field, line.index, tuple(spans))
+
+
+def item_cast_time(details: list[ObservedLine], seconds: str) -> list[ObservedLine]:
+    """Apply D14: an activatable casts for the item's own time, which the details window misstates.
+
+    The window prints the spell's charge time, or nothing when the item also has a worn
+    effect. The wiki prints the item's time after the damage row, or after the spell line.
+    """
+    wanted = f"Cast Time: {seconds} sec"
+    lines = list(details)
+    for index, line in enumerate(lines):
+        if _CAST_TIME.fullmatch(line.text):
+            tone = line.spans[0].tone if line.spans else Tone.NORMAL
+            lines[index] = ObservedLine(line.source, line.field, line.index, (Span(wanted, tone),))
+            return lines
+    anchor = max(
+        (index for index, line in enumerate(lines) if line.text.startswith(("Damage:", "Spell Line:"))),
+        default=None,
+    )
+    if anchor is None:
+        raise ValueError("Item spell details have no spell line to place the cast time after")
+    source = lines[anchor]
+    lines.insert(anchor + 1, ObservedLine(source.source, source.field, 0, label(wanted)))
+    return lines
+
+
+def item_worn_line(window: list[ObservedLine], spell_name: str) -> list[ObservedLine]:
+    """Apply D14: show the worn effect that the item window hides behind an activatable."""
+    click = [index for index, line in enumerate(window) if line.field == "ClickSpell"]
+    if not click:
+        raise ValueError("Item window has no activatable line for the worn effect to follow")
+    first = window[click[0]]
+    tone = first.spans[0].tone if first.spans else Tone.NORMAL
+    worn = ObservedLine(first.source, "ClickSpell", 0, (Span(f"Worn Effect: {spell_name}", tone),))
+    return [*window[: click[-1] + 1], worn, *window[click[-1] + 1 :]]
 
 
 def line_differences(

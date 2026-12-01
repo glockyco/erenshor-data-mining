@@ -301,7 +301,11 @@ class EntityPageGenerator(PageGenerator):
             return _make_proc(item.bow_effect_stable_key, chance, "Attack")
 
         if item.item_effect_on_click_stable_key:
-            return _make_proc(item.item_effect_on_click_stable_key, "", "Activatable")
+            proc = _make_proc(item.item_effect_on_click_stable_key, "", "Activatable")
+            worn = _make_proc(item.worn_effect_stable_key, "", "Worn") if item.worn_effect_stable_key else None
+            if proc is not None and worn is not None:
+                proc.worn_link = worn.proc_link
+            return proc
 
         if item.worn_effect_stable_key:
             return _make_proc(item.worn_effect_stable_key, "", "Worn")

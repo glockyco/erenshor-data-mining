@@ -253,6 +253,8 @@ A wiki tooltip shows the facts, lines and order of the game window that it copie
 - An equipment tooltip shows a card for each quality, where the game shows one card for the item in hand.
 - Damage over time reads `/ 3 sec`, where the game reads `/ tick`. The wiki states times in seconds (decided on 2026-06-06).
 - A spell scroll or skill book starts with its learn line, where the game leaves its empty stat area above it.
+- An item's activatable shows the cast time that clicking the item takes, the item's own cast time. The game's details window prints the spell's charge time instead, or no cast time when the item also has a worn effect (decided on 2026-12-01).
+- An item with both an activatable and a worn effect shows both lines. The game's window shows only the activatable, although the worn effect applies (decided on 2026-12-01).
 
 Game terms stay as the game prints them, such as the spell type `SongDissonance`, because players search for and compare them.
 

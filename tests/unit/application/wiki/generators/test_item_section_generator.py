@@ -159,6 +159,39 @@ def test_weapon_tooltip_args_are_display_ready(class_display: ClassDisplayNameSe
     assert "|classes=Stormcaller\n" in result
 
 
+def test_activatable_shows_the_item_cast_time_and_its_hidden_worn_effect(
+    class_display: ClassDisplayNameService,
+) -> None:
+    item = Item(
+        stable_key="item:clarity",
+        item_name="Helmet of Clarity",
+        required_slot="Head",
+        item_effect_on_click_stable_key="spell:meditate",
+        worn_effect_stable_key="spell:flow",
+        spell_cast_time=380.0,
+    )
+    meditate = Spell(stable_key="spell:meditate", spell_name="Meditative Trance", display_name="Meditative Trance")
+    meditate.spell_charge_time = 420.0
+    enriched = EnrichedItemData(
+        item=item,
+        stats=[ItemStats(item_stable_key=item.stable_key, quality="Standard")],
+        classes=[],
+        proc=ProcInfo(
+            proc_link=AbilityLink(page_title="Meditative Trance", display_name="Meditative Trance", image_name="M"),
+            description="",
+            proc_chance="",
+            proc_style="Activatable",
+            spell=meditate,
+            worn_link=AbilityLink(page_title="Flow", display_name="Flow", image_name="Flow", stable_key="spell:flow"),
+        ),
+    )
+
+    result = ItemSectionGenerator(class_display=class_display).generate_template(enriched, "Helmet of Clarity")
+
+    assert "|proc_cast_time=6.3\n" in result
+    assert "|worn_spell_name={{AbilityLink|stablekey=spell:flow}}\n" in result
+
+
 @pytest.mark.parametrize("slot", ["Primary", "Head", "Charm"])
 def test_item_class_restrictions_accept_new_classes_and_database_names(
     slot: str, class_display: ClassDisplayNameService

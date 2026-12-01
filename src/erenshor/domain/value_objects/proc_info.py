@@ -30,3 +30,4 @@ class ProcInfo:
     proc_chance: str  # Proc chance percentage as string (e.g., "75")
     proc_style: str  # Style: "Attack", "Bash", "Cast", "Worn", "Activatable"
     spell: Spell | None = None  # Full spell entity for detailed tooltip display
+    worn_link: AbilityLink | None = None  # Worn effect of an item whose shown effect is its activatable

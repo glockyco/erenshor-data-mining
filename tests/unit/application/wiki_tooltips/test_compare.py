@@ -1,5 +1,7 @@
 from erenshor.application.wiki_tooltips.compare import (
     ObservedLine,
+    item_cast_time,
+    item_worn_line,
     line_differences,
     normalize_damage,
     viewer_exclusion,
@@ -36,3 +38,23 @@ def test_book_requirement_remains_visible_without_known_state() -> None:
     requirement = ObservedLine(source, "ReqLvl", 1, (Span("Required Level: 5", Tone.NORMAL),))
     assert viewer_exclusion(known, level_scaled_mana=False) == "viewer book knowledge"
     assert viewer_exclusion(requirement, level_scaled_mana=False) is None
+
+
+def test_item_cast_time_replaces_or_adds_the_cast_time_line() -> None:
+    shown = [line("Spell Line: Generic"), line("Cast Time: 4.0 sec"), line("Resist Type: Magic")]
+    assert [entry.text for entry in item_cast_time(shown, "0.0")][1] == "Cast Time: 0.0 sec"
+    hidden = [line("Spell Line: Generic"), line("Stuns Target")]
+    assert [entry.text for entry in item_cast_time(hidden, "6.3")] == [
+        "Spell Line: Generic",
+        "Cast Time: 6.3 sec",
+        "Stuns Target",
+    ]
+
+
+def test_item_worn_line_follows_the_activatable_lines() -> None:
+    window = [
+        ObservedLine("w", "Lore", 1, (Span("A helm", Tone.NORMAL),)),
+        ObservedLine("w", "ClickSpell", 1, (Span("Activatable: Meditative Trance", Tone.NORMAL),)),
+        ObservedLine("w", "ClickSpell", 2, (Span("Must Equip to Cast", Tone.NORMAL),)),
+    ]
+    assert [entry.text for entry in item_worn_line(window, "Flow")][-1] == "Worn Effect: Flow"

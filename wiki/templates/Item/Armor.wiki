@@ -39,6 +39,7 @@
 --></div>
 {{#if:{{{description|}}}|<div class="item-tooltip-description">{{{description|}}}</div>}}<!--
 -->{{#ifeq:{{{proc_style|}}}|Activatable|<div class="item-tooltip-activatable-name">Activatable: {{{proc_spell_name|}}}</div>{{#if:{{{must_equip|}}}|<div class="item-spell-flag">Must Equip to Cast</div>}}}}<!--
+-->{{#if:{{{worn_spell_name|}}}|<div class="item-tooltip-worn-name">Worn Effect: {{{worn_spell_name}}}</div>}}<!--
 -->{{#if:{{{proc_chance|}}}|<div class="item-tooltip-proc-name">{{{proc_chance}}}% chance on CAST:<br>{{{proc_spell_name|}}}</div>}}<!--
 -->{{#ifeq:{{{proc_style|}}}|Worn|<div class="item-tooltip-worn-name">Worn Effect: {{{proc_spell_name|}}}</div><div class="item-tooltip-proc-usage">Effect applied once item is equipped.</div>}}
 |}

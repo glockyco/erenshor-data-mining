@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sqlite3
 from collections import Counter, defaultdict
@@ -22,6 +23,8 @@ from erenshor.application.wiki.services.storage import WikiStorage
 from erenshor.application.wiki_tooltips.capture import reconcile
 from erenshor.application.wiki_tooltips.compare import (
     ObservedLine,
+    item_cast_time,
+    item_worn_line,
     label,
     line_differences,
     lines_for,
@@ -423,12 +426,38 @@ def _adjacent_item_details(card: _Node) -> list[_Node]:
     return details
 
 
-def _item(actual: _Node, entry: dict[str, Any], exclusions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def item_click_facts(database: Path) -> dict[str, tuple[str, str | None]]:
+    """Return each activatable item's real cast time and the game name of its worn effect."""
+    with closing(sqlite3.connect(database)) as connection:
+        rows = connection.execute(
+            "SELECT i.stable_key, i.spell_cast_time, w.spell_name FROM items i "
+            "LEFT JOIN spells w ON w.stable_key = i.worn_effect_stable_key "
+            "WHERE i.item_effect_on_click_stable_key IS NOT NULL"
+        ).fetchall()
+    return {key: (f"{math.floor((ticks or 0) / 6 + 0.5) / 10:.1f}", worn) for key, ticks, worn in rows}
+
+
+def _item(
+    actual: _Node,
+    entry: dict[str, Any],
+    exclusions: list[dict[str, Any]],
+    click: tuple[str, str | None] | None,
+) -> list[dict[str, Any]]:
     key = entry["stable_key"]
     exclusion_start = len(exclusions)
     expected = _item_field_lines(_expected_fields(entry, key, exclusions))
+    if click is not None and click[1] is not None:
+        expected = item_worn_line(expected, click[1])
+        exclusions.append(
+            {"key": key, "line": f"Worn Effect: {click[1]}", "reason": "D14 worn effect beside activatable"}
+        )
     if entry.get("details"):
         details = _expected_fields(entry["details"], key, exclusions)
+        if click is not None:
+            changed = item_cast_time(details, click[0])
+            if changed != details:
+                exclusions.append({"key": key, "line": f"Cast Time: {click[0]} sec", "reason": "D14 item cast time"})
+            details = changed
         expected.extend(line for line in details if line.field == "SpellDetailsName")
         expected.extend(line for line in details if line.field != "SpellDetailsName")
     actual_lines = [
@@ -502,6 +531,7 @@ def compare(paths: ParityPaths, base_url: str) -> dict[str, Any]:
         raise ValueError(f"Game evidence does not represent complete clean database build {build}")
     entries = evidence["entries"]
     exclusions = reconcile(paths.database, entries)
+    click_facts = item_click_facts(paths.database)
     if evidence.get("exclusions") != exclusions:
         raise ValueError("Game evidence exclusions do not match the clean database")
     wanted = expected_coverage(entries, exclusions)
@@ -546,7 +576,9 @@ def compare(paths: ParityPaths, base_url: str) -> dict[str, Any]:
                                         "reason": "D14 separate equipment card",
                                     }
                                 )
-                            result = _item(cards[quality] if quality else node, entry, expected_differences)
+                            result = _item(
+                                cards[quality] if quality else node, entry, expected_differences, click_facts.get(key)
+                            )
                             coverage["item_cards"] += 1
                             if result:
                                 findings.append({"key": key, "page": title, "quality": quality, "differences": result})

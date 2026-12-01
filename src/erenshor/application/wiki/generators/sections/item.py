@@ -295,14 +295,30 @@ class ItemSectionGenerator(SectionGeneratorBase):
             return safe_str(item.bow_range or 0)
         return "1"
 
+    @staticmethod
+    def _effect_cast_time(enriched: EnrichedItemData, spell_cast_time: str) -> str:
+        """Return the cast time an item's shown effect really takes.
+
+        Clicking an item casts its spell for the item's own cast time (ItemIcon passes
+        SpellCastTime to CastSpell.StartSpell), which the game's details window misstates
+        (design D14). A worn effect is never cast.
+        """
+        style = enriched.proc.proc_style if enriched.proc else ""
+        if style == "Worn":
+            return ""
+        if style == "Activatable":
+            return f"{math.floor((enriched.item.spell_cast_time or 0) / 6 + 0.5) / 10:.1f}"
+        return spell_cast_time
+
     def _build_proc_tooltip_context(self, enriched: EnrichedItemData) -> dict[str, str]:
         proc = enriched.proc
         spell = proc.spell if proc else None
         context = self._build_spell_details_context(spell, prefix="proc")
-        if enriched.item.worn_effect_stable_key:
-            context["proc_cast_time"] = ""
+        context["proc_cast_time"] = self._effect_cast_time(enriched, context["proc_cast_time"])
         context["proc_style"] = safe_str(proc.proc_style) if proc else ""
         context["proc_chance"] = safe_str(proc.proc_chance) if proc else ""
+        # The game hides a worn effect behind an activatable one (design D14).
+        context["worn_spell_name"] = str(proc.worn_link) if proc and proc.worn_link else ""
         return context
 
     # ------------------------------------------------------------------
@@ -435,6 +451,7 @@ class ItemSectionGenerator(SectionGeneratorBase):
         display_name = item.item_name or item.display_name or ""
         effect_spell = enriched.proc.spell if enriched.proc else None
         spell_details = self._build_spell_details_context(effect_spell, prefix="effect")
+        spell_details["effect_cast_time"] = self._effect_cast_time(enriched, spell_details["effect_cast_time"])
 
         consumable_context = {
             "icon": item_image_file(item),
@@ -492,6 +509,7 @@ class ItemSectionGenerator(SectionGeneratorBase):
         display_name = item.item_name or item.display_name or ""
         spell = enriched.proc.spell if enriched.proc else None
         spell_details = self._build_spell_details_context(spell, prefix="effect")
+        spell_details["effect_cast_time"] = self._effect_cast_time(enriched, spell_details["effect_cast_time"])
 
         if enriched.proc:
             spell_details["effect_style"] = safe_str(enriched.proc.proc_style)

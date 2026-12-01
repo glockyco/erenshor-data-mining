@@ -13,6 +13,7 @@ from erenshor.application.wiki_lua.items import ItemDataRepository, _item_kind, 
 from erenshor.application.wiki_lua.lua_writer import module_text
 from erenshor.application.wiki_lua.views import native_reference
 from erenshor.domain.value_objects.wiki_filename import picture_file_title
+from erenshor.shared.game_constants import ticks_to_seconds
 
 if TYPE_CHECKING:
     from erenshor.domain.entities.item import Item
@@ -110,6 +111,9 @@ def _effects(item: Item) -> list[dict[str, object]]:
             chance = getattr(item, chance_attribute)
             if chance is not None:
                 row["chance"] = chance
+        if kind == "clickEffect":
+            # Clicking casts for the item's own time, not the spell's (design D14).
+            row["castTimeSeconds"] = ticks_to_seconds(item.spell_cast_time or 0)
         effects.append(row)
     return effects
 

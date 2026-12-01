@@ -44,6 +44,7 @@ local LEGACY_FIELDS = {
 	"description",
 	"classes",
 	"proc_style",
+	"worn_spell_name",
 	"proc_chance",
 	"proc_spell_icon",
 	"proc_spell_name",
