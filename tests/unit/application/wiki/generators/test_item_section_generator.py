@@ -522,6 +522,18 @@ def test_item_source_shows_only_the_chance_of_each_world_drop() -> None:
     assert "enemy level" not in result
 
 
+@pytest.mark.parametrize(
+    ("flags", "sold"),
+    [({}, True), ({"no_trade_no_destroy": 1}, False), ({"player_cannot_sell": 1}, False)],
+)
+def test_sell_price_only_for_items_a_vendor_buys(flags: dict[str, int], sold: bool) -> None:
+    item = Item(stable_key="item:test", item_name="Test", item_value=5000, sell_value=3250, **flags)
+    text = ItemSectionGenerator().generate_template(
+        EnrichedItemData(item=item, stats=[], classes=[], sources=SourceInfo()), "Test"
+    )
+    assert ("|sell=3250\n" in text) == sold
+
+
 def test_vendor_entry_names_its_zone_without_conditions() -> None:
     item = Item(stable_key="item:test", item_name="Test")
     fact = replace(

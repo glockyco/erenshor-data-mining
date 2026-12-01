@@ -749,7 +749,10 @@ class ItemSectionGenerator(SectionGeneratorBase):
             "relatedquest": quest_requirements_str,
             "componentfor": fold_long_list(component_for_str),
             "buy": safe_str(item.item_value) if item.item_value else "",
-            "sell": safe_str(item.sell_value) if item.sell_value else "",
+            # Vendors refuse items the game marks unsellable, so they have no sell price.
+            "sell": safe_str(item.sell_value)
+            if item.sell_value and not item.no_trade_no_destroy and not item.player_cannot_sell
+            else "",
             "taughtspell": taughtspell,
             "taughtskill": taughtskill,
             "guaranteeddrops": self._format_guaranteed_drops(enriched),
