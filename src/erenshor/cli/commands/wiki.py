@@ -936,10 +936,13 @@ def apply_page_edits_command(
     ctx: typer.Context,
     edits_file: Annotated[
         Path,
-        typer.Argument(help="TOML file of reviewed edits: pages with a title, a summary, and exact text replacements."),
+        typer.Argument(
+            help="TOML file of reviewed edits: pages with a title, a summary, and exact text replacements"
+            " or the text of a page to create."
+        ),
     ],
 ) -> None:
-    """Apply reviewed one-time text edits of live pages with revision guards."""
+    """Apply reviewed one-time text edits and new pages with revision guards."""
     cli_ctx: CLIContext = ctx.obj
     wiki_dir = cli_ctx.config.variants[cli_ctx.variant].resolved_wiki(cli_ctx.repo_root)
     reader = create_readonly_mediawiki_client(cli_ctx)
@@ -976,6 +979,8 @@ def apply_page_edits_command(
     console.print(f"Manifest: {result.manifest_path}", markup=False)
     for title in result.edited:
         console.print(f"[green]Edited[/green] {escape(title)}")
+    for title in result.created:
+        console.print(f"[green]Created[/green] {escape(title)}")
     for conflict in result.conflicts:
         console.print(f"[yellow]Changed after review[/yellow] {escape(conflict)}")
     if result.stopped:

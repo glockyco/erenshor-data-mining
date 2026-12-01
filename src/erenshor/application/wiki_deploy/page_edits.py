@@ -3,6 +3,7 @@
 A one-time edit changes text that people own, for example a wrong sentence
 that generation cannot reach. Each edit names the exact live text it replaces,
 so a page that changed since the review fails instead of being overwritten.
+A reviewed new page names its whole text instead and fails if the page exists.
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ class PageEditRequest:
     title: str
     summary: str
     replacements: tuple[TextReplacement, ...]
+    create: str | None = None
 
 
 class PageEditClient(Protocol):
@@ -48,9 +50,9 @@ class PageEditClient(Protocol):
 def load_page_edit_requests(path: Path) -> tuple[PageEditRequest, ...]:
     """Read the reviewed edits of a TOML file.
 
-    Each ``[[pages]]`` entry has a ``title``, an edit ``summary``, and one or
-    more ``[[pages.replace]]`` entries with the exact ``old`` text and its
-    ``new`` text.
+    Each ``[[pages]]`` entry has a ``title``, an edit ``summary``, and either
+    one or more ``[[pages.replace]]`` entries with the exact ``old`` text and
+    its ``new`` text, or the ``create`` text of a page that does not exist yet.
     """
     return parse_page_edit_requests(path.read_bytes(), source=str(path))
 
@@ -69,6 +71,14 @@ def parse_page_edit_requests(content: bytes, *, source: str) -> tuple[PageEditRe
             raise PageEditError(f"{source}: a page has no title")
         if not isinstance(summary, str) or not summary.strip():
             raise PageEditError(f"{source}: {title} has no summary")
+        create = page.get("create")
+        if create is not None:
+            if not isinstance(create, str) or not create.strip():
+                raise PageEditError(f"{source}: {title} has an empty create text")
+            if page.get("replace"):
+                raise PageEditError(f"{source}: {title} both creates and replaces text")
+            requests.append(PageEditRequest(title, summary, (), create))
+            continue
         replacements: list[TextReplacement] = []
         for replacement in page.get("replace") or []:
             old, new = replacement.get("old"), replacement.get("new")
@@ -76,7 +86,7 @@ def parse_page_edit_requests(content: bytes, *, source: str) -> tuple[PageEditRe
                 raise PageEditError(f"{source}: {title} has a replacement without a changed text")
             replacements.append(TextReplacement(old, new))
         if not replacements:
-            raise PageEditError(f"{source}: {title} has no [[pages.replace]]")
+            raise PageEditError(f"{source}: {title} has no [[pages.replace]] and no create text")
         requests.append(PageEditRequest(title, summary, tuple(replacements)))
     titles = [request.title for request in requests]
     if len(set(titles)) != len(titles):
@@ -85,12 +95,31 @@ def parse_page_edit_requests(content: bytes, *, source: str) -> tuple[PageEditRe
 
 
 def plan_page_edits(requests: Sequence[PageEditRequest], client: PageEditClient) -> tuple[GuardedPageEdit, ...]:
-    """Apply each replacement to the live text, which must hold each old text exactly once."""
+    """Apply each replacement to the live text, which must hold each old text exactly once.
+
+    A page to create must not exist. Its creation is guarded from the time of this snapshot.
+    """
     snapshots = client.get_page_snapshots([request.title for request in requests])
     edits: list[GuardedPageEdit] = []
     for request in requests:
         snapshot = snapshots.get(request.title)
-        if snapshot is None or snapshot.source_text is None or snapshot.revision is None:
+        if snapshot is None:
+            raise PageEditError(f"{request.title} has no snapshot")
+        if request.create is not None:
+            if snapshot.revision is not None:
+                raise PageEditError(f"{request.title} already exists")
+            edits.append(
+                GuardedPageEdit(
+                    request.title,
+                    request.summary,
+                    request.create,
+                    "",
+                    None,
+                    start_timestamp=snapshot.start_timestamp,
+                )
+            )
+            continue
+        if snapshot.source_text is None or snapshot.revision is None:
             raise PageEditError(f"{request.title} does not exist")
         if snapshot.content_model not in ("wikitext", "Scribunto", "sanitized-css"):
             raise PageEditError(f"{request.title} has an unsupported or missing content model")
@@ -115,7 +144,9 @@ def plan_page_edits(requests: Sequence[PageEditRequest], client: PageEditClient)
 
 def render_problems(edit: GuardedPageEdit, client: PageEditClient) -> tuple[str, ...]:
     """Return what the new text would break on the page that the live text does not."""
-    live_categories = frozenset(
-        category.title for category in client.parse_wikitext(edit.title, edit.original).categories
+    live_categories = (
+        frozenset(category.title for category in client.parse_wikitext(edit.title, edit.original).categories)
+        if edit.revision is not None
+        else frozenset()
     )
     return parse_problems(client.parse_wikitext(edit.title, edit.content), live_categories)

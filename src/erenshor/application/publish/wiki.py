@@ -481,12 +481,15 @@ def prepare(ctx: CLIContext, selection: dict[str, Any], run_dir: Path) -> list[d
             if request.title != canonical_title:
                 raise ValueError(f"Prose edit title {request.title!r} is not canonical. Use {canonical_title!r}")
         prose = plan_page_edits(requests, reader)
+        if any(edit.revision is None for edit in prose):
+            raise ValueError("Prose edits change existing pages. Create pages with wiki apply-page-edits")
         projections = {edit.title: edit for edit in prose}
         for title in chosen.article_titles:
             snapshot = cache[title]
             edit = projections.get(title)
             if edit is not None and (
                 snapshot.revision is None
+                or edit.revision is None
                 or snapshot.revision.revision_id != edit.revision.revision_id
                 or snapshot.source_text != edit.original
             ):
@@ -564,6 +567,7 @@ def prepare(ctx: CLIContext, selection: dict[str, Any], run_dir: Path) -> list[d
             snapshot = _snapshots(reader, [edit.title])[edit.title]
             if (
                 snapshot.revision is None
+                or edit.revision is None
                 or snapshot.revision.revision_id != edit.revision.revision_id
                 or snapshot.source_text != edit.original
             ):

@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 from tests.fakes.mediawiki import MediaWikiFake
 
+from erenshor.application.wiki_deploy.guarded_edits import apply_guarded_edits
+from erenshor.application.wiki_deploy.manifest import read_repo_page_manifest
 from erenshor.application.wiki_deploy.page_edits import (
     PageEditError,
     PageEditRequest,
@@ -31,6 +33,7 @@ def test_replacements_apply_in_order_to_the_live_text() -> None:
 
     assert edit.content == "[[Category:Treasure Hunting]]\n"
     assert edit.original == "[[Category:Treasure Hunting]]\n{{Enemy}}\n{{Enemy Stats}}"
+    assert edit.revision is not None
     assert edit.revision.revision_id == 1
     assert edit.summary == "Replace the legacy blocks"
 
@@ -116,3 +119,59 @@ def test_one_time_edits_refuse_unknown_content_model(content_model: str | None) 
 
     with pytest.raises(PageEditError, match="unsupported or missing content model"):
         plan_page_edits([request], wiki)
+
+
+def _create(text: str = "'''New Quest''' is a quest.\n[[Category:Quests]]") -> PageEditRequest:
+    return PageEditRequest("New Quest", "Create the quest page", (), text)
+
+
+def test_a_new_page_is_created_and_recorded_without_a_rollback_text(tmp_path: Path) -> None:
+    wiki = MediaWikiFake()
+    wiki.put_page("Category:Quests", "Quest pages")
+    [edit] = plan_page_edits([_create()], wiki)
+    assert render_problems(edit, wiki) == ()
+
+    result = apply_guarded_edits([edit], repo_root=tmp_path, run_dir=tmp_path / "run", client=wiki)
+
+    assert not result.failed
+    assert (result.created, result.edited) == (("New Quest",), ())
+    assert wiki.pages["New Quest"] == "'''New Quest''' is a quest.\n[[Category:Quests]]"
+    [entry] = read_repo_page_manifest(result.manifest_path).entries
+    assert (entry.deploy_action, entry.old_revision_id, entry.rollback_text_source) == ("created", None, None)
+
+
+def test_a_new_page_reports_a_category_without_a_page() -> None:
+    [edit] = plan_page_edits([_create()], MediaWikiFake())
+    assert render_problems(edit, MediaWikiFake()) == ("category without a page: Category:Quests",)
+
+
+def test_a_page_to_create_that_exists_fails() -> None:
+    wiki = MediaWikiFake()
+    wiki.put_page("New Quest", "Editor text")
+    with pytest.raises(PageEditError, match="New Quest already exists"):
+        plan_page_edits([_create()], wiki)
+
+
+def test_a_page_created_after_planning_keeps_its_text(tmp_path: Path) -> None:
+    wiki = MediaWikiFake()
+    [edit] = plan_page_edits([_create()], wiki)
+    wiki.put_page("New Quest", "Editor text")
+
+    result = apply_guarded_edits([edit], repo_root=tmp_path, run_dir=tmp_path / "run", client=wiki)
+
+    assert result.failed
+    assert result.created == ()
+    assert wiki.pages["New Quest"] == "Editor text"
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ('create = "Text"\n[[pages.replace]]\nold = "a"\nnew = "b"\n', "both creates and replaces"),
+        ('create = "  "\n', "empty create text"),
+    ],
+)
+def test_an_edit_file_with_an_invalid_create_fails(entry: str, message: str) -> None:
+    content = f'[[pages]]\ntitle = "New Quest"\nsummary = "s"\n{entry}'.encode()
+    with pytest.raises(PageEditError, match=message):
+        parse_page_edit_requests(content, source="edits.toml")
