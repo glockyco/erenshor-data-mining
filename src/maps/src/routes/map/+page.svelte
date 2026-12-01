@@ -123,7 +123,8 @@
     // Search state
     let searchOpen = $state(false);
     let searchInitialQuery = $state('');
-    let searchHighlightPositions = $state<{ position: [number, number]; stableKey: string }[]>([]);
+    // `focus` marks the positions the camera fits, so far-off auction brokers stay highlighted but out of the frame.
+    let searchHighlightPositions = $state<{ position: [number, number]; stableKey: string; focus: boolean }[]>([]);
     // Set of hovered spawn point stable keys (brighter rings). Single-key
     // hover (enemy/NPC popups) passes one string; item hover passes multiple.
     let hoveredSpawnKeys = $state<Set<string> | null>(null);
@@ -317,9 +318,11 @@
     async function resolveAndApplyHighlight(result: SearchResult): Promise<void> {
         const highlight = await resolveHighlight(result, searchIndex);
         if (highlight.type === 'positions') {
+            const focusKeys = new Set(highlight.focusKeys ?? highlight.stableKeys);
             searchHighlightPositions = highlight.positions.map((pos, i) => ({
                 position: pos,
-                stableKey: highlight.stableKeys[i]
+                stableKey: highlight.stableKeys[i],
+                focus: focusKeys.has(highlight.stableKeys[i])
             }));
         } else {
             searchHighlightPositions = [];
@@ -444,7 +447,7 @@
     function handleFocusAll(rightPaddingOverride?: number): void {
         if (searchHighlightPositions.length === 0) return;
 
-        const positions = searchHighlightPositions.map((p) => p.position);
+        const positions = searchHighlightPositions.filter((p) => p.focus).map((p) => p.position);
         let minX = Infinity,
             minY = Infinity,
             maxX = -Infinity,
@@ -509,7 +512,7 @@
         if (selection.type === 'search-not-found') return null;
 
         if (selection.type === 'search' && searchHighlightPositions.length > 0) {
-            const positions = searchHighlightPositions.map((p) => p.position);
+            const positions = searchHighlightPositions.filter((p) => p.focus).map((p) => p.position);
             let minX = Infinity,
                 minY = Infinity,
                 maxX = -Infinity,

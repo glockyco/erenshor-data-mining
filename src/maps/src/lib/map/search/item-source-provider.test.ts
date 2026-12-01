@@ -20,7 +20,21 @@ describe('canonical ItemSearchProvider', () => {
             presentation: 'source', members: [row], markers: [marker], unlocated: [], entries: [] }]);
         expect(JSON.parse(JSON.stringify(provider.getSourcesForItem(row.itemStableKey)[0].row.provenance))).toEqual(fact);
         expect(result).toMatchObject({ hasKnownSource: true, zoneCount: 1, sourceCounts: { droppers: 1 } });
-        expect(provider.resolveHighlight(result)).toEqual({ type: 'positions', positions: [[10, 30]], stableKeys: ['spawn:fixture'] });
+        expect(provider.resolveHighlight(result)).toEqual({ type: 'positions', positions: [[10, 30]],
+            stableKeys: ['spawn:fixture'], focusKeys: ['spawn:fixture'] });
+    });
+
+    it('frames dropper markers without the auction brokers, and brokers only when nothing else is located', () => {
+        const broker: WorldEnemy = { ...marker, stableKey: 'spawn:broker', position: { x: 900, y: 900 }, worldPosition: [900, 900] };
+        const auction = source(acquisition({ source_key: 'auction', kind: 'auction_house',
+            locations: [location({ marker_stable_key: 'spawn:broker' })] }));
+        const drop = source(acquisition({ source_key: 'drop', locations: [location()] }));
+        const both = new ItemSearchProvider([auction, drop], [marker, broker], [], [], []);
+        expect(both.resolveHighlight(both.getResult('item:fixture')!)).toMatchObject({
+            stableKeys: ['spawn:broker', 'spawn:fixture'], focusKeys: ['spawn:fixture'] });
+        const auctionOnly = new ItemSearchProvider([auction], [marker, broker], [], [], []);
+        expect(auctionOnly.resolveHighlight(auctionOnly.getResult('item:fixture')!)).toMatchObject({
+            focusKeys: ['spawn:broker'] });
     });
 
     it('lists every unlocated kind rather than dropping location-bound or UI sources', () => {

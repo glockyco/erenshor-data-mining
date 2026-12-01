@@ -89,7 +89,13 @@ export type SearchMatch = {
 // =============================================================================
 
 export type ResolvedHighlight =
-    | { type: 'positions'; positions: [number, number][]; stableKeys: string[] }
+    | {
+          type: 'positions';
+          positions: [number, number][];
+          stableKeys: string[];
+          /** Keys the camera fits; all keys when absent. */
+          focusKeys?: string[];
+      }
     | { type: 'zone'; zone: ZoneWorldPosition }
     | { type: 'none' };
 

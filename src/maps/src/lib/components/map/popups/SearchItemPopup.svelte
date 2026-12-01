@@ -90,14 +90,18 @@
         return [];
     }
 
+    // "Show all" frames where the item can be found. Auction brokers join only when nothing else is located,
+    // because their few towns would otherwise frame the whole world for almost every item.
     const allMarkers = $derived.by(() => {
-        const markers = new SvelteMap<string, AnySourceMarker>();
-        for (const source of sources) {
-            for (const marker of sourceMarkers(source)) {
-                markers.set(marker.stableKey, marker);
+        const collect = (located: PresentedItemSource[]) => {
+            const markers = new SvelteMap<string, AnySourceMarker>();
+            for (const source of located) {
+                for (const marker of sourceMarkers(source)) markers.set(marker.stableKey, marker);
             }
-        }
-        return [...markers.values()];
+            return [...markers.values()];
+        };
+        const withoutAuction = collect(sources.filter((source) => source.kind !== 'auction_house'));
+        return withoutAuction.length ? withoutAuction : collect(sources);
     });
 
     const auctionHouses = $derived(sources.filter((source) => source.kind === 'auction_house'));
@@ -456,7 +460,7 @@
                    hover:bg-zinc-700 hover:text-white transition-colors"
         >
             <Crosshair class="h-3.5 w-3.5" />
-            <span>Show all {allMarkers.length} location{allMarkers.length !== 1 ? 's' : ''}</span>
+            <span>{allMarkers.length === 1 ? 'Show location' : `Show all ${allMarkers.length} locations`}</span>
         </button>
     {:else if !result.hasKnownSource}
         <p class="border-t border-zinc-700 pt-3 text-center text-xs text-zinc-400">

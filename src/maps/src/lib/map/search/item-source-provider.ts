@@ -111,16 +111,24 @@ export class ItemSearchProvider implements SearchProvider {
     resolveHighlight(result: SearchResult): ResolvedHighlight {
         if (result.type !== 'item') return { type: 'none' };
         const markers = this.getMarkersForItem(result.itemStableKey);
-        return markers.length ? { type: 'positions', positions: markers.map((marker) => marker.worldPosition),
-            stableKeys: markers.map((marker) => marker.stableKey) } : { type: 'none' };
+        if (!markers.length) return { type: 'none' };
+        return { type: 'positions', positions: markers.map((marker) => marker.worldPosition),
+            stableKeys: markers.map((marker) => marker.stableKey),
+            focusKeys: this.getFocusMarkersForItem(result.itemStableKey).map((marker) => marker.stableKey) };
     }
 
     getMarkersForItem(itemStableKey: string): AnySourceMarker[] {
-        const markers = new Map<string, AnySourceMarker>();
-        for (const source of this.getSourcesForItem(itemStableKey)) {
-            for (const marker of source.markers) markers.set(marker.stableKey, marker);
-        }
-        return [...markers.values()];
+        return uniqueMarkers(this.getSourcesForItem(itemStableKey));
+    }
+
+    /**
+     * Markers the camera fits. Auction brokers stand in a few towns for almost every item,
+     * so they frame the whole world unless the item has no other located source.
+     */
+    getFocusMarkersForItem(itemStableKey: string): AnySourceMarker[] {
+        const sources = this.getSourcesForItem(itemStableKey);
+        const located = uniqueMarkers(sources.filter((source) => source.kind !== 'auction_house'));
+        return located.length ? located : uniqueMarkers(sources);
     }
 
     getSourcesForItem(itemStableKey: string): ResolvedItemSource[] {
@@ -130,4 +138,12 @@ export class ItemSearchProvider implements SearchProvider {
     getResult(itemStableKey: string): ItemSearchResult | null {
         return this.itemByStableKey.get(itemStableKey)?.result ?? null;
     }
+}
+
+function uniqueMarkers(sources: ResolvedItemSource[]): AnySourceMarker[] {
+    const markers = new Map<string, AnySourceMarker>();
+    for (const source of sources) {
+        for (const marker of source.markers) markers.set(marker.stableKey, marker);
+    }
+    return [...markers.values()];
 }
