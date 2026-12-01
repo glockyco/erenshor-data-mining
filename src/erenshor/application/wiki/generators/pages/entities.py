@@ -429,9 +429,11 @@ class EntityPageGenerator(PageGenerator):
         items_with_effect = self.context.item_repo.get_items_with_skill_effect(skill.stable_key)
 
         activated_stance: AbilityLink | None = None
+        stance_description: str | None = None
         if skill.stance_to_use_stable_key:
             stance = self.context.stance_repo.get_by_stable_key(skill.stance_to_use_stable_key)
             if stance is not None:
+                stance_description = stance.stance_desc
                 activated_stance = AbilityLink(
                     page_title=stance.wiki_page_name,
                     display_name=stance.display_name or "",
@@ -473,6 +475,7 @@ class EntityPageGenerator(PageGenerator):
             effect_to_apply=effect_to_apply,
             cast_on_target=cast_on_target,
             spawn_on_use=spawn_on_use,
+            stance_description=stance_description,
         )
 
     def _assemble_stance(self, stance: Stance) -> EnrichedStanceData:

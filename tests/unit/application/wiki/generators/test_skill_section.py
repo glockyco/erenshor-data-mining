@@ -24,6 +24,25 @@ def test_skill_cooldown_keeps_fractions_of_a_second() -> None:
     assert "|song_mechanics=" not in wikitext
 
 
+def test_stance_skill_shows_its_stance_description() -> None:
+    skill = make_skill(
+        display_name="Stance: Defensive",
+        type_of_skill="Utility",
+        skill_desc="Deal 33% less physical damage, and take 33% less incoming damage.",
+        stance_to_use_stable_key="stance:defensive",
+    )
+    wikitext = SkillSectionGenerator(Mock()).generate_template(
+        EnrichedSkillData(
+            skill=skill,
+            items_with_effect=[],
+            teaching_items=[],
+            stance_description="Take 20% less incoming damage and gain 2% proc rate bonus",
+        ),
+        "Stance: Defensive",
+    )
+    assert "|description=Take 20% less incoming damage and gain 2% proc rate bonus\n" in wikitext
+
+
 @pytest.mark.parametrize(("name", "capacity"), [("Simple Song", 2), ("Elrehon's Cacophony", 5)])
 def test_song_capacity_is_not_target_damage(name: str, capacity: int) -> None:
     skill = make_skill(display_name=name, type_of_skill="Other", bard_song=1, skill_power=capacity)

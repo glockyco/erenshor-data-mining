@@ -23,6 +23,7 @@ class EnrichedSkillData:
         *,
         cast_on_target: AbilityLink | None = None,
         spawn_on_use: CharacterLink | None = None,
+        stance_description: str | None = None,
     ) -> None:
         """Initialize enriched skill data.
 
@@ -34,6 +35,7 @@ class EnrichedSkillData:
             effect_to_apply: Pre-built AbilityLink for the spell applied by this skill
             cast_on_target: Pre-built AbilityLink for the spell cast on target
             spawn_on_use: Pre-built CharacterLink for the character spawned on use
+            stance_description: Description of the activated stance, which the game shows instead of the skill's own
         """
         self.skill = skill
         self.items_with_effect = items_with_effect
@@ -42,3 +44,4 @@ class EnrichedSkillData:
         self.effect_to_apply = effect_to_apply
         self.cast_on_target = cast_on_target
         self.spawn_on_use = spawn_on_use
+        self.stance_description = stance_description

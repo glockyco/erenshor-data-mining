@@ -124,6 +124,8 @@ class SkillSectionGenerator(SectionGeneratorBase):
         source = format_visible_links(enriched.teaching_items)
 
         display_name = skill.display_name or skill.skill_name or page_title
+        # The game shows a stance skill's stance description, not the skill's own text.
+        description = enriched.stance_description if skill.stance_to_use_stable_key else skill.skill_desc
 
         context: dict[str, str] = {
             "title": display_name,
@@ -131,7 +133,7 @@ class SkillSectionGenerator(SectionGeneratorBase):
             "tooltip_template": "SkillTooltip",
             "icon": icon,
             "imagecaption": "",
-            "description": format_description(safe_str(skill.skill_desc)) if skill.skill_desc else "",
+            "description": format_description(safe_str(description)) if description else "",
             "type": skill_type,
             "line": "",
             "classes": classes,

@@ -671,14 +671,22 @@ def _add_spell_nodes(conn: sqlite3.Connection, graph: EntityGraph) -> None:
 
 
 def _add_skill_nodes(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    rows = conn.execute("SELECT stable_key, display_name, skill_desc FROM skills WHERE is_map_visible = 1")
+    # A stance skill shows its stance's description in game, not its own stale text.
+    rows = conn.execute(
+        """
+        SELECT s.stable_key, s.display_name, COALESCE(st.stance_desc, s.skill_desc) AS description
+        FROM skills s
+        LEFT JOIN stances st ON st.stable_key = s.stance_to_use_stable_key
+        WHERE s.is_map_visible = 1
+        """
+    )
     for r in rows:
         graph.add_node(
             Node(
                 key=r["stable_key"],
                 type=NodeType.SKILL,
                 display_name=r["display_name"],
-                description=r["skill_desc"],
+                description=r["description"],
             )
         )
 
