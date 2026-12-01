@@ -1187,6 +1187,20 @@ def test_quality_operations_on_material_pages_name_only_the_operation(kind: str)
     assert "(" not in text
 
 
+def test_a_recipe_taking_the_item_in_two_slots_is_listed_once() -> None:
+    target = ItemLink("Bronze Sword", "Bronze Sword", stable_key="item:target")
+    uses = tuple(_use(f"use:slot{slot}", "item:fixture", "item:target", "crafting_material") for slot in (3, 4))
+    _recipes, text = ItemSectionGenerator()._format_crafting_sources(
+        EnrichedItemData(
+            item=Item(stable_key="item:fixture"),
+            stats=[],
+            classes=[],
+            sources=SourceInfo(uses=uses, links={"item:target": target}),
+        )
+    )
+    assert text == str(target)
+
+
 @pytest.mark.parametrize("slot", ["Primary", "Head"])
 def test_equipment_quality_operations_share_one_link_and_retain_every_manifest_use(slot: str) -> None:
     item = Item(stable_key="item:equipment", item_name="Equipment", required_slot=slot)

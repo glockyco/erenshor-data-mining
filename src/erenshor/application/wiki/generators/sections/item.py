@@ -1127,11 +1127,11 @@ class ItemSectionGenerator(SectionGeneratorBase):
                 link = self._link(enriched.sources, use.target_stable_key, "item")
                 entry = prefixes[use.kind] + link
                 # The Item quality page explains quality operations, so their lines only name them.
-                if use.kind in ("smithing", "quality_offering"):
-                    if entry not in components:
-                        components.append(entry)
-                else:
-                    components.append(self._qualified_entry(entry, use, enriched.sources))
+                if use.kind not in ("smithing", "quality_offering"):
+                    entry = self._qualified_entry(entry, use, enriched.sources)
+                # A recipe that takes the item in several slots is one use for the reader.
+                if entry not in components:
+                    components.append(entry)
         return ("<br>".join(recipes), "<br>".join(components))
 
     def provenance_manifest(self, sources: SourceInfo) -> dict[str, object]:
