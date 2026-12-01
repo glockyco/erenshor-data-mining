@@ -499,3 +499,13 @@ Compared the clean databases of playtest builds 26769622 and 27022561 with `uv r
 
 - 814 character and 28 authored Sim prefab GUIDs change, as they did between 0.7 and 26769622.
 - The picture tables differ because the reviewed captures and portrait lighting changed after the 26769622 backup was built. The four Spirit of characters have no render because no capture uses their new names. That accounts for 4 of the 11 fewer renders.
+
+## 7. Playtest build 27049081
+
+Compared playtest builds 27022561 and 27049081 with `uv run erenshor -V playtest extract changes --since 27022561 --limit 0`. The report is at `output/0.8/refresh-27049081/changes.log`. No zone, quest, item or class is added or removed, and the export, code facts and clean build needed no fix.
+
+- Raid bosses gain HP: Brax 63.0M to 66.5M, Fernalla 42M to 46M, Soluna 28M to 31M, Vitheo 31M to 33M, Opus 6.0M to 6.4M, Sprinkles 6.0M to 6.3M, Mizuki 8.5M to 8.9M and Jinx 4.5M to 4.8M. The restored copies follow their bosses.
+- Merosavillan Lute gains 10 HP and 10 mana at Standard quality. Flaming Staff falls from 30 to 29 damage with a proc chance of 40 instead of 50%. Singularity's proc chance falls from 25 to 7%, Corruptor procs Deathstare at 10% instead of Corrupt at 12%, and Bombastic Wand procs Ball Lightning at 15% instead of The Wild's Grasp at 25%.
+- Xander Zaxtrough in Hidden Hills adds Bash, Double Attack, Reckless Stance and Stunning Strike skill books. Skill Book: Reckless Stance costs 5,000 instead of 8,500.
+- Eldoth Molorai shouts on death, and Eldoth's Writings page 6 has new lore.
+- Soot is renamed Snoot. Neither title is live on the wiki, so no redirect is needed. The rename reorders the knowledge entries alphabetically, which accounts for the churn in `knowledge_entries` and `knowledge_entry_drops`.

@@ -110,7 +110,7 @@ Each task below adds the data at its source (export, code fact or reviewed file)
 - [ ] 7.1 Once 0.8 is live, update `main` in Steam and run the refresh skill end to end for `-V main`. Verify: the clean database records the 0.8 build ID.
   - Enable the `bard.*` code facts for `main` once 0.8 is installed, before running the refresh. The facts are playtest-only while the main build lacks the Bard.
 - [ ] 7.2 Run `extract compare-variants` between main and the playtest, and review each difference from the last prepared playtest build.
-  - The last prepared playtest build is 27022561. Its script, data and scene differences from 26769622 are in the `Playtest build 27022561` sections of [script-changes.md](script-changes.md#playtest-build-27022561), [data-changes.md](data-changes.md#6-playtest-build-27022561) and [scene-changes.md](scene-changes.md#playtest-build-27022561).
+  - The last prepared playtest build is 27049081. Its differences from 26769622 are in the `Playtest build 27022561` and `Playtest build 27049081` sections of [script-changes.md](script-changes.md#playtest-build-27022561), [data-changes.md](data-changes.md#6-playtest-build-27022561) and [scene-changes.md](scene-changes.md#playtest-build-27022561).
 - [ ] 7.3 Regenerate every consumer from `main` and review the previews: wiki pages and Lua, the lifecycle actions from 4.2, Sheets, map with tiles, pictures, and guide data.
   - Compare the [Bard draft](bard-article.wiki) with the shipped starter gear and teaching items. Check the item targets and taught ability icons against D13.
   - Review a guarded Ripper's Keep roster replacement and refreshed pictures separately from the generated article. Keep the existing text outside the approved edit.

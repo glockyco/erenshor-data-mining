@@ -139,6 +139,8 @@ Source: the developer's patch posts in `#playtest-build` from Nov 19 to Nov 30, 
 
 On Nov 28 Brian called Monday, Nov 30, the cleanup day, and on Nov 29 he asked beta-branch players for issues "before go-live". The release build can still differ from 27022561.
 
+Dec 1, 02:58 UTC: build 27049081 makes Sim Bards consider the player for heals, frees Bards stuck without out-of-combat heal songs, limits Sim Bards to chords they have learned and stops songs without enough mana. The same build also raises raid boss HP and changes several wands, which the post does not mention. See [the data review](data-changes.md#7-playtest-build-27049081).
+
 ### Announced or open at the cutoff
 
 - Faerie's Brake minimap and geometry (Nov 18 to 19) [Gap]: Brian explicitly said the rebuilt zone still needed a minimap, expected to shrink the Azure zone-line area, and was giving the overall scale a few days. Refresh tiles, spawn and path placements, entrances, and the world-map overlay against the final scene. Check the lower-level mobs, collision fixes and whether old saved positions still need Unstuck.

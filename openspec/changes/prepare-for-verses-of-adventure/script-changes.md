@@ -328,3 +328,16 @@ The mechanic files also contain presentation and guard changes. `PlayerCombat`, 
 | Window, item and party display | `DragUI.cs` updates border visibility and sibling order. `GameData.cs` and `ItemIcon.cs` toggle vendor selection strips. `ItemIcon.InteractItemSlot` also gives Split Ten precedence over keyboard Split One when both are held, with the controller Split One path unchanged. `GroupMemberSlot.cs` adds a frame reference. `RaidSongWindow.cs` shows the selected Bard's name. `Misc.cs` and `ZoneAnnounce.cs` populate a second zone title and guard missing labels. |
 | Bug guards and equivalent save defaults | `RaidManager.QuickSwapToRec` skips absent raiders before the existing preset calls and loadout announcement. `SimPlayerLoadoutSave` uses the literal ID `59597670` for the same Empty item previously read through the live player inventory. This removes the constructor's dependency on that inventory without changing the default slot contents. |
 | Developer commands only | `TypeText.CheckCommands` changes `/devkill` to set HP to zero directly for a target with an NPC component. Other targets still go through the old high-damage call. The decompiled NPC branch reads but does not use the Sim flag. The developer gate is unchanged. |
+
+## Playtest build 27049081
+
+Six scripts change from 27022561. The diffs are in `output/0.8/refresh-27049081/script-diff/`. The developer's Dec 1 patch post lists four Sim Bard fixes, and each matches the code.
+
+- `NPC` heal logic now considers the player for heals in a group (`ThisSim.InGroup`) and in group 1 of a raid (`MyRaidSlot.GetHealThresh`). Before, a Sim Bard skipped the player.
+- `UseSkill` clears `PlayingSong` when a song ends, and the Sim Bard checks in `NPC` read `MySkills.PlayingSong` instead of `CurrentBardSong`. This frees Bards that stayed stuck and played no heal songs out of combat.
+- `SimBardSongBuilder` builds songs only from the Sim's own spellbook instead of every Bard spell up to its level, so Sims no longer use chords they have not learned. `SimPlayer` adds a cooldown-reduction chord role and tells the group or raid when it lacks the chords for its Hum song.
+- Healing song selection in `NPC` requires enough mana, so Bards no longer play songs into negative mana.
+- `GroupTasks` lets a Bard role apply at the member's exact level (`>=` instead of `>`).
+- `CharSelectManager` checks for the new "Enter Name" placeholder. This is interface only.
+
+All of these are outside the code-facts registry.
