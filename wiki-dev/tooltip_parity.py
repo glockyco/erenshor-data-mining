@@ -270,11 +270,35 @@ def parse_css_tone(color: str) -> Tone:
     return parsed[0][0].tone
 
 
+_TOOLTIP_ROOTS = ("item-tooltip", "item-tooltip-quality-set", "erenshor-ability-tooltip")
+
+
+def tooltip_render_errors(root: _Node) -> list[_Node]:
+    """Return render errors inside tooltips.
+
+    Editors' text around a tooltip can use templates that the isolated stack lacks, and the
+    deploy's live parse already rejects page-level render errors.
+    """
+    return [
+        node
+        for node in root.walk()
+        if (
+            has(node, "scribunto-error")
+            or has(node, "error")
+            or (has(node, "new") and node.attrs.get("title", "").startswith("Template:"))
+        )
+        and any(has(node, name) or under(node, name) for name in _TOOLTIP_ROOTS)
+    ]
+
+
 def generated_item_keys(text: str) -> list[str]:
-    """Use the generated Item root that precedes each companion call."""
+    """Use the generated Item root that precedes each companion call, at any depth.
+
+    Editors sometimes wrap the companion call in a table, which nests it inside markup.
+    """
     result = []
     pending = ""
-    for template in mwparserfromhell.parse(text).filter_templates(recursive=False):
+    for template in mwparserfromhell.parse(text).filter_templates(recursive=True):
         name = str(template.name).strip()
         if name == "Item":
             pending = str(template.get("stablekey").value).strip() if template.has("stablekey") else ""
@@ -498,13 +522,8 @@ def compare(paths: ParityPaths, base_url: str) -> dict[str, Any]:
                     raise ValueError("Missing generated article")
                 parsed = parse_page(client, api_url(base_url), title, source=text)
                 root = _build_dom(parsed.html)
-                for node in root.walk():
-                    if (
-                        has(node, "scribunto-error")
-                        or has(node, "error")
-                        or (has(node, "new") and node.attrs.get("title", "").startswith("Template:"))
-                    ):
-                        raise ValueError(f"Render error: {node.text()}")
+                for node in tooltip_render_errors(root):
+                    raise ValueError(f"Render error: {node.text()}")
                 mounts = eligible_wiki_roots(root, keys, text)
             except (ValueError, RuntimeError, httpx.HTTPError) as error:
                 findings.append({"page": title, "keys": keys, "error": str(error)})

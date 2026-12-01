@@ -15,6 +15,20 @@ def test_missing_wiki_key_is_named(parity) -> None:
         parity.eligible_wiki_roots(root, ["spell:spark", "spell:lightning"], "")
 
 
+def test_item_key_pairs_with_companion_nested_in_editor_table(parity) -> None:
+    text = '{{Item\n|stablekey=item:charm\n}}\n{| style="width:50%;"\n|\n{{Item/Charm\n|name=Charm\n}}\n|}\n'
+    assert parity.generated_item_keys(text) == ["item:charm"]
+
+
+def test_render_error_counts_only_inside_tooltips(parity) -> None:
+    outside = parity._build_dom(
+        '<a class="new" title="Template:Keyword"></a><div class="item-tooltip"><span>Charm</span></div>'
+    )
+    assert parity.tooltip_render_errors(outside) == []
+    inside = parity._build_dom('<div class="item-tooltip"><strong class="error">Lua error</strong></div>')
+    assert [node.text() for node in parity.tooltip_render_errors(inside)] == ["Lua error"]
+
+
 def test_duplicate_standard_card_fails_even_with_other_qualities(parity) -> None:
     root = parity._build_dom(
         "".join(f'<div data-erenshor-quality="{label}"></div>' for label in ("Standard", "Standard", "Blessed"))
