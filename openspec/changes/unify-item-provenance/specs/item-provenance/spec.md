@@ -168,7 +168,7 @@ Canonical loot acquisition SHALL honor the game's actual host predicate before c
 
 ### Requirement: Visitor-facing source text is concise
 
-Wiki and map acquisition displays SHALL use established concise terms. A wiki item infobox entry SHALL name only the source and its chance, because conditions and quantities repeated for every source make the field unreadable. Exact technical semantics, including conditions, SHALL remain preserved in data and offline validation without requiring public implementation labels or explanatory caveats about conventional drop chances.
+Wiki and map acquisition displays SHALL use established concise terms. A wiki item infobox entry SHALL name only the source and its chance, or a vendor and its zone, because conditions and quantities repeated for every source make the field unreadable. Exact technical semantics, including conditions, SHALL remain preserved in data and offline validation without requiring public implementation labels or explanatory caveats about conventional drop chances.
 
 #### Scenario: A global drop needs a rate annotation
 
