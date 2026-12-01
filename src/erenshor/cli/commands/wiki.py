@@ -1797,7 +1797,10 @@ def deploy(
     summary: str | None = typer.Option(
         None,
         "--summary",
-        help="What the deploy changes, for the edit summary, such as 'Show item renders'. Required to write.",
+        help=(
+            "What the deploy changes, for the edit summary, such as 'Show item renders'. "
+            "The game build is appended. Required to write."
+        ),
     ),
 ) -> None:
     """Deploy generated articles that changed since their fetched revision.
