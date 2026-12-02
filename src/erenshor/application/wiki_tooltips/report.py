@@ -4,14 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-
-from erenshor.application.extract.database_comparison import recorded_build_id
-from erenshor.application.wiki_tooltips.capture import reconcile
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,19 +27,6 @@ class ParityPaths:
     @property
     def report(self) -> Path:
         return self.output / "report.json"
-
-    def is_page_input(self, source: Path) -> bool:
-        """Identify publication inputs without reading an old report."""
-        relative = (self.root / source).resolve()
-        return any(
-            relative.is_relative_to(directory.resolve())
-            for directory in (
-                self.wiki / "generated",
-                self.wiki / "lua/Erenshor/Data",
-                self.root / "wiki/modules",
-                self.root / "wiki/templates",
-            )
-        )
 
     def inputs(self) -> dict[str, str]:
         """Hash each input separately so a stale report names the changed source."""
@@ -112,33 +95,3 @@ def expected_coverage(entries: list[dict[str, Any]], exclusions: list[dict[str, 
     wanted = Counter(key.split(":", 1)[0] for key in identities - hidden)
     wanted["item_cards"] = sum(entry["kind"] == "item" and entry["stable_key"] not in hidden for entry in entries)
     return dict(wanted)
-
-
-def require_current(paths: ParityPaths) -> None:
-    """Reject a missing, failing, incomplete, inconsistent, or stale report."""
-    try:
-        report = read_json(paths.report)
-        if report.get("schema") != 1 or report.get("complete") is not True or report.get("findings") != []:
-            raise ValueError("comparison did not finish without findings")
-        evidence = read_json(paths.evidence)
-        build = recorded_build_id(paths.database)
-        if report.get("build") != build or evidence.get("build") != build or evidence.get("installed_build") != build:
-            raise ValueError(f"expected clean database build {build}")
-        entries = evidence.get("entries")
-        if evidence.get("failures") != [] or not entries:
-            raise ValueError("missing collection coverage")
-        excluded = reconcile(paths.database.resolve(), entries)
-        if excluded != evidence.get("exclusions") or excluded != report.get("exclusions"):
-            raise ValueError("collection and report exclusions do not match the database")
-        expected = expected_coverage(entries, excluded)
-        if report.get("coverage") != expected:
-            raise ValueError(f"expected complete coverage: {expected}")
-        recorded = report.get("inputs")
-        current = paths.inputs()
-        if not isinstance(recorded, dict):
-            raise ValueError("missing input hashes")
-        changed = sorted(key for key in current.keys() | recorded.keys() if current.get(key) != recorded.get(key))
-        if changed:
-            raise ValueError(f"changed inputs: {', '.join(changed)}")
-    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
-        raise ValueError(f"Tooltip parity report {paths.report} cannot be used: {exc}") from exc
