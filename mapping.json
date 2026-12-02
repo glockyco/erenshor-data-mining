@@ -4381,6 +4381,14 @@
       "reason": "Reviewed as an NPC: a vendor with dialog in Shivering Step. Game data lists it as aggressive towards the player.",
       "encounter_tier": "npc"
     },
+    "character:ghostly swashbuckler": {
+      "wiki_page_name": null,
+      "display_name": "Ghostly Cannoneer",
+      "image_name": "Ghostly Cannoneer",
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "Unused prefab: no GUID references in scenes or prefabs, no summoning spell and no scripted spawn path. The live Ghostly Cannoneer is character:ghostly cannoneer."
+    },
     "character:the hider:shiveringstep:668.70:45.25:549.83": {
       "wiki_page_name": "The Hider",
       "display_name": "The Hider",
