@@ -28,19 +28,19 @@ Five reviewers read all generated pages by type. These findings predate today's 
 
 | Area | Finding | Pages | State |
 |---|---|---|---|
-| Characters | Raid boss pages keep stale, unkeyed chest boxes (Tojokom omits Screeching Lute, Gladiator's Axe 50% against 33.3%). Vitheo the Tactician keeps a second box with level 42 and 1 health. | 8 | Fixed: generated `Reward chest` boxes (705b8ce41), stale boxes removed by guarded edit. Boxes go live with the article deploy. |
+| Characters | Raid boss pages keep stale, unkeyed chest boxes (Tojokom omits Screeching Lute, Gladiator's Axe 50% against 33.3%). Vitheo the Tactician keeps a second box with level 42 and 1 health. | 8 | Fixed and live: generated `Reward chest` boxes replace the hand-copied ones. |
 | Characters | The Spirit of pages have no dialogue, so players miss the keywords for the runes and the Celestine Portal. | 4 | Fixed and live: lead and 0.8 dialogue on all four. |
-| Characters | Vendors with stock but no inventory on the page, and store tables that disagree with current stock. | 12 and 6 | Stale tables fixed and live. The 12 vendors without a table wait for a decision. |
+| Characters | Vendors with stock but no inventory on the page, and store tables that disagree with current stock. | 12 and 6 | Fixed and live: every vendor table matches `vendor_offers`. |
 | Characters | Leads that name another NPC ("Pierson is an NPC" on Peony Shalmo). Unclosed dialogue tables and broken keyword markup. | 8, 20, 5 | Fixed and live by guarded edits. |
 | Characters | Same-title infoboxes with different drop odds and nothing to tell the variants apart (Gloopa (Quarter) 1.7% and 35.3%). | 14 | Open: needs a design for naming variants. |
-| Items | Sell prices on items the game will not let players sell (Vithean Arena Fee (8) at 2,600,000). | 19 | Fixed (d90d9dc5d), goes live with the article deploy. |
+| Items | Sell prices on items the game will not let players sell (Vithean Arena Fee (8) at 2,600,000). | 19 | Fixed and live. |
 | Items | Several loot tables for one enemy name with very different odds (Soul Linked Spider 50% and 2%), indistinguishable to readers. | 62 | Open: same design question as the same-title infoboxes. |
-| Items | Quest returns listed as a way to get the item ("requires Artisinal Bag" on Artisinal Bag). | 7 | Fixed (c12a1da4d), goes live with the article deploy. |
-| Items | Helmet of Clarity shows its activatable spell but not the worn 13% haste, and loses its cast time. | 1 | Fixed (8a29c6034), goes live with the template and article deploy. |
+| Items | Quest returns listed as a way to get the item ("requires Artisinal Bag" on Artisinal Bag). | 7 | Fixed and live. |
+| Items | Helmet of Clarity shows its activatable spell but not the worn 13% haste, and loses its cast time. | 1 | Fixed and live. |
 | Items | Chest loot reads "per kill". | 81 | Fixed by the source-and-chance infobox entries of row 15. |
-| Abilities | Stance skill pages give old modifiers (Aggressive 50% against the stance's 40%). | 2 | Fixed (b46e4d818), goes live with the article deploy. |
-| Abilities | Weapon-scaled skill multipliers shown as flat "Target Damage" (Reckless Strike: 4). The number is the asset's `SkillPower` on 18 attack and bow skills. It is a multiplier on some and unused on others. | 18 | Open: the replacement wording waits for a decision. |
-| Abilities | Minor Regeneration loses its classes because its level is -1. | 1 | Fixed (0742ea03f), goes live with the article deploy. |
+| Abilities | Stance skill pages give old modifiers (Aggressive 50% against the stance's 40%). | 2 | Fixed and live. |
+| Abilities | Weapon-scaled skill multipliers shown as flat "Target Damage" (Reckless Strike: 4). The number is the asset's `SkillPower`, a multiplier on some attack and bow skills and unused on others. | 17 | Fixed and live: the row is empty until damage formulas are checked in the game. |
+| Abilities | Minor Regeneration loses its classes because its level is -1. | 1 | Fixed and live. |
 | Abilities | Game descriptions that contradict the game's own numbers (Moon Bolt 10 against 5, Enlightened Path "60 minutes" against 3000 seconds). | about 20 | Kept: shown as the game ships them. |
 | Zones | Walkthrough prose with missing or circular steps (Vitheo's Rest, Jaws of Sivakaya candle, Stowaway's Step return ferry). Editor content. | 6 | Open. |
 | Zones | `connects` fields that miss Glowmere Grotto and other routes. | 4 | Fixed and live. Every live zone page now names each destination of its usable zone lines. |
