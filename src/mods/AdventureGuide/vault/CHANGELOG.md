@@ -3,9 +3,6 @@
 ## v2026.1202.0
 
 - Support Erenshor 0.8 (Verses of Adventure).
-
-## v2026.1017.0
-
 - Word quest, item, room and encounter requirements as the interactive map and the wiki do, such as "Requires Claiming the Reliquary".
 - Show fishing hours and the current time on the game's 12-hour clock, and say when a night spawn appears and when it leaves.
 - Show the top treasure chest as "Dig at level 30 or higher".
