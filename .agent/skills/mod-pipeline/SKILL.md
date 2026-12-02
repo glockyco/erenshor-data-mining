@@ -46,6 +46,7 @@ The CLI looks up the next version through Thunderstore. A network or malformed-r
 ## Erenshor Vault release (Lunaris)
 
 1. Check the mod's `vault/vault.toml`, `vault/README.md`, `vault/CHANGELOG.md`, and `vault/icon.png`.
+   Keep each changelog entry to a few lines that players notice, such as new game support or a new feature, because players skim it in the Vault and on Thunderstore. Leave out internal fixes. The Vault cannot edit a version's notes after upload.
 2. Run `uv run erenshor mod vault --mod adventure-guide`. The CLI queries Vault versions and builds the Lunaris DLL with the next `YYYY.MDD.R` version embedded.
 3. If the command warns that the changelog's first version differs, correct the top entry before upload. The warning does not stop the build.
 4. Create the first listing at `erenshorvault.app/new-mod` from the listing fields and assets. For later versions, add the DLL as the main file, with no asset files. Enter the printed version and the top changelog entry.

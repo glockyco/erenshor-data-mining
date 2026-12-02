@@ -3,39 +3,9 @@
 ## v2026.1202.0
 
 - Support Erenshor 0.8 (Verses of Adventure).
-- Word quest, item, room and encounter requirements as the interactive map and the wiki do, such as "Requires Claiming the Reliquary".
-- Show fishing hours and the current time on the game's 12-hour clock, and say when a night spawn appears and when it leaves.
-- Show the top treasure chest as "Dig at level 30 or higher".
-- When a quest target is locked, point the arrow at what you need first, such as a key, another quest or a boss.
-- Show which fee, feed or figurine summons arena fights, Malaroth bosses and chessboard pieces.
-- Lead the arrow to where you use a fee, feed or figurine.
-- Lead you to missing crafting ingredients, then back to the recipe.
-- Show what an enemy needs before you can hurt it, such as rain for Evadne.
-- Stop sending you to the Reliquary fight on accounts that already claimed it.
-- Only route you through a locked door once you have its key.
-- Only route you through a planning table portal once its stone or rune is in place.
-- Only route you past a wall, ward or cliff once it is gone, such as the wall behind the gaze statue in the Jaws of Sivakaya.
-- Stop requiring the Nighthollow Candle or She Sees You to enter the Jaws of Sivakaya.
-- Only list goods and drops from NPCs behind locked doors or walls, or in Reliquary rooms you have not furnished, once you can reach them.
-- Rank drops in Azynthi's Garden (Dimensional Rift), which the Azynthian Riftstone takes you to, instead of always listing them last.
-- Rank sources in Shivering Step and the Reliquary Hall after the door that leads in.
-- Rank drops of summoned enemies after the fight that summons them, such as Vitheo's legions.
-- Rank treasure chest drops by when you can dig the chest up, instead of always listing them last.
-- Rank Sivakayan spectre drops by when the Watcher's Lens lets the spectres appear, instead of always listing them last.
-- Send you to light the Bellwain Island torches before the notes that the statue hides.
-- Send you for the Bellwain Study Key before the Rainbow Flint in the locked study.
-- Stop listing the Auction House as an item source, since its stock is random.
-- Stop listing faction changes for quests that change no faction, such as Ripper's Questline (1).
-- Use the Stowaway's Step lighthouse entrance to reach Occuphage.
-- Stop routing through zone exits that players cannot reach, such as the Shivering Tomb exit to Stowaway's Step.
-- Stop listing exits that never open as quest unlocks, such as the Shivering Step exit to Hidden Hills for A Way To Erenshor.
-- Stop locking the odd statue, its catnip and the exits of Mysterious Portal (3) behind Catnip for a statue, which you finish at the statue.
-- Base quest levels on the easiest way to finish, so The Island Tomb shows level 4 instead of 24.
-- Show the hours when a fish can be caught.
-- Show the keyword to say when an NPC hands you an item.
-- Show when several enemies must all be defeated together, such as the nine Stardust before Astra appears.
-- Show each furnished Reliquary room source with only the room it needs.
-- Pick the earliest way to get an item when every source needs something first, such as the Planar Stone trade for the first arena fee.
+- The arrow now leads to what a locked quest needs first, such as a key, another quest, a boss or a crafting ingredient.
+- Routes only use doors, portals and walls you can pass.
+- Show fishing hours and when night spawns appear.
 
 ## v2026.1008.0
 
