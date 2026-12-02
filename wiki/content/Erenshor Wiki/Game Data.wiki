@@ -11,7 +11,7 @@ After a game update:
 # Review <code>uv run erenshor --dry-run wiki deploy</code> and <code>uv run erenshor --dry-run wiki deploy-repo-pages</code> before publishing.
 # The bot writes a page only when its text changed. It does not write a page that someone edited after the bot read it. It does not write a page whose new text shows a script error.
 
-To compare the wiki's tooltips with the game, record what the game shows with <code>uv run erenshor wiki capture-tooltips</code> while a character is loaded in that build, then run <code>uv run erenshor wiki check-tooltips</code> and review its report. The check compares the game windows with the rendered wiki cards. It does not compare controls, learned-book warnings or the level line they replace, or Mana Regen that depends on the viewer's level. The wiki shows all eight equipment qualities because readers do not have a particular item in hand. A damage row says "/ 3 sec" where the game says "/ tick", but the tooltip quotes the game's description as written.
+Tooltips copy the game's windows, with a few deliberate differences. The wiki shows all eight equipment qualities because readers do not have a particular item in hand. A damage row says "/ 3 sec" where the game says "/ tick", but the tooltip quotes the game's description as written.
 
 The same database feeds the [https://erenshor.compendiums.org interactive map]. The export tool and the bot are open source: [https://github.com/glockyco/erenshor-data-mining erenshor-data-mining].
 

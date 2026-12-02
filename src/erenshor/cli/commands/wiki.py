@@ -654,34 +654,6 @@ def fetch(
         raise typer.Exit(1) from e
 
 
-@app.command("capture-tooltips")
-@require_preconditions(database_exists, database_valid, database_has_items)
-def capture_tooltips(ctx: typer.Context) -> None:
-    """Capture the loaded game's tooltip windows for the active build."""
-    import asyncio
-
-    from erenshor.application.eval.client import EvalConnectionError, EvalError
-    from erenshor.application.wiki_tooltips.capture import capture
-    from erenshor.infrastructure.steam.installation import find_game_installation, read_manifest_fields
-
-    cli_ctx: CLIContext = ctx.obj
-    variant = cli_ctx.config.variants[cli_ctx.variant]
-    output = variant.resolved_wiki(cli_ctx.repo_root) / "tooltip-parity" / "game.json"
-    if cli_ctx.dry_run:
-        console.print(f"Would capture game tooltip evidence to {output}.", markup=False, soft_wrap=True)
-        return
-    try:
-        installation = find_game_installation(cli_ctx.variant, variant.app_id)
-        build = read_manifest_fields(installation.manifest, {"buildid"}).get("buildid")
-        if not build:
-            raise ValueError(f"Steam app manifest has no buildid: {installation.manifest}")
-        totals = asyncio.run(capture(variant.resolved_database(cli_ctx.repo_root), build, output))
-    except (ValueError, OSError, EvalError, EvalConnectionError) as exc:
-        console.print(str(exc), style="red", markup=False)
-        raise typer.Exit(1) from exc
-    console.print(f"Captured {totals} to {output}.", markup=False, soft_wrap=True)
-
-
 @app.command("generate-lua")
 @require_preconditions(
     database_exists,
@@ -754,30 +726,6 @@ def generate_lua(ctx: typer.Context) -> None:
         console.print(f"[red]Error during wiki Lua generation: {e}[/red]")
         logger.exception("Wiki Lua generation failed")
         raise typer.Exit(1) from e
-
-
-@app.command("check-tooltips")
-@require_preconditions(database_exists, database_valid, database_has_items)
-def check_tooltips(ctx: typer.Context) -> None:
-    """Compare the entire build on an isolated local MediaWiki stack."""
-    from subprocess import CalledProcessError
-
-    from erenshor.application.wiki_tooltips.local import check
-    from erenshor.application.wiki_tooltips.report import ParityPaths
-
-    cli_ctx: CLIContext = ctx.obj
-    variant = cli_ctx.config.variants[cli_ctx.variant]
-    paths = ParityPaths(
-        cli_ctx.repo_root, variant.resolved_database(cli_ctx.repo_root), variant.resolved_wiki(cli_ctx.repo_root)
-    )
-    if cli_ctx.dry_run:
-        console.print(f"Would compare tooltips and write results to {paths.output}.", markup=False)
-        return
-    try:
-        check(paths)
-    except (CalledProcessError, OSError, ValueError) as exc:
-        console.print(str(exc), style="red", markup=False)
-        raise typer.Exit(1) from exc
 
 
 @app.command("audit-links")
