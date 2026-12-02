@@ -1,4 +1,4 @@
-<includeonly><infobox type="Quest">
+<includeonly><templatestyles src="Template:Quest data/styles.css" /><infobox type="Quest">
 	<title source="title"/>
 	<image source="image"><caption source="imagecaption"/></image>
 	<data source="zone"><label>Zone</label></data>
