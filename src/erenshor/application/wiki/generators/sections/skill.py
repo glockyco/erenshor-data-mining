@@ -158,9 +158,9 @@ class SkillSectionGenerator(SectionGeneratorBase):
             "bard_skill_details": format_bard_skill_details(skill),
             "damage_type": damage_type,
             "resist_modifier": "",
-            "target_damage": safe_str(skill.skill_power, zero_as_blank=True)
-            if skill_type in {"Attack", "Ranged"}
-            else "",
+            # SkillPower multiplies some attacks and is unused by others, so it is never the damage.
+            # UseSkill.DoSkill computes skill damage from level, weapon, or bow (see release-findings).
+            "target_damage": "",
             "song_capacity": safe_str(skill.song_capacity),
             # Links to Bard#Song mechanics, whose formulas follow these rules. When one
             # changes, review that section and the song pages that link to it.

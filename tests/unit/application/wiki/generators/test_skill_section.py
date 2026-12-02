@@ -55,6 +55,15 @@ def test_song_capacity_is_not_target_damage(name: str, capacity: int) -> None:
     assert "|casttime=\n" in wikitext
 
 
+@pytest.mark.parametrize(("name", "kind"), [("Kick", "Attack"), ("Flaming Arrow", "Ranged")])
+def test_attack_skill_power_is_not_shown_as_damage(name: str, kind: str) -> None:
+    skill = make_skill(display_name=name, type_of_skill=kind, skill_power=3)
+    wikitext = SkillSectionGenerator(Mock()).generate_template(
+        EnrichedSkillData(skill=skill, items_with_effect=[], teaching_items=[]), name
+    )
+    assert "|target_damage=\n" in wikitext
+
+
 def test_hum_has_no_activated_skill_cooldown() -> None:
     skill = make_skill(display_name="Hum", type_of_skill="Other", bard_song=1, hum=1, skill_power=1, cooldown=360.0)
     wikitext = SkillSectionGenerator(Mock()).generate_template(
