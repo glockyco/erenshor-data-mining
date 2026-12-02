@@ -1,6 +1,6 @@
 # Changelog
 
-## v2026.1201.0
+## v2026.1202.0
 
 - Support Erenshor 0.8 (Verses of Adventure).
 
