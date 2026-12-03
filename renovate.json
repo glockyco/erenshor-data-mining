@@ -43,7 +43,7 @@
     },
     {
       "description": "Label Python dependency updates",
-      "matchManagers": ["pep621", "uv"],
+      "matchManagers": ["pep621"],
       "addLabels": ["python"]
     },
     {
