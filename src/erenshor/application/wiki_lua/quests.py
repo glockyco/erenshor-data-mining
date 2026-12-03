@@ -68,6 +68,10 @@ QUESTS = DataView(
         ),
         ViewField("startReplies", "texts", "NPC replies paired in order with startKeywords.", optional=True),
         ViewField(
+            "startHint", "text", "How the player learns the first keyword, with an optional {source}.", optional=True
+        ),
+        ViewField("startHintSource", "reference", "The character, item, or quest named by the hint.", optional=True),
+        ViewField(
             "dialogVariant",
             "text",
             "Quest resource assigned by this dialog, when the export identifies it.",
@@ -168,9 +172,16 @@ def _quest_reference(
 ) -> dict[str, object]:
     if not isinstance(value, str):
         raise ViewDataError(f"Quest field {field!r} requires a native stable key, not {value!r}")
-    kind = row.get("sourceKind") if field == "source" else _REFERENCE_KINDS[field]
-    if not isinstance(kind, str):
-        raise ViewDataError("Quest source reference requires its native sourceKind")
+    if field == "source":
+        kind = row.get("sourceKind")
+        if not isinstance(kind, str):
+            raise ViewDataError("Quest source reference requires its native sourceKind")
+    elif field == "startHintSource":
+        kind = value.partition(":")[0]
+        if kind not in {"character", "item", "quest"}:
+            raise ViewDataError(f"Invalid quest dialogue hint source {value!r}")
+    else:
+        kind = _REFERENCE_KINDS[field]
     return native_reference(value, catalog, kind=kind)
 
 
@@ -218,12 +229,26 @@ def quest_module_text(
                 required += ("quantity",)
             if "furniture" in row or "room" in row:
                 required += ("furniture", "room")
+            keywords, replies = row.get("startKeywords"), row.get("startReplies")
+            if "startHint" in row or "startHintSource" in row:
+                required += ("startHint",)
+                hint = row.get("startHint")
+                if (
+                    row_type != "acquisition"
+                    or row.get("method") != "dialog"
+                    or not isinstance(keywords, list)
+                    or not any(keywords)
+                ):
+                    raise ViewDataError(f"{where}: 'startHint' needs a dialog start with a keyword")
+                if isinstance(hint, str) and ("{source}" in hint) != ("startHintSource" in row):
+                    raise ViewDataError(
+                        f"{where}: 'startHintSource' and the {{source}} placeholder must occur together"
+                    )
             if "startKeywords" in row or "startReplies" in row:
                 required += ("startKeywords", "startReplies")
             for field in required:
                 if row.get(field) is None:
                     raise ViewDataError(f"{where}: field {field!r} is missing for {row_type}")
-            keywords, replies = row.get("startKeywords"), row.get("startReplies")
             if (
                 isinstance(keywords, list)
                 and isinstance(replies, list)

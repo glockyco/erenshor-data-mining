@@ -55,6 +55,7 @@ from .mapping import load_mapping, validate_character_name_overrides
 from .navigation_contexts import process_zone_line_destinations
 from .pictures import process_pictures
 from .progression import process_progression
+from .quest_dialog_paths import load_dialog_hints, process_quest_dialog_paths
 from .quest_routes import process_quest_routes
 from .special_world_drops import process_common_world_items, process_special_world_drops
 from .summons import process_summons
@@ -74,6 +75,7 @@ def build(
     export_dir: Path,
     *,
     images_dir: Path,
+    dialog_hints_path: Path,
 ) -> None:
     """Build the clean database from the raw export.
 
@@ -88,14 +90,13 @@ def build(
             textures hold the icons.
         images_dir: The variant's image directory, which holds the approved
             portrait captures and receives the picture catalog.
+        dialog_hints_path: Path to the reviewed player hints for quest dialogue.
 
     Raises:
-        FileNotFoundError: If ``raw_db_path``, ``mapping_json_path``, or
-            ``barriers_path`` does not exist, or an icon texture or approved
-            capture is missing.
-        ValueError: If ``mapping.json`` or ``barriers.toml`` is malformed, a
-            keyed door is not classified, an approved capture changed, or one
-            wiki file title would name two pictures.
+        FileNotFoundError: If a build input is missing.
+        ValueError: If a reviewed record is malformed, a keyed door is not
+            classified, a quest dialog start is unreachable, an approved
+            capture changed, or one wiki file title would name two pictures.
         sqlite3.Error: If the raw database cannot be opened.
     """
     if not raw_db_path.exists():
@@ -241,6 +242,7 @@ def build(
         logger.info("Selecting canonical quest routes...")
         route_count = process_quest_routes(writer.conn, provenance.acquisitions)
         logger.info(f"Quest routes: {route_count} rows")
+        process_quest_dialog_paths(writer.conn, load_dialog_hints(dialog_hints_path))
 
         logger.info("Deriving progression requirements and playthrough tiers...")
         process_progression(writer.conn, provenance.acquisitions, provenance.uses)

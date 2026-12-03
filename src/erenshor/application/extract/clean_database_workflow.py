@@ -38,6 +38,7 @@ class CleanDatabaseBuilder(Protocol):
         clean_db_path: Path,
         mapping_json_path: Path,
         barriers_path: Path,
+        dialog_hints_path: Path,
         export_dir: Path,
         images_dir: Path,
     ) -> None: ...
@@ -56,6 +57,7 @@ class CleanDatabaseRequest:
     clean_db_path: Path
     mapping_json_path: Path
     barriers_path: Path
+    dialog_hints_path: Path
     export_dir: Path
     images_dir: Path
 
@@ -98,6 +100,7 @@ class CleanDatabaseWorkflow:
                 clean_db_path=staged_path,
                 mapping_json_path=request.mapping_json_path,
                 barriers_path=request.barriers_path,
+                dialog_hints_path=request.dialog_hints_path,
                 export_dir=request.export_dir,
                 images_dir=request.images_dir,
             )

@@ -1738,6 +1738,20 @@ CREATE TABLE character_dialogs (
     PRIMARY KEY (character_stable_key, dialog_index)
 ) WITHOUT ROWID;
 
+CREATE TABLE quest_dialog_path_steps (
+    character_stable_key TEXT NOT NULL,
+    assigning_dialog_index INTEGER NOT NULL,
+    step_index INTEGER NOT NULL,
+    dialog_index INTEGER NOT NULL,
+    keyword TEXT NOT NULL,
+    reply TEXT NOT NULL,
+    hint_text TEXT,
+    hint_source_stable_key TEXT,
+    PRIMARY KEY (character_stable_key, assigning_dialog_index, step_index),
+    FOREIGN KEY (character_stable_key, assigning_dialog_index) REFERENCES character_dialogs,
+    FOREIGN KEY (character_stable_key, dialog_index) REFERENCES character_dialogs
+) WITHOUT ROWID;
+
 CREATE TABLE character_attack_skills (
     character_stable_key    TEXT NOT NULL,
     skill_stable_key        TEXT NOT NULL,

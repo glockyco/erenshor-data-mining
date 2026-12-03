@@ -1,0 +1,49 @@
+# Dialogue hints: how a player learns a keyword that no reply of the same
+# character mentions.
+#
+# The game answers when the typed text contains a keyword (NPCDialogManager.
+# ParseText). A reply only shows the player which words to say next, so a quest
+# whose start cannot be reached from a greeting through mentioned keywords needs a
+# hint. Generation fails for such a start without a hint, and for a hint whose
+# keyword no longer starts an otherwise unreachable entry.
+#
+# A record has these fields:
+#   character  stable key of the character who answers
+#   keyword    one keyword of the entry the hint leads to
+#   source     optional stable key of a character, item or quest that gives the
+#              hint; `{source}` in the text becomes its link
+#   text       one sentence that tells the player where the word comes from
+
+[[hints]]
+character = "character:corporal smith"
+keyword = "registered"
+source = "character:controller wendyl"
+text = "{source} sends you to Slate after you register, and tells you to say that you're registered."
+
+[[hints]]
+character = "character:percy ildia:stowaway:693.19:20.67:504.85"
+keyword = "What"
+text = "Answer his question, for example with \"What do you need?\". He answers any line that contains \"what\", \"do\", \"need\" or \"favor\"."
+
+[[hints]]
+character = "character:shady fisherman:azure:43.10:13.76:246.95"
+keyword = "tale"
+source = "quest:lunchbag"
+text = "When you hand him his lunch in {source}, he offers to tell you the tale of Old Bellwain if you ask."
+
+[[hints]]
+character = "character:stalzo"
+keyword = "soul"
+source = "character:aragath swellsteer"
+text = "{source} names Stalzo among the four warlocks and says that each of them hid a soul gem."
+
+[[hints]]
+character = "character:arcane headmaster"
+keyword = "Sivakaya"
+text = "Ask him about \"Us\", then \"time\". That answer names Brax and Siva, the creators, and Siva is short for Sivakaya."
+
+[[hints]]
+character = "character:a strange hermit"
+keyword = "Umbran"
+source = "item:gen - azynthian scripture"
+text = "{source} tells of the battle cry \"Umbran!\" of Azynthi's brothers. The hermit is one of those remnants."

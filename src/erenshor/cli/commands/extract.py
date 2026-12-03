@@ -570,6 +570,7 @@ def build(ctx: typer.Context) -> None:
     clean_db_path = variant_config.resolved_database(cli_ctx.repo_root)
     mapping_json_path = cli_ctx.repo_root / "mapping.json"
     barriers_path = cli_ctx.repo_root / "barriers.toml"
+    dialog_hints_path = cli_ctx.repo_root / "dialog-hints.toml"
 
     if cli_ctx.dry_run:
         logger.info(
@@ -595,6 +596,7 @@ def build(ctx: typer.Context) -> None:
                     clean_db_path=clean_db_path,
                     mapping_json_path=mapping_json_path,
                     barriers_path=barriers_path,
+                    dialog_hints_path=dialog_hints_path,
                     export_dir=variant_config.resolved_unity_project(cli_ctx.repo_root) / "ExportedProject",
                     images_dir=variant_config.resolved_images_output(cli_ctx.repo_root),
                 )

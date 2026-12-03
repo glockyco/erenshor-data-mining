@@ -179,12 +179,16 @@ function p.run()
 		"Perhaps you can",
 		"You say</i> ",
 		"[help]",
+		"Why you know this word:",
+		"Captain Rowan",
+		"says Alyssia needs help.",
 		"I have a",
 		"You say</i> ",
 		"[favor]",
 		"Bring me a Skeleton Eye.",
 		"(gives the quest)",
 	}, "starting conversation")
+	absent(start, "{source}", "source placeholder replaced")
 	step.dialogue = "turnin"
 	local turnin = QuestData.renderStep(step)
 	contains(turnin, "You found the eye!<br>Here is your belt.", "turn-in dialogue")

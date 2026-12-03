@@ -57,10 +57,12 @@ return {
 			keywords = "favor",
 			startKeywords = { "", "help", "favor" },
 			startReplies = {
-				"Perhaps you can help me.",
+				"Perhaps you can hear me out.",
 				"I have a favor to ask.",
 				"Bring me a Skeleton Eye.",
 			},
+			startHint = "{source} says Alyssia needs help.",
+			startHintSource = reference("character:captain_rowan"),
 			zones = { reference("zone:hidden") },
 		},
 		{

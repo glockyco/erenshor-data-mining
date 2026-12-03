@@ -1,8 +1,6 @@
 """Quest repository for specialized quest queries."""
 
-import re
-from collections import defaultdict, deque
-from collections.abc import Mapping, Sequence
+from collections import defaultdict
 
 from loguru import logger
 
@@ -16,52 +14,6 @@ from erenshor.infrastructure.database.repository import BaseRepository, Reposito
 
 def _paragraphs(value: object) -> list[str]:
     return [line.strip() for line in str(value or "").splitlines() if line.strip()]
-
-
-def _conversation(
-    rows: Sequence[Mapping[str, object]], target_index: int
-) -> tuple[list[str], list[str], object] | None:
-    """Find a greeting-to-assignment path through keywords the preceding reply actually mentions."""
-    entries = {int(str(row["dialog_index"])): row for row in rows}
-    target = entries.get(target_index)
-    if target is None:
-        return None
-
-    replies: dict[int, str] = {}
-    keywords: dict[int, list[str]] = {}
-    for index, row in entries.items():
-        replies[index] = " ".join(_paragraphs(row["dialog_text"]))
-        keywords[index] = [word.strip() for word in str(row["keywords"] or "").split(",") if word.strip()]
-
-    previous: dict[int, tuple[int | None, str]] = {index: (None, "") for index, words in keywords.items() if not words}
-    pending = deque(previous)
-    matches = {
-        index: [(word, re.compile(rf"(?<!\w){re.escape(word)}(?!\w)", re.IGNORECASE)) for word in words]
-        for index, words in keywords.items()
-        if words
-    }
-    while pending and target_index not in previous:
-        last = pending.popleft()
-        for index, candidates in matches.items():
-            if index in previous:
-                continue
-            word = next((word for word, pattern in candidates if pattern.search(replies[last])), None)
-            if word is not None:
-                previous[index] = (last, word)
-                pending.append(index)
-
-    # An unprompted keyword only shows its assigning reply, not an invented path.
-    if target_index not in previous:
-        previous[target_index] = (None, keywords[target_index][0])
-    said, lines = [], []
-    current: int | None = target_index
-    while current is not None:
-        lines.append(replies[current])
-        current, word = previous[current]
-        said.append(word)
-    said.reverse()
-    lines.reverse()
-    return said, lines, target["assign_quest_variant_resource_name"]
 
 
 class QuestRepository(BaseRepository[Quest]):
@@ -306,14 +258,15 @@ class QuestRepository(BaseRepository[Quest]):
         turnin_rows: dict[str, dict[str, object]],
     ) -> None:
         """Join route facts to wiki representatives and placement qualifiers."""
-        conversations: dict[str, list[dict[str, object]]] = defaultdict(list)
-        for dialog in self._execute_raw(
-            "SELECT d.* FROM character_dialogs d WHERE d.character_stable_key IN ("
-            "SELECT source_stable_key FROM quest_routes WHERE phase = 'start' AND method = 'dialog') "
-            "ORDER BY d.character_stable_key, d.dialog_index",
+        conversations: dict[tuple[str, int], list[dict[str, object]]] = defaultdict(list)
+        for step in self._execute_raw(
+            "SELECT p.*, d.assign_quest_variant_resource_name FROM quest_dialog_path_steps p "
+            "JOIN character_dialogs d ON d.character_stable_key = p.character_stable_key "
+            "AND d.dialog_index = p.assigning_dialog_index "
+            "ORDER BY p.character_stable_key, p.assigning_dialog_index, p.step_index",
             (),
         ):
-            conversations[str(dialog["character_stable_key"])].append(dict(dialog))
+            conversations[step["character_stable_key"], step["assigning_dialog_index"]].append(dict(step))
         notes = {
             str(item["stable_key"]): _paragraphs(item["lore"])
             for item in self._execute_raw(
@@ -418,11 +371,21 @@ class QuestRepository(BaseRepository[Quest]):
                 row.update(source=source, sourceKind=route["source_kind"])
             if route["phase"] == "start" and source:
                 if route["method"] == "dialog" and isinstance(route["dialog_index"], int):
-                    dialogue = _conversation(conversations[source], route["dialog_index"])
-                    if dialogue is not None:
-                        row["startKeywords"], row["startReplies"], dialog_variant = dialogue
-                        if dialog_variant is not None:
-                            row["dialogVariant"] = dialog_variant
+                    dialogue = conversations[source, route["dialog_index"]]
+                    if not dialogue:
+                        raise RepositoryError(
+                            f"Missing quest {quest} conversation for {source} dialog {route['dialog_index']}"
+                        )
+                    row["startKeywords"] = [step["keyword"] for step in dialogue]
+                    row["startReplies"] = [step["reply"] for step in dialogue]
+                    if (dialog_variant := dialogue[0]["assign_quest_variant_resource_name"]) is not None:
+                        row["dialogVariant"] = dialog_variant
+                    for step in dialogue:
+                        if step["hint_text"] is not None:
+                            row["startHint"] = step["hint_text"]
+                            if step["hint_source_stable_key"] is not None:
+                                row["startHintSource"] = step["hint_source_stable_key"]
+                            break
                 elif route["method"] == "item_read" and notes.get(source):
                     row["noteText"] = notes[source]
             if route["grants_resource_rewards"] and resource is not None and resource in turnin_rows:

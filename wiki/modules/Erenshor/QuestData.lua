@@ -536,19 +536,38 @@ local function highlighted(reply, nextKeyword)
 	return mw.text.nowiki(reply)
 end
 
+local function hintText(row)
+	local hint = row.startHint
+	if not row.startHintSource then
+		return mw.text.nowiki(hint)
+	end
+	local source = row.startHintSource
+	local parts = {}
+	for part in mw.text.gsplit(hint, "{source}", true) do
+		parts[#parts + 1] = mw.text.nowiki(part)
+	end
+	return table.concat(parts, entity(source.key:match("^([^:]+):"), source))
+end
+
 local function transcript(row)
 	local out = {}
+	local hintIndex = row.startHint and (row.startKeywords[1] == "" and 2 or 1)
 	for index, said in ipairs(row.startKeywords) do
 		if said ~= "" then
 			out[#out + 1] = '<div class="erenshor-quest-speech"><i>You say</i> '
 				.. keyword(said)
 				.. "</div>"
+			if index == hintIndex then
+				out[#out + 1] = '<div class="erenshor-quest-speech"><i>Why you know this word:</i> '
+					.. hintText(row)
+					.. "</div>"
+			end
 		end
-		local nextKeyword = row.startKeywords[index + 1]
+		local nextKeyword = index + 1 ~= hintIndex and row.startKeywords[index + 1] or nil
 		out[#out + 1] = walkQuote(
 			highlighted(row.startReplies[index], nextKeyword),
 			row.source.name,
-			nextKeyword == nil
+			row.startKeywords[index + 1] == nil
 		)
 	end
 	return table.concat(out)

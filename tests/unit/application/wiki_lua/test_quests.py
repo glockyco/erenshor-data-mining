@@ -128,3 +128,23 @@ def test_quest_serializer_rejects_misaligned_transcript() -> None:
     )
     with pytest.raises(ViewDataError, match="'startReplies' must have one reply per startKeywords entry"):
         quest_module_text(rows, _KEYS, native_catalog=_CATALOG)
+
+
+def test_quest_serializer_keeps_linked_hint_on_transcript() -> None:
+    rows = _rows()
+    rows["quest:offering"].append(
+        {
+            "type": "acquisition",
+            "method": "dialog",
+            "source": "character:vendor",
+            "sourceKind": "character",
+            "startKeywords": ["", "favor"],
+            "startReplies": ["Hello.", "Bring me a token."],
+            "startHint": "{source} mentions the word.",
+            "startHintSource": "item:token",
+        }
+    )
+    content = quest_module_text(rows, _KEYS, native_catalog=_CATALOG)
+    assert '["startHint"] = "{source} mentions the word."' in content
+    assert '["startHintSource"] = {' in content
+    assert content.count('["key"] = "item:token"') == 2

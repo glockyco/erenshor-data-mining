@@ -64,6 +64,11 @@ from erenshor.application.wiki.services.helpers import normalise_generated_page_
 from erenshor.infrastructure.wiki.content import normalize_saved_text
 
 
+def wiki_page_filename(page_title: str) -> str:
+    """Return the cache filename shared by fetched and generated pages."""
+    return f"{quote(page_title, safe='_-.')}.txt"
+
+
 class WikiMetadataError(Exception):
     """Metadata could not be read or decoded."""
 
@@ -206,19 +211,6 @@ class WikiStorage:
         data = {key: value.to_dict() for key, value in metadata.items()}
         self._metadata_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
-    def _encode_page_title_for_filename(self, page_title: str) -> str:
-        """Encode page title for safe filesystem storage.
-
-        Uses URL encoding while preserving common readable characters.
-
-        Args:
-            page_title: MediaWiki page title
-
-        Returns:
-            URL-encoded filename
-        """
-        return quote(page_title, safe="_-.")
-
     def save_fetched_by_title(
         self,
         page_title: str,
@@ -236,8 +228,7 @@ class WikiStorage:
         """
         metadata = self._load_metadata()
         existing = metadata.get(page_title)
-        safe_filename = self._encode_page_title_for_filename(page_title)
-        file_path = self._fetched_dir / f"{safe_filename}.txt"
+        file_path = self._fetched_dir / wiki_page_filename(page_title)
         file_path.write_text(content, encoding="utf-8")
 
         # Compute content hash
@@ -260,15 +251,13 @@ class WikiStorage:
 
     def has_fetched_by_title(self, page_title: str) -> bool:
         """Check whether the fetched page content exists locally."""
-        filename = self._encode_page_title_for_filename(page_title)
-        return (self._fetched_dir / f"{filename}.txt").is_file()
+        return (self._fetched_dir / wiki_page_filename(page_title)).is_file()
 
     def remove_fetched_by_title(self, page_title: str) -> None:
         """Remove stale fetched text and its revision after a wiki deletion."""
         metadata = self._load_metadata()
         existing = metadata.get(page_title)
-        filename = self._encode_page_title_for_filename(page_title)
-        (self._fetched_dir / f"{filename}.txt").unlink(missing_ok=True)
+        (self._fetched_dir / wiki_page_filename(page_title)).unlink(missing_ok=True)
         if existing is not None:
             existing.fetched_at = None
             existing.fetched_hash = None
@@ -284,8 +273,7 @@ class WikiStorage:
         Returns:
             Page content if exists, None otherwise.
         """
-        safe_filename = self._encode_page_title_for_filename(page_title)
-        file_path = self._fetched_dir / f"{safe_filename}.txt"
+        file_path = self._fetched_dir / wiki_page_filename(page_title)
         if not file_path.exists():
             return None
 
@@ -309,8 +297,7 @@ class WikiStorage:
                 match no generated entity.
         """
         metadata = self._load_metadata()
-        safe_filename = self._encode_page_title_for_filename(page_title)
-        file_path = self._generated_dir / f"{safe_filename}.txt"
+        file_path = self._generated_dir / wiki_page_filename(page_title)
         normalized_content = normalise_generated_page_content(content)
         file_path.write_text(normalized_content, encoding="utf-8")
 
@@ -356,8 +343,7 @@ class WikiStorage:
         Returns:
             Page content if exists, None otherwise.
         """
-        safe_filename = self._encode_page_title_for_filename(page_title)
-        file_path = self._generated_dir / f"{safe_filename}.txt"
+        file_path = self._generated_dir / wiki_page_filename(page_title)
         if not file_path.exists():
             return None
 
@@ -365,7 +351,7 @@ class WikiStorage:
 
     def generated_path(self, page_title: str) -> Path:
         """Return the file that holds the generated content of a page."""
-        return self._generated_dir / f"{self._encode_page_title_for_filename(page_title)}.txt"
+        return self._generated_dir / wiki_page_filename(page_title)
 
     def save_item_provenance_manifest(self, manifest: dict[str, object]) -> None:
         """Save exact canonical coverage for the articles in the latest generation run."""
@@ -440,8 +426,7 @@ class WikiStorage:
             raise WikiMetadataError(f"Cannot record a deploy for unknown page: {page_title}")
 
         saved_text = normalize_saved_text(content)
-        safe_filename = self._encode_page_title_for_filename(page_title)
-        (self._fetched_dir / f"{safe_filename}.txt").write_text(saved_text, encoding="utf-8")
+        (self._fetched_dir / wiki_page_filename(page_title)).write_text(saved_text, encoding="utf-8")
         now = datetime.now().isoformat()
         existing.fetched_at = now
         existing.fetched_hash = hashlib.sha256(saved_text.encode("utf-8")).hexdigest()
@@ -503,9 +488,9 @@ class WikiStorage:
             del metadata[title]
 
             # Remove associated files
-            safe_filename = self._encode_page_title_for_filename(title)
+            filename = wiki_page_filename(title)
             for directory in (self._generated_dir, self._fetched_dir):
-                file_path = directory / f"{safe_filename}.txt"
+                file_path = directory / filename
                 if file_path.exists():
                     file_path.unlink()
                     logger.debug(f"Removed stale file: {file_path}")

@@ -43,6 +43,7 @@ from erenshor.application.wiki.semantic_validation import validate_wiki_pages
 from erenshor.application.wiki.services.class_display_service import ClassDisplayNameService
 from erenshor.application.wiki.services.fetch_service import WikiFetchService
 from erenshor.application.wiki.services.generate_service import GeneratedCorpus, WikiGenerateService
+from erenshor.application.wiki.services.quest_facts import QuestFacts
 from erenshor.application.wiki.services.storage import WikiStorage
 from erenshor.application.wiki_deploy.article_report import CHANGE_KINDS, ArticleDeployReport, build_article_report
 from erenshor.application.wiki_deploy.articles import (
@@ -114,7 +115,7 @@ from erenshor.cli.preconditions.checks.database import database_exists, database
 from erenshor.cli.preconditions.checks.inputs import option_path, wiki_credentials
 from erenshor.cli.preconditions.checks.wiki import interface_admin_credentials, wiki_endpoint
 from erenshor.infrastructure.content_lifecycle import ContentLifecycle, load_content_lifecycle
-from erenshor.infrastructure.database.connection import DatabaseConnection
+from erenshor.infrastructure.database.connection import DatabaseConnection, DatabaseConnectionError
 from erenshor.infrastructure.database.repositories.build_metadata import BuildMetadataRepository
 from erenshor.infrastructure.database.repositories.characters import CharacterRepository
 from erenshor.infrastructure.database.repositories.factions import FactionRepository
@@ -652,6 +653,26 @@ def fetch(
         console.print(f"[red]Error during wiki fetch: {e}[/red]")
         logger.exception("Wiki fetch failed")
         raise typer.Exit(1) from e
+
+
+@app.command("quest-facts")
+def quest_facts(
+    ctx: typer.Context,
+    quests: Annotated[list[str], typer.Argument(help="Quest stable keys or wiki page titles.")],
+) -> None:
+    """Print Markdown research facts for quest articles without writing to the wiki."""
+    cli_ctx: CLIContext = ctx.obj
+    variant = cli_ctx.config.variants[cli_ctx.variant]
+    with DatabaseConnection(variant.resolved_database(cli_ctx.repo_root), read_only=True) as db:
+        try:
+            with db.connect() as connection:
+                facts = QuestFacts(
+                    connection, variant.resolved_wiki(cli_ctx.repo_root), cli_ctx.config.global_.mediawiki.api_url
+                )
+                typer.echo(facts.render(quests))
+        except (DatabaseConnectionError, ValueError) as error:
+            typer.echo(str(error), err=True)
+            raise typer.Exit(1) from error
 
 
 @app.command("generate-lua")

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from erenshor.application.processor.item_provenance import ProvenanceBuilder
+from erenshor.application.processor.quest_dialog_paths import DialogHint, process_quest_dialog_paths
 from erenshor.application.processor.quest_routes import process_quest_routes
 from erenshor.application.processor.writer import Writer
 
@@ -370,3 +371,50 @@ def test_character_sources_share_the_encountered_copy_boundary(writer: Writer, p
     if placed:
         writer.conn.execute("INSERT INTO character_spawns (character_stable_key) VALUES ('character:copy')")
     assert len(routes(writer)) == (2 if placed else 0)
+
+
+def _dialog_start(writer: Writer, greeting: str) -> None:
+    source(writer, "dialog", "character", "start")
+    writer.conn.execute(
+        "INSERT INTO character_dialogs (character_stable_key, dialog_index, keywords, dialog_text) "
+        "VALUES ('character:copy', 0, NULL, ?)",
+        (greeting,),
+    )
+    writer.conn.execute(
+        "INSERT INTO character_dialogs "
+        "(character_stable_key, dialog_index, keywords, dialog_text, assign_quest_stable_key) "
+        "VALUES ('character:copy', 1, 'open', 'Take this.', 'quest:q')"
+    )
+    process_quest_routes(writer.conn, ())
+
+
+def test_unprompted_assignment_must_have_a_reviewed_hint(writer: Writer) -> None:
+    _dialog_start(writer, "It's an openhearted village.")
+    with pytest.raises(ValueError, match=r"Quest quest:q: character:copy dialog 1 \(open\) is unreachable"):
+        process_quest_dialog_paths(writer.conn, ())
+
+
+@pytest.mark.parametrize(("word", "reason"), [("open", "is already reachable"), ("gone", "matches no entry")])
+def test_stale_dialog_hint_fails_the_build(writer: Writer, word: str, reason: str) -> None:
+    _dialog_start(writer, "Can you OPEN this door?")
+    hint = DialogHint("character:copy", word, "A hint.", None)
+    with pytest.raises(ValueError, match=rf"character:copy.*{word!r} {reason}"):
+        process_quest_dialog_paths(writer.conn, [hint])
+
+
+def test_dialog_hint_source_must_exist(writer: Writer) -> None:
+    _dialog_start(writer, "Hello.")
+    hint = DialogHint("character:copy", "open", "{source} says it.", "quest:missing")
+    with pytest.raises(ValueError, match=r"unknown source 'quest:missing'"):
+        process_quest_dialog_paths(writer.conn, [hint])
+
+
+def test_route_cannot_learn_its_keyword_from_an_unmet_quest_gate(writer: Writer) -> None:
+    _dialog_start(writer, "Have you heard of the guardian?")
+    writer.conn.execute(
+        "INSERT INTO character_dialogs "
+        "(character_stable_key, dialog_index, keywords, dialog_text, required_quest_stable_key) "
+        "VALUES ('character:copy', 2, 'guardian', 'Say open to pass.', 'quest:required')"
+    )
+    with pytest.raises(ValueError, match=r"dialog 1 \(open\) is unreachable"):
+        process_quest_dialog_paths(writer.conn, ())

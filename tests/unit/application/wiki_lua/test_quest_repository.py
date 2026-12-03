@@ -7,6 +7,7 @@ import pytest
 
 from erenshor.application.processor.item_provenance import ProvenanceBuilder
 from erenshor.application.processor.item_public_view import derive_public_view, write_public_view
+from erenshor.application.processor.quest_dialog_paths import DialogHint, process_quest_dialog_paths
 from erenshor.application.processor.quest_routes import process_quest_routes
 from erenshor.application.processor.writer import Writer
 from erenshor.domain.value_objects.item_provenance import PROVENANCE_SCHEMA_VERSION, ItemDisposition
@@ -99,7 +100,9 @@ def _turnin(writer: Writer, quest: str = "quest:one") -> None:
     )
 
 
-def _panel_rows(writer: Writer, repo: QuestRepository) -> dict[str, list[dict[str, object]]]:
+def _panel_rows(
+    writer: Writer, repo: QuestRepository, hints: tuple[DialogHint, ...] = ()
+) -> dict[str, list[dict[str, object]]]:
     writer.conn.execute(
         "INSERT OR IGNORE INTO items (stable_key, display_name, image_name) "
         "SELECT item, item, item FROM ("
@@ -125,6 +128,7 @@ def _panel_rows(writer: Writer, repo: QuestRepository) -> dict[str, list[dict[st
         "AND m.quest_variant_resource_name=v.resource_name)"
     )
     process_quest_routes(writer.conn, builder.acquisitions)
+    process_quest_dialog_paths(writer.conn, hints)
     writer.conn.commit()
     return repo.get_quest_panel_rows()
 
@@ -173,6 +177,9 @@ def test_dialog_gates_remain_on_their_routes_not_on_named_variants(panel_db: tup
             {"quest_stable_key": "quest:one", "method": "dialog", "source_type": "character", "source_stable_key": key}
             for key in ("character:b", "character:backup")
         ]
+    )
+    writer.insert_character_dialogs(
+        [{"character_stable_key": "character:b", "dialog_index": 0, "dialog_text": "I need help with a favor."}]
     )
     writer.insert_character_dialogs(
         [
@@ -604,6 +611,9 @@ def test_panel_routes_survive_removing_their_derivation_inputs(panel_db: tuple[W
         ]
     )
     writer.insert_character_dialogs(
+        [{"character_stable_key": "character:b", "dialog_index": 0, "dialog_text": "So they said."}]
+    )
+    writer.insert_character_dialogs(
         [
             {
                 "character_stable_key": "character:b",
@@ -738,6 +748,44 @@ def test_walkthrough_dialog_uses_exact_copy_and_follows_keywords_to_the_assignme
         "She lost an ARTIFACT.",
         "Fetch it for me.",
     ]
+
+
+def test_walkthrough_dialog_joins_the_reviewed_hint_to_its_path(panel_db: tuple[Writer, QuestRepository]) -> None:
+    writer, repo = panel_db
+    writer.insert_quest_variants([_variant("Assigning resource")])
+    writer.insert_quest_acquisition_sources(
+        [
+            {
+                "quest_stable_key": "quest:one",
+                "method": "dialog",
+                "source_type": "character",
+                "source_stable_key": "character:b",
+            }
+        ]
+    )
+    writer.insert_character_dialogs(
+        [
+            {
+                "character_stable_key": "character:b",
+                "dialog_index": index,
+                "keywords": keyword,
+                "dialog_text": reply,
+                "assign_quest_stable_key": "quest:one" if index == 2 else None,
+            }
+            for index, keyword, reply in (
+                (0, None, "What do you want?"),
+                (1, "registered", "I have a problem."),
+                (2, "problem", "Take these papers."),
+            )
+        ]
+    )
+    hint = DialogHint("character:b", "registered", "{source} tells you what to say.", "quest:gate")
+    start = next(row for row in _panel_rows(writer, repo, (hint,))["quest:one"] if row["type"] == "acquisition")
+
+    assert start["startKeywords"] == ["", "registered", "problem"]
+    assert start["startReplies"] == ["What do you want?", "I have a problem.", "Take these papers."]
+    assert start["startHint"] == "{source} tells you what to say."
+    assert start["startHintSource"] == "quest:gate"
 
 
 def test_turnin_text_is_per_resource_and_note_text_is_per_item(
