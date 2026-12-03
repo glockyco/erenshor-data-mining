@@ -22,13 +22,14 @@ A quest article covers one quest part. Data parts render from `Module:Erenshor/D
 
 ## Write the steps
 
-- Step 1 is always taking the quest. The last step is the turn-in.
+- Step 1 is how the quest starts: the conversation, the note, or the previous part. A quest that starts when you hand in an item, such as Bear Meat for Fredrick, begins with getting the item. The last step is the turn-in.
 - One card per action at one place: talk, collect, kill, use, hand in. Give the card the character or item the player meets as `subject`, and the place in the text.
-- For a collect step, name the nearest or easiest source in the text. The card lists the sources from the data.
+- For a collect step, name the nearest or easiest source in the text. The card lists the sources from the data. Leave out `sources` when the item has one source that the text already names.
 - Plain prose: short sentences, no run-ons, and the keyword in green brackets as the game shows it.
 
 ## Review and publish
 
-1. Render every page in the local wiki at desktop and phone width, and inspect each screenshot.
-2. Show a batch of pages on a card with the live page and the draft side by side. Record the steps a reviewer rejects and why.
-3. After approval, publish through `wiki apply-page-edits` with a dry run first, and verify the live pages in a browser.
+1. Write each draft to `variants/main/wiki/quest-drafts/<page title>.wiki`. A page that covers several parts gets one draft per part, and its parts get their own page titles in `mapping.json`. Record a page that does not exist yet under `authored` in `content-lifecycle.json`.
+2. Render every page in the local wiki at desktop and phone width with managed Chromium (`app: "chromium"`), and inspect each screenshot. Headless WebKit can leave pictures unpainted on tall pages.
+3. Show a batch of pages on a card with the live page and the draft side by side. Record the steps a reviewer rejects and why.
+4. Turn the approved drafts into a guarded edit file with `uv run python src/tools/migrate_quest_pages.py --output <file> <titles>`. When the pages need templates, modules or data that are not live yet, publish them together through `publish prepare` as `wiki-templates` describes. Otherwise use `wiki apply-page-edits` with a dry run first. Verify the live pages in a browser.
