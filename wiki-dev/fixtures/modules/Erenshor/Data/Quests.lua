@@ -176,11 +176,18 @@ return {
 			killsHolder = false,
 			dropsInvulnerability = true,
 		},
+		-- Two slots of one item: the panel shows their total, 3.
 		{
 			type = "required",
 			variant = "Variant A",
 			item = reference("item:healing_draught"),
-			quantity = 3,
+			quantity = 2,
+		},
+		{
+			type = "required",
+			variant = "Variant A",
+			item = reference("item:healing_draught"),
+			quantity = 1,
 		},
 		{
 			type = "required",

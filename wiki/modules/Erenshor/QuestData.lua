@@ -309,7 +309,7 @@ function p.fields(args)
 		{}, {}, {}, {}, {}, {}, {}, {}, {}, {}
 	local hasOtherCompletion, turnInRewards = false, false
 	for index, variant in ipairs(variants) do
-		local required, factionList, completeList, itemList = {}, {}, {}, {}
+		local required, requiredIndex, factionList, completeList, itemList = {}, {}, {}, {}, {}
 		if variant.item then
 			table.insert(itemList, quantity(variant.quantity, variant.item))
 		end
@@ -329,7 +329,14 @@ function p.fields(args)
 				end
 			elseif row.variant == variant.variant then
 				if row.type == "required" then
-					table.insert(required, quantity(row.quantity, row.item))
+					-- The game lists each slot of a stack separately; the reader needs the total.
+					local at = requiredIndex[row.item.key]
+					if at then
+						required[at].count = required[at].count + row.quantity
+					else
+						table.insert(required, { count = row.quantity, item = row.item })
+						requiredIndex[row.item.key] = #required
+					end
 				elseif row.type == "faction" then
 					local amount = row.amount > 0 and "+" .. tostring(row.amount)
 						or tostring(row.amount)
@@ -338,6 +345,9 @@ function p.fields(args)
 					table.insert(completeList, entity("quest", row.quest))
 				end
 			end
+		end
+		for at, entry in ipairs(required) do
+			required[at] = quantity(entry.count, entry.item)
 		end
 		bring[index] = list(required)
 		experience[index] = variant.experience > 0 and tostring(variant.experience) or nil
