@@ -1,0 +1,11 @@
+<includeonly><templatestyles src="Template:Quest step/styles.css" />{{#invoke:Erenshor/QuestData|step}}</includeonly><noinclude>
+Displays one walkthrough step. Set <code>title</code> (including the step number), <code>text</code> (optional walkthrough wikitext), and <code>subject</code> (the character or item stable key for the picture).
+
+* <code>dialogue=start</code> shows the starting conversation. <code>dialogue=note</code> shows the text of the item that starts the quest. <code>dialogue=turnin</code> shows the successful turn-in dialogue.
+* <code>details</code> folds extra walkthrough context when there is no generated dialogue. Set <code>detailslabel</code> to name the foldout if the default label does not fit.
+* <code>source</code> selects a dialogue source if it is different from the pictured subject or the quest has several sources. <code>variant</code> selects a quest resource for a starting conversation or turn-in if it has several.
+* <code>sources</code> takes an item stable key and shows up to four ways to get it. Sources in the quest zone come first, then vendors before drops. <code>zone</code> sets the starting zone for this ranking if it differs from the quest's zone.
+* <code>stablekey</code> names the quest part when the page title does not resolve to one quest.
+
+<code><nowiki>{{Quest step|stablekey=quest:ripperrune|subject=character:jeremie galyard|title=1. Take the quest from Jeremie Galyard|text=Ask about Azynthi in [[Ripper's Keep]].|dialogue=start}}</nowiki></code>
+</noinclude>

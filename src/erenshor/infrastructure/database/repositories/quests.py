@@ -1,5 +1,9 @@
 """Quest repository for specialized quest queries."""
 
+import re
+from collections import defaultdict, deque
+from collections.abc import Mapping, Sequence
+
 from loguru import logger
 
 from erenshor.domain.entities.quest import Quest
@@ -8,6 +12,56 @@ from erenshor.domain.value_objects.item_public_view import PublicSource
 from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 from erenshor.infrastructure.database.repository import BaseRepository, RepositoryError
+
+
+def _paragraphs(value: object) -> list[str]:
+    return [line.strip() for line in str(value or "").splitlines() if line.strip()]
+
+
+def _conversation(
+    rows: Sequence[Mapping[str, object]], target_index: int
+) -> tuple[list[str], list[str], object] | None:
+    """Find a greeting-to-assignment path through keywords the preceding reply actually mentions."""
+    entries = {int(str(row["dialog_index"])): row for row in rows}
+    target = entries.get(target_index)
+    if target is None:
+        return None
+
+    replies: dict[int, str] = {}
+    keywords: dict[int, list[str]] = {}
+    for index, row in entries.items():
+        replies[index] = " ".join(_paragraphs(row["dialog_text"]))
+        keywords[index] = [word.strip() for word in str(row["keywords"] or "").split(",") if word.strip()]
+
+    previous: dict[int, tuple[int | None, str]] = {index: (None, "") for index, words in keywords.items() if not words}
+    pending = deque(previous)
+    matches = {
+        index: [(word, re.compile(rf"(?<!\w){re.escape(word)}(?!\w)", re.IGNORECASE)) for word in words]
+        for index, words in keywords.items()
+        if words
+    }
+    while pending and target_index not in previous:
+        last = pending.popleft()
+        for index, candidates in matches.items():
+            if index in previous:
+                continue
+            word = next((word for word, pattern in candidates if pattern.search(replies[last])), None)
+            if word is not None:
+                previous[index] = (last, word)
+                pending.append(index)
+
+    # An unprompted keyword only shows its assigning reply, not an invented path.
+    if target_index not in previous:
+        previous[target_index] = (None, keywords[target_index][0])
+    said, lines = [], []
+    current: int | None = target_index
+    while current is not None:
+        lines.append(replies[current])
+        current, word = previous[current]
+        said.append(word)
+    said.reverse()
+    lines.reverse()
+    return said, lines, target["assign_quest_variant_resource_name"]
 
 
 class QuestRepository(BaseRepository[Quest]):
@@ -114,6 +168,7 @@ class QuestRepository(BaseRepository[Quest]):
                     (),
                 )
             ]
+            turnin_rows: dict[str, dict[str, object]] = {}
             variant_quests = {str(row["resource_name"]): str(row["quest_stable_key"]) for row in variants}
             for variant in variants:
                 quest_key = str(variant["quest_stable_key"])
@@ -133,8 +188,14 @@ class QuestRepository(BaseRepository[Quest]):
                     "killsHolder": bool(grants_rewards and variant["kill_turn_in_holder"]),
                     "dropsInvulnerability": bool(grants_rewards and variant["drop_invuln_on_holder"]),
                 }
-                if variant["quest_desc"] and str(variant["quest_desc"]).strip():
-                    row["journal"] = [part.strip() for part in str(variant["quest_desc"]).splitlines() if part.strip()]
+                if variant["quest_name"]:
+                    row["resourceTitle"] = variant["quest_name"]
+                if journal := _paragraphs(variant["quest_desc"]):
+                    row["journal"] = journal
+                if dialogue := _paragraphs(variant["dialog_on_success"]):
+                    row["turninDialogue"] = dialogue
+                    if grants_rewards:
+                        turnin_rows[str(variant["resource_name"])] = row
                 if grants_rewards:
                     row["rewardMethod"] = "item_turnin"
                 item_rewards = rewards.get((quest_key, str(variant["resource_name"])), [])
@@ -198,7 +259,7 @@ class QuestRepository(BaseRepository[Quest]):
                     }
                 )
 
-            self._add_panel_sources(panels, routes, acquisitions)
+            self._add_panel_sources(panels, routes, acquisitions, turnin_rows)
             return panels
         except Exception as e:
             raise RepositoryError(f"Failed to retrieve quest panels: {e}") from e
@@ -242,8 +303,26 @@ class QuestRepository(BaseRepository[Quest]):
         panels: dict[str, list[dict[str, object]]],
         routes: list[dict[str, object]],
         acquisitions: list[PublicSource],
+        turnin_rows: dict[str, dict[str, object]],
     ) -> None:
         """Join route facts to wiki representatives and placement qualifiers."""
+        conversations: dict[str, list[dict[str, object]]] = defaultdict(list)
+        for dialog in self._execute_raw(
+            "SELECT d.* FROM character_dialogs d WHERE d.character_stable_key IN ("
+            "SELECT source_stable_key FROM quest_routes WHERE phase = 'start' AND method = 'dialog') "
+            "ORDER BY d.character_stable_key, d.dialog_index",
+            (),
+        ):
+            conversations[str(dialog["character_stable_key"])].append(dict(dialog))
+        notes = {
+            str(item["stable_key"]): _paragraphs(item["lore"])
+            for item in self._execute_raw(
+                "SELECT stable_key, lore FROM items WHERE stable_key IN ("
+                "SELECT source_stable_key FROM quest_routes WHERE phase = 'start' AND method = 'item_read')",
+                (),
+            )
+        }
+        speakers: dict[str, list[str]] = defaultdict(list)
         representatives = {
             str(row["group_key"]): row["stable_key"]
             for row in self._execute_raw(
@@ -337,6 +416,19 @@ class QuestRepository(BaseRepository[Quest]):
                     row["zones"] = zones[str(source)]
             elif source:
                 row.update(source=source, sourceKind=route["source_kind"])
+            if route["phase"] == "start" and source:
+                if route["method"] == "dialog" and isinstance(route["dialog_index"], int):
+                    dialogue = _conversation(conversations[source], route["dialog_index"])
+                    if dialogue is not None:
+                        row["startKeywords"], row["startReplies"], dialog_variant = dialogue
+                        if dialog_variant is not None:
+                            row["dialogVariant"] = dialog_variant
+                elif route["method"] == "item_read" and notes.get(source):
+                    row["noteText"] = notes[source]
+            if route["grants_resource_rewards"] and resource is not None and resource in turnin_rows:
+                speaker = str(row["source"])
+                if speaker not in speakers[resource]:
+                    speakers[resource].append(speaker)
             for column, field in (("dialog_index", "dialogIndex"), ("keywords", "keywords"), ("note", "note")):
                 if route[column] is not None:
                     row[field] = route[column]
@@ -392,3 +484,5 @@ class QuestRepository(BaseRepository[Quest]):
                 panels[quest].extend(row | qualifier for qualifier in qualifiers)
         for quest, row, fact in sorted(grants, key=lambda grant: (grant[2].item_stable_key, grant[2].source_key)):
             self._append_item_route(panels, quest, row, fact)
+        for resource, sources in speakers.items():
+            turnin_rows[resource]["turninSpeakers"] = sources

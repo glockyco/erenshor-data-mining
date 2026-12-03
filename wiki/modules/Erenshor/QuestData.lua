@@ -446,9 +446,7 @@ function p.render(args)
 	return mw.getCurrentFrame():expandTemplate({ title = "Quest data/Infobox", args = fields })
 end
 
--- A quoted text beside the article, such as the journal or an NPC's words, with a
--- small caption below it. Template:Quest quote uses it for hand-written quotes.
-function p.renderQuote(text, caption)
+local function quote(text, caption)
 	return '<div class="erenshor-quest-journal" style="border-left:3px solid #b8860b;padding:0.2em 0 0.2em 0.8em;margin:0.6em 0 1em">'
 		.. "''"
 		.. text
@@ -472,12 +470,12 @@ function p.renderJournal(args)
 		if row.type == "variant" and row.journal then
 			local paragraphs = {}
 			for _, paragraph in ipairs(row.journal) do
-				table.insert(paragraphs, Format.escape(paragraph))
+				table.insert(paragraphs, mw.text.nowiki(paragraph))
 			end
 			local text = table.concat(paragraphs, "<br>")
 			if not seen[text] then
 				seen[text] = true
-				table.insert(out, p.renderQuote(text, "Journal"))
+				table.insert(out, quote(text, "Journal"))
 			end
 		end
 	end
@@ -492,9 +490,499 @@ function p.journal(frame)
 	return p.renderJournal(Args.parentArgs(frame))
 end
 
-function p.quote(frame)
-	local args = Args.parentArgs(frame)
-	return p.renderQuote(Args.resolve(args, 1, ""), Args.resolve(args, "caption", nil))
+local function paragraphs(lines)
+	local out = {}
+	for _, line in ipairs(lines) do
+		out[#out + 1] = mw.text.nowiki(line)
+	end
+	return table.concat(out, "<br>")
+end
+
+local function walkQuote(text, caption, assigns)
+	return '<div class="erenshor-quest-walk-quote"><i>'
+		.. text
+		.. "</i><br><small>"
+		.. mw.text.nowiki(caption)
+		.. (assigns and " (gives the quest)" or "")
+		.. "</small></div>"
+end
+
+local function keyword(text)
+	return string.format(KEYWORD, mw.text.nowiki(text))
+end
+
+local function highlighted(reply, nextKeyword)
+	if nextKeyword then
+		local start = 1
+		local lower = mw.ustring.lower(reply)
+		while true do
+			local first, last = mw.ustring.find(lower, mw.ustring.lower(nextKeyword), start, true)
+			if first == nil then
+				break
+			end
+			local before = mw.ustring.sub(reply, first - 1, first - 1)
+			local after = mw.ustring.sub(reply, last + 1, last + 1)
+			if
+				(first == 1 or not mw.ustring.match(before, "[%w_]"))
+				and not mw.ustring.match(after, "[%w_]")
+			then
+				return mw.text.nowiki(mw.ustring.sub(reply, 1, first - 1))
+					.. keyword(mw.ustring.sub(reply, first, last))
+					.. mw.text.nowiki(mw.ustring.sub(reply, last + 1))
+			end
+			start = last + 1
+		end
+	end
+	return mw.text.nowiki(reply)
+end
+
+local function transcript(row)
+	local out = {}
+	for index, said in ipairs(row.startKeywords) do
+		if said ~= "" then
+			out[#out + 1] = '<div class="erenshor-quest-speech"><i>You say</i> '
+				.. keyword(said)
+				.. "</div>"
+		end
+		local nextKeyword = row.startKeywords[index + 1]
+		out[#out + 1] = walkQuote(
+			highlighted(row.startReplies[index], nextKeyword),
+			row.source.name,
+			nextKeyword == nil
+		)
+	end
+	return table.concat(out)
+end
+
+local function dialogue(rows, part, source, variant)
+	local out, seen = {}, {}
+	local function add(text)
+		if not seen[text] then
+			seen[text] = true
+			out[#out + 1] = text
+		end
+	end
+	for _, row in ipairs(rows) do
+		if part == "turnin" and row.turninDialogue and (not variant or row.variant == variant) then
+			for _, speaker in ipairs(row.turninSpeakers or {}) do
+				if not source or speaker.key == source then
+					add(walkQuote(paragraphs(row.turninDialogue), speaker.name))
+				end
+			end
+		elseif row.type == "acquisition" and row.source then
+			if
+				part == "start"
+				and row.startReplies
+				and (not source or row.source.key == source or row.sourceCopy == source)
+				and (not variant or (row.dialogVariant or row.variant) == variant)
+			then
+				add(transcript(row))
+			elseif part == "note" and row.noteText and (not source or row.source.key == source) then
+				add(walkQuote(paragraphs(row.noteText), row.source.name))
+			end
+		end
+	end
+	return table.concat(out)
+end
+
+local function routeZones(rows)
+	for _, kind in ipairs({ "acquisition", "completion" }) do
+		local zones = {}
+		for _, row in ipairs(rows) do
+			if row.type == kind then
+				if row.sourceKind == "zone" then
+					zones[#zones + 1] = row.source.key
+				end
+				for _, zone in ipairs(row.zones or {}) do
+					zones[#zones + 1] = zone.key
+				end
+			end
+		end
+		if zones[1] then
+			return zones
+		end
+	end
+	return {}
+end
+
+local function zoneDistances(origins)
+	local distances, queue = {}, {}
+	for _, origin in ipairs(origins) do
+		if distances[origin] == nil then
+			distances[origin] = 0
+			queue[#queue + 1] = origin
+		end
+	end
+	if queue[1] == nil then
+		return distances
+	end
+	local zones = mw.loadData("Module:Erenshor/Data/Zones")
+	local index = 1
+	while queue[index] do
+		local origin = queue[index]
+		for _, row in ipairs(zones[origin] or {}) do
+			if row.destination and distances[row.destination.key] == nil then
+				local destination = row.destination.key
+				distances[destination] = distances[origin] + 1
+				queue[#queue + 1] = destination
+			end
+		end
+		index = index + 1
+	end
+	return distances
+end
+
+local SOURCE_PREFIX = {
+	dialog = "Given by ",
+	quest_reward = "Reward from ",
+	crafting = "Crafting recipe",
+	item_drop = "Obtained by using ",
+	spell_created = "Obtained by using ",
+	mining = "Mined in ",
+	fishing = "Fished in ",
+	fishing_bonus = "Fishing reward",
+	auction_house = "Auction House",
+	item_bag = "Picked up in ",
+	starting_class = "Starting item of ",
+	item_conversion = "Obtained by using ",
+}
+
+local function sourceOrder(a, b)
+	if (a.distance == 0) ~= (b.distance == 0) then
+		return a.distance == 0
+	elseif (a.kind == "vendor") ~= (b.kind == "vendor") then
+		return a.kind == "vendor"
+	elseif a.distance ~= b.distance then
+		return a.distance < b.distance
+	elseif a.chance ~= b.chance then
+		return a.chance > b.chance
+	end
+	return a.id < b.id
+end
+
+local function sourceText(row, references, identity)
+	local source = identity(row.source, references)
+	local zone = row.zone ~= row.source and identity(row.zone, references) or ""
+	local where = source .. (zone ~= "" and (source ~= "" and " in " or "") .. zone or "")
+	if row.kind == "vendor" then
+		return where .. " sells it"
+	elseif row.kind == "character_drop" then
+		local chance = ""
+		if row.chanceMax and row.chanceMax ~= row.chance then
+			chance = string.format(" (%.3g%% to %.3g%%)", row.chance, row.chanceMax)
+		elseif row.chance > 0 then
+			chance = string.format(" (%.3g%%)", row.chance)
+		end
+		return where .. " drops it" .. chance
+	elseif row.kind == "special_world_drop" or row.kind == "common_world_item" then
+		return "World drop"
+	end
+	local prefix = SOURCE_PREFIX[row.kind]
+	return prefix
+		and (prefix .. (prefix:sub(-1) == " " and (where ~= "" and where or "see item page") or ""))
+end
+
+local function itemSources(key, rows, zone)
+	local Item = require("Module:Erenshor/ItemData")
+	local item = Item.resolve(key)
+	if not item then
+		return message("Missing item sources: " .. key)
+	end
+	local provenance = Item.provenance(item)
+	local distances = zoneDistances(zone and { zone } or routeZones(rows))
+	local candidates, ordered = {}, {}
+	local more = false
+	for _, fact in ipairs(provenance.sources or {}) do
+		local nearest, distance = nil, math.huge
+		for _, place in ipairs(provenance.places[fact.place_set_key] or {}) do
+			local keyOfZone = place.zone_stable_key
+			if nearest and keyOfZone and nearest ~= keyOfZone then
+				more = true
+			end
+			local hops = distances[keyOfZone] or math.huge
+			if
+				keyOfZone
+				and (not nearest or hops < distance or hops == distance and keyOfZone < nearest)
+			then
+				nearest, distance = keyOfZone, hops
+			end
+			more = more or (place.conditions and place.conditions[1] ~= nil)
+		end
+		local source = fact.source_stable_key
+		local id = fact.kind .. "|" .. tostring(source or "") .. "|" .. tostring(nearest or "")
+		local row = {
+			id = id,
+			kind = fact.kind,
+			source = source,
+			zone = nearest,
+			distance = distance,
+			chance = fact.probability_min or 0,
+			chanceMax = fact.probability_max,
+		}
+		if not candidates[id] or sourceOrder(row, candidates[id]) then
+			candidates[id] = row
+		end
+		more = more or (fact.conditions and fact.conditions[1] ~= nil)
+	end
+	for _, choice in pairs(candidates) do
+		ordered[#ordered + 1] = choice
+	end
+	table.sort(ordered, sourceOrder)
+	local identity = require("Module:Erenshor/ItemData/Provenance").identity
+	local out = {}
+	for index, row in ipairs(ordered) do
+		local text = sourceText(row, provenance.references, identity)
+		if text then
+			out[#out + 1] = text
+			if #out == 4 then
+				more = more or index < #ordered
+				break
+			end
+		else
+			more = true
+		end
+	end
+	if more or #out == 0 then
+		local page = Link.resolve("item", { stablekey = key }).page
+		out[#out + 1] = Format.pageLink(page, "See all sources")
+	end
+	return '<div class="erenshor-quest-sources">' .. table.concat(out, "<br>") .. "</div>"
+end
+
+local function picture(subject, size)
+	if subject then
+		local kind = subject:match("^([^:]+):")
+		if kind == "character" or kind == "item" then
+			local resolved = Link.resolve(kind, { stablekey = subject })
+			if resolved.image then
+				return string.format(
+					"[[File:%s|%dpx|link=%s]]",
+					resolved.image,
+					size,
+					resolved.page or ""
+				)
+			end
+		end
+	end
+end
+
+function p.renderStep(args)
+	local title = Args.resolve(args, "title", nil)
+	if not title then
+		return message("A quest step needs a title.")
+	end
+	local subject = Args.resolve(args, "subject", nil)
+	local part = Args.resolve(args, "dialogue", nil)
+	local sources = Args.resolve(args, "sources", nil)
+	local text = Args.resolve(args, "text", "")
+	local content = Args.resolve(args, "details", "")
+	local details, sourceList = "", ""
+	if part or sources then
+		local key, problem = questKey(args)
+		if not key then
+			return message(problem)
+		end
+		local rows = mw.loadData("Module:Erenshor/Data/Quests")[key]
+		if not rows then
+			return message("Missing quest data: " .. key)
+		end
+		if part then
+			local source = Args.resolve(
+				args,
+				"source",
+				(part ~= "note" or (subject or ""):match("^item:")) and subject or nil
+			)
+			content = dialogue(rows, part, source, Args.resolve(args, "variant", nil))
+			if content == "" then
+				details = message("Missing quest " .. part .. " dialogue: " .. key)
+			end
+		end
+		if sources then
+			sourceList = itemSources(sources, rows, Args.resolve(args, "zone", nil))
+		end
+	end
+	if content ~= "" then
+		details = '<div class="mw-collapsible mw-collapsed erenshor-quest-foldout"><div><b>'
+			.. Args.resolve(args, "detailslabel", part == "note" and "The note" or "Dialogue")
+			.. '</b></div><div class="mw-collapsible-content">'
+			.. content
+			.. "</div></div>"
+	end
+	local image = picture(subject or sources, 72)
+	return '<div class="erenshor-quest-step">'
+		.. (image and '<div class="erenshor-quest-step-picture">' .. image .. "</div>" or "")
+		.. '<div class="erenshor-quest-step-content"><div class="erenshor-quest-step-title">'
+		.. title
+		.. "</div>\n"
+		.. text
+		.. "\n"
+		.. sourceList
+		.. details
+		.. "</div></div>"
+end
+
+local function chainOrder(data, current)
+	local before, after = {}, {}
+	local function link(earlier, later)
+		if not data[earlier] or not data[later] then
+			return
+		end
+		before[later] = before[later] or {}
+		after[earlier] = after[earlier] or {}
+		before[later][earlier], after[earlier][later] = true, true
+	end
+	for key, rows in pairs(data) do
+		for _, row in ipairs(rows) do
+			if row.type == "acquisition" and row.method == "quest_chain" then
+				link(row.source.key, key)
+			elseif row.nextQuest then
+				link(key, row.nextQuest.key)
+			end
+		end
+	end
+	local pending, depth = {}, {}
+	local function visit(key)
+		if pending[key] ~= nil then
+			return
+		end
+		local count = 0
+		for _ in pairs(before[key] or {}) do
+			count = count + 1
+		end
+		pending[key], depth[key] = count, 1
+		for previous in pairs(before[key] or {}) do
+			visit(previous)
+		end
+		for next in pairs(after[key] or {}) do
+			visit(next)
+		end
+	end
+	visit(current)
+	local ordered, count = {}, 0
+	for key, remaining in pairs(pending) do
+		count = count + 1
+		if remaining == 0 then
+			ordered[#ordered + 1] = key
+		end
+	end
+	local index = 1
+	while ordered[index] do
+		local key = ordered[index]
+		for next in pairs(after[key] or {}) do
+			depth[next] = math.max(depth[next], depth[key] + 1)
+			pending[next] = pending[next] - 1
+			if pending[next] == 0 then
+				ordered[#ordered + 1] = next
+			end
+		end
+		index = index + 1
+	end
+	if #ordered ~= count then
+		return nil
+	end
+	table.sort(ordered, function(a, b)
+		return depth[a] < depth[b] or depth[a] == depth[b] and a < b
+	end)
+	return ordered
+end
+
+local function chainPart(rows)
+	local readItem, required, title, summary = nil, nil, nil, nil
+	local variants, gifts = {}, {}
+	for _, row in ipairs(rows) do
+		if row.type == "variant" then
+			variants[#variants + 1] = row
+			title = title or row.resourceTitle
+			if not summary and row.journal then
+				local firstLine = row.journal[1]
+				summary = firstLine and (firstLine:match("^.-[.!?]%s") or firstLine)
+			end
+		elseif row.type == "acquisition" and row.method == "item_read" then
+			readItem = readItem or row.source.key
+		elseif row.type == "required" then
+			required = required or row.item.key
+		elseif row.type == "completion" and row.item and not row.mechanic then
+			gifts[#gifts + 1] = row
+		end
+	end
+	local rewards = {}
+	for index, variant in ipairs(variants) do
+		local parts = {}
+		local function reward(row)
+			parts[#parts + 1] = row.quantity == 1 and entity("item", row.item)
+				or quantity(row.quantity, row.item)
+		end
+		if variant.item then
+			reward(variant)
+		end
+		for _, gift in ipairs(gifts) do
+			if not gift.variant or gift.variant == variant.variant then
+				reward(gift)
+			end
+		end
+		if variant.experience > 0 then
+			parts[#parts + 1] = tostring(variant.experience) .. " experience"
+		end
+		if variant.gold > 0 then
+			parts[#parts + 1] = tostring(variant.gold) .. " gold"
+		end
+		rewards[index] = list(parts, ", ") or "None"
+	end
+	return readItem or required, title, summary, combine(rewards, #variants)
+end
+
+function p.renderChain(args)
+	local current, problem = questKey(args)
+	if not current then
+		return message(problem)
+	end
+	local data = mw.loadData("Module:Erenshor/Data/Quests")
+	if not data[current] then
+		return message("Missing quest data: " .. current)
+	end
+	local ordered = chainOrder(data, current)
+	if not ordered then
+		return message("Quest chain contains a cycle: " .. current)
+	elseif #ordered < 2 then
+		return ""
+	end
+	local out = { '<ol class="erenshor-quest-chain">' }
+	for number, key in ipairs(ordered) do
+		local resolved = Link.resolve("quest", { stablekey = key })
+		local item, resourceTitle, summary, reward = chainPart(data[key])
+		local title = resolved.text or resourceTitle
+		if resolved.page and #Link.pageKeys("quest", resolved.page) > 1 then
+			title = resourceTitle or title
+		end
+		local name = mw.text.nowiki(title or key)
+		local active = key == current
+		local image = picture(Args.resolve(args, "image" .. number, item), 32)
+			or "[[File:" .. FALLBACK_IMAGE .. "|32px|link=]]"
+		out[#out + 1] = '<li class="erenshor-quest-chain-part'
+			.. (active and ' erenshor-quest-chain-current">' or '">')
+			.. '<span class="erenshor-quest-chain-number" aria-hidden="true"><span>'
+			.. number
+			.. '</span></span><div class="erenshor-quest-chain-picture">'
+			.. image
+			.. "</div><div><b>"
+			.. (not active and resolved.page and Format.pageLink(resolved.page, name) or name)
+			.. "</b>"
+			.. (active and " <small>(this page)</small>" or "")
+			.. "<br>"
+			.. Args.resolve(args, "summary" .. number, mw.text.nowiki(summary or ""))
+			.. (reward and "<br><small>Reward: " .. reward .. "</small>" or "")
+			.. "</div></li>"
+	end
+	out[#out + 1] = "</ol>"
+	return table.concat(out)
+end
+
+function p.step(frame)
+	return p.renderStep(Args.parentArgs(frame))
+end
+
+function p.chain(frame)
+	return p.renderChain(Args.parentArgs(frame))
 end
 
 return p

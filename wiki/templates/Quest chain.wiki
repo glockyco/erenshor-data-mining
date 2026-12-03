@@ -1,0 +1,7 @@
+<includeonly><templatestyles src="Template:Quest step/styles.css" />{{#invoke:Erenshor/QuestData|chain}}</includeonly><noinclude>
+Displays the quest chain with the current quest part highlighted. Use <code>stablekey</code> if the page title does not resolve to one quest. The chain does not display for a standalone quest.
+
+Each part's summary defaults to the first sentence of its journal. Use <code>summary1</code>, <code>summary2</code> and so on to give a part a shorter walkthrough summary. Use <code>image1</code>, <code>image2</code> and so on to choose a different picture by item or character stable key.
+
+<code><nowiki>{{Quest chain|stablekey=quest:mathersdemise|summary1=Take Brice's note to his brother Yarren.}}</nowiki></code>
+</noinclude>

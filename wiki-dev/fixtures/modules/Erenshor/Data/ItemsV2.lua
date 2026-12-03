@@ -5,6 +5,7 @@ return {
 	provenanceByKey = {
 		["item:arm - 19  - ancient guardian sleeve"] = "08",
 		["item:ember_longsword"] = "76",
+		["item:gen - skeleton eye"] = "4c",
 		["item:abyssal_plate"] = "2d",
 		["item:lucky_charm"] = "6e",
 		["item:ember_aura"] = "e8",
@@ -19,6 +20,7 @@ return {
 	byKey = {
 		["item:arm - 19  - ancient guardian sleeve"] = "08",
 		["item:ember_longsword"] = "76",
+		["item:gen - skeleton eye"] = "4c",
 		["item:abyssal_plate"] = "2d",
 		["item:lucky_charm"] = "6e",
 		["item:ember_aura"] = "e8",

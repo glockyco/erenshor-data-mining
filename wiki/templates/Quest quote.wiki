@@ -1,1 +1,0 @@
-<includeonly>{{#invoke:Erenshor/QuestData|quote}}</includeonly><noinclude>A quote on a quest page in the style of [[Template:Quest journal]], such as what an NPC says when you complete the quest. Name who says it in <code>caption</code>: <code><nowiki>{{Quest quote|caption=[[Jeremie Galyard]]|1=Ah, fantastic!}}</nowiki></code>.</noinclude>

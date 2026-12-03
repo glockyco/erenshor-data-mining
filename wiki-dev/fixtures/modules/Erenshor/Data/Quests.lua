@@ -21,6 +21,8 @@ return {
 			partialAssigns = false,
 			killsHolder = false,
 			dropsInvulnerability = false,
+			turninDialogue = { "You found the eye!", "Here is your belt." },
+			turninSpeakers = { reference("character:alyssa fearnon") },
 			journal = {
 				"Return a Skeleton Eye to Alyssia Fernon in Hidden Hills.",
 				"She has warned you that they're hard to come by, but every now and then you'll find one on a skeleton of any sort.",
@@ -53,6 +55,12 @@ return {
 			sourceCopy = "character:alyssa fearnon",
 			dialogIndex = 1,
 			keywords = "favor",
+			startKeywords = { "", "help", "favor" },
+			startReplies = {
+				"Perhaps you can help me.",
+				"I have a favor to ask.",
+				"Bring me a Skeleton Eye.",
+			},
 			zones = { reference("zone:hidden") },
 		},
 		{
@@ -163,6 +171,7 @@ return {
 			dropsInvulnerability = true,
 			nextQuest = reference("quest:magical_sword"),
 			unlocksItem = reference("item:healing_draught"),
+			journal = { "Find the missing letter. Its seal will tell you who wrote it." },
 		},
 		{
 			type = "variant",
@@ -243,6 +252,7 @@ return {
 			method = "item_read",
 			source = reference("item:healing_draught"),
 			sourceKind = "item",
+			noteText = { "First, search the ruins.", "You will find the missing letter there." },
 		},
 		{
 			type = "completion",

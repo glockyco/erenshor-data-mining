@@ -619,7 +619,6 @@ def test_panel_routes_survive_removing_their_derivation_inputs(panel_db: tuple[W
     for table in (
         "quest_acquisition_sources",
         "quest_completion_sources",
-        "character_dialogs",
         "quest_required_items",
         "character_quest_manager_quests",
     ):
@@ -693,3 +692,85 @@ def test_panel_item_grants_keep_canonical_item_order_before_resource_order(
     rows = _panel_rows(writer, repo)["quest:one"]
 
     assert [row["variant"] for row in rows if row["type"] == "completion"] == ["Second", "First"]
+
+
+def test_walkthrough_dialog_uses_exact_copy_and_follows_keywords_to_the_assignment(
+    panel_db: tuple[Writer, QuestRepository],
+) -> None:
+    writer, repo = panel_db
+    writer.insert_quest_variants([_variant("Assigning resource")])
+    writer.insert_quest_acquisition_sources(
+        [
+            {
+                "quest_stable_key": "quest:one",
+                "method": "dialog",
+                "source_type": "character",
+                "source_stable_key": "character:b",
+            }
+        ]
+    )
+    writer.insert_character_dialogs(
+        [
+            {
+                "character_stable_key": copy,
+                "dialog_index": index,
+                "keywords": keyword,
+                "dialog_text": reply,
+                "assign_quest_stable_key": "quest:one" if index == 2 else None,
+                "assign_quest_variant_resource_name": "Assigning resource" if index == 2 else None,
+            }
+            for copy, index, keyword, reply in (
+                ("character:a", 0, None, "A different copy."),
+                ("character:b", 0, None, "Ask about the PILGRIM. Don't mention the whole warehouse."),
+                ("character:b", 1, "house", "Ask about the artifact."),
+                ("character:b", 2, "artifact", "Fetch it for me."),
+                ("character:b", 3, "pilgrim, traveler", "She lost an ARTIFACT."),
+            )
+        ]
+    )
+    start = next(row for row in _panel_rows(writer, repo)["quest:one"] if row["type"] == "acquisition")
+
+    assert start["source"] == "character:a"
+    assert start["dialogVariant"] == "Assigning resource"
+    assert start["startKeywords"] == ["", "pilgrim", "artifact"]
+    assert start["startReplies"] == [
+        "Ask about the PILGRIM. Don't mention the whole warehouse.",
+        "She lost an ARTIFACT.",
+        "Fetch it for me.",
+    ]
+
+
+def test_turnin_text_is_per_resource_and_note_text_is_per_item(
+    panel_db: tuple[Writer, QuestRepository],
+) -> None:
+    writer, repo = panel_db
+    writer.insert_quest_variants(
+        [
+            _variant("First", dialog_on_success=" The first reward.\r\n\r\n Keep it safe. "),
+            _variant("Second", dialog_on_success="The other reward."),
+        ]
+    )
+    _turnin(writer)
+    writer.insert_items(
+        [{"stable_key": "item:note", "display_name": "Note", "image_name": "Note", "lore": "First line.\n\nLast line."}]
+    )
+    writer.insert_quest_acquisition_sources(
+        [
+            {
+                "quest_stable_key": "quest:one",
+                "method": "item_read",
+                "source_type": "item",
+                "source_stable_key": "item:note",
+            }
+        ]
+    )
+    rows = _panel_rows(writer, repo)["quest:one"]
+    variants = [row for row in rows if row["type"] == "variant"]
+    read = next(row for row in rows if row["type"] == "acquisition")
+
+    assert [(row["variant"], row["turninDialogue"], row["turninSpeakers"]) for row in variants] == [
+        ("First", ["The first reward.", "Keep it safe."], ["character:a"]),
+        ("Second", ["The other reward."], ["character:a"]),
+    ]
+    assert read["source"] == "item:note"
+    assert read["noteText"] == ["First line.", "Last line."]

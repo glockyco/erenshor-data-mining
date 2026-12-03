@@ -22,6 +22,7 @@ QUESTS = DataView(
     fields=(
         ViewField("type", "text", "variant, acquisition, completion, required, faction, or completes."),
         ViewField("variant", "text", "Exported resource identity. Absent on canonical quest routes.", optional=True),
+        ViewField("resourceTitle", "text", "Quest title as recorded on this resource.", optional=True),
         ViewField("method", "text", "Exported acquisition or completion mechanism.", optional=True),
         ViewField("source", "reference", "The native source identity.", optional=True),
         ViewField("sourceKind", "text", "The semantic kind of the source.", optional=True),
@@ -60,6 +61,19 @@ QUESTS = DataView(
         ViewField(
             "journal", "texts", "The paragraphs of this resource's journal text, as the game shows it.", optional=True
         ),
+        ViewField("turninDialogue", "texts", "Success dialogue paragraphs of this resource.", optional=True),
+        ViewField("turninSpeakers", "references", "Characters whose turn-in executes this resource.", optional=True),
+        ViewField(
+            "startKeywords", "texts", "Ordered player keywords for a dialog start. Empty for a greeting.", optional=True
+        ),
+        ViewField("startReplies", "texts", "NPC replies paired in order with startKeywords.", optional=True),
+        ViewField(
+            "dialogVariant",
+            "text",
+            "Quest resource assigned by this dialog, when the export identifies it.",
+            optional=True,
+        ),
+        ViewField("noteText", "texts", "The lore of the item that starts this acquisition when read.", optional=True),
         ViewField(
             "item",
             "reference",
@@ -145,6 +159,7 @@ _REFERENCE_KINDS = {
     "faction": "faction",
     "quest": "quest",
     "zones": "zone",
+    "turninSpeakers": "character",
 }
 
 
@@ -203,9 +218,18 @@ def quest_module_text(
                 required += ("quantity",)
             if "furniture" in row or "room" in row:
                 required += ("furniture", "room")
+            if "startKeywords" in row or "startReplies" in row:
+                required += ("startKeywords", "startReplies")
             for field in required:
                 if row.get(field) is None:
                     raise ViewDataError(f"{where}: field {field!r} is missing for {row_type}")
+            keywords, replies = row.get("startKeywords"), row.get("startReplies")
+            if (
+                isinstance(keywords, list)
+                and isinstance(replies, list)
+                and (not replies or len(keywords) != len(replies))
+            ):
+                raise ViewDataError(f"{where}: field 'startReplies' must have one reply per startKeywords entry")
             if "variant" in row and variants.count(row["variant"]) != 1:
                 raise ViewDataError(f"{where}: field 'variant' must identify exactly one variant row")
     return content

@@ -112,3 +112,19 @@ def test_quest_references_reject_unknown_keys_and_wrong_native_kinds() -> None:
     rows["quest:offering"][0]["nextQuest"] = "item:token"
     with pytest.raises(ViewDataError, match="wrong kind"):
         quest_module_text(rows, _KEYS, native_catalog=_CATALOG)
+
+
+def test_quest_serializer_rejects_misaligned_transcript() -> None:
+    rows = _rows()
+    rows["quest:offering"].append(
+        {
+            "type": "acquisition",
+            "method": "dialog",
+            "source": "character:vendor",
+            "sourceKind": "character",
+            "startKeywords": ["", "favor"],
+            "startReplies": ["Ask a favor."],
+        }
+    )
+    with pytest.raises(ViewDataError, match="'startReplies' must have one reply per startKeywords entry"):
+        quest_module_text(rows, _KEYS, native_catalog=_CATALOG)

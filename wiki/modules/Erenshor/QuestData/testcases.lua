@@ -50,6 +50,17 @@ local function everything(fields)
 	return table.concat(out, "\n")
 end
 
+local function inOrder(actual, expected, label)
+	local at = 1
+	for _, needle in ipairs(expected) do
+		local first, last = actual:find(needle, at, true)
+		if not first then
+			error(label .. ": missing or out of order: " .. needle, 2)
+		end
+		at = last + 1
+	end
+end
+
 -- The route of a start or turn-in row that names this identity.
 local function routeWith(text, key)
 	for part in mw.text.gsplit(text or "", "<br>or ", true) do
@@ -156,11 +167,74 @@ function p.run()
 		QuestData.renderJournal({ stablekey = "quest:a skeleton eye for alyssa fearnon" })
 	contains(journal, "Return a Skeleton Eye to Alyssia Fernon in Hidden Hills.", "journal text")
 	contains(journal, "<br>She has warned you", "journal paragraphs")
+	local step = {
+		stablekey = "quest:a skeleton eye for alyssa fearnon",
+		title = "Take the quest",
+		subject = "character:alyssa fearnon",
+		dialogue = "start",
+	}
+	local start = QuestData.renderStep(step)
+	contains(start, "mw-collapsible mw-collapsed", "starts collapsed")
+	inOrder(start, {
+		"Perhaps you can",
+		"You say</i> ",
+		"[help]",
+		"I have a",
+		"You say</i> ",
+		"[favor]",
+		"Bring me a Skeleton Eye.",
+		"(gives the quest)",
+	}, "starting conversation")
+	step.dialogue = "turnin"
+	local turnin = QuestData.renderStep(step)
+	contains(turnin, "You found the eye!<br>Here is your belt.", "turn-in dialogue")
+	absent(turnin, "Bring me a Skeleton Eye.", "turn-in excludes starting dialogue")
+	local note = QuestData.renderStep({
+		stablekey = "quest:shared-line-a",
+		title = "Read the note",
+		dialogue = "note",
+	})
+	contains(note, "The note", "note foldout title")
 	contains(
-		QuestData.renderQuote("Ah, fantastic!", "Jeremie Galyard"),
-		"''Ah, fantastic!''<br><small>Jeremie Galyard</small>",
-		"hand-written quote in the journal style"
+		note,
+		"First, search the ruins.<br>You will find the missing letter there.",
+		"item-read lore"
 	)
+	local timeline = QuestData.renderChain({
+		stablekey = "quest:shared-line-b",
+		summary2 = "Return the letter.",
+	})
+	inOrder(timeline, {
+		"Quest Line Fixture A",
+		"Find the missing letter.",
+		"25 experience",
+		'erenshor-quest-chain-part erenshor-quest-chain-current"',
+		"Quest Line Fixture B",
+		"(this page)",
+		"Return the letter.",
+	}, "current part of quest chain")
+	absent(timeline, "Its seal will tell", "uses only the first sentence")
+	absent(
+		QuestData.renderChain({ stablekey = "quest:a skeleton eye for alyssa fearnon" }),
+		"erenshor-quest-chain",
+		"standalone quest has no timeline"
+	)
+	local sources = QuestData.renderStep({
+		stablekey = step.stablekey,
+		title = "Find an eye",
+		sources = "item:gen - skeleton eye",
+		zone = "zone:PortAzure",
+	})
+	inOrder(sources, {
+		"Captain Rowan",
+		"sells it",
+		"Dire Wolf",
+		"drops it (20%)",
+		"Alexander Farland",
+		"Alyssia Fearnon",
+		"See all sources",
+	}, "local sources, then vendors in order of distance")
+	absent(sources, "Candlekeeper", "at most four unique sources")
 
 	local chain = QuestData.fields({ page = "Secure Port Azure" })
 	contains(chain.previous, 'data-erenshor-key="quest:inteltokilkay"', "first predecessor")
