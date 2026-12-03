@@ -1,15 +1,23 @@
+/* Light rows: a thin rule between steps keeps long walkthroughs from reading as a wall of boxes. */
 .erenshor-quest-step {
 	display: flex;
 	gap: 0.8em;
-	border: 1px solid #6b5a2a;
-	background: rgba(20, 30, 50, 0.6);
-	padding: 0.6em 0.8em;
-	margin: 0 0 0.6em;
+	padding: 0.7em 0;
+	border-bottom: 1px solid rgba(184, 134, 11, 0.3);
 	overflow-wrap: anywhere;
 }
 
 .erenshor-quest-step-picture {
-	flex: 0 0 72px;
+	flex: 0 0 52px;
+	text-align: center;
+}
+
+/* Full-body renders are tall, so the height cap keeps a row as tall as its text. */
+.erenshor-quest-step-picture img {
+	width: auto;
+	height: auto;
+	max-width: 52px;
+	max-height: 64px;
 }
 
 .erenshor-quest-step-content {
@@ -86,15 +94,4 @@ ol.erenshor-quest-chain {
 .erenshor-quest-chain-current .erenshor-quest-chain-number {
 	background: #b8860b;
 	color: #111;
-}
-
-@media (max-width: 320px) {
-	.erenshor-quest-step-picture {
-		flex-basis: 52px;
-	}
-
-	.erenshor-quest-step-picture img {
-		max-width: 100%;
-		height: auto;
-	}
 }
