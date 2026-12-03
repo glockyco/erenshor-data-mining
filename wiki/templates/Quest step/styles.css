@@ -38,49 +38,45 @@ ol.erenshor-quest-chain {
 	list-style: none;
 }
 
+/* Whole-pixel geometry: a fractional circle or offset rasterizes the digit and the line off-centre at 1x. */
 .erenshor-quest-chain-part {
-	--erenshor-quest-chain-axis: 0.75em;
-	--erenshor-quest-chain-center: 0.8em;
 	position: relative;
 	display: flex;
 	gap: 0.6em;
 	align-items: flex-start;
-	padding: 0 0 1em 2.2em;
+	padding: 0 0 1em 30px;
 	margin: 0;
+	line-height: 22px;
 	overflow-wrap: anywhere;
 }
 
+/* The line runs from this circle's centre to the next one's, 11px below the next part's top. */
 .erenshor-quest-chain-part:not(:last-child)::before {
 	content: "";
 	position: absolute;
-	left: var(--erenshor-quest-chain-axis);
-	top: var(--erenshor-quest-chain-center);
-	bottom: calc(-1 * var(--erenshor-quest-chain-center));
+	left: 10px;
+	top: 11px;
+	bottom: -11px;
 	width: 2px;
-	transform: translateX(-50%);
 	background: #6b5a2a;
 }
 
+/* Centred on the first line: (22px line - 20px circle) / 2 = 1px. */
 .erenshor-quest-chain-number {
 	position: absolute;
-	left: var(--erenshor-quest-chain-axis);
-	top: var(--erenshor-quest-chain-center);
-	transform: translate(-50%, -50%);
+	left: 1px;
+	top: 1px;
 	z-index: 1;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.2em;
-	height: 1.2em;
+	width: 20px;
+	height: 20px;
 	border-radius: 50%;
 	background: #6b5a2a;
 	color: #fff;
-	line-height: 1;
+	font-size: 12px;
 	font-weight: bold;
-}
-
-.erenshor-quest-chain-number > span {
-	font-size: 0.85em;
+	line-height: 20px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
 }
 
 .erenshor-quest-chain-picture {
