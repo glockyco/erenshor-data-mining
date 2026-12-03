@@ -660,7 +660,6 @@ local SOURCE_PREFIX = {
 	mining = "Mined in ",
 	fishing = "Fished in ",
 	fishing_bonus = "Fishing reward",
-	auction_house = "Auction House",
 	item_bag = "Picked up in ",
 	starting_class = "Starting item of ",
 	item_conversion = "Obtained by using ",
@@ -695,6 +694,10 @@ local function sourceText(row, references, identity)
 		return where .. " drops it" .. chance
 	elseif row.kind == "special_world_drop" or row.kind == "common_world_item" then
 		return "World drop"
+	elseif row.kind == "auction_house" then
+		-- An auction listing depends on what others sell, so a walkthrough never recommends it.
+		-- The item page still lists it under "See all sources".
+		return nil
 	end
 	local prefix = SOURCE_PREFIX[row.kind]
 	return prefix
@@ -748,16 +751,18 @@ local function itemSources(key, rows, zone)
 	end
 	table.sort(ordered, sourceOrder)
 	local identity = require("Module:Erenshor/ItemData/Provenance").identity
-	local out = {}
+	local out, shown = {}, {}
 	for index, row in ipairs(ordered) do
 		local text = sourceText(row, provenance.references, identity)
-		if text then
+		-- Copies of one character, such as same-name variants, read the same and show once.
+		if text and not shown[text] then
+			shown[text] = true
 			out[#out + 1] = text
 			if #out == 4 then
 				more = more or index < #ordered
 				break
 			end
-		else
+		elseif not text then
 			more = true
 		end
 	end
