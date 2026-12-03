@@ -446,6 +446,17 @@ function p.render(args)
 	return mw.getCurrentFrame():expandTemplate({ title = "Quest data/Infobox", args = fields })
 end
 
+-- A quoted text beside the article, such as the journal or an NPC's words, with a
+-- small caption below it. Template:Quest quote uses it for hand-written quotes.
+function p.renderQuote(text, caption)
+	return '<div class="erenshor-quest-journal" style="border-left:3px solid #b8860b;padding:0.2em 0 0.2em 0.8em;margin:0.6em 0 1em">'
+		.. "''"
+		.. text
+		.. "''"
+		.. (caption and caption ~= "" and "<br><small>" .. caption .. "</small>" or "")
+		.. "</div>"
+end
+
 -- The journal text of each quest resource, as the game's journal shows it.
 function p.renderJournal(args)
 	local key, problem = questKey(args or {})
@@ -466,13 +477,7 @@ function p.renderJournal(args)
 			local text = table.concat(paragraphs, "<br>")
 			if not seen[text] then
 				seen[text] = true
-				table.insert(
-					out,
-					'<div class="erenshor-quest-journal" style="border-left:3px solid #b8860b;padding:0.2em 0 0.2em 0.8em;margin:0.6em 0 1em">'
-						.. "''"
-						.. text
-						.. "''<br><small>Journal</small></div>"
-				)
+				table.insert(out, p.renderQuote(text, "Journal"))
 			end
 		end
 	end
@@ -485,6 +490,11 @@ end
 
 function p.journal(frame)
 	return p.renderJournal(Args.parentArgs(frame))
+end
+
+function p.quote(frame)
+	local args = Args.parentArgs(frame)
+	return p.renderQuote(Args.resolve(args, 1, ""), Args.resolve(args, "caption", nil))
 end
 
 return p

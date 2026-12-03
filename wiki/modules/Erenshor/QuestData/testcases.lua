@@ -156,6 +156,11 @@ function p.run()
 		QuestData.renderJournal({ stablekey = "quest:a skeleton eye for alyssa fearnon" })
 	contains(journal, "Return a Skeleton Eye to Alyssia Fernon in Hidden Hills.", "journal text")
 	contains(journal, "<br>She has warned you", "journal paragraphs")
+	contains(
+		QuestData.renderQuote("Ah, fantastic!", "Jeremie Galyard"),
+		"''Ah, fantastic!''<br><small>Jeremie Galyard</small>",
+		"hand-written quote in the journal style"
+	)
 
 	local chain = QuestData.fields({ page = "Secure Port Azure" })
 	contains(chain.previous, 'data-erenshor-key="quest:inteltokilkay"', "first predecessor")
