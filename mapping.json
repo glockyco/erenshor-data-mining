@@ -3728,18 +3728,18 @@
       "image_name": "The Mathers' Demise"
     },
     "quest:mathersdemise2": {
-      "wiki_page_name": "The Mathers' Demise",
-      "display_name": "The Mathers' Demise",
-      "image_name": "The Mathers' Demise",
+      "wiki_page_name": "The Mathers' Demise, Part 2",
+      "display_name": "The Mathers' Demise, Part 2",
+      "image_name": "The Mathers' Demise, Part 2",
       "mapping_type": "custom",
-      "reason": "Map multiple quest instances to same page"
+      "reason": "The game spells the name The Mather's Demise, Part 2. The family is Mathers, as in Part 1 and the note."
     },
     "quest:mathersdemise3": {
-      "wiki_page_name": "The Mathers' Demise",
-      "display_name": "The Mathers' Demise",
-      "image_name": "The Mathers' Demise",
+      "wiki_page_name": "The Mathers' Demise, Part 3",
+      "display_name": "The Mathers' Demise, Part 3",
+      "image_name": "The Mathers' Demise, Part 3",
       "mapping_type": "custom",
-      "reason": "Map multiple quest instances to same page"
+      "reason": "The game spells the name The Mather's Demise, Part 3. The family is Mathers, as in Part 1 and the note."
     },
     "quest:occuphage": {
       "wiki_page_name": "Seaslimed Bracelet (Quest)",
@@ -3877,11 +3877,11 @@
       "reason": "Disambiguate from Wishlan's Hope item"
     },
     "quest:wishlanshope2": {
-      "wiki_page_name": "Wishlan's Hope (Quest)",
+      "wiki_page_name": "Wishlan's Hope Pt. 2",
       "display_name": "Wishlan's Hope Pt. 2",
       "image_name": "Wishlan's Hope Pt. 2",
       "mapping_type": "custom",
-      "reason": "Disambiguate from Wishlan's Hope item"
+      "reason": "Part 1 takes the page Wishlan's Hope (Quest), so Part 2 keeps its game name on its own page."
     },
     "quest:wyland's note": {
       "wiki_page_name": "Whispers of Wyland",
