@@ -23,13 +23,31 @@ local INDEXES = {
 	end,
 }
 
+-- Fail unless a loaded index has the format version that this module reads.
+function p.checkVersion(dataset, loaded)
+	if VERSIONS[dataset] == nil then
+		error("Unknown dataset " .. tostring(dataset), 2)
+	end
+	if type(loaded) ~= "table" or loaded.version ~= VERSIONS[dataset] then
+		error(
+			"Unsupported version of "
+				.. dataset
+				.. ": "
+				.. tostring(type(loaded) == "table" and loaded.version or nil)
+				.. ", expected "
+				.. VERSIONS[dataset],
+			2
+		)
+	end
+	return loaded
+end
+
 local function index(dataset)
 	if indexes[dataset] == nil then
-		local loaded = INDEXES[dataset]()
-		if loaded.version ~= VERSIONS[dataset] then
-			error("Unsupported version of " .. dataset .. ": " .. tostring(loaded.version), 3)
+		if INDEXES[dataset] == nil then
+			error("Unknown dataset " .. tostring(dataset), 3)
 		end
-		indexes[dataset] = loaded
+		indexes[dataset] = p.checkVersion(dataset, INDEXES[dataset]())
 	end
 	return indexes[dataset]
 end
@@ -81,10 +99,25 @@ local function rows(itemKey, list)
 	return out
 end
 
+-- The record of a key in a dataset, or nil for a key that the dataset lacks.
+function p.record(dataset, key)
+	local part = partOf(dataset, key)
+	return part and part.byKey[key]
+end
+
+-- Every key of a dataset in sorted order.
+function p.keys(dataset)
+	local out = {}
+	for key in pairs(index(dataset).byKey) do
+		out[#out + 1] = key
+	end
+	table.sort(out)
+	return out
+end
+
 -- The item record, or nil for a key that has no item page.
 function p.item(key)
-	local part = partOf("ItemsV2", key)
-	return part and part.byKey[key]
+	return p.record("ItemsV2", key)
 end
 
 function p.sources(itemKey)

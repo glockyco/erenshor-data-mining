@@ -5,6 +5,7 @@ Lua Build Smoke	text:PASS Erenshor Build testcases
 Lua Item Smoke	text:PASS Erenshor Item/ParameterizedTooltip testcases
 Lua ItemData Smoke	text:PASS Erenshor ItemData testcases
 Lua Requirement Smoke	text:PASS Erenshor Requirement testcases
+Lua GameData Smoke	text:PASS Erenshor GameData testcases
 ItemData Historical Fixture	text:Historical Content
 ItemData Historical Fixture	text:This item can no longer be obtained.
 ItemData Historical Fixture	category:Unobtainable_Content

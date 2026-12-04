@@ -19,7 +19,7 @@ return {
 					["type"] = "text",
 				},
 				{
-					["meaning"] = "The item kind, such as Weapon, Armor or General.",
+					["meaning"] = "The item kind, such as weapon, armor or general.",
 					["name"] = "kind",
 					["type"] = "text",
 				},
