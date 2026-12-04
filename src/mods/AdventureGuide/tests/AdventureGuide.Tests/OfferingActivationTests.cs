@@ -302,7 +302,8 @@ public sealed class OfferingActivationTests
         var data = ShippingData();
         var activation = Assert.Single(data.Activations.Values, a => a.Script == "Chessboard");
         var random = Assert.Single(activation.Offerings, offering => offering.Random);
-        Assert.Equal(6, random.Spawns.Count);
+        // Chessboard.CheckForGamepiece draws Random.Range(0, 7): the 0.8 update added the bard.
+        Assert.Equal(7, random.Spawns.Count);
         foreach (var member in random.Spawns)
         {
             var spawn = Assert.Single(data.CharacterSpawns[member.Character]);
