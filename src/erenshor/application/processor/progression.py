@@ -221,6 +221,7 @@ class ProgressionBuilder:
         self.prerequisites: dict[str, tuple[str, ...]] = {}
         self.prerequisite_choices: dict[str, tuple[tuple[str, ...], ...]] = {}
         self.prerequisite_links: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
+        self.series: list[tuple[str, ...]] = []
         self.facts: dict[tuple[str, str], set[str]] = defaultdict(set)
         self.scenes = {row["scene_name"]: row["stable_key"] for row in self.rows("zones")}
         self.characters = {row["stable_key"]: row for row in self.rows("characters")}
@@ -1442,6 +1443,29 @@ class ProgressionBuilder:
                 if (anchor, other) not in self.prerequisite_links:
                     raise _error(anchor, "prerequisites", f"no need leads to {other}")
 
+    def derive_series(self) -> None:
+        """Join the quests that lead only to one another into series.
+
+        A quest follows another when it requires that quest and is the only quest
+        that requires it. A quest that several such quests lead to follows none,
+        because a join is not a line.
+        """
+        quests = {node for node, kind in self.kinds.items() if kind == "quest"}
+        opened: dict[str, set[str]] = defaultdict(set)
+        for node in self.prerequisites.keys() & quests:
+            for other in self.prerequisites[node]:
+                opened[other].add(node)
+        follows: dict[str, str] = {}
+        for node in self.prerequisites.keys() & quests:
+            leads = [other for other in self.prerequisites[node] if other in quests and opened[other] == {node}]
+            if len(leads) == 1:
+                follows[leads[0]] = node
+        for first in sorted(follows.keys() - set(follows.values())):
+            run = [first]
+            while run[-1] in follows:
+                run.append(follows[run[-1]])
+            self.series.append(tuple(run))
+
     def build(self) -> None:
         self.build_nodes()
         self.build_zones()
@@ -1458,6 +1482,7 @@ class ProgressionBuilder:
         self.mark_milestones()
         self.order()
         self.derive_prerequisites()
+        self.derive_series()
 
     def write(self) -> None:
         builds = self.rows("code_facts_meta")
@@ -1465,6 +1490,7 @@ class ProgressionBuilder:
             raise _error("metadata", "code_facts_meta", "expected one nonempty build id")
         conn = self.connection
         for table in (
+            "progression_series",
             "progression_prerequisite_links",
             "progression_prerequisites",
             "progression_way_facts",
@@ -1538,6 +1564,10 @@ class ProgressionBuilder:
                 for (node, other), links in sorted(self.prerequisite_links.items())
                 for link in sorted(links)
             ],
+        )
+        conn.executemany(
+            "INSERT INTO progression_series VALUES (?,?,?)",
+            [(run[0], position, node) for run in self.series for position, node in enumerate(run)],
         )
         conn.execute(
             "INSERT INTO progression_meta VALUES (?,?)", (PROGRESSION_SCHEMA_VERSION, builds[0]["game_build_id"])

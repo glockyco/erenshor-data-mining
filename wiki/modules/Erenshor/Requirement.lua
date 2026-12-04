@@ -137,6 +137,16 @@ local function accountText(condition, phase)
 		or "Only before claiming your Reliquary"
 end
 
+-- The words of a condition around a name that the caller has rendered, for a module whose data
+-- does not hold its conditions as gates.
+function p.phrase(predicate, name)
+	local text = PREDICATES[predicate]
+	if text == nil then
+		error("Unsupported condition: " .. tostring(predicate), 2)
+	end
+	return text .. " " .. name
+end
+
 -- The wording of a condition that any kind of page can have, or nil for a predicate that only
 -- one kind of page has, which that page's module words. `phase` is the phase of the condition's gate.
 function p.condition(condition, phase)

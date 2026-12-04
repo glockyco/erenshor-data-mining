@@ -1,0 +1,3 @@
+Quests that the current version of the game gives no way to complete: no character takes their turn-in, and no event or place finishes them. The list follows the game data, so a quest leaves it when an update adds its ending.
+
+[[Category:Quests]]

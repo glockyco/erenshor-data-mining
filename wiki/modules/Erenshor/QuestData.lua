@@ -4,6 +4,7 @@ local Args = require("Module:Erenshor/Args")
 local Format = require("Module:Erenshor/Format")
 local GameData = require("Module:Erenshor/GameData")
 local Link = require("Module:Erenshor/Link")
+local Requirement = require("Module:Erenshor/Requirement")
 
 local p = {}
 local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
@@ -11,6 +12,7 @@ local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
 -- Main Page uses for quests.
 local FALLBACK_IMAGE = "Quests.png"
 local KEYWORD = '<span style="color: #15e300;">[%s]</span>'
+local UNFINISHABLE = "This quest cannot be completed in the current version of the game."
 
 local function message(text)
 	return '<span class="erenshor-missing-data">' .. Format.escape(text) .. "</span>" .. CATEGORY
@@ -55,6 +57,17 @@ local function entity(kind, reference)
 	return Format.escape(reference.name)
 end
 
+-- A condition of a route in the words that every page uses, inside the route's sentence.
+local function condition(predicate, name)
+	local phrase = Requirement.phrase(predicate, name)
+	return mw.ustring.lower(mw.ustring.sub(phrase, 1, 1)) .. mw.ustring.sub(phrase, 2)
+end
+
+-- A quest or locked area that this quest requires, with what connects the two.
+local function prerequisite(entry)
+	local reasons = Requirement.reasons(entry.reasons, entry.key)
+	return Requirement.identity(entry.key) .. (reasons ~= "" and (" (" .. reasons .. ")") or "")
+end
 -- The game shows a dialog keyword as green text in brackets.
 local function keywords(text)
 	local out = {}
@@ -129,29 +142,29 @@ local function route(row, data, resource)
 		for _, reference in ipairs(row.prerequisites) do
 			table.insert(quests, entity("quest", reference))
 		end
-		table.insert(conditions, "after " .. mw.text.listToText(quests))
+		table.insert(conditions, condition("quest_done", mw.text.listToText(quests)))
 	end
 	if row.requiredItem then
 		table.insert(
 			conditions,
-			'<span data-erenshor-quest-condition="carried">while carrying '
-				.. entity("item", row.requiredItem)
+			'<span data-erenshor-quest-condition="carried">'
+				.. condition("item_held", entity("item", row.requiredItem))
 				.. "</span>"
 		)
 	end
 	if row.notOwnedItem then
 		table.insert(
 			conditions,
-			'<span data-erenshor-quest-condition="not-owned">only without '
-				.. entity("item", row.notOwnedItem)
+			'<span data-erenshor-quest-condition="not-owned">'
+				.. condition("item_not_owned", entity("item", row.notOwnedItem))
 				.. "</span>"
 		)
 	end
 	if row.blockedByQuest then
 		table.insert(
 			conditions,
-			'<span data-erenshor-quest-condition="quest-not-completed">before completing '
-				.. entity("quest", row.blockedByQuest)
+			'<span data-erenshor-quest-condition="quest-not-completed">'
+				.. condition("quest_not_done", entity("quest", row.blockedByQuest))
 				.. "</span>"
 		)
 	end
@@ -305,9 +318,9 @@ function p.fields(args)
 	local count = #variants
 	local starts = { rows = {}, text = {} }
 	local finishes = { rows = {}, text = {} }
-	local zones, zoneSeen, previous = {}, {}, {}
-	local bring, experience, gold, items, factions, unlocks, repeatable, onTurnIn, completes, nextQuest =
-		{}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+	local zones, zoneSeen, assigned = {}, {}, {}
+	local bring, experience, gold, items, factions, unlocks, repeatable, onTurnIn, completes =
+		{}, {}, {}, {}, {}, {}, {}, {}, {}
 	local hasOtherCompletion, turnInRewards = false, false
 	for index, variant in ipairs(variants) do
 		local required, requiredIndex, factionList, completeList, itemList = {}, {}, {}, {}, {}
@@ -360,9 +373,9 @@ function p.fields(args)
 		unlocks[index] = variant.unlocksItem
 				and effect("unlocks-item", entity("item", variant.unlocksItem))
 			or nil
-		nextQuest[index] = variant.nextQuest
-				and effect("assigns-quest", entity("quest", variant.nextQuest))
-			or nil
+		if variant.nextQuest then
+			assigned[variant.nextQuest.key] = variant.nextQuest
+		end
 		if variant.rewardMethod == "item_turnin" then
 			turnInRewards = turnInRewards
 				or variant.experience > 0
@@ -405,9 +418,31 @@ function p.fields(args)
 			end
 		end
 	end
-	for _, row in ipairs(starts.rows) do
-		if row.method == "quest_chain" and row.source then
-			table.insert(previous, entity("quest", row.source))
+	local requires, oneOf, opens = {}, {}, {}
+	for _, entry in ipairs(GameData.requires(key)) do
+		table.insert(requires, prerequisite(entry))
+	end
+	for _, alternative in ipairs(GameData.requiresOneOf(key)) do
+		local parts = {}
+		for _, entry in ipairs(alternative) do
+			table.insert(parts, prerequisite(entry))
+		end
+		table.insert(oneOf, table.concat(parts, " and "))
+	end
+	-- The quest that a turn-in starts is listed even when another way starts it too.
+	local function opened(openedKey, text)
+		if assigned[openedKey] then
+			text = effect("assigns-quest", text .. " (starts on turn-in)")
+			assigned[openedKey] = nil
+		end
+		table.insert(opens, text)
+	end
+	for _, entry in ipairs(GameData.opens(key)) do
+		opened(entry.key, Requirement.identity(entry.key))
+	end
+	for _, variant in ipairs(variants) do
+		if variant.nextQuest and assigned[variant.nextQuest.key] then
+			opened(variant.nextQuest.key, entity("quest", variant.nextQuest))
 		end
 	end
 	local image, caption = characterImage(starts.rows)
@@ -419,6 +454,7 @@ function p.fields(args)
 		title = record and record.name or mw.title.getCurrentTitle().text,
 		image = image or FALLBACK_IMAGE,
 		imagecaption = caption,
+		notice = GameData.unreachable(key) and UNFINISHABLE or nil,
 		zone = list(zones, ", "),
 		start = list(starts.text, "<br>or "),
 		turnin = list(finishes.text, "<br>or "),
@@ -434,8 +470,9 @@ function p.fields(args)
 		repeatable = combine(repeatable, count),
 		onturnin = combine(onTurnIn, count),
 		completes = combine(completes, count),
-		previous = list(previous, "<br>or "),
-		next = combine(nextQuest, count),
+		requires = list(requires),
+		requiresoneof = list(oneOf, "<br>or "),
+		opens = list(opens),
 	}
 end
 
@@ -989,71 +1026,6 @@ function p.renderStep(args)
 		.. "</div></div>"
 end
 
-local function chainOrder(data, current)
-	local before, after = {}, {}
-	local function link(earlier, later)
-		if not data[earlier] or not data[later] then
-			return
-		end
-		before[later] = before[later] or {}
-		after[earlier] = after[earlier] or {}
-		before[later][earlier], after[earlier][later] = true, true
-	end
-	for key, rows in pairs(data) do
-		for _, row in ipairs(rows) do
-			if row.type == "acquisition" and row.method == "quest_chain" then
-				link(row.source.key, key)
-			elseif row.nextQuest then
-				link(key, row.nextQuest.key)
-			end
-		end
-	end
-	local pending, depth = {}, {}
-	local function visit(key)
-		if pending[key] ~= nil then
-			return
-		end
-		local count = 0
-		for _ in pairs(before[key] or {}) do
-			count = count + 1
-		end
-		pending[key], depth[key] = count, 1
-		for previous in pairs(before[key] or {}) do
-			visit(previous)
-		end
-		for next in pairs(after[key] or {}) do
-			visit(next)
-		end
-	end
-	visit(current)
-	local ordered, count = {}, 0
-	for key, remaining in pairs(pending) do
-		count = count + 1
-		if remaining == 0 then
-			ordered[#ordered + 1] = key
-		end
-	end
-	local index = 1
-	while ordered[index] do
-		local key = ordered[index]
-		for next in pairs(after[key] or {}) do
-			depth[next] = math.max(depth[next], depth[key] + 1)
-			pending[next] = pending[next] - 1
-			if pending[next] == 0 then
-				ordered[#ordered + 1] = next
-			end
-		end
-		index = index + 1
-	end
-	if #ordered ~= count then
-		return nil
-	end
-	table.sort(ordered, function(a, b)
-		return depth[a] < depth[b] or depth[a] == depth[b] and a < b
-	end)
-	return ordered
-end
-
 local function chainPart(rows)
 	local readItem, required, title, summary = nil, nil, nil, nil
 	local variants, gifts = {}, {}
@@ -1108,10 +1080,9 @@ function p.renderChain(args)
 	if not data[current] then
 		return message("Missing quest data: " .. current)
 	end
-	local ordered = chainOrder(data, current)
-	if not ordered then
-		return message("Quest chain contains a cycle: " .. current)
-	elseif #ordered < 2 then
+	-- A series has two quests or more, and a quest outside every series has none.
+	local ordered = GameData.series(current)
+	if ordered[1] == nil then
 		return ""
 	end
 	local out = { '<ol class="erenshor-quest-chain">' }

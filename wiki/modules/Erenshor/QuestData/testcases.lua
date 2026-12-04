@@ -40,8 +40,9 @@ local function everything(fields)
 		"repeatable",
 		"onturnin",
 		"completes",
-		"previous",
-		"next",
+		"requires",
+		"requiresoneof",
+		"opens",
 	}) do
 		if fields[name] then
 			table.insert(out, fields[name])
@@ -312,14 +313,22 @@ function p.run()
 	)
 
 	local chain = QuestData.fields({ page = "Secure Port Azure" })
-	contains(chain.previous, 'data-erenshor-key="quest:inteltokilkay"', "first predecessor")
-	contains(chain.previous, 'data-erenshor-key="quest:inteltoripper"', "alternative predecessor")
-	contains(chain.previous, "<br>or ", "predecessors are OR alternatives")
+	contains(chain.requiresoneof, 'data-erenshor-key="quest:inteltokilkay"', "first alternative")
+	contains(chain.requiresoneof, 'data-erenshor-key="quest:inteltoripper"', "second alternative")
+	contains(chain.requiresoneof, "(to start it)<br>or ", "alternatives are joined by or")
+	empty(chain.requires, "a quest with alternatives only has no required row")
+	absent(
+		QuestData.renderChain({ page = "Secure Port Azure" }),
+		"erenshor-quest-chain",
+		"a quest that either of two quests starts is in no series"
+	)
 	contains(chain.turnin, 'data-erenshor-key="character:guard captain azure"', "turn-in recipient")
 	contains(chain.repeatable, 'data-erenshor-quest-repeatable="false"', "nonrepeatable turn-in")
 	absent(everything(chain), "option", "single-outcome predecessor needs no option label")
 
 	local goodsoil = QuestData.fields({ page = "The Tragedy at Goodsoil" })
+	contains(goodsoil.notice, "cannot be completed", "a quest that no way completes says so")
+	empty(chain.notice, "a quest with a way has no notice")
 	empty(goodsoil.experience, "no experience row")
 	empty(goodsoil.gold, "no gold row")
 	empty(goodsoil.items, "no item row")
@@ -385,7 +394,28 @@ function p.run()
 	contains(variants.completes, "Bellwain's Lost Letters", "pageless native completion condition")
 	absent(all, 'data-erenshor-key="quest:bellwainletters2"', "no fabricated quest link")
 	absent(all, "[[Bellwain's Lost Letters", "no fabricated quest page")
-	contains(variants.next, 'data-erenshor-quest-effect="assigns-quest"', "next quest assignment")
+	inOrder(variants.opens, {
+		'data-erenshor-key="zone:hidden"',
+		'data-erenshor-key="quest:shared-line-b"',
+		'data-erenshor-quest-effect="assigns-quest"',
+		'data-erenshor-key="quest:magical_sword"',
+		"(starts on turn-in)",
+	}, "what the quest opens, then the quest that only its turn-in starts")
+	empty(variants.requires, "a quest without prerequisites has no row")
+	local second = QuestData.fields({ stablekey = "quest:shared-line-b" })
+	inOrder(second.requires, {
+		'data-erenshor-key="quest:shared-line-a"',
+		"(for ",
+		'data-erenshor-key="item:quest - game piece ember"',
+		"<br>",
+		'data-erenshor-key="zone:hidden"',
+		"(to reach ",
+	}, "required steps with their reasons")
+	contains(
+		routeWith(variants.turnin, "[answer]"),
+		"requires ",
+		"a route's condition uses the shared wording"
+	)
 	contains(variants.unlocks, 'data-erenshor-quest-effect="unlocks-item"', "vendor unlock")
 	contains(all, "Event begins", "scripted acquisition note")
 	absent(all, "ShiverEvent.cs", "script filenames stay internal")

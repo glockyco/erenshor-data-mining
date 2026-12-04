@@ -87,6 +87,9 @@ def graph_path(cli_context: CLIContext) -> Path:
         connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:blocked', 1, 'quest:gate')")
         connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:blocked', 2, 'quest:negative')")
         connection.executemany(
+            "INSERT INTO progression_series VALUES ('quest:gate', ?, ?)", [(0, "quest:gate"), (1, "quest:negative")]
+        )
+        connection.executemany(
             "INSERT INTO progression_prerequisite_links VALUES (?,?,?,?)",
             [
                 ("zone:goal", "quest:gate", "quest done", "quest:gate"),
@@ -222,6 +225,8 @@ def test_show_prints_what_a_node_requires_and_opens_with_the_connecting_need(cli
         "  Secret Garden [zone:goal] (quest done Open the Gate [quest:gate])\n"
         "  one of, alternative 1: Lost Land [zone:blocked] (zone line Starter Bay [zone:start])\n"
     ) in gate.output
+    assert "Series\n  1. Open the Gate [quest:gate]\n  2. Before the Gate [quest:negative]\n" in gate.output
+    assert "Series" not in goal.output
     blocked = runner.invoke(app, ["show", "zone:blocked"], obj=cli_context)
     assert (
         "Requires\n"

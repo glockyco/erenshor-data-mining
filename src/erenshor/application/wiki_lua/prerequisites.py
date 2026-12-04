@@ -48,6 +48,8 @@ class PrerequisiteRepository(Protocol):
 
     def opens(self, key: str) -> tuple[ProgressionPrerequisite, ...]: ...
 
+    def series(self, key: str) -> tuple[str, ...]: ...
+
 
 def prerequisite_modules(
     repository: PrerequisiteRepository, known_keys: Collection[str], *, part_budget: int
@@ -74,7 +76,8 @@ def prerequisite_modules(
     records: dict[str, dict[str, object]] = {}
     for key in sorted(nodes):
         requires, opens = repository.requires(key), repository.opens(key)
-        if not requires and not opens:
+        unreachable = nodes[key].kind in {"quest", "zone"} and nodes[key].tier is None
+        if not requires and not opens and not unreachable:
             continue
         choices: dict[int, list[ProgressionPrerequisite]] = {}
         for entry in requires:
@@ -87,6 +90,8 @@ def prerequisite_modules(
                     [encoded(entry) for entry in sorted(choices[number], key=order)] for number in sorted(choices)
                 ],
                 "opens": [encoded(entry) | {"choice": bool(entry.alternative)} for entry in sorted(opens, key=order)],
+                "series": list(repository.series(key)),
+                "unreachable": unreachable,
             }
         )
 

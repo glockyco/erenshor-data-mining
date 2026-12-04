@@ -204,6 +204,10 @@ A module reads item data and the steps before and after a quest or locked area t
 | <code>GameData.requiresOneOf(key)</code> || The alternatives of which one is enough. Each is a list like the one of <code>requires</code>.
 |-
 | <code>GameData.opens(key)</code> || The quests and locked areas that need this one. An entry with <code>choice</code> needs it as one of several alternatives.
+|-
+| <code>GameData.series(key)</code> || The quests of the series that a quest is part of, in order, or an empty list
+|-
+| <code>GameData.unreachable(key)</code> || Whether the game gives no way to complete the quest or to enter the area
 |}
 
 A row's conditions are a list of gates. Every gate must hold, and one of a gate's <code>alternatives</code> must hold. An alternative is a list of conditions that must all hold.

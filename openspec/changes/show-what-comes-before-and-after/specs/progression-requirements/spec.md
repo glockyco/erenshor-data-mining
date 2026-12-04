@@ -54,6 +54,20 @@ Each prerequisite SHALL name the relation and the node of every need of the anch
 - **WHEN** Wishlan's Hope Pt. 2 needs Wishlan's Hope through the Offering Stone
 - **THEN** the prerequisite names the relation "required item" and the Offering Stone
 
+### Requirement: Quests that lead only to one another form a series
+
+A quest SHALL follow another quest when it requires that quest and is the only quest that requires it. A quest that several such quests lead to SHALL follow none. The build SHALL record each line of two or more quests as a series in order, and a quest SHALL be in at most one series.
+
+#### Scenario: A part that also requires another quest
+
+- **WHEN** The Mathers' Demise, Part 3 requires Part 2, which leads nowhere else, and She Sees You, which other quests require too
+- **THEN** The Mathers' Demise and its two parts are one series of three
+
+#### Scenario: A branch and a join
+
+- **WHEN** a quest opens two quests, and a third quest requires both
+- **THEN** no series runs through the branch or the join
+
 ### Requirement: A path that leads back adds no prerequisite
 
 A path that returns to its own node SHALL add no prerequisite, and neither SHALL an alternative through an anchor that itself requires this one. The build SHALL fail and name the anchor when its alternatives exceed the graph's expansion limit.

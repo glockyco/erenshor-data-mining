@@ -90,6 +90,7 @@ class FakeProgressionRepository:
     nodes: tuple[ProgressionNode, ...]
     ways: dict[str, tuple[ProgressionWay, ...]]
     prerequisites: dict[str, tuple[ProgressionPrerequisite, ...]] = field(default_factory=dict)
+    runs: tuple[tuple[str, ...], ...] = ()
 
     def get_nodes(self) -> tuple[ProgressionNode, ...]:
         return self.nodes
@@ -107,6 +108,9 @@ class FakeProgressionRepository:
             for entry in entries
             if entry.stable_key == key
         )
+
+    def series(self, key: str) -> tuple[str, ...]:
+        return next((run for run in self.runs if key in run), ())
 
 
 class FakeItemPublicViewRepository:

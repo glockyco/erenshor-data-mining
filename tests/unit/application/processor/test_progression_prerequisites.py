@@ -21,6 +21,7 @@ def _graph(nodes: dict[str, str], ways: list[tuple[str, list[Need]]]) -> Progres
     graph.mark_milestones()
     graph.order()
     graph.derive_prerequisites()
+    graph.derive_series()
     connection.close()
     return graph
 
@@ -199,3 +200,45 @@ def test_more_alternatives_than_the_limit_fail_and_name_the_anchor():
     ways += [("quest:many", [Need("after", f"quest:{index}")]) for index in range(count)]
     with pytest.raises(ValueError, match=r"quest:many.*prerequisite expansion exceeds"):
         _graph(nodes, ways)
+
+
+def test_quests_that_lead_only_to_one_another_form_a_series_whatever_else_the_last_requires():
+    graph = _graph(
+        {
+            "quest:one": "quest",
+            "quest:two": "quest",
+            "quest:three": "quest",
+            "quest:other": "quest",
+            "quest:side": "quest",
+            "item:stone": "item",
+        },
+        [
+            ("quest:one", []),
+            ("quest:other", []),
+            ("item:stone", [Need("reward", "quest:one")]),
+            ("quest:two", [Need("required item", "item:stone")]),
+            ("quest:three", [Need("after", "quest:two"), Need("quest done", "quest:other")]),
+            ("quest:side", [Need("quest done", "quest:other")]),
+        ],
+    )
+    assert graph.series == [("quest:one", "quest:two", "quest:three")]
+
+
+def test_a_branch_and_a_join_end_a_series():
+    graph = _graph(
+        {
+            "quest:root": "quest",
+            "quest:left": "quest",
+            "quest:right": "quest",
+            "quest:joined": "quest",
+            "quest:last": "quest",
+        },
+        [
+            ("quest:root", []),
+            ("quest:left", [Need("after", "quest:root")]),
+            ("quest:right", [Need("after", "quest:root")]),
+            ("quest:joined", [Need("quest done", "quest:left"), Need("quest done", "quest:right")]),
+            ("quest:last", [Need("after", "quest:joined")]),
+        ],
+    )
+    assert graph.series == [("quest:joined", "quest:last")]

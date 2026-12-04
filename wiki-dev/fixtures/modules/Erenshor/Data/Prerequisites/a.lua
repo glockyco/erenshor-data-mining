@@ -75,6 +75,10 @@ return {
 					},
 				},
 			},
+			["series"] = {
+				"quest:shared-line-a",
+				"quest:shared-line-b",
+			},
 		},
 		["quest:shared-line-b"] = {
 			["requires"] = {
@@ -97,6 +101,13 @@ return {
 					},
 				},
 			},
+			["series"] = {
+				"quest:shared-line-a",
+				"quest:shared-line-b",
+			},
+		},
+		["quest:goodsoil"] = {
+			["unreachable"] = true,
 		},
 		["zone:hidden"] = {
 			["opens"] = {

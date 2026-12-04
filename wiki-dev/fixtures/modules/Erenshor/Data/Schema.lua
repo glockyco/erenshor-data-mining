@@ -964,6 +964,16 @@ return {
 					["name"] = "opens.reasons.key",
 					["type"] = "stable key",
 				},
+				{
+					["lists"] = 1,
+					["name"] = "series",
+					["type"] = "stable key",
+				},
+				{
+					["default"] = false,
+					["name"] = "unreachable",
+					["type"] = "boolean",
+				},
 			},
 			["key"] = "quest or locked area",
 			["shared"] = {

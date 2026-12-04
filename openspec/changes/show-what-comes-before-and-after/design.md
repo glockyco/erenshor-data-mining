@@ -82,9 +82,9 @@ A prerequisite keeps the relation and the node of each of the anchor's own needs
 
 ### D5. Storage and publication
 
-The build writes two tables beside the graph. `progression_prerequisites` holds anchor, alternative and prerequisite, where alternative 0 is what every way needs and the others number the sets of a group. `progression_prerequisite_links` holds the connecting relation and node of each pair. `ProgressionRepository` reads them in both directions, and the graph's contract version rises.
+The build writes three tables beside the graph. `progression_prerequisites` holds anchor, alternative and prerequisite, where alternative 0 is what every way needs and the others number the sets of a group. `progression_prerequisite_links` holds the connecting relation and node of each pair. `progression_series` holds the series of D7 in order. `ProgressionRepository` reads them, and the graph's contract version rises.
 
-The wiki publishes it as the dataset `Prerequisites` in the declared format of `adopt-data-backed-wiki` D19, keyed by anchor, with each record's `requires` and `opens`. `Module:Erenshor/GameData` gains `requires(key)` and `opens(key)`. It is its own dataset and not a field of `Quests`, because area pages read it too.
+The wiki publishes them as the dataset `Prerequisites` in the declared format of `adopt-data-backed-wiki` D19, keyed by anchor, with each record's `requires`, `oneOf`, `opens` and `series`. A quest or area that no way reaches has a record that says so. `Module:Erenshor/GameData` gains `requires`, `requiresOneOf`, `opens`, `series` and `unreachable`. It is its own dataset and not a field of `Quests`, because area pages read it too.
 
 ### D6. One wording for requirements on the wiki
 
@@ -102,13 +102,15 @@ Generation accepts only the relations that `Requirement` has a reason for, and a
 
 One block answers the first two questions on every page kind, in the infobox:
 
-- "Requires": each required prerequisite with its reason, such as "Wishlan's Hope, for the Offering Stone".
+- "Requires": each required prerequisite with its reason, such as "Wishlan's Hope (for Offering Stone)".
 - "Requires one of": each group.
-- "Opens": what the entity is a required prerequisite or alternative of.
+- "Opens": what the entity is a required prerequisite or alternative of. A quest that the turn-in starts is marked as such, and is listed even when another way starts it too, because the turn-in still hands it out.
 
-A row without entries is left out. The quest infobox drops Previous, Next and the "after X" condition, which these rows cover.
+A row without entries is left out. The quest infobox drops Previous and Next, which these rows cover. A route keeps its own conditions, such as a quest that one of two starting characters asks for, because they are facts of that route. They take their words from `Requirement`, so "after X" becomes "requires X".
 
-The chain timeline answers the third question. A series is a run of quests that each lead to the next and to no other quest. `Quest chain` draws it from the prerequisites, whatever connects the quests, and keeps its `summary` parameters, which are an editor's text. The exact rule is settled with the pages in task 3.1: the strictest reading, one required prerequisite and one opened quest, already joins Wishlan's Hope to its second part and the six quests of Shivering Step, but ends The Mathers' Demise at Part 2, because Part 3 also requires She Sees You.
+The chain timeline answers the third question. A series is a line of quests that each lead only to the next: a quest follows another when it requires that quest and is the only quest that requires it, and a quest that several such quests lead to follows none. The build derives the series, so every product draws the same ones. `Quest chain` draws it, whatever connects the quests, and keeps its `summary` parameters, which are an editor's text. The rule joins Wishlan's Hope to its second part and keeps The Mathers' Demise at three parts, although Part 3 also requires She Sees You, a quest that leads elsewhere too. This build has 24 series with 59 quests.
+
+A quest that no way completes says so at the top of its infobox and joins the category "Quests that cannot be completed". The graph decides it: the quest has no usable way. In this build these are the 14 quests for which the game has no turn-in and no other ending.
 
 For the fourth question the block links to the progression view of the entity once that view is published. `publish-wiki-progression-graph` adds the link.
 
@@ -148,4 +150,3 @@ The labels and the reason's wording are a visible choice. They are compared on s
 
 - The labels: "Requires" and "Opens", or others. Decided on the screenshots of step 4.
 - Whether world states, such as a boss made damageable, should be anchors of their own or stay connections. They stay connections until a page needs them as steps.
-- Whether the series of a quest is stored by the build or read from `requires` and `opens` step by step. Decided in task 3.1 by what a page has to load.

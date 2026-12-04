@@ -128,6 +128,17 @@ function p.opens(key)
 	return steps(key, "opens")
 end
 
+-- The quests of the series that this quest is part of, in order. They lead only to one another.
+function p.series(key)
+	return steps(key, "series")
+end
+
+-- Whether the game gives no way to complete this quest or to enter this area.
+function p.unreachable(key)
+	local part = partOf("Prerequisites", key)
+	return part ~= nil and part.byKey[key].unreachable == true
+end
+
 -- The name of a key without a page, which the link catalog therefore lacks. A key is named in the
 -- part that refers to it, so the name is known once that part's rows were read.
 function p.name(key)

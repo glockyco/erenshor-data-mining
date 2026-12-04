@@ -769,3 +769,33 @@ def test_either_sivakayan_intel_quest_starts_secure_port_azure(clean: sqlite3.Co
 def test_a_quest_without_a_usable_way_has_no_prerequisites(clean: sqlite3.Connection) -> None:
     assert _node(clean, "quest:kilkayquestline1")["tier"] is None
     assert _prerequisites(clean, "quest:kilkayquestline1") == {}
+
+
+def _series(clean: sqlite3.Connection, key: str) -> list[str]:
+    return [
+        row[0]
+        for row in clean.execute(
+            "SELECT node_stable_key FROM progression_series WHERE first_stable_key = "
+            "(SELECT first_stable_key FROM progression_series WHERE node_stable_key = ?) ORDER BY position",
+            (key,),
+        )
+    ]
+
+
+def test_the_mathers_demise_is_a_series_of_three_although_part_three_needs_another_quest(
+    clean: sqlite3.Connection,
+) -> None:
+    assert _series(clean, "quest:mathersdemise2") == [
+        "quest:mathersdemise",
+        "quest:mathersdemise2",
+        "quest:mathersdemise3",
+    ]
+    assert "quest:jawsseen" in _prerequisites(clean, "quest:mathersdemise3")[0]
+
+
+def test_wishlans_hope_and_its_second_part_are_a_series_through_an_item(clean: sqlite3.Connection) -> None:
+    assert _series(clean, "quest:wishlanshope") == ["quest:wishlanshope", "quest:wishlanshope2"]
+
+
+def test_a_quest_that_either_of_two_quests_starts_is_in_no_series(clean: sqlite3.Connection) -> None:
+    assert _series(clean, "quest:findazynthi") == []

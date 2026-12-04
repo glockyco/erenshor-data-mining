@@ -117,6 +117,11 @@ def _show_node(repository: ProgressionRepository, node: ProgressionNode) -> None
             choice = "" if other.alternative == 0 else f"one of, alternative {other.alternative}: "
             reasons = ", ".join(f"{link.relation} {_label(nodes[link.via_stable_key])}" for link in other.links)
             typer.echo(f"  {choice}{_label(nodes[other.stable_key])} ({reasons})")
+    series = repository.series(key)
+    if series:
+        typer.echo("Series")
+        for position, other_key in enumerate(series, 1):
+            typer.echo(f"  {position}. {_label(nodes[other_key])}")
     if node.tier is not None:
         typer.echo("First-way milestones")
         milestones = repository.first_way_milestones(node.stable_key)

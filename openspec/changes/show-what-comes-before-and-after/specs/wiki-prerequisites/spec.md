@@ -32,7 +32,7 @@ A data-backed page of a quest SHALL list the entity's required prerequisites, it
 
 ### Requirement: A series of quests is shown as one chain
 
-When quests follow one another so that each has one required prerequisite and opens one quest, their pages SHALL show the series in order, whatever connects them.
+A page of a quest that is part of a series SHALL show the series in order, whatever connects its quests, as the progression graph records it.
 
 #### Scenario: A series connected by an item
 
@@ -43,6 +43,20 @@ When quests follow one another so that each has one required prerequisite and op
 
 - **WHEN** a quest opens two quests
 - **THEN** no chain runs through the branch, and each page still lists what it requires and opens
+
+### Requirement: A quest that cannot be completed says so
+
+A data-backed page of a quest that no way completes SHALL say that the quest cannot be completed in the current version of the game, and SHALL be listed with the other such quests.
+
+#### Scenario: A quest without an ending
+
+- **WHEN** a reader opens The Tragedy at Goodsoil, for which the game has no turn-in and no other ending
+- **THEN** the page says that the quest cannot be completed, and the category of such quests lists the page
+
+#### Scenario: An update adds the ending
+
+- **WHEN** the next data deploy carries a way to complete the quest
+- **THEN** the notice and the category entry go without an article edit
 
 ### Requirement: Every page words a requirement the same way
 
