@@ -1,0 +1,4 @@
+__HIDDENCAT__
+This hidden maintenance category collects pages where a list template has a note whose name is not the page of any row of the list. Often the row's page was renamed, or the note was written for another list.
+
+To fix a page, name the note after the page of its row, or remove it. See [[Erenshor Wiki:Game Data#Maintenance categories]].

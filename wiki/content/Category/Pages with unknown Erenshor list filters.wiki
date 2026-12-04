@@ -1,0 +1,4 @@
+__HIDDENCAT__
+This hidden maintenance category collects pages where a list template, such as <code><nowiki>{{Item list}}</nowiki></code>, has a filter value that the list does not know, such as a misspelt class.
+
+To fix a page, correct the value or remove the filter. See [[Erenshor Wiki:Game Data#Maintenance categories]].
