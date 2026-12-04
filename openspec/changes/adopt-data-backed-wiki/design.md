@@ -366,7 +366,7 @@ The item datasets under these rules:
 | `name(key)` | the name of a key that the link catalog lacks |
 | `outcomeItem(sourceKey)` | the item that a use yields |
 
-Renderers such as `ItemData` and `QuestData`, and modules that editors write, call these functions and never `mw.loadData` on an item dataset. A dataset that changes its format later moves behind `GameData` in the same change. Until then each older dataset keeps its single reader module.
+Renderers such as `ItemData` and `QuestData`, and modules that editors write, call these functions and never `mw.loadData` on generated data. Views and lists are declared datasets too, and `GameData.record` and `GameData.keys` read them (`publish-game-lists` D1 to D3). The views that predate the declarations move behind `GameData` under versioned titles as `publish-game-lists` D10 describes.
 
 Alternatives considered:
 

@@ -27,7 +27,7 @@ See `proposal.md`. The approach uses shipped code, native game checks and read-o
 
 ### D1. One data module for each view, keyed by the page's entity
 
-Each view has one bot-owned data module under `Module:Erenshor/Data/`, keyed by the stable key of the entity whose page shows the view. Overviews reuse the relevant entity modules. Article-backed identities resolve through `Data/Links`. Native references also carry real names and optional pages so valid entities without articles remain readable without invented links.
+Each view has one bot-owned dataset under `Module:Erenshor/Data/`, keyed by the stable key of the entity whose page shows the view. It is declared in `wiki_lua/schema.py` and read through `Module:Erenshor/GameData` (`publish-game-lists` D1 to D3). An overview is a view whose owner is the list itself, and its rows carry the values of its columns, so it never loads every entity record. Article-backed identities resolve through `Data/Links`. Native references also carry real names and optional pages so valid entities without articles remain readable without invented links.
 
 Generation rejects a module above its configured page budget. Add reader-compatible sharding before a view needs more space. Zone rosters fold copies that share a wiki page and tier, while retaining alternative night, rare, furniture, quest, protector, item-trigger and script conditions as separate rows. Chances are per eligible spawn roll, not zone-wide encounter chances. Scripted rows have no invented fixed position. Level bounds apply spawn modifiers before the below-35 variance and level-one floor of `NPC.Start`.
 
@@ -38,7 +38,7 @@ Alternatives considered:
 
 ### D2. Python builds and checks the rows
 
-A builder in `src/erenshor/application/wiki_lua/` derives each view's rows from the clean database, next to the existing writers, and `wiki generate-lua` writes them. Each view declares its fields once: name, type, and meaning. The writer renders that declaration as the comment that opens the module, so the description cannot drift from the rows.
+A builder in `src/erenshor/application/wiki_lua/` derives each view's rows from the clean database, next to the existing writers, and `wiki generate-lua` writes them. Each view declares its fields once in `wiki_lua/schema.py`: name, type, default, and meaning. The writer renders that declaration as the comment that opens the module, and the data guide renders it from `Data/Schema`, so neither description can drift from the rows.
 
 Generation fails, naming the module, the row, and the field, when:
 
@@ -51,7 +51,7 @@ The existing size check applies to every module.
 
 ### D3. View modules and templates
 
-Each view is a repository module `Module:Erenshor/<View>` with `p.render(args)` and a frame entry point, and a template `Template:<View name>` that invokes it, with documentation and an example in `<noinclude>`. Before a slice adds a template, it checks that the name is free on the wiki. The proposed names are `Vendor stock`, `World drops`, `Zone roster`, `Class abilities`, `Quest data`, `Zone list`, and `Quest list`.
+Each view is a repository module `Module:Erenshor/<View>` with `p.render(args)` and a frame entry point, and a template `Template:<View name>` that invokes it, with documentation and an example in `<noinclude>`. The module holds only its columns, filters and wording, and `Module:Erenshor/Table` renders the table (`publish-game-lists` D4). Before a slice adds a template, it checks that the name is free on the wiki. The proposed names are `Vendor stock`, `World drops`, `Zone roster`, `Class abilities`, `Quest data`, `Zone list`, and `Quest list`.
 
 A view resolves its entity from `stablekey`. Without it, the view takes the entity of its kind whose page is the current page, through a public `Link.pageKeys(kind, page)` over the existing `byPage` index. When several entities of the kind share the page, the view shows an error that lists their keys. When the entity has no rows, the view shows that the data is missing and adds the page to `Pages with missing Erenshor <view> data`. Entities render through `Module:Erenshor/Link`.
 
@@ -76,7 +76,7 @@ Data modules deploy with the other generated data through `wiki deploy-repo-page
 
 ### D7. Modules that editors write
 
-The data guide lists the view data modules and links each module, whose opening comment describes its fields. It shows how a module loads data with `mw.loadData` and renders links with `Module:Erenshor/Link`, with the view modules as examples. A module that an editor writes is owned by people. Generated modules change only by adding fields. A changed structure is published under a new title, and the readers move before the old module goes (`adopt-data-backed-wiki` D1).
+The data guide lists the view data modules and links each module, whose opening comment describes its fields. It shows how a module reads data with `GameData.record` and renders links with `Module:Erenshor/Link` and tables with `Module:Erenshor/Table`, with the view modules as examples. A module that an editor writes is owned by people. Generated modules change only by adding fields. A changed structure is published under a new title, and the readers move before the old module goes (`adopt-data-backed-wiki` D1).
 
 ### D8. The vendor script
 

@@ -2,6 +2,8 @@
 
 Do not upload any new Lua module to the live wiki without explicit user permission for the reviewed deployment plan. Local Scribunto verification does not authorize publication.
 
+The views that are not live yet move to the declarations, `GameData` and `Module:Erenshor/Table` (`publish-game-lists` task 9.1) before their deploys in task groups 3, 4, 6 and 8.
+
 ## 1. Foundation (one commit each)
 
 - [x] 1.1 `feat(wiki): declare view data fields and check them at generation`: in `src/erenshor/application/wiki_lua/`, add the field declarations of design D2, the writer that renders them as the module's opening comment, and the checks for unresolved keys, markup, line breaks, and types. Add a test for each failure and one for the header. Verify: the tests pass, and each failure names the module, the row, and the field.
