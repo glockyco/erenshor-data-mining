@@ -46,9 +46,9 @@ The source-note helper exists only to meet the explicit editor-note tracking req
 
 ### 2. Versioned data and bounded loading
 
-Keep existing `Module:Erenshor/Data/Items` readers working. Publish the conversion schema under `Module:Erenshor/Data/ItemsV2` and versioned child shards rather than changing live module structure in place. Item records and item sources split by the size-based rule of design D1 of `adopt-data-backed-wiki`, not by a fixed number of hash buckets. One resolved item loads its own entity part and its source part. A source names its character, and the zone summary comes from the character's placements, which are stored once outside the item data. Source rows carry no coordinates, place keys, source-copy keys or zone-line keys.
+Keep existing `Module:Erenshor/Data/Items` readers working. Publish the conversion data under `Module:Erenshor/Data/ItemsV2`, `ItemProvenanceV2` and `Places` rather than changing live module structure in place. Their format, their splitting and their one reader, `Module:Erenshor/GameData`, follow design D19 of `adopt-data-backed-wiki`. One resolved item loads its own item part, its source part and the place sets it shows.
 
-The prerequisite's canonical acquisition/use IDs, typed conditions, ranges, quantities, source/copy identities, locations, dispositions and build identity are serialized, not reselected. `wiki_lua/items.py` remains a serializer, not a renderer or prose generator. Include the item database index and all fields required to replace item companions. Shared explanations and labels live once in `ItemData` modules/templates. They do not become 958 or any other number of copied article strings. Data facts remain available to documented editor-written modules.
+The generator writes the public view's sources, uses, conditions, zone places, mechanism parameters and statuses without selecting or grouping again. Include the item database index and all fields required to replace item companions. Shared explanations and labels live once in `ItemData` modules/templates. They do not become 958 or any other number of copied article strings. Editors' modules read the same facts through `GameData`.
 
 Render for ordinary visitors using the existing concise vocabulary. Shared wording means one maintained label, not a longer disclaimer repeated everywhere. Keep "Any enemy" and a short annotation such as "At the default loot rate." when applicable. State actionable quest, furnishing, time and player-level requirements briefly. Preserve internal distinctions in data and tests without exposing source-stage enums, ownership-replacement explanations, independent-roll paragraphs or unresolved research notes as public UI.
 
@@ -58,7 +58,7 @@ Generation enforces the configured UTF-8 page-size limit. That alone does not es
 
 Set measured shard and parse budgets with at least 25 percent headroom under each observed enforcing limit. If a host does not expose a metric, record that limitation and use its real parse failure/limit report boundary, not a fabricated measurement. Repeat the heaviest corpus with generated production-scale data in the local stack and perform production read-only TemplateSandbox/text-parse checks against the staged modules once available. Production writes needed to make new data dependencies available remain a separately approved first pass.
 
-If a budget fails, split parts further or split detail from source loads and measure again before conversion. Do not hide source rows, remove quality details, round probabilities to zero or lazily omit canonical facts to make a parse succeed. A per-zone location summary is not an omitted fact, because the map shows every point. Lua render cost and source completeness are joint gates.
+If a budget fails, lower the part budget or split detail from source loads and measure again before conversion. Do not hide source rows, remove quality details, round probabilities to zero or lazily omit canonical facts to make a parse succeed. Places per zone are not an omitted fact, because the map shows every point. Lua render cost and source completeness are joint gates.
 
 ### 4. Preserve details and hover behavior
 

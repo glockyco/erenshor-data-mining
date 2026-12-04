@@ -45,9 +45,10 @@ A game update then deploys data pages and creates stubs for new entities. It edi
 Rules for data pages:
 
 - Never change the structure of a live data page in place. Publish the new structure under a new title, move the readers to it, then remove the old page.
-- Each fact has one home in the data modules, and other records refer to it by stable key. A spawn location belongs to its character. Item sources name the character with the rate and conditions, and readers take the zone from the character. Copies multiply the bytes, every revision on each game update, and the pages that a moved spawn re-renders.
-- Data modules hold what pages render. The wiki says where something spawns, as one line per zone with the number of spawn points and a link to the map, and the interactive map holds the points. Coordinates, internal identity keys and fields that no module reads stay out of wiki data.
-- One splitting rule for every dataset: a module splits by stable-key hash prefix until each part fits the part budget of D8, as `wiki_lua/characters.py` does. A page loads only the parts of the entities it shows. A lookup that many pages read, such as `Links`, splits the same way, so that a change re-renders only the pages that use the changed part.
+- The clean database is the one source of facts. The processor makes every selection and every aggregate that pages show, and the generator only writes them down. It never filters, groups or decides.
+- Each dataset has the declared format of D19. A record holds its own values and the stable keys of other things. It never copies their names, places or status.
+- A page loads only the parts of the entities it shows, and a part changes only when one of its facts changes.
+- A dataset is generated once a repository module reads it, not before.
 - After a data deploy, MediaWiki's job queue re-renders every page that uses a changed module. `wiki refresh-embedded` forces it when a check must see the new render at once.
 
 Alternatives considered:
@@ -176,11 +177,16 @@ Alternatives considered:
 - Sandbox many pages at once with `templatesandboxprefix`. Rejected: it needs copies of each page written on the wiki first.
 - Rely on the local MediaWiki stack. Rejected: it loads a fixture of every data module that the code reads, so it cannot see a module that is missing live. That gap hid the `Data/Zones` failure.
 
-### D8. Size limits at generation
+### D8. Limits at generation
 
 `wiki generate-lua` compares the UTF-8 size of each module with `max_page_bytes` in the `[global.mediawiki]` section of `config.toml`, 4,194,304 bytes for erenshor.wiki.gg (the `maxarticlesize` that the wiki reports). It fails with the module name and size when a module is larger. Without this check, the deploy would fail only after it had written the earlier pages of the run.
 
-It also fails when the parts of a split dataset exceed its part budget, or when all data modules together exceed the total budget in the same configuration section. A part budget comes from measured Lua memory and time on the heaviest page that loads the dataset, with at least 25 percent headroom. The total budget bounds what each game update adds to the wiki's revision history, so a dataset that grows past it needs a reviewed reason, not a raised number.
+Two more checks guard what data costs the wiki:
+
+- The part budget, `max_part_bytes` in the same section, bounds what one page loads. It comes from measured Lua memory and time on the heaviest pages of the local wiki with full data, with at least 25 percent to spare under the live wiki's limits. Generation fails when a part is larger.
+- A part changes only with its facts. A test changes one fact of one entity and requires that only the parts and index entries of that entity differ. The dry run of a publication reports how many data pages a game update rewrites, which is the measure on real updates.
+
+The total size of the data is reported, not limited, because it follows from the format and the two checks.
 
 ### D9. Where the plan is written
 
@@ -322,6 +328,52 @@ Decided on 2026-10-06:
 
 - The infobox's Spawn Type reads "Reliquary furniture:" followed by the linked sets, which stays true for an infobox that also covers an ordinary spawn, such as the plain training dummy of Port Azure. The map popup says "Appears when the player places the Wood Training Set in this room." with a link, instead of "(Initially) Disabled".
 - The six rune receptacles (Braxonian, Hidden Hills, Ripparian, Silkengrass, Solunarian, and Windwashed) are unused content. They are root objects of the Reliquary scene, inactive at load, and no component of the scene and no game script turns them on. The rune portals that the planning table opens hold only the zone lines to their zones. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, every receptacle stayed inactive, while the Wood Training Set and the Celestine Portal turned on their furnishings. `content-lifecycle.json` records the six pages as unused, and their mapping entries hide them from the map and from generation.
+
+### D19. Data format and access
+
+The public view of `unify-item-provenance` is relational: sources, uses, conditions and places are separate rows that refer to each other by key. The wiki data keeps that shape. A self-contained document per item or character would copy every place, condition and name that it mentions into each document.
+
+`wiki_lua/schema.py` declares each dataset: its title, its record fields with their types, which fields are stable keys, and the default that a missing field has. The generator writes records only through these declarations, so a renamed Python field cannot change the published format. The data section of `Erenshor Wiki:Game Data` is generated from the same declarations.
+
+Rules of the format:
+
+- Field names are the public view's column names, so the wiki, the map, the sheets and the code use one vocabulary.
+- A record leaves out its owner's key, fields at their default, and numbering that only orders rows. Lists keep their order.
+- Conditions nest as gates, alternatives and atoms: all gates hold, and one alternative of each gate holds. A part stores each distinct set of conditions once under an id derived from its content, and facts refer to the id.
+- Places are their own dataset, keyed by place set. A row is one zone of the set with the number of spawn points, the relation, the level window, the conditions and, for a single mapped point, its map marker.
+- A name comes from the link catalog by key. A key that the catalog lacks, such as a character copy without a page, has its name in the part that refers to it.
+- A relation that two kinds of page show, such as a drop on the item's page and on the character's page, is a row of keys and its own values on each side. Both rows come from the same row of the public view. Neither carries attributes of the other end.
+- The game build is in `Data/Build` only.
+- Every dataset splits with one function: records go to the part named by the first hex digits of the SHA-256 of their key, and a part above the part budget of D8 splits by one more digit. The dataset's index maps each key to its part.
+- A dataset's title carries its format version, and its index carries the same number for the reader to check.
+
+The item datasets under these rules:
+
+| Title | Key | Record |
+|---|---|---|
+| `ItemsV2` and parts | item | the item's own attributes, effects, pictures and lifecycle |
+| `ItemProvenanceV2` and parts | item | its `sources`, `usages` and `status`. The part also holds its condition sets, the parameters of its mechanisms and the names the catalog lacks |
+| `Places` and parts | place set | one row per zone |
+
+`Module:Erenshor/GameData` is the one module that reads these datasets. It alone knows titles, parts and versions, and it fails with the key and the dataset when a version does not match.
+
+| Function | Returns |
+|---|---|
+| `item(key)` | the item record, or nil for an unknown key |
+| `sources(itemKey)`, `usages(itemKey)` | the rows, each with its conditions as nested gates and the parameters of its mechanism |
+| `status(itemKey)` | the disposition and its pages |
+| `places(placeSetKey)` | the zone rows of the place set |
+| `name(key)` | the name of a key that the link catalog lacks |
+| `outcomeItem(sourceKey)` | the item that a use yields |
+
+Renderers such as `ItemData` and `QuestData`, and modules that editors write, call these functions and never `mw.loadData` on an item dataset. A dataset that changes its format later moves behind `GameData` in the same change. Until then each older dataset keeps its single reader module.
+
+Alternatives considered:
+
+- One self-contained document per entity, the first implementation. Rejected: for build 27063703 it wrote 70 MB of item data from about 9 MB of public view, with 975 place lists stored 6,377 times and 27,464 copies of 1,282 names, and its build stamp in every record rewrote every part on every update.
+- One page per entity. Rejected: thousands of pages, and stable keys contain characters and repeated spaces that page titles cannot hold.
+- A packed format with numbered columns and pooled strings, as the guide embeds. Rejected: editors could not read the data, and the checks of D8 do not need it.
+- Text rendered in Python. Rejected: a wording change would rewrite the data, and wording belongs to the renderers.
 
 ### Failure handling and update grouping
 
