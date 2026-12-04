@@ -41,6 +41,8 @@ A quest article covers one quest part. Data parts render from `Module:Erenshor/D
 - Name the input when it matters: click the hidden wall, right-click a bag to use it, hover over an item or hold right-click to read it.
 - Check each term against the live page, the character pages and the zone roster tables before writing it.
 - Name an item with its link in every step that loots, buys or gives it. A short form such as "the journal" works only after the full name in the same step. When the item shares its name with the quest, add what it is: "the journal Wishlan's Hope". Count items by their name too: "Passages 1 to 4", not "all four passages".
+- Write as players talk: kill, spawn, respawn, despawn, drop rate, quest log, "if you don't already have one". Avoid formal words such as "defeat", "carry", "absent" or "receive".
+- Leave out sentences that only point at a list the step already shows, such as "the item page lists other sources".
 
 ## Review and publish
 
