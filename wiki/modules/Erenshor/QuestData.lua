@@ -12,7 +12,10 @@ local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
 -- Main Page uses for quests.
 local FALLBACK_IMAGE = "Quests.png"
 local KEYWORD = '<span style="color: #15e300;">[%s]</span>'
+local UNFINISHABLE_TITLE = "Cannot Be Completed"
+local UNFINISHABLE_CATEGORY = "Quests that cannot be completed"
 local UNFINISHABLE = "This quest cannot be completed in the current version of the game."
+local NO_ENDING = "No character takes a turn-in for it, and no event or place finishes it."
 
 local function message(text)
 	return '<span class="erenshor-missing-data">' .. Format.escape(text) .. "</span>" .. CATEGORY
@@ -63,11 +66,23 @@ local function condition(predicate, name)
 	return mw.ustring.lower(mw.ustring.sub(phrase, 1, 1)) .. mw.ustring.sub(phrase, 2)
 end
 
+-- One entry of the progression rows: a quest or area on its own line, and under it a quiet
+-- aside that says what connects the two. The aside is plain text, so the row keeps one link.
+local function progressionEntry(text, aside)
+	return '<div class="erenshor-quest-progression">'
+		.. text
+		.. (aside and aside ~= "" and ('<div class="erenshor-quest-progression-aside">' .. aside .. "</div>") or "")
+		.. "</div>"
+end
+
 -- A quest or locked area that this quest requires, with what connects the two.
 local function prerequisite(entry)
-	local reasons = Requirement.reasons(entry.reasons, entry.key)
-	return Requirement.identity(entry.key) .. (reasons ~= "" and (" (" .. reasons .. ")") or "")
+	return progressionEntry(
+		Requirement.identity(entry.key),
+		Requirement.reasons(entry.reasons, entry.key)
+	)
 end
+
 -- The game shows a dialog keyword as green text in brackets.
 local function keywords(text)
 	local out = {}
@@ -427,18 +442,25 @@ function p.fields(args)
 	for _, entry in ipairs(GameData.requires(key)) do
 		table.insert(requires, prerequisite(entry))
 	end
+	-- One alternative is one line. Several steps of one alternative share it without asides.
 	for _, alternative in ipairs(GameData.requiresOneOf(key)) do
-		local parts = {}
-		for _, entry in ipairs(alternative) do
-			table.insert(parts, prerequisite(entry))
+		if alternative[2] == nil then
+			table.insert(oneOf, prerequisite(alternative[1]))
+		else
+			local parts = {}
+			for _, entry in ipairs(alternative) do
+				table.insert(parts, Requirement.identity(entry.key))
+			end
+			table.insert(oneOf, progressionEntry(mw.text.listToText(parts)))
 		end
-		table.insert(oneOf, table.concat(parts, " and "))
 	end
 	-- The quest that a turn-in starts is listed even when another way starts it too.
 	local function opened(openedKey, text)
 		if assigned[openedKey] then
-			text = effect("assigns-quest", text .. " (starts on turn-in)")
+			text = progressionEntry(effect("assigns-quest", text), "starts on turn-in")
 			assigned[openedKey] = nil
+		else
+			text = progressionEntry(text)
 		end
 		table.insert(opens, text)
 	end
@@ -459,7 +481,9 @@ function p.fields(args)
 		title = record and record.name or mw.title.getCurrentTitle().text,
 		image = image or FALLBACK_IMAGE,
 		imagecaption = caption,
-		notice = GameData.unreachable(key) and UNFINISHABLE or nil,
+		notice = GameData.unreachable(key)
+				and (UNFINISHABLE .. (finishes.rows[1] == nil and (" " .. NO_ENDING) or ""))
+			or nil,
 		zone = list(zones, ", "),
 		start = list(starts.text, "<br>or "),
 		turnin = list(finishes.text, "<br>or "),
@@ -475,18 +499,32 @@ function p.fields(args)
 		repeatable = combine(repeatable, count),
 		onturnin = combine(onTurnIn, count),
 		completes = combine(completes, count),
-		requires = list(requires),
-		requiresoneof = list(oneOf, "<br>or "),
-		opens = list(opens),
+		requires = list(requires, ""),
+		requiresoneof = list(oneOf, ""),
+		opens = list(opens, ""),
 	}
 end
 
+-- The infobox, and above it the notice of a quest that cannot be completed. The notice is a box
+-- in the article and no infobox row, because it is the first thing a reader of that page must know.
 function p.render(args)
 	local fields, problem = p.fields(args)
 	if fields == nil then
 		return message(problem)
 	end
-	return mw.getCurrentFrame():expandTemplate({ title = "Quest data/Infobox", args = fields })
+	local frame = mw.getCurrentFrame()
+	local notice = ""
+	if fields.notice then
+		notice = frame:expandTemplate({
+			title = "Notice box",
+			args = { title = UNFINISHABLE_TITLE, text = fields.notice },
+		})
+		if mw.title.getCurrentTitle().namespace == 0 then
+			notice = notice .. "[[Category:" .. UNFINISHABLE_CATEGORY .. "]]"
+		end
+		fields.notice = nil
+	end
+	return notice .. frame:expandTemplate({ title = "Quest data/Infobox", args = fields })
 end
 
 local function quote(text, caption)

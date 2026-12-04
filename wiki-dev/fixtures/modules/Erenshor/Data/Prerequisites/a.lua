@@ -135,6 +135,7 @@ return {
 		},
 	},
 	["names"] = {
+		['character:captain  rowan "copy" & <test>'] = "Captain Rowan",
 		["door:fixture:gate"] = "Gate of the Hidden Vale",
 		["quest_start:quest:findazynthi"] = "Start of Secure Port Azure",
 	},

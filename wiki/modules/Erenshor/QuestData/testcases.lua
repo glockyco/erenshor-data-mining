@@ -315,7 +315,17 @@ function p.run()
 	local chain = QuestData.fields({ page = "Secure Port Azure" })
 	contains(chain.requiresoneof, 'data-erenshor-key="quest:inteltokilkay"', "first alternative")
 	contains(chain.requiresoneof, 'data-erenshor-key="quest:inteltoripper"', "second alternative")
-	contains(chain.requiresoneof, "(to start it)<br>or ", "alternatives are joined by or")
+	absent(
+		chain.requiresoneof,
+		"erenshor-quest-progression-aside",
+		"the Start row says how it starts"
+	)
+	inOrder(chain.requiresoneof, {
+		'<div class="erenshor-quest-progression">',
+		"quest:inteltokilkay",
+		'<div class="erenshor-quest-progression">',
+		"quest:inteltoripper",
+	}, "each alternative has its own line")
 	empty(chain.requires, "a quest with alternatives only has no required row")
 	absent(
 		QuestData.renderChain({ page = "Secure Port Azure" }),
@@ -328,6 +338,13 @@ function p.run()
 
 	local goodsoil = QuestData.fields({ page = "The Tragedy at Goodsoil" })
 	contains(goodsoil.notice, "cannot be completed", "a quest that no way completes says so")
+	contains(goodsoil.notice, "No character takes a turn-in", "and why, when it has no ending")
+	local goodsoilPage = QuestData.render({ page = "The Tragedy at Goodsoil" })
+	inOrder(goodsoilPage, {
+		'class="navbox"',
+		"Cannot Be Completed",
+		"This quest cannot be completed in the current version of the game.",
+	}, "the notice is a box above the infobox")
 	empty(chain.notice, "a quest with a way has no notice")
 	empty(goodsoil.experience, "no experience row")
 	empty(goodsoil.gold, "no gold row")
@@ -399,18 +416,17 @@ function p.run()
 		'data-erenshor-key="quest:shared-line-b"',
 		'data-erenshor-quest-effect="assigns-quest"',
 		'data-erenshor-key="quest:magical_sword"',
-		"(starts on turn-in)",
+		'<div class="erenshor-quest-progression-aside">starts on turn-in</div>',
 	}, "what the quest opens, then the quest that only its turn-in starts")
 	empty(variants.requires, "a quest without prerequisites has no row")
 	local second = QuestData.fields({ stablekey = "quest:shared-line-b" })
 	inOrder(second.requires, {
 		'data-erenshor-key="quest:shared-line-a"',
-		"(for ",
-		'data-erenshor-key="item:quest - game piece ember"',
-		"<br>",
+		'<div class="erenshor-quest-progression-aside">for Ember Acolyte</div>',
 		'data-erenshor-key="zone:hidden"',
-		"(to reach ",
-	}, "required steps with their reasons")
+		'<div class="erenshor-quest-progression-aside">to reach ',
+	}, "required steps, each with its reason as an aside")
+	absent(second.requires, 'data-erenshor-key="item:', "a reason links nothing")
 	contains(
 		routeWith(variants.turnin, "[answer]"),
 		"requires ",

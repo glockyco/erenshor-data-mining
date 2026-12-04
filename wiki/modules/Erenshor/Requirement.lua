@@ -24,7 +24,9 @@ local PREDICATES = {
 }
 
 -- What a reason says by the relation of its need. %s is the item, barrier or character of the need.
--- The Python list REASON_RELATIONS names the same relations, and a test compares the two.
+-- An empty reason says nothing, because the page shows the fact elsewhere: a quest that starts
+-- another is in the Start row. The Python list REASON_RELATIONS names the same relations, and a
+-- test compares the two.
 local REASONS = {
 	["required item"] = "for %s",
 	["held"] = "for %s",
@@ -42,10 +44,9 @@ local REASONS = {
 	["quest active"] = "during %s",
 	["after"] = "after %s",
 	["event"] = "for an event in %s",
-	["started"] = "to start it",
+	["started"] = "",
 }
 local REASON_ORDER = {
-	"to start it",
 	"for %s",
 	"to pass %s",
 	"to reach %s",
@@ -92,13 +93,17 @@ function p.identity(key)
 	return ""
 end
 
--- A reason also names barriers and other nodes that never have a page.
+-- The plain name of a key, for a reason. A reason is an aside that names things without links,
+-- because the rows around it link them. A barrier or another node without a page has only a name.
 local function nameOf(key)
-	local link = p.identity(key)
-	if link ~= "" then
-		return link
+	local name = GameData.name(key)
+	if name == nil then
+		local prefix = tostring(key):match("^([^:]+):")
+		local kind = ({ spell = "ability", skill = "ability", stance = "ability" })[prefix]
+			or prefix
+		name = Link.resolve(kind, { stablekey = key }).text
 	end
-	return Format.escape(GameData.name(key) or error("No name for " .. tostring(key), 3))
+	return Format.escape(name or error("No name for " .. tostring(key), 3))
 end
 
 -- A condition's bounds in words, or "" for a condition without bounds.
@@ -217,8 +222,9 @@ function p.condition(condition, phase)
 	return text
 end
 
--- Why a step requires another one, from the reasons of that prerequisite: "for A and B, to start it".
--- `prerequisiteKey` is the required step, which a reason does not name again.
+-- Why a step requires another one, from the reasons of that prerequisite: "for A and B, to reach C".
+-- `prerequisiteKey` is the required step, which a reason does not name again. The start of the
+-- quest is no reason either, because the Start row says how the quest starts.
 function p.reasons(reasons, prerequisiteKey)
 	local groups, seen = {}, {}
 	for _, reason in ipairs(reasons or {}) do
@@ -226,24 +232,31 @@ function p.reasons(reasons, prerequisiteKey)
 		if pattern == nil then
 			error("Unsupported reason: " .. tostring(reason.relation), 2)
 		end
-		if tostring(reason.key):find("^quest_start:") then
-			pattern = "to start it"
-		end
-		if reason.key ~= prerequisiteKey and not seen[pattern .. reason.key] then
+		if
+			pattern ~= ""
+			and reason.key ~= prerequisiteKey
+			and not tostring(reason.key):find("^quest_start:")
+			and not seen[pattern .. reason.key]
+		then
 			seen[pattern .. reason.key] = true
 			groups[pattern] = groups[pattern] or {}
-			if pattern:find("%s", 1, true) then
-				table.insert(groups[pattern], nameOf(reason.key))
-			end
+			table.insert(groups[pattern], nameOf(reason.key))
 		end
 	end
 	local parts = {}
 	for _, pattern in ipairs(REASON_ORDER) do
-		if groups[pattern] then
+		local names = groups[pattern]
+		if names then
+			-- Names with a comma of their own are told apart by semicolons.
+			local commas = table.concat(names):find(",", 1, true) ~= nil
+			local listed = mw.text.listToText(
+				names,
+				commas and "; " or ", ",
+				commas and #names > 2 and "; " or " and "
+			)
 			-- A function replacement keeps a % of a name out of the pattern's own escapes.
-			local names = mw.text.listToText(groups[pattern])
 			parts[#parts + 1] = pattern:gsub("%%s", function()
-				return names
+				return listed
 			end)
 		end
 	end

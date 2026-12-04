@@ -1,0 +1,9 @@
+<includeonly><div class="navbox" style="clear:both; box-sizing:border-box; border:1px solid #aaa; padding:4px; margin:1em 0; text-align:center; width:100%;">
+<div style="font-weight:bold; padding:2px; background: rgb(19, 55, 89);">{{{title}}}</div>
+<p>{{{text}}}</p>
+</div></includeonly><noinclude>
+A notice across the top of a page, with a title bar and one or two sentences. Templates and modules that put a page under a notice call it, such as [[Template:Historical Content]] and the quest infobox of a quest that cannot be completed. Do not call it from an article.
+
+* <code>title</code>: The words in the title bar.
+* <code>text</code>: The sentence below it.
+</noinclude>

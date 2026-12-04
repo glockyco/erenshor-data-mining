@@ -52,8 +52,10 @@ function p.run()
 	-- A reason names what connects the step to its prerequisite, once per kind of connection.
 	local requires = GameData.requires("quest:shared-line-b")
 	local byItem = Requirement.reasons(requires[1].reasons, requires[1].key)
-	contains(byItem, "for <span", "a required item is the reason")
-	contains(byItem, 'data-erenshor-key="item:quest - game piece ember"', "the item links its page")
+	contains(byItem, "for Ember Acolyte", "a required item is the reason")
+	if byItem:find("<", 1, true) then
+		error("a reason is plain text without links: " .. byItem)
+	end
 	contains(
 		Requirement.reasons(requires[2].reasons, requires[2].key),
 		"to reach ",
@@ -69,8 +71,8 @@ function p.run()
 			GameData.requiresOneOf("quest:findazynthi")[1][1].reasons,
 			"quest:inteltokilkay"
 		),
-		"to start it",
-		"a quest that another one starts"
+		"",
+		"the Start row says that another quest starts it"
 	)
 	equal(
 		Requirement.reasons({
@@ -78,8 +80,16 @@ function p.run()
 			{ relation = "started", key = "quest_start:quest:x" },
 			{ relation = "quest active", key = "quest_start:quest:x" },
 		}, "quest:catfordeer"),
-		"to start it",
-		"the prerequisite is not named again, and one start is one reason"
+		"",
+		"the prerequisite is not named again, and its start is no reason"
+	)
+	equal(
+		Requirement.reasons({
+			{ relation = "required item", key = "item:quest - game piece ember" },
+			{ relation = "barrier", key = "door:fixture:gate" },
+		}, "quest:catfordeer"),
+		"for Ember Acolyte, to pass Gate of the Hidden Vale",
+		"reasons of several kinds in a fixed order"
 	)
 	if pcall(Requirement.reasons, { { relation = "unknown", key = "item:x" } }, "quest:y") then
 		error("an unknown relation must fail")

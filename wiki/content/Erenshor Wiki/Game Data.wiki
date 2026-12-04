@@ -332,7 +332,7 @@ Each of these templates has its documentation on its own page.
 ; Links
 : [[Template:ItemLink|ItemLink]], [[Template:CharacterLink|CharacterLink]], [[Template:AbilityLink|AbilityLink]], [[Template:QuestLink|QuestLink]], [[Template:ZoneLink|ZoneLink]], [[Template:FactionLink|FactionLink]], [[Template:ClassLink|ClassLink]]
 ; Other
-: [[Template:World drops|World drops]] (special world drops on eligible kills), [[Template:Icon|Icon]] (an icon in its frame), [[Template:MapLink|MapLink]], [[Template:Zone Navbox|Zone Navbox]], [[Template:Historical Content|Historical Content]], [[Template:Gear/Slot|Gear/Slot]], [[Template:Smoke|Smoke]] (used by the project's tests)
+: [[Template:World drops|World drops]] (special world drops on eligible kills), [[Template:Icon|Icon]] (an icon in its frame), [[Template:MapLink|MapLink]], [[Template:Zone Navbox|Zone Navbox]], [[Template:Historical Content|Historical Content]], [[Template:Notice box|Notice box]] (the box of a notice across the top of a page), [[Template:Gear/Slot|Gear/Slot]], [[Template:Smoke|Smoke]] (used by the project's tests)
 
 == For administrators ==
 * WoWBot is a bot account of [[User:WoWMuch|WoWMuch]]. Its edits are marked as bot edits.

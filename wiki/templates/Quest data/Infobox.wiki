@@ -1,7 +1,6 @@
 <includeonly><templatestyles src="Template:Quest data/styles.css" /><infobox type="Quest">
 	<title source="title"/>
 	<image source="image"><caption source="imagecaption"/></image>
-	<data source="notice"/>
 	<data source="zone"><label>Zone</label></data>
 	<data source="start"><label>Start</label></data>
 	<data source="turnin"><label>Turn in</label></data>
@@ -27,4 +26,4 @@
 		<data source="requiresoneof"><label>Requires one of</label></data>
 		<data source="opens"><label>Opens</label></data>
 	</group>
-</infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Quests]]{{#if: {{{notice|}}} | [[Category:Quests that cannot be completed]]}}}}</includeonly><noinclude>The quest infobox that [[Template:Quest data]] fills from the game data. Do not call it directly.</noinclude>
+</infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Quests]]}}</includeonly><noinclude>The quest infobox that [[Template:Quest data]] fills from the game data. Do not call it directly.</noinclude>
