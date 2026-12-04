@@ -44,9 +44,11 @@ def text_problems(title: str, text: str) -> list[str]:
     problems.extend(
         f"missing {part}" for part in ("{{Quest journal", "==Walkthrough==", "{{Quest step") if part not in text
     )
-    numbers = [int(number) for number in re.findall(r"^\|title=(\d+)\.", text, re.MULTILINE)]
-    if numbers != list(range(1, len(numbers) + 1)):
-        problems.append(f"step numbers {numbers}")
+    # A page of several parts numbers the steps of each part from 1, under its own heading.
+    for part in re.split(r"^===[^=].*===$", text, flags=re.MULTILINE):
+        numbers = [int(number) for number in re.findall(r"^\|title=(\d+)\.", part, re.MULTILINE)]
+        if numbers != list(range(1, len(numbers) + 1)):
+            problems.append(f"step numbers {numbers}")
     prose = KEYWORD.sub("[keyword]", text)
     for pattern, label in FORBIDDEN.items():
         if found := re.search(pattern, prose, re.IGNORECASE):
