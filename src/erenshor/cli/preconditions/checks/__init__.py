@@ -30,7 +30,7 @@ Example:
 from .database import database_exists, database_has_items, database_valid, raw_database_exists
 from .field_coverage import export_field_coverage_current
 from .filesystem import directory_exists, directory_writable, file_exists
-from .unity import editor_scripts_linked, unity_project_exists, unity_version_matches
+from .unity import editor_scripts_linked, unity_project_build_matches, unity_project_exists, unity_version_matches
 
 __all__ = [
     "database_exists",
@@ -42,6 +42,7 @@ __all__ = [
     "export_field_coverage_current",
     "file_exists",
     "raw_database_exists",
+    "unity_project_build_matches",
     "unity_project_exists",
     "unity_version_matches",
 ]

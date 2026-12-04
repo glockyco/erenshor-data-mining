@@ -7,6 +7,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from erenshor.application.extract import RipRequest, RipWorkflow
+from erenshor.application.extract.rip_workflow import ripped_build_id
 
 
 class FakeAssetRipper:
@@ -45,6 +46,7 @@ def _request(tmp_path: Path, *, profile: object = None) -> RipRequest:
         logs_dir=tmp_path / "logs",
         editor_source=editor,
         packages_source=packages,
+        build_id="27121488",
         profile=profile,  # type: ignore[arg-type]
     )
 
@@ -76,6 +78,7 @@ def test_rip_workflow_replaces_project_and_prepares_outputs(tmp_path: Path) -> N
     assert result.restored_upm_dependencies == ("com.example.tool",)
     assert result.added_upm_dependencies == ("com.unity.nuget.newtonsoft-json",)
     assert not list(request.unity_project_dir.rglob("*.tmp"))
+    assert ripped_build_id(request.unity_project_dir) == "27121488"
 
 
 def _old_project(request: RipRequest, dependencies: object) -> Path:
@@ -102,6 +105,7 @@ def test_failed_rip_keeps_the_old_project_and_its_user_dependencies(tmp_path: Pa
     assert json.loads(old_manifest.read_text()) == {"dependencies": {"com.example.tool": "2.0"}}
     assert not _staging_dir(request).exists()
     assert ripper.calls == [(request.source_dir, _staging_dir(request), request.logs_dir)]
+    assert ripped_build_id(request.unity_project_dir) is None
 
 
 def test_rip_qualifies_the_ambiguous_compression_level(tmp_path: Path) -> None:
@@ -180,6 +184,7 @@ def test_rip_workflow_rejects_missing_editor_source(tmp_path: Path) -> None:
         logs_dir=request.logs_dir,
         editor_source=tmp_path / "missing-editor",
         packages_source=request.packages_source,
+        build_id=request.build_id,
     )
 
     with pytest.raises(FileNotFoundError, match="Editor scripts directory"):
@@ -194,6 +199,7 @@ def test_rip_workflow_rejects_missing_packages_source(tmp_path: Path) -> None:
         logs_dir=request.logs_dir,
         editor_source=request.editor_source,
         packages_source=tmp_path / "missing-packages",
+        build_id=request.build_id,
     )
 
     # Continuing would produce a project whose export scripts cannot compile.

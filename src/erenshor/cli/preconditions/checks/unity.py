@@ -213,3 +213,36 @@ def unity_version_matches(context: dict[str, Any]) -> PreconditionResult:
         check_name="unity_version_matches",
         message=f"Unity version matches: {expected_version}",
     )
+
+
+def unity_project_build_matches(context: dict[str, Any]) -> PreconditionResult:
+    """Check that the Unity project was ripped from the installed game build.
+
+    The export labels its backup with the installed build, so a project from an
+    older build would file old data under the new build.
+    """
+    from erenshor.application.extract.rip_workflow import ripped_build_id
+    from erenshor.infrastructure.steam.installation import (
+        GameInstallationError,
+        find_game_installation,
+        read_manifest_fields,
+    )
+
+    cli_ctx = context["cli_ctx"]
+    try:
+        installation = find_game_installation(cli_ctx.variant, context["config"].variants[cli_ctx.variant].app_id)
+    except GameInstallationError as error:
+        return PreconditionResult(False, "unity_project_build_matches", "Cannot resolve game installation", str(error))
+    installed = read_manifest_fields(installation.manifest, {"buildid"}).get("buildid")
+    ripped = ripped_build_id(Path(context["unity_project"]))
+    if ripped is None or ripped != installed:
+        return PreconditionResult(
+            passed=False,
+            check_name="unity_project_build_matches",
+            message="Unity project is not from the installed game build",
+            detail=(
+                f"Installed build: {installed}\nRipped build: {ripped or 'not recorded'}\n"
+                "Run 'erenshor extract rip' to rip the installed build"
+            ),
+        )
+    return PreconditionResult(True, "unity_project_build_matches", f"Unity project is from build {installed}")

@@ -49,6 +49,20 @@ DECOMPILED_SOURCE_REPAIRS: tuple[SourceRepair, ...] = (
 )
 
 
+# The game build a Unity project was ripped from, in the project directory.
+BUILD_RECORD = "build.json"
+
+
+def ripped_build_id(unity_project_dir: Path) -> str | None:
+    """Return the game build the Unity project was ripped from, or None if unrecorded."""
+    try:
+        record = json.loads((unity_project_dir / BUILD_RECORD).read_text())
+    except FileNotFoundError:
+        return None
+    build_id = record.get("build_id") if isinstance(record, dict) else None
+    return build_id if isinstance(build_id, str) and build_id else None
+
+
 class AssetRipperAdapter(Protocol):
     """The AssetRipper surface required by :class:`RipWorkflow`."""
 
@@ -70,6 +84,7 @@ class RipRequest:
     logs_dir: Path
     editor_source: Path
     packages_source: Path
+    build_id: str
     profile: ExportProfileRecorder | None = None
 
 
@@ -130,6 +145,7 @@ class RipWorkflow:
             self._repair_decompiled_sources(staging_dir)
 
             restored, added = self._restore_manifest(staging_dir, prior_user_deps)
+            self._atomic_write_json(staging_dir / BUILD_RECORD, {"build_id": request.build_id})
         except BaseException:
             if staging_dir.exists() or staging_dir.is_symlink():
                 self._remove_path(staging_dir)

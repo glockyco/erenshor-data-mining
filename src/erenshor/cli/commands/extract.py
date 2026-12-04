@@ -47,6 +47,7 @@ from erenshor.cli.preconditions.checks.inputs import game_installation, required
 from erenshor.cli.preconditions.checks.unity import (
     editor_packages_restored,
     editor_scripts_linked,
+    unity_project_build_matches,
     unity_project_exists,
     unity_version_matches,
 )
@@ -423,6 +424,7 @@ def rip(ctx: typer.Context) -> None:
                     logs_dir=logs_dir,
                     editor_source=variant_config.resolved_editor_scripts(cli_ctx.repo_root),
                     packages_source=cli_ctx.repo_root / "src" / "Assets" / "Packages",
+                    build_id=_installed_build_id(installation),
                     profile=profile,
                 )
             )
@@ -443,6 +445,7 @@ def rip(ctx: typer.Context) -> None:
     game_installation,
     export_field_coverage_current,
     unity_project_exists,
+    unity_project_build_matches,
     editor_scripts_linked,
     unity_version_matches,
 )

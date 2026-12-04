@@ -3,9 +3,12 @@
 from pathlib import Path
 from unittest.mock import Mock
 
+import pytest
+
 from erenshor.cli.preconditions.checks.unity import (
     editor_packages_restored,
     editor_scripts_linked,
+    unity_project_build_matches,
     unity_project_exists,
     unity_version_matches,
 )
@@ -270,3 +273,30 @@ def test_editor_packages_restored_with_empty_package_directory(tmp_path: Path):
     result = editor_packages_restored({"repo_root": tmp_path})
 
     assert result.passed is False
+
+
+@pytest.mark.parametrize(
+    ("record", "passed"), [('{"build_id": "27121488"}', True), ('{"build_id": "27063703"}', False), (None, False)]
+)
+def test_unity_project_build_matches_the_installed_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, record: str | None, passed: bool
+):
+    from erenshor.infrastructure.steam import installation
+
+    manifest = tmp_path / "appmanifest_2382520.acf"
+    manifest.write_text('"AppState"\n{\n\t"buildid"\t\t"27121488"\n}\n')
+    monkeypatch.setattr(
+        installation,
+        "find_game_installation",
+        lambda variant, app_id: installation.GameInstallation(tmp_path, manifest, "Steam"),
+    )
+    project = tmp_path / "unity"
+    project.mkdir()
+    if record is not None:
+        (project / "build.json").write_text(record)
+    config = Mock()
+    config.variants = {"main": Mock(app_id="2382520")}
+
+    result = unity_project_build_matches({"cli_ctx": Mock(variant="main"), "config": config, "unity_project": project})
+
+    assert result.passed is passed

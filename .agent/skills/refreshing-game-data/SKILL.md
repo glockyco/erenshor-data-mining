@@ -11,7 +11,7 @@ Run these steps from the repository root. Put `-V {v}` before the command group.
 
 1. Update the selected variant in Steam. Run `uv run erenshor -V {v} status` to check the resolved installation and tools.
 2. Run `uv run erenshor extract packages` on a fresh checkout. It restores the Editor dependencies before the rip.
-3. Run `uv run erenshor -V {v} extract rip` for each new build. It replaces the Unity project only after a successful staged extraction. Do not infer freshness from directory modification times.
+3. Run `uv run erenshor -V {v} extract rip` for each new build. It replaces the Unity project only after a successful staged extraction and records the ripped build in the project's `build.json`. Export refuses a project from another build than the installed one.
 4. Compare the new scripts with the preceding build's `variants/{v}/backups/build-{id}/scripts/`. Investigate changed mechanics outside the code-facts registry before publication.
 
 If rip reports an unreadable old `Packages/manifest.json`, repair it before retrying. Rip must preserve manually added UPM dependencies. It also injects Newtonsoft.Json through `com.unity.nuget.newtonsoft-json`. Do not install another copy under `src/Assets/Packages`.
@@ -26,7 +26,7 @@ If rip reports an unreadable old `Packages/manifest.json`, repair it before retr
 6. If the build rejects a stale `expected_npc_name`, review the new raw NPC name. Update or remove that `mapping.json` override, then rebuild. Fix processor errors at their source in `src/erenshor/application/processor/`.
 7. If the build stops because the clean database exceeds its budget, find the tables that grew with `sqlite3 <database> "SELECT name, SUM(pgsize) FROM dbstat GROUP BY name ORDER BY 2 DESC LIMIT 20"`. Raise `CLEAN_DATABASE_BUDGET_BYTES` in `src/erenshor/application/extract/clean_database_workflow.py` only for new game data, because a table that repeats facts also grows the map, the wiki modules and the guide.
 
-If Unity reports `Unity licensing validation failed`, open Unity Hub, wait for licensing, and retry export. If exported data still shows the old build, rerip and export before rebuilding.
+If Unity reports `Unity licensing validation failed`, open Unity Hub, wait for licensing, and retry export.
 
 ## 3. Review and validate
 
