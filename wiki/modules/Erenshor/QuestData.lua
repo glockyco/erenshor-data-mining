@@ -1134,8 +1134,11 @@ function p.renderChain(args)
 		local resolved = Link.resolve("quest", { stablekey = key })
 		local item, resourceTitle, summary, reward = chainPart(data[key])
 		local title = resolved.text or resourceTitle
+		-- Quests that share a page are named by their own title. When the game gives them the
+		-- page's title too, as both parts of Ripper's Questline, the catalog name tells them apart.
 		if resolved.page and #Link.pageKeys("quest", resolved.page) > 1 then
-			title = resourceTitle or title
+			local own = resourceTitle ~= resolved.page and resourceTitle or nil
+			title = own or (resolved.record and resolved.record.name) or title
 		end
 		local name = mw.text.nowiki(title or key)
 		local active = key == current
