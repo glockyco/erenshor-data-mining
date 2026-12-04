@@ -55,6 +55,15 @@ function p.run()
 		"an entity name is not a page alias"
 	)
 	assertEqual(
+		Link.resolve("quest", { [1] = "Abyssal Plate" }).state,
+		"wrong_kind",
+		"a quest link to a page that holds only an item is tracked"
+	)
+	local wrongKind = Link.render({ kind = "quest", [1] = "Abyssal Plate" })
+	if not wrongKind:find("Pages with Erenshor links to another kind of page", 1, true) then
+		error("a wrong-kind link adds its tracking category")
+	end
+	assertEqual(
 		Link.resolve("item", { [1] = "Abyssal Plate" }).resolvedKey,
 		"item:chest - 38 - abyssal plate",
 		"a name on another page does not make this page ambiguous"

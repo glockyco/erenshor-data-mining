@@ -23,6 +23,7 @@ local PAGE_KEY_KINDS = {
 local UNRESOLVED_CATEGORY = "[[Category:Pages with unresolved Erenshor links]]"
 local MISMATCH_CATEGORY = "[[Category:Pages with mismatched Erenshor link targets]]"
 local AMBIGUOUS_CATEGORY = "[[Category:Pages with ambiguous Erenshor links]]"
+local WRONG_KIND_CATEGORY = "[[Category:Pages with Erenshor links to another kind of page]]"
 
 local function isBlank(value)
 	return value == nil or tostring(value):match("^%s*$") ~= nil
@@ -171,21 +172,24 @@ end
 
 -- A supplied target is a page title, not an entity name. Matching names here
 -- could attach an unrelated identity without changing the navigable target.
+-- The second result counts the entities of every kind on the page.
 local function pageMatches(kind, page)
 	if isBlank(page) then
-		return {}
+		return {}, 0
 	end
 	local data = loadLinkData()
 	local byPage = data.byPage or {}
 	local keys = byPage[normalizePage(page)] or {}
-	local matches = {}
+	local matches, entities = {}, 0
+	-- mw.loadData tables have no length operator, so the loop counts them.
 	for _, stableKey in ipairs(keys) do
+		entities = entities + 1
 		local record = (data.byKey or {})[stableKey]
 		if kindMatches(kind, record) then
 			table.insert(matches, record)
 		end
 	end
-	return matches
+	return matches, entities
 end
 
 -- Entities that share a page, such as the quests of one quest line, render the
@@ -316,7 +320,7 @@ function p.resolve(kind, args)
 			warnUnresolved(kind, requestedKey)
 		end
 	elseif not isBlank(suppliedPage) then
-		local matches = pageMatches(kind, suppliedPage)
+		local matches, entities = pageMatches(kind, suppliedPage)
 		if #matches == 1 then
 			state = "resolved"
 			record = matches[1]
@@ -328,6 +332,9 @@ function p.resolve(kind, args)
 			else
 				state = "ambiguous"
 			end
+		elseif entities > 0 then
+			-- The page holds only other kinds, such as a quest link to the item of the same name.
+			state = "wrong_kind"
 		end
 	end
 
@@ -446,6 +453,8 @@ function p.render(args)
 		output = appendCategory(output, UNRESOLVED_CATEGORY)
 	elseif result.state == "ambiguous" then
 		output = appendCategory(output, AMBIGUOUS_CATEGORY)
+	elseif result.state == "wrong_kind" then
+		output = appendCategory(output, WRONG_KIND_CATEGORY)
 	end
 	-- A mismatched valid key remains resolved for navigation but is tracked.
 	if result.state == "resolved" and result.requestedKey ~= nil and result.record ~= nil then

@@ -283,6 +283,8 @@ These hidden categories collect pages that need a fix.
 |-
 | [[:Category:Pages with mismatched Erenshor link targets]] || {{PAGESINCATEGORY:Pages with mismatched Erenshor link targets}} || A link names a page that is not the page of its <code>stablekey</code>. Find out which of the two is correct, and remove the other.
 |-
+| [[:Category:Pages with Erenshor links to another kind of page]] || {{PAGESINCATEGORY:Pages with Erenshor links to another kind of page}} || A link names a page that holds another kind of thing, such as a quest link to the item of the same name. Link the page of the right kind, or give the link the <code>stablekey</code> of the thing you mean.
+|-
 | [[:Category:Needs Image]] || {{PAGESINCATEGORY:Needs Image}} || A character infobox has neither a render nor a screenshot. Its subcategories sort the pages by kind: character, chest, and summon. Upload a screenshot under the screenshot name that the infobox names. The page leaves the category once the file exists.
 |-
 | [[:Category:Pages with missing Erenshor spell data]] || {{PAGESINCATEGORY:Pages with missing Erenshor spell data}} || <code><nowiki>{{SpellTooltip}}</nowiki></code> names no spell of the game data. Give it the current <code>stablekey</code>, or remove the template.

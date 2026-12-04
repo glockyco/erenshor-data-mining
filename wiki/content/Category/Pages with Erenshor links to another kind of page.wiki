@@ -1,0 +1,4 @@
+__HIDDENCAT__
+This hidden maintenance category collects pages with an Erenshor link to a page that holds another kind of thing, such as a quest link to the item of the same name.
+
+To fix a page, link the page of the right kind, or give the link the <code>stablekey</code> of the thing you mean. See [[Erenshor Wiki:Game Data#Maintenance categories]].
