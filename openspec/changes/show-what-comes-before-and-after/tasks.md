@@ -1,0 +1,35 @@
+# Tasks
+
+## 1. feat(progression): derive the nearest prerequisites
+
+- [ ] 1.1 Review the 15 locked areas of design D2 against the game. Verify: each is a zone that a new character cannot enter without meeting a need, and a zone that fails this is corrected in the graph first.
+- [ ] 1.2 Derive the prerequisites of design D2 to D4 in `progression.py` and write `progression_prerequisites` in the clean build, with `ProgressionRepository` reading both directions. Verify: unit tests cover an item connection, a created item, a game-assigned link, a locked area that stops the walk, alternatives of one group, an optional prerequisite, the direct-only rule, a path that leads back, an anchor without a usable way, and the expansion limit.
+- [ ] 1.3 Rebuild the clean database and review the result. Verify: Wishlan's Hope Pt. 2 requires Wishlan's Hope through the Offering Stone, each of the game's 26 links is a required prerequisite or an alternative, and the counts of required, grouped and optional prerequisites are recorded here.
+- [ ] 1.4 Add `erenshor progression show` output for an anchor's prerequisites. Verify: the command prints what a quest requires and opens.
+
+## 2. feat(wiki): publish prerequisites and word requirements once
+
+- [ ] 2.1 Declare the `Prerequisites` dataset in `wiki_lua/schema.py`, generate it, and add `requires` and `opens` to `Module:Erenshor/GameData` with fixtures and testcases. Verify: the data guide lists the dataset, and the one-fact test of `adopt-data-backed-wiki` D8 passes for it.
+- [ ] 2.2 Add `Module:Erenshor/Requirement` with the wording table and move the condition wording of `ItemData/Provenance` into it. Verify: the `ItemData` testcases pass unchanged in what they assert about wording, and `Provenance` holds no wording of its own.
+- [ ] 2.3 Add the test that compares the shared wordings of `progression_wording.py` with the Lua table. Verify: changing one wording on one side fails it.
+
+## 3. feat(wiki): show what a quest requires and opens
+
+- [ ] 3.1 Render the rows of design D7 in `QuestData` and `Quest data/Infobox` through `Requirement`, and draw `Quest chain` from the prerequisites. Remove the chain reading of the acquisition rows, the "after X" condition, and the Previous and Next rows. Verify: `QuestData` testcases cover a required quest with its reason, a group, what a quest opens, a series connected by an item, a branch without a chain, and a quest without prerequisites.
+- [ ] 3.2 Render every quest page that exists on the wiki in the local wiki with full data and compare with the live pages. Verify: no page loses a connection that it shows today, and each difference is listed for review.
+- [ ] 3.3 Compare labels and reason wording on screenshots of the local wiki in Plannotator, including Wishlan's Hope, Wishlan's Hope Pt. 2, The Mathers' Demise, a quest behind a locked area and a quest with alternatives. Verify: the choice is recorded in design D7.
+- [ ] 3.4 Update the data guide and the `quest-articles` skill: dependencies come from data, and an article states none. Add the chain section to the published walkthrough pages that gain a series. Verify: the guide's contract tests pass.
+
+## 4. chore(wiki): publish
+
+- [ ] 4.1 Prepare one ordered publication with the dataset, `GameData`, `Requirement`, `QuestData`, the templates, the guide and the page edits. Read the whole dry run and ask for approval of its digest. Verify: the run reports every operation as succeeded.
+- [ ] 4.2 Check the changed quest pages on the live wiki in a browser. Verify: no script error, missing data or broken picture, and Wishlan's Hope shows its chain of two.
+
+## 5. Other page kinds and views
+
+These tasks move to the changes that own the pages. They are plain bullets here because this change does not complete them.
+
+- `convert-zone-pages-to-data`: show what an area requires and opens with `Requirement`.
+- `convert-character-pages-to-data` and `convert-item-pages-to-data`: show what a boss or a key item opens.
+- `publish-wiki-data-views`: move `ZoneRoster` and `VendorStock` to `Requirement` when their datasets take the declared format.
+- `publish-wiki-progression-graph`: word steps through `Requirement`, and link the route of an entity from its rows once the view is published.
