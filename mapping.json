@@ -3749,12 +3749,12 @@
       "reason": "Disambiguate from Seaslimed Bracelet item"
     },
     "quest:ripperquestline1": {
-      "wiki_page_name": "Ripper's Questline",
+      "wiki_page_name": "Ripper's Questline (1)",
       "display_name": "Ripper's Questline (1)",
       "image_name": "Ripper's Questline (1)"
     },
     "quest:ripperquestline2": {
-      "wiki_page_name": "Ripper's Questline",
+      "wiki_page_name": "Ripper's Questline (2)",
       "display_name": "Ripper's Questline (2)",
       "image_name": "Ripper's Questline (2)"
     },
