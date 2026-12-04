@@ -1,8 +1,9 @@
 """Show pages in the warm local wiki with a variant's generated data instead of the fixtures.
 
 `load` writes every generated data module and each given wikitext file as the page its file
-name names. `restore` puts the pages back as they were, deletes the data modules that the
-fixtures do not hold, and imports the fixtures again.
+name names, and copies the pictures those pages lack from the live wiki. `restore` puts the
+pages back as they were, deletes the copied pictures and the data modules that the fixtures
+do not hold, and imports the fixtures again.
 """
 
 from __future__ import annotations
@@ -11,6 +12,8 @@ import argparse
 import json
 import subprocess
 import sys
+import time
+import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -20,6 +23,8 @@ from import_pages import api_url, build_manifest, csrf_token, delete_page, disco
 
 DATA_PREFIX = "Module:Erenshor/Data/"
 STATE_RELATIVE_PATH = Path("wiki-dev/runtime/preview_real_data.json")
+LIVE_URL = "https://erenshor.wiki.gg"
+LIVE_ATTEMPTS = 4
 
 
 @dataclass(frozen=True)
@@ -48,10 +53,56 @@ class LocalWiki:
     def delete(self, title: str) -> None:
         delete_page(self.client, self.endpoint, self.token, title)
 
+    def missing_pictures(self, title: str) -> set[str]:
+        """The files that the page uses and the local wiki lacks."""
+        used = ["File:" + name for name in self.call(action="parse", page=title, prop="images")["parse"]["images"]]
+        missing: set[str] = set()
+        for start in range(0, len(used), 50):
+            pages = self.call(action="query", titles="|".join(used[start : start + 50]))["query"]["pages"]
+            missing.update(page["title"].removeprefix("File:") for page in pages if page.get("missing"))
+        return missing
 
-def _read_state(path: Path) -> dict[str, str | None]:
-    state: dict[str, str | None] = json.loads(path.read_text()) if path.exists() else {}
-    return state
+    def upload(self, name: str, content: bytes) -> None:
+        response = self.client.post(
+            self.endpoint,
+            data={"action": "upload", "filename": name, "ignorewarnings": "1", "token": self.token, "format": "json"},
+            files={"file": (name, content)},
+        )
+        response.raise_for_status()
+        if response.json().get("upload", {}).get("result") != "Success":
+            raise RuntimeError(f"Upload failed for {name}: {response.json()}")
+
+
+@dataclass
+class State:
+    """What a preview replaced or added, so that restore can undo it."""
+
+    path: Path
+    pages: dict[str, str | None]
+    pictures: list[str]
+
+    @classmethod
+    def read(cls, path: Path) -> State:
+        stored = json.loads(path.read_text()) if path.exists() else {}
+        return cls(path, stored.get("pages", {}), stored.get("pictures", []))
+
+    def write(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps({"pages": self.pages, "pictures": self.pictures}, indent=2, sort_keys=True))
+
+
+def _live_picture(client: httpx.Client, name: str) -> bytes | None:
+    """The picture of this name on the live wiki, or None when it has none."""
+    url = f"{LIVE_URL}/wiki/Special:FilePath/{urllib.parse.quote(name)}"
+    for _ in range(LIVE_ATTEMPTS):
+        response = client.get(url, headers={"User-Agent": "erenshor-data-mining preview"}, follow_redirects=True)
+        if response.status_code == httpx.codes.NOT_FOUND:
+            return None
+        if response.status_code != httpx.codes.TOO_MANY_REQUESTS:
+            response.raise_for_status()
+            return response.content
+        time.sleep(float(response.headers.get("Retry-After", "5")))
+    raise RuntimeError(f"The live wiki keeps refusing the picture {name}")
 
 
 def load(wiki: LocalWiki, root: Path, variant: str, drafts: list[Path]) -> None:
@@ -62,30 +113,40 @@ def load(wiki: LocalWiki, root: Path, variant: str, drafts: list[Path]) -> None:
     for path in modules:
         title = DATA_PREFIX + path.relative_to(lua).with_suffix("").as_posix()
         wiki.write(title, path.read_text(encoding="utf-8"), "Scribunto")
-    state_path = root / STATE_RELATIVE_PATH
-    state = _read_state(state_path)
+    state = State.read(root / STATE_RELATIVE_PATH)
     for path in drafts:
         title = path.stem
         # The first preview of a page records what it replaces, so that restore brings it back.
-        if title not in state:
-            state[title] = wiki.text(title)
-            state_path.parent.mkdir(parents=True, exist_ok=True)
-            state_path.write_text(json.dumps(state, indent=2, sort_keys=True))
+        if title not in state.pages:
+            state.pages[title] = wiki.text(title)
+            state.write()
         wiki.write(title, path.read_text(encoding="utf-8"), "wikitext")
-    print(f"Wrote {len(modules)} data modules and {len(drafts)} pages.")
+    missing = sorted(set().union(*(wiki.missing_pictures(path.stem) for path in drafts)))
+    for name in missing:
+        content = _live_picture(wiki.client, name)
+        if content is None:
+            print(f"The live wiki has no picture {name}.")
+            continue
+        wiki.upload(name, content)
+        state.pictures.append(name)
+        state.write()
+    for path in drafts:
+        wiki.call(action="purge", titles=path.stem, token=wiki.token)
+    print(f"Wrote {len(modules)} data modules, {len(drafts)} pages and {len(state.pictures)} pictures.")
 
 
 def restore(wiki: LocalWiki, root: Path) -> None:
     managed = set(build_manifest(root, discover_pages(root)))
-    state_path = root / STATE_RELATIVE_PATH
-    state = _read_state(state_path)
-    for title, previous in state.items():
+    state = State.read(root / STATE_RELATIVE_PATH)
+    for title, previous in state.pages.items():
         if title in managed:
             continue
         if previous is None:
             wiki.delete(title)
         else:
             wiki.write(title, previous, "wikitext")
+    for name in state.pictures:
+        wiki.delete("File:" + name)
     deleted = 0
     query = {"list": "allpages", "apnamespace": "828", "apprefix": "Erenshor/Data/", "aplimit": "max"}
     while True:
@@ -97,9 +158,12 @@ def restore(wiki: LocalWiki, root: Path) -> None:
         if "continue" not in payload:
             break
         query |= payload["continue"]
-    state_path.unlink(missing_ok=True)
+    state.path.unlink(missing_ok=True)
     subprocess.run([sys.executable, str(root / "wiki-dev" / "import_pages.py"), "--root", str(root)], check=True)
-    print(f"Restored {len(state)} pages and deleted {deleted} data modules that the fixtures do not hold.")
+    print(
+        f"Restored {len(state.pages)} pages, deleted {len(state.pictures)} pictures and {deleted} data modules "
+        "that the fixtures do not hold."
+    )
 
 
 def main() -> None:
