@@ -18,7 +18,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 
 ## Find the intended path
 
-- Take the conversation the facts print, not only the keyword that hands out the quest. Players who skip it miss the story, and the step text says what the skipped lines tell.
+- Take the conversation the facts print, not only the keyword that hands out the quest. Players who skip it miss the story, and the step text says what the skipped lines tell. Every keyword that a step tells the player to say appears in its foldout. `dialogue=start` shows only the path that hands out the quest, so a step that also names other keywords uses `dialogue=talk` with `greeting=yes` and the keywords in order.
 - When no reply mentions a keyword, the build fails until `dialog-hints.toml` explains how a player learns it. Search the facts' list of lines that name the character, journal texts and item lore for the word. Write one sentence that names the source, and use `{source}` for its link. When nothing in the game names the word, say what the player has to infer and from which line.
 - When a hint in the game points the wrong way, such as a note that names a place the character has left, say where the character is and why the hint differs.
 - Order the steps as the game expects a first-time player to take them. Mention a faster order only when it skips nothing the player needs.

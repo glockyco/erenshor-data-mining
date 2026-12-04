@@ -78,6 +78,23 @@ def render_problems(text: str, html: str) -> list[str]:
     wanted, steps = text.count("{{Quest step"), html.count('class="erenshor-quest-step-title"')
     if steps != wanted:
         problems.append(f"{steps} of {wanted} step cards")
+    problems.extend(_unshown_keywords(html))
+    return problems
+
+
+def _unshown_keywords(html: str) -> list[str]:
+    """Keywords that a step tells the player to say but its dialogue foldout does not show."""
+    problems: list[str] = []
+    cards = re.split(r'<div class="erenshor-quest-step(?: erenshor-quest-step-optional)?">', html)[1:]
+    for card in cards:
+        title = re.search(r'class="erenshor-quest-step-title">(.*?)</div>', card, re.DOTALL)
+        text, _, foldout = card.partition("erenshor-quest-foldout")
+        said = set(re.findall(r"color: ?#15e300;?\">\[([^\]<]+)\]", text))
+        # The game matches keywords in any case.
+        missing = sorted(word for word in said if f"[{word.lower()}]" not in foldout.lower())
+        if missing:
+            name = re.sub(r"<[^>]+>", "", title.group(1)).strip() if title else "a step"
+            problems.append(f"{name!r} tells the player to say {missing} but its dialogue does not show it")
     return problems
 
 
