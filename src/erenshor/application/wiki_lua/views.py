@@ -49,6 +49,7 @@ class ViewField:
     type: FieldType
     meaning: str
     optional: bool = False
+    allow_empty: bool = False
 
 
 @dataclass(frozen=True)
@@ -105,31 +106,33 @@ def _check_row(
             if not field.optional:
                 raise ViewDataError(f"{where}: field {field.name!r} is missing")
             continue
-        problem = _value_problem(field.type, value, known_keys, reference_catalog)
+        problem = _value_problem(field, value, known_keys, reference_catalog)
         if problem is not None:
             raise ViewDataError(f"{where}: field {field.name!r} {problem}")
 
 
-def _list_problem(field_type: FieldType, value: object, known_keys: Collection[str]) -> str | None:
+def _list_problem(field: ViewField, value: object, known_keys: Collection[str]) -> str | None:
     """Check a list of stable keys or of texts, each item by its own rule."""
+    field_type = field.type
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
         return f"must be a {_TYPE_NAMES[field_type]}, not {value!r}"
-    if field_type == "texts" and not value:
+    if field_type == "texts" and not value and not field.allow_empty:
         return f"must be a non-empty {_TYPE_NAMES[field_type]}"
     check = _text_problem if field_type == "texts" else lambda item: _key_problem(item, known_keys)
     return next((problem for item in value if (problem := check(item))), None)
 
 
 def _value_problem(
-    field_type: FieldType,
+    field: ViewField,
     value: object,
     known_keys: Collection[str],
     reference_catalog: Mapping[str, Mapping[str, object]] | None,
 ) -> str | None:
+    field_type = field.type
     if field_type in {"reference", "references"}:
         return _reference_values_problem(field_type, value, known_keys, reference_catalog)
     if field_type in {"keys", "texts"}:
-        return _list_problem(field_type, value, known_keys)
+        return _list_problem(field, value, known_keys)
     if not _has_type(field_type, value):
         return f"must be {_TYPE_NAMES[field_type]}, not {type(value).__name__} {value!r}"
     if field_type == "key":

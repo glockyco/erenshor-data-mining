@@ -193,6 +193,41 @@ function p.run()
 	local turnin = QuestData.renderStep(step)
 	contains(turnin, "You found the eye!<br>Here is your belt.", "turn-in dialogue")
 	absent(turnin, "Bring me a Skeleton Eye.", "turn-in excludes starting dialogue")
+	local talk = QuestData.renderStep({
+		title = "Hear about Goodsoil",
+		subject = "character:angus hawer",
+		dialogue = "talk",
+		greeting = "yes",
+		keywords = " Goodsoil, , Fernalla, Yarren, remember ",
+	})
+	inOrder(talk, {
+		"I barely got away",
+		'<span style="color: #15e300;">[Goodsoil]</span>',
+		"You say</i> ",
+		"[Goodsoil]",
+		mw.text.nowiki("I don't know"),
+		'<span style="color: #15e300;">[Fernalla]</span>',
+		"You say</i> ",
+		"[Fernalla]",
+		"Missing character dialogue: character:angus hawer (Fernalla)",
+		"You say</i> ",
+		"[Yarren]",
+		"Good riddance to Yarren",
+		"You say</i> ",
+		"[remember]",
+		mw.text.nowiki("I don't know"),
+	}, "greeting and requested replies in order, even after a missing word")
+	contains(talk, CATEGORY, "missing talk keyword tracked")
+	local sourceTalk = QuestData.renderStep({
+		title = "Hear about Yarren",
+		subject = "character:alyssa fearnon",
+		source = "character:angus hawer",
+		dialogue = "talk",
+		keywords = "yarren",
+	})
+	contains(sourceTalk, "Good riddance to Yarren", "explicit speaker overrides the subject")
+	absent(sourceTalk, "I barely got away", "greeting is opt-in")
+	absent(sourceTalk, CATEGORY, "valid talk does not require a quest")
 	local note = QuestData.renderStep({
 		stablekey = "quest:shared-line-a",
 		title = "Read the note",
@@ -239,6 +274,12 @@ function p.run()
 		"See all sources",
 	}, "local sources, then vendors in order of distance")
 	absent(sources, "Candlekeeper", "at most four unique sources")
+	contains(sources, 'data-erenshor-key="character:dire_wolf_alpha"', "first identical drop kept")
+	absent(
+		sources,
+		'data-erenshor-key="character:dire_wolf_young"',
+		"same-page copy does not repeat"
+	)
 	local mixed = QuestData.renderStep({
 		stablekey = step.stablekey,
 		title = "Find both",

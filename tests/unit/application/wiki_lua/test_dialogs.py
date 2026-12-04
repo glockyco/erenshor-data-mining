@@ -1,0 +1,77 @@
+from pathlib import Path
+
+from erenshor.application.processor.writer import Writer
+from erenshor.application.wiki_lua.dialogs import write_dialogs_module
+from erenshor.application.wiki_lua.lua_writer import module_text
+from erenshor.infrastructure.database.connection import DatabaseConnection
+from erenshor.infrastructure.database.repositories.characters import CharacterRepository
+
+
+def test_dialogue_preserves_game_order_aliases_paragraphs_and_references(tmp_path: Path) -> None:
+    db_path = tmp_path / "characters.sqlite"
+    writer = Writer(db_path)
+    writer.create_schema()
+    character = "character:speaker"
+    item = "item:letter"
+    assigned = "quest:delivery"
+    completed = "quest:introduction"
+    required = "quest:an old friend"
+    writer.insert_character_dialogs(
+        [
+            {
+                "character_stable_key": character,
+                "dialog_index": 7,
+                "dialog_text": "Your letter.\r\n\r\n  Take it to Hazel.\n",
+                "keywords": "letter,  a message,  , Hazel  ",
+                "give_item_stable_key": item,
+                "assign_quest_stable_key": assigned,
+                "complete_quest_stable_key": completed,
+                "required_quest_stable_key": required,
+            },
+            {
+                "character_stable_key": character,
+                "dialog_index": 2,
+                "dialog_text": "Hello, traveller.",
+                "keywords": None,
+                "give_item_stable_key": None,
+                "assign_quest_stable_key": None,
+                "complete_quest_stable_key": None,
+                "required_quest_stable_key": None,
+            },
+        ]
+    )
+    writer.conn.close()
+    references = {
+        item: {"key": item, "name": "Letter", "page": "Letter"},
+        assigned: {"key": assigned, "name": "Delivery", "page": "Delivery"},
+        completed: {"key": completed, "name": "Introduction", "page": "Introduction"},
+        required: {"key": required, "name": "An Old Friend"},
+    }
+    db = DatabaseConnection(db_path, read_only=True)
+    try:
+        output = write_dialogs_module(
+            CharacterRepository(db),
+            {character, item, assigned, completed},
+            tmp_path,
+            native_catalog=references,
+        )
+    finally:
+        db.close()
+    text = output.read_text(encoding="utf-8")
+    assert text.startswith("-- Module:Erenshor/Data/Dialogs\n")
+    assert text[text.index("return {") :] == module_text(
+        {
+            character: [
+                {"index": 2, "keywords": [], "text": ["Hello, traveller."]},
+                {
+                    "index": 7,
+                    "keywords": ["letter", "a message", "Hazel"],
+                    "text": ["Your letter.", "Take it to Hazel."],
+                    "giveItem": references[item],
+                    "assignQuest": references[assigned],
+                    "completeQuest": references[completed],
+                    "requiredQuest": references[required],
+                },
+            ]
+        }
+    )

@@ -490,14 +490,6 @@ function p.journal(frame)
 	return p.renderJournal(Args.parentArgs(frame))
 end
 
-local function paragraphs(lines)
-	local out = {}
-	for _, line in ipairs(lines) do
-		out[#out + 1] = mw.text.nowiki(line)
-	end
-	return table.concat(out, "<br>")
-end
-
 local function walkQuote(text, caption, assigns)
 	return '<div class="erenshor-quest-walk-quote"><i>'
 		.. text
@@ -509,6 +501,10 @@ end
 
 local function keyword(text)
 	return string.format(KEYWORD, mw.text.nowiki(text))
+end
+
+local function saidKeyword(text)
+	return '<div class="erenshor-quest-speech"><i>You say</i> ' .. keyword(text) .. "</div>"
 end
 
 local function highlighted(reply, nextKeyword)
@@ -526,14 +522,27 @@ local function highlighted(reply, nextKeyword)
 				(first == 1 or not mw.ustring.match(before, "[%w_]"))
 				and not mw.ustring.match(after, "[%w_]")
 			then
-				return mw.text.nowiki(mw.ustring.sub(reply, 1, first - 1))
+				local text = mw.text.nowiki(mw.ustring.sub(reply, 1, first - 1))
 					.. keyword(mw.ustring.sub(reply, first, last))
 					.. mw.text.nowiki(mw.ustring.sub(reply, last + 1))
+				return text, true
 			end
 			start = last + 1
 		end
 	end
 	return mw.text.nowiki(reply)
+end
+
+local function paragraphs(lines, nextKeyword)
+	local out = {}
+	for _, line in ipairs(lines) do
+		local text, matched = highlighted(line, nextKeyword)
+		out[#out + 1] = text
+		if matched then
+			nextKeyword = nil
+		end
+	end
+	return table.concat(out, "<br>")
 end
 
 local function hintText(row)
@@ -554,9 +563,7 @@ local function transcript(row)
 	local hintIndex = row.startHint and (row.startKeywords[1] == "" and 2 or 1)
 	for index, said in ipairs(row.startKeywords) do
 		if said ~= "" then
-			out[#out + 1] = '<div class="erenshor-quest-speech"><i>You say</i> '
-				.. keyword(said)
-				.. "</div>"
+			out[#out + 1] = saidKeyword(said)
 			if index == hintIndex then
 				out[#out + 1] = '<div class="erenshor-quest-speech"><i>Why you know this word:</i> '
 					.. hintText(row)
@@ -602,6 +609,48 @@ local function dialogue(rows, part, source, variant)
 		end
 	end
 	return table.concat(out)
+end
+
+local function talkDialogue(args, subject)
+	local source = Args.resolve(args, "source", subject)
+	if not source then
+		return message("Character dialogue needs a source.")
+	end
+	local rows = mw.loadData("Module:Erenshor/Data/Dialogs")[source]
+	if not rows then
+		return message("Missing character dialogue: " .. source)
+	end
+	local asked, replies, greeting = {}, {}, nil
+	for word in mw.text.gsplit(Args.resolve(args, "keywords", ""), ",", true) do
+		word = mw.text.trim(word)
+		if word ~= "" then
+			asked[#asked + 1] = word
+		end
+	end
+	for _, row in ipairs(rows) do
+		if row.keywords[1] == nil then
+			greeting = greeting or row
+		else
+			for _, word in ipairs(row.keywords) do
+				local lower = mw.ustring.lower(word)
+				replies[lower] = replies[lower] or row
+			end
+		end
+	end
+	local name = Link.resolve("character", { stablekey = source }).text
+	local out = {}
+	if Args.bool(args, "greeting", false) then
+		out[1] = greeting and walkQuote(paragraphs(greeting.text, asked[1]), name)
+			or message("Missing character dialogue: " .. source .. " (greeting)")
+	end
+	for index, word in ipairs(asked) do
+		local reply = replies[mw.ustring.lower(word)]
+		out[#out + 1] = saidKeyword(word)
+		out[#out + 1] = reply and walkQuote(paragraphs(reply.text, asked[index + 1]), name)
+			or message("Missing character dialogue: " .. source .. " (" .. word .. ")")
+	end
+	return #out > 0 and table.concat(out)
+		or message("Character dialogue needs keywords or a greeting.")
 end
 
 local function routeZones(rows)
@@ -705,6 +754,16 @@ local function sourceText(row, references, identity, many)
 		and (prefix .. (prefix:sub(-1) == " " and (where ~= "" and where or "see item page") or ""))
 end
 
+-- Use the page and label without the stable key or parser-generated icon markers.
+local function visibleSourceIdentity(key, references)
+	local reference = references[key]
+	if not reference then
+		return ""
+	end
+	return reference.page and Format.pageLink(reference.page, reference.name)
+		or Format.escape(reference.name)
+end
+
 -- The shown source rows of one item, nearest first, and whether the item page lists more.
 local function sourceRows(key, rows, zone)
 	local Item = require("Module:Erenshor/ItemData")
@@ -754,20 +813,20 @@ local function sourceRows(key, rows, zone)
 	table.sort(ordered, sourceOrder)
 	local identity = require("Module:Erenshor/ItemData/Provenance").identity
 	local shown, seen = {}, {}
-	for index, row in ipairs(ordered) do
-		local text = sourceText(row, provenance.references, identity)
-		-- Copies of one character, such as same-name variants, read the same and show once.
-		if text and not seen[text] then
-			seen[text] = true
-			row.text = text
-			row.manyText = sourceText(row, provenance.references, identity, true)
-			shown[#shown + 1] = row
+	for _, row in ipairs(ordered) do
+		local signature = sourceText(row, provenance.references, visibleSourceIdentity)
+		if not signature then
+			more = true
+		elseif not seen[signature] then
 			if #shown == 4 then
-				more = more or index < #ordered
+				more = true
 				break
 			end
-		elseif not text then
-			more = true
+			seen[signature] = true
+			row.signature = signature
+			row.text = sourceText(row, provenance.references, identity)
+			row.manyText = sourceText(row, provenance.references, identity, true)
+			shown[#shown + 1] = row
 		end
 	end
 	local link = Link.resolve("item", { stablekey = key })
@@ -804,7 +863,7 @@ local function itemSources(keys, rows, zone)
 		end
 		local lines = {}
 		for index, row in ipairs(found.rows) do
-			lines[index] = row.text
+			lines[index] = row.signature
 		end
 		local signature = table.concat(lines, "\n") .. (found.more and "\n+" or "")
 		local group = byLines[signature]
@@ -867,7 +926,10 @@ function p.renderStep(args)
 	local text = Args.resolve(args, "text", "")
 	local content = Args.resolve(args, "details", "")
 	local details, sourceList = "", ""
-	if part or sources then
+	if part == "talk" then
+		content = talkDialogue(args, subject)
+	end
+	if (part and part ~= "talk") or sources then
 		local key, problem = questKey(args)
 		if not key then
 			return message(problem)
@@ -876,7 +938,7 @@ function p.renderStep(args)
 		if not rows then
 			return message("Missing quest data: " .. key)
 		end
-		if part then
+		if part and part ~= "talk" then
 			local source = Args.resolve(
 				args,
 				"source",

@@ -24,6 +24,14 @@ return {
 			["page"] = "Alyssia Fearnon",
 			["subtype"] = "NPC",
 		},
+		["character:angus hawer"] = {
+			["image"] = "Angus Hawer render.png",
+			["key"] = "character:angus hawer",
+			["kind"] = "character",
+			["name"] = "Angus Hawer",
+			["page"] = "Angus Hawer",
+			["subtype"] = "NPC",
+		},
 		["character:arcanist of sivakaya"] = {
 			["image"] = "Grand Arcanist of Sivakaya render.png",
 			["key"] = "character:arcanist of sivakaya",

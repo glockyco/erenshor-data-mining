@@ -238,6 +238,7 @@ class FakeCharacterRepository:
         catalog: dict[str, dict[str, object]] | None = None,
         classes: list[dict[str, object]] | None = None,
         summoners: list[dict[str, object]] | None = None,
+        dialogs: list[dict[str, object]] | None = None,
     ) -> None:
         self._characters = characters
         self._spell_users = spell_users or {}
@@ -250,9 +251,13 @@ class FakeCharacterRepository:
         self._catalog = catalog or {}
         self._character_classes = classes or []
         self._summoners = summoners or []
+        self._dialogs = dialogs or []
 
     def get_characters_for_wiki_generation(self) -> list[Character]:
         return self._characters
+
+    def get_character_dialogs(self) -> list[dict[str, object]]:
+        return self._dialogs
 
     def get_character_data_members(self, stable_key: str) -> list[Character]:
         return self._members[stable_key]

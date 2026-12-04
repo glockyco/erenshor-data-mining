@@ -359,6 +359,7 @@ class TestWikiGenerateCommand:
             "StanceRelations.lua",
             "EntityLifecycle.lua",
             "Quests.lua",
+            "Dialogs.lua",
             "Zones.lua",
         ):
             assert module in result.output

@@ -43,6 +43,22 @@ class CharacterRepository(BaseRepository[Character]):
             str(row["stable_key"]): {"name": row["name"], "page": row["page"]} for row in self._execute_raw(query, ())
         }
 
+    def get_character_dialogs(self) -> list[dict[str, object]]:
+        """Read each dialogue line before the wiki selects its characters."""
+        return [
+            dict(row)
+            for row in self._execute_raw(
+                """
+                SELECT character_stable_key, dialog_index, dialog_text, keywords,
+                       give_item_stable_key, assign_quest_stable_key, complete_quest_stable_key,
+                       required_quest_stable_key
+                FROM character_dialogs
+                ORDER BY character_stable_key, dialog_index
+                """,
+                (),
+            )
+        ]
+
     def get_character_data_classes(self) -> list[dict[str, object]]:
         """Read resource identity and class metadata without fabricating article targets."""
         return [

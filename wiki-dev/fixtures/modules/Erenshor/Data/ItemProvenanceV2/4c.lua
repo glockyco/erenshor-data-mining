@@ -4,6 +4,7 @@ local sources, places, references = {}, {}, {}
 for index, row in ipairs({
 	{ "vendor", "character:alyssa fearnon", "zone:hidden" },
 	{ "character_drop", "character:dire_wolf_young", "zone:PortAzure", 20 },
+	{ "character_drop", "character:dire_wolf_alpha", "zone:PortAzure", 20 },
 	{ "vendor", "character:alexander farland", "zone:ElderstoneMines" },
 	{ "vendor", "character:captain_rowan", "zone:PortAzure" },
 	{ "vendor", "character:captain_rowan", "zone:PortAzure" },

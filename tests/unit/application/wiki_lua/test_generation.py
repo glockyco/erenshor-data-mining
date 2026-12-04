@@ -190,6 +190,25 @@ def test_generation_writes_and_validates_persisted_progression_rows(tmp_path: Pa
     assert '["type"]' not in content
 
 
+def test_generation_exports_dialogue_only_for_wiki_characters(tmp_path: Path) -> None:
+    character = make_character()
+    line = {"dialog_index": 0, "dialog_text": "A visible greeting.", "keywords": None}
+    characters = FakeCharacterRepository(
+        [character],
+        dialogs=[
+            {"character_stable_key": character.stable_key, **line},
+            {**line, "character_stable_key": "character:unlisted", "dialog_text": "An unlisted greeting."},
+        ],
+    )
+    result = _run_generation(tmp_path, character_repo=characters)
+    path = tmp_path / "Erenshor" / "Data" / "Dialogs.lua"
+    assert path in result.written_paths
+    content = path.read_text(encoding="utf-8")
+    assert character.stable_key in content
+    assert "A visible greeting." in content
+    assert "An unlisted greeting." not in content
+
+
 def test_invalid_progression_does_not_replace_previous_modules(tmp_path: Path) -> None:
     key = "item:unknown"
     graph = FakeProgressionRepository(
