@@ -116,6 +116,22 @@ ol.erenshor-quest-chain {
 	flex: 0 0 32px;
 }
 
+/* A character render is tall and frameless, so it is capped like a step picture and gets its backdrop. */
+.erenshor-quest-chain-picture-character {
+	text-align: center;
+}
+
+.erenshor-quest-chain-picture-character img {
+	width: auto;
+	height: auto;
+	max-width: 24px;
+	max-height: 40px;
+	box-sizing: content-box;
+	padding: 2px 4px;
+	border-radius: 2px;
+	background: #313e59;
+}
+
 .erenshor-quest-chain-current .erenshor-quest-chain-number {
 	background: #b8860b;
 	color: #111;

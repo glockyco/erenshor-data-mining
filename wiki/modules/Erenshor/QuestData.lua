@@ -1144,10 +1144,19 @@ local function journalSummary(journal)
 	return summary
 end
 
+-- The picture of a chain part is the note that starts the quest or the first item it asks
+-- for, else the character who gives the quest, else the one who ends it.
 local function chainPart(rows)
-	local readItem, required, title, summary = nil, nil, nil, nil
+	local readItem, required, title, summary, giver, ender = nil, nil, nil, nil, nil, nil
 	local variants, gifts = {}, {}
 	for _, row in ipairs(rows) do
+		if row.sourceKind == "character" and row.source then
+			if row.type == "acquisition" then
+				giver = giver or row.source.key
+			elseif row.type == "completion" then
+				ender = ender or row.source.key
+			end
+		end
 		if row.type == "variant" then
 			variants[#variants + 1] = row
 			title = title or row.resourceTitle
@@ -1186,7 +1195,7 @@ local function chainPart(rows)
 		rewards[index] = list(parts, ", ") or "None"
 	end
 	-- The chain has no row label, so each reward line says what it is.
-	return readItem or required,
+	return readItem or required or giver or ender,
 		title,
 		summary,
 		combine(rewards, #variants, "Reward option ", "Reward: ")
@@ -1220,13 +1229,22 @@ function p.renderChain(args)
 		local name = mw.text.nowiki(title or key)
 		local active = key == current
 		-- A page names the quest of a summary or picture, because each page of a story shows its own chain.
-		local image = picture(Args.resolve(args, "image " .. key, item), 32)
-			or "[[File:" .. FALLBACK_IMAGE .. "|32px|link=]]"
+		local subject = Args.resolve(args, "image " .. key, item)
+		local image = picture(subject, 32) or "[[File:" .. FALLBACK_IMAGE .. "|32px|link=]]"
+		local pictureClass = "erenshor-quest-chain-picture"
+			.. (
+				subject
+					and subject:match("^character:")
+					and " erenshor-quest-chain-picture-character"
+				or ""
+			)
 		out[#out + 1] = '<li class="erenshor-quest-chain-part'
 			.. (active and ' erenshor-quest-chain-current">' or '">')
 			.. '<span class="erenshor-quest-chain-number" aria-hidden="true"><span>'
 			.. number
-			.. '</span></span><div class="erenshor-quest-chain-picture">'
+			.. '</span></span><div class="'
+			.. pictureClass
+			.. '">'
 			.. image
 			.. "</div><div><b>"
 			.. (not active and resolved.page and Format.pageLink(resolved.page, name) or name)
