@@ -721,3 +721,51 @@ def test_a_way_that_needs_an_unreached_node_has_no_rank(clean: sqlite3.Connectio
         " AND p.relation != 'quest not done' AND target.tier IS NULL) FROM progression_ways w"
     ).fetchall()
     assert rows and all((tier is None) == bool(unreached) for tier, _depth, unreached in rows)
+
+
+def _prerequisites(clean: sqlite3.Connection, key: str) -> dict[int, set[str]]:
+    found: dict[int, set[str]] = {}
+    for row in clean.execute(
+        "SELECT alternative, prerequisite_stable_key FROM progression_prerequisites WHERE node_stable_key = ?", (key,)
+    ):
+        found.setdefault(row[0], set()).add(row[1])
+    return found
+
+
+def _links(clean: sqlite3.Connection, key: str, other: str) -> set[tuple[str, str]]:
+    return {
+        (row[0], row[1])
+        for row in clean.execute(
+            "SELECT relation, via_stable_key FROM progression_prerequisite_links "
+            "WHERE node_stable_key = ? AND prerequisite_stable_key = ?",
+            (key, other),
+        )
+    }
+
+
+def test_wishlans_hope_part_two_requires_the_first_part_for_the_offering_stone(clean: sqlite3.Connection) -> None:
+    assert _prerequisites(clean, "quest:wishlanshope2") == {0: {"quest:wishlanshope"}}
+    assert _links(clean, "quest:wishlanshope2", "quest:wishlanshope") == {
+        ("required item", "item:gen - offering stone")
+    }
+
+
+def test_the_door_of_the_old_church_connects_the_mathers_parts_and_is_no_step(clean: sqlite3.Connection) -> None:
+    assert _prerequisites(clean, "quest:mathersdemise2") == {0: {"quest:mathersdemise"}}
+    assert ("started", "quest_start:quest:mathersdemise2") in _links(
+        clean, "quest:mathersdemise2", "quest:mathersdemise"
+    )
+
+
+def test_fallen_braxonia_requires_the_quest_that_opens_its_gate(clean: sqlite3.Connection) -> None:
+    assert _prerequisites(clean, "zone:braxonia") == {0: {"quest:tempeststone3"}}
+    assert _links(clean, "zone:braxonia", "quest:tempeststone3") == {("barrier", "door:braxonian:1057.49:89.37:571.76")}
+
+
+def test_either_sivakayan_intel_quest_starts_secure_port_azure(clean: sqlite3.Connection) -> None:
+    assert _prerequisites(clean, "quest:findazynthi") == {1: {"quest:inteltokilkay"}, 2: {"quest:inteltoripper"}}
+
+
+def test_a_quest_without_a_usable_way_has_no_prerequisites(clean: sqlite3.Connection) -> None:
+    assert _node(clean, "quest:kilkayquestline1")["tier"] is None
+    assert _prerequisites(clean, "quest:kilkayquestline1") == {}

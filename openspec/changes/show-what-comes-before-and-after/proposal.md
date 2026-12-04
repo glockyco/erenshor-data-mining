@@ -8,7 +8,7 @@ The wiki also words the same requirement in five renderers that each read their 
 
 ## What Changes
 
-- The processor derives, from the progression graph, the nearest prerequisites of every quest, locked area and barrier: which of these must come first, whether every way needs it or one of several will do, and what connects the two.
+- The processor derives, from the progression graph, the nearest prerequisites of every quest and locked area: which of these must come first, whether every way needs it or one of several will do, and what connects the two, such as an item or a barrier.
 - The wiki publishes these prerequisites as one dataset in the declared format, read through `Module:Erenshor/GameData`, for any kind of page.
 - One wiki module words requirements and prerequisites. Quest pages use it first. The other renderers move to it in listed tasks.
 - A quest page shows what it requires and what it opens, each with the reason. These rows replace Previous and Next.
@@ -23,7 +23,7 @@ The wiki also words the same requirement in five renderers that each read their 
 
 ### Modified Capabilities
 
-- `progression-requirements`: the graph gains the nearest prerequisites between quests, locked areas and barriers.
+- `progression-requirements`: the graph gains the nearest prerequisites between quests and locked areas.
 
 ## Impact
 

@@ -1201,6 +1201,25 @@ CREATE TABLE progression_needs (
     CHECK (need_stable_key IS NOT NULL OR condition_key IS NOT NULL)
 ) WITHOUT ROWID;
 CREATE INDEX progression_needs_target_idx ON progression_needs(need_stable_key);
+-- The nearest quests and locked zones that a quest or locked zone needs.
+-- Alternative 0 holds what every way needs. Other alternatives are sets of
+-- which one is enough.
+CREATE TABLE progression_prerequisites (
+    node_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    alternative INTEGER NOT NULL CHECK (alternative >= 0),
+    prerequisite_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    PRIMARY KEY (node_stable_key, alternative, prerequisite_stable_key),
+    CHECK (node_stable_key <> prerequisite_stable_key)
+) WITHOUT ROWID;
+CREATE INDEX progression_prerequisites_target_idx ON progression_prerequisites(prerequisite_stable_key);
+-- The needs of the node through which it needs the prerequisite.
+CREATE TABLE progression_prerequisite_links (
+    node_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    prerequisite_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    relation TEXT NOT NULL,
+    via_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    PRIMARY KEY (node_stable_key, prerequisite_stable_key, relation, via_stable_key)
+) WITHOUT ROWID;
 CREATE TABLE progression_meta (
     contract_version INTEGER NOT NULL,
     game_build_id TEXT NOT NULL

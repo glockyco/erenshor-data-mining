@@ -9,8 +9,10 @@ from erenshor.application.progression_wording import standing_text
 from erenshor.domain.value_objects.progression import (
     PROGRESSION_SCHEMA_VERSION,
     UNMET_RELATIONS,
+    ProgressionLink,
     ProgressionNeed,
     ProgressionNode,
+    ProgressionPrerequisite,
     ProgressionWay,
 )
 from erenshor.infrastructure.database.connection import DatabaseConnection, DatabaseConnectionError
@@ -23,6 +25,8 @@ class ProgressionRepository:
         self._nodes: dict[str, ProgressionNode] = {}
         self._ways: dict[str, tuple[ProgressionWay, ...]] = {}
         self._names: dict[str, str] = {}
+        self._requires: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
+        self._opens: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
         self._loaded = False
         try:
             with db.connect() as connection:
@@ -93,6 +97,30 @@ class ProgressionRepository:
                     ways[row["node_stable_key"]].append(
                         ProgressionWay(row["way_key"], tuple(needs[row["node_stable_key"], row["way_key"]]))
                     )
+                links: dict[tuple[str, str], list[ProgressionLink]] = defaultdict(list)
+                for row in connection.execute(
+                    "SELECT * FROM progression_prerequisite_links "
+                    "ORDER BY node_stable_key, prerequisite_stable_key, relation, via_stable_key"
+                ):
+                    links[row["node_stable_key"], row["prerequisite_stable_key"]].append(
+                        ProgressionLink(row["relation"], row["via_stable_key"])
+                    )
+                requires: dict[str, list[ProgressionPrerequisite]] = defaultdict(list)
+                opens: dict[str, list[ProgressionPrerequisite]] = defaultdict(list)
+                for row in connection.execute(
+                    "SELECT * FROM progression_prerequisites "
+                    "ORDER BY alternative, node_stable_key, prerequisite_stable_key"
+                ):
+                    node, other, alternative = (
+                        row["node_stable_key"],
+                        row["prerequisite_stable_key"],
+                        row["alternative"],
+                    )
+                    found = tuple(links[node, other])
+                    requires[node].append(ProgressionPrerequisite(other, alternative, found))
+                    opens[other].append(ProgressionPrerequisite(node, alternative, found))
+            self._requires = {key: tuple(value) for key, value in requires.items()}
+            self._opens = {key: tuple(value) for key, value in opens.items()}
             self._nodes = nodes
             self._ways = {key: tuple(value) for key, value in ways.items()}
             self._names = names
@@ -117,6 +145,16 @@ class ProgressionRepository:
     def get_ways(self, key: str) -> tuple[ProgressionWay, ...]:
         self._load()
         return self._ways.get(key, ())
+
+    def requires(self, key: str) -> tuple[ProgressionPrerequisite, ...]:
+        """The nearest quests and locked zones that this quest or locked zone needs, required ones first."""
+        self._load()
+        return self._requires.get(key, ())
+
+    def opens(self, key: str) -> tuple[ProgressionPrerequisite, ...]:
+        """The quests and locked zones that name this one as a prerequisite."""
+        self._load()
+        return self._opens.get(key, ())
 
     def zone_door_keys(self, zone: str) -> tuple[str, ...]:
         """Return the barrier nodes whose door is in this zone."""

@@ -109,6 +109,14 @@ def _show_node(repository: ProgressionRepository, node: ProgressionNode) -> None
             typer.echo("Turn-in deaths")
             for holder, variant in deaths:
                 typer.echo(f"  {_label(nodes[holder])} (variant {variant})")
+    for title, entries in (("Requires", repository.requires(key)), ("Opens", repository.opens(key))):
+        if not entries:
+            continue
+        typer.echo(title)
+        for other in entries:
+            choice = "" if other.alternative == 0 else f"one of, alternative {other.alternative}: "
+            reasons = ", ".join(f"{link.relation} {_label(nodes[link.via_stable_key])}" for link in other.links)
+            typer.echo(f"  {choice}{_label(nodes[other.stable_key])} ({reasons})")
     if node.tier is not None:
         typer.echo("First-way milestones")
         milestones = repository.first_way_milestones(node.stable_key)

@@ -6,7 +6,7 @@ import hashlib
 import json
 import sqlite3
 from collections import Counter, defaultdict
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass, replace
 from time import perf_counter
 from typing import TYPE_CHECKING, Any
@@ -161,6 +161,18 @@ class Need:
 
 
 Way = tuple[Need, ...]
+# Sets of anchors, each enough for one way of reaching a node.
+Alternatives = frozenset[frozenset[str]]
+_NO_ANCHOR: Alternatives = frozenset({frozenset()})
+
+
+def _minimal(sets: Iterable[frozenset[str]]) -> Alternatives:
+    """Drop every set that contains another, because the smaller one is enough."""
+    kept: list[frozenset[str]] = []
+    for candidate in sorted(set(sets), key=len):
+        if not any(other <= candidate for other in kept):
+            kept.append(candidate)
+    return frozenset(kept)
 
 
 @dataclass(frozen=True)
@@ -206,6 +218,9 @@ class ProgressionBuilder:
         self.depths: dict[str, int] = {}
         self.first: dict[str, str] = {}
         self.ranks: dict[tuple[str, str], tuple[int, int]] = {}
+        self.prerequisites: dict[str, tuple[str, ...]] = {}
+        self.prerequisite_choices: dict[str, tuple[tuple[str, ...], ...]] = {}
+        self.prerequisite_links: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
         self.facts: dict[tuple[str, str], set[str]] = defaultdict(set)
         self.scenes = {row["scene_name"]: row["stable_key"] for row in self.rows("zones")}
         self.characters = {row["stable_key"]: row for row in self.rows("characters")}
@@ -1330,6 +1345,103 @@ class ProgressionBuilder:
         for node in sorted(self.tiers):
             visit(node)
 
+    def derive_prerequisites(self) -> None:
+        """Name, for each quest and locked zone, the nearest such nodes that it needs.
+
+        These anchors are the steps that have a page of their own. Everything
+        else, such as a barrier, a key or a boss, connects two of them.
+        """
+        anchors = {
+            node for node, kind in self.kinds.items() if kind == "quest" or (kind == "zone" and node in self.milestones)
+        }
+        usable = {
+            node: [way for key, way in sorted(ways.items()) if (node, key) in self.ranks]
+            for node, ways in self.ways.items()
+        }
+        reach: dict[str, Alternatives] = {}
+
+        def targets(way: Way) -> Iterator[tuple[Need, str]]:
+            for need in way:
+                target = need.need_stable_key
+                if target is not None and need.relation not in UNMET_RELATIONS and not need.advisory:
+                    yield need, target
+
+        def of_way(way: Way) -> Alternatives | None:
+            found = _NO_ANCHOR
+            for _, target in targets(way):
+                options = frozenset({frozenset({target})}) if target in anchors else reach.get(target)
+                if options is None:
+                    return None
+                found = _minimal(left | right for left in found for right in options)
+            return found
+
+        # The least fixed point keeps only derivations that end, so a way that
+        # needs its own node adds nothing.
+        changed = True
+        while changed:
+            changed = False
+            for node in sorted(usable):
+                found = _minimal(option for way in usable[node] for option in of_way(way) or ())
+                if found and reach.get(node) != found:
+                    reach[node] = found
+                    changed = True
+
+        options = {
+            anchor: {option for option in reach.get(anchor, ()) if anchor not in option}
+            for anchor in sorted(anchors & self.tiers.keys())
+        }
+
+        def beyond() -> dict[str, frozenset[str]]:
+            found: dict[str, frozenset[str]] = {}
+
+            def visit(anchor: str, active: tuple[str, ...]) -> frozenset[str]:
+                if anchor in active:
+                    raise _error(anchor, "prerequisites", f"required prerequisites form a cycle: {active}")
+                if anchor not in found:
+                    needed = frozenset.intersection(*options[anchor])
+                    found[anchor] = needed.union(*(visit(other, (*active, anchor)) for other in sorted(needed)))
+                return found[anchor]
+
+            for anchor in options:
+                visit(anchor, ())
+            return found
+
+        # An alternative through an anchor that itself requires this one leads back.
+        while True:
+            for anchor, sets in options.items():
+                if not sets:
+                    raise _error(anchor, "prerequisites", "every alternative leads back to the node")
+            closure = beyond()
+            pruned = {
+                anchor: {option for option in sets if not any(anchor in closure[other] for other in option)}
+                for anchor, sets in options.items()
+            }
+            if pruned == options:
+                break
+            options = pruned
+
+        for anchor, sets in options.items():
+            if len(sets) > EXPANSION_LIMIT:
+                raise _error(anchor, "prerequisites", f"prerequisite expansion exceeds {EXPANSION_LIMIT} alternatives")
+            needed = frozenset.intersection(*sets)
+            # A required prerequisite that another one already requires is not direct.
+            direct = {other for other in needed if not any(other in closure[through] for through in needed - {other})}
+            rest = _minimal(option - needed for option in sets)
+            choices = () if rest == _NO_ANCHOR else tuple(sorted(tuple(sorted(option)) for option in rest))
+            if direct:
+                self.prerequisites[anchor] = tuple(sorted(direct))
+            if choices:
+                self.prerequisite_choices[anchor] = choices
+            shown = direct.union(*choices)
+            for way in usable[anchor]:
+                for need, target in targets(way):
+                    reached = {target} if target in anchors else set().union(*reach.get(target, ()))
+                    for other in reached & shown:
+                        self.prerequisite_links[anchor, other].add((need.relation, target))
+            for other in shown:
+                if (anchor, other) not in self.prerequisite_links:
+                    raise _error(anchor, "prerequisites", f"no need leads to {other}")
+
     def build(self) -> None:
         self.build_nodes()
         self.build_zones()
@@ -1345,6 +1457,7 @@ class ProgressionBuilder:
         self.build_states()
         self.mark_milestones()
         self.order()
+        self.derive_prerequisites()
 
     def write(self) -> None:
         builds = self.rows("code_facts_meta")
@@ -1352,6 +1465,8 @@ class ProgressionBuilder:
             raise _error("metadata", "code_facts_meta", "expected one nonempty build id")
         conn = self.connection
         for table in (
+            "progression_prerequisite_links",
+            "progression_prerequisites",
             "progression_way_facts",
             "progression_needs",
             "progression_ways",
@@ -1403,6 +1518,25 @@ class ProgressionBuilder:
                 for node, ways in sorted(self.ways.items())
                 for key, way in sorted(ways.items())
                 for index, need in enumerate(way)
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO progression_prerequisites VALUES (?,?,?)",
+            [
+                (node, alternative, other)
+                for node in sorted(self.prerequisites.keys() | self.prerequisite_choices.keys())
+                for alternative, others in enumerate(
+                    (self.prerequisites.get(node, ()), *self.prerequisite_choices.get(node, ()))
+                )
+                for other in others
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO progression_prerequisite_links VALUES (?,?,?,?)",
+            [
+                (node, other, *link)
+                for (node, other), links in sorted(self.prerequisite_links.items())
+                for link in sorted(links)
             ],
         )
         conn.execute(

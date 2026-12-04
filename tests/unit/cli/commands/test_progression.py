@@ -83,6 +83,17 @@ def graph_path(cli_context: CLIContext) -> Path:
                 "INSERT INTO progression_needs VALUES (?,?,?,?,?,?,?,?,NULL,?,?,NULL)",
                 (node, way, index, relation, need, quantity, slot, keywords, advisory, unconfirmed),
             )
+        connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:goal', 0, 'quest:gate')")
+        connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:blocked', 1, 'quest:gate')")
+        connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:blocked', 2, 'quest:negative')")
+        connection.executemany(
+            "INSERT INTO progression_prerequisite_links VALUES (?,?,?,?)",
+            [
+                ("zone:goal", "quest:gate", "quest done", "quest:gate"),
+                ("zone:blocked", "quest:gate", "zone line", "zone:start"),
+                ("zone:blocked", "quest:negative", "zone line", "zone:start"),
+            ],
+        )
     return path
 
 
@@ -196,6 +207,27 @@ def test_show_prints_ways_metadata_and_ordered_first_way_milestones(cli_context,
         < result.output.index("tier 2: Secret Garden")
     )
     assert "not a save-state assessment" in result.output
+
+
+def test_show_prints_what_a_node_requires_and_opens_with_the_connecting_need(cli_context, graph_path):
+    goal = runner.invoke(app, ["show", "zone:goal"], obj=cli_context)
+    assert goal.exit_code == 0, goal.output
+    assert "Requires\n  Open the Gate [quest:gate] (quest done Open the Gate [quest:gate])\n" in goal.output
+    assert "Opens" not in goal.output
+    gate = runner.invoke(app, ["show", "quest:gate"], obj=cli_context)
+    assert gate.exit_code == 0, gate.output
+    assert "Requires" not in gate.output
+    assert (
+        "Opens\n"
+        "  Secret Garden [zone:goal] (quest done Open the Gate [quest:gate])\n"
+        "  one of, alternative 1: Lost Land [zone:blocked] (zone line Starter Bay [zone:start])\n"
+    ) in gate.output
+    blocked = runner.invoke(app, ["show", "zone:blocked"], obj=cli_context)
+    assert (
+        "Requires\n"
+        "  one of, alternative 1: Open the Gate [quest:gate] (zone line Starter Bay [zone:start])\n"
+        "  one of, alternative 2: Before the Gate [quest:negative] (zone line Starter Bay [zone:start])\n"
+    ) in blocked.output
 
 
 def test_show_zone_separates_a_local_door_and_gated_exit_from_arrivals(cli_context, graph_path):

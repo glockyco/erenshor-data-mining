@@ -55,37 +55,36 @@ Alternatives considered:
 
 ### D2. Anchors and nearest prerequisites
 
-Anchors are the nodes a reader thinks of as steps: quests, locked areas and barriers. A locked area is a zone that is a milestone, which the graph's spec defines as a zone whose every way needs a gate. In this build these are 15 of the 48 zones: Azynthi's Garden in its cleared state, Reliquary Hall, Shivering Step, Bellwain Island, Vitheo's Rest, the three zones named Mysterious Portal, Fallen Braxonia, Island Tomb, Secluded Sanctuary and the four planes. A barrier has no page, so a row names it in plain text.
+Anchors are the steps that have a page of their own: quests and locked areas. A locked area is a zone that is a milestone, which the graph's spec defines as a zone whose every way needs a gate. In this build these are 15 of the 48 zones: Azynthi's Garden in its cleared state, Reliquary Hall, Shivering Step, Bellwain Island, Vitheo's Rest, the three zones named Mysterious Portal, Fallen Braxonia, Island Tomb, Secluded Sanctuary and the four planes.
 
-Anchors are a subset of the graph's milestones. Gated characters, key items and world states are milestones too, but a reader meets them as the reason between two steps, so they become the connection of D4 and not rows of their own.
+Everything else connects two anchors and becomes the connection of D4: barriers, gated characters, key items and world states. A barrier was an anchor in the first draft. The built data showed why it should not be: The Mathers' Demise, Part 2 then required only the Door of the Old Church, a row without a page to follow, and the door hid The Mathers' Demise behind it. As a connection, the door is the reason why Fallen Braxonia requires Repairing Orion's Ring, Part 2.
 
-The build reads the graph as it stands: an anchor is done by one of its usable ways, a way needs all of its needs, and a need that is no anchor is met by one of its own usable ways. Following this down to the first anchor on every path gives the anchor's alternatives, each a set of anchors that together are enough. The build skips needs whose target must stay undone and advisory needs, as tiers do.
+The build reads the graph as it stands: an anchor is done by one of its usable ways, a way needs all of its needs, and a need that is no anchor is met by one of its own usable ways. Following this down to the first anchor on every path gives the anchor's alternatives, each a set of anchors that together are enough. A set that contains another is dropped, because the smaller one is enough. The build skips needs whose target must stay undone, as tiers do, and advisory needs, which no way depends on.
 
-- A path that leads back to a node already on it is dropped, because it cannot be how a player first gets there. An item that a quest needs and also rewards is the usual case.
-- An anchor without a usable way gets no prerequisites. The graph keeps such nodes without a tier, and this build has 14 such quests, 2 barriers and 1 zone.
-- An anchor with more alternatives than the graph's expansion limit fails the build and is named, as gate expansion does.
+- A path that leads back to its own node is dropped, because it cannot be how a player first gets there. An item that a quest needs and also rewards is the usual case. The same holds for an alternative through an anchor that itself requires this one, such as a zone by way of a second zone that is entered only from it.
+- An anchor without a usable way gets no prerequisites and is none. The graph keeps such nodes without a tier, and this build has 14 such quests and 1 zone.
+- An anchor with more alternatives than the graph's expansion limit fails the build and is named, as gate expansion does. The largest in this build has four.
 
-Stopping at the nearest anchor keeps each page to what is directly before it. A quest inside a locked area names the area, and the area's page names what unlocks it.
+Stopping at the nearest anchor keeps each page to what is directly before it. A quest inside a locked area names the area, and the area names what unlocks it.
 
-A prerequisite that is also reachable through another prerequisite of the same anchor is left out, so the rows of an anchor are its direct ones.
+A required prerequisite that another required prerequisite of the same anchor already requires is left out, so the rows of an anchor are its direct ones. The Guardian Awakens then names Lighting the Nighthollow Candle and not the candle's own prerequisites again.
 
-### D3. Required, one of, or optional
+### D3. Required or one of
 
 - Required: every alternative holds it.
-- One of a group: no alternative is empty once the required anchors are taken out, and what remains differs between alternatives. Each remaining set is one alternative of the group, and a set that contains another is left out.
-- Optional: some alternative holds it and another holds nothing beyond the required anchors.
+- One of a group: no alternative is empty once the required anchors are taken out. Each remaining set is one alternative of the group.
 
-Pages show required prerequisites and groups. Optional ones are part of a route, not a requirement, and the progression view shows routes.
+An anchor that only some sources pass, while another source needs none, is no prerequisite and is not recorded. It is part of a route, and the progression view shows routes from the graph itself. The first draft recorded it as optional. No reader of the data used it, and keeping it would have meant keeping every set that the smaller ones make redundant.
 
 ### D4. The connection
 
-A prerequisite keeps the relation and the node of the anchor's own need that led to it, such as "required item" and the Offering Stone, or `after` for the game's own link. Pages show it as the reason. When several needs lead to the same prerequisite, the row keeps each.
+A prerequisite keeps the relation and the node of each of the anchor's own needs that lead to it, such as "required item" and the Offering Stone, "barrier" and the gate of Fallen Braxonia, or "started" and the quest's start for a quest that the game assigns after another. Pages show it as the reason.
 
 ### D5. Storage and publication
 
-The build writes `progression_prerequisites` beside the graph: anchor, prerequisite, necessity, group and alternative for "one of", and the connecting relation and node. `ProgressionRepository` reads it in both directions.
+The build writes two tables beside the graph. `progression_prerequisites` holds anchor, alternative and prerequisite, where alternative 0 is what every way needs and the others number the sets of a group. `progression_prerequisite_links` holds the connecting relation and node of each pair. `ProgressionRepository` reads them in both directions, and the graph's contract version rises.
 
-The wiki publishes it as the dataset `Prerequisites` in the declared format of `adopt-data-backed-wiki` D19, keyed by anchor, with each record's `requires` and `opens`. `Module:Erenshor/GameData` gains `requires(key)` and `opens(key)`. It is its own dataset and not a field of `Quests`, because areas, barriers and the pages of bosses and key items read it too.
+The wiki publishes it as the dataset `Prerequisites` in the declared format of `adopt-data-backed-wiki` D19, keyed by anchor, with each record's `requires` and `opens`. `Module:Erenshor/GameData` gains `requires(key)` and `opens(key)`. It is its own dataset and not a field of `Quests`, because area pages read it too.
 
 ### D6. One wording for requirements on the wiki
 
@@ -107,7 +106,7 @@ One block answers the first two questions on every page kind, in the infobox:
 
 A row without entries is left out. The quest infobox drops Previous, Next and the "after X" condition, which these rows cover.
 
-The chain timeline answers the third question. A series is a run of quests in which each has exactly one required prerequisite, that prerequisite is a quest, and it opens exactly one quest. `Quest chain` draws it from the prerequisites, whatever connects the quests, and keeps its `summary` parameters, which are an editor's text.
+The chain timeline answers the third question. A series is a run of quests that each lead to the next and to no other quest. `Quest chain` draws it from the prerequisites, whatever connects the quests, and keeps its `summary` parameters, which are an editor's text. The exact rule is settled with the pages in task 3.1: the strictest reading, one required prerequisite and one opened quest, already joins Wishlan's Hope to its second part and the six quests of Shivering Step, but ends The Mathers' Demise at Part 2, because Part 3 also requires She Sees You.
 
 For the fourth question the block links to the progression view of the entity once that view is published. `publish-wiki-progression-graph` adds the link.
 
@@ -129,7 +128,8 @@ The labels and the reason's wording are a visible choice. They are compared on s
 
 ## Risks / Trade-offs
 
-- A locked area or a barrier as a prerequisite is less direct than a list of quests. Its page must then say what unlocks it, and area pages gain that only with `convert-zone-pages-to-data`. Until then the row links the area's page as it is.
+- A locked area as a prerequisite is less direct than a list of quests. Its page must then say what unlocks it, and area pages gain that only with `convert-zone-pages-to-data`. Until then the row links the area's page as it is.
+- Two locked areas, Vitheo's Rest and Shivering Step, have no prerequisite, because one of their doors opens with a key that needs no quest. The key is a requirement of the entrance and not an earlier step, so the area page has to state it from the area's own ways when `convert-zone-pages-to-data` builds that page.
 - The graph has gaps and unconfirmed needs. A prerequisite built on an unconfirmed need is marked as such in the data, and how a page words it is part of the comparison of D7.
 - "One of" groups can be large. A group of more than four alternatives is shown as a count with a link to the route.
 - The series rule drops chains at every branch. That is intended: a branch is not a series, and both pages still show their rows.
@@ -146,3 +146,4 @@ The labels and the reason's wording are a visible choice. They are compared on s
 
 - The labels: "Requires" and "Opens", or others. Decided on the screenshots of step 4.
 - Whether world states, such as a boss made damageable, should be anchors of their own or stay connections. They stay connections until a page needs them as steps.
+- Whether the series of a quest is stored by the build or read from `requires` and `opens` step by step. Decided in task 3.1 by what a page has to load.
