@@ -737,6 +737,12 @@ return {
 			["name"] = "Quest Line Fixture B",
 			["page"] = "Quest Line Fixture",
 		},
+		["quest:shared-line-c"] = {
+			["key"] = "quest:shared-line-c",
+			["kind"] = "quest",
+			["name"] = "Quest Line Fixture C",
+			["page"] = "Quest Line Fixture C",
+		},
 		["skill:backstab"] = {
 			["image"] = "Backstab icon.png",
 			["key"] = "skill:backstab",
@@ -1148,6 +1154,9 @@ return {
 		["Quest Line Fixture"] = {
 			"quest:shared-line-a",
 			"quest:shared-line-b",
+		},
+		["Quest Line Fixture C"] = {
+			"quest:shared-line-c",
 		},
 		["Rare Cave Spider"] = {
 			"character:rare_cave_spider",
@@ -1898,6 +1907,12 @@ return {
 			["kind"] = "quest",
 			["name"] = "Quest Line Fixture B",
 			["page"] = "Quest Line Fixture",
+		},
+		{
+			["key"] = "quest:shared-line-c",
+			["kind"] = "quest",
+			["name"] = "Quest Line Fixture C",
+			["page"] = "Quest Line Fixture C",
 		},
 		{
 			["image"] = "Rare Cave Spider render.png",
