@@ -28,7 +28,7 @@ Ember Longsword	elem:a.new[title*="Weapons"]
 Ember Longsword	elem:.item-tooltip-tier-2
 Ember Longsword	elem:.item-tooltip-weapon
 Ember Longsword	elem:.item-tooltip-equipment-stats .item-tooltip-stat-label=Strength:
-Ember Longsword	!Base DPS:
+Ember Longsword	!text:Base DPS:
 Ember Longsword	elem:.item-tooltip-class=Windblade
 Ember Longsword	elem:.item-spell-details
 Ember Longsword	elem:.item-tooltip-proc-name=20% chance on ATTACK:
@@ -160,7 +160,7 @@ Parameterized ItemTooltip Fixture	elem:.item-tooltip-tier-1=Blessed
 Parameterized ItemTooltip Fixture	elem:.item-tooltip-tier-2=Ascended
 Parameterized ItemTooltip Fixture	elem:.erenshor-icon-art=Parameterized Sword icon.png
 Parameterized ItemTooltip Fixture	elem:.item-tooltip-equipment-stats .item-tooltip-stat-label=Strength:
-Parameterized ItemTooltip Fixture	!Base DPS:
+Parameterized ItemTooltip Fixture	!text:Base DPS:
 Legacy Character Fixture	elem:.pi-title=Legacy Beast Fixture
 Legacy Character Fixture	elem:.pi-data-value=Enemy
 Legacy Character Fixture	elem:.pi-data-value=Legacy Faction
@@ -250,14 +250,15 @@ Template:Class abilities	elem:code={{Class abilities|stablekey=class:druid}}
 Template:Zone roster	elem:code={{Zone roster}}
 Template:Zone roster	elem:code={{Zone roster|stablekey=zone:abyssal}}
 Erenshor Quest Data Tests	text:PASS Erenshor QuestData testcases
-A Skeleton Eye for Alyssia Fearnon	elem:table.erenshor-quest-data
+A Skeleton Eye for Alyssia Fearnon	elem:.pi-type-Quest
 A Skeleton Eye for Alyssia Fearnon	text:155
 A Skeleton Eye for Alyssia Fearnon	text:favor
 A Skeleton Eye for Alyssia Fearnon	elem:[data-erenshor-key="item:belt - 5 - bonestudded belt"]
 Secure Port Azure	elem:[data-erenshor-key="quest:inteltokilkay"]
 Secure Port Azure	elem:[data-erenshor-key="quest:inteltoripper"]
 Secure Port Azure	elem:[data-erenshor-key="character:guard captain azure"]
-The Tragedy at Goodsoil	text:No experience, gold, or item reward.
+The Tragedy at Goodsoil	text:This quest cannot be completed in the current version of the game.
+The Tragedy at Goodsoil	!infobox:Experience
 Erenshor Quest Variants	text:Option 1
 Erenshor Quest Variants	text:Option 2
 # Image tracking: neither picture uploaded means the page joins its Needs Image category.
