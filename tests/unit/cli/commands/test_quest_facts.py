@@ -9,6 +9,7 @@ from typer.testing import CliRunner
 from erenshor.application.processor.quest_dialog_paths import DialogHint, process_quest_dialog_paths
 from erenshor.application.wiki.services.storage import WikiStorage
 from erenshor.cli.commands import wiki
+from erenshor.domain.value_objects.progression import PROGRESSION_SCHEMA_VERSION
 
 if TYPE_CHECKING:
     from erenshor.cli.context import CLIContext
@@ -69,8 +70,24 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
                 ('source:a', 'item:papers', 'dialog', 'character:slate', 'character:slate',
                  'not_applicable', NULL, NULL, 'exact', 1, NULL),
                 ('source:b', 'item:note', 'spell_created', 'spell:note', 'spell:note', 'bounded', 5, 10, 'exact', 0,
-                 'places:note');
+                 'places:note'),
+                ('source:c', 'item:papers', 'auction_house', NULL, NULL, 'unknown', NULL, NULL, 'unknown', 0, NULL);
+            UPDATE item_sources SET variant_key = 'direct' WHERE source_key = 'source:c';
+            INSERT INTO characters
+                (stable_key, npc_name, display_name, image_name, encounter_tier, level_scales_with_player) VALUES
+                ('character:brice', 'Brice Mathers', 'Brice Mathers', 'Brice', 'npc', 0);
+            INSERT INTO items (stable_key, display_name, image_name, lore) VALUES
+                ('item:ledger', 'Ledger', 'Ledger', 'The Mathers family owes the bank.');
+            INSERT INTO progression_nodes (stable_key, kind, is_milestone) VALUES
+                ('quest:mathersdemise', 'quest', 0), ('quest:mathersdemise2', 'quest', 0);
+            INSERT INTO progression_prerequisites VALUES ('quest:mathersdemise2', 0, 'quest:mathersdemise');
+            INSERT INTO progression_prerequisite_links VALUES
+                ('quest:mathersdemise2', 'quest:mathersdemise', 'after', 'quest:mathersdemise');
+            INSERT INTO progression_quest_chains VALUES
+                ('quest:mathersdemise', 0, 'quest:mathersdemise'), ('quest:mathersdemise', 1, 'quest:mathersdemise2'),
+                ('quest:mathersdemise2', 0, 'quest:mathersdemise'), ('quest:mathersdemise2', 1, 'quest:mathersdemise2');
             """)
+        db.execute("INSERT INTO progression_meta VALUES (?, 'build-123')", (PROGRESSION_SCHEMA_VERSION,))
         process_quest_dialog_paths(db, [DialogHint("character:slate", "registered", "Read {source}.", "quest:wendyl")])
         db.commit()
     storage = WikiStorage(variant.resolved_wiki(cli_context.repo_root))
@@ -85,6 +102,8 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
     assert "Say `favor`: Deliver the papers to Kio." in kio
     assert "`dialog`: Corporal Slate (`character:slate`)" in kio
     assert "Stowaway Gate Key (`item:gatekey`)" in kio
+    assert "`auction_house (direct)`" in kio
+    assert "- Requires: None recorded\n- Opens: None recorded\n- Chain: None\n" in kio
     assert "Take this wretched key." in kio
     assert "/fetched/Kio%27s%20Papers.txt`" in kio
     assert (
@@ -93,9 +112,12 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
     )
     assert "`item_turnin`: Yarren Mathers (`character:yarren`) | Zone: Vitheo's Watch" in mathers
     assert "Item lore, The Mathers Note (`item:note`): Find my brother Yarren in Goodsoil." in mathers
-    assert "- Next: Part Two (`quest:mathersdemise2`)" in mathers
+    # Two characters are called Mathers, so the word alone is no lead to Yarren.
+    assert "The Mathers family owes the bank." not in mathers
+    assert "- Opens: Part Two (`quest:mathersdemise2`) (after The Mathers' Demise (`quest:mathersdemise`))" in mathers
+    assert "- Chain: The Mathers' Demise (`quest:mathersdemise`), Part Two (`quest:mathersdemise2`)" in mathers
 
     shared = runner.invoke(wiki.app, ["quest-facts", "The Mathers' Demise"], obj=cli_context)
     assert shared.exit_code == 0, shared.output
     assert "## Part Two (`quest:mathersdemise2`)" in shared.output
-    assert "- Previous: The Mathers' Demise (`quest:mathersdemise`)" in shared.output
+    assert "- Requires: The Mathers' Demise (`quest:mathersdemise`) (after " in shared.output

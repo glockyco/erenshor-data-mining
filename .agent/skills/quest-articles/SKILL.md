@@ -7,11 +7,11 @@ description: Research, draft and publish an Erenshor wiki quest article in the s
 
 A quest article covers one quest part. Data parts render from the generated quest data: the infobox (`{{Quest data}}`), the journal (`{{Quest journal}}`), each step card's picture, item sources and dialogue (`{{Quest step}}`), and the chain timeline (`{{Quest chain}}`). People own the lead, the step titles and text, and the notes. Publishing follows `wiki-templates`, and task 5.3 of `publish-wiki-data-views` holds the layout decisions.
 
-The infobox says which quests and locked areas the quest requires and opens, and the notice of a quest that cannot be completed comes with it. Do not state either in a template parameter. Add `==Quest chain==` with `{{Quest chain}}` when `uv run erenshor progression show <quest key>` prints a chain. Give a quest of the chain a `summary <quest key>` when the first sentence of its journal does not say what to do.
+The infobox says which quests and locked areas the quest requires and opens, and the notice of a quest that cannot be completed comes with it. Do not state either in a template parameter. Add `==Quest chain==` with `{{Quest chain}}` when the facts print a chain. Give a quest of the chain a `summary <quest key>` when the first sentence of its journal does not say what to do.
 
 ## Collect the facts
 
-1. Run `uv run erenshor wiki quest-facts <quest key or page title>` for every part of the chain. It prints the start route with the conversation path and its hints, the required items with all their sources, the turn-in and its dialogue, the rewards, the chain, the live page text, and other lines in the game that name the quest's characters.
+1. Run `uv run erenshor wiki quest-facts <quest key or page title>` for the quest and for each quest its chain names. It prints what the quest requires and opens with the reasons, its chain, the start route with the conversation path and its hints, the required items with all their sources, the turn-in and its dialogue, the rewards, the path of the fetched page text, and other lines in the game that name the quest's characters.
 2. Read the live page. Keep what editors found that the data does not show, such as routes, dangers and tips. Check each claim against the facts before keeping it.
 3. When the facts leave a question open, read the shipped code under `variants/main/backups/build-<build>/scripts/Assembly-CSharp/`, for example `NPCDialogManager.cs` for how keywords match. State game behavior only as the code or a recording of the same build shows it.
 

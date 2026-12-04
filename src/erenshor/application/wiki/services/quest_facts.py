@@ -13,6 +13,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
     from pathlib import Path
 
+    from erenshor.domain.value_objects.progression import ProgressionPrerequisite
+    from erenshor.infrastructure.database.repositories.progression import ProgressionRepository
+
 
 _ENTITY_TABLES = {
     "character": "characters",
@@ -35,7 +38,8 @@ def _quote(lines: list[str], text: str, indent: str = "") -> None:
 def _chance(source: sqlite3.Row) -> str:
     low, high = source["probability_min"], source["probability_max"]
     if low is None or high is None:
-        return source["probability_kind"].replace("_", " ")
+        kind: str = source["probability_kind"]
+        return kind.replace("_", " ")
     chance = f"{low:g}%" if low == high else f"{low:g}% to {high:g}%"
     basis = source["probability_basis"]
     return f"{chance} ({basis.replace('_', ' ')})" if basis else chance
@@ -44,8 +48,11 @@ def _chance(source: sqlite3.Row) -> str:
 class QuestFacts:
     """Format canonical routes, item sources, and the game text behind their article."""
 
-    def __init__(self, connection: sqlite3.Connection, wiki_dir: Path, wiki_api_url: str) -> None:
+    def __init__(
+        self, connection: sqlite3.Connection, progression: ProgressionRepository, wiki_dir: Path, wiki_api_url: str
+    ) -> None:
         self._db = connection
+        self._progression = progression
         self._wiki_dir = wiki_dir
         self._article_url = wiki_api_url.rsplit("/", 1)[0] + "/index.php"
         self._labels: dict[str, str] = {}
@@ -103,13 +110,7 @@ class QuestFacts:
         variants = self._db.execute(
             "SELECT * FROM quest_variants WHERE quest_stable_key = ? ORDER BY resource_name", (key,)
         ).fetchall()
-        previous = self._db.execute(
-            "SELECT DISTINCT quest_stable_key FROM quest_variants WHERE assign_new_quest_on_complete_stable_key = ? "
-            "ORDER BY quest_stable_key",
-            (key,),
-        )
-        lines.extend(("", "### Chain", "", "- Previous: " + self._labels_list(row[0] for row in previous)))
-        lines.append("- Next: " + self._labels_list(row["assign_new_quest_on_complete_stable_key"] for row in variants))
+        self._before_and_after(lines, key)
 
         known_texts: set[str] = set()
         lines.extend(("", "### Start", ""))
@@ -203,7 +204,8 @@ class QuestFacts:
             label = self._label(key or copy)
             if key and copy and copy != key:
                 label += f" via {self._label(copy)}"
-            lines.append(f"  - `{source['kind']}`: {label} | Zone: {zones} | Chance: {_chance(source)}")
+            kind = source["kind"] + (f" ({source['variant_key']})" if source["variant_key"] else "")
+            lines.append(f"  - `{kind}`: {label} | Zone: {zones} | Chance: {_chance(source)}")
         if not found:
             lines.append("  - No recorded sources.")
 
@@ -277,11 +279,41 @@ class QuestFacts:
         else:
             lines.append("- No resource rewards from the recorded completion routes.")
 
+    def _before_and_after(self, lines: list[str], key: str) -> None:
+        """What the pages show from the progression graph: prerequisites, what the quest opens, and its chain."""
+
+        def entry(other: ProgressionPrerequisite) -> str:
+            reasons = ", ".join(f"{link.relation} {self._label(link.via_stable_key)}" for link in other.links)
+            return f"{self._label(other.stable_key)} ({reasons})"
+
+        requires, opens = self._progression.requires(key), self._progression.opens(key)
+        lines.extend(("", "### Before and after", ""))
+        lines.append("- Requires: " + ("; ".join(entry(e) for e in requires if not e.alternative) or "None recorded"))
+        for number in sorted({e.alternative for e in requires if e.alternative}):
+            lines.append("- One of: " + "; ".join(entry(e) for e in requires if e.alternative == number))
+        lines.append(
+            "- Opens: "
+            + ("; ".join(("one of: " if e.alternative else "") + entry(e) for e in opens) or "None recorded")
+        )
+        lines.append("- Chain: " + self._labels_list(self._progression.chain(key), "None"))
+
     def _research(self, lines: list[str], names: set[str], known_texts: set[str]) -> None:
+        # A single word finds the character only when no other character's name has it, so
+        # "Verono" is a term and "Braxon", "Captain" and "Ripper" are not.
+        others = [
+            set(re.findall(r"[\w']+", name.lower()))
+            for row in self._db.execute("SELECT npc_name, display_name FROM characters")
+            for name in dict.fromkeys(row)
+            if name and name not in names
+        ]
         terms = set(names)
         for name in names:
-            words = re.split(r"\s+the\s+", name, maxsplit=1, flags=re.IGNORECASE)[0].split()
-            terms.update(word for word in (words[0], words[-1]) if len(word) >= 3 and word.lower() != "the")
+            words = re.findall(r"[\w']+", re.split(r"\s+the\s+", name, maxsplit=1, flags=re.IGNORECASE)[0])
+            terms.update(
+                word
+                for word in (words[0], words[-1])
+                if len(word) >= 3 and word.lower() != "the" and not any(word.lower() in other for other in others)
+            )
         pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(terms))) + r")(?!\w)", re.IGNORECASE)
         lines.extend(("", "### Research leads", "", "Name matches in other game text:", ""))
         seen: set[tuple[str, str, str]] = set()

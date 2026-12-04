@@ -129,6 +129,7 @@ from erenshor.infrastructure.database.repositories.spells import SpellRepository
 from erenshor.infrastructure.database.repositories.stances import StanceRepository
 from erenshor.infrastructure.database.repositories.treasure import TreasureRepository
 from erenshor.infrastructure.database.repositories.zones import ZoneRepository
+from erenshor.infrastructure.database.repository import RepositoryError
 from erenshor.infrastructure.wiki import MediaWikiAPIError
 from erenshor.infrastructure.wiki.client import MediaWikiClient
 from erenshor.infrastructure.wiki.rate_limit import MediaWikiRequestor
@@ -667,10 +668,13 @@ def quest_facts(
         try:
             with db.connect() as connection:
                 facts = QuestFacts(
-                    connection, variant.resolved_wiki(cli_ctx.repo_root), cli_ctx.config.global_.mediawiki.api_url
+                    connection,
+                    ProgressionRepository(db),
+                    variant.resolved_wiki(cli_ctx.repo_root),
+                    cli_ctx.config.global_.mediawiki.api_url,
                 )
                 typer.echo(facts.render(quests))
-        except (DatabaseConnectionError, ValueError) as error:
+        except (DatabaseConnectionError, RepositoryError, ValueError) as error:
             typer.echo(str(error), err=True)
             raise typer.Exit(1) from error
 
