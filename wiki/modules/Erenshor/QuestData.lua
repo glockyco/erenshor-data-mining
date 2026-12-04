@@ -114,7 +114,9 @@ local FINISHES = {
 }
 
 -- One route as the infobox reads it: who or what, then its conditions.
-local function route(row, data, resource)
+-- `questKey` is the quest of the route. A route that is closed once its own quest is done is
+-- open once, which reads better than naming the quest on its own page.
+local function route(row, data, resource, questKey)
 	local source = row.source and entity(row.sourceKind, row.source) or ""
 	local note = row.note and string.gsub(row.note, "^[%w_]+%.cs %- ", "") or nil
 	local text
@@ -164,7 +166,10 @@ local function route(row, data, resource)
 		table.insert(
 			conditions,
 			'<span data-erenshor-quest-condition="quest-not-completed">'
-				.. condition("quest_not_done", entity("quest", row.blockedByQuest))
+				.. (row.blockedByQuest.key == questKey and "once per character" or condition(
+					"quest_not_done",
+					entity("quest", row.blockedByQuest)
+				))
 				.. "</span>"
 		)
 	end
@@ -236,7 +241,7 @@ local function appendRoute(routes, row, data, resource)
 		end
 	end
 	table.insert(routes.rows, row)
-	table.insert(routes.text, route(row, data, resource))
+	table.insert(routes.text, route(row, data, resource, routes.quest))
 end
 
 local function effect(kind, text)
@@ -316,8 +321,8 @@ function p.fields(args)
 		return nil, "Missing quest variant data: " .. key
 	end
 	local count = #variants
-	local starts = { rows = {}, text = {} }
-	local finishes = { rows = {}, text = {} }
+	local starts = { rows = {}, text = {}, quest = key }
+	local finishes = { rows = {}, text = {}, quest = key }
 	local zones, zoneSeen, assigned = {}, {}, {}
 	local bring, experience, gold, items, factions, unlocks, repeatable, onTurnIn, completes =
 		{}, {}, {}, {}, {}, {}, {}, {}, {}
