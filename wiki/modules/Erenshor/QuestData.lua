@@ -753,7 +753,13 @@ local function talkDialogue(args, subject)
 			end
 		end
 	end
+	-- A copy of a character that its page does not show has no name of its own in the link
+	-- catalog. Its lines then carry the name of the step's subject, the character of the page.
 	local name = Link.resolve("character", { stablekey = source }).text
+		or (subject and Link.resolve("character", { stablekey = subject }).text)
+	if not name then
+		return message("Character dialogue needs a subject with a page: " .. source)
+	end
 	local out = {}
 	if Args.bool(args, "greeting", false) then
 		out[1] = greeting and walkQuote(paragraphs(greeting.text, asked[1]), name)

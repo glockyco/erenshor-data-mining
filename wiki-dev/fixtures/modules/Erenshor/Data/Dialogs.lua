@@ -18,4 +18,12 @@ return {
 			},
 		},
 	},
+	-- A copy of Angus that his page does not show, so the link catalog has no entry for it.
+	["character:angus hawer:camp"] = {
+		{
+			index = 0,
+			keywords = { "camp" },
+			text = { "The camp is safer than Goodsoil ever was." },
+		},
+	},
 }
