@@ -25,7 +25,7 @@ API = "https://erenshor.wiki.gg/api.php"
 KEYWORD = re.compile(r'<span style="color: #15e300;">\[[^\]<]+\]</span>')
 FORBIDDEN = {
     r"\{\|": "table",
-    r"\[\[Category:": "explicit category",
+    r"\[\[Category:": "category inside the article",
     r";": "semicolon",
     r"[\u2013\u2014\u2026\u2192\u2018\u2019\u201c\u201d]": "typographic character",
     r"\b(simply|just|be sure to|defeat|receive|carry)\b": "word the skill rules out",
@@ -33,13 +33,20 @@ FORBIDDEN = {
     r"\|\s*(summary|image)\d": "chain parameter by position",
 }
 RENDER_ERRORS = ("Script error", "Lua error", "Missing ", "needs a source", "needs keywords")
+# Editors keep their categories at the top or the bottom of a page and may open it with
+# a spoiler notice. The infobox adds Quests by itself.
+LEADING_PARTS = re.compile(r"\A(?:(?:\[\[Category:[^\]]+\]\]|\{\{spoiler\}\})\n)+", re.IGNORECASE)
+TRAILING_CATEGORIES = re.compile(r"(?:\n\[\[Category:[^\]]+\]\])+\s*\Z")
+# A page title can add a kind to the quest name, such as "Wishlan's Hope (Quest)".
+TITLE_KIND = re.compile(r" \(Quest\)\Z")
 
 
 def text_problems(title: str, text: str) -> list[str]:
     """The problems that the draft's text shows without rendering it."""
     problems: list[str] = []
-    if f"'''{title}'''" not in text:
+    if f"'''{TITLE_KIND.sub('', title)}'''" not in text:
         problems.append("the lead does not bold the title")
+    text = TRAILING_CATEGORIES.sub("", LEADING_PARTS.sub("", text))
     # A disambiguation page lists the quests that share a name in the game and holds no quest.
     if "__DISAMBIG__" not in text:
         if not text.startswith("{{Quest data"):
@@ -100,11 +107,17 @@ def main() -> None:
                     for title in targets.get(page["title"], ()):
                         problems[title].append(f"link to missing page [[{page['title']}]]")
         for title, text in texts.items():
-            parsed = call(action="parse", text=text, title=title, prop="text|parsewarnings", contentmodel="wikitext")[
-                "parse"
-            ]
+            parsed = call(
+                action="parse", text=text, title=title, prop="text|parsewarnings|categories", contentmodel="wikitext"
+            )["parse"]
             problems[title].extend(render_problems(text, parsed["text"]))
             problems[title].extend(f"warning {warning!r}" for warning in parsed.get("parsewarnings", ()))
+            # The modules file every link and data problem under a "Pages with ..." maintenance category.
+            problems[title].extend(
+                f"maintenance category {category['category'].replace('_', ' ')!r}"
+                for category in parsed.get("categories", ())
+                if category["category"].startswith("Pages_with_")
+            )
     finally:
         requestor.close()
 
