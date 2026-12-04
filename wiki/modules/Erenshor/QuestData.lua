@@ -11,7 +11,8 @@ local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
 -- Shown when no character starts or completes the quest. It is the scroll that the
 -- Main Page uses for quests.
 local FALLBACK_IMAGE = "Quests.png"
-local KEYWORD = '<span style="color: #15e300;">[%s]</span>'
+-- NPCDialogManager colours keywords #16EC00, as editors' Template:Keyword does on the wiki.
+local KEYWORD = '<span style="color: #16ec00">[%s]</span>'
 local UNFINISHABLE = "This quest cannot be completed in the current version of the game."
 local NO_ENDING = "No character takes a turn-in for it, and no event or place finishes it."
 

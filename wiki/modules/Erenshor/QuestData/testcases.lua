@@ -141,7 +141,7 @@ function p.run()
 	contains(eye.start, 'data-erenshor-key="character:alyssa fearnon"', "keyword giver identity")
 	contains(
 		eye.start,
-		'<span style="color: #15e300;">[favor]</span>',
+		'<span style="color: #16ec00">[favor]</span>',
 		"keyword in the game's style"
 	)
 	contains(eye.zone, 'data-erenshor-key="zone:hidden"', "zone of the giver")
@@ -226,11 +226,11 @@ function p.run()
 	})
 	inOrder(talk, {
 		"I barely got away",
-		'<span style="color: #15e300;">[Goodsoil]</span>',
+		'<span style="color: #16ec00">[Goodsoil]</span>',
 		"You say</i> ",
 		"[Goodsoil]",
 		mw.text.nowiki("I don't know"),
-		'<span style="color: #15e300;">[Fernalla]</span>',
+		'<span style="color: #16ec00">[Fernalla]</span>',
 		"You say</i> ",
 		"[Fernalla]",
 		"Missing character dialogue: character:angus hawer (Fernalla)",

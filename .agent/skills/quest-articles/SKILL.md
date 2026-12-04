@@ -29,7 +29,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 - One step per action at one place: talk, collect, kill, use, hand in. Give the step the character or item the player meets as `subject`, and the place in the text.
 - When the facts print event texts, give the step where they appear `dialogue=event`, so its foldout quotes them as the game prints them. Do not paraphrase them in the step text.
 - For a collect step, name the nearest or easiest source in the text. The step lists the sources from the data. Leave out `sources` when the item has one source that the text already names. List several items in one `sources` when one step collects them.
-- Plain prose: short sentences, no run-ons, and the keyword in green brackets as the game shows it.
+- Plain prose: short sentences, no run-ons, and each keyword as `{{Keyword|word}}`, which prints it in the game's green brackets.
 
 ## Required and optional
 

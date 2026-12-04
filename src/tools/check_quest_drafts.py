@@ -22,14 +22,15 @@ from erenshor.infrastructure.wiki.rate_limit import JsonObject, MediaWikiRequest
 ROOT = Path(__file__).resolve().parents[2]
 DRAFTS = ROOT / "variants/main/wiki/quest-drafts"
 API = "https://erenshor.wiki.gg/api.php"
-KEYWORD = re.compile(r'<span style="color: #15e300;">\[[^\]<]+\]</span>')
+# Editors' Template:Keyword prints a keyword in the game's colour and brackets.
+KEYWORD = re.compile(r"\{\{Keyword\|[^}|]+\}\}")
 FORBIDDEN = {
     r"\{\|": "table",
     r"\[\[Category:": "category inside the article",
     r";": "semicolon",
     r"[\u2013\u2014\u2026\u2192\u2018\u2019\u201c\u201d]": "typographic character",
     r"\b(simply|just|be sure to|defeat|receive|carry)\b": "word the skill rules out",
-    r"color: ?#(?!15e300)": "keyword colour",
+    r"<span style=": "styled span instead of {{Keyword}}",
     r"\|\s*(summary|image)\d": "chain parameter by position",
 }
 RENDER_ERRORS = ("Script error", "Lua error", "Missing ", "needs a source", "needs keywords")
@@ -89,7 +90,7 @@ def _unshown_keywords(html: str) -> list[str]:
     for card in cards:
         title = re.search(r'class="erenshor-quest-step-title">(.*?)</div>', card, re.DOTALL)
         text, _, foldout = card.partition("erenshor-quest-foldout")
-        said = set(re.findall(r"color: ?#15e300;?\">\[([^\]<]+)\]", text))
+        said = set(re.findall(r"color:\s*#16ec00;?\">\[([^\]<]+)\]", text, re.IGNORECASE))
         # The game matches keywords in any case.
         missing = sorted(word for word in said if f"[{word.lower()}]" not in foldout.lower())
         if missing:
