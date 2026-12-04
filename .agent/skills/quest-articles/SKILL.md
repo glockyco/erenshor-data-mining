@@ -40,6 +40,7 @@ A quest article covers one quest part. Data parts render from `Module:Erenshor/D
 - Use "loot" for a drop, "buy from" for a vendor, and "give [item] to [name]" for a hand-in. Write "in one trade" only when the items must go together.
 - Name the input when it matters: click the hidden wall, right-click a bag to use it, hover over an item or hold right-click to read it.
 - Check each term against the live page, the character pages and the zone roster tables before writing it.
+- Name an item with its link in every step that loots, buys or gives it. A short form such as "the journal" works only after the full name in the same step. When the item shares its name with the quest, add what it is: "the journal Wishlan's Hope". Count items by their name too: "Passages 1 to 4", not "all four passages".
 
 ## Review and publish
 
