@@ -19,5 +19,5 @@
 
 ## 4. Release
 
-- [ ] 4.1 Run the export, code facts and clean build of the main variant, then `uv run erenshor test ci`, and verify that both pass.
-- [ ] 4.2 Publish the changed data modules, module and character pages through `publish prepare` after a dry run and an approved digest, and verify the live pages in a browser.
+- [x] 4.1 Run the export, code facts and clean build of the main variant, then `uv run erenshor test ci`, and verify that both pass.
+- [x] 4.2 Publish the changed data modules, module and character pages through `publish prepare` after a dry run and an approved digest, and verify the live pages in a browser.
