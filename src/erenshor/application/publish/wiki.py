@@ -22,7 +22,7 @@ from erenshor.application.wiki_deploy.articles import (
     parse_problems,
     plan_article_deploy,
 )
-from erenshor.application.wiki_deploy.dependencies import literal_dependencies, transcluded_titles
+from erenshor.application.wiki_deploy.dependencies import literal_dependencies, transcluded_source, transcluded_titles
 from erenshor.application.wiki_deploy.guarded_edits import GuardedPageEdit, apply_guarded_edits
 from erenshor.application.wiki_deploy.link_audit import LinkTargets
 from erenshor.application.wiki_deploy.link_audit_service import (
@@ -252,13 +252,15 @@ def _direct_dependencies(
     *,
     snapshots: dict[str, MediaWikiPageSnapshot],
 ) -> set[str]:
-    dependencies = set(literal_dependencies(title, text))
+    # A template's users receive its transcluded part, not its documentation.
+    source = transcluded_source(title, text)
+    dependencies = set(literal_dependencies(title, source))
     if not title.startswith("Module:"):
-        candidates = {dep for dep in transcluded_titles(text) if dep.startswith("Template:")}
+        candidates = {dep for dep in transcluded_titles(source) if dep.startswith("Template:")}
         snapshots.update(_snapshots(client, sorted(candidates - snapshots.keys())))
         dependencies.update(dep for dep in candidates if dep in selected or snapshots[dep].source_text is not None)
         # Parsing distinguishes real missing templates from magic words such as PAGENAME.
-        dependencies.update(reference.title for reference in client.parse_wikitext(title, text).templates)
+        dependencies.update(reference.title for reference in client.parse_wikitext(title, source).templates)
     if title.startswith("Module:Erenshor/Data/"):
         # An index names its parts in its values, outside literal loadData calls.
         dependencies.update(name for name in generated if name.startswith(title + "/"))

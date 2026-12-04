@@ -75,6 +75,25 @@ def transcluded_titles(text: str) -> tuple[str, ...]:
     return tuple(sorted(titles))
 
 
+_ONLYINCLUDE = re.compile(r"<onlyinclude>(.*?)</onlyinclude>", re.IGNORECASE | re.DOTALL)
+# A <noinclude> without its closing tag runs to the end of the page.
+_NOINCLUDE = re.compile(r"<noinclude>.*?(?:</noinclude>|\Z)", re.IGNORECASE | re.DOTALL)
+_INCLUDEONLY_TAG = re.compile(r"</?includeonly>", re.IGNORECASE)
+
+
+def transcluded_source(title: str, text: str) -> str:
+    """The part of a page that another page receives when it transcludes it.
+
+    A template's documentation and examples sit in ``<noinclude>`` and never reach its users,
+    so the pages they name are no dependency of the pages that use the template.
+    """
+    if not title.startswith("Template:"):
+        return text
+    if parts := _ONLYINCLUDE.findall(text):
+        return "".join(parts)
+    return _INCLUDEONLY_TAG.sub("", _NOINCLUDE.sub("", text))
+
+
 def order_and_check_dependencies(
     manifest: RepoWikiPageManifest,
     source_texts: Mapping[str, str],

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from tests.fakes.mediawiki import MediaWikiFake
 
-from erenshor.application.wiki_deploy.dependencies import literal_dependencies
+from erenshor.application.wiki_deploy.dependencies import literal_dependencies, transcluded_source, transcluded_titles
 from erenshor.application.wiki_deploy.manifest import build_repo_page_manifest
 from erenshor.application.wiki_deploy.pages import (
     RepoPageDeployResult,
@@ -363,6 +363,29 @@ def test_lua_stylesheets_join_module_dependencies_and_deduplicate() -> None:
 )
 def test_lua_dynamic_stylesheet_or_other_tag_has_no_literal_dependency(text: str) -> None:
     assert literal_dependencies("Module:Erenshor/Icon", text) == ()
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # Documentation examples never reach the template's users.
+        (
+            "<includeonly>{{Icon|x}}</includeonly><noinclude>{{Tl/doc}} {{From Wikipedia}}</noinclude>",
+            ("Template:Icon",),
+        ),
+        # A <noinclude> without its closing tag runs to the end of the page.
+        ("{{Icon|x}}<noinclude>{{Documentation}}", ("Template:Icon",)),
+        # <onlyinclude> limits the transcluded part to its contents.
+        ("{{Documentation}}<onlyinclude>{{Icon|x}}</onlyinclude>", ("Template:Icon",)),
+    ],
+)
+def test_a_template_depends_only_on_its_transcluded_part(text: str, expected: tuple[str, ...]) -> None:
+    assert transcluded_titles(transcluded_source("Template:Example", text)) == expected
+
+
+def test_an_article_keeps_its_whole_text() -> None:
+    text = "{{Icon|x}}<noinclude>{{Documentation}}</noinclude>"
+    assert transcluded_source("Belt Lamp", text) == text
 
 
 def test_stylesheet_writes_before_the_lua_module_that_loads_it(tmp_path: Path) -> None:
