@@ -11,7 +11,7 @@ from erenshor.domain.value_objects.item_provenance import (
     ProvenanceEvidence,
     ProvenanceLocation,
 )
-from erenshor.domain.value_objects.item_public_view import public_conditions
+from erenshor.domain.value_objects.item_public_view import PublicCondition, PublicPlace, place_zones, public_conditions
 
 ITEM = "item:fixture"
 
@@ -253,3 +253,32 @@ def test_common_world_items_list_their_contributors() -> None:
         evidence={"common": (ProvenanceEvidence("loot_drops", '["character:a","item:fixture"]'),)},
     )
     assert result.contributors == (("common", "character:a"),)
+
+
+def test_places_count_once_per_zone_and_keep_the_marker_of_a_single_place() -> None:
+    def place(key: str, zone: str, *, night: bool = False, set_key: str = "character:wolf") -> PublicPlace:
+        # Each place's gate has its own key, as gates name the game object behind them.
+        conditions = (PublicCondition(0, 0, 0, "gate:" + key, "time_of_day", value="night"),) if night else ()
+        marker = "marker:" + key
+        return PublicPlace(set_key, key, "spawn", "Scene", zone, marker, 1, 2, 3, None, None, None, (), conditions)
+
+    zones = place_zones(
+        (
+            place("a", "zone:woods"),
+            place("b", "zone:woods"),
+            place("c", "zone:woods", night=True),
+            place("d", "zone:hills"),
+            place("e", "zone:woods", set_key="character:bear"),
+            place("f", "zone:woods", night=True),
+            place("g", "zone:hills", night=True),
+        )
+    )
+
+    assert [(z.place_set_key, z.zone_index, z.zone_stable_key, z.place_count, z.marker_stable_key) for z in zones] == [
+        ("character:bear", 0, "zone:woods", 1, "marker:e"),
+        ("character:wolf", 0, "zone:hills", 1, "marker:d"),
+        ("character:wolf", 1, "zone:hills", 1, "marker:g"),
+        ("character:wolf", 2, "zone:woods", 2, None),
+        ("character:wolf", 3, "zone:woods", 2, None),
+    ]
+    assert [bool(z.conditions) for z in zones] == [False, False, True, False, True]

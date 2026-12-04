@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING
 from erenshor.domain.constants.levels import PLAYER_LEVEL_CAP
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from erenshor.domain.value_objects.item_provenance import ProvenanceCondition
 
 # Conditions that describe how a mechanism works rather than what a player must meet.
@@ -242,6 +244,78 @@ class PublicPlace:
     source_copy_stable_key: str | None
     entry_zone_line_keys: tuple[str, ...] = ()
     conditions: tuple[PublicCondition, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class PublicPlaceZone:
+    """The places of one set that share a zone and everything else a reader sees, with their number.
+
+    Products that name the zone and leave the points to the map read these rows. The marker key is set
+    when the row is a single place that the map marks.
+    """
+
+    place_set_key: str
+    zone_index: int
+    relation: str
+    scene: str | None
+    zone_stable_key: str | None
+    player_level_min: int | None
+    player_level_max: int | None
+    source_copy_stable_key: str | None
+    place_count: int
+    marker_stable_key: str | None
+    conditions: tuple[PublicCondition, ...] = ()
+
+
+def place_zones(places: Iterable[PublicPlace]) -> tuple[PublicPlaceZone, ...]:
+    """Count each place in exactly one row of its set.
+
+    Places group when they share everything a reader sees. Their conditions compare without the gate
+    keys, which name the game object behind each gate, and a row keeps the conditions of its first place.
+    """
+    # Rows of a set sort by zone, and a row without conditions comes before its conditional ones.
+    groups: dict[tuple[str, str, str, str, str, int, int, int, str], list[PublicPlace]] = {}
+    for place in places:
+        identity = (
+            place.place_set_key,
+            place.zone_stable_key or "",
+            place.scene or "",
+            place.relation,
+            place.source_copy_stable_key or "",
+            -1 if place.player_level_min is None else place.player_level_min,
+            -1 if place.player_level_max is None else place.player_level_max,
+            len(place.conditions),
+            repr(
+                sorted(
+                    sorted(sorted(map(repr, alternative)) for alternative in gate)
+                    for gate in _gates(place.conditions).values()
+                )
+            ),
+        )
+        groups.setdefault(identity, []).append(place)
+    rows: list[PublicPlaceZone] = []
+    index = 0
+    previous: str | None = None
+    for _, members in sorted(groups.items()):
+        first = members[0]
+        index = index + 1 if first.place_set_key == previous else 0
+        previous = first.place_set_key
+        rows.append(
+            PublicPlaceZone(
+                first.place_set_key,
+                index,
+                first.relation,
+                first.scene,
+                first.zone_stable_key,
+                first.player_level_min,
+                first.player_level_max,
+                first.source_copy_stable_key,
+                len(members),
+                first.marker_stable_key if len(members) == 1 else None,
+                first.conditions,
+            )
+        )
+    return tuple(rows)
 
 
 @dataclass(frozen=True, slots=True)

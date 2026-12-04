@@ -15,6 +15,7 @@ from erenshor.domain.value_objects.item_provenance import (
     ProvenanceEvidence,
     ProvenanceLocation,
 )
+from erenshor.domain.value_objects.item_public_view import place_zones
 from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 
@@ -76,6 +77,7 @@ def test_the_stored_view_reads_back_unchanged(tmp_path: Path) -> None:
     assert repository.sources() == view.sources
     assert repository.uses() == view.uses
     assert repository.places("character:a") == view.places
+    assert repository.place_zones("character:a") == place_zones(view.places)
     assert repository.parameters("wells") == view.parameters
     assert repository.contributors("common") == ("character:b",)
     assert repository.statuses() == view.statuses

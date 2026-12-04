@@ -13,6 +13,7 @@ from erenshor.domain.value_objects.item_public_view import (
     MechanismParameter,
     PublicCondition,
     PublicPlace,
+    PublicPlaceZone,
     PublicSource,
     PublicUse,
 )
@@ -109,6 +110,20 @@ class ItemPublicViewRepository:
             )
         self._places = {key: tuple(value) for key, value in places.items()}
 
+        zone_conditions: dict[tuple[str, int], list[PublicCondition]] = defaultdict(list)
+        for row in connection.execute(
+            "SELECT * FROM item_place_zone_conditions"
+            " ORDER BY place_set_key, zone_index, gate_index, alternative_index, atom_index"
+        ):
+            zone_conditions[row["place_set_key"], row["zone_index"]].append(_condition(row))
+        zones: dict[str, list[PublicPlaceZone]] = defaultdict(list)
+        for row in connection.execute("SELECT * FROM item_place_zones ORDER BY place_set_key, zone_index"):
+            key = (row["place_set_key"], row["zone_index"])
+            zones[row["place_set_key"]].append(
+                PublicPlaceZone(**dict(row), conditions=tuple(zone_conditions.get(key, ())))
+            )
+        self._place_zones = {key: tuple(value) for key, value in zones.items()}
+
         parameters: dict[str, list[MechanismParameter]] = defaultdict(list)
         for row in connection.execute("SELECT * FROM item_mechanism_parameters ORDER BY mechanic_key, parameter_index"):
             parameters[row["mechanic_key"]].append(MechanismParameter(**dict(row)))
@@ -157,6 +172,13 @@ class ItemPublicViewRepository:
 
     def places(self, place_set_key: str | None) -> tuple[PublicPlace, ...]:
         return self._places.get(place_set_key, ()) if place_set_key is not None else ()
+
+    def place_zones(self, place_set_key: str | None) -> tuple[PublicPlaceZone, ...]:
+        """The places of a set per zone, each with the number of places it counts."""
+        return self._place_zones.get(place_set_key, ()) if place_set_key is not None else ()
+
+    def place_sets(self) -> tuple[str, ...]:
+        return tuple(self._place_zones)
 
     def parameters(self, mechanic_key: str | None) -> tuple[MechanismParameter, ...]:
         return self._parameters.get(mechanic_key, ()) if mechanic_key is not None else ()

@@ -28,6 +28,7 @@ from erenshor.domain.value_objects.item_public_view import (
     PublicView,
     condition_omission_reason,
     drop_implied_gates,
+    place_zones,
     public_conditions,
 )
 
@@ -328,7 +329,7 @@ def _count_hidden(
             counter[reason, atom.predicate] += 1
 
 
-def _condition_rows(owner: tuple[str, ...], conditions: tuple[PublicCondition, ...]) -> list[tuple[object, ...]]:
+def _condition_rows(owner: tuple[object, ...], conditions: tuple[PublicCondition, ...]) -> list[tuple[object, ...]]:
     return [(*owner, *astuple(condition)) for condition in conditions]
 
 
@@ -355,6 +356,12 @@ def write_public_view(connection: sqlite3.Connection, view: PublicView) -> None:
         place_conditions += _condition_rows((place.place_set_key, place.place_key), place.conditions)
     insert("item_places", place_rows)
     insert("item_place_conditions", place_conditions)
+    zones = place_zones(view.places)
+    insert("item_place_zones", [astuple(replace(zone, conditions=()))[:-1] for zone in zones])
+    insert(
+        "item_place_zone_conditions",
+        [row for zone in zones for row in _condition_rows((zone.place_set_key, zone.zone_index), zone.conditions)],
+    )
     insert("item_mechanism_parameters", [astuple(parameter) for parameter in view.parameters])
     insert("item_source_contributors", list(view.contributors))
     insert(

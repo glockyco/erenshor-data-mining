@@ -2139,6 +2139,40 @@ CREATE TABLE item_place_conditions (
     phase TEXT NOT NULL,
     PRIMARY KEY (place_set_key, place_key, gate_index, alternative_index, atom_index)
 ) WITHOUT ROWID;
+-- The places of each set per zone, for products that name the zone and leave the points to the map.
+-- A row counts the places that share everything a reader sees. Its marker is set for a single place.
+CREATE TABLE item_place_zones (
+    place_set_key TEXT NOT NULL,
+    zone_index INTEGER NOT NULL,
+    relation TEXT NOT NULL,
+    scene TEXT,
+    zone_stable_key TEXT,
+    player_level_min INTEGER,
+    player_level_max INTEGER,
+    source_copy_stable_key TEXT,
+    place_count INTEGER NOT NULL,
+    marker_stable_key TEXT,
+    PRIMARY KEY (place_set_key, zone_index)
+) WITHOUT ROWID;
+CREATE TABLE item_place_zone_conditions (
+    place_set_key TEXT NOT NULL,
+    zone_index INTEGER NOT NULL,
+    gate_index INTEGER NOT NULL,
+    alternative_index INTEGER NOT NULL,
+    atom_index INTEGER NOT NULL,
+    gate_key TEXT NOT NULL,
+    predicate TEXT NOT NULL,
+    reference_stable_key TEXT,
+    reference_slot TEXT,
+    actor TEXT,
+    value TEXT,
+    minimum REAL,
+    maximum REAL,
+    minimum_inclusive INTEGER NOT NULL,
+    maximum_inclusive INTEGER NOT NULL,
+    phase TEXT NOT NULL,
+    PRIMARY KEY (place_set_key, zone_index, gate_index, alternative_index, atom_index)
+) WITHOUT ROWID;
 -- The parameters and formula of a mechanism that every one of its facts shares, such as the
 -- Flame Wells' chance per stone pair.
 CREATE TABLE item_mechanism_parameters (
