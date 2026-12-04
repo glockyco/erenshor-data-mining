@@ -239,6 +239,36 @@ function p.run()
 		"See all sources",
 	}, "local sources, then vendors in order of distance")
 	absent(sources, "Candlekeeper", "at most four unique sources")
+	local mixed = QuestData.renderStep({
+		stablekey = step.stablekey,
+		title = "Find both",
+		sources = "item:gen - skeleton eye, item:shared-page-common",
+		zone = "zone:PortAzure",
+	})
+	inOrder(mixed, {
+		"<i>Skeleton Eye:</i>",
+		"drops it (20%)",
+		"<i>Shared Item Fixture:</i>",
+	}, "items with different sources get a named list each")
+	local shared = QuestData.renderStep({
+		stablekey = step.stablekey,
+		title = "Find the pair",
+		sources = "item:shared-page-common, item:shared-page-rare",
+	})
+	local _, lists = shared:gsub('class="erenshor%-quest%-sources"', "")
+	if lists ~= 1 then
+		error("items with the same sources share one list, got " .. lists, 0)
+	end
+	absent(shared, "Fixture and", "same-name items are named once, as one item without a caption")
+	contains(
+		QuestData.renderStep({
+			stablekey = step.stablekey,
+			title = "Hear the story",
+			optional = "yes",
+		}),
+		'<span class="erenshor-quest-optional">Optional</span> Hear the story',
+		"optional step is labelled"
+	)
 
 	local chain = QuestData.fields({ page = "Secure Port Azure" })
 	contains(chain.previous, 'data-erenshor-key="quest:inteltokilkay"', "first predecessor")

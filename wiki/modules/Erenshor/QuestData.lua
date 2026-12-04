@@ -678,12 +678,13 @@ local function sourceOrder(a, b)
 	return a.id < b.id
 end
 
-local function sourceText(row, references, identity)
+-- `many` words a line for several items that share their sources, under a caption naming them.
+local function sourceText(row, references, identity, many)
 	local source = identity(row.source, references)
 	local zone = row.zone ~= row.source and identity(row.zone, references) or ""
 	local where = source .. (zone ~= "" and (source ~= "" and " in " or "") .. zone or "")
 	if row.kind == "vendor" then
-		return where .. " sells it"
+		return where .. (many and " sells them" or " sells it")
 	elseif row.kind == "character_drop" then
 		local chance = ""
 		if row.chanceMax and row.chanceMax ~= row.chance then
@@ -691,7 +692,7 @@ local function sourceText(row, references, identity)
 		elseif row.chance > 0 then
 			chance = string.format(" (%.3g%%)", row.chance)
 		end
-		return where .. " drops it" .. chance
+		return where .. (many and " drops each" or " drops it") .. chance
 	elseif row.kind == "special_world_drop" or row.kind == "common_world_item" then
 		return "World drop"
 	elseif row.kind == "auction_house" then
@@ -704,11 +705,12 @@ local function sourceText(row, references, identity)
 		and (prefix .. (prefix:sub(-1) == " " and (where ~= "" and where or "see item page") or ""))
 end
 
-local function itemSources(key, rows, zone)
+-- The shown source rows of one item, nearest first, and whether the item page lists more.
+local function sourceRows(key, rows, zone)
 	local Item = require("Module:Erenshor/ItemData")
 	local item = Item.resolve(key)
 	if not item then
-		return message("Missing item sources: " .. key)
+		return nil
 	end
 	local provenance = Item.provenance(item)
 	local distances = zoneDistances(zone and { zone } or routeZones(rows))
@@ -751,14 +753,16 @@ local function itemSources(key, rows, zone)
 	end
 	table.sort(ordered, sourceOrder)
 	local identity = require("Module:Erenshor/ItemData/Provenance").identity
-	local out, shown = {}, {}
+	local shown, seen = {}, {}
 	for index, row in ipairs(ordered) do
 		local text = sourceText(row, provenance.references, identity)
 		-- Copies of one character, such as same-name variants, read the same and show once.
-		if text and not shown[text] then
-			shown[text] = true
-			out[#out + 1] = text
-			if #out == 4 then
+		if text and not seen[text] then
+			seen[text] = true
+			row.text = text
+			row.manyText = sourceText(row, provenance.references, identity, true)
+			shown[#shown + 1] = row
+			if #shown == 4 then
 				more = more or index < #ordered
 				break
 			end
@@ -766,11 +770,73 @@ local function itemSources(key, rows, zone)
 			more = true
 		end
 	end
-	if more or #out == 0 then
-		local page = Link.resolve("item", { stablekey = key }).page
-		out[#out + 1] = Format.pageLink(page, "See all sources")
+	local link = Link.resolve("item", { stablekey = key })
+	return { rows = shown, more = more, page = link.page, name = link.text or key }
+end
+
+-- "Passage 1" and "Passage 2" read as "Passage 1 and 2" when the names share their start.
+local function itemNames(names)
+	local prefix = names[1]:match("^(.* )") or ""
+	for _, name in ipairs(names) do
+		while prefix ~= "" and name:sub(1, #prefix) ~= prefix do
+			prefix = prefix:sub(1, #prefix - 1):match("^(.* )") or ""
+		end
 	end
-	return '<div class="erenshor-quest-sources">' .. table.concat(out, "<br>") .. "</div>"
+	local rest = {}
+	for index, name in ipairs(names) do
+		rest[index] = index == 1 and name or name:sub(#prefix + 1)
+	end
+	if #rest == 1 then
+		return rest[1]
+	end
+	return table.concat(rest, ", ", 1, #rest - 1) .. " and " .. rest[#rest]
+end
+
+-- Up to four sources for each item of `keys` (comma-separated). One item reads "drops it"
+-- under the step that names it. Items with the same sources share one list under their names.
+local function itemSources(keys, rows, zone)
+	local groups, byLines = {}, {}
+	for key in mw.text.gsplit(keys, ",", true) do
+		key = mw.text.trim(key)
+		local found = sourceRows(key, rows, zone)
+		if not found then
+			return message("Missing item sources: " .. key)
+		end
+		local lines = {}
+		for index, row in ipairs(found.rows) do
+			lines[index] = row.text
+		end
+		local signature = table.concat(lines, "\n") .. (found.more and "\n+" or "")
+		local group = byLines[signature]
+		if group then
+			-- Same-name items, such as variants of one item, are named once.
+			if group.names[#group.names] ~= found.name then
+				group.names[#group.names + 1] = found.name
+			end
+		else
+			group = { names = { found.name }, found = found }
+			byLines[signature] = group
+			groups[#groups + 1] = group
+		end
+	end
+	local blocks = {}
+	for _, group in ipairs(groups) do
+		local many = #group.names > 1
+		local out = {}
+		if #groups > 1 or many then
+			out[1] = "<i>" .. mw.text.nowiki(itemNames(group.names)) .. ":</i>"
+		end
+		for _, row in ipairs(group.found.rows) do
+			out[#out + 1] = many and row.manyText or row.text
+		end
+		if group.found.more or #group.found.rows == 0 then
+			out[#out + 1] = Format.pageLink(group.found.page, "See all sources")
+		end
+		blocks[#blocks + 1] = '<div class="erenshor-quest-sources">'
+			.. table.concat(out, "<br>")
+			.. "</div>"
+	end
+	return table.concat(blocks)
 end
 
 local function picture(subject, size)
@@ -832,10 +898,24 @@ function p.renderStep(args)
 			.. content
 			.. "</div></div>"
 	end
-	local image = picture(subject or sources, 72)
-	return '<div class="erenshor-quest-step">'
-		.. (image and '<div class="erenshor-quest-step-picture">' .. image .. "</div>" or "")
+	local pictured = subject or (sources and mw.text.trim(mw.text.split(sources, ",", true)[1]))
+	local image = picture(pictured, 72)
+	-- Character renders have no frame of their own, unlike item icons, so they get a backdrop.
+	local pictureClass = "erenshor-quest-step-picture"
+		.. (
+			pictured
+				and pictured:match("^character:")
+				and " erenshor-quest-step-picture-character"
+			or ""
+		)
+	-- A step the quest completes without is marked, so readers can tell story from requirement.
+	local optional = Args.resolve(args, "optional", nil)
+	return '<div class="erenshor-quest-step'
+		.. (optional and " erenshor-quest-step-optional" or "")
+		.. '">'
+		.. (image and '<div class="' .. pictureClass .. '">' .. image .. "</div>" or "")
 		.. '<div class="erenshor-quest-step-content"><div class="erenshor-quest-step-title">'
+		.. (optional and '<span class="erenshor-quest-optional">Optional</span> ' or "")
 		.. title
 		.. "</div>\n"
 		.. text
