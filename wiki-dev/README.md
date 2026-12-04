@@ -265,6 +265,24 @@ Compose service logs under
 session clears stale diagnostics, so a passing run cannot leave an old failure
 bundle behind.
 
+## Preview pages with real data
+
+The warm wiki holds the small fixture data modules, so a page shows fixture
+rows. To see a page as the live wiki will show it, load a variant's generated
+data modules and the page text:
+
+```bash
+uv run erenshor wiki generate-lua
+uv run python wiki-dev/preview_real_data.py load "variants/main/wiki/quest-drafts/Kio's Papers.wiki"
+uv run python wiki-dev/preview_real_data.py restore
+```
+
+`load` writes each file as the page its file name names and takes under a
+minute. Scribunto testcases fail while the real data is loaded, because they
+expect the fixtures. `restore` puts the pages back as they were, deletes the
+data modules that the fixtures do not hold, and runs `import_pages.py`.
+Pictures that only the live wiki has stay red links.
+
 ## Reset local state
 
 This deletes the local wiki database, generated settings, and uploaded files:

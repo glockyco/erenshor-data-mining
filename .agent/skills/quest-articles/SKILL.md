@@ -49,6 +49,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 ## Review and publish
 
 1. Write each draft to `variants/main/wiki/quest-drafts/<page title>.wiki`. A page that covers several parts gets one draft per part, and its parts get their own page titles in `mapping.json`. Record a page that does not exist yet under `authored` in `content-lifecycle.json`.
-2. Render every page in the local wiki at desktop and phone width with managed Chromium (`app: "chromium"`), and inspect each screenshot. Headless WebKit can leave pictures unpainted on tall pages.
-3. Show a batch of pages on a card with the live page and the draft side by side. Record the steps a reviewer rejects and why.
-4. Turn the approved drafts into a guarded edit file with `uv run python src/tools/migrate_quest_pages.py --output <file> <titles>`. When the pages need templates, modules or data that are not live yet, publish them together through `publish prepare` as `wiki-templates` describes. Otherwise use `wiki apply-page-edits` with a dry run first. Verify the live pages in a browser.
+2. Run `uv run python src/tools/check_quest_drafts.py <titles>`. It checks the text rules and renders each draft with the live modules and data, without writing to the wiki. Fix every problem it prints.
+3. Load the drafts into the local wiki with `wiki-dev/preview_real_data.py`, as `wiki-dev/README.md` describes. Render every page at desktop and phone width with managed Chromium (`app: "chromium"`), and inspect each screenshot. Headless WebKit can leave pictures unpainted on tall pages. Restore the local wiki afterward.
+4. Show a batch of pages on a card with the live page and the draft side by side. Record the steps a reviewer rejects and why.
+5. Turn the approved drafts into a guarded edit file with `uv run python src/tools/migrate_quest_pages.py --output <file> <titles>`. When the pages need templates, modules or data that are not live yet, publish them together through `publish prepare` as `wiki-templates` describes. Otherwise use `wiki apply-page-edits` with a dry run first. Verify the live pages in a browser.
