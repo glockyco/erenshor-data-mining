@@ -96,6 +96,13 @@ class QuestRepository(BaseRepository[Quest]):
                 if row["grants_resource_rewards"]
             }
             rewarded_variants = {(quest, variant) for quest, variant, _ in reward_routes}
+            # The game changes factions when a quest finishes, by whatever route. A variant that
+            # no route finishes changes none. A route without a variant finishes every variant.
+            finished = {
+                (row["quest_stable_key"], row["variant_resource_name"])
+                for row in routes
+                if row["phase"] == "completion"
+            }
             partial_variants = {
                 (row["quest_stable_key"], row["variant_resource_name"])
                 for row in routes
@@ -182,6 +189,8 @@ class QuestRepository(BaseRepository[Quest]):
                     quest_key = variant_quests[variant_key]
                     if quest_key in panels:
                         if row_type == "completes" and (quest_key, variant_key) not in rewarded_variants:
+                            continue
+                        if row_type == "faction" and not {(quest_key, variant_key), (quest_key, None)} & finished:
                             continue
                         child: dict[str, object] = {"type": row_type, "variant": variant_key}
                         child.update({field: record[column] for column, field in fields.items()})

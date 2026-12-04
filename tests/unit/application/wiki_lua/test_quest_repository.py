@@ -509,12 +509,31 @@ def test_finishquest_without_turnin_does_not_grant_configured_rewards(
         ]
     )
 
-    variant = next(row for row in _panel_rows(writer, repo)["quest:one"] if row["type"] == "variant")
+    writer.insert_quest_faction_affects(
+        [{"quest_variant_resource_name": "Configured", "faction_stable_key": "faction:one", "modifier_value": 5}]
+    )
+
+    rows = _panel_rows(writer, repo)["quest:one"]
+    variant = next(row for row in rows if row["type"] == "variant")
 
     assert variant["experience"] == 0 and variant["gold"] == 0
     assert "item" not in variant and "quantity" not in variant
     assert variant["killsHolder"] is False and variant["dropsInvulnerability"] is False
     assert writer.conn.execute("SELECT xp_on_complete FROM quest_variants").fetchone()[0] == 25
+    # Finishing the quest by any route changes its factions. Only a turn-in of the other quest
+    # completes a chain, and quest:two has none, so the chain finishes nothing here.
+    faction = {"type": "faction", "variant": "Configured", "faction": "faction:one", "amount": 5}
+    assert (faction in rows) == (method != "chain")
+
+
+def test_a_quest_that_nothing_finishes_changes_no_faction(panel_db: tuple[Writer, QuestRepository]) -> None:
+    writer, repo = panel_db
+    writer.insert_quest_variants([_variant("Placeholder")])
+    writer.insert_quest_faction_affects(
+        [{"quest_variant_resource_name": "Placeholder", "faction_stable_key": "faction:one", "modifier_value": 300}]
+    )
+
+    assert not [row for row in _panel_rows(writer, repo)["quest:one"] if row["type"] == "faction"]
 
 
 @pytest.mark.parametrize("with_talk", [False, True])
