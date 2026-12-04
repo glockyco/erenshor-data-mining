@@ -23,9 +23,23 @@ A quest article covers one quest part. Data parts render from `Module:Erenshor/D
 ## Write the steps
 
 - Step 1 is how the quest starts: the conversation, the note, or the previous part. A quest that starts when you hand in an item, such as Bear Meat for Fredrick, begins with getting the item. The last step is the turn-in.
-- One card per action at one place: talk, collect, kill, use, hand in. Give the card the character or item the player meets as `subject`, and the place in the text.
-- For a collect step, name the nearest or easiest source in the text. The card lists the sources from the data. Leave out `sources` when the item has one source that the text already names.
+- One step per action at one place: talk, collect, kill, use, hand in. Give the step the character or item the player meets as `subject`, and the place in the text.
+- For a collect step, name the nearest or easiest source in the text. The step lists the sources from the data. Leave out `sources` when the item has one source that the text already names. List several items in one `sources` when one step collects them.
 - Plain prose: short sentences, no run-ons, and the keyword in green brackets as the game shows it.
+
+## Required and optional
+
+- A step is required when the quest cannot complete without it. Give every other step `optional=yes`, and say in its text what it gives the player, such as the story or the only hint where a character is.
+- Within a step, write the required action first and the optional extra second: "Ask about [Azynthi] to get the quest. To hear how Ripper took the keep, ask about [pilgrim], ... first."
+- An alternative that also completes the step goes into the step text, not into Notes. Notes hold facts that fit no step, such as a key that cannot be replaced.
+
+## Words
+
+- Call a character by its encounter tier where the role matters: a boss, an elite, an enemy, an NPC. Say "rare spawn" separately, and keep the spawn chance apart from the drop chance, because a rare boss can still always drop its item.
+- Name the enemies that drop an item. Use a lore or faction name only for the story or when it covers exactly the source group.
+- Use "loot" for a drop, "buy from" for a vendor, and "give [item] to [name]" for a hand-in. Write "in one trade" only when the items must go together.
+- Name the input when it matters: click the hidden wall, right-click a bag to use it, hover over an item or hold right-click to read it.
+- Check each term against the live page, the character pages and the zone roster tables before writing it.
 
 ## Review and publish
 
