@@ -18,7 +18,7 @@ A reader has four questions, and each needs a different amount of the graph:
 |---|---|
 | What must I do before this? | the nearest prerequisites |
 | What does this open? | the same relation, read backwards |
-| Is this part of a series? | the runs where that relation is a single line |
+| How did I get here, and what follows? | that relation followed back to the first quest, and forward while one quest follows |
 | How do I reach a distant goal? | the whole route, which the progression view shows |
 
 ## Goals / Non-Goals
@@ -82,9 +82,9 @@ A prerequisite keeps the relation and the node of each of the anchor's own needs
 
 ### D5. Storage and publication
 
-The build writes three tables beside the graph. `progression_prerequisites` holds anchor, alternative and prerequisite, where alternative 0 is what every way needs and the others number the sets of a group. `progression_prerequisite_links` holds the connecting relation and node of each pair. `progression_series` holds the series of D7 in order. `ProgressionRepository` reads them, and the graph's contract version rises.
+The build writes three tables beside the graph. `progression_prerequisites` holds anchor, alternative and prerequisite, where alternative 0 is what every way needs and the others number the sets of a group. `progression_prerequisite_links` holds the connecting relation and node of each pair. `progression_quest_chains` holds the chain of D7 for each quest in order. `ProgressionRepository` reads them, and the graph's contract version rises.
 
-The wiki publishes them as the dataset `Prerequisites` in the declared format of `adopt-data-backed-wiki` D19, keyed by anchor, with each record's `requires`, `oneOf`, `opens` and `series`. A quest or area that no way reaches has a record that says so. `Module:Erenshor/GameData` gains `requires`, `requiresOneOf`, `opens`, `series` and `unreachable`. It is its own dataset and not a field of `Quests`, because area pages read it too.
+The wiki publishes them as the dataset `Prerequisites` in the declared format of `adopt-data-backed-wiki` D19, keyed by anchor, with each record's `requires`, `oneOf`, `opens` and `chain`. A quest or area that no way reaches has a record that says so. `Module:Erenshor/GameData` gains `requires`, `requiresOneOf`, `opens`, `chain` and `unreachable`. It is its own dataset and not a field of `Quests`, because area pages read it too.
 
 ### D6. One wording for requirements on the wiki
 
@@ -110,7 +110,9 @@ An aside names things without links or icons, because the rows above it link the
 
 A row without entries is left out. The quest infobox drops Previous and Next, which these rows cover. A route keeps its own conditions, such as a quest that one of two starting characters asks for, because they are facts of that route. They take their words from `Requirement`, so "after X" becomes "requires X".
 
-The chain timeline answers the third question. A series is a line of quests that each lead only to the next: a quest follows another when it requires that quest and is the only quest that requires it, and a quest that several such quests lead to follows none. The build derives the series, so every product draws the same ones. `Quest chain` draws it, whatever connects the quests, and keeps its `summary` parameters, which are an editor's text. The rule joins Wishlan's Hope to its second part and keeps The Mathers' Demise at three parts, although Part 3 also requires She Sees You, a quest that leads elsewhere too. This build has 24 series with 59 quests.
+The chain timeline answers the third question with the way to the page's quest: every quest that it requires, directly or through other quests, then the quest, then the quests after it for as long as exactly one quest requires the last. Each quest stands after the quests it requires, and where a quest requires several, the shorter way comes first. Only required quests count. A quest that is one of several alternatives is in no chain, and the areas a quest requires stay in the infobox. The build derives the chains, so every product draws the same ones. `Quest chain` draws the chain of its page, whatever connects the quests. A summary or picture names its quest by stable key, because each page of a story shows its own chain and a position would mean a different quest on each.
+
+A line of quests that each lead only to the next was the first rule. It cut a story at every branch and join, so A Dying Wish showed two fragments that started in the middle, at Part 3 and at Part 4. The way to a quest cannot start in the middle, because it goes back to the first quest. The forward part stops at a branch, because the page cannot say which of several quests comes next. A quest that follows may require other quests that the chain does not show. Its own page shows them.
 
 A quest that no way completes says so in a box across the top of its page, above the article text and the infobox, titled "Cannot Be Completed", and joins the category "Quests that cannot be completed". The box is the one that Historical Content uses, and both take it from the template `Notice box`. An infobox row hid the fact. The graph decides it: the quest has no usable way. In this build these are the 14 quests for which the game has no turn-in and no other ending, and their box says that too.
 
@@ -136,7 +138,7 @@ For the fourth question the block links to the progression view of the entity on
 - Two locked areas, Vitheo's Rest and Shivering Step, have no prerequisite, because one of their doors opens with a key that needs no quest. The key is a requirement of the entrance and not an earlier step, so the area page has to state it from the area's own ways when `convert-zone-pages-to-data` builds that page.
 - The graph has gaps and unconfirmed needs. A prerequisite built on an unconfirmed need is marked as such in the data, and how a page words it is part of the comparison of D7.
 - "One of" groups can be large. A group of more than four alternatives is shown as a count with a link to the route.
-- The series rule drops chains at every branch. That is intended: a branch is not a series, and both pages still show their rows.
+- The chain of a late quest is long. The longest in this build has 13 quests.
 
 ## Migration Plan
 

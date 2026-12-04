@@ -12,7 +12,7 @@ The wiki also words the same requirement in five renderers that each read their 
 - The wiki publishes these prerequisites as one dataset in the declared format, read through `Module:Erenshor/GameData`, for any kind of page.
 - One wiki module words requirements and prerequisites. Quest pages use it first. The other renderers move to it in listed tasks.
 - A quest page shows what it requires and what it opens, each with the reason. These rows replace Previous and Next.
-- The quest chain shows every series of quests that follow one another, not only game-assigned ones.
+- The quest chain shows the way to the page's quest from the first quest it requires, and the quests that follow one at a time, not only game-assigned links.
 - **BREAKING**: `Module:Erenshor/QuestData` stops reading chain links from the quest acquisition rows, and the infobox rows Previous and Next go.
 
 ## Capabilities

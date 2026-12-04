@@ -54,19 +54,21 @@ Each prerequisite SHALL name the relation and the node of every need of the anch
 - **WHEN** Wishlan's Hope Pt. 2 needs Wishlan's Hope through the Offering Stone
 - **THEN** the prerequisite names the relation "required item" and the Offering Stone
 
-### Requirement: Quests that lead only to one another form a series
+### Requirement: Each quest has the chain of quests that lead to it
 
-A quest SHALL follow another quest when it requires that quest and is the only quest that requires it. A quest that several such quests lead to SHALL follow none. The build SHALL record each line of two or more quests as a series in order, and a quest SHALL be in at most one series.
-
-#### Scenario: A part that also requires another quest
-
-- **WHEN** The Mathers' Demise, Part 3 requires Part 2, which leads nowhere else, and She Sees You, which other quests require too
-- **THEN** The Mathers' Demise and its two parts are one series of three
+The build SHALL record for each quest its chain in order: every quest that the quest requires, directly or through other quests, then the quest, then the quests after it for as long as exactly one quest requires the last. Each quest of a chain SHALL stand after the quests it requires. A quest that requires no quest and that none or several quests follow SHALL have no chain. A quest that is only one of several alternatives SHALL NOT be part of the chain.
 
 #### Scenario: A branch and a join
 
-- **WHEN** a quest opens two quests, and a third quest requires both
-- **THEN** no series runs through the branch or the join
+- **WHEN** A Dying Wish, Part 2 opens Part 3 and The Dark Flame, Part 3 opens The Life Flame, and Part 4 requires both flames
+- **THEN** the chain of Part 4 starts at Part 1, holds Part 2, Part 3 and both flames before Part 4, and continues with A Fernallan Rune and A Gift for Fernalla
+- **AND** the chain of Part 2 ends at Part 2, because two quests follow it
+
+#### Scenario: A part that also requires another quest
+
+- **WHEN** The Mathers' Demise, Part 3 requires Part 2 and She Sees You
+- **THEN** the chain of The Mathers' Demise is its three parts
+- **AND** the chain of Part 3 also holds She Sees You and the quests that lead to it
 
 ### Requirement: A path that leads back adds no prerequisite
 

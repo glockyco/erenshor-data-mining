@@ -7,7 +7,7 @@ description: Research, draft and publish an Erenshor wiki quest article in the s
 
 A quest article covers one quest part. Data parts render from the generated quest data: the infobox (`{{Quest data}}`), the journal (`{{Quest journal}}`), each step card's picture, item sources and dialogue (`{{Quest step}}`), and the chain timeline (`{{Quest chain}}`). People own the lead, the step titles and text, and the notes. Publishing follows `wiki-templates`, and task 5.3 of `publish-wiki-data-views` holds the layout decisions.
 
-The infobox says which quests and locked areas the quest requires and opens, and the notice of a quest that cannot be completed comes with it. Do not state either in a template parameter. Add `==Quest chain==` with `{{Quest chain}}` when `uv run erenshor progression show <quest key>` prints a series. Give a part a `summary` when the first sentence of its journal does not say what to do.
+The infobox says which quests and locked areas the quest requires and opens, and the notice of a quest that cannot be completed comes with it. Do not state either in a template parameter. Add `==Quest chain==` with `{{Quest chain}}` when `uv run erenshor progression show <quest key>` prints a chain. Give a quest of the chain a `summary <quest key>` when the first sentence of its journal does not say what to do.
 
 ## Collect the facts
 

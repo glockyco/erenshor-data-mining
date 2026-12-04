@@ -48,7 +48,7 @@ class PrerequisiteRepository(Protocol):
 
     def opens(self, key: str) -> tuple[ProgressionPrerequisite, ...]: ...
 
-    def series(self, key: str) -> tuple[str, ...]: ...
+    def chain(self, key: str) -> tuple[str, ...]: ...
 
 
 def prerequisite_modules(
@@ -90,7 +90,7 @@ def prerequisite_modules(
                     [encoded(entry) for entry in sorted(choices[number], key=order)] for number in sorted(choices)
                 ],
                 "opens": [encoded(entry) | {"choice": bool(entry.alternative)} for entry in sorted(opens, key=order)],
-                "series": list(repository.series(key)),
+                "chain": list(repository.chain(key)),
                 "unreachable": unreachable,
             }
         )

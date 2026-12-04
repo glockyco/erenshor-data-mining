@@ -1220,12 +1220,14 @@ CREATE TABLE progression_prerequisite_links (
     via_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
     PRIMARY KEY (node_stable_key, prerequisite_stable_key, relation, via_stable_key)
 ) WITHOUT ROWID;
--- Quests that lead only to one another, in order. A quest is in at most one series.
-CREATE TABLE progression_series (
-    first_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+-- For each quest in order: the quests that it requires, directly or through other quests,
+-- the quest itself, and the quests after it for as long as exactly one requires the last.
+CREATE TABLE progression_quest_chains (
+    quest_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
     position INTEGER NOT NULL CHECK (position >= 0),
-    node_stable_key TEXT PRIMARY KEY NOT NULL REFERENCES progression_nodes(stable_key),
-    UNIQUE (first_stable_key, position)
+    member_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    PRIMARY KEY (quest_stable_key, position),
+    UNIQUE (quest_stable_key, member_stable_key)
 ) WITHOUT ROWID;
 CREATE TABLE progression_meta (
     contract_version INTEGER NOT NULL,

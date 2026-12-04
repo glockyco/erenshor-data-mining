@@ -133,16 +133,16 @@ def test_a_relation_without_a_wording_fails_generation() -> None:
         prerequisite_modules(repository, KNOWN, part_budget=100_000)
 
 
-def test_each_quest_of_a_series_lists_the_whole_series() -> None:
-    run = ("quest:first", "quest:second")
+def test_a_quest_lists_its_own_chain() -> None:
+    chains = {"quest:first": ("quest:first", "quest:second"), "quest:second": ("quest:first", "quest:second")}
     repository = FakeProgressionRepository(
-        NODES, {}, {"quest:second": (ProgressionPrerequisite("quest:first", 0, ()),)}, (run,)
+        NODES, {}, {"quest:second": (ProgressionPrerequisite("quest:first", 0, ()),)}, chains
     )
     modules = prerequisite_modules(repository, KNOWN, part_budget=100_000)
-    for key in run:
+    for key in chains:
         record = modules[f"Prerequisites/{key_hash(key)[0]}.lua"].split(f'["{key}"] = {{', 1)[1]
-        series = "".join(record.split('["series"] = {', 1)[1].split("}", 1)[0].split())
-        assert series == '"quest:first","quest:second",'
+        chain = "".join(record.split('["chain"] = {', 1)[1].split("}", 1)[0].split())
+        assert chain == '"quest:first","quest:second",'
 
 
 def test_a_quest_that_no_way_reaches_has_a_record_that_says_so() -> None:

@@ -205,7 +205,7 @@ A module reads item data and the steps before and after a quest or locked area t
 |-
 | <code>GameData.opens(key)</code> || The quests and locked areas that need this one. An entry with <code>choice</code> needs it as one of several alternatives.
 |-
-| <code>GameData.series(key)</code> || The quests of the series that a quest is part of, in order, or an empty list
+| <code>GameData.chain(key)</code> || The quests that a quest requires, the quest and the line of quests after it, in order, or an empty list
 |-
 | <code>GameData.unreachable(key)</code> || Whether the game gives no way to complete the quest or to enter the area
 |}

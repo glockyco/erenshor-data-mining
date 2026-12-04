@@ -771,31 +771,45 @@ def test_a_quest_without_a_usable_way_has_no_prerequisites(clean: sqlite3.Connec
     assert _prerequisites(clean, "quest:kilkayquestline1") == {}
 
 
-def _series(clean: sqlite3.Connection, key: str) -> list[str]:
+def _chain(clean: sqlite3.Connection, key: str) -> list[str]:
     return [
         row[0]
         for row in clean.execute(
-            "SELECT node_stable_key FROM progression_series WHERE first_stable_key = "
-            "(SELECT first_stable_key FROM progression_series WHERE node_stable_key = ?) ORDER BY position",
+            "SELECT member_stable_key FROM progression_quest_chains WHERE quest_stable_key = ? ORDER BY position",
             (key,),
         )
     ]
 
 
-def test_the_mathers_demise_is_a_series_of_three_although_part_three_needs_another_quest(
+def test_the_chain_of_a_dying_wish_part_four_goes_back_to_part_one_through_both_flames(
     clean: sqlite3.Connection,
 ) -> None:
-    assert _series(clean, "quest:mathersdemise2") == [
+    assert _chain(clean, "quest:sepulcher4") == [
+        "quest:sepulcher1",
+        "quest:sepulcher2",
+        "quest:thedarkflame",
+        "quest:sepulcher3",
+        "quest:thelifeflame",
+        "quest:sepulcher4",
+        "quest:fernallaraidrune",
+        "quest:fernallagift",
+    ]
+
+
+def test_the_chain_of_the_mathers_demise_stops_before_the_quests_part_three_also_needs(
+    clean: sqlite3.Connection,
+) -> None:
+    assert _chain(clean, "quest:mathersdemise") == [
         "quest:mathersdemise",
         "quest:mathersdemise2",
         "quest:mathersdemise3",
     ]
-    assert "quest:jawsseen" in _prerequisites(clean, "quest:mathersdemise3")[0]
+    assert "quest:jawsseen" in _chain(clean, "quest:mathersdemise3")
 
 
-def test_wishlans_hope_and_its_second_part_are_a_series_through_an_item(clean: sqlite3.Connection) -> None:
-    assert _series(clean, "quest:wishlanshope") == ["quest:wishlanshope", "quest:wishlanshope2"]
+def test_wishlans_hope_and_its_second_part_are_a_chain_through_an_item(clean: sqlite3.Connection) -> None:
+    assert _chain(clean, "quest:wishlanshope2") == ["quest:wishlanshope", "quest:wishlanshope2"]
 
 
-def test_a_quest_that_either_of_two_quests_starts_is_in_no_series(clean: sqlite3.Connection) -> None:
-    assert _series(clean, "quest:findazynthi") == []
+def test_a_quest_that_either_of_two_quests_starts_has_neither_in_its_chain(clean: sqlite3.Connection) -> None:
+    assert not {"quest:inteltokilkay", "quest:inteltoripper"} & set(_chain(clean, "quest:findazynthi"))

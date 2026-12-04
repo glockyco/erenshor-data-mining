@@ -128,9 +128,10 @@ function p.opens(key)
 	return steps(key, "opens")
 end
 
--- The quests of the series that this quest is part of, in order. They lead only to one another.
-function p.series(key)
-	return steps(key, "series")
+-- The quests that this quest requires, directly or through other quests, then the quest, then
+-- the quests after it for as long as exactly one follows. Empty for a quest alone.
+function p.chain(key)
+	return steps(key, "chain")
 end
 
 -- Whether the game gives no way to complete this quest or to enter this area.

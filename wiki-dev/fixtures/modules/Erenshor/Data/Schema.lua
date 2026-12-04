@@ -966,7 +966,7 @@ return {
 				},
 				{
 					["lists"] = 1,
-					["name"] = "series",
+					["name"] = "chain",
 					["type"] = "stable key",
 				},
 				{

@@ -21,7 +21,7 @@ def _graph(nodes: dict[str, str], ways: list[tuple[str, list[Need]]]) -> Progres
     graph.mark_milestones()
     graph.order()
     graph.derive_prerequisites()
-    graph.derive_series()
+    graph.derive_chains()
     connection.close()
     return graph
 
@@ -202,7 +202,7 @@ def test_more_alternatives_than_the_limit_fail_and_name_the_anchor():
         _graph(nodes, ways)
 
 
-def test_quests_that_lead_only_to_one_another_form_a_series_whatever_else_the_last_requires():
+def test_a_chain_holds_every_quest_before_a_quest_and_the_single_line_after_it():
     graph = _graph(
         {
             "quest:one": "quest",
@@ -221,10 +221,13 @@ def test_quests_that_lead_only_to_one_another_form_a_series_whatever_else_the_la
             ("quest:side", [Need("quest done", "quest:other")]),
         ],
     )
-    assert graph.series == [("quest:one", "quest:two", "quest:three")]
+    assert graph.chains["quest:two"] == ("quest:one", "quest:two", "quest:three")
+    # The shorter way comes first, and no line follows a quest that two quests require.
+    assert graph.chains["quest:three"] == ("quest:other", "quest:one", "quest:two", "quest:three")
+    assert "quest:other" not in graph.chains
 
 
-def test_a_branch_and_a_join_end_a_series():
+def test_a_chain_goes_back_through_a_join_and_stops_at_a_branch():
     graph = _graph(
         {
             "quest:root": "quest",
@@ -241,4 +244,6 @@ def test_a_branch_and_a_join_end_a_series():
             ("quest:last", [Need("after", "quest:joined")]),
         ],
     )
-    assert graph.series == [("quest:joined", "quest:last")]
+    assert "quest:root" not in graph.chains
+    assert graph.chains["quest:left"] == ("quest:root", "quest:left", "quest:joined", "quest:last")
+    assert graph.chains["quest:last"] == ("quest:root", "quest:left", "quest:right", "quest:joined", "quest:last")

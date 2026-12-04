@@ -248,7 +248,7 @@ function p.run()
 	)
 	local timeline = QuestData.renderChain({
 		stablekey = "quest:shared-line-b",
-		summary2 = "Return the letter.",
+		["summary quest:shared-line-b"] = "Return the letter.",
 	})
 	inOrder(timeline, {
 		"Quest Line Fixture A",
@@ -336,7 +336,7 @@ function p.run()
 	absent(
 		QuestData.renderChain({ page = "Secure Port Azure" }),
 		"erenshor-quest-chain",
-		"a quest that either of two quests starts is in no series"
+		"a quest that either of two quests starts has no chain through them"
 	)
 	contains(chain.turnin, 'data-erenshor-key="character:guard captain azure"', "turn-in recipient")
 	contains(chain.repeatable, 'data-erenshor-quest-repeatable="false"', "nonrepeatable turn-in")

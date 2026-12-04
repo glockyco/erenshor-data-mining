@@ -27,7 +27,7 @@ class ProgressionRepository:
         self._names: dict[str, str] = {}
         self._requires: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
         self._opens: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
-        self._series: dict[str, tuple[str, ...]] = {}
+        self._chains: dict[str, tuple[str, ...]] = {}
         self._loaded = False
         try:
             with db.connect() as connection:
@@ -120,10 +120,12 @@ class ProgressionRepository:
                     found = tuple(links[node, other])
                     requires[node].append(ProgressionPrerequisite(other, alternative, found))
                     opens[other].append(ProgressionPrerequisite(node, alternative, found))
-                runs: dict[str, list[str]] = defaultdict(list)
-                for row in connection.execute("SELECT * FROM progression_series ORDER BY first_stable_key, position"):
-                    runs[row["first_stable_key"]].append(row["node_stable_key"])
-            self._series = {key: tuple(run) for run in runs.values() for key in run}
+                chains: dict[str, list[str]] = defaultdict(list)
+                for row in connection.execute(
+                    "SELECT * FROM progression_quest_chains ORDER BY quest_stable_key, position"
+                ):
+                    chains[row["quest_stable_key"]].append(row["member_stable_key"])
+            self._chains = {key: tuple(chain) for key, chain in chains.items()}
             self._requires = {key: tuple(value) for key, value in requires.items()}
             self._opens = {key: tuple(value) for key, value in opens.items()}
             self._nodes = nodes
@@ -161,10 +163,10 @@ class ProgressionRepository:
         self._load()
         return self._opens.get(key, ())
 
-    def series(self, key: str) -> tuple[str, ...]:
-        """The quests of the series that this quest is part of, in order, or none."""
+    def chain(self, key: str) -> tuple[str, ...]:
+        """The quests before this quest, the quest and the line after it, in order, or none for a quest alone."""
         self._load()
-        return self._series.get(key, ())
+        return self._chains.get(key, ())
 
     def zone_door_keys(self, zone: str) -> tuple[str, ...]:
         """Return the barrier nodes whose door is in this zone."""

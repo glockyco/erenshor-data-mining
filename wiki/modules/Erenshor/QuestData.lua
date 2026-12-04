@@ -1124,8 +1124,8 @@ function p.renderChain(args)
 	if not data[current] then
 		return message("Missing quest data: " .. current)
 	end
-	-- A series has two quests or more, and a quest outside every series has none.
-	local ordered = GameData.series(current)
+	-- A chain has two quests or more, and a quest alone has none.
+	local ordered = GameData.chain(current)
 	if ordered[1] == nil then
 		return ""
 	end
@@ -1142,7 +1142,8 @@ function p.renderChain(args)
 		end
 		local name = mw.text.nowiki(title or key)
 		local active = key == current
-		local image = picture(Args.resolve(args, "image" .. number, item), 32)
+		-- A page names the quest of a summary or picture, because each page of a story shows its own chain.
+		local image = picture(Args.resolve(args, "image " .. key, item), 32)
 			or "[[File:" .. FALLBACK_IMAGE .. "|32px|link=]]"
 		out[#out + 1] = '<li class="erenshor-quest-chain-part'
 			.. (active and ' erenshor-quest-chain-current">' or '">')
@@ -1155,7 +1156,7 @@ function p.renderChain(args)
 			.. "</b>"
 			.. (active and " <small>(this page)</small>" or "")
 			.. "<br>"
-			.. Args.resolve(args, "summary" .. number, mw.text.nowiki(summary or ""))
+			.. Args.resolve(args, "summary " .. key, mw.text.nowiki(summary or ""))
 			.. (reward and "<br><small>Reward: " .. reward .. "</small>" or "")
 			.. "</div></li>"
 	end

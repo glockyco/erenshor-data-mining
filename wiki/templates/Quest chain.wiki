@@ -1,7 +1,7 @@
 <includeonly><templatestyles src="Template:Quest step/styles.css" />{{#invoke:Erenshor/QuestData|chain}}</includeonly><noinclude>
-Displays the series of quests that the quest is part of, with the current quest highlighted. A series is a line of quests that each lead only to the next, whether the game starts the next quest or the next quest needs something from the one before. Use <code>stablekey</code> if the page title does not resolve to one quest. Nothing displays for a quest outside every series.
+Displays the way to the quest: every quest that must be completed before it, in order, then the quest itself, highlighted, then the quests after it for as long as only one quest follows. Use <code>stablekey</code> if the page title does not resolve to one quest. Nothing displays for a quest that needs no other quest and that none or several follow.
 
-Each part's summary defaults to the first sentence of its journal. Use <code>summary1</code>, <code>summary2</code> and so on to give a part a shorter walkthrough summary. Use <code>image1</code>, <code>image2</code> and so on to choose a different picture by item or character stable key.
+Each quest's summary defaults to the first sentence of its journal. Use <code>summary</code> followed by a quest's stable key to give that quest a shorter walkthrough summary, and <code>image</code> followed by a quest's stable key to choose a different picture by item or character stable key.
 
-<code><nowiki>{{Quest chain|stablekey=quest:mathersdemise|summary1=Take Brice's note to his brother Yarren.}}</nowiki></code>
+<code><nowiki>{{Quest chain|stablekey=quest:mathersdemise2|summary quest:mathersdemise=Take Brice's note to his brother Yarren.}}</nowiki></code>
 </noinclude>

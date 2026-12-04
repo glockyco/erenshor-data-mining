@@ -30,19 +30,19 @@ A data-backed page of a quest SHALL list the entity's required prerequisites, it
 - **WHEN** a quest has no prerequisite
 - **THEN** the page shows no empty row
 
-### Requirement: A series of quests is shown as one chain
+### Requirement: A quest page shows the way to its quest as a chain
 
-A page of a quest that is part of a series SHALL show the series in order, whatever connects its quests, as the progression graph records it.
+A page of a quest that has a chain SHALL show the chain in order as the progression graph records it, whatever connects its quests, with the page's quest marked. An editor's summary or picture for a quest of the chain SHALL name that quest, so that it stays with the quest on every page that shows it.
 
-#### Scenario: A series connected by an item
+#### Scenario: A chain connected by an item
 
 - **WHEN** a reader opens Wishlan's Hope or Wishlan's Hope Pt. 2
 - **THEN** the page shows both quests as a chain of two, with the current one marked
 
-#### Scenario: A branch
+#### Scenario: A quest after a branch
 
-- **WHEN** a quest opens two quests
-- **THEN** no chain runs through the branch, and each page still lists what it requires and opens
+- **WHEN** a reader opens The Life Flame
+- **THEN** the chain starts at A Dying Wish, Part 1 and not at the quest after the branch
 
 ### Requirement: A quest that cannot be completed says so
 

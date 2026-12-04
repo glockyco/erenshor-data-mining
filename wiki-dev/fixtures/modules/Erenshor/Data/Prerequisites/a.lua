@@ -75,7 +75,7 @@ return {
 					},
 				},
 			},
-			["series"] = {
+			["chain"] = {
 				"quest:shared-line-a",
 				"quest:shared-line-b",
 			},
@@ -101,7 +101,7 @@ return {
 					},
 				},
 			},
-			["series"] = {
+			["chain"] = {
 				"quest:shared-line-a",
 				"quest:shared-line-b",
 			},

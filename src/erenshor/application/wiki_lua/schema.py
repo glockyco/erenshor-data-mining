@@ -263,7 +263,7 @@ OPENED = Record(
     "opened step", (Field("key", KEY), Field("choice", BOOLEAN, default=False), Field("reasons", REASON, lists=1))
 )
 # `requires` holds what every way needs. `oneOf` lists alternatives, of which one is enough.
-# `series` lists, in order, the quests that lead only to one another and include this one.
+# `chain` lists, in order, the quests that a quest requires, the quest, and the line of quests after it.
 # `unreachable` marks a quest or area that the game gives no way to complete or enter.
 PREREQUISITES = Dataset(
     "Prerequisites",
@@ -275,7 +275,7 @@ PREREQUISITES = Dataset(
             Field("requires", PREREQUISITE, lists=1),
             Field("oneOf", PREREQUISITE, lists=2),
             Field("opens", OPENED, lists=1),
-            Field("series", KEY, lists=1),
+            Field("chain", KEY, lists=1),
             Field("unreachable", BOOLEAN, default=False),
         ),
     ),
