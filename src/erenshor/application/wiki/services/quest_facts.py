@@ -56,6 +56,7 @@ class QuestFacts:
         self._wiki_dir = wiki_dir
         self._article_url = wiki_api_url.rsplit("/", 1)[0] + "/index.php"
         self._labels: dict[str, str] = {}
+        self._representatives: dict[str, str] | None = None
 
     def render(self, selectors: Sequence[str]) -> str:
         """Resolve each key or page title, then write one dossier per distinct quest."""
@@ -71,6 +72,19 @@ class QuestFacts:
         sections = [self._quest(row) for row in quests.values()]
         return "# Quest facts\n\n" + "\n\n".join(sections)
 
+    def _representative(self, key: str) -> str:
+        """The copy of a character that its page and the link catalog use."""
+        if self._representatives is None:
+            self._representatives = dict(
+                self._db.execute(
+                    "WITH reps AS (SELECT group_key, MIN(member_stable_key) AS representative "
+                    "FROM character_deduplications WHERE is_wiki_generated = 1 GROUP BY group_key) "
+                    "SELECT d.member_stable_key, r.representative FROM character_deduplications d "
+                    "JOIN reps r ON r.group_key = d.group_key"
+                ).fetchall()
+            )
+        return self._representatives.get(key, key)
+
     def _label(self, key: str | None) -> str:
         if key is None:
             return "Not specified"
@@ -81,7 +95,10 @@ class QuestFacts:
                 if table
                 else None
             )
-            self._labels[key] = f"{record[0]} (`{key}`)" if record else f"`{key}`"
+            # A step names a character by the key of its page. Dialogue stays with the copy that says it.
+            representative = self._representative(key) if table == "characters" else key
+            keys = f"`{key}`" if representative == key else f"`{representative}`, copy `{key}`"
+            self._labels[key] = f"{record[0]} ({keys})" if record else f"`{key}`"
         return self._labels[key]
 
     def _quest(self, quest: sqlite3.Row) -> str:
@@ -203,7 +220,7 @@ class QuestFacts:
             copy = source["source_copy_stable_key"]
             label = self._label(key or copy)
             if key and copy and copy != key:
-                label += f" via {self._label(copy)}"
+                label = self._label(copy) if self._representative(copy) == key else f"{label} via {self._label(copy)}"
             kind = source["kind"] + (f" ({source['variant_key']})" if source["variant_key"] else "")
             lines.append(f"  - `{kind}`: {label} | Zone: {zones} | Chance: {_chance(source)}")
         if not found:

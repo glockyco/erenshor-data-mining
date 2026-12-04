@@ -3,8 +3,9 @@
 
 Each draft is `variants/main/wiki/quest-drafts/<page title>.wiki`. The script checks the text
 rules of the `quest-articles` skill, that every linked page exists, and that the live modules
-and data render the draft: no error message, every step card, no red link. It prints one line
-per draft and one per problem, and exits with 1 when it found a problem.
+and data render the draft: no error message or module warning, such as a stable key that the
+link catalog does not know, every step card, no red link. It prints one line per draft and one
+per problem, and exits with 1 when it found a problem.
 
 Usage:
     uv run python src/tools/check_quest_drafts.py "Kio's Papers" ...
@@ -99,8 +100,11 @@ def main() -> None:
                     for title in targets.get(page["title"], ()):
                         problems[title].append(f"link to missing page [[{page['title']}]]")
         for title, text in texts.items():
-            html = call(action="parse", text=text, title=title, prop="text", contentmodel="wikitext")["parse"]["text"]
-            problems[title].extend(render_problems(text, html))
+            parsed = call(action="parse", text=text, title=title, prop="text|parsewarnings", contentmodel="wikitext")[
+                "parse"
+            ]
+            problems[title].extend(render_problems(text, parsed["text"]))
+            problems[title].extend(f"warning {warning!r}" for warning in parsed.get("parsewarnings", ()))
     finally:
         requestor.close()
 
