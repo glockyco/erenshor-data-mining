@@ -194,10 +194,10 @@ def build_item_datasets(
     if missing_outcomes:
         raise ValueError(f"Missing canonical acquisition outcomes: {', '.join(sorted(missing_outcomes))}")
     statuses: dict[str, ItemStatus] = {}
-    for status in public_view.statuses():
-        if status.item_stable_key in statuses:
-            raise ValueError(f"{status.item_stable_key}: duplicate canonical disposition identity")
-        statuses[status.item_stable_key] = status
+    for found in public_view.statuses():
+        if found.item_stable_key in statuses:
+            raise ValueError(f"{found.item_stable_key}: duplicate canonical disposition identity")
+        statuses[found.item_stable_key] = found
 
     facts: dict[str, dict[str, object]] = {}
     conditions: dict[str, dict[str, list[dict[str, object]]]] = {}
