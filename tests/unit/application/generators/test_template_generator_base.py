@@ -152,12 +152,14 @@ class TestTemplateGeneratorBase:
             "type": "Enemy",
             "faction": "Evil",
             "zones": "Forest, Cave",
-            "level": "5",
-            "level_mod_min": "0",
-            "level_mod_max": "0",
-            "variance_min": "-1",
-            "variance_max": "1",
-            "xp_multiplier": "1.0",
+            "combat": {
+                "level": "5",
+                "level_mod_min": "0",
+                "level_mod_max": "0",
+                "variance_min": "-1",
+                "variance_max": "1",
+                "xp_multiplier": "1.0",
+            },
         }
 
         result = generator.render_template("character.jinja2", context)
