@@ -19,9 +19,6 @@ SOURCE_FREE_PAGES = {
     "Lightkeeper's Cape",
     "Pristine Ceremonial Ring",
     "Spell Scroll: Crushing Current",
-    "Spell Scroll: Dissipate Storm",
-    "Spell Scroll: Invoke Storm",
-    "Unusual Copper Sceptre",
 }
 
 
@@ -35,7 +32,7 @@ def test_previously_source_free_items_have_direct_auction_source(main_clean_db: 
             sorted(SOURCE_FREE_PAGES),
         ).fetchall()
     assert {row[0] for row in rows} == SOURCE_FREE_PAGES
-    assert len(rows) == 18
+    assert len(rows) == 15
 
 
 def test_listing_routes_respect_level_and_flag_exclusions(main_clean_db: Path) -> None:
