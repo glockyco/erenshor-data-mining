@@ -165,7 +165,7 @@ wiki-dev/interface/MediaWiki/Sidebar                    -> MediaWiki:Sidebar
 wiki-dev/interface/MediaWiki/Gadget-foo.js              -> MediaWiki:Gadget-foo.js
 wiki/gadgets/foo.js                                     -> MediaWiki:Gadget-foo.js (repo override)
 wiki/modules/Erenshor/Link.lua                          -> Module:Erenshor/Link
-wiki-dev/fixtures/modules/Erenshor/Data/Items.lua       -> Module:Erenshor/Data/Items
+wiki-dev/fixtures/modules/Erenshor/Data/ItemsV2.lua     -> Module:Erenshor/Data/ItemsV2
 wiki/templates/Item.wiki                                -> Template:Item
 wiki/templates/Item/Armor.wiki                          -> Template:Item/Armor
 wiki/templates/Character/styles.css                     -> Template:Character/styles.css (sanitized-css)

@@ -184,7 +184,7 @@ def discover_pages(root: Path, *, generated_wiki: Path | None = None) -> list[Pa
 
         lua = generated_wiki / "lua"
         data_dir = lua / "Erenshor" / "Data"
-        for name in ("Items", "Spells", "Skills", "Stances", "Links"):
+        for name in ("ItemsV2", "Spells", "Skills", "Stances", "Links"):
             if not (data_dir / f"{name}.lua").is_file():
                 raise ValueError(f"Missing generated module: Module:Erenshor/Data/{name}")
         for path in sorted(data_dir.rglob("*.lua")):

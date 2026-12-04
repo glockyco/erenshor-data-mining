@@ -1,14 +1,11 @@
-"""Generate compact Lua data modules for item wiki pages."""
+"""The item record that `Module:Erenshor/Data/ItemsV2` publishes, and the kind and label of an item."""
 
 from __future__ import annotations
 
-from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
-from pathlib import Path
-from typing import TYPE_CHECKING, Any, Protocol, cast
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING, Any, Protocol
 
 from erenshor.application.wiki_lua.links import class_link_refs, link_ref
-from erenshor.application.wiki_lua.lua_writer import module_text
 from erenshor.domain.entities.item_kind import ItemKind, classify_item_kind
 from erenshor.domain.value_objects.wiki_filename import picture_file_title
 from erenshor.shared.game_constants import TIER_ORDER_MAP, TIER_SORT_DEFAULT
@@ -18,7 +15,6 @@ if TYPE_CHECKING:
     from erenshor.domain.entities.item_stats import ItemStats
     from erenshor.domain.value_objects.crafting_recipe import CraftingRecipe
     from erenshor.domain.value_objects.wiki_link import ItemLink
-    from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 
 
 class ItemDataRepository(Protocol):
@@ -34,19 +30,6 @@ class ItemDataRepository(Protocol):
 
 
 LuaData = dict[str, object]
-
-_ITEM_KIND_SHARDS = {
-    ItemKind.WEAPON: "Weapons",
-    ItemKind.ARMOR: "Armor",
-    ItemKind.CHARM: "Charms",
-    ItemKind.AURA: "Auras",
-    ItemKind.SPELL_SCROLL: "SpellScrolls",
-    ItemKind.SKILL_BOOK: "SkillBooks",
-    ItemKind.CONSUMABLE: "Consumables",
-    ItemKind.MOLD: "Molds",
-    ItemKind.COSMETIC: "Cosmetics",
-    ItemKind.GENERAL: "General",
-}
 
 _ITEM_FIELD_MAP = (
     ("name", "display_name"),
@@ -131,103 +114,7 @@ _STAT_FIELD_MAP = (
 )
 
 
-def generate_items_modules(
-    item_repo: ItemDataRepository,
-    public_view: ItemPublicViewRepository,
-    class_display_names: Mapping[str, str] | None = None,
-) -> dict[str, str]:
-    """Generate `Module:Erenshor/Data/Items` index and shard module content."""
-
-    items = item_repo.get_items_for_wiki_generation()
-    stats_by_item = {item.stable_key: item_repo.get_item_stats(item.stable_key) for item in items}
-    classes_by_item = {item.stable_key: item_repo.get_item_classes(item.stable_key) for item in items}
-    recipes_by_item = {item.stable_key: item_repo.get_crafting_recipe(item.stable_key) for item in items}
-    zone_restrictions_by_item = {
-        item.stable_key: [
-            (use.target_stable_key, use.mechanic or "")
-            for use in public_view.uses_for_item(item.stable_key)
-            if use.kind == "zone_restriction" and use.target_stable_key is not None
-        ]
-        for item in items
-    }
-    data = build_items_data(
-        items,
-        stats_by_item,
-        classes_by_item,
-        recipes_by_item=recipes_by_item,
-        class_display_names=class_display_names,
-        zone_restrictions_by_item=zone_restrictions_by_item,
-    )
-
-    modules = {"Items.lua": module_text(data["index"])}
-    shards = cast("Mapping[str, LuaData]", data["shards"])
-    for shard_name, shard_data in shards.items():
-        modules[f"Items/{shard_name}.lua"] = module_text(shard_data)
-    return modules
-
-
-def write_items_modules(
-    item_repo: ItemDataRepository,
-    output_root: Path,
-    public_view: ItemPublicViewRepository,
-    class_display_names: Mapping[str, str] | None = None,
-) -> list[Path]:
-    """Write the generated item data index and shard modules below an output root."""
-    output_dir = output_root / "Erenshor" / "Data"
-    written_paths: list[Path] = []
-    for relative_path, module in generate_items_modules(
-        item_repo,
-        public_view,
-        class_display_names=class_display_names,
-    ).items():
-        output_path = output_dir / relative_path
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(module, encoding="utf-8")
-        written_paths.append(output_path)
-    return written_paths
-
-
-def build_items_data(
-    items: Iterable[Item],
-    stats_by_item: Mapping[str, list[ItemStats]],
-    classes_by_item: Mapping[str, list[str]],
-    recipes_by_item: Mapping[str, CraftingRecipe | None] | None = None,
-    class_display_names: Mapping[str, str] | None = None,
-    *,
-    zone_restrictions_by_item: Mapping[str, list[tuple[str, str]]] | None = None,
-) -> LuaData:
-    """Build the serializable item index and semantic shard tables for `mw.loadData()`."""
-
-    shards: defaultdict[str, dict[str, object]] = defaultdict(dict)
-    by_key: dict[str, str] = {}
-
-    for item in sorted(items, key=lambda candidate: candidate.stable_key):
-        if item.wiki_page_name is None:
-            continue
-        shard_name = _item_shard_name(item)
-        shards[shard_name][item.stable_key] = _item_record(
-            item=item,
-            stats=stats_by_item.get(item.stable_key, []),
-            classes=classes_by_item.get(item.stable_key, []),
-            recipe=recipes_by_item.get(item.stable_key) if recipes_by_item is not None else None,
-            class_display_names=class_display_names,
-            zone_restrictions=zone_restrictions_by_item.get(item.stable_key, [])
-            if zone_restrictions_by_item is not None
-            else [],
-        )
-        by_key[item.stable_key] = shard_name
-
-    return {
-        "index": {"byKey": dict(sorted(by_key.items()))},
-        "shards": {shard_name: dict(sorted(shard_rows.items())) for shard_name, shard_rows in sorted(shards.items())},
-    }
-
-
-def _item_shard_name(item: Item) -> str:
-    return _ITEM_KIND_SHARDS[_item_kind(item)]
-
-
-def _item_kind(item: Item) -> ItemKind:
+def item_kind(item: Item) -> ItemKind:
     return classify_item_kind(
         required_slot=item.required_slot,
         teach_spell=item.teach_spell_stable_key,
@@ -246,10 +133,10 @@ def item_kind_label(item: Item) -> str:
     """
     if item.furniture_set:
         return "Furniture"
-    return _item_kind_display(str(_item_kind(item)))
+    return _item_kind_display(str(item_kind(item)))
 
 
-def _item_record(
+def item_record(
     item: Item,
     stats: list[ItemStats],
     classes: list[str],
@@ -314,11 +201,11 @@ def _summary_stat(stats: list[ItemStats]) -> ItemStats | None:
     return stats[0]
 
 
-def _item_kind_display(item_kind: str) -> str:
+def _item_kind_display(kind: str) -> str:
     return {
         "skillbook": "Skill Book",
         "spellscroll": "Spell Scroll",
-    }.get(item_kind, item_kind.capitalize())
+    }.get(kind, kind.capitalize())
 
 
 def _recipe_links(links: list[tuple[ItemLink, int]]) -> list[LuaData]:

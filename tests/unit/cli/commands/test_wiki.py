@@ -350,7 +350,7 @@ class TestWikiGenerateCommand:
         assert result.exit_code == 0
         assert "Dry run" in result.output
         for module in (
-            "Items.lua",
+            "ItemsV2.lua",
             "Links.lua",
             "Spells.lua",
             "Skills.lua",
@@ -363,8 +363,9 @@ class TestWikiGenerateCommand:
         ):
             assert module in result.output
         wiki_root = cli_context.config.variants["main"].resolved_wiki(cli_context.repo_root)
-        assert str(wiki_root / "lua/Erenshor/Data/Items.lua") in result.output
-        assert str(wiki_root / "lua/Erenshor/Data/Items") in result.output
+        assert str(wiki_root / "lua/Erenshor/Data/ItemsV2.lua") in result.output
+        assert f"Would write dataset parts below: {wiki_root / 'lua/Erenshor/Data/ItemsV2'}" in result.output
+        assert "Data/Items.lua" not in result.output
         assert str(wiki_root / "lua/Erenshor/Data/Links.lua") in result.output
 
 

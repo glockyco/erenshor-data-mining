@@ -127,9 +127,8 @@ def test_generation_wires_canonical_provenance_and_persists_offline_coverage(tmp
     )
 
     data_dir = tmp_path / "Erenshor" / "Data"
-    item_shard_text = (data_dir / "Items" / "Weapons.lua").read_text(encoding="utf-8")
-    assert '["obtainedFrom"]' not in item_shard_text
-    assert '["usedIn"]' not in item_shard_text
+    assert not (data_dir / "Items.lua").exists()
+    assert not (data_dir / "Items").exists()
     [part] = (data_dir / "ItemProvenanceV2").glob("*.lua")
     canonical = part.read_text(encoding="utf-8")
     assert acquisition.source_key in canonical
@@ -257,14 +256,14 @@ def test_generation_rejects_oversize_module_without_changing_output(tmp_path: Pa
     reference_root = tmp_path / "reference"
     item_key = "item:épée"
     _run_generation(reference_root, item_key=item_key, character_repo=FakeCharacterRepository([]))
-    module = reference_root / "Erenshor" / "Data" / "Items.lua"
+    module = reference_root / "Erenshor" / "Data" / "ItemsV2.lua"
     size = module.stat().st_size
     character_limit = len(module.read_text(encoding="utf-8"))
     assert size > character_limit
     output_root = tmp_path / "output"
     data_dir = output_root / "Erenshor" / "Data"
     data_dir.mkdir(parents=True)
-    existing_module = data_dir / "Items.lua"
+    existing_module = data_dir / "ItemsV2.lua"
     existing_module.write_text("return { old = true }\n", encoding="utf-8")
     previous_manifest = output_root / "world-drops-provenance.json"
     previous_manifest.write_text('{"previous": true}\n', encoding="utf-8")
@@ -334,8 +333,8 @@ def test_generation_removes_stale_data_modules(tmp_path: Path) -> None:
     assert not stale_shard.exists()
     assert not stale_module.exists()
     assert not stale_legacy_module.exists()
-    assert (data_dir / "Items.lua") in result.written_paths
-    assert (data_dir / "Items.lua").exists()
+    assert not stale_shard.parent.exists()
+    assert (data_dir / "ItemsV2.lua") in result.written_paths
 
 
 def test_item_records_hold_the_reviewed_notice_and_no_build(tmp_path: Path) -> None:

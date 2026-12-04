@@ -94,9 +94,6 @@ function p.run()
 	assertContains(item, 'class="erenshor-icon erenshor-icon--item"', "item link draws item slot")
 	assertContains(item, "top:1px", "24 px item link has one pixel ring")
 
-	local itemFacts = Link.itemRecord("item:abyssal_plate")
-	assertEqual(itemFacts.page, "Abyssal Plate", "itemRecord retains item shard facts")
-
 	local stableKeyOnlyItem = Link.render({
 		kind = "item",
 		stablekey = "item:chest - 38 - abyssal plate",

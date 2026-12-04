@@ -5,11 +5,9 @@ local Icon = require("Module:Erenshor/Icon")
 
 local LinkData
 local PageKeys
-local ItemIndex
 
 local p = {}
 
-local ITEM_SHARDS = {}
 local PAGE_KEY_KINDS = {
 	item = true,
 	ability = true,
@@ -52,31 +50,6 @@ local function explicitStableKey(args)
 	return Args.resolve(args or {}, "stablekey", nil)
 		or Args.resolve(args or {}, "stableKey", nil)
 		or Args.resolve(args or {}, "key", nil)
-end
-
-local function loadItemShard(name)
-	if isBlank(name) then
-		return nil
-	end
-	if ITEM_SHARDS[name] == nil then
-		ITEM_SHARDS[name] = mw.loadData("Module:Erenshor/Data/Items/" .. tostring(name))
-	end
-	return ITEM_SHARDS[name]
-end
-
-local function itemByStableKey(stableKey)
-	if isBlank(stableKey) then
-		return nil
-	end
-	if ItemIndex == nil then
-		ItemIndex = mw.loadData("Module:Erenshor/Data/Items")
-	end
-	local shardName = ItemIndex.byKey[stableKey]
-	local shard = loadItemShard(shardName)
-	if shard == nil then
-		return nil
-	end
-	return shard[stableKey]
 end
 
 local function loadLinkData()
@@ -294,8 +267,7 @@ function p.pageKeys(kind, page)
 	return keys
 end
 
--- Resolve identity and presentation in one place. The catalog is the only
--- navigation source; item shards remain deliberately limited to itemRecord().
+-- Resolve identity and presentation in one place. The catalog is the only navigation source.
 function p.resolve(kind, args)
 	args = args or {}
 	kind = tostring(kind or ""):lower()
@@ -481,13 +453,6 @@ function p.join(values, separator)
 		end
 	end
 	return table.concat(out, separator or "<br>")
-end
-
--- Resolve an item record (page, name, icon, unique, …) by StableKey. Lets other
--- modules read item-owned facts at the display layer instead of denormalizing them
--- into every relationship that references the item.
-function p.itemRecord(stableKey)
-	return itemByStableKey(stableKey)
 end
 
 local function renderFrame(frame, kind)

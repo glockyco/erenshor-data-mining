@@ -103,8 +103,8 @@ from erenshor.application.wiki_interface.manifest import (
 )
 from erenshor.application.wiki_interface.sync import MediaWikiInterfaceClient, sync_interface_pages
 from erenshor.application.wiki_lua.generation import (
+    dataset_part_dirs,
     generate_lua_data_modules,
-    item_shard_dir,
     planned_top_level_module_paths,
 )
 from erenshor.application.wiki_lua.link_catalog import LinkCatalogEntry
@@ -705,7 +705,8 @@ def generate_lua(ctx: typer.Context) -> None:
         console.print("[yellow]Dry run: no database opened and no files written.[/yellow]")
         for module_path in planned_top_level_module_paths(output_root):
             console.print(f"Would write: {module_path}", soft_wrap=True)
-        console.print(f"Would write item shards below: {item_shard_dir(output_root)}", soft_wrap=True)
+        for part_dir in dataset_part_dirs(output_root):
+            console.print(f"Would write dataset parts below: {part_dir}", soft_wrap=True)
         return
 
     try:

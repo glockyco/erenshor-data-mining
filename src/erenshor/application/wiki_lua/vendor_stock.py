@@ -7,7 +7,7 @@ from collections.abc import Collection, Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
 
-from erenshor.application.wiki_lua.items import item_kind_label
+from erenshor.application.wiki_lua.item_records import item_kind_label
 from erenshor.application.wiki_lua.views import DataView, ViewField, view_module_text
 
 if TYPE_CHECKING:
@@ -25,7 +25,7 @@ VENDOR_STOCK = DataView(
         ViewField(
             "type",
             "text",
-            "The item's kind, as Module:Erenshor/Data/Items names it. A general item that smithing uses as a mold, "
+            "The item's kind, as Module:Erenshor/Data/ItemsV2 types it. A general item that smithing uses as a mold, "
             "that recipes or quests use, or that players read, is Mold, Crafting, Quest Item, or Lore instead.",
         ),
         ViewField("typePage", "text", "The page that lists the items of that type.", optional=True),
@@ -71,7 +71,7 @@ class VendorStockRepository(Protocol):
 def item_type(item: Item, uses: Collection[str], molds: Collection[str]) -> str:
     """The item's kind, or for a general item what it is for: Mold, Crafting, Quest Item, or Lore.
 
-    ``uses`` holds the use types of the item's ``usedIn`` rows in Data/Items,
+    ``uses`` holds the kinds of the item's uses in the public view,
     and ``molds`` the items that smithing upgrades with, such as Mold: An
     Otherwordly Box, which the game does not flag as a template.
     """

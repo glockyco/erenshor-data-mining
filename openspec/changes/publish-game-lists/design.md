@@ -133,7 +133,7 @@ The Steam schema is the only source of achievement names. Generation fails when 
 
 ### D9. Retiring dead and replaced generation
 
-- `Data/Items`, its shards, `items.py` and `Link.itemRecord` go in one commit: `_item_kind` and `_item_record` move into `items_v2.py`, and generation stops writing the modules. An administrator deletes the live pages after a check shows no transclusion (task group 9 of `adopt-data-backed-wiki`).
+- `Data/Items`, its shards, their generator and `Link.itemRecord` go in one commit. The item record, kind and label that `ItemsV2` and the vendor view use stay in `wiki_lua/item_records.py`, and generation stops writing the modules. An administrator deletes the live pages after a check shows no transclusion (task group 9 of `adopt-data-backed-wiki`).
 - `weapons_overview.py`, `armor_overview.py`, `overview_base.py`, their registration and tests, the header matching of `wiki-templates` "Generated articles" step 3, and the `{title}_overview` schema kind of `semantic_validation.py` go after the Weapons and Armor pages hold their lists. This removes the overview callers that `convert-character-pages-to-data` task 8.1 waits for.
 
 ### D10. Moving the existing views

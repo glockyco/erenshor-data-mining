@@ -14,7 +14,6 @@ from erenshor.application.wiki_lua.class_abilities import ClassAbilityRepository
 from erenshor.application.wiki_lua.dialogs import CharacterDialogRepository, write_dialogs_module
 from erenshor.application.wiki_lua.entity_lifecycle import write_entity_lifecycle_module
 from erenshor.application.wiki_lua.game_board import GameBoardRepository, write_game_board_module
-from erenshor.application.wiki_lua.items import write_items_modules
 from erenshor.application.wiki_lua.items_v2 import CompleteItemDataRepository, write_item_dataset_modules
 from erenshor.application.wiki_lua.link_catalog import (
     CharacterDataRepository as LinkCatalogCharacterRepository,
@@ -142,7 +141,6 @@ SPLIT_DATASETS = frozenset(dataset.title for dataset in DATASETS)
 # Top-level data modules generation always writes, in deploy/validation order.
 # Entity shards are discovered during generation rather than included in the dry-run plan.
 TOP_LEVEL_DATA_MODULES: tuple[str, ...] = (
-    "Items.lua",
     "ItemProvenanceV2.lua",
     "ItemsV2.lua",
     "Places.lua",
@@ -183,9 +181,9 @@ def planned_top_level_module_paths(output_root: Path) -> list[Path]:
     return [data_dir / name for name in TOP_LEVEL_DATA_MODULES]
 
 
-def item_shard_dir(output_root: Path) -> Path:
-    """Return the directory holding generated per-kind item shard modules."""
-    return _data_dir(output_root) / "Items"
+def dataset_part_dirs(output_root: Path) -> list[Path]:
+    """Return the directories that hold the parts of the split datasets."""
+    return [_data_dir(output_root) / title for title in sorted(SPLIT_DATASETS)]
 
 
 def _remove_stale_data_modules(output_root: Path, written_paths: list[Path]) -> None:
@@ -254,12 +252,6 @@ def generate_lua_data_modules(
     with tempfile.TemporaryDirectory(prefix="erenshor-wiki-lua-") as temporary:
         staging_root = Path(temporary)
         staged_paths = [
-            *write_items_modules(
-                item_repo,
-                staging_root,
-                public_view=public_view,
-                class_display_names=class_display_names,
-            ),
             *write_item_dataset_modules(
                 item_repo,
                 public_view,

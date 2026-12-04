@@ -185,7 +185,7 @@ def _generated_variant(root: Path, variant: str, title: str) -> Path:
     storage.save_generated_by_title(title, ["item:test"], "Generated article")
     data = wiki / "lua/Erenshor/Data"
     data.mkdir(parents=True)
-    for module in ("Items", "Spells", "Skills", "Stances", "Links"):
+    for module in ("ItemsV2", "Spells", "Skills", "Stances", "Links"):
         (data / f"{module}.lua").write_text(f"return {{variant = '{variant}'}}\n")
     return wiki
 

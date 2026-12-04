@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from erenshor.application.wiki_lua.datasets import dataset_modules
-from erenshor.application.wiki_lua.items import ItemDataRepository, _item_kind, _item_record
+from erenshor.application.wiki_lua.item_records import ItemDataRepository, item_kind, item_record
 from erenshor.application.wiki_lua.lua_writer import module_text
 from erenshor.application.wiki_lua.schema import (
     GATE,
@@ -252,7 +252,7 @@ def build_item_datasets(
             raise ValueError(f"Duplicate ItemsV2 identity: {key}")
         if item.item_db_index is None:
             raise ValueError(f"{key}: missing item_db_index")
-        record = _item_record(
+        record = item_record(
             item,
             item_repo.get_item_stats(key),
             item_repo.get_item_classes(key),
@@ -266,7 +266,7 @@ def build_item_datasets(
         )
         record.update(
             stableKey=key,
-            kind=str(_item_kind(item)),
+            kind=str(item_kind(item)),
             itemDbIndex=item.item_db_index,
             aliases=list(statuses[key].former_pages),
             screenshot=picture_file_title("screenshot", item.image_name, item.display_name, item.item_name),
