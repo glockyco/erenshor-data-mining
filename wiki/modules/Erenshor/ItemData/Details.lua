@@ -103,9 +103,10 @@ function p.description(v)
 	while out:find("<br><br><br>", 1, true) do
 		out = out:gsub("<br><br><br>", "<br><br>")
 	end
+	-- The game draws item text with TextMeshPro, whose named green is #00FF00.
 	out = out:gsub(
 		"<[Cc][Oo][Ll][Oo][Rr]=[Gg][Rr][Ee][Ee][Nn]>%s*([^<]-)%s*</[Cc][Oo][Ll][Oo][Rr]>",
-		'<span style="color: #15e300;">%1</span>'
+		'<span style="color: #00ff00;">%1</span>'
 	)
 	return out
 end

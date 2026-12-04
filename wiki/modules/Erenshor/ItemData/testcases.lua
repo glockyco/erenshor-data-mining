@@ -138,7 +138,7 @@ function p.run()
 	)
 	contains(
 		Details.description("<color=green>Green text</color>"),
-		'<span style="color: #15e300;">Green text</span>'
+		'<span style="color: #00ff00;">Green text</span>'
 	)
 
 	for _, kind in ipairs({ "weapon", "armor", "charm" }) do
