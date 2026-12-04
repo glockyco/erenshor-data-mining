@@ -294,6 +294,18 @@ function p.run()
 	local wrongKind = Link.resolve("ability", { stablekey = "item:chest - 38 - abyssal plate" })
 	assertEqual(wrongKind.state, "unresolved", "wrong-kind key is unresolved")
 
+	local copy = Link.resolve("character", { stablekey = "character:angus hawer:camp" })
+	assertEqual(
+		copy.page,
+		"Angus Hawer",
+		"another copy of a character resolves to the page of the copy it shows"
+	)
+	assertEqual(
+		copy.image,
+		"Angus Hawer render.png",
+		"another copy of a character shows its page's picture"
+	)
+
 	local unresolved = Link.resolve("ability", {
 		stablekey = "spell:does-not-exist",
 		link = "Prototype Ability",

@@ -239,25 +239,15 @@ function p.run()
 	absent(sourceTalk, CATEGORY, "valid talk does not require a quest")
 	local copyTalk = QuestData.renderStep({
 		title = "Ask Angus at the camp",
-		subject = "character:angus hawer",
-		source = "character:angus hawer:camp",
+		subject = "character:angus hawer:camp",
 		dialogue = "talk",
 		keywords = "camp",
 	})
 	inOrder(copyTalk, {
+		"Angus Hawer render.png",
 		"The camp is safer than Goodsoil ever was.",
 		"Angus Hawer",
-	}, "a copy without a page speaks under the subject's name")
-	contains(
-		QuestData.renderStep({
-			title = "Ask a nameless copy",
-			source = "character:angus hawer:camp",
-			dialogue = "talk",
-			keywords = "camp",
-		}),
-		"Character dialogue needs a subject with a page",
-		"a copy without a page and without a subject is reported"
-	)
+	}, "another copy of a character shows the picture and name of its page")
 	local note = QuestData.renderStep({
 		stablekey = "quest:shared-line-a",
 		title = "Read the note",

@@ -18,7 +18,7 @@ return {
 			},
 		},
 	},
-	-- A copy of Angus that his page does not show, so the link catalog has no entry for it.
+	-- A copy of Angus that his page does not show. Data/Links resolves it to the copy the page shows.
 	["character:angus hawer:camp"] = {
 		{
 			index = 0,

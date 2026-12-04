@@ -179,6 +179,16 @@ def test_catalog_hash_and_indexes_are_deterministic() -> None:
     assert data["byPage"]["Shared Page"] == ["faction:followers"]
 
 
+def test_copies_resolve_to_the_shown_entry_without_changing_the_catalog() -> None:
+    entries = _catalog_entries()
+    shown = next(entry.key for entry in entries if entry.kind == "character")
+    copies = {"character:other copy": shown, shown: shown, "character:pageless copy": "character:pageless"}
+    data = build_links_data(entries, copies)
+    assert data["copies"] == {"character:other copy": shown}
+    assert data["catalogSha256"] == build_links_data(entries)["catalogSha256"]
+    assert "character:other copy" not in data["byKey"]
+
+
 def test_page_keys_preserves_exact_links_page_grouping_order_and_all_variants() -> None:
     variants = [
         ("item:z", "item", "weapon"),

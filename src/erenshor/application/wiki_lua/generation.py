@@ -266,7 +266,7 @@ def generate_lua_data_modules(
                 lifecycle=lifecycle,
                 part_budget=max_part_bytes,
             ),
-            write_links_module(link_entries, staging_root),
+            write_links_module(link_entries, staging_root, copies=character_repo.get_wiki_character_copies()),
             write_page_keys_module(link_entries, staging_root),
             write_spells_module(
                 spell_repo,

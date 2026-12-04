@@ -1261,6 +1261,10 @@ return {
 		},
 	},
 	["catalogSha256"] = "3e977308eb5e78b99711ca6a14d9d3d55c0491da0fe2a4cb76abfec55f0a500c",
+	-- Another copy of Angus, at the refugee camp, resolves to the copy his page shows.
+	["copies"] = {
+		["character:angus hawer:camp"] = "character:angus hawer",
+	},
 	["entries"] = {
 		{
 			["key"] = "quest:catfordeer",

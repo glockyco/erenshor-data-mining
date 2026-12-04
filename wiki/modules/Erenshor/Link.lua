@@ -208,7 +208,9 @@ local function resolveRecord(kind, requestedKey)
 		return nil
 	end
 	local data = loadLinkData()
-	local record = (data.byKey or {})[requestedKey]
+	-- Another copy of a character resolves to the copy its page shows.
+	local byKey = data.byKey or {}
+	local record = byKey[requestedKey] or byKey[(data.copies or {})[requestedKey]]
 	if kindMatches(kind, record) then
 		return record
 	end

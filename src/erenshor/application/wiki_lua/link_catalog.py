@@ -261,8 +261,12 @@ def _validate_entries(entries: Iterable[LinkCatalogEntry]) -> None:
             raise ValueError(f"Link catalog key {entry.key!r} has wrong prefix for kind {entry.kind!r}")
 
 
-def build_links_data(entries: Iterable[LinkCatalogEntry]) -> LuaData:
-    """Build the ``Data/Links`` table from validated entries."""
+def build_links_data(entries: Iterable[LinkCatalogEntry], copies: Mapping[str, str] | None = None) -> LuaData:
+    """Build the ``Data/Links`` table from validated entries.
+
+    ``copies`` maps each copy of a character to the copy its page shows, so a key of any copy
+    resolves to that entry. A copy adds no identity, so the catalog digest covers the entries alone.
+    """
     ordered = tuple(sorted(entries, key=_entry_sort_key))
     _validate_entries(ordered)
     primitives = [entry.primitive() for entry in ordered]
@@ -280,15 +284,18 @@ def build_links_data(entries: Iterable[LinkCatalogEntry]) -> LuaData:
         "catalogSha256": hashlib.sha256(payload.encode("utf-8")).hexdigest(),
         "byKey": by_key,
         "byPage": by_page,
+        "copies": {
+            copy: shown for copy, shown in sorted((copies or {}).items()) if copy not in by_key and shown in by_key
+        },
         "entries": primitives,
     }
 
 
-def write_links_module(entries: Iterable[LinkCatalogEntry], output_root: Path) -> Path:
+def write_links_module(entries: Iterable[LinkCatalogEntry], output_root: Path, *, copies: Mapping[str, str]) -> Path:
     """Write ``Data/Links.lua`` below an output root."""
     output_path = output_root / "Erenshor" / "Data" / "Links.lua"
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(module_text(build_links_data(entries)), encoding="utf-8")
+    output_path.write_text(module_text(build_links_data(entries, copies)), encoding="utf-8")
     return output_path
 
 
