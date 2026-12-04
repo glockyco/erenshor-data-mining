@@ -29,7 +29,7 @@ Read the complete prepared payloads and diffs through `publish apply` with root 
 
 For prose changes, separately review the exact variant-local edit file and provide its SHA-256 declaration in the selection. The plan projects those replacements before article generation. Execution applies the frozen guarded edit, refetches its receipt revision, and regenerates. Any difference from the reviewed projection blocks the article write.
 
-Only a human may approve the reviewed digest for live apply or resume. Changed sources, destinations, dependencies, or editor revisions require a new plan. Inspect status after a failure and reconcile uncertain outcomes before continuing. Keep the native per-page manifests and rollback sidecars. Rollback uses the existing guarded command and does not delete newly created pages.
+Only a human may approve the reviewed digest for live apply or resume. Changed sources, destinations, dependencies, or editor revisions require a new plan. The plan pins the repository's source tree too, so commit nothing under `src/` while a live run is open: a commit stops the run at its next write. Inspect status after a failure and reconcile uncertain outcomes before continuing. Keep the native per-page manifests and rollback sidecars. Rollback uses the existing guarded command and does not delete newly created pages.
 
 ## Generated articles
 
