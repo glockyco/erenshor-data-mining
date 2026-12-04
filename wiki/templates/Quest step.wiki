@@ -1,7 +1,7 @@
 <includeonly><templatestyles src="Template:Quest step/styles.css" />{{#invoke:Erenshor/QuestData|step}}</includeonly><noinclude>
 Displays one walkthrough step. Set <code>title</code> (including the step number), <code>text</code> (optional walkthrough wikitext), and <code>subject</code> (the character or item stable key for the picture).
 
-* <code>dialogue=start</code> shows the starting conversation. <code>dialogue=note</code> shows the text of the item that starts the quest. <code>dialogue=turnin</code> shows the successful turn-in dialogue.
+* <code>dialogue=start</code> shows the starting conversation. <code>dialogue=note</code> shows the text of the item that starts the quest. <code>dialogue=turnin</code> shows the successful turn-in dialogue. <code>dialogue=event</code> shows the lines that the quest's scene scripts write to the chat, such as a statue's speech or a zone emote, in the game's order.
 * <code>dialogue=talk</code> shows a character's replies to the comma-separated <code>keywords</code>, in the order you list them. It uses the character in <code>subject</code> unless you set <code>source</code>. Set <code>greeting=yes</code> to show the greeting first.
 * <code>details</code> folds extra walkthrough context when there is no generated dialogue. Set <code>detailslabel</code> to name the foldout if the default label does not fit.
 * <code>source</code> selects a dialogue source by stable key. <code>variant</code> selects a quest resource for a starting conversation or turn-in if it has several.

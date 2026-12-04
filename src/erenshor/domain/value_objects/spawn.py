@@ -41,3 +41,6 @@ class CharacterSpawnInfo:
     event_z: float | None = None
     treasure_role: TreasureRole | None = None
     furniture: ItemLink | None = None
+    # The spawn ignores its saved timer and spawns again a few seconds after
+    # each zone entry, whatever base_respawn says.
+    resets_on_zone_entry: bool = False

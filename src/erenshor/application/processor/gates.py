@@ -102,6 +102,7 @@ def process_gates(raw: sqlite3.Connection, writer: Writer, barriers_path: Path) 
     from .barriers import entry_rows, load_barriers, load_entries, process_barriers
     from .hierarchy import apply_hierarchy_activity
     from .scripted_events import process_scripted_events
+    from .scripted_texts import process_scripted_texts
 
     conn = writer.conn
     planning = {
@@ -154,6 +155,8 @@ def process_gates(raw: sqlite3.Connection, writer: Writer, barriers_path: Path) 
     _shiver_event_quest_sources(raw, writer)
     events = process_scripted_events(raw, writer, activity)
     logger.info(f"Scripted events: {events}")
+    texts = process_scripted_texts(raw, writer)
+    logger.info(f"Scripted texts: {texts}")
     entries = entry_rows(conn, load_entries(barriers_path))
     writer.insert_target_entries(entries)
     logger.info(f"Target entries: {len(entries)} zone lines")

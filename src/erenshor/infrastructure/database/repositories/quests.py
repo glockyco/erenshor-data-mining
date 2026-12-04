@@ -195,6 +195,19 @@ class QuestRepository(BaseRepository[Quest]):
                         child: dict[str, object] = {"type": row_type, "variant": variant_key}
                         child.update({field: record[column] for column, field in fields.items()})
                         panels[quest_key].append(child)
+            for record in self._execute_raw(
+                "SELECT q.quest_stable_key, t.text, t.way, t.prefix, t.is_random FROM scripted_texts t "
+                "JOIN scripted_text_quests q ON q.text_key = t.text_key "
+                "ORDER BY q.quest_stable_key, t.object_key, t.script, t.field, t.line_index",
+                (),
+            ):
+                if record["quest_stable_key"] in panels:
+                    event: dict[str, object] = {"type": "event", "line": record["text"], "way": record["way"]}
+                    if record["prefix"]:
+                        event["prefix"] = record["prefix"]
+                    if record["is_random"]:
+                        event["random"] = True
+                    panels[record["quest_stable_key"]].append(event)
             for use in sorted(
                 uses,
                 key=lambda fact: (

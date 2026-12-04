@@ -98,6 +98,10 @@ def event(tmp_path: Path) -> Writer:
             ObjectKey TEXT PRIMARY KEY, ParentObjectKey TEXT, ActiveSelf INTEGER, IsSceneObject INTEGER
         );
         INSERT INTO ObjectHierarchy VALUES ('object:event', NULL, 1, 1);
+        CREATE TABLE ScriptedTexts (
+            TextKey TEXT PRIMARY KEY, ObjectKey TEXT, Scene TEXT, CharacterStableKey TEXT,
+            Script TEXT, ComponentIndex INTEGER, Field TEXT, LineIndex INTEGER, Text TEXT
+        );
         CREATE TABLE QuestActivationEffects (
             TargetKind TEXT, TargetStableKey TEXT, Effect TEXT, ListenerKey TEXT,
             GroupIndex INTEGER, AtomKind TEXT, AtomStableKey TEXT,

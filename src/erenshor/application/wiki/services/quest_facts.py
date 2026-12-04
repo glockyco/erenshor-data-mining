@@ -143,6 +143,7 @@ class QuestFacts:
             self._turnin(lines, completions, known_texts)
         for variant in variants:
             self._variant(lines, variant, completions, known_texts)
+        self._events(lines, key)
 
         names = {
             name
@@ -157,6 +158,27 @@ class QuestFacts:
         if names:
             self._research(lines, names, known_texts)
         return "\n".join(lines)
+
+    def _events(self, lines: list[str], key: str) -> None:
+        """The lines that scene scripts write to the chat for this quest, as the game prints them."""
+        texts = self._db.execute(
+            "SELECT t.* FROM scripted_texts t JOIN scripted_text_quests q ON q.text_key = t.text_key "
+            "WHERE q.quest_stable_key = ? ORDER BY t.object_key, t.script, t.field, t.line_index",
+            (key,),
+        ).fetchall()
+        if not texts:
+            return
+        lines.extend(("", "### Event texts", ""))
+        group: tuple[str, str, str] | None = None
+        for text in texts:
+            current = (text["object_key"], text["script"], text["field"])
+            if current != group:
+                group = current
+                where = self._label(text["zone_stable_key"]) if text["zone_stable_key"] else "Wherever it spawns"
+                who = f", {self._label(text['character_stable_key'])}" if text["character_stable_key"] else ""
+                pick = ", one line at random" if text["is_random"] else ""
+                lines.append(f"- {text['way'].capitalize()} from {text['script']}.{text['field']}: {where}{who}{pick}")
+            _quote(lines, (text["prefix"] or "") + text["text"], "  ")
 
     def _labels_list(self, keys: Iterable[str | None], default: str = "None recorded") -> str:
         return ", ".join(self._label(key) for key in dict.fromkeys(keys) if key) or default

@@ -70,6 +70,20 @@ def test_ordinary_enemy_shows_rare_placement_chance() -> None:
     assert "|spawnchance=10%" in content
 
 
+def test_a_spawn_that_starts_over_on_zone_entry_says_so_instead_of_its_timer() -> None:
+    spawn = replace(_spawn(chance=100.0, x=700.0), base_respawn=1200.0, resets_on_zone_entry=True)
+    other = replace(
+        spawn,
+        zone_link=ZoneLink(page_title="Stowaway's Step", display_name="Stowaway's Step"),
+        resets_on_zone_entry=False,
+    )
+
+    assert "|respawn=A few seconds after you enter Plane of Fernalla\n" in _render([spawn])
+    assert "|respawn=A few seconds after you enter Plane of Fernalla<br>20 minutes (Stowaway's Step)\n" in _render(
+        [spawn, other]
+    )
+
+
 def test_character_categories_follow_encounter_tier() -> None:
     generator = CategoryGenerator()
     for tier, expected in (

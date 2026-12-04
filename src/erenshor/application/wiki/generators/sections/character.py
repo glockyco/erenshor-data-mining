@@ -298,16 +298,22 @@ class CharacterSectionGenerator(SectionGeneratorBase):
             return ""
 
         respawns_by_zone: dict[str, list[int]] = {}
+        resets_by_zone: dict[str, bool] = {}
         for spawn in spawn_infos:
             zone_display = spawn.zone_link.display_name
             base_respawn = spawn.base_respawn or 0.0
             minutes = round(base_respawn / 60.0)
             respawns_by_zone.setdefault(zone_display, []).append(minutes)
+            resets_by_zone[zone_display] = resets_by_zone.get(zone_display, True) and spawn.resets_on_zone_entry
 
         zones_sorted = sorted(respawns_by_zone.keys())
 
-        respawn_strs: list[tuple[str, str]] = []
+        # Each entry: the zone, its time, and whether the time already names the zone.
+        respawn_strs: list[tuple[str, str, bool]] = []
         for zone in zones_sorted:
+            if resets_by_zone[zone]:
+                respawn_strs.append((zone, f"A few seconds after you enter {zone}", True))
+                continue
             zone_minutes = respawns_by_zone[zone]
             min_minutes = min(zone_minutes)
             max_minutes = max(zone_minutes)
@@ -317,16 +323,16 @@ class CharacterSectionGenerator(SectionGeneratorBase):
             else:
                 time_str = f"{min_minutes}-{max_minutes} minutes"
 
-            respawn_strs.append((zone, time_str))
+            respawn_strs.append((zone, time_str, False))
 
         if len(respawn_strs) == 1:
             return respawn_strs[0][1]
 
-        unique_times = {time_str for _, time_str in respawn_strs}
+        unique_times = {time_str for _, time_str, _ in respawn_strs}
         if len(unique_times) == 1:
             return respawn_strs[0][1]
 
-        formatted = [f"{time_str} ({zone})" for zone, time_str in respawn_strs]
+        formatted = [time_str if named else f"{time_str} ({zone})" for zone, time_str, named in respawn_strs]
         return WIKITEXT_LINE_SEPARATOR.join(formatted)
 
     def _minutes_to_duration(self, minutes: int) -> str:

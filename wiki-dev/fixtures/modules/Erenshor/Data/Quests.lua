@@ -95,6 +95,23 @@ return {
 			quantity = 1,
 			zones = { reference("zone:hidden") },
 		},
+		{
+			type = "event",
+			line = "Alyssia shouts: The eye glows!",
+			way = "shout",
+		},
+		{
+			type = "event",
+			line = "Rest now, old bones.",
+			way = "shout",
+		},
+		{
+			type = "event",
+			line = "THE EYE IS MINE!",
+			way = "battle",
+			prefix = "SKELETON SHOUTS: ",
+			random = true,
+		},
 	},
 	["quest:findazynthi"] = {
 		{

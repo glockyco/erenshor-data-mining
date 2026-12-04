@@ -328,6 +328,35 @@ CREATE TABLE scripted_event_conditions (
     PRIMARY KEY (event_key, group_index, atom_index)
 ) WITHOUT ROWID;
 
+-- A line that a scene or character script writes to the chat, as the game prints it.
+CREATE TABLE scripted_texts (
+    text_key             TEXT PRIMARY KEY NOT NULL,
+    object_key           TEXT NOT NULL,
+    script               TEXT NOT NULL,
+    field                TEXT NOT NULL,
+    -- Position in the script's list, or 0 for a single text.
+    line_index           INTEGER NOT NULL,
+    -- shout, emote, battle (battle message), say, or keyword (what the player shouts).
+    way                  TEXT NOT NULL CHECK (way IN ('shout', 'emote', 'battle', 'say', 'keyword')),
+    -- The name the game prints before the line, if any.
+    speaker              TEXT,
+    -- Exactly what the game prints before the line, if anything.
+    prefix               TEXT,
+    text                 TEXT NOT NULL,
+    -- The game prints one line of the list at random.
+    is_random            INTEGER NOT NULL CHECK (is_random IN (0, 1)),
+    character_stable_key TEXT REFERENCES characters (stable_key),
+    -- The zone of a placed object. Null for a character's own script.
+    zone_stable_key      TEXT REFERENCES zones (stable_key)
+);
+
+-- The quests a scripted text belongs to: the quest its controller finishes or waits for.
+CREATE TABLE scripted_text_quests (
+    text_key         TEXT NOT NULL REFERENCES scripted_texts (text_key),
+    quest_stable_key TEXT NOT NULL REFERENCES quests (stable_key),
+    PRIMARY KEY (text_key, quest_stable_key)
+) WITHOUT ROWID;
+
 CREATE TABLE game_constants (
     key         TEXT PRIMARY KEY NOT NULL,
     value       TEXT,
@@ -1520,6 +1549,10 @@ CREATE TABLE character_spawns (
     -- The planning-table room slot (L1-L4 or R1-R4) containing this furnishing.
     -- Set exactly when furniture_item_stable_key is set.
     furniture_slot TEXT,
+    -- The spawn ignores its saved respawn timer (SpawnPointIgnoresPastData), so it
+    -- starts over each time you enter the zone, after zone_entry_delay_seconds.
+    resets_on_zone_entry    INTEGER NOT NULL DEFAULT 0 CHECK (resets_on_zone_entry IN (0, 1)),
+    zone_entry_delay_seconds REAL,
     -- The key keeps its rowid table because spawn_point_stable_key and is_directly_placed may be
     -- NULL, which a WITHOUT ROWID table rejects.
     PRIMARY KEY (character_stable_key, spawn_point_stable_key, is_directly_placed)
@@ -2355,6 +2388,12 @@ class Writer:
 
     def insert_scripted_event_conditions(self, rows: list[dict[str, object]]) -> int:
         return self._insert("scripted_event_conditions", rows)
+
+    def insert_scripted_texts(self, rows: list[dict[str, object]]) -> int:
+        return self._insert("scripted_texts", rows)
+
+    def insert_scripted_text_quests(self, rows: list[dict[str, object]]) -> int:
+        return self._insert("scripted_text_quests", rows)
 
     def insert_game_constants(self, rows: list[dict[str, object]]) -> int:
         return self._insert("game_constants", rows)

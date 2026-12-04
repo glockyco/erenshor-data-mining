@@ -483,6 +483,12 @@ public static class ExportListenerRegistry
                             context.ActivationTargets
                         )
                     );
+                    context.RegisterComponentListener(
+                        new SpawnPointZoneEntryResetListener(
+                            context.Database,
+                            context.ActivationTargets
+                        )
+                    );
 
                     string catalogPath = Path.Combine(
                         Application.dataPath,

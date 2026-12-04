@@ -48,6 +48,10 @@ def databases(writer: Writer) -> Iterator[tuple[sqlite3.Connection, sqlite3.Conn
             StableKey TEXT, Scene TEXT, ArenaObjectName TEXT, RoundIndex INTEGER
         );
         CREATE TABLE ArenaRoundEnemies (ArenaRoundStableKey TEXT, EnemyCharacterStableKey TEXT);
+        CREATE TABLE ScriptedTexts (
+            TextKey TEXT PRIMARY KEY, ObjectKey TEXT, Scene TEXT, CharacterStableKey TEXT,
+            Script TEXT, ComponentIndex INTEGER, Field TEXT, LineIndex INTEGER, Text TEXT
+        );
         CREATE TABLE QuestActivationEffects (
             TargetKind TEXT, TargetStableKey TEXT, Effect TEXT, ListenerKey TEXT,
             GroupIndex INTEGER, AtomKind TEXT, AtomStableKey TEXT,

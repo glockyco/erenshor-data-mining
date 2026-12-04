@@ -86,6 +86,17 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
             INSERT INTO progression_quest_chains VALUES
                 ('quest:mathersdemise', 0, 'quest:mathersdemise'), ('quest:mathersdemise', 1, 'quest:mathersdemise2'),
                 ('quest:mathersdemise2', 0, 'quest:mathersdemise'), ('quest:mathersdemise2', 1, 'quest:mathersdemise2');
+            INSERT INTO scripted_texts
+                (text_key, object_key, script, field, line_index, way, speaker, prefix, text, is_random,
+                 character_stable_key, zone_stable_key) VALUES
+                ('text:2', 'object:watch:grave', 'AngelScript', 'Shouts', 1, 'shout', NULL, NULL,
+                 'Brice: Rest now.', 0, NULL, 'zone:watch'),
+                ('text:1', 'object:watch:grave', 'AngelScript', 'Shouts', 0, 'shout', NULL, NULL,
+                 'Yarren shouts: Brother!', 0, NULL, 'zone:watch'),
+                ('text:3', 'prefab-object:yarren', 'NPCShoutListener', 'Responses', 0, 'shout', 'Yarren Mathers',
+                 'Yarren Mathers shouts: ', 'Who goes there?', 1, 'character:yarren', NULL);
+            INSERT INTO scripted_text_quests VALUES
+                ('text:1', 'quest:mathersdemise'), ('text:2', 'quest:mathersdemise'), ('text:3', 'quest:mathersdemise');
             """)
         db.execute("INSERT INTO progression_meta VALUES (?, 'build-123')", (PROGRESSION_SCHEMA_VERSION,))
         process_quest_dialog_paths(db, [DialogHint("character:slate", "registered", "Read {source}.", "quest:wendyl")])
@@ -116,6 +127,16 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
     assert "The Mathers family owes the bank." not in mathers
     assert "- Opens: Part Two (`quest:mathersdemise2`) (after The Mathers' Demise (`quest:mathersdemise`))" in mathers
     assert "- Chain: The Mathers' Demise (`quest:mathersdemise`), Part Two (`quest:mathersdemise2`)" in mathers
+    assert (
+        "### Event texts\n\n"
+        "- Shout from AngelScript.Shouts: Vitheo's Watch (`zone:watch`)\n"
+        "  > Yarren shouts: Brother!\n"
+        "  > Brice: Rest now.\n"
+        "- Shout from NPCShoutListener.Responses: Wherever it spawns, Yarren Mathers (`character:yarren`),"
+        " one line at random\n"
+        "  > Yarren Mathers shouts: Who goes there?\n"
+    ) in mathers
+    assert "### Event texts" not in kio
 
     shared = runner.invoke(wiki.app, ["quest-facts", "The Mathers' Demise"], obj=cli_context)
     assert shared.exit_code == 0, shared.output

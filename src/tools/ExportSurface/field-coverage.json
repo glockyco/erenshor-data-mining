@@ -10463,9 +10463,9 @@
         "type": "UnityEngine.GameObject"
       },
       "EventSpawnsToReset": {
-        "by": null,
-        "reason": "Start only changes these spawn points' respawn delay.",
-        "status": "ignored",
+        "by": "SpawnPointZoneEntryResetListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.Collections.Generic.List`1<SpawnPoint>"
       }
     },

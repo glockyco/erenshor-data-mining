@@ -11,7 +11,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 
 ## Collect the facts
 
-1. Run `uv run erenshor wiki quest-facts <quest key or page title>` for the quest and for each quest its chain names. It prints what the quest requires and opens with the reasons, its chain, the start route with the conversation path and its hints, the required items with all their sources, the turn-in and its dialogue, the rewards, the path of the fetched page text, and other lines in the game that name the quest's characters.
+1. Run `uv run erenshor wiki quest-facts <quest key or page title>` for the quest and for each quest its chain names. It prints what the quest requires and opens with the reasons, its chain, the start route with the conversation path and its hints, the required items with all their sources, the turn-in and its dialogue, the rewards, the event texts that scene scripts write to the chat, the path of the fetched page text, and other lines in the game that name the quest's characters.
 2. Read the live page and the pages that name the quest, its items and its places, such as guides, zone pages and item pages. Keep what editors found that the data does not show, such as routes, landmarks, dangers and tips. Editors' claims are reliable unless the game contradicts them, but check each one in the facts, the code or the game before keeping it.
 3. When the facts leave a question open, read the shipped code under `variants/main/backups/build-<build>/scripts/Assembly-CSharp/`, for example `NPCDialogManager.cs` for how keywords match. When the code depends on scene setup, check it in the game with a test character, as `runtime-eval` describes. State game behavior only as the code or the game shows it.
 4. Check that every step says how the player gets there and in: the travel, the key, the quest that makes a character or object appear. A step that names only the goal leaves the player stuck.
@@ -27,6 +27,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 
 - Step 1 is how the quest starts: the conversation, the note, or the previous part. A quest that starts when you hand in an item, such as Bear Meat for Fredrick, begins with getting the item. The last step is the turn-in.
 - One step per action at one place: talk, collect, kill, use, hand in. Give the step the character or item the player meets as `subject`, and the place in the text.
+- When the facts print event texts, give the step where they appear `dialogue=event`, so its foldout quotes them as the game prints them. Do not paraphrase them in the step text.
 - For a collect step, name the nearest or easiest source in the text. The step lists the sources from the data. Leave out `sources` when the item has one source that the text already names. List several items in one `sources` when one step collects them.
 - Plain prose: short sentences, no run-ons, and the keyword in green brackets as the game shows it.
 

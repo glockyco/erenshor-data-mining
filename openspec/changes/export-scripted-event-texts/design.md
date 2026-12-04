@@ -32,7 +32,7 @@ The quest rows in `Module:Erenshor/Data/Quests` gain `event` rows that carry eac
 
 ### Spawn timers live on the spawn
 
-`SpawnPoints` gains `IgnoresPastData`. `character_spawns` gains `resets_on_zone_entry` and `zone_entry_delay_seconds`, which the build takes from the spawn point and, for the spawns that `StowawayPortal` resets, from that script's delay, pinned by a code fact. The character section writes "Spawns again a few seconds after you enter <zone>" when every spawn of the character resets.
+`SpawnPoints` gains `IgnoresPastData`, and `SpawnPointZoneEntryResets` lists the spawn points that `StowawayPortal.EventSpawnsToReset` names. `character_spawns` gains `resets_on_zone_entry` and `zone_entry_delay_seconds`, which the build takes from the spawn point and, for the spawns that `StowawayPortal` resets, from that script's delay, pinned by a code fact. The character section writes "A few seconds after you enter <zone>" as the respawn when every spawn of the character in that zone resets.
 
 ## Risks / Trade-offs
 

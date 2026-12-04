@@ -41,6 +41,10 @@ def portal_pair(tmp_path: Path) -> Iterator[tuple[sqlite3.Connection, Writer]]:
             ReferenceId TEXT, SourceKey TEXT, Field TEXT, ReferenceKind TEXT, ReferenceKey TEXT, BoolValue INTEGER
         );
         CREATE TABLE ScriptedActivatorTargets (ReferenceId TEXT, ResolutionMode TEXT, Kind TEXT, Key TEXT);
+        CREATE TABLE ScriptedTexts (
+            TextKey TEXT PRIMARY KEY, ObjectKey TEXT, Scene TEXT, CharacterStableKey TEXT,
+            Script TEXT, ComponentIndex INTEGER, Field TEXT, LineIndex INTEGER, Text TEXT
+        );
         CREATE TABLE QuestActivationEffects (
             TargetKind TEXT, TargetStableKey TEXT, Effect TEXT, ListenerKey TEXT,
             GroupIndex INTEGER, AtomKind TEXT, AtomStableKey TEXT,

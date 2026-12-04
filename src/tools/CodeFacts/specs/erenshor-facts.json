@@ -4427,6 +4427,151 @@
         "shape": "if (factionMods.Length != 0) { if (MyNPC.CurrentAggroTarget == GameData.PlayerControl || damagedByPlayerEver) { affectPlayer = true; } if (affectPlayer) { ModifyFaction[] array = factionMods; foreach (ModifyFaction modifyFaction in array) { modifyFaction.SubmitForModification (); } } }"
       },
       "note": "Every death of a character that the player fought or damaged applies its faction changes."
+    },
+    {
+      "id": "progression.stowaway.spawn_reset",
+      "mode": "assert",
+      "type": "StowawayPortal",
+      "method": "Start",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "item.actualSpawnDelay = 300f;"
+      },
+      "note": "Entering Secluded Sanctuary sets each listed event spawn to 300 frames, 5 seconds at 60 frames a second."
+    },
+    {
+      "id": "scripted_text.angel_shout",
+      "mode": "assert",
+      "type": "AngelScript",
+      "method": "Step3",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (Shouts [shoutIndex], ChatLogLine.LogType.Shout, \"#FF9000\"));"
+      },
+      "note": "The statue prints each line as written, in order, as a shout."
+    },
+    {
+      "id": "scripted_text.multi_quest_emote",
+      "mode": "assert",
+      "type": "MultiQuestListener",
+      "method": "Update",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (Emote, ChatLogLine.LogType.ZoneEmotes, \"#FF9000\"));"
+      },
+      "note": "The emote prints as written, as a zone emote."
+    },
+    {
+      "id": "scripted_text.reliquary_fiend_shout",
+      "mode": "assert",
+      "type": "ReliquaryFiend",
+      "method": "Update",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (MyNPC.NPCName.ToUpper () + \" SHOUTS: \" + Shouts [Random.Range (0, Shouts.Count)].ToUpper (), ChatLogLine.LogType.BattleMechanicText, \"#FF9000\"));"
+      },
+      "note": "The fiend shouts one random line in capitals, after its own name in capitals."
+    },
+    {
+      "id": "scripted_text.phase_shift_shout",
+      "mode": "assert",
+      "type": "NPCPhaseShiftManager",
+      "method": "DoShift",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (Phases [index].ShoutLine, ChatLogLine.LogType.BattleMechanicText, \"#FF9000\"));"
+      },
+      "note": "Each phase prints its line as written, as a battle message."
+    },
+    {
+      "id": "scripted_text.fight_event_spawn",
+      "mode": "assert",
+      "type": "NPCFightEvent",
+      "method": "FixedUpdate",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (PromptOnSpawn, ChatLogLine.LogType.BattleMechanicText, \"red\"));",
+        "count": "2"
+      },
+      "note": "The fight prints its spawn prompt as written, as a battle message."
+    },
+    {
+      "id": "scripted_text.fight_event_cast",
+      "mode": "assert",
+      "type": "NPCFightEvent",
+      "method": "FixedUpdate",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (PromptOnCast, ChatLogLine.LogType.BattleMechanicText, \"red\"));"
+      },
+      "note": "The fight prints its cast prompt as written, as a battle message."
+    },
+    {
+      "id": "scripted_text.astra_spawn",
+      "mode": "assert",
+      "type": "AstraListener",
+      "method": "Update",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (SpawnText, ChatLogLine.LogType.BattleMechanicText, \"yellow\"));"
+      },
+      "note": "The spawn text prints as written, as a battle message."
+    },
+    {
+      "id": "scripted_text.astra_alert",
+      "mode": "assert",
+      "type": "AstraListener",
+      "method": "Update",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (AlertMsg, ChatLogLine.LogType.BattleMechanicText, \"grey\"));"
+      },
+      "note": "The alert prints as written, as a battle message."
+    },
+    {
+      "id": "scripted_text.twin_anger",
+      "mode": "assert",
+      "type": "RewardListener",
+      "method": "DoTwinHealthCheck",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (((Random.Range (0, 10) > 5) ? \"Frost\" : \"Inferno\") + \" shouts: \" + AngerLines [Random.Range (0, AngerLines.Count)].ToUpper (), ChatLogLine.LogType.BattleMechanicText));"
+      },
+      "note": "Frost or Inferno, at random, shouts one random line in capitals."
+    },
+    {
+      "id": "scripted_text.shout_response",
+      "mode": "assert",
+      "type": "NPCShoutListener",
+      "method": "Update",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (GetComponent<NPC> ().NPCName + \" shouts: \" + Responses [Random.Range (0, Responses.Count)], ChatLogLine.LogType.Shout, \"#FF9000\"));"
+      },
+      "note": "The NPC shouts one random response after its name."
+    },
+    {
+      "id": "scripted_text.shout_keyword",
+      "mode": "assert",
+      "type": "NPCShoutListener",
+      "method": "ParseShout",
+      "matcher": "node_shape",
+      "args": {
+        "kind": "IfElseStatement",
+        "shape": "if (_shout.ToLower ().Contains (KeyWord.ToLower ())) { return true; }"
+      },
+      "note": "A player shout that contains the keyword, in any case, wakes the listener."
+    },
+    {
+      "id": "scripted_text.memory_lore",
+      "mode": "assert",
+      "type": "MemorySphere",
+      "method": "OnTriggerEnter",
+      "matcher": "statement_shape",
+      "args": {
+        "statement": "UpdateSocialLog.LogAdd (new ChatLogLine (Lore, ChatLogLine.LogType.Say, \"grey\"));"
+      },
+      "note": "The sphere prints its lore as written, as a say line."
     }
   ]
 }

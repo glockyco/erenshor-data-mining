@@ -96,6 +96,10 @@ def raw(writer: Writer) -> sqlite3.Connection:
         CREATE TABLE ObjectHierarchy (
             ObjectKey TEXT PRIMARY KEY, ParentObjectKey TEXT, ActiveSelf INTEGER, IsSceneObject INTEGER
         );
+        CREATE TABLE ScriptedTexts (
+            TextKey TEXT PRIMARY KEY, ObjectKey TEXT, Scene TEXT, CharacterStableKey TEXT,
+            Script TEXT, ComponentIndex INTEGER, Field TEXT, LineIndex INTEGER, Text TEXT
+        );
         CREATE TABLE QuestActivationEffects (
             TargetKind TEXT, TargetStableKey TEXT, Effect TEXT, ListenerKey TEXT,
             GroupIndex INTEGER, AtomKind TEXT, AtomStableKey TEXT,

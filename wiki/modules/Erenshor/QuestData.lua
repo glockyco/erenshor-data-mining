@@ -717,7 +717,42 @@ local function transcript(row)
 	return table.concat(out)
 end
 
+-- How the chat shows each kind of event line.
+local EVENT_WAYS = {
+	shout = "Shout",
+	emote = "Zone emote",
+	battle = "Battle message",
+	say = "Say",
+	keyword = "What you shout",
+}
+
+-- Consecutive lines that the chat shows the same way form one quote, in the game's order.
+local function eventDialogue(rows)
+	local out, lines, label = {}, {}, nil
+	local function flush()
+		if #lines > 0 then
+			out[#out + 1] = walkQuote(table.concat(lines, "<br>"), label)
+			lines = {}
+		end
+	end
+	for _, row in ipairs(rows) do
+		if row.type == "event" then
+			local current = EVENT_WAYS[row.way] .. (row.random and ", one line at random" or "")
+			if current ~= label then
+				flush()
+				label = current
+			end
+			lines[#lines + 1] = mw.text.nowiki((row.prefix or "") .. row.line)
+		end
+	end
+	flush()
+	return table.concat(out)
+end
+
 local function dialogue(rows, part, source, variant)
+	if part == "event" then
+		return eventDialogue(rows)
+	end
 	local out, seen = {}, {}
 	local function add(text)
 		if not seen[text] then

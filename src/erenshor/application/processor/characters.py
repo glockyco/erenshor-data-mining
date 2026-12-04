@@ -154,6 +154,24 @@ class _SpawnRow:
     # on this directly placed character.
     furniture_item_stable_key: str | None = None
     furniture_slot: str | None = None
+    # The spawn ignores its saved respawn timer, so it starts over each time
+    # you enter the zone, after zone_entry_delay_seconds.
+    resets_on_zone_entry: int = 0
+    zone_entry_delay_seconds: float | None = None
+
+
+# code-fact: progression.stowaway.spawn_reset
+# StowawayPortal.Start sets each listed spawn's delay to 300, which
+# SpawnPoint.Update counts down at 60 a second.
+_STOWAWAY_RESET_SECONDS = 300 / 60
+
+
+def _zone_entry_delay(row: dict[str, object]) -> float | None:
+    """Seconds after zone entry before a spawn that ignores its saved timer appears."""
+    if not row.get("IgnoresPastData"):
+        return None
+    # Without a controller the delay keeps its initial value of one frame.
+    return _STOWAWAY_RESET_SECONDS if row.get("HasZoneEntryReset") else 0.0
 
 
 @dataclass
@@ -777,6 +795,11 @@ def process_characters(
             sp.RareNPCChance,
             sp.LevelMod,
             sp.SpawnDelay1, sp.SpawnDelay2, sp.SpawnDelay3, sp.SpawnDelay4,
+            sp.IgnoresPastData,
+            EXISTS (
+                SELECT 1 FROM SpawnPointZoneEntryResets reset
+                WHERE reset.SpawnPointStableKey = sp.StableKey
+            ) AS HasZoneEntryReset,
             sp.Staggerable, sp.StaggerMod,
             sp.NightSpawn,
             sp.PatrolPoints, sp.LoopPatrol, sp.RandomWanderRange,
@@ -818,6 +841,8 @@ def process_characters(
                 spawn_delay_2=cast("float | None", r.get("SpawnDelay2")),
                 spawn_delay_3=cast("float | None", r.get("SpawnDelay3")),
                 spawn_delay_4=cast("float | None", r.get("SpawnDelay4")),
+                resets_on_zone_entry=int(bool(r.get("IgnoresPastData"))),
+                zone_entry_delay_seconds=_zone_entry_delay(r),
                 staggerable=cast("int | None", r.get("Staggerable")),
                 stagger_mod=cast("float | None", r.get("StaggerMod")),
                 night_spawn=cast("int | None", r.get("NightSpawn")),
@@ -1320,6 +1345,8 @@ def process_characters(
                     "trigger_bounds_extents_z": s.trigger_bounds_extents_z,
                     "furniture_item_stable_key": s.furniture_item_stable_key,
                     "furniture_slot": s.furniture_slot,
+                    "resets_on_zone_entry": s.resets_on_zone_entry,
+                    "zone_entry_delay_seconds": s.zone_entry_delay_seconds,
                 }
             )
     writer.insert_character_spawns(spawn_out)

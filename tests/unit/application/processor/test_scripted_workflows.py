@@ -29,7 +29,11 @@ def processed_db(tmp_path):
             LevelMod INTEGER, SpawnDelay1 REAL, SpawnDelay2 REAL, SpawnDelay3 REAL,
             SpawnDelay4 REAL, Staggerable INTEGER, StaggerMod REAL, NightSpawn INTEGER,
             PatrolPoints TEXT, LoopPatrol INTEGER, RandomWanderRange REAL,
-            SpawnUponQuestCompleteStableKey TEXT, ProtectorStableKey TEXT
+            SpawnUponQuestCompleteStableKey TEXT, ProtectorStableKey TEXT,
+            IgnoresPastData INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE SpawnPointZoneEntryResets (
+            ResetKey TEXT PRIMARY KEY, SpawnPointStableKey TEXT, ControllerObjectKey TEXT, Script TEXT
         );
         CREATE TABLE SpawnPointCharacters (
             SpawnPointStableKey TEXT, CharacterStableKey TEXT,
@@ -283,11 +287,14 @@ def processed_db(tmp_path):
             ('character:raid-root', 'RaidRoot', 'Raid root', 0),
             ('character:raid-add', 'RaidAdd', 'Raid add', 0),
             ('character:raid-bystander', 'RaidBystander', 'Raid bystander', 0);
-        INSERT INTO SpawnPoints (StableKey, Scene, X, Y, Z, IsEnabled) VALUES
-            ('spawn:raid-root', 'ControllerScene', 10, 0, 10, 1),
-            ('spawn:raid-add', 'ControllerScene', 20, 0, 20, 1),
-            ('spawn:raid-add-2', 'ControllerScene', 30, 0, 30, 1),
-            ('spawn:raid-bystander', 'ControllerScene', 40, 0, 40, 1);
+        INSERT INTO SpawnPoints (StableKey, Scene, X, Y, Z, IsEnabled, IgnoresPastData) VALUES
+            ('spawn:raid-root', 'ControllerScene', 10, 0, 10, 1, 0),
+            ('spawn:raid-add', 'ControllerScene', 20, 0, 20, 1, 0),
+            ('spawn:raid-add-2', 'ControllerScene', 30, 0, 30, 1, 1),
+            ('spawn:raid-bystander', 'ControllerScene', 40, 0, 40, 1, 1);
+        INSERT INTO SpawnPointZoneEntryResets VALUES
+            ('object:controllerscene:portal:spawn:raid-add-2', 'spawn:raid-add-2', 'object:controllerscene:portal',
+             'StowawayPortal');
         INSERT INTO SpawnPointCharacters VALUES
             ('spawn:raid-root', 'character:raid-root', 100, 1, 0),
             ('spawn:raid-add', 'character:raid-add', 100, 1, 0),
@@ -383,6 +390,21 @@ def test_a_spawn_point_at_a_placed_characters_spot_is_its_only_placement(process
         ("character:placed", "spawn:placed"),
         ("character:wanderer", None),
         ("character:wanderer", "spawn:elsewhere"),
+    ]
+
+
+def test_a_spawn_that_ignores_its_saved_timer_starts_over_on_zone_entry(processed_db):
+    rows = processed_db.execute(
+        "SELECT spawn_point_stable_key, resets_on_zone_entry, zone_entry_delay_seconds FROM character_spawns"
+        " WHERE scene = 'ControllerScene' ORDER BY spawn_point_stable_key"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("spawn:raid-add", 0, None),
+        # StowawayPortal sets the delay to 300 frames, 5 seconds.
+        ("spawn:raid-add-2", 1, 5.0),
+        # Without a controller the spawn appears at once.
+        ("spawn:raid-bystander", 1, 0.0),
+        ("spawn:raid-root", 0, None),
     ]
 
 

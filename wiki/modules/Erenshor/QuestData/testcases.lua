@@ -202,6 +202,21 @@ function p.run()
 	local turnin = QuestData.renderStep(step)
 	contains(turnin, "You found the eye!<br>Here is your belt.", "turn-in dialogue")
 	absent(turnin, "Bring me a Skeleton Eye.", "turn-in excludes starting dialogue")
+	step.dialogue = "event"
+	local event = QuestData.renderStep(step)
+	inOrder(event, {
+		"Alyssia shouts: The eye glows!<br>Rest now, old bones.",
+		"<small>Shout</small>",
+		"SKELETON SHOUTS: THE EYE IS MINE!",
+		"<small>Battle message, one line at random</small>",
+	}, "event lines in the game's order, grouped by how the chat shows them")
+	absent(event, "Here is your belt.", "event lines exclude the turn-in")
+	local noEvent = QuestData.renderStep({
+		stablekey = "quest:goodsoil",
+		title = "Hear the news",
+		dialogue = "event",
+	})
+	contains(noEvent, "Missing quest event dialogue: quest:goodsoil", "a quest without event lines")
 	local talk = QuestData.renderStep({
 		title = "Hear about Goodsoil",
 		subject = "character:angus hawer",

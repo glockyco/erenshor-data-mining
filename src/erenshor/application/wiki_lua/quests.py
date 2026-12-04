@@ -16,11 +16,11 @@ QUESTS = DataView(
     "Required items within a variant are all required. "
     "Variant rows require variant, experience, gold, repeatable and every behavior flag. "
     "Required rows require variant, item and quantity. Faction rows require variant, faction and amount. "
-    "Completes rows require variant and quest. "
+    "Completes rows require variant and quest. Event rows require line and way and keep the game's order. "
     "Routes require method and, except scripted events, source and sourceKind. Item rewards require quantity.",
     entity="quest",
     fields=(
-        ViewField("type", "text", "variant, acquisition, completion, required, faction, or completes."),
+        ViewField("type", "text", "variant, acquisition, completion, required, faction, completes, or event."),
         ViewField("variant", "text", "Exported resource identity. Absent on canonical quest routes.", optional=True),
         ViewField("resourceTitle", "text", "Quest title as recorded on this resource.", optional=True),
         ViewField("method", "text", "Exported acquisition or completion mechanism.", optional=True),
@@ -126,6 +126,10 @@ QUESTS = DataView(
         ViewField("faction", "reference", "Faction affected by this resource.", optional=True),
         ViewField("amount", "integer", "Signed faction change for this resource.", optional=True),
         ViewField("quest", "reference", "Other active quest completed by this resource.", optional=True),
+        ViewField("line", "text", "A line that a scene script writes to the chat for this quest.", optional=True),
+        ViewField("way", "text", "How the chat shows the line: shout, emote, battle, say, or keyword.", optional=True),
+        ViewField("prefix", "text", "Exactly what the game prints before the line.", optional=True),
+        ViewField("random", "boolean", "The game prints one line of its list at random.", optional=True),
     ),
 )
 
@@ -143,6 +147,7 @@ _REQUIRED = {
     "required": ("variant", "item", "quantity"),
     "faction": ("variant", "faction", "amount"),
     "completes": ("variant", "quest"),
+    "event": ("line", "way"),
     "acquisition": ("method",),
     "completion": ("method",),
 }

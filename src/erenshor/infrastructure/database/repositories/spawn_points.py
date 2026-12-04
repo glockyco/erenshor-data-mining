@@ -102,6 +102,7 @@ class SpawnPointRepository(BaseRepository[SpawnPoint]):
                 cs.event_z,
                 COALESCE(cs.is_rare, 0)  AS is_rare,
                 COALESCE(cs.level_mod, 0) AS level_mod,
+                cs.resets_on_zone_entry,
                 fi.stable_key       AS furniture_stable_key,
                 fi.display_name     AS furniture_display_name,
                 fi.wiki_page_name   AS furniture_wiki_page_name,
@@ -142,6 +143,7 @@ class SpawnPointRepository(BaseRepository[SpawnPoint]):
                     event_y=float(row["event_y"]) if row["event_y"] is not None else None,
                     event_z=float(row["event_z"]) if row["event_z"] is not None else None,
                     furniture=_furniture_link(row),
+                    resets_on_zone_entry=bool(row["resets_on_zone_entry"]),
                 )
                 for row in rows
             ]
