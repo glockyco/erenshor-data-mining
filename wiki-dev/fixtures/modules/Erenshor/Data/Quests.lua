@@ -65,6 +65,17 @@ return {
 			startHintSource = reference("character:captain_rowan"),
 			zones = { reference("zone:hidden") },
 		},
+		-- A second copy of the giver in another zone: one route, both zones.
+		{
+			type = "acquisition",
+			method = "dialog",
+			source = reference("character:alyssa fearnon"),
+			sourceKind = "character",
+			sourceCopy = "character:alyssa fearnon:1",
+			dialogIndex = 1,
+			keywords = "favor",
+			zones = { reference("zone:PortAzure") },
+		},
 		{
 			type = "completion",
 			method = "item_turnin",
@@ -250,6 +261,22 @@ return {
 			prerequisites = { reference("quest:magical_sword") },
 		},
 		{
+			type = "completion",
+			variant = "Variant A",
+			method = "talk",
+			source = reference("character:captain_rowan"),
+			sourceKind = "character",
+			keywords = "both",
+		},
+		{
+			type = "completion",
+			variant = "Variant B",
+			method = "talk",
+			source = reference("character:captain_rowan"),
+			sourceKind = "character",
+			keywords = "both",
+		},
+		{
 			type = "acquisition",
 			method = "item_read",
 			source = reference("item:healing_draught"),
@@ -312,6 +339,7 @@ return {
 		{
 			type = "variant",
 			variant = "Following resource",
+			journal = { "The letter needs:", "1 Seal", "1 Ribbon" },
 			experience = 0,
 			gold = 0,
 			repeatable = false,

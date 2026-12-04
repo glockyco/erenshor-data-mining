@@ -129,7 +129,8 @@ local FINISHES = {
 -- One route as the infobox reads it: who or what, then its conditions.
 -- `questKey` is the quest of the route. A route that is closed once its own quest is done is
 -- open once, which reads better than naming the quest on its own page.
-local function route(row, data, resource, questKey)
+-- `options` numbers the quest's options that the route belongs to, when it is not all of them.
+local function route(row, data, options, questKey)
 	local source = row.source and entity(row.sourceKind, row.source) or ""
 	local note = row.note and string.gsub(row.note, "^[%w_]+%.cs %- ", "") or nil
 	local text
@@ -186,10 +187,15 @@ local function route(row, data, resource, questKey)
 				.. "</span>"
 		)
 	end
-	-- A route of one quest resource names its option, as the reward rows do.
-	local option = optionIndex(row, data) or resource
-	if option then
-		table.insert(conditions, "option " .. tostring(option))
+	-- A route names the option of the quest it follows, or the options of its own quest it serves.
+	local followed = optionIndex(row, data)
+	if followed then
+		table.insert(conditions, "option " .. tostring(followed))
+	elseif options then
+		table.insert(
+			conditions,
+			(#options > 1 and "options " or "option ") .. mw.text.listToText(options)
+		)
 	end
 	if row.furniture then
 		table.insert(conditions, "with " .. entity("item", row.furniture) .. " placed")
@@ -221,7 +227,6 @@ local ROUTE_FIELDS = {
 	"notOwnedItem",
 	"blockedByQuest",
 	"requiredItem",
-	"variant",
 }
 
 -- A reference compares by its key and a list of references by its keys in order.
@@ -239,9 +244,19 @@ local function identity(value)
 	return table.concat(keys, "\n")
 end
 
-local function appendRoute(routes, row, data, resource)
+-- Routes that differ only by the option they serve are one route with several options. Routes
+-- that differ only by the copy of their character are one route in all the copies' zones.
+local function appendRoute(routes, row, data, option)
+	-- A character stands in its zones; an event or zone entry is its own zone.
+	local own = row.sourceKind == "zone" and row.source and { row.source } or nil
+	for _, zone in ipairs(row.zones or own or {}) do
+		if not routes.zoneSeen[zone.key] then
+			routes.zoneSeen[zone.key] = true
+			table.insert(routes.zones, zone)
+		end
+	end
 	-- Compare facts before rendering, since icon strip markers differ per call.
-	for _, existing in ipairs(routes.rows) do
+	for at, existing in ipairs(routes.rows) do
 		local same = true
 		for _, field in ipairs(ROUTE_FIELDS) do
 			if identity(existing[field]) ~= identity(row[field]) then
@@ -250,11 +265,26 @@ local function appendRoute(routes, row, data, resource)
 			end
 		end
 		if same then
+			local options = routes.options[at]
+			if option and options[#options] ~= option then
+				table.insert(options, option)
+			end
 			return
 		end
 	end
 	table.insert(routes.rows, row)
-	table.insert(routes.text, route(row, data, resource, routes.quest))
+	table.insert(routes.options, { option })
+end
+
+-- The routes as lines. A route that every one of the `count` options shares names no option.
+local function routeTexts(routes, data, count)
+	local out = {}
+	for at, row in ipairs(routes.rows) do
+		local options = routes.options[at]
+		out[at] =
+			route(row, data, #options > 0 and #options < count and options or nil, routes.quest)
+	end
+	return out
 end
 
 local function effect(kind, text)
@@ -265,13 +295,17 @@ local function quantity(count, reference)
 	return tostring(count) .. " × " .. entity("item", reference)
 end
 
--- Values that differ by quest resource carry "Option N"; equal values show once.
-local function combine(values, count)
-	local first, same, any = nil, true, false
+-- Values that differ by quest resource carry "Option N"; equal values show once. When any option
+-- has several lines, each label stands on its own line, so that an option's lines align under it.
+-- `label` names an option where the row has no label of its own, and `shared` leads a value
+-- that every option has.
+local function combine(values, count, label, shared)
+	local first, same, any, lines = nil, true, false, false
 	for index = 1, count do
 		local value = values[index]
 		if value ~= nil then
 			any = true
+			lines = lines or value:find("<br>", 1, true) ~= nil
 		end
 		if index == 1 then
 			first = value
@@ -283,12 +317,18 @@ local function combine(values, count)
 		return nil
 	end
 	if same then
-		return first
+		return (shared or "") .. first
 	end
 	local out = {}
 	for index = 1, count do
 		if values[index] ~= nil then
-			table.insert(out, "Option " .. tostring(index) .. ": " .. values[index])
+			table.insert(
+				out,
+				(label or "Option ")
+					.. tostring(index)
+					.. (lines and ":<br>" or ": ")
+					.. values[index]
+			)
 		end
 	end
 	return table.concat(out, "<br>")
@@ -334,9 +374,9 @@ function p.fields(args)
 		return nil, "Missing quest variant data: " .. key
 	end
 	local count = #variants
-	local starts = { rows = {}, text = {}, quest = key }
-	local finishes = { rows = {}, text = {}, quest = key }
-	local zones, zoneSeen, assigned = {}, {}, {}
+	local starts = { rows = {}, options = {}, zones = {}, zoneSeen = {}, quest = key }
+	local finishes = { rows = {}, options = {}, zones = {}, zoneSeen = {}, quest = key }
+	local zones, assigned = {}, {}
 	local bring, experience, gold, items, factions, unlocks, repeatable, onTurnIn, completes =
 		{}, {}, {}, {}, {}, {}, {}, {}, {}
 	local hasOtherCompletion, turnInRewards = false, false
@@ -422,17 +462,11 @@ function p.fields(args)
 		end
 		onTurnIn[index] = list(behavior)
 	end
-	for _, rowsOf in ipairs({ starts.rows, finishes.rows }) do
+	-- The quest is where it starts, or where it ends when nothing starts it.
+	for _, routes in ipairs({ starts, finishes }) do
 		if #zones == 0 then
-			for _, row in ipairs(rowsOf) do
-				-- A character stands in its zones; an event or zone entry is its own zone.
-				local own = row.sourceKind == "zone" and row.source and { row.source } or nil
-				for _, zone in ipairs(row.zones or own or {}) do
-					if not zoneSeen[zone.key] then
-						zoneSeen[zone.key] = true
-						table.insert(zones, entity("zone", zone))
-					end
-				end
+			for _, zone in ipairs(routes.zones) do
+				table.insert(zones, entity("zone", zone))
 			end
 		end
 	end
@@ -480,8 +514,8 @@ function p.fields(args)
 		image = image or FALLBACK_IMAGE,
 		imagecaption = caption,
 		zone = list(zones, ", "),
-		start = list(starts.text, "<br>or "),
-		turnin = list(finishes.text, "<br>or "),
+		start = list(routeTexts(starts, data, count), "<br>or "),
+		turnin = list(routeTexts(finishes, data, count), "<br>or "),
 		bring = combine(bring, count),
 		experience = combine(experience, count),
 		gold = combine(gold, count),
@@ -895,8 +929,29 @@ local function sourceRows(key, rows, zone)
 	end
 	table.sort(ordered, sourceOrder)
 	local identity = require("Module:Erenshor/ItemData/Provenance").identity
-	local shown, seen = {}, {}
+	-- Sources that read the same apart from a known chance are one line with the range of their
+	-- chances, such as two enemies of one name in one zone.
+	local merged, byPlace = {}, {}
 	for _, row in ipairs(ordered) do
+		local place = table.concat({
+			row.kind,
+			visibleSourceIdentity(row.source),
+			visibleSourceIdentity(row.zone),
+			row.chance > 0 and "chance" or "",
+		}, "|")
+		local first = byPlace[place]
+		if first then
+			first.low = math.min(first.low, row.chance)
+			first.high = math.max(first.high, row.chanceMax or row.chance)
+		else
+			row.low, row.high = row.chance, row.chanceMax or row.chance
+			byPlace[place] = row
+			merged[#merged + 1] = row
+		end
+	end
+	local shown, seen = {}, {}
+	for _, row in ipairs(merged) do
+		row.chance, row.chanceMax = row.low, row.high
 		local signature = sourceText(row, visibleSourceIdentity)
 		if not signature then
 			more = true
@@ -1070,6 +1125,25 @@ function p.renderStep(args)
 		.. "</div></div>"
 end
 
+-- The first sentence of a journal. A sentence that introduces a list, such as "The Ceremonial
+-- Flame requires:", takes the listed lines with it, because it says nothing without them.
+local function journalSummary(journal)
+	local first = journal[1]
+	local summary = first and mw.text.trim(first:match("^.-[.!?]%s") or first)
+	if summary and summary:sub(-1) == ":" then
+		-- Loaded data has no length, so the lines are walked.
+		local listed = {}
+		for at, line in ipairs(journal) do
+			line = mw.text.trim(line)
+			if at > 1 and line ~= "" then
+				listed[#listed + 1] = line
+			end
+		end
+		summary = summary .. " " .. table.concat(listed, ", ")
+	end
+	return summary
+end
+
 local function chainPart(rows)
 	local readItem, required, title, summary = nil, nil, nil, nil
 	local variants, gifts = {}, {}
@@ -1078,8 +1152,7 @@ local function chainPart(rows)
 			variants[#variants + 1] = row
 			title = title or row.resourceTitle
 			if not summary and row.journal then
-				local firstLine = row.journal[1]
-				summary = firstLine and (firstLine:match("^.-[.!?]%s") or firstLine)
+				summary = journalSummary(row.journal)
 			end
 		elseif row.type == "acquisition" and row.method == "item_read" then
 			readItem = readItem or row.source.key
@@ -1112,7 +1185,11 @@ local function chainPart(rows)
 		end
 		rewards[index] = list(parts, ", ") or "None"
 	end
-	return readItem or required, title, summary, combine(rewards, #variants)
+	-- The chain has no row label, so each reward line says what it is.
+	return readItem or required,
+		title,
+		summary,
+		combine(rewards, #variants, "Reward option ", "Reward: ")
 end
 
 function p.renderChain(args)
@@ -1157,7 +1234,7 @@ function p.renderChain(args)
 			.. (active and " <small>(this page)</small>" or "")
 			.. "<br>"
 			.. Args.resolve(args, "summary " .. key, mw.text.nowiki(summary or ""))
-			.. (reward and "<br><small>Reward: " .. reward .. "</small>" or "")
+			.. (reward and "<br><small>" .. reward .. "</small>" or "")
 			.. "</div></li>"
 	end
 	out[#out + 1] = "</ol>"

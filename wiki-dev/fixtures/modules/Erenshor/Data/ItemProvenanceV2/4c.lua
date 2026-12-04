@@ -10,7 +10,7 @@ return {
 				{
 					["kind"] = "character_drop",
 					["place_set_key"] = "fixture:2",
-					["probability_min"] = 20,
+					["probability_min"] = 5,
 					["source_stable_key"] = "character:dire_wolf_young",
 				},
 				{

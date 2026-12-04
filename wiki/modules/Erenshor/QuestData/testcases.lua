@@ -145,6 +145,8 @@ function p.run()
 		"keyword in the game's style"
 	)
 	contains(eye.zone, 'data-erenshor-key="zone:hidden"', "zone of the giver")
+	contains(eye.zone, 'data-erenshor-key="zone:PortAzure"', "zone of the giver's second copy")
+	absent(eye.start, "<br>or ", "copies of one giver are one route")
 	contains(eye.turnin, 'data-erenshor-quest-method="item_turnin"', "turn-in route")
 	contains(eye.bring, "1 × ", "required quantity")
 	if eye.experience ~= "155" then
@@ -260,6 +262,14 @@ function p.run()
 		"Return the letter.",
 	}, "current part of quest chain")
 	absent(timeline, "Its seal will tell", "uses only the first sentence")
+	contains(
+		QuestData.renderChain({ stablekey = "quest:shared-line-a" }),
+		"The letter needs: 1 Seal, 1 Ribbon",
+		"a first sentence that introduces a list takes the list with it"
+	)
+	contains(timeline, "<small>Reward option 1: ", "each reward line of the chain names its option")
+	contains(timeline, "<br>Reward option 2: None</small>", "the second option has its own line")
+	contains(timeline, "<small>Reward: ", "a reward that every option shares names no option")
 	absent(
 		QuestData.renderChain({ stablekey = "quest:a skeleton eye for alyssa fearnon" }),
 		"erenshor-quest-chain",
@@ -275,17 +285,21 @@ function p.run()
 		"Captain Rowan",
 		"sells it",
 		"Dire Wolf",
-		"drops it (20%)",
+		"drops it (5% to 20%)",
 		"Alexander Farland",
 		"Alyssia Fearnon",
 		"See all sources",
 	}, "local sources, then vendors in order of distance")
 	absent(sources, "Candlekeeper", "at most four unique sources")
-	contains(sources, 'data-erenshor-key="character:dire_wolf_alpha"', "first identical drop kept")
+	contains(
+		sources,
+		'data-erenshor-key="character:dire_wolf_alpha"',
+		"the likelier same-name drop is kept"
+	)
 	absent(
 		sources,
 		'data-erenshor-key="character:dire_wolf_young"',
-		"same-page copy does not repeat"
+		"a same-name source in the same zone joins the line with its chance"
 	)
 	local mixed = QuestData.renderStep({
 		stablekey = step.stablekey,
@@ -295,7 +309,7 @@ function p.run()
 	})
 	inOrder(mixed, {
 		"<i>Skeleton Eye:</i>",
-		"drops it (20%)",
+		"drops it (5% to 20%)",
 		"<i>Shared Item Fixture:</i>",
 	}, "items with different sources get a named list each")
 	local shared = QuestData.renderStep({
@@ -390,6 +404,11 @@ function p.run()
 	contains(swordGate, 'data-erenshor-key="quest:magical_sword"', "second variant gate")
 	contains(swordGate, "option 2", "second variant gate keeps its option")
 	absent(swordGate, 'data-erenshor-key="quest:catfordeer"', "second gate does not leak")
+	local _, shared = variants.turnin:gsub("%[both%]", "")
+	if shared ~= 1 then
+		error("a route that both options share shows once, got " .. shared, 0)
+	end
+	absent(routeWith(variants.turnin, "[both]"), "option", "a route of every option names none")
 	contains(
 		variants.onturnin,
 		'data-erenshor-quest-effect="once-per-spawn"',
@@ -406,7 +425,8 @@ function p.run()
 		'data-erenshor-quest-effect="recipient-attackable"',
 		"holder vulnerability"
 	)
-	local first = string.match(variants.onturnin, "Option 1: (.-)<br>Option 2")
+	-- An option with several lines puts every label of the row on its own line.
+	local first = string.match(variants.onturnin, "Option 1:<br>(.-)<br>Option 2:<br>")
 	absent(first, "recipient-attackable", "dead holder cannot be attacked")
 	contains(
 		variants.completes,
