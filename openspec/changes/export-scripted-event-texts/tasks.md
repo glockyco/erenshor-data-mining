@@ -2,8 +2,8 @@
 
 ## 1. Export
 
-- [ ] 1.1 Add `ScriptedTextListener` and `ScriptedTextRecord`, register the listener, and mark the scripted text fields as captured by it in `field-coverage.json`. Verify that `uv run erenshor extract export` passes the coverage gate and that the raw `ScriptedTexts` table holds the nine Bellwain statue lines in order.
-- [ ] 1.2 Add `IgnoresPastData` to `SpawnPointRecord` and `SpawnPointListener`, and mark the field as captured. Verify in the raw database that the five Secluded Sanctuary event spawn points have it set and an ordinary spawn point does not.
+- [x] 1.1 Add `ScriptedTextListener` and `ScriptedTextRecord`, register the listener, and mark the scripted text fields as captured by it in `field-coverage.json`. Verify that `uv run erenshor extract export` passes the coverage gate and that the raw `ScriptedTexts` table holds the nine Bellwain statue lines in order.
+- [x] 1.2 Add `IgnoresPastData` to `SpawnPointRecord` and `SpawnPointListener`, and mark the field as captured. Verify in the raw database that the five Secluded Sanctuary event spawn points have it set and an ordinary spawn point does not.
 
 ## 2. Clean build
 

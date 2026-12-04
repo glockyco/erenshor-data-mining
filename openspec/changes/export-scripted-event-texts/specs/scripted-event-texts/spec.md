@@ -6,17 +6,17 @@ Records the text that scene scripts show the player in the chat, with the scene 
 
 ### Requirement: The export records the text of scene scripts
 
-The export SHALL record every player-visible text field of a scene script that the field coverage marks as scripted text, line by line in the order the script keeps, with its scene, scene object, script and field. A script field that the coverage marks as scripted text and that the listener does not read SHALL fail the export.
+The export SHALL record every player-visible text field of a scene script that the field coverage marks as captured by the scripted text listener, line by line in the order the script keeps, with its scene, scene object, script and field. A game update that adds, renames or retypes a text field of these scripts SHALL fail the export before Unity scans.
 
 #### Scenario: The Bellwain statue speaks
 
 - **WHEN** the export scans `SummerEvent`
 - **THEN** the raw database holds the nine lines of `AngelScript.Shouts` in their order, each with the statue's scene object
 
-#### Scenario: A coverage entry has no reader
+#### Scenario: A game update renames a text field
 
-- **WHEN** the field coverage marks `NPCPhaseShift.ShoutLine` as scripted text and no listener reads it
-- **THEN** the export fails before Unity scans and names the field
+- **WHEN** a game update renames `NPCPhaseShift.ShoutLine`
+- **THEN** the field coverage gate fails before Unity scans and names the field
 
 ### Requirement: The clean database ties each text to its context
 

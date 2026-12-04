@@ -615,6 +615,20 @@ public static class ExportListenerRegistry
                         new AuthoredSimListener(context.Database, context.CharacterKeyResolver)
                     )
             ),
+            new(
+                "scriptedtexts",
+                "Scripted Texts",
+                ExportScanChannel.Component,
+                new[] { "characters", "objecthierarchy" },
+                context =>
+                    context.RegisterComponentListener<MonoBehaviour>(
+                        new ScriptedTextListener(
+                            context.Database,
+                            context.CharacterKeyResolver,
+                            context.ObjectHierarchy
+                        )
+                    )
+            ),
         }.AsReadOnly();
 
     public static IReadOnlyList<ExportListenerDefinition> Definitions => _definitions;

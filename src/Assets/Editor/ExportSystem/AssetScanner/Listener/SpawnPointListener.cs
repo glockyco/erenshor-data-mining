@@ -129,6 +129,7 @@ public class SpawnPointListener : IAssetScanListener<SpawnPoint>
             Staggerable = spawnPoint.staggerable,
             StaggerMod = spawnPoint.staggerMod,
             NightSpawn = spawnPoint.NightSpawn,
+            IgnoresPastData = spawnPoint.SpawnPointIgnoresPastData,
             PatrolPoints =
                 spawnPoint.PatrolPoints != null
                     ? string.Join(", ", spawnPoint.PatrolPoints.Select(t => t.position.ToString()))

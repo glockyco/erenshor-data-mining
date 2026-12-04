@@ -4010,9 +4010,9 @@
         "type": "System.Int32"
       },
       "SpawnPointIgnoresPastData": {
-        "by": null,
-        "reason": "save-state replay switch used when restoring SpawnPointSaveData respawn timers, not spawn identity",
-        "status": "ignored",
+        "by": "SpawnPointListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.Boolean"
       },
       "SpawnUponQuestComplete": {
@@ -5958,15 +5958,15 @@
         "type": "CastSpell"
       },
       "PromptOnSpawn": {
-        "by": null,
-        "reason": "flavor text",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "PromptOnCast": {
-        "by": null,
-        "reason": "flavor text",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "Breath": {
@@ -9608,9 +9608,9 @@
     },
     "MemorySphere": {
       "Lore": {
-        "by": null,
-        "reason": "Combat mechanics, presentation, or runtime state outside the serialized activation references. Gate rules are pinned by CodeFacts.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "Memory": {
@@ -9714,9 +9714,9 @@
         "type": "System.Collections.Generic.List`1<UnityEngine.GameObject>"
       },
       "Emote": {
-        "by": null,
-        "reason": "Combat mechanics, presentation, or runtime state outside the serialized activation references. Gate rules are pinned by CodeFacts.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "EnableOnQuestComplete": {
@@ -9792,9 +9792,9 @@
         "type": "System.Boolean"
       },
       "ShoutLine": {
-        "by": null,
-        "reason": "Presentation, combat effects, or runtime encounter state outside the damage-release proof. CharacterDamageReleaseListener validates each consumed field shape.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "TeachSpells": {
@@ -9820,9 +9820,9 @@
     },
     "NPCShoutListener": {
       "KeyWord": {
-        "by": null,
-        "reason": "Combat mechanics, presentation, or runtime state outside the serialized activation references. Gate rules are pinned by CodeFacts.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "MySpawn": {
@@ -9832,9 +9832,9 @@
         "type": "SpawnPoint"
       },
       "Responses": {
-        "by": null,
-        "reason": "Combat mechanics, presentation, or runtime state outside the serialized activation references. Gate rules are pinned by CodeFacts.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.Collections.Generic.List`1<System.String>"
       },
       "TriggerQuest": {
@@ -9912,9 +9912,9 @@
     },
     "ReliquaryFiend": {
       "Shouts": {
-        "by": null,
-        "reason": "Combat mechanics, presentation, or runtime state outside the serialized activation references. Gate rules are pinned by CodeFacts.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.Collections.Generic.List`1<System.String>"
       }
     },
@@ -10319,9 +10319,9 @@
         "type": "UnityEngine.AudioClip"
       },
       "Shouts": {
-        "by": null,
-        "reason": "puzzle completion dialogue, not an activation reference",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.Collections.Generic.List`1<System.String>"
       },
       "TheBellwains": {
@@ -10413,15 +10413,15 @@
         "type": "UnityEngine.AudioClip"
       },
       "SpawnText": {
-        "by": null,
-        "reason": "Presentation message.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       },
       "AlertMsg": {
-        "by": null,
-        "reason": "Presentation message.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.String"
       }
     },
@@ -10581,9 +10581,9 @@
         "type": "System.Int32"
       },
       "AngerLines": {
-        "by": null,
-        "reason": "Combat shouts.",
-        "status": "ignored",
+        "by": "ScriptedTextListener",
+        "reason": null,
+        "status": "captured",
         "type": "System.Collections.Generic.List`1<System.String>"
       },
       "FrostBeam": {

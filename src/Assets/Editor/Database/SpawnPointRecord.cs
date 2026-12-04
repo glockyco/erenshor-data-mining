@@ -28,6 +28,12 @@ public class SpawnPointRecord
     public bool Staggerable { get; set; }
     public float StaggerMod { get; set; }
     public bool NightSpawn { get; set; }
+
+    /// <summary>
+    /// The game skips the saved respawn timer, so the spawn starts over each time you
+    /// enter the zone.
+    /// </summary>
+    public bool IgnoresPastData { get; set; }
     public string? PatrolPoints { get; set; }
     public bool LoopPatrol { get; set; }
     public float RandomWanderRange { get; set; }

@@ -589,6 +589,7 @@ public static class ExportBatch
                 Staggerable = false,
                 StaggerMod = 0f,
                 NightSpawn = false,
+                IgnoresPastData = false,
                 PatrolPoints = null,
                 LoopPatrol = false,
                 RandomWanderRange = 0f,
