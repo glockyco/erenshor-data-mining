@@ -174,6 +174,7 @@
 - [x] 7.1 Propose the change from design D3, step 3. Verify: `openspec validate --strict` passes.
   - Done on 2026-10-11: steps 2 and 3 share `publish-wiki-data-views` (task 6.3). Each of its slices publishes one view and replaces the tables that the view covers.
 - [ ] 7.2 Complete `publish-wiki-data-views`, including the deletion of the vendor script and its module and tests (design D3, step 3). Verify: every table that design D3 lists renders from a view template, no file refers to `vendor_inventory_tables`, and the change is archived.
+- [ ] 7.3 Apply the data shape rules of design D1 and the budgets of D8 to the live data: split `Links` by the size-based rule under a new title and move its readers, and add the part and total budgets to `wiki generate-lua`. Verify: a page loads only the `Links` parts it links into, generation fails above each budget, and the live data's total size is recorded.
 
 ## 8. Step 4: convert the articles
 

@@ -11,7 +11,7 @@ These tasks describe future implementation. This design-only assignment performs
 
 ## 2. feat(wiki): Render complete identity-based items
 
-- [ ] 2.1 Generate `Data/ItemsV2` and versioned shards with canonical provenance IDs and full item details. Keep live data module structures unchanged and document schemas for editor-written readers.
+- [ ] 2.1 Generate `Data/ItemsV2` and its parts with canonical provenance IDs and full item details, split by size under the part budget. Store each character's placements once with a per-zone summary and reference them from item sources by character key, with no coordinates or unread identity keys. Keep live data module structures unchanged and document schemas for editor-written readers. Verify: no location list appears in more than one module, and the item data's total size is recorded against the total budget.
 - [ ] 2.2 Add `Template:ItemData`, its stylesheet and `Module:Erenshor/ItemData` with explicit `render(frame)` and missing-identity diagnostics. Centralize labels and mechanic wording in repository renderers rather than Python or articles.
 - [ ] 2.3 Implement the exact additive owned-field allowlist, unsupported-parameter and covered-note tracking, `ItemData/SourceNote`, and category explanations. Never permit factual overrides.
 - [ ] 2.4 Reuse/refactor details formatting while keeping legacy parameter entry points compatible. Preserve all quality, hover and effect-details DOM selectors and multi-root card identity. Add no right-click-for-details behavior.

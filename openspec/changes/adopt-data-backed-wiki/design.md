@@ -45,7 +45,9 @@ A game update then deploys data pages and creates stubs for new entities. It edi
 Rules for data pages:
 
 - Never change the structure of a live data page in place. Publish the new structure under a new title, move the readers to it, then remove the old page.
-- Each data module stays under the page size limit and is split into shards when it grows.
+- Each fact has one home in the data modules, and other records refer to it by stable key. A spawn location belongs to its character. Item sources name the character with the rate and conditions, and readers take the zone from the character. Copies multiply the bytes, every revision on each game update, and the pages that a moved spawn re-renders.
+- Data modules hold what pages render. The wiki says where something spawns, as one line per zone with the number of spawn points and a link to the map, and the interactive map holds the points. Coordinates, internal identity keys and fields that no module reads stay out of wiki data.
+- One splitting rule for every dataset: a module splits by stable-key hash prefix until each part fits the part budget of D8, as `wiki_lua/characters.py` does. A page loads only the parts of the entities it shows. A lookup that many pages read, such as `Links`, splits the same way, so that a change re-renders only the pages that use the changed part.
 - After a data deploy, MediaWiki's job queue re-renders every page that uses a changed module. `wiki refresh-embedded` forces it when a check must see the new render at once.
 
 Alternatives considered:
@@ -174,9 +176,11 @@ Alternatives considered:
 - Sandbox many pages at once with `templatesandboxprefix`. Rejected: it needs copies of each page written on the wiki first.
 - Rely on the local MediaWiki stack. Rejected: it loads a fixture of every data module that the code reads, so it cannot see a module that is missing live. That gap hid the `Data/Zones` failure.
 
-### D8. Size limit at generation
+### D8. Size limits at generation
 
 `wiki generate-lua` compares the UTF-8 size of each module with `max_page_bytes` in the `[global.mediawiki]` section of `config.toml`, 4,194,304 bytes for erenshor.wiki.gg (the `maxarticlesize` that the wiki reports). It fails with the module name and size when a module is larger. Without this check, the deploy would fail only after it had written the earlier pages of the run.
+
+It also fails when the parts of a split dataset exceed its part budget, or when all data modules together exceed the total budget in the same configuration section. A part budget comes from measured Lua memory and time on the heaviest page that loads the dataset, with at least 25 percent headroom. The total budget bounds what each game update adds to the wiki's revision history, so a dataset that grows past it needs a reviewed reason, not a raised number.
 
 ### D9. Where the plan is written
 
