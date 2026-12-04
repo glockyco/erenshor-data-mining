@@ -88,13 +88,15 @@ The wiki publishes it as the dataset `Prerequisites` in the declared format of `
 
 ### D6. One wording for requirements on the wiki
 
-`Module:Erenshor/Requirement` words a gate and a prerequisite: one table of wordings by predicate and relation, one function for a list of gates, one for a prerequisite with its reason. It takes the declared gate format.
+`Module:Erenshor/Requirement` words a condition of a gate and the reason of a prerequisite: one table of wordings by predicate, one by relation. It takes the declared gate format.
 
 - Quest pages use it in this change.
-- `ItemData/Provenance` moves its condition wording into it in this change, because its gates already have the declared format.
-- `ZoneRoster`, `VendorStock` and the progression view keep their data shapes until their datasets next change format, and then move. Tasks in `publish-wiki-data-views` and `publish-wiki-progression-graph` record this, so the wording is not forked again meanwhile: a wording that changes before then changes in `Requirement` and is copied by none.
+- `ItemData/Provenance` takes from it every condition that other page kinds can have, in this change, because its gates already have the declared format. It keeps the wording of the conditions that only item facts have: quality, formula, route, replenishment and zone of use.
+- `QuestData` takes the words for the conditions of a quest's routes from it in this change. The routes keep their fields until the quest data takes the declared format.
+- `ZoneRoster` and `VendorStock` keep their data shapes until their datasets next change format, and then move. A task in `publish-wiki-data-views` records this.
+- The progression view prints sentences that the generator writes in Python, so it has no Lua wording to move. Whether those sentences and `Requirement` should share one source is left to `publish-wiki-progression-graph`, which owns the view.
 
-The Python wording table of `erenshor progression show` stays, because it serves the command line. A test compares its wordings for the shared relations with the Lua table's, read from one fixture.
+Generation accepts only the relations that `Requirement` has a reason for, and a test compares the two lists. A new relation in the graph then fails generation and not a page.
 
 ### D7. What a page shows
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from erenshor.application.wiki_lua.datasets import key_hash
 from erenshor.application.wiki_lua.lua_writer import module_text
 from erenshor.application.wiki_lua.prerequisites import prerequisite_modules
@@ -121,3 +123,11 @@ def test_changing_one_prerequisite_changes_only_the_parts_of_its_two_steps() -> 
         "Prerequisites/" + index.split(f'["quest:{number}"] = "', 1)[1].split('"', 1)[0] + ".lua" for number in (6, 7)
     }
     assert set(before) == set(after)
+
+
+def test_a_relation_without_a_wording_fails_generation() -> None:
+    repository = _repository(
+        quest_second=(ProgressionPrerequisite("quest:first", 0, (ProgressionLink("new", "item:stone"),)),)
+    )
+    with pytest.raises(ValueError, match=r"no wording for the relations \['new'\] of quest:"):
+        prerequisite_modules(repository, KNOWN, part_budget=100_000)

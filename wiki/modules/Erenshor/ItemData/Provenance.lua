@@ -1,6 +1,6 @@
 local Format = require("Module:Erenshor/Format")
 local GameData = require("Module:Erenshor/GameData")
-local Link = require("Module:Erenshor/Link")
+local Requirement = require("Module:Erenshor/Requirement")
 local Quality = require("Module:Erenshor/Item/Quality")
 
 local p = {}
@@ -40,19 +40,8 @@ local LABELS = {
 }
 local USE_LABELS =
 	{ item_drop = "Can yield", spell_created = "Creates", item_conversion = "Converts to" }
-local PREDICATES = {
-	quest_done = "Requires",
-	quest_not_done = "Only before",
-	item_held = "Requires",
-	key_held = "Requires",
-	room_furnished = "Requires the",
-	encounter_won = "Requires defeating",
-	spoken_word = "Say",
-	never = "Never",
-	time_of_day = "Time",
-	actor_level = "Requires level",
-	actor_class = "Class",
-	item_not_owned = "Only if you don't have",
+-- The conditions that only item facts have. Module:Erenshor/Requirement words every other condition.
+local ITEM_PREDICATES = {
 	source_replenishment = "Replenishes while open",
 	route = "Route",
 	quality = "Quality",
@@ -132,30 +121,7 @@ local function number(v)
 	return string.format("%.12g", v)
 end
 
--- The link to a key's page, or its plain name when it has no page.
-local function identity(key)
-	if key == nil or key == "" then
-		return ""
-	end
-	local prefix = tostring(key):match("^([^:]+):")
-	local kind = ({ spell = "ability", skill = "ability", stance = "ability" })[prefix] or prefix
-	if
-		kind == "item"
-		or kind == "ability"
-		or kind == "character"
-		or kind == "quest"
-		or kind == "zone"
-		or kind == "class"
-		or kind == "faction"
-	then
-		local name = GameData.name(key)
-		if name ~= nil then
-			return Format.escape(name)
-		end
-		return Link.render({ kind = kind, stablekey = key })
-	end
-	return ""
-end
+local identity = Requirement.identity
 
 local function interval(minimum, maximum)
 	if minimum == nil and maximum == nil then
@@ -227,21 +193,7 @@ local function conditionRange(condition)
 		end
 		return ""
 	end
-	local closed = condition.minimum_inclusive ~= false and condition.maximum_inclusive ~= false
-	if minimum ~= nil and maximum ~= nil and closed then
-		return minimum == maximum and number(minimum)
-			or (number(minimum) .. "–" .. number(maximum))
-	end
-	local parts = {}
-	if minimum ~= nil then
-		parts[#parts + 1] = condition.minimum_inclusive == false and ("above " .. number(minimum))
-			or (number(minimum) .. " or higher")
-	end
-	if maximum ~= nil then
-		parts[#parts + 1] = condition.maximum_inclusive == false and ("below " .. number(maximum))
-			or (number(maximum) .. " or lower")
-	end
-	return table.concat(parts, " and ")
+	return Requirement.range(condition)
 end
 
 local PHASE_GROUPS = {
@@ -252,74 +204,27 @@ local PHASE_GROUPS = {
 	mechanic_parameter = "parameters",
 }
 
-local function accountConditionText(condition, phase)
-	if
-		condition.actor ~= "account"
-		or condition.reference_stable_key ~= "account_state:reliquary_claimed"
-		or (condition.value ~= "true" and condition.value ~= "false")
-		or phase ~= "availability"
-	then
-		error("Unsupported ItemData account condition", 2)
-	end
-	return condition.value == "true" and "Requires a claimed Reliquary"
-		or "Only before claiming your Reliquary"
-end
-
--- `gate` holds the gate key and the phase of the condition. A mechanism parameter is its own gate.
-local function conditionText(condition, gate, fact)
-	local phase = gate.phase or "availability"
-	local account = condition.predicate == "account_state"
-	local spoken = condition.predicate == "spoken_word"
-	local text = account and accountConditionText(condition, phase)
-		or PREDICATES[condition.predicate]
+local function itemConditionText(condition, gate, phase)
+	local text = ITEM_PREDICATES[condition.predicate]
 	if text == nil then
-		error("Unsupported ItemData condition: " .. tostring(condition.predicate), 2)
+		error("Unsupported ItemData condition: " .. tostring(condition.predicate), 3)
 	end
-	if gate.gate_key == "result_quality" and not account then
+	if gate.gate_key == "result_quality" then
 		text = "Result quality"
 	end
-	if gate.gate_key == "enhanced_quality" and not account then
+	if gate.gate_key == "enhanced_quality" then
 		text = "Improved result quality"
 	end
-	if condition.reference_stable_key and not (account or spoken) then
+	if condition.reference_stable_key then
 		text = text .. " " .. identity(condition.reference_stable_key)
 	end
-	if
-		condition.predicate == "room_furnished"
-		and condition.reference_slot
-		and condition.reference_slot ~= ""
-	then
-		text = text .. " in room " .. escape(condition.reference_slot)
-	end
-	if condition.predicate == "actor_level" then
-		text = (
-			({
-				player = "Requires",
-				sim = "Requires simulated player",
-				sim_player = "Requires simulated player",
-				enemy = "Requires enemy",
-			})[condition.actor] or escape(words(condition.actor))
-		) .. " level"
-	elseif condition.predicate == "actor_class" then
-		local actor = ({
-			player = "Player",
-			sim = "Simulated player",
-			sim_player = "Simulated player",
-			enemy = "Enemy",
-		})[condition.actor]
-		if actor == nil then
-			error("Unsupported ItemData class actor: " .. tostring(condition.actor), 2)
-		end
-		local reference = identity(condition.reference_stable_key)
-		text = condition.actor == "player" and ("Requires the " .. reference .. " class")
-			or ("Requires a simulated player of class " .. reference)
-	elseif condition.actor and not account then
+	if condition.actor then
 		text = text .. " for " .. escape(words(condition.actor))
 	end
 	if condition.predicate == "formula_operand" then
 		text = FORMULAS[condition.value]
 		if text == nil then
-			error("Unsupported ItemData formula: " .. tostring(condition.value), 2)
+			error("Unsupported ItemData formula: " .. tostring(condition.value), 3)
 		end
 	elseif
 		condition.predicate == "route"
@@ -334,22 +239,13 @@ local function conditionText(condition, gate, fact)
 	elseif condition.predicate == "quality" and condition.value then
 		local quality = QUALITY_NAMES[string.lower(condition.value)]
 		if quality == nil then
-			error("Unsupported ItemData quality: " .. tostring(condition.value), 2)
+			error("Unsupported ItemData quality: " .. tostring(condition.value), 3)
 		end
 		text = text .. ": " .. quality
-	elseif condition.predicate == "room_furnished" and condition.value then
-		text = text .. ": " .. escape(condition.value)
-	elseif spoken then
-		text = 'Say "' .. escape(condition.value) .. '" at the wall'
-	elseif condition.value and not account then
-		if condition.predicate ~= "time_of_day" then
-			error("Unsupported ItemData condition value: " .. tostring(condition.predicate), 2)
-		end
-		text = condition.value == "day" and "Only during the day (6 AM to 10 PM)"
-			or condition.value == "night" and "Only at night (10 PM to 6 AM)"
-			or error("Unsupported ItemData time", 2)
+	elseif condition.value then
+		error("Unsupported ItemData condition value: " .. tostring(condition.predicate), 3)
 	end
-	local range = account and "" or conditionRange(condition)
+	local range = conditionRange(condition)
 	if range ~= "" then
 		text = text .. " " .. range
 		if PERCENT_FORMULAS[condition.value] then
@@ -368,19 +264,15 @@ local function conditionText(condition, gate, fact)
 		quality = string.gsub(quality, " to Improved %+", " to +")
 		local article = string.match(quality, "^[AEIOU]") and "an" or "a"
 		text = "Requires " .. article .. " " .. quality .. " item"
-	elseif condition.predicate == "room_furnished" and not condition.reference_slot then
-		text = text .. " in its room"
-	elseif
-		(condition.predicate == "item_held" or condition.predicate == "key_held")
-		and condition.minimum
-		and condition.minimum > 1
-	then
-		text = PREDICATES[condition.predicate]
-			.. " "
-			.. identity(condition.reference_stable_key)
-			.. " ×"
-			.. number(condition.minimum)
 	end
+	return text
+end
+
+-- `gate` holds the gate key and the phase of the condition. A mechanism parameter is its own gate.
+local function conditionText(condition, gate, fact)
+	local phase = gate.phase or "availability"
+	local text = Requirement.condition(condition, phase)
+		or itemConditionText(condition, gate, phase)
 	if
 		fact
 		and condition.predicate == "quest_not_done"

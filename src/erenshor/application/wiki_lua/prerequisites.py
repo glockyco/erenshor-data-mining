@@ -14,6 +14,31 @@ if TYPE_CHECKING:
     from erenshor.domain.value_objects.progression import ProgressionNode, ProgressionPrerequisite
 
 
+# The relations that `Module:Erenshor/Requirement` has a wording for. A relation outside this list
+# fails generation, so that a page never meets a reason it cannot word.
+REASON_RELATIONS = frozenset(
+    {
+        "required item",
+        "held",
+        "key",
+        "planning slot",
+        "read",
+        "barrier",
+        "turn in to",
+        "talk to",
+        "defeat",
+        "hear",
+        "enter",
+        "zone line",
+        "quest done",
+        "quest active",
+        "after",
+        "event",
+        "started",
+    }
+)
+
+
 class PrerequisiteRepository(Protocol):
     """The derived prerequisites of the progression graph and the names of its nodes."""
 
@@ -38,6 +63,9 @@ def prerequisite_modules(
         return (node.tier or 0, node.name, node.stable_key)
 
     def encoded(entry: ProgressionPrerequisite) -> dict[str, object]:
+        unworded = sorted({link.relation for link in entry.links} - REASON_RELATIONS)
+        if unworded:
+            raise ValueError(f"Prerequisites: no wording for the relations {unworded} of {entry.stable_key}")
         return {
             "key": entry.stable_key,
             "reasons": [{"relation": link.relation, "key": link.via_stable_key} for link in entry.links],

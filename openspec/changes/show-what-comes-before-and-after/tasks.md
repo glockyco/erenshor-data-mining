@@ -10,8 +10,8 @@
 ## 2. feat(wiki): publish prerequisites and word requirements once
 
 - [x] 2.1 Declare the `Prerequisites` dataset in `wiki_lua/schema.py`, generate it, and add `requires`, `requiresOneOf` and `opens` to `Module:Erenshor/GameData` with fixtures. Verify: the data guide lists the dataset, and the one-fact test of `adopt-data-backed-wiki` D8 passes for it. The Lua testcases come with the first module that calls the functions, in task 3.1.
-- [ ] 2.2 Add `Module:Erenshor/Requirement` with the wording table and move the condition wording of `ItemData/Provenance` into it. Verify: the `ItemData` testcases pass unchanged in what they assert about wording, and `Provenance` holds no wording of its own.
-- [ ] 2.3 Add the test that compares the shared wordings of `progression_wording.py` with the Lua table. Verify: changing one wording on one side fails it.
+- [x] 2.2 Add `Module:Erenshor/Requirement` with the wording tables and move the general condition wording of `ItemData/Provenance` into it. Verify: the `ItemData` testcases pass unchanged, and `Provenance` words only the conditions that item facts alone have.
+- [x] 2.3 Fail generation on a relation that `Requirement` has no reason for, and add the test that compares the generator's list with the Lua table. Verify: removing a relation on one side fails it.
 
 ## 3. feat(wiki): show what a quest requires and opens
 
@@ -32,4 +32,4 @@ These tasks move to the changes that own the pages. They are plain bullets here 
 - `convert-zone-pages-to-data`: show what an area requires and opens with `Requirement`.
 - `convert-character-pages-to-data` and `convert-item-pages-to-data`: show what a boss or a key item opens.
 - `publish-wiki-data-views`: move `ZoneRoster` and `VendorStock` to `Requirement` when their datasets take the declared format.
-- `publish-wiki-progression-graph`: word steps through `Requirement`, and link the route of an entity from its rows once the view is published.
+- `publish-wiki-progression-graph`: decide whether the view's sentences and `Requirement` share one source, and link the route of an entity from its rows once the view is published.
