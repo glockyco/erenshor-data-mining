@@ -1,24 +1,43 @@
-"""How a generated wiki dataset is declared, encoded and split into data modules.
+"""How a generated wiki dataset is declared, encoded, checked and split into data modules.
 
 A dataset is an index module and its parts. The index maps each key to its part, and a part holds the
 records of its keys under ``byKey`` beside the tables its records share. `schema.py` holds the declarations.
+Each field declares its meaning, which the index's opening comment and the data guide show.
 """
 
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from erenshor.application.wiki_lua.lua_writer import module_text
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Mapping
+    from collections.abc import Callable, Collection, Iterator, Mapping
 
+# One line of plain text, which a renderer shows as it is.
 TEXT = "text"
+# Text that the game itself shows, with its line breaks and Unity rich-text tags, which renderers convert.
+GAME_TEXT = "game text"
 NUMBER = "number"
 BOOLEAN = "boolean"
+# A stable key that the link catalog or the names of its part name.
 KEY = "stable key"
+# The stable key of an entity or of a game mechanism, such as mechanic:auction_house or water:<scene>.
+# A renderer names an entity through the link catalog and words a mechanism itself.
+IDENTITY = "identity"
+_NAMED = frozenset({KEY})
+
+_WIKI_MARKUP = re.compile(r"\[\[|\]\]|\{\{|\}\}")
+_HTML = re.compile(r"[<>]")
+_LINE_BREAK = re.compile(r"[\r\n]")
+DATA_ROOT = "Module:Erenshor/Data/"
+
+
+class DatasetError(ValueError):
+    """Raised when a declaration or a record breaks the declared format."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,6 +50,7 @@ class Field:
 
     name: str
     type: str | Record
+    meaning: str = ""
     lists: int = 0
     default: object = None
 
@@ -45,7 +65,7 @@ class Record:
         declared = {field.name: field for field in self.fields}
         unknown = sorted(set(values) - set(declared))
         if unknown:
-            raise ValueError(f"{self.name}: undeclared fields {unknown}")
+            raise DatasetError(f"{self.name}: undeclared fields {unknown}")
         record: dict[str, object] = {}
         for field in self.fields:
             value = values.get(field.name)
@@ -56,36 +76,59 @@ class Record:
                 record[field.name] = encoded
         return record
 
-    def keys(self, record: Mapping[str, object]) -> Iterator[str]:
-        """Yield every stable key that an encoded record refers to."""
+    def keys(self, record: Mapping[str, object], types: frozenset[str] = frozenset({KEY, IDENTITY})) -> Iterator[str]:
+        """Yield every stable key and identity that an encoded record refers to, or only those of `types`."""
         for field in self.fields:
             if field.name in record:
-                yield from _keys(field, record[field.name], field.lists)
+                yield from _keys(field, record[field.name], field.lists, types)
 
 
 def _encode(owner: str, field: Field, value: object, lists: int) -> object:
     if lists:
         if not isinstance(value, (list, tuple)):
-            raise ValueError(f"{owner}.{field.name}: expected a list")
+            raise DatasetError(f"{owner}.{field.name}: expected a list")
         return [_encode(owner, field, item, lists - 1) for item in value]
     if isinstance(field.type, Record):
         if not isinstance(value, dict):
-            raise ValueError(f"{owner}.{field.name}: expected a record")
+            raise DatasetError(f"{owner}.{field.name}: expected a record")
         return field.type.encode(value)
-    expected: tuple[type, ...] = {TEXT: (str,), KEY: (str,), NUMBER: (int, float), BOOLEAN: (bool,)}[field.type]
+    expected: tuple[type, ...] = {
+        TEXT: (str,),
+        GAME_TEXT: (str,),
+        KEY: (str,),
+        IDENTITY: (str,),
+        NUMBER: (int, float),
+        BOOLEAN: (bool,),
+    }[field.type]
     if not isinstance(value, expected) or (field.type == NUMBER and isinstance(value, bool)):
-        raise ValueError(f"{owner}.{field.name}: expected {field.type}, not {value!r}")
+        raise DatasetError(f"{owner}.{field.name}: expected {field.type}, not {value!r}")
+    if isinstance(value, str):
+        problem = _text_problem(field.type, value)
+        if problem:
+            raise DatasetError(f"{owner}.{field.name}: holds {problem}: {value!r}")
     return value
 
 
-def _keys(field: Field, value: object, lists: int) -> Iterator[str]:
+def _text_problem(kind: str, value: str) -> str | None:
+    if _WIKI_MARKUP.search(value):
+        return "wiki markup"
+    if kind == GAME_TEXT:
+        return None
+    if _LINE_BREAK.search(value):
+        return "a line break"
+    if _HTML.search(value):
+        return "markup"
+    return None
+
+
+def _keys(field: Field, value: object, lists: int, types: frozenset[str]) -> Iterator[str]:
     if lists:
         for item in value if isinstance(value, list) else ():
-            yield from _keys(field, item, lists - 1)
+            yield from _keys(field, item, lists - 1, types)
     elif isinstance(field.type, Record):
         if isinstance(value, dict):
-            yield from field.type.keys(value)
-    elif field.type == KEY and isinstance(value, str):
+            yield from field.type.keys(value, types)
+    elif field.type in types and isinstance(value, str):
         yield value
 
 
@@ -96,18 +139,64 @@ class Shared:
     name: str
     key: str
     type: str | Record
+    meaning: str = ""
     lists: int = 0
 
 
 @dataclass(frozen=True, slots=True)
 class Dataset:
-    """A dataset under ``Module:Erenshor/Data/<title>``. `key` says what its records are keyed by."""
+    """A dataset under ``Module:Erenshor/Data/<title>``. `key` says what its records are keyed by.
+
+    A declaration without a description, or with a field or shared table without a meaning, fails here,
+    so every published field is explained where editors read the data.
+    """
 
     title: str
     version: int
     key: str
+    description: str
     record: Record
     shared: tuple[Shared, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.description.strip():
+            raise DatasetError(f"{self.title}: the dataset has no description")
+        for path, field in fields_of(self.record):
+            if not field.meaning.strip():
+                raise DatasetError(f"{self.title}: field {path} has no meaning")
+        for shared in self.shared:
+            if not shared.meaning.strip():
+                raise DatasetError(f"{self.title}: shared table {shared.name} has no meaning")
+            if isinstance(shared.type, Record):
+                for path, field in fields_of(shared.type):
+                    if not field.meaning.strip():
+                        raise DatasetError(f"{self.title}: field {shared.name}.{path} has no meaning")
+
+    @property
+    def module(self) -> str:
+        return DATA_ROOT + self.title
+
+    def encode(self, key: str, values: Mapping[str, object]) -> dict[str, object]:
+        """Return the published record of `key`, and name the dataset and the key when it breaks the format."""
+        try:
+            return self.record.encode(values)
+        except DatasetError as error:
+            raise DatasetError(f"{self.title}: {key}: {error}") from error
+
+
+def fields_of(record: Record, prefix: str = "") -> Iterator[tuple[str, Field]]:
+    """Yield each field of a record and of its nested records with its dotted path."""
+    for field in record.fields:
+        yield prefix + field.name, field
+        if isinstance(field.type, Record):
+            yield from fields_of(field.type, prefix + field.name + ".")
+
+
+def type_name(field: Field | Shared) -> str:
+    kind = field.type.name if isinstance(field.type, Record) else field.type
+    for _ in range(field.lists):
+        kind = "list of " + kind
+    return kind
 
 
 def key_hash(stable_key: str) -> str:
@@ -153,19 +242,76 @@ def dataset_modules(
     records: Mapping[str, dict[str, object]],
     budget: int,
     *,
+    known_keys: Collection[str],
     part: Callable[[dict[str, dict[str, object]]], dict[str, object]] | None = None,
     index: Mapping[str, object] | None = None,
 ) -> dict[str, str]:
     """Return the index and the parts of a dataset by module path.
 
-    `part` adds the shared tables of a part to its records, and `index` adds tables to the index.
+    `part` adds the shared tables of a part to its records, and `index` adds tables to the index. Every
+    stable key of a part must be in `known_keys`, the link catalog, or in the part's own `names`.
     """
+    part_comment = f"-- A part of {dataset.module}. The opening comment of that module describes the fields.\n"
 
     def render(rows: dict[str, dict[str, object]]) -> str:
         ordered = dict(sorted(rows.items()))
-        return module_text({"byKey": ordered} | (part(ordered) if part else {}))
+        tables = part(ordered) if part else {}
+        _check_keys(dataset, ordered, tables, known_keys)
+        return part_comment + module_text({"byKey": ordered} | tables)
 
     parts, routes = split_parts(records, render, budget, dataset=dataset.title)
     modules = {f"{dataset.title}/{prefix}.lua": text for prefix, text in parts.items()}
-    modules[f"{dataset.title}.lua"] = module_text({"version": dataset.version, "byKey": routes} | dict(index or {}))
+    modules[f"{dataset.title}.lua"] = header(dataset) + module_text(
+        {"version": dataset.version, "byKey": routes} | dict(index or {})
+    )
     return modules
+
+
+def _check_keys(
+    dataset: Dataset,
+    rows: Mapping[str, Mapping[str, object]],
+    tables: Mapping[str, object],
+    known_keys: Collection[str],
+) -> None:
+    names = tables.get("names", {})
+    named = names if isinstance(names, dict) else {}
+    for owner, row in rows.items():
+        for key in dataset.record.keys(row, _NAMED):
+            if key not in known_keys and key not in named:
+                raise DatasetError(f"{dataset.title}: {owner}: {key!r} is neither in the link catalog nor named")
+    for shared in dataset.shared:
+        if not isinstance(shared.type, Record):
+            continue
+        table = tables.get(shared.name, {})
+        for entry_key, value in table.items() if isinstance(table, dict) else ():
+            for record in _records(value, shared.lists):
+                for key in shared.type.keys(record, _NAMED):
+                    if key not in known_keys and key not in named:
+                        raise DatasetError(
+                            f"{dataset.title}: {shared.name} {entry_key}: {key!r} is neither in the link catalog"
+                            " nor named"
+                        )
+
+
+def _records(value: object, lists: int) -> Iterator[Mapping[str, object]]:
+    if lists:
+        for item in value if isinstance(value, list) else ():
+            yield from _records(item, lists - 1)
+    elif isinstance(value, dict):
+        yield value
+
+
+def header(dataset: Dataset) -> str:
+    """The comment that opens a dataset's index: what it holds and each field with its type and meaning."""
+    lines = [
+        f"-- {dataset.module}, format version {dataset.version}",
+        "-- Generated by `erenshor wiki generate-lua`. The bot overwrites every edit of this page.",
+        f"-- {dataset.description}",
+        f"-- byKey maps each {dataset.key} to the part that holds its record. A record has these fields:",
+        *(f"--   {path} ({type_name(field)}): {field.meaning}" for path, field in fields_of(dataset.record)),
+    ]
+    for shared in dataset.shared:
+        lines.append(f"-- Each part also holds {shared.name}, keyed by {shared.key}: {shared.meaning}")
+        if isinstance(shared.type, Record):
+            lines += [f"--   {path} ({type_name(field)}): {field.meaning}" for path, field in fields_of(shared.type)]
+    return "\n".join(lines) + "\n"

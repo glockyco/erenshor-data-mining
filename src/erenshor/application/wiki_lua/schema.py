@@ -6,277 +6,380 @@ them for the data guide. Source, use, condition and place fields carry the publi
 
 from __future__ import annotations
 
-from erenshor.application.wiki_lua.datasets import BOOLEAN, KEY, NUMBER, TEXT, Dataset, Field, Record, Shared
+from erenshor.application.wiki_lua.datasets import (
+    BOOLEAN,
+    GAME_TEXT,
+    IDENTITY,
+    KEY,
+    NUMBER,
+    TEXT,
+    Dataset,
+    Field,
+    Record,
+    Shared,
+    fields_of,
+    type_name,
+)
 
 LINK = Record(
     "link",
-    (Field("kind", TEXT), Field("stablekey", KEY), Field("page", TEXT), Field("text", TEXT), Field("image", TEXT)),
+    (
+        Field("kind", TEXT, "The kind of the linked entity, such as class."),
+        Field("stablekey", KEY, "The linked entity."),
+        Field("page", TEXT, "The page of the linked entity."),
+        Field("text", TEXT, "The text that the link shows."),
+        Field("image", TEXT, "The icon file that the link shows."),
+    ),
 )
-QUANTITY_LINK = Record("recipe entry", (Field("quantity", NUMBER), Field("link", LINK)))
+QUANTITY_LINK = Record(
+    "recipe entry",
+    (
+        Field("quantity", NUMBER, "How many of the item the recipe takes or gives."),
+        Field("link", LINK, "The item."),
+    ),
+)
 
+_STAT_MEANINGS = {
+    "weaponDamage": "Weapon damage.",
+    "ac": "Armor class.",
+    "hp": "Health points.",
+    "mana": "Mana.",
+    "str": "Strength.",
+    "end": "Endurance.",
+    "dex": "Dexterity.",
+    "agi": "Agility.",
+    "int": "Intelligence.",
+    "wis": "Wisdom.",
+    "cha": "Charisma.",
+    "res": "Resonance.",
+    "mr": "Magic resistance.",
+    "er": "Elemental resistance.",
+    "pr": "Poison resistance.",
+    "vr": "Void resistance.",
+    "strScaling": "Strength proficiency.",
+    "endScaling": "Endurance proficiency.",
+    "dexScaling": "Dexterity proficiency.",
+    "agiScaling": "Agility proficiency.",
+    "intScaling": "Intelligence proficiency.",
+    "wisScaling": "Wisdom proficiency.",
+    "chaScaling": "Charisma proficiency.",
+    "resistScaling": "Resist proficiency.",
+    "mitigationScaling": "Mitigation proficiency.",
+}
 ITEM_STATS = Record(
     "item stats",
     (
-        Field("quality", TEXT),
-        *(
-            Field(name, NUMBER)
-            for name in [
-                "weaponDamage",
-                "ac",
-                "hp",
-                "mana",
-                "str",
-                "end",
-                "dex",
-                "agi",
-                "int",
-                "wis",
-                "cha",
-                "res",
-                "mr",
-                "er",
-                "pr",
-                "vr",
-                "strScaling",
-                "endScaling",
-                "dexScaling",
-                "agiScaling",
-                "intScaling",
-                "wisScaling",
-                "chaScaling",
-                "resistScaling",
-                "mitigationScaling",
-            ]
-        ),
+        Field("quality", TEXT, "The quality these stats belong to, such as Standard or Blessed."),
+        *(Field(name, NUMBER, meaning) for name, meaning in _STAT_MEANINGS.items()),
     ),
 )
 ITEM_EFFECT = Record(
     "item effect",
     (
-        Field("kind", TEXT),
-        Field("spellKey", KEY),
-        Field("skillKey", KEY),
-        Field("trigger", TEXT),
-        Field("chance", NUMBER),
-        Field("castTimeSeconds", NUMBER),
+        Field("kind", TEXT, "The item field that holds the effect, such as weaponProc or wornEffect."),
+        Field("spellKey", KEY, "The spell of the effect."),
+        Field("skillKey", KEY, "The skill of the effect."),
+        Field("trigger", TEXT, "What starts the effect: Attack, Bash, Cast, Click, Learn, Aura or Worn."),
+        Field("chance", NUMBER, "The chance in percent that the trigger starts the effect."),
+        Field("castTimeSeconds", NUMBER, "The seconds that clicking the item casts for."),
     ),
 )
 ITEM_NOTICE = Record(
-    "lifecycle notice", (Field("update", TEXT), Field("date", TEXT), Field("url", TEXT), Field("chat", BOOLEAN))
+    "lifecycle notice",
+    (
+        Field("update", TEXT, "The game update that removed the item or made it unobtainable."),
+        Field("date", TEXT, "The date of that update."),
+        Field("url", TEXT, "The patch notes of that update."),
+        Field("chat", BOOLEAN, "Whether simulated players can still name the item in chat."),
+    ),
 )
+_FLAG_MEANINGS = {
+    "stackable": "Several fit in one inventory slot.",
+    "unique": "A character can carry only one.",
+    "shield": "The item is a shield.",
+    "wand": "The item is a wand.",
+    "bow": "The item is a bow.",
+    "template": "The item is a mold that smithing uses.",
+    "disposable": "Using the item consumes it.",
+    "relic": "The item is a relic.",
+    "noTradeNoDestroy": "The item cannot be traded or destroyed.",
+    "mustBeEquippedToClick": "The item must be equipped to use its click effect.",
+    "playerCannotSell": "Vendors do not buy the item.",
+    "rareItem": "The game marks the item rare.",
+    "fuelSource": "The forge burns the item as fuel.",
+    "unavailableToSimPlayers": "Simulated players never get the item.",
+    "furnitureSet": "The item places a furniture set in the Reliquary.",
+    "auctionable": "The item can be listed in the Auction House.",
+}
 ITEM = Record(
     "item",
     (
-        Field("stableKey", KEY),
-        Field("name", TEXT),
-        Field("page", TEXT),
-        Field("kind", TEXT),
-        Field("type", TEXT),
-        Field("itemDbIndex", NUMBER),
-        Field("description", TEXT),
-        Field("bookTitle", TEXT),
-        Field("icon", TEXT),
-        Field("screenshot", TEXT),
-        Field("renders", Record("render", (Field("title", TEXT), Field("body", TEXT))), lists=1),
-        Field("aliases", TEXT, lists=1),
-        Field("notice", ITEM_NOTICE),
-        Field("slot", TEXT),
-        Field("weaponType", TEXT),
-        Field("itemLevel", NUMBER),
-        Field("damage", NUMBER),
-        Field("armor", NUMBER),
-        Field("weaponDelay", NUMBER),
-        Field("wandRange", NUMBER),
-        Field("bowRange", NUMBER),
-        Field("buyValue", NUMBER),
-        Field("sellValue", NUMBER),
-        Field("castTime", NUMBER),
-        Field("fuelLevel", NUMBER),
-        Field("mining", NUMBER),
-        Field("harmonyMod", NUMBER),
-        Field("dissonanceMod", NUMBER),
-        Field("cosmeticEffect", TEXT),
-        *(
-            Field(name, BOOLEAN)
-            for name in [
-                "stackable",
-                "unique",
-                "shield",
-                "wand",
-                "bow",
-                "template",
-                "disposable",
-                "relic",
-                "noTradeNoDestroy",
-                "mustBeEquippedToClick",
-                "playerCannotSell",
-                "rareItem",
-                "fuelSource",
-                "unavailableToSimPlayers",
-                "furnitureSet",
-                "auctionable",
-            ]
+        Field("stableKey", KEY, "The item."),
+        Field("name", TEXT, "The name that the game shows."),
+        Field("page", TEXT, "The item's wiki page."),
+        Field("kind", TEXT, "The item kind, such as weapon, armor or general."),
+        Field("type", TEXT, "The item type that the infobox shows."),
+        Field("itemDbIndex", NUMBER, "The index that the game's /additem command takes."),
+        Field("description", GAME_TEXT, "The item's lore text as the game shows it."),
+        Field("bookTitle", TEXT, "The title of the book that reading the item opens."),
+        Field("icon", TEXT, "The item's icon file."),
+        Field("screenshot", TEXT, "The file of an editor's screenshot of the item."),
+        Field(
+            "renders",
+            Record(
+                "render",
+                (
+                    Field("title", TEXT, "The render file."),
+                    Field("body", TEXT, "The body that the render shows the item on, when it differs by body."),
+                ),
+            ),
+            "The item's render files.",
+            lists=1,
         ),
-        Field("weaponProc", KEY),
-        Field("wandEffect", KEY),
-        Field("bowEffect", KEY),
-        Field("clickEffect", KEY),
-        Field("skillUse", KEY),
-        Field("teachesSpell", KEY),
-        Field("teachesSkill", KEY),
-        Field("aura", KEY),
-        Field("wornEffect", KEY),
-        Field("assignQuestOnRead", KEY),
-        Field("completeQuestOnRead", KEY),
-        Field("weaponProcChance", NUMBER),
-        Field("wandProcChance", NUMBER),
-        Field("bowProcChance", NUMBER),
-        Field("effects", ITEM_EFFECT, lists=1),
-        Field("classes", TEXT, lists=1),
-        Field("classLinks", LINK, lists=1),
-        Field("zoneRestrictions", Record("zone restriction", (Field("zoneKey", KEY), Field("outcome", TEXT))), lists=1),
-        Field("ingredients", QUANTITY_LINK, lists=1),
-        Field("rewards", QUANTITY_LINK, lists=1),
-        Field("stats", ITEM_STATS, lists=1),
+        Field("aliases", TEXT, "Former page titles of the item.", lists=1),
+        Field("notice", ITEM_NOTICE, "The notice of a removed or unobtainable item."),
+        Field("slot", TEXT, "The equipment slot."),
+        Field("weaponType", TEXT, "The weapon type, such as OneHandMelee."),
+        Field("itemLevel", NUMBER, "The item level."),
+        Field("damage", NUMBER, "The weapon damage at Standard quality."),
+        Field("armor", NUMBER, "The armor class at Standard quality."),
+        Field("weaponDelay", NUMBER, "The seconds between weapon attacks."),
+        Field("wandRange", NUMBER, "The range of a wand."),
+        Field("bowRange", NUMBER, "The range of a bow."),
+        Field("buyValue", NUMBER, "The gold a vendor asks."),
+        Field("sellValue", NUMBER, "The gold a vendor pays."),
+        Field("castTime", NUMBER, "The cast time of the click effect in game ticks."),
+        Field("fuelLevel", NUMBER, "The fuel level the item gives the forge."),
+        Field("mining", NUMBER, "The mining power of a pickaxe."),
+        Field("harmonyMod", NUMBER, "The harmony modifier of a Bard instrument."),
+        Field("dissonanceMod", NUMBER, "The dissonance modifier of a Bard instrument."),
+        Field("cosmeticEffect", TEXT, "What the item turns on in a cosmetic slot."),
+        *(Field(name, BOOLEAN, meaning) for name, meaning in _FLAG_MEANINGS.items()),
+        Field("weaponProc", KEY, "The spell that a weapon hit, shield bash or bracer cast can start."),
+        Field("wandEffect", KEY, "The spell of a wand's attack."),
+        Field("bowEffect", KEY, "The spell of a bow's attack."),
+        Field("clickEffect", KEY, "The spell that using the item casts."),
+        Field("skillUse", KEY, "The skill that using the item uses."),
+        Field("teachesSpell", KEY, "The spell that the item teaches."),
+        Field("teachesSkill", KEY, "The skill that the item teaches."),
+        Field("aura", KEY, "The aura spell of the item."),
+        Field("wornEffect", KEY, "The spell that wearing the item keeps up."),
+        Field("assignQuestOnRead", KEY, "The quest that reading the item starts."),
+        Field("completeQuestOnRead", KEY, "The quest that reading the item completes."),
+        Field("weaponProcChance", NUMBER, "The chance in percent of weaponProc."),
+        Field("wandProcChance", NUMBER, "The chance in percent of wandEffect."),
+        Field("bowProcChance", NUMBER, "The chance in percent of bowEffect."),
+        Field("effects", ITEM_EFFECT, "Every effect of the item with its trigger.", lists=1),
+        Field("classes", TEXT, "The names of the classes that can equip the item.", lists=1),
+        Field("classLinks", LINK, "The classes that can equip the item.", lists=1),
+        Field(
+            "zoneRestrictions",
+            Record(
+                "zone restriction",
+                (
+                    Field("zoneKey", KEY, "The zone."),
+                    Field("outcome", TEXT, "What happens to the item there."),
+                ),
+            ),
+            "Zones that limit the item.",
+            lists=1,
+        ),
+        Field("ingredients", QUANTITY_LINK, "The materials of the item's recipe.", lists=1),
+        Field("rewards", QUANTITY_LINK, "What the item's recipe gives.", lists=1),
+        Field("stats", ITEM_STATS, "The stats at each quality.", lists=1),
     ),
 )
 
 ATOM = Record(
     "condition",
     (
-        Field("predicate", TEXT),
-        Field("reference_stable_key", KEY),
-        Field("reference_slot", TEXT),
-        Field("actor", TEXT),
-        Field("value", TEXT),
-        Field("minimum", NUMBER),
-        Field("maximum", NUMBER),
-        Field("minimum_inclusive", BOOLEAN, default=True),
-        Field("maximum_inclusive", BOOLEAN, default=True),
+        Field("predicate", TEXT, "What the condition tests, such as quest_completed."),
+        Field("reference_stable_key", IDENTITY, "The entity or game state that the condition names."),
+        Field("reference_slot", TEXT, "The slot of the entity that the condition names."),
+        Field("actor", TEXT, "Who must meet the condition."),
+        Field("value", TEXT, "The value that the condition compares with."),
+        Field("minimum", NUMBER, "The lowest value that meets the condition."),
+        Field("maximum", NUMBER, "The highest value that meets the condition."),
+        Field("minimum_inclusive", BOOLEAN, "Whether the minimum itself meets the condition.", default=True),
+        Field("maximum_inclusive", BOOLEAN, "Whether the maximum itself meets the condition.", default=True),
     ),
 )
 # All gates hold, and one alternative of each gate holds. An alternative is a list of conditions.
 GATE = Record(
     "gate",
-    (Field("gate_key", TEXT), Field("phase", TEXT, default="availability"), Field("alternatives", ATOM, lists=2)),
+    (
+        Field("gate_key", TEXT, "The gate."),
+        Field("phase", TEXT, "When the gate applies: availability or another phase.", default="availability"),
+        Field("alternatives", ATOM, "The alternatives, one of which must hold. Each lists its conditions.", lists=2),
+    ),
 )
 PARAMETER = Record(
     "mechanism parameter",
     (
-        Field("gate_key", TEXT),
-        Field("predicate", TEXT),
-        Field("value", TEXT),
-        Field("minimum", NUMBER),
-        Field("maximum", NUMBER),
-        Field("phase", TEXT),
+        Field("gate_key", TEXT, "The gate that the parameter belongs to."),
+        Field("predicate", TEXT, "What the parameter sets."),
+        Field("value", TEXT, "Its value."),
+        Field("minimum", NUMBER, "Its lowest value."),
+        Field("maximum", NUMBER, "Its highest value."),
+        Field("phase", TEXT, "When it applies."),
     ),
 )
 SOURCE = Record(
     "source",
     (
-        Field("source_key", TEXT),
-        Field("kind", TEXT),
-        Field("source_stable_key", KEY),
-        Field("source_group_key", TEXT),
-        Field("source_copy_stable_key", KEY),
-        Field("variant_key", TEXT),
-        Field("mechanic", TEXT),
-        Field("probability_kind", TEXT),
-        Field("probability_min", NUMBER),
-        Field("probability_max", NUMBER),
-        Field("probability_basis", TEXT),
-        Field("quantity_kind", TEXT),
-        Field("quantity_min", NUMBER),
-        Field("quantity_max", NUMBER),
-        Field("expected_quantity", NUMBER),
-        Field("guaranteed", BOOLEAN, default=False),
-        Field("place_set_key", TEXT),
-        Field("conditions", TEXT),
+        Field("source_key", TEXT, "The identity of the source."),
+        Field("kind", TEXT, "How the item is gained, such as drop or vendor."),
+        Field("source_stable_key", IDENTITY, "The entity or mechanism that gives the item."),
+        Field("source_group_key", TEXT, "The group of copies that the giver belongs to."),
+        Field("source_copy_stable_key", KEY, "The copy of the giver."),
+        Field("variant_key", TEXT, "The variant of the source."),
+        Field("mechanic", TEXT, "The mechanism, whose parameters the part holds."),
+        Field("probability_kind", TEXT, "How the chance is given."),
+        Field("probability_min", NUMBER, "The lowest chance."),
+        Field("probability_max", NUMBER, "The highest chance."),
+        Field("probability_basis", TEXT, "What the chance is per, such as per kill."),
+        Field("quantity_kind", TEXT, "How the quantity is given."),
+        Field("quantity_min", NUMBER, "The lowest quantity."),
+        Field("quantity_max", NUMBER, "The highest quantity."),
+        Field("expected_quantity", NUMBER, "The expected quantity."),
+        Field("guaranteed", BOOLEAN, "Whether the source always gives the item.", default=False),
+        Field("place_set_key", TEXT, "The places of the source in the Places dataset."),
+        Field("conditions", TEXT, "The id of the source's conditions in the part's conditions."),
     ),
 )
 USE = Record(
     "use",
     (
-        Field("use_key", TEXT),
-        Field("kind", TEXT),
-        Field("target_stable_key", KEY),
-        Field("variant_key", TEXT),
-        Field("material_slot", NUMBER),
-        Field("quantity_kind", TEXT),
-        Field("quantity_min", NUMBER),
-        Field("quantity_max", NUMBER),
-        Field("mechanic", TEXT),
-        Field("outcome_key", TEXT),
-        Field("place_set_key", TEXT),
-        Field("conditions", TEXT),
+        Field("use_key", TEXT, "The identity of the use."),
+        Field("kind", TEXT, "How the item is used, such as quest_requirement."),
+        Field("target_stable_key", KEY, "The entity that the item is used for."),
+        Field("variant_key", TEXT, "The variant of the use."),
+        Field("material_slot", NUMBER, "The recipe slot of a material."),
+        Field("quantity_kind", TEXT, "How the quantity is given."),
+        Field("quantity_min", NUMBER, "The lowest quantity."),
+        Field("quantity_max", NUMBER, "The highest quantity."),
+        Field("mechanic", TEXT, "The mechanism, whose parameters the part holds."),
+        Field("outcome_key", TEXT, "The source key of what the use yields."),
+        Field("place_set_key", TEXT, "The places of the use in the Places dataset."),
+        Field("conditions", TEXT, "The id of the use's conditions in the part's conditions."),
     ),
 )
 STATUS = Record(
     "status",
     (
-        Field("disposition", TEXT),
-        Field("reason", TEXT),
-        Field("current_pages", TEXT, lists=1),
-        Field("former_pages", TEXT, lists=1),
+        Field("disposition", TEXT, "Whether the item is current, removed, unobtainable or unused."),
+        Field("reason", TEXT, "Why."),
+        Field("current_pages", TEXT, "The pages that show the item.", lists=1),
+        Field("former_pages", TEXT, "The pages that showed it before.", lists=1),
     ),
 )
 ITEM_FACTS = Record(
-    "item facts", (Field("sources", SOURCE, lists=1), Field("usages", USE, lists=1), Field("status", STATUS))
+    "item facts",
+    (
+        Field("sources", SOURCE, "How the item is gained.", lists=1),
+        Field("usages", USE, "What the item is used for.", lists=1),
+        Field("status", STATUS, "The item's disposition."),
+    ),
 )
 PLACE_ZONE = Record(
     "place zone",
     (
-        Field("relation", TEXT),
-        Field("scene", TEXT),
-        Field("zone_stable_key", KEY),
-        Field("player_level_min", NUMBER),
-        Field("player_level_max", NUMBER),
-        Field("source_copy_stable_key", KEY),
-        Field("place_count", NUMBER),
-        Field("marker_stable_key", TEXT),
-        Field("conditions", GATE, lists=1),
+        Field("relation", TEXT, "How the places relate to the fact, such as spawn."),
+        Field("scene", TEXT, "The scene."),
+        Field("zone_stable_key", KEY, "The zone."),
+        Field("player_level_min", NUMBER, "The lowest player level for these places."),
+        Field("player_level_max", NUMBER, "The highest player level for these places."),
+        Field("source_copy_stable_key", KEY, "The copy that stands at these places."),
+        Field("place_count", NUMBER, "How many places the row stands for."),
+        Field("marker_stable_key", TEXT, "The map marker of a single place."),
+        Field("conditions", GATE, "The conditions of these places.", lists=1),
     ),
 )
 
 # The names of the stable keys in a part that the link catalog has no page for.
-NAMES = Shared("names", "stable key", TEXT)
+NAMES = Shared("names", "stable key", TEXT, "The names of the keys in this part that have no page.")
 
-ITEMS = Dataset("ItemsV2", 3, "item", ITEM, (NAMES,))
+ITEMS = Dataset("ItemsV2", 3, "item", "The items that have a wiki page.", ITEM, (NAMES,))
 ITEM_PROVENANCE = Dataset(
     "ItemProvenanceV2",
     3,
     "item",
+    "How each item is gained and used, and its disposition.",
     ITEM_FACTS,
     (
-        Shared("conditions", "the id in the conditions field of a source or use", GATE, lists=1),
-        Shared("mechanism_parameters", "the mechanic of a source or use", PARAMETER, lists=1),
+        Shared(
+            "conditions",
+            "the id in the conditions field of a source or use",
+            GATE,
+            "The gates of each set of conditions.",
+            lists=1,
+        ),
+        Shared(
+            "mechanism_parameters",
+            "the mechanic of a source or use",
+            PARAMETER,
+            "The parameters that every fact of a mechanism shares.",
+            lists=1,
+        ),
         NAMES,
     ),
 )
-PLACES = Dataset("Places", 1, "place set", Record("place set", (Field("zones", PLACE_ZONE, lists=1),)), (NAMES,))
+PLACES = Dataset(
+    "Places",
+    1,
+    "place set",
+    "Where the sources and uses of the item datasets happen, one row per zone.",
+    Record("place set", (Field("zones", PLACE_ZONE, "One row per zone.", lists=1),)),
+    (NAMES,),
+)
 
 # A reason is a need of the record's own step. Its key is the item, barrier, character or other node of that need.
-REASON = Record("reason", (Field("relation", TEXT), Field("key", KEY)))
-PREREQUISITE = Record("prerequisite", (Field("key", KEY), Field("reasons", REASON, lists=1)))
+REASON = Record(
+    "reason",
+    (
+        Field("relation", TEXT, "How the step needs the key, such as requires_item."),
+        Field("key", KEY, "The item, barrier, character or other node that the step needs."),
+    ),
+)
+PREREQUISITE = Record(
+    "prerequisite",
+    (
+        Field("key", KEY, "The quest or locked area."),
+        Field("reasons", REASON, "Why the step needs it.", lists=1),
+    ),
+)
 # `choice` marks a step that this one opens as one of several alternatives.
 OPENED = Record(
-    "opened step", (Field("key", KEY), Field("choice", BOOLEAN, default=False), Field("reasons", REASON, lists=1))
+    "opened step",
+    (
+        Field("key", KEY, "The quest or locked area that this one opens."),
+        Field("choice", BOOLEAN, "Whether this one is one of several alternatives for it.", default=False),
+        Field("reasons", REASON, "Why it needs this one.", lists=1),
+    ),
 )
-# `requires` holds what every way needs. `oneOf` lists alternatives, of which one is enough.
-# `chain` lists, in order, the quests that a quest requires, the quest, and the line of quests after it.
-# `unreachable` marks a quest or area that the game gives no way to complete or enter.
 PREREQUISITES = Dataset(
     "Prerequisites",
     1,
     "quest or locked area",
+    "What each quest and locked area needs and opens, in playthrough order.",
     Record(
         "steps before and after",
         (
-            Field("requires", PREREQUISITE, lists=1),
-            Field("oneOf", PREREQUISITE, lists=2),
-            Field("opens", OPENED, lists=1),
-            Field("chain", KEY, lists=1),
-            Field("unreachable", BOOLEAN, default=False),
+            Field("requires", PREREQUISITE, "What every way of this step needs.", lists=1),
+            Field("oneOf", PREREQUISITE, "Alternatives, one of which is enough.", lists=2),
+            Field("opens", OPENED, "The steps that need this one.", lists=1),
+            Field(
+                "chain",
+                KEY,
+                "The quests that this quest requires, the quest, and the line of quests after it.",
+                lists=1,
+            ),
+            Field(
+                "unreachable",
+                BOOLEAN,
+                "Whether the game gives no way to complete the quest or enter the area.",
+                default=False,
+            ),
         ),
     ),
     (NAMES,),
@@ -284,18 +387,13 @@ PREREQUISITES = Dataset(
 DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES, PREREQUISITES)
 
 
-def _fields(record: Record, prefix: str = "") -> list[dict[str, object]]:
+def _fields(record: Record) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
-    for field in record.fields:
-        kind = field.type.name if isinstance(field.type, Record) else field.type
-        row: dict[str, object] = {"name": prefix + field.name, "type": kind}
-        if field.lists:
-            row["lists"] = field.lists
+    for path, field in fields_of(record):
+        row: dict[str, object] = {"name": path, "type": type_name(field), "meaning": field.meaning}
         if field.default is not None:
             row["default"] = field.default
         rows.append(row)
-        if isinstance(field.type, Record):
-            rows += _fields(field.type, prefix + field.name + ".")
     return rows
 
 
@@ -307,12 +405,14 @@ def schema_data() -> dict[str, object]:
                 "title": dataset.title,
                 "version": dataset.version,
                 "key": dataset.key,
+                "description": dataset.description,
                 "fields": _fields(dataset.record),
                 "shared": [
                     {
                         "name": shared.name,
                         "key": shared.key,
-                        "type": shared.type.name if isinstance(shared.type, Record) else shared.type,
+                        "type": type_name(shared),
+                        "meaning": shared.meaning,
                         "fields": _fields(shared.type) if isinstance(shared.type, Record) else [],
                     }
                     for shared in dataset.shared

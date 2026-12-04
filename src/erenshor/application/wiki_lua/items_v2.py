@@ -29,7 +29,7 @@ from erenshor.domain.value_objects.wiki_filename import picture_file_title
 from erenshor.shared.game_constants import ticks_to_seconds
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Collection, Iterable, Mapping
     from pathlib import Path
 
     from erenshor.domain.entities.item import Item
@@ -232,12 +232,13 @@ def build_item_datasets(
 
         status_record = asdict(status)
         del status_record["item_stable_key"]
-        facts[key] = ITEM_FACTS.encode(
+        facts[key] = ITEM_PROVENANCE.encode(
+            key,
             {
                 "sources": [row(value) for value in sorted(sources_by_item[key], key=lambda value: value.source_key)],
                 "usages": [row(value) for value in sorted(uses_by_item[key], key=lambda value: value.use_key)],
                 "status": status_record,
-            }
+            },
         )
         conditions[key] = sets
 
@@ -290,10 +291,11 @@ def build_item_datasets(
                 "url": notice.patch_notes_url,
                 "chat": True if notice.chat else None,
             }
-        items[key] = ITEM.encode(record)
+        items[key] = ITEMS.encode(key, record)
 
     places = {
-        key: PLACES.record.encode(
+        key: PLACES.encode(
+            key,
             {
                 "zones": [
                     {
@@ -309,7 +311,7 @@ def build_item_datasets(
                     }
                     for zone in public_view.place_zones(key)
                 ]
-            }
+            },
         )
         for key in sorted(place_sets)
     }
@@ -325,6 +327,7 @@ def item_dataset_modules(
     public_view: ItemPublicViewRepository,
     *,
     native_catalog: Mapping[str, Mapping[str, object]],
+    known_keys: Collection[str],
     class_display_names: Mapping[str, str] | None = None,
     lifecycle: ContentLifecycle | None = None,
     part_budget: int,
@@ -356,11 +359,16 @@ def item_dataset_modules(
     def places_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
         return {"names": _names((key for row in rows.values() for key in PLACES.record.keys(row)), native_catalog)}
 
-    modules = dataset_modules(ITEMS, data.items, part_budget, part=item_part)
+    modules = dataset_modules(ITEMS, data.items, part_budget, known_keys=known_keys, part=item_part)
     modules |= dataset_modules(
-        ITEM_PROVENANCE, data.facts, part_budget, part=facts_part, index={"outcomes": data.outcomes}
+        ITEM_PROVENANCE,
+        data.facts,
+        part_budget,
+        known_keys=known_keys,
+        part=facts_part,
+        index={"outcomes": data.outcomes},
     )
-    modules |= dataset_modules(PLACES, data.places, part_budget, part=places_part)
+    modules |= dataset_modules(PLACES, data.places, part_budget, known_keys=known_keys, part=places_part)
     modules["Schema.lua"] = module_text(schema_data())
     return dict(sorted(modules.items()))
 
@@ -376,6 +384,7 @@ def write_item_dataset_modules(
     output_root: Path,
     *,
     native_catalog: Mapping[str, Mapping[str, object]],
+    known_keys: Collection[str],
     class_display_names: Mapping[str, str] | None = None,
     lifecycle: ContentLifecycle | None = None,
     part_budget: int,
@@ -385,6 +394,7 @@ def write_item_dataset_modules(
         item_repo,
         public_view,
         native_catalog=native_catalog,
+        known_keys=known_keys,
         class_display_names=class_display_names,
         lifecycle=lifecycle,
         part_budget=part_budget,

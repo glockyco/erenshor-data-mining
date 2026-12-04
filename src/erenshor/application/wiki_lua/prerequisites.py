@@ -83,7 +83,8 @@ def prerequisite_modules(
         for entry in requires:
             if entry.alternative:
                 choices.setdefault(entry.alternative, []).append(entry)
-        records[key] = PREREQUISITES.record.encode(
+        records[key] = PREREQUISITES.encode(
+            key,
             {
                 "requires": [encoded(entry) for entry in sorted(requires, key=order) if not entry.alternative],
                 "oneOf": [
@@ -92,14 +93,14 @@ def prerequisite_modules(
                 "opens": [encoded(entry) | {"choice": bool(entry.alternative)} for entry in sorted(opens, key=order)],
                 "chain": list(repository.chain(key)),
                 "unreachable": unreachable,
-            }
+            },
         )
 
     def part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
         named = sorted({key for row in rows.values() for key in PREREQUISITES.record.keys(row)} - set(known_keys))
         return {"names": {key: nodes[key].name for key in named}}
 
-    return dataset_modules(PREREQUISITES, records, part_budget, part=part)
+    return dataset_modules(PREREQUISITES, records, part_budget, known_keys=known_keys, part=part)
 
 
 def write_prerequisites_modules(

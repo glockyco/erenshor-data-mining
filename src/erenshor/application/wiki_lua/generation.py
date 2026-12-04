@@ -245,6 +245,9 @@ def generate_lua_data_modules(
         class_display=class_display,
     )
     known_keys = frozenset(entry.key for entry in link_entries)
+    copies = character_repo.get_wiki_character_copies()
+    # Module:Erenshor/Link resolves a copy to the copy its page shows, so a copy's key is a named key too.
+    linked_keys = known_keys | {copy for copy, shown in copies.items() if shown in known_keys}
     character_catalog = character_repo.get_character_data_catalog() | {
         entry.key: entry.primitive() for entry in link_entries
     }
@@ -262,11 +265,12 @@ def generate_lua_data_modules(
                 public_view,
                 staging_root,
                 native_catalog=character_catalog,
+                known_keys=linked_keys,
                 class_display_names=class_display_names,
                 lifecycle=lifecycle,
                 part_budget=max_part_bytes,
             ),
-            write_links_module(link_entries, staging_root, copies=character_repo.get_wiki_character_copies()),
+            write_links_module(link_entries, staging_root, copies=copies),
             write_page_keys_module(link_entries, staging_root),
             write_spells_module(
                 spell_repo,

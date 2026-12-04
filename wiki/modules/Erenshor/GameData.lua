@@ -160,18 +160,16 @@ end
 local function fieldRows(fields)
 	local rows = {}
 	for _, field in ipairs(fields) do
-		local kind = field.type
-		for _ = 1, field.lists or 0 do
-			kind = "list of " .. kind
-		end
 		rows[#rows + 1] = "|-\n| <code>"
 			.. field.name
 			.. "</code> || "
-			.. kind
+			.. field.type
 			.. " || "
 			.. (field.default ~= nil and tostring(field.default) or "")
+			.. " || "
+			.. field.meaning
 	end
-	return '{| class="wikitable"\n! Field !! Type !! Value when left out\n'
+	return '{| class="wikitable"\n! Field !! Type !! Value when left out !! Meaning\n'
 		.. table.concat(rows, "\n")
 		.. "\n|}"
 end
@@ -180,15 +178,22 @@ end
 function p.guide(frame)
 	local out = {}
 	for _, dataset in ipairs(mw.loadData("Module:Erenshor/Data/Schema").datasets) do
-		out[#out + 1] = "=== " .. dataset.title .. " ===\nOne record per " .. dataset.key .. "."
+		out[#out + 1] = "=== "
+			.. dataset.title
+			.. " ===\n"
+			.. dataset.description
+			.. " One record per "
+			.. dataset.key
+			.. "."
 		out[#out + 1] = fieldRows(dataset.fields)
 		for _, shared in ipairs(dataset.shared) do
+			out[#out + 1] = "Each part also holds <code>"
+				.. shared.name
+				.. "</code>, keyed by "
+				.. shared.key
+				.. ": "
+				.. shared.meaning
 			if shared.fields[1] ~= nil then
-				out[#out + 1] = "Each part also holds <code>"
-					.. shared.name
-					.. "</code>, keyed by "
-					.. shared.key
-					.. "."
 				out[#out + 1] = fieldRows(shared.fields)
 			end
 		end

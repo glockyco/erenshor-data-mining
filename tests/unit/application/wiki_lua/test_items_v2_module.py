@@ -38,6 +38,11 @@ CATALOG = {
 }
 
 
+def linked(catalog: dict[str, dict[str, str]]) -> frozenset[str]:
+    """The keys of the link catalog: every entry with a page."""
+    return frozenset(key for key, entry in catalog.items() if "page" in entry)
+
+
 class CompleteItems(FakeItemRepository):
     def get_item_renders(self, stable_key: str) -> dict[str | None, str]:
         return {"male": "Sword of Flames render (male).png", "female": "Sword of Flames render (female).png"}
@@ -104,7 +109,7 @@ def repository(*keys: str) -> CompleteItems:
 
 
 def modules(repo: CompleteItems, view: PublicView, budget: int = BUDGET) -> dict[str, str]:
-    return item_dataset_modules(repo, view, native_catalog=CATALOG, part_budget=budget)
+    return item_dataset_modules(repo, view, native_catalog=CATALOG, known_keys=linked(CATALOG), part_budget=budget)
 
 
 def part_of(modules: dict[str, str], dataset: str, key: str) -> str:
@@ -258,7 +263,9 @@ def test_changing_one_fact_changes_only_the_parts_of_its_item() -> None:
 
     def generate() -> dict[str, str]:
         # A budget that spreads the items over several parts.
-        return item_dataset_modules(repo, catalog_view, native_catalog=catalog, part_budget=6000)
+        return item_dataset_modules(
+            repo, catalog_view, native_catalog=catalog, known_keys=linked(catalog), part_budget=6000
+        )
 
     before = generate()
     changed = keys[7]
@@ -279,7 +286,9 @@ def test_every_key_is_in_the_one_part_its_index_names() -> None:
     view.status_records += [ItemStatus(key, "current", None) for key in keys[1:]]
     catalog = CATALOG | {key: {"name": key, "page": key} for key in keys}
 
-    written = item_dataset_modules(repository(*keys), view, native_catalog=catalog, part_budget=6000)
+    written = item_dataset_modules(
+        repository(*keys), view, native_catalog=catalog, known_keys=linked(catalog), part_budget=6000
+    )
 
     parts = {path: text for path, text in written.items() if path.startswith("ItemsV2/")}
     assert len(parts) > 3
@@ -418,7 +427,9 @@ def test_a_field_that_the_format_does_not_declare_fails() -> None:
 def test_the_written_files_are_the_generated_modules(tmp_path: Path) -> None:
     written = modules(repository(), PublicView())
 
-    paths = write_item_dataset_modules(repository(), PublicView(), tmp_path, native_catalog=CATALOG, part_budget=BUDGET)
+    paths = write_item_dataset_modules(
+        repository(), PublicView(), tmp_path, native_catalog=CATALOG, known_keys=linked(CATALOG), part_budget=BUDGET
+    )
 
     root = tmp_path / "Erenshor" / "Data"
     assert {path.relative_to(root).as_posix(): path.read_text(encoding="utf-8") for path in paths} == written

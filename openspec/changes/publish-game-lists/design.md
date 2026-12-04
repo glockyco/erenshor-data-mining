@@ -35,10 +35,12 @@ See `proposal.md` for the motivation. The facts below were observed on 2026-12-0
 `schema.py` declares every generated dataset: views, lists and entity data. It takes over what `views.py` checks and documents:
 
 - Each `Field` has a `meaning`. The data guide and the module's opening comment both render it, so neither can drift from the other.
-- Text fields reject wiki markup and line breaks. Stable-key fields must resolve in the link catalog or in the part's `names`.
-- A dataset without `parts` writes one module. A dataset with parts splits with `split_parts` as before.
+- A `text` field holds one line without markup. A `game text` field holds the game's own text, such as item lore, with its line breaks and Unity rich-text tags, and rejects only wiki markup.
+- A `stable key` field must resolve in the link catalog, including the character copies that `Module:Erenshor/Link` maps to their page, or in the part's `names`. An `identity` field holds a key that a renderer may word itself, such as `mechanic:auction_house` or `water:<scene>`, and is not checked.
+- Every dataset splits with `split_parts`. A small dataset is one index and one part, so readers load every dataset the same way.
+- The index opens with the declaration as a comment. A part opens with a line that points to its index, so the comment does not repeat in every part.
 
-`views.py` and `DataView` go once no builder uses them. A single-module dataset keeps the D8 page-size check of `adopt-data-backed-wiki`.
+`views.py` and `DataView` go once no builder uses them.
 
 Alternatives considered:
 
