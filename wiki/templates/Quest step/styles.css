@@ -20,6 +20,14 @@
 	max-height: 64px;
 }
 
+/* Character renders have no frame, unlike item icons, so dark ones get the infobox picture colour. */
+.erenshor-quest-step-picture-character img {
+	box-sizing: content-box;
+	padding: 3px 6px;
+	border-radius: 2px;
+	background: #313e59;
+}
+
 .erenshor-quest-step-content {
 	flex: 1 1 auto;
 	min-width: 0;
