@@ -4,7 +4,9 @@
 Each draft is `variants/main/wiki/quest-drafts/<page title>.wiki`. The script reads the live text of
 each title. An existing page gets one replacement of its whole live text, so the guarded edit fails if
 someone edited the page after the fetch. A missing page gets a `create`. The `quest-articles` skill
-describes how to research and write the drafts.
+describes how to research and write the drafts. A draft of a page that already has step cards must
+keep every section heading of the live page, because a section that someone added there after the
+draft was written would otherwise be deleted.
 
 Usage:
     uv run python src/tools/migrate_quest_pages.py --output variants/main/wiki/quest-batch-1.toml "Kio's Papers" ...
@@ -14,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import httpx
@@ -56,6 +59,10 @@ def quoted(value: str) -> str:
     return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007F")
 
 
+def _headings(text: str) -> list[str]:
+    return re.findall(r"^(==+[^=\n]+==+)\s*$", text, re.MULTILINE)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("titles", nargs="+", help="Page titles with a draft in quest-drafts/")
@@ -65,6 +72,15 @@ def main() -> None:
 
     drafts = {title: (DRAFTS / f"{title}.wiki").read_text(encoding="utf-8") for title in args.titles}
     live = live_texts(args.titles)
+    dropped = {
+        title: headings
+        for title, current in live.items()
+        if current is not None and "{{Quest step" in current
+        if (headings := sorted(set(_headings(current)) - set(_headings(drafts[title]))))
+    }
+    if dropped:
+        lines = [f"  {title}: {', '.join(headings)}" for title, headings in dropped.items()]
+        raise SystemExit("These drafts drop sections that the live pages have. Update the drafts:\n" + "\n".join(lines))
     out = []
     for title, draft in drafts.items():
         out += ["[[pages]]", f"title = {quoted(title)}", f"summary = {quoted(args.summary)}"]
