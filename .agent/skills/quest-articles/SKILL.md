@@ -12,8 +12,9 @@ The infobox says which quests and locked areas the quest requires and opens, and
 ## Collect the facts
 
 1. Run `uv run erenshor wiki quest-facts <quest key or page title>` for the quest and for each quest its chain names. It prints what the quest requires and opens with the reasons, its chain, the start route with the conversation path and its hints, the required items with all their sources, the turn-in and its dialogue, the rewards, the path of the fetched page text, and other lines in the game that name the quest's characters.
-2. Read the live page. Keep what editors found that the data does not show, such as routes, dangers and tips. Check each claim against the facts before keeping it.
-3. When the facts leave a question open, read the shipped code under `variants/main/backups/build-<build>/scripts/Assembly-CSharp/`, for example `NPCDialogManager.cs` for how keywords match. State game behavior only as the code or a recording of the same build shows it.
+2. Read the live page and the pages that name the quest, its items and its places, such as guides, zone pages and item pages. Keep what editors found that the data does not show, such as routes, landmarks, dangers and tips. Editors' claims are reliable unless the game contradicts them, but check each one in the facts, the code or the game before keeping it.
+3. When the facts leave a question open, read the shipped code under `variants/main/backups/build-<build>/scripts/Assembly-CSharp/`, for example `NPCDialogManager.cs` for how keywords match. When the code depends on scene setup, check it in the game with a test character, as `runtime-eval` describes. State game behavior only as the code or the game shows it.
+4. Check that every step says how the player gets there and in: the travel, the key, the quest that makes a character or object appear. A step that names only the goal leaves the player stuck.
 
 ## Find the intended path
 
@@ -40,7 +41,8 @@ The infobox says which quests and locked areas the quest requires and opens, and
 - Call a character by its encounter tier where the role matters: a boss, an elite, an enemy, an NPC. Say "rare spawn" separately, and keep the spawn chance apart from the drop chance, because a rare boss can still always drop its item.
 - Name the enemies that drop an item. Use a lore or faction name only for the story or when it covers exactly the source group.
 - Use "loot" for a drop, "buy from" for a vendor, and "give [item] to [name]" for a hand-in. Write "in one trade" only when the items must go together.
-- Name the input when it matters: click the hidden wall, right-click a bag to use it, hover over an item or hold right-click to read it.
+- Name the input when it matters: click the hidden wall, click a locked door with its key in your bags (the key then moves to the keyring), right-click an item in your bags to use it, hover over an item or hold right-click to read it, walk onto a boat to travel.
+- Give a place the game's coordinates as players see them, such as "at X 463, Z 564", next to a landmark when one exists.
 - Check each term against the live page, the character pages and the zone roster tables before writing it.
 - Name an item with its link in every step that loots, buys or gives it. A short form such as "the journal" works only after the full name in the same step. When the item shares its name with the quest, add what it is: "the journal Wishlan's Hope". Count items by their name too: "Passages 1 to 4", not "all four passages".
 - Write as players talk: kill, spawn, respawn, despawn, drop rate, quest log, "if you don't already have one". Avoid formal words such as "defeat", "carry", "absent" or "receive".
@@ -48,7 +50,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 
 ## Review and publish
 
-1. Write each draft to `variants/main/wiki/quest-drafts/<page title>.wiki`. A page that covers several parts gets one draft per part, and its parts get their own page titles in `mapping.json`. Record a page that does not exist yet under `authored` in `content-lifecycle.json`.
+1. Write each draft to `variants/main/wiki/quest-drafts/<page title>.wiki`. A page covers one quest as the quest log lists it. A page that covers several quests gets one draft per quest, with its own page title in `mapping.json`. When the game gives several quests the same name, title them with a number, such as `Ripper's Questline (1)`, and draft the shared name as a page that lists them and ends with `__DISAMBIG__`. Record a page that does not exist yet under `authored` in `content-lifecycle.json`.
 2. Run `uv run python src/tools/check_quest_drafts.py <titles>`. It checks the text rules and renders each draft with the live modules and data, without writing to the wiki. Fix every problem it prints.
 3. Load the drafts into the local wiki with `wiki-dev/preview_real_data.py`, as `wiki-dev/README.md` describes. Render every page at desktop and phone width with managed Chromium (`app: "chromium"`), and inspect each screenshot. Headless WebKit can leave pictures unpainted on tall pages. Restore the local wiki afterward.
 4. Show a batch of pages on a card with the live page and the draft side by side. Record the steps a reviewer rejects and why.
