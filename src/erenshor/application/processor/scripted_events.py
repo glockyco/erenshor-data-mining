@@ -25,7 +25,7 @@ _RULES = {
     # code-fact: progression.siv_torch.quest
     "siv_torch_gaze": ("progression.siv_torch.quest", "Stand in the statue's gaze"),
     # code-fact: progression.bellwain.finish
-    "bellwain_reveal": ("progression.bellwain.finish", "Light every torch in its colour"),
+    "bellwain_reveal": ("progression.bellwain.finish", "Light every torch in its color"),
     # code-fact: guide.gates.shiver_update
     # ShiverEvent checks its quest IDs as literals, which the assert fact pins.
     "shiver_event": (None, "Meet all four keepers"),
