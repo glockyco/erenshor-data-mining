@@ -8,7 +8,7 @@ What the wiki's pages show about what must come before an entity and what the en
 
 ### Requirement: A page states what its entity requires and what it opens
 
-A data-backed page of a quest SHALL list the entity's required prerequisites, its groups of alternatives and what it is a prerequisite of, each with a link and with the reason that connects the two. It SHALL NOT list an optional prerequisite as required.
+A data-backed page of a quest SHALL list the entity's required prerequisites, its groups of alternatives and what it is a prerequisite of. Each SHALL be a link, and what connects the two SHALL stand with it as plain text. It SHALL NOT list an optional prerequisite as required.
 
 #### Scenario: A quest that needs another quest's reward
 
@@ -46,7 +46,7 @@ A page of a quest that is part of a series SHALL show the series in order, whate
 
 ### Requirement: A quest that cannot be completed says so
 
-A data-backed page of a quest that no way completes SHALL say that the quest cannot be completed in the current version of the game, and SHALL be listed with the other such quests.
+A data-backed page of a quest that no way completes SHALL say at its top, before the article text, that the quest cannot be completed in the current version of the game, and SHALL be listed with the other such quests.
 
 #### Scenario: A quest without an ending
 

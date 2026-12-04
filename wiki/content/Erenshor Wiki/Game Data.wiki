@@ -164,7 +164,7 @@ Place a view template on a page to show a list from the game data. It changes af
 |-
 | [[Template:Class abilities|Class abilities]] || [[Module:Erenshor/Data/ClassAbilities]] || The spells and skills taught by obtainable items, with class-specific required levels and alternative teaching items
 |-
-| [[Template:Quest data|Quest data]] || [[Module:Erenshor/Data/Quests]] || A quest's acquisition and completion routes, requirements, rewards, and alternatives
+| [[Template:Quest data|Quest data]] || [[Module:Erenshor/Data/Quests]], [[Module:Erenshor/Data/Prerequisites]] || A quest's acquisition and completion routes, requirements, rewards, and alternatives, the quests and locked areas that it requires and opens, and a box at the top of the page when the quest cannot be completed. Such a page is in [[:Category:Quests that cannot be completed]].
 |-
 | [[Template:Game board|Game board]] || [[Module:Erenshor/Data/GameBoard]] || The Braxonian Game Board's bosses, pieces, levels, and drops
 |-

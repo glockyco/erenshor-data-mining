@@ -100,21 +100,21 @@ Generation accepts only the relations that `Requirement` has a reason for, and a
 
 ### D7. What a page shows
 
-One block answers the first two questions on every page kind, in the infobox:
+One block answers the first two questions on every page kind. On a quest page it is the last group of the infobox, "Progression":
 
-- "Requires": each required prerequisite with its reason, such as "Wishlan's Hope (for Offering Stone)".
-- "Requires one of": each group.
-- "Opens": what the entity is a required prerequisite or alternative of. A quest that the turn-in starts is marked as such, and is listed even when another way starts it too, because the turn-in still hands it out.
+- "Requires": each required quest or area on a line of its own, as the only link of its entry. What connects the two stands under it as a quiet aside in plain text, such as "for Offering Stone".
+- "Requires one of": one alternative per line.
+- "Opens": what the entity is a required prerequisite or alternative of. A quest that the turn-in starts carries the aside "starts on turn-in", and is listed even when another way starts it too, because the turn-in still hands it out.
+
+An aside names things without links or icons, because the rows above it link them, and it leaves out what the Start row says. A first version put the reasons into the row as a sentence with links and icons, which read as busy in the narrow column.
 
 A row without entries is left out. The quest infobox drops Previous and Next, which these rows cover. A route keeps its own conditions, such as a quest that one of two starting characters asks for, because they are facts of that route. They take their words from `Requirement`, so "after X" becomes "requires X".
 
 The chain timeline answers the third question. A series is a line of quests that each lead only to the next: a quest follows another when it requires that quest and is the only quest that requires it, and a quest that several such quests lead to follows none. The build derives the series, so every product draws the same ones. `Quest chain` draws it, whatever connects the quests, and keeps its `summary` parameters, which are an editor's text. The rule joins Wishlan's Hope to its second part and keeps The Mathers' Demise at three parts, although Part 3 also requires She Sees You, a quest that leads elsewhere too. This build has 24 series with 59 quests.
 
-A quest that no way completes says so at the top of its infobox and joins the category "Quests that cannot be completed". The graph decides it: the quest has no usable way. In this build these are the 14 quests for which the game has no turn-in and no other ending.
+A quest that no way completes says so in a box across the top of its page, above the article text and the infobox, titled "Cannot Be Completed", and joins the category "Quests that cannot be completed". The box is the one that Historical Content uses, and both take it from the template `Notice box`. An infobox row hid the fact. The graph decides it: the quest has no usable way. In this build these are the 14 quests for which the game has no turn-in and no other ending, and their box says that too.
 
 For the fourth question the block links to the progression view of the entity once that view is published. `publish-wiki-progression-graph` adds the link.
-
-The labels and the reason's wording are a visible choice. They are compared on screenshots of the local wiki before anything is published.
 
 ### D8. Owners and write boundaries
 
@@ -148,5 +148,4 @@ The labels and the reason's wording are a visible choice. They are compared on s
 
 ## Open Questions
 
-- The labels: "Requires" and "Opens", or others. Decided on the screenshots of step 4.
 - Whether world states, such as a boss made damageable, should be anchors of their own or stay connections. They stay connections until a page needs them as steps.

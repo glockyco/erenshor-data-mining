@@ -16,9 +16,9 @@
 ## 3. feat(wiki): show what a quest requires and opens
 
 - [x] 3.1 Render the rows of design D7 in `QuestData` and `Quest data/Infobox` through `Requirement`, derive the series in the build, and draw `Quest chain` from it. Remove the chain reading of the acquisition rows and the Previous and Next rows, and word the conditions of a route through `Requirement`. Mark a quest that no way completes. Verify: `QuestData` testcases cover a required quest with its reason, a group, what a quest opens, a quest that only the turn-in starts, a series connected by an item, a quest outside every series, a quest without prerequisites, and a quest that cannot be completed.
-- [ ] 3.2 Render every quest page that exists on the wiki in the local wiki with full data and compare with the live pages. Verify: no page loses a connection that it shows today, and each difference is listed for review.
-- [ ] 3.3 Compare labels and reason wording on screenshots of the local wiki in Plannotator, including Wishlan's Hope, Wishlan's Hope Pt. 2, The Mathers' Demise, a quest behind a locked area and a quest with alternatives. Verify: the choice is recorded in design D7.
-- [ ] 3.4 Update the data guide and the `quest-articles` skill: dependencies come from data, and an article states none. Add the chain section to the published walkthrough pages that gain a series. Verify: the guide's contract tests pass.
+- [x] 3.2 Render the published quest pages in the local wiki with full data and compare with the live pages. Verify: no page loses a connection that it shows today, and each difference is listed for review. Result: the three parts of The Mathers' Demise trade Previous and Next for Requires and Opens and keep their chain. Part 3 newly requires She Sees You. The two Wishlan pages name each other and gain a chain. The Life Flame newly requires A Dying Wish, Part 3 and Fallen Braxonia and opens two quests. Kio's Papers opens four quests. The other three pages show no prerequisites.
+- [x] 3.3 Compare the rows and the notice on screenshots of the local wiki in Plannotator. Verify: the choice is recorded in design D7.
+- [x] 3.4 Update the data guide and the `quest-articles` skill: dependencies come from data, and an article states none. Prepare the chain section for the published walkthrough pages that gain a series: Wishlan's Hope (Quest), Wishlan's Hope Pt. 2 and The Life Flame. The edits go out with the publication of task 4.1. Verify: the guide's contract tests pass.
 
 ## 4. chore(wiki): publish
 
