@@ -80,6 +80,7 @@ def wiki_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace
                     api_url="https://fixture.invalid/api.php",
                     bot_username="ErenshorBot@Publisher",
                     max_page_bytes=4194304,
+                    max_part_bytes=262144,
                 )
             ),
         ),

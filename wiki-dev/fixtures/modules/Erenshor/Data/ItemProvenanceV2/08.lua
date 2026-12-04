@@ -1,58 +1,9 @@
 return {
-	byKey = {
+	["byKey"] = {
 		["item:arm - 19  - ancient guardian sleeve"] = {
-			references = {
-				["character:captain_rowan"] = {
-					key = "character:captain_rowan",
-					name = "Captain Rowan",
-					page = "Captain Rowan",
-				},
-				['character:captain  rowan "copy" & <test>'] = {
-					key = 'character:captain  rowan "copy" & <test>',
-					name = "Captain Rowan",
-				},
-				["zone:PortAzure"] = {
-					key = "zone:PortAzure",
-					name = "Port Azure",
-					page = "Port Azure",
-				},
-				["item:arm - 19  - ancient guardian sleeve"] = {
-					key = "item:arm - 19  - ancient guardian sleeve",
-					name = "Ancient Guardian Sleeve",
-					page = "ItemData Key Fixture",
-				},
-				["item:furniture - stone training"] = {
-					key = "item:furniture - stone training",
-					name = "Stone Training Set",
-					page = "Stone Training Set",
-				},
-			},
 			["sources"] = {
 				{
-					["source_key"] = "acq:key  fixture",
-					["conditions"] = {
-						{
-							["atom_index"] = 0,
-							["gate_key"] = "key-input",
-							["gate_index"] = 0,
-							["alternative_index"] = 0,
-							["minimum"] = 1,
-							["phase"] = "operation_input",
-							["predicate"] = "item_held",
-							["reference_stable_key"] = "item:arm - 19  - ancient guardian sleeve",
-						},
-						{
-							["atom_index"] = 0,
-							["gate_key"] = "key-room",
-							["gate_index"] = 1,
-							["alternative_index"] = 0,
-							["phase"] = "availability",
-							["predicate"] = "room_furnished",
-							["reference_slot"] = "L1",
-							["reference_stable_key"] = "item:furniture - stone training",
-						},
-					},
-					["item_stable_key"] = "item:arm - 19  - ancient guardian sleeve",
+					["conditions"] = "c1",
 					["kind"] = "vendor",
 					["place_set_key"] = 'character:captain  rowan "copy" & <test>',
 					["probability_kind"] = "not_applicable",
@@ -61,30 +12,47 @@ return {
 					["quantity_min"] = 1,
 					["source_copy_stable_key"] = 'character:captain  rowan "copy" & <test>',
 					["source_group_key"] = "character:captain_rowan",
+					["source_key"] = "acq:key  fixture",
 					["source_stable_key"] = "character:captain_rowan",
 					["variant_key"] = 'variant  "quoted" & <test>',
 				},
 			},
 			["status"] = {
 				["disposition"] = "current",
-				["item_stable_key"] = "item:arm - 19  - ancient guardian sleeve",
 			},
-			["usages"] = {},
 		},
 	},
-	places = {
-		['character:captain  rowan "copy" & <test>'] = {
+	["conditions"] = {
+		["c1"] = {
 			{
-				conditions = {},
-				place_set_key = 'character:captain  rowan "copy" & <test>',
-				place_key = 'location  "quoted" & <test>',
-				entry_zone_line_keys = { 'zone_line:entry  "one" & <test>' },
-				relation = "fixed",
-				x = 1,
-				y = 2,
-				z = 3,
-				zone_stable_key = "zone:PortAzure",
+				["alternatives"] = {
+					{
+						{
+							["minimum"] = 1,
+							["predicate"] = "item_held",
+							["reference_stable_key"] = "item:arm - 19  - ancient guardian sleeve",
+						},
+					},
+				},
+				["gate_key"] = "key-input",
+				["phase"] = "operation_input",
+			},
+			{
+				["alternatives"] = {
+					{
+						{
+							["predicate"] = "room_furnished",
+							["reference_slot"] = "L1",
+							["reference_stable_key"] = "item:furniture - stone training",
+						},
+					},
+				},
+				["gate_key"] = "key-room",
 			},
 		},
 	},
+	["names"] = {
+		['character:captain  rowan "copy" & <test>'] = "Rowan <copy> & name",
+	},
+	mechanism_parameters = {},
 }

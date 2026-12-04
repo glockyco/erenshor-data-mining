@@ -1,11 +1,17 @@
 return {
-	byKey = {
+	["byKey"] = {
 		["item:split-left"] = {
-			sources = {
-				{ source_key = "acquisition:split-left", item_stable_key = "item:split-left" },
+			["sources"] = {
+				{
+					["source_key"] = "acquisition:split-left",
+				},
 			},
-			usages = {},
-			status = { item_stable_key = "item:split-left", disposition = "current" },
+			["status"] = {
+				["disposition"] = "current",
+			},
 		},
 	},
+	conditions = {},
+	mechanism_parameters = {},
+	names = {},
 }

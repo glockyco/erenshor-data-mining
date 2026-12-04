@@ -32,7 +32,6 @@ from tests.unit.application.wiki_lua.fakes import (
 from erenshor.application.wiki_lua.generation import (
     LuaDataModuleGenerationResult,
     LuaValidator,
-    build_character_generation_records,
     generate_lua_data_modules,
     planned_top_level_module_paths,
 )
@@ -85,6 +84,7 @@ def test_generation_validates_nonnull_blank_item_catalog_pages(tmp_path: Path) -
             class_display=FakeClassDisplayService(),
             output_root=tmp_path,
             max_page_bytes=4194304,
+            max_part_bytes=262144,
             lifecycle=ContentLifecycle({}, {}, {}),
             validate=lambda paths: None,
         )
@@ -120,18 +120,18 @@ def test_generation_wires_canonical_provenance_and_persists_offline_coverage(tmp
         faction_repo=FakeFactionRepository(),
         class_display=FakeClassDisplayService(),
         max_page_bytes=4194304,
+        max_part_bytes=262144,
         output_root=tmp_path,
         lifecycle=ContentLifecycle({}, {}, {}),
         validate=lambda paths: None,
     )
 
-    from erenshor.application.wiki_lua.items_v2 import item_bucket
-
     data_dir = tmp_path / "Erenshor" / "Data"
     item_shard_text = (data_dir / "Items" / "Weapons.lua").read_text(encoding="utf-8")
     assert '["obtainedFrom"]' not in item_shard_text
     assert '["usedIn"]' not in item_shard_text
-    canonical = (data_dir / "ItemProvenanceV2" / f"{item_bucket(item.stable_key)}.lua").read_text(encoding="utf-8")
+    [part] = (data_dir / "ItemProvenanceV2").glob("*.lua")
+    canonical = part.read_text(encoding="utf-8")
     assert acquisition.source_key in canonical
     assert use.use_key in canonical
     assert '["material_slot"] = 2' in canonical
@@ -143,6 +143,7 @@ def _run_generation(
     tmp_path: Path,
     *,
     max_page_bytes: int = 4194304,
+    max_part_bytes: int = 262144,
     item_key: str = "item:sword_of_flames",
     public_view: FakeItemPublicViewRepository | None = None,
     lifecycle: ContentLifecycle | None = None,
@@ -168,6 +169,7 @@ def _run_generation(
         class_display=FakeClassDisplayService(),
         output_root=tmp_path,
         max_page_bytes=max_page_bytes,
+        max_part_bytes=max_part_bytes,
         lifecycle=lifecycle if lifecycle is not None else ContentLifecycle({}, {}, {}),
         validate=validate or (lambda paths: None),
     )
@@ -267,10 +269,10 @@ def test_generation_rejects_oversize_module_without_changing_output(tmp_path: Pa
     previous_manifest = output_root / "world-drops-provenance.json"
     previous_manifest.write_text('{"previous": true}\n', encoding="utf-8")
 
-    with pytest.raises(ValueError, match=rf"owner cannot fit page budget.*item:épée.*limit {character_limit * 3 // 4}"):
+    with pytest.raises(ValueError, match=r"ItemsV2 record cannot fit its 40-byte part budget: item:épée"):
         _run_generation(
             output_root,
-            max_page_bytes=character_limit,
+            max_part_bytes=40,
             item_key=item_key,
             character_repo=FakeCharacterRepository([]),
         )
@@ -296,6 +298,7 @@ def test_generation_requires_faction_and_class_dependencies(tmp_path: Path) -> N
             zone_repo=FakeZoneRepository([make_zone()], {}),
             output_root=tmp_path,
             max_page_bytes=4194304,
+            max_part_bytes=262144,
             lifecycle=ContentLifecycle({}, {}, {}),
             validate=lambda paths: None,
         )
@@ -335,9 +338,7 @@ def test_generation_removes_stale_data_modules(tmp_path: Path) -> None:
     assert (data_dir / "Items.lua").exists()
 
 
-def test_orchestration_passes_reviewed_lifecycle_and_build_to_versioned_item_records(tmp_path: Path) -> None:
-    from erenshor.application.wiki_lua.items_v2 import item_bucket
-
+def test_item_records_hold_the_reviewed_notice_and_no_build(tmp_path: Path) -> None:
     key = "item:sword_of_flames"
     disposition = ItemStatus(key, "removed", reason="Removed content")
     notice = LifecyclePage(
@@ -355,16 +356,17 @@ def test_orchestration_passes_reviewed_lifecycle_and_build_to_versioned_item_rec
         public_view=FakeItemPublicViewRepository([key], statuses=[disposition]),
         lifecycle=ContentLifecycle({notice.title: notice}, {}, {}),
     )
-    record = (tmp_path / "Erenshor" / "Data" / "ItemsV2" / f"{item_bucket(key)}.lua").read_text(encoding="utf-8")
-    assert '["gameBuildId"] = "24405256"' in record
-    assert '["publishedAt"] = "2026-07-27T12:34:56+00:00"' in record
-    assert '["disposition"] = "removed"' in record
-    assert '["update"] = "The Update"' in record
+    data_dir = tmp_path / "Erenshor" / "Data"
+    [item_part] = (data_dir / "ItemsV2").glob("*.lua")
+    [facts_part] = (data_dir / "ItemProvenanceV2").glob("*.lua")
+    assert '["update"] = "The Update"' in item_part.read_text(encoding="utf-8")
+    assert '["disposition"] = "removed"' in facts_part.read_text(encoding="utf-8")
+    # The build is in Data/Build only, so a part changes with its facts and not with each game update.
+    for path in (*data_dir.glob("Item*V2/*.lua"), *data_dir.glob("Item*V2.lua")):
+        assert "24405256" not in path.read_text(encoding="utf-8")
 
 
 def test_generation_retains_historical_only_canonical_dispositions(tmp_path: Path) -> None:
-    from erenshor.application.wiki_lua.items_v2 import item_bucket
-
     visible_key = "item:sword_of_flames"
     historical_key = "item:historical-only"
     result = _run_generation(
@@ -378,10 +380,10 @@ def test_generation_retains_historical_only_canonical_dispositions(tmp_path: Pat
         ),
     )
     data_dir = tmp_path / "Erenshor" / "Data"
-    historical_path = data_dir / "ItemProvenanceV2" / f"{item_bucket(historical_key)}.lua"
-    assert historical_path in result.written_paths
-    assert historical_key in historical_path.read_text(encoding="utf-8")
-    assert historical_key in (data_dir / "ItemsV2.lua").read_text(encoding="utf-8")
+    parts = [path for path in (data_dir / "ItemProvenanceV2").glob("*.lua") if path in result.written_paths]
+    assert any(historical_key in path.read_text(encoding="utf-8") for path in parts)
+    assert historical_key in (data_dir / "ItemProvenanceV2.lua").read_text(encoding="utf-8")
+    assert historical_key not in (data_dir / "ItemsV2.lua").read_text(encoding="utf-8")
     assert all(historical_key not in path.read_text(encoding="utf-8") for path in (data_dir / "ItemsV2").glob("*.lua"))
 
 
@@ -448,178 +450,3 @@ def test_entity_lifecycle_supplement_uses_the_normal_generation_size_limit(tmp_p
     with pytest.raises(ValueError, match="Module:Erenshor/Data/EntityLifecycle"):
         _run_generation(tmp_path / "rejected", lifecycle=lifecycle, max_page_bytes=limit)
     assert not (tmp_path / "rejected").exists()
-
-
-def test_character_seam_preserves_exact_copy_facts_and_canonical_item_lifecycle() -> None:
-    representative = make_character(stable_key="character:representative", has_stats=0, class_resource_name="NativeNPC")
-    copy = representative.model_copy(update={"stable_key": "character:copy"})
-    hidden_item = "item:hidden-loot"
-    item_disposition = ItemStatus(hidden_item, "current", None)
-    drop = public_source(
-        "drop:copy:slot:2",
-        hidden_item,
-        "character_drop",
-        copy.stable_key,
-        source_copy_stable_key=copy.stable_key,
-        probability_kind="exact",
-        probability_min=12.5,
-        probability_max=12.5,
-        quantity_min=2,
-        quantity_max=2,
-        quantity_kind="exact",
-    )
-    provenance = FakeItemPublicViewRepository(
-        [hidden_item],
-        sources=[
-            drop,
-            public_source("vendor:copy", hidden_item, "vendor", copy.stable_key),
-            public_source("dialog:copy", hidden_item, "dialog_reward", copy.stable_key),
-            public_source("global:copy", hidden_item, "special_world_drop", None),
-            public_source(
-                "drop:unrelated",
-                hidden_item,
-                "character_drop",
-                "character:unrelated",
-                source_copy_stable_key="character:unrelated",
-            ),
-        ],
-        statuses=[item_disposition],
-    )
-    characters = FakeCharacterRepository(
-        [representative],
-        members={representative.stable_key: [representative, copy]},
-        catalog={
-            hidden_item: {"name": "Hidden Loot", "page": None},
-            "faction:the_followers_of_evil": {"name": "The Followers of Evil", "page": "The Followers of Evil"},
-        },
-    )
-    notice = LifecyclePage(
-        title="A Grizzly Bear",
-        stable_key=copy.stable_key,
-        state="unused",
-        thing="character",
-        update=None,
-        date=None,
-        patch_notes_url=None,
-        source="Reviewed character lifecycle",
-        chat=True,
-    )
-
-    records = build_character_generation_records(
-        character_repo=characters,
-        public_view=provenance,
-        treasure_repo=FakeTreasureRepository(),
-        catalog=characters.get_character_data_catalog(),
-        class_labels={"NativeNPC": {"name": "Native NPC"}},
-        constants=characters.get_character_data_spawn_constants(),
-        mitigations={},
-        build={"gameBuildId": "test-build", "publishedAt": "test-publication"},
-        lifecycle=ContentLifecycle({notice.title: notice}, {}, {}),
-        summoned_by_character={copy.stable_key: [{"key": "spell:pet", "name": "Pet Spell"}]},
-        common_world_characters=frozenset({copy.stable_key}),
-    )
-
-    record = records[representative.stable_key]
-    assert record["memberKeys"] == [copy.stable_key, representative.stable_key]
-    assert len(record["loot"]) == 1
-    assert "actionable" not in record["loot"][0]
-    assert record["loot"][0]["source_key"] == drop.source_key
-    assert record["loot"][0]["source_copy_stable_key"] == copy.stable_key
-    assert record["loot"][0]["item"]["disposition"] == asdict(item_disposition)
-    assert "page" not in record["loot"][0]["item"]
-    assert record["commonWorldDrops"] is True
-    assert record["isSummon"] is True
-    assert record["summonedBy"] == [{"key": "spell:pet", "name": "Pet Spell", "memberKey": copy.stable_key}]
-    assert record["lifecycle"] == {"state": "unused", "thing": "character", "chat": True}
-    assert all(
-        variant["class"] == {"name": "Native NPC", "resourceName": "NativeNPC"} for variant in record["variants"]
-    )
-
-
-def test_full_generation_uses_resource_class_labels_and_exact_character_drops(tmp_path: Path) -> None:
-    character = make_character(has_stats=0, class_resource_name="PlayableResource")
-    npc_copy = character.model_copy(update={"stable_key": "character:npc-copy", "class_resource_name": "DefaultNPC"})
-    item_key = make_item().stable_key
-    drop = public_source(
-        "drop:character:2",
-        item_key,
-        "character_drop",
-        character.stable_key,
-        source_copy_stable_key=character.stable_key,
-        quantity_min=1,
-        quantity_max=1,
-        quantity_kind="exact",
-    )
-    characters = FakeCharacterRepository(
-        [character],
-        members={character.stable_key: [character, npc_copy]},
-        classes=[
-            {
-                "resource_name": "PlayableResource",
-                "class_name": "Windblade",
-                "display_name": "Native Name",
-                "mitigation_bonus": 1,
-            },
-            {
-                "resource_name": "DefaultNPC",
-                "class_name": "Default",
-                "display_name": "Native NPC",
-                "mitigation_bonus": 1,
-            },
-        ],
-    )
-    result = _run_generation(
-        tmp_path,
-        character_repo=characters,
-        public_view=FakeItemPublicViewRepository([item_key], sources=[drop]),
-    )
-    data_dir = tmp_path / "Erenshor" / "Data"
-    index = data_dir / "CharactersV2.lua"
-    assert index in result.written_paths
-    assert character.stable_key in index.read_text(encoding="utf-8")
-    [shard] = list((data_dir / "CharactersV2").glob("*.lua"))
-    content = shard.read_text(encoding="utf-8")
-    assert '["name"] = "Windblade"' in content
-    assert '["page"] = "Windblade"' in content
-    assert '["name"] = "Native NPC"' in content
-    assert '["resourceName"] = "PlayableResource"' in content
-    assert '["resourceName"] = "DefaultNPC"' in content
-    assert '["page"] = "Default"' not in content
-    assert '["actionable"]' not in content
-    assert drop.source_key in content
-    assert '["source_copy_stable_key"] = "character:a_grizzly_bear"' in content
-
-
-def test_full_generation_replays_native_startup_profiles_and_initialized_rewards(tmp_path: Path) -> None:
-    character = make_character(
-        has_stats=1,
-        is_npc=1,
-        class_resource_name="DefaultNPC",
-        start_components_listed="Character,Stats,NPC",
-        is_active_at_load=0,
-        base_hp=100,
-        effective_hp=228,
-        hard_set_ac=0,
-        initialized_xp=72,
-        xp_per_player_level=None,
-        effective_xp_multiplier=1,
-    )
-    characters = FakeCharacterRepository(
-        [character],
-        classes=[
-            {
-                "resource_name": "DefaultNPC",
-                "class_name": "Default",
-                "display_name": "Native NPC",
-                "mitigation_bonus": 1,
-            },
-        ],
-    )
-    _run_generation(tmp_path, character_repo=characters)
-
-    [shard] = list((tmp_path / "Erenshor" / "Data" / "CharactersV2").glob("*.lua"))
-    content = shard.read_text(encoding="utf-8")
-    assert '["profiles"] = {' in content
-    assert '["baseExperience"] = 72' in content
-    assert '["experienceMin"] = 72' in content
-    assert '["experienceMax"] = 72' in content

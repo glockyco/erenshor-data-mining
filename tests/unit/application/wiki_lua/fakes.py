@@ -5,7 +5,6 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
-from erenshor.application.processor.npc_spawn import SpawnConstants
 from erenshor.domain.entities.character import Character
 from erenshor.domain.entities.item import Item
 from erenshor.domain.entities.quest import Quest
@@ -231,26 +230,14 @@ class FakeCharacterRepository:
         characters: list[Character],
         spell_users: dict[str, list[CharacterLink]] | None = None,
         vendor_stock: list[VendorStockEntry] | None = None,
-        members: dict[str, list[Character]] | None = None,
-        placements: list[dict[str, object]] | None = None,
         *,
-        abilities: dict[str, list[dict[str, object]]] | None = None,
         catalog: dict[str, dict[str, object]] | None = None,
-        classes: list[dict[str, object]] | None = None,
-        summoners: list[dict[str, object]] | None = None,
         dialogs: list[dict[str, object]] | None = None,
     ) -> None:
         self._characters = characters
         self._spell_users = spell_users or {}
         self._vendor_stock = vendor_stock or []
-        self._members = (
-            members if members is not None else {character.stable_key: [character] for character in characters}
-        )
-        self._placements = placements
-        self._abilities = abilities or {}
         self._catalog = catalog or {}
-        self._character_classes = classes or []
-        self._summoners = summoners or []
         self._dialogs = dialogs or []
 
     def get_characters_for_wiki_generation(self) -> list[Character]:
@@ -259,46 +246,11 @@ class FakeCharacterRepository:
     def get_character_dialogs(self) -> list[dict[str, object]]:
         return self._dialogs
 
-    def get_character_data_members(self, stable_key: str) -> list[Character]:
-        return self._members[stable_key]
-
-    def get_character_data_abilities(self, stable_key: str) -> list[dict[str, object]]:
-        return self._abilities.get(stable_key, [])
-
-    def get_character_placements(self) -> list[dict[str, object]]:
-        if self._placements is not None:
-            return self._placements
-        return [
-            {
-                "representative_stable_key": representative,
-                "character_stable_key": member.stable_key,
-                "placement_kind": "unplaced",
-                "can_be_damaged": bool(member.can_be_damaged),
-                "initial_invulnerable": bool(member.invulnerable),
-                "stop_quests": [],
-                "gates": [],
-                "entries": [],
-                "damage_releases": [],
-            }
-            for representative, members in self._members.items()
-            for member in members
-        ]
-
     def get_character_data_catalog(self) -> dict[str, dict[str, object]]:
         return {
-            member.stable_key: {"name": member.display_name, "page": member.wiki_page_name}
-            for members in self._members.values()
-            for member in members
+            character.stable_key: {"name": character.display_name, "page": character.wiki_page_name}
+            for character in self._characters
         } | self._catalog
-
-    def get_character_data_classes(self) -> list[dict[str, object]]:
-        return self._character_classes
-
-    def get_character_data_spawn_constants(self) -> SpawnConstants:
-        return SpawnConstants(1, 1.3, 1.75, 1.1, 1.1)
-
-    def get_character_data_summoners(self) -> list[dict[str, object]]:
-        return self._summoners
 
     def get_characters_using_spell(self, spell_stable_key: str) -> list[CharacterLink]:
         return self._spell_users.get(spell_stable_key, [])

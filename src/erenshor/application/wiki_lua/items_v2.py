@@ -1,78 +1,112 @@
-"""Versioned item data and bounded public sources for data-backed articles."""
+"""The item datasets of the wiki: item records, their public sources and uses, and the places of sources.
+
+The generator writes the public view in the declared formats of `schema.py`. It selects and groups nothing.
+"""
 
 from __future__ import annotations
 
 import hashlib
+import json
 from collections import defaultdict
-from collections.abc import Mapping
 from dataclasses import asdict, dataclass
-from pathlib import Path
-from typing import TYPE_CHECKING, Protocol, cast
+from typing import TYPE_CHECKING, Protocol
 
+from erenshor.application.wiki_lua.datasets import dataset_modules
 from erenshor.application.wiki_lua.items import ItemDataRepository, _item_kind, _item_record
 from erenshor.application.wiki_lua.lua_writer import module_text
+from erenshor.application.wiki_lua.schema import (
+    GATE,
+    ITEM,
+    ITEM_FACTS,
+    ITEM_PROVENANCE,
+    ITEMS,
+    PARAMETER,
+    PLACES,
+    schema_data,
+)
 from erenshor.application.wiki_lua.views import native_reference
 from erenshor.domain.value_objects.wiki_filename import picture_file_title
 from erenshor.shared.game_constants import ticks_to_seconds
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable, Mapping
+    from pathlib import Path
+
     from erenshor.domain.entities.item import Item
-    from erenshor.domain.value_objects.item_public_view import ItemStatus, PublicSource, PublicUse
+    from erenshor.domain.value_objects.item_public_view import ItemStatus, PublicCondition, PublicSource, PublicUse
     from erenshor.infrastructure.content_lifecycle import ContentLifecycle, LifecyclePage
     from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 
-ITEMS_SCHEMA_VERSION = 2
-REFERENCE_KINDS = frozenset({"item", "character", "quest", "zone", "class", "faction", "spell", "skill", "stance"})
-REFERENCE_FIELDS = frozenset(
-    {
-        "source_stable_key",
-        "source_copy_stable_key",
-        "target_stable_key",
-        "reference_stable_key",
-        "zone_stable_key",
-    }
-)
-
-
-def _references(facts: object, catalog: Mapping[str, Mapping[str, object]]) -> dict[str, dict[str, object]]:
-    """Collect only this owner's native references without rewriting canonical facts."""
-    keys: set[str] = set()
-
-    def visit(value: object) -> None:
-        if isinstance(value, dict):
-            for field, child in value.items():
-                if field in REFERENCE_FIELDS and isinstance(child, str) and child.partition(":")[0] in REFERENCE_KINDS:
-                    keys.add(child)
-                elif isinstance(child, (dict, list, tuple)):
-                    visit(child)
-        elif isinstance(value, (list, tuple)):
-            for child in value:
-                visit(child)
-
-    visit(facts)
-    references = {key: native_reference(key, catalog, kind=key.partition(":")[0]) for key in sorted(keys)}
-    for key, reference in references.items():
-        if not isinstance(reference["name"], str) or not reference["name"]:
-            raise ValueError(f"{key}: missing native reference name")
-        if "page" in reference and (not isinstance(reference["page"], str) or not reference["page"]):
-            raise ValueError(f"{key}: invalid native reference page")
-    return references
-
-
-@dataclass(frozen=True, slots=True)
-class ItemsV2Data:
-    index: dict[str, object]
-    items: dict[str, dict[str, dict[str, object]]]
-    provenance: dict[str, dict[str, dict[str, object]]]
+# The kinds of stable key that name something a page can show by name.
+NAMED_KINDS = frozenset({"item", "character", "quest", "zone", "class", "faction", "spell", "skill", "stance"})
 
 
 class CompleteItemDataRepository(ItemDataRepository, Protocol):
     def get_item_renders(self, stable_key: str) -> dict[str | None, str]: ...
 
 
-def item_bucket(stable_key: str) -> str:
-    """Keep unrelated additions from moving an item's data dependencies."""
-    return hashlib.sha256(stable_key.encode("utf-8")).hexdigest()[:2]
+@dataclass(frozen=True, slots=True)
+class ItemDatasets:
+    """Encoded records by key, with the tables that parts share."""
+
+    items: dict[str, dict[str, object]]
+    facts: dict[str, dict[str, object]]
+    places: dict[str, dict[str, object]]
+    # Each item's sets of conditions by id, and each mechanism's parameters.
+    conditions: dict[str, dict[str, list[dict[str, object]]]]
+    parameters: dict[str, list[dict[str, object]]]
+    outcomes: dict[str, str]
+
+
+def gates(conditions: Iterable[PublicCondition]) -> list[dict[str, object]]:
+    """Nest condition rows as gates of alternatives of conditions, in their stored order."""
+    nested: dict[int, dict[int, list[PublicCondition]]] = defaultdict(lambda: defaultdict(list))
+    for condition in conditions:
+        nested[condition.gate_index][condition.alternative_index].append(condition)
+    result: list[dict[str, object]] = []
+    for _, alternatives in sorted(nested.items()):
+        atoms = [atom for _, group in sorted(alternatives.items()) for atom in group]
+        if len({(atom.gate_key, atom.phase) for atom in atoms}) != 1:
+            raise ValueError(f"Gate {atoms[0].gate_key} mixes gate keys or phases")
+        gate = {
+            "gate_key": atoms[0].gate_key,
+            "phase": atoms[0].phase,
+            "alternatives": [
+                [
+                    {
+                        field: value
+                        for field, value in asdict(atom).items()
+                        if field not in {"gate_index", "alternative_index", "atom_index", "gate_key", "phase"}
+                    }
+                    for atom in sorted(group, key=lambda atom: atom.atom_index)
+                ]
+                for _, group in sorted(alternatives.items())
+            ],
+        }
+        result.append(GATE.encode(gate))
+    return result
+
+
+def _condition_id(encoded: list[dict[str, object]]) -> str:
+    return hashlib.sha256(json.dumps(encoded, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+
+
+def _names(keys: Iterable[str], catalog: Mapping[str, Mapping[str, object]]) -> dict[str, str]:
+    """The names of the keys that have no page, which the link catalog therefore lacks."""
+    names: dict[str, str] = {}
+    for key in sorted(set(keys)):
+        kind = key.partition(":")[0]
+        if kind not in NAMED_KINDS:
+            continue
+        reference = native_reference(key, catalog, kind=kind)
+        name = reference["name"]
+        if not isinstance(name, str) or not name:
+            raise ValueError(f"{key}: missing name")
+        if "page" not in reference:
+            names[key] = name
+        elif not isinstance(reference["page"], str) or not reference["page"]:
+            raise ValueError(f"{key}: invalid page")
+    return names
 
 
 def _effects(item: Item) -> list[dict[str, object]]:
@@ -118,31 +152,26 @@ def _effects(item: Item) -> list[dict[str, object]]:
     return effects
 
 
-def build_items_v2_data(
+def _notices(lifecycle: ContentLifecycle | None) -> dict[str, LifecyclePage]:
+    pages: dict[str, LifecyclePage] = {}
+    for page in lifecycle.pages.values() if lifecycle is not None else ():
+        if page.stable_key is not None and page.stable_key.startswith("item:"):
+            if page.stable_key in pages and pages[page.stable_key] != page:
+                raise ValueError(f"{page.stable_key}: conflicting reviewed lifecycle notices")
+            pages[page.stable_key] = page
+    return pages
+
+
+def build_item_datasets(
     item_repo: CompleteItemDataRepository,
     public_view: ItemPublicViewRepository,
     *,
-    build: Mapping[str, str],
-    native_catalog: Mapping[str, Mapping[str, object]],
     class_display_names: Mapping[str, str] | None = None,
     lifecycle: ContentLifecycle | None = None,
-) -> ItemsV2Data:
-    """Serialize the public view without selecting or wording its facts."""
-    if not build.get("gameBuildId") or not build.get("publishedAt"):
-        raise ValueError("ItemsV2 requires the source game build and publication identity")
-    by_key: dict[str, str] = {}
-    items: defaultdict[str, dict[str, dict[str, object]]] = defaultdict(dict)
-    provenance: defaultdict[str, dict[str, dict[str, object]]] = defaultdict(dict)
+) -> ItemDatasets:
+    """Encode the public view and the item records without selecting or wording their facts."""
     article_items = sorted(item_repo.get_items_for_wiki_generation(), key=lambda value: value.stable_key)
-    read_quests = {
-        item.stable_key: [
-            {"target_stable_key": quest}
-            for quest in (item.assign_quest_on_read_stable_key, item.complete_on_read_stable_key)
-            if quest is not None
-        ]
-        for item in article_items
-    }
-    acquisitions_by_item: defaultdict[str, list[PublicSource]] = defaultdict(list)
+    sources_by_item: defaultdict[str, list[PublicSource]] = defaultdict(list)
     uses_by_item: defaultdict[str, list[PublicUse]] = defaultdict(list)
     fact_keys: set[str] = set()
     referenced_outcomes: set[str] = set()
@@ -153,84 +182,76 @@ def build_items_v2_data(
         uses_by_item[use.item_stable_key].append(use)
         if use.outcome_key is not None:
             referenced_outcomes.add(use.outcome_key)
-    outcome_item_by_key: dict[str, str] = {}
-    for acquisition in public_view.sources():
-        if acquisition.source_key in fact_keys:
-            raise ValueError(f"{acquisition.item_stable_key}: duplicate canonical fact identity")
-        fact_keys.add(acquisition.source_key)
-        acquisitions_by_item[acquisition.item_stable_key].append(acquisition)
-        if acquisition.source_key in referenced_outcomes:
-            outcome_item_by_key[acquisition.source_key] = acquisition.item_stable_key
-    missing_outcomes = referenced_outcomes - outcome_item_by_key.keys()
+    outcomes: dict[str, str] = {}
+    for source in public_view.sources():
+        if source.source_key in fact_keys:
+            raise ValueError(f"{source.item_stable_key}: duplicate canonical fact identity")
+        fact_keys.add(source.source_key)
+        sources_by_item[source.item_stable_key].append(source)
+        if source.source_key in referenced_outcomes:
+            outcomes[source.source_key] = source.item_stable_key
+    missing_outcomes = referenced_outcomes - outcomes.keys()
     if missing_outcomes:
         raise ValueError(f"Missing canonical acquisition outcomes: {', '.join(sorted(missing_outcomes))}")
-    dispositions: dict[str, ItemStatus] = {}
-    for disposition in public_view.statuses():
-        key = disposition.item_stable_key
-        if key in dispositions:
-            raise ValueError(f"{key}: duplicate canonical disposition identity")
-        dispositions[key] = disposition
-    provenance_by_key: dict[str, str] = {}
+    statuses: dict[str, ItemStatus] = {}
+    for status in public_view.statuses():
+        if status.item_stable_key in statuses:
+            raise ValueError(f"{status.item_stable_key}: duplicate canonical disposition identity")
+        statuses[status.item_stable_key] = status
+
+    facts: dict[str, dict[str, object]] = {}
+    conditions: dict[str, dict[str, list[dict[str, object]]]] = {}
+    parameters: dict[str, list[dict[str, object]]] = {}
+    place_sets: set[str] = set()
     for key in sorted(
-        set(acquisitions_by_item) | set(uses_by_item) | set(dispositions) | {item.stable_key for item in article_items}
+        set(sources_by_item) | set(uses_by_item) | set(statuses) | {item.stable_key for item in article_items}
     ):
-        item_disposition = dispositions.get(key)
-        if item_disposition is None:
+        status = statuses.get(key)
+        if status is None:
             raise ValueError(f"{key}: missing canonical disposition")
-        bucket = item_bucket(key)
-        facts: list[PublicSource | PublicUse] = [*acquisitions_by_item[key], *uses_by_item[key]]
-        provenance[bucket][key] = {
-            "sources": [
-                asdict(value) for value in sorted(acquisitions_by_item[key], key=lambda value: value.source_key)
-            ],
-            "usages": [asdict(value) for value in sorted(uses_by_item[key], key=lambda value: value.use_key)],
-            "status": asdict(item_disposition),
-            "places": {
-                place_set: [asdict(place) for place in public_view.places(place_set)]
-                for place_set in sorted({value.place_set_key for value in facts if value.place_set_key is not None})
-            },
-            "mechanism_parameters": {
-                mechanic: [asdict(parameter) for parameter in public_view.parameters(mechanic)]
-                for mechanic in sorted({value.mechanic for value in facts if value.mechanic is not None})
-            },
-        }
-        record = provenance[bucket][key]
-        outcome_references = [
-            {"target_stable_key": key} for value in acquisitions_by_item[key] if value.source_key in referenced_outcomes
-        ]
-        record["references"] = _references([record, outcome_references, read_quests.get(key, [])], native_catalog)
-        provenance_by_key[key] = bucket
-    lifecycle_pages: dict[str, LifecyclePage] = {}
-    if lifecycle is not None:
-        for page in lifecycle.pages.values():
-            if page.stable_key is not None and page.stable_key.startswith("item:"):
-                if page.stable_key in lifecycle_pages and lifecycle_pages[page.stable_key] != page:
-                    raise ValueError(f"{page.stable_key}: conflicting reviewed lifecycle notices")
-                lifecycle_pages[page.stable_key] = page
+        sets: dict[str, list[dict[str, object]]] = {}
+
+        def row(fact: PublicSource | PublicUse, sets: dict[str, list[dict[str, object]]] = sets) -> dict[str, object]:
+            values = asdict(fact)
+            del values["item_stable_key"]
+            encoded = gates(fact.conditions)
+            values["conditions"] = None
+            if encoded:
+                values["conditions"] = _condition_id(encoded)
+                sets[values["conditions"]] = encoded
+            if fact.place_set_key is not None:
+                place_sets.add(fact.place_set_key)
+            if fact.mechanic is not None and fact.mechanic not in parameters:
+                parameters[fact.mechanic] = [
+                    PARAMETER.encode(
+                        {field: value for field, value in asdict(parameter).items() if field not in _PARAMETER_ORDER}
+                    )
+                    for parameter in public_view.parameters(fact.mechanic)
+                ]
+            return values
+
+        status_record = asdict(status)
+        del status_record["item_stable_key"]
+        facts[key] = ITEM_FACTS.encode(
+            {
+                "sources": [row(value) for value in sorted(sources_by_item[key], key=lambda value: value.source_key)],
+                "usages": [row(value) for value in sorted(uses_by_item[key], key=lambda value: value.use_key)],
+                "status": status_record,
+            }
+        )
+        conditions[key] = sets
+
+    notices = _notices(lifecycle)
+    items: dict[str, dict[str, object]] = {}
     for item in article_items:
         if not item.wiki_page_name:
             continue
         key = item.stable_key
-        if key in by_key:
+        if key in items:
             raise ValueError(f"Duplicate ItemsV2 identity: {key}")
         if item.item_db_index is None:
             raise ValueError(f"{key}: missing item_db_index")
-        disposition = dispositions[key]
-        lifecycle_record = asdict(disposition)
-        notice = lifecycle_pages.get(key)
-        if notice is not None:
-            if notice.state != disposition.disposition:
-                raise ValueError(f"{key}: reviewed notice disagrees with canonical disposition")
-            notice_record: dict[str, object] = {
-                field: value
-                for field, value in (("update", notice.update), ("date", notice.date), ("url", notice.patch_notes_url))
-                if value is not None
-            }
-            if notice.chat:
-                notice_record["chat"] = True
-            lifecycle_record["notice"] = notice_record
-        bucket = item_bucket(key)
-        row = _item_record(
+        record = _item_record(
             item,
             item_repo.get_item_stats(key),
             item_repo.get_item_classes(key),
@@ -242,129 +263,131 @@ def build_items_v2_data(
                 if use.kind == "zone_restriction" and use.target_stable_key is not None
             ],
         )
-        row.update(
+        record.update(
             stableKey=key,
             kind=str(_item_kind(item)),
             itemDbIndex=item.item_db_index,
-            provenanceShard=bucket,
-            build=dict(build),
-            lifecycle=lifecycle_record,
-            aliases=list(disposition.former_pages),
+            aliases=list(statuses[key].former_pages),
             screenshot=picture_file_title("screenshot", item.image_name, item.display_name, item.item_name),
             renders=[
                 {"title": title, **({"body": body} if body is not None else {})}
                 for body, title in sorted(item_repo.get_item_renders(key).items(), key=lambda pair: pair[1])
             ],
             effects=_effects(item),
+            fuelLevel=item.fuel_level,
+            mining=item.mining,
+            cosmeticEffect=item.cosmetic_effect,
+            furnitureSet=None if item.furniture_set is None else bool(item.furniture_set),
+            auctionable=None if item.is_auctionable is None else bool(item.is_auctionable),
         )
-        for lua_name, attribute in (
-            ("fuelLevel", "fuel_level"),
-            ("mining", "mining"),
-            ("cosmeticEffect", "cosmetic_effect"),
-        ):
-            value = getattr(item, attribute)
-            if value is not None:
-                row[lua_name] = value
-        for lua_name, attribute in (("furnitureSet", "furniture_set"), ("auctionable", "is_auctionable")):
-            value = getattr(item, attribute)
-            if value is not None:
-                row[lua_name] = bool(value)
-        items[bucket][key] = row
-        by_key[key] = bucket
-    return ItemsV2Data(
-        index={
-            "schemaVersion": ITEMS_SCHEMA_VERSION,
-            "provenanceSchemaVersion": 2,
-            "build": dict(build),
-            "byKey": by_key,
-            "provenanceByKey": provenance_by_key,
-            "outcomeItemByKey": dict(sorted(outcome_item_by_key.items())),
-        },
-        items=dict(items),
-        provenance=dict(provenance),
-    )
+        notice = notices.get(key)
+        if notice is not None:
+            if notice.state != statuses[key].disposition:
+                raise ValueError(f"{key}: reviewed notice disagrees with canonical disposition")
+            record["notice"] = {
+                "update": notice.update,
+                "date": notice.date,
+                "url": notice.patch_notes_url,
+                "chat": True if notice.chat else None,
+            }
+        items[key] = ITEM.encode(record)
+
+    places = {
+        key: PLACES.record.encode(
+            {
+                "zones": [
+                    {
+                        "relation": zone.relation,
+                        "scene": zone.scene,
+                        "zone_stable_key": zone.zone_stable_key,
+                        "player_level_min": zone.player_level_min,
+                        "player_level_max": zone.player_level_max,
+                        "source_copy_stable_key": zone.source_copy_stable_key,
+                        "place_count": zone.place_count,
+                        "marker_stable_key": zone.marker_stable_key,
+                        "conditions": gates(zone.conditions),
+                    }
+                    for zone in public_view.place_zones(key)
+                ]
+            }
+        )
+        for key in sorted(place_sets)
+    }
+    return ItemDatasets(items, facts, places, conditions, parameters, dict(sorted(outcomes.items())))
 
 
-def generate_items_v2_modules(
+# A parameter's mechanism is the key of its table, and its index is its position in the list.
+_PARAMETER_ORDER = frozenset({"mechanic_key", "parameter_index"})
+
+
+def item_dataset_modules(
     item_repo: CompleteItemDataRepository,
     public_view: ItemPublicViewRepository,
     *,
-    build: Mapping[str, str],
     native_catalog: Mapping[str, Mapping[str, object]],
     class_display_names: Mapping[str, str] | None = None,
     lifecycle: ContentLifecycle | None = None,
-    max_page_bytes: int | None = None,
+    part_budget: int,
 ) -> dict[str, str]:
-    """Serialize items and split provenance by the size of the published text."""
-    data = build_items_v2_data(
-        item_repo,
-        public_view,
-        build=build,
-        native_catalog=native_catalog,
-        class_display_names=class_display_names,
-        lifecycle=lifecycle,
+    """Return every module of the item datasets and of the published declarations by path."""
+    data = build_item_datasets(item_repo, public_view, class_display_names=class_display_names, lifecycle=lifecycle)
+
+    def item_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
+        return {"names": _names((key for row in rows.values() for key in ITEM.keys(row)), native_catalog)}
+
+    def facts_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
+        sets = {id_: gates_ for key in rows for id_, gates_ in data.conditions[key].items()}
+        mechanics = {
+            str(fact["mechanic"])
+            for row in rows.values()
+            for fact in (*_rows(row, "sources"), *_rows(row, "usages"))
+            if "mechanic" in fact
+        }
+        keys = [key for row in rows.values() for key in ITEM_FACTS.keys(row)]
+        keys += [key for gates_ in sets.values() for gate in gates_ for key in GATE.keys(gate)]
+        return {
+            "conditions": dict(sorted(sets.items())),
+            "mechanism_parameters": {
+                mechanic: data.parameters[mechanic] for mechanic in sorted(mechanics) if data.parameters[mechanic]
+            },
+            "names": _names(keys, native_catalog),
+        }
+
+    def places_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
+        return {"names": _names((key for row in rows.values() for key in PLACES.record.keys(row)), native_catalog)}
+
+    modules = dataset_modules(ITEMS, data.items, part_budget, part=item_part)
+    modules |= dataset_modules(
+        ITEM_PROVENANCE, data.facts, part_budget, part=facts_part, index={"outcomes": data.outcomes}
     )
-    if max_page_bytes is not None and max_page_bytes <= 0:
-        raise ValueError("Item provenance page budget must be positive")
-    modules: dict[str, str] = {}
-    routes: dict[str, str] = {}
-    pending = sorted(data.provenance.items(), reverse=True)
-    while pending:
-        bucket, records = pending.pop()
-        places: dict[str, object] = {}
-        parameters: dict[str, object] = {}
-        owners = {}
-        for key, record in records.items():
-            places.update(cast("Mapping[str, object]", record["places"]))
-            parameters.update(cast("Mapping[str, object]", record["mechanism_parameters"]))
-            owners[key] = {
-                field: value for field, value in record.items() if field not in {"places", "mechanism_parameters"}
-            }
-        content = module_text({"byKey": owners, "places": places, "mechanism_parameters": parameters})
-        size = len(content.encode("utf-8"))
-        if max_page_bytes is not None and size > max_page_bytes:
-            if len(records) == 1 or len(bucket) == 64:
-                raise ValueError(
-                    f"Item provenance owner cannot fit page budget: {sorted(records)} "
-                    f"({size} bytes, limit {max_page_bytes})"
-                )
-            children: defaultdict[str, dict[str, dict[str, object]]] = defaultdict(dict)
-            for key, record in sorted(records.items()):
-                child = hashlib.sha256(key.encode("utf-8")).hexdigest()[: len(bucket) + 1]
-                children[child][key] = record
-            pending.extend(sorted(children.items(), reverse=True))
-            continue
-        modules[f"ItemProvenanceV2/{bucket}.lua"] = content
-        routes.update(dict.fromkeys(records, bucket))
-    data.index["provenanceByKey"] = dict(sorted(routes.items()))
-    for bucket in sorted(data.items):
-        for key, record in data.items[bucket].items():
-            record["provenanceShard"] = routes[key]
-        modules[f"ItemsV2/{bucket}.lua"] = module_text(data.items[bucket])
-    modules["ItemsV2.lua"] = module_text(data.index)
-    return dict(sorted(modules.items(), key=lambda pair: (pair[0].startswith("ItemProvenanceV2/"), pair[0])))
+    modules |= dataset_modules(PLACES, data.places, part_budget, part=places_part)
+    modules["Schema.lua"] = module_text(schema_data())
+    return dict(sorted(modules.items()))
 
 
-def write_items_v2_modules(
+def _rows(record: Mapping[str, object], field: str) -> list[dict[str, object]]:
+    value = record.get(field, [])
+    return value if isinstance(value, list) else []
+
+
+def write_item_dataset_modules(
     item_repo: CompleteItemDataRepository,
     public_view: ItemPublicViewRepository,
     output_root: Path,
     *,
-    build: Mapping[str, str],
     native_catalog: Mapping[str, Mapping[str, object]],
     class_display_names: Mapping[str, str] | None = None,
     lifecycle: ContentLifecycle | None = None,
-    max_page_bytes: int,
+    part_budget: int,
 ) -> list[Path]:
-    """Write versioned entity and relation pages to the generation staging tree."""
-    modules = generate_items_v2_modules(
+    """Write the item datasets to the generation staging tree."""
+    modules = item_dataset_modules(
         item_repo,
         public_view,
-        build=build,
         native_catalog=native_catalog,
         class_display_names=class_display_names,
         lifecycle=lifecycle,
-        max_page_bytes=max_page_bytes,
+        part_budget=part_budget,
     )
     paths: list[Path] = []
     for relative, content in modules.items():

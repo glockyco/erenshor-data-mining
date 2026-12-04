@@ -201,6 +201,11 @@ class MediaWikiConfig(ConfigModel):
         ge=1,
         description="Maximum UTF-8 bytes in a wiki data module",
     )
+    max_part_bytes: int = Field(
+        default=262144,
+        ge=1,
+        description="Maximum UTF-8 bytes in one part of a dataset that splits into parts",
+    )
     upload_batch_size: int = Field(
         default=10,
         ge=1,

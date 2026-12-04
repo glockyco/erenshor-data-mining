@@ -1,14 +1,16 @@
 return {
-	["item:magical_bag"] = {
-		stableKey = "item:magical_bag",
-		provenanceShard = "39",
-		itemDbIndex = 111,
-		kind = "general",
-		name = "Magical Bag",
-		type = "General",
-		icon = "Magical Bag icon.png",
-		stackable = true,
-		description = "A surprisingly roomy bag woven from enchanted thread.",
-		bookTitle = "Fixture lore book",
+	["byKey"] = {
+		["item:magical_bag"] = {
+			["bookTitle"] = "Fixture lore book",
+			["description"] = "A surprisingly roomy bag woven from enchanted thread.",
+			["icon"] = "Magical Bag icon.png",
+			["itemDbIndex"] = 111,
+			["kind"] = "general",
+			["name"] = "Magical Bag",
+			["stableKey"] = "item:magical_bag",
+			["stackable"] = true,
+			["type"] = "General",
+		},
 	},
+	names = {},
 }

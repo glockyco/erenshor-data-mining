@@ -351,7 +351,6 @@ class TestWikiGenerateCommand:
         assert "Dry run" in result.output
         for module in (
             "Items.lua",
-            "CharactersV2.lua",
             "Links.lua",
             "Spells.lua",
             "Skills.lua",

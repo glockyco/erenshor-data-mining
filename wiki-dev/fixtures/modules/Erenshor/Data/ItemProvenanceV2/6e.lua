@@ -1,9 +1,12 @@
 return {
-	byKey = {
+	["byKey"] = {
 		["item:lucky_charm"] = {
-			sources = {},
-			usages = {},
-			status = { item_stable_key = "item:lucky_charm", disposition = "current" },
+			["status"] = {
+				["disposition"] = "current",
+			},
 		},
 	},
+	conditions = {},
+	mechanism_parameters = {},
+	names = {},
 }

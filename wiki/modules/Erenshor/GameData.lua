@@ -1,0 +1,163 @@
+-- The one reader of the item datasets. It alone knows their titles, parts and versions.
+-- Renderers and editors' modules call these functions and never load an item dataset themselves.
+
+local p = {}
+
+local ROOT = "Module:Erenshor/Data/"
+local VERSIONS = { ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1 }
+local indexes, parts = {}, {}
+
+-- Each index loads by its literal title, so a deploy sees that this module depends on it.
+local INDEXES = {
+	ItemsV2 = function()
+		return mw.loadData("Module:Erenshor/Data/ItemsV2")
+	end,
+	ItemProvenanceV2 = function()
+		return mw.loadData("Module:Erenshor/Data/ItemProvenanceV2")
+	end,
+	Places = function()
+		return mw.loadData("Module:Erenshor/Data/Places")
+	end,
+}
+
+local function index(dataset)
+	if indexes[dataset] == nil then
+		local loaded = INDEXES[dataset]()
+		if loaded.version ~= VERSIONS[dataset] then
+			error("Unsupported version of " .. dataset .. ": " .. tostring(loaded.version), 3)
+		end
+		indexes[dataset] = loaded
+	end
+	return indexes[dataset]
+end
+
+-- The part that holds a key, or nil for a key the dataset lacks.
+local function partOf(dataset, key)
+	if type(key) ~= "string" then
+		return nil
+	end
+	local name = index(dataset).byKey[key]
+	if name == nil then
+		return nil
+	end
+	if type(name) ~= "string" or not name:match("^[0-9a-f]+$") then
+		error("Invalid part of " .. dataset .. " for " .. key, 3)
+	end
+	local title = dataset .. "/" .. name
+	if parts[title] == nil then
+		parts[title] = mw.loadData(ROOT .. title)
+	end
+	return parts[title]
+end
+
+local function copy(row)
+	local out = {}
+	for field, value in pairs(row) do
+		out[field] = value
+	end
+	return out
+end
+
+local function facts(itemKey)
+	local part = partOf("ItemProvenanceV2", itemKey)
+	return part, part and part.byKey[itemKey]
+end
+
+-- The rows of one list of an item's facts. Each row names its item, holds its conditions as gates,
+-- and holds the parameters that every fact of its mechanism shares.
+local function rows(itemKey, list)
+	local part, record = facts(itemKey)
+	local out = {}
+	for position, row in ipairs(record and record[list] or {}) do
+		local fact = copy(row)
+		fact.item_stable_key = itemKey
+		fact.conditions = row.conditions and part.conditions[row.conditions] or {}
+		fact.parameters = row.mechanic and part.mechanism_parameters[row.mechanic] or {}
+		out[position] = fact
+	end
+	return out
+end
+
+-- The item record, or nil for a key that has no item page.
+function p.item(key)
+	local part = partOf("ItemsV2", key)
+	return part and part.byKey[key]
+end
+
+function p.sources(itemKey)
+	return rows(itemKey, "sources")
+end
+
+function p.usages(itemKey)
+	return rows(itemKey, "usages")
+end
+
+-- The item's disposition with its current and former pages, or nil for an unknown item.
+function p.status(itemKey)
+	local _, record = facts(itemKey)
+	return record and record.status
+end
+
+-- The zones of a place set. Each row counts the places it stands for.
+function p.places(placeSetKey)
+	local part = partOf("Places", placeSetKey)
+	return part and part.byKey[placeSetKey].zones or {}
+end
+
+-- The name of a key without a page, which the link catalog therefore lacks. A key is named in the
+-- part that refers to it, so the name is known once that part's rows were read.
+function p.name(key)
+	for _, part in pairs(parts) do
+		local name = part.names and part.names[key]
+		if name ~= nil then
+			return name
+		end
+	end
+	return nil
+end
+
+-- The item that a use yields, by the source key that the use names as its outcome.
+function p.outcomeItem(sourceKey)
+	return index("ItemProvenanceV2").outcomes[sourceKey]
+end
+
+local function fieldRows(fields)
+	local rows = {}
+	for _, field in ipairs(fields) do
+		local kind = field.type
+		for _ = 1, field.lists or 0 do
+			kind = "list of " .. kind
+		end
+		rows[#rows + 1] = "|-\n| <code>"
+			.. field.name
+			.. "</code> || "
+			.. kind
+			.. " || "
+			.. (field.default ~= nil and tostring(field.default) or "")
+	end
+	return '{| class="wikitable"\n! Field !! Type !! Value when left out\n'
+		.. table.concat(rows, "\n")
+		.. "\n|}"
+end
+
+-- The datasets and their fields for the data guide, from the generated declarations.
+function p.guide(frame)
+	local out = {}
+	for _, dataset in ipairs(mw.loadData("Module:Erenshor/Data/Schema").datasets) do
+		out[#out + 1] = "=== " .. dataset.title .. " ===\nOne record per " .. dataset.key .. "."
+		out[#out + 1] = fieldRows(dataset.fields)
+		for _, shared in ipairs(dataset.shared) do
+			if shared.fields[1] ~= nil then
+				out[#out + 1] = "Each part also holds <code>"
+					.. shared.name
+					.. "</code>, keyed by "
+					.. shared.key
+					.. "."
+				out[#out + 1] = fieldRows(shared.fields)
+			end
+		end
+	end
+	return frame:preprocess(table.concat(out, "\n\n"))
+end
+
+return p

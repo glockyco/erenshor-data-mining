@@ -1,12 +1,19 @@
 return {
-	["item:ember_aura"] = {
-		stableKey = "item:ember_aura",
-		provenanceShard = "e8",
-		itemDbIndex = 104,
-		kind = "aura",
-		name = "Ember Aura",
-		type = "Aura",
-		icon = "Ember Aura icon.png",
-		effects = { { kind = "aura", spellKey = "spell:ancient_presence" } },
+	["byKey"] = {
+		["item:ember_aura"] = {
+			["effects"] = {
+				{
+					["kind"] = "aura",
+					["spellKey"] = "spell:ancient_presence",
+				},
+			},
+			["icon"] = "Ember Aura icon.png",
+			["itemDbIndex"] = 104,
+			["kind"] = "aura",
+			["name"] = "Ember Aura",
+			["stableKey"] = "item:ember_aura",
+			["type"] = "Aura",
+		},
 	},
+	names = {},
 }

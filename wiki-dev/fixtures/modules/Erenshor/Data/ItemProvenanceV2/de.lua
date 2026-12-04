@@ -1,9 +1,12 @@
 return {
-	byKey = {
+	["byKey"] = {
 		["item:copper_armor_mold"] = {
-			sources = {},
-			usages = {},
-			status = { item_stable_key = "item:copper_armor_mold", disposition = "current" },
+			["status"] = {
+				["disposition"] = "current",
+			},
 		},
 	},
+	conditions = {},
+	mechanism_parameters = {},
+	names = {},
 }

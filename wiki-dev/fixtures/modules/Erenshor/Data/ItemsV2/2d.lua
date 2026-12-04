@@ -1,24 +1,48 @@
 return {
-	["item:abyssal_plate"] = {
-		stableKey = "item:abyssal_plate",
-		provenanceShard = "2d",
-		itemDbIndex = 102,
-		kind = "armor",
-		name = "Abyssal Plate",
-		type = "Armor",
-		icon = "Abyssal Plate icon.png",
-		slot = "Chest",
-		classes = { "Paladin" },
-		stats = {
-			{ quality = "Standard", ac = 10, hp = 225, mana = 200, str = 25, mr = 10, res = 1 },
+	["byKey"] = {
+		["item:abyssal_plate"] = {
+			["classes"] = {
+				"Paladin",
+			},
+			["effects"] = {
+				{
+					["kind"] = "wornEffect",
+					["spellKey"] = "spell:ancient_presence",
+				},
+			},
+			["icon"] = "Abyssal Plate icon.png",
+			["itemDbIndex"] = 102,
+			["kind"] = "armor",
+			["name"] = "Abyssal Plate",
+			["notice"] = {
+				["update"] = "Fixture update",
+			},
+			["renders"] = {
+				{
+					["body"] = "male",
+					["title"] = "Item Picture Fixture render (male).png",
+				},
+				{
+					["body"] = "female",
+					["title"] = "Item Picture Fixture render (female).png",
+				},
+			},
+			["screenshot"] = "Item Picture Fixture screenshot.png",
+			["slot"] = "Chest",
+			["stableKey"] = "item:abyssal_plate",
+			["stats"] = {
+				{
+					["ac"] = 10,
+					["hp"] = 225,
+					["mana"] = 200,
+					["mr"] = 10,
+					["quality"] = "Standard",
+					["res"] = 1,
+					["str"] = 25,
+				},
+			},
+			["type"] = "Armor",
 		},
-		renders = {
-			{ title = "Item Picture Fixture render (male).png", body = "male" },
-			{ title = "Item Picture Fixture render (female).png", body = "female" },
-		},
-		screenshot = "Item Picture Fixture screenshot.png",
-		effects = { { kind = "wornEffect", spellKey = "spell:ancient_presence" } },
-		lifecycle = { disposition = "unobtainable", notice = { update = "Fixture update" } },
-		build = { gameBuildId = "fixture", publishedAt = "2026-01-01T00:00:00Z" },
 	},
+	names = {},
 }

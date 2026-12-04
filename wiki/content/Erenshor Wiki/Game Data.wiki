@@ -181,6 +181,29 @@ For example, write <code><nowiki>{{Zone roster}}</nowiki></code> on a zone page,
 
 Spawn chances are chances per eligible spawn roll, not the chance of meeting a character anywhere in a zone. Scripted encounters do not imply a fixed spawn position. Furniture-only rows require the named set to be placed.
 
+== Reading game data in your own modules ==
+A module reads item data through [[Module:Erenshor/GameData]] and never loads a data module itself, because the data modules split into parts whose titles change with the data.
+
+{| class="wikitable"
+! Function !! Returns
+|-
+| <code>GameData.item(key)</code> || The item's record, or nil for a key without an item page
+|-
+| <code>GameData.sources(itemKey)</code>, <code>GameData.usages(itemKey)</code> || The item's sources and uses. Each row holds its conditions as gates and the parameters of its mechanism.
+|-
+| <code>GameData.status(itemKey)</code> || Whether the item is current, removed, unobtainable or unused, with its pages
+|-
+| <code>GameData.places(placeSetKey)</code> || The zones of a source's <code>place_set_key</code>, each with its number of spawn points
+|-
+| <code>GameData.name(key)</code> || The name of a key that has no page. Link every other key with [[Module:Erenshor/Link]].
+|-
+| <code>GameData.outcomeItem(sourceKey)</code> || The item that a use yields, by the use's <code>outcome_key</code>
+|}
+
+A row's conditions are a list of gates. Every gate must hold, and one of a gate's <code>alternatives</code> must hold. An alternative is a list of conditions that must all hold.
+
+{{#invoke:Erenshor/GameData|guide}}
+
 === Progression graph ===
 <code><nowiki>{{Progression graph}}</nowiki></code> shows the route to the zone, quest, item, or character of the current page, or to the entity that <code>stablekey</code> names. On a page without such an entity, it shows the routes to the four raid planes. The route is one order of play from a new character's start, not advice about your own character. Its chapters end at the areas and gates that the route opens, and each numbered step names one way to reach it in a plain sentence. "Other ways and sources" under a step lists its other ways and where to get what it needs. Any one of a step's ways is enough, and a way needs everything that its sentence names.
 
@@ -294,6 +317,8 @@ Each of these templates has its documentation on its own page.
 : [[Template:TreasureGuardianStats|TreasureGuardianStats]], [[Template:Vendor stock|Vendor stock]]
 ; Data-backed views
 : [[Template:Zone roster|Zone roster]], [[Template:Class abilities|Class abilities]], [[Template:Quest data|Quest data]], [[Template:Game board|Game board]], [[Template:Progression graph|Progression graph]], [[Template:Zone list|Zone list]], [[Template:Quest list|Quest list]]
+; Quest pages
+: [[Template:Quest data/Infobox|Quest data/Infobox]], [[Template:Quest journal|Quest journal]], [[Template:Quest step|Quest step]], [[Template:Quest chain|Quest chain]], [[Template:Reward chest|Reward chest]]
 ; Links
 : [[Template:ItemLink|ItemLink]], [[Template:CharacterLink|CharacterLink]], [[Template:AbilityLink|AbilityLink]], [[Template:QuestLink|QuestLink]], [[Template:ZoneLink|ZoneLink]], [[Template:FactionLink|FactionLink]], [[Template:ClassLink|ClassLink]]
 ; Other

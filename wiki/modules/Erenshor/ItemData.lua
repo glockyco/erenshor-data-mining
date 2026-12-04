@@ -1,5 +1,6 @@
 local Args = require("Module:Erenshor/Args")
 local Format = require("Module:Erenshor/Format")
+local GameData = require("Module:Erenshor/GameData")
 local Link = require("Module:Erenshor/Link")
 local Details = require("Module:Erenshor/ItemData/Details")
 local Provenance = require("Module:Erenshor/ItemData/Provenance")
@@ -9,8 +10,6 @@ p.EDITOR_FIELDS = { type = true, questsource = true, relatedquest = true, others
 local INVALID = "[[Category:Item data calls with invalid identities]]"
 local UNSUPPORTED = "[[Category:Item data calls with unsupported parameters]]"
 local COVERED = "[[Category:Item data notes covered by game data]]"
-local index
-local shards, provenanceShards = {}, {}
 
 local function arguments(frame)
 	local out = {}
@@ -65,86 +64,27 @@ local function invalid(key)
 		.. INVALID
 end
 
-function p.resolve(key)
-	if type(key) ~= "string" or not key:match("^item:.+") then
-		return nil
-	end
-	if index == nil then
-		index = mw.loadData("Module:Erenshor/Data/ItemsV2")
-	end
-	if index.schemaVersion ~= 2 or index.provenanceSchemaVersion ~= 2 then
-		error("Unsupported ItemData schema", 2)
-	end
-	local bucket = index.byKey[key]
-	if type(bucket) ~= "string" or not bucket:match("^[0-9a-f][0-9a-f]$") then
-		return nil
-	end
-	if shards[bucket] == nil then
-		shards[bucket] = mw.loadData("Module:Erenshor/Data/ItemsV2/" .. bucket)
-	end
-	local row = shards[bucket][key]
-	if type(row) ~= "table" or row.stableKey ~= key then
-		return nil
-	end
-	return row
-end
-
-local function provenanceByKey(key, bucket)
-	if
-		type(bucket) ~= "string"
-		or #bucket < 2
-		or #bucket > 64
-		or not bucket:match("^[0-9a-f]+$")
-	then
-		error("Missing ItemData provenance shard", 2)
-	end
-	if provenanceShards[bucket] == nil then
-		provenanceShards[bucket] = mw.loadData("Module:Erenshor/Data/ItemProvenanceV2/" .. bucket)
-	end
-	local shared = provenanceShards[bucket]
-	local data = shared.byKey[key]
-	if data == nil then
-		error("Missing ItemData provenance: " .. key, 2)
-	end
-	return {
-		sources = data.sources,
-		usages = data.usages,
-		status = data.status,
-		references = data.references,
-		places = shared.places,
-		mechanism_parameters = shared.mechanism_parameters,
-	}
-end
-
-function p.provenance(row)
-	return provenanceByKey(row.stableKey, row.provenanceShard)
-end
-
+-- The source row that a use yields.
 function p.outcome(use)
-	if index == nil then
-		index = mw.loadData("Module:Erenshor/Data/ItemsV2")
-	end
-	local owners = index.outcomeItemByKey
-	local owner = owners and owners[use.outcome_key]
+	local owner = GameData.outcomeItem(use.outcome_key)
 	if type(owner) ~= "string" then
 		error("Missing canonical ItemData outcome owner: " .. tostring(use.outcome_key), 2)
 	end
-	local data = provenanceByKey(owner, index.provenanceByKey[owner])
-	for _, outcome in ipairs(data.sources or {}) do
-		if outcome.source_key == use.outcome_key and outcome.item_stable_key == owner then
-			return outcome, data.references, data
+	for _, outcome in ipairs(GameData.sources(owner)) do
+		if outcome.source_key == use.outcome_key then
+			return outcome
 		end
 	end
 	error("Missing canonical ItemData outcome: " .. tostring(use.outcome_key), 2)
 end
 
-local function classifications(row, provenance)
+local function classifications(row, usages)
 	local labels = { row.type or "Item" }
 	if row.assignQuestOnRead or row.completeQuestOnRead then
 		labels[#labels + 1] = "[[Quest Items|Quest Item]]"
 	end
 	local quest, crafting = false, false
-	for _, use in ipairs(provenance.usages or {}) do
+	for _, use in ipairs(usages) do
 		if use.kind == "quest_requirement" then
 			quest = true
 		end
@@ -161,7 +101,7 @@ local function classifications(row, provenance)
 	return table.concat(labels, ", ")
 end
 
-local function infobox(frame, row, provenance)
+local function infobox(frame, row, usages)
 	local aliases = {}
 	for _, alias in ipairs(row.aliases or {}) do
 		aliases[#aliases + 1] = alias
@@ -171,7 +111,7 @@ local function infobox(frame, row, provenance)
 		stablekey = row.stableKey,
 		icon = Details.existingFile(frame, row.icon),
 		screenshot = row.screenshot or "",
-		type = classifications(row, provenance),
+		type = classifications(row, usages),
 		aka = table.concat(aliases, ", "),
 		classes = Link.join(row.classLinks),
 		effects = Details.effectLinks(row),
@@ -197,11 +137,11 @@ local function infobox(frame, row, provenance)
 	local readQuests = {}
 	if row.assignQuestOnRead then
 		readQuests[#readQuests + 1] = "Starts when read: "
-			.. Provenance.identity(row.assignQuestOnRead, provenance.references)
+			.. Provenance.identity(row.assignQuestOnRead)
 	end
 	if row.completeQuestOnRead then
 		readQuests[#readQuests + 1] = "Completes when read: "
-			.. Provenance.identity(row.completeQuestOnRead, provenance.references)
+			.. Provenance.identity(row.completeQuestOnRead)
 	end
 	args.relatedquest = table.concat(readQuests, "<br />")
 	for _, render in ipairs(row.renders or {}) do
@@ -210,14 +150,10 @@ local function infobox(frame, row, provenance)
 			args[field] = render.title
 		end
 	end
-	local lifecycle = row.lifecycle or provenance.status or {}
-	if
-		lifecycle.disposition == "removed"
-		or lifecycle.disposition == "unobtainable"
-		or lifecycle.disposition == "unused"
-	then
-		args.historical_state = lifecycle.disposition
-		local notice = lifecycle.notice or {}
+	local disposition = GameData.status(row.stableKey).disposition
+	if disposition == "removed" or disposition == "unobtainable" or disposition == "unused" then
+		args.historical_state = disposition
+		local notice = row.notice or {}
 		args.historical_update, args.historical_date, args.historical_url =
 			notice.update or "", notice.date or "", notice.url or ""
 		args.historical_chat = notice.chat and "yes" or ""
@@ -254,11 +190,11 @@ end
 
 function p.renderArgs(frame, args)
 	local key = args.stablekey
-	local row = p.resolve(key)
+	local row = GameData.item(key)
 	if row == nil then
 		return invalid(key)
 	end
-	local data = p.provenance(row)
+	local sources, usages = GameData.sources(key), GameData.usages(key)
 	local unsupported = false
 	for name in pairs(args) do
 		if name ~= "stablekey" and not p.EDITOR_FIELDS[name] then
@@ -267,11 +203,11 @@ function p.renderArgs(frame, args)
 	end
 	local out = {
 		'<div class="item-data-root" data-erenshor-key="' .. attribute(key) .. '">',
-		infobox(frame, row, data),
+		infobox(frame, row, usages),
 		'<div class="item-data-details" data-erenshor-key="' .. attribute(key) .. '">',
 		Details.render(frame, row),
 		"</div>",
-		Provenance.render(data, p.outcome, row.kind),
+		Provenance.render(sources, usages, p.outcome, row.kind),
 		editorial(args),
 	}
 	if row.bookTitle then
@@ -291,12 +227,11 @@ function p.render(frame)
 end
 
 function p.sourceNoteArgs(args)
-	local row = p.resolve(args.item)
-	if row == nil or Args.isBlank(args.kind) or Args.isBlank(args.source) then
+	if GameData.item(args.item) == nil or Args.isBlank(args.kind) or Args.isBlank(args.source) then
 		return invalid(args.item)
 	end
 	local out = '<span class="item-data-source-note">' .. tostring(args.text or "") .. "</span>"
-	if Provenance.covered(p.provenance(row), args.item, args.kind, args.source) then
+	if Provenance.covered(GameData.sources(args.item), args.item, args.kind, args.source) then
 		out = out .. COVERED
 	end
 	return out

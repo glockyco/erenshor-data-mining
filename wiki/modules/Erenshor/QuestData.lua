@@ -2,6 +2,7 @@
 -- belong to their own route, never to every variant sharing a page.
 local Args = require("Module:Erenshor/Args")
 local Format = require("Module:Erenshor/Format")
+local GameData = require("Module:Erenshor/GameData")
 local Link = require("Module:Erenshor/Link")
 
 local p = {}
@@ -728,9 +729,9 @@ local function sourceOrder(a, b)
 end
 
 -- `many` words a line for several items that share their sources, under a caption naming them.
-local function sourceText(row, references, identity, many)
-	local source = identity(row.source, references)
-	local zone = row.zone ~= row.source and identity(row.zone, references) or ""
+local function sourceText(row, identity, many)
+	local source = identity(row.source)
+	local zone = row.zone ~= row.source and identity(row.zone) or ""
 	local where = source .. (zone ~= "" and (source ~= "" and " in " or "") .. zone or "")
 	if row.kind == "vendor" then
 		return where .. (many and " sells them" or " sells it")
@@ -754,30 +755,31 @@ local function sourceText(row, references, identity, many)
 		and (prefix .. (prefix:sub(-1) == " " and (where ~= "" and where or "see item page") or ""))
 end
 
--- Use the page and label without the stable key or parser-generated icon markers.
-local function visibleSourceIdentity(key, references)
-	local reference = references[key]
-	if not reference then
+-- The page link and label of a key without its icon, which compares equal for sources that read the same.
+local function visibleSourceIdentity(key)
+	local kind = key and key:match("^([^:]+):")
+	if kind ~= "character" and kind ~= "zone" and kind ~= "item" and kind ~= "quest" then
 		return ""
 	end
-	return reference.page and Format.pageLink(reference.page, reference.name)
-		or Format.escape(reference.name)
+	local name = GameData.name(key)
+	if name ~= nil then
+		return Format.escape(name)
+	end
+	local link = Link.resolve(kind, { stablekey = key })
+	return link.page and Format.pageLink(link.page, link.text) or ""
 end
 
 -- The shown source rows of one item, nearest first, and whether the item page lists more.
 local function sourceRows(key, rows, zone)
-	local Item = require("Module:Erenshor/ItemData")
-	local item = Item.resolve(key)
-	if not item then
+	if not GameData.item(key) then
 		return nil
 	end
-	local provenance = Item.provenance(item)
 	local distances = zoneDistances(zone and { zone } or routeZones(rows))
 	local candidates, ordered = {}, {}
 	local more = false
-	for _, fact in ipairs(provenance.sources or {}) do
+	for _, fact in ipairs(GameData.sources(key)) do
 		local nearest, distance = nil, math.huge
-		for _, place in ipairs(provenance.places[fact.place_set_key] or {}) do
+		for _, place in ipairs(fact.place_set_key and GameData.places(fact.place_set_key) or {}) do
 			local keyOfZone = place.zone_stable_key
 			if nearest and keyOfZone and nearest ~= keyOfZone then
 				more = true
@@ -814,7 +816,7 @@ local function sourceRows(key, rows, zone)
 	local identity = require("Module:Erenshor/ItemData/Provenance").identity
 	local shown, seen = {}, {}
 	for _, row in ipairs(ordered) do
-		local signature = sourceText(row, provenance.references, visibleSourceIdentity)
+		local signature = sourceText(row, visibleSourceIdentity)
 		if not signature then
 			more = true
 		elseif not seen[signature] then
@@ -824,8 +826,8 @@ local function sourceRows(key, rows, zone)
 			end
 			seen[signature] = true
 			row.signature = signature
-			row.text = sourceText(row, provenance.references, identity)
-			row.manyText = sourceText(row, provenance.references, identity, true)
+			row.text = sourceText(row, identity)
+			row.manyText = sourceText(row, identity, true)
 			shown[#shown + 1] = row
 		end
 	end

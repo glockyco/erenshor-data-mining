@@ -1,4 +1,5 @@
 local Format = require("Module:Erenshor/Format")
+local GameData = require("Module:Erenshor/GameData")
 local Link = require("Module:Erenshor/Link")
 local Quality = require("Module:Erenshor/Item/Quality")
 
@@ -6,10 +7,7 @@ local p = {}
 local IDENTITY_ATTRIBUTES = {
 	["data-erenshor-reference"] = true,
 	["data-erenshor-reference-slot"] = true,
-	["data-erenshor-location"] = true,
-	["data-erenshor-entry-zone-lines"] = true,
 	["data-erenshor-provenance"] = true,
-	["data-erenshor-source-copy-stable-key"] = true,
 }
 
 local function preserveIdentities(html)
@@ -134,7 +132,8 @@ local function number(v)
 	return string.format("%.12g", v)
 end
 
-local function identity(key, references)
+-- The link to a key's page, or its plain name when it has no page.
+local function identity(key)
 	if key == nil or key == "" then
 		return ""
 	end
@@ -149,22 +148,11 @@ local function identity(key, references)
 		or kind == "class"
 		or kind == "faction"
 	then
-		local reference = references and references[key]
-		if
-			type(reference) ~= "table"
-			or reference.key ~= key
-			or type(reference.name) ~= "string"
-			or reference.name == ""
-			or (
-				reference.page ~= nil and (type(reference.page) ~= "string" or reference.page == "")
-			)
-		then
-			error("Missing or invalid native ItemData reference: " .. tostring(key), 2)
+		local name = GameData.name(key)
+		if name ~= nil then
+			return Format.escape(name)
 		end
-		if reference.page ~= nil then
-			return Link.render({ kind = kind, stablekey = key })
-		end
-		return Format.escape(reference.name)
+		return Link.render({ kind = kind, stablekey = key })
 	end
 	return ""
 end
@@ -264,12 +252,12 @@ local PHASE_GROUPS = {
 	mechanic_parameter = "parameters",
 }
 
-local function accountConditionText(condition)
+local function accountConditionText(condition, phase)
 	if
 		condition.actor ~= "account"
 		or condition.reference_stable_key ~= "account_state:reliquary_claimed"
 		or (condition.value ~= "true" and condition.value ~= "false")
-		or condition.phase ~= "availability"
+		or phase ~= "availability"
 	then
 		error("Unsupported ItemData account condition", 2)
 	end
@@ -277,21 +265,24 @@ local function accountConditionText(condition)
 		or "Only before claiming your Reliquary"
 end
 
-local function conditionText(condition, references, fact)
+-- `gate` holds the gate key and the phase of the condition. A mechanism parameter is its own gate.
+local function conditionText(condition, gate, fact)
+	local phase = gate.phase or "availability"
 	local account = condition.predicate == "account_state"
 	local spoken = condition.predicate == "spoken_word"
-	local text = account and accountConditionText(condition) or PREDICATES[condition.predicate]
+	local text = account and accountConditionText(condition, phase)
+		or PREDICATES[condition.predicate]
 	if text == nil then
 		error("Unsupported ItemData condition: " .. tostring(condition.predicate), 2)
 	end
-	if condition.gate_key == "result_quality" and not account then
+	if gate.gate_key == "result_quality" and not account then
 		text = "Result quality"
 	end
-	if condition.gate_key == "enhanced_quality" and not account then
+	if gate.gate_key == "enhanced_quality" and not account then
 		text = "Improved result quality"
 	end
 	if condition.reference_stable_key and not (account or spoken) then
-		text = text .. " " .. identity(condition.reference_stable_key, references)
+		text = text .. " " .. identity(condition.reference_stable_key)
 	end
 	if
 		condition.predicate == "room_furnished"
@@ -319,7 +310,7 @@ local function conditionText(condition, references, fact)
 		if actor == nil then
 			error("Unsupported ItemData class actor: " .. tostring(condition.actor), 2)
 		end
-		local reference = identity(condition.reference_stable_key, references)
+		local reference = identity(condition.reference_stable_key)
 		text = condition.actor == "player" and ("Requires the " .. reference .. " class")
 			or ("Requires a simulated player of class " .. reference)
 	elseif condition.actor and not account then
@@ -367,10 +358,10 @@ local function conditionText(condition, references, fact)
 	end
 	if
 		condition.predicate == "quality"
-		and condition.phase ~= "operation_outcome"
-		and condition.gate_key ~= "result_quality"
-		and condition.gate_key ~= "enhanced_quality"
-		and condition.gate_key ~= "output_quality"
+		and phase ~= "operation_outcome"
+		and gate.gate_key ~= "result_quality"
+		and gate.gate_key ~= "enhanced_quality"
+		and gate.gate_key ~= "output_quality"
 	then
 		local quality = condition.value and QUALITY_NAMES[string.lower(condition.value)]
 			or qualityRange(condition)
@@ -386,7 +377,7 @@ local function conditionText(condition, references, fact)
 	then
 		text = PREDICATES[condition.predicate]
 			.. " "
-			.. identity(condition.reference_stable_key, references)
+			.. identity(condition.reference_stable_key)
 			.. " ×"
 			.. number(condition.minimum)
 	end
@@ -407,7 +398,7 @@ local function conditionText(condition, references, fact)
 	return '<span data-erenshor-predicate="'
 		.. escape(condition.predicate)
 		.. '" data-erenshor-phase="'
-		.. escape(condition.phase)
+		.. escape(phase)
 		.. '" data-erenshor-reference="'
 		.. escape(condition.reference_stable_key)
 		.. '" data-erenshor-reference-slot="'
@@ -435,102 +426,66 @@ local function conditionSections(out)
 	return preserveIdentities(table.concat(rendered, "<br />"))
 end
 
-function p.conditions(rows, references, fact)
-	local gates, gateOrder, gateGroups = {}, {}, {}
-	for _, condition in ipairs(rows or {}) do
-		local category = PHASE_GROUPS[condition.phase]
-		if category == nil then
-			error("Unsupported ItemData condition phase: " .. tostring(condition.phase), 2)
-		end
-		local gate = condition.gate_index
-		if gates[gate] == nil then
-			gates[gate] = {}
-			gateGroups[gate] = category
-			gateOrder[#gateOrder + 1] = gate
-		end
-		local groups = gates[gate]
-		local index = condition.alternative_index
-		if groups[index] == nil then
-			groups[index] = {}
-		end
-		groups[index][#groups[index] + 1] = condition
-	end
-	table.sort(gateOrder)
+-- `gates` are a fact's conditions: every gate holds, and one alternative of each gate holds.
+function p.conditions(gates, fact)
 	local out = { requirements = {}, initialization = {}, outcomes = {}, parameters = {} }
-	for _, gate in ipairs(gateOrder) do
-		local indices = {}
-		for index in pairs(gates[gate]) do
-			indices[#indices + 1] = index
+	for _, gate in ipairs(gates or {}) do
+		local category = PHASE_GROUPS[gate.phase or "availability"]
+		if category == nil then
+			error("Unsupported ItemData condition phase: " .. tostring(gate.phase), 2)
 		end
-		table.sort(indices)
 		local alternatives = {}
-		for _, index in ipairs(indices) do
-			local atoms = gates[gate][index]
-			table.sort(atoms, function(a, b)
-				return a.atom_index < b.atom_index
-			end)
+		for _, atoms in ipairs(gate.alternatives) do
 			local parts = {}
 			for _, condition in ipairs(atoms) do
-				parts[#parts + 1] = conditionText(condition, references, fact)
+				parts[#parts + 1] = conditionText(condition, gate, fact)
 			end
 			alternatives[#alternatives + 1] = "(" .. table.concat(parts, " and ") .. ")"
 		end
-		local bucket = out[gateGroups[gate]]
+		local bucket = out[category]
 		local gateText = table.concat(alternatives, " or ")
 		bucket[#bucket + 1] = #alternatives > 1 and ("(" .. gateText .. ")") or gateText
 	end
 	return conditionSections(out)
 end
 
-function p.parameters(rows, references)
+function p.parameters(rows)
 	local out = { requirements = {}, initialization = {}, outcomes = {}, parameters = {} }
-	local ordered = {}
 	for _, parameter in ipairs(rows or {}) do
-		ordered[#ordered + 1] = parameter
-	end
-	table.sort(ordered, function(a, b)
-		return a.parameter_index < b.parameter_index
-	end)
-	for _, parameter in ipairs(ordered) do
 		local category = PHASE_GROUPS[parameter.phase]
 		if category == nil then
 			error("Unsupported ItemData parameter phase: " .. tostring(parameter.phase), 2)
 		end
 		local entries = out[category]
-		entries[#entries + 1] = "(" .. conditionText(parameter, references) .. ")"
+		entries[#entries + 1] = "(" .. conditionText(parameter, parameter) .. ")"
 	end
 	return conditionSections(out)
 end
 
-local function locations(rows, references)
+local MAP = "https://erenshor.compendiums.org/map?sel="
+
+-- One line per zone of a place set, with the number of its spawn points and a map link for a single one.
+local function locations(rows)
 	local out = {}
 	for _, location in ipairs(rows or {}) do
 		local parts = {}
 		if location.source_copy_stable_key then
-			parts[#parts + 1] = identity(location.source_copy_stable_key, references)
+			parts[#parts + 1] = identity(location.source_copy_stable_key)
 		end
 		if location.zone_stable_key then
-			parts[#parts + 1] = identity(location.zone_stable_key, references)
+			parts[#parts + 1] = identity(location.zone_stable_key)
 		elseif location.scene then
 			parts[#parts + 1] = escape(location.scene)
 		end
-		if location.relation then
-			local label = LOCATIONS[location.relation]
-			if label == nil then
-				error("Unsupported ItemData location: " .. tostring(location.relation), 2)
-			end
-			if label ~= "" then
-				parts[#parts + 1] = label
-			end
+		local label = LOCATIONS[location.relation]
+		if label == nil then
+			error("Unsupported ItemData location: " .. tostring(location.relation), 2)
 		end
-		if location.x ~= nil and location.y ~= nil and location.z ~= nil then
-			parts[#parts + 1] = "("
-				.. number(location.x)
-				.. ", "
-				.. number(location.y)
-				.. ", "
-				.. number(location.z)
-				.. ")"
+		if label ~= "" then
+			parts[#parts + 1] = label
+		end
+		if location.place_count > 1 then
+			parts[#parts + 1] = number(location.place_count) .. " spawn points"
 		end
 		local minimum, maximum = location.player_level_min, location.player_level_max
 		local levels = minimum
@@ -541,29 +496,22 @@ local function locations(rows, references)
 		if levels ~= "" then
 			parts[#parts + 1] = "level " .. levels
 		end
-		local conditions = p.conditions(location.conditions, references)
+		local conditions = p.conditions(location.conditions)
 		if conditions ~= "" then
 			parts[#parts + 1] = conditions
 		end
-		local entries = {}
-		for _, key in ipairs(location.entry_zone_line_keys or {}) do
-			entries[#entries + 1] = key
+		if location.marker_stable_key then
+			parts[#parts + 1] = "["
+				.. MAP
+				.. mw.uri.encode("marker:" .. location.marker_stable_key, "QUERY")
+				.. " Map]"
 		end
-		local entryKeys = table.concat(entries, "|")
-		out[#out + 1] = '<span data-erenshor-location="'
-			.. escape(location.place_key)
-			.. '" data-erenshor-source-copy-stable-key="'
-			.. escape(location.source_copy_stable_key)
-			.. '" data-erenshor-entry-zone-lines="'
-			.. escape(entryKeys)
-			.. '">'
-			.. table.concat(parts, ", ")
-			.. "</span>"
+		out[#out + 1] = table.concat(parts, ", ")
 	end
 	return table.concat(out, "<br />")
 end
 
-local function facts(row, references, data)
+local function facts(row)
 	local parts = {}
 	local amount = interval(row.quantity_min, row.quantity_max)
 	if amount ~= "" then
@@ -588,34 +536,32 @@ local function facts(row, references, data)
 	if row.kind == "zone_restriction" and row.mechanic then
 		parts[#parts + 1] = "Outcome: " .. escape(words(row.mechanic))
 	end
-	local conditions = p.conditions(row.conditions, references, row)
+	local conditions = p.conditions(row.conditions, row)
 	if conditions ~= "" then
 		parts[#parts + 1] = conditions
 	end
-	local parameters = p.parameters(
-		data and data.mechanism_parameters and data.mechanism_parameters[row.mechanic],
-		references
-	)
+	local parameters = p.parameters(row.parameters)
 	if parameters ~= "" then
 		parts[#parts + 1] = parameters
 	end
-	local place = locations(data and data.places and data.places[row.place_set_key], references)
+	local place = locations(row.place_set_key and GameData.places(row.place_set_key))
 	if place ~= "" then
 		parts[#parts + 1] = place
 	end
 	return table.concat(parts, "<br />")
 end
 
-function p.acquisitionDetails(row, references, data)
-	return preserveIdentities(facts(row, references, data))
+function p.acquisitionDetails(row)
+	return preserveIdentities(facts(row))
 end
 
-function p.locations(rows, references)
-	return preserveIdentities(locations(rows, references))
+function p.locations(rows)
+	return locations(rows)
 end
 
-function p.covered(data, item, kind, source)
-	for _, row in ipairs(data.sources or {}) do
+-- Whether the item's sources hold one of this kind from this source.
+function p.covered(sources, item, kind, source)
+	for _, row in ipairs(sources) do
 		if row.item_stable_key == item and row.kind == kind and row.source_stable_key == source then
 			return true
 		end
@@ -623,14 +569,15 @@ function p.covered(data, item, kind, source)
 	return false
 end
 
-function p.render(data, resolveOutcome, itemKind)
+-- `resolveOutcome` returns the source row that a use yields.
+function p.render(sources, usages, resolveOutcome, itemKind)
 	local rows = {}
 	local equipment = itemKind == "weapon" or itemKind == "armor"
 	local qualityUpgrades = false
-	local function put(row, isUse, outcome, outcomeReferences, outcomeData)
+	local function put(row, isUse, outcome)
 		local key = isUse and row.use_key or row.source_key
 		local target = isUse and row.target_stable_key or row.source_stable_key
-		local source = identity(target, data.references)
+		local source = identity(target)
 		if row.kind == "fishing" and row.mechanic == "fishing_global_replacement" then
 			source = "Any water"
 		elseif row.kind == "special_world_drop" then
@@ -680,23 +627,21 @@ function p.render(data, resolveOutcome, itemKind)
 					.. '"'
 			end
 		end
-		local details = facts(row, data.references, data)
+		local details = facts(row)
 		if row.kind == "special_world_drop" then
 			details = details .. "<br />At the default loot rate."
 		end
 		if outcome then
 			local produced = ""
 			if outcome.item_stable_key ~= row.target_stable_key then
-				produced = "Produces: "
-					.. identity(outcome.item_stable_key, outcomeReferences)
-					.. "<br />"
+				produced = "Produces: " .. identity(outcome.item_stable_key) .. "<br />"
 			end
 			details = details
 				.. '<div class="item-data-outcome" data-erenshor-outcome-key="'
 				.. escape(outcome.source_key)
 				.. '">'
 				.. produced
-				.. facts(outcome, outcomeReferences, outcomeData)
+				.. facts(outcome)
 				.. "</div>"
 		end
 		local label = (isUse and USE_LABELS[row.kind])
@@ -721,24 +666,24 @@ function p.render(data, resolveOutcome, itemKind)
 			.. details
 			.. "</td></tr>"
 	end
-	for _, row in ipairs(data.sources or {}) do
+	for _, row in ipairs(sources or {}) do
 		put(row, false)
 	end
-	for _, row in ipairs(data.usages or {}) do
+	for _, row in ipairs(usages or {}) do
 		if equipment and (row.kind == "smithing" or row.kind == "quality_offering") then
 			if not qualityUpgrades then
 				rows[#rows + 1] = '<tr><td colspan="3">[[Item Quality|Quality upgrades]]</td></tr>'
 				qualityUpgrades = true
 			end
 		else
-			local outcome, outcomeReferences, outcomeData
+			local outcome
 			if row.outcome_key then
 				if resolveOutcome == nil then
 					error("ItemData use requires canonical outcome resolver", 2)
 				end
-				outcome, outcomeReferences, outcomeData = resolveOutcome(row)
+				outcome = resolveOutcome(row)
 			end
-			put(row, true, outcome, outcomeReferences, outcomeData)
+			put(row, true, outcome)
 		end
 	end
 	local rendered = ""

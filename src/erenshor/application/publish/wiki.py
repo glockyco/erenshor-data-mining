@@ -161,6 +161,7 @@ def _generate_lua(ctx: CLIContext, storage: WikiStorage, output: Path) -> dict[s
             lifecycle=load_content_lifecycle(ctx.repo_root / "content-lifecycle.json"),
             output_root=output,
             max_page_bytes=ctx.config.global_.mediawiki.max_page_bytes,
+            max_part_bytes=ctx.config.global_.mediawiki.max_part_bytes,
         )
     return {"Module:" + path.relative_to(output).with_suffix("").as_posix(): path for path in result.written_paths}
 
@@ -258,8 +259,8 @@ def _direct_dependencies(
         dependencies.update(dep for dep in candidates if dep in selected or snapshots[dep].source_text is not None)
         # Parsing distinguishes real missing templates from magic words such as PAGENAME.
         dependencies.update(reference.title for reference in client.parse_wikitext(title, text).templates)
-    if title == "Module:Erenshor/Data/Items":
-        # The index's values name shards dynamically, outside literal loadData calls.
+    if title.startswith("Module:Erenshor/Data/"):
+        # An index names its parts in its values, outside literal loadData calls.
         dependencies.update(name for name in generated if name.startswith(title + "/"))
     dependencies.discard(title)
     return dependencies

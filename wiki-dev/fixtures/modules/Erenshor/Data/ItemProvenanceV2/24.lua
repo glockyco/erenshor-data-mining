@@ -1,9 +1,12 @@
 return {
-	byKey = {
+	["byKey"] = {
 		["item:sword_mastery_manual"] = {
-			sources = {},
-			usages = {},
-			status = { item_stable_key = "item:sword_mastery_manual", disposition = "current" },
+			["status"] = {
+				["disposition"] = "current",
+			},
 		},
 	},
+	conditions = {},
+	mechanism_parameters = {},
+	names = {},
 }

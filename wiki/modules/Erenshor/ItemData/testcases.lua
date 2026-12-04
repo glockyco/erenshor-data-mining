@@ -1,7 +1,7 @@
 local ItemData = require("Module:Erenshor/ItemData")
 local Provenance = require("Module:Erenshor/ItemData/Provenance")
 local Details = require("Module:Erenshor/ItemData/Details")
-local REFERENCES = mw.loadData("Module:Erenshor/Data/Links").byKey
+local GameData = require("Module:Erenshor/GameData")
 
 local p = {}
 local function contains(text, expected)
@@ -27,120 +27,44 @@ local function count(text, needle)
 	end
 end
 
-function p.shards()
+function p.parts()
 	for _, split in ipairs({
-		{ key = "item:split-left", shard = "1a0", fact = "acquisition:split-left" },
-		{ key = "item:split-right", shard = "1af", fact = "acquisition:split-right" },
+		{ key = "item:split-left", fact = "acquisition:split-left" },
+		{ key = "item:split-right", fact = "acquisition:split-right" },
 	}) do
-		local relation =
-			ItemData.provenance({ stableKey = split.key, provenanceShard = split.shard })
-		local seen = 0
-		for _, acquisition in ipairs(relation.sources) do
-			if acquisition.source_key ~= split.fact then
-				error("ItemData provenance split selected another owner's fact")
-			end
-			seen = seen + 1
+		local sources = GameData.sources(split.key)
+		if #sources ~= 1 or sources[1].source_key ~= split.fact then
+			error("GameData read another item's facts from a split part")
 		end
-		if seen ~= 1 then
-			error("ItemData provenance split lost or duplicated an owner")
+		if sources[1].item_stable_key ~= split.key then
+			error("GameData must name the item of each fact")
 		end
 	end
-	return "PASS Erenshor ItemData adaptive shard reader"
+	if
+		GameData.item("item:not-a-fixture") ~= nil
+		or #GameData.sources("item:not-a-fixture") ~= 0
+	then
+		error("GameData invented data for an unknown item")
+	end
+	return "PASS Erenshor GameData parts"
 end
 
-function p.nativeReferences()
-	local copy = "character:a highwayman raider (1):elderstone:-732.18:-51.70:194.52"
-	local quest, target = "quest:amethikeys", "quest:clearingthebonepits"
-	local references = {
-		[copy] = { key = copy, name = "A Highwayman Raider" },
-		[quest] = { key = quest, name = "A Retired Locksmith" },
-		[target] = { key = target, name = "Clearing the Bonepits" },
-		["zone:PortAzure"] = REFERENCES["zone:PortAzure"],
-	}
-	local data = {
-		references = references,
-		sources = {
-			{
-				source_key = "acquisition:native-reference",
-				kind = "character_drop",
-				source_stable_key = copy,
-				source_copy_stable_key = copy,
-				conditions = {
-					{
-						gate_key = "native-quest",
-						alternative_index = 0,
-						gate_index = 0,
-						atom_index = 0,
-						phase = "availability",
-						predicate = "quest_done",
-						reference_stable_key = quest,
-					},
-				},
-				place_set_key = "native-reference",
-			},
-		},
-		usages = {
-			{
-				use_key = "use:native-reference",
-				kind = "quest_requirement",
-				target_stable_key = target,
-			},
-		},
-	}
-	data.places = {
-		["native-reference"] = {
-			{
-				place_key = "location:native-reference",
-				relation = "fixed",
-				source_copy_stable_key = copy,
-				zone_stable_key = "zone:PortAzure",
-				conditions = {
-					{
-						gate_index = 0,
-						gate_key = "local-quest",
-						alternative_index = 0,
-						atom_index = 0,
-						phase = "availability",
-						predicate = "quest_not_done",
-						reference_stable_key = target,
-					},
-				},
-			},
-		},
-	}
-	local first = Provenance.render(data)
-	contains(first, "A Highwayman Raider")
-	contains(first, "A Retired Locksmith")
-	contains(first, "Clearing the Bonepits")
-	contains(first, 'data-erenshor-source-copy-stable-key="' .. copy .. '"')
-	contains(first, 'data-erenshor-reference="' .. quest .. '"')
-	contains(first, 'data-erenshor-target-key="' .. target .. '"')
-	contains(first, 'data-erenshor-key="zone:PortAzure"')
-	absent(first, "Unresolved Erenshor")
-	absent(first, "[[A Highwayman Raider")
-	absent(first, "[[A Retired Locksmith")
-	absent(first, "[[Clearing the Bonepits")
-	local linked = ItemData.renderArgs(mw.getCurrentFrame(), { stablekey = "item:ember_longsword" })
-	contains(linked, 'data-erenshor-key="character:captain_rowan"')
-	absent(linked, "A Highwayman Raider")
-	if mw.text.unstrip(Provenance.render(data)) ~= mw.text.unstrip(first) then
-		error("Another item root changed native reference rendering")
-	end
-	if pcall(Provenance.identity, copy, {}) then
-		error("Unknown native reference reused another root's catalog")
-	end
-	if pcall(Provenance.identity, quest, { [quest] = { key = target, name = "Wrong quest" } }) then
-		error("Native reference accepted another identity")
-	end
-	local escaped =
-		Provenance.identity(quest, { [quest] = { key = quest, name = "Native <quest> & name" } })
-	contains(escaped, "Native &lt;quest&gt; &amp; name")
-	return "PASS Erenshor ItemData native references"
+function p.names()
+	local sleeve = ItemData.renderArgs(
+		mw.getCurrentFrame(),
+		{ stablekey = "item:arm - 19  - ancient guardian sleeve" }
+	)
+	-- A key with a page links to it. A key without a page shows its name from its part, unlinked.
+	contains(sleeve, 'data-erenshor-key="character:captain_rowan"')
+	contains(sleeve, "Rowan &lt;copy&gt; &amp; name")
+	absent(sleeve, "[[Rowan")
+	absent(sleeve, "Unresolved Erenshor")
+	return "PASS Erenshor ItemData names"
 end
 
 function p.run()
-	p.nativeReferences()
-	p.shards()
+	p.names()
+	p.parts()
 	local frame = mw.getCurrentFrame()
 	local weapon = ItemData.renderArgs(frame, {
 		stablekey = "item:ember_longsword",
@@ -156,10 +80,6 @@ function p.run()
 	contains(weapon, "101")
 	absent(weapon, 'data-source="build"')
 	absent(weapon, "build fixture")
-	local internalBuild = ItemData.resolve("item:ember_longsword").build
-	if internalBuild == nil or internalBuild.gameBuildId ~= "fixture" then
-		error("Internal item provenance lost build metadata")
-	end
 	absent(weapon, "999999")
 	if count(weapon, 'class="item-tooltip-quality"') ~= 8 then
 		error("ItemData lost a quality card")
@@ -190,7 +110,7 @@ function p.run()
 		unchanged
 	)
 	local inactive = {}
-	for key, value in pairs(ItemData.resolve("item:ember_longsword")) do
+	for key, value in pairs(GameData.item("item:ember_longsword")) do
 		inactive[key] = value
 	end
 	inactive.effects = { { kind = "weaponProc", spellKey = "spell:ember_proc", chance = 0 } }
@@ -323,8 +243,9 @@ function p.run()
 		"Item data notes covered by game data"
 	)
 
-	local data = ItemData.provenance(ItemData.resolve("item:magical_bag"))
-	local rendered = Provenance.render(data, ItemData.outcome)
+	local bagSources, bagUsages =
+		GameData.sources("item:magical_bag"), GameData.usages("item:magical_bag")
+	local rendered = Provenance.render(bagSources, bagUsages, ItemData.outcome)
 	for _, key in ipairs({ "acq:bag-day", "acq:bag-night", "acq:bag-room", "acq:bag-auction" }) do
 		contains(rendered, 'data-erenshor-source-key="' .. key .. '"')
 	end
@@ -343,33 +264,30 @@ function p.run()
 	contains(rendered, "May be listed by simulated players")
 	absent(rendered, 'hidden="hidden"')
 	absent(rendered, "data-erenshor-disposition")
-	for _, row in ipairs(data.sources) do
+	for _, row in ipairs(bagSources) do
 		contains(rendered, 'data-erenshor-source-key="' .. row.source_key .. '"')
 	end
-	for _, row in ipairs(data.usages) do
+	for _, row in ipairs(bagUsages) do
 		contains(rendered, 'data-erenshor-use-key="' .. row.use_key .. '"')
 	end
 	local global = Provenance.render({
-		sources = {
-			{
-				source_key = "water:global",
-				kind = "fishing",
-				mechanic = "fishing_global_replacement",
-				probability_kind = "exact",
-				probability_basis = "per_successful_catch",
-				probability_min = 1.25,
-				probability_max = 1.25,
-			},
-			{
-				source_key = "water:enhanced",
-				kind = "fishing",
-				probability_kind = "exact",
-				probability_min = 7.1875,
-				probability_max = 7.1875,
-			},
+		{
+			source_key = "water:global",
+			kind = "fishing",
+			mechanic = "fishing_global_replacement",
+			probability_kind = "exact",
+			probability_basis = "per_successful_catch",
+			probability_min = 1.25,
+			probability_max = 1.25,
 		},
-		usages = {},
-	})
+		{
+			source_key = "water:enhanced",
+			kind = "fishing",
+			probability_kind = "exact",
+			probability_min = 7.1875,
+			probability_max = 7.1875,
+		},
+	}, {})
 	if count(global, "Any water") ~= 1 then
 		error("Global fishing must render one summary")
 	end
@@ -384,65 +302,62 @@ function p.run()
 	local phased = Provenance.conditions({
 		{
 			gate_key = "input",
-			alternative_index = 0,
-			gate_index = 0,
-			atom_index = 0,
 			phase = "operation_input",
-			predicate = "item_held",
-			reference_stable_key = "item:copper_armor_mold",
-			minimum = 1,
+			alternatives = {
+				{
+					{
+						predicate = "item_held",
+						reference_stable_key = "item:copper_armor_mold",
+						minimum = 1,
+					},
+				},
+			},
 		},
 		{
 			gate_key = "output",
-			alternative_index = 0,
-			gate_index = 1,
-			atom_index = 0,
 			phase = "operation_outcome",
-			predicate = "quality",
-			value = "blessed",
+			alternatives = { { { predicate = "quality", value = "blessed" } } },
 		},
-	}, REFERENCES)
+	})
 	contains(phased, 'data-erenshor-phase="operation_input"')
 	contains(phased, 'data-erenshor-phase="operation_outcome"')
 	contains(phased, "Result:")
 	local bounded = Provenance.render({
-		sources = {
-			{
-				source_key = "bounded",
-				kind = "vendor",
-				probability_kind = "not_applicable",
-				quantity_kind = "bounded",
-				quantity_min = 1,
-			},
+		{
+			source_key = "bounded",
+			kind = "vendor",
+			probability_kind = "not_applicable",
+			quantity_kind = "bounded",
+			quantity_min = 1,
 		},
-		usages = {},
-	})
+	}, {})
 	contains(bounded, "Quantity: at least 1")
 	local unknown = Provenance.render({
-		sources = {
-			{
-				source_key = "unknown",
-				kind = "vendor",
-				probability_kind = "unknown",
-				quantity_kind = "unknown",
-			},
+		{
+			source_key = "unknown",
+			kind = "vendor",
+			probability_kind = "unknown",
+			quantity_kind = "unknown",
 		},
-		usages = {},
-	})
+	}, {})
 	absent(unknown, "Quantity:")
 	local class = Provenance.conditions({
 		{
 			gate_key = "class",
-			alternative_index = 0,
-			gate_index = 0,
-			atom_index = 0,
-			phase = "availability",
-			predicate = "actor_class",
-			actor = "player",
-			reference_stable_key = "class:paladin",
+			alternatives = {
+				{
+					{
+						predicate = "actor_class",
+						actor = "player",
+						reference_stable_key = "class:paladin",
+					},
+				},
+			},
 		},
-	}, REFERENCES)
+	})
 	contains(class, "Paladin")
+	-- A gate without a phase is an availability requirement.
+	contains(class, 'data-erenshor-phase="availability"')
 	contains(
 		Provenance.acquisitionDetails({
 			quantity_kind = "exact",
@@ -455,13 +370,27 @@ function p.run()
 		"12.5%"
 	)
 	contains(
-		Provenance.locations({
-			{ place_key = "formatter-fixture", relation = "unlocated", conditions = {} },
-		}),
+		Provenance.locations({ { relation = "unlocated", place_count = 1 } }),
 		"Location varies"
 	)
+	local zones = Provenance.locations({
+		{ relation = "spawn", zone_stable_key = "zone:PortAzure", place_count = 3 },
+		{
+			relation = "spawn",
+			zone_stable_key = "zone:PortAzure",
+			place_count = 1,
+			marker_stable_key = "spawn:azure:1.00:2.00:3.00",
+		},
+	})
+	contains(zones, "3 spawn points")
+	if count(zones, "spawn points") ~= 1 then
+		error("A single place must not be counted as spawn points")
+	end
+	if count(zones, "map?sel=marker%3Aspawn%3Aazure") ~= 1 then
+		error("Only a single mapped place links to its map marker")
+	end
 	contains(Provenance.acquisitionDetails({ guaranteed = true }), "Guaranteed item")
-	absent(Provenance.acquisitionDetails({ guaranteed = false }), "Guaranteed item")
+	absent(Provenance.acquisitionDetails({}), "Guaranteed item")
 	local exactKey =
 		ItemData.renderArgs(frame, { stablekey = "item:arm - 19  - ancient guardian sleeve" })
 	contains(exactKey, 'data-erenshor-key="item:arm - 19&#32;&#32;- ancient guardian sleeve"')
@@ -475,69 +404,33 @@ function p.run()
 	local gates = Provenance.conditions({
 		{
 			gate_key = "time",
-			alternative_index = 0,
-			gate_index = 0,
-			atom_index = 0,
-			phase = "availability",
-			predicate = "time_of_day",
-			value = "day",
+			alternatives = {
+				{ { predicate = "time_of_day", value = "day" } },
+				{ { predicate = "time_of_day", value = "night" } },
+			},
 		},
 		{
-			gate_key = "time",
-			alternative_index = 1,
-			gate_index = 0,
-			atom_index = 0,
-			phase = "availability",
-			predicate = "time_of_day",
-			value = "night",
-		},
-		{
-			gate_key = "time",
-			gate_index = 1,
-			alternative_index = 0,
-			atom_index = 0,
-			phase = "availability",
-			predicate = "actor_level",
-			actor = "player",
-			minimum = 10,
+			gate_key = "level",
+			alternatives = { { { predicate = "actor_level", actor = "player", minimum = 10 } } },
 		},
 	})
 	contains(gates, ")) and (")
-	local account = Provenance.conditions({
-		{
-			gate_key = "claim",
-			alternative_index = 0,
-			gate_index = 0,
-			atom_index = 0,
-			predicate = "account_state",
-			actor = "account",
-			reference_stable_key = "account_state:reliquary_claimed",
-			value = "false",
-			phase = "availability",
-		},
-	})
+	local claim = {
+		predicate = "account_state",
+		actor = "account",
+		reference_stable_key = "account_state:reliquary_claimed",
+		value = "false",
+	}
+	local account = Provenance.conditions({ { gate_key = "claim", alternatives = { { claim } } } })
 	contains(account, 'data-erenshor-reference="account_state:reliquary_claimed"')
 	absent(account, "quest:")
-	local questAlias = pcall(Provenance.conditions, {
-		{
-			gate_key = "claim",
-			alternative_index = 0,
-			gate_index = 0,
-			atom_index = 0,
-			predicate = "account_state",
-			actor = "account",
-			reference_stable_key = "quest:reliquary_claimed",
-			value = "false",
-			phase = "availability",
-		},
-	})
-	if questAlias then
+	claim.reference_stable_key = "quest:reliquary_claimed"
+	if pcall(Provenance.conditions, { { gate_key = "claim", alternatives = { { claim } } } }) then
 		error("Account claim state must not accept a quest alias")
 	end
 	local forge = Provenance.parameters({
 		{
 			gate_key = "fuel",
-			parameter_index = 0,
 			predicate = "formula_operand",
 			value = "fuel_level",
 			minimum = 0,
@@ -546,7 +439,6 @@ function p.run()
 		},
 		{
 			gate_key = "counts",
-			parameter_index = 1,
 			predicate = "formula_operand",
 			value = "equal_positive_stone_counts",
 			minimum = 1,
@@ -559,14 +451,9 @@ function p.run()
 	absent(forge, "each%")
 	local quality = Provenance.conditions({
 		{
-			gate_index = 0,
 			gate_key = "quality",
-			alternative_index = 0,
-			atom_index = 0,
-			predicate = "quality",
-			minimum = 11,
-			maximum = 14,
 			phase = "operation_input",
+			alternatives = { { { predicate = "quality", minimum = 11, maximum = 14 } } },
 		},
 	})
 	contains(quality, 'data-erenshor-predicate="quality"')
@@ -586,7 +473,6 @@ function p.run()
 		local shown = Provenance.parameters({
 			{
 				gate_key = "operation",
-				parameter_index = 0,
 				predicate = "formula_operand",
 				value = case[1],
 				phase = case[2],
@@ -608,24 +494,20 @@ function p.run()
 		quantity_min = 1,
 		quantity_max = 1,
 	}
-	local operation = Provenance.render({
-		references = REFERENCES,
-		sources = { byproduct },
-		usages = {
-			{
-				use_key = "removal-fixture",
-				item_stable_key = "item:bear_meat",
-				target_stable_key = "item:bear_meat",
-				kind = "smithing",
-				mechanic = "remove_blessing",
-				outcome_key = "byproduct-fixture",
-				quantity_kind = "exact",
-				quantity_min = 1,
-				quantity_max = 1,
-			},
+	local operation = Provenance.render({ byproduct }, {
+		{
+			use_key = "removal-fixture",
+			item_stable_key = "item:bear_meat",
+			target_stable_key = "item:bear_meat",
+			kind = "smithing",
+			mechanic = "remove_blessing",
+			outcome_key = "byproduct-fixture",
+			quantity_kind = "exact",
+			quantity_min = 1,
+			quantity_max = 1,
 		},
 	}, function()
-		return byproduct, REFERENCES
+		return byproduct
 	end)
 	contains(operation, "From removing a blessing")
 	absent(operation, "Crafted with")
@@ -633,30 +515,27 @@ function p.run()
 	contains(operation, "Produces:")
 	contains(operation, "Bear Pelt")
 	for _, itemKind in ipairs({ "weapon", "armor" }) do
-		local equipment = Provenance.render({
-			references = REFERENCES,
-			usages = {
-				{
-					use_key = "equipment-smithing",
-					kind = "smithing",
-					target_stable_key = "item:bear_meat",
-					outcome_key = "byproduct-fixture",
-				},
-				{
-					use_key = "equipment-offering",
-					kind = "quality_offering",
-					target_stable_key = "item:bear_meat",
-				},
-				{
-					use_key = "equipment-second-smithing",
-					kind = "smithing",
-					target_stable_key = "item:bear_meat",
-				},
-				{
-					use_key = "equipment-crafting",
-					kind = "crafting_material",
-					target_stable_key = "item:bear_meat",
-				},
+		local equipment = Provenance.render({}, {
+			{
+				use_key = "equipment-smithing",
+				kind = "smithing",
+				target_stable_key = "item:bear_meat",
+				outcome_key = "byproduct-fixture",
+			},
+			{
+				use_key = "equipment-offering",
+				kind = "quality_offering",
+				target_stable_key = "item:bear_meat",
+			},
+			{
+				use_key = "equipment-second-smithing",
+				kind = "smithing",
+				target_stable_key = "item:bear_meat",
+			},
+			{
+				use_key = "equipment-crafting",
+				kind = "crafting_material",
+				target_stable_key = "item:bear_meat",
 			},
 		}, function()
 			error("A quality summary must not resolve individual operation outcomes")

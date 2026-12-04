@@ -1,11 +1,13 @@
 return {
-	["item:shared-page-common"] = {
-		stableKey = "item:shared-page-common",
-		provenanceShard = "ab",
-		itemDbIndex = 109,
-		kind = "general",
-		name = "Shared Item Fixture",
-		type = "General",
-		description = "COMMON identity fixture",
+	["byKey"] = {
+		["item:shared-page-common"] = {
+			["description"] = "COMMON identity fixture",
+			["itemDbIndex"] = 109,
+			["kind"] = "general",
+			["name"] = "Shared Item Fixture",
+			["stableKey"] = "item:shared-page-common",
+			["type"] = "General",
+		},
 	},
+	names = {},
 }
