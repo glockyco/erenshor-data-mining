@@ -24,7 +24,7 @@
 
 - [x] 4.1 Prepare one ordered publication with the dataset, `GameData`, `Requirement`, `QuestData`, the templates, the guide and the page edits. Read the whole dry run and ask for approval of its digest. Verify: the run reports every operation as succeeded.
 - [x] 4.2 Check the changed quest pages on the live wiki in a browser. Verify: no script error, missing data or broken picture, and Wishlan's Hope shows its chain of two. Result: the run of 33 pages succeeded. All 63 live pages that use `Quest data` render without a script error, a missing template or a Previous or Next row. Kilkay's Questline shows the box and is in the category, and two Historical Content pages show their box as before.
-- [ ] 4.3 Add the chain section to the other live pages whose quest is part of a series: Meet the Fisherman, Passage off the Island, A Solunarian Rune, A Fernallan Rune, Meet Shivering Step and Stand, Angel!. Verify: each page shows its chain on the live wiki.
+- [x] 4.3 Add the chain section to the other live pages whose quest is part of a series: Meet the Fisherman, Passage off the Island, A Solunarian Rune, A Fernallan Rune, Meet Shivering Step and Stand, Angel!. Verify: each page shows its chain on the live wiki. Result: all six pages show their chain with the current quest marked.
 - [ ] 4.4 Tell the two quests of Ripper's Questline apart in the chain, which names both parts alike because they share a page, then add the chain section to that page. Verify: the chain names part 1 and part 2 and marks the right one.
 
 ## 5. Other page kinds and views
