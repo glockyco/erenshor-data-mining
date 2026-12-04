@@ -277,11 +277,12 @@ uv run python wiki-dev/preview_real_data.py load "variants/main/wiki/quest-draft
 uv run python wiki-dev/preview_real_data.py restore
 ```
 
-`load` writes each file as the page its file name names, copies the pictures
-those pages lack from the live wiki, and takes about a minute. Scribunto
-testcases fail while the real data is loaded, because they expect the
-fixtures. `restore` puts the pages back as they were, deletes the copied
-pictures and the data modules that the fixtures do not hold, and runs
+`load` writes each file as the page its file name names, copies the templates
+and pictures those pages lack from the live wiki, such as editors'
+`Template:Keyword`, and takes about a minute. Scribunto testcases fail while
+the real data is loaded, because they expect the fixtures. `restore` puts the
+pages back as they were, deletes the copied templates and pictures and the
+data modules that the fixtures do not hold, and runs
 `import_pages.py`.
 
 ## Reset local state

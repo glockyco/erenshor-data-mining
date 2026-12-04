@@ -1,9 +1,10 @@
 """Show pages in the warm local wiki with a variant's generated data instead of the fixtures.
 
 `load` writes every generated data module and each given wikitext file as the page its file
-name names, and copies the pictures those pages lack from the live wiki. `restore` puts the
-pages back as they were, deletes the copied pictures and the data modules that the fixtures
-do not hold, and imports the fixtures again.
+name names, and copies the templates and pictures those pages lack from the live wiki, such as
+editors' `Template:Keyword`. `restore` puts the pages back as they were, deletes the copied
+templates and pictures and the data modules that the fixtures do not hold, and imports the
+fixtures again.
 """
 
 from __future__ import annotations
@@ -62,6 +63,11 @@ class LocalWiki:
             missing.update(page["title"].removeprefix("File:") for page in pages if page.get("missing"))
         return missing
 
+    def missing_templates(self, title: str) -> set[str]:
+        """The templates that the page uses and the local wiki lacks."""
+        used = self.call(action="parse", page=title, prop="templates")["parse"]["templates"]
+        return {template["title"] for template in used if not template.get("exists")}
+
     def upload(self, name: str, content: bytes) -> None:
         response = self.client.post(
             self.endpoint,
@@ -105,6 +111,25 @@ def _live_picture(client: httpx.Client, name: str) -> bytes | None:
     raise RuntimeError(f"The live wiki keeps refusing the picture {name}")
 
 
+def _live_text(client: httpx.Client, title: str) -> str | None:
+    """The wikitext of this page on the live wiki, or None when it has none."""
+    url = f"{LIVE_URL}/index.php"
+    for _ in range(LIVE_ATTEMPTS):
+        response = client.get(
+            url,
+            params={"title": title, "action": "raw"},
+            headers={"User-Agent": "erenshor-data-mining preview"},
+            follow_redirects=True,
+        )
+        if response.status_code == httpx.codes.NOT_FOUND:
+            return None
+        if response.status_code != httpx.codes.TOO_MANY_REQUESTS:
+            response.raise_for_status()
+            return response.text
+        time.sleep(float(response.headers.get("Retry-After", "5")))
+    raise RuntimeError(f"The live wiki keeps refusing the page {title}")
+
+
 def load(wiki: LocalWiki, root: Path, variant: str, drafts: list[Path]) -> None:
     lua = root / "variants" / variant / "wiki" / "lua" / "Erenshor" / "Data"
     modules = sorted(lua.rglob("*.lua"))
@@ -121,6 +146,16 @@ def load(wiki: LocalWiki, root: Path, variant: str, drafts: list[Path]) -> None:
             state.pages[title] = wiki.text(title)
             state.write()
         wiki.write(title, path.read_text(encoding="utf-8"), "wikitext")
+    # Editors' templates live only on the live wiki. A copy is deleted again on restore.
+    for template in sorted(set().union(*(wiki.missing_templates(path.stem) for path in drafts))):
+        text = _live_text(wiki.client, template)
+        if text is None:
+            print(f"The live wiki has no page {template}.")
+            continue
+        if template not in state.pages:
+            state.pages[template] = None
+            state.write()
+        wiki.write(template, text, "wikitext")
     missing = sorted(set().union(*(wiki.missing_pictures(path.stem) for path in drafts)))
     for name in missing:
         content = _live_picture(wiki.client, name)
