@@ -1120,21 +1120,13 @@ function p.renderStep(args)
 			.. "</div></div>"
 	end
 	local pictured = subject or (sources and mw.text.trim(mw.text.split(sources, ",", true)[1]))
-	local image = picture(pictured, 72)
-	-- Character renders have no frame of their own, unlike item icons, so they get a backdrop.
-	local pictureClass = "erenshor-quest-step-picture"
-		.. (
-			pictured
-				and pictured:match("^character:")
-				and " erenshor-quest-step-picture-character"
-			or ""
-		)
+	local image = picture(pictured, 80)
 	-- A step the quest completes without is marked, so readers can tell story from requirement.
 	local optional = Args.resolve(args, "optional", nil)
 	return '<div class="erenshor-quest-step'
 		.. (optional and " erenshor-quest-step-optional" or "")
 		.. '">'
-		.. (image and '<div class="' .. pictureClass .. '">' .. image .. "</div>" or "")
+		.. (image and '<div class="erenshor-quest-step-picture">' .. image .. "</div>" or "")
 		.. '<div class="erenshor-quest-step-content"><div class="erenshor-quest-step-title">'
 		.. (optional and '<span class="erenshor-quest-optional">Optional</span> ' or "")
 		.. title
@@ -1259,22 +1251,13 @@ function p.renderChain(args)
 		local name = mw.text.nowiki(title or key)
 		local active = key == current
 		-- A page names the quest of a summary or picture, because each page of a story shows its own chain.
-		local subject = Args.resolve(args, "image " .. key, item)
-		local image = picture(subject, 32) or "[[File:" .. FALLBACK_IMAGE .. "|32px|link=]]"
-		local pictureClass = "erenshor-quest-chain-picture"
-			.. (
-				subject
-					and subject:match("^character:")
-					and " erenshor-quest-chain-picture-character"
-				or ""
-			)
+		local image = picture(Args.resolve(args, "image " .. key, item), 44)
+			or "[[File:" .. FALLBACK_IMAGE .. "|44px|link=]]"
 		out[#out + 1] = '<li class="erenshor-quest-chain-part'
 			.. (active and ' erenshor-quest-chain-current">' or '">')
 			.. '<span class="erenshor-quest-chain-number" aria-hidden="true"><span>'
 			.. number
-			.. '</span></span><div class="'
-			.. pictureClass
-			.. '">'
+			.. '</span></span><div class="erenshor-quest-chain-picture">'
 			.. image
 			.. "</div><div><b>"
 			.. (not active and resolved.page and Format.pageLink(resolved.page, name) or name)

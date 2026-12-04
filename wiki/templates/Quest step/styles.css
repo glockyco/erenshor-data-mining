@@ -7,25 +7,20 @@
 	overflow-wrap: anywhere;
 }
 
+/* A fixed box keeps the text of every step at one indent. The picture keeps its shape and sits in the middle. */
 .erenshor-quest-step-picture {
-	flex: 0 0 52px;
-	text-align: center;
+	flex: 0 0 80px;
+	height: 64px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
-/* Full-body renders are tall, so the height cap keeps a row as tall as its text. */
 .erenshor-quest-step-picture img {
 	width: auto;
 	height: auto;
-	max-width: 52px;
+	max-width: 80px;
 	max-height: 64px;
-}
-
-/* Character renders have no frame, unlike item icons, so dark ones get the infobox picture colour. */
-.erenshor-quest-step-picture-character img {
-	box-sizing: content-box;
-	padding: 3px 6px;
-	border-radius: 2px;
-	background: #313e59;
 }
 
 .erenshor-quest-step-content {
@@ -113,23 +108,18 @@ ol.erenshor-quest-chain {
 }
 
 .erenshor-quest-chain-picture {
-	flex: 0 0 32px;
+	flex: 0 0 44px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
-/* A character render is tall and frameless, so it is capped like a step picture and gets its backdrop. */
-.erenshor-quest-chain-picture-character {
-	text-align: center;
-}
-
-.erenshor-quest-chain-picture-character img {
+.erenshor-quest-chain-picture img {
 	width: auto;
 	height: auto;
-	max-width: 24px;
-	max-height: 40px;
-	box-sizing: content-box;
-	padding: 2px 4px;
-	border-radius: 2px;
-	background: #313e59;
+	max-width: 44px;
+	max-height: 36px;
 }
 
 .erenshor-quest-chain-current .erenshor-quest-chain-number {

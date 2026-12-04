@@ -275,7 +275,7 @@ function p.run()
 	absent(timeline, "Its seal will tell", "uses only the first sentence")
 	inOrder(timeline, {
 		"Quest Line Fixture A",
-		'erenshor-quest-chain-picture erenshor-quest-chain-picture-character">[[File:Captain Rowan render.png',
+		'erenshor-quest-chain-picture">[[File:Captain Rowan render.png',
 		"Quest Line Fixture B",
 	}, "a part without a note or required item shows the character who ends it")
 	contains(
