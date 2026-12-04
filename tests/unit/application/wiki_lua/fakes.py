@@ -262,6 +262,9 @@ class FakeCharacterRepository:
     def get_character_dialogs(self) -> list[dict[str, object]]:
         return self._dialogs
 
+    def get_wiki_character_copies(self) -> dict[str, str]:
+        return {character.stable_key: character.stable_key for character in self._characters}
+
     def get_character_data_catalog(self) -> dict[str, dict[str, object]]:
         return {
             character.stable_key: {"name": character.display_name, "page": character.wiki_page_name}

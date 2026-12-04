@@ -12,6 +12,7 @@ def test_dialogue_preserves_game_order_aliases_paragraphs_and_references(tmp_pat
     writer = Writer(db_path)
     writer.create_schema()
     character = "character:speaker"
+    copy = "character:speaker:docks"
     item = "item:letter"
     assigned = "quest:delivery"
     completed = "quest:introduction"
@@ -38,6 +39,39 @@ def test_dialogue_preserves_game_order_aliases_paragraphs_and_references(tmp_pat
                 "complete_quest_stable_key": None,
                 "required_quest_stable_key": None,
             },
+            {
+                "character_stable_key": copy,
+                "dialog_index": 0,
+                "dialog_text": "I sail from the docks.",
+                "keywords": None,
+                "give_item_stable_key": None,
+                "assign_quest_stable_key": None,
+                "complete_quest_stable_key": None,
+                "required_quest_stable_key": None,
+            },
+            {
+                "character_stable_key": "character:hidden",
+                "dialog_index": 0,
+                "dialog_text": "Nobody reads this.",
+                "keywords": None,
+                "give_item_stable_key": None,
+                "assign_quest_stable_key": None,
+                "complete_quest_stable_key": None,
+                "required_quest_stable_key": None,
+            },
+        ]
+    )
+    # Another copy of the speaker says something else, and a character without a page is left out.
+    writer.insert_character_deduplications(
+        [
+            {"group_key": character, "member_stable_key": character, "is_wiki_generated": 1, "is_map_visible": 1},
+            {"group_key": character, "member_stable_key": copy, "is_wiki_generated": 1, "is_map_visible": 1},
+            {
+                "group_key": "character:hidden",
+                "member_stable_key": "character:hidden",
+                "is_wiki_generated": 0,
+                "is_map_visible": 0,
+            },
         ]
     )
     writer.conn.close()
@@ -61,6 +95,7 @@ def test_dialogue_preserves_game_order_aliases_paragraphs_and_references(tmp_pat
     assert text.startswith("-- Module:Erenshor/Data/Dialogs\n")
     assert text[text.index("return {") :] == module_text(
         {
+            copy: [{"index": 0, "keywords": [], "text": ["I sail from the docks."]}],
             character: [
                 {"index": 2, "keywords": [], "text": ["Hello, traveller."]},
                 {
@@ -72,6 +107,6 @@ def test_dialogue_preserves_game_order_aliases_paragraphs_and_references(tmp_pat
                     "completeQuest": references[completed],
                     "requiredQuest": references[required],
                 },
-            ]
+            ],
         }
     )

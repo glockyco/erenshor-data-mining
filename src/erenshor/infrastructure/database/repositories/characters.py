@@ -58,6 +58,25 @@ class CharacterRepository(BaseRepository[Character]):
             )
         ]
 
+    def get_wiki_character_copies(self) -> dict[str, str]:
+        """Map each copy of a character whose page the wiki generates to the copy that represents the page."""
+        return {
+            str(row["member_stable_key"]): str(row["representative"])
+            for row in self._execute_raw(
+                """
+                WITH reps AS (
+                    SELECT group_key, MIN(member_stable_key) AS representative
+                    FROM character_deduplications
+                    WHERE is_wiki_generated = 1 GROUP BY group_key
+                )
+                SELECT d.member_stable_key, r.representative
+                FROM character_deduplications d
+                JOIN reps r ON r.group_key = d.group_key
+                """,
+                (),
+            )
+        }
+
     def get_game_board_spawns(self) -> list[dict[str, object]]:
         """Read board bindings with exact copy ownership and a separate public link identity."""
         rows = self._execute_raw(

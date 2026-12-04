@@ -15,9 +15,8 @@ from __future__ import annotations
 import argparse
 import re
 from pathlib import Path
-from typing import Any
 
-import httpx
+from erenshor.infrastructure.wiki.rate_limit import JsonObject, MediaWikiRequestor
 
 ROOT = Path(__file__).resolve().parents[2]
 DRAFTS = ROOT / "variants/main/wiki/quest-drafts"
@@ -79,13 +78,12 @@ def main() -> None:
     texts = {title: (DRAFTS / f"{title}.wiki").read_text(encoding="utf-8") for title in titles}
     problems = {title: text_problems(title, text) for title, text in texts.items()}
 
-    with httpx.Client(timeout=60, headers={"User-Agent": "erenshor-data-mining quest draft check"}) as client:
+    # The shared requestor keeps the bot etiquette and waits out the wiki's rate limits.
+    requestor = MediaWikiRequestor(api_url=API, user_agent="erenshor-data-mining quest draft check")
+    try:
 
-        def call(**params: str) -> dict[str, Any]:
-            response = client.post(API, data=params | {"format": "json", "formatversion": "2"})
-            response.raise_for_status()
-            payload: dict[str, Any] = response.json()
-            return payload
+        def call(**params: str) -> JsonObject:
+            return requestor.post({"format": "json"}, data=params)
 
         targets: dict[str, list[str]] = {}
         for title, text in texts.items():
@@ -101,6 +99,8 @@ def main() -> None:
         for title, text in texts.items():
             html = call(action="parse", text=text, title=title, prop="text", contentmodel="wikitext")["parse"]["text"]
             problems[title].extend(render_problems(text, html))
+    finally:
+        requestor.close()
 
     for title in titles:
         print(f"{title}: {'ok' if not problems[title] else ''}")

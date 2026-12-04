@@ -35,6 +35,8 @@ _REFERENCES = (
 class CharacterDialogRepository(Protocol):
     def get_character_dialogs(self) -> list[dict[str, object]]: ...
 
+    def get_wiki_character_copies(self) -> dict[str, str]: ...
+
 
 def write_dialogs_module(
     repo: CharacterDialogRepository,
@@ -43,11 +45,16 @@ def write_dialogs_module(
     *,
     native_catalog: Mapping[str, Mapping[str, object]],
 ) -> Path:
-    """Write dialogue from the same characters whose articles the wiki generates."""
+    """Write dialogue of every copy of the characters whose articles the wiki generates.
+
+    A page shows one copy of a character, but other copies can say other things, such as the
+    Shady Fisherman who sails you out from Port Azure. A quest step names the copy it means.
+    """
+    copies = repo.get_wiki_character_copies()
     rows: defaultdict[str, list[dict[str, object]]] = defaultdict(list)
     for dialog in repo.get_character_dialogs():
         character = str(dialog["character_stable_key"])
-        if character not in known_keys:
+        if copies.get(character) not in known_keys:
             continue
         row: dict[str, object] = {
             "index": dialog["dialog_index"],
@@ -58,7 +65,7 @@ def write_dialogs_module(
             if (key := dialog.get(column)) is not None:
                 row[field] = native_reference(str(key), native_catalog, kind=kind)
         rows[character].append(row)
-    text = view_module_text(DIALOGS, rows, known_keys, reference_catalog=native_catalog)
+    text = view_module_text(DIALOGS, rows, known_keys, reference_catalog=native_catalog, entity_keys=copies)
     path = output_root / "Erenshor" / "Data" / "Dialogs.lua"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
