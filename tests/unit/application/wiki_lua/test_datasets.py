@@ -97,7 +97,7 @@ def test_an_identity_needs_no_name() -> None:
     assert "Fixture.lua" in dataset_modules(FIXTURE, records, BUDGET, known_keys=frozenset())
 
 
-def test_the_index_opens_with_the_declaration_and_each_part_points_to_it() -> None:
+def test_the_index_opens_with_the_declaration() -> None:
     records = {"owner:a": FIXTURE.encode("owner:a", {"name": "A", "count": 2})}
 
     modules = dataset_modules(FIXTURE, records, BUDGET, known_keys=frozenset(), part=lambda rows: {"names": {}})
@@ -116,9 +116,7 @@ def test_the_index_opens_with_the_declaration_and_each_part_points_to_it() -> No
         "-- Each part also holds names, keyed by stable key: The names of keys without a page.\n"
         "return {"
     )
+    # Parts stay bare, so a change of wording rewrites only the index.
     parts = [text for path, text in modules.items() if path.startswith("Fixture/")]
     assert parts
-    assert all(
-        text.startswith("-- A part of Module:Erenshor/Data/Fixture. The opening comment of that module")
-        for text in parts
-    )
+    assert all(text.startswith("return {") for text in parts)

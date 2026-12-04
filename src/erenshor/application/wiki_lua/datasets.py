@@ -251,13 +251,12 @@ def dataset_modules(
     `part` adds the shared tables of a part to its records, and `index` adds tables to the index. Every
     stable key of a part must be in `known_keys`, the link catalog, or in the part's own `names`.
     """
-    part_comment = f"-- A part of {dataset.module}. The opening comment of that module describes the fields.\n"
 
     def render(rows: dict[str, dict[str, object]]) -> str:
         ordered = dict(sorted(rows.items()))
         tables = part(ordered) if part else {}
         _check_keys(dataset, ordered, tables, known_keys)
-        return part_comment + module_text({"byKey": ordered} | tables)
+        return module_text({"byKey": ordered} | tables)
 
     parts, routes = split_parts(records, render, budget, dataset=dataset.title)
     modules = {f"{dataset.title}/{prefix}.lua": text for prefix, text in parts.items()}
