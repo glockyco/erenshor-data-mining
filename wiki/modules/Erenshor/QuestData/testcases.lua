@@ -389,6 +389,11 @@ function p.run()
 	if goodsoil.image ~= "Quests.png" then
 		error("fallback picture: " .. tostring(goodsoil.image))
 	end
+	equal(
+		QuestData.fields({ stablekey = "quest:shared-line-c" }).image,
+		"Captain Rowan render.png",
+		"a quest that starts when another ends shows who takes that turn-in"
+	)
 
 	local ambiguous = QuestData.render({ page = "Quest Line Fixture" })
 	contains(ambiguous, "quest:shared-line-a, quest:shared-line-b", "shared page identities")

@@ -353,6 +353,22 @@ local function characterImage(rows)
 	return nil
 end
 
+-- The turn-ins of the quests whose completion starts this one. The character who takes such a
+-- turn-in hands out this quest, as Captain Kilkay does with Kilkay's Questline.
+local function predecessorTurnIns(rows, data)
+	local turnIns = {}
+	for _, row in ipairs(rows) do
+		if row.type == "acquisition" and row.sourceKind == "quest" and row.source then
+			for _, prior in ipairs(data[row.source.key] or {}) do
+				if prior.type == "completion" then
+					turnIns[#turnIns + 1] = prior
+				end
+			end
+		end
+	end
+	return turnIns
+end
+
 -- Returns the infobox parameters of one quest, or nil and the problem.
 function p.fields(args)
 	local key, problem = questKey(args or {})
@@ -504,9 +520,14 @@ function p.fields(args)
 			opened(variant.nextQuest.key, entity("quest", variant.nextQuest))
 		end
 	end
+	-- The infobox shows who gives the quest, else who ends it, else who hands it out by ending
+	-- the quest before it.
 	local image, caption = characterImage(starts.rows)
 	if image == nil then
 		image, caption = characterImage(finishes.rows)
+	end
+	if image == nil then
+		image, caption = characterImage(predecessorTurnIns(rows, data))
 	end
 	local record = Link.resolve("quest", { stablekey = key }).record
 	return {
@@ -1145,8 +1166,9 @@ local function journalSummary(journal)
 end
 
 -- The picture of a chain part is the note that starts the quest or the first item it asks
--- for, else the character who gives the quest, else the one who ends it.
-local function chainPart(rows)
+-- for, else the character who gives the quest, else the one who ends it, else the one who
+-- hands it out by ending the quest before it.
+local function chainPart(rows, data)
 	local readItem, required, title, summary, giver, ender = nil, nil, nil, nil, nil, nil
 	local variants, gifts = {}, {}
 	for _, row in ipairs(rows) do
@@ -1194,6 +1216,14 @@ local function chainPart(rows)
 		end
 		rewards[index] = list(parts, ", ") or "None"
 	end
+	if not (readItem or required or giver or ender) then
+		for _, prior in ipairs(predecessorTurnIns(rows, data)) do
+			if prior.sourceKind == "character" and prior.source then
+				giver = prior.source.key
+				break
+			end
+		end
+	end
 	-- The chain has no row label, so each reward line says what it is.
 	return readItem or required or giver or ender,
 		title,
@@ -1218,10 +1248,10 @@ function p.renderChain(args)
 	local out = { '<ol class="erenshor-quest-chain">' }
 	for number, key in ipairs(ordered) do
 		local resolved = Link.resolve("quest", { stablekey = key })
-		local item, resourceTitle, summary, reward = chainPart(data[key])
+		local item, resourceTitle, summary, reward = chainPart(data[key], data)
 		local title = resolved.text or resourceTitle
 		-- Quests that share a page are named by their own title. When the game gives them the
-		-- page's title too, as both parts of Ripper's Questline, the catalog name tells them apart.
+		-- page's title too, as the three Sivakayan Intel for Kilkay quests, the catalog name tells them apart.
 		if resolved.page and #Link.pageKeys("quest", resolved.page) > 1 then
 			local own = resourceTitle ~= resolved.page and resourceTitle or nil
 			title = own or (resolved.record and resolved.record.name) or title

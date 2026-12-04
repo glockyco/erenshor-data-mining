@@ -390,4 +390,24 @@ return {
 			room = "R4",
 		},
 	},
+	-- Starts when Quest Line Fixture B ends and nothing ends it, like Kilkay's Questline.
+	["quest:shared-line-c"] = {
+		{
+			type = "variant",
+			variant = "Placeholder resource",
+			experience = 0,
+			gold = 0,
+			repeatable = false,
+			oncePerSpawn = false,
+			partialAssigns = false,
+			killsHolder = false,
+			dropsInvulnerability = false,
+		},
+		{
+			type = "acquisition",
+			method = "quest_chain",
+			source = reference("quest:shared-line-b"),
+			sourceKind = "quest",
+		},
+	},
 }
