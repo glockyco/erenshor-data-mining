@@ -9,7 +9,7 @@
 
 ## 2. feat(wiki): publish prerequisites and word requirements once
 
-- [ ] 2.1 Declare the `Prerequisites` dataset in `wiki_lua/schema.py`, generate it, and add `requires` and `opens` to `Module:Erenshor/GameData` with fixtures and testcases. Verify: the data guide lists the dataset, and the one-fact test of `adopt-data-backed-wiki` D8 passes for it.
+- [x] 2.1 Declare the `Prerequisites` dataset in `wiki_lua/schema.py`, generate it, and add `requires`, `requiresOneOf` and `opens` to `Module:Erenshor/GameData` with fixtures. Verify: the data guide lists the dataset, and the one-fact test of `adopt-data-backed-wiki` D8 passes for it. The Lua testcases come with the first module that calls the functions, in task 3.1.
 - [ ] 2.2 Add `Module:Erenshor/Requirement` with the wording table and move the condition wording of `ItemData/Provenance` into it. Verify: the `ItemData` testcases pass unchanged in what they assert about wording, and `Provenance` holds no wording of its own.
 - [ ] 2.3 Add the test that compares the shared wordings of `progression_wording.py` with the Lua table. Verify: changing one wording on one side fails it.
 

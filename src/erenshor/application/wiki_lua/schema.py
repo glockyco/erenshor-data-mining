@@ -254,7 +254,30 @@ ITEM_PROVENANCE = Dataset(
     ),
 )
 PLACES = Dataset("Places", 1, "place set", Record("place set", (Field("zones", PLACE_ZONE, lists=1),)), (NAMES,))
-DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES)
+
+# A reason is a need of the record's own step. Its key is the item, barrier, character or other node of that need.
+REASON = Record("reason", (Field("relation", TEXT), Field("key", KEY)))
+PREREQUISITE = Record("prerequisite", (Field("key", KEY), Field("reasons", REASON, lists=1)))
+# `choice` marks a step that this one opens as one of several alternatives.
+OPENED = Record(
+    "opened step", (Field("key", KEY), Field("choice", BOOLEAN, default=False), Field("reasons", REASON, lists=1))
+)
+# `requires` holds what every way needs. `oneOf` lists alternatives, of which one is enough.
+PREREQUISITES = Dataset(
+    "Prerequisites",
+    1,
+    "quest or locked area",
+    Record(
+        "steps before and after",
+        (
+            Field("requires", PREREQUISITE, lists=1),
+            Field("oneOf", PREREQUISITE, lists=2),
+            Field("opens", OPENED, lists=1),
+        ),
+    ),
+    (NAMES,),
+)
+DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES, PREREQUISITES)
 
 
 def _fields(record: Record, prefix: str = "") -> list[dict[str, object]]:

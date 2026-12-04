@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
@@ -80,7 +80,7 @@ if TYPE_CHECKING:
     from erenshor.domain.entities.item_stats import ItemStats
     from erenshor.domain.value_objects.crafting_recipe import CraftingRecipe
     from erenshor.domain.value_objects.faction import FactionModifier
-    from erenshor.domain.value_objects.progression import ProgressionNode, ProgressionWay
+    from erenshor.domain.value_objects.progression import ProgressionNode, ProgressionPrerequisite, ProgressionWay
     from erenshor.domain.value_objects.vendor_stock import VendorStockEntry
     from erenshor.domain.value_objects.wiki_link import CharacterLink, ItemLink
 
@@ -89,12 +89,24 @@ if TYPE_CHECKING:
 class FakeProgressionRepository:
     nodes: tuple[ProgressionNode, ...]
     ways: dict[str, tuple[ProgressionWay, ...]]
+    prerequisites: dict[str, tuple[ProgressionPrerequisite, ...]] = field(default_factory=dict)
 
     def get_nodes(self) -> tuple[ProgressionNode, ...]:
         return self.nodes
 
     def get_ways(self, key: str) -> tuple[ProgressionWay, ...]:
         return self.ways.get(key, ())
+
+    def requires(self, key: str) -> tuple[ProgressionPrerequisite, ...]:
+        return self.prerequisites.get(key, ())
+
+    def opens(self, key: str) -> tuple[ProgressionPrerequisite, ...]:
+        return tuple(
+            replace(entry, stable_key=node)
+            for node, entries in sorted(self.prerequisites.items())
+            for entry in entries
+            if entry.stable_key == key
+        )
 
 
 class FakeItemPublicViewRepository:

@@ -891,5 +891,91 @@ return {
 			["title"] = "Places",
 			["version"] = 1,
 		},
+		{
+			["fields"] = {
+				{
+					["lists"] = 1,
+					["name"] = "requires",
+					["type"] = "prerequisite",
+				},
+				{
+					["name"] = "requires.key",
+					["type"] = "stable key",
+				},
+				{
+					["lists"] = 1,
+					["name"] = "requires.reasons",
+					["type"] = "reason",
+				},
+				{
+					["name"] = "requires.reasons.relation",
+					["type"] = "text",
+				},
+				{
+					["name"] = "requires.reasons.key",
+					["type"] = "stable key",
+				},
+				{
+					["lists"] = 2,
+					["name"] = "oneOf",
+					["type"] = "prerequisite",
+				},
+				{
+					["name"] = "oneOf.key",
+					["type"] = "stable key",
+				},
+				{
+					["lists"] = 1,
+					["name"] = "oneOf.reasons",
+					["type"] = "reason",
+				},
+				{
+					["name"] = "oneOf.reasons.relation",
+					["type"] = "text",
+				},
+				{
+					["name"] = "oneOf.reasons.key",
+					["type"] = "stable key",
+				},
+				{
+					["lists"] = 1,
+					["name"] = "opens",
+					["type"] = "opened step",
+				},
+				{
+					["name"] = "opens.key",
+					["type"] = "stable key",
+				},
+				{
+					["default"] = false,
+					["name"] = "opens.choice",
+					["type"] = "boolean",
+				},
+				{
+					["lists"] = 1,
+					["name"] = "opens.reasons",
+					["type"] = "reason",
+				},
+				{
+					["name"] = "opens.reasons.relation",
+					["type"] = "text",
+				},
+				{
+					["name"] = "opens.reasons.key",
+					["type"] = "stable key",
+				},
+			},
+			["key"] = "quest or locked area",
+			["shared"] = {
+				{
+					["fields"] = {},
+					["key"] = "stable key",
+					["name"] = "names",
+					["type"] = "text",
+				},
+			},
+			["title"] = "Prerequisites",
+			["version"] = 1,
+		},
 	},
 }

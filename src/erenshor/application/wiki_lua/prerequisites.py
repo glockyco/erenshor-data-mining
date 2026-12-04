@@ -1,0 +1,82 @@
+"""The Prerequisites dataset: what each quest and locked area requires and opens."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Protocol
+
+from erenshor.application.wiki_lua.datasets import dataset_modules
+from erenshor.application.wiki_lua.schema import PREREQUISITES
+
+if TYPE_CHECKING:
+    from collections.abc import Collection
+    from pathlib import Path
+
+    from erenshor.domain.value_objects.progression import ProgressionNode, ProgressionPrerequisite
+
+
+class PrerequisiteRepository(Protocol):
+    """The derived prerequisites of the progression graph and the names of its nodes."""
+
+    def get_nodes(self) -> tuple[ProgressionNode, ...]: ...
+
+    def requires(self, key: str) -> tuple[ProgressionPrerequisite, ...]: ...
+
+    def opens(self, key: str) -> tuple[ProgressionPrerequisite, ...]: ...
+
+
+def prerequisite_modules(
+    repository: PrerequisiteRepository, known_keys: Collection[str], *, part_budget: int
+) -> dict[str, str]:
+    """Return the index and the parts of the dataset by module path.
+
+    Entries are in playthrough order, and a part names the keys that have no page.
+    """
+    nodes = {node.stable_key: node for node in repository.get_nodes()}
+
+    def order(entry: ProgressionPrerequisite) -> tuple[int, str, str]:
+        node = nodes[entry.stable_key]
+        return (node.tier or 0, node.name, node.stable_key)
+
+    def encoded(entry: ProgressionPrerequisite) -> dict[str, object]:
+        return {
+            "key": entry.stable_key,
+            "reasons": [{"relation": link.relation, "key": link.via_stable_key} for link in entry.links],
+        }
+
+    records: dict[str, dict[str, object]] = {}
+    for key in sorted(nodes):
+        requires, opens = repository.requires(key), repository.opens(key)
+        if not requires and not opens:
+            continue
+        choices: dict[int, list[ProgressionPrerequisite]] = {}
+        for entry in requires:
+            if entry.alternative:
+                choices.setdefault(entry.alternative, []).append(entry)
+        records[key] = PREREQUISITES.record.encode(
+            {
+                "requires": [encoded(entry) for entry in sorted(requires, key=order) if not entry.alternative],
+                "oneOf": [
+                    [encoded(entry) for entry in sorted(choices[number], key=order)] for number in sorted(choices)
+                ],
+                "opens": [encoded(entry) | {"choice": bool(entry.alternative)} for entry in sorted(opens, key=order)],
+            }
+        )
+
+    def part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
+        named = sorted({key for row in rows.values() for key in PREREQUISITES.record.keys(row)} - set(known_keys))
+        return {"names": {key: nodes[key].name for key in named}}
+
+    return dataset_modules(PREREQUISITES, records, part_budget, part=part)
+
+
+def write_prerequisites_modules(
+    repository: PrerequisiteRepository, known_keys: Collection[str], output_root: Path, *, part_budget: int
+) -> list[Path]:
+    """Write the dataset to the generation staging tree."""
+    paths: list[Path] = []
+    for relative, content in prerequisite_modules(repository, known_keys, part_budget=part_budget).items():
+        path = output_root / "Erenshor" / "Data" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        paths.append(path)
+    return paths

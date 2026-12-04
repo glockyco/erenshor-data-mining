@@ -1,10 +1,10 @@
--- The one reader of the item datasets. It alone knows their titles, parts and versions.
--- Renderers and editors' modules call these functions and never load an item dataset themselves.
+-- The one reader of the datasets in the declared format. It alone knows their titles, parts and versions.
+-- Renderers and editors' modules call these functions and never load such a dataset themselves.
 
 local p = {}
 
 local ROOT = "Module:Erenshor/Data/"
-local VERSIONS = { ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1 }
+local VERSIONS = { ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1, Prerequisites = 1 }
 local indexes, parts = {}, {}
 
 -- Each index loads by its literal title, so a deploy sees that this module depends on it.
@@ -14,6 +14,9 @@ local INDEXES = {
 	end,
 	ItemProvenanceV2 = function()
 		return mw.loadData("Module:Erenshor/Data/ItemProvenanceV2")
+	end,
+	Prerequisites = function()
+		return mw.loadData("Module:Erenshor/Data/Prerequisites")
 	end,
 	Places = function()
 		return mw.loadData("Module:Erenshor/Data/Places")
@@ -102,6 +105,27 @@ end
 function p.places(placeSetKey)
 	local part = partOf("Places", placeSetKey)
 	return part and part.byKey[placeSetKey].zones or {}
+end
+
+local function steps(key, list)
+	local part = partOf("Prerequisites", key)
+	return part and part.byKey[key][list] or {}
+end
+
+-- The quests and locked areas that every way of this quest or locked area needs, in playthrough
+-- order. Each has a key and the reasons that connect it, which are needs of this step.
+function p.requires(key)
+	return steps(key, "requires")
+end
+
+-- The alternatives of which one is enough. Each is a list like the one of p.requires.
+function p.requiresOneOf(key)
+	return steps(key, "oneOf")
+end
+
+-- The quests and locked areas that need this one. An entry with `choice` needs it as one alternative.
+function p.opens(key)
+	return steps(key, "opens")
 end
 
 -- The name of a key without a page, which the link catalog therefore lacks. A key is named in the

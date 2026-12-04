@@ -35,6 +35,7 @@ from erenshor.application.wiki_lua.link_catalog import (
 from erenshor.application.wiki_lua.link_catalog import (
     ZoneDataRepository as LinkCatalogZoneRepository,
 )
+from erenshor.application.wiki_lua.prerequisites import PrerequisiteRepository, write_prerequisites_modules
 from erenshor.application.wiki_lua.progression import ProgressionDataRepository, write_progression_module
 from erenshor.application.wiki_lua.quests import QuestPanelRepository, write_quests_module
 from erenshor.application.wiki_lua.schema import DATASETS
@@ -126,6 +127,10 @@ class WikiSpellRepository(SpellDataRepository, ClassAbilityRepository, Protocol)
     """Spell repository contract including class learning relationships."""
 
 
+class WikiProgressionRepository(ProgressionDataRepository, PrerequisiteRepository, Protocol):
+    """The progression graph and the prerequisites derived from it."""
+
+
 class WikiFactionRepository(FactionDataRepository, Protocol):
     """Faction repository contract needed for semantic link catalog generation."""
 
@@ -158,6 +163,7 @@ TOP_LEVEL_DATA_MODULES: tuple[str, ...] = (
     "Quests.lua",
     "Dialogs.lua",
     "Progression.lua",
+    "Prerequisites.lua",
     "GameBoard.lua",
     "Zones.lua",
 )
@@ -212,7 +218,7 @@ def generate_lua_data_modules(
     zone_repo: WikiZoneRepository,
     public_view: ItemPublicViewRepository,
     treasure_repo: TreasureDataRepository,
-    progression_repo: ProgressionDataRepository,
+    progression_repo: WikiProgressionRepository,
     output_root: Path,
     faction_repo: WikiFactionRepository,
     class_display: ClassDisplayNameService,
@@ -288,6 +294,7 @@ def generate_lua_data_modules(
                 native_catalog=character_catalog,
                 max_page_bytes=max_page_bytes,
             ),
+            *write_prerequisites_modules(progression_repo, known_keys, staging_root, part_budget=max_part_bytes),
             write_game_board_module(
                 character_repo,
                 public_view,

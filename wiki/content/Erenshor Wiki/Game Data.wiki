@@ -182,7 +182,7 @@ For example, write <code><nowiki>{{Zone roster}}</nowiki></code> on a zone page,
 Spawn chances are chances per eligible spawn roll, not the chance of meeting a character anywhere in a zone. Scripted encounters do not imply a fixed spawn position. Furniture-only rows require the named set to be placed.
 
 == Reading game data in your own modules ==
-A module reads item data through [[Module:Erenshor/GameData]] and never loads a data module itself, because the data modules split into parts whose titles change with the data.
+A module reads item data and the steps before and after a quest or locked area through [[Module:Erenshor/GameData]] and never loads a data module itself, because the data modules split into parts whose titles change with the data.
 
 {| class="wikitable"
 ! Function !! Returns
@@ -198,6 +198,12 @@ A module reads item data through [[Module:Erenshor/GameData]] and never loads a 
 | <code>GameData.name(key)</code> || The name of a key that has no page. Link every other key with [[Module:Erenshor/Link]].
 |-
 | <code>GameData.outcomeItem(sourceKey)</code> || The item that a use yields, by the use's <code>outcome_key</code>
+|-
+| <code>GameData.requires(key)</code> || The quests and locked areas that every way of a quest or locked area needs, in playthrough order. Each has its <code>key</code> and its <code>reasons</code>.
+|-
+| <code>GameData.requiresOneOf(key)</code> || The alternatives of which one is enough. Each is a list like the one of <code>requires</code>.
+|-
+| <code>GameData.opens(key)</code> || The quests and locked areas that need this one. An entry with <code>choice</code> needs it as one of several alternatives.
 |}
 
 A row's conditions are a list of gates. Every gate must hold, and one of a gate's <code>alternatives</code> must hold. An alternative is a list of conditions that must all hold.
