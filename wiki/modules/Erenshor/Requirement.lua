@@ -236,11 +236,14 @@ function p.reasons(reasons, prerequisiteKey)
 			pattern ~= ""
 			and reason.key ~= prerequisiteKey
 			and not tostring(reason.key):find("^quest_start:")
-			and not seen[pattern .. reason.key]
 		then
-			seen[pattern .. reason.key] = true
-			groups[pattern] = groups[pattern] or {}
-			table.insert(groups[pattern], nameOf(reason.key))
+			-- Copies of one character share a name, and the reader needs it once.
+			local name = nameOf(reason.key)
+			if not seen[pattern .. name] then
+				seen[pattern .. name] = true
+				groups[pattern] = groups[pattern] or {}
+				table.insert(groups[pattern], name)
+			end
 		end
 	end
 	local parts = {}

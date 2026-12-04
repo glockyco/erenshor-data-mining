@@ -12,8 +12,6 @@ local CATEGORY = "[[Category:Pages with missing Erenshor quest data]]"
 -- Main Page uses for quests.
 local FALLBACK_IMAGE = "Quests.png"
 local KEYWORD = '<span style="color: #15e300;">[%s]</span>'
-local UNFINISHABLE_TITLE = "Cannot Be Completed"
-local UNFINISHABLE_CATEGORY = "Quests that cannot be completed"
 local UNFINISHABLE = "This quest cannot be completed in the current version of the game."
 local NO_ENDING = "No character takes a turn-in for it, and no event or place finishes it."
 
@@ -481,9 +479,6 @@ function p.fields(args)
 		title = record and record.name or mw.title.getCurrentTitle().text,
 		image = image or FALLBACK_IMAGE,
 		imagecaption = caption,
-		notice = GameData.unreachable(key)
-				and (UNFINISHABLE .. (finishes.rows[1] == nil and (" " .. NO_ENDING) or ""))
-			or nil,
 		zone = list(zones, ", "),
 		start = list(starts.text, "<br>or "),
 		turnin = list(finishes.text, "<br>or "),
@@ -505,26 +500,28 @@ function p.fields(args)
 	}
 end
 
--- The infobox, and above it the notice of a quest that cannot be completed. The notice is a box
--- in the article and no infobox row, because it is the first thing a reader of that page must know.
 function p.render(args)
 	local fields, problem = p.fields(args)
 	if fields == nil then
 		return message(problem)
 	end
-	local frame = mw.getCurrentFrame()
-	local notice = ""
-	if fields.notice then
-		notice = frame:expandTemplate({
-			title = "Notice box",
-			args = { title = UNFINISHABLE_TITLE, text = fields.notice },
-		})
-		if mw.title.getCurrentTitle().namespace == 0 then
-			notice = notice .. "[[Category:" .. UNFINISHABLE_CATEGORY .. "]]"
-		end
-		fields.notice = nil
+	return mw.getCurrentFrame():expandTemplate({ title = "Quest data/Infobox", args = fields })
+end
+
+-- What the page of a quest that cannot be completed says at its top, or "" for every other quest.
+-- Template:Quest data shows it in a box above the article and no infobox row, because it is the
+-- first thing a reader of that page must know. The second sentence holds when nothing ends the quest.
+function p.renderNotice(args)
+	local key = questKey(args or {})
+	if key == nil or not GameData.unreachable(key) then
+		return ""
 	end
-	return notice .. frame:expandTemplate({ title = "Quest data/Infobox", args = fields })
+	for _, row in ipairs(mw.loadData("Module:Erenshor/Data/Quests")[key] or {}) do
+		if row.type == "completion" then
+			return UNFINISHABLE
+		end
+	end
+	return UNFINISHABLE .. " " .. NO_ENDING
 end
 
 local function quote(text, caption)
@@ -565,6 +562,10 @@ end
 
 function p.infobox(frame)
 	return p.render(Args.parentArgs(frame))
+end
+
+function p.notice(frame)
+	return p.renderNotice(Args.parentArgs(frame))
 end
 
 function p.journal(frame)

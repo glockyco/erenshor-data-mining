@@ -20,6 +20,12 @@ local function empty(actual, label)
 	end
 end
 
+local function equal(actual, expected, label)
+	if actual ~= expected then
+		error(label .. ": expected " .. tostring(expected) .. ", got " .. tostring(actual), 2)
+	end
+end
+
 local function withoutMarkers(text)
 	return (string.gsub(text or "", "UNIQ%-%-[%w%-]+%-QINU", ""))
 end
@@ -337,15 +343,14 @@ function p.run()
 	absent(everything(chain), "option", "single-outcome predecessor needs no option label")
 
 	local goodsoil = QuestData.fields({ page = "The Tragedy at Goodsoil" })
-	contains(goodsoil.notice, "cannot be completed", "a quest that no way completes says so")
-	contains(goodsoil.notice, "No character takes a turn-in", "and why, when it has no ending")
-	local goodsoilPage = QuestData.render({ page = "The Tragedy at Goodsoil" })
-	inOrder(goodsoilPage, {
-		'class="navbox"',
-		"Cannot Be Completed",
-		"This quest cannot be completed in the current version of the game.",
-	}, "the notice is a box above the infobox")
-	empty(chain.notice, "a quest with a way has no notice")
+	equal(
+		QuestData.renderNotice({ page = "The Tragedy at Goodsoil" }),
+		"This quest cannot be completed in the current version of the game. "
+			.. "No character takes a turn-in for it, and no event or place finishes it.",
+		"a quest that nothing ends says so"
+	)
+	equal(QuestData.renderNotice({ page = "Secure Port Azure" }), "", "a quest with a way")
+	equal(QuestData.renderNotice({ page = "No Such Quest Page" }), "", "an unknown page")
 	empty(goodsoil.experience, "no experience row")
 	empty(goodsoil.gold, "no gold row")
 	empty(goodsoil.items, "no item row")

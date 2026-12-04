@@ -91,6 +91,15 @@ function p.run()
 		"for Ember Acolyte, to pass Gate of the Hidden Vale",
 		"reasons of several kinds in a fixed order"
 	)
+	equal(
+		Requirement.reasons({
+			{ relation = "talk to", key = "door:fixture:gate" },
+			{ relation = "turn in to", key = "door:fixture:gate" },
+			{ relation = "talk to", key = 'character:captain  rowan "copy" & <test>' },
+		}, "quest:catfordeer"),
+		"to reach Gate of the Hidden Vale and Captain Rowan",
+		"one name is given once, whatever leads to it"
+	)
 	if pcall(Requirement.reasons, { { relation = "unknown", key = "item:x" } }, "quest:y") then
 		error("an unknown relation must fail")
 	end
