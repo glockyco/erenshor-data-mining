@@ -45,6 +45,8 @@ dependencies = [
     # Google API
     "google-auth>=2.0.0",
     "google-api-python-client>=2.0.0",
+    "google-auth-httplib2>=0.2.0",
+    "httplib2>=0.32.0",
     # Cross-platform paths
     "platformdirs>=4.0.0",
     # Terminal formatting
@@ -170,6 +172,10 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "googleapiclient.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["httplib2", "google_auth_httplib2"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

@@ -20,8 +20,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, ClassVar
 
+import httplib2
 from google.auth.exceptions import GoogleAuthError
 from google.oauth2 import service_account
+from google_auth_httplib2 import AuthorizedHttp
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
@@ -147,9 +149,12 @@ class GoogleSheetsPublisher:
                     str(self.credentials_file),
                     scopes=self.SCOPES,
                 )
-                self._service = build("sheets", "v4", credentials=creds)
-                transport = self._service._http
-                getattr(transport, "http", transport).timeout = 240
+                # Table reads are tens of megabytes of repetitive JSON that Google
+                # gzips well over httplib2's default 100x amplification limit. The
+                # limit guards against hostile servers, and this transport only
+                # talks to the Sheets API over TLS, so it checks size alone.
+                transport = httplib2.Http(timeout=240, decode_limit_ratio=0)
+                self._service = build("sheets", "v4", http=AuthorizedHttp(creds, http=transport))
             except Exception as e:
                 raise GoogleAuthError(f"Failed to authenticate with Google: {e}") from e  # type: ignore[no-untyped-call]
 

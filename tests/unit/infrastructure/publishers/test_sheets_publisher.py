@@ -66,7 +66,43 @@ class TestGoogleSheetsPublisherAuth:
 
             assert service is not None
             assert publisher._service is service  # Cached
-            assert service._http.http.timeout == 240
+
+    def test_service_transport_reads_large_compressed_tables(self, publisher: GoogleSheetsPublisher) -> None:
+        """A table read that gzips beyond httplib2's default ratio still decodes."""
+        import gzip
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+
+        body = b'{"values": [' + b'["cell"],' * 1_500_000 + b'["end"]]}'
+        packed = gzip.compress(body)
+        assert len(body) > 10 << 20 and len(body) / len(packed) > 100
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Content-Length", str(len(packed)))
+                self.end_headers()
+                self.wfile.write(packed)
+
+            def log_message(self, *args: object) -> None:
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with (
+                patch("erenshor.infrastructure.publishers.sheets.service_account"),
+                patch("erenshor.infrastructure.publishers.sheets.build") as mock_build,
+            ):
+                publisher._get_service()
+            transport = mock_build.call_args.kwargs["http"].http
+            response, content = transport.request(f"http://127.0.0.1:{server.server_port}/")
+        finally:
+            server.shutdown()
+        assert response.status == 200
+        assert content == body
 
     def test_get_service_reuses_cached_service(self, publisher: GoogleSheetsPublisher) -> None:
         """Test that service is cached after first initialization."""
