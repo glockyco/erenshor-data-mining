@@ -4,6 +4,7 @@
 local AbilityCommon = require("Module:Erenshor/Ability/Common")
 local Args = require("Module:Erenshor/Args")
 local GameData = require("Module:Erenshor/GameData")
+local ItemDetails = require("Module:Erenshor/ItemData/Details")
 local Link = require("Module:Erenshor/Link")
 local Table = require("Module:Erenshor/Table")
 
@@ -188,16 +189,10 @@ local function effectsBy(trigger, render)
 	end
 end
 
--- A cell of recipe entries, such as "2 × Chunk of Copper Ore".
+-- A cell of recipe entries, such as "2x Chunk of Copper Ore", as item pages show them.
 local function quantities(field)
 	return function(row)
-		local lines = {}
-		for _, entry in ipairs(row[field] or {}) do
-			lines[#lines + 1] = tostring(entry.quantity)
-				.. " × "
-				.. Link.render({ kind = "item", stablekey = entry.link.stablekey })
-		end
-		return table.concat(lines, "<br>")
+		return ItemDetails.recipeLinks(row[field])
 	end
 end
 

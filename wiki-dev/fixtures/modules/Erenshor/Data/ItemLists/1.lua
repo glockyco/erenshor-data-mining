@@ -9,7 +9,14 @@ return {
 								["kind"] = "item",
 								["stablekey"] = "item:ore - bronze ore",
 							},
-							["quantity"] = 2,
+							["quantity"] = 1,
+						},
+						{
+							["link"] = {
+								["kind"] = "item",
+								["stablekey"] = "item:ore - bronze ore",
+							},
+							["quantity"] = 1,
 						},
 					},
 					["item"] = "item:copper_armor_mold",

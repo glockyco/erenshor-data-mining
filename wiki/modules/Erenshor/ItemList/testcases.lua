@@ -79,7 +79,10 @@ function p.run()
 		"| Mask",
 		"a cosmetic filter by effect"
 	)
-	contains(ItemList.render({ "molds" }), "2 × ", "a mold shows its materials with quantities")
+	local molds = mw.text.unstrip(ItemList.render({ "molds" }))
+	contains(molds, "2x ", "a mold adds up the slots that take the same material")
+	local _, ores = molds:gsub('data%-erenshor%-key="item:ore %- bronze ore"', "")
+	equal(ores, 1, "a material in two slots is one line")
 
 	local blueprints = ItemList.render({ "blueprints" })
 	contains(

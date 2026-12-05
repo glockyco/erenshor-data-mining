@@ -241,10 +241,22 @@ function p.effectDetails(frame, row, effect)
 	return frame:expandTemplate({ title = "Item/SpellDetails", args = args })
 end
 
+-- Recipe entries as "2x Item" lines. The game lists one entry per mold slot, so an item in two slots
+-- becomes one line with the quantities added.
 function p.recipeLinks(rows)
-	local out = {}
+	local order, quantities, links = {}, {}, {}
 	for _, row in ipairs(rows or {}) do
-		out[#out + 1] = tostring(row.quantity or 1) .. "x " .. Link.render(row.link)
+		local key = row.link.stablekey
+		if quantities[key] == nil then
+			order[#order + 1] = key
+			quantities[key] = 0
+			links[key] = row.link
+		end
+		quantities[key] = quantities[key] + (row.quantity or 1)
+	end
+	local out = {}
+	for _, key in ipairs(order) do
+		out[#out + 1] = tostring(quantities[key]) .. "x " .. Link.render(links[key])
 	end
 	return table.concat(out, "<br />")
 end
