@@ -68,6 +68,15 @@ Converted pages SHALL preserve the rendered quality and semantic-link contract u
 - WHEN a converted historical item has a notice, infobox and effect tooltip
 - THEN the notice, infobox and details retain the reviewed layout and centered effect text in a real browser
 
+### Requirement: A mold card shows its recipe
+
+A mold's card SHALL list each ingredient once, linked with its icon and the total count across the mold's slots, and SHALL list what the forge creates with its count. A mold page SHALL show its recipe only in the card, without a separate recipe section.
+
+#### Scenario: A material that fills two slots
+
+- WHEN Mold: Copper Sword takes Chunk of Copper Ore in two slots and Chunk of Iron Ore in two slots
+- THEN its card lists 2x Chunk of Copper Ore and 2x Chunk of Iron Ore under Ingredients and 1x Copper Sword under Creates
+
 ### Requirement: Production-scale Lua limits gate conversion
 
 Before conversion, generation and parsing SHALL measure actual data page bytes and the target hosts' enforcing Lua/parser limits using generated production-scale data and the heaviest item and multi-root pages. The selected shard/load strategy SHALL leave at least 25 percent headroom under measured enforcing limits. Unavailable metrics SHALL be reported rather than fabricated. Incomplete dependency checks SHALL remain provisional.

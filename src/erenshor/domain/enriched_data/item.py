@@ -34,7 +34,6 @@ class EnrichedItemData:
         renders: Mapping[str | None, str] | None = None,
         book_pages: tuple[str, ...] = (),
         taught_stance: Stance | None = None,
-        ingredient_names: tuple[str, ...] = (),
     ) -> None:
         """Initialize enriched item data.
 
@@ -61,4 +60,3 @@ class EnrichedItemData:
         self.renders: Mapping[str | None, str] = renders or {}
         self.book_pages = book_pages
         self.taught_stance = taught_stance
-        self.ingredient_names = ingredient_names

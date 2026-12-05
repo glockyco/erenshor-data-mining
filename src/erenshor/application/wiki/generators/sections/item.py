@@ -475,8 +475,9 @@ class ItemSectionGenerator(SectionGeneratorBase):
         ingredients = ""
         rewards = ""
         if enriched.sources:
-            ingredient_links = [f"{quantity}x {link!s}" for link, quantity in enriched.sources.recipe_ingredients]
-            ingredients = "<br>".join(ingredient_links)
+            ingredients = "<br>".join(
+                f"{quantity}x {link!s}" for link, quantity in _totals(enriched.sources.recipe_ingredients)
+            )
 
             reward_uses = sorted(
                 (use for use in enriched.sources.uses if use.kind == "crafting_recipe"),
@@ -492,10 +493,8 @@ class ItemSectionGenerator(SectionGeneratorBase):
             "name": display_name,
             "value": self._item_window_value(item),
             "description": format_description(safe_str(item.lore)) if item.lore else "",
-            "ingredient_names": "<br>".join(enriched.ingredient_names),
             "ingredients": ingredients,
             "rewards": rewards,
-            "station": "",
         }
 
         mold_template = self.render_template("mold.jinja2", mold_context)

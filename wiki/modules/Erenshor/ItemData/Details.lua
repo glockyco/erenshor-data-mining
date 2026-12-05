@@ -363,17 +363,8 @@ function p.render(frame, row)
 		args.resistscaling = value(Quality.roundToInt(stats.resistScaling or 0))
 		args.mitigationscaling = value(Quality.roundToInt(stats.mitigationScaling or 0))
 	elseif template == "Mold" then
-		local names = {}
-		for _, ingredient in ipairs(row.ingredients or {}) do
-			local link = Link.resolve("item", ingredient.link)
-			if link.text then
-				names[#names + 1] = Format.escape(link.text)
-			end
-		end
-		args.ingredient_names = table.concat(names, "<br>")
 		args.ingredients = p.recipeLinks(row.ingredients)
 		args.rewards = p.recipeLinks(row.rewards)
-		args.station = row.station or ""
 	elseif template == "SpellScroll" then
 		if row.teachesSpell then
 			local spell = resolveAbility(row.teachesSpell, false)

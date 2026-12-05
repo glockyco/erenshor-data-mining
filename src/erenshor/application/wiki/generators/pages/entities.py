@@ -269,9 +269,6 @@ class EntityPageGenerator(PageGenerator):
             renders=self.context.item_repo.get_item_renders(item.stable_key),
             book_pages=self.context.item_repo.get_book_pages(item.book_title) if item.book_title else (),
             taught_stance=taught_stance,
-            ingredient_names=self.context.item_repo.get_template_ingredient_names(item.template_ingredient_ids)
-            if item.template_ingredient_ids
-            else (),
         )
 
     def _extract_proc(self, item: Item) -> ProcInfo | None:

@@ -1236,3 +1236,13 @@ def test_mold_reward_preserves_its_public_use_condition() -> None:
         EnrichedItemData(item=Item(stable_key="item:mold"), stats=[], classes=[], sources=sources)
     )
     assert f"2x {reward} (Result quality Improved)" in text
+
+
+def test_mold_card_counts_a_material_that_fills_two_slots_once() -> None:
+    ore = ItemLink("Chunk of Copper Ore", "Chunk of Copper Ore", stable_key="item:ore")
+    iron = ItemLink("Chunk of Iron Ore", "Chunk of Iron Ore", stable_key="item:iron")
+    sources = SourceInfo(recipe_ingredients=[(ore, 1), (ore, 1), (iron, 1)])
+    text = ItemSectionGenerator()._generate_mold_page(
+        EnrichedItemData(item=Item(stable_key="item:mold"), stats=[], classes=[], sources=sources)
+    )
+    assert f"|ingredients=2x {ore}<br>1x {iron}" in text

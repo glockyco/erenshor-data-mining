@@ -11,25 +11,20 @@
 |-
 | |
 <div class="item-tooltip-crafting-container"><!--
--->{{#if:{{{ingredient_names|}}}|<div class="item-tooltip-crafting-ingredients"><div class="item-tooltip-crafting-header">Ingredients:</div>{{{ingredient_names}}}</div>}}<!--
+-->{{#if:{{{ingredients|}}}|<div class="item-tooltip-crafting-ingredients"><div class="item-tooltip-crafting-header">Ingredients:</div>{{{ingredients}}}</div>}}<!--
+-->{{#if:{{{rewards|}}}|<div class="item-tooltip-crafting-rewards"><div class="item-tooltip-crafting-header">Creates:</div>{{{rewards}}}</div>}}<!--
 --><div class="item-tooltip-crafting-notes"><!--
 --><div>Note: Ingredients MUST be exact quantities</div><!--
 --></div><!--
 --></div>
 |}
 |}
-{{#if:{{{ingredients|}}}{{{rewards|}}}|
-== Recipe ==
-{{#if:{{{ingredients|}}}|'''Ingredients:'''<br>{{{ingredients}}}}}
-{{#if:{{{rewards|}}}|'''Creates:'''<br>{{{rewards}}}}}
-{{#if:{{{station|}}}|'''Requires:''' {{{station}}}}}
-}}
 {{Item/Categories
  |item_type=mold
 }}</includeonly><noinclude>
 == Template:Item/Mold ==
 
-Template for displaying crafting mold tooltips.
+Template for mold tooltips. The card shows the recipe: each ingredient with its count, and what the forge creates.
 
 === Parameters ===
 
@@ -44,13 +39,9 @@ Template for displaying crafting mold tooltips.
 |-
 | '''description''' || No || Flavor text
 |-
-| '''ingredient_names''' || No || Ingredient names shown in the game's mold card
+| '''ingredients''' || No || Ingredients, one per line, each with its count
 |-
-| '''ingredients''' || No || Required ingredients (formatted list)
-|-
-| '''rewards''' || No || Created items (formatted list)
-|-
-| '''station''' || No || Required crafting station
+| '''rewards''' || No || Created items, one per line, each with its count
 |}
 
 === Example ===
@@ -62,7 +53,6 @@ Template for displaying crafting mold tooltips.
 |name=Mold: A Ceremonial Ring
 |ingredients=1x [[Chunk of Copper Ore]]<br/>1x [[Sivakayan Horn]]<br/>1x [[Luminstone]]<br/>1x [[Sivakrux]]
 |rewards=1x [[Ceremonial Ring]]
-|station=Forge
 }}
 </pre>
 
@@ -73,7 +63,6 @@ Template for displaying crafting mold tooltips.
 |name=Mold: A Ceremonial Ring
 |ingredients=1x [[Chunk of Copper Ore]]<br/>1x [[Sivakayan Horn]]<br/>1x [[Luminstone]]<br/>1x [[Sivakrux]]
 |rewards=1x [[Ceremonial Ring]]
-|station=Forge
 }}
 
 ----
