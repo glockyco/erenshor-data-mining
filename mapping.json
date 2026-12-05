@@ -3765,6 +3765,27 @@
       "mapping_type": "custom",
       "reason": "Disambiguate from Shivering Step zone"
     },
+    "quest:catnip": {
+      "wiki_page_name": "Catnip for a Statue",
+      "display_name": "Catnip for a statue",
+      "image_name": "Catnip for a statue",
+      "mapping_type": "custom",
+      "reason": "The article's title capitalizes Statue"
+    },
+    "quest:leavestowaway": {
+      "wiki_page_name": "Stowaway's Step (Quest)",
+      "display_name": "Stowaway's Step",
+      "image_name": "Stowaway's Step",
+      "mapping_type": "custom",
+      "reason": "Disambiguate from Stowaway's Step zone"
+    },
+    "quest:stilesshovel": {
+      "wiki_page_name": "Serra Stiles Shovel",
+      "display_name": "Serra Stile's Shovel",
+      "image_name": "Serra Stile's Shovel",
+      "mapping_type": "custom",
+      "reason": "The article's title spells Serra Stiles as the character's name does"
+    },
     "quest:shiver-glasses": {
       "wiki_page_name": "Seeing the Truth",
       "display_name": "Seeing the Truth",
