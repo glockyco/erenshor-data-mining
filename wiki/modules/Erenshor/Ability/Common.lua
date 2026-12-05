@@ -48,9 +48,10 @@ Common.STAT_MODS = {
 
 local MOD_SUFFIX = { lifesteal = "%", haste = "%" }
 
--- The spell's stat modifiers in game order, each as "Name +N" with its colored sign. Mana is "Mana Regen",
--- and is left out when the spell restores mana by level instead.
-function Common.statModifierLines(spell)
+-- What the spell does to its target besides damage and healing, one line each: its stat modifiers in game
+-- order, each as "Name +N" with its colored sign, then the damage it absorbs, its resonance and the proc it
+-- adds. Mana is "Mana Regen", and is left out when the spell restores mana by level instead.
+function Common.effectLines(spell)
 	local lines = {}
 	for _, mod in ipairs(Common.STAT_MODS) do
 		if
@@ -63,6 +64,17 @@ function Common.statModifierLines(spell)
 				.. Common.signedMod(spell[mod.key])
 				.. (MOD_SUFFIX[mod.key] or "")
 		end
+	end
+	-- Stats.cs keeps a spell shield of ShieldingAmt that takes damage before hitpoints.
+	if Common.num(spell.shieldAmount) > 0 then
+		lines[#lines + 1] = "Absorbs up to " .. Common.num(spell.shieldAmount) .. " damage"
+	end
+	if Common.num(spell.resonance) ~= 0 then
+		lines[#lines + 1] = "Resonance " .. Common.signedMod(spell.resonance)
+	end
+	local addProcLink = Common.spellLink(spell.addProcStableKey)
+	if not Common.isBlank(addProcLink) then
+		lines[#lines + 1] = Common.num(spell.addProcChance) .. "% chance to proc " .. addProcLink
 	end
 	return lines
 end

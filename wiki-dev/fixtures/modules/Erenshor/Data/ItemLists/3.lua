@@ -15,6 +15,16 @@ return {
 					},
 					["item"] = "item:ember_aura",
 				},
+				{
+					["effects"] = {
+						{
+							["kind"] = "aura",
+							["spellKey"] = "spell:minor_lightning",
+							["trigger"] = "Aura",
+						},
+					},
+					["item"] = "item:storm_aura",
+				},
 			},
 		},
 	},

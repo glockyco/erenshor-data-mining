@@ -1,6 +1,7 @@
 -- Lists of items, such as all weapons or all auras, from the generated ItemLists dataset.
 -- {{Item list|weapons}} draws every weapon. Each list declares the filters that narrow it.
 
+local AbilityCommon = require("Module:Erenshor/Ability/Common")
 local Args = require("Module:Erenshor/Args")
 local GameData = require("Module:Erenshor/GameData")
 local Link = require("Module:Erenshor/Link")
@@ -162,14 +163,13 @@ local function abilityOf(effect)
 	return ability(effect)
 end
 
--- The stat modifiers of an effect's spell, such as "Wisdom +4", from the spell data.
+-- What an effect's spell does, such as "Wisdom +4" or a proc it adds, from the spell data.
 local function statsOf(effect)
-	local spell = effect.spellKey
-		and require("Module:Erenshor/Ability/Common").spell(effect.spellKey)
+	local spell = effect.spellKey and AbilityCommon.spell(effect.spellKey)
 	if spell == nil then
 		return nil
 	end
-	return table.concat(require("Module:Erenshor/Ability/Common").statModifierLines(spell), ", ")
+	return table.concat(AbilityCommon.effectLines(spell), ", ")
 end
 
 -- A cell of the effects with one trigger, one line each.

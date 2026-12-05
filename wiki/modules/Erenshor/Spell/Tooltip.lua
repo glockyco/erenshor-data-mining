@@ -131,16 +131,8 @@ function Tooltip.renderPage(spell)
 		detailRow(content, "-" .. statusLink)
 	end
 
-	for _, line in ipairs(Common.statModifierLines(spell)) do
+	for _, line in ipairs(Common.effectLines(spell)) do
 		detailRow(content, line)
-	end
-
-	if Common.num(spell.resonance) ~= 0 then
-		detailRow(content, "Resonance " .. Common.signedMod(spell.resonance))
-	end
-	local addProcLink = Common.spellLink(spell.addProcStableKey)
-	if not Common.isBlank(addProcLink) then
-		detailRow(content, Common.num(spell.addProcChance) .. "% chance to proc " .. addProcLink)
 	end
 
 	if not Common.isBlank(spell.specialDescriptor) then

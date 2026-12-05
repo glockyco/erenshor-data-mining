@@ -86,6 +86,11 @@ function p.run()
 	)
 	assertNotContains(minorTooltip, "Mana Regen ", "details omit viewer-scaled mana restoration")
 	assertContains(minorTooltip, "25% chance to proc", "spell tooltip includes added proc chance")
+	assertContains(
+		Tooltip.renderPage({ stableKey = "spell:ward", name = "Ward", shieldAmount = 20 }),
+		"Absorbs up to 20 damage",
+		"spell tooltip includes the damage its shield absorbs"
+	)
 	local hydrated =
 		Tooltip.renderPage({ stableKey = "spell:all - hydrated", name = "Hydrated", haste = 3 })
 	assertContains(

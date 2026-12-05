@@ -71,6 +71,7 @@ function p.run()
 	local auras = ItemList.render({ "auras" })
 	contains(auras, "Hitpoints", "an aura shows its spell's stats")
 	contains(auras, "Intelligence", "an aura shows every stat modifier")
+	contains(auras, "25% chance to proc", "an aura shows the proc its spell adds")
 
 	contains(ItemList.render({ "consumables" }), "! Effect", "consumables show their click effect")
 	contains(
