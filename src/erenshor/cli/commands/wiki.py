@@ -52,6 +52,8 @@ from erenshor.application.wiki_deploy.articles import (
     deploy_articles,
     plan_article_deploy,
 )
+from erenshor.application.wiki_deploy.deletions import apply_deletions, plan_deletions, restore_deletions
+from erenshor.application.wiki_deploy.deletions import read_manifest as read_deletion_manifest
 from erenshor.application.wiki_deploy.guarded_edits import apply_guarded_edits
 from erenshor.application.wiki_deploy.link_audit import (
     ERROR_CODES,
@@ -109,7 +111,7 @@ from erenshor.application.wiki_lua.generation import (
 )
 from erenshor.application.wiki_lua.link_catalog import LinkCatalogEntry
 from erenshor.cli.context import CLIContext
-from erenshor.cli.mediawiki import create_readonly_mediawiki_client
+from erenshor.cli.mediawiki import PAGE_DELETION_RIGHTS, administrator_client, create_readonly_mediawiki_client
 from erenshor.cli.preconditions import require_preconditions
 from erenshor.cli.preconditions.checks.database import database_exists, database_has_items, database_valid
 from erenshor.cli.preconditions.checks.inputs import option_path, wiki_credentials
@@ -1736,11 +1738,92 @@ def rollback_repo_pages_command(
     console.print(f"[green]Repo-owned page rollback complete[/green] Restored: {len(result.entries)}")
     if result.created_titles:
         console.print(
-            "[yellow]These pages were created by the deploy and need manual deletion "
-            "(the deploy bot cannot delete pages):[/yellow]"
+            "[yellow]These pages were created by the deploy. The bot cannot delete pages, so delete them "
+            "with wiki delete-pages:[/yellow]"
         )
         for created_title in result.created_titles:
             console.print(f"  {created_title}", markup=False)
+
+
+@app.command("delete-pages")
+@require_preconditions(wiki_endpoint, option_path("pages_file"))
+def delete_pages_command(
+    ctx: typer.Context,
+    pages_file: Annotated[Path, typer.Option("--pages-file", help="File with one exact page title per line.")],
+    reason: Annotated[str, typer.Option("--reason", help="Deletion reason that the deletion log shows.")],
+) -> None:
+    """Delete reviewed pages that no page transcludes, with the administrator account.
+
+    The dry run lists each page with its revision and its users. A page that still has users or that
+    changed after the plan is not deleted. The manifest keeps each page's text, and
+    `wiki restore-deleted-pages` undeletes the run.
+    """
+    cli_ctx: CLIContext = ctx.obj
+    titles = [line.strip() for line in pages_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not titles or not reason.strip():
+        console.print("[red]Name at least one page and give a reason.[/red]")
+        raise typer.Exit(1)
+    reader = create_readonly_mediawiki_client(cli_ctx)
+    try:
+        plan = plan_deletions(titles, reader)
+    except (ValueError, MediaWikiAPIError) as error:
+        console.print(f"[red]Deletions cannot be planned: {escape(str(error))}[/red]")
+        raise typer.Exit(1) from error
+    finally:
+        reader.close()
+    for planned in plan:
+        if planned.problem:
+            console.print(f"[red]Blocked[/red] {escape(planned.title)}: {escape(planned.problem)}")
+        else:
+            console.print(f"Delete {escape(planned.title)} at revision {planned.revision}, used by no page")
+    if any(planned.problem for planned in plan):
+        raise typer.Exit(1)
+    if cli_ctx.dry_run:
+        console.print(f"[yellow]Dry run: {len(plan)} pages to delete[/yellow]")
+        return
+    wiki_dir = cli_ctx.config.variants[cli_ctx.variant].resolved_wiki(cli_ctx.repo_root)
+    run_dir = wiki_dir / "page-deletions" / (datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8])
+    with administrator_client(cli_ctx, console, needed=True, rights=PAGE_DELETION_RIGHTS) as administrator:
+        assert administrator is not None
+        manifest = apply_deletions(plan, administrator, reason=reason, run_dir=run_dir)
+    for entry in manifest.entries:
+        if entry.state == "deleted":
+            console.print(f"[green]Deleted[/green] {escape(entry.title)}")
+        else:
+            console.print(f"[yellow]Skipped[/yellow] {escape(entry.title)}: {escape(entry.reason or entry.state)}")
+    console.print(f"Manifest: {run_dir / 'manifest.json'}", markup=False)
+    if any(entry.state != "deleted" for entry in manifest.entries):
+        raise typer.Exit(1)
+
+
+@app.command("restore-deleted-pages")
+@require_preconditions(wiki_endpoint, option_path("manifest_path"))
+def restore_deleted_pages_command(
+    ctx: typer.Context,
+    manifest_path: Annotated[Path, typer.Option("--manifest", help="Manifest JSON written by delete-pages.")],
+    reason: Annotated[str, typer.Option("--reason", help="Reason that the undeletion log shows.")] = (
+        "Restore pages of a reviewed deletion"
+    ),
+) -> None:
+    """Undelete the pages that a delete-pages run deleted, and record each restoration in its manifest."""
+    cli_ctx: CLIContext = ctx.obj
+    manifest = read_deletion_manifest(manifest_path)
+    restorable = [entry.title for entry in manifest.entries if entry.state in {"deleted", "pending"}]
+    if cli_ctx.dry_run:
+        for title in restorable:
+            console.print(f"Restore {escape(title)}")
+        console.print(f"[yellow]Dry run: {len(restorable)} pages to restore[/yellow]")
+        return
+    with administrator_client(cli_ctx, console, needed=True, rights=PAGE_DELETION_RIGHTS) as administrator:
+        assert administrator is not None
+        try:
+            restored = restore_deletions(manifest_path, administrator, reason=reason)
+        except ValueError as error:
+            console.print(f"[red]{escape(str(error))}[/red]")
+            raise typer.Exit(1) from error
+    for entry in restored.entries:
+        if entry.state == "restored":
+            console.print(f"[green]Restored[/green] {escape(entry.title)}")
 
 
 @app.command()

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 import sqlite3
-from contextlib import closing, contextmanager
+from contextlib import closing
 from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated
@@ -28,7 +28,7 @@ from erenshor.application.services.model_image_manifest import (
     load_game_build,
     load_scene_landings,
 )
-from erenshor.cli.mediawiki import create_readonly_mediawiki_client
+from erenshor.cli.mediawiki import FILE_RIGHTS, administrator_client, create_readonly_mediawiki_client
 from erenshor.cli.preconditions import require_preconditions
 from erenshor.cli.preconditions.checks.database import database_exists, database_valid
 from erenshor.cli.preconditions.checks.inputs import required_path, wiki_credentials
@@ -36,7 +36,7 @@ from erenshor.domain.value_objects.capture_approval import APPROVAL_FILE, Approv
 from erenshor.infrastructure.content_lifecycle import load_content_lifecycle
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Sequence
+    from collections.abc import Sequence
     from typing import Any
 
     from erenshor.application.services.image_publication_run import RunRecord
@@ -715,7 +715,7 @@ def publish(
         needed = any(entry["action"] in ("move", "retire", "orphan") for entry in done)
         with (
             closing(_bot_client(cli_ctx)) as writer,
-            _administrator_client(cli_ctx, console, needed=needed) as administrator,
+            administrator_client(cli_ctx, console, needed=needed, rights=FILE_RIGHTS) as administrator,
         ):
             writer.login()
             revert(
@@ -780,7 +780,7 @@ def publish(
     record = RunRecord(run_dir)
     with (
         closing(_bot_client(cli_ctx)) as writer,
-        _administrator_client(cli_ctx, console, needed=plan.needs_administrator) as administrator,
+        administrator_client(cli_ctx, console, needed=plan.needs_administrator, rights=FILE_RIGHTS) as administrator,
     ):
         writer.login()
         execute(plan, catalog, writer, administrator, record, summary="Publish the game's pictures")
@@ -799,51 +799,6 @@ def _bot_client(cli_ctx: CLIContext, *, wiki_client: MediaWikiClient | None = No
         bot_password=wiki_config.bot_password,
         batch_size=50,
     )
-
-
-@contextmanager
-def _administrator_client(
-    cli_ctx: CLIContext, console: Console, *, needed: bool, wiki_client: MediaWikiClient | None = None
-) -> Iterator[MediaWikiClient | None]:
-    """A logged-in client of the administrator account when the work moves or deletes, after checking its rights.
-
-    Exits before any write when the account is not configured or lacks a right
-    that moving, deleting, or undoing them needs. A caller-supplied client,
-    such as a test's double, is yielded as-is, skipping those checks.
-    """
-    if wiki_client is not None:
-        yield wiki_client
-        return
-    from erenshor.infrastructure.wiki.client import MediaWikiClient
-
-    if not needed:
-        yield None
-        return
-    wiki_config = cli_ctx.config.global_.mediawiki
-    if not wiki_config.administrator_username.strip() or not wiki_config.administrator_password:
-        console.print(
-            "[red]This run moves or deletes files, which needs an administrator's bot password with the delete and "
-            "file-move grants. Set [global.mediawiki].administrator_username and administrator_password in "
-            ".erenshor/config.local.toml.[/red]"
-        )
-        raise typer.Exit(1)
-    client = MediaWikiClient(
-        api_url=wiki_config.api_url,
-        bot_username=wiki_config.administrator_username,
-        bot_password=wiki_config.administrator_password,
-        batch_size=50,
-    )
-    try:
-        client.login()
-        missing = {"delete", "undelete", "movefile", "suppressredirect"} - client.get_current_user_rights(
-            assertion="user"
-        )
-        if missing:
-            console.print(f"[red]The administrator account lacks the right {', '.join(sorted(missing))}.[/red]")
-            raise typer.Exit(1)
-        yield client
-    finally:
-        client.close()
 
 
 def _print_record(console: Console, record: RunRecord) -> None:
