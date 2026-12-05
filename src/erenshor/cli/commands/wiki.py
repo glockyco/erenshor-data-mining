@@ -38,6 +38,7 @@ from rich.panel import Panel
 from erenshor.application.extract.database_comparison import recorded_build_id
 from erenshor.application.wiki.chat_knowledge import load_chat_knowledge
 from erenshor.application.wiki.generators.context import GeneratorContext
+from erenshor.application.wiki.generators.pages.zones import load_map_keys
 from erenshor.application.wiki.lifecycle import with_chat_knowledge
 from erenshor.application.wiki.semantic_validation import validate_wiki_pages
 from erenshor.application.wiki.services.class_display_service import ClassDisplayNameService
@@ -252,6 +253,12 @@ def _create_normal_bot_mediawiki_client(
     )
 
 
+def _zone_positions_path(cli_ctx: CLIContext) -> Path:
+    """The interactive map's zone positions, which name the scenes on the map."""
+    maps_source_dir = cli_ctx.config.variants[cli_ctx.variant].maps.resolved_source_dir(cli_ctx.repo_root)
+    return maps_source_dir / "src" / "lib" / "data" / "zone-positions.json"
+
+
 def _create_wiki_composition(
     cli_ctx: CLIContext,
     *,
@@ -263,8 +270,7 @@ def _create_wiki_composition(
     variant_config = cli_ctx.config.variants[cli_ctx.variant]
     database = DatabaseConnection(variant_config.resolved_database(cli_ctx.repo_root), read_only=True)
     storage = storage or WikiStorage(variant_config.resolved_wiki(cli_ctx.repo_root))
-    maps_source_dir = variant_config.maps.resolved_source_dir(cli_ctx.repo_root)
-    zone_positions_path = maps_source_dir / "src" / "lib" / "data" / "zone-positions.json"
+    zone_positions_path = _zone_positions_path(cli_ctx)
     public_view = ItemPublicViewRepository(database)
     context = GeneratorContext(
         item_repo=ItemRepository(database, public_view=public_view),
@@ -742,6 +748,7 @@ def generate_lua(ctx: typer.Context) -> None:
             public_view=public_view,
             progression_repo=progression_repo,
             lifecycle=_load_retired_lifecycle(cli_ctx),
+            map_scenes=load_map_keys(_zone_positions_path(cli_ctx)),
             output_root=output_root,
             max_page_bytes=cli_ctx.config.global_.mediawiki.max_page_bytes,
             max_part_bytes=cli_ctx.config.global_.mediawiki.max_part_bytes,

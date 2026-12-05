@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import shutil
 import tempfile
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
@@ -22,6 +22,7 @@ from erenshor.application.wiki_lua.link_catalog import (
     ClassDisplayNameService,
     FactionDataRepository,
     build_link_catalog_entries,
+    build_map_selections,
     write_links_module,
     write_page_keys_module,
 )
@@ -227,9 +228,13 @@ def generate_lua_data_modules(
     max_page_bytes: int,
     max_part_bytes: int,
     lifecycle: ContentLifecycle,
+    map_scenes: Collection[str],
     validate: LuaValidator = validate_lua_modules,
 ) -> LuaDataModuleGenerationResult:
-    """Generate Lua modules after checking that every page fits the wiki limit."""
+    """Generate Lua modules after checking that every page fits the wiki limit.
+
+    ``map_scenes`` are the scenes on the interactive map, which decide the map links of the catalog.
+    """
     items = item_repo.get_items_for_wiki_generation()
     class_display_names = {
         internal_name: class_display.get_display_name(internal_name)
@@ -245,6 +250,7 @@ def generate_lua_data_modules(
         stances=stance_repo.get_all(),
         factions=faction_repo.get_factions_for_wiki_generation(),
         class_display=class_display,
+        map_selections=build_map_selections(character_repo, public_view, map_scenes),
     )
     known_keys = frozenset(entry.key for entry in link_entries)
     copies = character_repo.get_wiki_character_copies()

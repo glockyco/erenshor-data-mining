@@ -199,6 +199,21 @@ function p.run()
 		"(gives the quest)",
 	}, "starting conversation")
 	absent(start, "{source}", "source placeholder replaced")
+	contains(
+		start,
+		"[https://erenshor.compendiums.org/map?sel=npc%3AAlyssia+Fearnon Map]",
+		"a character at several spawn points opens the map's search for her"
+	)
+	contains(
+		QuestData.renderStep({ title = "Find Rowan", subject = "character:captain_rowan" }),
+		"map?sel=marker%3Aspawn%3Aportazure%3Arowan Map]",
+		"a character at one spawn point opens its marker"
+	)
+	absent(
+		QuestData.renderStep({ title = "Pick a draught", subject = "item:healing_draught" }),
+		"erenshor-quest-step-map",
+		"an identity the map does not show has no map link"
+	)
 	step.dialogue = "turnin"
 	local turnin = QuestData.renderStep(step)
 	contains(turnin, "You found the eye!<br>Here is your belt.", "turn-in dialogue")

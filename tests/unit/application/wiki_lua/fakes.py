@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
@@ -267,6 +267,9 @@ class FakeCharacterRepository:
 
     def get_characters_for_wiki_generation(self) -> list[Character]:
         return self._characters
+
+    def get_map_selections(self, map_scenes: Collection[str]) -> dict[str, str]:
+        return {}
 
     def get_character_dialogs(self) -> list[dict[str, object]]:
         return self._dialogs

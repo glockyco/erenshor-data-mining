@@ -267,6 +267,20 @@ function p.pageKeys(kind, page)
 	return keys
 end
 
+local MAP_URL = "https://erenshor.compendiums.org/map?sel="
+
+-- The interactive map with the entity of a key selected, or nil when the map does not show it.
+-- Data/Links holds each entity's selection, so the map link follows the map's own markers.
+function p.mapUrl(stableKey)
+	if isBlank(stableKey) then
+		return nil
+	end
+	local kind = tostring(stableKey):match("^(%a+):")
+	local record = kind and resolveRecord(kind, stableKey)
+	local selection = record and record.mapSelection
+	return selection and (MAP_URL .. mw.uri.encode(selection, "QUERY")) or nil
+end
+
 -- Resolve identity and presentation in one place. The catalog is the only navigation source.
 function p.resolve(kind, args)
 	args = args or {}

@@ -86,6 +86,7 @@ def test_generation_validates_nonnull_blank_item_catalog_pages(tmp_path: Path) -
             max_page_bytes=4194304,
             max_part_bytes=262144,
             lifecycle=ContentLifecycle({}, {}, {}),
+            map_scenes=(),
             validate=lambda paths: None,
         )
 
@@ -123,6 +124,7 @@ def test_generation_wires_canonical_provenance_and_persists_offline_coverage(tmp
         max_part_bytes=262144,
         output_root=tmp_path,
         lifecycle=ContentLifecycle({}, {}, {}),
+        map_scenes=(),
         validate=lambda paths: None,
     )
 
@@ -170,6 +172,7 @@ def _run_generation(
         max_page_bytes=max_page_bytes,
         max_part_bytes=max_part_bytes,
         lifecycle=lifecycle if lifecycle is not None else ContentLifecycle({}, {}, {}),
+        map_scenes=(),
         validate=validate or (lambda paths: None),
     )
 
@@ -299,6 +302,7 @@ def test_generation_requires_faction_and_class_dependencies(tmp_path: Path) -> N
             max_page_bytes=4194304,
             max_part_bytes=262144,
             lifecycle=ContentLifecycle({}, {}, {}),
+            map_scenes=(),
             validate=lambda paths: None,
         )
 

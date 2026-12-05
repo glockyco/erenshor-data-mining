@@ -56,9 +56,18 @@ def _catalog_entries(**overrides: object) -> tuple[LinkCatalogEntry, ...]:
             )
         ],
         "class_display": FakeClassDisplay({"Windblade": "Windblade"}),
+        "map_selections": {},
     }
     values.update(overrides)
     return build_link_catalog_entries(**values)  # type: ignore[arg-type]
+
+
+def test_map_selections_reach_only_their_entries() -> None:
+    character, item = make_character(), make_item()
+    by_key = build_links_data(_catalog_entries(map_selections={character.stable_key: "marker:spawn:hidden:1"}))["byKey"]
+
+    assert by_key[character.stable_key]["mapSelection"] == "marker:spawn:hidden:1"  # type: ignore[index]
+    assert by_key[item.stable_key]["mapSelection"] is None  # type: ignore[index]
 
 
 def test_catalog_entries_are_immutable() -> None:

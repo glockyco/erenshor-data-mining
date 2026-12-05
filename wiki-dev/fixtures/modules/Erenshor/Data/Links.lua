@@ -19,6 +19,7 @@ return {
 		["character:alyssa fearnon"] = {
 			["image"] = "Alyssia Fearnon render.png",
 			["key"] = "character:alyssa fearnon",
+			["mapSelection"] = "npc:Alyssia Fearnon",
 			["kind"] = "character",
 			["name"] = "Alyssia Fearnon",
 			["page"] = "Alyssia Fearnon",
@@ -75,6 +76,7 @@ return {
 		["character:captain_rowan"] = {
 			["image"] = "Captain Rowan render.png",
 			["key"] = "character:captain_rowan",
+			["mapSelection"] = "marker:spawn:portazure:rowan",
 			["kind"] = "character",
 			["name"] = "Captain Rowan",
 			["page"] = "Captain Rowan",
@@ -1357,6 +1359,7 @@ return {
 		{
 			["image"] = "Alyssia Fearnon render.png",
 			["key"] = "character:alyssa fearnon",
+			["mapSelection"] = "npc:Alyssia Fearnon",
 			["kind"] = "character",
 			["name"] = "Alyssia Fearnon",
 			["page"] = "Alyssia Fearnon",

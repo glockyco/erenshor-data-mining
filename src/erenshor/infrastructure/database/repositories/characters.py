@@ -1,6 +1,7 @@
 """Character repository for specialized character queries."""
 
 import json
+from collections.abc import Collection
 
 from loguru import logger
 
@@ -75,6 +76,50 @@ class CharacterRepository(BaseRepository[Character]):
                 """,
                 (),
             )
+        }
+
+    def get_map_selections(self, map_scenes: Collection[str]) -> dict[str, str]:
+        """The interactive-map selection of each character whose page the wiki generates.
+
+        The query mirrors the map's spawn markers (``getSpawnPointMarkers`` in ``src/maps``): the
+        map-visible copies of a group, at spawn points of scenes on the map that can spawn them. A
+        group at one spawn point selects that marker. A group at several selects the map's search by
+        name, which lists NPCs and enemies apart. A group the map does not show has no selection.
+        """
+        rows = self._execute_raw(
+            """
+            WITH map_reps AS (
+                SELECT group_key, MIN(member_stable_key) AS stable_key
+                FROM character_deduplications WHERE is_map_visible = 1 GROUP BY group_key
+            ), wiki_reps AS (
+                SELECT group_key, MIN(member_stable_key) AS stable_key
+                FROM character_deduplications WHERE is_wiki_generated = 1 GROUP BY group_key
+            )
+            SELECT w.stable_key AS character, rep.display_name AS name, rep.encounter_tier AS tier,
+                   cs.scene, cs.spawn_point_stable_key AS spawn
+            FROM map_reps mr
+            JOIN wiki_reps w ON w.group_key = mr.group_key
+            JOIN characters rep ON rep.stable_key = mr.stable_key
+            JOIN character_deduplications d ON d.group_key = mr.group_key AND d.is_map_visible = 1
+            JOIN characters copy ON copy.stable_key = d.member_stable_key
+            JOIN map_character_spawns cs ON cs.character_stable_key = d.member_stable_key
+            WHERE (cs.spawn_chance > 0 OR cs.source_script IS NOT NULL)
+              AND cs.spawn_point_stable_key IS NOT NULL
+              AND (rep.encounter_tier = 'npc' OR (copy.can_be_damaged = 1 AND copy.encounter_tier != 'npc'))
+            """,
+            (),
+        )
+        spawns: dict[str, set[str]] = {}
+        searches: dict[str, str] = {}
+        for row in rows:
+            if row["scene"] not in map_scenes:
+                continue
+            character = str(row["character"])
+            spawns.setdefault(character, set()).add(str(row["spawn"]))
+            searches[character] = ("npc:" if row["tier"] == "npc" else "enemy:") + str(row["name"])
+        return {
+            character: f"marker:{next(iter(points))}" if len(points) == 1 else searches[character]
+            for character, points in spawns.items()
         }
 
     def get_game_board_spawns(self) -> list[dict[str, object]]:

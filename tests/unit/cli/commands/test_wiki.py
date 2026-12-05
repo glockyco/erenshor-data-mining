@@ -261,6 +261,7 @@ class TestWikiGenerateCommand:
         generate = MagicMock(return_value=generation)
         monkeypatch.setattr(wiki, "generate_lua_data_modules", generate)
         monkeypatch.setattr(wiki, "_load_retired_lifecycle", lambda _ctx: "reviewed lifecycle")
+        monkeypatch.setattr(wiki, "load_map_keys", lambda _path: {"Azure"})
 
         result = runner.invoke(wiki.app, ["generate-lua"], obj=cli_context)
 
@@ -272,6 +273,7 @@ class TestWikiGenerateCommand:
         assert kwargs["treasure_repo"] is repositories[10]
         assert kwargs["public_view"] is repositories[11]
         assert kwargs["lifecycle"] == "reviewed lifecycle"
+        assert kwargs["map_scenes"] == {"Azure"}
 
     def test_article_composition_injects_canonical_provenance_repository(
         self, monkeypatch: pytest.MonkeyPatch, cli_context: CLIContext

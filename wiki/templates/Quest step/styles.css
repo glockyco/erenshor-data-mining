@@ -28,9 +28,28 @@
 	min-width: 0;
 }
 
+/* The heading and the map link are the title's two items, so a heading with links stays one run of text. */
 .erenshor-quest-step-title {
+	display: flex;
+	gap: 0.6em;
+	align-items: baseline;
 	font-weight: bold;
 	margin-bottom: 0.2em;
+}
+
+/* The map link sits at the right like the foldout's toggle and reads as a control, not a heading. */
+.erenshor-quest-step-map {
+	margin-left: auto;
+	font-weight: normal;
+	white-space: nowrap;
+}
+
+.erenshor-quest-step-map::before {
+	content: "[";
+}
+
+.erenshor-quest-step-map::after {
+	content: "]";
 }
 
 .erenshor-quest-optional {

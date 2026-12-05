@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol, TypeGuard, cast
@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from erenshor.domain.entities.spell import Spell
     from erenshor.domain.entities.stance import Stance
     from erenshor.domain.entities.zone import Zone
+    from erenshor.domain.value_objects.item_public_view import PublicPlace, PublicSource
 
 LuaData = dict[str, object]
 
@@ -30,8 +31,13 @@ LuaData = dict[str, object]
 class LinkCatalogEntry:
     """One immutable semantic identity record.
 
-    These six primitive fields are the sole payload used in the generated
-    catalog and its digest.  ``None`` is meaningful for subtype and image.
+    These seven primitive fields are the sole payload used in the generated
+    catalog and its digest.  ``None`` is meaningful for subtype, image and map_selection.
+
+    ``map_selection`` is the value of the interactive map's ``sel`` parameter that shows the
+    identity: ``marker:<spawn point>`` for a character at one spawn point, ``npc:<name>`` or
+    ``enemy:<name>`` for a character at several, and ``item:<item key>`` for an item with a source
+    the map marks. An identity the map does not show has none.
     """
 
     key: str
@@ -40,9 +46,10 @@ class LinkCatalogEntry:
     name: str
     page: str
     image: str | None
+    map_selection: str | None = None
 
     def primitive(self) -> dict[str, object]:
-        """Return the canonical six-field primitive representation."""
+        """Return the canonical seven-field primitive representation."""
         return {
             "key": self.key,
             "kind": self.kind,
@@ -50,6 +57,7 @@ class LinkCatalogEntry:
             "name": self.name,
             "page": self.page,
             "image": self.image,
+            "mapSelection": self.map_selection,
         }
 
 
@@ -75,6 +83,8 @@ class ItemDataRepository(Protocol):
 
 class CharacterDataRepository(Protocol):
     def get_characters_for_wiki_generation(self) -> Sequence[Character]: ...
+
+    def get_map_selections(self, map_scenes: Collection[str]) -> dict[str, str]: ...
 
 
 class QuestDataRepository(Protocol):
@@ -130,6 +140,7 @@ def build_link_catalog_entries(
     stances: Iterable[Stance],
     factions: Iterable[_LinkEntity],
     class_display: ClassDisplayNameService,
+    map_selections: Mapping[str, str],
 ) -> tuple[LinkCatalogEntry, ...]:
     """Build and validate all seven semantic families.
 
@@ -138,11 +149,11 @@ def build_link_catalog_entries(
     immediately rather than producing a partially usable catalog.
     """
     entries: list[LinkCatalogEntry] = []
-    entries.extend(_entity_entries(items, "item", _item_subtype))
+    entries.extend(_entity_entries(items, "item", _item_subtype, map_selections))
     entries.extend(_entity_entries(spells, "ability", lambda _: "spell"))
     entries.extend(_entity_entries(skills, "ability", lambda _: "skill"))
     entries.extend(_entity_entries(stances, "ability", lambda _: "stance"))
-    entries.extend(_entity_entries(characters, "character", _character_subtype))
+    entries.extend(_entity_entries(characters, "character", _character_subtype, map_selections))
     entries.extend(_entity_entries(quests, "quest", lambda _: None))
     entries.extend(_entity_entries(zones, "zone", _zone_subtype))
     entries.extend(_entity_entries(factions, "faction", lambda _: None))
@@ -172,6 +183,7 @@ def _entity_entries[EntityT: _LinkEntity](
     entities: Iterable[EntityT],
     kind: str,
     subtype_fn: Callable[[EntityT], str | None],
+    map_selections: Mapping[str, str] | None = None,
 ) -> list[LinkCatalogEntry]:
     result: list[LinkCatalogEntry] = []
     for entity in entities:
@@ -195,9 +207,36 @@ def _entity_entries[EntityT: _LinkEntity](
                 name=name,
                 page=page,
                 image=_entity_picture_title(entity, kind),
+                map_selection=(map_selections or {}).get(stable_key),
             )
         )
     return result
+
+
+class PublicPlaceRepository(Protocol):
+    def sources(self) -> Sequence[PublicSource]: ...
+
+    def places(self, place_set_key: str | None) -> Sequence[PublicPlace]: ...
+
+
+def build_map_selections(
+    characters: CharacterDataRepository, public_view: PublicPlaceRepository, map_scenes: Collection[str]
+) -> dict[str, str]:
+    """The interactive-map selection of each character and item that the map shows.
+
+    The map opens an item with the markers of its sources, so an item needs a source place that the
+    map marks in one of its scenes.
+    """
+    selections = characters.get_map_selections(map_scenes)
+    for source in public_view.sources():
+        if source.item_stable_key in selections:
+            continue
+        if any(
+            place.marker_stable_key and place.relation != "unlocated" and place.scene in map_scenes
+            for place in public_view.places(source.place_set_key)
+        ):
+            selections[source.item_stable_key] = f"item:{source.item_stable_key}"
+    return selections
 
 
 def _entity_picture_title(entity: _LinkEntity, kind: str) -> str | None:

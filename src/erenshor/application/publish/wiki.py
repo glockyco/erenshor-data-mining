@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 from erenshor.application.extract.database_comparison import recorded_build_id
 from erenshor.application.publish.models import SurfaceUncertainError, WikiSelection
+from erenshor.application.wiki.generators.pages.zones import load_map_keys
 from erenshor.application.wiki.semantic_validation import validate_wiki_pages
 from erenshor.application.wiki.services.generate_service import WikiGenerateService
 from erenshor.application.wiki.services.storage import WikiStorage
@@ -159,6 +160,7 @@ def _generate_lua(ctx: CLIContext, storage: WikiStorage, output: Path) -> dict[s
             progression_repo=ProgressionRepository(composition.database),
             public_view=context.item_public_view,
             lifecycle=load_content_lifecycle(ctx.repo_root / "content-lifecycle.json"),
+            map_scenes=load_map_keys(context.zone_positions_path),
             output_root=output,
             max_page_bytes=ctx.config.global_.mediawiki.max_page_bytes,
             max_part_bytes=ctx.config.global_.mediawiki.max_part_bytes,

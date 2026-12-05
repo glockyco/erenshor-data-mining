@@ -10,7 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from erenshor.application.wiki_lua.link_catalog import build_link_catalog_entries
+from erenshor.application.wiki.generators.pages.zones import load_map_keys
+from erenshor.application.wiki_lua.link_catalog import build_link_catalog_entries, build_map_selections
 
 if TYPE_CHECKING:
     from erenshor.application.wiki.services.class_display_service import ClassDisplayNameService
@@ -79,4 +80,7 @@ class GeneratorContext:
             stances=self.stance_repo.get_all(),
             factions=self.faction_repo.get_factions_for_wiki_generation(),
             class_display=self.class_display,
+            map_selections=build_map_selections(
+                self.character_repo, self.item_public_view, load_map_keys(self.zone_positions_path)
+            ),
         )

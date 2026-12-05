@@ -1165,13 +1165,18 @@ function p.renderStep(args)
 	local image = picture(pictured, 80)
 	-- A step the quest completes without is marked, so readers can tell story from requirement.
 	local optional = Args.resolve(args, "optional", nil)
+	-- The map shows where the step's character stands or where its item comes from.
+	local map = subject and Link.mapUrl(subject)
 	return '<div class="erenshor-quest-step'
 		.. (optional and " erenshor-quest-step-optional" or "")
 		.. '">'
 		.. (image and '<div class="erenshor-quest-step-picture">' .. image .. "</div>" or "")
 		.. '<div class="erenshor-quest-step-content"><div class="erenshor-quest-step-title">'
+		.. "<span>"
 		.. (optional and '<span class="erenshor-quest-optional">Optional</span> ' or "")
 		.. title
+		.. "</span>"
+		.. (map and ('<span class="erenshor-quest-step-map plainlinks">[' .. map .. " Map]</span>") or "")
 		.. "</div>\n"
 		.. text
 		.. "\n"
