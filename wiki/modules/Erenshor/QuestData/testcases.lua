@@ -501,6 +501,7 @@ function p.run()
 		'data-erenshor-quest-effect="recipient-attackable"',
 		"holder vulnerability"
 	)
+	absent(variants.onturnin, "The recipient", "the turn-in effect names its trade partner")
 	-- An option with several lines puts every label of the row on its own line.
 	local first = string.match(variants.onturnin, "Option 1:<br>(.-)<br>Option 2:<br>")
 	absent(first, "recipient-attackable", "dead holder cannot be attacked")

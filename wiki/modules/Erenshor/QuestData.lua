@@ -399,6 +399,7 @@ function p.fields(args)
 	local hasOtherCompletion, turnInRewards = false, false
 	for index, variant in ipairs(variants) do
 		local required, requiredIndex, factionList, completeList, itemList = {}, {}, {}, {}, {}
+		local holders, holderSeen = {}, {}
 		if variant.item then
 			table.insert(itemList, quantity(variant.quantity, variant.item))
 		end
@@ -409,6 +410,12 @@ function p.fields(args)
 			elseif row.type == "completion" and mine then
 				hasOtherCompletion = hasOtherCompletion or row.method ~= "item_turnin"
 				appendRoute(finishes, row, data, row.variant and count > 1 and index or nil)
+				if row.method == "item_turnin" and row.sourceKind == "character" and row.source then
+					if not holderSeen[row.source.key] then
+						holderSeen[row.source.key] = true
+						table.insert(holders, row.source)
+					end
+				end
 				-- A trade reward row repeats the variant's own item; only a dialog gift adds one.
 				if row.item and row.mechanic == nil then
 					table.insert(
@@ -478,10 +485,16 @@ function p.fields(args)
 				effect("partial-start", "Giving part of the items starts the quest")
 			)
 		end
+		-- Name the trade partner, because "the recipient" reads as the player who gets the reward.
+		local holder = #holders == 1 and entity("character", holders[1])
+			or "The character you trade with"
 		if variant.killsHolder then
-			table.insert(behavior, effect("recipient-dies", "The recipient dies"))
+			table.insert(behavior, effect("recipient-dies", holder .. " dies"))
 		elseif variant.dropsInvulnerability then
-			table.insert(behavior, effect("recipient-attackable", "The recipient can be attacked"))
+			table.insert(
+				behavior,
+				effect("recipient-attackable", holder .. " can then be attacked")
+			)
 		end
 		onTurnIn[index] = list(behavior)
 	end
