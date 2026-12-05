@@ -70,11 +70,15 @@ function p.typeLabel(row)
 	return WEAPON_TYPES[row.weaponType] or ""
 end
 
+-- An ability links its page. One without a page, such as the Fishing skill, shows the name that the list's
+-- part gives it.
 local function ability(effect)
-	if effect.skillKey then
-		return Link.render({ kind = "ability", stablekey = effect.skillKey })
+	local key = effect.skillKey or effect.spellKey
+	local name = GameData.name(key)
+	if name ~= nil then
+		return mw.text.nowiki(name)
 	end
-	return Link.render({ kind = "ability", stablekey = effect.spellKey })
+	return Link.render({ kind = "ability", stablekey = key })
 end
 
 -- One line per effect: a proc with its chance and trigger, a worn effect, an aura or a click effect.

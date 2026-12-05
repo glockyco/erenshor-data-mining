@@ -15,6 +15,11 @@ return {
 							["spellKey"] = "spell:ember_proc",
 							["trigger"] = "Attack",
 						},
+						{
+							["kind"] = "skillUse",
+							["skillKey"] = "skill:fixture fishing",
+							["trigger"] = "Click",
+						},
 					},
 					["item"] = "item:ember_longsword",
 					["itemLevel"] = 12,
@@ -50,5 +55,7 @@ return {
 			},
 		},
 	},
-	["names"] = {},
+	["names"] = {
+		["skill:fixture fishing"] = "Fixture Fishing",
+	},
 }

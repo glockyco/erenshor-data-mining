@@ -37,6 +37,8 @@ function p.run()
 	contains(all, '| data-sort-value="1.5" data-order="1.5" | 1.5', "a harmony value")
 	contains(all, "20% on attack", "a weapon proc with its chance")
 	contains(all, "Worn: ", "a worn effect")
+	contains(all, "On click: Fixture Fishing", "an ability without a page shows its name")
+	lacks(all, "Unresolved", "every link resolves")
 
 	local armor = ItemList.render({ "armor" })
 	lacks(armor, "Harmony", "armor has no Harmony column")
