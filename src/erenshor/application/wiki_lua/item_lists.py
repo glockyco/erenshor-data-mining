@@ -24,16 +24,16 @@ class ItemUses:
 
     kinds: Mapping[str, set[str]]
     molds: set[str]
-    # The quests that require each item, and the items that each quest rewards or makes a vendor sell.
+    # The quests that require each item, and the items that a vendor sells once each quest is done.
     required_by: Mapping[str, tuple[str, ...]]
-    rewards: Mapping[str, tuple[str, ...]]
+    unlocks: Mapping[str, tuple[str, ...]]
 
     @classmethod
     def from_facts(cls, facts: Mapping[str, Record], conditions: Mapping[str, Mapping[str, list]]) -> ItemUses:
         """Read the published facts. `conditions` holds each item's condition sets by id, as its part does."""
         rows: list[tuple[str, str, str | None, str | None]] = []
         required_by: defaultdict[str, set[str]] = defaultdict(set)
-        rewards: defaultdict[str, set[str]] = defaultdict(set)
+        unlocks: defaultdict[str, set[str]] = defaultdict(set)
         for item, record in facts.items():
             for use in _rows(record, "usages"):
                 target = use.get("target_stable_key")
@@ -43,18 +43,15 @@ class ItemUses:
                 if use.get("kind") == "quest_requirement" and target is not None:
                     required_by[item].add(target)
             for source in _rows(record, "sources"):
-                quest = source.get("source_stable_key")
-                if source.get("kind") == "quest_reward" and isinstance(quest, str):
-                    rewards[quest].add(item)
-                elif source.get("kind") == "vendor":
+                if source.get("kind") == "vendor":
                     for unlocking in _required_quests(conditions.get(item, {}).get(str(source.get("conditions")), [])):
-                        rewards[unlocking].add(item)
+                        unlocks[unlocking].add(item)
         kinds, molds = classify_uses(rows)
         return cls(
             kinds=kinds,
             molds=molds,
             required_by={item: tuple(sorted(quests)) for item, quests in required_by.items()},
-            rewards={quest: tuple(sorted(items)) for quest, items in rewards.items()},
+            unlocks={quest: tuple(sorted(items)) for quest, items in unlocks.items()},
         )
 
     def quests(self, key: str, record: Record) -> list[str]:
@@ -67,11 +64,11 @@ class ItemUses:
         return sorted(quests)
 
     def furniture(self, key: str, items: Mapping[str, Record]) -> list[str]:
-        """The furniture sets that the quests requiring a blueprint reward or make a vendor sell."""
+        """The furniture sets that a vendor sells once a quest that requires the blueprint is done."""
         return sorted(
             reward
             for quest in self.required_by.get(key, ())
-            for reward in self.rewards.get(quest, ())
+            for reward in self.unlocks.get(quest, ())
             if items.get(reward, {}).get("furnitureSet") is True
         )
 
@@ -123,7 +120,7 @@ _COPIED = (
 
 def list_row(key: str, record: Record, uses: ItemUses, items: Mapping[str, Record]) -> dict[str, object]:
     """The row of one item: its record's column values, its Standard stats, its class keys, its quests,
-    and for a blueprint the furniture sets its quests reward."""
+    and for a blueprint the furniture sets that its quests make a vendor sell."""
     row: dict[str, object] = {"item": key}
     for field in _COPIED:
         if field in record:

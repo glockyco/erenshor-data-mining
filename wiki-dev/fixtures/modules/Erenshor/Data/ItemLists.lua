@@ -67,7 +67,7 @@
 --   rows.rewards.link.text (text): The text that the link shows.
 --   rows.rewards.link.image (text): The icon file that the link shows.
 --   rows.quests (list of stable key): The quests that require the item, or that reading it starts or completes.
---   rows.furniture (list of stable key): The furniture sets that the quests requiring a blueprint reward or make a vendor sell.
+--   rows.furniture (list of stable key): The furniture sets that a vendor sells once a quest that requires the blueprint is done.
 -- Each part also holds names, keyed by stable key: The names of the keys in this part that have no page.
 return {
 	["byKey"] = {

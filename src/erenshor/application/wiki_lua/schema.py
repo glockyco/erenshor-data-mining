@@ -413,7 +413,7 @@ ITEM_LIST_ROW = Record(
         Field(
             "furniture",
             KEY,
-            "The furniture sets that the quests requiring a blueprint reward or make a vendor sell.",
+            "The furniture sets that a vendor sells once a quest that requires the blueprint is done.",
             lists=1,
         ),
     ),
