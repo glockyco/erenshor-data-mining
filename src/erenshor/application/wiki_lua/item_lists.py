@@ -94,7 +94,7 @@ LISTS: tuple[ItemList, ...] = (
     ItemList("auras", _kind("aura")),
     ItemList("consumables", _kind("consumable")),
     ItemList("cosmetics", _kind("cosmetic")),
-    # A mold is in the list when smithing uses it: it has a recipe, or it upgrades other items.
+    # A mold is in the list when smithing uses it: it has a recipe, or a smithing use puts it in the template slot.
     ItemList("molds", lambda key, record, uses, _items: "ingredients" in record or key in uses.molds),
     ItemList("blueprints", lambda key, _record, uses, items: bool(uses.furniture(key, items))),
     ItemList("quest items", lambda key, record, uses, _items: bool(uses.quests(key, record))),

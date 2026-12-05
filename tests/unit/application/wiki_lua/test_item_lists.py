@@ -96,6 +96,9 @@ FACTS: dict[str, dict[str, object]] = {
     "item:gen - stone": {
         "usages": [{"kind": "smithing", "mechanic": "upgrade_material", "target_stable_key": "item:mold - box"}]
     },
+    "item:weapon - sword": {
+        "usages": [{"kind": "smithing", "mechanic": "combine_matching", "target_stable_key": "item:mold - vessel"}]
+    },
 }
 CONDITIONS = {
     BANK: {
@@ -112,6 +115,7 @@ GENERAL: dict[str, dict[str, object]] = {
     BANK: {"kind": "general", "furnitureSet": True},
     BELT: {"kind": "cosmetic", "cosmeticEffect": "belt lamp"},
     "item:mold - box": {"kind": "general"},
+    "item:mold - vessel": {"kind": "general"},
     "item:mold - sword": {
         "kind": "mold",
         "ingredients": [{"quantity": 1, "link": {"kind": "item", "stablekey": "item:ore - iron ore"}}],
@@ -136,5 +140,9 @@ def test_an_item_is_in_every_use_list_it_qualifies_for() -> None:
 
     quest_items = [row["item"] for row in records["quest items"]["rows"]]  # type: ignore[index]
     assert quest_items == ["item:furniture - stone bank blueprint", "item:gen - note"]
-    assert [row["item"] for row in records["molds"]["rows"]] == ["item:mold - box", "item:mold - sword"]  # type: ignore[index]
+    assert [row["item"] for row in records["molds"]["rows"]] == [  # type: ignore[index]
+        "item:mold - box",
+        "item:mold - sword",
+        "item:mold - vessel",
+    ]
     assert [row["cosmeticEffect"] for row in records["cosmetics"]["rows"]] == ["belt lamp"]  # type: ignore[index]

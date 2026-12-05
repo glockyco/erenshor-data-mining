@@ -142,8 +142,8 @@ def item_type(item: Item, uses: Collection[str], molds: Collection[str]) -> str:
     """The item's kind, or for a general item what it is for: Mold, Crafting, Quest Item, or Lore.
 
     ``uses`` holds the kinds of the item's uses in the public view,
-    and ``molds`` the items that smithing upgrades with, such as Mold: An
-    Otherwordly Box, which the game does not flag as a template.
+    and ``molds`` the items that smithing puts in the template slot, such as
+    the Merging Vessel, which the game does not flag as a template.
     """
     kind = item_kind_label(item)
     if kind != "General":
@@ -160,7 +160,7 @@ def item_type(item: Item, uses: Collection[str], molds: Collection[str]) -> str:
 
 
 def item_uses(public_view: ItemPublicViewRepository) -> tuple[dict[str, set[str]], set[str]]:
-    """The kinds of each item's uses, and the items that smithing upgrades with."""
+    """The kinds of each item's uses, and the items that smithing puts in the template slot."""
     return classify_uses(
         (use.item_stable_key, use.kind, use.mechanic, use.target_stable_key) for use in public_view.uses()
     )
@@ -169,13 +169,14 @@ def item_uses(public_view: ItemPublicViewRepository) -> tuple[dict[str, set[str]
 def classify_uses(
     uses: Iterable[tuple[str, str, str | None, str | None]],
 ) -> tuple[dict[str, set[str]], set[str]]:
-    """From (item, kind, mechanic, target) rows: the kinds of each item's uses, and the items that smithing
-    upgrades with, such as Mold: An Otherworldly Box, which the game does not flag as a template."""
+    """From (item, kind, mechanic, target) rows: the kinds of each item's uses, and the items that a smithing
+    use puts in the forge's template slot. These include templates the game does not flag, such as the
+    Merging Vessel, the Inert Diamond and Mold: An Otherwordly Box."""
     uses_by_item: defaultdict[str, set[str]] = defaultdict(set)
     molds: set[str] = set()
-    for item, kind, mechanic, target in uses:
+    for item, kind, _mechanic, target in uses:
         uses_by_item[item].add(kind)
-        if kind == "smithing" and mechanic == "upgrade_material" and target is not None:
+        if kind == "smithing" and target is not None:
             molds.add(target)
     return dict(uses_by_item), molds
 
