@@ -79,6 +79,9 @@ def render_problems(text: str, html: str) -> list[str]:
         )
     if red := sorted(set(re.findall(r'class="new" title="([^"]+)"', html))):
         problems.append(f"red links {red}")
+    # The chain shows the way to a quest, so a quest that nothing leads to renders an empty section.
+    if "{{Quest chain" in text and 'class="erenshor-quest-chain"' not in html:
+        problems.append("Quest chain section without a chain")
     wanted, steps = text.count("{{Quest step"), html.count('class="erenshor-quest-step-title"')
     if steps != wanted:
         problems.append(f"{steps} of {wanted} step cards")
