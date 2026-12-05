@@ -55,6 +55,28 @@ local REASON_ORDER = {
 	"during %s",
 }
 
+-- How a quest uses an item it needs, by the relation of the need. %s is the node that needs the item,
+-- such as the spell that a ring casts. The Python list ITEM_USE_RELATIONS names the same relations,
+-- and a test compares the two. "read" depends on whether reading starts or finishes the quest.
+local ITEM_USES = {
+	["required item"] = "Turned in",
+	["read"] = "",
+	["held"] = "Carried for %s",
+	["equipped"] = "Worn for %s",
+	["key"] = "Opens %s",
+	["material"] = "Material for %s",
+	["mold"] = "Mold for %s",
+	["summoned with"] = "Summons %s",
+	["casts"] = "Casts %s",
+	["release"] = "Frees %s",
+	["created by"] = "Creates %s",
+	["room furnished"] = "Placed in the Reliquary for %s",
+	["planning slot"] = "Placed in the planning table for %s",
+	["contained in"] = "Opened for %s",
+	["converted from"] = "Turns into %s",
+	["teaches"] = "Teaches %s",
+}
+
 local function words(v)
 	return tostring(v or ""):gsub("_", " ")
 end
@@ -220,6 +242,53 @@ function p.condition(condition, phase)
 		text = PREDICATES[predicate] .. " " .. reference .. " ×" .. number(condition.minimum)
 	end
 	return text
+end
+
+-- How a quest uses an item, from the needs of that quest: "Casts [[Invoke Storm]]", or
+-- "Worn for A, B and C" when one kind of use names several nodes. Each need is { relation, key },
+-- where the key is the node that needs the item. Copies of one character share a name, and the
+-- reader needs it once. A need of the quest itself names no node, such as "Carried", and reading
+-- starts or finishes the quest.
+function p.itemUses(quest, needs)
+	local order, groups, seen = {}, {}, {}
+	for _, need in ipairs(needs or {}) do
+		local pattern = ITEM_USES[need.relation]
+		if pattern == nil then
+			error("Unsupported item use: " .. tostring(need.relation), 2)
+		end
+		local name
+		if need.key == quest and pattern:find(" for %%s$") then
+			pattern = pattern:gsub(" for %%s$", "")
+		elseif need.relation == "read" then
+			pattern = tostring(need.key):find("^quest_start:") and "Read to start it"
+				or "Read to finish it"
+		else
+			-- An item that a quest needs to get another item is not carried for a place or a person.
+			if need.relation == "held" and tostring(need.key):find("^item:") then
+				pattern = "Needed to get %s"
+			end
+			local identity = p.identity(need.key)
+			name =
+				{ text = identity ~= "" and identity or nameOf(need.key), label = nameOf(need.key) }
+		end
+		if groups[pattern] == nil then
+			order[#order + 1] = pattern
+			groups[pattern] = {}
+		end
+		if name ~= nil and not seen[pattern .. "\n" .. name.label] then
+			seen[pattern .. "\n" .. name.label] = true
+			table.insert(groups[pattern], name.text)
+		end
+	end
+	local parts = {}
+	for _, pattern in ipairs(order) do
+		local names = groups[pattern]
+		-- A function replacement keeps a % of a name out of the pattern's own escapes.
+		parts[#parts + 1] = pattern:gsub("%%s", function()
+			return mw.text.listToText(names)
+		end)
+	end
+	return table.concat(parts, ", ")
 end
 
 -- Why a step requires another one, from the reasons of that prerequisite: "for A and B, to reach C".

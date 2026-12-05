@@ -250,7 +250,7 @@ def dataset_modules(
     """Return the index and the parts of a dataset by module path.
 
     `part` adds the shared tables of a part to its records, and `index` adds tables to the index. With a
-    `catalog` of native identities, each part's `names` holds the names of every key of its records and
+    `catalog` of native identities, each part's `names` also holds the names of every key of its records and
     shared tables that has no page. Every stable key of a part must be in `known_keys`, the link catalog,
     or in the part's own `names`.
     """
@@ -259,7 +259,11 @@ def dataset_modules(
         ordered = dict(sorted(rows.items()))
         tables = part(ordered) if part else {}
         if catalog is not None:
-            tables["names"] = names_without_page(_part_keys(dataset, ordered, tables), catalog)
+            # A part's own names, such as of progression nodes without a native identity, stay beside them.
+            own = tables.get("names", {})
+            tables["names"] = (dict(own) if isinstance(own, dict) else {}) | names_without_page(
+                _part_keys(dataset, ordered, tables), catalog
+            )
         _check_keys(dataset, ordered, tables, known_keys)
         return module_text({"byKey": ordered} | tables)
 

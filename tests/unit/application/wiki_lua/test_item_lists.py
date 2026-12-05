@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from erenshor.application.wiki_lua.item_lists import item_list_modules, item_list_records
+from erenshor.domain.value_objects.progression import ProgressionQuestItem
 
 BUCKLER = "item:secondary - 1 - old buckler"
 LUTE = "item:weap - 10 - lute"
@@ -82,7 +83,9 @@ def test_a_part_names_the_keys_that_have_no_page() -> None:
     catalog: dict[str, dict[str, object]] = {key: {"name": key, "page": key} for key in known}
     catalog["class:paladin"] = {"name": "Paladin"}
 
-    modules = item_list_modules(ITEMS, {}, {}, native_catalog=catalog, known_keys=known, part_budget=100_000)
+    modules = item_list_modules(
+        ITEMS, {}, {}, native_catalog=catalog, node_names={}, known_keys=known, part_budget=100_000
+    )
 
     assert any('["class:paladin"] = "Paladin"' in text for path, text in modules.items() if "/" in path)
 
@@ -154,3 +157,41 @@ def test_a_template_without_a_recipe_says_what_it_does() -> None:
     rows = {row["item"]: row for row in records["molds"]["rows"]}  # type: ignore[index]
     assert rows["item:mold - vessel"]["smithing"] == "combine_matching"
     assert "smithing" not in rows["item:mold - box"]
+
+
+RING = "item:ring - tempestalia"
+STORM = "spell:invoke storm"
+SCENT = "quest:scent of brashell"
+RING_RECORDS: dict[str, dict[str, object]] = {RING: {"kind": "armor", "slot": "Ring"}}
+RING_USE = ProgressionQuestItem(SCENT, RING, "casts", STORM)
+
+
+def test_an_item_that_a_quest_needs_without_a_hand_in_is_a_quest_item() -> None:
+    records = item_list_records(RING_RECORDS, {}, {}, (RING_USE,))
+
+    [row] = records["quest items"]["rows"]  # type: ignore[misc]
+    assert row["needs"] == [{"quest": SCENT, "relation": "casts", "key": STORM}]
+
+
+def test_a_quest_use_that_has_no_wording_fails_generation() -> None:
+    with pytest.raises(ValueError, match="no wording for the use 'swims' of item:ring - tempestalia"):
+        item_list_records(RING_RECORDS, {}, {}, (ProgressionQuestItem(SCENT, RING, "swims", STORM),))
+
+
+def test_a_part_names_the_progression_node_of_a_use() -> None:
+    door = "door:fallen braxonia"
+    use = ProgressionQuestItem(SCENT, RING, "key", door)
+    modules = item_list_modules(
+        RING_RECORDS,
+        {},
+        {},
+        (use,),
+        native_catalog={
+            RING: {"name": "Tempestalia", "page": "Tempestalia"},
+            SCENT: {"name": "The Scent of Brashell", "page": "The Scent of Brashell"},
+        },
+        node_names={door: "Fallen Braxonia gate"},
+        known_keys={RING, SCENT},
+        part_budget=100_000,
+    )
+    assert any(f'["{door}"] = "Fallen Braxonia gate"' in text for path, text in modules.items() if "/" in path)

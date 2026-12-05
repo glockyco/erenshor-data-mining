@@ -61,6 +61,7 @@ from erenshor.application.wiki_lua.zone_rosters import ZoneRosterRepository, wri
 from erenshor.application.wiki_lua.zones import ZoneOverviewRepository, write_zones_module
 
 if TYPE_CHECKING:
+    from erenshor.domain.value_objects.progression import ProgressionQuestItem
     from erenshor.infrastructure.content_lifecycle import ContentLifecycle
     from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 
@@ -127,7 +128,9 @@ class WikiSpellRepository(SpellDataRepository, ClassAbilityRepository, Protocol)
 
 
 class WikiProgressionRepository(ProgressionDataRepository, PrerequisiteRepository, Protocol):
-    """The progression graph and the prerequisites derived from it."""
+    """The progression graph, the prerequisites derived from it, and the items that quests need."""
+
+    def quest_items(self) -> tuple[ProgressionQuestItem, ...]: ...
 
 
 class WikiFactionRepository(FactionDataRepository, Protocol):
@@ -259,6 +262,8 @@ def generate_lua_data_modules(
                 staging_root,
                 native_catalog=character_catalog,
                 known_keys=linked_keys,
+                quest_items=progression_repo.quest_items(),
+                node_names={node.stable_key: node.name for node in progression_repo.get_nodes()},
                 class_display_names=class_display_names,
                 lifecycle=lifecycle,
                 part_budget=max_part_bytes,

@@ -129,6 +129,11 @@ Item lists SHALL select items by the kind and use that the generated item data r
 - **WHEN** an item opens a door and a quest requires it
 - **THEN** it is in the key list and in the quest item list
 
+#### Scenario: An item a quest needs without a hand-in
+
+- **WHEN** every way of The Scent of Brashell needs Tempestalia to cast Invoke Storm
+- **THEN** Tempestalia is in the quest item list, and its row says that The Scent of Brashell needs it to cast Invoke Storm
+
 ### Requirement: Place lists show where things are
 
 Fishing, forge, wishing well, mining node and treasure location lists SHALL group their rows by zone and link each place to its marker on the interactive map. The fishing list SHALL show the day and night chance of each catch per water and the bonus catches that apply everywhere.

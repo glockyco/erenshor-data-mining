@@ -102,6 +102,14 @@ function p.run()
 		'data-erenshor-key="item:gen - candlekeeper note"',
 		"a quest requirement is a quest item"
 	)
+	local questItems = ItemList.render({ "quest items" })
+	contains(questItems, ": Turned in", "a quest requirement says the item is turned in")
+	contains(questItems, ": Casts ", "an item a quest needs for its effect says how")
+	contains(
+		questItems,
+		'data-erenshor-key="item:healing_draught"',
+		"an item that a quest needs without a hand-in is a quest item"
+	)
 	contains(
 		ItemList.render({ "auras", slot = "Head" }),
 		"No row of this list is called slot",

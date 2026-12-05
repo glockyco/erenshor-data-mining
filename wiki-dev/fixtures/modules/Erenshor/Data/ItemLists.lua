@@ -66,7 +66,12 @@
 --   rows.rewards.link.page (text): The page of the linked entity.
 --   rows.rewards.link.text (text): The text that the link shows.
 --   rows.rewards.link.image (text): The icon file that the link shows.
+--   rows.smithing (text): What a forge template without a recipe does to the item put in with it: quality_upgrade (Blessed to Ascended), remove_blessing (Blessed or Ascended to Standard) or combine_matching (two matching items to the next Improved tier).
 --   rows.quests (list of stable key): The quests that require the item, or that reading it starts or completes.
+--   rows.needs (list of quest item need): How each quest that needs the item on every way uses it.
+--   rows.needs.quest (stable key): The quest.
+--   rows.needs.relation (text): How the node needs the item, such as casts or required item.
+--   rows.needs.key (stable key): The node that needs the item, such as the spell it casts, or the quest itself.
 --   rows.furniture (list of stable key): The furniture sets that a vendor sells once a quest that requires the blueprint is done.
 -- Each part also holds names, keyed by stable key: The names of the keys in this part that have no page.
 return {

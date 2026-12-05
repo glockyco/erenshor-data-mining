@@ -7,6 +7,7 @@ local Format = require("Module:Erenshor/Format")
 local GameData = require("Module:Erenshor/GameData")
 local ItemDetails = require("Module:Erenshor/ItemData/Details")
 local Link = require("Module:Erenshor/Link")
+local Requirement = require("Module:Erenshor/Requirement")
 local Table = require("Module:Erenshor/Table")
 
 local p = {}
@@ -253,6 +254,26 @@ local function links(kind, field)
 	end
 end
 
+-- A cell of the quests that need the item and how each uses it, one quest per line, such as
+-- "[[The Scent of Brashell]]: Casts [[Invoke Storm]]".
+local function questNeeds(row)
+	local order, byQuest = {}, {}
+	for _, need in ipairs(row.needs or {}) do
+		if byQuest[need.quest] == nil then
+			order[#order + 1] = need.quest
+			byQuest[need.quest] = {}
+		end
+		table.insert(byQuest[need.quest], need)
+	end
+	local lines = {}
+	for _, quest in ipairs(order) do
+		lines[#lines + 1] = Link.render({ kind = "quest", stablekey = quest })
+			.. ": "
+			.. Requirement.itemUses(quest, byQuest[quest])
+	end
+	return table.concat(lines, "<br>")
+end
+
 local LISTS = {
 	weapons = {
 		noun = "weapon",
@@ -357,7 +378,7 @@ local LISTS = {
 	},
 	["quest items"] = {
 		noun = "quest item",
-		columns = { nameColumn("Item"), { header = "Quests", format = links("quest", "quests") } },
+		columns = { nameColumn("Item"), { header = "Needed for", format = questNeeds } },
 	},
 }
 

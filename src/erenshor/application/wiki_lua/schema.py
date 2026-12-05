@@ -388,6 +388,15 @@ PREREQUISITES = Dataset(
     (NAMES,),
 )
 
+# One use of an item by a quest: the need of a node on every way of the quest, such as a ring that casts a spell.
+QUEST_ITEM_NEED = Record(
+    "quest item need",
+    (
+        Field("quest", KEY, "The quest."),
+        Field("relation", TEXT, "How the node needs the item, such as casts or required item."),
+        Field("key", KEY, "The node that needs the item, such as the spell it casts, or the quest itself."),
+    ),
+)
 # One row of an item list: the values of its columns, from the same item record that ItemsV2 publishes.
 ITEM_LIST_ROW = Record(
     "item list row",
@@ -417,6 +426,7 @@ ITEM_LIST_ROW = Record(
             "(two matching items to the next Improved tier).",
         ),
         Field("quests", KEY, "The quests that require the item, or that reading it starts or completes.", lists=1),
+        Field("needs", QUEST_ITEM_NEED, "How each quest that needs the item on every way uses it.", lists=1),
         Field(
             "furniture",
             KEY,

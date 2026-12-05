@@ -27,12 +27,23 @@ return {
 		["quest items"] = {
 			["rows"] = {
 				{
-					["furniture"] = {
-						"item:furniture - stone training",
-					},
 					["item"] = "item:gen - candlekeeper note",
-					["quests"] = {
-						"quest:catfordeer",
+					["needs"] = {
+						{
+							["key"] = "quest:catfordeer",
+							["quest"] = "quest:catfordeer",
+							["relation"] = "required item",
+						},
+					},
+				},
+				{
+					["item"] = "item:healing_draught",
+					["needs"] = {
+						{
+							["key"] = "spell:minor_heal",
+							["quest"] = "quest:catfordeer",
+							["relation"] = "casts",
+						},
 					},
 				},
 			},

@@ -80,7 +80,12 @@ if TYPE_CHECKING:
     from erenshor.domain.entities.item_stats import ItemStats
     from erenshor.domain.value_objects.crafting_recipe import CraftingRecipe
     from erenshor.domain.value_objects.faction import FactionModifier
-    from erenshor.domain.value_objects.progression import ProgressionNode, ProgressionPrerequisite, ProgressionWay
+    from erenshor.domain.value_objects.progression import (
+        ProgressionNode,
+        ProgressionPrerequisite,
+        ProgressionQuestItem,
+        ProgressionWay,
+    )
     from erenshor.domain.value_objects.vendor_stock import VendorStockEntry
     from erenshor.domain.value_objects.wiki_link import CharacterLink, ItemLink
 
@@ -91,6 +96,7 @@ class FakeProgressionRepository:
     ways: dict[str, tuple[ProgressionWay, ...]]
     prerequisites: dict[str, tuple[ProgressionPrerequisite, ...]] = field(default_factory=dict)
     chains: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    quest_item_uses: tuple[ProgressionQuestItem, ...] = ()
 
     def get_nodes(self) -> tuple[ProgressionNode, ...]:
         return self.nodes
@@ -111,6 +117,9 @@ class FakeProgressionRepository:
 
     def chain(self, key: str) -> tuple[str, ...]:
         return self.chains.get(key, ())
+
+    def quest_items(self) -> tuple[ProgressionQuestItem, ...]:
+        return self.quest_item_uses
 
 
 class FakeItemPublicViewRepository:

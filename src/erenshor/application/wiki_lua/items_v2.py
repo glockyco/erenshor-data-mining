@@ -25,11 +25,12 @@ from erenshor.domain.value_objects.wiki_filename import picture_file_title
 from erenshor.shared.game_constants import ticks_to_seconds
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Iterable, Mapping
+    from collections.abc import Collection, Iterable, Mapping, Sequence
     from pathlib import Path
 
     from erenshor.domain.entities.item import Item
     from erenshor.domain.value_objects.item_public_view import ItemStatus, PublicCondition, PublicSource, PublicUse
+    from erenshor.domain.value_objects.progression import ProgressionQuestItem
     from erenshor.infrastructure.content_lifecycle import ContentLifecycle, LifecyclePage
     from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 
@@ -360,18 +361,25 @@ def write_item_dataset_modules(
     *,
     native_catalog: Mapping[str, Mapping[str, object]],
     known_keys: Collection[str],
+    quest_items: Sequence[ProgressionQuestItem] = (),
+    node_names: Mapping[str, str] | None = None,
     class_display_names: Mapping[str, str] | None = None,
     lifecycle: ContentLifecycle | None = None,
     part_budget: int,
 ) -> list[Path]:
-    """Write the item datasets and the item lists, which copy their records, to the generation staging tree."""
+    """Write the item datasets and the item lists, which copy their records, to the generation staging tree.
+
+    `quest_items` are the progression graph's uses of items by quests, and `node_names` names their nodes.
+    """
     data = build_item_datasets(item_repo, public_view, class_display_names=class_display_names, lifecycle=lifecycle)
     modules = _dataset_modules(data, native_catalog=native_catalog, known_keys=known_keys, part_budget=part_budget)
     modules |= item_list_modules(
         data.items,
         data.facts,
         data.conditions,
+        quest_items,
         native_catalog=native_catalog,
+        node_names=node_names or {},
         known_keys=known_keys,
         part_budget=part_budget,
     )
