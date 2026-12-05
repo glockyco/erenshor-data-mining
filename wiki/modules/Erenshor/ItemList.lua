@@ -166,13 +166,13 @@ local function abilityOf(effect)
 	return ability(effect)
 end
 
--- What an effect's spell does, such as "Wisdom +4" or a proc it adds, from the spell data.
-local function statsOf(effect)
+-- What an effect's spell does, such as "Wisdom +4", its damage or a proc it adds, from the spell data.
+local function summaryOf(effect)
 	local spell = effect.spellKey and AbilityCommon.spell(effect.spellKey)
 	if spell == nil then
 		return nil
 	end
-	return table.concat(AbilityCommon.effectLines(spell), ", ")
+	return table.concat(AbilityCommon.effectSummary(spell), ", ")
 end
 
 -- A cell of the effects with one trigger, one line each.
@@ -338,7 +338,7 @@ local LISTS = {
 		columns = {
 			nameColumn("Item"),
 			{ header = "Aura", format = effectsBy("Aura", abilityOf) },
-			{ header = "Stats", format = effectsBy("Aura", statsOf) },
+			{ header = "Does", format = effectsBy("Aura", summaryOf) },
 			CLASSES,
 		},
 		filters = { "class" },
@@ -348,7 +348,7 @@ local LISTS = {
 		columns = {
 			nameColumn("Item"),
 			{ header = "Effect", format = effectsBy("Click", abilityOf) },
-			{ header = "Stats", format = effectsBy("Click", statsOf) },
+			{ header = "Does", format = effectsBy("Click", summaryOf) },
 		},
 		filters = { "effect" },
 	},

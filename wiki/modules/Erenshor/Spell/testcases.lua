@@ -95,6 +95,32 @@ function p.run()
 		"Absorbs up to 20 damage",
 		"spell tooltip includes the damage its shield absorbs"
 	)
+	local poison = table.concat(
+		Common.effectSummary({ targetDamage = 8, damageType = "Poison", durationSeconds = 24 }),
+		", "
+	)
+	assertContains(poison, "8 ", "a damage spell says its damage")
+	assertContains(
+		poison,
+		" damage every 3 seconds for 24 seconds",
+		"damage over time says how long"
+	)
+	assertEqual(
+		table.concat(
+			Common.effectSummary({ xpBonus = 0.10000000149011612, durationSeconds = 3000 }),
+			", "
+		),
+		"+10% experience for 50 minutes",
+		"an experience buff says its bonus and how long it lasts"
+	)
+	assertEqual(
+		table.concat(
+			Common.effectSummary({ xpBonus = 1, specialDescriptor = "Opens the bank. " }),
+			", "
+		),
+		"Opens the bank.",
+		"a spell without numbers says its game text, and a bonus without a buff counts for nothing"
+	)
 	local hydrated =
 		Tooltip.renderPage({ stableKey = "spell:all - hydrated", name = "Hydrated", haste = 3 })
 	assertContains(

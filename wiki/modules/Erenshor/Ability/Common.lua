@@ -84,6 +84,52 @@ function Common.effectLines(spell)
 	return lines
 end
 
+-- A duration as a reader says it: "24 seconds", "50 minutes".
+local function duration(seconds)
+	if seconds >= 60 and seconds % 60 == 0 then
+		local minutes = seconds / 60
+		return Format.number(minutes) .. (minutes == 1 and " minute" or " minutes")
+	end
+	return Format.seconds(seconds)
+end
+
+-- What a spell does, one phrase each, for a list that has no room for its whole window: its damage or
+-- healing, its effect lines, and the experience bonus of a buff, such as "+10% experience for
+-- 50 minutes" (Stats.cs adds the XPBonus of each active status effect). A spell without any of these,
+-- such as one that opens the bank, says what its game text says.
+function Common.effectSummary(spell)
+	local lines = {}
+	local seconds = Common.num(spell.durationSeconds)
+	local over = seconds > 0 and (" every 3 seconds for " .. duration(seconds)) or ""
+	if Common.num(spell.targetDamage) > 0 then
+		lines[#lines + 1] = Format.number(Common.num(spell.targetDamage))
+			.. " "
+			.. Common.colorDamageType(spell.damageType)
+			.. " damage"
+			.. over
+	end
+	if Common.num(spell.targetHealing) > 0 then
+		lines[#lines + 1] = "Heals " .. Format.number(Common.num(spell.targetHealing)) .. over
+	end
+	for _, line in ipairs(Common.effectLines(spell)) do
+		lines[#lines + 1] = line
+	end
+	if Common.num(spell.xpBonus) > 0 and seconds > 0 then
+		lines[#lines + 1] = "+"
+			.. Format.number(Common.num(spell.xpBonus) * 100)
+			.. "% experience for "
+			.. duration(seconds)
+	end
+	if #lines == 0 then
+		local text = Common.isBlank(spell.specialDescriptor) and spell.description
+			or spell.specialDescriptor
+		if not Common.isBlank(text) then
+			lines[1] = Format.escape(mw.text.trim(text))
+		end
+	end
+	return lines
+end
+
 -- A spell's data by stable key, or nil.
 function Common.spell(stableKey)
 	return SpellData.spells[stableKey]
