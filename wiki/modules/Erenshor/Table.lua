@@ -24,10 +24,15 @@ function p.message(text, categoryName)
 		.. (categoryName and category(categoryName) or "")
 end
 
--- A plain value as cell text. Escaping covers the pipe, which would end the cell.
-local function cellText(value)
+-- A plain value as cell text. Escaping covers the pipe, which would end the cell. A negative number
+-- takes the typographic minus sign, as the wiki's tables write it.
+function p.cellText(value)
 	if value == nil then
 		return ""
+	end
+	if type(value) == "number" then
+		local text = string.format("%g", math.abs(value))
+		return value < 0 and "&minus;" .. text or text
 	end
 	return mw.text.nowiki(tostring(value))
 end
@@ -45,7 +50,7 @@ local function cell(column, row)
 	if column.format then
 		text = column.format(row, value)
 	else
-		text = cellText(value)
+		text = p.cellText(value)
 	end
 	if text == nil or text == "" then
 		return "|"

@@ -8,6 +8,12 @@ local function contains(text, expected, label)
 	end
 end
 
+local function equal(actual, expected, label)
+	if actual ~= expected then
+		error(label .. ": expected " .. tostring(expected) .. ", got " .. tostring(actual), 2)
+	end
+end
+
 local function lacks(text, unexpected, label)
 	if text:find(unexpected, 1, true) then
 		error(label .. ": did not expect " .. unexpected .. " in " .. text, 2)
@@ -69,6 +75,8 @@ function p.run()
 		"10 sorts after 9 by value, not by text"
 	)
 	contains(all, "| Pipe &#124; Drum", "a pipe in a value does not end its cell")
+	equal(Table.cellText(-10), "&minus;10", "a negative number takes the minus sign")
+	equal(Table.cellText(1.5), "1.5", "a decimal keeps its digits")
 	contains(all, "|-\n| Pipe &#124; Drum\n|\n", "a missing value is an empty cell")
 	lacks(all, "Notes", "a table without notes")
 

@@ -47,13 +47,6 @@ local function number(value)
 	return value
 end
 
-local function decimal(value)
-	if value == nil then
-		return nil
-	end
-	return (string.format("%g", value))
-end
-
 -- The slot as players read it, such as "Primary or Secondary - 2-Handed".
 function p.slotLabel(row)
 	local slot = row.slot == "PrimaryOrSecondary" and "Primary or Secondary" or (row.slot or "")
@@ -176,9 +169,6 @@ local LISTS = {
 					value = function(row)
 						return row.weaponDelay
 					end,
-					format = function(_, value)
-						return decimal(value)
-					end,
 				},
 			}, statColumns()),
 			{
@@ -188,18 +178,12 @@ local LISTS = {
 					value = function(row)
 						return row.harmonyMod
 					end,
-					format = function(_, value)
-						return decimal(value)
-					end,
 				},
 				{
 					header = "Dissonance",
 					numeric = true,
 					value = function(row)
 						return row.dissonanceMod
-					end,
-					format = function(_, value)
-						return decimal(value)
 					end,
 				},
 				EFFECTS,
