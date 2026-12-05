@@ -101,6 +101,15 @@ A list SHALL take an optional note for each row, named by the row's page title, 
 - **WHEN** the Keys page calls `{{Item list|keys|Ghostly Key=Opens the locked door of the Island Tomb.}}`
 - **THEN** the Ghostly Key row shows that note
 
+### Requirement: List pages share one layout
+
+A list page SHALL open with a lead that has no heading and says what the items are. No heading SHALL repeat the page title, and sections SHALL start at level 2, with level 3 for subsections. The generated list SHALL follow the lead, and a list page SHALL use no horizontal rule. Categories SHALL go at the end. `wiki apply-page-edits` SHALL refuse an article edit or a new article whose text keeps a level 1 heading or a heading that repeats the page title.
+
+#### Scenario: A heading that repeats the title
+
+- **WHEN** a reviewed edit of Masks leaves the heading `==Masks==`
+- **THEN** `wiki apply-page-edits` stops before any write and names the heading
+
 ### Requirement: Item lists follow the item kinds of the data
 
 Item lists SHALL select items by the kind and use that the generated item data records. Shields SHALL be weapons. The weapon list SHALL show slot, type, level, damage, delay, the Standard quality stats, Harmony, Dissonance, effects with their chances and triggers, and classes. A general item SHALL be in every use list it qualifies for.

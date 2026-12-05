@@ -8,6 +8,7 @@ A reviewed new page names its whole text instead and fails if the page exists.
 
 from __future__ import annotations
 
+import re
 import tomllib
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, cast
@@ -25,6 +26,33 @@ if TYPE_CHECKING:
 
 class PageEditError(ValueError):
     """A reviewed edit cannot be planned against the live page."""
+
+
+# A heading line, such as "== Usage ==". Comments and preformatted blocks hold no headings.
+_HEADING = re.compile(r"^(=+)[ \t]*(.+?)[ \t]*\1[ \t]*$", re.MULTILINE)
+_NOT_HEADINGS = re.compile(r"<!--.*?-->|<(pre|nowiki|syntaxhighlight)\b.*?</\1>", re.DOTALL | re.IGNORECASE)
+
+
+def structure_problems(title: str, text: str) -> tuple[str, ...]:
+    """Return the headings of an article that break the page layout rule, or nothing.
+
+    The page title is the only level 1 heading, so sections start at ``==``, and no
+    section heading repeats the page title.
+    """
+    problems: list[str] = []
+    for match in _HEADING.finditer(_NOT_HEADINGS.sub("", text)):
+        level, heading = len(match.group(1)), match.group(2)
+        if level == 1:
+            problems.append(f"level 1 heading: {heading}")
+        elif heading.casefold() == title.casefold():
+            problems.append(f"heading repeats the page title: {heading}")
+    return tuple(problems)
+
+
+def _check_structure(title: str, text: str) -> None:
+    problems = structure_problems(title, text)
+    if problems:
+        raise PageEditError(f"{title} breaks the page layout rule: {'; '.join(problems)}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,6 +136,7 @@ def plan_page_edits(requests: Sequence[PageEditRequest], client: PageEditClient)
         if request.create is not None:
             if snapshot.revision is not None:
                 raise PageEditError(f"{request.title} already exists")
+            _check_structure(request.title, request.create)
             edits.append(
                 GuardedPageEdit(
                     request.title,
@@ -129,6 +158,8 @@ def plan_page_edits(requests: Sequence[PageEditRequest], client: PageEditClient)
             if count != 1:
                 raise PageEditError(f"{request.title} holds the text {count} times, not once: {replacement.old[:80]!r}")
             text = text.replace(replacement.old, replacement.new, 1)
+        if snapshot.content_model == "wikitext":
+            _check_structure(request.title, text)
         edits.append(
             GuardedPageEdit(
                 request.title,

@@ -182,3 +182,25 @@ def test_an_edit_file_with_an_invalid_create_fails(entry: str, message: str) -> 
     content = f'[[pages]]\ntitle = "New Quest"\nsummary = "s"\n{entry}'.encode()
     with pytest.raises(PageEditError, match=message):
         parse_page_edit_requests(content, source="edits.toml")
+
+
+@pytest.mark.parametrize(
+    ("text", "problem"),
+    [
+        ("Lead.\n==Masks==\n{{Item list|cosmetics}}", "heading repeats the page title: Masks"),
+        ("Lead.\n=List of Masks=\n{{Item list|cosmetics}}", "level 1 heading: List of Masks"),
+    ],
+)
+def test_an_edit_that_leaves_a_heading_against_the_layout_rule_fails(text: str, problem: str) -> None:
+    wiki = MediaWikiFake()
+    wiki.put_page("Masks", text + "\nold")
+    request = PageEditRequest("Masks", "Replace the list", (TextReplacement("old", "new"),))
+    with pytest.raises(PageEditError, match=f"Masks breaks the page layout rule: {problem}"):
+        plan_page_edits([request], wiki)
+
+
+def test_a_heading_inside_a_comment_or_pre_block_is_not_a_heading() -> None:
+    wiki = MediaWikiFake()
+    wiki.put_page("Masks", "Lead.\n<!--\n=Draft=\n-->\n<pre>\n==Masks==\n</pre>\n== Usage ==\nold")
+    [edit] = plan_page_edits([PageEditRequest("Masks", "Edit", (TextReplacement("old", "new"),))], wiki)
+    assert edit.content.endswith("new")
