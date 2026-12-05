@@ -4,7 +4,7 @@
 local p = {}
 
 local ROOT = "Module:Erenshor/Data/"
-local VERSIONS = { ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1, Prerequisites = 1 }
+local VERSIONS = { ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1, Prerequisites = 1, ItemLists = 1 }
 local indexes, parts = {}, {}
 
 -- Each index loads by its literal title, so a deploy sees that this module depends on it.
@@ -20,6 +20,9 @@ local INDEXES = {
 	end,
 	Places = function()
 		return mw.loadData("Module:Erenshor/Data/Places")
+	end,
+	ItemLists = function()
+		return mw.loadData("Module:Erenshor/Data/ItemLists")
 	end,
 }
 

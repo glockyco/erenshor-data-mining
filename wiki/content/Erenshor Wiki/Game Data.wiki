@@ -313,6 +313,8 @@ These hidden categories collect pages that need a fix.
 |-
 | [[:Category:Pages with missing Erenshor quest list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor quest list data}} || <code><nowiki>{{Quest list}}</nowiki></code> finds no quest in the game data. Report the missing data.
 |-
+| [[:Category:Pages with missing Erenshor item list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor item list data}} || <code><nowiki>{{Item list}}</nowiki></code> finds no item of its list in the game data. Report the missing data.
+|-
 | [[:Category:Pages with unknown Erenshor list filters]] || {{PAGESINCATEGORY:Pages with unknown Erenshor list filters}} || A list template has a filter value that the list does not know, such as a misspelt class. Correct the value or remove the filter.
 |-
 | [[:Category:Pages with unknown Erenshor list notes]] || {{PAGESINCATEGORY:Pages with unknown Erenshor list notes}} || A note of a list template is not named after the page of any of its rows. Name it after the row's page, or remove it.

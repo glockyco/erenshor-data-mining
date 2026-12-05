@@ -1,0 +1,369 @@
+-- Lists of items, such as all weapons or all armor, from the generated ItemLists dataset.
+-- {{Item list|weapons}} draws every weapon. Filters narrow a list: class, slot, type and level.
+
+local Args = require("Module:Erenshor/Args")
+local GameData = require("Module:Erenshor/GameData")
+local Link = require("Module:Erenshor/Link")
+local Table = require("Module:Erenshor/Table")
+
+local p = {}
+
+local MISSING = "Pages with missing Erenshor item list data"
+
+local STAT_COLUMNS = {
+	{ key = "hp", header = "HP" },
+	{ key = "mana", header = "Mana" },
+	{ key = "ac", header = "AC" },
+	{ key = "str", header = "Str" },
+	{ key = "end", header = "End" },
+	{ key = "dex", header = "Dex" },
+	{ key = "agi", header = "Agi" },
+	{ key = "int", header = "Int" },
+	{ key = "wis", header = "Wis" },
+	{ key = "cha", header = "Cha" },
+	{ key = "res", header = "Res" },
+	{ key = "mr", header = "MR" },
+	{ key = "pr", header = "PR" },
+	{ key = "er", header = "ER" },
+	{ key = "vr", header = "VR" },
+}
+
+local WEAPON_TYPES = {
+	TwoHandBow = "Bow",
+	OneHandDagger = "1H Dagger",
+	OneHandMelee = "1H Melee",
+	TwoHandMelee = "2H Melee",
+	TwoHandStaff = "2H Staff",
+}
+
+local TWO_HANDED = { TwoHandMelee = true, TwoHandStaff = true }
+
+local TRIGGERS = { Attack = "on attack", Bash = "on bash", Cast = "on cast" }
+
+local function number(value)
+	if value == nil or value == 0 then
+		return nil
+	end
+	return value
+end
+
+local function decimal(value)
+	if value == nil then
+		return nil
+	end
+	return (string.format("%g", value))
+end
+
+-- The slot as players read it, such as "Primary or Secondary - 2-Handed".
+function p.slotLabel(row)
+	local slot = row.slot == "PrimaryOrSecondary" and "Primary or Secondary" or (row.slot or "")
+	if TWO_HANDED[row.weaponType] then
+		slot = slot .. " - 2-Handed"
+	end
+	return slot
+end
+
+-- The weapon type, such as "1H Melee", or "Shield" for a shield without weapon damage.
+function p.typeLabel(row)
+	if row.shield and (row.damage or 0) == 0 then
+		return "Shield"
+	end
+	if row.wand then
+		return "Wand"
+	end
+	if row.bow then
+		return "Bow"
+	end
+	return WEAPON_TYPES[row.weaponType] or ""
+end
+
+local function ability(effect)
+	if effect.skillKey then
+		return Link.render({ kind = "ability", stablekey = effect.skillKey })
+	end
+	return Link.render({ kind = "ability", stablekey = effect.spellKey })
+end
+
+-- One line per effect: a proc with its chance and trigger, a worn effect, an aura or a click effect.
+function p.effects(row)
+	local lines = {}
+	for _, effect in ipairs(row.effects or {}) do
+		local trigger = TRIGGERS[effect.trigger]
+		if trigger and effect.chance then
+			lines[#lines + 1] = ability(effect)
+				.. ", "
+				.. string.format("%g", effect.chance)
+				.. "% "
+				.. trigger
+		elseif effect.trigger == "Worn" then
+			lines[#lines + 1] = "Worn: " .. ability(effect)
+		elseif effect.trigger == "Aura" then
+			lines[#lines + 1] = "Aura: " .. ability(effect)
+		elseif effect.trigger == "Click" then
+			lines[#lines + 1] = "On click: " .. ability(effect)
+		end
+	end
+	return table.concat(lines, "<br>")
+end
+
+local function classes(row)
+	local links = {}
+	for _, key in ipairs(row.classes or {}) do
+		links[#links + 1] = Link.render({ kind = "class", stablekey = key })
+	end
+	return table.concat(links, ", ")
+end
+
+local function stat(key)
+	return function(row)
+		return number(row.stats and row.stats[key])
+	end
+end
+
+local function statColumns()
+	local columns = {}
+	for _, column in ipairs(STAT_COLUMNS) do
+		columns[#columns + 1] = { header = column.header, numeric = true, value = stat(column.key) }
+	end
+	return columns
+end
+
+local function append(target, items)
+	for _, item in ipairs(items) do
+		target[#target + 1] = item
+	end
+	return target
+end
+
+local function nameColumn(header)
+	return {
+		header = header,
+		format = function(row)
+			return Link.render({ kind = "item", stablekey = row.item })
+		end,
+	}
+end
+local SLOT = { header = "Slot", value = p.slotLabel }
+local LEVEL = {
+	header = "Level",
+	numeric = true,
+	value = function(row)
+		return row.itemLevel
+	end,
+}
+local EFFECTS = { header = "Effects", format = p.effects }
+local CLASSES = { header = "[[Classes]]", format = classes }
+
+local LISTS = {
+	weapons = {
+		noun = "weapon",
+		columns = append(
+			append({
+				nameColumn("Weapon"),
+				SLOT,
+				{ header = "Type", value = p.typeLabel },
+				LEVEL,
+				{
+					header = "Damage",
+					numeric = true,
+					value = function(row)
+						return number(row.damage)
+					end,
+				},
+				{
+					header = "Delay",
+					numeric = true,
+					value = function(row)
+						return row.weaponDelay
+					end,
+					format = function(_, value)
+						return decimal(value)
+					end,
+				},
+			}, statColumns()),
+			{
+				{
+					header = "Harmony",
+					numeric = true,
+					value = function(row)
+						return row.harmonyMod
+					end,
+					format = function(_, value)
+						return decimal(value)
+					end,
+				},
+				{
+					header = "Dissonance",
+					numeric = true,
+					value = function(row)
+						return row.dissonanceMod
+					end,
+					format = function(_, value)
+						return decimal(value)
+					end,
+				},
+				EFFECTS,
+				CLASSES,
+			}
+		),
+		order = function(row)
+			return { p.slotLabel(row), p.typeLabel(row) }
+		end,
+	},
+	armor = {
+		noun = "armor item",
+		columns = append(
+			append({ nameColumn("Armor"), SLOT, LEVEL }, statColumns()),
+			{ EFFECTS, CLASSES }
+		),
+		order = function(row)
+			return { p.slotLabel(row) }
+		end,
+	},
+}
+
+local function itemName(row)
+	return Link.resolve("item", { stablekey = row.item }).text or row.item
+end
+
+local function sortKey(list, row)
+	local key = {}
+	for _, part in ipairs(list.order(row)) do
+		key[#key + 1] = mw.ustring.lower(part)
+	end
+	key[#key + 1] = mw.ustring.lower(itemName(row))
+	key[#key + 1] = row.item
+	return key
+end
+
+local function before(left, right)
+	for index = 1, #left do
+		if left[index] ~= right[index] then
+			return left[index] < right[index]
+		end
+	end
+	return false
+end
+
+-- The rows of a list from every group of the list, in the list's order.
+function p.rows(name)
+	local list = LISTS[name]
+	local prefix = name .. "/"
+	local rows, keys = {}, {}
+	for _, key in ipairs(GameData.keys("ItemLists")) do
+		if key:sub(1, #prefix) == prefix then
+			for _, row in ipairs(GameData.record("ItemLists", key).rows) do
+				rows[#rows + 1] = row
+				keys[row] = sortKey(list, row)
+			end
+		end
+	end
+	table.sort(rows, function(left, right)
+		return before(keys[left], keys[right])
+	end)
+	return rows
+end
+
+local function lower(value)
+	return mw.ustring.lower(mw.text.trim(value))
+end
+
+-- A filter whose values are the labels that the list's rows have, matched without case.
+local function labelFilter(label, rowLabels)
+	return function(rows)
+		local known = {}
+		for _, row in ipairs(rows) do
+			for _, value in ipairs(rowLabels(row)) do
+				known[mw.ustring.lower(value)] = value
+			end
+		end
+		return {
+			label = label,
+			known = function(value)
+				return known[lower(value)]
+			end,
+			match = function(row, wanted)
+				for _, value in ipairs(rowLabels(row)) do
+					if value == wanted then
+						return true
+					end
+				end
+				return false
+			end,
+		}
+	end
+end
+
+local function classNames(row)
+	local names = {}
+	for _, key in ipairs(row.classes or {}) do
+		names[#names + 1] = Link.resolve("class", { stablekey = key }).text
+	end
+	return names
+end
+
+local FILTERS = {
+	class = labelFilter("class", classNames),
+	slot = labelFilter("slot", function(row)
+		return { p.slotLabel(row) }
+	end),
+	type = labelFilter("type", function(row)
+		return { p.typeLabel(row) }
+	end),
+}
+
+-- A level filter takes one level, such as 30, or a range, such as 20-30.
+local LEVEL_FILTER = {
+	label = "level range",
+	known = function(value)
+		local low, high = mw.text.trim(value):match("^(%d+)%s*%-%s*(%d+)$")
+		low = tonumber(low or mw.text.trim(value))
+		high = tonumber(high) or low
+		if low == nil or high < low then
+			return nil
+		end
+		return { low = low, high = high }
+	end,
+	match = function(row, range)
+		return row.itemLevel ~= nil and row.itemLevel >= range.low and row.itemLevel <= range.high
+	end,
+}
+
+function p.render(args)
+	args = args or {}
+	local name = Args.resolve(args, 1, nil)
+	local list = name and LISTS[lower(name)]
+	if list == nil then
+		return Table.message(
+			"Unknown item list " .. tostring(name) .. ". Use weapons or armor.",
+			Table.FILTER_CATEGORY
+		)
+	end
+	name = lower(name)
+	local rows = p.rows(name)
+	if #rows == 0 then
+		return Table.message(
+			"Missing item list data: " .. name .. ". Report this at Erenshor Wiki:Game Data.",
+			MISSING
+		)
+	end
+	local filters = { level = LEVEL_FILTER }
+	for filterName, build in pairs(FILTERS) do
+		filters[filterName] = build(rows)
+	end
+	return Table.render({
+		columns = list.columns,
+		filters = filters,
+		options = { 1 },
+		noteTitle = function(row)
+			return Link.resolve("item", { stablekey = row.item }).page
+		end,
+		empty = "No " .. list.noun .. " matches these filters.",
+	}, rows, args)
+end
+
+function p.list(frame)
+	return p.render(Args.parentArgs(frame))
+end
+
+return p

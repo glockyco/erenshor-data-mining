@@ -6,7 +6,8 @@ local Args = require("Module:Erenshor/Args")
 
 local p = {}
 
--- Tables with at least this many rows get the site's DataTables search, filters and fixed header.
+-- Tables with at least this many rows get the site's DataTables search, filters, fixed header and
+-- sorting instead of MediaWiki's sortable tables. Using both would draw two sets of sort arrows.
 p.DATATABLE_ROWS = 25
 p.FILTER_CATEGORY = "Pages with unknown Erenshor list filters"
 p.NOTE_CATEGORY = "Pages with unknown Erenshor list notes"
@@ -53,7 +54,12 @@ local function cell(column, row)
 	if column.numeric then
 		local sortValue = column.sortValue and column.sortValue(row, value) or numberOf(value)
 		if sortValue ~= nil then
-			attributes[#attributes + 1] = 'data-sort-value="' .. tostring(sortValue) .. '"'
+			-- MediaWiki's sortable tables read data-sort-value, and DataTables reads data-order.
+			attributes[#attributes + 1] = 'data-sort-value="'
+				.. tostring(sortValue)
+				.. '" data-order="'
+				.. tostring(sortValue)
+				.. '"'
 		end
 	end
 	if column.class then
@@ -165,12 +171,10 @@ function p.render(spec, rows, args)
 		out[#out + 1] = p.message(spec.empty or "No rows match.")
 		return table.concat(out, "\n")
 	end
-	local classes = { "wikitable", "sortable" }
+	local classes =
+		{ "wikitable", #shown >= p.DATATABLE_ROWS and "datatable compact hover" or "sortable" }
 	if spec.class then
 		classes[#classes + 1] = spec.class
-	end
-	if #shown >= p.DATATABLE_ROWS then
-		classes[#classes + 1] = "datatable compact hover"
 	end
 	local hasNotes = next(rowNotes) ~= nil
 	out[#out + 1] = '{| class="' .. table.concat(classes, " ") .. '"'

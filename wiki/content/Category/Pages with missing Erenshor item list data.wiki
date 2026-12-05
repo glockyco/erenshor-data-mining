@@ -1,0 +1,4 @@
+__HIDDENCAT__
+This hidden maintenance category collects pages where <code><nowiki>{{Item list}}</nowiki></code> finds no item of its list in the game data.
+
+Report the missing data. See [[Erenshor Wiki:Game Data#Maintenance categories]].

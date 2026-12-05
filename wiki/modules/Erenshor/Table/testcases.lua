@@ -62,8 +62,12 @@ function p.run()
 	contains(all, '{| class="wikitable sortable"', "a short table sorts without DataTables")
 	lacks(all, "datatable", "a short table")
 	contains(all, '! class="numeric" data-sort-type="number" | Level', "a numeric header")
-	contains(all, '| data-sort-value="9" | 9', "a number sorts by its value")
-	contains(all, '| data-sort-value="10" | 10', "10 sorts after 9 by value, not by text")
+	contains(all, '| data-sort-value="9" data-order="9" | 9', "a number sorts by its value")
+	contains(
+		all,
+		'| data-sort-value="10" data-order="10" | 10',
+		"10 sorts after 9 by value, not by text"
+	)
 	contains(all, "| Pipe &#124; Drum", "a pipe in a value does not end its cell")
 	contains(all, "|-\n| Pipe &#124; Drum\n|\n", "a missing value is an empty cell")
 	lacks(all, "Notes", "a table without notes")
@@ -96,7 +100,7 @@ function p.run()
 	end
 	contains(
 		Table.render(SPEC, many, {}),
-		'{| class="wikitable sortable datatable compact hover"',
+		'{| class="wikitable datatable compact hover"',
 		"a long table gets DataTables"
 	)
 

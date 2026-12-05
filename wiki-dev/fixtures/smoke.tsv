@@ -7,6 +7,10 @@ Lua ItemData Smoke	text:PASS Erenshor ItemData testcases
 Lua Requirement Smoke	text:PASS Erenshor Requirement testcases
 Lua GameData Smoke	text:PASS Erenshor GameData testcases
 Lua Table Smoke	text:PASS Erenshor Table testcases
+Lua ItemList Smoke	text:PASS Erenshor ItemList testcases
+Item List Fixture	text:Harmony
+Item List Fixture	text:Sold in Port Azure.
+Item List Fixture	!category:Pages_with_unknown_Erenshor_list_notes
 ItemData Historical Fixture	text:Historical Content
 ItemData Historical Fixture	text:This item can no longer be obtained.
 ItemData Historical Fixture	category:Unobtainable_Content
