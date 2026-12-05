@@ -74,11 +74,13 @@ function p.run()
 	contains(auras, "25% chance to proc", "an aura shows the proc its spell adds")
 
 	contains(ItemList.render({ "consumables" }), "! Effect", "consumables show their click effect")
+	local masks = ItemList.render({ "cosmetics", effect = "mask" })
 	contains(
-		ItemList.render({ "cosmetics", effect = "mask" }),
-		"| Mask",
-		"a cosmetic filter by effect"
+		masks,
+		'data-erenshor-key="item:different-image-a"',
+		"a cosmetic filter by effect keeps masks"
 	)
+	lacks(masks, "! Effect", "a filter by effect leaves out the Effect column")
 	local molds = mw.text.unstrip(ItemList.render({ "molds" }))
 	contains(molds, "2x ", "a mold adds up the slots that take the same material")
 	local _, ores = molds:gsub('data%-erenshor%-key="item:ore %- bronze ore"', "")

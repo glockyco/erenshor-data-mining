@@ -2,7 +2,7 @@
 
 * <code><nowiki>{{Item list|weapons}}</nowiki></code> lists every weapon, shields included.
 * <code><nowiki>{{Item list|armor|class=Paladin}}</nowiki></code> lists the armor that a Paladin can equip.
-* Filters: <code>class</code> (weapons, armor and auras), <code>slot</code> (weapons and armor, such as <code>Head</code> or <code>Primary - 2-Handed</code>), <code>type</code> (weapons, such as <code>Shield</code>), <code>level</code> (weapons and armor, one level or a range, such as <code>20-30</code>) and <code>effect</code> (consumables and cosmetics, such as <code><nowiki>{{Item list|cosmetics|effect=Mask}}</nowiki></code>).
+* Filters: <code>class</code> (weapons, armor and auras), <code>slot</code> (weapons and armor, such as <code>Head</code> or <code>Primary - 2-Handed</code>), <code>type</code> (weapons, such as <code>Shield</code>), <code>level</code> (weapons and armor, one level or a range, such as <code>20-30</code>) and <code>effect</code> (consumables and cosmetics, such as <code><nowiki>{{Item list|cosmetics|effect=Mask}}</nowiki></code>). A filter that gives every row the same slot, type or effect leaves that column out.
 * A note for one row goes in a parameter named after the row's page: <code><nowiki>{{Item list|weapons|Ember Longsword=Sold in [[Port Azure]].}}</nowiki></code>. A note appears under the row's name.
 
 The rows come from the game data, so a correction goes to [[Erenshor Wiki:Game Data]], not into the table.</noinclude>

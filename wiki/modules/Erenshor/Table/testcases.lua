@@ -84,6 +84,31 @@ function p.run()
 	contains(bard, "| Lute", "a filter keeps matching rows")
 	lacks(bard, "| Staff", "a filter drops other rows")
 
+	local bySlot = {
+		columns = {
+			{ key = "name", header = "Name" },
+			{ key = "slot", header = "Slot", filter = "slot" },
+		},
+		filters = {
+			slot = {
+				label = "slot",
+				known = function(value)
+					return value
+				end,
+				match = function(row, slot)
+					return row.slot == slot
+				end,
+			},
+		},
+	}
+	local slotRows = { { name = "Cap", slot = "Head" }, { name = "Boot", slot = "Feet" } }
+	contains(Table.render(bySlot, slotRows, {}), "! Slot", "an unset filter keeps its column")
+	lacks(
+		Table.render(bySlot, slotRows, { slot = "Head" }),
+		"! Slot",
+		"a set filter leaves out its column"
+	)
+
 	local misspelt = Table.render(SPEC, ROWS, { class = "Bart" })
 	contains(misspelt, "No class is called Bart.", "an unknown filter value says so")
 	contains(

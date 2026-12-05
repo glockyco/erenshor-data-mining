@@ -103,7 +103,7 @@ local function activeFilters(spec, args)
 					p.FILTER_CATEGORY
 				)
 			else
-				active[#active + 1] = { filter = filter, value = known }
+				active[#active + 1] = { name = name, filter = filter, value = known }
 			end
 		end
 	end
@@ -151,7 +151,8 @@ end
 
 -- Render a list table.
 --
--- spec.columns: list of { key, header, numeric, class, value(row), format(row, value), sortValue(row, value) }
+-- spec.columns: list of { key, header, numeric, class, filter, value(row), format(row, value), sortValue(row, value) }
+--   A column whose filter is set shows one value in every row, so the table leaves it out.
 -- spec.filters: map of argument name to { label, known(value) -> normalized value or nil, match(row, value) }
 -- spec.options: argument names that the list itself reads, such as a list name
 -- spec.noteTitle(row): the page title that names a row's note
@@ -192,12 +193,22 @@ function p.render(spec, rows, args)
 	if spec.caption then
 		out[#out + 1] = "|+ " .. spec.caption
 	end
+	local fixed = {}
+	for _, entry in ipairs(active) do
+		fixed[entry.name] = true
+	end
+	local columns = {}
 	for _, column in ipairs(spec.columns) do
+		if not (column.filter and fixed[column.filter]) then
+			columns[#columns + 1] = column
+		end
+	end
+	for _, column in ipairs(columns) do
 		out[#out + 1] = header(column)
 	end
 	for _, row in ipairs(shown) do
 		out[#out + 1] = "|-"
-		for index, column in ipairs(spec.columns) do
+		for index, column in ipairs(columns) do
 			local text = cell(column, row)
 			-- A note sits under the row's first cell, so it takes no width from the other columns.
 			-- It keeps the editor's wikitext, unlike generated values.

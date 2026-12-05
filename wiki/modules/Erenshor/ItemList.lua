@@ -143,7 +143,7 @@ local function nameColumn(header)
 		end,
 	}
 end
-local SLOT = { header = "Slot", value = p.slotLabel }
+local SLOT = { header = "Slot", filter = "slot", value = p.slotLabel }
 local LEVEL = {
 	header = "Level",
 	numeric = true,
@@ -260,7 +260,7 @@ local LISTS = {
 			append({
 				nameColumn("Weapon"),
 				SLOT,
-				{ header = "Type", value = p.typeLabel },
+				{ header = "Type", filter = "type", value = p.typeLabel },
 				LEVEL,
 				{
 					header = "Damage",
@@ -333,7 +333,10 @@ local LISTS = {
 	},
 	cosmetics = {
 		noun = "cosmetic item",
-		columns = { nameColumn("Item"), { header = "Effect", value = p.cosmeticLabel } },
+		columns = {
+			nameColumn("Item"),
+			{ header = "Effect", filter = "effect", value = p.cosmeticLabel },
+		},
 		filters = { "effect" },
 	},
 	molds = {
