@@ -29,7 +29,9 @@ The infobox says which quests and locked areas the quest requires and opens, and
 - One step per action at one place: talk, collect, kill, use, hand in. Give the step the character or item the player meets as `subject`, and the place in the text.
 - When the facts print event texts, give the step where they appear `dialogue=event`, so its foldout quotes them as the game prints them. Do not paraphrase them in the step text.
 - For a collect step, name the nearest or easiest source in the text that fits the level of the quest's other steps. Compare the zone's enemy levels before you recommend it: a raid plane is no source for a key to a level-26 dungeon when a pond or a world drop gives it too. The step lists the sources from the data. Leave out `sources` when the item has one source that the text already names. List several items in one `sources` when one step collects them.
-- Plain prose: short sentences, no run-ons, and each keyword as `{{Keyword|word}}`, which prints it in the game's green brackets.
+- Write as a player who walks a friend through the quest, like the Raid Unlocking Walkthrough and The Mystery of Bellwain Island do. Move the reader through the world ("Head up the hill", "Return to the docks", "Travel to Abyssal Lake"), say what a step unlocks in the same sentence, and add the advice that saves a trip ("collect one for each Flicker before you go back").
+- Join related facts into flowing sentences rather than one short command each. Avoid opening every step with "X stands at ...".
+- Each keyword goes in as `{{Keyword|word}}`, which prints it in the game's green brackets.
 
 ## Required and optional
 
@@ -43,7 +45,7 @@ The infobox says which quests and locked areas the quest requires and opens, and
 - Name the enemies that drop an item. Use a lore or faction name only for the story or when it covers exactly the source group.
 - Use "loot" for a drop, "buy from" for a vendor, and "give [item] to [name]" for a hand-in. Write "in one trade" only when the items must go together.
 - Name the input when it matters: click the hidden wall, click a locked door with its key in your bags (the key then moves to the keyring), right-click an item in your bags to use it, hover over an item or hold right-click to read it, walk onto a boat to travel.
-- Give a place the game's coordinates as players see them, such as "at X 463, Z 564", next to a landmark when one exists.
+- Place things by landmarks the player sees: "under the giant stone archway", "inside the giant skull", "behind an invisible wall off the docks". Take landmarks from the editors' pages, the guides, the zone pages or the game, and never invent one. Give the coordinates in brackets after the sentence, such as "(X 367, Z 538)", only where no landmark places the spot well.
 - Check each term against the live page, the character pages and the zone roster tables before writing it.
 - Name an item with its link in every step that loots, buys or gives it. A short form such as "the journal" works only after the full name in the same step. When the item shares its name with the quest, add what it is: "the journal Wishlan's Hope". Count items by their name too: "Passages 1 to 4", not "all four passages".
 - Write as players talk: kill, spawn, respawn, despawn, drop rate, quest log, "if you don't already have one". Avoid formal words such as "defeat", "carry", "absent" or "receive".
