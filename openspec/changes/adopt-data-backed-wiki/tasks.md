@@ -218,6 +218,7 @@
   - Done on 2026-10-07, the same way.
 - [x] 9.9 The 64 pages of generic simulated players, such as Amara, Vesper, and Zephyra. `SimPlayerMngr.CreateGenericSimPlayers` names each generic sim by a random draw from `NameDatabaseMale` or `NameDatabaseFemale` (115 names each, `LoadScene.unity`) and rolls its level, gender, zone, and looks per save, so a page about one name describes nothing fixed. 63 of the pages held only an infobox, and the only link to them came from `Erenshor Wiki:Potentially Missing Wiki Data`. The 12 pages of the game's authored sims (`SimPlayerMngr.ActualSims`), such as Behox and Blademann, stay. The unused `Resources/simplayers` prefabs that carry pool names are referenced by no scene, prefab, or script. Verify: `Category:Simulated Players` holds only the 12 authored sims.
   - Done on 2026-10-16 with approval through the browser relay, reason "Randomly named simulated player, not a fixed character"; the deletion log lists all 64, and the category holds 12 pages.
+- [ ] 9.10 `Module:Erenshor/Data/Items` and its ten shards `Items/Weapons`, `Armor`, `Charms`, `Auras`, `Consumables`, `General`, `Molds`, `Cosmetics`, `SpellScrolls` and `SkillBooks`. Generation no longer writes them, and `Module:Erenshor/Link` no longer reads them since `publish-game-lists` deployed it (`repo-page-deploys/20261205T081104Z-5206a358`). Verify: `list=embeddedin` is empty for each before the deletion. It was empty for all eleven on 2026-12-05.
 
 ## 10. Close
 
