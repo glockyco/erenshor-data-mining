@@ -77,6 +77,15 @@ A mold's card SHALL list each ingredient once, linked with its icon and the tota
 - WHEN Mold: Copper Sword takes Chunk of Copper Ore in two slots and Chunk of Iron Ore in two slots
 - THEN its card lists 2x Chunk of Copper Ore and 2x Chunk of Iron Ore under Ingredients and 1x Copper Sword under Creates
 
+### Requirement: An infobox lists a recipe line by line and leaves quality uses to Item Quality
+
+The Crafting recipe row SHALL name the mold on one line and each material with its total count on a line of its own. A weapon, armor item or charm SHALL list no blessing, upgrade, merge or Flame Well offering under its uses, because every such item has them and Item Quality explains them. Infobox labels SHALL be plain text.
+
+#### Scenario: A crafted charm
+
+- WHEN Soldier's Charm renders its infobox
+- THEN the Crafting recipe row shows "Mold: Mold: Soldier's Charm", "Materials:" and one line per material, and Component for shows no Flame Well, Otherwordly Box or Inert Diamond line
+
 ### Requirement: Production-scale Lua limits gate conversion
 
 Before conversion, generation and parsing SHALL measure actual data page bytes and the target hosts' enforcing Lua/parser limits using generated production-scale data and the heaviest item and multi-root pages. The selected shard/load strategy SHALL leave at least 25 percent headroom under measured enforcing limits. Unavailable metrics SHALL be reported rather than fabricated. Incomplete dependency checks SHALL remain provisional.

@@ -464,8 +464,9 @@ end
 -- `resolveOutcome` returns the source row that a use yields.
 function p.render(sources, usages, resolveOutcome, itemKind)
 	local rows = {}
-	local equipment = itemKind == "weapon" or itemKind == "armor"
-	local qualityUpgrades = false
+	-- Every weapon, armor item and charm can be blessed, upgraded and merged, so Item Quality explains
+	-- those uses once instead of each item listing them.
+	local equipment = itemKind == "weapon" or itemKind == "armor" or itemKind == "charm"
 	local function put(row, isUse, outcome)
 		local key = isUse and row.use_key or row.source_key
 		local target = isUse and row.target_stable_key or row.source_stable_key
@@ -562,12 +563,7 @@ function p.render(sources, usages, resolveOutcome, itemKind)
 		put(row, false)
 	end
 	for _, row in ipairs(usages or {}) do
-		if equipment and (row.kind == "smithing" or row.kind == "quality_offering") then
-			if not qualityUpgrades then
-				rows[#rows + 1] = '<tr><td colspan="3">[[Item Quality|Quality upgrades]]</td></tr>'
-				qualityUpgrades = true
-			end
-		else
+		if not (equipment and (row.kind == "smithing" or row.kind == "quality_offering")) then
 			local outcome
 			if row.outcome_key then
 				if resolveOutcome == nil then

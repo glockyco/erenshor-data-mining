@@ -1101,7 +1101,7 @@ def test_a_recipe_sums_a_material_that_fills_several_slots() -> None:
     text, _components = ItemSectionGenerator()._format_crafting_sources(
         EnrichedItemData(item=Item(stable_key="item:reward"), stats=[], classes=[], sources=sources)
     )
-    assert text == f"{mold} + 3x {ore} + 1x {coal}"
+    assert text == f"Mold: {mold}<br>Materials:<br>3x {ore}<br>1x {coal}"
 
 
 @pytest.mark.parametrize(
@@ -1169,8 +1169,8 @@ def test_a_recipe_taking_the_item_in_two_slots_is_listed_once() -> None:
     assert text == str(target)
 
 
-@pytest.mark.parametrize("slot", ["Primary", "Head"])
-def test_equipment_quality_operations_share_one_link_and_retain_every_manifest_use(slot: str) -> None:
+@pytest.mark.parametrize("slot", ["Primary", "Head", "Charm"])
+def test_equipment_leaves_quality_operations_to_item_quality_and_keeps_every_manifest_use(slot: str) -> None:
     item = Item(stable_key="item:equipment", item_name="Equipment", required_slot=slot)
     material = ItemLink("Crafted item", "Crafted item", stable_key="item:crafted")
     uses = (
@@ -1200,7 +1200,7 @@ def test_equipment_quality_operations_share_one_link_and_retain_every_manifest_u
         EnrichedItemData(item=item, stats=[], classes=[], sources=sources)
     )
 
-    assert components == f"[[Item Quality|Quality upgrades]]<br>{material}"
+    assert components == str(material)
     manifest = generator.provenance_manifest(sources)
     assert manifest["uses"] == [asdict(use) for use in uses]
     assert manifest["places"] == {key: [asdict(place) for place in places] for key, places in sources.places.items()}

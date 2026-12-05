@@ -1124,9 +1124,14 @@ class ItemSectionGenerator(SectionGeneratorBase):
     def _format_crafting_sources(self, enriched: EnrichedItemData) -> tuple[str, str]:
         if enriched.sources is None:
             return ("", "")
+        # The mold and each material on a line of its own, as the mold card lists them.
         recipe_entries = {
-            mold.stable_key: " + ".join(
-                [str(mold), *(f"{quantity}x {link}" for link, quantity in _totals(recipe.materials))]
+            mold.stable_key: "<br>".join(
+                [
+                    f"Mold: {mold}",
+                    "Materials:",
+                    *(f"{quantity}x {link}" for link, quantity in _totals(recipe.materials)),
+                ]
             )
             for mold, recipe in enriched.sources.recipes
         }
@@ -1151,14 +1156,13 @@ class ItemSectionGenerator(SectionGeneratorBase):
             "smithing": "Smithing with ",
             "quality_offering": "Offer to ",
         }
-        equipment = self._classify(enriched.item) in (ItemKind.WEAPON, ItemKind.ARMOR)
-        quality_upgrades = False
+        # Every weapon, armor item and charm can be blessed, upgraded and merged, so Item Quality
+        # explains those uses once instead of each infobox listing them.
+        equipment = self._classify(enriched.item) in (ItemKind.WEAPON, ItemKind.ARMOR, ItemKind.CHARM)
         for use in enriched.sources.uses:
             if equipment and use.kind in ("smithing", "quality_offering"):
-                if not quality_upgrades:
-                    components.append("[[Item Quality|Quality upgrades]]")
-                    quality_upgrades = True
-            elif use.kind in prefixes:
+                continue
+            if use.kind in prefixes:
                 link = self._link(enriched.sources, use.target_stable_key, "item")
                 entry = prefixes[use.kind] + link
                 # The Item quality page explains quality operations, so their lines only name them.

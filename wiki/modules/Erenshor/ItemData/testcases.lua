@@ -538,11 +538,9 @@ function p.run()
 				target_stable_key = "item:bear_meat",
 			},
 		}, function()
-			error("A quality summary must not resolve individual operation outcomes")
+			error("Equipment must not resolve quality operation outcomes")
 		end, itemKind)
-		if count(equipment, "[[Item Quality|Quality upgrades]]") ~= 1 then
-			error("Equipment must show one quality upgrades link")
-		end
+		absent(equipment, "Quality upgrades")
 		absent(equipment, "Quality offering")
 		absent(equipment, "Smithing")
 		absent(equipment, "Produces:")
