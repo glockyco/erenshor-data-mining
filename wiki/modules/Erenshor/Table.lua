@@ -3,6 +3,7 @@
 -- table. Wording of the cells belongs to the list module. Its cell formatters return wikitext.
 
 local Args = require("Module:Erenshor/Args")
+local Format = require("Module:Erenshor/Format")
 
 local p = {}
 
@@ -31,7 +32,7 @@ function p.cellText(value)
 		return ""
 	end
 	if type(value) == "number" then
-		local text = string.format("%g", math.abs(value))
+		local text = Format.number(math.abs(value))
 		return value < 0 and "&minus;" .. text or text
 	end
 	return mw.text.nowiki(tostring(value))

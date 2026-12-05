@@ -186,12 +186,22 @@ function p.currency(value)
 	return tostring(math.floor(amount))
 end
 
+-- A number as the wiki shows it: "4", "1.66", "0.0455". The game stores most values as 32-bit floats,
+-- which the exported data holds as doubles such as 1.6599999666214. Six significant digits are what a
+-- 32-bit float carries, so they drop that noise without hiding a real digit. Whole numbers keep every digit.
+function p.number(value)
+	if value == math.floor(value) then
+		return string.format("%d", value)
+	end
+	return string.format("%g", value)
+end
+
 function p.signedStat(value)
 	local amount = tonumber(value) or 0
 	if amount >= 0 then
-		return "+" .. tostring(amount)
+		return "+" .. p.number(amount)
 	end
-	return tostring(amount)
+	return p.number(amount)
 end
 
 function p.resistLabel(resist)
@@ -210,7 +220,7 @@ function p.seconds(value)
 	if number == nil then
 		return ""
 	end
-	local text = number == math.floor(number) and tostring(math.floor(number)) or tostring(number)
+	local text = p.number(number)
 	return text .. (number == 1 and " second" or " seconds")
 end
 

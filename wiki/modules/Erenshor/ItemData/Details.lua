@@ -336,8 +336,8 @@ function p.render(frame, row)
 			args[target] = stats[source] or 0
 		end
 		if row.harmonyMod ~= nil then
-			args.harmony = string.format("%g", row.harmonyMod)
-			args.dissonance = string.format("%g", row.dissonanceMod)
+			args.harmony = Format.number(row.harmonyMod)
+			args.dissonance = Format.number(row.dissonanceMod)
 		end
 		args.kind = template
 		args.type = tostring(row.slot or ""):gsub("PrimaryOrSecondary", "Primary or Secondary")

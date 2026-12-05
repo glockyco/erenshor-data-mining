@@ -95,6 +95,9 @@ function p.run()
 	assertEqual(Format.seconds(1), "1 second", "one second is singular")
 	assertEqual(Format.seconds(9), "9 seconds", "whole seconds have no decimals")
 	assertEqual(Format.seconds(13.33), "13.33 seconds", "fractional seconds keep their decimals")
+	assertEqual(Format.number(1.6599999666214), "1.66", "a 32-bit float drops its double noise")
+	assertEqual(Format.number(2500000), "2500000", "a whole number keeps every digit")
+	assertEqual(Format.signedStat(1.6599999666214), "+1.66", "a signed stat drops float noise")
 	assertEqual(
 		Format.categories({ "Items", "Weapons" }),
 		"[[Category:Items]][[Category:Weapons]]",

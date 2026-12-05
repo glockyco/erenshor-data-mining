@@ -3,6 +3,7 @@
 
 local AbilityCommon = require("Module:Erenshor/Ability/Common")
 local Args = require("Module:Erenshor/Args")
+local Format = require("Module:Erenshor/Format")
 local GameData = require("Module:Erenshor/GameData")
 local ItemDetails = require("Module:Erenshor/ItemData/Details")
 local Link = require("Module:Erenshor/Link")
@@ -91,7 +92,7 @@ function p.effects(row)
 		if trigger and effect.chance then
 			lines[#lines + 1] = ability(effect)
 				.. ", "
-				.. string.format("%g", effect.chance)
+				.. Format.number(effect.chance)
 				.. "% "
 				.. trigger
 		elseif effect.trigger == "Worn" then

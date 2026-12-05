@@ -59,8 +59,8 @@ function Common.effectLines(spell)
 		if mod.key == "mana" and manaScale ~= 0 then
 			local base = Common.num(spell.mana)
 			lines[#lines + 1] = 'Mana Regen <span class="item-spell-positive">+'
-				.. (base ~= 0 and (base .. " + ") or "")
-				.. manaScale
+				.. (base ~= 0 and (Format.number(base) .. " + ") or "")
+				.. Format.number(manaScale)
 				.. " × level</span>"
 		elseif Common.num(spell[mod.key]) ~= 0 then
 			local name = mod.key == "mana" and "Mana Regen" or mod.label
@@ -131,9 +131,9 @@ function Common.signedMod(value, suffix)
 	local n = Common.num(value)
 	suffix = suffix or ""
 	if n > 0 then
-		return '<span class="item-spell-positive">+' .. n .. suffix .. "</span>"
+		return '<span class="item-spell-positive">+' .. Format.number(n) .. suffix .. "</span>"
 	end
-	return '<span class="item-spell-negative">' .. n .. suffix .. "</span>"
+	return '<span class="item-spell-negative">' .. Format.number(n) .. suffix .. "</span>"
 end
 
 -- Colored damage-type name (SpellbookSlot.GetColoredDamageType); unknown types
