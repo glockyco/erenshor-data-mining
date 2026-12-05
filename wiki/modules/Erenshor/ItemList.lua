@@ -193,7 +193,7 @@ end
 
 -- What goes in with a forge template that has no recipe, and what comes out, by its smithing use.
 -- Smithing.Combine handles these templates by their ids. See Item quality for the quality names.
-local QUALITY = "[[Item quality|"
+local QUALITY = "[[Item Quality|"
 local function itemLink(key)
 	return Link.render({ kind = "item", stablekey = key })
 end
