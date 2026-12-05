@@ -93,8 +93,12 @@ function p.run()
 	)
 
 	local noted = Table.render(SPEC, ROWS, { Lute = "Sold in [[Port Azure]].", Harp = "Gone." })
-	contains(noted, "! Notes", "a note adds the Notes column")
-	contains(noted, "| Sold in [[Port Azure]].", "a note keeps the editor's wikitext")
+	lacks(noted, "! Notes", "a note adds no column")
+	contains(
+		noted,
+		'Lute<div class="erenshor-list-note">Sold in [[Port Azure]].</div>',
+		"a note sits under its row's first cell with the editor's wikitext"
+	)
 	contains(noted, "No row of this list is called Harp.", "an unknown note says so")
 	contains(noted, "[[Category:" .. Table.NOTE_CATEGORY .. "]]", "an unknown note is tracked")
 

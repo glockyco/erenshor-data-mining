@@ -94,7 +94,7 @@ A list template SHALL accept the filters that its list declares, such as `class`
 
 ### Requirement: Editors annotate rows
 
-A list SHALL take an optional note for each row, named by the row's page title, and show it in a Notes column. A note that names no row SHALL add the page to `Pages with unknown Erenshor list notes`.
+A list SHALL take an optional note for each row, named by the row's page title, and show it under the row's name, without adding a column. A note that names no row SHALL add the page to `Pages with unknown Erenshor list notes`.
 
 #### Scenario: A note on a key
 

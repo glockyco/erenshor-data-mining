@@ -183,6 +183,11 @@ function p.render(spec, rows, args)
 		classes[#classes + 1] = spec.class
 	end
 	local hasNotes = next(rowNotes) ~= nil
+	if hasNotes then
+		out[#out + 1] =
+			mw.getCurrentFrame()
+				:extensionTag("templatestyles", "", { src = "Template:Erenshor list/styles.css" })
+	end
 	out[#out + 1] = '{| class="' .. table.concat(classes, " ") .. '"'
 	if spec.caption then
 		out[#out + 1] = "|+ " .. spec.caption
@@ -190,17 +195,16 @@ function p.render(spec, rows, args)
 	for _, column in ipairs(spec.columns) do
 		out[#out + 1] = header(column)
 	end
-	if hasNotes then
-		out[#out + 1] = "! Notes"
-	end
 	for _, row in ipairs(shown) do
 		out[#out + 1] = "|-"
-		for _, column in ipairs(spec.columns) do
-			out[#out + 1] = cell(column, row)
-		end
-		if hasNotes then
-			-- Notes keep the editor's wikitext, unlike generated values.
-			out[#out + 1] = "| " .. (rowNotes[row] or "")
+		for index, column in ipairs(spec.columns) do
+			local text = cell(column, row)
+			-- A note sits under the row's first cell, so it takes no width from the other columns.
+			-- It keeps the editor's wikitext, unlike generated values.
+			if index == 1 and rowNotes[row] ~= nil then
+				text = text .. '<div class="erenshor-list-note">' .. rowNotes[row] .. "</div>"
+			end
+			out[#out + 1] = text
 		end
 	end
 	out[#out + 1] = "|}"

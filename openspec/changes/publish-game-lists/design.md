@@ -71,7 +71,7 @@ Alternatives considered:
 - writes `data-sort-value` for numbers so that 9 sorts before 10,
 - leaves a missing value empty,
 - applies the filters that the list declares and validates their values,
-- adds the Notes column of D6 when a note is present,
+- puts an editor's row note of D6 under the row's first cell,
 - renders "no data" messages and tracking categories in one wording.
 
 The list modules hold only their column specs, filters and wording. The existing view modules move onto the renderer in their migration slice (D10), so all tables look and sort alike.
@@ -92,7 +92,7 @@ The first positional parameter names the list. A slice checks that its template 
 
 ### D6. Notes that people own
 
-A list takes one parameter per row, named by the row's page title, as `publish-wiki-data-views` D4 does: `{{Item list|keys|Ghostly Key=Opens the Island Tomb door.}}`. The note fills the Notes column of that row. A note that names no row adds `Pages with unknown Erenshor list notes`. Notes are for what the data cannot say, such as a vendor's description or a door's look. A fact that the data should hold goes to the talk page of `Erenshor Wiki:Game Data`, as for every view.
+A list takes one parameter per row, named by the row's page title, as `publish-wiki-data-views` D4 does: `{{Item list|keys|Ghostly Key=Opens the Island Tomb door.}}`. The note appears under the row's name, so one note adds height to its row only and takes no width from the other columns. A note that names no row adds `Pages with unknown Erenshor list notes`. Notes are for what the data cannot say, such as a vendor's description or a door's look. A fact that the data should hold goes to the talk page of `Erenshor Wiki:Game Data`, as for every view.
 
 ### D7. What each item list holds
 

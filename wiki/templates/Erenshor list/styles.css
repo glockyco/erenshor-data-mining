@@ -1,0 +1,9 @@
+/* Lists drawn by Module:Erenshor/Table. An editor's row note sits under the row's first cell. */
+.erenshor-list-note {
+	margin-top: 0.25em;
+	max-width: 24em;
+	font-size: 0.85em;
+	line-height: 1.4;
+	opacity: 0.85;
+	white-space: normal;
+}
