@@ -53,9 +53,9 @@ Alternatives considered:
 
 ### D3. A list is a view owned by the list or by a page's entity
 
-A list record is keyed by its owner. An overview's owner is the list itself, such as `list:weapons`. A list that a page of one entity shows is owned by that entity, such as a zone for its fish. The record holds the rows in display order, and each row holds the values of its columns, computed by the same Python producer that writes the entity record. A page then loads one part and the link catalog. Names, pages and icons still come from `Data/Links` at render time.
+A list record is keyed by its owner. An overview's owner is the list itself. A list that a page of one entity shows is owned by that entity, such as a zone for its fish. Each row holds the values of its columns, copied from the record that the same Python producer writes for the entity. Names, pages and icons still come from `Data/Links` at render time, and the list module orders the rows.
 
-An estimated 600 armor rows with stats come to about 120 KB, under the 256 KB part budget. A record that cannot fit fails generation (`split_parts`). The armor list is measured before its slice deploys (D12).
+A large overview is published in groups keyed `<list>/<group>`, and the list module reads every group of its list through `GameData.keys`. Measured on build 27121488, the armor list is about 600 KB of Lua and the weapon list about 255 KB, over the 256 KB part budget. Grouped by slot, the largest group is 129 KB (`weapons/PrimaryOrSecondary`). A page then loads the parts that hold its groups and the link catalog, and never an `ItemsV2` part. A group that cannot fit fails generation (`split_parts`).
 
 Alternatives considered:
 
