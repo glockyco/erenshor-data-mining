@@ -112,6 +112,12 @@ GENERAL: dict[str, dict[str, object]] = {
     BANK: {"kind": "general", "furnitureSet": True},
     BELT: {"kind": "cosmetic", "cosmeticEffect": "belt lamp"},
     "item:mold - box": {"kind": "general"},
+    "item:mold - sword": {
+        "kind": "mold",
+        "ingredients": [{"quantity": 1, "link": {"kind": "item", "stablekey": "item:ore - iron ore"}}],
+    },
+    # A mold that no one can get keeps no recipe in the published facts, so the list has nothing to show.
+    "item:mold - unused": {"kind": "mold"},
     "item:gen - note": {"kind": "general", "assignQuestOnRead": "quest:note"},
 }
 
@@ -130,5 +136,5 @@ def test_an_item_is_in_every_use_list_it_qualifies_for() -> None:
 
     quest_items = [row["item"] for row in records["quest items"]["rows"]]  # type: ignore[index]
     assert quest_items == ["item:furniture - stone bank blueprint", "item:gen - note"]
-    assert [row["item"] for row in records["molds"]["rows"]] == ["item:mold - box"]  # type: ignore[index]
+    assert [row["item"] for row in records["molds"]["rows"]] == ["item:mold - box", "item:mold - sword"]  # type: ignore[index]
     assert [row["cosmeticEffect"] for row in records["cosmetics"]["rows"]] == ["belt lamp"]  # type: ignore[index]

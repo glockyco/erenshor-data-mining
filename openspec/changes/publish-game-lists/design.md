@@ -80,7 +80,7 @@ The list modules hold only their column specs, filters and wording. The existing
 
 | Template | Module | Lists | Filters |
 |---|---|---|---|
-| `Item list` | `Erenshor/ItemList` | weapons, armor, charms, auras, consumables, cosmetics, masks, molds, keys, blueprints, lore, quest items | `class`, `slot`, `type`, `level` range |
+| `Item list` | `Erenshor/ItemList` | weapons, armor, charms, auras, consumables, cosmetics, molds, keys, blueprints, lore, quest items | each list names its own: `class`, `slot`, `type`, `level` range, and `effect` for consumables and cosmetics, such as `effect=Mask` |
 | `Fishing list` | `Erenshor/FishingList` | catches by zone and water, and the bonus catches | `zone` |
 | `Place list` | `Erenshor/PlaceList` | forges, wishing wells, mining nodes with their ores, treasure locations | `zone` |
 | `Character list` | `Erenshor/CharacterList` | NPCs, vendors, fixed simulated players, auction brokers | `zone`, `class` |
@@ -106,7 +106,7 @@ Membership and use come from one Python classifier, which the vendor stock view 
 | auras | kind Aura | the aura spell and its stats, classes |
 | consumables | kind Consumable | the click effect and its duration |
 | cosmetics, masks | kind Cosmetic, masks by their cosmetic effect | the effect |
-| molds | kind Mold | the item it makes and its materials |
+| molds | items with a recipe, and items that smithing upgrades other items with | the item it makes and its materials, one line per material with the slots added up |
 | keys | items that `doors` names | the zones of its doors, how to get it. Needs the item provenance, see below |
 | blueprints | items that a quest requires when the quest rewards a furniture set or makes a vendor sell one | the quest and the furniture sets |
 | lore | items with a book title | the book title and where it lies. Needs the item provenance, see below |
