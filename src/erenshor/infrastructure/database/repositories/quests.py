@@ -128,6 +128,8 @@ class QuestRepository(BaseRepository[Quest]):
                 )
             ]
             turnin_rows: dict[str, dict[str, object]] = {}
+            # The variant row of each rewarded resource and the item that its reward adds.
+            rewarded_rows: dict[str, tuple[dict[str, object], object]] = {}
             variant_quests = {str(row["resource_name"]): str(row["quest_stable_key"]) for row in variants}
             for variant in variants:
                 quest_key = str(variant["quest_stable_key"])
@@ -157,6 +159,7 @@ class QuestRepository(BaseRepository[Quest]):
                         turnin_rows[str(variant["resource_name"])] = row
                 if grants_rewards:
                     row["rewardMethod"] = "item_turnin"
+                    rewarded_rows[str(variant["resource_name"])] = (row, variant["item_on_complete_stable_key"])
                 item_rewards = rewards.get((quest_key, str(variant["resource_name"])), [])
                 if item_rewards:
                     outcomes = {(fact.item_stable_key, self._reward_quantity(fact)) for fact in item_rewards}
@@ -232,6 +235,11 @@ class QuestRepository(BaseRepository[Quest]):
                         "quantity": int(use.quantity_min),
                     }
                 )
+                # The trade takes the required items and then adds ItemOnComplete, so an
+                # item reward that the turn-in also asks for comes back to the player.
+                rewarded, reward_item = rewarded_rows[str(use.variant_key)]
+                if reward_item == use.item_stable_key:
+                    rewarded["returnsItem"] = reward_item
 
             self._add_panel_sources(panels, routes, acquisitions, turnin_rows)
             return panels

@@ -169,6 +169,33 @@ def test_requirements_rewards_and_flags_stay_with_each_resource(panel_db: tuple[
     assert {"type": "faction", "variant": "Resource A", "faction": "faction:one", "amount": -4} in rows["quest:one"]
 
 
+def test_a_turnin_that_rewards_an_item_it_takes_gives_it_back(panel_db: tuple[Writer, QuestRepository]) -> None:
+    writer, repo = panel_db
+    writer.insert_quest_variants(
+        [
+            _variant("Returns", xp_on_complete=250, item_on_complete_stable_key="item:bag"),
+            _variant("Keeps", item_on_complete_stable_key="item:belt"),
+        ]
+    )
+    writer.insert_quest_required_items(
+        [
+            {"quest_variant_resource_name": resource, "required_slot": slot, "item_stable_key": item, "quantity": 1}
+            for resource, slot, item in (
+                ("Returns", 0, "item:eye"),
+                ("Returns", 1, "item:bag"),
+                ("Keeps", 0, "item:eye"),
+            )
+        ]
+    )
+    _turnin(writer)
+    variants = {row["variant"]: row for row in _panel_rows(writer, repo)["quest:one"] if row["type"] == "variant"}
+    # The player ends with the bag they brought, so it is no item reward.
+    assert variants["Returns"]["returnsItem"] == "item:bag"
+    assert "item" not in variants["Returns"]
+    assert "returnsItem" not in variants["Keeps"]
+    assert variants["Keeps"]["item"] == "item:belt"
+
+
 def test_dialog_gates_remain_on_their_routes_not_on_named_variants(panel_db: tuple[Writer, QuestRepository]) -> None:
     writer, repo = panel_db
     writer.insert_quest_variants([_variant("Resource A"), _variant("Resource B")])

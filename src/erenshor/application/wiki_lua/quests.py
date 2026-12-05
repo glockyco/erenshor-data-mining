@@ -123,6 +123,12 @@ QUESTS = DataView(
         ViewField(
             "unlocksItem", "reference", "Item that completion makes available to configured vendors.", optional=True
         ),
+        ViewField(
+            "returnsItem",
+            "reference",
+            "Required item that the turn-in takes and then gives back, one of it, as its item reward.",
+            optional=True,
+        ),
         ViewField("faction", "reference", "Faction affected by this resource.", optional=True),
         ViewField("amount", "integer", "Signed faction change for this resource.", optional=True),
         ViewField("quest", "reference", "Other active quest completed by this resource.", optional=True),
@@ -165,6 +171,7 @@ _REFERENCE_KINDS = {
     "item": "item",
     "nextQuest": "quest",
     "unlocksItem": "item",
+    "returnsItem": "item",
     "faction": "faction",
     "quest": "quest",
     "zones": "zone",
