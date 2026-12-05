@@ -3701,17 +3701,17 @@
       "reason": "Disambiguate from Daggerhart Ancestral Coin item"
     },
     "quest:inteltokilkay": {
-      "wiki_page_name": "Sivakayan Intel for Kilkay",
+      "wiki_page_name": "Sivakayan Intel for Kilkay (1)",
       "display_name": "Sivakayan Intel for Kilkay (1)",
       "image_name": "Sivakayan Intel for Kilkay (1)"
     },
     "quest:inteltokilkay2": {
-      "wiki_page_name": "Sivakayan Intel for Kilkay",
+      "wiki_page_name": "Sivakayan Intel for Kilkay (2)",
       "display_name": "Sivakayan Intel for Kilkay (2)",
       "image_name": "Sivakayan Intel for Kilkay (2)"
     },
     "quest:inteltokilkay3": {
-      "wiki_page_name": "Sivakayan Intel for Kilkay",
+      "wiki_page_name": "Sivakayan Intel for Kilkay (3)",
       "display_name": "Sivakayan Intel for Kilkay (3)",
       "image_name": "Sivakayan Intel for Kilkay (3)"
     },
@@ -3780,53 +3780,49 @@
       "reason": null
     },
     "quest:solunascelestialblade1": {
-      "wiki_page_name": "Soluna's Celestial Blade",
+      "wiki_page_name": "Soluna's Celestial Blade - Part 2",
       "display_name": "Soluna's Celestial Blade - Part 2",
       "image_name": "Soluna's Celestial Blade - Part 2",
       "mapping_type": "custom",
       "reason": null
     },
     "quest:solunascelestialblade2": {
-      "wiki_page_name": "Soluna's Celestial Blade",
+      "wiki_page_name": "Soluna's Celestial Blade - Part 3",
       "display_name": "Soluna's Celestial Blade - Part 3",
       "image_name": "Soluna's Celestial Blade - Part 3",
       "mapping_type": "custom",
       "reason": null
     },
     "quest:soulgemleah": {
-      "wiki_page_name": "Aragath's Imprisonment",
+      "wiki_page_name": "Capture Leah's Soul",
       "display_name": "Capture Leah's Soul",
       "image_name": "Capture Leah's Soul",
       "mapping_type": "custom",
-      "reason": "Giving Leah's Soul Gem to the corresponding Watchlight is a soul-capture substep of the Aragath's Imprisonment walkthrough. Keep its distinct quest identity on that shared page.",
-      "is_wiki_generated": 0,
+      "reason": "The game's quest log lists it as its own quest, so it has its own page.",
       "is_map_visible": 1
     },
     "quest:soulgemposta": {
-      "wiki_page_name": "Aragath's Imprisonment",
+      "wiki_page_name": "Capture Posta's Soul",
       "display_name": "Capture Posta's Soul",
       "image_name": "Capture Posta's Soul",
       "mapping_type": "custom",
-      "reason": "Giving Posta's Soul Gem to the corresponding Watchlight is a soul-capture substep of the Aragath's Imprisonment walkthrough. Keep its distinct quest identity on that shared page.",
-      "is_wiki_generated": 0,
+      "reason": "The game's quest log lists it as its own quest, so it has its own page.",
       "is_map_visible": 1
     },
     "quest:soulgemrevid": {
-      "wiki_page_name": "Aragath's Imprisonment",
+      "wiki_page_name": "Capture Revid's Soul",
       "display_name": "Capture Revid's Soul",
       "image_name": "Capture Revid's Soul",
       "mapping_type": "custom",
-      "reason": "Giving Revid's Soul Gem to the corresponding Watchlight is a soul-capture substep of the Aragath's Imprisonment walkthrough. Keep its distinct quest identity on that shared page.",
-      "is_wiki_generated": 0,
+      "reason": "The game's quest log lists it as its own quest, so it has its own page.",
       "is_map_visible": 1
     },
     "quest:soulgemstalzo": {
-      "wiki_page_name": "Aragath's Imprisonment",
+      "wiki_page_name": "Capture Stalzo's Soul",
       "display_name": "Capture Stalzo's Soul",
       "image_name": "Capture Stalzo's Soul",
       "mapping_type": "custom",
-      "reason": "Giving Stalzo's Soul Gem to the corresponding Watchlight is a soul-capture substep of the Aragath's Imprisonment walkthrough. Keep its distinct quest identity on that shared page.",
-      "is_wiki_generated": 0,
+      "reason": "The game's quest log lists it as its own quest, so it has its own page.",
       "is_map_visible": 1
     },
     "quest:theduskenlightritual": {
@@ -3841,21 +3837,21 @@
       "display_name": "The Lost Soul Pt. 1",
       "image_name": "The Lost Soul Pt. 1",
       "mapping_type": "custom",
-      "reason": "Map all Lost Soul quest parts to same page"
+      "reason": "The game names it The Lost Soul. The display name tells it apart from Parts 2 and 3."
     },
     "quest:thelostsoul2": {
-      "wiki_page_name": "The Lost Soul",
+      "wiki_page_name": "The Lost Soul Pt. 2",
       "display_name": "The Lost Soul Pt. 2",
       "image_name": "The Lost Soul Pt. 2",
       "mapping_type": "custom",
-      "reason": "Map all Lost Soul quest parts to same page"
+      "reason": "The game's quest log lists it as its own quest, so it has its own page."
     },
     "quest:thelostsoul3": {
-      "wiki_page_name": "The Lost Soul",
+      "wiki_page_name": "The Lost Soul Pt. 3",
       "display_name": "The Lost Soul Pt. 3",
       "image_name": "The Lost Soul Pt. 3",
       "mapping_type": "custom",
-      "reason": "Map all Lost Soul quest parts to same page"
+      "reason": "The game's quest log lists it as its own quest, so it has its own page."
     },
     "quest:whereswyland": {
       "wiki_page_name": "Whispers of Wyland",
@@ -3884,11 +3880,11 @@
       "reason": "Part 1 takes the page Wishlan's Hope (Quest), so Part 2 keeps its game name on its own page."
     },
     "quest:wyland's note": {
-      "wiki_page_name": "Whispers of Wyland",
+      "wiki_page_name": "Wyland's Note",
       "display_name": "Wyland's Note",
       "image_name": "Wyland's Note",
       "mapping_type": "custom",
-      "reason": "Distinct display name; shares wiki page with Whispers of Wyland"
+      "reason": "The game's quest log lists it as its own quest, so it has its own page."
     },
     "skill:archery - envenomed arrow": {
       "wiki_page_name": "Envenomed Arrow",
