@@ -50,14 +50,19 @@ local MOD_SUFFIX = { lifesteal = "%", haste = "%" }
 
 -- What the spell does to its target besides damage and healing, one line each: its stat modifiers in game
 -- order, each as "Name +N" with its colored sign, then the damage it absorbs, its resonance and the proc it
--- adds. Mana is "Mana Regen", and is left out when the spell restores mana by level instead.
+-- adds. Mana is "Mana Regen". The game adds LevelScaledManaRestoration times the player's level to it
+-- (ItemInfoWindow.cs), so a spell with that scale shows it as "+1.5 × level".
 function Common.effectLines(spell)
 	local lines = {}
+	local manaScale = Common.num(spell.levelScaledManaRestoration)
 	for _, mod in ipairs(Common.STAT_MODS) do
-		if
-			Common.num(spell[mod.key]) ~= 0
-			and (mod.key ~= "mana" or not Common.truthy(spell.levelScaledManaRestoration))
-		then
+		if mod.key == "mana" and manaScale ~= 0 then
+			local base = Common.num(spell.mana)
+			lines[#lines + 1] = 'Mana Regen <span class="item-spell-positive">+'
+				.. (base ~= 0 and (base .. " + ") or "")
+				.. manaScale
+				.. " × level</span>"
+		elseif Common.num(spell[mod.key]) ~= 0 then
 			local name = mod.key == "mana" and "Mana Regen" or mod.label
 			lines[#lines + 1] = name
 				.. " "

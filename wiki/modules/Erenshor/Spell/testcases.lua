@@ -84,7 +84,11 @@ function p.run()
 		"Armor Penetration ",
 		"details omit spellbook-only armor penetration"
 	)
-	assertNotContains(minorTooltip, "Mana Regen ", "details omit viewer-scaled mana restoration")
+	assertContains(
+		minorTooltip,
+		'Mana Regen <span class="item-spell-positive">+1.5 × level</span>',
+		"details show level-scaled mana restoration per level"
+	)
 	assertContains(minorTooltip, "25% chance to proc", "spell tooltip includes added proc chance")
 	assertContains(
 		Tooltip.renderPage({ stableKey = "spell:ward", name = "Ward", shieldAmount = 20 }),
