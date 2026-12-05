@@ -214,6 +214,18 @@ function p.run()
 		"erenshor-quest-step-map",
 		"an identity the map does not show has no map link"
 	)
+	local gated = QuestData.renderStep({
+		stablekey = "quest:a skeleton eye for alyssa fearnon",
+		title = "Buy a sleeve",
+		sources = "item:arm - 19  - ancient guardian sleeve",
+	})
+	contains(gated, 'data-erenshor-predicate="room_furnished"', "a source says who can use it")
+	absent(
+		gated,
+		'data-erenshor-predicate="item_held"',
+		"a condition of the operation stays on the item page"
+	)
+	contains(gated, "See all sources", "the item page lists what the step leaves out")
 	step.dialogue = "turnin"
 	local turnin = QuestData.renderStep(step)
 	contains(turnin, "You found the eye!<br>Here is your belt.", "turn-in dialogue")

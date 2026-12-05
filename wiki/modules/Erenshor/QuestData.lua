@@ -955,6 +955,7 @@ local function sourceRows(key, rows, zone)
 	local distances = zoneDistances(zone and { zone } or routeZones(rows))
 	local candidates, ordered = {}, {}
 	local more = false
+	local Provenance = require("Module:Erenshor/ItemData/Provenance")
 	for _, fact in ipairs(GameData.sources(key)) do
 		local nearest, distance = nil, math.huge
 		for _, place in ipairs(fact.place_set_key and GameData.places(fact.place_set_key) or {}) do
@@ -971,8 +972,23 @@ local function sourceRows(key, rows, zone)
 			end
 			more = more or (place.conditions and place.conditions[1] ~= nil)
 		end
+		-- A source that only some players can use says so, such as a vendor who sells the item
+		-- after a quest. Conditions of other phases stay on the item page, and a quest reward
+		-- names its quest, whose page lists the items it takes.
+		local available = {}
+		for _, gate in ipairs(fact.conditions or {}) do
+			if (gate.phase or "availability") ~= "availability" then
+				more = true
+			elseif gate.gate_key ~= "turnin_items" then
+				available[#available + 1] = gate
+			end
+		end
+		local requires = #available > 0 and Provenance.conditions(available, fact) or ""
 		local source = fact.source_stable_key
-		local id = fact.kind .. "|" .. tostring(source or "") .. "|" .. tostring(nearest or "")
+		local id = table.concat(
+			{ fact.kind, tostring(source or ""), tostring(nearest or ""), requires },
+			"|"
+		)
 		local row = {
 			id = id,
 			kind = fact.kind,
@@ -981,17 +997,17 @@ local function sourceRows(key, rows, zone)
 			distance = distance,
 			chance = fact.probability_min or 0,
 			chanceMax = fact.probability_max,
+			requires = requires,
 		}
 		if not candidates[id] or sourceOrder(row, candidates[id]) then
 			candidates[id] = row
 		end
-		more = more or (fact.conditions and fact.conditions[1] ~= nil)
 	end
 	for _, choice in pairs(candidates) do
 		ordered[#ordered + 1] = choice
 	end
 	table.sort(ordered, sourceOrder)
-	local identity = require("Module:Erenshor/ItemData/Provenance").identity
+	local identity = Provenance.identity
 	-- Sources that read the same apart from a known chance are one line with the range of their
 	-- chances, such as two enemies of one name in one zone.
 	local merged, byPlace = {}, {}
@@ -1001,6 +1017,7 @@ local function sourceRows(key, rows, zone)
 			visibleSourceIdentity(row.source),
 			visibleSourceIdentity(row.zone),
 			row.chance > 0 and "chance" or "",
+			row.requires,
 		}, "|")
 		local first = byPlace[place]
 		if first then
@@ -1015,7 +1032,10 @@ local function sourceRows(key, rows, zone)
 	local shown, seen = {}, {}
 	for _, row in ipairs(merged) do
 		row.chance, row.chanceMax = row.low, row.high
-		local signature = sourceText(row, visibleSourceIdentity)
+		local function described(text)
+			return text and (row.requires ~= "" and (text .. " " .. row.requires) or text)
+		end
+		local signature = described(sourceText(row, visibleSourceIdentity))
 		if not signature then
 			more = true
 		elseif not seen[signature] then
@@ -1025,8 +1045,8 @@ local function sourceRows(key, rows, zone)
 			end
 			seen[signature] = true
 			row.signature = signature
-			row.text = sourceText(row, identity)
-			row.manyText = sourceText(row, identity, true)
+			row.text = described(sourceText(row, identity))
+			row.manyText = described(sourceText(row, identity, true))
 			shown[#shown + 1] = row
 		end
 	end
