@@ -48,6 +48,9 @@ The infobox says which quests and locked areas the quest requires and opens, and
 - Name an item with its link in every step that loots, buys or gives it. A short form such as "the journal" works only after the full name in the same step. When the item shares its name with the quest, add what it is: "the journal Wishlan's Hope". Count items by their name too: "Passages 1 to 4", not "all four passages".
 - Write as players talk: kill, spawn, respawn, despawn, drop rate, quest log, "if you don't already have one". Avoid formal words such as "defeat", "carry", "absent" or "receive".
 - Leave out sentences that only point at a list the step already shows, such as "the item page lists other sources". When a step shows a source list, the text says where to look ("enemies in the church can drop it") and the list names the sources. Naming them in both places repeats them, and the text can disagree with the list's nearest zone.
+- Leave out quest bookkeeping that the infobox already shows, such as "the quest starts and completes with this trade" or "which starts [quest]". Link the next quest where the story leads there: "sends you to Lucian in [The Loss Stone Pt. 2]".
+- Give the numbers a player acts on, not the code's mechanics. "Stay in its sight for about 13 seconds" helps. A timer that "runs back down three times as fast" retells the script.
+- Write the lead as a plain statement of who wants what and where. Leave out dramatic teasers such as "and that wakes something in its keeper".
 
 ## Review and publish
 
