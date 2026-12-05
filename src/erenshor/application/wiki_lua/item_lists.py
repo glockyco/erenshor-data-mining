@@ -66,7 +66,7 @@ class ItemUses:
     def from_facts(
         cls,
         facts: Mapping[str, Record],
-        conditions: Mapping[str, Mapping[str, list]],
+        conditions: Mapping[str, Mapping[str, Sequence[object]]],
         quest_items: Sequence[ProgressionQuestItem] = (),
     ) -> ItemUses:
         """Read the published facts and the quest items of the progression graph.
@@ -222,7 +222,7 @@ def _standard_stats(record: Record) -> Mapping[str, object] | None:
 def item_list_records(
     items: Mapping[str, Record],
     facts: Mapping[str, Record],
-    conditions: Mapping[str, Mapping[str, list]],
+    conditions: Mapping[str, Mapping[str, Sequence[object]]],
     quest_items: Sequence[ProgressionQuestItem] = (),
 ) -> dict[str, dict[str, object]]:
     """Return the encoded record of each list, or of each group of a grouped list, rows in key order."""
@@ -245,7 +245,7 @@ def item_list_records(
 def item_list_modules(
     items: Mapping[str, Record],
     facts: Mapping[str, Record],
-    conditions: Mapping[str, Mapping[str, list]],
+    conditions: Mapping[str, Mapping[str, Sequence[object]]],
     quest_items: Sequence[ProgressionQuestItem] = (),
     *,
     native_catalog: Mapping[str, Mapping[str, object]],
@@ -284,7 +284,7 @@ def _rows(record: Record, field: str) -> list[Mapping[str, object]]:
     return [row for row in value if isinstance(row, Mapping)] if isinstance(value, list) else []
 
 
-def _required_quests(gates: list) -> list[str]:
+def _required_quests(gates: Sequence[object]) -> list[str]:
     """The quests that a set of conditions requires: each gate with one alternative that needs a quest done."""
     quests: list[str] = []
     for gate in gates:
