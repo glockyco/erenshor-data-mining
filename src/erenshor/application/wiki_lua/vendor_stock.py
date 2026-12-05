@@ -7,7 +7,7 @@ from collections.abc import Collection, Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
 
-from erenshor.application.wiki_lua.item_records import item_kind_label
+from erenshor.application.wiki_lua.item_records import item_type, item_uses
 from erenshor.application.wiki_lua.views import DataView, ViewField, view_module_text
 
 if TYPE_CHECKING:
@@ -66,27 +66,6 @@ class VendorStockRepository(Protocol):
     """Repository method needed for the vendor stock view."""
 
     def get_vendor_stock(self) -> list[VendorStockEntry]: ...
-
-
-def item_type(item: Item, uses: Collection[str], molds: Collection[str]) -> str:
-    """The item's kind, or for a general item what it is for: Mold, Crafting, Quest Item, or Lore.
-
-    ``uses`` holds the kinds of the item's uses in the public view,
-    and ``molds`` the items that smithing upgrades with, such as Mold: An
-    Otherwordly Box, which the game does not flag as a template.
-    """
-    kind = item_kind_label(item)
-    if kind != "General":
-        return kind
-    if item.stable_key in molds:
-        return "Mold"
-    if "crafting_material" in uses or item.fuel_source:
-        return "Crafting"
-    if "quest_requirement" in uses or item.complete_on_read_stable_key or item.assign_quest_on_read_stable_key:
-        return "Quest Item"
-    if item.book_title:
-        return "Lore"
-    return kind
 
 
 def build_vendor_stock_rows(
@@ -150,15 +129,7 @@ def write_vendor_stock_module(
     output_root: Path,
 ) -> Path:
     """Write ``Data/VendorStock.lua`` below an output root."""
-    uses = tuple(public_view.uses())
-    uses_by_item: defaultdict[str, set[str]] = defaultdict(set)
-    for use in uses:
-        uses_by_item[use.item_stable_key].add(use.kind)
-    molds = {
-        use.target_stable_key
-        for use in uses
-        if use.kind == "smithing" and use.mechanic == "upgrade_material" and use.target_stable_key is not None
-    }
+    uses_by_item, molds = item_uses(public_view)
     items_by_key = {item.stable_key: item for item in items}
     rows = build_vendor_stock_rows(repo.get_vendor_stock(), items_by_key, uses_by_item, molds)
     output_path = output_root / "Erenshor" / "Data" / "VendorStock.lua"

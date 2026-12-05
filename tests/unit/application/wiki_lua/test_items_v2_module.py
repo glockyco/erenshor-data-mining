@@ -432,5 +432,7 @@ def test_the_written_files_are_the_generated_modules(tmp_path: Path) -> None:
     )
 
     root = tmp_path / "Erenshor" / "Data"
-    assert {path.relative_to(root).as_posix(): path.read_text(encoding="utf-8") for path in paths} == written
-    assert {"ItemsV2.lua", "ItemProvenanceV2.lua", "Places.lua", "Schema.lua"} <= set(written)
+    files = {path.relative_to(root).as_posix(): path.read_text(encoding="utf-8") for path in paths}
+    # The written files also hold the item lists, which copy the item records.
+    assert {path: text for path, text in files.items() if not path.startswith("ItemLists")} == written
+    assert {"ItemsV2.lua", "ItemProvenanceV2.lua", "Places.lua", "ItemLists.lua"} <= set(files)

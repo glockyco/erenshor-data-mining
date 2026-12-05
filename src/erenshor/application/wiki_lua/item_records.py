@@ -1,8 +1,9 @@
-"""The item record that `Module:Erenshor/Data/ItemsV2` publishes, and the kind and label of an item."""
+"""The item record that `Module:Erenshor/Data/ItemsV2` publishes, and the kind, label and uses of an item."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections import defaultdict
+from collections.abc import Collection, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Protocol
 
 from erenshor.application.wiki_lua.links import class_link_refs, link_ref
@@ -15,6 +16,7 @@ if TYPE_CHECKING:
     from erenshor.domain.entities.item_stats import ItemStats
     from erenshor.domain.value_objects.crafting_recipe import CraftingRecipe
     from erenshor.domain.value_objects.wiki_link import ItemLink
+    from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
 
 
 class ItemDataRepository(Protocol):
@@ -134,6 +136,41 @@ def item_kind_label(item: Item) -> str:
     if item.furniture_set:
         return "Furniture"
     return _item_kind_display(str(item_kind(item)))
+
+
+def item_type(item: Item, uses: Collection[str], molds: Collection[str]) -> str:
+    """The item's kind, or for a general item what it is for: Mold, Crafting, Quest Item, or Lore.
+
+    ``uses`` holds the kinds of the item's uses in the public view,
+    and ``molds`` the items that smithing upgrades with, such as Mold: An
+    Otherwordly Box, which the game does not flag as a template.
+    """
+    kind = item_kind_label(item)
+    if kind != "General":
+        return kind
+    if item.stable_key in molds:
+        return "Mold"
+    if "crafting_material" in uses or item.fuel_source:
+        return "Crafting"
+    if "quest_requirement" in uses or item.complete_on_read_stable_key or item.assign_quest_on_read_stable_key:
+        return "Quest Item"
+    if item.book_title:
+        return "Lore"
+    return kind
+
+
+def item_uses(public_view: ItemPublicViewRepository) -> tuple[dict[str, set[str]], set[str]]:
+    """The kinds of each item's uses, and the items that smithing upgrades with."""
+    uses = tuple(public_view.uses())
+    uses_by_item: defaultdict[str, set[str]] = defaultdict(set)
+    for use in uses:
+        uses_by_item[use.item_stable_key].add(use.kind)
+    molds = {
+        use.target_stable_key
+        for use in uses
+        if use.kind == "smithing" and use.mechanic == "upgrade_material" and use.target_stable_key is not None
+    }
+    return dict(uses_by_item), molds
 
 
 def item_record(

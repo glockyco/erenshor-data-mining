@@ -10,7 +10,8 @@ from tests.unit.application.wiki_lua.fakes import (
     public_use,
 )
 
-from erenshor.application.wiki_lua.vendor_stock import build_vendor_stock_rows, item_type, write_vendor_stock_module
+from erenshor.application.wiki_lua.item_records import item_type
+from erenshor.application.wiki_lua.vendor_stock import build_vendor_stock_rows, write_vendor_stock_module
 from erenshor.domain.value_objects.vendor_stock import VendorStockEntry
 
 _SWORD = make_item(stable_key="item:sword", display_name="Sword", item_value=120, required_slot="Primary")

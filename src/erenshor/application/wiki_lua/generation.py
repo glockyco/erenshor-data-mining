@@ -37,7 +37,7 @@ from erenshor.application.wiki_lua.link_catalog import (
 from erenshor.application.wiki_lua.prerequisites import PrerequisiteRepository, write_prerequisites_modules
 from erenshor.application.wiki_lua.progression import ProgressionDataRepository, write_progression_module
 from erenshor.application.wiki_lua.quests import QuestPanelRepository, write_quests_module
-from erenshor.application.wiki_lua.schema import DATASETS
+from erenshor.application.wiki_lua.schema import DATASETS, write_schema_module
 from erenshor.application.wiki_lua.skills import (
     SkillDataRepository as SkillModuleRepository,
 )
@@ -141,11 +141,12 @@ SPLIT_DATASETS = frozenset(dataset.title for dataset in DATASETS)
 # Top-level data modules generation always writes, in deploy/validation order.
 # Entity shards are discovered during generation rather than included in the dry-run plan.
 TOP_LEVEL_DATA_MODULES: tuple[str, ...] = (
+    "ItemLists.lua",
     "ItemProvenanceV2.lua",
     "ItemsV2.lua",
     "Places.lua",
-    "Schema.lua",
     "Links.lua",
+    "Schema.lua",
     "PageKeys.lua",
     "Spells.lua",
     "Skills.lua",
@@ -263,6 +264,7 @@ def generate_lua_data_modules(
                 part_budget=max_part_bytes,
             ),
             write_links_module(link_entries, staging_root, copies=copies),
+            write_schema_module(staging_root),
             write_page_keys_module(link_entries, staging_root),
             write_spells_module(
                 spell_repo,

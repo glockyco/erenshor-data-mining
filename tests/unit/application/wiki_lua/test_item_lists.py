@@ -1,0 +1,87 @@
+"""The item lists: which items each list holds and the column values of their rows."""
+
+from __future__ import annotations
+
+import pytest
+
+from erenshor.application.wiki_lua.item_lists import item_list_modules, item_list_records
+
+BUCKLER = "item:secondary - 1 - old buckler"
+LUTE = "item:weap - 10 - lute"
+HELM = "item:head - 5 - helm"
+
+ITEMS: dict[str, dict[str, object]] = {
+    BUCKLER: {
+        "kind": "weapon",
+        "slot": "Secondary",
+        "shield": True,
+        "wand": False,
+        "bow": False,
+        "itemLevel": 1,
+        "damage": 0,
+        "effects": [{"kind": "weaponProc", "spellKey": "spell:bash", "trigger": "Bash", "chance": 5}],
+        "stats": [
+            {"quality": "Blessed", "ac": 9},
+            {"quality": "Standard", "ac": 6},
+        ],
+        "classLinks": [{"kind": "class", "stablekey": "class:paladin"}],
+    },
+    LUTE: {
+        "kind": "weapon",
+        "slot": "Primary",
+        "weaponType": "OneHandMelee",
+        "shield": False,
+        "itemLevel": 10,
+        "damage": 7,
+        "weaponDelay": 2.0,
+        "harmonyMod": 1.5,
+        "dissonanceMod": 0.5,
+    },
+    HELM: {"kind": "armor", "slot": "Head", "itemLevel": 5, "stats": [{"quality": "Standard", "ac": 3}]},
+    "item:gen - stone": {"kind": "general"},
+}
+
+
+def test_shields_are_weapons_and_lists_group_by_slot() -> None:
+    records = item_list_records(ITEMS)
+
+    assert sorted(records) == ["armor/Head", "weapons/Primary", "weapons/Secondary"]
+    assert [row["item"] for row in records["weapons/Secondary"]["rows"]] == [BUCKLER]  # type: ignore[index]
+
+
+def test_a_row_copies_its_record_and_keeps_only_the_standard_stats() -> None:
+    [buckler] = item_list_records(ITEMS)["weapons/Secondary"]["rows"]  # type: ignore[misc]
+
+    assert buckler == {
+        "item": BUCKLER,
+        "slot": "Secondary",
+        "shield": True,
+        "itemLevel": 1,
+        "damage": 0,
+        "effects": [{"kind": "weaponProc", "spellKey": "spell:bash", "trigger": "Bash", "chance": 5}],
+        "stats": {"quality": "Standard", "ac": 6},
+        "classes": ["class:paladin"],
+    }
+
+
+def test_harmony_and_dissonance_appear_only_on_instruments() -> None:
+    [lute] = item_list_records(ITEMS)["weapons/Primary"]["rows"]  # type: ignore[misc]
+    [helm] = item_list_records(ITEMS)["armor/Head"]["rows"]  # type: ignore[misc]
+
+    assert (lute["harmonyMod"], lute["dissonanceMod"]) == (1.5, 0.5)
+    assert "harmonyMod" not in helm
+
+
+def test_an_equippable_item_without_a_slot_fails() -> None:
+    with pytest.raises(ValueError, match="item:weap - x has no slot to group the weapons list by"):
+        item_list_records({"item:weap - x": {"kind": "weapon"}})
+
+
+def test_a_part_names_the_keys_that_have_no_page() -> None:
+    known = frozenset({BUCKLER, LUTE, HELM, "spell:bash"})
+    catalog: dict[str, dict[str, object]] = {key: {"name": key, "page": key} for key in known}
+    catalog["class:paladin"] = {"name": "Paladin"}
+
+    modules = item_list_modules(ITEMS, native_catalog=catalog, known_keys=known, part_budget=100_000)
+
+    assert any('["class:paladin"] = "Paladin"' in text for path, text in modules.items() if "/" in path)

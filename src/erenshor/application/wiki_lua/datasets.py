@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 from erenshor.application.wiki_lua.lua_writer import module_text
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Collection, Iterator, Mapping
+    from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 
 # One line of plain text, which a renderer shows as it is.
 TEXT = "text"
@@ -243,18 +243,23 @@ def dataset_modules(
     budget: int,
     *,
     known_keys: Collection[str],
+    catalog: Mapping[str, Mapping[str, object]] | None = None,
     part: Callable[[dict[str, dict[str, object]]], dict[str, object]] | None = None,
     index: Mapping[str, object] | None = None,
 ) -> dict[str, str]:
     """Return the index and the parts of a dataset by module path.
 
-    `part` adds the shared tables of a part to its records, and `index` adds tables to the index. Every
-    stable key of a part must be in `known_keys`, the link catalog, or in the part's own `names`.
+    `part` adds the shared tables of a part to its records, and `index` adds tables to the index. With a
+    `catalog` of native identities, each part's `names` holds the names of every key of its records and
+    shared tables that has no page. Every stable key of a part must be in `known_keys`, the link catalog,
+    or in the part's own `names`.
     """
 
     def render(rows: dict[str, dict[str, object]]) -> str:
         ordered = dict(sorted(rows.items()))
         tables = part(ordered) if part else {}
+        if catalog is not None:
+            tables["names"] = names_without_page(_part_keys(dataset, ordered, tables), catalog)
         _check_keys(dataset, ordered, tables, known_keys)
         return module_text({"byKey": ordered} | tables)
 
@@ -264,6 +269,20 @@ def dataset_modules(
         {"version": dataset.version, "byKey": routes} | dict(index or {})
     )
     return modules
+
+
+def _part_keys(
+    dataset: Dataset, rows: Mapping[str, Mapping[str, object]], tables: Mapping[str, object]
+) -> Iterator[str]:
+    """Every stable key and identity of a part's records and of its shared tables."""
+    for row in rows.values():
+        yield from dataset.record.keys(row)
+    for shared in dataset.shared:
+        table = tables.get(shared.name, {})
+        if isinstance(shared.type, Record) and isinstance(table, dict):
+            for value in table.values():
+                for record in _records(value, shared.lists):
+                    yield from shared.type.keys(record)
 
 
 def _check_keys(
@@ -314,3 +333,30 @@ def header(dataset: Dataset) -> str:
         if isinstance(shared.type, Record):
             lines += [f"--   {path} ({type_name(field)}): {field.meaning}" for path, field in fields_of(shared.type)]
     return "\n".join(lines) + "\n"
+
+
+# The kinds of stable key that name something a page can show by name.
+NAMED_KINDS = frozenset({"item", "character", "quest", "zone", "class", "faction", "spell", "skill", "stance"})
+
+
+def names_without_page(keys: Iterable[str], catalog: Mapping[str, Mapping[str, object]]) -> dict[str, str]:
+    """The names of the keys that have no page, which the link catalog therefore lacks.
+
+    `catalog` holds every native identity with its name and, when it has one, its page. A key of a named
+    kind that the catalog lacks, or that has no name, fails.
+    """
+    names: dict[str, str] = {}
+    for key in sorted(set(keys)):
+        if key.partition(":")[0] not in NAMED_KINDS:
+            continue
+        entry = catalog.get(key)
+        if entry is None:
+            raise DatasetError(f"unknown native identity {key!r}")
+        name, page = entry.get("name"), entry.get("page")
+        if not isinstance(name, str) or not name:
+            raise DatasetError(f"{key}: missing name")
+        if page is None:
+            names[key] = name
+        elif not isinstance(page, str) or not page:
+            raise DatasetError(f"{key}: invalid page")
+    return names

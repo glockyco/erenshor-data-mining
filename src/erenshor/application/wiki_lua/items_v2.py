@@ -12,19 +12,15 @@ from dataclasses import asdict, dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from erenshor.application.wiki_lua.datasets import dataset_modules
+from erenshor.application.wiki_lua.item_lists import item_list_modules
 from erenshor.application.wiki_lua.item_records import ItemDataRepository, item_kind, item_record
-from erenshor.application.wiki_lua.lua_writer import module_text
 from erenshor.application.wiki_lua.schema import (
     GATE,
-    ITEM,
-    ITEM_FACTS,
     ITEM_PROVENANCE,
     ITEMS,
     PARAMETER,
     PLACES,
-    schema_data,
 )
-from erenshor.application.wiki_lua.views import native_reference
 from erenshor.domain.value_objects.wiki_filename import picture_file_title
 from erenshor.shared.game_constants import ticks_to_seconds
 
@@ -36,9 +32,6 @@ if TYPE_CHECKING:
     from erenshor.domain.value_objects.item_public_view import ItemStatus, PublicCondition, PublicSource, PublicUse
     from erenshor.infrastructure.content_lifecycle import ContentLifecycle, LifecyclePage
     from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
-
-# The kinds of stable key that name something a page can show by name.
-NAMED_KINDS = frozenset({"item", "character", "quest", "zone", "class", "faction", "spell", "skill", "stance"})
 
 
 class CompleteItemDataRepository(ItemDataRepository, Protocol):
@@ -89,24 +82,6 @@ def gates(conditions: Iterable[PublicCondition]) -> list[dict[str, object]]:
 
 def _condition_id(encoded: list[dict[str, object]]) -> str:
     return hashlib.sha256(json.dumps(encoded, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
-
-
-def _names(keys: Iterable[str], catalog: Mapping[str, Mapping[str, object]]) -> dict[str, str]:
-    """The names of the keys that have no page, which the link catalog therefore lacks."""
-    names: dict[str, str] = {}
-    for key in sorted(set(keys)):
-        kind = key.partition(":")[0]
-        if kind not in NAMED_KINDS:
-            continue
-        reference = native_reference(key, catalog, kind=kind)
-        name = reference["name"]
-        if not isinstance(name, str) or not name:
-            raise ValueError(f"{key}: missing name")
-        if "page" not in reference:
-            names[key] = name
-        elif not isinstance(reference["page"], str) or not reference["page"]:
-            raise ValueError(f"{key}: invalid page")
-    return names
 
 
 def _effects(item: Item) -> list[dict[str, object]]:
@@ -334,10 +309,16 @@ def item_dataset_modules(
 ) -> dict[str, str]:
     """Return every module of the item datasets and of the published declarations by path."""
     data = build_item_datasets(item_repo, public_view, class_display_names=class_display_names, lifecycle=lifecycle)
+    return _dataset_modules(data, native_catalog=native_catalog, known_keys=known_keys, part_budget=part_budget)
 
-    def item_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
-        return {"names": _names((key for row in rows.values() for key in ITEM.keys(row)), native_catalog)}
 
+def _dataset_modules(
+    data: ItemDatasets,
+    *,
+    native_catalog: Mapping[str, Mapping[str, object]],
+    known_keys: Collection[str],
+    part_budget: int,
+) -> dict[str, str]:
     def facts_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
         sets = {id_: gates_ for key in rows for id_, gates_ in data.conditions[key].items()}
         mechanics = {
@@ -346,30 +327,24 @@ def item_dataset_modules(
             for fact in (*_rows(row, "sources"), *_rows(row, "usages"))
             if "mechanic" in fact
         }
-        keys = [key for row in rows.values() for key in ITEM_FACTS.keys(row)]
-        keys += [key for gates_ in sets.values() for gate in gates_ for key in GATE.keys(gate)]
         return {
             "conditions": dict(sorted(sets.items())),
             "mechanism_parameters": {
                 mechanic: data.parameters[mechanic] for mechanic in sorted(mechanics) if data.parameters[mechanic]
             },
-            "names": _names(keys, native_catalog),
         }
 
-    def places_part(rows: dict[str, dict[str, object]]) -> dict[str, object]:
-        return {"names": _names((key for row in rows.values() for key in PLACES.record.keys(row)), native_catalog)}
-
-    modules = dataset_modules(ITEMS, data.items, part_budget, known_keys=known_keys, part=item_part)
+    modules = dataset_modules(ITEMS, data.items, part_budget, known_keys=known_keys, catalog=native_catalog)
     modules |= dataset_modules(
         ITEM_PROVENANCE,
         data.facts,
         part_budget,
         known_keys=known_keys,
+        catalog=native_catalog,
         part=facts_part,
         index={"outcomes": data.outcomes},
     )
-    modules |= dataset_modules(PLACES, data.places, part_budget, known_keys=known_keys, part=places_part)
-    modules["Schema.lua"] = module_text(schema_data())
+    modules |= dataset_modules(PLACES, data.places, part_budget, known_keys=known_keys, catalog=native_catalog)
     return dict(sorted(modules.items()))
 
 
@@ -389,18 +364,14 @@ def write_item_dataset_modules(
     lifecycle: ContentLifecycle | None = None,
     part_budget: int,
 ) -> list[Path]:
-    """Write the item datasets to the generation staging tree."""
-    modules = item_dataset_modules(
-        item_repo,
-        public_view,
-        native_catalog=native_catalog,
-        known_keys=known_keys,
-        class_display_names=class_display_names,
-        lifecycle=lifecycle,
-        part_budget=part_budget,
+    """Write the item datasets and the item lists, which copy their records, to the generation staging tree."""
+    data = build_item_datasets(item_repo, public_view, class_display_names=class_display_names, lifecycle=lifecycle)
+    modules = _dataset_modules(data, native_catalog=native_catalog, known_keys=known_keys, part_budget=part_budget)
+    modules |= item_list_modules(
+        data.items, native_catalog=native_catalog, known_keys=known_keys, part_budget=part_budget
     )
     paths: list[Path] = []
-    for relative, content in modules.items():
+    for relative, content in sorted(modules.items()):
         path = output_root / "Erenshor" / "Data" / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")

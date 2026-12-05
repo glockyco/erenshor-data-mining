@@ -6,6 +6,8 @@ them for the data guide. Source, use, condition and place fields carry the publi
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from erenshor.application.wiki_lua.datasets import (
     BOOLEAN,
     GAME_TEXT,
@@ -20,6 +22,7 @@ from erenshor.application.wiki_lua.datasets import (
     fields_of,
     type_name,
 )
+from erenshor.application.wiki_lua.lua_writer import module_text
 
 LINK = Record(
     "link",
@@ -384,7 +387,36 @@ PREREQUISITES = Dataset(
     ),
     (NAMES,),
 )
-DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES, PREREQUISITES)
+
+# One row of an item list: the values of its columns, from the same item record that ItemsV2 publishes.
+ITEM_LIST_ROW = Record(
+    "item list row",
+    (
+        Field("item", KEY, "The item."),
+        Field("slot", TEXT, "The equipment slot."),
+        Field("weaponType", TEXT, "The weapon type, such as OneHandMelee."),
+        Field("shield", BOOLEAN, "The item is a shield.", default=False),
+        Field("wand", BOOLEAN, "The item is a wand.", default=False),
+        Field("bow", BOOLEAN, "The item is a bow.", default=False),
+        Field("itemLevel", NUMBER, "The item level."),
+        Field("damage", NUMBER, "The weapon damage at Standard quality."),
+        Field("weaponDelay", NUMBER, "The seconds between weapon attacks."),
+        Field("harmonyMod", NUMBER, "The harmony modifier of a Bard instrument."),
+        Field("dissonanceMod", NUMBER, "The dissonance modifier of a Bard instrument."),
+        Field("stats", ITEM_STATS, "The stats at Standard quality."),
+        Field("effects", ITEM_EFFECT, "Every effect of the item with its trigger.", lists=1),
+        Field("classes", KEY, "The classes that can equip the item.", lists=1),
+    ),
+)
+ITEM_LISTS = Dataset(
+    "ItemLists",
+    1,
+    "list and group, such as armor/Head",
+    "The items of each item list with the values of its columns, in groups of one slot each.",
+    Record("item list", (Field("rows", ITEM_LIST_ROW, "The items of the list.", lists=1),)),
+    (NAMES,),
+)
+DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES, PREREQUISITES, ITEM_LISTS)
 
 
 def _fields(record: Record) -> list[dict[str, object]]:
@@ -421,3 +453,11 @@ def schema_data() -> dict[str, object]:
             for dataset in DATASETS
         ]
     }
+
+
+def write_schema_module(output_root: Path) -> Path:
+    """Write ``Data/Schema.lua``, the declarations that the data guide lists, below an output root."""
+    path = output_root / "Erenshor" / "Data" / "Schema.lua"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(module_text(schema_data()), encoding="utf-8")
+    return path
