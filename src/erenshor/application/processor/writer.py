@@ -1249,6 +1249,16 @@ CREATE TABLE progression_prerequisite_links (
     via_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
     PRIMARY KEY (node_stable_key, prerequisite_stable_key, relation, via_stable_key)
 ) WITHOUT ROWID;
+-- The items that every way of doing a quest needs, down to its nearest prerequisites, with the
+-- relation and the node of each use, such as a ring that casts a spell.
+CREATE TABLE progression_quest_items (
+    quest_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    item_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    relation TEXT NOT NULL,
+    user_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    PRIMARY KEY (quest_stable_key, item_stable_key, relation, user_stable_key)
+) WITHOUT ROWID;
+CREATE INDEX progression_quest_items_item_idx ON progression_quest_items(item_stable_key);
 -- For each quest in order: the quests that it requires, directly or through other quests,
 -- the quest itself, and the quests after it for as long as exactly one requires the last.
 CREATE TABLE progression_quest_chains (

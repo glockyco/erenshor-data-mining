@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-PROGRESSION_SCHEMA_VERSION = 6
+PROGRESSION_SCHEMA_VERSION = 7
 # A need with one of these relations holds while its target is not done. The
 # target is no prerequisite, so it adds no tier and no step to a first-way route.
 UNMET_RELATIONS = frozenset({"quest not done"})
@@ -52,6 +52,20 @@ class ProgressionPrerequisite:
     stable_key: str
     alternative: int
     links: tuple[ProgressionLink, ...]
+
+
+@dataclass(frozen=True)
+class ProgressionQuestItem:
+    """An item that every way of doing a quest needs, and one use of it on the way.
+
+    ``relation`` and ``user_stable_key`` are the need that uses the item, such as
+    "casts" by the spell that the item casts, or "required item" by the quest itself.
+    """
+
+    quest_stable_key: str
+    item_stable_key: str
+    relation: str
+    user_stable_key: str
 
 
 @dataclass(frozen=True)

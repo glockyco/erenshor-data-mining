@@ -222,6 +222,8 @@ class ProgressionBuilder:
         self.prerequisite_choices: dict[str, tuple[tuple[str, ...], ...]] = {}
         self.prerequisite_links: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
         self.chains: dict[str, tuple[str, ...]] = {}
+        # For each quest, the items that every way of doing it needs, each with how and where it is used.
+        self.quest_items: dict[str, dict[str, frozenset[tuple[str, str]]]] = {}
         self.facts: dict[tuple[str, str], set[str]] = defaultdict(set)
         self.scenes = {row["scene_name"]: row["stable_key"] for row in self.rows("zones")}
         self.characters = {row["stable_key"]: row for row in self.rows("characters")}
@@ -1443,6 +1445,60 @@ class ProgressionBuilder:
                 if (anchor, other) not in self.prerequisite_links:
                     raise _error(anchor, "prerequisites", f"no need leads to {other}")
 
+    def derive_quest_items(self) -> None:
+        """Name, for each quest, the items that every way of doing it needs and how each is used.
+
+        The walk follows the quest's needs down to the nearest quests and locked zones,
+        which have their own items, as derive_prerequisites does. An item counts when a
+        node on the way needs it, for example a ring that casts the storm that frees a
+        boss who drops a required item. An item that only some ways need is left out.
+        """
+        anchors = {
+            node for node, kind in self.kinds.items() if kind == "quest" or (kind == "zone" and node in self.milestones)
+        }
+        usable = {
+            node: [way for key, way in sorted(ways.items()) if (node, key) in self.ranks]
+            for node, ways in self.ways.items()
+        }
+        found: dict[str, dict[str, frozenset[tuple[str, str]]]] = {}
+
+        def of_way(node: str, way: Way) -> dict[str, frozenset[tuple[str, str]]] | None:
+            items: dict[str, frozenset[tuple[str, str]]] = {}
+            for need in way:
+                target = need.need_stable_key
+                if target is None or need.relation in UNMET_RELATIONS or need.advisory:
+                    continue
+                if self.kinds.get(target) == "item":
+                    items[target] = items.get(target, frozenset()) | {(need.relation, node)}
+                if target in anchors:
+                    continue
+                below = found.get(target)
+                if below is None:
+                    return None
+                for item, uses in below.items():
+                    items[item] = items.get(item, frozenset()) | uses
+            return items
+
+        def of_node(node: str) -> dict[str, frozenset[tuple[str, str]]] | None:
+            results = [result for way in usable[node] if (result := of_way(node, way)) is not None]
+            if not results:
+                return None
+            shared = frozenset.intersection(*(frozenset(result) for result in results))
+            return {item: frozenset().union(*(result[item] for result in results)) for item in shared}
+
+        # As in derive_prerequisites, the least fixed point keeps only derivations that end.
+        changed = True
+        while changed:
+            changed = False
+            for node in sorted(usable):
+                result = of_node(node)
+                if result is not None and found.get(node) != result:
+                    found[node] = result
+                    changed = True
+        for node in sorted(anchors):
+            if self.kinds[node] == "quest" and found.get(node):
+                self.quest_items[node] = found[node]
+
     def derive_chains(self) -> None:
         """Record for each quest the way to it and the line of quests after it.
 
@@ -1491,6 +1547,7 @@ class ProgressionBuilder:
         self.mark_milestones()
         self.order()
         self.derive_prerequisites()
+        self.derive_quest_items()
         self.derive_chains()
 
     def write(self) -> None:
@@ -1500,6 +1557,7 @@ class ProgressionBuilder:
         conn = self.connection
         for table in (
             "progression_quest_chains",
+            "progression_quest_items",
             "progression_prerequisite_links",
             "progression_prerequisites",
             "progression_way_facts",
@@ -1572,6 +1630,15 @@ class ProgressionBuilder:
                 (node, other, *link)
                 for (node, other), links in sorted(self.prerequisite_links.items())
                 for link in sorted(links)
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO progression_quest_items VALUES (?,?,?,?)",
+            [
+                (quest, item, relation, node)
+                for quest, items in sorted(self.quest_items.items())
+                for item, uses in sorted(items.items())
+                for relation, node in sorted(uses)
             ],
         )
         conn.executemany(

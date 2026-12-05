@@ -13,6 +13,7 @@ from erenshor.domain.value_objects.progression import (
     ProgressionNeed,
     ProgressionNode,
     ProgressionPrerequisite,
+    ProgressionQuestItem,
     ProgressionWay,
 )
 from erenshor.infrastructure.database.connection import DatabaseConnection, DatabaseConnectionError
@@ -28,6 +29,7 @@ class ProgressionRepository:
         self._requires: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
         self._opens: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
         self._chains: dict[str, tuple[str, ...]] = {}
+        self._quest_items: tuple[ProgressionQuestItem, ...] = ()
         self._loaded = False
         try:
             with db.connect() as connection:
@@ -125,6 +127,15 @@ class ProgressionRepository:
                     "SELECT * FROM progression_quest_chains ORDER BY quest_stable_key, position"
                 ):
                     chains[row["quest_stable_key"]].append(row["member_stable_key"])
+                quest_items = tuple(
+                    ProgressionQuestItem(*row)
+                    for row in connection.execute(
+                        "SELECT quest_stable_key, item_stable_key, relation, user_stable_key "
+                        "FROM progression_quest_items ORDER BY item_stable_key, quest_stable_key, relation, "
+                        "user_stable_key"
+                    )
+                )
+            self._quest_items = quest_items
             self._chains = {key: tuple(chain) for key, chain in chains.items()}
             self._requires = {key: tuple(value) for key, value in requires.items()}
             self._opens = {key: tuple(value) for key, value in opens.items()}
@@ -167,6 +178,11 @@ class ProgressionRepository:
         """The quests before this quest, the quest and the line after it, in order, or none for a quest alone."""
         self._load()
         return self._chains.get(key, ())
+
+    def quest_items(self) -> tuple[ProgressionQuestItem, ...]:
+        """Every item that every way of doing a quest needs, one row per use, in item and quest order."""
+        self._load()
+        return self._quest_items
 
     def zone_door_keys(self, zone: str) -> tuple[str, ...]:
         """Return the barrier nodes whose door is in this zone."""

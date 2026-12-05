@@ -110,11 +110,13 @@ Membership and use come from one Python classifier, which the vendor stock view 
 | keys | items that `doors` names | the zones of its doors, how to get it. Needs the item provenance, see below |
 | blueprints | items that a quest requires when the quest rewards a furniture set or makes a vendor sell one | the quest and the furniture sets |
 | lore | items with a book title | the book title and where it lies. Needs the item provenance, see below |
-| quest items | items that a quest requires or that start or finish a quest on reading | the quests |
+| quest items | items that every way of a quest needs, from the progression graph, and items that a quest requires or that start or finish a quest on reading | each quest and how it uses the item, such as Casts Invoke Storm. See below |
 
 Spell scrolls and skill books get no item list. The class abilities view of `publish-wiki-data-views` already lists them by class on the class pages and Ability Books.
 
-Effects come from the effect rows of the item record: the proc with its chance and trigger (on attack, on bash for a shield, on cast for a wand, on attack for a bow), the worn effect and the click effect. "How to get it" uses the item provenance and is added after `unify-item-provenance` completes. The hand tables of Charms and Keys and the Lore Items page, which is grouped by where each book lies, tell readers how to get each item, so they stay until the lists can say it too. A list without it would lose what readers use those pages for.
+Effects come from the effect rows of the item record: the proc with its chance and trigger (on attack, on bash for a shield, on cast for a wand, on attack for a bow), the worn effect and the click effect. A quest item is an item that every way of doing a quest needs, not only a hand-in. The progression graph knows the other uses: a ring that casts the storm that frees the boss who drops a required item, a candle that must be carried to open a memory, a charm that must be worn for a faction to talk. The build walks each quest's needs down to its nearest prerequisites, as the prerequisites do, and keeps the items on every way with the relation and the node of each use. An item that only some ways need, such as a key to one of two routes, and an item that only names a clue are left out, because the list tells readers which items to keep. `Module:Erenshor/Requirement` words each use, beside the reasons of the prerequisites.
+
+"How to get it" uses the item provenance and is added after `unify-item-provenance` completes. The hand tables of Charms and Keys and the Lore Items page, which is grouped by where each book lies, tell readers how to get each item, so they stay until the lists can say it too. A list without it would lose what readers use those pages for.
 
 The Stats of an aura or a consumable are the stat modifiers of its spell, which `Module:Erenshor/Ability/Common` lists for the spell tooltip and the lists alike.
 

@@ -21,6 +21,7 @@ def _graph(nodes: dict[str, str], ways: list[tuple[str, list[Need]]]) -> Progres
     graph.mark_milestones()
     graph.order()
     graph.derive_prerequisites()
+    graph.derive_quest_items()
     graph.derive_chains()
     connection.close()
     return graph
@@ -247,3 +248,53 @@ def test_a_chain_goes_back_through_a_join_and_stops_at_a_branch():
     assert "quest:root" not in graph.chains
     assert graph.chains["quest:left"] == ("quest:root", "quest:left", "quest:joined", "quest:last")
     assert graph.chains["quest:last"] == ("quest:root", "quest:left", "quest:right", "quest:joined", "quest:last")
+
+
+def test_a_quest_needs_the_ring_that_frees_the_boss_that_drops_its_item():
+    graph = _graph(
+        {
+            "quest:ring": "quest",
+            "quest:scent": "quest",
+            "item:ring": "item",
+            "spell:storm": "spell",
+            "world_state:rain": "world_state",
+            "character:evadne": "character",
+            "item:brashell": "item",
+        },
+        [
+            ("quest:ring", []),
+            ("item:ring", [Need("reward", "quest:ring")]),
+            ("spell:storm", [Need("casts", "item:ring")]),
+            ("world_state:rain", [Need("cast", "spell:storm")]),
+            ("character:evadne", [Need("release", "world_state:rain")]),
+            ("item:brashell", [Need("drops", "character:evadne")]),
+            ("quest:scent", [Need("required item", "item:brashell")]),
+        ],
+    )
+    assert graph.quest_items["quest:scent"] == {
+        "item:brashell": frozenset({("required item", "quest:scent")}),
+        "item:ring": frozenset({("casts", "spell:storm")}),
+    }
+    # The ring's own quest is a prerequisite with its own items, so the walk stops there.
+    assert "quest:ring" not in graph.quest_items
+
+
+def test_an_item_that_only_one_way_needs_is_not_a_quest_item():
+    graph = _graph(
+        {
+            "quest:fetch": "quest",
+            "item:key": "item",
+            "character:boss": "character",
+            "character:vendor": "character",
+            "item:gem": "item",
+        },
+        [
+            ("item:key", []),
+            ("character:boss", [Need("key", "item:key")]),
+            ("character:vendor", []),
+            ("item:gem", [Need("drops", "character:boss")]),
+            ("item:gem", [Need("sells", "character:vendor")]),
+            ("quest:fetch", [Need("required item", "item:gem")]),
+        ],
+    )
+    assert graph.quest_items["quest:fetch"] == {"item:gem": frozenset({("required item", "quest:fetch")})}
