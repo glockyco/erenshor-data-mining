@@ -190,9 +190,54 @@ local function effectsBy(trigger, render)
 	end
 end
 
--- A cell of recipe entries, such as "2x Chunk of Copper Ore", as item pages show them.
+-- What goes in with a forge template that has no recipe, and what comes out, by its smithing use.
+-- Smithing.Combine handles these templates by their ids. See Item quality for the quality names.
+local QUALITY = "[[Item quality|"
+local function itemLink(key)
+	return Link.render({ kind = "item", stablekey = key })
+end
+local TEMPLATE_USES = {
+	quality_upgrade = {
+		ingredients = function()
+			return "1 "
+				.. QUALITY
+				.. "Blessed]] weapon, armor item or charm<br>"
+				.. itemLink("item:ore - planar stone")
+				.. " as fuel"
+		end,
+		rewards = function()
+			return "The same item, " .. QUALITY .. "Ascended]]"
+		end,
+	},
+	remove_blessing = {
+		ingredients = function()
+			return "1 " .. QUALITY .. "Blessed or Ascended]] weapon, armor item or charm"
+		end,
+		rewards = function()
+			return "The same item, "
+				.. QUALITY
+				.. "Standard]]<br>1x "
+				.. itemLink("item:ore - planar shard")
+		end,
+	},
+	combine_matching = {
+		ingredients = function()
+			return "2 matching " .. QUALITY .. "Standard or Improved]] weapons or armor items"
+		end,
+		rewards = function()
+			return "The same item, one " .. QUALITY .. "Improved]] tier higher, up to Improved +5"
+		end,
+	},
+}
+
+-- A cell of recipe entries, such as "2x Chunk of Copper Ore", as item pages show them. A template
+-- without a recipe says in words what goes in and what comes out.
 local function quantities(field)
 	return function(row)
+		local use = TEMPLATE_USES[row.smithing]
+		if use ~= nil then
+			return use[field]()
+		end
 		return ItemDetails.recipeLinks(row[field])
 	end
 end

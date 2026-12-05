@@ -146,3 +146,11 @@ def test_an_item_is_in_every_use_list_it_qualifies_for() -> None:
         "item:mold - vessel",
     ]
     assert [row["cosmeticEffect"] for row in records["cosmetics"]["rows"]] == ["belt lamp"]  # type: ignore[index]
+
+
+def test_a_template_without_a_recipe_says_what_it_does() -> None:
+    records = item_list_records(GENERAL, FACTS, CONDITIONS)
+
+    rows = {row["item"]: row for row in records["molds"]["rows"]}  # type: ignore[index]
+    assert rows["item:mold - vessel"]["smithing"] == "combine_matching"
+    assert "smithing" not in rows["item:mold - box"]

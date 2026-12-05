@@ -409,6 +409,13 @@ ITEM_LIST_ROW = Record(
         Field("classes", KEY, "The classes that can equip the item.", lists=1),
         Field("ingredients", QUANTITY_LINK, "The materials of the item's recipe.", lists=1),
         Field("rewards", QUANTITY_LINK, "What the item's recipe gives.", lists=1),
+        Field(
+            "smithing",
+            TEXT,
+            "What a forge template without a recipe does to the item put in with it: quality_upgrade "
+            "(Blessed to Ascended), remove_blessing (Blessed or Ascended to Standard) or combine_matching "
+            "(two matching items to the next Improved tier).",
+        ),
         Field("quests", KEY, "The quests that require the item, or that reading it starts or completes.", lists=1),
         Field(
             "furniture",

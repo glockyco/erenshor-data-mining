@@ -17,6 +17,9 @@ from erenshor.application.wiki_lua.schema import ITEM_LISTS
 
 Record = Mapping[str, object]
 
+# The smithing uses whose template has no recipe: Smithing.Combine handles each of these templates by its id.
+_TEMPLATE_USES = frozenset({"quality_upgrade", "remove_blessing", "combine_matching"})
+
 
 @dataclass(frozen=True, slots=True)
 class ItemUses:
@@ -27,6 +30,8 @@ class ItemUses:
     # The quests that require each item, and the items that a vendor sells once each quest is done.
     required_by: Mapping[str, tuple[str, ...]]
     unlocks: Mapping[str, tuple[str, ...]]
+    # What each forge template without a recipe does to the item put in with it, such as quality_upgrade.
+    template_uses: Mapping[str, str]
 
     @classmethod
     def from_facts(cls, facts: Mapping[str, Record], conditions: Mapping[str, Mapping[str, list]]) -> ItemUses:
@@ -34,6 +39,7 @@ class ItemUses:
         rows: list[tuple[str, str, str | None, str | None]] = []
         required_by: defaultdict[str, set[str]] = defaultdict(set)
         unlocks: defaultdict[str, set[str]] = defaultdict(set)
+        template_uses: dict[str, str] = {}
         for item, record in facts.items():
             for use in _rows(record, "usages"):
                 target = use.get("target_stable_key")
@@ -42,6 +48,13 @@ class ItemUses:
                 rows.append((item, str(use.get("kind")), mechanic if isinstance(mechanic, str) else None, target))
                 if use.get("kind") == "quest_requirement" and target is not None:
                     required_by[item].add(target)
+                if (
+                    use.get("kind") == "smithing"
+                    and isinstance(mechanic, str)
+                    and mechanic in _TEMPLATE_USES
+                    and target is not None
+                ):
+                    template_uses[target] = mechanic
             for source in _rows(record, "sources"):
                 if source.get("kind") == "vendor":
                     for unlocking in _required_quests(conditions.get(item, {}).get(str(source.get("conditions")), [])):
@@ -52,6 +65,7 @@ class ItemUses:
             molds=molds,
             required_by={item: tuple(sorted(quests)) for item, quests in required_by.items()},
             unlocks={quest: tuple(sorted(items)) for quest, items in unlocks.items()},
+            template_uses=template_uses,
         )
 
     def quests(self, key: str, record: Record) -> list[str]:
@@ -138,6 +152,8 @@ def list_row(key: str, record: Record, uses: ItemUses, items: Mapping[str, Recor
         row["classes"] = [link["stablekey"] for link in links if isinstance(link, dict) and "stablekey" in link]
     row["quests"] = uses.quests(key, record)
     row["furniture"] = uses.furniture(key, items)
+    if key in uses.template_uses:
+        row["smithing"] = uses.template_uses[key]
     return row
 
 
