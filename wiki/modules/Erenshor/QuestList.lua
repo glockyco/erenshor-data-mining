@@ -143,7 +143,7 @@ end
 local function requirements(rows, variant)
 	local grouped, order = {}, {}
 	for _, row in ipairs(rows) do
-		if row.type == "required" and row.variant == variant then
+		if row.type == "required" and row.variant == variant.variant then
 			local key = row.item.key
 			if grouped[key] == nil then
 				grouped[key] = { reference = row.item, quantity = 0 }
@@ -154,7 +154,13 @@ local function requirements(rows, variant)
 	end
 	local text = {}
 	for _, key in ipairs(order) do
-		table.insert(text, item(grouped[key].reference, grouped[key].quantity))
+		local count = grouped[key].quantity
+		local entry = item(grouped[key].reference, count)
+		-- The turn-in takes the items and hands one back as its reward.
+		if variant.returnsItem and variant.returnsItem.key == key then
+			entry = entry .. (count == 1 and " (you keep it)" or " (you keep one)")
+		end
+		table.insert(text, entry)
 	end
 	return #text > 0 and table.concat(text, "<br>and ") or "None"
 end
@@ -239,10 +245,7 @@ function p.render(args, data)
 				out,
 				"| " .. (#starts > 0 and table.concat(starts, "<br>or ") or "None recorded")
 			)
-			table.insert(
-				out,
-				'| class="erenshor-quest-required" | ' .. requirements(rows, variant.variant)
-			)
+			table.insert(out, '| class="erenshor-quest-required" | ' .. requirements(rows, variant))
 			table.insert(
 				out,
 				'| class="erenshor-quest-outcomes" | ' .. table.concat(outcomes, "<br>or ")

@@ -437,6 +437,12 @@ function p.fields(args)
 		end
 		for at, entry in ipairs(required) do
 			required[at] = quantity(entry.count, entry.item)
+			-- The turn-in takes the items and hands one back as its reward.
+			if variant.returnsItem and variant.returnsItem.key == entry.item.key then
+				required[at] = required[at]
+					.. " "
+					.. effect("returned", entry.count == 1 and "(you keep it)" or "(you keep one)")
+			end
 		end
 		bring[index] = list(required)
 		experience[index] = variant.experience > 0 and tostring(variant.experience) or nil

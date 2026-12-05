@@ -214,6 +214,8 @@ return {
 			partialAssigns = false,
 			killsHolder = false,
 			dropsInvulnerability = true,
+			-- The turn-in takes both longswords and hands one back.
+			returnsItem = reference("item:ember_longsword"),
 		},
 		-- Two slots of one item: the panel shows their total, 3.
 		{

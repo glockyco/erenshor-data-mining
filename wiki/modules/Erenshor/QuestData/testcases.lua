@@ -149,6 +149,7 @@ function p.run()
 	absent(eye.start, "<br>or ", "copies of one giver are one route")
 	contains(eye.turnin, 'data-erenshor-quest-method="item_turnin"', "turn-in route")
 	contains(eye.bring, "1 × ", "required quantity")
+	absent(eye.bring, "you keep", "a consumed item is not given back")
 	if eye.experience ~= "155" then
 		error("experience: " .. tostring(eye.experience))
 	end
@@ -431,6 +432,18 @@ function p.run()
 	then
 		error("variant ordering")
 	end
+	-- Variant B takes two longswords and hands one back. Variant A keeps the draughts it takes.
+	local optionTwoAt = string.find(variants.bring, "Option 2", 1, true)
+	contains(
+		string.sub(variants.bring, optionTwoAt),
+		'data-erenshor-quest-effect="returned">(you keep one)',
+		"keeps one of two"
+	)
+	absent(
+		string.sub(variants.bring, 1, optionTwoAt),
+		"you keep",
+		"a consumed item is not given back"
+	)
 	-- Each variant's talk route carries its own gate and keyword.
 	local catGate = routeWith(variants.turnin, "[answer]")
 	contains(catGate, 'data-erenshor-key="quest:catfordeer"', "first variant gate")
