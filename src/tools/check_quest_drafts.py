@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html as html_module
 import re
 from pathlib import Path
 
@@ -24,6 +25,7 @@ DRAFTS = ROOT / "variants/main/wiki/quest-drafts"
 API = "https://erenshor.wiki.gg/api.php"
 # Editors' Template:Keyword prints a keyword in the game's colour and brackets.
 KEYWORD = re.compile(r"\{\{Keyword\|[^}|]+\}\}")
+STABLE_KEY_PARAMETER = re.compile(r"^\|(?:subject|source|sources|stablekey)=.*$", re.MULTILINE)
 FORBIDDEN = {
     r"\{\|": "table",
     r"\[\[Category:": "category inside the article",
@@ -58,7 +60,8 @@ def text_problems(title: str, text: str) -> list[str]:
     numbers = [int(number) for number in re.findall(r"^\|title=(\d+)\.", text, re.MULTILINE)]
     if numbers != list(range(1, len(numbers) + 1)):
         problems.append(f"step numbers {numbers}")
-    prose = KEYWORD.sub("[keyword]", text)
+    # Stable keys are the game's names, such as character:1 - memory of defeat, not prose.
+    prose = STABLE_KEY_PARAMETER.sub("", KEYWORD.sub("[keyword]", text))
     for pattern, label in FORBIDDEN.items():
         if found := re.search(pattern, prose, re.IGNORECASE):
             problems.append(f"{label}: {found.group(0)!r}")
@@ -90,9 +93,10 @@ def _unshown_keywords(html: str) -> list[str]:
     for card in cards:
         title = re.search(r'class="erenshor-quest-step-title">(.*?)</div>', card, re.DOTALL)
         text, _, foldout = card.partition("erenshor-quest-foldout")
-        said = set(re.findall(r"color:\s*#16ec00;?\">\[([^\]<]+)\]", text, re.IGNORECASE))
-        # The game matches keywords in any case.
-        missing = sorted(word for word in said if f"[{word.lower()}]" not in foldout.lower())
+        said = set(re.findall(r"color:\s*#16ec00;?\">\[([^\]<]+)\]", html_module.unescape(text), re.IGNORECASE))
+        # The game matches keywords in any case, and either side may escape an apostrophe.
+        shown = html_module.unescape(foldout).lower()
+        missing = sorted(word for word in said if f"[{word.lower()}]" not in shown)
         if missing:
             name = re.sub(r"<[^>]+>", "", title.group(1)).strip() if title else "a step"
             problems.append(f"{name!r} tells the player to say {missing} but its dialogue does not show it")
