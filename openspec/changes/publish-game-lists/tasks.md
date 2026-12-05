@@ -23,9 +23,9 @@ Do not write to the live wiki without explicit approval of the reviewed dry run.
 
 ## 3. Other item lists
 
-- [ ] 3.1 `feat(wiki): build the other item lists`: add auras, consumables, cosmetics, masks, molds, keys, blueprints, lore and quest items with the members and columns of design D7. Add a test for each membership rule, including an item in both the key and quest item lists. Verify: the tests pass, and each list record fits one part.
-- [ ] 3.2 Deploy after a dry run and approval. Compare the lists with the tables of Auras, Consumables, Cosmetic Items, Masks, Keys, Blueprints, Lore Items, Quest Items and the Smithing table of Crafting, record each difference, move each hand note into a row note, and replace the tables after review. Document the item lists in `Erenshor Wiki:Game Data`. Verify: each page renders its list, the Keys page no longer says it is outdated, and the rollback manifests list every edit.
-- [ ] 3.3 After `unify-item-provenance` completes, `feat(wiki): show how to get each listed item`: add the column from the item provenance to the lists of design D7 that name it, then deploy and replace the Charms tables as in 3.2. Verify: every charm row names its source, and the Charms page renders the list.
+- [x] 3.1 `feat(wiki): build the other item lists`: add auras, consumables, cosmetics, molds, blueprints and quest items with the members and columns of design D7, and per-list filters, such as `effect` for cosmetics and consumables. Add a test for each membership rule, including an item in both the blueprint and quest item lists. Verify: the tests pass, and each list record fits one part.
+- [ ] 3.2 Deploy after a dry run and approval. Compare the lists with the tables of Auras, Consumables, Cosmetic Items, Masks, Blueprints, Quest Items and the Smithing table of Crafting, record each difference, move each hand note into a row note, and replace the tables after review. Document the item lists in `Erenshor Wiki:Game Data`. Verify: each page renders its list, and the rollback manifests list every edit.
+- [ ] 3.3 After `unify-item-provenance` completes, `feat(wiki): show how to get each listed item`: add the column from the item provenance to the lists of design D7 that name it, add the keys and lore lists, then deploy and replace the tables of Charms and Keys and the lists of Lore Items as in 3.2. Verify: every charm, key and book row names its source, and the pages render the lists.
 
 ## 4. Exports
 

@@ -46,6 +46,32 @@ Common.STAT_MODS = {
 	{ label = "Attack Roll Modifier", key = "atkRollModifier" },
 }
 
+local MOD_SUFFIX = { lifesteal = "%", haste = "%" }
+
+-- The spell's stat modifiers in game order, each as "Name +N" with its colored sign. Mana is "Mana Regen",
+-- and is left out when the spell restores mana by level instead.
+function Common.statModifierLines(spell)
+	local lines = {}
+	for _, mod in ipairs(Common.STAT_MODS) do
+		if
+			Common.num(spell[mod.key]) ~= 0
+			and (mod.key ~= "mana" or not Common.truthy(spell.levelScaledManaRestoration))
+		then
+			local name = mod.key == "mana" and "Mana Regen" or mod.label
+			lines[#lines + 1] = name
+				.. " "
+				.. Common.signedMod(spell[mod.key])
+				.. (MOD_SUFFIX[mod.key] or "")
+		end
+	end
+	return lines
+end
+
+-- A spell's data by stable key, or nil.
+function Common.spell(stableKey)
+	return SpellData.spells[stableKey]
+end
+
 function Common.isBlank(value)
 	return value == nil or tostring(value):match("^%s*$") ~= nil
 end

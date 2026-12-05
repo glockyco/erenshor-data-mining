@@ -434,7 +434,7 @@ def test_entity_lifecycle_supplement_uses_the_normal_generation_size_limit(tmp_p
         stable_key="skill:former",
         state="removed",
         thing="skill",
-        update="Reviewed lifecycle " * 2000,
+        update="Reviewed lifecycle " * 20000,
         date=None,
         patch_notes_url=None,
         source="Reviewed skill lifecycle",

@@ -107,14 +107,16 @@ Membership and use come from one Python classifier, which the vendor stock view 
 | consumables | kind Consumable | the click effect and its duration |
 | cosmetics, masks | kind Cosmetic, masks by their cosmetic effect | the effect |
 | molds | kind Mold | the item it makes and its materials |
-| keys | items that `doors` names | the zones of its doors, how to get it |
-| blueprints | required items of the furniture quests | the furniture set the quest rewards |
-| lore | items with a book title | the book title |
+| keys | items that `doors` names | the zones of its doors, how to get it. Needs the item provenance, see below |
+| blueprints | items that a quest requires when the quest rewards a furniture set or makes a vendor sell one | the quest and the furniture sets |
+| lore | items with a book title | the book title and where it lies. Needs the item provenance, see below |
 | quest items | items that a quest requires or that start or finish a quest on reading | the quests |
 
 Spell scrolls and skill books get no item list. The class abilities view of `publish-wiki-data-views` already lists them by class on the class pages and Ability Books.
 
-Effects come from the effect rows of the item record: the proc with its chance and trigger (on attack, on bash for a shield, on cast for a wand, on attack for a bow), the worn effect and the click effect. "How to get it" uses the item provenance and is added after `unify-item-provenance` completes. Until then, those lists render without that column, and charms stays a hand table.
+Effects come from the effect rows of the item record: the proc with its chance and trigger (on attack, on bash for a shield, on cast for a wand, on attack for a bow), the worn effect and the click effect. "How to get it" uses the item provenance and is added after `unify-item-provenance` completes. The hand tables of Charms and Keys and the Lore Items page, which is grouped by where each book lies, tell readers how to get each item, so they stay until the lists can say it too. A list without it would lose what readers use those pages for.
+
+The Stats of an aura or a consumable are the stat modifiers of its spell, which `Module:Erenshor/Ability/Common` lists for the spell tooltip and the lists alike.
 
 ### D8. What the export adds
 

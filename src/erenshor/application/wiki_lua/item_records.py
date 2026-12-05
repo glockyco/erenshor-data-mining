@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Protocol
 
 from erenshor.application.wiki_lua.links import class_link_refs, link_ref
@@ -161,15 +161,22 @@ def item_type(item: Item, uses: Collection[str], molds: Collection[str]) -> str:
 
 def item_uses(public_view: ItemPublicViewRepository) -> tuple[dict[str, set[str]], set[str]]:
     """The kinds of each item's uses, and the items that smithing upgrades with."""
-    uses = tuple(public_view.uses())
+    return classify_uses(
+        (use.item_stable_key, use.kind, use.mechanic, use.target_stable_key) for use in public_view.uses()
+    )
+
+
+def classify_uses(
+    uses: Iterable[tuple[str, str, str | None, str | None]],
+) -> tuple[dict[str, set[str]], set[str]]:
+    """From (item, kind, mechanic, target) rows: the kinds of each item's uses, and the items that smithing
+    upgrades with, such as Mold: An Otherworldly Box, which the game does not flag as a template."""
     uses_by_item: defaultdict[str, set[str]] = defaultdict(set)
-    for use in uses:
-        uses_by_item[use.item_stable_key].add(use.kind)
-    molds = {
-        use.target_stable_key
-        for use in uses
-        if use.kind == "smithing" and use.mechanic == "upgrade_material" and use.target_stable_key is not None
-    }
+    molds: set[str] = set()
+    for item, kind, mechanic, target in uses:
+        uses_by_item[item].add(kind)
+        if kind == "smithing" and mechanic == "upgrade_material" and target is not None:
+            molds.add(target)
     return dict(uses_by_item), molds
 
 

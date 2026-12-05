@@ -1,5 +1,5 @@
--- Lists of items, such as all weapons or all armor, from the generated ItemLists dataset.
--- {{Item list|weapons}} draws every weapon. Filters narrow a list: class, slot, type and level.
+-- Lists of items, such as all weapons or all auras, from the generated ItemLists dataset.
+-- {{Item list|weapons}} draws every weapon. Each list declares the filters that narrow it.
 
 local Args = require("Module:Erenshor/Args")
 local GameData = require("Module:Erenshor/GameData")
@@ -151,6 +151,67 @@ local LEVEL = {
 local EFFECTS = { header = "Effects", format = p.effects }
 local CLASSES = { header = "[[Classes]]", format = classes }
 
+local COSMETIC_LABELS = { mask = "Mask", ["belt lamp"] = "Belt lamp", lens = "Lens" }
+
+-- What a cosmetic item turns on, such as Mask.
+function p.cosmeticLabel(row)
+	return COSMETIC_LABELS[row.cosmeticEffect] or row.cosmeticEffect
+end
+
+local function abilityOf(effect)
+	return ability(effect)
+end
+
+-- The stat modifiers of an effect's spell, such as "Wisdom +4", from the spell data.
+local function statsOf(effect)
+	local spell = effect.spellKey
+		and require("Module:Erenshor/Ability/Common").spell(effect.spellKey)
+	if spell == nil then
+		return nil
+	end
+	return table.concat(require("Module:Erenshor/Ability/Common").statModifierLines(spell), ", ")
+end
+
+-- A cell of the effects with one trigger, one line each.
+local function effectsBy(trigger, render)
+	return function(row)
+		local lines = {}
+		for _, effect in ipairs(row.effects or {}) do
+			if effect.trigger == trigger then
+				local text = render(effect)
+				if text ~= nil and text ~= "" then
+					lines[#lines + 1] = text
+				end
+			end
+		end
+		return table.concat(lines, "<br>")
+	end
+end
+
+-- A cell of recipe entries, such as "2 × Chunk of Copper Ore".
+local function quantities(field)
+	return function(row)
+		local lines = {}
+		for _, entry in ipairs(row[field] or {}) do
+			lines[#lines + 1] = tostring(entry.quantity)
+				.. " × "
+				.. Link.render({ kind = "item", stablekey = entry.link.stablekey })
+		end
+		return table.concat(lines, "<br>")
+	end
+end
+
+-- A cell of links to the keys of one field.
+local function links(kind, field)
+	return function(row)
+		local out = {}
+		for _, key in ipairs(row[field] or {}) do
+			out[#out + 1] = Link.render({ kind = kind, stablekey = key })
+		end
+		return table.concat(out, "<br>")
+	end
+end
+
 local LISTS = {
 	weapons = {
 		noun = "weapon",
@@ -197,9 +258,11 @@ local LISTS = {
 		order = function(row)
 			return { p.slotLabel(row), p.typeLabel(row) }
 		end,
+		filters = { "class", "slot", "type", "level" },
 	},
 	armor = {
 		noun = "armor item",
+		filters = { "class", "slot", "level" },
 		columns = append(
 			append({ nameColumn("Armor"), SLOT, LEVEL }, statColumns()),
 			{ EFFECTS, CLASSES }
@@ -208,7 +271,53 @@ local LISTS = {
 			return { p.slotLabel(row) }
 		end,
 	},
+	auras = {
+		noun = "aura",
+		columns = {
+			nameColumn("Item"),
+			{ header = "Aura", format = effectsBy("Aura", abilityOf) },
+			{ header = "Stats", format = effectsBy("Aura", statsOf) },
+			CLASSES,
+		},
+		filters = { "class" },
+	},
+	consumables = {
+		noun = "consumable",
+		columns = {
+			nameColumn("Item"),
+			{ header = "Effect", format = effectsBy("Click", abilityOf) },
+			{ header = "Stats", format = effectsBy("Click", statsOf) },
+		},
+		filters = { "effect" },
+	},
+	cosmetics = {
+		noun = "cosmetic item",
+		columns = { nameColumn("Item"), { header = "Effect", value = p.cosmeticLabel } },
+		filters = { "effect" },
+	},
+	molds = {
+		noun = "mold",
+		columns = {
+			nameColumn("Mold"),
+			{ header = "Materials", format = quantities("ingredients") },
+			{ header = "Result", format = quantities("rewards") },
+		},
+	},
+	blueprints = {
+		noun = "blueprint",
+		columns = {
+			nameColumn("Blueprint"),
+			{ header = "Quest", format = links("quest", "quests") },
+			{ header = "Furniture", format = links("item", "furniture") },
+		},
+	},
+	["quest items"] = {
+		noun = "quest item",
+		columns = { nameColumn("Item"), { header = "Quests", format = links("quest", "quests") } },
+	},
 }
+
+local LIST_NAMES = "weapons, armor, auras, consumables, cosmetics, molds, blueprints or quest items"
 
 local function itemName(row)
 	return Link.resolve("item", { stablekey = row.item }).text or row.item
@@ -216,7 +325,7 @@ end
 
 local function sortKey(list, row)
 	local key = {}
-	for _, part in ipairs(list.order(row)) do
+	for _, part in ipairs(list.order and list.order(row) or {}) do
 		key[#key + 1] = mw.ustring.lower(part)
 	end
 	key[#key + 1] = mw.ustring.lower(itemName(row))
@@ -239,7 +348,7 @@ function p.rows(name)
 	local prefix = name .. "/"
 	local rows, keys = {}, {}
 	for _, key in ipairs(GameData.keys("ItemLists")) do
-		if key:sub(1, #prefix) == prefix then
+		if key == name or key:sub(1, #prefix) == prefix then
 			for _, row in ipairs(GameData.record("ItemLists", key).rows) do
 				rows[#rows + 1] = row
 				keys[row] = sortKey(list, row)
@@ -298,6 +407,17 @@ local FILTERS = {
 	type = labelFilter("type", function(row)
 		return { p.typeLabel(row) }
 	end),
+	effect = labelFilter("effect", function(row)
+		if row.cosmeticEffect then
+			return { p.cosmeticLabel(row) }
+		end
+		local names = {}
+		for _, effect in ipairs(row.effects or {}) do
+			names[#names + 1] =
+				Link.resolve("ability", { stablekey = effect.spellKey or effect.skillKey }).text
+		end
+		return names
+	end),
 }
 
 -- A level filter takes one level, such as 30, or a range, such as 20-30.
@@ -323,7 +443,7 @@ function p.render(args)
 	local list = name and LISTS[lower(name)]
 	if list == nil then
 		return Table.message(
-			"Unknown item list " .. tostring(name) .. ". Use weapons or armor.",
+			"Unknown item list " .. tostring(name) .. ". Use " .. LIST_NAMES .. ".",
 			Table.FILTER_CATEGORY
 		)
 	end
@@ -335,9 +455,9 @@ function p.render(args)
 			MISSING
 		)
 	end
-	local filters = { level = LEVEL_FILTER }
-	for filterName, build in pairs(FILTERS) do
-		filters[filterName] = build(rows)
+	local filters = {}
+	for _, filterName in ipairs(list.filters or {}) do
+		filters[filterName] = filterName == "level" and LEVEL_FILTER or FILTERS[filterName](rows)
 	end
 	return Table.render({
 		columns = list.columns,

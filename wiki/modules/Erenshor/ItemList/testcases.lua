@@ -68,6 +68,40 @@ function p.run()
 		"an unknown list"
 	)
 
+	local auras = ItemList.render({ "auras" })
+	contains(auras, "Hitpoints", "an aura shows its spell's stats")
+	contains(auras, "Intelligence", "an aura shows every stat modifier")
+
+	contains(ItemList.render({ "consumables" }), "! Effect", "consumables show their click effect")
+	contains(
+		ItemList.render({ "cosmetics", effect = "mask" }),
+		"| Mask",
+		"a cosmetic filter by effect"
+	)
+	contains(ItemList.render({ "molds" }), "2 × ", "a mold shows its materials with quantities")
+
+	local blueprints = ItemList.render({ "blueprints" })
+	contains(
+		blueprints,
+		'data-erenshor-key="item:gen - candlekeeper note"',
+		"a blueprint is an item that a furniture quest requires"
+	)
+	contains(
+		blueprints,
+		'data-erenshor-key="item:furniture - stone training"',
+		"a blueprint names the furniture its quest gives"
+	)
+	contains(
+		ItemList.render({ "quest items" }),
+		'data-erenshor-key="item:gen - candlekeeper note"',
+		"a quest requirement is a quest item"
+	)
+	contains(
+		ItemList.render({ "auras", slot = "Head" }),
+		"No row of this list is called slot",
+		"auras have no slot filter"
+	)
+
 	return "PASS Erenshor ItemList testcases"
 end
 

@@ -19,7 +19,6 @@ local FLAGS = {
 }
 
 -- Stat-modifier percent suffixes follow the item's spell-details window.
-local MOD_SUFFIX = { lifesteal = "%", haste = "%" }
 
 -- Cast time uses one-decimal formatting (ItemInfoWindow.cs:680 ToString("F1")),
 -- the clean game convention, rather than the raw float SpellbookSlot prints.
@@ -132,17 +131,8 @@ function Tooltip.renderPage(spell)
 		detailRow(content, "-" .. statusLink)
 	end
 
-	for _, mod in ipairs(Common.STAT_MODS) do
-		if
-			Common.num(spell[mod.key]) ~= 0
-			and (mod.key ~= "mana" or not Common.truthy(spell.levelScaledManaRestoration))
-		then
-			local name = mod.key == "mana" and "Mana Regen" or mod.label
-			detailRow(
-				content,
-				name .. " " .. Common.signedMod(spell[mod.key]) .. (MOD_SUFFIX[mod.key] or "")
-			)
-		end
+	for _, line in ipairs(Common.statModifierLines(spell)) do
+		detailRow(content, line)
 	end
 
 	if Common.num(spell.resonance) ~= 0 then

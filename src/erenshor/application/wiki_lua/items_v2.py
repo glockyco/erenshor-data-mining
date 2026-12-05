@@ -368,7 +368,12 @@ def write_item_dataset_modules(
     data = build_item_datasets(item_repo, public_view, class_display_names=class_display_names, lifecycle=lifecycle)
     modules = _dataset_modules(data, native_catalog=native_catalog, known_keys=known_keys, part_budget=part_budget)
     modules |= item_list_modules(
-        data.items, native_catalog=native_catalog, known_keys=known_keys, part_budget=part_budget
+        data.items,
+        data.facts,
+        data.conditions,
+        native_catalog=native_catalog,
+        known_keys=known_keys,
+        part_budget=part_budget,
     )
     paths: list[Path] = []
     for relative, content in sorted(modules.items()):

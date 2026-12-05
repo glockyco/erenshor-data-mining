@@ -1,8 +1,8 @@
-<includeonly>{{#invoke:Erenshor/ItemList|list}}</includeonly><noinclude>A table of items from [[Module:Erenshor/ItemList]] and the generated [[Module:Erenshor/Data/ItemLists]]. The first parameter names the list: <code>weapons</code> or <code>armor</code>.
+<includeonly>{{#invoke:Erenshor/ItemList|list}}</includeonly><noinclude>A table of items from [[Module:Erenshor/ItemList]] and the generated [[Module:Erenshor/Data/ItemLists]]. The first parameter names the list: <code>weapons</code> (shields included), <code>armor</code>, <code>auras</code>, <code>consumables</code>, <code>cosmetics</code>, <code>molds</code>, <code>blueprints</code> or <code>quest items</code>. An item can be in several lists, such as a blueprint that is also a quest item.
 
 * <code><nowiki>{{Item list|weapons}}</nowiki></code> lists every weapon, shields included.
 * <code><nowiki>{{Item list|armor|class=Paladin}}</nowiki></code> lists the armor that a Paladin can equip.
-* Filters: <code>class</code>, <code>slot</code> (such as <code>Head</code> or <code>Primary - 2-Handed</code>), <code>type</code> (weapons, such as <code>Shield</code>) and <code>level</code> (one level or a range, such as <code>20-30</code>).
+* Filters: <code>class</code> (weapons, armor and auras), <code>slot</code> (weapons and armor, such as <code>Head</code> or <code>Primary - 2-Handed</code>), <code>type</code> (weapons, such as <code>Shield</code>), <code>level</code> (weapons and armor, one level or a range, such as <code>20-30</code>) and <code>effect</code> (consumables and cosmetics, such as <code><nowiki>{{Item list|cosmetics|effect=Mask}}</nowiki></code>).
 * A note for one row goes in a parameter named after the row's page: <code><nowiki>{{Item list|weapons|Ember Longsword=Sold in [[Port Azure]].}}</nowiki></code>. Notes appear in a Notes column.
 
 The rows come from the game data, so a correction goes to [[Erenshor Wiki:Game Data]], not into the table.</noinclude>

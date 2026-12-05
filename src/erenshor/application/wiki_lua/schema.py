@@ -404,15 +404,25 @@ ITEM_LIST_ROW = Record(
         Field("harmonyMod", NUMBER, "The harmony modifier of a Bard instrument."),
         Field("dissonanceMod", NUMBER, "The dissonance modifier of a Bard instrument."),
         Field("stats", ITEM_STATS, "The stats at Standard quality."),
+        Field("cosmeticEffect", TEXT, "What the item turns on in a cosmetic slot, such as mask."),
         Field("effects", ITEM_EFFECT, "Every effect of the item with its trigger.", lists=1),
         Field("classes", KEY, "The classes that can equip the item.", lists=1),
+        Field("ingredients", QUANTITY_LINK, "The materials of the item's recipe.", lists=1),
+        Field("rewards", QUANTITY_LINK, "What the item's recipe gives.", lists=1),
+        Field("quests", KEY, "The quests that require the item, or that reading it starts or completes.", lists=1),
+        Field(
+            "furniture",
+            KEY,
+            "The furniture sets that the quests requiring a blueprint reward or make a vendor sell.",
+            lists=1,
+        ),
     ),
 )
 ITEM_LISTS = Dataset(
     "ItemLists",
     1,
-    "list and group, such as armor/Head",
-    "The items of each item list with the values of its columns, in groups of one slot each.",
+    "list, such as auras, or list and group, such as armor/Head",
+    "The items of each item list with the values of its columns. A large list is split into groups by slot.",
     Record("item list", (Field("rows", ITEM_LIST_ROW, "The items of the list.", lists=1),)),
     (NAMES,),
 )

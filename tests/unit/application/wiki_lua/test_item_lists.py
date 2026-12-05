@@ -43,14 +43,14 @@ ITEMS: dict[str, dict[str, object]] = {
 
 
 def test_shields_are_weapons_and_lists_group_by_slot() -> None:
-    records = item_list_records(ITEMS)
+    records = item_list_records(ITEMS, {}, {})
 
-    assert sorted(records) == ["armor/Head", "weapons/Primary", "weapons/Secondary"]
+    assert sorted(records) == ["armor/Head", "weapons/Primary", "weapons/Secondary"]  # the stone is in no list
     assert [row["item"] for row in records["weapons/Secondary"]["rows"]] == [BUCKLER]  # type: ignore[index]
 
 
 def test_a_row_copies_its_record_and_keeps_only_the_standard_stats() -> None:
-    [buckler] = item_list_records(ITEMS)["weapons/Secondary"]["rows"]  # type: ignore[misc]
+    [buckler] = item_list_records(ITEMS, {}, {})["weapons/Secondary"]["rows"]  # type: ignore[misc]
 
     assert buckler == {
         "item": BUCKLER,
@@ -65,8 +65,8 @@ def test_a_row_copies_its_record_and_keeps_only_the_standard_stats() -> None:
 
 
 def test_harmony_and_dissonance_appear_only_on_instruments() -> None:
-    [lute] = item_list_records(ITEMS)["weapons/Primary"]["rows"]  # type: ignore[misc]
-    [helm] = item_list_records(ITEMS)["armor/Head"]["rows"]  # type: ignore[misc]
+    [lute] = item_list_records(ITEMS, {}, {})["weapons/Primary"]["rows"]  # type: ignore[misc]
+    [helm] = item_list_records(ITEMS, {}, {})["armor/Head"]["rows"]  # type: ignore[misc]
 
     assert (lute["harmonyMod"], lute["dissonanceMod"]) == (1.5, 0.5)
     assert "harmonyMod" not in helm
@@ -74,7 +74,7 @@ def test_harmony_and_dissonance_appear_only_on_instruments() -> None:
 
 def test_an_equippable_item_without_a_slot_fails() -> None:
     with pytest.raises(ValueError, match="item:weap - x has no slot to group the weapons list by"):
-        item_list_records({"item:weap - x": {"kind": "weapon"}})
+        item_list_records({"item:weap - x": {"kind": "weapon"}}, {}, {})
 
 
 def test_a_part_names_the_keys_that_have_no_page() -> None:
@@ -82,6 +82,53 @@ def test_a_part_names_the_keys_that_have_no_page() -> None:
     catalog: dict[str, dict[str, object]] = {key: {"name": key, "page": key} for key in known}
     catalog["class:paladin"] = {"name": "Paladin"}
 
-    modules = item_list_modules(ITEMS, native_catalog=catalog, known_keys=known, part_budget=100_000)
+    modules = item_list_modules(ITEMS, {}, {}, native_catalog=catalog, known_keys=known, part_budget=100_000)
 
     assert any('["class:paladin"] = "Paladin"' in text for path, text in modules.items() if "/" in path)
+
+
+BLUEPRINT = "item:furniture - stone bank blueprint"
+BANK = "item:furniture - stone bank"
+BELT = "item:gen - belt lamp"
+FACTS: dict[str, dict[str, object]] = {
+    BLUEPRINT: {"usages": [{"kind": "quest_requirement", "target_stable_key": "quest:furniture-stone-bank"}]},
+    BANK: {"sources": [{"kind": "vendor", "source_stable_key": "character:breena", "conditions": "c1"}]},
+    "item:gen - stone": {
+        "usages": [{"kind": "smithing", "mechanic": "upgrade_material", "target_stable_key": "item:mold - box"}]
+    },
+}
+CONDITIONS = {
+    BANK: {
+        "c1": [
+            {
+                "gate_key": "unlock",
+                "alternatives": [[{"predicate": "quest_done", "reference_stable_key": "quest:furniture-stone-bank"}]],
+            }
+        ]
+    }
+}
+GENERAL: dict[str, dict[str, object]] = {
+    BLUEPRINT: {"kind": "general"},
+    BANK: {"kind": "general", "furnitureSet": True},
+    BELT: {"kind": "cosmetic", "cosmeticEffect": "belt lamp"},
+    "item:mold - box": {"kind": "general"},
+    "item:gen - note": {"kind": "general", "assignQuestOnRead": "quest:note"},
+}
+
+
+def test_a_blueprint_lists_the_furniture_that_its_quest_makes_a_vendor_sell() -> None:
+    records = item_list_records(GENERAL, FACTS, CONDITIONS)
+
+    [blueprint] = records["blueprints"]["rows"]  # type: ignore[misc]
+    assert blueprint["item"] == BLUEPRINT
+    assert blueprint["furniture"] == [BANK]
+    assert blueprint["quests"] == ["quest:furniture-stone-bank"]
+
+
+def test_an_item_is_in_every_use_list_it_qualifies_for() -> None:
+    records = item_list_records(GENERAL, FACTS, CONDITIONS)
+
+    quest_items = [row["item"] for row in records["quest items"]["rows"]]  # type: ignore[index]
+    assert quest_items == ["item:furniture - stone bank blueprint", "item:gen - note"]
+    assert [row["item"] for row in records["molds"]["rows"]] == ["item:mold - box"]  # type: ignore[index]
+    assert [row["cosmeticEffect"] for row in records["cosmetics"]["rows"]] == ["belt lamp"]  # type: ignore[index]
