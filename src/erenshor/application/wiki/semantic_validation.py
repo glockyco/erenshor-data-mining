@@ -686,13 +686,10 @@ class WikiPageExpectation:
 
 def page_expectation(title: str, stable_keys: Sequence[str], fetched_content: str | None) -> WikiPageExpectation:
     """Build the facts of one generated page from what generation produced it from."""
-    schema_kind = f"{title.casefold()}_overview" if title in {"Armor", "Weapons"} else None
     return WikiPageExpectation(
         title=title,
         metadata=PageMetadata(page_title=title, stable_keys=list(stable_keys)),
         fetched_content=fetched_content,
-        ownership=(schema_kind,) if schema_kind is not None else (),
-        schema_kind=schema_kind,
     )
 
 
@@ -974,7 +971,7 @@ def _expected_templates(
                 allowed.update({name for name in GENERATED_TEMPLATES if name.casefold() == value})
     if schema == "stance":
         allowed.update(("Stance", "StanceTooltip"))
-    if schema in {"armor_overview", "weapons_overview", "overview"}:
+    if schema == "overview":
         return set()
     return allowed
 
@@ -1135,7 +1132,7 @@ def _validate_structure(
         if fields:
             findings.add("required_schema", parsed.title, f"{name} is missing required parameters: {', '.join(fields)}")
 
-    if schema in {"armor_overview", "weapons_overview", "overview"}:
+    if schema == "overview":
         if "{|" not in parsed.content or "|}" not in parsed.content:
             findings.add("required_schema", parsed.title, "overview page must contain a complete wikitable")
         if _stable_keys(expectation):
@@ -1352,7 +1349,7 @@ def _validate_identity_metadata(
         elif key in seen:
             findings.add("stable_identity", page, f"metadata repeats stable key {key!r}")
         seen.add(key)
-    if schema in {"armor_overview", "weapons_overview", "overview"} and metadata.stable_keys:
+    if schema == "overview" and metadata.stable_keys:
         findings.add("stable_identity", page, "overview metadata stable_keys must be empty")
 
 
@@ -1360,7 +1357,7 @@ def _validate_ownership(
     findings: _Findings, parsed: _ParsedPage, expectation: WikiPageExpectation, catalog: _Catalog, schema: str
 ) -> None:
     allowed = _expected_templates(expectation, parsed, catalog, schema)
-    if schema in {"armor_overview", "weapons_overview", "overview"}:
+    if schema == "overview":
         for name in parsed.names:
             if name in GENERATED_TEMPLATES and name not in SEMANTIC_LINK_TEMPLATES:
                 findings.add(

@@ -13,13 +13,7 @@ from typing import TYPE_CHECKING
 
 from loguru import logger
 
-from erenshor.application.wiki.generators.pages.armor_overview import (
-    ArmorOverviewPageGenerator,
-)
 from erenshor.application.wiki.generators.pages.entities import EntityPageGenerator
-from erenshor.application.wiki.generators.pages.weapons_overview import (
-    WeaponsOverviewPageGenerator,
-)
 from erenshor.application.wiki.generators.pages.zones import ZonePageGenerator
 
 if TYPE_CHECKING:
@@ -47,16 +41,6 @@ WIKI_GENERATORS: list[GeneratorRegistration] = [
         name="entities",
         factory=EntityPageGenerator,
         description="Generate pages for all game entities (items, characters, spells, skills, stances)",
-    ),
-    GeneratorRegistration(
-        name="weapons_overview",
-        factory=WeaponsOverviewPageGenerator,
-        description="Generate Weapons overview page with sortable stats table",
-    ),
-    GeneratorRegistration(
-        name="armor_overview",
-        factory=ArmorOverviewPageGenerator,
-        description="Generate Armor overview page with sortable stats table",
     ),
     GeneratorRegistration(
         name="zones",

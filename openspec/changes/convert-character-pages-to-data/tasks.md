@@ -53,5 +53,6 @@
 ## 8. refactor(wiki) remove shared full-article refresh after every type cutover
 
 - [ ] 8.1 Require accepted cutover and exercised-rollback receipts for Item, Stance, Spell, Skill, Zone and Character, plus disposition of every remaining overview or generated Quest full-article caller. Character order alone does not satisfy this dependency. Migrate remaining real stub/membership callers to native guarded publishing before removal.
+  - No overview caller remains: `publish-game-lists` replaced the Weapons and Armor tables with `{{Item list}}` on 2026-12-05 and removed their generators.
 - [ ] 8.2 Once every dependency passes, remove obsolete `field_preservation.py` merge passes, remaining article Jinja templates, unused Jinja dependency, full-article orchestration/options and obsolete refresh validators/tests/docs. Preserve guarded article/repository deploy, manifest rollback and legacy parameter template compatibility. Search actual callsites rather than retain a fallback framework.
 - [ ] 8.3 Run the final coherent changed-path checks and `uv run erenshor test ci`, verify compact stubs/membership and manifest rollback remain operational, and update parent conversion completion plus existing contributor/operator documentation. Keep migration evidence and measurements in the change record, not permanent documentation.

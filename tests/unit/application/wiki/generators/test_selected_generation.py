@@ -4,12 +4,9 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, call
 
-import pytest
 from tests.unit.application.wiki_lua.fakes import make_character
 
-from erenshor.application.wiki.generators.pages.armor_overview import ArmorOverviewPageGenerator
 from erenshor.application.wiki.generators.pages.entities import EntityPageGenerator
-from erenshor.application.wiki.generators.pages.weapons_overview import WeaponsOverviewPageGenerator
 from erenshor.domain.entities.stance import Stance
 from erenshor.domain.value_objects.loot import LootDropDisplayInfo
 from erenshor.domain.value_objects.wiki_link import CharacterLink, ItemLink
@@ -94,24 +91,3 @@ def test_boss_page_shows_current_chest_loot_after_all_character_roots() -> None:
     chest_fields = parser.get_params(chest_root)
     assert box["droprates"] == chest_fields["droprates"]
     assert box["guaranteeddrops"] == chest_fields["guaranteeddrops"]
-
-
-@pytest.mark.parametrize("generator_type", [ArmorOverviewPageGenerator, WeaponsOverviewPageGenerator])
-def test_excluded_overview_does_not_query_or_render_items(generator_type: type) -> None:
-    context = MagicMock()
-    context.item_repo.get_items_for_wiki_generation.side_effect = AssertionError("Excluded overview queried items")
-
-    assert list(generator_type(context).generate_pages(page_titles=frozenset({"Shared"}))) == []
-    context.item_repo.get_items_for_wiki_generation.assert_not_called()
-
-
-@pytest.mark.parametrize("generator_type", [ArmorOverviewPageGenerator, WeaponsOverviewPageGenerator])
-def test_selected_overview_still_generates_its_complete_table(generator_type: type) -> None:
-    context = MagicMock()
-    context.item_repo.get_items_for_wiki_generation.return_value = []
-
-    [page] = generator_type(context).generate_pages(page_titles=frozenset({generator_type.PAGE_TITLE}))
-
-    assert page.title == generator_type.PAGE_TITLE
-    assert '{| class="wikitable' in page.content
-    context.item_repo.get_items_for_wiki_generation.assert_called_once_with()

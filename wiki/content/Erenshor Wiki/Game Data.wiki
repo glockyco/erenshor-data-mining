@@ -335,6 +335,8 @@ Each of these templates has its documentation on its own page.
 : [[Template:TreasureGuardianStats|TreasureGuardianStats]], [[Template:Vendor stock|Vendor stock]]
 ; Data-backed views
 : [[Template:Zone roster|Zone roster]], [[Template:Class abilities|Class abilities]], [[Template:Quest data|Quest data]], [[Template:Game board|Game board]], [[Template:Progression graph|Progression graph]], [[Template:Zone list|Zone list]], [[Template:Quest list|Quest list]]
+; Game lists
+: [[Template:Item list|Item list]]
 ; Quest pages
 : [[Template:Quest data/Infobox|Quest data/Infobox]], [[Template:Quest journal|Quest journal]], [[Template:Quest step|Quest step]], [[Template:Quest chain|Quest chain]], [[Template:Reward chest|Reward chest]]
 ; Links

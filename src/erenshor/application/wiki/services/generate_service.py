@@ -28,11 +28,8 @@ from erenshor.application.wiki.generators.field_preservation import (
     FieldPreservationConfig,
     FieldPreservationHandler,
 )
-from erenshor.application.wiki.generators.overview_table import replace_generated_table
 from erenshor.application.wiki.generators.page_normalizer import PageNormalizer
-from erenshor.application.wiki.generators.pages.armor_overview import ArmorOverviewPageGenerator
 from erenshor.application.wiki.generators.pages.entities import EntityPageGenerator
-from erenshor.application.wiki.generators.pages.weapons_overview import WeaponsOverviewPageGenerator
 from erenshor.application.wiki.generators.registry import get_generators_by_name
 from erenshor.application.wiki.lifecycle import apply_lifecycle_fields
 from erenshor.application.wiki.semantic_validation import page_expectation
@@ -42,7 +39,6 @@ from erenshor.domain.value_objects.item_provenance import PROVENANCE_SCHEMA_VERS
 from erenshor.infrastructure.content_lifecycle import validate_generated_lifecycle
 
 # Pages whose generated text is one table among the text of editors.
-_OVERVIEW_TITLES = frozenset({ArmorOverviewPageGenerator.PAGE_TITLE, WeaponsOverviewPageGenerator.PAGE_TITLE})
 
 
 @dataclass(frozen=True, slots=True)
@@ -227,23 +223,18 @@ class WikiGenerateService:
                 # Merge into the live page when it exists
                 kept_roots: tuple[str, ...] = ()
                 if existing:
-                    if gen_page.title in _OVERVIEW_TITLES:
-                        final_content = self._page_normalizer.normalize(
-                            replace_generated_table(existing, page_content), page_content
-                        )
-                    else:
-                        # Merge generated roots and companions; keep everything else
-                        merge = self._preservation_handler.merge_templates(
-                            old_wikitext=existing,
-                            new_wikitext=page_content,
-                            template_names=list(ROOT_COMPANIONS),
-                        )
-                        kept_roots = merge.kept_roots
-                        warnings.extend(
-                            f"{gen_page.title}: kept live root {root} that matches no generated entity"
-                            for root in kept_roots
-                        )
-                        final_content = self._page_normalizer.normalize(merge.text, page_content)
+                    # Merge generated roots and companions; keep everything else
+                    merge = self._preservation_handler.merge_templates(
+                        old_wikitext=existing,
+                        new_wikitext=page_content,
+                        template_names=list(ROOT_COMPANIONS),
+                    )
+                    kept_roots = merge.kept_roots
+                    warnings.extend(
+                        f"{gen_page.title}: kept live root {root} that matches no generated entity"
+                        for root in kept_roots
+                    )
+                    final_content = self._page_normalizer.normalize(merge.text, page_content)
                 else:
                     # New page, just normalize
                     final_content = self._page_normalizer.normalize(page_content)

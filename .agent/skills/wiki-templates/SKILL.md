@@ -66,8 +66,6 @@ Only a human may approve the reviewed digest for live apply or resume. Changed s
    An item render shows the piece by itself: a weapon or shield, the parts that a worn item turns on in its own colours, a mask, a furniture set's furnishing in the Reliquary, or the belt lamp or lens that a lamp or the Watcher's Lens turns on in a cosmetic slot. A worn item whose male and female parts differ gets `<subject> render (male).png` and `<subject> render (female).png`, and `item_renders` links each item to its renders. Skin that a part draws takes the game's first palette colour. Weapons and shields are seen face-on and upright, capes from behind, and items keep only the particle effects that stay close to their meshes; an item that shows only particles fails its capture and keeps its icon. The mod fails a capture whose part the body or the Reliquary lacks, and the review rejects one that shows another object. On the contact sheets, check each kind for missing, clipped, or miscoloured parts.
    Zone pages merge in the same way. Each `Zone` field other than `title` keeps its live value when that value is not blank.
    Generated zone values fill new pages and blank fields only.
-   On `Weapons` and `Armor`, generation replaces only the table whose header row equals the generated header.
-   Header cells compare by kind and text, not by attributes. Generation fails the page when no table or several tables match.
    See `src/erenshor/application/wiki/generators/field_preservation.py` for the other rules.
 
 4. Audit links, review the deploy plan, and deploy:
