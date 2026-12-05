@@ -425,7 +425,7 @@ ITEM_LIST_ROW = Record(
             "(Blessed to Ascended), remove_blessing (Blessed or Ascended to Standard) or combine_matching "
             "(two matching items to the next Improved tier).",
         ),
-        Field("quests", KEY, "The quests that require the item, or that reading it starts or completes.", lists=1),
+        Field("quests", KEY, "The quests that require the item, or that inspecting it starts or completes.", lists=1),
         Field("needs", QUEST_ITEM_NEED, "How each quest that needs the item on every way uses it.", lists=1),
         Field(
             "furniture",

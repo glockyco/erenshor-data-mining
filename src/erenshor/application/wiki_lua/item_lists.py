@@ -112,7 +112,7 @@ class ItemUses:
         )
 
     def quests(self, key: str, record: Record) -> list[str]:
-        """The quests that require the item or that reading it starts or completes."""
+        """The quests that require the item or that inspecting it starts or completes."""
         quests = set(self.required_by.get(key, ()))
         for field in ("assignQuestOnRead", "completeQuestOnRead"):
             quest = record.get(field)
@@ -122,7 +122,7 @@ class ItemUses:
 
     def needs(self, key: str, record: Record) -> list[dict[str, str]]:
         """How each quest needs the item: the uses that the progression graph finds on every way of the
-        quest, and a quest that requires the item or that reading it starts or completes, which the
+        quest, and a quest that requires the item or that inspecting it starts or completes, which the
         graph leaves out when no way of the quest can be done."""
         found = set(self.quest_needs.get(key, ()))
         covered = {quest for quest, _relation, _user in found}

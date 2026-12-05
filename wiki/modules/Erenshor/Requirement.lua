@@ -57,7 +57,9 @@ local REASON_ORDER = {
 
 -- How a quest uses an item it needs, by the relation of the need. %s is the node that needs the item,
 -- such as the spell that a ring casts. The Python list ITEM_USE_RELATIONS names the same relations,
--- and a test compares the two. "read" depends on whether reading starts or finishes the quest.
+-- and a test compares the two. "read" is the game's CompleteOnRead and AssignQuestOnRead, which act
+-- when the item window opens (ItemIcon.cs), so the wording says "inspect", and whether it starts or
+-- finishes the quest.
 local ITEM_USES = {
 	["required item"] = "Turned in",
 	["read"] = "",
@@ -247,8 +249,8 @@ end
 -- How a quest uses an item, from the needs of that quest: "Casts [[Invoke Storm]]", or
 -- "Worn for A, B and C" when one kind of use names several nodes. Each need is { relation, key },
 -- where the key is the node that needs the item. Copies of one character share a name, and the
--- reader needs it once. A need of the quest itself names no node, such as "Carried", and reading
--- starts or finishes the quest.
+-- reader needs it once. A need of the quest itself names no node, such as "Carried", and inspecting
+-- the item starts or finishes the quest.
 function p.itemUses(quest, needs)
 	local order, groups, seen = {}, {}, {}
 	for _, need in ipairs(needs or {}) do
@@ -260,8 +262,8 @@ function p.itemUses(quest, needs)
 		if need.key == quest and pattern:find(" for %%s$") then
 			pattern = pattern:gsub(" for %%s$", "")
 		elseif need.relation == "read" then
-			pattern = tostring(need.key):find("^quest_start:") and "Read to start it"
-				or "Read to finish it"
+			pattern = tostring(need.key):find("^quest_start:") and "Inspect it to start the quest"
+				or "Inspect it to finish the quest"
 		else
 			-- An item that a quest needs to get another item is not carried for a place or a person.
 			if need.relation == "held" and tostring(need.key):find("^item:") then

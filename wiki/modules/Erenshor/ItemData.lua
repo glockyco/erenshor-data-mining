@@ -136,11 +136,11 @@ local function infobox(frame, row, usages)
 	}
 	local readQuests = {}
 	if row.assignQuestOnRead then
-		readQuests[#readQuests + 1] = "Starts when read: "
+		readQuests[#readQuests + 1] = "Starts when inspected: "
 			.. Provenance.identity(row.assignQuestOnRead)
 	end
 	if row.completeQuestOnRead then
-		readQuests[#readQuests + 1] = "Completes when read: "
+		readQuests[#readQuests + 1] = "Completes when inspected: "
 			.. Provenance.identity(row.completeQuestOnRead)
 	end
 	args.relatedquest = table.concat(readQuests, "<br />")
