@@ -42,9 +42,18 @@ A hostile character with prefab BossXp above 1 and several ordinary placements S
 - **WHEN** a hostile level-42 character outside the raid scenes has BossXp 0 and 20 ordinary placements
 - **THEN** its tier is `enemy`
 
-### Requirement: Raid scene and boss identification
+### Requirement: Raid scenes
 
-A raid scene SHALL be a scene whose PlanarMusicManager lists boss spawn points, a scene with an active raid event controller that names a boss spawn point, or the scene of Vitheo's arena. The game names a raid boss when the character spawns at a PlanarMusicManager's BigBossSpawn or MidBossSpawns, spawns at the boss point named by an active raid event controller, or fights in an arena round that starts boss music (rounds 2, 5, 7, and 8). A hostile character that spawns only in raid scenes SHALL be `boss` when the game names it as a raid boss, and `enemy` otherwise.
+A raid scene SHALL be a scene whose PlanarMusicManager lists boss spawn points, a scene with an active raid event controller that names a boss spawn point, or the scene of Vitheo's arena.
+
+#### Scenario: Vitheo's arena
+
+- **WHEN** a hostile character spawns only in Vitheo's arena
+- **THEN** the raid boss rules decide its tier
+
+### Requirement: Raid boss identification
+
+A hostile character that spawns only in raid scenes SHALL be `boss` when the game names it as a raid boss, and `enemy` otherwise. The game names a raid boss when the character spawns at a PlanarMusicManager's BigBossSpawn or MidBossSpawns, spawns at the boss point named by an active raid event controller, or fights in an arena round that starts boss music (rounds 2, 5, 7, and 8).
 
 #### Scenario: Add in a raid fight
 
