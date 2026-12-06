@@ -222,6 +222,7 @@ class ProgressionBuilder:
         self.prerequisite_choices: dict[str, tuple[tuple[str, ...], ...]] = {}
         self.prerequisite_links: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
         self.chains: dict[str, tuple[str, ...]] = {}
+        self.chain_forks: dict[str, tuple[str, ...]] = {}
         # For each quest, the items that every way of doing it needs, each with how and where it is used.
         self.quest_items: dict[str, dict[str, frozenset[tuple[str, str]]]] = {}
         self.facts: dict[tuple[str, str], set[str]] = defaultdict(set)
@@ -1393,6 +1394,15 @@ class ProgressionBuilder:
             anchor: {option for option in reach.get(anchor, ()) if anchor not in option}
             for anchor in sorted(anchors & self.tiers.keys())
         }
+        # Nothing completes such a quest, but it is still handed out, so how it starts is what it requires.
+        started = {
+            anchor: start
+            for anchor in sorted(anchors - self.tiers.keys())
+            if self.kinds[anchor] == "quest" and (start := f"quest_start:{anchor}") in reach
+        }
+        options.update(
+            {anchor: {option for option in reach[start] if anchor not in option} for anchor, start in started.items()}
+        )
 
         def beyond() -> dict[str, frozenset[str]]:
             found: dict[str, frozenset[str]] = {}
@@ -1436,7 +1446,7 @@ class ProgressionBuilder:
             if choices:
                 self.prerequisite_choices[anchor] = choices
             shown = direct.union(*choices)
-            for way in usable[anchor]:
+            for way in usable[started.get(anchor, anchor)]:
                 for need, target in targets(way):
                     reached = {target} if target in anchors else set().union(*reach.get(target, ()))
                     for other in reached & shown:
@@ -1500,13 +1510,14 @@ class ProgressionBuilder:
                 self.quest_items[node] = found[node]
 
     def derive_chains(self) -> None:
-        """Record for each quest the way to it and the line of quests after it.
+        """Record for each quest the way to it, the line of quests after it, and the fork that ends the line.
 
         The way holds every quest that the quest requires, directly or through
         other quests, so that each stands after the quests it requires. Where a
         quest requires several, the shorter way comes first. After the quest come
-        the quests that require it for as long as exactly one does. A quest alone
-        has no chain.
+        the quests that require it for as long as exactly one does. Where several
+        require the last one, they end the chain side by side. A quest alone has no
+        chain.
         """
         quests = {node for node, kind in self.kinds.items() if kind == "quest"}
         before = {node: [other for other in self.prerequisites.get(node, ()) if other in quests] for node in quests}
@@ -1528,8 +1539,11 @@ class ProgressionBuilder:
             chain = list(way(node))
             while len(after[chain[-1]]) == 1:
                 chain.append(after[chain[-1]][0])
-            if len(chain) > 1:
+            fork = tuple(sorted(other for other in after[chain[-1]] if other not in chain))
+            if len(chain) + len(fork) > 1:
                 self.chains[node] = tuple(chain)
+                if fork:
+                    self.chain_forks[node] = fork
 
     def build(self) -> None:
         self.build_nodes()
@@ -1642,11 +1656,11 @@ class ProgressionBuilder:
             ],
         )
         conn.executemany(
-            "INSERT INTO progression_quest_chains VALUES (?,?,?)",
+            "INSERT INTO progression_quest_chains VALUES (?,?,?,?)",
             [
-                (node, position, member)
+                (node, position, member, int(position >= len(chain)))
                 for node, chain in sorted(self.chains.items())
-                for position, member in enumerate(chain)
+                for position, member in enumerate((*chain, *self.chain_forks.get(node, ())))
             ],
         )
         conn.execute(

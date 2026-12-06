@@ -29,6 +29,7 @@ class ProgressionRepository:
         self._requires: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
         self._opens: dict[str, tuple[ProgressionPrerequisite, ...]] = {}
         self._chains: dict[str, tuple[str, ...]] = {}
+        self._chain_forks: dict[str, tuple[str, ...]] = {}
         self._quest_items: tuple[ProgressionQuestItem, ...] = ()
         self._loaded = False
         try:
@@ -123,10 +124,11 @@ class ProgressionRepository:
                     requires[node].append(ProgressionPrerequisite(other, alternative, found))
                     opens[other].append(ProgressionPrerequisite(node, alternative, found))
                 chains: dict[str, list[str]] = defaultdict(list)
+                forks: dict[str, list[str]] = defaultdict(list)
                 for row in connection.execute(
                     "SELECT * FROM progression_quest_chains ORDER BY quest_stable_key, position"
                 ):
-                    chains[row["quest_stable_key"]].append(row["member_stable_key"])
+                    (forks if row["is_fork"] else chains)[row["quest_stable_key"]].append(row["member_stable_key"])
                 quest_items = tuple(
                     ProgressionQuestItem(*row)
                     for row in connection.execute(
@@ -137,6 +139,7 @@ class ProgressionRepository:
                 )
             self._quest_items = quest_items
             self._chains = {key: tuple(chain) for key, chain in chains.items()}
+            self._chain_forks = {key: tuple(fork) for key, fork in forks.items()}
             self._requires = {key: tuple(value) for key, value in requires.items()}
             self._opens = {key: tuple(value) for key, value in opens.items()}
             self._nodes = nodes
@@ -178,6 +181,11 @@ class ProgressionRepository:
         """The quests before this quest, the quest and the line after it, in order, or none for a quest alone."""
         self._load()
         return self._chains.get(key, ())
+
+    def chain_fork(self, key: str) -> tuple[str, ...]:
+        """The quests that each require the last quest of the chain and end it side by side."""
+        self._load()
+        return self._chain_forks.get(key, ())
 
     def quest_items(self) -> tuple[ProgressionQuestItem, ...]:
         """Every item that every way of doing a quest needs, one row per use, in item and quest order."""

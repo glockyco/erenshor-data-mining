@@ -1369,12 +1369,21 @@ function p.renderChain(args)
 		return message("Missing quest data: " .. current)
 	end
 	-- A chain has two quests or more, and a quest alone has none.
-	local ordered = GameData.chain(current)
+	local ordered = {}
+	for number, key in ipairs(GameData.chain(current)) do
+		ordered[#ordered + 1] = { key = key, number = number }
+	end
 	if ordered[1] == nil then
 		return ""
 	end
+	-- Where several quests follow the last one, each gets the next number.
+	local forkNumber = #ordered + 1
+	for _, key in ipairs(GameData.chainFork(current)) do
+		ordered[#ordered + 1] = { key = key, number = forkNumber }
+	end
 	local out = { '<ol class="erenshor-quest-chain">' }
-	for number, key in ipairs(ordered) do
+	for _, entry in ipairs(ordered) do
+		local key, number = entry.key, entry.number
 		local resolved = Link.resolve("quest", { stablekey = key })
 		local item, resourceTitle, summary, reward = chainPart(data[key], data)
 		local title = resolved.text or resourceTitle

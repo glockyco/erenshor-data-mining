@@ -1265,6 +1265,8 @@ CREATE TABLE progression_quest_chains (
     quest_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
     position INTEGER NOT NULL CHECK (position >= 0),
     member_stable_key TEXT NOT NULL REFERENCES progression_nodes(stable_key),
+    -- The quests that each require the last quest of the line end the chain side by side.
+    is_fork INTEGER NOT NULL CHECK (is_fork IN (0, 1)),
     PRIMARY KEY (quest_stable_key, position),
     UNIQUE (quest_stable_key, member_stable_key)
 ) WITHOUT ROWID;

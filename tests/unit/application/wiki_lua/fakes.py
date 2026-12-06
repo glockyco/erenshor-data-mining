@@ -96,6 +96,7 @@ class FakeProgressionRepository:
     ways: dict[str, tuple[ProgressionWay, ...]]
     prerequisites: dict[str, tuple[ProgressionPrerequisite, ...]] = field(default_factory=dict)
     chains: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    chain_forks: dict[str, tuple[str, ...]] = field(default_factory=dict)
     quest_item_uses: tuple[ProgressionQuestItem, ...] = ()
 
     def get_nodes(self) -> tuple[ProgressionNode, ...]:
@@ -117,6 +118,9 @@ class FakeProgressionRepository:
 
     def chain(self, key: str) -> tuple[str, ...]:
         return self.chains.get(key, ())
+
+    def chain_fork(self, key: str) -> tuple[str, ...]:
+        return self.chain_forks.get(key, ())
 
     def quest_items(self) -> tuple[ProgressionQuestItem, ...]:
         return self.quest_item_uses

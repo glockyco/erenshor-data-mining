@@ -92,6 +92,7 @@ def prerequisite_modules(
                 ],
                 "opens": [encoded(entry) | {"choice": bool(entry.alternative)} for entry in sorted(opens, key=order)],
                 "chain": list(repository.chain(key)),
+                "chainFork": list(repository.chain_fork(key)),
                 "unreachable": unreachable,
             },
         )

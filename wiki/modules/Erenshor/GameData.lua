@@ -179,6 +179,11 @@ function p.chain(key)
 	return steps(key, "chain")
 end
 
+-- The quests that each require the last quest of p.chain and end the chain side by side.
+function p.chainFork(key)
+	return steps(key, "chainFork")
+end
+
 -- Whether the game gives no way to complete this quest or to enter this area.
 function p.unreachable(key)
 	local part = partOf("Prerequisites", key)

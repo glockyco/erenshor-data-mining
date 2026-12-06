@@ -223,12 +223,14 @@ def test_a_chain_holds_every_quest_before_a_quest_and_the_single_line_after_it()
         ],
     )
     assert graph.chains["quest:two"] == ("quest:one", "quest:two", "quest:three")
-    # The shorter way comes first, and no line follows a quest that two quests require.
+    # The shorter way comes first, and the two quests that require one quest end its chain side by side.
     assert graph.chains["quest:three"] == ("quest:other", "quest:one", "quest:two", "quest:three")
-    assert "quest:other" not in graph.chains
+    assert graph.chains["quest:other"] == ("quest:other",)
+    assert graph.chain_forks["quest:other"] == ("quest:side", "quest:three")
+    assert "quest:two" not in graph.chain_forks
 
 
-def test_a_chain_goes_back_through_a_join_and_stops_at_a_branch():
+def test_a_chain_goes_back_through_a_join_and_ends_in_a_branch():
     graph = _graph(
         {
             "quest:root": "quest",
@@ -245,9 +247,22 @@ def test_a_chain_goes_back_through_a_join_and_stops_at_a_branch():
             ("quest:last", [Need("after", "quest:joined")]),
         ],
     )
-    assert "quest:root" not in graph.chains
+    assert graph.chains["quest:root"] == ("quest:root",)
+    assert graph.chain_forks["quest:root"] == ("quest:left", "quest:right")
     assert graph.chains["quest:left"] == ("quest:root", "quest:left", "quest:joined", "quest:last")
     assert graph.chains["quest:last"] == ("quest:root", "quest:left", "quest:right", "quest:joined", "quest:last")
+
+
+def test_a_quest_that_nothing_completes_requires_what_starts_it():
+    graph = _graph(
+        {"quest:first": "quest", "quest:next": "quest", "quest_start:quest:next": "quest_start"},
+        [
+            ("quest:first", []),
+            ("quest_start:quest:next", [Need("after", "quest:first")]),
+        ],
+    )
+    assert graph.prerequisites == {"quest:next": ("quest:first",)}
+    assert graph.chains["quest:next"] == ("quest:first", "quest:next")
 
 
 def test_a_quest_needs_the_ring_that_frees_the_boss_that_drops_its_item():

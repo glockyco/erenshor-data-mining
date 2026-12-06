@@ -87,7 +87,7 @@ def graph_path(cli_context: CLIContext) -> Path:
         connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:blocked', 1, 'quest:gate')")
         connection.execute("INSERT INTO progression_prerequisites VALUES ('zone:blocked', 2, 'quest:negative')")
         connection.executemany(
-            "INSERT INTO progression_quest_chains VALUES ('quest:gate', ?, ?)",
+            "INSERT INTO progression_quest_chains VALUES ('quest:gate', ?, ?, 0)",
             [(0, "quest:gate"), (1, "quest:negative")],
         )
         connection.executemany(

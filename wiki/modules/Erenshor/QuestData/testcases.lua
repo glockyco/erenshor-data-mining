@@ -352,6 +352,13 @@ function p.run()
 		"The letter needs: 1 Seal, 1 Ribbon",
 		"a first sentence that introduces a list takes the list with it"
 	)
+	local forked = QuestData.renderChain({ stablekey = "quest:shared-line-a" })
+	inOrder(forked, {
+		"Quest Line Fixture B",
+		"<span>3</span>",
+		"A Skeleton Eye",
+		"<span>3</span>",
+	}, "the quests that each follow the last part share the next number")
 	contains(timeline, "<small>Reward option 1: ", "each reward line of the chain names its option")
 	contains(timeline, "<br>Reward option 2: None</small>", "the second option has its own line")
 	contains(timeline, "<small>Reward: ", "a reward that every option shares names no option")

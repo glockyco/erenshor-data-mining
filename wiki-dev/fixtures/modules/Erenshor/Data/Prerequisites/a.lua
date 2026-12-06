@@ -79,6 +79,10 @@ return {
 				"quest:shared-line-a",
 				"quest:shared-line-b",
 			},
+			["chainFork"] = {
+				"quest:a skeleton eye for alyssa fearnon",
+				"quest:goodsoil",
+			},
 		},
 		["quest:shared-line-b"] = {
 			["requires"] = {

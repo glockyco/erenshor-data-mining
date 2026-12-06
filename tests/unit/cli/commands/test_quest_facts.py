@@ -84,8 +84,10 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
             INSERT INTO progression_prerequisite_links VALUES
                 ('quest:mathersdemise2', 'quest:mathersdemise', 'after', 'quest:mathersdemise');
             INSERT INTO progression_quest_chains VALUES
-                ('quest:mathersdemise', 0, 'quest:mathersdemise'), ('quest:mathersdemise', 1, 'quest:mathersdemise2'),
-                ('quest:mathersdemise2', 0, 'quest:mathersdemise'), ('quest:mathersdemise2', 1, 'quest:mathersdemise2');
+                ('quest:mathersdemise', 0, 'quest:mathersdemise', 0),
+                ('quest:mathersdemise', 1, 'quest:mathersdemise2', 0),
+                ('quest:mathersdemise2', 0, 'quest:mathersdemise', 0),
+                ('quest:mathersdemise2', 1, 'quest:mathersdemise2', 0);
             INSERT INTO scripted_texts
                 (text_key, object_key, script, field, line_index, way, speaker, prefix, text, is_random,
                  character_stable_key, zone_stable_key) VALUES

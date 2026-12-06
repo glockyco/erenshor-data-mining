@@ -420,6 +420,12 @@ PREREQUISITES = Dataset(
                 lists=1,
             ),
             Field(
+                "chainFork",
+                KEY,
+                "The quests that each require the last quest of the chain, which end it side by side.",
+                lists=1,
+            ),
+            Field(
                 "unreachable",
                 BOOLEAN,
                 "Whether the game gives no way to complete the quest or enter the area.",
