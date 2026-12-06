@@ -35,7 +35,7 @@ A zone's ways SHALL come from the travel routes that lead to it: a zone line wit
 
 #### Scenario: The Dimensional Rift
 
-- **WHEN** reading the ways to Azynthi's Garden (Dimensional Rift)
+- **WHEN** reading the ways to Azynthi's Garden (Dark Side)
 - **THEN** one way casts Dimensional Rift in Azynthi's Garden, and the spell needs the Azynthian Riftstone
 
 #### Scenario: Prison

@@ -132,7 +132,7 @@ The clean database SHALL record each way to move between zones, whether a zone l
 
 #### Scenario: The Dimensional Rift
 
-- **WHEN** reading travel into Azynthi's Garden (Dimensional Rift)
+- **WHEN** reading travel into Azynthi's Garden (Dark Side)
 - **THEN** one entry starts in Azynthi's Garden and needs the Dimensional Rift spell, which the Azynthian Riftstone casts
 
 #### Scenario: A saved return

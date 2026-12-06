@@ -4175,10 +4175,10 @@
     },
     "zone:azynthi": {
       "wiki_page_name": "Azynthi's Garden",
-      "display_name": "Azynthi's Garden (Dimensional Rift)",
+      "display_name": "Azynthi's Garden (Dark Side)",
       "image_name": "Azynthi's Garden (Dimensional Rift)",
       "mapping_type": "custom",
-      "reason": "Distinguish from AzynthiClear zone. Retain the public Outdoor class of the same Garden area as its clear state. Dimensional Rift swaps Azynthi and AzynthiClear at the same position while changing sunlight.",
+      "reason": "Players call the two scenes the light side and the dark side. Retain the public Outdoor class of the same Garden area as its light side. The Azynthian Riftstone's Dimensional Rift spell swaps Azynthi and AzynthiClear at the same position while changing sunlight.",
       "zone_type": "Outdoor"
     },
     "zone:duskenportal": {
@@ -4688,9 +4688,9 @@
     },
     "zone:azynthiclear": {
       "wiki_page_name": "Azynthi's Garden",
-      "display_name": "Azynthi's Garden",
+      "display_name": "Azynthi's Garden (Light Side)",
       "image_name": "Azynthi's Garden",
-      "reason": "Retain the reviewed public Outdoor grouping of the Zones overview. The native scene flag selects SimPlayer tasks rather than public area classification.",
+      "reason": "Players call the two scenes the light side and the dark side. Retain the reviewed public Outdoor grouping of the Zones overview. The native scene flag selects SimPlayer tasks rather than public area classification.",
       "zone_type": "Outdoor"
     },
     "zone:bonepits": {

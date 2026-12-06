@@ -17,8 +17,8 @@ export interface MapConfig {
 const DISPLAY_NAMES: Record<string, string> = {
     Abyssal: 'Abyssal Lake',
     Azure: 'Port Azure',
-    Azynthi: "Azynthi's Garden (Dimensional Rift)",
-    AzynthiClear: "Azynthi's Garden",
+    Azynthi: "Azynthi's Garden (Dark Side)",
+    AzynthiClear: "Azynthi's Garden (Light Side)",
     Blight: 'The Blight',
     BloomingSepulcher: 'Blooming Sepulcher',
     Bonepits: 'The Bonepits',
