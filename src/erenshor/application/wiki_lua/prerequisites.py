@@ -50,6 +50,8 @@ class PrerequisiteRepository(Protocol):
 
     def chain(self, key: str) -> tuple[str, ...]: ...
 
+    def chain_fork(self, key: str) -> tuple[str, ...]: ...
+
 
 def prerequisite_modules(
     repository: PrerequisiteRepository, known_keys: Collection[str], *, part_budget: int
