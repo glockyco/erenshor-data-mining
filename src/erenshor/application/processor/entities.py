@@ -716,6 +716,10 @@ def process_quests(
             "ResourceName": "resource_name",
         },
     )
+    # Some titles end in a stray space that no player sees, such as "Bellwain's Lost Letters ".
+    for row in variant_rows:
+        if isinstance(row.get("quest_name"), str):
+            row["quest_name"] = row["quest_name"].strip()
     writer.insert_quest_variants(variant_rows)
     valid_variant_names = {str(r["resource_name"]) for r in variant_rows}
 
