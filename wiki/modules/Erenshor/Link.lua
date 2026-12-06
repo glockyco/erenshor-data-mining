@@ -281,6 +281,16 @@ function p.mapUrl(stableKey)
 	return selection and (MAP_URL .. mw.uri.encode(selection, "QUERY")) or nil
 end
 
+-- The catalog subtype of a key, such as Enemy, Boss or NPC, or nil for a key without a catalog record.
+function p.subtype(stableKey)
+	if isBlank(stableKey) then
+		return nil
+	end
+	local kind = tostring(stableKey):match("^(%a+):")
+	local record = kind and resolveRecord(kind, stableKey)
+	return record and record.subtype
+end
+
 -- Resolve identity and presentation in one place. The catalog is the only navigation source.
 function p.resolve(kind, args)
 	args = args or {}

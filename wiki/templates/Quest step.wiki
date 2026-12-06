@@ -5,7 +5,7 @@ Displays one walkthrough step. Set <code>title</code> (including the step number
 * <code>dialogue=talk</code> shows a character's replies to the comma-separated <code>keywords</code>, in the order you list them. It uses the character in <code>subject</code> unless you set <code>source</code>. Set <code>greeting=yes</code> to show the greeting first.
 * <code>details</code> folds extra walkthrough context when there is no generated dialogue. Set <code>detailslabel</code> to name the foldout if the default label does not fit.
 * <code>source</code> selects a dialogue source by stable key. <code>variant</code> selects a quest resource for a starting conversation or turn-in if it has several.
-* <code>sources</code> takes an item stable key and shows up to four ways to get it. Sources in the quest zone come first, then vendors before drops. <code>zone</code> sets the starting zone for this ranking if it differs from the quest's zone.
+* <code>sources</code> takes an item stable key and shows up to four ways to get it. Drops from friendly NPCs come last. Before them, sources in the quest zone come first, then vendors before drops. <code>zone</code> sets the starting zone for this ranking if it differs from the quest's zone.
 * <code>stablekey</code> names the quest part when the page title does not resolve to one quest.
 
 <code><nowiki>{{Quest step|stablekey=quest:ripperrune|subject=character:jeremie galyard|title=1. Take the quest from Jeremie Galyard|text=Ask about Azynthi in [[Ripper's Keep]].|dialogue=start}}</nowiki></code>

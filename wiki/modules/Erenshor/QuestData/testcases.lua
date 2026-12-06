@@ -350,6 +350,7 @@ function p.run()
 		"See all sources",
 	}, "local sources, then vendors in order of distance")
 	absent(sources, "Candlekeeper", "at most four unique sources")
+	absent(sources, "Lieutenant Ulrik", "a friendly NPC's drop comes after the enemies and vendors")
 	contains(
 		sources,
 		'data-erenshor-key="character:dire_wolf_alpha"',

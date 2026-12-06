@@ -20,6 +20,12 @@ return {
 					["source_stable_key"] = "character:dire_wolf_alpha",
 				},
 				{
+					["kind"] = "character_drop",
+					["place_set_key"] = "fixture:3",
+					["probability_min"] = 50,
+					["source_stable_key"] = "character:azure guard lieutenant",
+				},
+				{
 					["kind"] = "vendor",
 					["place_set_key"] = "fixture:4",
 					["source_stable_key"] = "character:alexander farland",

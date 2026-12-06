@@ -906,8 +906,11 @@ local SOURCE_PREFIX = {
 	item_conversion = "Obtained by using ",
 }
 
+-- A walkthrough sends players to enemies before it asks them to kill a friendly NPC for its drop.
 local function sourceOrder(a, b)
-	if (a.distance == 0) ~= (b.distance == 0) then
+	if a.npcDrop ~= b.npcDrop then
+		return b.npcDrop
+	elseif (a.distance == 0) ~= (b.distance == 0) then
 		return a.distance == 0
 	elseif (a.kind == "vendor") ~= (b.kind == "vendor") then
 		return a.kind == "vendor"
@@ -1011,6 +1014,7 @@ local function sourceRows(key, rows, zone)
 			chance = fact.probability_min or 0,
 			chanceMax = fact.probability_max,
 			requires = requires,
+			npcDrop = fact.kind == "character_drop" and Link.subtype(source) == "NPC",
 		}
 		if not candidates[id] or sourceOrder(row, candidates[id]) then
 			candidates[id] = row
