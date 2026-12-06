@@ -26,14 +26,17 @@ API = "https://erenshor.wiki.gg/api.php"
 # Editors' Template:Keyword prints a keyword in the game's colour and brackets.
 KEYWORD = re.compile(r"\{\{Keyword\|[^}|]+\}\}")
 STABLE_KEY_PARAMETER = re.compile(r"^\|(?:subject|source|sources|stablekey)=.*$", re.MULTILINE)
+# The number templates take stable keys, which are the game's names and not prose.
+DATA_VALUE = re.compile(r"\{\{(?:Coords|Spawn chance|Respawn time|Drop chance)\|[^}]*\}\}")
 FORBIDDEN = {
     r"\{\|": "table",
     r"\[\[Category:": "category inside the article",
     r";": "semicolon",
     r"[\u2013\u2014\u2026\u2192\u2018\u2019\u201c\u201d]": "typographic character",
-    r"\b(simply|just|be sure to|defeat|receive|carry)\b": "word the skill rules out",
+    r"\b(simply|just|be sure to|defeat|receive|carry|holds?)\b": "word the skill rules out",
     r"<span style=": "styled span instead of {{Keyword}}",
     r"\|\s*(summary|image)\d": "chain parameter by position",
+    r"\d\s?%|\bX -?\d+, Z -?\d+|\bone (catch )?in \d+": "typed number instead of a data template",
 }
 RENDER_ERRORS = ("Script error", "Lua error", "Missing ", "needs a source", "needs keywords")
 # Editors keep their categories at the top or the bottom of a page and may open it with
@@ -61,15 +64,18 @@ def text_problems(title: str, text: str) -> list[str]:
     if numbers != list(range(1, len(numbers) + 1)):
         problems.append(f"step numbers {numbers}")
     # Stable keys are the game's names, such as character:1 - memory of defeat, not prose.
-    prose = STABLE_KEY_PARAMETER.sub("", KEYWORD.sub("[keyword]", text))
+    prose = DATA_VALUE.sub("[value]", STABLE_KEY_PARAMETER.sub("", KEYWORD.sub("[keyword]", text)))
     for pattern, label in FORBIDDEN.items():
         if found := re.search(pattern, prose, re.IGNORECASE):
             problems.append(f"{label}: {found.group(0)!r}")
     return problems
 
 
-def render_problems(text: str, html: str) -> list[str]:
-    """The problems that the draft shows when the live wiki renders it."""
+def render_problems(text: str, html: str, *, live: bool = True) -> list[str]:
+    """The problems that the draft shows when a wiki renders it.
+
+    The local wiki holds only the pages that a preview loads, so its links to other articles are red.
+    """
     problems: list[str] = []
     plain = re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", "", html, flags=re.DOTALL))
     for needle in RENDER_ERRORS:
@@ -77,7 +83,7 @@ def render_problems(text: str, html: str) -> list[str]:
             f"render says {found.group(0).strip()!r}"
             for found in re.finditer(re.escape(needle) + r"[^.<]{0,80}", plain)
         )
-    if red := sorted(set(re.findall(r'class="new" title="([^"]+)"', html))):
+    if live and (red := sorted(set(re.findall(r'class="new" title="([^"]+)"', html)))):
         problems.append(f"red links {red}")
     # The chain shows the way to a quest, so a quest that nothing leads to renders an empty section.
     if "{{Quest chain" in text and 'class="erenshor-quest-chain"' not in html:
@@ -109,12 +115,25 @@ def _unshown_keywords(html: str) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("titles", nargs="+", help="Page titles of the drafts")
-    titles: list[str] = parser.parse_args().titles
+    parser.add_argument(
+        "--render-api",
+        default=API,
+        help="API that renders the drafts, such as the local wiki's http://localhost:8088/api.php once its "
+        "preview holds templates or data that are not live yet. Links are still checked on the live wiki.",
+    )
+    arguments = parser.parse_args()
+    titles: list[str] = arguments.titles
     texts = {title: (DRAFTS / f"{title}.wiki").read_text(encoding="utf-8") for title in titles}
     problems = {title: text_problems(title, text) for title, text in texts.items()}
 
     # The shared requestor keeps the bot etiquette and waits out the wiki's rate limits.
     requestor = MediaWikiRequestor(api_url=API, user_agent="erenshor-data-mining quest draft check")
+    live = arguments.render_api == API
+    renderer = (
+        requestor
+        if live
+        else MediaWikiRequestor(api_url=arguments.render_api, user_agent="erenshor-data-mining quest draft check")
+    )
     try:
 
         def call(**params: str) -> JsonObject:
@@ -132,10 +151,17 @@ def main() -> None:
                     for title in targets.get(page["title"], ()):
                         problems[title].append(f"link to missing page [[{page['title']}]]")
         for title, text in texts.items():
-            parsed = call(
-                action="parse", text=text, title=title, prop="text|parsewarnings|categories", contentmodel="wikitext"
+            parsed = renderer.post(
+                {"format": "json"},
+                data={
+                    "action": "parse",
+                    "text": text,
+                    "title": title,
+                    "prop": "text|parsewarnings|categories",
+                    "contentmodel": "wikitext",
+                },
             )["parse"]
-            problems[title].extend(render_problems(text, parsed["text"]))
+            problems[title].extend(render_problems(text, parsed["text"], live=live))
             problems[title].extend(f"warning {warning!r}" for warning in parsed.get("parsewarnings", ()))
             # The modules file every link and data problem under a "Pages with ..." maintenance category.
             problems[title].extend(
@@ -145,6 +171,8 @@ def main() -> None:
             )
     finally:
         requestor.close()
+        if renderer is not requestor:
+            renderer.close()
 
     for title in titles:
         print(f"{title}: {'ok' if not problems[title] else ''}")
