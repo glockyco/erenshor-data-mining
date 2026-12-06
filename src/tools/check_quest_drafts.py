@@ -38,7 +38,9 @@ FORBIDDEN = {
     r"\|\s*(summary|image)\d": "chain parameter by position",
     r"\d\s?%|\bX -?\d+, Z -?\d+|\bone (catch )?in \d+": "typed number instead of a data template",
 }
-RENDER_ERRORS = ("Script error", "Lua error", "Missing ", "needs a source", "needs keywords")
+# Patterns of module errors. They word a missing value as "Missing quest data: ...", so a title
+# such as A Missing Person is no error.
+RENDER_ERRORS = ("Script error", "Lua error", r"Missing [a-z]", "needs a source", "needs keywords")
 # Editors keep their categories at the top or the bottom of a page and may open it with
 # a spoiler notice. The infobox adds Quests by itself.
 LEADING_PARTS = re.compile(r"\A(?:(?:\[\[Category:[^\]]+\]\]|\{\{spoiler\}\})\n)+", re.IGNORECASE)
@@ -82,8 +84,7 @@ def render_problems(text: str, html: str, *, live: bool = True) -> list[str]:
     plain = re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", "", html, flags=re.DOTALL))
     for needle in RENDER_ERRORS:
         problems.extend(
-            f"render says {found.group(0).strip()!r}"
-            for found in re.finditer(re.escape(needle) + r"[^.<]{0,80}", plain)
+            f"render says {found.group(0).strip()!r}" for found in re.finditer(needle + r"[^.<]{0,80}", plain)
         )
     if live and (red := sorted(set(re.findall(r'class="new" title="([^"]+)"', html)))):
         problems.append(f"red links {red}")
