@@ -342,6 +342,11 @@ function p.run()
 		"Return the letter.",
 	}, "current part of quest chain")
 	absent(timeline, "Its seal will tell", "uses only the first sentence")
+	absent(
+		timeline,
+		"Lost Letters",
+		"two quests of one page with the same game title go by their catalog names"
+	)
 	inOrder(timeline, {
 		"Quest Line Fixture A",
 		'erenshor-quest-chain-picture">[[File:Captain Rowan render.png',

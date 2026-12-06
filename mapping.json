@@ -3651,17 +3651,17 @@
     },
     "quest:bellwainletters": {
       "wiki_page_name": "The Mystery of Bellwain Island",
-      "display_name": "The Mystery of Bellwain Island",
+      "display_name": "Bellwain's Lost Letters (Bellsie)",
       "image_name": "The Mystery of Bellwain Island",
       "mapping_type": "custom",
-      "reason": "Map to main quest page"
+      "reason": "Map to main quest page. The game names both turn-ins Bellwain's Lost Letters, so the name says who takes the notes."
     },
     "quest:bellwainletters2": {
       "wiki_page_name": "The Mystery of Bellwain Island",
-      "display_name": "Bellwain's Lost Letters",
+      "display_name": "Bellwain's Lost Letters (Captain Bellwain)",
       "image_name": "Bellwain's Lost Letters",
       "mapping_type": "custom",
-      "reason": "The Captain Bellwain turn-in returns the notes for Bellsie and belongs to the same Bellwain Island walkthrough. Keep its distinct quest identity on that shared page.",
+      "reason": "The Captain Bellwain turn-in returns the notes for Bellsie and belongs to the same Bellwain Island walkthrough. Keep its distinct quest identity on that shared page. The game names both turn-ins Bellwain's Lost Letters, so the name says who takes the notes.",
       "is_wiki_generated": 0,
       "is_map_visible": 1
     },

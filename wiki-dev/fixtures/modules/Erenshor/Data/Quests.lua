@@ -189,6 +189,8 @@ return {
 		{
 			type = "variant",
 			variant = "Variant A",
+			-- The game gives both quests of the shared page the same title.
+			resourceTitle = "Lost Letters",
 			experience = 25,
 			gold = 2,
 			item = reference("item:healing_draught"),
@@ -358,6 +360,7 @@ return {
 		{
 			type = "variant",
 			variant = "Following resource",
+			resourceTitle = "Lost Letters",
 			journal = { "The letter needs:", "1 Seal", "1 Ribbon" },
 			experience = 0,
 			gold = 0,
