@@ -187,6 +187,9 @@ function p.run()
 	contains(start, "mw-collapsible mw-collapsed", "starts collapsed")
 	inOrder(start, {
 		"Perhaps you can",
+		"Alyssia Fearnon, to Paladin and Druid characters",
+		"I have nothing to say to you.",
+		"Alyssia Fearnon, to other classes",
 		"You say</i> ",
 		"[help]",
 		"Why you know this word:",
@@ -288,6 +291,21 @@ function p.run()
 	contains(sourceTalk, "Good riddance to Yarren", "explicit speaker overrides the subject")
 	absent(sourceTalk, "I barely got away", "greeting is opt-in")
 	absent(sourceTalk, CATEGORY, "valid talk does not require a quest")
+	local classTalk = QuestData.renderStep({
+		title = "Ask Alyssa",
+		subject = "character:alyssa fearnon",
+		dialogue = "talk",
+		greeting = "yes",
+		keywords = "eye",
+	})
+	inOrder(classTalk, {
+		"Well met, sister of the cloth.",
+		"Alyssia Fearnon, to Paladin and Druid characters",
+		"I have nothing to say to you.",
+		"Alyssia Fearnon, to other classes",
+		"[eye]",
+		"Bring me a skeleton eye.",
+	}, "a class-limited greeting names its classes and what everyone else hears")
 	local copyTalk = QuestData.renderStep({
 		title = "Ask Angus at the camp",
 		subject = "character:angus hawer:camp",

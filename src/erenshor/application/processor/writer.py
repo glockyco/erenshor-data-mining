@@ -1382,6 +1382,8 @@ CREATE TABLE characters (
     is_mining_node              INTEGER,
     has_stats                   INTEGER,
     has_dialog                  INTEGER,
+    greeting_classes            TEXT,
+    greeting_rejection          TEXT,
     has_modify_faction          INTEGER,
     is_enabled                  INTEGER,
     invulnerable                INTEGER,

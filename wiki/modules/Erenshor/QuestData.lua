@@ -715,6 +715,20 @@ local function hintText(row)
 	return table.concat(parts, entity(source.key:match("^([^:]+):"), source))
 end
 
+-- The classes a character's greeting answers, as text, and what the other classes hear, or nil for every class.
+local function greetingGate(source)
+	for _, line in ipairs(mw.loadData("Module:Erenshor/Data/Dialogs")[source] or {}) do
+		if line.keywords[1] == nil and line.classes then
+			local list = {}
+			for _, class in ipairs(line.classes) do
+				list[#list + 1] = class
+			end
+			return mw.text.listToText(list), line.rejection
+		end
+	end
+	return nil
+end
+
 local function transcript(row)
 	local out = {}
 	local hintIndex = row.startHint and (row.startKeywords[1] == "" and 2 or 1)
@@ -728,11 +742,20 @@ local function transcript(row)
 			end
 		end
 		local nextKeyword = index + 1 ~= hintIndex and row.startKeywords[index + 1] or nil
+		-- Only the greeting checks the class, so the keywords after it still answer everyone.
+		local classes, rejection = nil, nil
+		if said == "" then
+			classes, rejection = greetingGate(row.sourceCopy or row.source.key)
+		end
 		out[#out + 1] = walkQuote(
 			highlighted(row.startReplies[index], nextKeyword),
-			row.source.name,
+			classes and row.source.name .. ", to " .. classes .. " characters" or row.source.name,
 			row.startKeywords[index + 1] == nil
 		)
+		if rejection then
+			out[#out + 1] =
+				walkQuote(mw.text.nowiki(rejection), row.source.name .. ", to other classes")
+		end
 	end
 	return table.concat(out)
 end
@@ -839,8 +862,21 @@ local function talkDialogue(args, subject)
 	local name = Link.resolve("character", { stablekey = source }).text
 	local out = {}
 	if Args.bool(args, "greeting", false) then
-		out[1] = greeting and walkQuote(paragraphs(greeting.text, asked[1]), name)
-			or message("Missing character dialogue: " .. source .. " (greeting)")
+		if not greeting then
+			out[1] = message("Missing character dialogue: " .. source .. " (greeting)")
+		elseif greeting.classes then
+			-- Only the greeting checks the class, so the keywords below still answer everyone.
+			local classes, rejection = greetingGate(source)
+			out[1] = walkQuote(
+				paragraphs(greeting.text, asked[1]),
+				name .. ", to " .. classes .. " characters"
+			)
+			if rejection then
+				out[2] = walkQuote(mw.text.nowiki(rejection), name .. ", to other classes")
+			end
+		else
+			out[1] = walkQuote(paragraphs(greeting.text, asked[1]), name)
+		end
 	end
 	for index, word in ipairs(asked) do
 		local found = replies[mw.ustring.lower(word)]

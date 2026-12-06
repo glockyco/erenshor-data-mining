@@ -656,6 +656,13 @@ public class CharacterListener : IAssetScanListener<Character>
             .GetComponents<NPCDialog>()
             .Any(d => !string.IsNullOrWhiteSpace(d.Dialog));
         var modifyFactions = character.GetComponents<ModifyFaction>();
+        // GenericHail greets only these classes. Keywords answer every class.
+        var greetingClasses = character
+            .GetComponent<NPCDialogManager>()
+            ?.SpecificClass?.Where(c => c != null)
+            .Select(c => c.ClassName)
+            .ToList();
+        var greetsOnlySome = greetingClasses != null && greetingClasses.Count > 0;
 
         string guid;
         string? resourcesPath = null;
@@ -735,6 +742,10 @@ public class CharacterListener : IAssetScanListener<Character>
             IsVendor = vendorInventory != null,
             HasStats = stats != null,
             HasDialog = hasDialog,
+            GreetingClasses = greetsOnlySome ? string.Join(", ", greetingClasses!) : null,
+            GreetingRejection = greetsOnlySome
+                ? character.GetComponent<NPCDialogManager>().Rejection?.Trim()
+                : null,
             HasModifyFaction = modifyFactions.Length > 0,
             IsEnabled = character.isActiveAndEnabled,
             Invulnerable = character.Invulnerable,

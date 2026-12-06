@@ -75,6 +75,10 @@ class Character(BaseEntity):
     # Feature flags
     has_stats: int | None = Field(default=None, description="Has combat stats (boolean)")
     has_dialog: int | None = Field(default=None, description="Has dialog (boolean)")
+    greeting_classes: str | None = Field(
+        default=None, description="Classes the greeting answers, comma-separated. None greets every class."
+    )
+    greeting_rejection: str | None = Field(default=None, description="Reply to a class the greeting does not answer")
     is_enabled: int | None = Field(default=None, description="Is enabled (boolean)")
     invulnerable: int | None = Field(default=None, description="Is invulnerable (boolean)")
     can_be_damaged: int | None = Field(

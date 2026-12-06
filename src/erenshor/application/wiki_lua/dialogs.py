@@ -21,6 +21,10 @@ DIALOGS = DataView(
         ViewField("assignQuest", "reference", "Quest assigned by this line.", optional=True),
         ViewField("completeQuest", "reference", "Quest completed by this line.", optional=True),
         ViewField("requiredQuest", "reference", "Quest that must be completed to elicit this reply.", optional=True),
+        ViewField("classes", "texts", "Classes a greeting answers. Absent when it answers every class.", optional=True),
+        ViewField(
+            "rejection", "text", "What the character says to the other classes instead of the greeting.", optional=True
+        ),
     ),
 )
 
@@ -61,6 +65,11 @@ def write_dialogs_module(
             "keywords": [word.strip() for word in str(dialog["keywords"] or "").split(",") if word.strip()],
             "text": [line.strip() for line in str(dialog["dialog_text"] or "").splitlines() if line.strip()],
         }
+        # Only the greeting checks the class. Keywords answer every class.
+        if not row["keywords"] and (classes := dialog.get("greeting_classes")):
+            row["classes"] = [name.strip() for name in str(classes).split(",") if name.strip()]
+            if rejection := dialog.get("greeting_rejection"):
+                row["rejection"] = str(rejection)
         for field, column, kind in _REFERENCES:
             if (key := dialog.get(column)) is not None:
                 row[field] = native_reference(str(key), native_catalog, kind=kind)

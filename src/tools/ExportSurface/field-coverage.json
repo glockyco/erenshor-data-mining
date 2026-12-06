@@ -85,7 +85,8 @@
     "BellsieWineTrigger",
     "RaidSkaldEvent",
     "GlowmereSayScript",
-    "RewardListener"
+    "RewardListener",
+    "NPCDialogManager"
   ],
   "fields": {
     "RaidSkaldEvent": {
@@ -10609,6 +10610,32 @@
         "reason": null,
         "status": "captured",
         "type": "UnityEngine.GameObject"
+      }
+    },
+    "NPCDialogManager": {
+      "EngageWithSims": {
+        "by": null,
+        "reason": "only lets SimPlayers walk up to chat with the NPC, which no export uses",
+        "status": "ignored",
+        "type": "System.Boolean"
+      },
+      "MyDialogOptions": {
+        "by": null,
+        "reason": "Start fills it from the NPCDialog components, which CharacterListener reads directly",
+        "status": "ignored",
+        "type": "NPCDialog[]"
+      },
+      "Rejection": {
+        "by": "CharacterListener",
+        "reason": null,
+        "status": "captured",
+        "type": "System.String"
+      },
+      "SpecificClass": {
+        "by": "CharacterListener",
+        "reason": null,
+        "status": "captured",
+        "type": "System.Collections.Generic.List`1<Class>"
       }
     }
   }

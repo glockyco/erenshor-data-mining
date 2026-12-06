@@ -44,6 +44,8 @@ public class CharacterRecord
     public bool IsMiningNode { get; set; }
     public bool HasStats { get; set; }
     public bool HasDialog { get; set; }
+    public string? GreetingClasses { get; set; } // Classes that NPCDialogManager greets, comma-separated. Null greets every class.
+    public string? GreetingRejection { get; set; } // What NPCDialogManager says instead to a class it does not greet
     public bool HasModifyFaction { get; set; }
 
     public bool IsEnabled { get; set; }

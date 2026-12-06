@@ -49,11 +49,12 @@ class CharacterRepository(BaseRepository[Character]):
             dict(row)
             for row in self._execute_raw(
                 """
-                SELECT character_stable_key, dialog_index, dialog_text, keywords,
-                       give_item_stable_key, assign_quest_stable_key, complete_quest_stable_key,
-                       required_quest_stable_key
-                FROM character_dialogs
-                ORDER BY character_stable_key, dialog_index
+                SELECT d.character_stable_key, d.dialog_index, d.dialog_text, d.keywords,
+                       d.give_item_stable_key, d.assign_quest_stable_key, d.complete_quest_stable_key,
+                       d.required_quest_stable_key, c.greeting_classes, c.greeting_rejection
+                FROM character_dialogs d
+                LEFT JOIN characters c ON c.stable_key = d.character_stable_key
+                ORDER BY d.character_stable_key, d.dialog_index
                 """,
                 (),
             )

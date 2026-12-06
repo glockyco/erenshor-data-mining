@@ -1184,6 +1184,8 @@ def process_characters(
             "is_mining_node": r.get("IsMiningNode"),
             "has_stats": r.get("HasStats"),
             "has_dialog": r.get("HasDialog"),
+            "greeting_classes": r.get("GreetingClasses"),
+            "greeting_rejection": r.get("GreetingRejection"),
             "has_modify_faction": r.get("HasModifyFaction"),
             "is_enabled": r.get("IsEnabled"),
             "invulnerable": r.get("Invulnerable"),
