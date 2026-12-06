@@ -265,11 +265,19 @@ function p.run()
 		"You say</i> ",
 		"[Yarren]",
 		"Good riddance to Yarren",
+		"Yarren came back for the ashes",
+		"Angus Hawer, after The Tragedy at Goodsoil",
 		"You say</i> ",
 		"[remember]",
 		mw.text.nowiki("I don't know"),
 	}, "greeting and requested replies in order, even after a missing word")
 	contains(talk, CATEGORY, "missing talk keyword tracked")
+	local _, gated = string.gsub(talk, "Yarren came back for the ashes", "")
+	if gated ~= 1 then
+		error(
+			"a reply that answers two spellings of the word shows once, not " .. gated .. " times"
+		)
+	end
 	local sourceTalk = QuestData.renderStep({
 		title = "Hear about Yarren",
 		subject = "character:alyssa fearnon",

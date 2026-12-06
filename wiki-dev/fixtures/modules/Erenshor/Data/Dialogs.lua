@@ -17,6 +17,16 @@ return {
 				"Good riddance to Yarren if he's truly gone. I'm tired of hearing his views on the Sivakayans. He's probably off with those other apologists down in Restful Valley... by the swamps where they all belong.",
 			},
 		},
+		{
+			index = 3,
+			keywords = { "Yarren", "yarren" },
+			requiredQuest = {
+				key = "quest:goodsoil",
+				name = "The Tragedy at Goodsoil",
+				page = "The Tragedy at Goodsoil",
+			},
+			text = { "Yarren came back for the ashes. Don't let him near the camp." },
+		},
 	},
 	-- A copy of Angus that his page does not show. Data/Links resolves it to the copy the page shows.
 	["character:angus hawer:camp"] = {

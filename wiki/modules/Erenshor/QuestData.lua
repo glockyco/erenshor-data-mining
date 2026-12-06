@@ -819,13 +819,20 @@ local function talkDialogue(args, subject)
 			asked[#asked + 1] = word
 		end
 	end
+	-- The game runs every line that matches a word in order, so the last line whose quest the
+	-- player has done answers. A word with a quest-gated line shows each line with its quest.
 	for _, row in ipairs(rows) do
 		if row.keywords[1] == nil then
 			greeting = greeting or row
 		else
+			local seen = {}
 			for _, word in ipairs(row.keywords) do
 				local lower = mw.ustring.lower(word)
-				replies[lower] = replies[lower] or row
+				if not seen[lower] then
+					seen[lower] = true
+					replies[lower] = replies[lower] or {}
+					table.insert(replies[lower], row)
+				end
 			end
 		end
 	end
@@ -836,10 +843,19 @@ local function talkDialogue(args, subject)
 			or message("Missing character dialogue: " .. source .. " (greeting)")
 	end
 	for index, word in ipairs(asked) do
-		local reply = replies[mw.ustring.lower(word)]
+		local found = replies[mw.ustring.lower(word)]
 		out[#out + 1] = saidKeyword(word)
-		out[#out + 1] = reply and walkQuote(paragraphs(reply.text, asked[index + 1]), name)
-			or message("Missing character dialogue: " .. source .. " (" .. word .. ")")
+		if found then
+			for _, reply in ipairs(found) do
+				local gate = reply.requiredQuest
+				out[#out + 1] = walkQuote(
+					paragraphs(reply.text, asked[index + 1]),
+					gate and string.format("%s, after %s", name, gate.name) or name
+				)
+			end
+		else
+			out[#out + 1] = message("Missing character dialogue: " .. source .. " (" .. word .. ")")
+		end
 	end
 	return #out > 0 and table.concat(out)
 		or message("Character dialogue needs keywords or a greeting.")
