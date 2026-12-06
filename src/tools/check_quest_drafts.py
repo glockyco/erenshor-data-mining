@@ -65,6 +65,8 @@ def text_problems(title: str, text: str) -> list[str]:
         problems.append(f"step numbers {numbers}")
     # Stable keys are the game's names, such as character:1 - memory of defeat, not prose.
     prose = DATA_VALUE.sub("[value]", STABLE_KEY_PARAMETER.sub("", KEYWORD.sub("[keyword]", text)))
+    # Page titles are names, such as Rockshade Hold, so the word rules skip links.
+    prose = re.sub(r"\[\[[^\]]*\]\]", "[link]", prose)
     for pattern, label in FORBIDDEN.items():
         if found := re.search(pattern, prose, re.IGNORECASE):
             problems.append(f"{label}: {found.group(0)!r}")
