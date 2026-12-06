@@ -4,7 +4,8 @@
 local p = {}
 
 local ROOT = "Module:Erenshor/Data/"
-local VERSIONS = { ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1, Prerequisites = 1, ItemLists = 1 }
+local VERSIONS =
+	{ ItemsV2 = 3, ItemProvenanceV2 = 3, Places = 1, Prerequisites = 1, ItemLists = 1, Spawns = 1 }
 local indexes, parts = {}, {}
 
 -- Each index loads by its literal title, so a deploy sees that this module depends on it.
@@ -23,6 +24,9 @@ local INDEXES = {
 	end,
 	ItemLists = function()
 		return mw.loadData("Module:Erenshor/Data/ItemLists")
+	end,
+	Spawns = function()
+		return mw.loadData("Module:Erenshor/Data/Spawns")
 	end,
 }
 
@@ -141,6 +145,11 @@ end
 function p.places(placeSetKey)
 	local part = partOf("Places", placeSetKey)
 	return part and part.byKey[placeSetKey].zones or {}
+end
+
+-- How often a character key spawns, when it comes back and where it stands, or nil for a key without placements.
+function p.spawns(characterKey)
+	return p.record("Spawns", characterKey)
 end
 
 local function steps(key, list)

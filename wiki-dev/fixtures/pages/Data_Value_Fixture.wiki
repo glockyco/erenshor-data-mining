@@ -1,0 +1,1 @@
+The alpha spawns {{Spawn chance|character:dire_wolf_alpha}} of the time and respawns after {{Respawn time|character:dire_wolf_alpha}} at {{Coords|character:dire_wolf_alpha}}. It drops the eye at {{Drop chance|item:gen - skeleton eye|character:dire_wolf_alpha}}.

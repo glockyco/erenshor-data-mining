@@ -46,6 +46,7 @@ from erenshor.application.wiki_lua.skills import (
     SkillRelationshipItemRepository,
     write_skills_module,
 )
+from erenshor.application.wiki_lua.spawns import SpawnPlacementRepository, write_spawn_modules
 from erenshor.application.wiki_lua.spells import (
     SpellDataRepository,
     SpellRelationshipCharacterRepository,
@@ -80,6 +81,7 @@ class WikiCharacterRepository(
     CharacterDialogRepository,
     VendorStockRepository,
     ZoneRosterRepository,
+    SpawnPlacementRepository,
     GameBoardRepository,
     Protocol,
 ):
@@ -167,6 +169,7 @@ TOP_LEVEL_DATA_MODULES: tuple[str, ...] = (
     "Dialogs.lua",
     "Progression.lua",
     "Prerequisites.lua",
+    "Spawns.lua",
     "GameBoard.lua",
     "Zones.lua",
 )
@@ -304,6 +307,7 @@ def generate_lua_data_modules(
                 max_page_bytes=max_page_bytes,
             ),
             *write_prerequisites_modules(progression_repo, known_keys, staging_root, part_budget=max_part_bytes),
+            *write_spawn_modules(character_repo, known_keys, staging_root, part_budget=max_part_bytes),
             write_game_board_module(
                 character_repo,
                 public_view,

@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:Erenshor/DataValue|dropChance}}</includeonly><noinclude>
+Prints the chance that a source gives an item, from the game data: per kill for a drop, per catch for fishing, per use for an item that gives another. Drop chances hold at the default loot rate, which hovering over the chance shows. Several copies of the source with different chances print the range.
+
+<code><nowiki>Braxonians drop it at {{Drop chance|item:gen - spark of the first flame|character:braxonian tempest}} each.</nowiki></code>
+
+The first parameter is the item's stable key and the second the source's: the character, the water, or the item. A pair without a chance shows a message and adds the page to [[:Category:Pages with missing Erenshor data values]].
+</noinclude>

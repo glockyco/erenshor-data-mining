@@ -171,6 +171,20 @@ The quest panel SHALL show how a quest is acquired, who completes it, the items 
 - **WHEN** the panel is placed on The Tragedy at Goodsoil
 - **THEN** it says that the quest gives no experience, gold, or item
 
+### Requirement: Article text prints numbers from the game data
+
+Templates SHALL print a character's spawn chance, its respawn time with a full group at the default respawn setting, the position of its single placement, and an item's chance from a source, from the generated data. A key without the value SHALL show a message and add the page to `Pages with missing Erenshor data values`.
+
+#### Scenario: A rare boss in a walkthrough
+
+- **WHEN** a step writes `{{Spawn chance|character:parzgil}}` and `{{Respawn time|character:parzgil}}`
+- **THEN** the page shows 75% and 5 minutes, and hovering over the time names the group size and the setting
+
+#### Scenario: A character with several placements
+
+- **WHEN** a step writes `{{Coords}}` for a character with several placements
+- **THEN** the page shows a message and joins the maintenance category
+
 ### Requirement: Views replace the hand-maintained tables
 
 Each table that design D3 of `adopt-data-backed-wiki` lists for step 3 SHALL render from a view. A replacement SHALL keep the text that editors wrote outside the table and the column values that only editors know. No tool outside the `erenshor` package SHALL write wiki tables.

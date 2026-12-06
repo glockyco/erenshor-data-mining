@@ -1,0 +1,4 @@
+__HIDDENCAT__
+Pages where [[Template:Spawn chance|Spawn chance]], [[Template:Respawn time|Respawn time]], [[Template:Coords|Coords]] or [[Template:Drop chance|Drop chance]] finds no value for its keys.
+
+Check the stable keys with the link picker. When the keys are right, report the missing value at [[Erenshor Wiki:Game Data]].

@@ -298,6 +298,48 @@ PLACE_ZONE = Record(
         Field("conditions", GATE, "The conditions of these places.", lists=1),
     ),
 )
+# What a quest step says about a character in its text: how often it spawns, how long it takes to come back,
+# and where to find it. Each record covers the placements of one character key, the key that a step names.
+SPAWNS = Dataset(
+    "Spawns",
+    1,
+    "character",
+    "How often each placed character spawns, when it comes back, and where it stands.",
+    Record(
+        "spawn facts",
+        (
+            Field("places", NUMBER, "How many placements the character has."),
+            Field("chanceMin", NUMBER, "The lowest chance in percent that a spawn roll of a placement picks it."),
+            Field("chanceMax", NUMBER, "The highest chance in percent that a spawn roll of a placement picks it."),
+            Field(
+                "respawnMin",
+                NUMBER,
+                "The shortest respawn time in seconds, with a full group and the default respawn time setting.",
+            ),
+            Field(
+                "respawnMax",
+                NUMBER,
+                "The longest respawn time in seconds, with a full group and the default respawn time setting.",
+            ),
+            Field(
+                "respawnOnEntry",
+                BOOLEAN,
+                "Whether a placement spawns again a few seconds after the player enters the zone.",
+                default=False,
+            ),
+            Field(
+                "x",
+                NUMBER,
+                "The X coordinate of the single placement, or of the event that spawns the character there.",
+            ),
+            Field(
+                "z",
+                NUMBER,
+                "The Z coordinate of the single placement, or of the event that spawns the character there.",
+            ),
+        ),
+    ),
+)
 
 # The names of the stable keys in a part that the link catalog has no page for.
 NAMES = Shared("names", "stable key", TEXT, "The names of the keys in this part that have no page.")
@@ -443,7 +485,7 @@ ITEM_LISTS = Dataset(
     Record("item list", (Field("rows", ITEM_LIST_ROW, "The items of the list.", lists=1),)),
     (NAMES,),
 )
-DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES, PREREQUISITES, ITEM_LISTS)
+DATASETS = (ITEMS, ITEM_PROVENANCE, PLACES, PREREQUISITES, ITEM_LISTS, SPAWNS)
 
 
 def _fields(record: Record) -> list[dict[str, object]]:

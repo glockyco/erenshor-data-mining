@@ -240,6 +240,12 @@ Lua WorldDrops Smoke	text:PASS Erenshor WorldDrops testcases
 World Drops Fixture	elem:.wikitable=World drops
 World Drops Fixture	elem:.erenshor-link--item=Ember Longsword
 World Drops Fixture	text:Lowest enemy level
+Lua DataValue Smoke	text:PASS Erenshor DataValue testcases
+Data Value Fixture	text:spawns 75% of the time
+Data Value Fixture	elem:abbr.erenshor-data-value=5 minutes
+Data Value Fixture	text:X 54, Z 158
+Data Value Fixture	elem:abbr.erenshor-data-value=20%
+Data Value Fixture	!category:Pages_with_missing_Erenshor_data_values
 Lua ZoneRoster Smoke	text:PASS Erenshor ZoneRoster testcases
 Zone Roster Fixture	elem:.wikitable=Enemies
 Zone Roster Fixture	elem:.erenshor-link--character=A Grizzly Bear

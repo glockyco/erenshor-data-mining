@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:Erenshor/DataValue|spawnChance}}</includeonly><noinclude>
+Prints the chance that a spawn roll of a character's placement picks the character, from the game data, so the text stays right after a game update. A character with several placements of different chances prints the range, such as "33% to 75%".
+
+<code><nowiki>Parzgil spawns {{Spawn chance|character:parzgil}} of the time.</nowiki></code> prints "Parzgil spawns 75% of the time."
+
+The only parameter is the character's stable key, which the link picker gives. A key without a chance shows a message and adds the page to [[:Category:Pages with missing Erenshor data values]].
+</noinclude>

@@ -292,6 +292,9 @@ class FakeCharacterRepository:
     def get_zone_roster_spawns(self) -> list[dict[str, object]]:
         return []
 
+    def get_character_spawn_placements(self) -> list[dict[str, object]]:
+        return []
+
     def get_game_board_spawns(self) -> list[dict[str, object]]:
         return []
 

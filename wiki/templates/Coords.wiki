@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:Erenshor/DataValue|coords}}</includeonly><noinclude>
+Prints where a character stands, from the game data, such as "X 54, Z 158". For a character that an event spawns, it prints where the event happens, such as the feeding bowl of the Demented Malaroth.
+
+<code><nowiki>Talk to Hadden ({{Coords|character:hadden passican}}).</nowiki></code> prints "Talk to Hadden (X 367, Z 538)."
+
+The only parameter is the character's stable key. A character with several placements has no single position: name the place in words instead. Such a key, or one without placements, shows a message and adds the page to [[:Category:Pages with missing Erenshor data values]].
+</noinclude>

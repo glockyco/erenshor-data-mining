@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:Erenshor/DataValue|respawnTime}}</includeonly><noinclude>
+Prints how long a character takes to respawn, from the game data, with a full group and the default respawn time setting, as the character pages give it. Hovering over the time shows those conditions. A character with several placements of different times prints the range, such as "5 to 9 minutes".
+
+<code><nowiki>He respawns after {{Respawn time|character:parzgil}}.</nowiki></code> prints "He respawns after 5 minutes."
+
+The only parameter is the character's stable key, which the link picker gives. A key without a respawn time shows a message and adds the page to [[:Category:Pages with missing Erenshor data values]].
+</noinclude>

@@ -191,6 +191,24 @@ class CharacterRepository(BaseRepository[Character]):
         except Exception as e:
             raise RepositoryError(f"Failed to retrieve zone roster spawns: {e}") from e
 
+    def get_character_spawn_placements(self) -> list[dict[str, object]]:
+        """Return each wiki-visible placement of each character key with its chance, respawn and position.
+
+        `respawn` is the full-group respawn time in seconds, the time the character pages show.
+        """
+        query = """
+            SELECT character_stable_key AS character, spawn_chance AS chance,
+                   spawn_delay_4 AS respawn, COALESCE(resets_on_zone_entry, 0) AS resetsOnEntry,
+                   x, z, event_x AS eventX, event_z AS eventZ
+            FROM wiki_character_spawns
+            WHERE spawn_chance > 0 OR source_script IS NOT NULL OR is_directly_placed = 1
+            ORDER BY character_stable_key, spawn_point_stable_key
+        """
+        try:
+            return [dict(row) for row in self._execute_raw(query, ())]
+        except Exception as e:
+            raise RepositoryError(f"Failed to retrieve character spawn placements: {e}") from e
+
     def get_characters_for_wiki_generation(self) -> list[Character]:
         """Get all characters for wiki page generation.
 
