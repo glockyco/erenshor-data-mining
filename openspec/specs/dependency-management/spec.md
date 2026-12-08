@@ -115,12 +115,16 @@ Every third-party GitHub Action reference MUST use a verified full commit SHA. A
 - **THEN** the workflow still references a full commit SHA
 - **AND** the pull request identifies the corresponding release version
 
-### Requirement: Protected main enforces manual green merges
-The default branch MUST require the current aggregate CI status, linear history, administrator enforcement, and disabled force pushes. Dependency automation MUST NOT automerge pull requests.
+### Requirement: Protected main enforces green merges
+The default branch MUST require the current aggregate CI status, linear history, administrator enforcement, and disabled force pushes. Routine dependency updates MAY merge themselves under the shared Renovate policy once those checks pass. Major updates MUST wait for a person.
 
 #### Scenario: Green current dependency pull request
-- **WHEN** a dependency pull request is current with the default branch and all required checks pass
-- **THEN** it can be merged manually
+- **WHEN** a routine dependency pull request is current with the default branch and all required checks pass
+- **THEN** Renovate merges it without a person
+
+#### Scenario: Green major dependency pull request
+- **WHEN** a major dependency pull request passes all required checks
+- **THEN** it waits for a person to merge it
 
 #### Scenario: Failed or stale dependency pull request
 - **WHEN** a dependency pull request is stale or a required check fails
