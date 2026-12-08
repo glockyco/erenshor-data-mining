@@ -1,5 +1,6 @@
 """Contracts for dependency-state validation helpers."""
 
+import re
 from pathlib import Path
 
 from erenshor.infrastructure.dependency_state import (
@@ -40,14 +41,20 @@ def test_action_validation_accepts_full_shas_and_local_actions(tmp_path: Path) -
     assert immutable_action_reference_violations(tmp_path) == ()
 
 
-def test_repository_workflows_are_immutable_and_aggregate_dependency_state() -> None:
+def test_repository_workflows_are_immutable_and_aggregate_every_job() -> None:
     assert immutable_action_reference_violations(_REPO_ROOT) == ()
     assert nix_updater_ownership_violations(_REPO_ROOT) == ()
 
+    # Branch protection requires only CI Success, so it must need and check every other job.
     workflow = (_REPO_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    assert "  dependency-state:\n" in workflow
-    assert "[openspec, dependency-state, static, security, test-unit, test-contract, test-maps, test-mods]" in workflow
-    assert 'needs.dependency-state.result }}" != "success"' in workflow
+    jobs_section = workflow.split("\njobs:\n", 1)[1]
+    jobs = set(re.findall(r"^  ([a-z0-9_-]+):$", jobs_section, re.MULTILINE)) - {"ci-success"}
+    summary = jobs_section.split("  ci-success:\n", 1)[1]
+    needs_match = re.search(r"needs:\s*\[([^\]]*)\]", summary)
+    assert needs_match is not None
+    assert {job.strip() for job in needs_match.group(1).split(",")} == jobs
+    for job in jobs:
+        assert f'needs.{job}.result }}}}" != "success"' in summary
 
 
 def test_ci_uses_read_only_permissions_without_unused_coverage_uploads() -> None:
