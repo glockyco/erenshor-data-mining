@@ -222,8 +222,7 @@ public sealed class SpawnPointBridge
         AddByName(npc.NPCName, npc);
         // Before NPC.Start the object still has its scene name; afterwards
         // NpcOrigins remembers it.
-        var placedName =
-            NpcOrigins.PlacedName(npc)
+        var placedName = NpcOrigins.PlacedName(npc)
             ?? (NpcOrigins.PrefabNameOf(npc.gameObject.name) == null ? npc.gameObject.name : null);
         if (
             placedName != null
@@ -291,12 +290,11 @@ public sealed class SpawnPointBridge
         // often aren't in NPCTable.LiveNPCs and can drift from placed position.
         // The scene object name in the key identifies the NPC even when the
         // guide's display name differs from its NPCName.
-        var npc =
-            (
-                Data.CharacterStableKey.TryParsePlaced(stableKey, out var placedKey)
-                    ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName)
-                    : null
-            ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName);
+        var npc = (
+            Data.CharacterStableKey.TryParsePlaced(stableKey, out var placedKey)
+                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName)
+                : null
+        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName);
         if (npc != null)
         {
             // Mining nodes stay "alive" when mined — the NPC persists with
@@ -421,8 +419,7 @@ public sealed class SpawnPointBridge
         if (!_targetNames.TryGetValue(key, out var name))
         {
             var normalized = Data.CharacterStableKey.Normalize(stableKey);
-            name =
-                FindPrefabNpcName(sp.CommonSpawns, normalized)
+            name = FindPrefabNpcName(sp.CommonSpawns, normalized)
                 ?? FindPrefabNpcName(sp.RareSpawns, normalized);
             _targetNames[key] = name;
         }

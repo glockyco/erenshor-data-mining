@@ -52,8 +52,7 @@ public sealed class GameManagerItemBindingListener : IAssetScanListener<GameMana
             throw new InvalidOperationException(
                 $"Native item bindings require exactly one GameManager component, found {_sourceCount}"
             );
-        var binding =
-            _binding
+        var binding = _binding
             ?? throw new InvalidOperationException("Native item binding snapshot is missing");
         if (binding.ItemStableKey != null)
             _db.Get<ItemRecord>(binding.ItemStableKey);

@@ -43,8 +43,7 @@ public static class NavigationPolicy
         int originStepOrder
     )
     {
-        var location =
-            step.Location
+        var location = step.Location
             ?? throw new ArgumentException("Fixed-position step has no location", nameof(step));
 
         return new FixedPositionTargetSpec(

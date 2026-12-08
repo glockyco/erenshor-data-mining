@@ -119,27 +119,22 @@ public sealed class EncounterProjectionTests : IDisposable
         var gates = new GateConditions(data, new GateTestFacts());
         Assert.True(gates.IsAvailable(0));
         Assert.Equal("false", data.Conditions[0][0][0].Value);
-        Assert.Contains(
-            data.Encounters.Completions,
-            row =>
-                row.EventKind == "host_death"
-                && row.StateScope == "account"
-                && row.ResultValue == "true"
+        Assert.Contains(data.Encounters.Completions, row =>
+            row.EventKind == "host_death"
+            && row.StateScope == "account"
+            && row.ResultValue == "true"
         );
         Assert.Equal(
             new[] { "spawn:0", "spawn:1", "spawn:2", "spawn:3", "spawn:4" },
             data.Encounters.Placements.Select(row => row.MemberSpawnStableKey)
         );
         Assert.Equal(4, data.Encounters.Placements.Count(row => row.Role == "support"));
-        Assert.All(
-            data.Encounters.Placements,
-            row =>
-            {
-                Assert.Equal(Root, row.RootSpawnStableKey);
-                Assert.Equal("account_claim", row.ContextKind);
-                Assert.Equal("player_home", row.PostCompletionRole);
-            }
-        );
+        Assert.All(data.Encounters.Placements, row =>
+        {
+            Assert.Equal(Root, row.RootSpawnStableKey);
+            Assert.Equal("account_claim", row.ContextKind);
+            Assert.Equal("player_home", row.PostCompletionRole);
+        });
         var payload = JObject.Parse(json)["_encounters"]!;
         foreach (
             string family in new[]
@@ -149,14 +144,11 @@ public sealed class EncounterProjectionTests : IDisposable
                 "encounter_event_conditions",
             }
         )
-            Assert.All(
-                (JArray)payload[family]!,
-                row =>
-                {
-                    Assert.Null(row["context_kind"]);
-                    Assert.Null(row["post_completion_role"]);
-                }
-            );
+            Assert.All((JArray)payload[family]!, row =>
+            {
+                Assert.Null(row["context_kind"]);
+                Assert.Null(row["post_completion_role"]);
+            });
     }
 
     [Theory]

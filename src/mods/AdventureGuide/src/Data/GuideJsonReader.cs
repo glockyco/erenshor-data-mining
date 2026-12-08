@@ -114,16 +114,12 @@ internal sealed class GuideRowConverter : JsonConverter
 
     private static readonly RowField<SourceLocation>[] LocationFields =
     {
-        new(
-            "conditions",
-            (v, r, s) =>
-                v.Conditions = ReadList<SourceCondition>(r, s) ?? throw InvalidValue("conditions")
+        new("conditions", (v, r, s) =>
+            v.Conditions = ReadList<SourceCondition>(r, s) ?? throw InvalidValue("conditions")
         ),
-        new(
-            "entry_zone_line_keys",
-            (v, r, s) =>
-                v.EntryZoneLineKeys =
-                    ReadList<string>(r, s) ?? throw InvalidValue("entry_zone_line_keys")
+        new("entry_zone_line_keys", (v, r, s) =>
+            v.EntryZoneLineKeys = ReadList<string>(r, s)
+                ?? throw InvalidValue("entry_zone_line_keys")
         ),
         new("marker_stable_key", (v, r, s) => v.MarkerStableKey = ReadString(r)),
         new("place_key", (v, r, s) => v.PlaceKey = ReadText(r)),

@@ -60,8 +60,7 @@ internal static class PortraitStudio
     )
     {
         using var cleanup = new CleanupStack();
-        var atmosphere =
-            GameData.Atmos
+        var atmosphere = GameData.Atmos
             ?? throw new PortraitException(
                 "The game's day lighting, AtmosphereColors, is not loaded."
             );
@@ -443,17 +442,13 @@ internal static class PortraitStudio
         bool useShadeLight
     )
     {
-        var playerLayer =
-            playerCamera.GetComponent<PostProcessLayer>()
+        var playerLayer = playerCamera.GetComponent<PostProcessLayer>()
             ?? throw new PortraitException("The player's camera has no post-processing layer.");
-        var playerVolume =
-            playerCamera.GetComponent<PostProcessVolume>()
+        var playerVolume = playerCamera.GetComponent<PostProcessVolume>()
             ?? throw new PortraitException("The player's camera has no post-processing volume.");
-        var playerVibrance =
-            playerCamera.GetComponent<VibranceEffect>()
+        var playerVibrance = playerCamera.GetComponent<VibranceEffect>()
             ?? throw new PortraitException("The player's camera has no vibrance effect.");
-        var playerOutline =
-            playerCamera.GetComponent<ScreenSpaceOutlineEffect>()
+        var playerOutline = playerCamera.GetComponent<ScreenSpaceOutlineEffect>()
             ?? throw new PortraitException("The player's camera has no outline effect.");
 
         // PostProcessLayer keeps its shaders and textures in a private field.

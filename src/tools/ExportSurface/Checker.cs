@@ -25,8 +25,7 @@ internal static class Checker
         string typeFullName
     )
     {
-        var type =
-            module.GetType(typeFullName)
+        var type = module.GetType(typeFullName)
             ?? throw new InvalidDataException(
                 $"in-scope type not found in assembly: {typeFullName}"
             );

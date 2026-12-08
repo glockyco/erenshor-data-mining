@@ -280,13 +280,8 @@ public static class ExportListenerRegistry
                         new ZoneAtlasEntryListener(context.Database)
                     )
             ),
-            new(
-                "items",
-                "Items",
-                ExportScanChannel.ScriptableObject,
-                new[] { "spells" },
-                context =>
-                    context.RegisterScriptableObjectListener(new ItemListener(context.Database))
+            new("items", "Items", ExportScanChannel.ScriptableObject, new[] { "spells" }, context =>
+                context.RegisterScriptableObjectListener(new ItemListener(context.Database))
             ),
             new(
                 "achievementtriggers",
@@ -308,12 +303,8 @@ public static class ExportListenerRegistry
                         new DoorListener(context.Database, context.ActivationTargets)
                     )
             ),
-            new(
-                "forges",
-                "Forges",
-                ExportScanChannel.Component,
-                Array.Empty<string>(),
-                context => context.RegisterComponentListener(new ForgeListener(context.Database))
+            new("forges", "Forges", ExportScanChannel.Component, Array.Empty<string>(), context =>
+                context.RegisterComponentListener(new ForgeListener(context.Database))
             ),
             new(
                 "chessboards",
@@ -538,12 +529,8 @@ public static class ExportListenerRegistry
                 context =>
                     context.RegisterComponentListener(new TreasureLocListener(context.Database))
             ),
-            new(
-                "waters",
-                "Waters",
-                ExportScanChannel.Component,
-                Array.Empty<string>(),
-                context => context.RegisterComponentListener(new WaterListener(context.Database))
+            new("waters", "Waters", ExportScanChannel.Component, Array.Empty<string>(), context =>
+                context.RegisterComponentListener(new WaterListener(context.Database))
             ),
             new(
                 "zoneannounces",

@@ -332,8 +332,8 @@ internal static class Matchers
             ?? throw new InvalidDataException($"scene_changes needs a statement call: {call}");
         while (node != method.Body)
         {
-            var parent =
-                node.Parent ?? throw new InvalidDataException("scene_changes left the method");
+            var parent = node.Parent
+                ?? throw new InvalidDataException("scene_changes left the method");
             var levelWhen = new List<string>();
             var levelUnless = new List<string>();
             switch (parent)
@@ -532,15 +532,14 @@ internal static class Matchers
             if (rate is null)
                 continue;
 
-            string minLevel =
-                ifs.Condition.DescendantsAndSelf.OfType<BinaryOperatorExpression>()
-                    .Where(b =>
-                        b.Operator == BinaryOperatorType.GreaterThan
-                        && MemberNamed(b.Left, "Level")
-                        && b.Right is PrimitiveExpression { Value: int }
-                    )
-                    .Select(b => ((PrimitiveExpression)b.Right!).Value.ToString()!)
-                    .FirstOrDefault()
+            string minLevel = ifs.Condition.DescendantsAndSelf.OfType<BinaryOperatorExpression>()
+                .Where(b =>
+                    b.Operator == BinaryOperatorType.GreaterThan
+                    && MemberNamed(b.Left, "Level")
+                    && b.Right is PrimitiveExpression { Value: int }
+                )
+                .Select(b => ((PrimitiveExpression)b.Right!).Value.ToString()!)
+                .FirstOrDefault()
                 ?? "0";
 
             hits.Add((rate, minLevel));
@@ -794,11 +793,8 @@ internal static class Matchers
         EntityDeclaration scope,
         FactSpec fact
     ) =>
-        LiteralOperand(
-            scope,
-            fact,
-            "int_expression",
-            value => value is int ? Convert.ToString(value, CultureInfo.InvariantCulture) : null
+        LiteralOperand(scope, fact, "int_expression", value =>
+            value is int ? Convert.ToString(value, CultureInfo.InvariantCulture) : null
         );
 
     /// Extract the float right operand of one binary expression, matching its
@@ -808,14 +804,8 @@ internal static class Matchers
         EntityDeclaration scope,
         FactSpec fact
     ) =>
-        LiteralOperand(
-            scope,
-            fact,
-            "float_expression",
-            value =>
-                value is float or double
-                    ? Convert.ToString(value, CultureInfo.InvariantCulture)
-                    : null
+        LiteralOperand(scope, fact, "float_expression", value =>
+            value is float or double ? Convert.ToString(value, CultureInfo.InvariantCulture) : null
         );
 
     private static Dictionary<string, string> LiteralOperand(

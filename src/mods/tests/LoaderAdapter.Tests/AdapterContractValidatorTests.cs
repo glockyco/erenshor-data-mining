@@ -49,13 +49,11 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, reordered);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("awake-first-operation", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("awake-first-operation", StringComparison.Ordinal)
         );
-        Assert.All(
-            diagnostics,
-            diagnostic => AssertDiagnosticNamesContractSourceAndCheck(diagnostic)
+        Assert.All(diagnostics, diagnostic =>
+            AssertDiagnosticNamesContractSourceAndCheck(diagnostic)
         );
     }
 
@@ -86,9 +84,8 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, missingStartup);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("startup", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("startup", StringComparison.Ordinal)
         );
     }
 
@@ -99,9 +96,8 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, missingTick);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("tick", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("tick", StringComparison.Ordinal)
         );
     }
 
@@ -112,9 +108,8 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, missingDraw);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("draw", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("draw", StringComparison.Ordinal)
         );
     }
 
@@ -137,9 +132,8 @@ public sealed class AdapterContractValidatorTests
 
             var diagnostics = AdapterContractValidator.Validate(Contract, source);
 
-            Assert.Contains(
-                diagnostics,
-                diagnostic => diagnostic.Contains("draw", StringComparison.Ordinal)
+            Assert.Contains(diagnostics, diagnostic =>
+                diagnostic.Contains("draw", StringComparison.Ordinal)
             );
         }
     }
@@ -151,9 +145,8 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, missingStop);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("stop", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("stop", StringComparison.Ordinal)
         );
     }
 
@@ -168,9 +161,8 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, missingUnsubscription);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("subscriptions", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("subscriptions", StringComparison.Ordinal)
         );
     }
 
@@ -191,13 +183,11 @@ public sealed class AdapterContractValidatorTests
         var wrongDiagnostics = AdapterContractValidator.Validate(Contract, wrongVersion);
         var absentDiagnostics = AdapterContractValidator.Validate(Contract, absentMetadata);
 
-        Assert.Contains(
-            wrongDiagnostics,
-            diagnostic => diagnostic.Contains("metadata-version", StringComparison.Ordinal)
+        Assert.Contains(wrongDiagnostics, diagnostic =>
+            diagnostic.Contains("metadata-version", StringComparison.Ordinal)
         );
-        Assert.Contains(
-            absentDiagnostics,
-            diagnostic => diagnostic.Contains("metadata", StringComparison.Ordinal)
+        Assert.Contains(absentDiagnostics, diagnostic =>
+            diagnostic.Contains("metadata", StringComparison.Ordinal)
         );
     }
 
@@ -224,9 +214,8 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(legacyContract, source);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("startup", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("startup", StringComparison.Ordinal)
         );
     }
 
@@ -258,17 +247,14 @@ public sealed class AdapterContractValidatorTests
 
         var diagnostics = AdapterContractValidator.Validate(Contract, source);
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("startup", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("startup", StringComparison.Ordinal)
         );
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("stop", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("stop", StringComparison.Ordinal)
         );
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("subscriptions", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("subscriptions", StringComparison.Ordinal)
         );
     }
 
@@ -280,14 +266,11 @@ public sealed class AdapterContractValidatorTests
             Array.Empty<string>()
         );
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic =>
-                diagnostic.Contains("no maintained loader adapters", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("no maintained loader adapters", StringComparison.Ordinal)
         );
-        Assert.All(
-            diagnostics,
-            diagnostic => AssertDiagnosticNamesContractSourceAndCheck(diagnostic)
+        Assert.All(diagnostics, diagnostic =>
+            AssertDiagnosticNamesContractSourceAndCheck(diagnostic)
         );
     }
 
@@ -322,9 +305,8 @@ public sealed class AdapterContractValidatorTests
             "<Project><ItemGroup><Compile Include=\"src/Other.cs\" /></ItemGroup></Project>"
         );
 
-        Assert.Contains(
-            diagnostics,
-            diagnostic => diagnostic.Contains("project-compile-include", StringComparison.Ordinal)
+        Assert.Contains(diagnostics, diagnostic =>
+            diagnostic.Contains("project-compile-include", StringComparison.Ordinal)
         );
     }
 

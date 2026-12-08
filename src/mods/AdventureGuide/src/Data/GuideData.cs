@@ -104,8 +104,7 @@ public sealed partial class GuideData
     private static GuideData Read(TextReader reader)
     {
         using var json = new GuideJsonReader(reader);
-        var wrapper =
-            JsonSerializer.CreateDefault().Deserialize<GuideWrapper>(json)
+        var wrapper = JsonSerializer.CreateDefault().Deserialize<GuideWrapper>(json)
             ?? throw new InvalidDataException("Failed to deserialize quest-guide.json");
         return FromWrapper(wrapper);
     }
@@ -130,8 +129,8 @@ public sealed partial class GuideData
         );
         foreach (var (scene, info) in data.ZoneLookup)
             data._displayToScene[info.DisplayName] = scene;
-        data.CharacterSpawns =
-            wrapper.CharacterSpawns ?? new Dictionary<string, List<SpawnPoint>>();
+        data.CharacterSpawns = wrapper.CharacterSpawns
+            ?? new Dictionary<string, List<SpawnPoint>>();
         data.ZoneLines = wrapper.ZoneLines ?? new List<ZoneLineEntry>();
         data.ChainGroups = wrapper.ChainGroups ?? new List<ChainGroupEntry>();
         data.Conditions = wrapper.Conditions ?? new List<List<List<GateAtom>>>();

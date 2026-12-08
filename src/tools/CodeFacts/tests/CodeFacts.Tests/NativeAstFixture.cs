@@ -32,8 +32,7 @@ internal static class NativeAstFixture
 
     public static MethodDeclaration FromBody(string body)
     {
-        string framework =
-            AppContext.TargetFrameworkName
+        string framework = AppContext.TargetFrameworkName
             ?? throw new InvalidOperationException(
                 "The fixture host has no target framework identity"
             );
@@ -47,9 +46,8 @@ internal static class NativeAstFixture
         if (switches.Length != 0)
         {
             // Unrelated cases and a following statement preserve the native switch form through lowering.
-            root = root.ReplaceNodes(
-                switches,
-                (_, rewritten) => rewritten.AddSections(SwitchContext)
+            root = root.ReplaceNodes(switches, (_, rewritten) =>
+                rewritten.AddSections(SwitchContext)
             );
             var execute = root.DescendantNodes()
                 .OfType<MethodDeclarationSyntax>()
@@ -87,9 +85,8 @@ internal static class NativeAstFixture
             );
             var decompiler = new CSharpDecompiler(path, resolver, new DecompilerSettings());
             var tree = decompiler.DecompileType(new FullTypeName("NativeOperations"));
-            return Assert.Single(
-                tree.Descendants.OfType<MethodDeclaration>(),
-                method => method.Name == "Execute"
+            return Assert.Single(tree.Descendants.OfType<MethodDeclaration>(), method =>
+                method.Name == "Execute"
             );
         }
         finally
@@ -100,8 +97,7 @@ internal static class NativeAstFixture
 
     private static MetadataReference[] RuntimeReferences()
     {
-        string assemblies =
-            (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")
+        string assemblies = (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")
             ?? throw new InvalidOperationException(
                 "The fixture host has no runtime assembly locations"
             );
