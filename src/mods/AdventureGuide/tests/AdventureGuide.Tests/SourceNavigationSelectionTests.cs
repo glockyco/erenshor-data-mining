@@ -160,9 +160,8 @@ public sealed class SourceNavigationSelectionTests
         Assert.True(locked.CanNavigate, locked.Message);
         Assert.Equal("item:key", locked.Step.TargetKey);
         Assert.Same(keySource, Assert.Single(locked.Step.Sources!));
-        Assert.Contains(
-            locked.Chain,
-            link => link.Atom is { Kind: GateAtomKind.ItemHeld, Ref: "item:key" }
+        Assert.Contains(locked.Chain, link =>
+            link.Atom is { Kind: GateAtomKind.ItemHeld, Ref: "item:key" }
         );
 
         facts.Inventory["item:key"] = 1;

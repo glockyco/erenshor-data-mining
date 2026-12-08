@@ -281,8 +281,9 @@ public sealed partial class GuideData
                     }
                     location.Spawn = new SpawnPoint
                     {
-                        StableKey =
-                            original?.StableKey ?? location.MarkerStableKey ?? location.PlaceKey,
+                        StableKey = original?.StableKey
+                            ?? location.MarkerStableKey
+                            ?? location.PlaceKey,
                         Scene = location.Scene,
                         X = location.X.Value,
                         Y = location.Y.Value,

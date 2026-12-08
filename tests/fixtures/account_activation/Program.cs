@@ -159,8 +159,7 @@ internal static class Program
         var controllers = new Dictionary<Type, MonoBehaviour>();
         foreach (var entry in catalog.Activations)
         {
-            var type =
-                typeof(Program).Assembly.GetType(entry.Script)
+            var type = typeof(Program).Assembly.GetType(entry.Script)
                 ?? throw new InvalidOperationException(
                     "Missing typed fixture controller: " + entry.Script
                 );
@@ -201,8 +200,7 @@ internal static class Program
             controllers[type] = controller;
             foreach (var name in entry.Fields)
             {
-                var field =
-                    type.GetField(name)
+                var field = type.GetField(name)
                     ?? throw new InvalidOperationException(
                         "Missing typed fixture field: " + entry.Script + "." + name
                     );

@@ -122,24 +122,16 @@ public class AssetScanner
 
         MethodInfo method = null;
         string listenerName = listenerObj.GetType().Name;
-        _profiler.Measure(
-            "dispatch",
-            listenerName + ".method_lookup",
-            () =>
-            {
-                method = GetCachedOnAssetFoundMethod(listenerObj, asset.GetType());
-            }
-        );
+        _profiler.Measure("dispatch", listenerName + ".method_lookup", () =>
+        {
+            method = GetCachedOnAssetFoundMethod(listenerObj, asset.GetType());
+        });
         if (method != null)
         {
-            _profiler.Measure(
-                "listener.OnAssetFound",
-                listenerName,
-                () =>
-                {
-                    method.Invoke(listenerObj, new object[] { asset });
-                }
-            );
+            _profiler.Measure("listener.OnAssetFound", listenerName, () =>
+            {
+                method.Invoke(listenerObj, new object[] { asset });
+            });
         }
     }
 
@@ -174,38 +166,30 @@ public class AssetScanner
         if (_scriptableObjectListeners.Count > 0)
         {
             ScriptableObject[] resourceAssets = Array.Empty<ScriptableObject>();
-            _profiler.Measure(
-                "scanner.shared",
-                "resources_load_all",
-                () =>
-                {
-                    resourceAssets = Resources.LoadAll<ScriptableObject>("");
-                }
-            );
+            _profiler.Measure("scanner.shared", "resources_load_all", () =>
+            {
+                resourceAssets = Resources.LoadAll<ScriptableObject>("");
+            });
             var assets = new List<ScriptableObject>(resourceAssets);
             var seen = new HashSet<ScriptableObject>(resourceAssets);
 
-            _profiler.Measure(
-                "scanner.shared",
-                "scriptable_object_find_assets",
-                () =>
+            _profiler.Measure("scanner.shared", "scriptable_object_find_assets", () =>
+            {
+                foreach (var type in DirectlyReferencedScriptableObjectTypes)
                 {
-                    foreach (var type in DirectlyReferencedScriptableObjectTypes)
+                    foreach (var guid in AssetDatabase.FindAssets($"t:{type.Name}"))
                     {
-                        foreach (var guid in AssetDatabase.FindAssets($"t:{type.Name}"))
+                        var path = AssetDatabase.GUIDToAssetPath(guid);
+                        if (
+                            AssetDatabase.LoadAssetAtPath(path, type) is ScriptableObject asset
+                            && seen.Add(asset)
+                        )
                         {
-                            var path = AssetDatabase.GUIDToAssetPath(guid);
-                            if (
-                                AssetDatabase.LoadAssetAtPath(path, type) is ScriptableObject asset
-                                && seen.Add(asset)
-                            )
-                            {
-                                assets.Add(asset);
-                            }
+                            assets.Add(asset);
                         }
                     }
                 }
-            );
+            });
 
             int total = assets.Count;
             int current = 0;
@@ -261,14 +245,10 @@ public class AssetScanner
         if (_componentListeners.Count > 0)
         {
             string[] prefabGuids = Array.Empty<string>();
-            _profiler.Measure(
-                "scanner.shared",
-                "prefab_find_assets",
-                () =>
-                {
-                    prefabGuids = AssetDatabase.FindAssets("t:Prefab");
-                }
-            );
+            _profiler.Measure("scanner.shared", "prefab_find_assets", () =>
+            {
+                prefabGuids = AssetDatabase.FindAssets("t:Prefab");
+            });
             int prefabTotal = prefabGuids.Length;
             int prefabCurrent = 0;
             stopwatch.Restart();
@@ -313,14 +293,10 @@ public class AssetScanner
         if (_gameObjectListeners.Count > 0 || _componentListeners.Count > 0)
         {
             EditorBuildSettingsScene[] scenePaths = Array.Empty<EditorBuildSettingsScene>();
-            _profiler.Measure(
-                "scanner.shared",
-                "scene_find_assets",
-                () =>
-                {
-                    scenePaths = EditorBuildSettings.scenes;
-                }
-            );
+            _profiler.Measure("scanner.shared", "scene_find_assets", () =>
+            {
+                scenePaths = EditorBuildSettings.scenes;
+            });
             int total = scenePaths.Length;
             int current = 0;
             foreach (var scene in scenePaths)
@@ -337,14 +313,10 @@ public class AssetScanner
                     }
                 );
                 UnityEngine.SceneManagement.Scene sceneObj = default;
-                _profiler.Measure(
-                    "scanner.shared",
-                    "scene_open",
-                    () =>
-                    {
-                        sceneObj = EditorSceneManager.OpenScene(scene.path, OpenSceneMode.Single);
-                    }
-                );
+                _profiler.Measure("scanner.shared", "scene_open", () =>
+                {
+                    sceneObj = EditorSceneManager.OpenScene(scene.path, OpenSceneMode.Single);
+                });
                 var rootObjects = sceneObj.GetRootGameObjects();
                 foreach (var root in rootObjects)
                 {
@@ -381,14 +353,10 @@ public class AssetScanner
         {
             foreach (var listenerObj in listenerMap.SelectMany(kvp => kvp.Value))
             {
-                _profiler.Measure(
-                    "listener.OnScanFinished",
-                    listenerObj.GetType().Name,
-                    () =>
-                    {
-                        InvokeListenerMethod(listenerObj, "OnScanFinished");
-                    }
-                );
+                _profiler.Measure("listener.OnScanFinished", listenerObj.GetType().Name, () =>
+                {
+                    InvokeListenerMethod(listenerObj, "OnScanFinished");
+                });
             }
         }
         _profiler.LogAndWriteSummary();
@@ -455,14 +423,10 @@ public class AssetScanner
             if (_profiler.Enabled)
             {
                 components = Array.Empty<Component>();
-                _profiler.Measure(
-                    "scanner.shared",
-                    "get_components",
-                    () =>
-                    {
-                        components = go.GetComponents<Component>();
-                    }
-                );
+                _profiler.Measure("scanner.shared", "get_components", () =>
+                {
+                    components = go.GetComponents<Component>();
+                });
             }
             else
             {
@@ -516,20 +480,16 @@ public class AssetScanner
 
             if (_profiler.Enabled)
             {
-                _profiler.Measure(
-                    "scanner.shared",
-                    "scene_hierarchy_walk",
-                    () =>
+                _profiler.Measure("scanner.shared", "scene_hierarchy_walk", () =>
+                {
+                    foreach (Transform child in go.transform)
                     {
-                        foreach (Transform child in go.transform)
+                        if (child != null && child.gameObject != null)
                         {
-                            if (child != null && child.gameObject != null)
-                            {
-                                stack.Push(child.gameObject);
-                            }
+                            stack.Push(child.gameObject);
                         }
                     }
-                );
+                });
             }
             else
             {

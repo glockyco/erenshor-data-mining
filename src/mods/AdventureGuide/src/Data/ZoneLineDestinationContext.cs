@@ -36,8 +36,7 @@ public sealed partial class GuideData
 
     private void LoadDestinationContexts(GuideWrapper wrapper)
     {
-        ZoneLineDestinationContexts =
-            wrapper.ZoneLineDestinationContexts
+        ZoneLineDestinationContexts = wrapper.ZoneLineDestinationContexts
             ?? new Dictionary<string, ZoneLineDestinationContext>();
     }
 

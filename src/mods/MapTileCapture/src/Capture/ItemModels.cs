@@ -44,8 +44,7 @@ internal static class ItemModels
     /// </summary>
     public static (GameObject Furnishing, Vector3 Facing, float Turn) Furnishing(string part)
     {
-        var table =
-            Object.FindObjectOfType<PlanningTable>(true)
+        var table = Object.FindObjectOfType<PlanningTable>(true)
             ?? throw new PortraitException("The loaded scene has no planning table.");
         var left = new[] { table.L1, table.L2, table.L3, table.L4 };
         var right = new[] { table.R1, table.R2, table.R3, table.R4 };
@@ -90,18 +89,15 @@ internal static class ItemModels
     /// </summary>
     public static string ShowOnBody(GameObject copy, ItemModelSource source)
     {
-        var item =
-            GameData.ItemDB?.GetItemByID(source.Id)
+        var item = GameData.ItemDB?.GetItemByID(source.Id)
             ?? throw new PortraitException($"The game has no item with the ID {source.Id}.");
         if (item.EquipmentToActivate != source.Part)
             throw new PortraitException(
                 $"The item {item.ItemName} switches on {item.EquipmentToActivate}, not {source.Part}."
             );
-        var modular =
-            copy.GetComponentInChildren<ModularPar>(true)
+        var modular = copy.GetComponentInChildren<ModularPar>(true)
             ?? throw new PortraitException("The player has no modular body.");
-        var body =
-            (source.Body == "female" ? modular.Female : modular.Male)
+        var body = (source.Body == "female" ? modular.Female : modular.Male)
             ?? throw new PortraitException($"The player has no {source.Body ?? "male"} body.");
 
         var shown = new List<GameObject>();
@@ -109,10 +105,9 @@ internal static class ItemModels
         if (source.Kind == "mask")
         {
             var masks = body.HalloweenMasks ?? new List<GameObject>();
-            var mask =
-                masks.FirstOrDefault(candidate =>
-                    candidate != null && candidate.name == source.Part
-                )
+            var mask = masks.FirstOrDefault(candidate =>
+                candidate != null && candidate.name == source.Part
+            )
                 ?? throw new PortraitException(
                     $"The {source.Body ?? "male"} body has no mask named {source.Part}."
                 );
@@ -166,11 +161,9 @@ internal static class ItemModels
     /// </summary>
     public static string ShowCosmetic(GameObject copy, ItemModelSource source)
     {
-        var item =
-            GameData.ItemDB?.GetItemByID(source.Id)
+        var item = GameData.ItemDB?.GetItemByID(source.Id)
             ?? throw new PortraitException($"The game has no item with the ID {source.Id}.");
-        var inventory =
-            copy.GetComponentInChildren<Inventory>(true)
+        var inventory = copy.GetComponentInChildren<Inventory>(true)
             ?? throw new PortraitException("The player has no inventory.");
         var (shownObject, items) = source.Part switch
         {
@@ -253,12 +246,12 @@ internal static class ItemModels
         while (path.Count > 0)
         {
             var (name, rank) = path.Pop();
-            original =
-                Children(original).Where(child => child.name == name).ElementAtOrDefault(rank)
+            original = Children(original)
+                .Where(child => child.name == name)
+                .ElementAtOrDefault(rank)
                 ?? throw new PortraitException($"The player has no {name} where the copy has one.");
         }
-        var source =
-            original.GetComponent<SkinnedMeshRenderer>()
+        var source = original.GetComponent<SkinnedMeshRenderer>()
             ?? throw new PortraitException(
                 $"The player's {skinned.name} has no skinned mesh to take materials from."
             );

@@ -295,9 +295,9 @@ internal sealed class PortraitController : IDisposable
             // the scene is the one that the export placed there.
             var position = ToVector(source.Position);
             return named
-                    .Where(candidate => candidate.scene.name == source.Scene)
-                    .OrderBy(candidate => (candidate.transform.position - position).sqrMagnitude)
-                    .FirstOrDefault()
+                .Where(candidate => candidate.scene.name == source.Scene)
+                .OrderBy(candidate => (candidate.transform.position - position).sqrMagnitude)
+                .FirstOrDefault()
                 ?? throw new PortraitException(
                     $"Scene {source.Scene} has no character named {source.ObjectName}."
                 );

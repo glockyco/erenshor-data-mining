@@ -56,8 +56,7 @@ public class MiscListener : IAssetScanListener<Misc>
 
     public void OnScanFinished()
     {
-        var pool =
-            _pool
+        var pool = _pool
             ?? throw new InvalidOperationException(
                 "Expected exactly one Misc component for Misc.FossilGame, found none"
             );

@@ -389,10 +389,8 @@ public sealed class ScriptedActivatorListener : IAssetScanListener<MonoBehaviour
         }
         if (asset is StowawayPortal)
             // Keepers check in for the portal itself, not for the death set.
-            AddCheckins(
-                sourceKey,
-                asset,
-                prefab => prefab.GetComponent<SkeletonCheckin>() is { Keeper: false }
+            AddCheckins(sourceKey, asset, prefab =>
+                prefab.GetComponent<SkeletonCheckin>() is { Keeper: false }
             );
         if (asset is RewardListener)
             AddCheckins(sourceKey, asset, prefab => prefab.GetComponent<InfernoTwins>() != null);

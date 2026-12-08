@@ -453,8 +453,7 @@ public class DynamicSpawnSourceListener : IAssetScanListener<MonoBehaviour>
                 $"{where}: the host has no Character or SpawnPoint"
             );
         }
-        var field =
-            controller.GetType().GetField(token, FieldFlags)
+        var field = controller.GetType().GetField(token, FieldFlags)
             ?? throw new InvalidOperationException($"{where}: the controller has no such field");
         switch (field.GetValue(controller))
         {

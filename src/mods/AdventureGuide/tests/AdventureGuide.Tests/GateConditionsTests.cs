@@ -648,9 +648,8 @@ public sealed class GateConditionsTests
     public void Jaws_entrance_is_open_and_Siraethe_waits_behind_the_gaze_wall_and_the_wards()
     {
         var data = ShippingData();
-        var line = Assert.Single(
-            data.ZoneLines,
-            line => line.Scene == "Duskenlight" && line.DestinationZoneKey == "zone:jaws"
+        var line = Assert.Single(data.ZoneLines, line =>
+            line.Scene == "Duskenlight" && line.DestinationZoneKey == "zone:jaws"
         );
         Assert.Null(line.Condition);
         var facts = new GateTestFacts();
@@ -676,9 +675,8 @@ public sealed class GateConditionsTests
         var gates = new GateConditions(data, facts);
         const string bassle = "character:bassle wavebreak";
         Assert.False(gates.IsCharacterAvailable(bassle));
-        Assert.Contains(
-            gates.ExplainCharacter(bassle),
-            atom => atom.Kind == GateAtomKind.QuestDone && atom.Ref == "ANGLERRING"
+        Assert.Contains(gates.ExplainCharacter(bassle), atom =>
+            atom.Kind == GateAtomKind.QuestDone && atom.Ref == "ANGLERRING"
         );
         facts.Quests.Add("ANGLERRING");
         Assert.True(gates.IsCharacterAvailable(bassle));

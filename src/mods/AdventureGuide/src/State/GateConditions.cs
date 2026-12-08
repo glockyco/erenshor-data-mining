@@ -263,8 +263,7 @@ public sealed partial class GateConditions
                 ?? throw new InvalidOperationException("Planning slot atom has no instruction");
         if (atom.Kind == GateAtomKind.SpokenWord)
             return $"Say \"{atom.Slot}\" at the wall";
-        string name =
-            _data.GetByDBName(atom.Ref)?.DisplayName
+        string name = _data.GetByDBName(atom.Ref)?.DisplayName
             ?? _data.GetByStableKey(atom.Ref)?.DisplayName
             ?? (
                 _data.GateItems.TryGetValue(atom.Ref, out var item) ? item.Name

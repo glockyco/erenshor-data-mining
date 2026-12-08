@@ -54,8 +54,7 @@ internal sealed class RunResult
 
     public static SpecsFile LoadSpecs(string path)
     {
-        var specs =
-            JsonSerializer.Deserialize<SpecsFile>(File.ReadAllText(path))
+        var specs = JsonSerializer.Deserialize<SpecsFile>(File.ReadAllText(path))
             ?? throw new InvalidDataException($"empty specs file: {path}");
         if (specs.Schema != 1)
             throw new InvalidDataException($"unsupported specs schema {specs.Schema}");

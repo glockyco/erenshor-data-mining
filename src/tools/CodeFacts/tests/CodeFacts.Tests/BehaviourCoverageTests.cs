@@ -77,11 +77,9 @@ public sealed class BehaviourCoverageTests
         Assert.DoesNotContain("SpawnPoint", inventory.Keys);
         Assert.DoesNotContain("WorldFaction", inventory.Keys);
         Assert.DoesNotContain("NPCFaction", inventory.Keys);
-        Assert.Contains(
-            inventory,
-            pair =>
-                pair.Key.EndsWith("Nested", StringComparison.Ordinal)
-                && pair.Value.SetEquals(["GameData.IsQuestDone"])
+        Assert.Contains(inventory, pair =>
+            pair.Key.EndsWith("Nested", StringComparison.Ordinal)
+            && pair.Value.SetEquals(["GameData.IsQuestDone"])
         );
     }
 

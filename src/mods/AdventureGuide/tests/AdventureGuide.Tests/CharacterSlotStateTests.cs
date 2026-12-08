@@ -134,9 +134,8 @@ public sealed class CharacterSlotStateTests
         config.PrepareCharacter(3, "Returning");
 
         AssertSavedState(config, 3);
-        Assert.DoesNotContain(
-            backend.CharacterBindings,
-            binding => binding.Key == "WorkflowRecovery_Slot3"
+        Assert.DoesNotContain(backend.CharacterBindings, binding =>
+            binding.Key == "WorkflowRecovery_Slot3"
         );
     }
 

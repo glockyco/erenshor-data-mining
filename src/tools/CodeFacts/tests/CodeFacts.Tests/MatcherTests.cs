@@ -1230,9 +1230,8 @@ public sealed class MatcherTests
         );
         var decompiler = new CSharpDecompiler(assemblyPath, resolver, new DecompilerSettings());
         var tree = decompiler.DecompileType(new FullTypeName(typeName));
-        return Assert.Single(
-            tree.Descendants.OfType<MethodDeclaration>(),
-            method => method.Name == name
+        return Assert.Single(tree.Descendants.OfType<MethodDeclaration>(), method =>
+            method.Name == name
         );
     }
 }

@@ -576,8 +576,8 @@ public class CharacterListener : IAssetScanListener<Character>
         }
         var path = assetPath.Substring(start + folder.Length);
         var directory = path.Substring(0, path.LastIndexOf('/') + 1);
-        var name =
-            SerializedRootName(assetPath) ?? System.IO.Path.GetFileNameWithoutExtension(path);
+        var name = SerializedRootName(assetPath)
+            ?? System.IO.Path.GetFileNameWithoutExtension(path);
         return directory + name;
     }
 

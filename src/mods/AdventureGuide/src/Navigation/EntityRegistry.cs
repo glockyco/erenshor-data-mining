@@ -381,8 +381,7 @@ public sealed class EntityRegistry
         if (spawnPoint != null)
         {
             // Try CommonSpawns first, then RareSpawns
-            var prefabName =
-                FindPrefabName(spawnPoint.CommonSpawns, npc.NPCName)
+            var prefabName = FindPrefabName(spawnPoint.CommonSpawns, npc.NPCName)
                 ?? FindPrefabName(spawnPoint.RareSpawns, npc.NPCName);
             if (prefabName != null)
                 return CharacterStableKey.FromObjectName(prefabName);

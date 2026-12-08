@@ -352,79 +352,51 @@ public static class Program
         return new[]
         {
             Capture("missing_manager", listener => listener.OnScanFinished()),
-            Capture(
-                "two_managers",
-                listener =>
-                {
-                    listener.OnAssetFound(
-                        new GameManager { CommonWorldItems = [new Item("world")] }
-                    );
-                    listener.OnAssetFound(
-                        new GameManager { CommonWorldItems = [new Item("world")] }
-                    );
-                    listener.OnScanFinished();
-                }
+            Capture("two_managers", listener =>
+            {
+                listener.OnAssetFound(new GameManager { CommonWorldItems = [new Item("world")] });
+                listener.OnAssetFound(new GameManager { CommonWorldItems = [new Item("world")] });
+                listener.OnScanFinished();
+            }),
+            Capture("null_world", listener =>
+                listener.OnAssetFound(new GameManager { CommonWorldItems = null })
             ),
-            Capture(
-                "null_world",
-                listener => listener.OnAssetFound(new GameManager { CommonWorldItems = null })
-            ),
-            Capture(
-                "empty_world",
-                listener =>
-                {
-                    listener.OnAssetFound(new GameManager());
-                    listener.OnScanFinished();
-                }
-            ),
-            Capture(
-                "ambiguous_character_components",
-                listener =>
-                {
-                    var host = new UnityEngine.GameObject();
-                    host.Add(new Character { StableKey = "character:ambiguous" });
-                    var first = host.Add(new LootTable());
-                    host.Add(new LootTable());
-                    listener.OnAssetFound(first);
-                }
-            ),
-            Capture(
-                "null_slot_world_completes_once",
-                listener =>
-                {
-                    listener.OnAssetFound(new GameManager { CommonWorldItems = [null] });
-                    listener.OnScanFinished();
-                    listener.OnScanFinished();
-                }
-            ),
-            Capture(
-                "missing_identity",
-                listener =>
-                {
-                    var host = new UnityEngine.GameObject { scene = new UnityEngine.Scene(false) };
-                    listener.OnAssetFound(host.Add(new LootTable()));
-                }
-            ),
-            Capture(
-                "missing_component_index",
-                listener =>
-                {
-                    listener.OnAssetFound(
-                        new LootTable { gameObject = new UnityEngine.GameObject() }
-                    );
-                }
-            ),
-            Capture(
-                "conflicting_source",
-                listener =>
-                {
-                    var host = new UnityEngine.GameObject();
-                    var table = host.Add(new LootTable());
-                    listener.OnAssetFound(table);
-                    table.CommonDrop = null;
-                    listener.OnAssetFound(table);
-                }
-            ),
+            Capture("empty_world", listener =>
+            {
+                listener.OnAssetFound(new GameManager());
+                listener.OnScanFinished();
+            }),
+            Capture("ambiguous_character_components", listener =>
+            {
+                var host = new UnityEngine.GameObject();
+                host.Add(new Character { StableKey = "character:ambiguous" });
+                var first = host.Add(new LootTable());
+                host.Add(new LootTable());
+                listener.OnAssetFound(first);
+            }),
+            Capture("null_slot_world_completes_once", listener =>
+            {
+                listener.OnAssetFound(new GameManager { CommonWorldItems = [null] });
+                listener.OnScanFinished();
+                listener.OnScanFinished();
+            }),
+            Capture("missing_identity", listener =>
+            {
+                var host = new UnityEngine.GameObject { scene = new UnityEngine.Scene(false) };
+                listener.OnAssetFound(host.Add(new LootTable()));
+            }),
+            Capture("missing_component_index", listener =>
+            {
+                listener.OnAssetFound(new LootTable { gameObject = new UnityEngine.GameObject() });
+            }),
+            Capture("conflicting_source", listener =>
+            {
+                var host = new UnityEngine.GameObject();
+                var table = host.Add(new LootTable());
+                listener.OnAssetFound(table);
+                table.CommonDrop = null;
+                listener.OnAssetFound(table);
+            }),
         };
     }
 

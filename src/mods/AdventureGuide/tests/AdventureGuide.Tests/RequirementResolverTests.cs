@@ -347,11 +347,8 @@ public sealed class RequirementResolverTests
     private static RequirementResolver Resolver(GuideData data, GateTestFacts? facts = null)
     {
         var gates = new GateConditions(data, facts ?? new GateTestFacts());
-        return new RequirementResolver(
-            data,
-            gates,
-            new ZoneGraph(data, gates),
-            quest => quest.Steps?.FirstOrDefault()
+        return new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
+            quest.Steps?.FirstOrDefault()
         );
     }
 
@@ -418,11 +415,8 @@ public sealed class RequirementResolverTests
         facts.Keyring.Add(key.Value.GameId);
         var gates = new GateConditions(data, facts);
         var graph = new ZoneGraph(data, gates);
-        var resolver = new RequirementResolver(
-            data,
-            gates,
-            graph,
-            entry => entry.Steps?.FirstOrDefault()
+        var resolver = new RequirementResolver(data, gates, graph, entry =>
+            entry.Steps?.FirstOrDefault()
         );
 
         var result = resolver.Resolve(quest, step, "SaltedStrand");
@@ -523,11 +517,8 @@ public sealed class RequirementResolverTests
         );
         var gates = new GateConditions(data, new GateTestFacts());
         RequirementResolver? resolver = null;
-        resolver = new RequirementResolver(
-            data,
-            gates,
-            new ZoneGraph(data, gates),
-            quest => resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
+        resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
+            resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
         );
         var result = resolver.Resolve(Quest("Original", original), original, "A");
 
@@ -1321,14 +1312,10 @@ public sealed class RequirementResolverTests
         facts.Quests.Add(completed.DBName);
         var gates = new GateConditions(data, facts);
         RequirementResolver? resolver = null;
-        resolver = new RequirementResolver(
-            data,
-            gates,
-            new ZoneGraph(data, gates),
-            quest =>
-                !NavigationResolutionPolicy.CanResolveQuest(facts.IsQuestCompleted(quest.DBName))
-                    ? null
-                    : resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
+        resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
+            !NavigationResolutionPolicy.CanResolveQuest(facts.IsQuestCompleted(quest.DBName))
+                ? null
+                : resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
         );
 
         var result = resolver.Resolve(Quest("Original", step), step, "Duskenlight");
@@ -1441,9 +1428,8 @@ public sealed class RequirementResolverTests
         Assert.True(result.CanNavigate, result.Message);
         Assert.Same(reachable, result.Quest);
         Assert.Same(reachable.Steps![0], result.Step);
-        Assert.Contains(
-            result.Chain,
-            link => link.Alternatives.Any(alternative => alternative.Contains("Unreachable"))
+        Assert.Contains(result.Chain, link =>
+            link.Alternatives.Any(alternative => alternative.Contains("Unreachable"))
         );
     }
 

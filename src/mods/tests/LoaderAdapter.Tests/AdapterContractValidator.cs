@@ -603,8 +603,8 @@ internal static class AdapterContractValidator
         }
 
         return method.ExpressionBody?.Expression.DescendantNodesAndSelf(
-                ShouldDescendIntoLifecycleBody
-            ) ?? Enumerable.Empty<SyntaxNode>();
+            ShouldDescendIntoLifecycleBody
+        ) ?? Enumerable.Empty<SyntaxNode>();
     }
 
     private static bool ShouldDescendIntoLifecycleBody(SyntaxNode node) =>

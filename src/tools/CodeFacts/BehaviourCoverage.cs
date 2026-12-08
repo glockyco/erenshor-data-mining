@@ -108,8 +108,7 @@ internal static class BehaviourCoverage
 
     public static BehaviourCatalog Load(string path)
     {
-        var catalog =
-            JsonSerializer.Deserialize<BehaviourCatalog>(File.ReadAllText(path))
+        var catalog = JsonSerializer.Deserialize<BehaviourCatalog>(File.ReadAllText(path))
             ?? throw new InvalidDataException($"empty behaviour catalog: {path}");
         if (catalog.Schema != 1)
             throw new InvalidDataException(

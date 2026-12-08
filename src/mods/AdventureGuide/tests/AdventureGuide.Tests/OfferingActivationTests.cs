@@ -157,11 +157,8 @@ public sealed class OfferingActivationTests
         var step = new QuestStep { TargetType = "character", TargetKey = "character:chest" };
         var facts = new GateTestFacts();
         var gates = new GateConditions(data, facts);
-        var result = new RequirementResolver(
-            data,
-            gates,
-            new ZoneGraph(data, gates),
-            _ => null
+        var result = new RequirementResolver(data, gates, new ZoneGraph(data, gates), _ =>
+            null
         ).Resolve(quest, step, "A");
         Assert.True(result.CanNavigate);
         Assert.Same(ordinary, result.SelectedSpawn);
@@ -228,11 +225,8 @@ public sealed class OfferingActivationTests
             "Carry only Vithean Arena Fee (1); another carried offering can be used first.",
             Resolve().Message
         );
-        Assert.Contains(
-            missing.Chain,
-            link =>
-                link.Atom?.Kind == GateAtomKind.ItemHeld
-                && link.Atom.Ref == "item:ore - planar stone"
+        Assert.Contains(missing.Chain, link =>
+            link.Atom?.Kind == GateAtomKind.ItemHeld && link.Atom.Ref == "item:ore - planar stone"
         );
     }
 
