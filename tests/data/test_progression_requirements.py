@@ -766,9 +766,11 @@ def test_either_sivakayan_intel_quest_starts_secure_port_azure(clean: sqlite3.Co
     assert _prerequisites(clean, "quest:findazynthi") == {1: {"quest:inteltokilkay"}, 2: {"quest:inteltoripper"}}
 
 
-def test_a_quest_without_a_usable_way_has_no_prerequisites(clean: sqlite3.Connection) -> None:
+def test_a_quest_that_nothing_completes_requires_the_quest_that_starts_it(clean: sqlite3.Connection) -> None:
+    # Finishing A Bounty on Ripper DeMerth starts Kilkay's Questline, which no way finishes.
     assert _node(clean, "quest:kilkayquestline1")["tier"] is None
-    assert _prerequisites(clean, "quest:kilkayquestline1") == {}
+    assert _prerequisites(clean, "quest:kilkayquestline1") == {0: {"quest:rippersbounty"}}
+    assert _links(clean, "quest:kilkayquestline1", "quest:rippersbounty") == {("after", "quest:rippersbounty")}
 
 
 def _chain(clean: sqlite3.Connection, key: str) -> list[str]:
