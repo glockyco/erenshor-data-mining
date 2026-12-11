@@ -25,6 +25,8 @@
     <p class="text-sm text-zinc-400">
         {#if searchType === 'item'}
             This item may only be obtainable in ways the map doesn't track yet.
+        {:else if searchType === 'zone'}
+            The link may use an old zone name, or the zone may not have a map yet.
         {:else}
             Some characters have special spawn conditions that aren't yet tracked by this map.
         {/if}
