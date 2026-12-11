@@ -241,7 +241,7 @@ Every bot upload SHALL carry an upload comment with the game build, the picture'
 
 ### Requirement: One file holds each picture
 
-Each distinct picture SHALL have one file. Every other entity title that uses the picture SHALL be a file redirect that names that file directly, because MediaWiki shows a file through one redirect only, so that every title a page names keeps resolving. When the entity that names a file no longer uses the picture, the bot SHALL move the file to a title that still uses it.
+Each distinct picture SHALL have one file. Every other entity title that uses the picture SHALL be a file redirect that names that file directly, because MediaWiki shows a file through one redirect only, so that every title a page names keeps resolving. When the title that holds a file leaves the catalog, the bot SHALL move the file to a title that still uses its picture.
 
 #### Scenario: Two items share a picture
 
@@ -252,6 +252,20 @@ Each distinct picture SHALL have one file. Every other entity title that uses th
 
 - **WHEN** a game update changes a picture that 35 items use
 - **THEN** the bot uploads one new file version, and all 35 titles show it
+
+### Requirement: An entity that takes another picture keeps its file
+
+When the entity whose title holds a shared file takes another picture, that file SHALL take the new picture as a new version, so its history stays the entity's. The old picture SHALL get a file of its own at one of its other titles, uploaded in place of that title's redirect before the shared file changes. The shared file SHALL keep its picture while such a title has no file of its own.
+
+#### Scenario: An item takes a new icon that another item shared
+
+- **WHEN** a game update gives Corruptor a new icon, and Singularity, Vessel of Creation still uses the icon that both showed through a redirect to Corruptor's file
+- **THEN** the bot uploads the old icon at Singularity's title in place of its redirect and then the new icon as a new version of Corruptor's file
+
+#### Scenario: The other item's upload fails
+
+- **WHEN** MediaWiki refuses the upload of the old icon at Singularity's title
+- **THEN** Corruptor's file keeps the old icon, so Singularity's title still shows it
 
 ### Requirement: Copies of a picture are deleted
 

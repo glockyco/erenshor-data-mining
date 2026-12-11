@@ -285,6 +285,72 @@ def test_a_changed_shared_picture_is_one_new_version_that_every_title_shows(setu
     assert set(_verdicts(_plan(catalog, wiki, cache)).values()) == {"unchanged"}
 
 
+def test_an_item_that_takes_a_new_icon_keeps_its_file_and_the_shared_old_icon_gets_its_own(setup: Any) -> None:
+    # Corruptor and Singularity shared an icon through a redirect to Corruptor's file until an update gave
+    # Corruptor a new one. Updating Corruptor's file alone would show Corruptor's new icon on Singularity.
+    pictures, wiki, cache, tmp_path = setup
+    old_icon, new_icon = _png((120, 40, 160, 255)), _png((40, 160, 120, 255))
+    pictures.add(new_icon, "File:Corruptor icon.png")
+    pictures.add(old_icon, "File:Singularity icon.png")
+    wiki.put_file("File:Corruptor icon.png", old_icon)
+    wiki.put_redirect("File:Singularity icon.png", "File:Corruptor icon.png")
+    wiki.watched = ("File:Corruptor icon.png", "File:Singularity icon.png")
+    catalog = pictures.build()
+
+    plan = _plan(catalog, wiki, cache)
+    run = RunRecord(tmp_path / "run")
+    execute(plan, catalog, wiki, wiki, run, summary="Publish")
+
+    assert _verdicts(plan) == {"File:Corruptor icon.png": "update", "File:Singularity icon.png": "create"}
+    # Singularity holds its own file before Corruptor's file changes.
+    assert [(entry["title"], entry["action"]) for entry in run.entries if entry["done"]] == [
+        ("File:Singularity icon.png", "create"),
+        ("File:Singularity icon.png", "describe"),
+        ("File:Corruptor icon.png", "update"),
+    ]
+    assert [version.data for version in wiki.files["File:Corruptor icon.png"]] == [new_icon, old_icon]
+    assert [version.data for version in wiki.files["File:Singularity icon.png"]] == [old_icon]
+    assert "{{License|Game}}" in wiki.pages["File:Singularity icon.png"]
+    assert wiki.dark == set()
+    assert set(_verdicts(_plan(catalog, wiki, cache)).values()) == {"unchanged"}
+
+    revert(RunRecord.load(run.directory), wiki, wiki, RunRecord(tmp_path / "revert"), OWNERS, summary="Revert")
+
+    assert wiki.files["File:Corruptor icon.png"][0].data == old_icon
+    assert wiki.pages["File:Singularity icon.png"] == "#REDIRECT [[File:Corruptor icon.png]]"
+
+
+def test_a_shared_file_keeps_its_picture_while_the_title_that_redirects_to_it_has_no_file_of_its_own(
+    setup: Any,
+) -> None:
+    pictures, wiki, cache, tmp_path = setup
+    old_icon, new_icon = _png((120, 40, 160, 255)), _png((40, 160, 120, 255))
+    pictures.add(new_icon, "File:Corruptor icon.png")
+    pictures.add(old_icon, "File:Singularity icon.png")
+    wiki.put_file("File:Corruptor icon.png", old_icon)
+    wiki.put_redirect("File:Singularity icon.png", "File:Corruptor icon.png")
+    wiki.warn["File:Singularity icon.png"] = {"was-deleted": "Singularity icon.png"}
+
+    record = _run(pictures.build(), wiki, cache, tmp_path / "run")
+
+    assert [(entry["title"], entry["done"]) for entry in record.entries] == [
+        ("File:Singularity icon.png", False),
+        ("File:Corruptor icon.png", False),
+    ]
+    assert [version.data for version in wiki.files["File:Corruptor icon.png"]] == [old_icon]
+    assert wiki.pages["File:Singularity icon.png"] == "#REDIRECT [[File:Corruptor icon.png]]"
+
+
+def test_a_title_that_redirects_to_an_editors_file_does_not_take_the_upload(setup: Any) -> None:
+    pictures, wiki, cache, _ = setup
+    pictures.add(_png((40, 160, 120, 255)), "File:Corruptor icon.png")
+    pictures.add(SCROLL, "File:Singularity icon.png")
+    wiki.put_file("File:Corruptor icon.png", OLD, user="Ulor", comment="")
+    wiki.put_redirect("File:Singularity icon.png", "File:Corruptor icon.png")
+
+    assert _verdicts(_plan(pictures.build(), wiki, cache))["File:Singularity icon.png"] == "conflict"
+
+
 def test_a_copy_of_the_old_pipeline_is_deleted_and_its_title_redirects(setup: Any) -> None:
     pictures, wiki, cache, tmp_path = setup
     pictures.add(SCROLL, "File:Spell Scroll Antidote.png", "File:Spell Scroll Annihilate.png")

@@ -437,7 +437,12 @@ class MediaWikiFake:
             warnings["exists"] = filename
             if any(_sha1(version.data) == _sha1(data) for version in self.files[title][1:]):
                 warnings["duplicateversions"] = "an earlier version"
-        if any(_sha1(versions[0].data) == _sha1(data) for other, versions in self.files.items() if other != title):
+        elif title in self.pages:
+            warnings["page-exists"] = filename
+        # MediaWiki checks other files for the same bytes only when the title holds no file and no page.
+        if not {"exists", "page-exists"} & warnings.keys() and any(
+            _sha1(versions[0].data) == _sha1(data) for other, versions in self.files.items() if other != title
+        ):
             warnings["duplicate"] = "another file"
         if warnings and not ignore_warnings:
             self._stash["key"] = (title, data, text)

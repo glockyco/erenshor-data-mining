@@ -323,8 +323,13 @@ def execute(
 
     Moves come first, and each is followed at once by the redirects that named
     its old title, so they stop leading through a redirect within seconds.
-    Then uploads. Then every other title that should redirect to a picture's
-    file does, which also takes the old titles that redirect to a copy off it
+    Then uploads, new files first, so that a title that redirects to a file
+    that takes another picture holds its own file before that file changes. A
+    file keeps its picture while a title of another picture shows it through a
+    redirect and that picture's own file is missing. A file uploaded at a
+    title whose page redirects gets the picture's description in place of the
+    redirect. Then every other title that should redirect to a picture's file
+    does, which also takes the old titles that redirect to a copy off it
     before the copy goes. Then each copy is deleted and its title redirects to
     the picture's file at once. The orphans go last. A title whose picture's
     file could not be moved or uploaded is left as it is.
@@ -354,12 +359,27 @@ def execute(
         for follower in followers.get(str(item.source), ()):
             redirect(follower.title, str(follower.file), follower.redirect_target, writer, record, summary=summary)
             followed.add(follower.title)
+    # The titles of other pictures that show each file through their redirect, which would show a
+    # file's new picture if their own picture's file is missing.
+    shown_through: dict[str, list[PlannedTitle]] = {}
     for item in plan.titles:
+        if item.redirect_target is not None and item.live_sha1 is None:
+            shown_through.setdefault(item.redirect_target, []).append(item)
+    for item in sorted(plan.titles, key=lambda item: item.verdict != "create"):
         if item.verdict in ("create", "update"):
+            stranded = [
+                other.title
+                for other in (shown_through.get(item.title, ()) if item.verdict == "update" else ())
+                if other.image_hash != item.image_hash and (other.file is None or other.file in missing_files)
+            ]
+            if stranded:
+                reason = f"{', '.join(stranded)} would show the new picture, because its own file is missing"
+                record.add(_skipped(item, item.verdict, reason))
+                continue
             uploaded = _upload(item, catalog, writer, record)
             if not uploaded and item.verdict == "create":
                 missing_files.add(item.title)
-            if uploaded and item.verdict == "update" and item.redirect_target is not None:
+            if uploaded and item.redirect_target is not None:
                 _describe(item, catalog, writer, record, summary)
         elif item.verdict == "describe":
             _describe(item, catalog, writer, record, summary)
@@ -460,7 +480,11 @@ def _upload(item: PlannedTitle, catalog: Catalog, writer: PublishWriter, record:
     current = _current(writer, item.title)
     if item.verdict == "create":
         page = writer.get_page_snapshots([item.title])[item.title]
-        if current is not None or page.source_text is not None:
+        # A planned redirect may stay until the upload; the run then describes the file in its place.
+        planned_redirect = item.redirect_target is not None and _same_title(
+            _redirect_target(page.source_text or "") or "", item.redirect_target
+        )
+        if current is not None or (page.source_text is not None and not planned_redirect):
             who = f", uploaded by {current.user}" if current is not None else ""
             record.add(_skipped(item, item.verdict, f"the title gained a page since the plan{who}"))
             return False

@@ -22,7 +22,12 @@ import pytest
 from PIL import Image
 from tests.fakes.mediawiki import MediaWikiFake
 
-from erenshor.infrastructure.wiki import MediaWikiClient, MediaWikiEditConflictError, MediaWikiFileVersion
+from erenshor.infrastructure.wiki import (
+    MediaWikiClient,
+    MediaWikiEditConflictError,
+    MediaWikiFileVersion,
+    MediaWikiUploadWarningError,
+)
 
 if TYPE_CHECKING:
     from tests.system.wiki.conftest import _PageScope
@@ -36,7 +41,7 @@ def _png_bytes(color: tuple[int, int, int, int]) -> bytes:
     return buffer.getvalue()
 
 
-# --- The five scenarios, each shared verbatim between the fake and the real wiki. ---
+# --- The scenarios, each shared verbatim between the fake and the real wiki. ---
 
 
 def _check_create_a_page(client: _Client, title: str) -> None:
@@ -99,6 +104,26 @@ def _check_upload_a_file(client: _Client, tmp_path: Path, title: str) -> None:
     assert client.download(versions[0].url) == path.read_bytes()
 
 
+def _check_upload_over_a_redirect(client: _Client, tmp_path: Path, title: str, target: str) -> None:
+    """Uploading at a title whose page is a redirect warns page-exists, and the page keeps the redirect."""
+    path = tmp_path / "contract-redirect-upload.png"
+    path.write_bytes(_png_bytes((50, 50, 200, 255)))
+    filename = title.removeprefix("File:")
+    client.safe_create_page(
+        title, f"#REDIRECT [[{target}]]", client.get_edit_start_timestamp(assertion="bot"), assertion="bot"
+    )
+
+    with pytest.raises(MediaWikiUploadWarningError) as raised:
+        client.upload_file(str(path), filename, "Contract upload over a redirect", text="A description.")
+    # A title that an earlier run deleted also warns was-deleted and duplicate-archive.
+    assert "page-exists" in raised.value.warnings
+    assert raised.value.filekey is not None
+    client.confirm_upload(raised.value.filekey, filename, "Contract upload over a redirect", text="A description.")
+
+    assert len(client.get_file_versions(title)) == 1
+    assert client.get_page_snapshots([title], assertion="bot")[title].source_text == f"#REDIRECT [[{target}]]"
+
+
 def _check_move_a_file_over_a_redirect(administrator: _Client, tmp_path: Path, source: str, target: str) -> None:
     """Moving a file over a one-revision redirect back to it succeeds, as MediaWiki allows."""
     path = tmp_path / "contract-move.png"
@@ -144,6 +169,12 @@ def test_fake_upload_a_file(tmp_path: Path) -> None:
     _check_upload_a_file(MediaWikiFake(), tmp_path, "File:ContractUpload.png")
 
 
+def test_fake_upload_over_a_redirect(tmp_path: Path) -> None:
+    _check_upload_over_a_redirect(
+        MediaWikiFake(), tmp_path, "File:ContractRedirectUpload.png", "File:ContractRedirectTarget.png"
+    )
+
+
 def test_fake_move_a_file_over_a_redirect(tmp_path: Path) -> None:
     _check_move_a_file_over_a_redirect(
         MediaWikiFake(), tmp_path, "File:ContractMoveSource.png", "File:ContractMoveTarget.png"
@@ -167,6 +198,11 @@ def test_real_edit_twice_and_read_revision_history(wiki_client: MediaWikiClient,
 
 def test_real_upload_a_file(wiki_client: MediaWikiClient, pages: _PageScope, tmp_path: Path) -> None:
     _check_upload_a_file(wiki_client, tmp_path, pages.claim("File:ContractRealUpload.png"))
+
+
+def test_real_upload_over_a_redirect(wiki_client: MediaWikiClient, pages: _PageScope, tmp_path: Path) -> None:
+    title = pages.claim("File:ContractRealRedirectUpload.png")
+    _check_upload_over_a_redirect(wiki_client, tmp_path, title, "File:ContractRealRedirectTarget.png")
 
 
 def test_real_move_a_file_over_a_redirect(

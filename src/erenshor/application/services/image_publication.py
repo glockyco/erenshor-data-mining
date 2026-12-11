@@ -4,7 +4,9 @@ The planner reads the wiki's files and file pages once and gives every file
 title that a page names one verdict (design D4 of the change
 rebuild-game-image-pipeline):
 
-- ``create``: the picture's file is missing, so it is uploaded
+- ``create``: the picture's file is missing, so it is uploaded; at a title
+  whose page is a redirect, the run then writes the picture's description in
+  place of the redirect
 - ``move``: the picture's file is missing at its title, and a file of the
   project at a title outside the catalog holds the picture, so the run moves
   that file with its history and leaves a redirect at the old title (design D6
@@ -465,10 +467,14 @@ class _Planner:
 
         A file that holds the picture already comes first, at one of the
         picture's titles or at the target of one's redirect. Then come a title
-        whose file the project may update and a missing title. Within each
-        group the order is item, spell, skill, stance, character, then title.
-        A title held by someone else's other picture or by a page without a
-        file cannot take the upload.
+        whose file the project may update and a missing title. Last comes a
+        title that redirects to a file of the project, or to no file: when the
+        entity that holds the file has taken another picture, the file keeps
+        that entity's history, and the picture's next title gets its own file.
+        Within each group the order is item, spell, skill, stance, character,
+        then title. A title held by someone else's other picture, a title that
+        redirects to someone else's file, and a page without a file cannot take
+        the upload.
         """
         picture = self.catalog.pictures[image_hash]
         ranks: dict[str, int] = {}
@@ -493,12 +499,22 @@ class _Planner:
                 group = 1
             elif not self.live.has_page(candidate):
                 group = 2
+            elif file is None and candidate in members and self.redirects_to_project(candidate):
+                group = 3
             else:
                 return None
             return (group, ranks[candidate], candidate)
 
         preferences = [key for key in map(preference, ranks) if key is not None]
         return min(preferences)[2] if preferences else None
+
+    def redirects_to_project(self, title: str) -> bool:
+        """Whether a title's page redirects to a file of the project or to no file."""
+        target = self.live.redirects.get(title)
+        if target is None:
+            return False
+        shown = self.live.files.get(target)
+        return shown is None or self.owned(shown)
 
     def verdict(self, title: str, image_hash: str, file_title: str | None) -> PlannedTitle:  # noqa: PLR0911
         picture = self.catalog.pictures[image_hash]
@@ -532,6 +548,12 @@ class _Planner:
                     f"the project's file of the picture is at {source}",
                     source=source,
                     source_sha1=self.live.files[source].sha1,
+                )
+            if live is None and target is not None:
+                # Uploading at a title whose page exists warns page-exists; the run then
+                # writes the picture's description over the redirect.
+                return planned(
+                    "create", f"the file is missing, and the title redirects to {target}", ("page-exists", *duplicate)
                 )
             if live is None:
                 return planned("create", "the file is missing", duplicate)
