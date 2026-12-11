@@ -170,12 +170,7 @@ export const FAQ_ITEMS: FaqItem[] = [
         question: 'Is Erenshor multiplayer?',
         category: 'game',
         answer: [
-            'No. Erenshor is an offline single-player simulated MMORPG where the other adventurers are AI SimPlayers. There is no official multiplayer. If you want to play together, the community ',
-            {
-                text: 'co-op mod',
-                href: 'https://thunderstore.io/c/erenshor/p/mizuki/Erenshor_COOP/'
-            },
-            ' brings co-op to the game.'
+            'No. Erenshor is an offline single-player simulated MMORPG where the other adventurers are AI SimPlayers. There is no official multiplayer. A community co-op mod was available for a while, but its author has discontinued it and it can no longer be downloaded.'
         ]
     },
     {
