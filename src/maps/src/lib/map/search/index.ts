@@ -14,9 +14,9 @@ import type {
     WorldTreasureLoc,
     WorldZoneLine,
     ZoneWorldPosition
-} from '$lib/types/world-map';
-import { compareEncounterTier } from '$lib/map-markers';
-import type { ItemSourceRow, ItemSourceItemMeta, UnlocatedEnemy } from '$lib/map-markers';
+} from '#lib/types/world-map.ts';
+import { compareEncounterTier } from '#lib/map-markers.ts';
+import type { ItemSourceRow, ItemSourceItemMeta, UnlocatedEnemy } from '#lib/map-markers.ts';
 import type {
     SearchProvider,
     IndexEntry,

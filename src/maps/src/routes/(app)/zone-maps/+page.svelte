@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { MAPS } from '$lib/maps';
-    import Seo from '$lib/components/Seo.svelte';
-    import { breadcrumbJsonLd } from '$lib/seo/jsonld';
+    import { MAPS } from '#lib/maps.ts';
+    import Seo from '#lib/components/Seo.svelte';
+    import { breadcrumbJsonLd } from '#lib/seo/jsonld.ts';
 
     const sortedMaps = Object.entries(MAPS).sort(([, a], [, b]) =>
         a.zoneName.localeCompare(b.zoneName)

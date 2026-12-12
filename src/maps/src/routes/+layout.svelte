@@ -1,7 +1,6 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
     import { beforeNavigate } from '$app/navigation';
-    import { PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN } from '$env/static/public';
+    import { PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN } from '$app/env/public';
     import '@fontsource/hanken-grotesk/400.css';
     import '@fontsource/hanken-grotesk/500.css';
     import '@fontsource/hanken-grotesk/600.css';
@@ -10,12 +9,6 @@
     import '@fontsource/jetbrains-mono/400.css';
     import '@fontsource/jetbrains-mono/500.css';
     import '../app.css';
-
-    onMount(() => {
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/service-worker.js', { type: 'module' });
-        }
-    });
 
     beforeNavigate(async () => {
         if (!('serviceWorker' in navigator)) return;

@@ -4,7 +4,7 @@
  * one.
  */
 
-import { DEFAULT_LAYER_VISIBILITY, type LayerVisibility } from '$lib/types/world-map';
+import { DEFAULT_LAYER_VISIBILITY, type LayerVisibility } from '#lib/types/world-map.ts';
 
 /** Short URL key for each layer. */
 const LAYER_KEYS: Record<keyof LayerVisibility, string> = {

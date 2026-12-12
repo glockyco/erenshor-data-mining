@@ -3,7 +3,7 @@
   with the logo above the name, three in a row and full-width rows on phones.
 -->
 <script lang="ts">
-    import { OTHER_COMPENDIUMS, compendiumIconUrl } from '$lib/compendiums';
+    import { OTHER_COMPENDIUMS, compendiumIconUrl } from '#lib/compendiums.ts';
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->

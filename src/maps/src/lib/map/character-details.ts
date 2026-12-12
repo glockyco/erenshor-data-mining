@@ -3,7 +3,7 @@
  * prerenders. The map item search and the popups read the same item-source
  * rows, so both show exactly the items that the mapping keeps on the map.
  */
-import type { CharacterDrop, ItemSourceRow, VendorItem } from '$lib/map-markers';
+import type { CharacterDrop, ItemSourceRow, VendorItem } from '#lib/map-markers.ts';
 
 /** A map-visible character that wears a display name, with the scenes it is placed in. */
 export interface LiveCandidate {

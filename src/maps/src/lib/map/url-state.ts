@@ -14,9 +14,9 @@
  * - Passive mode — prevents URL updates during popstate restoration
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { pushState, replaceState } from '$app/navigation';
-import type { LayerVisibility } from '$lib/types/world-map';
+import type { LayerVisibility } from '#lib/types/world-map.ts';
 import { serializeLayers } from './layer-url';
 
 // ============================================================================

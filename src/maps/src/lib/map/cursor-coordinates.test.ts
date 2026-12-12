@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ZoneConfig, ZoneWorldPosition } from '$lib/types/world-map';
+import type { ZoneConfig, ZoneWorldPosition } from '#lib/types/world-map.ts';
 import {
     findWorldCursorCoordinates,
     formatCursorCoordinates,

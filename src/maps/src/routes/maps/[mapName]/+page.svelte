@@ -1,38 +1,36 @@
 <script lang="ts">
-    import { browser } from '$app/environment';
-    import { page } from '$app/stores';
+    import { browser } from '$app/env';
+    import { page } from '$app/state';
     import { goto } from '$app/navigation';
     import { onDestroy, untrack } from 'svelte';
-    import { MAPS } from '$lib/maps';
+    import { MAPS } from '#lib/maps.ts';
     import type { PageData } from './$types';
     import { type LatLngExpression, type Map as LeafletMap, type LeafletMouseEvent } from 'leaflet';
-    import type { Marker, EnemyMarker, NpcMarker } from '$lib/map-markers';
-    import { levelsOverlap } from '$lib/map-markers';
-    import LevelFilter from '$lib/components/map/LevelFilter.svelte';
-    import Seo from '$lib/components/Seo.svelte';
-    import ScaleBar from '$lib/components/map/ScaleBar.svelte';
-    import CoordinateReadout from '$lib/components/map/CoordinateReadout.svelte';
-    import { computeScaleBarState, type ScaleBarState } from '$lib/map/scale-bar';
+    import type { Marker, EnemyMarker, NpcMarker } from '#lib/map-markers.ts';
+    import { levelsOverlap } from '#lib/map-markers.ts';
+    import LevelFilter from '#lib/components/map/LevelFilter.svelte';
+    import Seo from '#lib/components/Seo.svelte';
+    import ScaleBar from '#lib/components/map/ScaleBar.svelte';
+    import CoordinateReadout from '#lib/components/map/CoordinateReadout.svelte';
+    import { computeScaleBarState, type ScaleBarState } from '#lib/map/scale-bar.ts';
     import {
         getZoneMapCursorCoordinates,
         type CursorCoordinates
-    } from '$lib/map/cursor-coordinates';
-    import { breadcrumbJsonLd, zoneMapJsonLd } from '$lib/seo/jsonld';
+    } from '#lib/map/cursor-coordinates.ts';
+    import { breadcrumbJsonLd, zoneMapJsonLd } from '#lib/seo/jsonld.ts';
 
     let { data }: { data: PageData } = $props();
 
-    // Fix HTML-encoded ampersands from forum posts (e.g., Steam discussions)
-    // This must run before any URL parsing to ensure $page.url is correct
+    // Decode ampersands copied from forum posts before using the query parameters.
     $effect(() => {
         if (browser && window.location.search.includes('&amp;')) {
             const cleanSearch = window.location.search.replaceAll('&amp;', '&');
-            goto(window.location.pathname + cleanSearch, { replaceState: true });
+            goto(window.location.pathname + cleanSearch, { replace: true });
         }
     });
 
-    // Derived from SvelteKit stores
-    const mapName = $derived($page.params.mapName);
-    const markerKey = $derived(browser ? $page.url.searchParams.get('marker') : null);
+    const mapName = $derived(page.params.mapName);
+    const markerKey = $derived(browser ? page.url.searchParams.get('marker') : null);
     const config = $derived(mapName ? MAPS[mapName] : undefined);
 
     const seoTitle = $derived(
@@ -405,17 +403,15 @@
                 // Use SvelteKit navigation instead of manual history manipulation
                 m.on('popupopen', () => {
                     goto(`?marker=${marker.stableKey}`, {
-                        replaceState: true,
-                        noScroll: true,
-                        keepFocus: true
+                        replace: true,
+                        reset: false
                     });
                 });
 
                 m.on('popupclose', () => {
                     goto('?', {
-                        replaceState: true,
-                        noScroll: true,
-                        keepFocus: true
+                        replace: true,
+                        reset: false
                     });
                 });
 
@@ -571,9 +567,8 @@
         // Only clear marker if we're actually changing maps (not initial load)
         if (previousMapName !== null && previousMapName !== mapName && key) {
             goto('?', {
-                replaceState: true,
-                noScroll: true,
-                keepFocus: true
+                replace: true,
+                reset: false
             });
         }
 

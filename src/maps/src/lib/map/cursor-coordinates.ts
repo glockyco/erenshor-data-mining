@@ -1,4 +1,4 @@
-import type { ZoneConfig, ZoneWorldPosition } from '$lib/types/world-map';
+import type { ZoneConfig, ZoneWorldPosition } from '#lib/types/world-map.ts';
 import { worldToGameCoordinates } from './coordinate-transform';
 
 export type CursorCoordinates = {

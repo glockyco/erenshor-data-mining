@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { getMapsDatabasePath } from '$lib/database-path.server';
-import { Repository } from '$lib/database.node';
-import { compareEncounterTier, type Marker } from '$lib/map-markers';
-import { MAPS } from '$lib/maps';
+import { getMapsDatabasePath } from '#lib/database-path.server.ts';
+import { Repository } from '#lib/database.node.ts';
+import { compareEncounterTier, type Marker } from '#lib/map-markers.ts';
+import { MAPS } from '#lib/maps.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 /**

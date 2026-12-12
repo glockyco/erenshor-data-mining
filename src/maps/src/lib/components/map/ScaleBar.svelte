@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ScaleBarState } from '$lib/map/scale-bar';
+    import type { ScaleBarState } from '#lib/map/scale-bar.ts';
 
     interface Props {
         state: ScaleBarState | null;

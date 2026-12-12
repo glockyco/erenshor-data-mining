@@ -1,6 +1,6 @@
 <script lang="ts">
     import Radio from '@lucide/svelte/icons/radio';
-    import { liveState } from '$lib/map/live';
+    import { liveState } from '#lib/map/live/index.ts';
     import { liveStatusColor } from './status';
 
     interface Props {

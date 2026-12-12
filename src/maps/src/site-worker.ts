@@ -9,7 +9,7 @@
  * Host-aware redirects and the shipped-overlay compatibility surface live in
  * `legacy-worker.ts`, not here.
  */
-import { GAME_VERSION_PATH, handleGameVersion } from '$lib/game-version';
+import { GAME_VERSION_PATH, handleGameVersion } from '#lib/game-version.ts';
 
 export interface AssetsBinding {
     fetch(request: Request): Promise<Response>;

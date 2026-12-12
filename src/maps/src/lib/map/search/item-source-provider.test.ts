@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { WorldEnemy } from '$lib/types/world-map';
-import { acquisition, condition, location, source } from '$lib/testing/item-provenance';
+import type { WorldEnemy } from '#lib/types/world-map.ts';
+import { acquisition, condition, location, source } from '#lib/testing/item-provenance.ts';
 import { ItemSearchProvider } from './item-source-provider';
 
 const marker: WorldEnemy = {

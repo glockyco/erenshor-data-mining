@@ -1,5 +1,5 @@
-import type { ItemAcquisition, ItemDisposition, ProvenanceCondition, ProvenanceLocation } from '$lib/item-provenance';
-import type { ItemSourceRow } from '$lib/map-markers';
+import type { ItemAcquisition, ItemDisposition, ProvenanceCondition, ProvenanceLocation } from '#lib/item-provenance.ts';
+import type { ItemSourceRow } from '#lib/map-markers.ts';
 
 export function acquisition(overrides: Partial<ItemAcquisition> = {}): ItemAcquisition {
     return {

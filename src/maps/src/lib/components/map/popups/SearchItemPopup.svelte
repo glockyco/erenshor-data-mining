@@ -7,12 +7,12 @@
         WorldWater,
         WorldItemBag,
         WorldZoneLine
-    } from '$lib/types/world-map';
-    import type { AnySourceMarker } from '$lib/map/search/item-source-provider';
-    import type { PresentedItemSource } from '$lib/map/search/item-source-presentation';
-    import type { ItemSearchResult } from '$lib/map/search';
-    import { commonWorldSourceLabel } from '$lib/map/search';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
+    } from '#lib/types/world-map.ts';
+    import type { AnySourceMarker } from '#lib/map/search/item-source-provider.ts';
+    import type { PresentedItemSource } from '#lib/map/search/item-source-presentation.ts';
+    import type { ItemSearchResult } from '#lib/map/search/index.ts';
+    import { commonWorldSourceLabel } from '#lib/map/search/index.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
     import Crosshair from '@lucide/svelte/icons/crosshair';
 
     type AnySpawnMarker = WorldEnemy | WorldNpc;

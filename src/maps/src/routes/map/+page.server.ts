@@ -1,7 +1,7 @@
-import { buildMapWorldData } from '$lib/map-world-data.server';
-import { serializeItemSourcePageData } from '$lib/item-source-page-data';
-import { ItemSearchProvider } from '$lib/map/search/item-source-provider';
-import { unpresentedSourceKeys } from '$lib/map/search/item-source-presentation';
+import { buildMapWorldData } from '#lib/map-world-data.server.ts';
+import { serializeItemSourcePageData } from '#lib/item-source-page-data.ts';
+import { ItemSearchProvider } from '#lib/map/search/item-source-provider.ts';
+import { unpresentedSourceKeys } from '#lib/map/search/item-source-presentation.ts';
 
 export const prerender = true;
 

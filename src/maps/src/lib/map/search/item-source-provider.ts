@@ -1,5 +1,5 @@
-import type { WorldEnemy, WorldNpc, WorldMiningNode, WorldWater, WorldItemBag, WorldTreasureLoc, WorldZoneLine } from '$lib/types/world-map';
-import type { ItemSourceRow, ItemSourceItemMeta } from '$lib/map-markers';
+import type { WorldEnemy, WorldNpc, WorldMiningNode, WorldWater, WorldItemBag, WorldTreasureLoc, WorldZoneLine } from '#lib/types/world-map.ts';
+import type { ItemSourceRow, ItemSourceItemMeta } from '#lib/map-markers.ts';
 import type { SearchProvider, IndexEntry, ResolvedHighlight, SearchResult, ItemSearchResult, ItemSourceCounts } from './types';
 
 export type AnySpawnMarker = WorldEnemy | WorldNpc;

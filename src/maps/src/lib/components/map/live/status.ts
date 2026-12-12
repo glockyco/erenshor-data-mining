@@ -1,4 +1,4 @@
-import type { ConnectionState, LiveMode } from '$lib/map/live';
+import type { ConnectionState, LiveMode } from '#lib/map/live/index.ts';
 
 /** Lime when live data arrives, amber while connecting, grey when Live is off. */
 export function liveStatusColor(mode: LiveMode, connectionState: ConnectionState): string {

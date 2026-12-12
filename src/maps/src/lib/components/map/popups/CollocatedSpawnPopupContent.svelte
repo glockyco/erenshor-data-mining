@@ -1,8 +1,8 @@
 <script lang="ts">
     import Skull from '@lucide/svelte/icons/skull';
     import User from '@lucide/svelte/icons/user';
-    import type { WorldEnemy, WorldNpc } from '$lib/types/world-map';
-    import { compareEncounterTier, type EncounterTier } from '$lib/map-markers';
+    import type { WorldEnemy, WorldNpc } from '#lib/types/world-map.ts';
+    import { compareEncounterTier, type EncounterTier } from '#lib/map-markers.ts';
 
     interface Props {
         markers: (WorldEnemy | WorldNpc)[];

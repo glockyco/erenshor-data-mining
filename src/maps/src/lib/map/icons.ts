@@ -23,7 +23,7 @@ import {
     Navigation2,
     type IconNode
 } from 'lucide';
-import type { EnemyTier } from '$lib/map-markers';
+import type { EnemyTier } from '#lib/map-markers.ts';
 import { LAYER_COLORS } from './config';
 
 // Icon size in the atlas (pixels)

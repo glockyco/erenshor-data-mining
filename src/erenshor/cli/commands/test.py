@@ -1245,15 +1245,16 @@ def _run_static_leaf(cli_ctx: CLIContext) -> _LeafResult:
 
 
 def _run_maps_leaf(cli_ctx: CLIContext, source: Path) -> _LeafResult:
-    """Run independent maps checks and the fixture browser smoke together."""
+    """Run maps checks and smoke the prerendered site in a browser."""
     start = time.monotonic()
-    commands = (*maps.CHECK_COMMANDS, maps.BROWSER_SMOKE_COMMAND)
-    with ThreadPoolExecutor(max_workers=len(commands), thread_name_prefix="maps-check") as executor:
-        futures = [executor.submit(_run_process, command, source) for command in commands]
+    with ThreadPoolExecutor(max_workers=len(maps.CHECK_COMMANDS), thread_name_prefix="maps-check") as executor:
+        futures = [executor.submit(_run_process, command, source) for command in maps.CHECK_COMMANDS]
         results = [future.result() for future in futures]
+    # SvelteKit sync and the fixture build both write generated files in this project.
+    results.append(_run_process(maps.BROWSER_SMOKE_COMMAND, source))
 
     failed = next((result for result in results if result.exit_code != 0), None)
-    expected_count = len(commands)
+    expected_count = len(maps.CHECK_COMMANDS) + 1
     return _LeafResult(
         task_id="maps",
         status="passed" if failed is None and len(results) == expected_count else "failed",

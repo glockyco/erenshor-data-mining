@@ -4,7 +4,7 @@
  * Usage:
  * ```svelte
  * <script lang="ts">
- *     import { liveConnection, liveState } from '$lib/map/live';
+ *     import { liveConnection, liveState } from '#lib/map/live/index.ts';
  *
  *     onMount(() => liveConnection.restore(location.hash, false));
  * </script>

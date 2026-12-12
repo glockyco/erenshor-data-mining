@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { TreasureLocMarker } from '$lib/map-markers';
+    import type { TreasureLocMarker } from '#lib/map-markers.ts';
     let { marker }: { marker: TreasureLocMarker } = $props();
 </script>
 

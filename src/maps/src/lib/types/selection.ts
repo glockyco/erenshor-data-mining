@@ -1,10 +1,10 @@
-import { resolveLiveEncounterTier, type EnemyTier } from '$lib/map-markers';
+import { resolveLiveEncounterTier, type EnemyTier } from '#lib/map-markers.ts';
 import type { AnyWorldMarker, WorldEnemy, WorldNpc, ZoneWorldPosition, ZoneConfig } from './world-map';
-import type { EntityData } from '$lib/map/live/types';
-import type { SearchResult } from '$lib/map/search';
-import type { SearchIndex } from '$lib/map/search';
-import { transformEntityToWorld } from '$lib/map/coordinate-transform';
-import { MARKER_BORDER_COLORS } from '$lib/map/config';
+import type { EntityData } from '#lib/map/live/types.ts';
+import type { SearchResult } from '#lib/map/search/index.ts';
+import type { SearchIndex } from '#lib/map/search/index.ts';
+import { transformEntityToWorld } from '#lib/map/coordinate-transform.ts';
+import { MARKER_BORDER_COLORS } from '#lib/map/config.ts';
 
 // =============================================================================
 // Selection Type

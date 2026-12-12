@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LAYER_VISIBILITY } from '$lib/types/world-map';
+import { DEFAULT_LAYER_VISIBILITY } from '#lib/types/world-map.ts';
 import { parseLayerVisibility, serializeLayers } from './layer-url';
 
 describe('layers URL parameter', () => {

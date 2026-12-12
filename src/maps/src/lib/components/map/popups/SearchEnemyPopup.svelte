@@ -1,9 +1,9 @@
 <script lang="ts">
     import { SvelteMap } from 'svelte/reactivity';
-    import { isFurnishingSpawn, type UnlocatedEnemy } from '$lib/map-markers';
-    import type { WorldEnemy } from '$lib/types/world-map';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
-    import CharacterPortrait from '$lib/components/map/CharacterPortrait.svelte';
+    import { isFurnishingSpawn, type UnlocatedEnemy } from '#lib/map-markers.ts';
+    import type { WorldEnemy } from '#lib/types/world-map.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
+    import CharacterPortrait from '#lib/components/map/CharacterPortrait.svelte';
     import Crosshair from '@lucide/svelte/icons/crosshair';
 
     interface Props {

@@ -7,7 +7,7 @@
  * `disconnect()`: each attempt goes `connecting`, then `connected` or `reconnecting`.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { firstMid, remoteAnswer, type PairingLink } from './pairing';
 import type { ProtocolMessage, ConnectionState, SetSharingMessage } from './types';
 

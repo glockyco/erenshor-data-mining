@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { IndexEntry } from './types';
-import type { WorldEnemy } from '$lib/types/world-map';
+import type { WorldEnemy } from '#lib/types/world-map.ts';
 import { commonWorldSourceLabel, itemResultSummaryParts, searchMarkers } from './index';
 import { EnemySearchProvider } from './enemy-provider';
 

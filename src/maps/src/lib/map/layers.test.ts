@@ -5,13 +5,13 @@ import type {
     WorldZoneLine,
     ZoneConfig,
     ZoneWorldPosition
-} from '$lib/types/world-map';
-import { DEFAULT_LAYER_VISIBILITY } from '$lib/types/world-map';
-import type { EntityData } from '$lib/map/live/types';
-import { levelsOverlap } from '$lib/map-markers';
-import { STORED_RETURN_LABEL } from '$lib/zone-line-destinations';
-import { adjustMarkerPosition } from '$lib/map/debug/position-service';
-import { transformEntityToWorld } from '$lib/map/coordinate-transform';
+} from '#lib/types/world-map.ts';
+import { DEFAULT_LAYER_VISIBILITY } from '#lib/types/world-map.ts';
+import type { EntityData } from '#lib/map/live/types.ts';
+import { levelsOverlap } from '#lib/map-markers.ts';
+import { STORED_RETURN_LABEL } from '#lib/zone-line-destinations.ts';
+import { adjustMarkerPosition } from '#lib/map/debug/position-service.ts';
+import { transformEntityToWorld } from '#lib/map/coordinate-transform.ts';
 import {
     BACKDROP_HEIGHT,
     BACKDROP_WIDTH,

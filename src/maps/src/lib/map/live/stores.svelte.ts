@@ -5,7 +5,7 @@
  * Singleton pattern - all components share the same connection.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { LiveConnection, LOCAL_SERVER_URL, WebRtcTransport, WebSocketTransport } from './connection';
 import { formatPairing, parsePairing, parsePairingHash, type PairingLink } from './pairing';
 import type { LiveState, EntityData, ProtocolMessage, SharingStatus } from './types';

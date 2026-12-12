@@ -13,7 +13,6 @@ _INPUT_GROUPS = ("code", "data", "tiles")
 _CODE_EXTENSIONS = {".ts", ".js", ".svelte", ".css", ".html", ".json"}
 _CONFIG_FILES = (
     "package.json",
-    "svelte.config.js",
     "vite.config.ts",
     "tailwind.config.js",
     "tailwind.config.cjs",

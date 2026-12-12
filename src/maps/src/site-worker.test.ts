@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GAME_VERSION_PATH } from '$lib/game-version';
+import { GAME_VERSION_PATH } from '#lib/game-version.ts';
 import worker, { type AssetsBinding, type Env } from './site-worker';
 
 const CANONICAL_HOST = 'erenshor.compendiums.org';

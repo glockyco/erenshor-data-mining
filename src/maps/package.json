@@ -3,9 +3,12 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
-    "prepare": "svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "prepare": "svelte-kit sync",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p src/service-worker",
     "lint": "eslint . --cache --cache-strategy content --cache-location .svelte-kit/eslintcache",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -36,7 +39,7 @@
     "svelte-check": "^4.0.0",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.11",
-    "typescript": "^5.0.0",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.20.0",
     "vaul-svelte": "1.0.0-next.7",
     "vite": "^8.0.0",

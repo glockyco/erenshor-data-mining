@@ -1,8 +1,8 @@
 <script lang="ts">
     import '../../app.css';
     import { page } from '$app/state';
-    import SiteHeader from '$lib/components/landing/SiteHeader.svelte';
-    import SiteFooter from '$lib/components/landing/SiteFooter.svelte';
+    import SiteHeader from '#lib/components/landing/SiteHeader.svelte';
+    import SiteFooter from '#lib/components/landing/SiteFooter.svelte';
 
     let { children, data } = $props();
 

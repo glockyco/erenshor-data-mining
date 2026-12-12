@@ -1,14 +1,14 @@
 <script lang="ts">
-    import type { WorldEnemy, WorldNpc, SpawnCharacter } from '$lib/types/world-map';
-    import { compareEncounterTier, formatSpawnLevels, isFurnishingSpawn } from '$lib/map-markers';
-    import type { CharacterDetails } from '$lib/map/character-details';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
-    import CharacterPortrait from '$lib/components/map/CharacterPortrait.svelte';
+    import type { WorldEnemy, WorldNpc, SpawnCharacter } from '#lib/types/world-map.ts';
+    import { compareEncounterTier, formatSpawnLevels, isFurnishingSpawn } from '#lib/map-markers.ts';
+    import type { CharacterDetails } from '#lib/map/character-details.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
+    import CharacterPortrait from '#lib/components/map/CharacterPortrait.svelte';
     import {
         markerConditions,
         type ItemAcquisition,
         type ProvenanceCondition
-    } from '$lib/item-provenance';
+    } from '#lib/item-provenance.ts';
 
     interface Props {
         marker: WorldEnemy | WorldNpc;

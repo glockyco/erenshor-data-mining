@@ -1,12 +1,12 @@
-import { getMapsDatabasePath } from '$lib/database-path.server';
-import { Repository } from '$lib/database.node';
-import type { RepositoryBase } from '$lib/database.base';
+import { getMapsDatabasePath } from '#lib/database-path.server.ts';
+import { Repository } from '#lib/database.node.ts';
+import type { RepositoryBase } from '#lib/database.base.ts';
 import {
     buildZoneConfigs,
     buildZoneWorldPositions,
     calculateWorldCenter
-} from '$lib/map/zone-config';
-import { transformToWorld } from '$lib/map/coordinate-transform';
+} from '#lib/map/zone-config.ts';
+import { transformToWorld } from '#lib/map/coordinate-transform.ts';
 import type {
     ZoneConfig,
     ZoneWorldPosition,
@@ -24,7 +24,7 @@ import type {
     WorldWater,
     WorldWishingWell,
     WorldZoneLine
-} from '$lib/types/world-map';
+} from '#lib/types/world-map.ts';
 
 /**
  * Calculate zone bounds in game coordinates

@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { getMapsDatabasePath } from '$lib/database-path.server';
-import { Repository } from '$lib/database.node';
-import { acquisition, source } from '$lib/testing/item-provenance';
+import { getMapsDatabasePath } from '#lib/database-path.server.ts';
+import { Repository } from '#lib/database.node.ts';
+import { acquisition, source } from '#lib/testing/item-provenance.ts';
 import { indexCharacterDetails, resolveLiveCandidates, type CharacterDetails } from './character-details';
 
 let details: CharacterDetails;

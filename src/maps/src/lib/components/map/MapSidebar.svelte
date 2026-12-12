@@ -1,11 +1,11 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
-    import { LAYER_COLORS } from '$lib/map/config';
-    import type { LayerVisibility, LevelRange } from '$lib/types/world-map';
+    import { LAYER_COLORS } from '#lib/map/config.ts';
+    import type { LayerVisibility, LevelRange } from '#lib/types/world-map.ts';
     import LayerToggle from './LayerToggle.svelte';
     import SidebarSection from './SidebarSection.svelte';
     import LevelFilter from './LevelFilter.svelte';
-    import * as Drawer from '$lib/components/ui/drawer';
+    import * as Drawer from '#lib/components/ui/drawer/index.ts';
 
     // Lucide icons
     import Home from '@lucide/svelte/icons/home';

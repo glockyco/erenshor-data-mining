@@ -1,4 +1,4 @@
-import type { SearchCategory, SearchResponse } from '$lib/map/search';
+import type { SearchCategory, SearchResponse } from '#lib/map/search/index.ts';
 
 export type Category = 'all' | 'live' | SearchCategory;
 
