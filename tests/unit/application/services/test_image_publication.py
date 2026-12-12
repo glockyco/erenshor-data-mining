@@ -572,6 +572,53 @@ def test_a_file_whose_description_page_redirects_gets_its_description(setup: Any
     assert wiki.pages["File:A Collection of Notes.png"] == "#REDIRECT [[File:A collection of notes.png]]"
 
 
+def test_the_projects_files_with_empty_description_pages_get_their_descriptions(setup: Any) -> None:
+    # Editors' first uploads left these pages without text; the bot uploaded the later versions.
+    pictures, wiki, cache, tmp_path = setup
+    key, staff = _png((200, 160, 40, 255)), _png((180, 40, 40, 255))
+    pictures.add(key, "File:Ancient Key icon.png")
+    pictures.add(staff, "File:Flaming Staff icon.png")
+    wiki.put_file("File:Ancient Key icon.png", key, user=BOT, comment="Game picture")
+    wiki.put_file("File:Flaming Staff icon.png", OLD, user=BOT, comment="Game picture")
+    for title in ("File:Ancient Key icon.png", "File:Flaming Staff icon.png"):
+        wiki.put_page(title, "", user="Biridian")
+    catalog = pictures.build()
+
+    plan = _plan(catalog, wiki, cache)
+    run = RunRecord(tmp_path / "run")
+    execute(plan, catalog, wiki, wiki, run, summary="Publish")
+
+    assert _verdicts(plan)["File:Ancient Key icon.png"] == "describe"
+    assert _verdicts(plan)["File:Flaming Staff icon.png"] == "update"
+    for title in ("File:Ancient Key icon.png", "File:Flaming Staff icon.png"):
+        assert "{{License|Game}}" in wiki.pages[title]
+        assert _verdicts(_plan(catalog, wiki, cache))[title] == "unchanged"
+    revert(RunRecord.load(run.directory), wiki, wiki, RunRecord(tmp_path / "revert"), OWNERS, summary="Revert")
+    assert wiki.pages["File:Ancient Key icon.png"] == ""
+
+
+def test_an_empty_description_page_stays_when_someone_else_owns_the_file_or_writes_it(setup: Any) -> None:
+    pictures, wiki, cache, tmp_path = setup
+    key, staff = _png((200, 160, 40, 255)), _png((180, 40, 40, 255))
+    pictures.add(key, "File:Ancient Key icon.png")
+    pictures.add(staff, "File:Flaming Staff icon.png")
+    wiki.put_file("File:Ancient Key icon.png", key, user="Biridian", comment="")
+    wiki.put_file("File:Flaming Staff icon.png", staff, user=BOT, comment="Game picture")
+    for title in ("File:Ancient Key icon.png", "File:Flaming Staff icon.png"):
+        wiki.put_page(title, "", user="Biridian")
+    catalog = pictures.build()
+    plan = _plan(catalog, wiki, cache)
+    # An editor describes the file after the plan.
+    wiki.put_page("File:Flaming Staff icon.png", "An editor's description", user="Biridian")
+
+    execute(plan, catalog, wiki, wiki, RunRecord(tmp_path / "run"), summary="Publish")
+
+    assert _verdicts(plan)["File:Ancient Key icon.png"] == "unchanged"
+    assert wiki.pages["File:Ancient Key icon.png"] == ""
+    assert _verdicts(plan)["File:Flaming Staff icon.png"] == "describe"
+    assert wiki.pages["File:Flaming Staff icon.png"] == "An editor's description"
+
+
 def test_a_copy_that_hides_its_redirect_to_a_planned_title_is_deleted(setup: Any) -> None:
     pictures, wiki, cache, tmp_path = setup
     medal = _png((30, 60, 200, 255))
@@ -592,7 +639,7 @@ def test_a_copy_that_hides_its_redirect_to_a_planned_title_is_deleted(setup: Any
 def test_a_title_shows_the_file_that_its_redirect_names() -> None:
     # An old title redirects to the file that took its place.
     file = MediaWikiFile("File:Summoned Treant.png", "s", "WoWBot", "", 1, 1, 1, "t", "u")
-    live = LiveWiki({file.title: file}, {"File:Summoned: Treant.png": file.title}, frozenset())
+    live = LiveWiki({file.title: file}, {"File:Summoned: Treant.png": file.title}, frozenset(), frozenset())
 
     assert live.shown("File:Summoned: Treant.png") is file
     assert live.shown("File:Faith.png") is None

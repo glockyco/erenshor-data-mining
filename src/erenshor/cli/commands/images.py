@@ -473,7 +473,12 @@ def _review(cli_ctx: CLIContext, capture_dir: Path) -> None:
 
     with closing(create_readonly_mediawiki_client(cli_ctx)) as reader:
         file_pages = reader.list_file_pages()
-        live = LiveWiki({file.title: file for file in reader.list_files()}, file_pages.redirects, file_pages.pages)
+        live = LiveWiki(
+            {file.title: file for file in reader.list_files()},
+            file_pages.redirects,
+            file_pages.pages,
+            file_pages.empty,
+        )
         pictures = LivePictureCache(
             reader.download, variant_config.resolved_images_output(cli_ctx.repo_root) / "publish" / "live"
         )
@@ -734,7 +739,7 @@ def publish(
     with closing(create_readonly_mediawiki_client(cli_ctx)) as reader:
         files = reader.list_files()
         file_pages = reader.list_file_pages()
-        live = LiveWiki({file.title: file for file in files}, file_pages.redirects, file_pages.pages)
+        live = LiveWiki({file.title: file for file in files}, file_pages.redirects, file_pages.pages, file_pages.empty)
         pictures = LivePictureCache(reader.download, publish_dir / "live")
         plan = plan_publication(catalog, live, bot, owners, pictures, is_used=reader.is_file_used)
         sheets = write_contact_sheets(plan, catalog, live, pictures, run_dir)

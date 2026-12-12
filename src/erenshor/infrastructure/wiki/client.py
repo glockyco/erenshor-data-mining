@@ -240,11 +240,12 @@ class MediaWikiFilePages:
     ``redirects`` maps each redirect page to the page it names. MediaWiki
     shows a file through one file redirect only, so a redirect to another
     redirect shows nothing. ``pages`` holds every other existing page, with or
-    without an uploaded file.
+    without an uploaded file, and ``empty`` those of them without any text.
     """
 
     redirects: Mapping[str, str]
     pages: frozenset[str]
+    empty: frozenset[str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -1084,10 +1085,16 @@ class MediaWikiClient:
             for resolved in self._resolve_titles(redirect_titles, "info")
             if resolved.first_target is not None
         }
-        return MediaWikiFilePages(redirects=redirects, pages=frozenset(self._list_page_titles(6, "nonredirects")))
+        return MediaWikiFilePages(
+            redirects=redirects,
+            pages=frozenset(self._list_page_titles(6, "nonredirects")),
+            empty=frozenset(self._list_page_titles(6, "nonredirects", max_size=0)),
+        )
 
-    def _list_page_titles(self, namespace: int, filterredir: Literal["redirects", "nonredirects"]) -> tuple[str, ...]:
-        """Return the titles of every redirect or every other page of a namespace."""
+    def _list_page_titles(
+        self, namespace: int, filterredir: Literal["redirects", "nonredirects"], *, max_size: int | None = None
+    ) -> tuple[str, ...]:
+        """Return the titles of every redirect or every other page of a namespace, up to ``max_size`` bytes of text."""
         params = {
             "action": "query",
             "list": "allpages",
@@ -1095,6 +1102,8 @@ class MediaWikiClient:
             "apfilterredir": filterredir,
             "aplimit": "max",
         }
+        if max_size is not None:
+            params["apmaxsize"] = str(max_size)
         titles: list[str] = []
         for result in self._query_continued(params, "page listing"):
             query = result.get("query")

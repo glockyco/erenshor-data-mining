@@ -327,12 +327,13 @@ def execute(
     that takes another picture holds its own file before that file changes. A
     file keeps its picture while a title of another picture shows it through a
     redirect and that picture's own file is missing. A file uploaded at a
-    title whose page redirects gets the picture's description in place of the
-    redirect. Then every other title that should redirect to a picture's file
-    does, which also takes the old titles that redirect to a copy off it
-    before the copy goes. Then each copy is deleted and its title redirects to
-    the picture's file at once. The orphans go last. A title whose picture's
-    file could not be moved or uploaded is left as it is.
+    title whose page redirects or has no text gets the picture's description
+    in place of the redirect or the empty text. Then every other title that
+    should redirect to a picture's file does, which also takes the old titles
+    that redirect to a copy off it before the copy goes. Then each copy is
+    deleted and its title redirects to the picture's file at once. The orphans
+    go last. A title whose picture's file could not be moved or uploaded is
+    left as it is.
 
     Raises:
         ValueError: If the plan moves or deletes and no administrator is given.
@@ -379,7 +380,7 @@ def execute(
             uploaded = _upload(item, catalog, writer, record)
             if not uploaded and item.verdict == "create":
                 missing_files.add(item.title)
-            if uploaded and item.redirect_target is not None:
+            if uploaded and (item.redirect_target is not None or item.empty_description):
                 _describe(item, catalog, writer, record, summary)
         elif item.verdict == "describe":
             _describe(item, catalog, writer, record, summary)
@@ -411,10 +412,14 @@ def _not_done(title: str, action: str, reason: str) -> dict[str, Any]:
 
 
 def _describe(item: PlannedTitle, catalog: Catalog, writer: PublishWriter, record: RunRecord, summary: str) -> None:
-    """Replace a redirect on the description page of the picture's file with the picture's description."""
+    """Write the picture's description over the redirect or the empty text that its file's page held when planned."""
     page = writer.get_page_snapshots([item.title])[item.title]
-    current_target = _redirect_target(page.source_text or "")
-    if page.revision is None or current_target is None or not _same_title(current_target, item.redirect_target):
+    if item.redirect_target is not None:
+        current_target = _redirect_target(page.source_text or "")
+        as_planned = current_target is not None and _same_title(current_target, item.redirect_target)
+    else:
+        as_planned = item.empty_description and page.source_text is not None and not page.source_text.strip()
+    if page.revision is None or not as_planned:
         record.add(_skipped(item, "describe", "the page changed since the plan"))
         return
     text = description(

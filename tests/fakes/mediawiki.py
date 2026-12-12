@@ -339,12 +339,16 @@ class MediaWikiFake:
     def list_file_pages(self) -> MediaWikiFilePages:
         redirects = {title: target for title, text in self.pages.items() if (target := self._target(text)) is not None}
         pages = frozenset(title for title in self.pages if title not in redirects and title.startswith("File:"))
-        return MediaWikiFilePages(redirects=redirects, pages=pages)
+        return MediaWikiFilePages(redirects=redirects, pages=pages, empty=self._empty(pages))
 
     def listing(self) -> LiveWiki:
         files = {title: self._listed_file(title) for title in self.files}
         redirects = {title: target for title, text in self.pages.items() if (target := self._target(text)) is not None}
-        return LiveWiki(files, redirects, frozenset(title for title in self.pages if title not in redirects))
+        pages = frozenset(title for title in self.pages if title not in redirects)
+        return LiveWiki(files, redirects, pages, self._empty(pages))
+
+    def _empty(self, titles: frozenset[str]) -> frozenset[str]:
+        return frozenset(title for title in titles if not self.pages[title])
 
     def _listed_file(self, title: str) -> MediaWikiFile:
         latest = self.files[title][0]

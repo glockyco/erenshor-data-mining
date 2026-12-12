@@ -231,13 +231,19 @@ The bot SHALL update a file only when the bot account or the project's administr
 
 ### Requirement: Every bot upload records its provenance
 
-Every bot upload SHALL carry an upload comment with the game build, the picture's kind and source asset, and its pixel hash. A new file's description page SHALL say how the picture was made and carry the game's copyright notice. Later uploads SHALL NOT replace the description page.
+Every bot upload SHALL carry an upload comment with the game build, the picture's kind and source asset, and its pixel hash. A new file's description page SHALL say how the picture was made and carry the game's copyright notice. Later uploads SHALL NOT replace the description page's text. A description page without any text, at a file whose latest version the project uploaded, SHALL get the picture's description.
 
 #### Scenario: An icon is updated after a game update
 
 - **WHEN** the bot uploads a changed icon
 - **THEN** the new file version's comment names the game build, the source texture, and the pixel hash
 - **AND** the file's description page keeps its text
+
+#### Scenario: An editor's first upload left the description page empty
+
+- **WHEN** an editor's upload created `File:Ancient Braxonian Key icon.png` without text and the bot uploaded its later versions
+- **THEN** the run writes the picture's description on the empty page
+- **AND** it leaves the page alone when someone writes text there after the plan, or when someone else uploaded the file's latest version
 
 ### Requirement: One file holds each picture
 

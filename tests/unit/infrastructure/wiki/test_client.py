@@ -2500,6 +2500,7 @@ class TestMediaWikiClientSemanticLinkReads:
                         ]
                     }
                 },
+                {"query": {"allpages": [{"ns": 6, "title": "File:Stance Aggressive.png"}]}},
             ],
             clock=MockClock(),
         )
@@ -2512,10 +2513,12 @@ class TestMediaWikiClientSemanticLinkReads:
             "File:Stance Aggressive (old).png": "File:Stance Aggressive.png",
         }
         assert pages.pages == {"File:Stance Aggressive.png", "File:Description only.png"}
+        assert pages.empty == {"File:Stance Aggressive.png"}
         assert [api.requests[0].query["apfilterredir"], api.requests[2].query["apfilterredir"]] == [
             "redirects",
             "nonredirects",
         ]
+        assert api.requests[3].query["apmaxsize"] == "0"
 
     @pytest.mark.parametrize(
         ("uses", "used"),

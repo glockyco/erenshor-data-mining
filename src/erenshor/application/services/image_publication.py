@@ -19,7 +19,9 @@ rebuild-game-image-pipeline):
   deletes so that the title can redirect to the picture's file
 - ``describe``: the title holds the picture's file, but its description page
   is a redirect left by the old pipeline, which sends readers of the file page
-  elsewhere, so the run writes the picture's description
+  elsewhere, or the project's file has an empty description page, which an
+  editor's first upload left without text, so the run writes the picture's
+  description
 - ``conflict``: someone else uploaded the file at the title, or the title holds
   a page that is not a redirect, so the bot leaves it alone
 
@@ -161,12 +163,13 @@ class LiveWiki:
     ``redirects`` maps every File redirect to the page it names: a title shows
     a picture through a redirect only when that page holds the file, because
     MediaWiki follows one file redirect. ``pages`` holds every other File page,
-    with or without a file.
+    with or without a file, and ``empty`` those of them without any text.
     """
 
     files: Mapping[str, MediaWikiFile]
     redirects: Mapping[str, str]
     pages: frozenset[str]
+    empty: frozenset[str]
 
     def has_page(self, title: str) -> bool:
         return title in self.files or title in self.redirects or title in self.pages
@@ -233,7 +236,8 @@ class PlannedTitle:
     ``file`` is the title of the picture's file, which every other title of the
     picture redirects to, or None when no title of the picture can hold it.
     ``live_sha1`` and ``live_user`` describe the file at the title when the plan
-    was made, and ``redirect_target`` the page that its redirect names.
+    was made, ``redirect_target`` the page that its redirect names, and
+    ``empty_description`` whether its description page had no text.
     ``warnings`` are the upload warnings that the verdict expects. A move names
     the title that the file leaves in ``source`` and its SHA-1 in
     ``source_sha1``.
@@ -247,6 +251,7 @@ class PlannedTitle:
     live_sha1: str | None = None
     live_user: str | None = None
     redirect_target: str | None = None
+    empty_description: bool = False
     warnings: tuple[str, ...] = ()
     source: str | None = None
     source_sha1: str | None = None
@@ -520,14 +525,21 @@ class _Planner:
         picture = self.catalog.pictures[image_hash]
         live = self.live.files.get(title)
         target = self.live.redirects.get(title)
-        facts = {
-            "live_sha1": live.sha1 if live else None,
-            "live_user": live.user if live else None,
-            "redirect_target": target,
-        }
+        empty = title in self.live.empty
 
         def planned(verdict: Verdict, reason: str, warnings: tuple[str, ...] = ()) -> PlannedTitle:
-            return PlannedTitle(title, verdict, image_hash, file_title, reason, warnings=warnings, **facts)
+            return PlannedTitle(
+                title,
+                verdict,
+                image_hash,
+                file_title,
+                reason,
+                live_sha1=live.sha1 if live else None,
+                live_user=live.user if live else None,
+                redirect_target=target,
+                empty_description=empty,
+                warnings=warnings,
+            )
 
         if file_title is None:
             if live is not None and not self.owned(live):
@@ -560,6 +572,8 @@ class _Planner:
             if self.holds(picture, live):
                 if target is not None:
                     return planned("describe", f"the file's description page redirects to {target}")
+                if empty and self.owned(live):
+                    return planned("describe", "the file's description page is empty")
                 return planned("unchanged", "the file has the picture")
             if self.owned(live):
                 # An earlier version of the file may hold the picture's bytes already.
