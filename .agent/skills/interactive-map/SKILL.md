@@ -73,8 +73,7 @@ Hydration can start fonts after the load event, and replacing the document cance
 1. Change map dependencies in `src/maps/package.json`.
    Update the root `pnpm-lock.yaml` with `pnpm install --lockfile-only` from the repository root.
 2. Keep deck.gl updates separate from routine dependencies.
-   The current deck.gl packages use 9.3.11.
-   Root `package.json` pins luma.gl to 9.3.6, and `renovate.json` excludes 9.4.
+   Root `package.json` pins luma.gl to 9.3.6, and `renovate.json` keeps deck.gl and luma.gl below 9.4.
    Do not lift that restriction until the in-game check passes.
 3. Run `uv run erenshor maps build`, then start `uv run erenshor maps preview`.
    In a browser, check `/map?layers=-wm` from fitted view to full zoom-out.
