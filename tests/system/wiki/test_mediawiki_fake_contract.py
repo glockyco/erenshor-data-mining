@@ -105,13 +105,20 @@ def _check_upload_a_file(client: _Client, tmp_path: Path, title: str) -> None:
 
 
 def _check_upload_over_a_redirect(client: _Client, tmp_path: Path, title: str, target: str) -> None:
-    """Uploading at a title whose page is a redirect warns page-exists, and the page keeps the redirect."""
+    """A redirect to another file has no file of its own, and uploading at it warns page-exists.
+
+    After the upload the title holds its own file, and its page keeps the redirect.
+    """
+    target_path = tmp_path / "contract-redirect-target.png"
+    target_path.write_bytes(_png_bytes((200, 200, 50, 255)))
+    client.upload_file(str(target_path), target.removeprefix("File:"), "Contract redirect target", ignore_warnings=True)
     path = tmp_path / "contract-redirect-upload.png"
     path.write_bytes(_png_bytes((50, 50, 200, 255)))
     filename = title.removeprefix("File:")
     client.safe_create_page(
         title, f"#REDIRECT [[{target}]]", client.get_edit_start_timestamp(assertion="bot"), assertion="bot"
     )
+    assert client.get_file_versions(title) == ()
 
     with pytest.raises(MediaWikiUploadWarningError) as raised:
         client.upload_file(str(path), filename, "Contract upload over a redirect", text="A description.")
@@ -120,7 +127,9 @@ def _check_upload_over_a_redirect(client: _Client, tmp_path: Path, title: str, t
     assert raised.value.filekey is not None
     client.confirm_upload(raised.value.filekey, filename, "Contract upload over a redirect", text="A description.")
 
-    assert len(client.get_file_versions(title)) == 1
+    versions = client.get_file_versions(title)
+    assert len(versions) == 1
+    assert client.download(versions[0].url) == path.read_bytes()
     assert client.get_page_snapshots([title], assertion="bot")[title].source_text == f"#REDIRECT [[{target}]]"
 
 
@@ -202,7 +211,8 @@ def test_real_upload_a_file(wiki_client: MediaWikiClient, pages: _PageScope, tmp
 
 def test_real_upload_over_a_redirect(wiki_client: MediaWikiClient, pages: _PageScope, tmp_path: Path) -> None:
     title = pages.claim("File:ContractRealRedirectUpload.png")
-    _check_upload_over_a_redirect(wiki_client, tmp_path, title, "File:ContractRealRedirectTarget.png")
+    target = pages.claim("File:ContractRealRedirectTarget.png")
+    _check_upload_over_a_redirect(wiki_client, tmp_path, title, target)
 
 
 def test_real_move_a_file_over_a_redirect(

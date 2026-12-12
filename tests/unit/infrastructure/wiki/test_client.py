@@ -2585,8 +2585,9 @@ class TestMediaWikiClientSemanticLinkReads:
         assert api.requests[-1].data["noredirect"] == "1"
 
     def test_file_versions_come_newest_first_with_their_urls(self) -> None:
-        version = {"sha1": "new", "user": "WoWBot", "comment": "Build 2", "timestamp": "2026-10-07T00:00:00Z"}
-        older = {"sha1": "old", "user": "Ulor", "comment": "", "timestamp": "2026-01-01T00:00:00Z"}
+        file = {"canonicaltitle": "File:Block.png"}
+        version = file | {"sha1": "new", "user": "WoWBot", "comment": "Build 2", "timestamp": "2026-10-07T00:00:00Z"}
+        older = file | {"sha1": "old", "user": "Ulor", "comment": "", "timestamp": "2026-01-01T00:00:00Z"}
         client, _ = _mock_client(
             [
                 {
@@ -2612,6 +2613,23 @@ class TestMediaWikiClientSemanticLinkReads:
             ("new", "WoWBot", "https://example.test/Block.png"),
             ("old", "Ulor", "https://example.test/archive/Block.png"),
         ]
+
+    def test_a_redirect_has_no_file_versions_of_its_own(self) -> None:
+        # MediaWiki answers for a redirect with the versions of the file it leads to.
+        target = {
+            "canonicaltitle": "File:Corruptor icon.png",
+            "sha1": "old",
+            "user": "WoWBot",
+            "comment": "",
+            "timestamp": "2026-10-06T00:00:00Z",
+            "url": "https://example.test/Corruptor_icon.png",
+        }
+        client, _ = _mock_client(
+            [{"query": {"pages": {"11023": {"title": "File:Singularity icon.png", "imageinfo": [target]}}}}],
+            clock=MockClock(),
+        )
+
+        assert client.get_file_versions("File:Singularity icon.png") == ()
 
     def test_get_wanted_pages_exhausts_continuation_and_filters_unique_namespace(self) -> None:
         with _mediawiki_api_server(

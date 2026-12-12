@@ -1126,13 +1126,18 @@ class MediaWikiClient:
         return False
 
     def get_file_versions(self, title: str, limit: int = 50) -> tuple[MediaWikiFileVersion, ...]:
-        """Return up to ``limit`` versions of a file, newest first, or none for a page without a file."""
+        """Return up to ``limit`` versions of a file, newest first, or none for a page without a file.
+
+        MediaWiki answers for a file description page that redirects, and has no
+        file of its own, with the versions of the redirect's target. Those belong
+        to another title, so the title then has none.
+        """
         result = self._request(
             {
                 "action": "query",
                 "prop": "imageinfo",
                 "titles": title,
-                "iiprop": "sha1|user|comment|timestamp|url",
+                "iiprop": "sha1|user|comment|timestamp|url|canonicaltitle",
                 "iilimit": str(limit),
             }
         )
@@ -1144,6 +1149,12 @@ class MediaWikiClient:
         info = page.get("imageinfo", []) if isinstance(page, dict) else None
         if not isinstance(info, list):
             raise MediaWikiAPIError(f"Invalid file history response for {title!r}: malformed imageinfo")
+        if info:
+            owner = info[0].get("canonicaltitle") if isinstance(info[0], dict) else None
+            if not isinstance(owner, str) or not isinstance(page.get("title"), str):
+                raise MediaWikiAPIError(f"Invalid file history response for {title!r}: missing file title")
+            if owner != page["title"]:
+                return ()
         return tuple(_file_version(entry, title) for entry in info)
 
     def download(self, url: str) -> bytes:
