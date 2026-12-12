@@ -157,7 +157,7 @@
               name = "erenshor-bootstrap";
               runtimeInputs = [
                 pkgs.git
-                pkgs.nodejs_22
+                pkgs.nodejs_26
                 pkgs.pnpm_10_latest
                 (dotnetSdk pkgs)
               ];
@@ -235,7 +235,7 @@
               pkgs.uv
               pkgs.git
               dotnetEnvironment
-              pkgs.nodejs_22
+              pkgs.nodejs_26
               pkgs.pnpm_10_latest
               pkgs.bun
               (assetRipper pkgs)
