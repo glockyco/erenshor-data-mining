@@ -26,6 +26,7 @@ Lunaris references come from `mod setup`. Merge only dependencies the active loa
 
 ## AdventureGuide
 
+- Measure every change to code that runs each frame, on a game event, on a scene load or when a panel opens in the running game before you commit it, as `in-game-performance-profiling` describes. Compare it with the build before the change in the same scene and state, and keep the budgets of the `guide-gated-navigation` spec. A cost that looks harmless in code, such as building a string in a draw call or re-evaluating every marker on each inventory change, can make the guide unusable, and unit tests do not show it.
 - Keep lifecycle, state, rendering, and cleanup in `AdventureGuideRuntime` (`src/mods/AdventureGuide/src/Plugin.cs`). Both entrypoints call it.
 - Use the private ImGui context in `src/mods/AdventureGuide/src/Rendering/ImGuiRenderer.cs`. Draw from plugin `OnGUI()`, not Lunaris `OnImGuiDraw()`. Restore the previous context after each frame.
 - Keep `ImGuiIO.DisplaySize` equal to the screen size. Pair each `ImGui.Begin` with `ImGui.End` in `finally`, even when `Begin` returns false.
