@@ -38,9 +38,9 @@
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-zinc-300">{item.name}</span>
                             <div class="flex items-center gap-2">
-                                <span class="text-zinc-500"
-                                    >{formatDropChance(item.dropChance)}</span
-                                >
+                                <span class="text-zinc-500">
+                                    {formatDropChance(item.dropChance)}
+                                </span>
                                 <WikiLink pageName={item.wikiPageName} />
                             </div>
                         </div>
@@ -62,9 +62,9 @@
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-zinc-300">{item.name}</span>
                             <div class="flex items-center gap-2">
-                                <span class="text-zinc-500"
-                                    >{formatDropChance(item.dropChance)}</span
-                                >
+                                <span class="text-zinc-500">
+                                    {formatDropChance(item.dropChance)}
+                                </span>
                                 <WikiLink pageName={item.wikiPageName} />
                             </div>
                         </div>
@@ -83,9 +83,9 @@
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-zinc-300">{item.name}</span>
                             <div class="flex items-center gap-2">
-                                <span class="text-zinc-500"
-                                    >{formatDropChance(item.dropChance)}</span
-                                >
+                                <span class="text-zinc-500">
+                                    {formatDropChance(item.dropChance)}
+                                </span>
                                 <WikiLink pageName={item.wikiPageName} />
                             </div>
                         </div>

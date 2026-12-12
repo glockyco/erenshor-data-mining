@@ -3,11 +3,7 @@
     import Seo from '$lib/components/Seo.svelte';
     import { breadcrumbJsonLd, videoGameJsonLd, webApplicationJsonLd } from '$lib/seo/jsonld';
     import { tick, untrack } from 'svelte';
-    import {
-        INITIAL_VIEW_STATE,
-        ICON_SIZE,
-        SIDEBAR_WIDTH
-    } from '$lib/map/config';
+    import { INITIAL_VIEW_STATE, ICON_SIZE, SIDEBAR_WIDTH } from '$lib/map/config';
     import {
         flyTo,
         flyToBounds,
@@ -15,10 +11,7 @@
         computePointView,
         type ComputedView
     } from '$lib/map/flyto';
-    import {
-        createIconAtlas,
-        type IconAtlasResult
-    } from '$lib/map/icons';
+    import { createIconAtlas, type IconAtlasResult } from '$lib/map/icons';
     import { transformEntityToWorld } from '$lib/map/coordinate-transform';
     import {
         createLayers,
@@ -48,7 +41,12 @@
         downloadJson,
         type DragInfo
     } from '$lib/map/debug';
-    import { urlManager, parseUrlState, getNormalizedSearch, type UrlStateParams } from '$lib/map/url-state';
+    import {
+        urlManager,
+        parseUrlState,
+        getNormalizedSearch,
+        type UrlStateParams
+    } from '$lib/map/url-state';
     import { parseLayerVisibility } from '$lib/map/layer-url';
     import {
         DEFAULT_LAYER_VISIBILITY,
@@ -124,7 +122,9 @@
     let searchOpen = $state(false);
     let searchInitialQuery = $state('');
     // `focus` marks the positions the camera fits, so far-off auction brokers stay highlighted but out of the frame.
-    let searchHighlightPositions = $state<{ position: [number, number]; stableKey: string; focus: boolean }[]>([]);
+    let searchHighlightPositions = $state<
+        { position: [number, number]; stableKey: string; focus: boolean }[]
+    >([]);
     // Set of hovered spawn point stable keys (brighter rings). Single-key
     // hover (enemy/NPC popups) passes one string; item hover passes multiple.
     let hoveredSpawnKeys = $state<Set<string> | null>(null);
@@ -135,20 +135,24 @@
     // Cursor coordinate readout state
     let cursorCoordinates = $state<CursorCoordinates | null>(null);
 
-    const encounterTierByName = $derived(buildEncounterTierByName(
-        [
-            ...data.markers.enemiesEnemy,
-            ...data.markers.enemiesElite,
-            ...data.markers.enemiesBoss,
-            ...data.markers.enemiesChest,
-            ...data.markers.npcs
-        ],
-        data.unlocatedEnemies
-    ));
+    const encounterTierByName = $derived(
+        buildEncounterTierByName(
+            [
+                ...data.markers.enemiesEnemy,
+                ...data.markers.enemiesElite,
+                ...data.markers.enemiesBoss,
+                ...data.markers.enemiesChest,
+                ...data.markers.npcs
+            ],
+            data.unlocatedEnemies
+        )
+    );
 
     // Popup drops and vendor stock, indexed once from the item-source rows
     // that the item search also reads.
-    const characterDetails = $derived(indexCharacterDetails(data.itemSources, data.charactersByName));
+    const characterDetails = $derived(
+        indexCharacterDetails(data.itemSources, data.charactersByName)
+    );
 
     // Search index (built once from static data)
     const searchIndex = $derived(
@@ -225,7 +229,6 @@
         mediaQuery.addEventListener('change', handler);
         return () => mediaQuery.removeEventListener('change', handler);
     });
-
 
     // Mobile popup drawer state (separate from selection so drawer can be
     // dismissed without clearing selection — highlights stay on the map)
@@ -419,23 +422,36 @@
                 rightPadding: flyPadding.right
             });
         } else if (positions.length > 1) {
-            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            let minX = Infinity,
+                minY = Infinity,
+                maxX = -Infinity,
+                maxY = -Infinity;
             for (const [x, y] of positions) {
                 minX = Math.min(minX, x);
                 minY = Math.min(minY, y);
                 maxX = Math.max(maxX, x);
                 maxY = Math.max(maxY, y);
             }
-            flyToBounds(deckInstance, { minX, minY, maxX, maxY }, {
-                leftPadding: flyPadding.left,
-                rightPadding: flyPadding.right
-            });
+            flyToBounds(
+                deckInstance,
+                { minX, minY, maxX, maxY },
+                {
+                    leftPadding: flyPadding.left,
+                    rightPadding: flyPadding.right
+                }
+            );
         }
     }
 
     function handleSelectSpawn(stableKey: string): void {
         const marker = findMarkerByStableKey(stableKey);
-        if (!marker || (marker.category !== 'enemy' && marker.category !== 'npc' && marker.category !== 'treasure-loc')) return;
+        if (
+            !marker ||
+            (marker.category !== 'enemy' &&
+                marker.category !== 'npc' &&
+                marker.category !== 'treasure-loc')
+        )
+            return;
         applySelection({ type: 'marker', marker });
     }
 
@@ -512,7 +528,9 @@
         if (selection.type === 'search-not-found') return null;
 
         if (selection.type === 'search' && searchHighlightPositions.length > 0) {
-            const positions = searchHighlightPositions.filter((p) => p.focus).map((p) => p.position);
+            const positions = searchHighlightPositions
+                .filter((p) => p.focus)
+                .map((p) => p.position);
             let minX = Infinity,
                 minY = Infinity,
                 maxX = -Infinity,
@@ -608,9 +626,7 @@
     // A paired device keeps its screen on while live data arrives.
     $effect(() => {
         screenWakeLock.set(
-            keepScreenOn &&
-                liveState.mode === 'paired' &&
-                liveState.connectionState === 'connected'
+            keepScreenOn && liveState.mode === 'paired' && liveState.connectionState === 'connected'
         );
     });
     $effect(() => () => screenWakeLock.set(false));
@@ -1091,10 +1107,7 @@
         return category === 'enemy' || category === 'npc';
     }
 
-    function getPickedSpawnMarkers(info: {
-        x: number;
-        y: number;
-    }): (WorldEnemy | WorldNpc)[] {
+    function getPickedSpawnMarkers(info: { x: number; y: number }): (WorldEnemy | WorldNpc)[] {
         if (!deckInstance?.pickMultipleObjects) return [];
         const picked = deckInstance.pickMultipleObjects({
             x: info.x,
@@ -1103,9 +1116,7 @@
             depth: 20,
             layerIds: SPAWN_MARKER_LAYER_IDS
         }) as Array<{ object?: unknown }>;
-        const markers = picked
-            .map((pick) => pick.object)
-            .filter(isSpawnMarker);
+        const markers = picked.map((pick) => pick.object).filter(isSpawnMarker);
         const unique = new Map(markers.map((marker) => [marker.stableKey, marker]));
         return [...unique.values()].sort((a, b) => {
             const aName = a.characters.map((character) => character.name).join(', ');
@@ -1505,7 +1516,6 @@
             isLoading = false;
         }
     }
-
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -1551,7 +1561,10 @@
     <div bind:this={container} class="absolute inset-0" class:invisible={isLoading}></div>
 
     <!-- The readouts use z-index 900 to clear zone page panes. This layer keeps them beneath the world map's buttons, sidebar, popup drawer and dialogs. On phones it ends above the floating buttons. -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 z-10" style:bottom={`${readoutLiftPx}px`}>
+    <div
+        class="pointer-events-none absolute inset-x-0 top-0 z-10"
+        style:bottom={`${readoutLiftPx}px`}
+    >
         <CoordinateReadout coordinates={cursorCoordinates} leftPx={scaleBarLeftPx} />
         <ScaleBar state={scaleBarState} leftPx={scaleBarLeftPx} />
     </div>

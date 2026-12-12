@@ -22,14 +22,15 @@
     import Radio from '@lucide/svelte/icons/radio';
     import Package from '@lucide/svelte/icons/package';
     import SearchChips from './SearchChips.svelte';
-    import {
-        computeChipCounts,
-        getAvailableCategories,
-        type Category
-    } from './search-chips';
+    import { computeChipCounts, getAvailableCategories, type Category } from './search-chips';
 
     // Live-only result type, separate from the static SearchResult union
-    type LiveSearchResult = { kind: 'live'; entity: EntityData; zone: string; matchRange: [number, number] | null };
+    type LiveSearchResult = {
+        kind: 'live';
+        entity: EntityData;
+        zone: string;
+        matchRange: [number, number] | null;
+    };
 
     type LiveSearchResponse = {
         matches: LiveSearchResult[];
@@ -124,7 +125,12 @@
             if (startIdx === 0) {
                 prefix.push({ kind: 'live', entity, zone, matchRange: [0, lower.length] });
             } else if (startIdx > 0) {
-                substring.push({ kind: 'live', entity, zone, matchRange: [startIdx, startIdx + lower.length] });
+                substring.push({
+                    kind: 'live',
+                    entity,
+                    zone,
+                    matchRange: [startIdx, startIdx + lower.length]
+                });
             }
         }
         const matches = [...prefix, ...substring];
@@ -154,9 +160,7 @@
     // buildSearchIndex. Both set items first.
     const staticCategoryOrder: SearchCategory[] = ['item', 'enemy', 'chest', 'npc', 'zone'];
 
-    function groupStaticByCategory(
-        items: SearchMatch[]
-    ): [SearchCategory, SearchMatch[]][] {
+    function groupStaticByCategory(items: SearchMatch[]): [SearchCategory, SearchMatch[]][] {
         const groups: Partial<Record<SearchCategory, SearchMatch[]>> = {};
         for (const item of items) {
             (groups[searchResultCategory(item.result)] ??= []).push(item);
@@ -174,7 +178,9 @@
                 if (result.spawnCount === 0) {
                     parts.push('Location unknown');
                 } else {
-                    parts.push(`${result.spawnCount} ${result.locationKind === 'dig-site' ? 'dig site' : 'spawn'}${result.spawnCount !== 1 ? 's' : ''}`);
+                    parts.push(
+                        `${result.spawnCount} ${result.locationKind === 'dig-site' ? 'dig site' : 'spawn'}${result.spawnCount !== 1 ? 's' : ''}`
+                    );
                     parts.push(`${result.zoneCount} zone${result.zoneCount !== 1 ? 's' : ''}`);
                 }
                 return parts.join(' · ');
@@ -224,7 +230,9 @@
             case 'npc_friendly':
                 return 'Friendly NPC';
             case 'npc_enemy':
-                return resolveLiveEncounterTier(entity, encounterTierByName) === 'chest' ? 'Chest' : 'Enemy';
+                return resolveLiveEncounterTier(entity, encounterTierByName) === 'chest'
+                    ? 'Chest'
+                    : 'Enemy';
         }
     }
 
@@ -234,7 +242,8 @@
         if (entity.level != null) parts.push(`Lv ${entity.level}`);
         if (entity.entityType === 'npc_enemy') {
             const tier = resolveLiveEncounterTier(entity, encounterTierByName);
-            if (tier !== 'chest') parts.push(tier === 'boss' ? 'Boss' : tier === 'elite' ? 'Elite' : 'Enemy');
+            if (tier !== 'chest')
+                parts.push(tier === 'boss' ? 'Boss' : tier === 'elite' ? 'Elite' : 'Enemy');
         }
         // Class for player / simplayer
         if (entity.characterClass) parts.push(entity.characterClass);
@@ -328,9 +337,14 @@
         />
     </div>
     {#if query.length >= 2 && (staticSearch.matches.length > 0 || liveResults.length > 0)}
-        <div role="toolbar" aria-label="Filter results by category" tabindex="0" onkeydown={handleChipKeydown}>
+        <div
+            role="toolbar"
+            aria-label="Filter results by category"
+            tabindex="0"
+            onkeydown={handleChipKeydown}
+        >
             <SearchChips
-                activeCategory={activeCategory}
+                {activeCategory}
                 counts={chipCounts}
                 onSelect={(cat) => (activeCategory = cat)}
             />
@@ -377,7 +391,11 @@
                                         <div class="truncate">
                                             {#each splitByMatchRange(item.entity.name, item.matchRange) as seg, i (i)}
                                                 {#if seg.highlighted}
-                                                    <mark class="bg-transparent text-accent font-semibold">{seg.text}</mark>
+                                                    <mark
+                                                        class="bg-transparent text-accent font-semibold"
+                                                    >
+                                                        {seg.text}
+                                                    </mark>
                                                 {:else}
                                                     {seg.text}
                                                 {/if}
@@ -418,7 +436,11 @@
                                     {:else if result.type === 'npc'}
                                         <User class="h-4 w-4 shrink-0 text-sky-500" />
                                     {:else if result.type === 'item' && result.iconHash}
-                                        <img src={`/items/${result.iconHash}.w20.webp`} alt="" class="h-5 w-5 shrink-0" />
+                                        <img
+                                            src={`/items/${result.iconHash}.w20.webp`}
+                                            alt=""
+                                            class="h-5 w-5 shrink-0"
+                                        />
                                     {:else if result.type === 'item'}
                                         <Package class="h-4 w-4 shrink-0 text-emerald-500" />
                                     {:else}
@@ -428,7 +450,11 @@
                                         <div class="truncate">
                                             {#each getResultSegments(match) as seg, i (i)}
                                                 {#if seg.highlighted}
-                                                    <mark class="bg-transparent text-accent font-semibold">{seg.text}</mark>
+                                                    <mark
+                                                        class="bg-transparent text-accent font-semibold"
+                                                    >
+                                                        {seg.text}
+                                                    </mark>
                                                 {:else}
                                                     {seg.text}
                                                 {/if}
@@ -461,7 +487,11 @@
                                     {:else if result.type === 'npc'}
                                         <User class="h-4 w-4 shrink-0 text-sky-500" />
                                     {:else if result.type === 'item' && result.iconHash}
-                                        <img src={`/items/${result.iconHash}.w20.webp`} alt="" class="h-5 w-5 shrink-0" />
+                                        <img
+                                            src={`/items/${result.iconHash}.w20.webp`}
+                                            alt=""
+                                            class="h-5 w-5 shrink-0"
+                                        />
                                     {:else if result.type === 'item'}
                                         <Package class="h-4 w-4 shrink-0 text-emerald-500" />
                                     {:else}

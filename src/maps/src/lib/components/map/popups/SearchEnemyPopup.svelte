@@ -17,10 +17,14 @@
 
     let { name, markers, unlocated, onHoverSpawn, onFocusSpawn, onFocusAll }: Props = $props();
     const portraitHashes = $derived(
-        [...new Set([
-            ...markers.flatMap((marker) => marker.characters.filter((c) => c.name === name).map((c) => c.portraitHash)),
-            ...unlocated.filter((c) => c.name === name).map((c) => c.portraitHash)
-        ])].filter((hash): hash is string => hash !== null)
+        [
+            ...new Set([
+                ...markers.flatMap((marker) =>
+                    marker.characters.filter((c) => c.name === name).map((c) => c.portraitHash)
+                ),
+                ...unlocated.filter((c) => c.name === name).map((c) => c.portraitHash)
+            ])
+        ].filter((hash): hash is string => hash !== null)
     );
 
     // Overall level range from the searched character across all spawn points
@@ -124,80 +128,89 @@
     {#if markers.length > 0}
         <!-- Focus all button -->
         <button
-        type="button"
-        onclick={() => onFocusAll()}
-        class="flex w-full items-center justify-center gap-2 rounded-md
+            type="button"
+            onclick={() => onFocusAll()}
+            class="flex w-full items-center justify-center gap-2 rounded-md
 		       bg-zinc-700/50 px-3 py-2 text-xs text-zinc-300
 		       hover:bg-zinc-700 hover:text-white transition-colors"
-    >
-        <Crosshair class="h-3.5 w-3.5" />
-        <span>Show all {markers.length} spawn points</span>
-    </button>
+        >
+            <Crosshair class="h-3.5 w-3.5" />
+            <span>Show all {markers.length} spawn points</span>
+        </button>
 
-    <!-- Spawn points grouped by zone -->
-    <div class="space-y-3">
-        {#each groupedByZone as [zone, zoneMarkers] (zone)}
-            <div class="border-t border-zinc-700 pt-2">
-                <div class="flex items-center justify-between mb-1.5">
-                    <div class="text-xs font-medium text-zinc-300">{zoneMarkers[0].zoneName}</div>
-                    <div class="text-xs text-zinc-500">
-                        {zoneMarkers.length} spawn{zoneMarkers.length !== 1 ? 's' : ''}
+        <!-- Spawn points grouped by zone -->
+        <div class="space-y-3">
+            {#each groupedByZone as [zone, zoneMarkers] (zone)}
+                <div class="border-t border-zinc-700 pt-2">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div class="text-xs font-medium text-zinc-300">
+                            {zoneMarkers[0].zoneName}
+                        </div>
+                        <div class="text-xs text-zinc-500">
+                            {zoneMarkers.length} spawn{zoneMarkers.length !== 1 ? 's' : ''}
+                        </div>
                     </div>
-                </div>
-                <div class="space-y-1">
-                    {#each zoneMarkers as marker (marker.stableKey)}
-                        {@const chance = getSpawnChance(marker)}
-                        <button
-                            type="button"
-                            class="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left
+                    <div class="space-y-1">
+                        {#each zoneMarkers as marker (marker.stableKey)}
+                            {@const chance = getSpawnChance(marker)}
+                            <button
+                                type="button"
+                                class="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left
 							       text-xs text-zinc-400 hover:bg-zinc-700/50 hover:text-zinc-200
 							       transition-colors group"
-                            onmouseenter={() => onHoverSpawn(marker.stableKey)}
-                            onmouseleave={() => onHoverSpawn(null)}
-                            onclick={() => onFocusSpawn(marker.stableKey)}
-                        >
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-x-1 text-zinc-500">
-                                    {#if chance !== null}
-                                        <span class="text-zinc-300"
-                                            >{formatSpawnChance(chance)} spawn</span
-                                        >
-                                        <span>·</span>
-                                    {:else}
-                                        {@const source = marker.characters.find((c) => c.name === name)?.sourceScript}
-                                        {#if source}
-                                            <span class="text-zinc-300">Event spawn</span>
+                                onmouseenter={() => onHoverSpawn(marker.stableKey)}
+                                onmouseleave={() => onHoverSpawn(null)}
+                                onclick={() => onFocusSpawn(marker.stableKey)}
+                            >
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-x-1 text-zinc-500">
+                                        {#if chance !== null}
+                                            <span class="text-zinc-300">
+                                                {formatSpawnChance(chance)} spawn
+                                            </span>
                                             <span>·</span>
+                                        {:else}
+                                            {@const source = marker.characters.find(
+                                                (c) => c.name === name
+                                            )?.sourceScript}
+                                            {#if source}
+                                                <span class="text-zinc-300">Event spawn</span>
+                                                <span>·</span>
+                                            {/if}
                                         {/if}
-                                    {/if}
-                                    <span>{formatRespawnTime(marker.spawnDelay, !!getSpawnSource(marker))} respawn</span>
-                                    {#if marker.isNightSpawn}
-                                        <span
-                                            class="rounded px-1 py-0.5 text-[10px]
+                                        <span>
+                                            {formatRespawnTime(
+                                                marker.spawnDelay,
+                                                !!getSpawnSource(marker)
+                                            )} respawn
+                                        </span>
+                                        {#if marker.isNightSpawn}
+                                            <span
+                                                class="rounded px-1 py-0.5 text-[10px]
 										       bg-indigo-900/50 text-indigo-300"
-                                        >
-                                            Night
-                                        </span>
-                                    {/if}
-                                    {#if !marker.isEnabled && !isFurnishingSpawn(marker.characters)}
-                                        <span
-                                            class="rounded px-1 py-0.5 text-[10px]
+                                            >
+                                                Night
+                                            </span>
+                                        {/if}
+                                        {#if !marker.isEnabled && !isFurnishingSpawn(marker.characters)}
+                                            <span
+                                                class="rounded px-1 py-0.5 text-[10px]
 										       bg-amber-900/50 text-amber-300"
-                                        >
-                                            Disabled
-                                        </span>
-                                    {/if}
+                                            >
+                                                Disabled
+                                            </span>
+                                        {/if}
+                                    </div>
                                 </div>
-                            </div>
-                            <Crosshair
-                                class="h-3.5 w-3.5 shrink-0 text-zinc-600 group-hover:text-zinc-400"
-                            />
-                        </button>
-                    {/each}
+                                <Crosshair
+                                    class="h-3.5 w-3.5 shrink-0 text-zinc-600 group-hover:text-zinc-400"
+                                />
+                            </button>
+                        {/each}
+                    </div>
                 </div>
-            </div>
-        {/each}
-    </div>
+            {/each}
+        </div>
     {:else}
         <p class="border-t border-zinc-700 pt-3 text-center text-xs text-zinc-400">
             This enemy can appear in the world, but its spawn point is selected at runtime and

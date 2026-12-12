@@ -31,9 +31,9 @@
             Some characters have special spawn conditions that aren't yet tracked by this map.
         {/if}
         If you believe this is an error, let us know on the
-        <a href="https://discord.gg/erenshor" class="text-blue-400 underline hover:text-blue-300"
-            >Erenshor Discord</a
-        >.
+        <a href="https://discord.gg/erenshor" class="text-blue-400 underline hover:text-blue-300">
+            Erenshor Discord
+        </a>.
     </p>
 
     <button

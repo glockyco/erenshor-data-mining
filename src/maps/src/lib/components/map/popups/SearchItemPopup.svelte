@@ -16,7 +16,10 @@
     import Crosshair from '@lucide/svelte/icons/crosshair';
 
     type AnySpawnMarker = WorldEnemy | WorldNpc;
-    type Presented<K extends PresentedItemSource['kind']> = Extract<PresentedItemSource, { kind: K }>;
+    type Presented<K extends PresentedItemSource['kind']> = Extract<
+        PresentedItemSource,
+        { kind: K }
+    >;
 
     interface Props {
         result: ItemSearchResult;
@@ -106,36 +109,65 @@
 
     const auctionHouses = $derived(sources.filter((source) => source.kind === 'auction_house'));
 
-    const unlocatedDroppers = $derived(sources.filter(
-        (source): source is Presented<'drop'> => source.kind === 'drop' && source.markers.length === 0
-    ));
-    const unlocatedVendors = $derived(sources.filter(
-        (source): source is Presented<'vendor'> => source.kind === 'vendor' && source.markers.length === 0
-    ));
+    const unlocatedDroppers = $derived(
+        sources.filter(
+            (source): source is Presented<'drop'> =>
+                source.kind === 'drop' && source.markers.length === 0
+        )
+    );
+    const unlocatedVendors = $derived(
+        sources.filter(
+            (source): source is Presented<'vendor'> =>
+                source.kind === 'vendor' && source.markers.length === 0
+        )
+    );
     const treasureGroups = $derived.by(() => {
-        const groups = new SvelteMap<string, {
-            key: string;
-            row: Presented<'treasure'>['row'];
-            zoneName: string;
-            markers: AnySourceMarker[];
-            conditions: string[];
-            sourceKeys: Set<string>;
-        }>();
+        const groups = new SvelteMap<
+            string,
+            {
+                key: string;
+                row: Presented<'treasure'>['row'];
+                zoneName: string;
+                markers: AnySourceMarker[];
+                conditions: string[];
+                sourceKeys: Set<string>;
+            }
+        >();
         for (const source of sources) {
             if (source.kind !== 'treasure') continue;
             for (const marker of source.markers) {
-                const key = JSON.stringify([source.row.characterStableKey, marker.zone, source.row.playerLevelMin, source.row.playerLevelMax, source.row.dropProbability, source.conditions]);
+                const key = JSON.stringify([
+                    source.row.characterStableKey,
+                    marker.zone,
+                    source.row.playerLevelMin,
+                    source.row.playerLevelMax,
+                    source.row.dropProbability,
+                    source.conditions
+                ]);
                 const group = groups.get(key);
                 if (group) {
                     group.markers.push(marker);
                     for (const sourceKey of source.sourceKeys) group.sourceKeys.add(sourceKey);
                 } else {
-                    groups.set(key, { key, row: source.row, zoneName: marker.zoneName, markers: [marker], conditions: source.conditions,
-                        sourceKeys: new Set(source.sourceKeys) });
+                    groups.set(key, {
+                        key,
+                        row: source.row,
+                        zoneName: marker.zoneName,
+                        markers: [marker],
+                        conditions: source.conditions,
+                        sourceKeys: new Set(source.sourceKeys)
+                    });
                 }
             }
         }
-        const chests = new SvelteMap<string, { key: string; row: Presented<'treasure'>['row']; zones: typeof groups extends SvelteMap<string, infer G> ? G[] : never }>();
+        const chests = new SvelteMap<
+            string,
+            {
+                key: string;
+                row: Presented<'treasure'>['row'];
+                zones: typeof groups extends SvelteMap<string, infer G> ? G[] : never;
+            }
+        >();
         for (const group of groups.values()) {
             const key = group.row.characterStableKey;
             const chest = chests.get(key);
@@ -175,7 +207,9 @@
             .sort((a, b) => b.rows.length - a.rows.length)
             .map((group) => ({
                 ...group,
-                rows: [...group.rows].sort((a, b) => (b.row.dropProbability ?? -1) - (a.row.dropProbability ?? -1))
+                rows: [...group.rows].sort(
+                    (a, b) => (b.row.dropProbability ?? -1) - (a.row.dropProbability ?? -1)
+                )
             }));
     });
 
@@ -223,7 +257,13 @@
         const key = JSON.stringify([marker.zone, source.conditions]);
         let group = groups.get(key);
         if (!group) {
-            group = create({ key, zone: marker.zone, zoneName: marker.zoneName, conditions: source.conditions, sourceKeys: new Set() });
+            group = create({
+                key,
+                zone: marker.zone,
+                zoneName: marker.zoneName,
+                conditions: source.conditions,
+                sourceKeys: new Set()
+            });
             groups.set(key, group);
         }
         for (const sourceKey of source.sourceKeys) group.sourceKeys.add(sourceKey);
@@ -236,7 +276,10 @@
         for (const source of sources) {
             if (source.kind !== 'mining') continue;
             const marker = source.marker;
-            const group = groupByZone(source, marker, groups, (base) => ({ ...base, entries: new Map() }));
+            const group = groupByZone(source, marker, groups, (base) => ({
+                ...base,
+                entries: new Map()
+            }));
             const entry = group.entries.get(marker.stableKey);
             const chance = source.row.dropChance;
             if (entry) {
@@ -258,7 +301,10 @@
         for (const source of sources) {
             if (source.kind !== 'fishing') continue;
             const marker = source.marker;
-            const group = groupByZone(source, marker, groups, (base) => ({ ...base, entries: new Map() }));
+            const group = groupByZone(source, marker, groups, (base) => ({
+                ...base,
+                entries: new Map()
+            }));
             const entry = group.entries.get(marker.stableKey);
             const chance = source.row.dropChance;
             if (entry) {
@@ -284,7 +330,10 @@
         for (const source of sources) {
             if (source.kind !== 'bag') continue;
             const marker = source.marker;
-            const group = groupByZone(source, marker, groups, (base) => ({ ...base, markers: new Map() }));
+            const group = groupByZone(source, marker, groups, (base) => ({
+                ...base,
+                markers: new Map()
+            }));
             group.markers.set(marker.stableKey, marker);
         }
 
@@ -323,9 +372,12 @@
         }
         return [...groups.values()].sort((a, b) => a.zoneName.localeCompare(b.zoneName));
     });
-    const unlocatedGivers = $derived(sources.filter(
-        (source): source is Presented<'dialog'> => source.kind === 'dialog' && source.markers.length === 0
-    ));
+    const unlocatedGivers = $derived(
+        sources.filter(
+            (source): source is Presented<'dialog'> =>
+                source.kind === 'dialog' && source.markers.length === 0
+        )
+    );
 
     const quests = $derived.by(() => {
         const groups = new SvelteMap<
@@ -348,8 +400,17 @@
         }
         // Conditions that every turn-in needs appear once under the quest.
         return [...groups.values()].map((group) => {
-            const shared = group.turnIns[0].conditions.filter((line) => group.turnIns.every((turnIn) => turnIn.conditions.includes(line)));
-            return { ...group, shared, turnIns: group.turnIns.map((turnIn) => ({ ...turnIn, conditions: turnIn.conditions.filter((line) => !shared.includes(line)) })) };
+            const shared = group.turnIns[0].conditions.filter((line) =>
+                group.turnIns.every((turnIn) => turnIn.conditions.includes(line))
+            );
+            return {
+                ...group,
+                shared,
+                turnIns: group.turnIns.map((turnIn) => ({
+                    ...turnIn,
+                    conditions: turnIn.conditions.filter((line) => !shared.includes(line))
+                }))
+            };
         });
     });
     const uiGrants = $derived(sources.filter((source) => source.kind === 'ui_grant'));
@@ -408,10 +469,22 @@
 
     /** The established sentence, with the level windows of the routes that list the item. */
     function auctionAvailability(levels: Presented<'auction_house'>['row']): string {
-        const list = (parts: string[]) => parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} or ${parts[parts.length - 1]}`;
-        const simulated = levels.simulatedPlayerLevels.length ? ` of level ${list(levels.simulatedPlayerLevels)}` : '';
-        const player = levels.playerLevels.length ? `${simulated ? ', or' : ''} ${list(levels.playerLevels.map((window) =>
-            window.endsWith(' or higher') ? `once you reach level ${window.replace(' or higher', '')}` : `while you are level ${window}`))}` : '';
+        const list = (parts: string[]) =>
+            parts.length < 2
+                ? parts.join('')
+                : `${parts.slice(0, -1).join(', ')} or ${parts[parts.length - 1]}`;
+        const simulated = levels.simulatedPlayerLevels.length
+            ? ` of level ${list(levels.simulatedPlayerLevels)}`
+            : '';
+        const player = levels.playerLevels.length
+            ? `${simulated ? ', or' : ''} ${list(
+                  levels.playerLevels.map((window) =>
+                      window.endsWith(' or higher')
+                          ? `once you reach level ${window.replace(' or higher', '')}`
+                          : `while you are level ${window}`
+                  )
+              )}`
+            : '';
         return `May be listed by simulated players${simulated}${player}`;
     }
 </script>
@@ -431,7 +504,11 @@
             onmouseleave={() => onHoverSpawn(null)}
             onclick={() => onFocusSpawn(entrance.stableKey)}
         >
-            <span>{entrance.destinationContext ? entrance.destinationZoneName : `Enter from ${entrance.zoneName} through ${entrance.destinationZoneName}`}</span>
+            <span>
+                {entrance.destinationContext
+                    ? entrance.destinationZoneName
+                    : `Enter from ${entrance.zoneName} through ${entrance.destinationZoneName}`}
+            </span>
             <Crosshair class="h-3.5 w-3.5 shrink-0" />
         </button>
     {/each}
@@ -460,7 +537,11 @@
                    hover:bg-zinc-700 hover:text-white transition-colors"
         >
             <Crosshair class="h-3.5 w-3.5" />
-            <span>{allMarkers.length === 1 ? 'Show location' : `Show all ${allMarkers.length} locations`}</span>
+            <span>
+                {allMarkers.length === 1
+                    ? 'Show location'
+                    : `Show all ${allMarkers.length} locations`}
+            </span>
         </button>
     {:else if !result.hasKnownSource}
         <p class="border-t border-zinc-700 pt-3 text-center text-xs text-zinc-400">
@@ -477,7 +558,9 @@
                     <div class="flex items-center justify-between mb-1.5">
                         <div class="text-xs font-medium text-zinc-300">{group.zoneName}</div>
                         <div class="text-xs text-zinc-500">
-                            {characterCount(group.rows)} vendor{characterCount(group.rows) !== 1 ? 's' : ''}
+                            {characterCount(group.rows)} vendor{characterCount(group.rows) !== 1
+                                ? 's'
+                                : ''}
                         </div>
                     </div>
                     <div class="space-y-1">
@@ -506,7 +589,9 @@
                                                 : ''}
                                         </span>
                                     </div>
-                                    <div class="text-zinc-500">{@render conditionLines(vendor.source.conditions)}</div>
+                                    <div class="text-zinc-500">
+                                        {@render conditionLines(vendor.source.conditions)}
+                                    </div>
                                 </div>
                                 <Crosshair
                                     class="h-3.5 w-3.5 shrink-0 text-zinc-600 group-hover:text-zinc-400"
@@ -521,14 +606,22 @@
 
     {#if unlocatedVendors.length}
         <!-- Shown after the located sold by entries, under their heading when they exist. -->
-        <div class="space-y-2 pt-2 text-xs" class:border-t={!vendorsByZone.length} class:border-zinc-700={!vendorsByZone.length}>
-            {#if !vendorsByZone.length}<div class="uppercase tracking-wide text-zinc-500">Sold by</div>{/if}
+        <div
+            class="space-y-2 pt-2 text-xs"
+            class:border-t={!vendorsByZone.length}
+            class:border-zinc-700={!vendorsByZone.length}
+        >
+            {#if !vendorsByZone.length}<div class="uppercase tracking-wide text-zinc-500">
+                    Sold by
+                </div>{/if}
             {#each unlocatedVendors as source (source.key)}
                 <div data-source-keys={sourceKeys(source.sourceKeys)}>
                     <div class="flex items-center gap-1 text-zinc-300">
                         {source.row.npcName}<WikiLink pageName={source.row.npcWikiPageName} />
                     </div>
-                    <div class="text-zinc-400">{formatPrice(source.row.price)} gold · Location unknown</div>
+                    <div class="text-zinc-400">
+                        {formatPrice(source.row.price)} gold · Location unknown
+                    </div>
                     <div class="text-zinc-500">{@render conditionLines(source.conditions)}</div>
                 </div>
             {/each}
@@ -542,7 +635,10 @@
                 <div class="space-y-1">
                     <div class="text-xs font-medium text-zinc-300">{group.zoneName}</div>
                     {#each group.rows as giver (`${group.zone}:${giver.source.key}`)}
-                        <div class="rounded px-2 py-1.5 text-xs text-zinc-400" data-source-keys={sourceKeys(giver.source.sourceKeys)}>
+                        <div
+                            class="rounded px-2 py-1.5 text-xs text-zinc-400"
+                            data-source-keys={sourceKeys(giver.source.sourceKeys)}
+                        >
                             <button
                                 type="button"
                                 class="flex w-full items-center justify-between text-left text-zinc-300 hover:text-white"
@@ -550,21 +646,26 @@
                                 onmouseleave={() => onHoverSpawn(null)}
                                 onclick={() => focusMarkers(giver.spawns)}
                             >
-                                <span
-                                    >{giver.row.npcName} · {giver.spawns.length} location{giver
+                                <span>
+                                    {giver.row.npcName} · {giver.spawns.length} location{giver
                                         .spawns.length !== 1
                                         ? 's'
-                                        : ''}</span
-                                >
+                                        : ''}
+                                </span>
                                 <Crosshair class="h-3.5 w-3.5 shrink-0" />
                             </button>
-                            <div class="mt-1">{@render conditionLines(giver.source.conditions)}</div>
+                            <div class="mt-1">
+                                {@render conditionLines(giver.source.conditions)}
+                            </div>
                         </div>
                     {/each}
                 </div>
             {/each}
             {#each unlocatedGivers as source (source.key)}
-                <div class="px-2 text-xs text-zinc-400" data-source-keys={sourceKeys(source.sourceKeys)}>
+                <div
+                    class="px-2 text-xs text-zinc-400"
+                    data-source-keys={sourceKeys(source.sourceKeys)}
+                >
                     <div class="flex items-center gap-1 text-zinc-300">
                         {source.row.npcName}<WikiLink pageName={source.row.npcWikiPageName} />
                     </div>
@@ -573,7 +674,10 @@
                 </div>
             {/each}
             {#each uiGrants as source (source.key)}
-                <div class="px-2 text-xs text-zinc-400" data-source-keys={sourceKeys(source.sourceKeys)}>
+                <div
+                    class="px-2 text-xs text-zinc-400"
+                    data-source-keys={sourceKeys(source.sourceKeys)}
+                >
                     {#if source.markers.length}
                         <button
                             type="button"
@@ -617,14 +721,21 @@
                                 onmouseleave={() => onHoverSpawn(null)}
                                 onclick={() => focusMarkers(markers)}
                             >
-                                <span>Turn in to {turnIn.row.turnInCharacterName} · {markers[0].zoneName}</span>
+                                <span>
+                                    Turn in to {turnIn.row.turnInCharacterName} · {markers[0]
+                                        .zoneName}
+                                </span>
                                 <Crosshair class="h-3.5 w-3.5 shrink-0" />
                             </button>
                         {:else}
-                            <div class="px-2 text-zinc-400">Turn in to {turnIn.row.turnInCharacterName} · Location unknown</div>
+                            <div class="px-2 text-zinc-400">
+                                Turn in to {turnIn.row.turnInCharacterName} · Location unknown
+                            </div>
                         {/each}
                         {@render entranceButtons(turnIn.entries)}
-                        <div class="px-2 text-zinc-500">{@render conditionLines(turnIn.conditions)}</div>
+                        <div class="px-2 text-zinc-500">
+                            {@render conditionLines(turnIn.conditions)}
+                        </div>
                     {/each}
                 </div>
             {/each}
@@ -683,12 +794,18 @@
         <div class="space-y-2 border-t border-zinc-700 pt-2 text-xs text-zinc-300">
             <div class="uppercase tracking-wide text-zinc-500">Starting item of</div>
             {#if starting[0].row.allClasses}
-                <div class="flex items-center gap-1" data-source-keys={sourceKeys(starting.flatMap((source) => source.sourceKeys))}>
+                <div
+                    class="flex items-center gap-1"
+                    data-source-keys={sourceKeys(starting.flatMap((source) => source.sourceKeys))}
+                >
                     All classes<WikiLink pageName="Classes" />
                 </div>
             {:else}
                 {#each starting as source (source.key)}
-                    <div class="flex items-center gap-1" data-source-keys={sourceKeys(source.sourceKeys)}>
+                    <div
+                        class="flex items-center gap-1"
+                        data-source-keys={sourceKeys(source.sourceKeys)}
+                    >
                         {source.row.classDisplayName}<WikiLink
                             pageName={source.row.classDisplayName}
                         />
@@ -707,7 +824,9 @@
                     <div class="flex items-center justify-between mb-1.5">
                         <div class="text-xs font-medium text-zinc-300">{group.zoneName}</div>
                         <div class="text-xs text-zinc-500">
-                            {characterCount(group.rows)} dropper{characterCount(group.rows) !== 1 ? 's' : ''}
+                            {characterCount(group.rows)} dropper{characterCount(group.rows) !== 1
+                                ? 's'
+                                : ''}
                         </div>
                     </div>
                     <div class="space-y-1">
@@ -730,18 +849,24 @@
                                         {#if dropper.row.encounterTier === 'boss'}
                                             <span
                                                 class="rounded px-1 py-0.5 text-[10px]
-                                                       bg-amber-900/50 text-amber-300">Boss</span
+                                                       bg-amber-900/50 text-amber-300"
                                             >
+                                                Boss
+                                            </span>
                                         {:else if dropper.row.encounterTier === 'elite'}
                                             <span
                                                 class="rounded px-1 py-0.5 text-[10px]
-                                                       bg-indigo-900/50 text-indigo-300">Elite</span
+                                                       bg-indigo-900/50 text-indigo-300"
                                             >
+                                                Elite
+                                            </span>
                                         {:else if dropper.row.encounterTier === 'chest'}
                                             <span
                                                 class="rounded px-1 py-0.5 text-[10px]
-                                                       bg-teal-900/50 text-teal-300">Chest</span
+                                                       bg-teal-900/50 text-teal-300"
                                             >
+                                                Chest
+                                            </span>
                                         {/if}
                                     </div>
                                     <div class="flex flex-wrap items-center gap-x-1 text-zinc-500">
@@ -754,7 +879,9 @@
                                                 : ''}
                                         </span>
                                     </div>
-                                    <div class="text-zinc-500">{@render conditionLines(dropper.source.conditions)}</div>
+                                    <div class="text-zinc-500">
+                                        {@render conditionLines(dropper.source.conditions)}
+                                    </div>
                                 </div>
                                 <Crosshair
                                     class="h-3.5 w-3.5 shrink-0 text-zinc-600 group-hover:text-zinc-400"
@@ -769,14 +896,22 @@
 
     {#if unlocatedDroppers.length}
         <!-- Shown after the located dropped by entries, under their heading when they exist. -->
-        <div class="space-y-2 pt-2 text-xs" class:border-t={!droppersByZone.length} class:border-zinc-700={!droppersByZone.length}>
-            {#if !droppersByZone.length}<div class="uppercase tracking-wide text-zinc-500">Dropped by</div>{/if}
+        <div
+            class="space-y-2 pt-2 text-xs"
+            class:border-t={!droppersByZone.length}
+            class:border-zinc-700={!droppersByZone.length}
+        >
+            {#if !droppersByZone.length}<div class="uppercase tracking-wide text-zinc-500">
+                    Dropped by
+                </div>{/if}
             {#each unlocatedDroppers as source (source.key)}
                 <div data-source-keys={sourceKeys(source.sourceKeys)}>
                     <div class="flex items-center gap-1 text-zinc-300">
                         {source.row.npcName}<WikiLink pageName={source.row.npcWikiPageName} />
                     </div>
-                    <div class="text-zinc-400">{dropText(source.row.dropProbability)} · Location unknown</div>
+                    <div class="text-zinc-400">
+                        {dropText(source.row.dropProbability)} · Location unknown
+                    </div>
                     <div class="text-zinc-500">{@render conditionLines(source.conditions)}</div>
                 </div>
             {/each}
@@ -793,22 +928,30 @@
                         {chest.row.chestName}<WikiLink pageName={chest.row.chestWikiPageName} />
                     </div>
                     {#each chest.zones as group (group.key)}
-                    <button
-                        type="button"
-                        class="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-zinc-400 hover:bg-zinc-700/50 hover:text-white"
-                        data-source-keys={sourceKeys(group.sourceKeys)}
-                        onmouseenter={() => onHoverSpawn(markerKeys(group.markers))}
-                        onmouseleave={() => onHoverSpawn(null)}
-                        onclick={() => focusMarkers(group.markers)}
-                    >
-                        <span>
-                            {group.zoneName} · level {group.row.playerLevelMin}{group.row.playerLevelMax === null ? ' or higher' : group.row.playerLevelMin === group.row.playerLevelMax ? '' : `–${group.row.playerLevelMax}`}
-                            <br />{group.markers.length} possible location{group.markers.length !== 1 ? 's' : ''}
-                            · {dropText(group.row.dropProbability)}
-                            {@render conditionLines(group.conditions)}
-                        </span>
-                        <Crosshair class="h-3.5 w-3.5 shrink-0" />
-                    </button>
+                        <button
+                            type="button"
+                            class="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-zinc-400 hover:bg-zinc-700/50 hover:text-white"
+                            data-source-keys={sourceKeys(group.sourceKeys)}
+                            onmouseenter={() => onHoverSpawn(markerKeys(group.markers))}
+                            onmouseleave={() => onHoverSpawn(null)}
+                            onclick={() => focusMarkers(group.markers)}
+                        >
+                            <span>
+                                {group.zoneName} · level {group.row.playerLevelMin}{group.row
+                                    .playerLevelMax === null
+                                    ? ' or higher'
+                                    : group.row.playerLevelMin === group.row.playerLevelMax
+                                      ? ''
+                                      : `–${group.row.playerLevelMax}`}
+                                <br />{group.markers.length} possible location{group.markers
+                                    .length !== 1
+                                    ? 's'
+                                    : ''}
+                                · {dropText(group.row.dropProbability)}
+                                {@render conditionLines(group.conditions)}
+                            </span>
+                            <Crosshair class="h-3.5 w-3.5 shrink-0" />
+                        </button>
                     {/each}
                 </div>
             {/each}
@@ -880,8 +1023,10 @@
                             {:else if periods.every((period) => period === 'night')}
                                 <span
                                     class="rounded px-1 py-0.5 text-[10px]
-                                           bg-indigo-900/50 text-indigo-300">Night</span
+                                           bg-indigo-900/50 text-indigo-300"
                                 >
+                                    Night
+                                </span>
                             {/if}
                         </div>
                         <div class="text-zinc-500">
@@ -900,7 +1045,9 @@
                 <div class="px-2 py-1.5 text-xs" data-source-keys={sourceKeys(source.sourceKeys)}>
                     <div class="text-zinc-300">Any water</div>
                     <div class="text-zinc-500">
-                        {formatChanceRange(source.row.dropChance === null ? [] : [source.row.dropChance])} chance
+                        {formatChanceRange(
+                            source.row.dropChance === null ? [] : [source.row.dropChance]
+                        )} chance
                     </div>
                     <div class="text-zinc-500">{@render conditionLines(source.conditions)}</div>
                 </div>
@@ -934,8 +1081,14 @@
         <div class="space-y-1 border-t border-zinc-700 pt-2">
             <div class="text-xs uppercase tracking-wide text-zinc-500 mb-2">World drop</div>
             {#each commonWorldDrops as source (source.key)}
-                <div class="px-2 text-xs text-zinc-300" data-source-keys={sourceKeys(source.sourceKeys)}>
-                    {commonWorldSourceLabel(source.row.dropProbability ?? 0, source.row.dropProbabilityMax ?? source.row.dropProbability ?? 0)}
+                <div
+                    class="px-2 text-xs text-zinc-300"
+                    data-source-keys={sourceKeys(source.sourceKeys)}
+                >
+                    {commonWorldSourceLabel(
+                        source.row.dropProbability ?? 0,
+                        source.row.dropProbabilityMax ?? source.row.dropProbability ?? 0
+                    )}
                     <div class="text-zinc-500">{@render conditionLines(source.conditions)}</div>
                 </div>
             {/each}
@@ -955,9 +1108,9 @@
                                 : 'Any enemy'}
                         </span>
                         {#if drop.row.dropProbability !== null}
-                            <span class="shrink-0 text-zinc-500"
-                                >{formatWorldDropChance(drop.row.dropProbability)} per kill</span
-                            >
+                            <span class="shrink-0 text-zinc-500">
+                                {formatWorldDropChance(drop.row.dropProbability)} per kill
+                            </span>
                         {/if}
                     </div>
                     <div class="text-zinc-500">{@render conditionLines(drop.conditions)}</div>
@@ -985,7 +1138,9 @@
                             {broker.row.npcName}<WikiLink pageName={broker.row.npcWikiPageName} />
                         </div>
                         {#each [...new Set(broker.markers.map((marker) => marker.zone))] as zone (zone)}
-                            {@const markers = broker.markers.filter((marker) => marker.zone === zone)}
+                            {@const markers = broker.markers.filter(
+                                (marker) => marker.zone === zone
+                            )}
                             <button
                                 type="button"
                                 class="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-zinc-400 hover:bg-zinc-700/50 hover:text-white"
@@ -993,7 +1148,12 @@
                                 onmouseleave={() => onHoverSpawn(null)}
                                 onclick={() => focusMarkers(markers)}
                             >
-                                <span>{markers[0].zoneName} · {markers.length} location{markers.length !== 1 ? 's' : ''}</span>
+                                <span>
+                                    {markers[0].zoneName} · {markers.length} location{markers.length !==
+                                    1
+                                        ? 's'
+                                        : ''}
+                                </span>
                                 <Crosshair class="h-3.5 w-3.5 shrink-0" />
                             </button>
                         {:else}
@@ -1004,5 +1164,4 @@
             {/each}
         </div>
     {/if}
-
 </div>

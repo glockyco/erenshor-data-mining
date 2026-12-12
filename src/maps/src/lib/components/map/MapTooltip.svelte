@@ -13,7 +13,11 @@
     import type { EntityData } from '$lib/map/live/types';
     import { getSelectionBorderColor } from '$lib/types/selection';
     import { calculateTooltipPosition } from '$lib/utils/tooltip';
-    import { compareEncounterTier, resolveLiveEncounterTier, type EnemyTier } from '$lib/map-markers';
+    import {
+        compareEncounterTier,
+        resolveLiveEncounterTier,
+        type EnemyTier
+    } from '$lib/map-markers';
     import TreasureEncounterContent from './TreasureEncounterContent.svelte';
 
     interface Props {
@@ -101,12 +105,18 @@
             return { name: 'Empty Spawn', detail: '' };
         }
 
-        const sorted = [...chars].sort((a, b) => compareEncounterTier(a.encounterTier, b.encounterTier));
+        const sorted = [...chars].sort((a, b) =>
+            compareEncounterTier(a.encounterTier, b.encounterTier)
+        );
         const mostNotable = sorted[0];
-        const tierLabel = mostNotable.encounterTier === 'boss'
-            ? 'Boss'
-            : mostNotable.encounterTier === 'elite' ? 'Elite'
-                : mostNotable.encounterTier === 'chest' ? 'Chest' : '';
+        const tierLabel =
+            mostNotable.encounterTier === 'boss'
+                ? 'Boss'
+                : mostNotable.encounterTier === 'elite'
+                  ? 'Elite'
+                  : mostNotable.encounterTier === 'chest'
+                    ? 'Chest'
+                    : '';
         const respawn = formatRespawnTime(m.spawnDelay);
         const night = m.isNightSpawn ? '🌙 Night only' : '';
         const warning = !m.isEnabled ? '(Initially) Disabled' : undefined;

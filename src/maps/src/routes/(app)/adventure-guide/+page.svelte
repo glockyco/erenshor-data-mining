@@ -147,18 +147,20 @@
                     <li>
                         Extract <code
                             class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                            >winhttp.dll</code
                         >
+                            winhttp.dll
+                        </code>
                         from the
                         <a
                             href="https://github.com/MizukiBelhi/Lunaris/releases/latest"
                             class="text-purple-400 hover:text-purple-300 underline"
-                            >latest Lunaris release</a
                         >
+                            latest Lunaris release
+                        </a>
                         next to
-                        <code class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                            >Erenshor.exe</code
-                        >.
+                        <code class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200">
+                            Erenshor.exe
+                        </code>.
                     </li>
                     <li>Launch the game.</li>
                     <li>Open Lunaris from the icon on the main menu.</li>
@@ -176,8 +178,9 @@
                     <a
                         href="https://thunderstore.io/c/erenshor/p/WoW_Much/AdventureGuide/"
                         class="text-purple-400 hover:text-purple-300 underline"
-                        >View on Thunderstore</a
-                    >.
+                    >
+                        View on Thunderstore
+                    </a>.
                 </p>
             </div>
         </div>
@@ -186,21 +189,27 @@
             <h4 class="text-lg font-semibold text-white mb-2">Keyboard shortcuts</h4>
             <div class="text-slate-300 text-sm space-y-1">
                 <p>
-                    <kbd class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
-                        >L</kbd
+                    <kbd
+                        class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
                     >
+                        L
+                    </kbd>
                     Open the Adventure Guide
                 </p>
                 <p>
-                    <kbd class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
-                        >K</kbd
+                    <kbd
+                        class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
                     >
+                        K
+                    </kbd>
                     Open the quest tracker
                 </p>
                 <p>
-                    <kbd class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
-                        >P</kbd
+                    <kbd
+                        class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
                     >
+                        P
+                    </kbd>
                     Toggle ground path overlay
                 </p>
             </div>
@@ -228,41 +237,41 @@
                             <td class="py-2">GPS arrow pointing to navigation target</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >ShowGroundPath</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                ShowGroundPath
+                            </td>
                             <td class="py-2 pr-4">off</td>
                             <td class="py-2">Ground path line using NavMesh pathfinding</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >ShowWorldMarkers</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                ShowWorldMarkers
+                            </td>
                             <td class="py-2 pr-4">on</td>
                             <td class="py-2">Floating quest icons above NPCs</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >TrackerEnabled</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                TrackerEnabled
+                            </td>
                             <td class="py-2 pr-4">on</td>
                             <td class="py-2">Quest tracker overlay</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >TrackerAutoTrack</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                TrackerAutoTrack
+                            </td>
                             <td class="py-2 pr-4">on</td>
                             <td class="py-2">Auto-track newly accepted quests</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >ReplaceQuestLog</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                ReplaceQuestLog
+                            </td>
                             <td class="py-2 pr-4">off</td>
-                            <td class="py-2"
-                                >J opens Adventure Guide instead of the game's quest log</td
-                            >
+                            <td class="py-2">
+                                J opens Adventure Guide instead of the game's quest log
+                            </td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
                             <td class="py-2 pr-4 font-mono text-xs text-slate-200">UiScale</td>
@@ -270,20 +279,20 @@
                             <td class="py-2">UI size factor (-1 = auto-detect from resolution)</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >TrackerBackgroundOpacity</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                TrackerBackgroundOpacity
+                            </td>
                             <td class="py-2 pr-4">0.40</td>
                             <td class="py-2">Tracker overlay transparency</td>
                         </tr>
                         <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200"
-                                >TrackerSortMode</td
-                            >
+                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
+                                TrackerSortMode
+                            </td>
                             <td class="py-2 pr-4">Proximity</td>
-                            <td class="py-2"
-                                >Sort tracked quests: Proximity, Level, or Alphabetical</td
-                            >
+                            <td class="py-2">
+                                Sort tracked quests: Proximity, Level, or Alphabetical
+                            </td>
                         </tr>
                         <tr>
                             <td class="py-2 pr-4 font-mono text-xs text-slate-200">MarkerScale</td>

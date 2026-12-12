@@ -90,18 +90,30 @@
     const SCALE_BAR_GAP = 24;
     const SCALE_BAR_BOTTOM = 22;
     const SCALE_BAR_MAX_WIDTH = 120;
-    let levelFilter = $state<[number, number]>(untrack(() => [data.levelRange.min, data.levelRange.max]));
-    let filteredMarkers = $state.raw<{ marker: Marker; leafletMarker: L.Marker; group: L.LayerGroup }[]>([]);
+    let levelFilter = $state<[number, number]>(
+        untrack(() => [data.levelRange.min, data.levelRange.max])
+    );
+    let filteredMarkers = $state.raw<
+        { marker: Marker; leafletMarker: L.Marker; group: L.LayerGroup }[]
+    >([]);
 
     $effect(() => {
         for (const { marker, leafletMarker, group } of filteredMarkers) {
-            const levels = marker.category === 'enemy'
-                ? marker.characters.filter((character) => character.canBeDamaged && character.encounterTier !== 'npc')
-                    .flatMap((character) => [character.level, character.levelMax])
-                : [];
-            const visible = marker.category === 'treasure-loc'
-                ? levelsOverlap(marker.levelMin, marker.levelMax, levelFilter)
-                : marker.category !== 'enemy' || (levels.length > 0 && levelsOverlap(Math.min(...levels), Math.max(...levels), levelFilter));
+            const levels =
+                marker.category === 'enemy'
+                    ? marker.characters
+                          .filter(
+                              (character) =>
+                                  character.canBeDamaged && character.encounterTier !== 'npc'
+                          )
+                          .flatMap((character) => [character.level, character.levelMax])
+                    : [];
+            const visible =
+                marker.category === 'treasure-loc'
+                    ? levelsOverlap(marker.levelMin, marker.levelMax, levelFilter)
+                    : marker.category !== 'enemy' ||
+                      (levels.length > 0 &&
+                          levelsOverlap(Math.min(...levels), Math.max(...levels), levelFilter));
             if (visible) group.addLayer(leafletMarker);
             else group.removeLayer(leafletMarker);
         }
@@ -339,9 +351,10 @@
                             color = 'blue';
                             layer = 'Enemies (Enemy)';
                         }
-                        iconClass = (marker as EnemyMarker).encounterTier === 'chest'
-                            ? 'fa-solid fa-vault'
-                            : 'fa-solid fa-skull';
+                        iconClass =
+                            (marker as EnemyMarker).encounterTier === 'chest'
+                                ? 'fa-solid fa-vault'
+                                : 'fa-solid fa-skull';
                         if (!(marker as EnemyMarker).isEnabled) color = 'gray';
                         break;
                     case 'teleport':
@@ -641,8 +654,16 @@
     <h1 class="sr-only">{config.zoneName} – Erenshor Zone Map</h1>
     <div class="relative h-screen w-screen">
         <div bind:this={mapContainer} class="h-full w-full"></div>
-        <div class="absolute bottom-12 left-1/2 z-[1000] w-64 -translate-x-1/2 rounded-lg bg-zinc-900/95 px-4 py-2 text-center">
-            <LevelFilter label="Encounter levels" min={data.levelRange.min} max={data.levelRange.max} value={levelFilter} onchange={(value) => levelFilter = value} />
+        <div
+            class="absolute bottom-12 left-1/2 z-[1000] w-64 -translate-x-1/2 rounded-lg bg-zinc-900/95 px-4 py-2 text-center"
+        >
+            <LevelFilter
+                label="Encounter levels"
+                min={data.levelRange.min}
+                max={data.levelRange.max}
+                value={levelFilter}
+                onchange={(value) => (levelFilter = value)}
+            />
         </div>
         <CoordinateReadout coordinates={cursorCoordinates} />
         <ScaleBar state={scaleBarState} />

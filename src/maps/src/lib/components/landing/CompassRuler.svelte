@@ -22,12 +22,20 @@
     .ruler::before {
         left: 0;
         right: calc(50% + 30px);
-        background-image: repeating-linear-gradient(to left, var(--color-line) 0 1px, transparent 1px 58px);
+        background-image: repeating-linear-gradient(
+            to left,
+            var(--color-line) 0 1px,
+            transparent 1px 58px
+        );
     }
     .ruler::after {
         left: calc(50% + 30px);
         right: 0;
-        background-image: repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px 58px);
+        background-image: repeating-linear-gradient(
+            to right,
+            var(--color-line) 0 1px,
+            transparent 1px 58px
+        );
     }
     .ruler span {
         position: absolute;

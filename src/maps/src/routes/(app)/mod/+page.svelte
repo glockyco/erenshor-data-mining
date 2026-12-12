@@ -75,23 +75,29 @@
             <a
                 href="https://github.com/MizukiBelhi/Lunaris"
                 class="font-medium text-purple-400 underline underline-offset-4 transition-colors hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                >Lunaris</a
-            > and
+            >
+                Lunaris
+            </a>
+            and
             <a
                 href="https://erenshorvault.app/"
                 class="font-medium text-purple-400 underline underline-offset-4 transition-colors hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                >Erenshor Vault</a
-            >, or use
+            >
+                Erenshor Vault
+            </a>, or use
             <a
                 href="https://thunderstore.io/c/erenshor/"
                 class="font-medium text-purple-400 underline underline-offset-4 transition-colors hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                >Thunderstore</a
-            > with
+            >
+                Thunderstore
+            </a>
+            with
             <a
                 href="https://docs.bepinex.dev/"
                 class="font-medium text-purple-400 underline underline-offset-4 transition-colors hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                >BepInEx</a
-            >.
+            >
+                BepInEx
+            </a>.
         </p>
     </header>
 
@@ -105,15 +111,23 @@
                 <h2 id="recommended-setup" class="text-2xl font-bold text-white text-balance">
                     Install mods with Lunaris
                 </h2>
-                <p class="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-slate-300 md:text-base">
-                    Use Lunaris from Erenshor's main menu to browse, install, and update mods without
-                    leaving the game.
+                <p
+                    class="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-slate-300 md:text-base"
+                >
+                    Use Lunaris from Erenshor's main menu to browse, install, and update mods
+                    without leaving the game.
                 </p>
                 <a
                     href="https://github.com/MizukiBelhi/Lunaris/releases/latest"
                     class="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 px-5 py-2.5 font-semibold text-white transition-colors duration-200 hover:from-purple-600 hover:to-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 sm:w-auto"
                 >
-                    <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg
+                        class="mr-2 h-4 w-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -128,23 +142,32 @@
                 </p>
             </div>
 
-            <ol class="space-y-5 border-t border-slate-700 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            <ol
+                class="space-y-5 border-t border-slate-700 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0"
+            >
                 <li class="flex gap-4">
                     <span
                         class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-sm font-bold text-purple-300"
-                        >1</span
                     >
+                        1
+                    </span>
                     <p class="text-pretty text-sm leading-relaxed text-slate-300">
                         Download Lunaris, then extract
-                        <code class="rounded bg-slate-900 px-1.5 py-0.5 text-xs text-slate-200">winhttp.dll</code>
-                        next to <code class="rounded bg-slate-900 px-1.5 py-0.5 text-xs text-slate-200">Erenshor.exe</code>.
+                        <code class="rounded bg-slate-900 px-1.5 py-0.5 text-xs text-slate-200">
+                            winhttp.dll
+                        </code>
+                        next to
+                        <code class="rounded bg-slate-900 px-1.5 py-0.5 text-xs text-slate-200">
+                            Erenshor.exe
+                        </code>.
                     </p>
                 </li>
                 <li class="flex gap-4">
                     <span
                         class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-sm font-bold text-purple-300"
-                        >2</span
                     >
+                        2
+                    </span>
                     <p class="text-pretty text-sm leading-relaxed text-slate-300">
                         Launch Erenshor and open Lunaris from the icon on the main menu.
                     </p>
@@ -152,8 +175,9 @@
                 <li class="flex gap-4">
                     <span
                         class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-sm font-bold text-purple-300"
-                        >3</span
                     >
+                        3
+                    </span>
                     <p class="text-pretty text-sm leading-relaxed text-slate-300">
                         Find the mod in Lunaris, then select Install.
                     </p>
@@ -172,9 +196,13 @@
 
         <div class="grid gap-6 md:grid-cols-2">
             {#each mods as mod (mod.name)}
-                <article class="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-800">
+                <article
+                    class="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-800"
+                >
                     {#if mod.image}
-                        <div class="aspect-video overflow-hidden border-b border-slate-700 bg-slate-950">
+                        <div
+                            class="aspect-video overflow-hidden border-b border-slate-700 bg-slate-950"
+                        >
                             <img
                                 src={mod.image.src}
                                 alt={mod.image.alt}
@@ -185,7 +213,9 @@
                             />
                         </div>
                     {:else if mod.demo}
-                        <div class="aspect-video overflow-hidden border-b border-slate-700 bg-slate-900">
+                        <div
+                            class="aspect-video overflow-hidden border-b border-slate-700 bg-slate-900"
+                        >
                             <video
                                 autoplay
                                 muted
@@ -211,32 +241,34 @@
                         <p class="mt-3 text-sm leading-relaxed text-slate-300">{mod.description}</p>
 
                         <div class="mt-auto pt-6">
-                            <div class="grid gap-4 border-t border-slate-700 pt-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-                            <div class="min-w-0">
-                                <p class="mb-2 text-sm font-medium leading-5 text-slate-400">
-                                    Mod listing: Erenshor Vault
-                                </p>
-                                <a
-                                    href={mod.vaultUrl}
-                                    class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-purple-600 px-4 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-purple-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
-                                >
-                                    Erenshor Vault
-                                    <span class="ml-1.5" aria-hidden="true">↗</span>
-                                </a>
-                            </div>
+                            <div
+                                class="grid gap-4 border-t border-slate-700 pt-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+                            >
+                                <div class="min-w-0">
+                                    <p class="mb-2 text-sm font-medium leading-5 text-slate-400">
+                                        Mod listing: Erenshor Vault
+                                    </p>
+                                    <a
+                                        href={mod.vaultUrl}
+                                        class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-purple-600 px-4 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-purple-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
+                                    >
+                                        Erenshor Vault
+                                        <span class="ml-1.5" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
 
-                            <div class="min-w-0">
-                                <p class="mb-2 text-sm font-medium leading-5 text-slate-400">
-                                    BepInEx download: Thunderstore
-                                </p>
-                                <a
-                                    href={mod.thunderstoreUrl}
-                                    class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-2.5 font-semibold text-slate-200 transition-colors duration-200 hover:border-slate-500 hover:bg-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
-                                >
-                                    Thunderstore
-                                    <span class="ml-1.5" aria-hidden="true">↗</span>
-                                </a>
-                            </div>
+                                <div class="min-w-0">
+                                    <p class="mb-2 text-sm font-medium leading-5 text-slate-400">
+                                        BepInEx download: Thunderstore
+                                    </p>
+                                    <a
+                                        href={mod.thunderstoreUrl}
+                                        class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-600 bg-slate-700/50 px-4 py-2.5 font-semibold text-slate-200 transition-colors duration-200 hover:border-slate-500 hover:bg-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
+                                    >
+                                        Thunderstore
+                                        <span class="ml-1.5" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -247,26 +279,29 @@
 
     <section class="border-t border-slate-700 pt-8" aria-labelledby="live-mode">
         <div class="max-w-3xl">
-            <h2 id="live-mode" class="text-2xl font-bold text-white">Use Interactive Map Companion</h2>
+            <h2 id="live-mode" class="text-2xl font-bold text-white">
+                Use Interactive Map Companion
+            </h2>
             <p class="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">
                 With Erenshor running, open the
                 <a
                     href="/map"
                     class="font-medium text-purple-400 underline underline-offset-4 transition-colors hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                    >interactive world map</a
-                >, choose <b class="font-semibold text-white">Live</b>, then
-                <b class="font-semibold text-white">Connect to Erenshor on this PC</b>. Your character,
-                SimPlayers, NPCs, enemies, and pets update in real time.
+                >
+                    interactive world map
+                </a>, choose <b class="font-semibold text-white">Live</b>, then
+                <b class="font-semibold text-white">Connect to Erenshor on this PC</b>. Your
+                character, SimPlayers, NPCs, enemies, and pets update in real time.
             </p>
             <h3 id="other-devices" class="mt-6 text-lg font-semibold text-white">
                 On a phone or another PC
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">
                 Choose <b class="font-semibold text-white">Show on another device</b> under
-                <b class="font-semibold text-white">Live</b> on your game PC. Scan the code it shows
-                with a phone camera, or open the address it shows in a browser on another PC on the
-                same network. When Windows asks whether Erenshor may use the network, allow it on
-                private networks. The live data goes straight from your game PC to your devices.
+                <b class="font-semibold text-white">Live</b> on your game PC. Scan the code it shows with
+                a phone camera, or open the address it shows in a browser on another PC on the same network.
+                When Windows asks whether Erenshor may use the network, allow it on private networks.
+                The live data goes straight from your game PC to your devices.
             </p>
         </div>
     </section>
