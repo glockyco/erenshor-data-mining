@@ -623,6 +623,11 @@
   font-weight: bold;
 }
 
+/* The header row shows the spell's icon at full size, so its name link leaves out its own small icon. */
+.item-spell-details-header .erenshor-link .erenshor-icon {
+  display: none;
+}
+
 .item-spell-detail-row {
   padding: 3px 0;
   line-height: 1.4;
