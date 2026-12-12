@@ -1,4 +1,6 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin, type Connect } from 'vite';
 import { GAME_VERSION_PATH, handleGameVersion } from './src/lib/game-version';
@@ -57,8 +59,25 @@ function gameVersionEndpoint(): Plugin {
 }
 
 export default defineConfig({
-    plugins: [gameVersionEndpoint(), itemProvenanceCoverage(), sveltekit(), tailwindcss()],
+    plugins: [
+        gameVersionEndpoint(),
+        itemProvenanceCoverage(),
+        sveltekit({
+            preprocess: vitePreprocess(),
+            files: { assets: process.env.ERENSHOR_MAPS_ASSETS_DIR ?? 'static' },
+            // Every reachable route is prerendered. Unknown URLs should 404.
+            adapter: adapter({
+                pages: process.env.ERENSHOR_MAPS_BUILD_DIR ?? 'build',
+                assets: process.env.ERENSHOR_MAPS_BUILD_DIR ?? 'build'
+            })
+        }),
+        tailwindcss()
+    ],
     assetsInclude: ['**/*.wasm'],
+    build: {
+        // Keep the existing browser targets, including the companion's embedded browser.
+        target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14']
+    },
     ssr: {
         noExternal: ['@lucide/svelte', 'bits-ui']
     }

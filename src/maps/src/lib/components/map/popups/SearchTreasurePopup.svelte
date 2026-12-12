@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { WorldTreasureLoc } from '$lib/types/world-map';
+    import type { WorldTreasureLoc } from '#lib/types/world-map.ts';
     let {
         name,
         sites,

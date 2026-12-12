@@ -12,8 +12,8 @@
  * this Worker a valid rollback target if the Custom Domain has to be reattached
  * to `erenshor-maps`.
  */
-import { GAME_VERSION_PATH, handleGameVersion } from '$lib/game-version';
-import { MAPS } from '$lib/maps';
+import { GAME_VERSION_PATH, handleGameVersion } from '#lib/game-version.ts';
+import { MAPS } from '#lib/maps.ts';
 
 export { GAME_VERSION_PATH };
 

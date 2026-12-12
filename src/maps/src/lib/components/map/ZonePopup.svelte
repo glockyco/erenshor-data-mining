@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ZoneWorldPosition } from '$lib/types/world-map';
+    import type { ZoneWorldPosition } from '#lib/types/world-map.ts';
     import PopupContainer from './PopupContainer.svelte';
     import ZonePopupContent from './popups/ZonePopupContent.svelte';
 

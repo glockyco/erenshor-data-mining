@@ -1,5 +1,5 @@
-import { getMapsDatabasePath } from '$lib/database-path.server';
-import { Repository } from '$lib/database.node';
+import { getMapsDatabasePath } from '#lib/database-path.server.ts';
+import { Repository } from '#lib/database.node.ts';
 
 export const prerender = true;
 

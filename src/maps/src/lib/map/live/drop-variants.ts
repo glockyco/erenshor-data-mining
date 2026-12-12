@@ -11,8 +11,8 @@
  * listed, and where candidates disagree on a chance the range is shown rather
  * than one endpoint, so nothing here asserts a number no variant actually has.
  */
-import type { CharacterDrop } from '$lib/map-markers';
-import type { ItemAcquisition } from '$lib/item-provenance';
+import type { CharacterDrop } from '#lib/map-markers.ts';
+import type { ItemAcquisition } from '#lib/item-provenance.ts';
 
 export interface AggregatedDrop {
 	itemName: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { serializeSelection, deserializeSelection, getSelectionBorderColor } from './selection';
-import { buildSearchIndex } from '$lib/map/search';
+import { buildSearchIndex } from '#lib/map/search/index.ts';
 import type { WorldEnemy } from './world-map';
 
 describe('serializeSelection', () => {

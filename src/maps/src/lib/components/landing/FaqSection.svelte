@@ -2,7 +2,7 @@
     import SectionHead from './SectionHead.svelte';
     import Icon from './Icon.svelte';
     import { line } from './icons';
-    import { FAQ_ITEMS, type FaqCategory } from '$lib/seo/faq';
+    import { FAQ_ITEMS, type FaqCategory } from '#lib/seo/faq.ts';
 
     // Two rendered clusters over the flat, category-ordered array. Each group
     // carries its items' global indices so the open-state array stays flat and

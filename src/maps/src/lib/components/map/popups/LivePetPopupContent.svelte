@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { EntityData } from '$lib/map/live/types';
+    import type { EntityData } from '#lib/map/live/types.ts';
 
     interface Props {
         entity: EntityData;

@@ -5,9 +5,9 @@
  * represents ALL spawn points across all zones where that character can appear.
  */
 
-import { mostNotableEnemyTier } from '$lib/map-markers';
-import type { UnlocatedEnemy } from '$lib/map-markers';
-import type { WorldEnemy, WorldTreasureLoc } from '$lib/types/world-map';
+import { mostNotableEnemyTier } from '#lib/map-markers.ts';
+import type { UnlocatedEnemy } from '#lib/map-markers.ts';
+import type { WorldEnemy, WorldTreasureLoc } from '#lib/types/world-map.ts';
 import type {
     SearchProvider,
     IndexEntry,

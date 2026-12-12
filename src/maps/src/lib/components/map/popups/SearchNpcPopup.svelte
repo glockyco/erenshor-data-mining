@@ -1,9 +1,9 @@
 <script lang="ts">
     import { SvelteMap } from 'svelte/reactivity';
-    import type { WorldNpc } from '$lib/types/world-map';
-    import { formatSpawnLevels, isFurnishingSpawn } from '$lib/map-markers';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
-    import CharacterPortrait from '$lib/components/map/CharacterPortrait.svelte';
+    import type { WorldNpc } from '#lib/types/world-map.ts';
+    import { formatSpawnLevels, isFurnishingSpawn } from '#lib/map-markers.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
+    import CharacterPortrait from '#lib/components/map/CharacterPortrait.svelte';
     import Crosshair from '@lucide/svelte/icons/crosshair';
 
     interface Props {

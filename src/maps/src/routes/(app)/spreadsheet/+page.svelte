@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Seo from '$lib/components/Seo.svelte';
-    import { breadcrumbJsonLd } from '$lib/seo/jsonld';
+    import Seo from '#lib/components/Seo.svelte';
+    import { breadcrumbJsonLd } from '#lib/seo/jsonld.ts';
 
     const sheets = [
         {

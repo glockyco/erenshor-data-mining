@@ -683,14 +683,19 @@ def test_static_leaf_reports_all_checks_when_one_fails(tmp_path: Path, monkeypat
     ]
     assert result.result_counts == {"commands": 4, "completed_commands": 4}
 
+
+def test_maps_leaf_runs_prerender_after_diagnostics(tmp_path: Path, monkeypatch: Any) -> None:
     source = tmp_path / "maps"
     monkeypatch.setitem(test._PREFLIGHTS, "maps", lambda _ctx: _passing_preflight())
     calls: list[tuple[tuple[str, ...], Path]] = []
-    barrier = Barrier(4)
+    barrier = Barrier(3)
     call_lock = Lock()
 
     def fake_run_process(argv: Sequence[str], cwd: Path) -> Any:
-        barrier.wait(timeout=5)
+        if argv[-1] == "test:e2e":
+            assert (("pnpm", "run", "check"), source) in calls
+        else:
+            barrier.wait(timeout=5)
         with call_lock:
             calls.append((tuple(argv), cwd))
         return test._CommandResult(tuple(argv), cwd, 0, 0.125)

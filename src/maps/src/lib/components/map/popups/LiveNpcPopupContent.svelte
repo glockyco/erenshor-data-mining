@@ -1,10 +1,10 @@
 <script lang="ts">
-    import type { EntityData } from '$lib/map/live/types';
-    import { resolveLiveEncounterTier, type EnemyTier } from '$lib/map-markers';
-    import { liveState } from '$lib/map/live/stores.svelte';
-    import { aggregateDropVariants, type AggregatedDrop } from '$lib/map/live/drop-variants';
-    import { resolveLiveCandidates, type CharacterDetails } from '$lib/map/character-details';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
+    import type { EntityData } from '#lib/map/live/types.ts';
+    import { resolveLiveEncounterTier, type EnemyTier } from '#lib/map-markers.ts';
+    import { liveState } from '#lib/map/live/stores.svelte.ts';
+    import { aggregateDropVariants, type AggregatedDrop } from '#lib/map/live/drop-variants.ts';
+    import { resolveLiveCandidates, type CharacterDetails } from '#lib/map/character-details.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
 
     interface Props {
         entity: EntityData;

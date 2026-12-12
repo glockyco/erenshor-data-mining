@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { CharacterDrop } from '$lib/map-markers';
-import { acquisition, condition, location } from '$lib/testing/item-provenance';
+import type { CharacterDrop } from '#lib/map-markers.ts';
+import { acquisition, condition, location } from '#lib/testing/item-provenance.ts';
 import { aggregateDropVariants } from './drop-variants';
 
 function drop(itemName: string, probability: number, copy: string, itemKey = `item:${itemName}`): CharacterDrop {

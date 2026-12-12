@@ -10,11 +10,11 @@
         type IndexEntry,
         type SearchResponse,
         type SearchCategory
-    } from '$lib/map/search';
-    import { splitByMatchRange, type TextSegment } from '$lib/map/search/match-highlight';
-    import { resolveLiveEncounterTier, type EnemyTier } from '$lib/map-markers';
-    import type { EntityData } from '$lib/map/live/types';
-    import * as Drawer from '$lib/components/ui/drawer';
+    } from '#lib/map/search/index.ts';
+    import { splitByMatchRange, type TextSegment } from '#lib/map/search/match-highlight.ts';
+    import { resolveLiveEncounterTier, type EnemyTier } from '#lib/map-markers.ts';
+    import type { EntityData } from '#lib/map/live/types.ts';
+    import * as Drawer from '#lib/components/ui/drawer/index.ts';
     import Skull from '@lucide/svelte/icons/skull';
     import User from '@lucide/svelte/icons/user';
     import Vault from '@lucide/svelte/icons/vault';

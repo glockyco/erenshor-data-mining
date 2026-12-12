@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { WorldZoneLine } from '$lib/types/world-map';
+    import type { WorldZoneLine } from '#lib/types/world-map.ts';
 
     interface Props {
         marker: WorldZoneLine;

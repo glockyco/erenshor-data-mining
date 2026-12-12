@@ -5,7 +5,7 @@
  * ALL spawn points across all zones where that character can appear.
  */
 
-import type { WorldNpc } from '$lib/types/world-map';
+import type { WorldNpc } from '#lib/types/world-map.ts';
 import type {
     SearchProvider,
     IndexEntry,

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { emptySearchResponse, searchResultCategory, type SearchMatch, type SearchResponse } from '$lib/map/search';
+import { emptySearchResponse, searchResultCategory, type SearchMatch, type SearchResponse } from '#lib/map/search/index.ts';
 import { computeChipCounts, formatChipCount, getAvailableCategories } from './search-chips';
 
 function responseFor(matches: SearchMatch[]): SearchResponse {

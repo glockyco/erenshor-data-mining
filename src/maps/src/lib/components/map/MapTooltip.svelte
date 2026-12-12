@@ -8,16 +8,16 @@
         WorldTeleport,
         WorldSecretPassage,
         WorldAchievementTrigger
-    } from '$lib/types/world-map';
-    import type { Selection } from '$lib/types/selection';
-    import type { EntityData } from '$lib/map/live/types';
-    import { getSelectionBorderColor } from '$lib/types/selection';
-    import { calculateTooltipPosition } from '$lib/utils/tooltip';
+    } from '#lib/types/world-map.ts';
+    import type { Selection } from '#lib/types/selection.ts';
+    import type { EntityData } from '#lib/map/live/types.ts';
+    import { getSelectionBorderColor } from '#lib/types/selection.ts';
+    import { calculateTooltipPosition } from '#lib/utils/tooltip.ts';
     import {
         compareEncounterTier,
         resolveLiveEncounterTier,
         type EnemyTier
-    } from '$lib/map-markers';
+    } from '#lib/map-markers.ts';
     import TreasureEncounterContent from './TreasureEncounterContent.svelte';
 
     interface Props {

@@ -6,14 +6,14 @@
   bottom-right at every width.
 -->
 <script lang="ts">
-    import { OTHER_COMPENDIUMS, compendiumIconUrl } from '$lib/compendiums';
+    import { OTHER_COMPENDIUMS, compendiumIconUrl } from '#lib/compendiums.ts';
     import {
         compareFreshness,
         isNotablyStale,
         type BuildFeed,
         type BuildProvenance,
         type Freshness
-    } from '$lib/steam-builds';
+    } from '#lib/steam-builds.ts';
 
     // Null whenever the export did not record a build. An honest older date is
     // fine for a reference tool; a fabricated "updated today" is not, so the

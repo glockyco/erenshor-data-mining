@@ -6,8 +6,8 @@
         WorldTeleport,
         WorldSecretPassage,
         WorldAchievementTrigger
-    } from '$lib/types/world-map';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
+    } from '#lib/types/world-map.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
     import TreasureEncounterContent from '../TreasureEncounterContent.svelte';
 
     interface Props {

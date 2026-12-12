@@ -1,7 +1,7 @@
 /**
  * World map types - adds positioning to database markers.
  *
- * Import marker types directly from '$lib/map-markers' for the base types.
+ * Import marker types directly from '#lib/map-markers.ts' for the base types.
  * Use WorldMarker<T> or the shorthand types for world-positioned markers.
  */
 
@@ -21,10 +21,10 @@ import type {
     WaterMarker,
     WishingWellMarker,
     ZoneLineMarker
-} from '$lib/map-markers';
+} from '#lib/map-markers.ts';
 
 // Re-export types for popup generation
-export type { SpawnCharacter, MovementData, ItemSourceRow } from '$lib/map-markers';
+export type { SpawnCharacter, MovementData, ItemSourceRow } from '#lib/map-markers.ts';
 
 // =============================================================================
 // World Positioning

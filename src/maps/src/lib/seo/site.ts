@@ -33,9 +33,8 @@ export const DEFAULT_OG_IMAGE_ALT =
 /**
  * Compute the absolute canonical URL for a page path.
  *
- * Accepts both `/foo` and `foo`. The site uses default trailingSlash='never'
- * (see `svelte.config.js`), so canonical URLs strip trailing slashes on
- * non-root paths; the root maps to `${SITE_URL}/`.
+ * Accepts both `/foo` and `foo`. Non-root URLs have no trailing slash,
+ * matching the site's prerendered routes. The root maps to `${SITE_URL}/`.
  */
 export function canonicalUrl(path: string): string {
     // Strip query strings and hash fragments so view-state params (?sel, #frag)

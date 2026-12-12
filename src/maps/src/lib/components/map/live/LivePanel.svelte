@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { liveConnection, liveState } from '$lib/map/live';
+    import { liveConnection, liveState } from '#lib/map/live/index.ts';
     import QrCode from './QrCode.svelte';
 
     interface Props {

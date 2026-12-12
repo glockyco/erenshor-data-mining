@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { WorldWater } from '$lib/types/world-map';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
+    import type { WorldWater } from '#lib/types/world-map.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
 
     interface Props {
         marker: WorldWater;

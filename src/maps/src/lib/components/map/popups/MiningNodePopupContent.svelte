@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { WorldMiningNode } from '$lib/types/world-map';
-    import WikiLink from '$lib/components/map/WikiLink.svelte';
+    import type { WorldMiningNode } from '#lib/types/world-map.ts';
+    import WikiLink from '#lib/components/map/WikiLink.svelte';
 
     interface Props {
         marker: WorldMiningNode;

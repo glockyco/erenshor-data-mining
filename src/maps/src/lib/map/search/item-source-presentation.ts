@@ -6,9 +6,9 @@
  * conditions hold for every location it lists. Reliquary rooms differ only in the
  * furnishing they need, so copies that differ only there share one row and one condition.
  */
-import { conditionPhrases, playerLevelPhrase, type ProvenanceCondition, type ProvenanceLocation } from '$lib/item-provenance';
-import type { EncounterTier } from '$lib/map-markers';
-import type { WorldItemBag, WorldMiningNode, WorldTreasureLoc, WorldWater, WorldZoneLine } from '$lib/types/world-map';
+import { conditionPhrases, playerLevelPhrase, type ProvenanceCondition, type ProvenanceLocation } from '#lib/item-provenance.ts';
+import type { EncounterTier } from '#lib/map-markers.ts';
+import type { WorldItemBag, WorldMiningNode, WorldTreasureLoc, WorldWater, WorldZoneLine } from '#lib/types/world-map.ts';
 import type { AnySourceMarker, AnySpawnMarker, ItemSearchProvider, ResolvedItemSource } from './item-source-provider';
 
 export interface PresentedCharacter {

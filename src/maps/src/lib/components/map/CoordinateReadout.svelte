@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { CursorCoordinates } from '$lib/map/cursor-coordinates';
-    import { formatCursorCoordinates } from '$lib/map/cursor-coordinates';
+    import type { CursorCoordinates } from '#lib/map/cursor-coordinates.ts';
+    import { formatCursorCoordinates } from '#lib/map/cursor-coordinates.ts';
 
     interface Props {
         coordinates: CursorCoordinates | null;

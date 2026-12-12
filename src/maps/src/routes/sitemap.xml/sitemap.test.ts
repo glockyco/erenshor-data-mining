@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { GET } from './+server';
-import { MAPS } from '$lib/maps';
-import { SITE_URL } from '$lib/seo/site';
+import { MAPS } from '#lib/maps.ts';
+import { SITE_URL } from '#lib/seo/site.ts';
 
 const staticRoutes = ['/', '/map', '/zone-maps', '/adventure-guide', '/mod', '/spreadsheet'];
 

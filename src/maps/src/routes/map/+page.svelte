@@ -1,32 +1,32 @@
 <script lang="ts">
-    import { browser } from '$app/environment';
-    import Seo from '$lib/components/Seo.svelte';
-    import { breadcrumbJsonLd, videoGameJsonLd, webApplicationJsonLd } from '$lib/seo/jsonld';
+    import { browser } from '$app/env';
+    import Seo from '#lib/components/Seo.svelte';
+    import { breadcrumbJsonLd, videoGameJsonLd, webApplicationJsonLd } from '#lib/seo/jsonld.ts';
     import { tick, untrack } from 'svelte';
-    import { INITIAL_VIEW_STATE, ICON_SIZE, SIDEBAR_WIDTH } from '$lib/map/config';
+    import { INITIAL_VIEW_STATE, ICON_SIZE, SIDEBAR_WIDTH } from '#lib/map/config.ts';
     import {
         flyTo,
         flyToBounds,
         computeBoundsView,
         computePointView,
         type ComputedView
-    } from '$lib/map/flyto';
-    import { createIconAtlas, type IconAtlasResult } from '$lib/map/icons';
-    import { transformEntityToWorld } from '$lib/map/coordinate-transform';
+    } from '#lib/map/flyto.ts';
+    import { createIconAtlas, type IconAtlasResult } from '#lib/map/icons.ts';
+    import { transformEntityToWorld } from '#lib/map/coordinate-transform.ts';
     import {
         createLayers,
         BACKDROP_WIDTH,
         BACKDROP_HEIGHT,
         type CreateLayersParams
-    } from '$lib/map/layers';
-    import ScaleBar from '$lib/components/map/ScaleBar.svelte';
-    import CoordinateReadout from '$lib/components/map/CoordinateReadout.svelte';
-    import { computeScaleBarState, type ScaleBarState } from '$lib/map/scale-bar';
+    } from '#lib/map/layers.ts';
+    import ScaleBar from '#lib/components/map/ScaleBar.svelte';
+    import CoordinateReadout from '#lib/components/map/CoordinateReadout.svelte';
+    import { computeScaleBarState, type ScaleBarState } from '#lib/map/scale-bar.ts';
     import {
         findWorldCursorCoordinates,
         type CursorCoordinates
-    } from '$lib/map/cursor-coordinates';
-    import { liveConnection, liveState, type EntityData } from '$lib/map/live';
+    } from '#lib/map/cursor-coordinates.ts';
+    import { liveConnection, liveState, type EntityData } from '#lib/map/live/index.ts';
     import {
         createDebugStore,
         getEffectiveZones,
@@ -40,14 +40,14 @@
         copyToClipboard,
         downloadJson,
         type DragInfo
-    } from '$lib/map/debug';
+    } from '#lib/map/debug/index.ts';
     import {
         urlManager,
         parseUrlState,
         getNormalizedSearch,
         type UrlStateParams
-    } from '$lib/map/url-state';
-    import { parseLayerVisibility } from '$lib/map/layer-url';
+    } from '#lib/map/url-state.ts';
+    import { parseLayerVisibility } from '#lib/map/layer-url.ts';
     import {
         DEFAULT_LAYER_VISIBILITY,
         type LayerVisibility,
@@ -55,29 +55,29 @@
         type ZoneWorldPosition,
         type WorldEnemy,
         type WorldNpc
-    } from '$lib/types/world-map';
-    import type { Selection } from '$lib/types/selection';
+    } from '#lib/types/world-map.ts';
+    import type { Selection } from '#lib/types/selection.ts';
     import {
         getSelectionPosition,
         getSelectionZone,
         serializeSelection,
         deserializeSelection
-    } from '$lib/types/selection';
-    import { buildEncounterTierByName } from '$lib/map-markers';
-    import { indexCharacterDetails } from '$lib/map/character-details';
-    import { MAP_EVENT_RECOGNIZER_OPTIONS } from '$lib/map/interaction';
-    import { buildSearchIndex, resolveHighlight, type SearchResult } from '$lib/map/search';
-    import * as Drawer from '$lib/components/ui/drawer';
-    import MapSidebar from '$lib/components/map/MapSidebar.svelte';
-    import MapTooltip from '$lib/components/map/MapTooltip.svelte';
-    import MapPopup from '$lib/components/map/MapPopup.svelte';
-    import MapSearch from '$lib/components/map/MapSearch.svelte';
+    } from '#lib/types/selection.ts';
+    import { buildEncounterTierByName } from '#lib/map-markers.ts';
+    import { indexCharacterDetails } from '#lib/map/character-details.ts';
+    import { MAP_EVENT_RECOGNIZER_OPTIONS } from '#lib/map/interaction.ts';
+    import { buildSearchIndex, resolveHighlight, type SearchResult } from '#lib/map/search/index.ts';
+    import * as Drawer from '#lib/components/ui/drawer/index.ts';
+    import MapSidebar from '#lib/components/map/MapSidebar.svelte';
+    import MapTooltip from '#lib/components/map/MapTooltip.svelte';
+    import MapPopup from '#lib/components/map/MapPopup.svelte';
+    import MapSearch from '#lib/components/map/MapSearch.svelte';
     import Eye from '@lucide/svelte/icons/eye';
-    import LiveButton from '$lib/components/map/live/LiveButton.svelte';
-    import LivePanel from '$lib/components/map/live/LivePanel.svelte';
-    import { ScreenWakeLock } from '$lib/map/live/wake-lock';
+    import LiveButton from '#lib/components/map/live/LiveButton.svelte';
+    import LivePanel from '#lib/components/map/live/LivePanel.svelte';
+    import { ScreenWakeLock } from '#lib/map/live/wake-lock.ts';
     import type { PageData } from './$types';
-    import { hydrateItemSourcePageData } from '$lib/item-source-page-data';
+    import { hydrateItemSourcePageData } from '#lib/item-source-page-data.ts';
 
     let { data: pageData }: { data: PageData } = $props();
     const data = $derived(hydrateItemSourcePageData(pageData));

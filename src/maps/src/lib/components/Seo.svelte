@@ -19,7 +19,7 @@
         SITE_NAME,
         absoluteUrl,
         canonicalUrl
-    } from '$lib/seo/site';
+    } from '#lib/seo/site.ts';
 
     interface Props {
         /** `<title>`. Should already include the brand suffix per page conventions. */

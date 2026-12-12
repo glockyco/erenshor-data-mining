@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { GAME_VERSION_PATH } from '$lib/game-version';
+import { GAME_VERSION_PATH } from '#lib/game-version.ts';
 
 /**
  * The two hostnames are served by two Cloudflare services with deliberately

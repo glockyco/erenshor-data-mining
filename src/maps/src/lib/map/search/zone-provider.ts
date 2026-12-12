@@ -6,7 +6,7 @@
  * point highlights.
  */
 
-import type { ZoneWorldPosition } from '$lib/types/world-map';
+import type { ZoneWorldPosition } from '#lib/types/world-map.ts';
 import type { SearchProvider, IndexEntry, ResolvedHighlight, SearchResult } from './types';
 
 export class ZoneSearchProvider implements SearchProvider {

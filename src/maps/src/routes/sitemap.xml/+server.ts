@@ -1,5 +1,5 @@
-import { MAPS } from '$lib/maps';
-import { SITE_URL } from '$lib/seo/site';
+import { MAPS } from '#lib/maps.ts';
+import { SITE_URL } from '#lib/seo/site.ts';
 
 export const prerender = true;
 

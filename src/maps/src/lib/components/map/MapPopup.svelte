@@ -5,10 +5,10 @@
         WorldZoneLine,
         WorldMiningNode,
         WorldWater
-    } from '$lib/types/world-map';
-    import type { Selection } from '$lib/types/selection';
-    import { getSelectionBorderColor } from '$lib/types/selection';
-    import { itemResultSummaryParts, type SearchIndex } from '$lib/map/search';
+    } from '#lib/types/world-map.ts';
+    import type { Selection } from '#lib/types/selection.ts';
+    import { getSelectionBorderColor } from '#lib/types/selection.ts';
+    import { itemResultSummaryParts, type SearchIndex } from '#lib/map/search/index.ts';
     import PopupContainer from './PopupContainer.svelte';
     import SpawnPointPopupContent from './popups/SpawnPointPopupContent.svelte';
     import CollocatedSpawnPopupContent from './popups/CollocatedSpawnPopupContent.svelte';
@@ -26,9 +26,9 @@
     import SearchNpcPopup from './popups/SearchNpcPopup.svelte';
     import SearchItemPopup from './popups/SearchItemPopup.svelte';
     import SearchNotFoundContent from './popups/SearchNotFoundContent.svelte';
-    import { resolveLiveEncounterTier, type EnemyTier } from '$lib/map-markers';
-    import { presentItemSources } from '$lib/map/search/item-source-presentation';
-    import type { CharacterDetails } from '$lib/map/character-details';
+    import { resolveLiveEncounterTier, type EnemyTier } from '#lib/map-markers.ts';
+    import { presentItemSources } from '#lib/map/search/item-source-presentation.ts';
+    import type { CharacterDetails } from '#lib/map/character-details.ts';
 
     interface Props {
         selection: Selection;

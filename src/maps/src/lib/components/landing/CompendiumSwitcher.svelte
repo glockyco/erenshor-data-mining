@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
     import { afterNavigate } from '$app/navigation';
-    import { COMPENDIUMS, THIS_COMPENDIUM, compendiumIconUrl } from '$lib/compendiums';
+    import { COMPENDIUMS, THIS_COMPENDIUM, compendiumIconUrl } from '#lib/compendiums.ts';
 
     let open = $state(false);
     let root = $state<HTMLElement>();

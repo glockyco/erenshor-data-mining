@@ -5,8 +5,8 @@
  * implements a provider that builds index entries and resolves highlights.
  */
 
-import type { EnemyTier } from '$lib/map-markers';
-import type { ZoneWorldPosition } from '$lib/types/world-map';
+import type { EnemyTier } from '#lib/map-markers.ts';
+import type { ZoneWorldPosition } from '#lib/types/world-map.ts';
 
 // =============================================================================
 // Search Results (discriminated union — one variant per searchable type)
