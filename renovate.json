@@ -90,6 +90,12 @@
       ]
     },
     {
+      "description": "TypeScript 7.0 ships no compiler API. svelte-check fails on startup and typescript-eslint rejects the version. Remove this rule when both tools support the TypeScript 7 compiler API: https://github.com/typescript-eslint/typescript-eslint/issues/10940",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0 || >=7.1.0"
+    },
+    {
       "description": "Group deck.gl and the luma.gl packages it renders with, released as one suite",
       "groupName": "deck.gl",
       "matchManagers": ["npm"],
