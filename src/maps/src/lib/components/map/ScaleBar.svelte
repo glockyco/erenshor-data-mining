@@ -50,8 +50,7 @@
         height: 16px;
         min-width: 1px;
         color: #f8fafc;
-        filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.95))
-            drop-shadow(0 0 2px rgb(0 0 0 / 0.85));
+        filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.95)) drop-shadow(0 0 2px rgb(0 0 0 / 0.85));
     }
 
     .scale-rule::before,

@@ -20,11 +20,7 @@
     );
 </script>
 
-<div
-    class="flex items-center gap-1.5 px-2 py-1.5"
-    role="group"
-    aria-label="Filter by category"
->
+<div class="flex items-center gap-1.5 px-2 py-1.5" role="group" aria-label="Filter by category">
     {#each visibleChips as chip (chip.key)}
         {@const count = counts.get(chip.key) ?? { visible: 0, total: 0, hasMore: false }}
         {@const isActive = activeCategory === chip.key}

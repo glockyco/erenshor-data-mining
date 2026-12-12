@@ -16,9 +16,13 @@
 
     let { name, markers, onHoverSpawn, onFocusSpawn, onFocusAll }: Props = $props();
     const portraitHashes = $derived(
-        [...new Set(markers.flatMap((marker) =>
-            marker.characters.filter((c) => c.name === name).map((c) => c.portraitHash)
-        ))].filter((hash): hash is string => hash !== null)
+        [
+            ...new Set(
+                markers.flatMap((marker) =>
+                    marker.characters.filter((c) => c.name === name).map((c) => c.portraitHash)
+                )
+            )
+        ].filter((hash): hash is string => hash !== null)
     );
 
     // Overall level (across all characters on all matching markers)
@@ -149,7 +153,12 @@
                                         <span class="text-zinc-300">{getFurniture(marker)}</span>
                                         <span>·</span>
                                     {/if}
-                                    <span>{formatRespawnTime(marker.spawnDelay, !!getSpawnSource(marker))} respawn</span>
+                                    <span>
+                                        {formatRespawnTime(
+                                            marker.spawnDelay,
+                                            !!getSpawnSource(marker)
+                                        )} respawn
+                                    </span>
                                     {#if marker.isNightSpawn}
                                         <span
                                             class="rounded px-1 py-0.5 text-[10px]

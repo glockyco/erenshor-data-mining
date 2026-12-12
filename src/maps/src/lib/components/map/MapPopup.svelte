@@ -179,7 +179,9 @@
                     if (r.spawnCount === 0) {
                         parts.push('Location unknown');
                     } else {
-                        parts.push(`${r.spawnCount} ${r.locationKind === 'dig-site' ? 'dig site' : 'spawn'}${r.spawnCount !== 1 ? 's' : ''}`);
+                        parts.push(
+                            `${r.spawnCount} ${r.locationKind === 'dig-site' ? 'dig site' : 'spawn'}${r.spawnCount !== 1 ? 's' : ''}`
+                        );
                         parts.push(`${r.zoneCount} zone${r.zoneCount !== 1 ? 's' : ''}`);
                     }
                     return parts.join(' \u2022 ');
@@ -274,7 +276,10 @@
         if (selection?.type !== 'search' || selection.result.type !== 'item' || !searchIndex)
             return [];
         const provider = searchIndex.itemProvider;
-        return presentItemSources(provider.getSourcesForItem(selection.result.itemStableKey), provider.startingClassCount);
+        return presentItemSources(
+            provider.getSourcesForItem(selection.result.itemStableKey),
+            provider.startingClassCount
+        );
     });
 </script>
 
@@ -294,7 +299,13 @@
         {onFocus}
     >
         {#if result.type === 'enemy' && searchTreasureSites.length > 0}
-            <SearchTreasurePopup name={result.name} sites={searchTreasureSites} {onHoverSpawn} {onSelectSpawn} {onFocusAll} />
+            <SearchTreasurePopup
+                name={result.name}
+                sites={searchTreasureSites}
+                {onHoverSpawn}
+                {onSelectSpawn}
+                {onFocusAll}
+            />
         {:else if result.type === 'enemy'}
             <SearchEnemyPopup
                 name={result.name}
@@ -314,7 +325,7 @@
             />
         {:else if result.type === 'item'}
             <SearchItemPopup
-                result={result}
+                {result}
                 sources={searchItemSources}
                 {onHoverSpawn}
                 {onFocusSpawn}
@@ -358,7 +369,11 @@
         {:else if selection.entity.entityType === 'pet'}
             <LivePetPopupContent entity={selection.entity} />
         {:else}
-            <LiveNpcPopupContent entity={selection.entity} {encounterTierByName} {characterDetails} />
+            <LiveNpcPopupContent
+                entity={selection.entity}
+                {encounterTierByName}
+                {characterDetails}
+            />
         {/if}
         {#snippet footer()}
             {zoneName}

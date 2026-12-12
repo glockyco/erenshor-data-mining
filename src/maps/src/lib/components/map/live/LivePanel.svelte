@@ -61,7 +61,12 @@
             class:border-cyan-500={checked}
         >
             {#if checked}
-                <svg class="h-3 w-3 text-white" viewBox="0 0 12 12" fill="none" stroke="currentColor">
+                <svg
+                    class="h-3 w-3 text-white"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                >
                     <path
                         d="M2 6l3 3 5-6"
                         stroke-width="2"

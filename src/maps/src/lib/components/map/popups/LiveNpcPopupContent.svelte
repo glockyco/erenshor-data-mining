@@ -47,7 +47,13 @@
     <div class="flex items-center justify-between">
         {#if entity.entityType === 'npc_enemy'}
             <span class="rounded px-1.5 py-0.5 text-xs {getTierClass()}">
-                {tier === 'boss' ? 'Boss' : tier === 'elite' ? 'Elite' : tier === 'chest' ? 'Chest' : 'Enemy'}
+                {tier === 'boss'
+                    ? 'Boss'
+                    : tier === 'elite'
+                      ? 'Elite'
+                      : tier === 'chest'
+                        ? 'Chest'
+                        : 'Enemy'}
             </span>
         {:else}
             <div></div>

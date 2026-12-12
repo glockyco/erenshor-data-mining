@@ -72,7 +72,9 @@
                 <div class="links">
                     {#each group.links as l (l.href)}
                         <a class="link" href={l.href}>
-                            <span class="ic"><Icon paths={l.icon} stroke class="block h-[19px] w-[19px]" /></span>
+                            <span class="ic">
+                                <Icon paths={l.icon} stroke class="block h-[19px] w-[19px]" />
+                            </span>
                             <div>
                                 <h4>{l.title}</h4>
                                 <p>{l.desc}</p>

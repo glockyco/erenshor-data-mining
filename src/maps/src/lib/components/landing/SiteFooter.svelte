@@ -156,17 +156,23 @@
                 <p>
                     Game data from <time
                         datetime={provenance.buildPublishedAt}
-                        title="Steam build {provenance.gameBuildId}">{buildDate}</time
-                    >{#if ageLabel}&nbsp;<span class="whitespace-nowrap">({ageLabel})</span
-                        >{/if}{#if freshnessLabel}&nbsp;<span
+                        title="Steam build {provenance.gameBuildId}"
+                    >
+                        {buildDate}
+                    </time>{#if ageLabel}&nbsp;<span class="whitespace-nowrap">
+                            ({ageLabel})
+                        </span>{/if}{#if freshnessLabel}&nbsp;<span
                             class={notablyStale ? 'text-accent' : 'text-muted'}
-                            >&middot; {#if freshness?.latest}<a
+                        >
+                            &middot; {#if freshness?.latest}<a
                                     class="freshness"
                                     href={freshness.latest.url}
                                     rel="noreferrer"
-                                    title={freshness.latest.notesTitle}>{freshnessLabel}</a
-                                >{:else}{freshnessLabel}{/if}</span
-                        >{/if}
+                                    title={freshness.latest.notesTitle}
+                                >
+                                    {freshnessLabel}
+                                </a>{:else}{freshnessLabel}{/if}
+                        </span>{/if}
                 </p>
             {/if}
             <p>Erenshor Maps. A fan project, not affiliated with Burgee Media.</p>

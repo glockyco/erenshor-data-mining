@@ -13,11 +13,11 @@
         </p>
         <div class="cta">
             <a class="btn primary" href="/map">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    ><path
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
                         d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3A1 1 0 0021 18.4V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"
-                    /></svg
-                >
+                    />
+                </svg>
                 Open the world map
             </a>
             <a class="btn secondary" href="#tools">Browse all tools</a>

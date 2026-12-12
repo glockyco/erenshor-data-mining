@@ -4,7 +4,11 @@
     import type { CharacterDetails } from '$lib/map/character-details';
     import WikiLink from '$lib/components/map/WikiLink.svelte';
     import CharacterPortrait from '$lib/components/map/CharacterPortrait.svelte';
-    import { markerConditions, type ItemAcquisition, type ProvenanceCondition } from '$lib/item-provenance';
+    import {
+        markerConditions,
+        type ItemAcquisition,
+        type ProvenanceCondition
+    } from '$lib/item-provenance';
 
     interface Props {
         marker: WorldEnemy | WorldNpc;
@@ -29,8 +33,13 @@
 
     /** Conditions of this character's items here. Its furnishing line above already names the set its room needs. */
     function itemConditions(char: SpawnCharacter, facts: ItemAcquisition[]) {
-        return markerConditions(facts, marker.stableKey, (fact) => characterDetails.referenceNamesByAcquisition.get(fact.source_key) ?? {},
-            (atom: ProvenanceCondition) => char.furniture !== null && atom.predicate === 'room_furnished');
+        return markerConditions(
+            facts,
+            marker.stableKey,
+            (fact) => characterDetails.referenceNamesByAcquisition.get(fact.source_key) ?? {},
+            (atom: ProvenanceCondition) =>
+                char.furniture !== null && atom.predicate === 'room_furnished'
+        );
     }
 
     // Format spawn chance (0-100 range from database)
@@ -57,7 +66,9 @@
     }
 
     const sortedCharacters = $derived(
-        [...marker.characters].sort((a, b) => compareEncounterTier(a.encounterTier, b.encounterTier))
+        [...marker.characters].sort((a, b) =>
+            compareEncounterTier(a.encounterTier, b.encounterTier)
+        )
     );
 </script>
 
@@ -89,12 +100,12 @@
             {#if marker.worldPatrolWaypoints && marker.worldPatrolWaypoints.length > 0}
                 <div class="flex items-center gap-1.5">
                     <span class="inline-block w-2 h-2 rounded-full bg-yellow-400"></span>
-                    <span
-                        >Patrols {marker.worldPatrolWaypoints.length} waypoints{marker.movement
+                    <span>
+                        Patrols {marker.worldPatrolWaypoints.length} waypoints{marker.movement
                             ?.loopPatrol
                             ? ' (loops)'
-                            : ''}</span
-                    >
+                            : ''}
+                    </span>
                 </div>
             {/if}
         </div>
@@ -104,7 +115,10 @@
     <div class="space-y-3">
         {#each sortedCharacters as char (char.stableKey)}
             {@const drops = (characterDetails.drops.get(char.stableKey) ?? []).filter((drop) =>
-                drop.provenance.locations.some((location) => location.marker_stable_key === marker.stableKey))}
+                drop.provenance.locations.some(
+                    (location) => location.marker_stable_key === marker.stableKey
+                )
+            )}
             <div class="rounded bg-zinc-800 p-3">
                 {#if char.portraitHash}
                     <div class="mb-2">
@@ -126,8 +140,10 @@
                                         class="text-blue-400 hover:underline"
                                         href="https://erenshor.wiki.gg/wiki/{encodeURIComponent(
                                             char.furniture.wikiPageName
-                                        )}">{char.furniture.name}</a
+                                        )}"
                                     >
+                                        {char.furniture.name}
+                                    </a>
                                 {:else}{char.furniture.name}{/if} in this room
                             </div>
                         {/if}
@@ -139,15 +155,25 @@
                                         class="text-blue-400 hover:underline"
                                         href="https://erenshor.wiki.gg/wiki/{encodeURIComponent(
                                             char.requiresAlive.wikiPageName
-                                        )}">{char.requiresAlive.name}</a
+                                        )}"
                                     >
+                                        {char.requiresAlive.name}
+                                    </a>
                                 {:else}{char.requiresAlive.name}{/if} is alive
                             </div>
                         {/if}
                     </div>
                     <div class="flex flex-col items-end gap-1 shrink-0">
                         <span class="rounded px-1.5 py-0.5 text-xs {getTierClass(char)}">
-                            {char.encounterTier === 'npc' ? 'NPC' : char.encounterTier === 'boss' ? 'Boss' : char.encounterTier === 'elite' ? 'Elite' : char.encounterTier === 'chest' ? 'Chest' : 'Enemy'}
+                            {char.encounterTier === 'npc'
+                                ? 'NPC'
+                                : char.encounterTier === 'boss'
+                                  ? 'Boss'
+                                  : char.encounterTier === 'elite'
+                                    ? 'Elite'
+                                    : char.encounterTier === 'chest'
+                                      ? 'Chest'
+                                      : 'Enemy'}
                         </span>
                         <WikiLink pageName={char.wikiPageName} />
                     </div>
@@ -155,10 +181,17 @@
 
                 <!-- Vendor Items -->
                 {#if char.isVendor}
-                    {@const items = (characterDetails.vendorItems.get(char.stableKey) ?? []).filter((item) =>
-                        item.provenance.locations.some((location) => location.marker_stable_key === marker.stableKey))}
+                    {@const items = (characterDetails.vendorItems.get(char.stableKey) ?? []).filter(
+                        (item) =>
+                            item.provenance.locations.some(
+                                (location) => location.marker_stable_key === marker.stableKey
+                            )
+                    )}
                     {#if items.length > 0}
-                        {@const terms = itemConditions(char, items.map((item) => item.provenance))}
+                        {@const terms = itemConditions(
+                            char,
+                            items.map((item) => item.provenance)
+                        )}
                         <div class="mt-2 border-t border-zinc-700 pt-2">
                             <div class="text-xs text-zinc-500 uppercase tracking-wide mb-1">
                                 Sells
@@ -169,9 +202,9 @@
                             <div class="space-y-0.5">
                                 {#each items as item (item.provenance.source_key)}
                                     <div class="flex justify-between text-xs">
-                                        <span class="text-zinc-300 truncate min-w-0"
-                                            >{item.name}</span
-                                        >
+                                        <span class="text-zinc-300 truncate min-w-0">
+                                            {item.name}
+                                        </span>
                                         <span class="text-zinc-500 shrink-0 ml-2">
                                             {formatPrice(item.price)} gold
                                         </span>
@@ -187,11 +220,12 @@
 
                 <!-- Drops -->
                 {#if drops.length > 0}
-                    {@const terms = itemConditions(char, drops.map((drop) => drop.provenance))}
+                    {@const terms = itemConditions(
+                        char,
+                        drops.map((drop) => drop.provenance)
+                    )}
                     <div class="mt-2 border-t border-zinc-700 pt-2">
-                        <div class="text-xs text-zinc-500 uppercase tracking-wide mb-1">
-                            Drops
-                        </div>
+                        <div class="text-xs text-zinc-500 uppercase tracking-wide mb-1">Drops</div>
                         {#each terms.shared as line (line)}
                             <div class="text-xs text-zinc-400">{line}</div>
                         {/each}
@@ -199,9 +233,9 @@
                             {#each drops as drop (drop.provenance.source_key)}
                                 <div class="flex justify-between text-xs">
                                     <span class="text-zinc-300">{drop.itemName}</span>
-                                    <span class="text-zinc-500"
-                                        >{formatDropChance(drop.dropProbability)}</span
-                                    >
+                                    <span class="text-zinc-500">
+                                        {formatDropChance(drop.dropProbability)}
+                                    </span>
                                 </div>
                                 {#each terms.own.get(drop.provenance.source_key) ?? [] as line (line)}
                                     <div class="text-xs text-zinc-500">{line}</div>

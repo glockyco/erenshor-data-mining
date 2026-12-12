@@ -88,8 +88,10 @@
                                 fill="none"
                                 stroke="currentColor"
                                 stroke-width="2.5"
-                                aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg
+                                aria-hidden="true"
                             >
+                                <path d="m5 12 5 5 9-10" />
+                            </svg>
                         {/if}
                     </a>
                 </li>

@@ -188,9 +188,9 @@
                 >
                     <!-- eslint-enable svelte/no-navigation-without-resolve -->
                     <span class="text-2xl mr-3">{sheet.icon}</span>
-                    <span class="font-semibold text-purple-200 group-hover:text-pink-200"
-                        >{sheet.name}</span
-                    >
+                    <span class="font-semibold text-purple-200 group-hover:text-pink-200">
+                        {sheet.name}
+                    </span>
                 </a>
             {/each}
         </div>
