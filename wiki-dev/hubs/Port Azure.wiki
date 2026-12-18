@@ -5,7 +5,7 @@ __NOTOC__
 |scene=Azure
 |alt=Port Azure's outer wall and beacon
 |summary='''Port Azure''' is a walled city on the coast of Erenshor. Its markets draw traders and adventurers, but many of the guests at the Azure Arms once had homes of their own nearby.
-|context=When the city withdrew its guards, settlers came looking for shelter. Kimber Greening left the [[Silkengrass Meadowlands]] after the Sivakayans arrived. She and Harvey Alder now lodge upstairs at the inn. Downstairs, Ryvan has run out of rooms.
+|context=When the city withdrew its guards, settlers came looking for shelter. [[Kimber Greening]] left the [[Silkengrass Meadowlands]] after the Sivakayans arrived. She and [[Harvey Alder]] now lodge upstairs at the inn. Downstairs, [[Innkeeper Ryvan|Ryvan]] has run out of rooms.
 |quote=I used to have a shop, a home... there was a gorgeous waterfall right out my bedroom window.
 |speaker=Harvey Alder
 |map=City map
@@ -23,7 +23,7 @@ __NOTOC__
 </div></div>
 <div id="Azure_Guard">[[File:Erenshor Azure - Captain Kilkay.jpg|480px|alt=Captain Kilkay on a paved walkway with iron railings and bunting.]]<div>
 <div class="zg-name">'''Captain Kilkay'''<small>{{Coords|character:guard captain azure}}</small></div>
-<p>[[Captain Kilkay]] suspects Sivakayans have slipped inside the walls. Benny Bommby has heard reports of whole squads marching on Azure, but no sightings in town.</p>
+<p>[[Captain Kilkay]] suspects Sivakayans have slipped inside the walls. [[Benny Bommby]] has heard reports of whole squads marching on Azure, but no sightings in town.</p>
 </div></div>
 <div id="Furniture_stall">[[File:Erenshor Azure - Market stall.jpg|480px|alt=Chairs and a table under a blue canopy edged in gold.]]<div>
 <div class="zg-name">'''Furniture stall'''<small>{{Coords|character:breena carpenter}}</small></div>
@@ -31,23 +31,23 @@ __NOTOC__
 </div></div>
 <div id="Lighthouse_walk">[[File:Erenshor Azure - Lighthouse walk.jpg|480px|alt=Cerbantias on the waterfront beside a white building with stone steps.]]<div>
 <div class="zg-name">'''By the lighthouse'''<small>{{Coords|character:cerbantias flameward combined}}</small></div>
-<p>The Braxtons host a party of Arcanists by the lighthouse. [[Cerbantias Flameward]] says their hunt for artifacts from other worlds began centuries ago.</p>
+<p>The Braxtons host a party of [[Arcanist]]s by the lighthouse. [[Cerbantias Flameward]] says their hunt for artifacts from other worlds began centuries ago.</p>
 </div></div>
 </div>
 </div>
 </div>
 
 <h2 id="Behind_the_walls">Behind the walls</h2>
-<p>Port Azure’s merchants sell everything from fishing tackle to jewelry. Thella Steepleton handles trades at the [[Auction House]]. The [[Stormcaller]]s teach outside the walls. As Aphis Anglevas points out, the city is no place for archery practice.</p>
-<p>The guard at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. The guard would gladly hand the place over to a willing caretaker.</p>
+<p>Port Azure’s merchants sell everything from fishing tackle to jewelry. [[Thella Steepleton]] handles trades at the [[Auction House]]. The [[Stormcaller]]s teach outside the walls. As [[Aphis Anglevas]] points out, the city is no place for archery practice.</p>
+<p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. The guard would gladly hand the place over to a willing caretaker.</p>
 
 <h3>Dungeon entrances and bosses</h3>
-<p>Port Azure has no bosses of its own. The [[Lost Cellar]], to the left of the front gate, is home to the Spectral Torturer and the Spectral King's Guard. Both entrances to [[Vitheo's Rest]] lead to the tomb beneath the city, where adventurers can fight the Apparition of Vitheo.</p>
+<p>Port Azure has no bosses of its own. The [[Lost Cellar]], to the left of the front gate, is home to the [[Spectral Torturer]] and the [[Spectral King's Guard]]. Both entrances to [[Vitheo's Rest]] lead to the tomb beneath the city, where adventurers can fight the [[Apparition of Vitheo]].</p>
 
 <h2 id="Quests">Quests</h2>
 <div class="zg-quests">
 <div>'''The Azure Guard'''<p>Asking Kilkay about the '''Sivakayans''' starts [[Sivakayans in Port Azure]]. The [[Watcher's Lens]] reveals spectres in other zones. None spawn in the city.</p></div>
-<div>'''Dungeon expeditions'''<p>Hauck wants an [[Aged Interrogation Note]] in [[Intel from the Lost Cellar]]. In [[A Key to Vitheo's Rest]], Vethalo Gala trades a tomb key for a Sivakrux.</p></div>
+<div>'''Dungeon expeditions'''<p>Hauck wants an [[Aged Interrogation Note]] in [[Intel from the Lost Cellar]]. In [[A Key to Vitheo's Rest]], [[Vethalo Gala]] trades a tomb key for a [[Sivakrux]].</p></div>
 <div>'''Beyond Erenshor'''<p>[[Accessing the Ethereal Planes]] begins at the lighthouse. Cerbantias greets Arcanists, but any class can ask about his expeditions and the hunt.</p></div>
 </div>
 <div class="zg-journal">[[Quests/Journal#Port Azure|All Port Azure quests in the Quest Journal →]]</div>
