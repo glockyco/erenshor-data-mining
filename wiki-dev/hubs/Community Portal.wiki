@@ -1,0 +1,56 @@
+__NOTOC__<templatestyles src="Template:Contributor guide/styles.css" />
+<div class="ec ec-portal">
+<div class="ec-lead">Know a shortcut, a missing quest step or a better way to beat a boss? Share it with the next player.</div>
+<div class="ec-start">[[Special:UserLogin|Sign in]] or [[Special:CreateAccount|create a wiki.gg account]] to edit. New to wikis? [[Special:MyPage/Sandbox|Practice in your sandbox]] · [https://www.mediawiki.org/wiki/Help:Formatting Formatting basics]</div>
+<div class="ec-ways">
+<div>[[File:A Guide To Songwriting icon.png|74px|link=Quests|alt=Quests]]
+<h3>Expand a walkthrough</h3>
+Add a landmark or the exact words to say to an NPC.
+
+[[Quests|Find a quest]] · [[Erenshor Wiki:Game Data#Quest_example|See an example]]</div>
+<div>[[File:Watcher's Lens icon.png|74px|link=Erenshor Wiki:Game Data/Editing#Images|alt=Image guide]]
+<h3>Add a screenshot</h3>
+Use the screenshot file name in the infobox source.
+
+[[Erenshor Wiki:Game Data/Editing#Images|Image guide]] · [[Special:Upload|Upload]]</div>
+<div>[[File:Small Engraved Compass icon.png|74px|link=Special:MyPage/Sandbox|alt=Sandbox]]
+<h3>Try your first edit</h3>
+Fix a typo or clarify a sentence. Preview your edit before saving.
+
+[[Special:MyPage/Sandbox|Open your sandbox]]</div>
+</div>
+<h2>Help wanted</h2>
+<div class="ec-cols">
+<div>
+<h3>Anyone can help</h3>
+<div class="ec-updates"></div>
+{{Contributor task|Incomplete walkthroughs|Fill in a missing step}}{{Contributor task|Pages needing verification|Check a claim in game}}{{Contributor task|Stubs|Expand a stub}}{{Contributor task|Needs Image|Add a missing image}}
+<div class="ec-task">[[Special:WantedFiles|Find a requested file]]</div>
+<div class="ec-task">[[Special:ShortPages|Expand a short article]]</div>
+[[Template:Editor request|Flag a page for help]] · [[:Category:Maintenance|All requests]]
+</div>
+<div>
+<h3>Experienced editors</h3>
+{{Contributor task|Pages with unresolved Erenshor links|Repair unresolved links}}{{Contributor task|Pages with ambiguous Erenshor links|Identify ambiguous links}}{{Contributor task|Pages with missing Erenshor quest data|Check quest panels}}{{Contributor task|Pages with script errors|Investigate script errors}}
+[[Erenshor Wiki:Game Data/Maintenance|All maintenance tasks]] · [[Project:Potentially Missing Wiki Data|Missing data]]
+</div>
+</div>
+<div class="ec-note">[[File:Ancient Braxonian Key icon.png|52px|link=|alt=]]<div><h3>Will WoWBot keep my edit?</h3>
+[[User:WoWBot|WoWBot]] updates stats, drops, quest rewards and images. Add tips directly to the article. [[Erenshor Wiki:Game Data/Editing|Check editable fields]] before changing an infobox, or [[Erenshor Wiki:Game Data#How to report|report incorrect game data]].</div></div>
+<div class="ec-cols">
+<div>
+<h2>Recent contributions</h2>
+<div class="ec-recent"></div>
+[{{fullurl:Special:RecentChanges|hidebots=1&namespace=0}} Recent article edits] · [[Special:WantedPages|Wanted pages]]
+</div>
+<div>
+<h2>Meet the editors</h2>
+Ask in [https://discord.gg/DxqZc5Dc9q #wiki-chat on Discord] or [{{fullurl:{{TALKPAGENAME:Erenshor Wiki:Community Portal}}|action=edit&section=new}} start a discussion here].
+
+For page moves, protection, deletion or vandalism, contact an [[Special:ListUsers/sysop|administrator]] on their talk page.
+</div>
+</div>
+<h2>Editing essentials</h2>
+[[Project:Wiki rules|Wiki rules]] · [[:Category:Templates|Templates]] · [[Erenshor Wiki:Game Data/Templates#Links and tooltips|Link a game entity]] · [[Erenshor Wiki:Game Data|Game data guide]]
+</div>
+[[Category:Erenshor Wiki]]

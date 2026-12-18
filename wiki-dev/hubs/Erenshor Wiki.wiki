@@ -1,0 +1,94 @@
+<templatestyles src="Main page/styles.css" />
+<div class="ew">
+<div class="ew-top">
+<h1>Official Erenshor Wiki</h1>
+<div class="ew-start">[[Player Guide|New player guide]] [[Simulated Players|Simulated players]] [[Leveling]] [[:Category:Guides|All guides]]</div>
+</div>
+<div class="ew-warning">[[Special:Statistics|{{NUMBEROFARTICLES}} articles]] · Spoilers ahead</div>
+<div class="ew-main">
+<div class="ew-feature ew-zones"><div class="ew-piece">[[File:ErenshorMap.jpg|960px|link=|alt=]]</div><h2>[[Zones]]</h2><div class="ew-path">[[Zones#Outdoor Zones|Outdoors]] [[Zones#Dungeons|Dungeons]] [https://erenshor.compendiums.org/map Interactive map]</div></div>
+<div class="ew-feature ew-gear"><div class="ew-piece">[[File:Aetherial Hood icon.png|150px|link=|alt=]][[File:Abyssal Plate icon.png|150px|link=|alt=]]</div><h2>[[:Category:Items|Items &amp; equipment]]</h2><div class="ew-path">[[Weapons]] [[Armor]] [[Item Quality|Item quality]]</div></div>
+<div class="ew-feature ew-quests"><div class="ew-piece">[[File:Quests.png|150px|link=|alt=]][[File:Ancient Braxonian Key icon.png|150px|link=|alt=]]</div><h2>[[Quests]]</h2><div class="ew-path">[[Quests#List_of_Quests|By zone]] [[Quest Items|Quest items]]</div></div>
+</div>
+<div class="ew-head"><h2>[[Classes]]</h2><span>[[Classes|Compare all seven →]]</span></div>
+<div class="ew-classes">
+<div class="ew-tile">[[File:Class-icon-arcanist.png|112px|link=|alt=]]<div>[[Arcanist]]</div></div>
+<div class="ew-tile">[[File:Class-icon-bard.png|112px|link=|alt=]]<div>[[Bard]]</div></div>
+<div class="ew-tile">[[File:Class-icon-druid.png|112px|link=|alt=]]<div>[[Druid]]</div></div>
+<div class="ew-tile">[[File:Class-icon-paladin.png|112px|link=|alt=]]<div>[[Paladin]]</div></div>
+<div class="ew-tile">[[File:Class-icon-reaver.png|112px|link=|alt=]]<div>[[Reaver]]</div></div>
+<div class="ew-tile">[[File:Class-icon-stormcaller.png|112px|link=|alt=]]<div>[[Stormcaller]]</div></div>
+<div class="ew-tile">[[File:Class-icon-windblade.png|112px|link=|alt=]]<div>[[Windblade]]</div></div>
+</div>
+<div class="ew-split">
+<div class="ew-armory">
+<h2>Equipment &amp; abilities</h2>
+<div class="ew-inventory">
+<div>[[File:Weapons.png|88px|link=|alt=]]<span>[[Weapons]]</span></div>
+<div>[[File:AbilityBooks.png|88px|link=|alt=]]<span>[[Ability Books|Ability books]]</span></div>
+<div>[[File:Armor.png|88px|link=|alt=]]<span>[[Armor]]</span></div>
+<div>[[File:Auras.png|88px|link=|alt=]]<span>[[Auras]]</span></div>
+<div>[[File:Charms.png|88px|link=|alt=]]<span>[[Charms]]</span></div>
+<div>[[File:Heart of Astra icon.png|88px|link=|alt=]]<span>[[Ascension Skills|Ascension skills]]</span></div>
+</div>
+</div>
+<div class="ew-forge">[[Item Quality|Item quality]] · [[Item Quality#Upgrading_items|Upgrades]] · [[Crafting#Smithing|Smithing]] · [[Recommended Gear|Recommended gear]]</div>
+<div class="ew-march">
+<div class="ew-raidheading"><h2>Raids</h2>[[Raids|All raids →]]</div>
+<div class="ew-raidbody">
+<div class="ew-portrait">[[File:Soluna render.png|200px|link=|alt=]]</div>
+<div class="ew-raidlinks">
+<div>[[Raid Unlocking Walkthrough|Unlocking raids]]</div>
+<div>[[Class Roles in the Planar March Raid|Planar March class roles]]</div>
+<div>[[Distributing Gear in the Planar March Raid|Planar March loot distribution]]</div>
+</div>
+</div>
+</div>
+</div>
+<h2 class="ew-title">Explore Erenshor</h2>
+<div class="ew-shelf"><div><div class="ew-symbol">[[File:Stowaway's Step.jpg|100px|link=|alt=]]</div><div><h3>First steps</h3>[[Stowaway's Step]] · [[Hidden Hills]] · [[Port Azure]]</div></div>
+<div><div class="ew-symbol">[[File:A Highwayman Raider render.png|100px|link=|alt=]]</div><div><h3>Characters</h3>[[NPCs]] · [[Vendors]] · [[Factions]] · [[Guild]]</div></div>
+<div><div class="ew-symbol">[[File:Journeyman's Pick icon.png|100px|link=|alt=]]</div><div><h3>Activities</h3>[[Crafting]] · [[Fishing]] · [[Treasure Hunting|Treasure hunting]] · [[Auction House|Auction house]]</div></div>
+<div><div class="ew-symbol">[[File:A Skeleton Captain render.png|100px|link=|alt=]]</div><div><h3>Combat</h3>[[Enemies]] · [[Stats]] · [[Proficiencies]] · [[Status Effects|Status effects]]</div></div>
+<div><div class="ew-symbol">[[File:Small Engraved Compass icon.png|100px|link=|alt=]]</div><div><h3>Travel</h3>[[Teleportation]] · [[Wishing Well]] · [[Shivering Step Walkthrough|Shivering Step walkthrough]]</div></div>
+<div><div class="ew-symbol">[[File:Rune of Elements icon.png|100px|link=|alt=]]</div><div><h3>Mechanics</h3>[[Haste]] · [[Resonance]] · [[Shrine of Blessings]]</div></div>
+<div><div class="ew-symbol">[[File:Watcher's Lens icon.png|100px|link=|alt=]]</div><div><h3>Secrets</h3>[[Watcher's Lens]] · [[The Mystery of Bellwain Island]]</div></div>
+<div><div class="ew-symbol">[[File:A Guide To Songwriting icon.png|100px|link=|alt=]]</div><div><h3>Reference</h3>[[Lore|History of Erenshor]] · [[Achievements]] · [[Server Admin Panel|Server admin panel]]</div></div>
+</div>
+<div class="ew-news">
+<div class="ew-patch">[[File:Verses of Adventure.png|600px|link=Bard|alt=Verses of Adventure patch artwork]]</div>
+<div>
+<div class="ew-kicker">Patch 0.8 &nbsp; ◆ &nbsp; 1 December 2026</div>
+<h2>Verses of Adventure</h2>
+<p>Play the [[Bard]], explore [[Glowmere Grotto]] at levels 22–30, and revisit the rebuilt [[Ripper's Keep]] and [[Faerie's Brake]]. The update also redesigns the game interface.</p>
+<div>[https://steamcommunity.com/games/2382520/announcements/detail/688647770090767425 Full patch notes] &nbsp; · &nbsp; [https://steamcommunity.com/games/2382520/announcements/detail/688649404028029769 Announcement] &nbsp; · &nbsp; [https://store.steampowered.com/news/app/2382520 All updates]</div>
+</div>
+</div>
+<h2 class="ew-title">Community</h2>
+<div class="ew-foot">
+<div>
+<h3>Contribute</h3>
+<div>[[Erenshor Wiki:Community Portal|Community portal]] · [[Project:Wiki rules|Wiki rules]] · [[Special:Userlogin|Sign in]]</div>
+<div>[[Special:Wantedpages|Requested pages]] · [[Special:Recentchanges|Recent changes]] · [[Special:Newpages|New pages]]</div>
+<p>[[User:WoWBot|WoWBot]] updates game data and images. [[Erenshor Wiki:Game Data|What can I edit?]]</p>
+<div class="ew-create">
+<inputbox>
+type=create
+width=22
+placeholder=Page title
+arialabel=Page title
+buttonlabel=Create
+</inputbox>
+</div>
+</div>
+<div>
+<h3>Game &amp; community</h3>
+<p>Join [https://discord.gg/DxqZc5Dc9q Discord] and visit <code>#wiki-chat</code> to talk with editors.</p>
+<p>[https://store.steampowered.com/app/2382520/Erenshor/ Steam] · [https://store.steampowered.com/app/2522260/Erenshor_Demo/ Free demo] · [https://www.youtube.com/watch?v=5oVA7tEMqME Trailer] · [https://erenshor.com/gallery/ESPPG.pdf Player’s guide (PDF)]</p>
+<p>[https://erenshor.com/ Official website] · [https://discord.gg/u8AJzEtTRV Community Discord] · [https://www.patreon.com/BurgeeMedia Patreon] · [https://www.youtube.com/@BurgeeMedia YouTube] · [https://x.com/BurgeeGames X] · [https://www.instagram.com/burgee_media/ Instagram] · [https://www.facebook.com/Erenshor/ Facebook]</p>
+</div>
+</div>
+</div>
+__NOTOC__
+__NOEDITSECTION__
+__NOTITLE__

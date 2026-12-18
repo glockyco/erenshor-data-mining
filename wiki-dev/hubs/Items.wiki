@@ -1,0 +1,47 @@
+<templatestyles src="Items index/styles.css" />
+<div class="ix-armory"><!-- Legacy pages outside the item export. Generated entries take precedence. -->{{#invoke:Erenshor/Armory|index
+|A Lost Poem (2)=A Lost Poem icon.png
+|A Lost Poem (3)=A Lost Poem icon.png
+|Aged Letter=Aged Letter.png
+|Blaze Fiend=Blaze Fiend icon.png
+|Bronzed Solunian Bracer=Bronzed Solunian Bracer.png
+|Bronzed Solunian Greaves=Bronzed Solunian Greaves.png
+|Bronzed Solunian Plate=Bronzed Solunian Plate.png
+|Pyre of the Cleansed=Pyre of the Cleansed.png
+|Shivering Belt Lantern=Shivering Belt Lamp icon.png
+|Shivering Crypt Key=Shivering Crypt Key.png
+|Solunian Armguard=Solunian Armguard.png
+|Spell Scroll: Mana Burst=SpellScrollPurple.png;removed
+|Spell Scroll: Mana Call=SpellScrollPurple.png;removed
+|Spell Scroll: Mana Flood=SpellScrollPurple.png;removed
+|The Necromancer (Game Piece)=The Necromancer icon.png
+}}<div class="ix-pair"><div class="ix-section"><div class="ix-head"><h2>Equipment slots</h2><div>[[Armor|All armor →]] · [[Charms|Charm guide →]]</div></div>
+<div class="ix-doll"><div class="ix-left"><div class="ix-tile">[[File:Aetherial Hood icon.png|72px|link=|alt=]]<div>[[:Category:Head Armor|Head]]</div></div>
+<div class="ix-tile">[[File:Abyssal Plate icon.png|72px|link=|alt=]]<div>[[:Category:Chest Armor|Chest]]</div></div>
+<div class="ix-tile">[[File:Armband of Generals icon.png|72px|link=|alt=]]<div>[[:Category:Arm Armor|Arms]]</div></div>
+<div class="ix-tile">[[File:Mirrored Bracer icon.png|72px|link=|alt=]]<div>[[:Category:Bracer Armor|Bracers]]</div></div>
+<div class="ix-tile">[[File:Nagalok Claw Gloves icon.png|72px|link=|alt=]]<div>[[:Category:Hand Armor|Hands]]</div></div>
+<div class="ix-tile">[[File:Breezeworn Sash icon.png|72px|link=|alt=]]<div>[[:Category:Waist Armor|Waist]]</div></div></div>
+<div class="ix-model"><div class="ix-figure">[[File:Soluna render.png|300px|link=|alt=]]</div><div class="ix-tile">[[File:Rising Moon icon.png|72px|link=|alt=]]<div>[[Auras]]</div></div></div>
+<div class="ix-right"><div class="ix-tile">[[File:Plain Necklace icon.png|72px|link=|alt=]]<div>[[:Category:Neck Items|Neck]]</div></div>
+<div class="ix-tile">[[File:Sivakayan Wings icon.png|72px|link=|alt=]]<div>[[:Category:Back Items|Back]]</div></div>
+<div class="ix-tile">[[File:Ring of the Pious icon.png|72px|link=|alt=]]<div>[[:Category:Ring Items|Rings]]</div></div>
+<div class="ix-tile">[[File:Charm of Rage icon.png|72px|link=|alt=]]<div>[[:Category:Charms|Charms]]</div></div>
+<div class="ix-tile">[[File:Tattered Leather Leggings icon.png|72px|link=|alt=]]<div>[[:Category:Leg Armor|Legs]]</div></div>
+<div class="ix-tile">[[File:Balanced Boots icon.png|72px|link=|alt=]]<div>[[:Category:Foot Armor|Feet]]</div></div></div></div></div><div><div class="ix-section"><div class="ix-head"><h2>Weapons</h2><div>[[Weapons|All weapons →]]</div></div>
+<div class="ix-weapons"><div class="ix-tile">[[File:Blackbone Axe icon.png|72px|link=|alt=]]<div>[[:Category:Primary Weapons|Primary]]</div></div>
+<div class="ix-tile">[[File:Rusty Dagger icon.png|72px|link=|alt=]]<div>[[:Category:Primary or Secondary Weapons|Either hand]]</div></div>
+<div class="ix-tile">[[File:Sivakayan Shield icon.png|72px|link=|alt=]]<div>[[:Category:Off-Hand Equipment|Off-hand]]</div></div>
+<div class="ix-tile">[[File:Fungal Greatsword icon.png|72px|link=|alt=]]<div>[[:Category:2-Handed Weapons|Two-handed]]</div></div>
+<div class="ix-tile">[[File:Arc, Crescent of the Void icon.png|72px|link=|alt=]]<div>[[:Category:Ranged Weapons|Ranged]]</div></div></div></div>
+<div class="ix-section"><div class="ix-head"><h2>Inventory</h2></div>
+<div class="ix-bag">
+<div class="ix-tile">[[File:Bottomless Elixir icon.png|120px|link=|alt=]]<div>[[Consumables]]</div></div>
+<div class="ix-tile">[[File:Ancient Braxonian Key icon.png|120px|link=|alt=]]<div>[[Keys]]</div></div>
+<div class="ix-tile">[[File:A Lost Poem icon.png|120px|link=|alt=]]<div>[[Quest Items|Quest items]]</div></div></div></div></div></div>
+<div class="ix-pair"><div><div class="ix-row">[[File:AbilityBooks.png|120px|link=|alt=]]<div><h3>[[Ability Books|Ability books]]</h3>[[:Category:Skill Books|Skill books]] · [[:Category:Spell Scrolls|Spell scrolls]]</div></div>
+<div class="ix-row">[[File:Rune of Elements icon.png|120px|link=|alt=]]<div><h3>Item effects</h3>[[:Category:Activatable Items|Activated effects]] · [[:Category:Worn Effect Items|Worn effects]] · [[:Category:Proc Items|Triggered effects]]</div></div></div><div><div class="ix-row">[[File:Journeyman's Pick icon.png|120px|link=|alt=]]<div><h3>Find and craft items</h3>[[Vendors]] · [[Auction House|Auction house]] · [[Crafting]] · [[:Category:Molds|Molds]] · [[Treasure Hunting|Treasure hunting]]</div></div>
+<div class="ix-row">[[File:Heart of Astra icon.png|120px|link=|alt=]]<div><h3>Gear guides</h3>[[Item Quality|Item quality]] · [[Item Quality#Upgrading_items|Upgrades]] · [[Distributing Gear in the Planar March Raid|Planar March loot]]</div></div></div></div>
+<div id="Item_directory" class="ix-index"><div class="ix-head"><h2>Browse by name</h2><div>[[:Category:Items#mw-pages|Full list →]]</div></div>
+<div class="ix-letters plainlinks">[{{fullurl:Category:Items|pagefrom=A}}#mw-pages A] [{{fullurl:Category:Items|pagefrom=B}}#mw-pages B] [{{fullurl:Category:Items|pagefrom=C}}#mw-pages C] [{{fullurl:Category:Items|pagefrom=D}}#mw-pages D] [{{fullurl:Category:Items|pagefrom=E}}#mw-pages E] [{{fullurl:Category:Items|pagefrom=F}}#mw-pages F] [{{fullurl:Category:Items|pagefrom=G}}#mw-pages G] [{{fullurl:Category:Items|pagefrom=H}}#mw-pages H] [{{fullurl:Category:Items|pagefrom=I}}#mw-pages I] [{{fullurl:Category:Items|pagefrom=J}}#mw-pages J] [{{fullurl:Category:Items|pagefrom=K}}#mw-pages K] [{{fullurl:Category:Items|pagefrom=L}}#mw-pages L] [{{fullurl:Category:Items|pagefrom=M}}#mw-pages M] [{{fullurl:Category:Items|pagefrom=N}}#mw-pages N] [{{fullurl:Category:Items|pagefrom=O}}#mw-pages O] [{{fullurl:Category:Items|pagefrom=P}}#mw-pages P] [{{fullurl:Category:Items|pagefrom=Q}}#mw-pages Q] [{{fullurl:Category:Items|pagefrom=R}}#mw-pages R] [{{fullurl:Category:Items|pagefrom=S}}#mw-pages S] [{{fullurl:Category:Items|pagefrom=T}}#mw-pages T] [{{fullurl:Category:Items|pagefrom=U}}#mw-pages U] [{{fullurl:Category:Items|pagefrom=V}}#mw-pages V] [{{fullurl:Category:Items|pagefrom=W}}#mw-pages W] [{{fullurl:Category:Items|pagefrom=X}}#mw-pages X] [{{fullurl:Category:Items|pagefrom=Y}}#mw-pages Y] [{{fullurl:Category:Items|pagefrom=Z}}#mw-pages Z]</div></div></div>
+__NOTOC__

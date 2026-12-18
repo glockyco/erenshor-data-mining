@@ -1,4 +1,4 @@
-owned_names = ["contributor-tools", "erenshor", "erenshor-api", "equipment-quality", "item-tooltips", "progression-graph", "progression-graph-loader", "semantic-link-picker"]
+owned_names = ["armory-search", "contributor-tools", "erenshor", "erenshor-api", "equipment-quality", "item-tooltips", "progression-graph", "progression-graph-loader", "semantic-link-picker"]
 
 [[gadgets]]
 name = "erenshor"
@@ -39,3 +39,8 @@ sources = ["semantic-link-picker-core.js", "semantic-link-picker.js", "semantic-
 name = "contributor-tools"
 options = ["ResourceLoader", "default", "hidden", "actions=view", "namespaces=0,4"]
 sources = ["contributor-tools.js"]
+
+[[gadgets]]
+name = "armory-search"
+options = ["ResourceLoader", "default", "hidden", "actions=view", "namespaces=14", "dependencies=ext.gadget.erenshor-api,mediawiki.util"]
+sources = ["armory-search.js"]

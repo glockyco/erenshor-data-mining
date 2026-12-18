@@ -1,0 +1,121 @@
+"""Plan, apply or roll back editor-owned page previews on the local wiki only."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+import httpx
+from import_pages import csrf_token, login
+
+from erenshor.application.wiki_interface.gadgets import load_gadget_spec, render_definition_lines
+
+ROOT = Path(__file__).resolve().parents[1]
+HUBS = ROOT / "wiki-dev" / "hubs"
+WIKI = ROOT / "wiki"
+FILES = {
+    "Module:Erenshor/Armory": WIKI / "modules/Erenshor/Armory.lua",
+    "MediaWiki:Gadget-armory-search.js": WIKI / "gadgets/armory-search.js",
+    "Template:Items index/styles.css": HUBS / "Items index.css",
+    "Template:Main page/styles.css": HUBS / "Main page.css",
+    "MediaWiki:Sidebar": HUBS / "Sidebar.wiki",
+    "Category:Items": HUBS / "Items.wiki",
+    "Erenshor Wiki": HUBS / "Erenshor Wiki.wiki",
+    "Erenshor Wiki:Community Portal": HUBS / "Community Portal.wiki",
+}
+GADGETS = {"armory-search", "contributor-tools"}
+DEFINITION = "MediaWiki:Gadgets-definition"
+
+
+def registration(existing: str) -> str:
+    lines = render_definition_lines(load_gadget_spec(ROOT))
+
+    def managed(line: str) -> bool:
+        return line.lstrip("* ").split("[", 1)[0].strip() in GADGETS
+
+    kept = [line for line in existing.splitlines() if not managed(line)]
+    return "\n".join(kept + [line for line in lines if managed(line)])
+
+
+def call(client: httpx.Client, action: str, **args: Any) -> dict[str, Any]:
+    response = client.post("/api.php", data={"format": "json", "formatversion": 2, "action": action, **args})
+    response.raise_for_status()
+    data = response.json()
+    if "error" in data:
+        raise RuntimeError(data["error"])
+    return data[action]
+
+
+def save(path: Path, state: dict[str, Any]) -> None:
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+    temp.replace(path)
+
+
+def run(client: httpx.Client, path: Path, mode: str) -> None:
+    pages = call(
+        client, "query", titles="|".join([*FILES, DEFINITION]), prop="revisions", rvprop="ids|content", rvslots="main"
+    )["pages"]
+    revisions = {p["title"]: p.get("revisions", [{}])[0] for p in pages}
+    if mode == "plan":
+        if path.exists():
+            raise FileExistsError(path)
+        changes = {}
+        for title in [*FILES, DEFINITION]:
+            rev = revisions[title]
+            old = rev.get("slots", {}).get("main", {}).get("content")
+            new = registration(old or "") if title == DEFINITION else FILES[title].read_text()
+            if old is None or old.strip() != new.strip():
+                changes[title] = {"before": old, "after": new, "base": rev.get("revid")}
+                print("Create" if old is None else "Update", title)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        save(path, {"origin": str(client.base_url), "changes": changes})
+        return
+    state = json.loads(path.read_text())
+    if state["origin"] != str(client.base_url):
+        raise ValueError("This plan belongs to another wiki-dev instance")
+    undo = mode == "rollback"
+    todo = {}
+    for title, change in state["changes"].items():
+        if change.get("restored") or undo != bool(change.get("written")):
+            continue
+        base = change["written"] if undo else change["base"]
+        if revisions[title].get("revid") != base:
+            raise RuntimeError(f"{title} changed since the snapshot. Review it before continuing.")
+        todo[title] = change
+    if not todo:
+        return
+    endpoint = str(client.base_url.join("/api.php"))
+    login(client, endpoint, "WikiSysop", "DevWikiPassword-2026")
+    token = csrf_token(client, endpoint)
+    for title in reversed(todo) if undo else todo:
+        change = todo[title]
+        text = change["before" if undo else "after"]
+        base = change["written"] if undo else change["base"]
+        if text is None:
+            call(client, "delete", token=token, title=title, reason="Roll back local preview creation")
+        else:
+            opts: dict[str, Any] = {"baserevid": base, "nocreate": 1} if base else {"createonly": 1}
+            if title.endswith(".css"):
+                opts.update(contentmodel="sanitized-css", contentformat="text/css")
+            result = call(
+                client, "edit", token=token, title=title, text=text, summary=f"Local hub preview ({mode})", **opts
+            )
+            change["written"] = result["newrevid"]
+        if undo:
+            change["restored"] = True
+        save(path, state)
+        print(mode, title)
+    call(client, "purge", titles="|".join(FILES), forcelinkupdate=1)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("plan", "apply", "rollback"))
+    parser.add_argument("snapshot", type=Path)
+    parser.add_argument("--port", type=int, default=8088)
+    args = parser.parse_args()
+    with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
+        run(client, args.snapshot, args.mode)

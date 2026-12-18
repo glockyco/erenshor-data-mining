@@ -1,0 +1,60 @@
+* navigation
+** mainpage|mainpage-description
+** recentchanges-url|recentchanges
+** randompage-url|randompage
+** helppage|help-mediawiki
+
+* Getting started
+** Player Guide|Player guide
+** Classes|Classes
+** Simulated Players|Simulated players
+** Leveling|Leveling
+
+* Character
+** Stats|Stats
+** Proficiencies|Proficiencies
+** Ability Books|Ability books
+** Ascension Skills|Ascension skills
+** Achievements|Achievements
+
+* Equipment
+** :Category:Items|Items and equipment
+** Weapons|Weapons
+** Armor|Armor
+** Charms|Charms
+** Auras|Auras
+** Item Quality|Item quality
+** Recommended Gear|Recommended gear
+
+* World
+** Zones|Zones
+** Raids|Raids
+** :Category:Characters|Characters
+** Enemies|Enemies
+** Factions|Factions
+** Lore|Lore
+
+* Activities
+** Quests|Quests
+** Crafting|Crafting
+** Fishing|Fishing
+** Treasure Hunting|Treasure hunting
+** Auction House|Auction house
+** Teleportation|Teleportation
+
+* Guides
+** :Category:Guides|All guides
+** Raid Unlocking Walkthrough|Unlocking raids
+** Class Roles in the Planar March Raid|Class roles in raids
+** Distributing Gear in the Planar March Raid|Distributing raid gear
+** Shivering Step Walkthrough|Shivering Step
+** The Mystery of Bellwain Island|Bellwain Island
+
+* Community
+** Erenshor Wiki:Community Portal|Community portal
+** Erenshor Wiki:Game Data|Game data
+** Erenshor Wiki:Wiki rules|Wiki rules
+
+* SEARCH
+* TOOLBOX
+* LANGUAGES
