@@ -36,32 +36,61 @@
  function zones( root ) {
   const groups = root.querySelectorAll( '.rd-section' );
   if ( !groups.length ) return;
+  const tip = document.createElement( 'div' );
+  tip.className = 'rd-encounters';
+  tip.setAttribute( 'role', 'tooltip' );
+  tip.id = 'rd-encounters-' + Array.from( document.querySelectorAll( '.rd' ) ).indexOf( root );
+  tip.hidden = true;
+  root.append( tip );
+  let owner, timer;
+  function hide() {
+   clearTimeout( timer );
+   if ( owner ) owner.removeAttribute( 'aria-describedby' );
+   owner = null;
+   tip.hidden = true;
+  }
+  function leave() {
+   clearTimeout( timer );
+   timer = setTimeout( hide, 140 );
+  }
+  tip.onpointerenter = () => clearTimeout( timer );
+  tip.onpointerleave = leave;
+  document.addEventListener( 'pointerdown', e => {
+   if ( owner && !owner.contains( e.target ) && !tip.contains( e.target ) ) hide();
+  } );
+  document.addEventListener( 'keydown', e => {
+   if ( e.key === 'Escape' ) hide();
+  } );
+  window.addEventListener( 'scroll', hide, { passive: true } );
+  window.addEventListener( 'resize', hide );
   root.querySelectorAll( '.rd-zones abbr' ).forEach( abbr => {
    const cell = abbr.parentElement;
    const tr = cell.parentElement;
-   const table = tr.closest( 'table' );
    const btn = document.createElement( 'button' );
    btn.type = 'button';
    btn.textContent = abbr.textContent;
-   btn.title = abbr.title;
-   const title = tr.cells[ 0 ].textContent.trim() + ' · ' + ( cell.cellIndex === 2 ? 'Bosses' : 'Elites' );
+   const title = tr.cells[ 0 ].querySelector( 'a' ).textContent + ' · ' + ( cell.cellIndex === 2 ? 'Bosses' : 'Elites' );
    btn.setAttribute( 'aria-label', title + ' (' + btn.textContent + ')' );
-   btn.onclick = () => {
-    const details = document.createElement( 'dialog' );
-    details.className = 'rd-encounters';
-    details.setAttribute( 'aria-label', title );
+   function show() {
+    hide();
+    owner = btn;
     const heading = document.createElement( 'strong' );
     heading.textContent = title;
-    const names = document.createElement( 'p' );
-    names.textContent = abbr.title;
-    const close = document.createElement( 'button' );
-    close.textContent = 'Close';
-    close.onclick = () => details.close();
-    details.onclose = () => details.remove();
-    details.append( heading, names, close );
-    table.after( details );
-    details.showModal();
-   };
+    tip.replaceChildren( heading, document.createTextNode( abbr.title ) );
+    tip.hidden = false;
+    tip.scrollTop = 0;
+    btn.setAttribute( 'aria-describedby', tip.id );
+    const rect = btn.getBoundingClientRect();
+    const above = rect.top - tip.offsetHeight - 4;
+    const top = above >= 8 ? above : rect.bottom + 4;
+    tip.style.top = Math.max( 8, Math.min( top, innerHeight - tip.offsetHeight - 8 ) ) + 'px';
+    tip.style.left = Math.max( 8, Math.min( rect.left, document.documentElement.clientWidth - tip.offsetWidth - 8 ) ) + 'px';
+   }
+   btn.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
+   btn.onpointerleave = e => { if ( e.pointerType === 'mouse' ) leave(); };
+   btn.onfocus = show;
+   btn.onblur = hide;
+   btn.onclick = show;
    abbr.replaceWith( btn );
   } );
   const ui = tools( root, groups[ 0 ], 'Find a zone' );

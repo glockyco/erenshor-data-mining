@@ -35,7 +35,7 @@
 .rd .rd-zones td:nth-child(3),.rd .rd-zones td:nth-child(4) {width:13%;}
 .rd .rd-zones abbr {cursor:help;}
 .rd .rd-zones button {border:0; border-bottom:1px dotted; font:inherit; background:none; color:inherit; cursor:pointer;}
-.rd .rd-encounters {font-size:1em; padding:1.4em; border:1px solid #977632; background:#242424;color:#eee;max-width: min(25em,75vw);}
+.rd .rd-encounters {position:fixed; z-index:100; font-size:.94em; padding:.75em 1em; max-height:40vh; overflow:auto; box-shadow:0 3px 12px #111; border:1px solid #977632; background:#242424;color:#eee;max-width: min(25em,75vw);}
 @media (max-width:760px) {
  .rd .rd-zones th {font-size:.8em;}
  .rd .rd-zones td {font-size:.92em;}
@@ -46,7 +46,6 @@
 }
 .rd .rd-zones th:nth-child(3),.rd .rd-zones th:nth-child(4),.rd .rd-zones td:last-child {white-space:nowrap;overflow-wrap:normal;}
 .rd .rd-zones tr button {min-width:2em;min-height:1.75em;}
-.rd .rd-encounters button {background:transparent;color:#ffda69;padding:.4em .8em;border:1px solid #977632;cursor:pointer;}
 @media (max-width:760px) {
  .rd .rd-zones th.headerSort {background-position:bottom center;padding:0 .2em .9em;}
  .rd .rd-zones th:nth-child(2) {width:15%;}
@@ -64,3 +63,9 @@
 .rd .rd-pin a:focus-visible {outline-offset:-3px;}
 .rd-atlas .rd-thumb {display:none;}
 .rd-atlas .rd-zones td {padding:.18em .4em;}
+.rd .rd-encounters strong {display:block;color:#ffda69;margin-bottom:.3em;}
+.rd .rd-zones tr > :nth-child(3),.rd .rd-zones tr > :nth-child(4) {text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums;}
+.rd .rd-zones tr button {padding:0;vertical-align:baseline;line-height:1.55;}
+@media (min-width:761px) {
+ .rd .rd-zones th.headerSort:nth-child(3),.rd .rd-zones th.headerSort:nth-child(4) {padding-left:21px;padding-right:21px;}
+}
