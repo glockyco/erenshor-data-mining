@@ -18,6 +18,10 @@ def seed(port: int) -> None:
     gallery = ROOT.parent / "src/maps/static/maps"
     for path in sorted(gallery.glob("*.jpg")):
         sources[f"Erenshor {path.stem} overview.jpg"] = path
+    upload(port, sources)
+
+
+def upload(port: int, sources: dict[str, Path]) -> None:
     endpoint = f"http://localhost:{port}/api.php"
     with httpx.Client(timeout=60, trust_env=False) as client:
         login(client, endpoint, "WikiSysop", "DevWikiPassword-2026")
@@ -44,7 +48,7 @@ def seed(port: int) -> None:
                     data={
                         "action": "upload",
                         "filename": name,
-                        "comment": f"Local Erenshor preview from {path.relative_to(ROOT.parent)}",
+                        "comment": f"Local Erenshor preview from {path.name}",
                         "token": token,
                         "format": "json",
                     },
