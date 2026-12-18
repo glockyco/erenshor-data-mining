@@ -1,0 +1,33 @@
+<includeonly><div class="rd-scroll"><div class="rd-map">[[File:Erenshor World map.png|1400px|link=|alt=Erenshor world map]]
+<span class="rd-pin" data-scene="Azure" style="left:62.22%;top:69.48%">[[Port Azure]]</span>
+<span class="rd-pin" data-scene="Stowaway" style="left:14.86%;top:91.56%">[[Stowaway's Step]]</span>
+<span class="rd-pin" data-scene="Willowwatch" style="left:32.08%;top:62.96%">[[Willowwatch Ridge]]</span>
+<span class="rd-pin" data-scene="Hidden" style="left:24.17%;top:75.26%">[[Hidden Hills]]</span>
+<span class="rd-pin" data-scene="Brake" style="left:44.31%;top:72.44%">[[Faerie's Brake]]</span>
+<span class="rd-pin" data-scene="Vitheo" style="left:56.67%;top:77.63%">[[Vitheo's Watch]]</span>
+<span class="rd-pin" data-scene="FernallaField" style="left:43.06%;top:56.00%">[[Fernalla's Revival Plains]]</span>
+<span class="rd-pin" data-scene="Duskenlight" style="left:10.14%;top:50.37%">[[The Duskenlight Coast]]</span>
+<span class="rd-pin" data-scene="SaltedStrand" style="left:66.67%;top:46.37%">[[Blacksalt Strand]]</span>
+<span class="rd-pin" data-scene="Rottenfoot" style="left:45.42%;top:39.85%">[[Rottenfoot]]</span>
+<span class="rd-pin" data-scene="Braxonian" style="left:70.42%;top:26.07%">[[Braxonian Desert]]</span>
+<span class="rd-pin" data-scene="Silkengrass" style="left:39.86%;top:28.74%">[[Silkengrass Meadowlands]]</span>
+<span class="rd-pin" data-scene="Windwashed" style="left:30.42%;top:36.59%">[[Windwashed Pass]]</span>
+<span class="rd-pin" data-scene="Malaroth" style="left:10.97%;top:35.26%">[[Malaroth's Nesting Grounds]]</span>
+<span class="rd-pin" data-scene="Loomingwood" style="left:25.42%;top:21.04%">[[Loomingwood Forest]]</span>
+<span class="rd-pin" data-scene="Blight" style="left:91.11%;top:25.04%">[[The Blight]]</span>
+<span class="rd-pin" data-scene="Soluna" style="left:11.39%;top:20.89%">[[Soluna's Landing]]</span>
+<span class="rd-pin" data-scene="Ripper" style="left:27.08%;top:14.52%">[[Ripper's Keep]]</span>
+<span class="rd-pin" data-scene="AzynthiClear" style="left:87.36%;top:52.74%">[[Azynthi's Garden]]</span>
+<span class="rd-pin" data-scene="Bonepits" style="left:25.97%;top:72.89%">[[The Bonepits]]</span>
+<span class="rd-pin" data-scene="Krakengard" style="left:49.58%;top:75.41%">[[Old Krakengard]]</span>
+<span class="rd-pin" data-scene="Underspine" style="left:26.53%;top:55.70%">[[Underspine Hollow]]</span>
+<span class="rd-pin" data-scene="Elderstone" style="left:56.94%;top:47.56%">[[The Elderstone Mines]]</span>
+<span class="rd-pin" data-scene="Rockshade" style="left:21.25%;top:37.63%">[[Rockshade Hold]]</span>
+<span class="rd-pin" data-scene="BloomingSepulcher" style="left:48.89%;top:58.81%">[[Blooming Sepulcher]]</span>
+<span class="rd-pin" data-scene="Abyssal" style="left:44.31%;top:20.30%">[[Abyssal Lake]]</span>
+<span class="rd-pin" data-scene="Braxonia" style="left:73.61%;top:17.33%">[[Fallen Braxonia]]</span>
+<span class="rd-pin" data-scene="PrielPlateau" style="left:26.67%;top:47.70%">[[Prielian Cascade]]</span>
+<span class="rd-pin" data-scene="Jaws" style="left:16.53%;top:63.26%">[[Jaws of Sivakaya]]</span>
+</div></div></includeonly><noinclude>
+Shared by [[Zones/Atlas]] and [[Zones/Explorer]]. Each marker uses the map scene key and percentage coordinates on the world map. Keep off-map interiors in the directory.
+</noinclude>

@@ -15,7 +15,7 @@ local function range(a, b)
 end
 
 -- Count identities once even when the roster lists multiple placements.
-local function counts(row, roster)
+local function counts(row, roster, explorer)
 	local tiers = { boss = {}, elite = {} }
 	for _, spawn in ipairs(roster or {}) do
 		local set = tiers[spawn.tier]
@@ -29,7 +29,10 @@ local function counts(row, roster)
 			table.insert(names, Link.resolve("character", { stablekey = id }).text)
 		end
 		table.sort(names)
-		local cell = row:tag("td"):attr("data-sort-value", #names)
+		local cell = row:tag("td"):attr("data-sort-value", #names):attr("data-tier", tier)
+		if explorer then
+			row:attr("data-" .. tier, table.concat(names, " · "))
+		end
 		if #names > 0 then
 			cell:tag("abbr"):attr("title", table.concat(names, ", ")):wikitext(tostring(#names))
 		else
@@ -39,7 +42,44 @@ local function counts(row, roster)
 end
 
 -- Map selections are case sensitive. Stable keys are normalized to lower case.
+local function searchData(row, roster, index, quests, scene)
+	local people = { npc = {}, enemy = {} }
+	for _, spawn in ipairs(roster or {}) do
+		local tier = people[spawn.tier]
+		if tier then
+			tier[spawn.character] = true
+		end
+	end
+	for tier, keys in pairs(people) do
+		local names = {}
+		for id in pairs(keys) do
+			table.insert(names, Link.resolve("character", { stablekey = id }).text)
+		end
+		table.sort(names)
+		row:attr("data-" .. tier, table.concat(names, " · "))
+	end
+	local function labels(values)
+		local names = {}
+		for _, value in ipairs(values) do
+			table.insert(names, value)
+		end
+		return table.concat(names, " · ")
+	end
+	-- Numeric keys may otherwise become a zero-based JSON array.
+	local levels = {}
+	for level, count in pairs(index.levels) do
+		levels["L" .. level] = count
+	end
+	row:attr("data-scene", scene):attr("data-quests", (quests:gsub("\n", " · ")))
+	row:attr("data-vendors", labels(index.vendors))
+	row:attr("data-drops", labels(index.drops))
+	row:attr("data-levels", mw.text.jsonEncode(levels))
+end
+
 function p.render(frame)
+	local args = frame:getParent().args
+	local explorer = args.explorer == "yes"
+	local index = explorer and mw.loadData("Module:Erenshor/ExplorerIndex")
 	local rosters = mw.loadData("Module:Erenshor/Data/ZoneRosters")
 	local settings, groups = {}, {}
 	for key, value in pairs(frame.args) do
@@ -82,6 +122,9 @@ function p.render(frame)
 			:attr("scope", "col")
 			:attr("data-sort-type", "number")
 			:wikitext("Enemy levels")
+		if explorer then
+			head:tag("th"):attr("scope", "col"):attr("data-sort-type", "number"):wikitext("Quests")
+		end
 		for _, t in ipairs({ "Bosses", "Elites" }) do
 			head:tag("th"):attr("scope", "col"):attr("data-sort-type", "number"):wikitext(t)
 		end
@@ -94,6 +137,11 @@ function p.render(frame)
 				:attr("data-min", s.levelMin)
 				:attr("data-max", s.levelMax)
 				:attr("data-scales", s.scalingCount > 0 and "yes" or "no")
+			local quests = args[key] or ""
+			if explorer then
+				searchData(row, rosters[key], index[key], quests, config.map)
+				config.file = "Erenshor " .. config.map .. " overview.jpg"
+			end
 			local title = row:tag("td"):attr("data-sort-value", zone.name)
 			local label = title:tag("div"):addClass("rd-label")
 			if config.file and config.file ~= "" then
@@ -115,13 +163,20 @@ function p.render(frame)
 			if s.levelMin and s.scalingCount > 0 then
 				level:tag("small"):wikitext(" + scaling")
 			end
-			counts(row, rosters[key])
+			if explorer then
+				local n = quests == "" and 0 or #mw.text.split(quests, "\n", true)
+				local cell = row:tag("td"):addClass("ex-quests"):attr("data-sort-value", n)
+				cell:wikitext(
+					n > 0 and "[[Quests/Journal#" .. zone.name .. "|" .. n .. "]]" or "—"
+				)
+			end
+			counts(row, rosters[key], explorer)
 			local map = row:tag("td")
 			if config.map then
 				map:wikitext(
 					"[https://erenshor.compendiums.org/map?sel=zone%3A"
 						.. mw.uri.encode(config.map)
-						.. " Map]"
+						.. (explorer and " ◈]" or " Map]")
 				)
 			end
 		end

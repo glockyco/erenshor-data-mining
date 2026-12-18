@@ -369,7 +369,7 @@
    const btn = document.createElement( 'button' );
    btn.type = 'button';
    btn.textContent = abbr.textContent;
-   const title = tr.cells[ 0 ].querySelector( 'a' ).textContent + ' · ' + ( cell.cellIndex === 2 ? 'Bosses' : 'Elites' );
+   const title = tr.cells[ 0 ].querySelector( 'a' ).textContent + ' · ' + ( cell.dataset.tier === 'boss' ? 'Bosses' : 'Elites' );
    btn.setAttribute( 'aria-label', title + ' (' + btn.textContent + ')' );
    function show() {
     hide();
