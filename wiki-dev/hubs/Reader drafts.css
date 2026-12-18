@@ -388,3 +388,13 @@
 @media (max-width:510px) {
  .zone-links .zone-neighbors {grid-template-columns:1fr;}
 }
+
+/* North-up zone maps */
+.zone-photos .lm-north {position:absolute;top:9px;right:9px;width:36px;height:42px;text-align:center;font:bold 14px/17px Georgia,serif;color:#ffdf91;background:rgba(21,24,23,.88);border:1px solid #b09960;border-radius:50%;box-shadow:0 1px 5px #171714;pointer-events:none;}
+.zone-photos .lm-north:before,.zone-photos .lm-north:after {content:"";position:absolute;top:17px;border-bottom:18px solid #ffdf91;}
+.zone-photos .lm-north:before {right:50%;border-left:7px solid transparent;}
+.zone-photos .lm-north:after {left:50%;border-right:7px solid transparent;border-bottom-color:#b99752;}
+.zone-photos .lm-left a {left:-32px;}
+.zone-photos .lm-right a {left:6px;}
+.zone-photos .lm-left:before,.zone-photos .lm-right:before {content:"";position:absolute;top:-1px;width:10px;height:2px;right:-1px;background:white;box-shadow:0 0 2px black;}
+.zone-photos .lm-right:before {left:-1px;}

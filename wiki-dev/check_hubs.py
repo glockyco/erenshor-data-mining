@@ -45,6 +45,8 @@ def layout(page: Page, title: str) -> None:
                 raise AssertionError(f"Marker and legend targets differ on {title}")
             for target in links[:4]:
                 expect(root.locator(".zone-shots > " + target)).to_have_count(1)
+            expect(root.locator(".lm-map .lm-north")).to_have_count(1)
+            expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
             expect(root.locator("#Gallery")).to_have_count(1)
             if title == "Stowaway's_Step":
                 expect(root.locator("#Island_bosses")).to_have_count(1)
@@ -58,7 +60,7 @@ def layout(page: Page, title: str) -> None:
         if title in {"Port_Azure", "Stowaway's_Step"}:
             valid = root.locator(".lm-map").evaluate("""el => {
                 const map = el.getBoundingClientRect();
-                const pins = [...el.querySelectorAll('.lm-pin a')].map(a => a.getBoundingClientRect());
+                const pins = [...el.querySelectorAll('.lm-pin a, .lm-north')].map(a => a.getBoundingClientRect());
                 return pins.every((a, i) => a.top >= map.top && a.bottom <= map.bottom &&
                     a.left >= map.left && a.right <= map.right &&
                     pins.slice(i+1).every(b => a.right + 3 <= b.left || b.right + 3 <= a.left ||

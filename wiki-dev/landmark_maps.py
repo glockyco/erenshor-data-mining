@@ -2,22 +2,32 @@
 
 import argparse
 import json
+import math
 import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / "src/maps"
-# Bounds in world X/Z, left, bottom, right, top. Each numeric pin links to an article photograph.
-BOUNDS = {"Azure": (-32, 54, 418, 462), "Stowaway": (135, 230, 903, 878)}
+# Left, top, right, bottom in the interactive map's north-up projection.
+BOUNDS = {"Azure": (-482, -420, -24, 27), "Stowaway": (248, 72, 948, 780)}
+
+
+def rotation(db: sqlite3.Connection, scene: str) -> tuple[float, float]:
+    # Match transformToMapCoords in src/maps/src/lib/map/config.ts, with Z increasing up.
+    (bearing,) = db.execute("SELECT north_bearing FROM zones WHERE scene_name=?", (scene,)).fetchone()
+    angle = math.radians(180 - bearing)
+    return math.cos(angle), math.sin(angle)
+
+
 POINTS = {
     "Azure": [
-        ("Dig site", "character:foreman hauck", "#Dig_site", "up"),
-        ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", "up"),
+        ("Dig site", "character:foreman hauck", "#Dig_site", "down"),
+        ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", "down"),
         ("Furniture stall", "character:breena carpenter", "#Furniture_stall", ""),
-        ("Lighthouse walk", "character:cerbantias flameward combined", "#Lighthouse_walk", "up"),
-        ("Lost Cellar", "zoneline:azure:undercity:330.90:14.90:377.38", "Lost Cellar", "down"),
-        ("Vitheo's Rest", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", "down"),
+        ("Lighthouse walk", "character:cerbantias flameward combined", "#Lighthouse_walk", "left"),
+        ("Lost Cellar", "zoneline:azure:undercity:330.90:14.90:377.38", "Lost Cellar", "up"),
+        ("Vitheo's Rest", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", "right"),
         ("Vitheo's Rest", "zoneline:azure:vitheosend:207.39:14.95:333.52", "Vitheo's Rest", ""),
         ("Reliquary Hall", "zoneline:azure:reliquary:343.23:19.47:151.00", "Reliquary Hall", ""),
     ],
@@ -35,7 +45,7 @@ POINTS = {
 
 
 def filename(scene: str) -> str:
-    return f"Erenshor {scene} terrain.jpg"
+    return f"Erenshor {scene} north-up terrain.jpg"
 
 
 def terrain(scene: str, output: Path) -> None:
@@ -53,15 +63,27 @@ def terrain(scene: str, output: Path) -> None:
                     raise ValueError(tile)
                 canvas.paste(im, (col * size, row * size))
     x, z = cfg["originX"], cfg["originY"] + rows * size // 2
-    left, bottom, right, top = BOUNDS[scene]
-    box = (2 * (left - x), 2 * (z - top), 2 * (right - x), 2 * (z - bottom))
-    if min(box) < 0 or box[2] > canvas.width or box[3] > canvas.height:
-        raise ValueError(f"{scene} crop extends beyond the tiles")
-    canvas.crop(box).save(output, quality=94, subsampling=0)
+    left, top, right, bottom = BOUNDS[scene]
+    db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
+    try:
+        c, s = rotation(db, scene)
+    finally:
+        db.close()
+    # Pillow samples source pixels from output coordinates. Invert the pin transform
+    # and account for the two pixels per game unit at zoom 1.
+    inverse = (c, s, 2 * (c * left + s * top - x), -s, c, 2 * (z - s * left + c * top))
+    canvas.transform(
+        (2 * (right - left), 2 * (bottom - top)),
+        Image.Transform.AFFINE,
+        inverse,
+        resample=Image.Resampling.BICUBIC,
+        fillcolor="#1c1c1c",
+    ).save(output, quality=94, subsampling=0)
 
 
 def render(db: sqlite3.Connection, scene: str) -> str:
-    left, bottom, right, top = BOUNDS[scene]
+    left, top, right, bottom = BOUNDS[scene]
+    c, s = rotation(db, scene)
     pins, keys = [], []
     for mark, (label, key, target, offset) in zip("1234ABCD", POINTS[scene], strict=True):
         query = (
@@ -73,9 +95,10 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         if len(points) != 1:
             raise ValueError(f"Expected one location for {key}, found {len(points)}")
         x, z = points[0]
-        if not (left < x < right and bottom < z < top):
+        u, v = c * x + s * z, s * x - c * z
+        if not (left < u < right and top < v < bottom):
             raise ValueError(f"{key} outside {scene} map")
-        pos = f"left:{100 * (x - left) / (right - left):.3f}%;top:{100 * (top - z) / (top - bottom):.3f}%"
+        pos = f"left:{100 * (u - left) / (right - left):.3f}%;top:{100 * (v - top) / (bottom - top):.3f}%"
         kind = "photo" if mark.isdigit() else "exit"
         shift = f" lm-{offset}" if offset else ""
         coords = f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" else ""
@@ -89,6 +112,7 @@ def render(db: sqlite3.Connection, scene: str) -> str:
     alt = "Port Azure city center" if scene == "Azure" else "Stowaway's Step island"
     return (
         f'<div class="lm-layout"><div class="lm-map">[[File:{filename(scene)}|1000px|link=|alt={alt}]]'
+        '<span class="lm-north" role="img" aria-label="North is up">N</span>'
         + "".join(pins)
         + '</div><div class="lm-key">'
         + "".join(keys)
