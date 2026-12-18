@@ -34,7 +34,10 @@
   return { bar, input, query, count, bind };
  }
  // Reuse the ranked matches and the wiki's own links and portraits.
- function suggestions( query ) {
+  function normalize( text ) {
+   return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
+  }
+ function suggestions( query, labelText ) {
   const box = document.createElement( 'div' );
   box.className = 'jr-search';
   query.before( box );
@@ -42,7 +45,7 @@
   list.className = 'jr-suggestions';
   list.id = 'jr-options-' + document.querySelectorAll( '.jr-search' ).length;
   list.setAttribute( 'role', 'listbox' );
-  list.setAttribute( 'aria-label', 'Matching quests' );
+  list.setAttribute( 'aria-label', labelText || 'Matching quests' );
   box.append( query, list );
   query.setAttribute( 'role', 'combobox' );
   query.setAttribute( 'aria-controls', list.id );
@@ -81,7 +84,7 @@
    list.replaceChildren();
    if ( document.activeElement !== query || query.value.trim().length < 2 ) return;
    for ( const { entry, reason } of hits.slice( 0, 5 ) ) {
-    const link = entry.row.querySelector( '.jr-name a, .jr-action a' );
+    const link = entry.link || entry.row.querySelector( '.jr-name a, .jr-action a' );
     if ( !link ) continue;
     const option = document.createElement( 'a' );
     option.href = link.href;
@@ -93,7 +96,7 @@
     const detail = document.createElement( 'small' );
     detail.textContent = [ entry.area, reason ].filter( Boolean ).join( ' · ' );
     label.append( detail );
-    const art = entry.row.querySelector( '.jr-art' ).cloneNode( true );
+    const art = ( entry.art || entry.row.querySelector( '.jr-art' ) ).cloneNode( true );
     option.append( art, label );
     list.append( option );
    }
@@ -102,6 +105,16 @@
     query.setAttribute( 'aria-expanded', 'true' );
    }
   };
+ }
+ function pinTools( ui ) {
+  const netbar = document.getElementById( 'wgg-netbar' );
+  if ( netbar ) {
+   const offset = () => {
+    ui.bar.style.top = ( getComputedStyle( netbar ).position === 'fixed' ? netbar.getBoundingClientRect().bottom : 0 ) + 'px';
+   };
+   offset();
+   new ResizeObserver( offset ).observe( netbar );
+  }
  }
  function journal( root ) {
   const areas = root.querySelector( '.jr-areas' );
@@ -115,14 +128,7 @@
   ui.bar.append( region );
   region.add( new Option( 'Events', 'Event_Quests' ) );
   region.add( new Option( 'Raids', 'Raid_Quests' ) );
-  const netbar = document.getElementById( 'wgg-netbar' );
-  if ( netbar ) {
-   const offset = () => {
-    ui.bar.style.top = ( getComputedStyle( netbar ).position === 'fixed' ? netbar.getBoundingClientRect().bottom : 0 ) + 'px';
-   };
-   offset();
-   new ResizeObserver( offset ).observe( netbar );
-  }
+  pinTools( ui );
   const filters = document.createElement( 'details' );
   filters.className = 'jr-filters';
   const summary = document.createElement( 'summary' );
@@ -154,9 +160,6 @@
   const gear = toggle( 'Equipment rewards' );
   const unlock = toggle( 'Vendor unlocks' );
   const chains = toggle( 'Has a follow-up' );
-  function normalize( text ) {
-   return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
-  }
   // Index only reader-visible text. MediaWiki emits inline TemplateStyles among item links.
   function read( node ) {
    if ( !node ) return '';
@@ -333,6 +336,194 @@
   } );
   if ( location.hash ) navigate();
  }
+ function explorerMap( root, ui, entries ) {
+  const world = root.querySelector( '.ex-world' );
+  const toggle = document.createElement( 'button' );
+  toggle.type = 'button';
+  toggle.setAttribute( 'aria-controls', world.id );
+  ui.bar.append( toggle );
+  const preview = world.querySelector( '.ex-preview' );
+  const pins = new Map( Array.from( world.querySelectorAll( '.rd-pin' ), pin => [ pin.dataset.scene, pin ] ) );
+  const tip = document.createElement( 'div' );
+  tip.className = 'ex-tip';
+  tip.hidden = true;
+  world.querySelector( '.rd-map' ).append( tip );
+  function open( state ) {
+   world.hidden = !state;
+   tip.hidden = true;
+   toggle.textContent = state ? 'Hide map' : 'World map';
+   toggle.setAttribute( 'aria-expanded', String( state ) );
+  }
+  toggle.onclick = () => {
+   open( world.hidden );
+   root.scrollIntoView( { block: 'start' } );
+  };
+  open( location.hash === '#' + world.id );
+  world.addEventListener( 'keydown', e => {
+   if ( e.key === 'Escape' ) tip.hidden = true;
+  } );
+  for ( const entry of entries ) {
+   const { row, data, name } = entry;
+   const external = row.cells[ 5 ].querySelector( 'a' );
+   external.title = 'Interactive map of ' + name;
+   external.setAttribute( 'aria-label', external.title );
+   const pin = pins.get( data.scene );
+   if ( !pin ) continue;
+   const link = pin.querySelector( 'a' );
+   const counts = Array.from( row.cells ).slice( 2, 5 ).map( cell => cell.dataset.sortValue || '0' );
+   const stats = 'Enemy levels ' + row.cells[ 1 ].textContent.trim() + ' · Quests ' + counts[ 0 ] +
+    ' · Bosses ' + counts[ 1 ] + ' · Elites ' + counts[ 2 ];
+   link.setAttribute( 'aria-label', name + '. ' + stats );
+   link.removeAttribute( 'title' );
+   const scroll = world.querySelector( '.rd-scroll' );
+   function show() {
+    const title = document.createElement( 'strong' );
+    title.textContent = name;
+    tip.replaceChildren( title, document.createTextNode( stats ) );
+    tip.hidden = false;
+    const x = pin.offsetLeft + pin.offsetWidth / 2 - tip.offsetWidth / 2;
+    tip.style.left = Math.max( scroll.scrollLeft + 4, Math.min( x, scroll.scrollLeft + scroll.clientWidth - tip.offsetWidth - 4 ) ) + 'px';
+    const above = pin.offsetTop - tip.offsetHeight - 4;
+    tip.style.top = ( above > 0 ? above : pin.offsetTop + pin.offsetHeight + 4 ) + 'px';
+   }
+   link.onpointerenter = show;
+   link.onfocus = show;
+   link.onblur = link.onpointerleave = () => { tip.hidden = true; };
+   const locate = document.createElement( 'button' );
+   locate.type = 'button';
+   locate.className = 'ex-locate';
+   locate.title = 'Locate ' + name + ' on the world map';
+   locate.setAttribute( 'aria-label', locate.title );
+   locate.textContent = '◎';
+   locate.onclick = () => {
+    open( true );
+    link.focus( { preventScroll: true } );
+    link.scrollIntoView( { block: 'center', inline: 'center' } );
+    show();
+   };
+   external.before( locate );
+  }
+  return () => {
+   tip.hidden = true;
+   let shown = 0;
+   for ( const { row, data } of entries ) {
+    const pin = pins.get( data.scene );
+    if ( pin ) {
+     pin.hidden = row.hidden;
+     if ( !row.hidden ) shown++;
+    }
+   }
+   preview.textContent = shown ? shown + ( shown === 1 ? ' marker' : ' markers' ) +
+    ' · Select a marker to open a zone. Some areas are off the world map.' : 'No matching locations on the world map. Check the directory below.';
+  };
+ }
+ function explorer( root, groups ) {
+  const world = root.querySelector( '.ex-world' );
+  const ui = tools( root, world, 'Zone, character, quest or boss loot' );
+  ui.bar.classList.add( 'ex-tools' );
+  pinTools( ui );
+  const suggest = suggestions( ui.query, 'Matching zones' );
+  const level = ui.input( 'number', 'Enemy level' );
+  level.min = '1';
+  level.step = '1';
+  level.title = 'Fixed enemy levels only. Scaling encounters are excluded.';
+  const filters = document.createElement( 'details' );
+  filters.className = 'jr-filters';
+  const summary = document.createElement( 'summary' );
+  const choices = document.createElement( 'div' );
+  filters.append( summary, choices );
+  ui.bar.append( filters );
+  function choice( label, items ) {
+   const select = document.createElement( 'select' );
+   select.setAttribute( 'aria-label', label );
+   select.add( new Option( label, '' ) );
+   for ( const [ value, text ] of items ) select.add( new Option( text, value ) );
+   choices.append( select );
+   return select;
+  }
+  const type = choice( 'All zone types', Array.from( groups, group => {
+   const name = group.querySelector( 'h2' ).textContent;
+   return [ name, name ];
+  } ) );
+  const required = [ [ 'boss', 'Bosses' ], [ 'elite', 'Elites' ], [ 'vendors', 'Vendors' ], [ 'quests', 'Quests' ] ].map( ( [ key, text ] ) => {
+   const input = ui.input( 'checkbox', text );
+   const label = document.createElement( 'label' );
+   label.append( input, ' ' + text );
+   choices.append( label );
+   return { key, input };
+  } );
+  document.addEventListener( 'pointerdown', e => {
+   if ( !filters.contains( e.target ) ) filters.open = false;
+  } );
+  filters.onkeydown = e => {
+   if ( e.key === 'Escape' ) {
+    filters.open = false;
+    summary.focus();
+   }
+  };
+  filters.onfocusout = e => {
+   if ( e.relatedTarget && !filters.contains( e.relatedTarget ) ) filters.open = false;
+  };
+  const labels = { boss: 'Boss', elite: 'Elite', vendors: 'Vendor', npc: 'NPC', quests: 'Quest', enemy: 'Enemy', drops: 'Boss or elite drop' };
+  const entries = Array.from( root.querySelectorAll( 'tr[data-scene]' ), row => {
+   const data = row.dataset;
+   const link = row.querySelector( '.rd-label a' );
+   const name = link.textContent;
+   const info = row.querySelector( '.rd-label small' );
+   const fields = [ { label: '', text: name } ];
+   if ( info ) fields.push( { label: 'Location', text: info.textContent.trim() } );
+   for ( const key of Object.keys( labels ) ) {
+    if ( data[ key ] ) data[ key ].split( ' · ' ).forEach( text => fields.push( { label: labels[ key ], text } ) );
+   }
+   for ( const field of fields ) field.value = normalize( field.text );
+   const hint = document.createElement( 'small' );
+   hint.className = 'ex-match';
+   link.parentElement.append( hint );
+   const count = document.createElement( 'small' );
+   row.cells[ 1 ].append( count );
+   const group = row.closest( '.rd-section' );
+   const art = row.querySelector( '.rd-thumb' );
+   const kind = group.querySelector( 'h2' ).textContent;
+   return { row, link, name, art, data, fields, hint, count, kind, levels: JSON.parse( data.levels ) };
+  } );
+  function match( entry, phrase ) {
+   if ( !phrase ) return { entry, score: 0, reason: '' };
+   const words = phrase.split( ' ' );
+   let best;
+   for ( const { label, text, value } of entry.fields ) {
+    if ( !words.every( word => ( ' ' + value ).includes( ' ' + word ) ) ) continue;
+    const score = ( label ? 3 : 0 ) + ( value === phrase ? 0 : value.startsWith( phrase ) ? 1 : 2 );
+    if ( !best || best.score > score ) best = { entry, score, reason: label ? label + ' · ' + text : '' };
+   }
+   return best;
+  }
+  const syncMap = explorerMap( root, ui, entries );
+  ui.bind( () => {
+   const pinned = ui.bar.getBoundingClientRect().top > root.getBoundingClientRect().top + 140;
+   const phrase = normalize( ui.query.value );
+   const hits = [];
+   const enabled = required.filter( filter => filter.input.checked );
+   const active = enabled.length + ( type.value ? 1 : 0 );
+   summary.textContent = active ? 'Filters (' + active + ')' : 'Filters';
+   for ( const entry of entries ) {
+    const { row, data, count, levels, hint, kind } = entry;
+    const n = levels[ 'L' + level.valueAsNumber ];
+    const pass = ( !level.value || n ) && ( !type.value || type.value === kind ) &&
+     enabled.every( filter => data[ filter.key ] );
+    const hit = pass && match( entry, phrase );
+    row.hidden = !hit;
+    hint.textContent = hit ? hit.reason : '';
+    count.textContent = level.value && n ? n + ( n === 1 ? ' enemy type' : ' enemy types' ) : '';
+    if ( hit ) hits.push( hit );
+   }
+   groups.forEach( group => { group.hidden = !group.querySelector( 'tr[data-scene]:not([hidden])' ); } );
+   hits.sort( ( a, b ) => a.score - b.score );
+   ui.count.textContent = hits.length ? hits.length + ( hits.length === 1 ? ' zone' : ' zones' ) : 'No matches';
+   if ( pinned ) root.scrollIntoView( { block: 'start' } );
+   syncMap();
+   suggest( hits );
+  }, true );
+ }
  function zones( root ) {
   const groups = root.querySelectorAll( '.rd-section' );
   if ( !groups.length ) return;
@@ -393,6 +584,10 @@
    btn.onclick = show;
    abbr.replaceWith( btn );
   } );
+  if ( root.classList.contains( 'rd-explorer' ) ) {
+   explorer( root, groups );
+   return;
+  }
   const ui = tools( root, groups[ 0 ], 'Find a zone' );
   const level = ui.input( 'number', 'Level' );
   level.min = '1';
