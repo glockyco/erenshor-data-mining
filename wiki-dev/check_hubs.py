@@ -12,6 +12,12 @@ def layout(page: Page, title: str) -> None:
     root = page.locator("#mw-content-text .mw-parser-output").first
     expect(root.locator("aside, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
+    if title in {"Zones", "Classes", "Quests"}:
+        duplicates = root.locator(".eh-hub [id]").evaluate_all(
+            "nodes => nodes.map(n => n.id).filter((id,i,ids) => ids.indexOf(id)!==i)"
+        )
+        if duplicates:
+            raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
     for width in (320, 390, 731, 993, 1109, 1191, 1440):
         page.set_viewport_size({"width": width, "height": 920})
         overflow = root.evaluate("el => el.scrollWidth-el.clientWidth")
@@ -45,7 +51,12 @@ def journeys(page: Page, width: int) -> None:
     expect(page.locator(".eh-class:visible")).to_have_count(7)
     page.locator('[data-class="Bard"] .eh-focus a').first.click()
     expect(page.locator("#Abilities_and_Spells")).to_be_visible()
+    page.goto("/index.php/Erenshor_Wiki:Community_Portal")
+    page.get_by_text("Check a change after a patch", exact=True).click()
+    expect(page.locator("#Patch_checks")).to_be_in_viewport()
     page.goto("/index.php/Quests")
+    expect(page.locator(".eh-quest").filter(has_text="Activate with")).to_have_count(6)
+    expect(page.locator(".eh-quest .eh-title strong a.new")).to_have_count(0)
     controls.locator("select").select_option(label="Port Azure")
     expect(page.locator(".eh-group:visible")).to_have_count(1)
     controls.locator("button").click()
@@ -59,6 +70,8 @@ def journeys(page: Page, width: int) -> None:
     expect(page.locator("aside.portable-infobox").first).to_contain_text("All quests")
     page.goto("/index.php/Category:Items")
     field = page.locator(".ix-query")
+    field.fill("ar")
+    expect(page.locator(".ix-option").first).to_be_visible()
     field.fill("Armorer Nell")
     expect(page.locator(".ix-option")).to_have_count(0)
     field.fill("mana burst")
