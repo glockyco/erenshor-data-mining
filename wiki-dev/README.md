@@ -2,6 +2,8 @@
 
 This directory contains the local MediaWiki stack used to check repository-owned pages before deployment.
 
+See [Reader hubs](hubs/README.md) for the editor-owned preview, browser checks and rollback procedure.
+
 ## What this stack is for
 
 - Rendering repo-owned templates and Scribunto modules through real MediaWiki.

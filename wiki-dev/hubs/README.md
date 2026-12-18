@@ -1,0 +1,44 @@
+# Reader hubs in wiki-dev
+
+The wikitext and TemplateStyles here are review copies of editor-owned pages. Keep them outside the bot's managed content tree. Preserve contributor attribution and page history when updating an existing wiki page. The shared templates, Lua and gadgets under `wiki/` use the repository's normal review and deployment process.
+
+## Preview
+
+Use the repository development environment and run from the project root. Start the wiki-dev stack first. The disposable fixture import exercises the installer, but reader tests require a populated local mirror. Keep those stacks separate. Importing synthetic fixtures on a populated stack can replace its data.
+
+The full preview needs a coherent game export (including Links, Zones and Quests), the shared modules and templates, the wiki.gg skin approximation and the original wiki files. Include zone maps and thumbnails, class icons, item icons and the articles used by `check_hubs.py`. Use the wiki-dev mirror workflow for missing public revisions and files, preserving attribution. Never overwrite local drafts with a bulk refresh.
+
+```sh
+snapshot_dir=$(mktemp -d)
+python wiki-dev/preview_hubs.py plan "$snapshot_dir/preview.json"
+# Inspect the before and after text and the recorded base revisions.
+python wiki-dev/preview_hubs.py apply "$snapshot_dir/preview.json"
+python wiki-dev/preview_hubs.py plan "$snapshot_dir/check.json"
+python wiki-dev/check_hubs.py
+python wiki-dev/parity_check.py
+```
+
+The second plan should have zero changes. The parity check needs the captured baseline described in the parent README. Use `--port` for another local stack with the hub scripts. The Playwright check exercises desktop, touch and static navigation, including real article destinations. A changed export may require updating its representative examples.
+
+Keep the original plan privately until review is complete. It contains wiki source. Each successful write records its revision. To undo that preview on the same instance, run:
+
+```sh
+python wiki-dev/preview_hubs.py rollback "$snapshot_dir/preview.json"
+```
+
+Rollback restores previous text and deletes pages created by the preview. It leaves wiki history intact. It does not undo imports, uploaded files or other edits. If a revision changed, stop and compare the current text before replanning. Rolling back a later preview also creates revisions, so older snapshots can become stale. An interrupted write between the API response and journal save needs manual revision review.
+
+## Updating the indexes
+
+* **Zones** uses the map's case-sensitive selection as the argument name. The value is an image filename followed by a semicolon and optional note. Keep the delimiter even when a value is empty. The exported zone key controls levels and connections. Check the separate portal entrances and stored returns after a map update.
+* **Quests** uses one positional argument per area. Its first line is the heading. Put one exact article title per subsequent line. The same article may appear in multiple areas or represent multiple quests, so the counter counts listings. Lines beginning with `@` preserve old bookmarks. The syntax `Portal of Sands > Rune of Sands` identifies a journal unlock with an activation item instead of a separate quest article. Check the journal before changing those mappings. Unassigned articles appear in Other quests.
+* **Classes** uses the existing wiki icons. Confirm any changed anchor in the class article, especially Starting gear and Abilities and Spells.
+* **Items** derives search results from the generated link catalog. Legacy parameters on Category:Items pair titles with files. Append `;removed` for removed entries. Reconcile this list after every catalog migration.
+
+## Before any live rollout
+
+1. Compare each editor-owned page against its latest public revision. Merge intervening edits, check filenames and preserve anchors. Agree on any outstanding verification requests with the editors.
+2. Save current source and revision IDs for the interface, templates and pages. Review the normal repository deployment diff separately. The local preview script only targets localhost.
+3. Validate shared modules and templates with TemplateSandbox. Check the skin's actual gadget dependencies and permissions. Stage styles and scripts before referencing them from reader pages. Preserve unrelated gadget definitions and sidebar entries.
+4. Review logged-out and signed-in desktop and mobile views, mobile navigation, a cold item search, keyboard selection and no-script access. Confirm the quest source and reward links and compare the actual zone map destinations. Review the homepage and sidebar last.
+5. For a live regression, restore affected editor pages and interface references before backing out shared dependencies. Compare revision IDs before each undo so later contributions survive. Purge affected pages and repeat the reader checks.
