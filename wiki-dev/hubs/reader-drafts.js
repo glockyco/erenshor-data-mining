@@ -1,5 +1,70 @@
 ( function () {
  'use strict';
+ function placeTip( pin, tip, chart, scroll, selector ) {
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const bounds = chart.getBoundingClientRect();
+  const rect = pin.getBoundingClientRect();
+  const x = rect.left - bounds.left, y = rect.top - bounds.top;
+  const cx = x + ( pin.offsetWidth - w ) / 2;
+  const cy = y + ( pin.offsetHeight - h ) / 2;
+  const left = scroll.scrollLeft + 4, top = scroll.scrollTop + 4;
+  const right = left + scroll.clientWidth - w - 8;
+  const bottom = top + scroll.clientHeight - h - 8;
+  const nearby = Array.from( chart.querySelectorAll( selector ) );
+  let best = Infinity, position;
+  for ( const [ px, py ] of [
+   [ cx, y - h - 7 ], [ cx, y + pin.offsetHeight + 7 ],
+   [ x + pin.offsetWidth + 7, cy ], [ x - w - 7, cy ]
+  ] ) {
+   const a = Math.max( left, Math.min( right, px ) );
+   const b = Math.max( top, Math.min( bottom, py ) );
+   let overlap = 0;
+   for ( const other of nearby ) {
+    const obstacle = other.getBoundingClientRect();
+    const ox = obstacle.left - bounds.left, oy = obstacle.top - bounds.top;
+    const dx = Math.min( a + w, ox + other.offsetWidth ) - Math.max( a, ox );
+    const dy = Math.min( b + h, oy + other.offsetHeight ) - Math.max( b, oy );
+    if ( dx > 0 && dy > 0 ) overlap += other === pin ? Infinity : dx * dy;
+   }
+   if ( overlap < best ) {
+    best = overlap;
+    position = { left: a + 'px', top: b + 'px' };
+   }
+   if ( !overlap ) break;
+  }
+  if ( position ) Object.assign( tip.style, position );
+  else tip.hidden = true;
+ }
+ function landmarkMap( map ) {
+  if ( map.querySelector( '.ex-tip' ) ) return;
+  const tip = document.createElement( 'div' );
+  tip.className = 'ex-tip';
+  tip.hidden = true;
+  tip.setAttribute( 'aria-hidden', 'true' );
+  map.append( tip );
+  const hide = () => { tip.hidden = true; };
+  map.querySelectorAll( '.lm-pin a' ).forEach( pin => {
+   const label = pin.querySelector( '.lm-hidden' ).textContent.trim();
+   pin.removeAttribute( 'title' );
+   function show() {
+    const title = document.createElement( 'strong' );
+    title.textContent = label;
+    tip.replaceChildren( title );
+    const section = pin.hash && document.getElementById( pin.hash.slice( 1 ) );
+    const details = section && section.querySelector( '.zg-name small' );
+    if ( details ) tip.append( details.textContent );
+    tip.hidden = false;
+    placeTip( pin, tip, map, map, '.lm-pin a' );
+   }
+   pin.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
+   pin.onfocus = show;
+   pin.onblur = pin.onpointerleave = pin.onclick = hide;
+  } );
+  map.addEventListener( 'keydown', e => { if ( e.key === 'Escape' ) hide(); } );
+ }
+ mw.hook( 'wikipage.content' ).add( $content => {
+  $content.find( '.zone-photos .lm-map' ).each( function () { landmarkMap( this ); } );
+ } );
  function tools( root, target, hint ) {
   const bar = document.createElement( 'form' );
   bar.className = 'rd-tools';
@@ -506,38 +571,6 @@
    root.scrollIntoView( { block: 'start' } );
   };
   // Prefer empty map space, especially around the Port Azure cluster.
-  function placeTip( pin ) {
-   const w = tip.offsetWidth, h = tip.offsetHeight;
-   const x = pin.offsetLeft, y = pin.offsetTop;
-   const cx = x + ( pin.offsetWidth - w ) / 2;
-   const cy = y + ( pin.offsetHeight - h ) / 2;
-   const left = scroll.scrollLeft + 4, top = scroll.scrollTop + 4;
-   const right = left + scroll.clientWidth - w - 8;
-   const bottom = top + scroll.clientHeight - h - 8;
-   const nearby = Array.from( chart.querySelectorAll( '.rd-pin:not([hidden])' ) );
-   let best = Infinity, position;
-   for ( const [ px, py ] of [
-    [ cx, y - h - 7 ], [ cx, y + pin.offsetHeight + 7 ],
-    [ x + pin.offsetWidth + 7, cy ], [ x - w - 7, cy ]
-   ] ) {
-    const a = Math.max( left, Math.min( right, px ) );
-    const b = Math.max( top, Math.min( bottom, py ) );
-    let overlap = 0;
-    for ( const other of nearby ) {
-     const ox = other.offsetLeft, oy = other.offsetTop;
-     const dx = Math.min( a + w, ox + other.offsetWidth ) - Math.max( a, ox );
-     const dy = Math.min( b + h, oy + other.offsetHeight ) - Math.max( b, oy );
-     if ( dx > 0 && dy > 0 ) overlap += other === pin ? Infinity : dx * dy;
-    }
-    if ( overlap < best ) {
-     best = overlap;
-     position = { left: a + 'px', top: b + 'px' };
-    }
-    if ( !overlap ) break;
-   }
-   if ( position ) Object.assign( tip.style, position );
-   else tip.hidden = true;
-  }
   const sections = new Map();
   for ( const entry of entries ) {
    const { row, data, name } = entry;
@@ -614,7 +647,7 @@
     tip.replaceChildren( title );
     if ( levels ) tip.append( levels );
     tip.hidden = false;
-    placeTip( pin );
+    placeTip( pin, tip, chart, scroll, '.rd-pin:not([hidden])' );
    }
    marker.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
    marker.onfocus = show;
