@@ -33,11 +33,82 @@
   }
   return { bar, input, query, count, bind };
  }
+ // Reuse the ranked matches and the wiki's own links and portraits.
+ function suggestions( query ) {
+  const box = document.createElement( 'div' );
+  box.className = 'jr-search';
+  query.before( box );
+  const list = document.createElement( 'div' );
+  list.className = 'jr-suggestions';
+  list.id = 'jr-options-' + document.querySelectorAll( '.jr-search' ).length;
+  list.setAttribute( 'role', 'listbox' );
+  list.setAttribute( 'aria-label', 'Matching quests' );
+  box.append( query, list );
+  query.setAttribute( 'role', 'combobox' );
+  query.setAttribute( 'aria-controls', list.id );
+  query.setAttribute( 'aria-autocomplete', 'list' );
+  query.autocomplete = 'off';
+  let active = -1;
+  function close() {
+   active = -1;
+   list.hidden = true;
+   query.setAttribute( 'aria-expanded', 'false' );
+   query.removeAttribute( 'aria-activedescendant' );
+  }
+  close();
+  query.addEventListener( 'keydown', e => {
+   if ( list.hidden ) return;
+   if ( e.key === 'Escape' || e.key === 'Enter' ) {
+    e.preventDefault();
+    if ( e.key === 'Enter' && active >= 0 ) list.children[ active ].click();
+    close();
+   } else if ( e.key === 'ArrowDown' || e.key === 'ArrowUp' ) {
+    e.preventDefault();
+    const length = list.children.length;
+    active = e.key === 'ArrowDown' ? ( active + 1 ) % length : active <= 0 ? length - 1 : active - 1;
+    Array.from( list.children ).forEach( ( el, i ) => el.setAttribute( 'aria-selected', String( i === active ) ) );
+    query.setAttribute( 'aria-activedescendant', list.children[ active ].id );
+    list.children[ active ].scrollIntoView( { block: 'nearest' } );
+   }
+  } );
+  list.onmousedown = e => e.preventDefault();
+  box.addEventListener( 'focusout', e => {
+   if ( !box.contains( e.relatedTarget ) ) close();
+  } );
+  list.onclick = close;
+  return function show( hits ) {
+   close();
+   list.replaceChildren();
+   if ( document.activeElement !== query || query.value.trim().length < 2 ) return;
+   for ( const { entry, reason } of hits.slice( 0, 5 ) ) {
+    const link = entry.row.querySelector( '.jr-name a, .jr-action a' );
+    if ( !link ) continue;
+    const option = document.createElement( 'a' );
+    option.href = link.href;
+    option.tabIndex = -1;
+    option.id = list.id + '-' + list.children.length;
+    option.setAttribute( 'role', 'option' );
+    const label = document.createElement( 'span' );
+    label.textContent = entry.name;
+    const detail = document.createElement( 'small' );
+    detail.textContent = [ entry.area, reason ].filter( Boolean ).join( ' · ' );
+    label.append( detail );
+    const art = entry.row.querySelector( '.jr-art' ).cloneNode( true );
+    option.append( art, label );
+    list.append( option );
+   }
+   if ( list.children.length ) {
+    list.hidden = false;
+    query.setAttribute( 'aria-expanded', 'true' );
+   }
+  };
+ }
  function journal( root ) {
   const areas = root.querySelector( '.jr-areas' );
   if ( !areas || !root.querySelector( '.jr-info' ) ) return;
   const ui = tools( root, areas, 'Quest, character, item or reward' );
   ui.bar.classList.add( 'jr-tools' );
+  const suggest = suggestions( ui.query );
   const region = document.createElement( 'select' );
   region.setAttribute( 'aria-label', 'Browse an area' );
   region.add( new Option( 'All areas', 'List_of_Quests' ) );
@@ -207,6 +278,7 @@
     highlight( entry.row, words );
     results.append( entry.row );
    }
+   suggest( hits );
    broaden.hidden = !filter || !( selected || category );
    ui.count.textContent = areas.hidden ?
     ( total ? total + ( total === 1 ? ' listing' : ' listings' ) : 'No matches' ) : groups.length + ' areas';

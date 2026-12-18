@@ -136,3 +136,10 @@
 .jr .jr-match:not(:empty) {display:block;color:#abdcca;margin-bottom:.16em;}
 .jr .jr-results mark {background:#624a20;color:#fff4af;}
 .jr .jr-broaden {color:#ffd258;font:inherit;cursor:pointer;padding:.4em 0;background:none;border:0;text-decoration:underline;}
+.jr .jr-search {position:relative;min-width:0;flex:1 1 17em;}
+.jr .jr-search input {width:100%;}
+.jr .jr-suggestions {position:absolute;z-index:5;top:100%;left:0;right:0;max-height:42vh;overflow:auto;background:#202021;border:1px solid #977632;box-shadow:0 .4em 1em rgba(0,0,0,.4);}
+.jr .jr-suggestions a {display:flex;align-items:center;gap:.65em;padding:.5em .7em;border-bottom:1px solid #45413a;}
+.jr .jr-suggestions a:hover,.jr .jr-suggestions a[aria-selected="true"] {background:#433927;text-decoration:none;}
+.jr .jr-suggestions .jr-art {flex:none;width:2.55em;height:2.55em;}
+.jr .jr-suggestions small {display:block;color:#ede5d6;}
