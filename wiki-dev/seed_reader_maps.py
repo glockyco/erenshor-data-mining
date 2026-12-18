@@ -1,4 +1,4 @@
-"""Install missing preview maps from the local main game export without replacing uploads."""
+"""Install missing preview maps from the main export and interactive map gallery without replacing uploads."""
 
 import argparse
 import hashlib
@@ -14,13 +14,15 @@ ROOT = Path(__file__).resolve().parent
 def seed(port: int) -> None:
     maps = json.loads((ROOT / "hubs/maps.json").read_text())
     textures = ROOT.parent / "variants/main/unity/ExportedProject/Assets/Texture2D"
+    sources = {f"Erenshor {key} map.png": textures / (source + ".png") for key, source in maps.items()}
+    gallery = ROOT.parent / "src/maps/static/maps"
+    for path in sorted(gallery.glob("*.jpg")):
+        sources[f"Erenshor {path.stem} overview.jpg"] = path
     endpoint = f"http://localhost:{port}/api.php"
     with httpx.Client(timeout=60, trust_env=False) as client:
         login(client, endpoint, "WikiSysop", "DevWikiPassword-2026")
         token = csrf_token(client, endpoint)
-        for key, source in maps.items():
-            name = f"Erenshor {key} map.png"
-            path = textures / (source + ".png")
+        for name, path in sources.items():
             info = client.get(
                 endpoint,
                 params={
@@ -42,11 +44,11 @@ def seed(port: int) -> None:
                     data={
                         "action": "upload",
                         "filename": name,
-                        "comment": f"Local Erenshor game export, Texture2D/{path.name}",
+                        "comment": f"Local Erenshor preview from {path.relative_to(ROOT.parent)}",
                         "token": token,
                         "format": "json",
                     },
-                    files={"file": (name, handle, "image/png")},
+                    files={"file": (name, handle, "image/jpeg" if path.suffix == ".jpg" else "image/png")},
                 )
             response.raise_for_status()
             result = response.json()
