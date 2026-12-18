@@ -35,34 +35,64 @@
  }
  function journal( root ) {
   const areas = root.querySelector( '.jr-areas' );
-  if ( !areas ) return;
-  const ui = tools( root, areas, 'Search all quests, characters and rewards' );
+  if ( !areas || !root.querySelector( '.jr-info' ) ) return;
+  const ui = tools( root, areas, 'Quest, character, item or reward' );
   ui.bar.classList.add( 'jr-tools' );
-  const repeat = ui.input( 'checkbox', 'Repeatable' );
-  const label = document.createElement( 'label' );
-  label.append( repeat, ' Repeatable' );
-  ui.bar.append( label );
-  const groups = Array.from( root.querySelectorAll( '.jr-panel' ), panel => ( {
-   panel, rows: Array.from( panel.querySelectorAll( '.jr-row:not(.jr-labels)' ), row => ( {
-    row, text: ( panel.dataset.area + ' ' + Array.from( row.children, cell => cell.textContent ).join( ' ' ) ).toLowerCase()
-   } ) )
-  } ) );
+  const region = document.createElement( 'select' );
+  region.setAttribute( 'aria-label', 'Browse an area' );
+  region.add( new Option( 'All areas', 'List_of_Quests' ) );
+  ui.bar.append( region );
+  function toggle( name ) {
+   const box = ui.input( 'checkbox', name );
+   const label = document.createElement( 'label' );
+   label.append( box, ' ' + name );
+   ui.bar.append( label );
+   return box;
+  }
+  const repeat = toggle( 'Repeatable' );
+  const prize = toggle( 'Item rewards' );
+  function normalize( text ) {
+   return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
+  }
+  const groups = Array.from( root.querySelectorAll( '.jr-panel' ), panel => {
+   const rows = Array.from( panel.querySelectorAll( '.jr-row' ), row => {
+    const text = normalize( panel.dataset.area + ' ' + Array.from( row.querySelectorAll( '.jr-name,.jr-action,.jr-reward' ), cell => cell.innerText || cell.textContent ).join( ' ' ) );
+    const clues = ( row.dataset.clues || '' ).split( ' · ' );
+    const hint = document.createElement( 'small' );
+    row.querySelector( '.jr-info' ).append( hint );
+    return { row, text, clues, hint };
+   } );
+   const id = panel.querySelector( '.mw-headline, h2[id]' ).id;
+   region.add( new Option( panel.dataset.area + ' (' + rows.length + ')', id ) );
+   return { panel, rows, id };
+  } );
+  region.oninput = e => e.stopPropagation();
+  region.onchange = () => {
+   location.hash = region.value;
+   navigate();
+  };
   function update() {
-   const term = ui.query.value.trim().toLowerCase();
-   const filter = term !== '' || repeat.checked;
+   const words = normalize( ui.query.value ).split( ' ' ).filter( Boolean );
+   const filter = words.length || repeat.checked || prize.checked;
    let id;
    try { id = decodeURIComponent( location.hash.slice( 1 ) ); } catch ( error ) { id = ''; }
    const target = document.getElementById( id );
    const selected = target && root.contains( target ) && target.closest( '.jr-panel' );
    const category = id === 'Event_Quests' || id === 'Raid_Quests';
    areas.hidden = Boolean( filter || selected || category );
+   region.selectedIndex = 0;
    let total = 0;
-   for ( const { panel, rows } of groups ) {
+   for ( const group of groups ) {
+    const { panel, rows } = group;
+    if ( !filter && panel === selected ) region.value = group.id;
     const visible = filter || ( category ? panel.dataset.category === id : panel === selected );
     const before = total;
-    for ( const { row, text } of rows ) {
-     row.hidden = !visible || ( repeat.checked && row.dataset.repeat !== 'yes' ) ||
-      !term.split( /\s+/ ).every( word => text.includes( word ) );
+    for ( const { row, text, clues, hint } of rows ) {
+     const missing = words.filter( word => !text.includes( word ) );
+     const matches = clues.filter( clue => missing.some( word => normalize( clue ).includes( word ) ) );
+     row.hidden = !visible || ( repeat.checked && !row.dataset.repeat ) || ( prize.checked && !row.dataset.prize ) ||
+      !missing.every( word => normalize( matches.join( ' ' ) ).includes( word ) );
+     hint.textContent = matches.length ? 'Turn-in · ' + matches.join( ' · ' ) : '';
      if ( !row.hidden ) total++;
     }
     panel.hidden = before === total;
@@ -74,6 +104,7 @@
   function navigate() {
    ui.query.value = '';
    repeat.checked = false;
+   prize.checked = false;
    update();
    const anchor = Array.from( root.querySelectorAll( '.jr-anchor' ) ).find( el => '#' + el.id === location.hash );
    ( anchor || root ).scrollIntoView( { block: 'start' } );

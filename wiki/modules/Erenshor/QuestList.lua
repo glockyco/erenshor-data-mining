@@ -167,6 +167,12 @@ end
 
 local function rewards(variant, completion, concise)
 	local text = {}
+	local function prize(ref, qty)
+		if concise and qty == 1 then
+			return entity("item", ref)
+		end
+		return item(ref, qty)
+	end
 	-- Only the executed item-turn-in outcome receives the generated TradeWindow bundle.
 	if completion.method == "item_turnin" and variant.rewardMethod == "item_turnin" then
 		if variant.experience ~= 0 then
@@ -176,10 +182,10 @@ local function rewards(variant, completion, concise)
 			table.insert(text, tostring(variant.gold) .. " gold")
 		end
 		if variant.item then
-			table.insert(text, item(variant.item, variant.quantity))
+			table.insert(text, prize(variant.item, variant.quantity))
 		end
 	elseif completion.item then
-		table.insert(text, item(completion.item, completion.quantity))
+		table.insert(text, prize(completion.item, completion.quantity))
 	end
 	return #text > 0 and table.concat(text, ", ")
 		or (concise and "—" or "No experience, gold, or item reward.")
@@ -455,11 +461,14 @@ local function journalRow(parent, entry, data)
 	for _, anchor in ipairs(entry.anchors or {}) do
 		row:tag("span"):attr("id", anchor):addClass("jr-anchor")
 	end
-	local title = row:tag("div"):addClass("jr-name")
+	local art = row:tag("div"):addClass("jr-art")
+	local info = row:tag("div"):addClass("jr-info")
+	local title = info:tag("div"):addClass("jr-name")
 	if entry.rune then
 		title:wikitext(Format.escape(Link.resolve("quest", { stablekey = key }).text))
-		row:tag("div"):wikitext("Activate with [[" .. entry.rune .. "]]")
-		row:tag("div"):wikitext("—")
+		art:wikitext("[[File:Quests.png|60px|link=|alt=]]")
+		info:tag("div"):addClass("jr-action"):wikitext("Activate with [[" .. entry.rune .. "]]")
+
 		return
 	end
 	title:wikitext(Link.render({ kind = "quest", stablekey = key }))
@@ -472,16 +481,40 @@ local function journalRow(parent, entry, data)
 	end
 	local rows = data[key]
 	local repeats = false
+	local image
+	local clues = {}
+	for _, r in ipairs(rows) do
+		if r.type == "required" then
+			append(clues, r.item.name)
+		elseif r.type == "completion" and r.source then
+			append(clues, r.source.name)
+		end
+	end
+	row:attr("data-clues", table.concat(clues, " · "))
 	for _, variant in ipairs(rows) do
 		if variant.type == "variant" then
 			local actions = uniqueRoutes(rows, "acquisition", variant.variant)
 			local finishes = uniqueRoutes(rows, "completion", variant.variant)
 			for _, r in ipairs(#actions > 0 and actions or finishes) do
+				if
+					not image
+					and (r.sourceKind == "character" or r.sourceKind == "item")
+					and r.source
+				then
+					image = Link.resolve(r.sourceKind, { stablekey = r.source.key }).image
+					if image and r.sourceKind == "character" then
+						art:addClass("jr-face")
+					end
+				end
 				append(starts, actionText(r, rows, variant))
 			end
 			for _, r in ipairs(finishes) do
 				if r.method == "item_turnin" and variant.repeatable then
 					repeats = true
+				end
+				local bundle = r.method == "item_turnin" and variant.rewardMethod == "item_turnin"
+				if (bundle and variant.item) or (not bundle and r.item) then
+					row:attr("data-prize", "yes")
 				end
 				append(outcomes, rewards(variant, r, true))
 			end
@@ -506,12 +539,13 @@ local function journalRow(parent, entry, data)
 			end
 		end
 	end
-	row:tag("div")
+	art:wikitext("[[File:" .. (image or "Quests.png") .. "|110px|link=|alt=]]")
+	info:tag("div")
 		:addClass("jr-action")
 		:wikitext(#starts > 0 and table.concat(starts, " or ") or fallback)
-	row:tag("div")
-		:addClass("jr-reward")
-		:wikitext(#outcomes > 0 and table.concat(outcomes, "<br>or ") or "—")
+	if #outcomes > 0 and outcomes[1] ~= "—" then
+		row:tag("div"):addClass("jr-reward"):wikitext(table.concat(outcomes, "<br>or "))
+	end
 end
 
 function p.journal(frame)
@@ -598,9 +632,11 @@ function p.journal(frame)
 				heading:tag("span"):attr("id", "Raid_Quests")
 			end
 			heading:wikitext(zone and "[[" .. zone.page .. "|" .. name .. "]]" or name)
-			local labels = panel:tag("div"):addClass("jr-row jr-labels")
-			for _, label in ipairs({ "Quest", "What to do", "Rewards" }) do
-				labels:tag("b"):wikitext(label)
+			if group.pic ~= "" then
+				heading
+					:tag("span")
+					:addClass("jr-scene")
+					:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
 			end
 			for _, entry in ipairs(group.entries) do
 				journalRow(panel, entry, data)
