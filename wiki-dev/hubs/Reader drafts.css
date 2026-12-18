@@ -69,3 +69,4 @@
 @media (min-width:761px) {
  .rd .rd-zones th.headerSort:nth-child(3),.rd .rd-zones th.headerSort:nth-child(4) {padding-left:21px;padding-right:21px;}
 }
+.rd .rd-routes img {max-width:100%;height:auto;}

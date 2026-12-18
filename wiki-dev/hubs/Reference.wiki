@@ -1,9 +1,15 @@
 __NOTOC__
 <templatestyles src="Reader drafts/styles.css" />
 <div class="rd rd-reference">
-<div class="rd-nav">[[#Outdoor Zones|Outdoors]] · [[#Dungeons|Dungeons]] · [[#Event Zones|Events]] · [[#Raids|Raids]] <span>[https://erenshor.compendiums.org/map Interactive map] · [[:File:ErenshorMap.jpg|World map]]</span></div>
+<div class="rd-nav">[[#Outdoor Zones|Outdoors]] · [[#Dungeons|Dungeons]] · [[#Event Zones|Events]] · [[#Raids|Raids]] <span>[https://erenshor.compendiums.org/map Interactive map] · [[#World Map|Travel routes]]</span></div>
 {{Zone directory}}
 Enemy levels exclude scaling enemies. Bosses and elites count distinct characters, including conditional spawns.
 
 [[Raids]] · [[Teleportation]] · [[Wishing Well]]
+<div class="rd-routes" id="World_Map">
+<h2>Travel routes</h2>
+This map shows how zones connect. Its level labels come from an older version. Use the directory above for current enemy levels.
+
+[[File:MapRoutesv03-iii.png|1200px|alt=Travel routes between zones. Open the full image to zoom in.]]
+</div>
 </div>

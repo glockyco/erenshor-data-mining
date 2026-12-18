@@ -1,7 +1,7 @@
 __NOTOC__
 <templatestyles src="Reader drafts/styles.css" />
 <div class="rd rd-atlas">
-<div class="rd-nav">[[#Directory|Zone directory ↓]] · [[#Dungeons|Dungeons]] · [[#Raids|Raids]] <span>[https://erenshor.compendiums.org/map Interactive map] · [[:File:Erenshor World map.png|Full size]]</span></div>
+<div class="rd-nav">[[#Directory|Zone directory ↓]] · [[#Dungeons|Dungeons]] · [[#Raids|Raids]] <span>[https://erenshor.compendiums.org/map Interactive map] · [[#World Map|Travel routes]]</span></div>
 <div class="rd-scroll"><div class="rd-map">[[File:Erenshor World map.png|1400px|link=|alt=Erenshor world map]]
 <span class="rd-pin" style="left:62.22%;top:69.48%">[[Port Azure]]</span>
 <span class="rd-pin" style="left:14.86%;top:91.56%">[[Stowaway's Step]]</span>
@@ -36,5 +36,11 @@ __NOTOC__
 <div class="rd-legend">Select a marker to open a zone. Scroll across the map on small screens. <span>[[#Outdoor Zones|Outdoors]] · [[#Event Zones|Events]] · [[Teleportation]]</span></div>
 <div id="Directory">
 {{Zone directory}}
+</div>
+<div class="rd-routes" id="World_Map">
+<h2>Travel routes</h2>
+This map shows how zones connect. Its level labels come from an older version. Use the directory above for current enemy levels.
+
+[[File:MapRoutesv03-iii.png|1200px|alt=Travel routes between zones. Open the full image to zoom in.]]
 </div>
 </div>
