@@ -17,4 +17,5 @@
 		<data source="previous"><label>Previous:</label></data>
 		<data source="next"><label>Next:</label></data>
 	</group>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[Quests|All quests]] · [[Quest Items|Quest items]]}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Quests]]}}</includeonly><noinclude>{{Documentation}}</noinclude>

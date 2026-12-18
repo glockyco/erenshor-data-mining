@@ -135,4 +135,5 @@
           <header>Used By</header>
 		  <data source="used_by"><label>Characters</label></data>
       </group>
-  </infobox>{{#if:{{{song_mechanics|}}}|<p>For composition and scaling, see [[Bard#Song mechanics|Bard: Song mechanics]].</p>}}{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Abilities]]}}</includeonly>
+      <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[Ability Books|Ability books]] · [[Classes]]}}</default></data>
+</infobox>{{#if:{{{song_mechanics|}}}|<p>For composition and scaling, see [[Bard#Song mechanics|Bard: Song mechanics]].</p>}}{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Abilities]]}}</includeonly>

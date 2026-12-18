@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 FILES = {
+    "Module:Erenshor/Link": WIKI / "modules/Erenshor/Link.lua",
+    "Template:Quest data/Infobox": WIKI / "templates/Quest data/Infobox.wiki",
+    "Template:Quest": WIKI / "templates/Quest.wiki",
+    "Template:Zone": WIKI / "templates/Zone.wiki",
+    "Template:Ability": WIKI / "templates/Ability.wiki",
+    "Template:Character": WIKI / "templates/Character.wiki",
+    "Template:Item": WIKI / "templates/Item.wiki",
     "Module:Erenshor/QuestList": WIKI / "modules/Erenshor/QuestList.lua",
     "Quests": HUBS / "Quests.wiki",
     "Classes": HUBS / "Classes.wiki",

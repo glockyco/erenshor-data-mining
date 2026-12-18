@@ -57,6 +57,14 @@
     <data source="sell"><label>Sell</label></data>
     <data source="guaranteeddrops"><label>Provides one of</label></data>
     <data source="droprates"><label>Overall Item Chances</label></data>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[:Category:Items|All items]]{{#switch:{{#invoke:Erenshor/Link|itemSubtype|{{{stablekey|}}}}}
+        | weapon | armor = &nbsp;· [[Item Quality|Item quality]]
+        | skillbook | spellscroll = &nbsp;· [[Ability Books|Ability books]]
+        | charm = &nbsp;· [[Charms]]
+        | aura = &nbsp;· [[Auras]]
+        | consumable = &nbsp;· [[Consumables]]
+        | #default =
+    }}}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Items]]}}</includeonly><noinclude>
 == Template:Item ==
 

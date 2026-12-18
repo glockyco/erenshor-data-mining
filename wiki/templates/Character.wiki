@@ -59,6 +59,7 @@
             <data source="void"><label>Void:</label></data>
         </group>
     </group>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|{{#switch:{{{type|}}}|NPC=[[:Category:Characters|Characters]]|Chest=[[:Category:Chests|Chests]]|[[Simulated Players{{!}}Sim]]=[[Simulated Players|Simulated players]]|#default=[[Enemies]]}} · [[Zones]]}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | {{#switch: {{{type|}}}
 | Boss                      = [[Category:Enemies]][[Category:Bosses]]
 | Elite                     = [[Category:Enemies]][[Category:Elites]]

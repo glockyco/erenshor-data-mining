@@ -26,4 +26,5 @@
 		<data source="requiresoneof"><label>Requires one of</label></data>
 		<data source="opens"><label>Opens</label></data>
 	</group>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[Quests|All quests]] · [[Quest Items|Quest items]]}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Quests]]}}</includeonly><noinclude>The quest infobox that [[Template:Quest data]] fills from the game data. Do not call it directly.</noinclude>
