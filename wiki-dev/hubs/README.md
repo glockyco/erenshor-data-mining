@@ -64,3 +64,9 @@ Open `/index.php/Zones/Explorer` for the integrated directory. Reference and Atl
 3. Validate shared modules and templates with TemplateSandbox. Check the skin's actual gadget dependencies and permissions. Stage styles and scripts before referencing them from reader pages. Preserve unrelated gadget definitions and sidebar entries.
 4. Review logged-out and signed-in desktop and mobile views, mobile navigation, a cold item search, keyboard selection and no-script access. Confirm the quest source and reward links and compare the actual zone map destinations. Review the homepage and sidebar last.
 5. For a live regression, restore affected editor pages and interface references before backing out shared dependencies. Compare revision IDs before each undo so later contributions survive. Purge affected pages and repeat the reader checks.
+
+### Zone article photographs
+
+Keep the overview in `Template:Zone photograph` so Explorer, the Journal and the article use the same picture. Put additional views on the article only. Choose a recognizable landmark for each task. Check camera targets against `wiki_character_spawns`, verify the visible scene at full size and confirm directions and dialogue in the quest walkthrough. A spawn point alone cannot establish an entrance or a route.
+
+Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overview batch and `python wiki-dev/seed_landscapes.py --landmarks LANDMARK_DIRECTORY` for the article photographs. Each directory contains Azure and Stowaway folders with plan.json, result.jsonl and numbered PNG originals. Use the reviewed labels and order in seed_landscapes.py. The seeder checks the hashes before uploading to wiki-dev. Preview the two articles with preview_hubs.py and check both widths and image links with check_hubs.py.

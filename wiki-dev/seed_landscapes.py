@@ -1,4 +1,4 @@
-"""Seed only the six named pilot photographs from a reviewed local batch."""
+"""Seed reviewed overview or landmark photographs into wiki-dev."""
 
 import argparse
 import hashlib
@@ -9,21 +9,27 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 from seed_reader_maps import upload
 
-PHOTOS = {
+PILOT = {
     "Azure": ["Over the rooftops", "Evening harbor", "The outer wall"],
     "Stowaway": ["Arrival by sea", "Lighthouse at dusk", "The pier"],
 }
 
 
-def seed(directory: Path, port: int) -> None:
+LANDMARKS = {
+    "Azure": ["Dig site", "Captain Kilkay", "Market stall", "Lighthouse walk"],
+    "Stowaway": ["Village", "Coastal ruins", "Plaxitheris", "Vevillo Polter"],
+}
+
+
+def seed(directory: Path, port: int, photos: dict[str, list[str]] = PILOT) -> None:
     with TemporaryDirectory() as temp:
         sources = {}
-        for scene, labels in PHOTOS.items():
+        for scene, labels in photos.items():
             folder = directory / scene
             plan = json.loads((folder / "plan.json").read_text())
             results = [json.loads(line) for line in (folder / "result.jsonl").read_text().splitlines()]
             if plan["scene"] != scene or [v.get("label") for v in plan["views"]] != labels:
-                raise ValueError(f"Unexpected pilot batch for {scene}")
+                raise ValueError(f"Unexpected photograph batch for {scene}")
             for i, label in enumerate(labels):
                 original = folder / f"{i:02}.png"
                 if hashlib.sha256(original.read_bytes()).hexdigest() != results[i]["sha256"]:
@@ -40,5 +46,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--port", default=8088, type=int)
+    parser.add_argument("--landmarks", action="store_true", help="Use the eight zone article views")
     args = parser.parse_args()
-    seed(args.directory, args.port)
+    seed(args.directory, args.port, LANDMARKS if args.landmarks else PILOT)
