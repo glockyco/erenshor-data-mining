@@ -447,7 +447,7 @@
    Events: 'M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M8 3l4 4 4-4M8 21l4-4 4 4M3 11l5-1-2-5m12 0-2 5 5 1M3 13l5 1-2 5m12 0-2-5 5-1'
   };
   function category( entry ) {
-   if ( [ 'Azure', 'Soluna', 'Ripper' ].includes( entry.data.scene ) ) return 'Settlements';
+   if ( [ 'Azure', 'Ripper' ].includes( entry.data.scene ) ) return 'Settlements';
    if ( entry.data.scene.endsWith( 'Portal' ) ) return 'Portals';
    if ( entry.kind === 'Event zones' ) return 'Events';
    return entry.kind === 'Outdoor zones' ? 'Outdoors' : entry.kind;
