@@ -1,0 +1,30 @@
+{{Zone
+|title=Stowaway's Step
+|image=[[File:{{Zone photograph|Stowaway}}|thumb]]
+|imagecaption=The lighthouse and docks at dusk · [[#Gallery|More photos]]
+|type=Zone
+|level=
+|maplink={{MapLink|zone=Stowaway}}
+|connects=[[Hidden Hills]], [[Island Tomb]], [[Secluded Sanctuary]], [[Shivering Step]]
+}}
+
+__NOTOC__
+'''Stowaway's Step''' is an island where new players arrive by ship. The docks sit below the main settlement. Look for the lighthouse to find your way back to the waterfront.
+
+==From the docks to the gate==
+# Speak to the [[Customs Guard]] on the pier to begin [[Stowaway Registration]]. Take the Dock Pass to the registration office.
+# Find [[Corporal Slate]] at the gate. In [[Kio's Papers]], he asks you to take a leave order to [[Kio the Light Keeper]] and collect the gate key.
+# Return to the gate to explore the rest of the island. From Stowaway's Step you can travel to [[Hidden Hills]].
+
+[[Quests/Journal#Stowaway's Step|All Stowaway's Step quests →]]
+
+<templatestyles src="Reader drafts/styles.css" />
+<div class="zone-photos">
+==Gallery==
+<div class="zone-shots">
+<div>[[File:Erenshor Stowaway - Arrival by sea.jpg|800px|alt=The bridge from the ship to the waterfront. The settlement stands above the cliffs.]]<div>The bridge from the ship to the waterfront. The settlement stands above the cliffs.</div></div>
+<div>[[File:Erenshor Stowaway - The pier.jpg|800px|alt=Looking back along the pier toward the ship where you meet the Customs Guard.]]<div>Looking back along the pier toward the ship where you meet the [[Customs Guard]].</div></div>
+</div>
+</div>
+
+{{Zone Navbox}}

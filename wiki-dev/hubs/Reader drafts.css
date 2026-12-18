@@ -301,3 +301,10 @@
 @media (max-width:760px) {
  .rd-explorer .ex-bars {gap:0;}
 }
+
+/* Zone article photographs */
+.zone-photos {clear:both;padding-top:.4em;}
+.zone-photos .zone-shots {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:1em;margin:1.2em 0 1.8em;}
+.zone-photos .zone-shots > div {min-width:0;}
+.zone-photos .zone-shots img {display:block;width:100%;height:auto;}
+.zone-photos .zone-shots > div > div {font-size:.92em;color:#e3ddcf;margin-top:.45em;}

@@ -1,0 +1,30 @@
+{{Zone
+|title=Port Azure
+|image=[[File:{{Zone photograph|Azure}}|thumb]]
+|imagecaption=The outer wall and beacon · [[#Gallery|More photos]]
+|type=Zone
+|level=
+|maplink={{MapLink|zone=Azure}}
+|connects=[[Bellwain Island]], [[Blacksalt Strand]], [[Faerie's Brake]], [[Lost Cellar]], [[Reliquary Hall]], [[Vitheo's Rest]]
+}}
+
+__NOTOC__
+'''Port Azure''' is a walled city on the coast. Look for the burning beacon by the outer wall and the tall tower above the blue rooftops. The city has routes into the [[Lost Cellar]] and [[Reliquary Hall]].
+
+==Quests in the city==
+* '''[[Sivakayans in Port Azure]]''' — Captain Kilkay needs proof that Sivakayans are hiding in the city.
+* '''[[Intel from the Lost Cellar]]''' — Help Foreman Hauck uncover what the prisoners of the old castle told the guard.
+* '''[[Accessing the Ethereal Planes]]''' — Speak to Cerbantias Flameward about the keys to the planes of the gods.
+
+[[Quests/Journal#Port Azure|All Port Azure quests →]]
+
+<templatestyles src="Reader drafts/styles.css" />
+<div class="zone-photos">
+==Gallery==
+<div class="zone-shots">
+<div>[[File:Erenshor Azure - Over the rooftops.jpg|800px|alt=The statues above the blue rooftops, with the tower behind them.]]<div>The statues above the blue rooftops, with the tower behind them.</div></div>
+<div>[[File:Erenshor Azure - Evening harbor.jpg|800px|alt=The harbor at dusk. Look for the crane beside the striped building.]]<div>The harbor at dusk. Look for the crane beside the striped building.</div></div>
+</div>
+</div>
+
+{{Zone Navbox}}

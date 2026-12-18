@@ -1,0 +1,5 @@
+<includeonly>{{#switch:{{{1|}}}
+|Azure=Erenshor Azure - The outer wall.jpg
+|Stowaway=Erenshor Stowaway - Lighthouse at dusk.jpg
+|#default={{{2|}}}
+}}</includeonly><noinclude>Returns the selected photograph for a case-sensitive map scene key. The optional second argument is the fallback file name. Use the same key as the interactive map.</noinclude>

@@ -1,6 +1,6 @@
 <includeonly>{{#invoke:Erenshor/QuestList|journal
 |directory={{{directory|}}}
-|zone:stowaway;Stowaway's Step.jpg
+|zone:stowaway;{{Zone photograph|Stowaway}}
 @Docks
 Stowaway's Step (Quest)
 Alice Hewer's Necklace
@@ -59,7 +59,7 @@ A Dying Wish, Part 4
 Sivakayan Intel for Kilkay (2)
 @Repeatable_6
 Croc Tails for the Poachers
-|zone:azure;Port Azure.png
+|zone:azure;{{Zone photograph|Azure}}
 Soluna's Celestial Blade
 Accessing the Ethereal Planes
 The Great Willow's Branch

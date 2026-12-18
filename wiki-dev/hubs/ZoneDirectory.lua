@@ -157,7 +157,10 @@ function p.render(frame)
 			local quests = args[key] or ""
 			if explorer then
 				searchData(row, rosters[key], index[key], quests, config.map)
-				config.file = "Erenshor " .. config.map .. " overview.jpg"
+				config.file = frame:expandTemplate({
+					title = "Zone photograph",
+					args = { config.map, "Erenshor " .. config.map .. " overview.jpg" },
+				})
 			end
 			local title = row:tag("td"):attr("data-sort-value", zone.name)
 			local label = title:tag("div"):addClass("rd-label")

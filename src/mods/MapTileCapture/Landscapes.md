@@ -21,3 +21,17 @@ Keep the manifest build, scene key, landing and sun flag. The generator groups m
 * Limit each batch to 100 shots. Use a new destination for each take. After interruption check that the mod is idle and the original scene has loaded before retrying.
 
 Keep the chosen PNG, camera plan, game build and result log together. Review checks file dimensions, hashes when available, exposure and path warnings. Check composition, lighting and spoilers manually before using a shot.
+
+## Photo review and the zone article pilot
+
+Generate a portable review with the six selected primaries and the previous overheads alongside them. Supply the extracted finalist directory, the original picks JSON and a folder of comparison JPEGs named after scene IDs.
+
+    erenshor images zones review finalists --portable --picks zone-picks.json --comparisons src/maps/static/maps
+
+Legacy picks are relative paths, so use them only with the exact original batch. Save the new review JSON to transfer decisions between batches. Its keys combine scene and image SHA-256. A recapture with changed pixels needs a fresh review. Switching a primary retains the previous frame as an additional photo. Reject and Reshoot record decisions locally. They never delete files or run the camera. Browser storage is best effort. Use Save picks before moving to another browser. The crop download is a 448 by 224 preview. The selected zoom and position are recorded in the JSON.
+
+To preview the two articles, run the following against the extracted pilot ZIP from the repository root before planning and applying the hub preview.
+
+    python wiki-dev/seed_landscapes.py finalists
+
+This verifies the six originals against their pilot logs and uploads JPEG copies to localhost. Template:Zone photograph names the primary for each scene. The infobox, Explorer and Quest Journal use that selection. Edit the two zone articles to curate the additional views and captions. Review decisions are never automatically applied to wiki pages.

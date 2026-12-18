@@ -18,6 +18,9 @@ HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 EXPLORER = "Module:Erenshor/ExplorerIndex"
 FILES = {
+    "Template:Zone photograph": HUBS / "Zone photograph.wiki",
+    "Port Azure": HUBS / "Port Azure.wiki",
+    "Stowaway's Step": HUBS / "Stowaway's Step.wiki",
     "Zones/Explorer": HUBS / "Explorer.wiki",
     "Template:Zone world map": HUBS / "Zone world map.wiki",
     "Template:Quest areas": HUBS / "Quest areas.wiki",

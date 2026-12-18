@@ -18,6 +18,13 @@ def layout(page: Page, title: str) -> None:
         )
         if duplicates:
             raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
+    for zone, primary in [("Port_Azure", "The_outer_wall"), ("Stowaway's_Step", "Lighthouse_at_dusk")]:
+        if title == zone:
+            expect(root.locator(f'aside img[src*="{primary}"]')).to_have_count(1)
+            expect(root.locator(".zone-shots a img")).to_have_count(2)
+            expect(root.locator('a[href="#Gallery"]')).to_have_count(1)
+        if title in {"Zones/Explorer", "Quests/Journal"}:
+            expect(root.locator(f'img[src*="{primary}"]').first).to_be_attached()
     for width in (320, 390, 731, 993, 1109, 1191, 1440):
         page.set_viewport_size({"width": width, "height": 920})
         overflow = root.evaluate("el => el.scrollWidth-el.clientWidth")
@@ -314,6 +321,7 @@ def main(port: int) -> None:
             "Azynthian_Lute",
             "Armorer_Nell",
             "Port_Azure",
+            "Stowaway's_Step",
             "Dazzle",
             "Arcane_Recovery",
             "Alice_Hewer's_Necklace",
