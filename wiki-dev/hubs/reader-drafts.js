@@ -354,10 +354,6 @@
    toggle.textContent = state ? 'Hide map' : 'World map';
    toggle.setAttribute( 'aria-expanded', String( state ) );
   }
-  toggle.onclick = () => {
-   open( world.hidden );
-   root.scrollIntoView( { block: 'start' } );
-  };
   open( location.hash === '#' + world.id );
   world.addEventListener( 'keydown', e => {
    if ( e.key === 'Escape' ) tip.hidden = true;
@@ -376,22 +372,168 @@
    svg.append( shape );
    return svg;
   }
+  const chart = world.querySelector( '.rd-map' );
+  const scroll = world.querySelector( '.rd-scroll' );
+  const legend = document.createElement( 'div' );
+  legend.className = 'ex-legend';
+  const zoom = document.createElement( 'div' );
+  zoom.className = 'ex-zoom';
+  const inset = document.createElement( 'div' );
+  inset.className = 'ex-inset';
+  const layout = document.createElement( 'div' );
+  layout.className = 'ex-layout';
+  world.prepend( legend, layout );
+  layout.append( scroll, inset );
+  legend.after( preview );
+  scroll.tabIndex = 0;
+  scroll.setAttribute( 'aria-label', 'World map. Pan with arrow keys or touch.' );
+  // Regional markers represent entrances, not surveyed positions of interiors.
+  const entrances = {
+   Tutorial: [ 20, 91, "Stowaway's Step" ], StowawayPortal: [ 10, 87, "Stowaway's Step" ],
+   DuskenPortal: [ 5, 56, 'The Duskenlight Coast' ], FernallaPortal: [ 38, 60, "Fernalla's Revival Plains" ],
+   RipperPortal: [ 33, 14, "Ripper's Keep" ], Glowmere: [ 9, 28, "Malaroth's Nesting Grounds or Soluna's Landing" ],
+   Undercity: [ 57, 68, 'Port Azure' ], VitheosEnd: [ 55, 62, 'Port Azure or Blooming Sepulcher' ],
+   Reliquary: [ 67, 68, 'Port Azure' ], Azynthi: [ 93, 55, '' ]
+  };
+  const routes = { PlaneOfBrax: 'Reliquary Hall', PlaneOfFernalla: 'Reliquary Hall',
+   PlaneOfSoluna: 'Reliquary Hall', PlaneOfVitheo: 'Reliquary Hall', ShiveringStep: "Stowaway's Step",
+   ShiveringTomb: 'Shivering Step', ShiveringTomb2: 'Shivering Step', SummerEvent: 'Port Azure' };
+  const symbols = {
+   Outdoors: 'M1 20L9 4l5 10 3-6 6 12z M6 11l3 2 2-4',
+   Settlements: 'M3 21V4h3v4h4V4h4v4h4V4h3v17h-6v-5a3 3 0 0 0-6 0v5z M3 11h18',
+   Dungeons: 'M2 21V11a10 10 0 0 1 20 0v10h-6V11a4 4 0 0 0-8 0v10z M2 13h6m8 0h6M12 1v6M5 5l4 4m6 0 4-4',
+   Portals: 'M19 19a10 10 0 1 1 2-11c3 9-9 13-13 8a6 6 0 1 1 9-7c2 5-6 7-6 2',
+   Raids: 'M6 16C-3 12 2 2 12 2s15 10 6 14v5H6z M6 9l4 2-3 2z M18 9l-4 2 3 2z M10 17v4m4-4v4',
+   Events: 'M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M8 3l4 4 4-4M8 21l4-4 4 4M3 11l5-1-2-5m12 0-2 5 5 1M3 13l5 1-2 5m12 0-2-5 5-1'
+  };
+  function category( entry ) {
+   if ( [ 'Azure', 'Soluna', 'Ripper' ].includes( entry.data.scene ) ) return 'Settlements';
+   if ( entry.data.scene.endsWith( 'Portal' ) ) return 'Portals';
+   if ( entry.kind === 'Event zones' ) return 'Events';
+   return entry.kind === 'Outdoor zones' ? 'Outdoors' : entry.kind;
+  }
+  function button( parent, text, action ) {
+   const el = document.createElement( 'button' );
+   el.type = 'button';
+   el.textContent = text;
+   el.onclick = action;
+   parent.append( el );
+   return el;
+  }
+  let filter = '', selected;
+  const keys = [ '', ...Object.keys( symbols ) ].map( name => {
+   const key = button( legend, name || 'All', () => {
+    filter = filter === name ? '' : name;
+    ui.bar.dispatchEvent( new Event( 'input' ) );
+   } );
+   key.dataset.key = name;
+   if ( name ) key.prepend( icon( symbols[ name ] ) );
+   return key;
+  } );
+  legend.append( zoom );
+  function magnify( factor ) {
+   if ( scroll.hidden ) return;
+   const x = ( scroll.scrollLeft + scroll.clientWidth / 2 ) / chart.offsetWidth;
+   const y = ( scroll.scrollTop + scroll.clientHeight / 2 ) / chart.offsetHeight;
+   const width = Math.min( 2400, Math.max( scroll.clientWidth, chart.offsetWidth * factor ) );
+   chart.style.minWidth = width + 'px';
+   chart.classList.toggle( 'ex-fit', width < 600 );
+   scroll.scrollLeft = chart.offsetWidth * x - scroll.clientWidth / 2;
+   scroll.scrollTop = chart.offsetHeight * y - scroll.clientHeight / 2;
+   tip.hidden = true;
+  }
+  button( zoom, '−', () => magnify( .8 ) ).setAttribute( 'aria-label', 'Zoom out' );
+  button( zoom, '+', () => magnify( 1.25 ) ).setAttribute( 'aria-label', 'Zoom in' );
+  button( zoom, 'Fit', () => magnify( 0 ) );
+  function clearSelection() {
+   if ( selected ) {
+    selected.row.classList.remove( 'ex-selected' );
+    selected.marker.removeAttribute( 'aria-pressed' );
+   }
+   selected = null;
+   preview.replaceChildren( 'Select a marker for zone details. Interior markers indicate the entrance region.' );
+  }
+  function back( entry ) {
+   open( false );
+   if ( entry ) {
+    entry.link.focus( { preventScroll: true } );
+    entry.row.scrollIntoView( { block: 'center' } );
+   } else root.scrollIntoView( { block: 'start' } );
+  }
+  toggle.onclick = () => {
+   if ( !world.hidden ) return back( selected );
+   open( true );
+   root.scrollIntoView( { block: 'start' } );
+  };
+  const sections = new Map();
   for ( const entry of entries ) {
    const { row, data, name } = entry;
+   const scene = data.scene;
    const external = row.cells[ 5 ].querySelector( 'a' );
    external.title = 'Open ' + name + ' on the interactive map';
    external.replaceChildren( icon( 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17' ) );
    external.setAttribute( 'aria-label', external.title );
-   const pin = pins.get( data.scene );
-   if ( !pin ) continue;
-   const link = pin.querySelector( 'a' );
+   const key = category( entry );
+   entry.category = key;
+   const position = entrances[ scene ];
+   const via = position ? position[ 2 ] : routes[ scene ];
+   let pin = pins.get( scene );
+   if ( !pin ) {
+    pin = document.createElement( 'span' );
+    pin.dataset.scene = scene;
+    if ( position ) {
+     pin.className = 'rd-pin';
+     pin.style.left = position[ 0 ] + '%';
+     pin.style.top = position[ 1 ] + '%';
+     chart.append( pin );
+    } else {
+     const group = [ 'Events', 'Raids' ].includes( key ) ? key : 'Other';
+     if ( !sections.has( group ) ) {
+      const section = document.createElement( 'div' );
+      const heading = document.createElement( 'strong' );
+      heading.textContent = group;
+      section.append( heading );
+      sections.set( group, section );
+      inset.append( section );
+     }
+     pin.className = 'ex-place';
+     sections.get( group ).append( pin );
+    }
+    pins.set( scene, pin );
+   }
+   const onChart = pin.parentElement === chart || chart.contains( pin );
+   pin.replaceChildren();
+   const marker = button( pin, onChart ? '' : name, () => select( entry ) );
+   entry.marker = marker;
+   marker.dataset.key = key;
+   marker.prepend( icon( symbols[ key ] ) );
    const counts = Array.from( row.cells ).slice( 2, 5 ).map( cell => cell.dataset.sortValue || '0' );
    const stats = 'Enemy levels ' + row.cells[ 1 ].textContent.trim() + ' · Quests ' + counts[ 0 ] +
     ' · Bosses ' + counts[ 1 ] + ' · Elites ' + counts[ 2 ];
-   link.setAttribute( 'aria-label', name + '. ' + stats );
-   link.removeAttribute( 'title' );
-   const scroll = world.querySelector( '.rd-scroll' );
+   marker.setAttribute( 'aria-label', name + '. ' + stats );
+   entry.select = () => {
+    clearSelection();
+    selected = entry;
+    marker.setAttribute( 'aria-pressed', 'true' );
+    row.classList.add( 'ex-selected' );
+    const copy = document.createElement( 'div' );
+    copy.append( entry.link.cloneNode( true ) );
+    if ( via ) copy.append( ' · Via ' + via );
+    const details = document.createElement( 'small' );
+    details.textContent = stats;
+    const quest = row.querySelector( '.ex-quests a' );
+    if ( quest ) {
+     const journal = quest.cloneNode( true );
+     journal.textContent = 'Quest journal';
+     details.append( ' · ', journal );
+    }
+    copy.append( details );
+    preview.replaceChildren( entry.art.cloneNode( true ), copy );
+    button( preview, 'Show in list', () => back( entry ) );
+   };
    function show() {
+    row.classList.add( 'ex-trace' );
+    if ( !onChart ) return;
     const title = document.createElement( 'strong' );
     title.textContent = name;
     tip.replaceChildren( title, document.createTextNode( stats ) );
@@ -399,37 +541,67 @@
     const x = pin.offsetLeft + pin.offsetWidth / 2 - tip.offsetWidth / 2;
     tip.style.left = Math.max( scroll.scrollLeft + 4, Math.min( x, scroll.scrollLeft + scroll.clientWidth - tip.offsetWidth - 4 ) ) + 'px';
     const above = pin.offsetTop - tip.offsetHeight - 4;
-    tip.style.top = ( above > 0 ? above : pin.offsetTop + pin.offsetHeight + 4 ) + 'px';
+    tip.style.top = ( above > scroll.scrollTop ? above : pin.offsetTop + pin.offsetHeight + 4 ) + 'px';
    }
-   link.onpointerenter = show;
-   link.onfocus = show;
-   link.onblur = link.onpointerleave = () => { tip.hidden = true; };
-   const locate = document.createElement( 'button' );
-   locate.type = 'button';
+   marker.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
+   marker.onfocus = show;
+   marker.onblur = marker.onpointerleave = () => {
+    tip.hidden = true;
+    row.classList.remove( 'ex-trace' );
+   };
+   row.onpointerenter = () => marker.classList.add( 'ex-trace' );
+   row.onpointerleave = () => marker.classList.remove( 'ex-trace' );
+   const locate = button( row.cells[ 5 ], '', () => {
+    open( true );
+    entry.select();
+    root.scrollIntoView( { block: 'start' } );
+    marker.focus( { preventScroll: true } );
+    if ( onChart ) {
+     scroll.scrollLeft = pin.offsetLeft - scroll.clientWidth / 2;
+     scroll.scrollTop = pin.offsetTop - scroll.clientHeight / 2;
+     show();
+    } else {
+     marker.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
+    }
+   } );
    locate.className = 'ex-locate';
    locate.title = 'Locate ' + name + ' on the world map';
    locate.setAttribute( 'aria-label', locate.title );
    locate.append( icon( 'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0' ) );
-   locate.onclick = () => {
-    open( true );
-    link.focus( { preventScroll: true } );
-    link.scrollIntoView( { block: 'center', inline: 'center' } );
-    show();
-   };
    external.before( locate );
   }
-  return () => {
+  function select( entry ) {
+   entry.select();
    tip.hidden = true;
-   let shown = 0;
-   for ( const { row, data } of entries ) {
-    const pin = pins.get( data.scene );
-    if ( pin ) {
-     pin.hidden = row.hidden;
-     if ( !row.hidden ) shown++;
-    }
+   if ( preview.getBoundingClientRect().top < ui.bar.getBoundingClientRect().bottom ) root.scrollIntoView( { block: 'start' } );
+  }
+  clearSelection();
+  ui.bar.addEventListener( 'reset', () => { filter = ''; clearSelection(); } );
+  scroll.addEventListener( 'scroll', () => { tip.hidden = true; }, { passive: true } );
+  const chip = button( ui.bar, '', () => {
+   filter = '';
+   ui.bar.dispatchEvent( new Event( 'input' ) );
+  } );
+  chip.className = 'ex-chip';
+  return {
+   accepts: entry => !filter || entry.category === filter,
+   sync: () => {
+    tip.hidden = true;
+    chip.hidden = !filter;
+    chip.textContent = filter + ' ×';
+    keys.forEach( key => key.setAttribute( 'aria-pressed', String( key.dataset.key === filter ) ) );
+    if ( selected && selected.row.hidden ) clearSelection();
+    for ( const { row, data } of entries ) pins.get( data.scene ).hidden = row.hidden;
+    for ( const section of sections.values() ) section.hidden = !section.querySelector( '.ex-place:not([hidden])' );
+    inset.querySelectorAll( '.ex-place' ).forEach( pin => {
+     if ( pin.hidden ) pin.querySelector( 'button' ).classList.remove( 'ex-trace' );
+    } );
+    inset.hidden = !inset.querySelector( '.ex-place:not([hidden])' );
+    scroll.hidden = !chart.querySelector( '.rd-pin:not([hidden])' );
+    zoom.hidden = scroll.hidden;
+    if ( !selected ) preview.textContent = scroll.hidden && inset.hidden ? 'No matching zones. Try clearing filters.' :
+     'Select a marker for zone details. Interior markers indicate the entrance region.';
    }
-   preview.textContent = shown ? shown + ( shown === 1 ? ' marker' : ' markers' ) +
-    ' · Select a marker to open a zone. Some areas are off the world map.' : 'No matching locations on the world map. Check the directory below.';
   };
  }
  function explorer( root, groups ) {
@@ -523,7 +695,7 @@
    for ( const entry of entries ) {
     const { row, data, count, levels, hint, kind } = entry;
     const n = levels[ 'L' + level.valueAsNumber ];
-    const pass = ( !level.value || n ) && ( !type.value || type.value === kind ) &&
+    const pass = syncMap.accepts( entry ) && ( !level.value || n ) && ( !type.value || type.value === kind ) &&
      enabled.every( filter => data[ filter.key ] );
     const hit = pass && match( entry, phrase );
     row.hidden = !hit;
@@ -535,7 +707,7 @@
    hits.sort( ( a, b ) => a.score - b.score );
    ui.count.textContent = hits.length ? hits.length + ( hits.length === 1 ? ' zone' : ' zones' ) : 'No matches';
    if ( pinned ) root.scrollIntoView( { block: 'start' } );
-   syncMap();
+   syncMap.sync();
    suggest( hits );
   }, true );
  }

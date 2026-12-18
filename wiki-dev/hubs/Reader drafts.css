@@ -240,3 +240,53 @@
  .rd-explorer .rd-zones th.headerSort:nth-child(n+3) {background-size:8px auto;padding-right:8px;}
 }
 .rd-explorer .rd-zones th.headerSort:nth-child(2) {overflow-wrap:normal;word-break:normal;}
+.rd-explorer .ex-world {margin:.3em 0 1.2em;}
+.rd-explorer .ex-world [hidden],.rd-explorer .ex-tools [hidden] {display:none;}
+.rd-explorer .ex-layout {display:flex;align-items:flex-start;gap:.8em;}
+.rd-explorer .ex-layout .rd-scroll {flex:1;min-width:0;max-height:62vh;overscroll-behavior:contain;}
+.rd-explorer .ex-layout .rd-map {min-width:690px;}
+.rd-explorer .ex-world button {font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0;}
+.rd-explorer .ex-world [data-key="Outdoors"] svg {color:#ffd668;}
+.rd-explorer .ex-world [data-key="Settlements"] svg {color:#fff7d9;}
+.rd-explorer .ex-world [data-key="Dungeons"] svg {color:#ff9849;}
+.rd-explorer .ex-world [data-key="Events"] svg {color:#7ee9ff;}
+.rd-explorer .ex-world [data-key="Raids"] svg {color:#ff7277;}
+.rd-explorer .ex-world [data-key="Portals"] svg {color:#de9cff;}
+.rd-explorer .ex-world svg {width:1.35em;height:1.35em;vertical-align:middle;flex:none;}
+.rd-explorer .ex-legend,.rd-explorer .ex-legend button,.rd-explorer .ex-zoom {display:flex;align-items:center;gap:.35em;flex-wrap:wrap;}
+.rd-explorer .ex-legend {font-size:.92em;gap:.2em;border-bottom:1px solid #62553b;}
+.rd-explorer .ex-legend button {padding:.42em .45em;border-bottom:2px solid transparent;}
+.rd-explorer .ex-legend button[aria-pressed=true] {border-color:#eaba53;color:#ffdb78;background:#41351f;}
+.rd-explorer .ex-zoom {margin-left:auto;color:#ffda78;}
+.rd-explorer .ex-zoom button {font-weight:bold;font-size:1.1em;}
+.rd-explorer .ex-world .rd-pin button {display:grid;place-items:center;box-sizing:border-box;width:30px;height:30px;background:rgba(23,19,17,.94);border:1px solid #d5ba82;border-radius:50%;box-shadow:0 1px 5px #140b00;}
+.rd-explorer .rd-pin svg {width:19px;height:19px;}
+.rd-explorer .ex-world button:hover,.rd-explorer .ex-world button.ex-trace,.rd-explorer .ex-world button[aria-pressed=true] {background-color:#514124;color:#ffe4a0;}
+.rd-explorer .rd-pin button:hover,.rd-explorer .rd-pin button.ex-trace,.rd-explorer .rd-pin button[aria-pressed=true] {outline:2px solid #fff;outline-offset:1px;}
+.rd-explorer .ex-inset {flex:1;max-width:13em;font-size:.88em;}
+.rd-explorer .ex-layout .rd-scroll:not([hidden]) + .ex-inset {flex:0 0 12em;}
+.rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset {max-width:none;display:flex;flex-wrap:wrap;gap:1em;}
+.rd-explorer .ex-inset > div {margin-bottom:.8em;}
+.rd-explorer .ex-inset strong {display:block;font: bold 1.14em Georgia,serif;padding-bottom:.36em;border-bottom:1px solid #796541;}
+.rd-explorer .ex-place button {display:flex;align-items:center;gap:.48em;padding:.35em .2em;text-align:left;width:100%;}
+.rd-explorer .ex-preview {display:flex;align-items:center;gap:.7em;min-height:3.6em;}
+.rd-explorer .ex-preview > div {flex:1;}
+.rd-explorer .ex-preview small {display:block;opacity:1;}
+.rd-explorer .ex-preview button {color:#ffda78;text-decoration:underline;}
+.rd-explorer .rd-zones tr.ex-selected,.rd-explorer .rd-zones tr.ex-trace {background:rgba(217,167,61,.14);}
+.rd-explorer .rd-zones tr {scroll-margin-top:9em;}
+@media (max-width:920px) {
+ .rd-explorer .ex-layout {display:block;}
+ .rd-explorer .ex-layout .ex-inset {display:flex;max-width:none;flex-wrap:wrap;gap:.7em;margin-top:.7em;}
+ .rd-explorer .ex-inset > div {flex:1;min-width:9em;}
+ .rd-explorer .ex-preview {font-size:.85em;}
+ .rd-explorer .ex-preview .rd-thumb {display:none;}
+}
+.rd-explorer .rd-map.ex-fit .rd-pin {width:14px;height:14px;margin:-7px 0 0 -7px;}
+.rd-explorer .rd-map.ex-fit .rd-pin button {width:14px;height:14px;}
+.rd-explorer .rd-map.ex-fit .rd-pin svg {width:10px;height:10px;}
+.rd-explorer .ex-layout .rd-scroll {max-height:73vh;}
+.rd-explorer .ex-layout .ex-inset[hidden] {display:none;}
+.rd-explorer .ex-inset > div:nth-child(2) {order:-1;}
+.rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset .ex-place {display:block;}
+.rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset .ex-place[hidden] {display:none;}
