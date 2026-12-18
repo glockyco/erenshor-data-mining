@@ -28,6 +28,12 @@ wfLoadExtension( 'InputBox' );
 # Cite renders the <ref> footnotes of generated articles, as on the live wiki.
 # Bundled with core.
 wfLoadExtension( 'Cite' );
+# Bundled with the 1.43 image. Used for guide examples, maps and category browsing.
+wfLoadExtension( 'SyntaxHighlight_GeSHi' );
+wfLoadExtension( 'CategoryTree' );
+wfLoadExtension( 'ImageMap' );
+wfLoadExtension( 'Poem' );
+wfLoadExtension( 'CodeEditor' );
 # NoTitle supplies __NOTITLE__ and EmbedVideo supplies <evlplayer>. Both are
 # used by the main page on the live wiki, so the local preview needs them to
 # render that page faithfully rather than leaking markup as literal text.
@@ -60,7 +66,16 @@ $wgFavicon = '/images/Site-favicon.ico';
 # Show the TemplateSandbox edit box on local template and module pages.
 $wgTemplateSandboxEditNamespaces = [ NS_TEMPLATE, 828 ];
 
-$wgMaxUploadSize = 32 * 1024 * 1024;
+# Match the public site's editing, page hierarchy and image defaults.
+$wgGroupPermissions['*']['edit'] = false;
+$wgGroupPermissions['user']['edit'] = true;
+$wgNamespacesWithSubpages[NS_MAIN] = true;
+$wgNamespacesWithSubpages[NS_FILE] = true;
+$wgNamespacesWithSubpages[NS_CATEGORY] = true;
+$wgMaxUploadSize = 15 * 1024 * 1024;
+$wgThumbLimits = [ 160, 240, 320 ];
+$wgDefaultUserOptions['thumbsize'] = 2;
+$wgDefaultUserOptions['usecodemirror'] = 1;
 
 # Live wiki.gg serves a responsive Vector (body carries skin--responsive).
 # Legacy Vector is not responsive by default, which squeezes the local content

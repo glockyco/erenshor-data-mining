@@ -41,13 +41,13 @@ def _picker_harness_ready() -> bool:
 
 
 @pytest.fixture
-def wiki_page(browser_page: Page) -> Page:
+def wiki_page(editor_page: Page) -> Page:
     if not _picker_harness_ready():
         pytest.skip(
             "Current semantic-picker fixtures are not imported into the local wiki. "
             "Run 'uv run python wiki-dev/import_pages.py'."
         )
-    return browser_page
+    return editor_page
 
 
 def _open_source_editor(page: Page) -> None:
@@ -74,13 +74,16 @@ def _open_source_editor(page: Page) -> None:
 def _set_source_selection(page: Page, text: str, start: int, end: int) -> None:
     page.locator("#wpTextbox1").evaluate(
         """(textarea, selection) => {
-            textarea.value = selection.text;
-            textarea.focus();
-            textarea.setSelectionRange(selection.start, selection.end);
-            textarea.dispatchEvent(new Event('input', { bubbles: true }));
+            const editor = jQuery(textarea);
+            editor.textSelection('setContents', selection.text);
+            editor.textSelection('setSelection', { start: selection.start, end: selection.end });
         }""",
         {"text": text, "start": start, "end": end},
     )
+
+
+def _source_text(page: Page) -> str:
+    return str(page.locator("#wpTextbox1").evaluate("el => jQuery(el).textSelection('getContents')"))
 
 
 def _open_source_picker(page: Page) -> None:
@@ -108,7 +111,7 @@ def _open_visual_editor(page: Page) -> None:
 
 def _open_visual_picker(page: Page) -> None:
     page.get_by_role("button", name="Insert", exact=True).click()
-    page.get_by_role("button", name="More", exact=True).click()
+    page.locator("#content").get_by_role("button", name="More", exact=True).click()
     page.get_by_role("button", name="Erenshor link", exact=True).click()
 
 
@@ -188,7 +191,7 @@ def test_source_picker_inserts_exact_duplicate_and_escapes_label(wiki_page: Page
     dialog.get_by_role("button", name="Insert", exact=True).click()
     dialog.wait_for(state="hidden")
 
-    assert wiki_page.locator("#wpTextbox1").input_value() == ("{{AbilityLink|stablekey=spell:flame_bolt_greater}}")
+    assert _source_text(wiki_page) == ("{{AbilityLink|stablekey=spell:flame_bolt_greater}}")
 
     _set_source_selection(wiki_page, selected_text, 0, len(selected_text))
     _open_source_picker(wiki_page)
@@ -199,7 +202,7 @@ def test_source_picker_inserts_exact_duplicate_and_escapes_label(wiki_page: Page
     dialog.get_by_role("button", name="Insert", exact=True).click()
     dialog.wait_for(state="hidden")
 
-    generated = wiki_page.locator("#wpTextbox1").input_value()
+    generated = _source_text(wiki_page)
     assert "A | B }}" in _render_wikitext(generated)
 
 

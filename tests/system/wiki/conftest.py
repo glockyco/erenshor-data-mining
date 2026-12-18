@@ -275,6 +275,30 @@ class _PageScope:
         return title
 
 
+@pytest.fixture
+def editor_page(browser_page: Page) -> Page:
+    """Sign in only in the isolated local browser used for editor tests."""
+    if httpx.URL(API_URL).host not in {"localhost", "127.0.0.1", "::1"}:
+        pytest.skip("Editor credentials are only for wiki-dev")
+    request = browser_page.request
+    token = request.get(
+        API_URL, params={"action": "query", "meta": "tokens", "type": "login", "format": "json"}, max_redirects=0
+    ).json()["query"]["tokens"]["logintoken"]
+    result = request.post(
+        API_URL,
+        form={
+            "action": "login",
+            "lgname": ADMIN_USER,
+            "lgpassword": ADMIN_PASSWORD,
+            "lgtoken": token,
+            "format": "json",
+        },
+        max_redirects=0,
+    ).json()
+    assert result["login"]["result"] == "Success"
+    return browser_page
+
+
 @pytest.fixture(scope="module")
 def wiki_client() -> Iterator[MediaWikiClient]:
     """A real client logged in as the deploy bot: create, edit, and upload rights."""
