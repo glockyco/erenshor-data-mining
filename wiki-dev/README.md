@@ -116,6 +116,17 @@ same dark-theme and wiki.gg Vector classes that live pages use. Import prepends
 these shims to `MediaWiki:Common.css` and `MediaWiki:Common.js`; sync never
 overwrites them.
 
+Compose mounts `interface/skin-legacy.mustache` over the Vector 1.43 legacy
+template. It puts navigation before the article so the floated panel and
+flexible content row share the available width as they do on wiki.gg. Compare
+the template with upstream Vector when upgrading MediaWiki. The theme shim
+reserves empty banner and rail space for anonymous article previews without
+loading ads. The main page has banners only. Category pages and the Armory
+and Catalog category drafts use the full content column. The local account
+links, branding and empty ad slots approximate the hosted platform.
+Run `tests/system/wiki/test_wiki_item_tooltip_layout.py` against wiki-dev
+to check the article edges at the mobile, sidebar and rail breakpoints.
+
 Repo-owned gadgets are declared in `wiki/gadgets/gadgets.toml`. That file is
 the authoritative allowlist, source order, and `MediaWiki:Gadgets-definition`
 registration for local preview and production. During local import, declared

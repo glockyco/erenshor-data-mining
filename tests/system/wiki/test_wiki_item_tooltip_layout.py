@@ -131,3 +131,30 @@ def test_quality_tabs_remember_selection_on_another_article(browser_page: Page) 
     browser_page.emulate_media(media="print")
     expect(browser_page.locator(".item-tooltip-quality:visible")).to_have_count(8)
     expect(browser_page.locator(".item-tooltip-quality-label:visible")).to_have_count(8)
+
+
+def test_vector_article_bounds_match_wikigg(browser_page: Page) -> None:
+    """Check the article edges seen on wiki.gg, including both sides of the sidebar breakpoint."""
+    browser_page.goto(f"{WIKI_BASE_URL}/index.php?title=Abyssal_Plate")
+    browser_page.locator(".item-tooltip").first.wait_for()
+    article = browser_page.locator(".content-wrapper #content > .content-body > main")
+    for width, left, right in [
+        (390, 12, 378),
+        (720, 12, 708),
+        (721, 160, 708),
+        (731, 160, 718),
+        (900, 160, 887),
+        (901, 177, 884),
+        (992, 201, 967),
+        (993, 201, 792),
+        (1190, 201, 989),
+        (1191, 201, 850),
+    ]:
+        browser_page.set_viewport_size({"width": width, "height": 900})
+        box = article.bounding_box()
+        assert box is not None
+        assert (box["x"], box["x"] + box["width"]) == pytest.approx((left, right), abs=1), width
+        if width > 720:
+            panel = browser_page.locator("#mw-panel").bounding_box()
+            assert panel is not None
+            assert panel["x"] + panel["width"] <= box["x"], width

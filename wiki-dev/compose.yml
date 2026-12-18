@@ -36,6 +36,7 @@ services:
       MEDIAWIKI_DB_PASSWORD: wiki
     volumes:
       - ./LocalSettings.extra.php:/var/www/html/LocalSettings.extra.php:ro
+      - ./interface/skin-legacy.mustache:/var/www/html/skins/Vector/includes/templates/skin-legacy.mustache:ro
       - type: ${WIKI_RUNTIME_MOUNT_TYPE:-bind}
         source: ${WIKI_RUNTIME_MOUNT_SOURCE:-./runtime}
         target: /workspace/wiki-dev-runtime

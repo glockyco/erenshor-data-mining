@@ -1,0 +1,57 @@
+{{! Based on MediaWiki Vector REL1_43 skin-legacy.mustache (GPL-2.0-or-later).
+    Local wiki.gg layout only. Keep the original Vector menu and article partials. }}
+<header id="wgg-netbar" class="noprint">
+	<a href="https://wiki.gg/">wiki.gg</a>
+	<div class="wgg-netbar__user-links">{{#data-portlets}}{{>LegacyUserLinks}}{{/data-portlets}}</div>
+</header>
+<div id="mw-page-base" class="noprint"></div>
+<div id="mw-head-base" class="noprint"></div>
+<div class="content-wrapper">
+	<div id="mw-navigation">
+		<h2>{{msg-navigation-heading}}</h2>
+		<div id="mw-head">
+			{{#data-portlets}}
+			<div id="left-navigation">
+				{{#data-namespaces}}{{>LegacyMenu}}{{/data-namespaces}}
+				{{#data-variants}}{{>LegacyMenu}}{{/data-variants}}
+			</div>
+			<div id="right-navigation">
+				{{#data-views}}{{>LegacyMenu}}{{/data-views}}
+				{{#data-actions}}{{>LegacyMenu}}{{/data-actions}}
+				{{#data-search-box}}{{>LegacySearchBox}}{{/data-search-box}}
+			</div>
+			{{/data-portlets}}
+		</div>
+		{{#data-portlets-main-menu}}{{>LegacySidebar}}{{/data-portlets-main-menu}}
+	</div>
+	<div id="content" class="mw-body">
+		<aside id="wikigg-sl-header" aria-hidden="true"><div class="wikigg-showcase__unit wikigg-showcase__reserved--lb"></div></aside>
+		<div class="content-body">
+			<main>
+				<a id="top"></a>
+				{{{html-site-notice}}}
+				{{>Indicators}}
+				{{{html-title-heading}}}
+				<div id="bodyContent" class="vector-body">
+					{{#is-article}}<div id="siteSub" class="noprint">{{msg-tagline}}</div>{{/is-article}}
+					<div id="contentSub"{{{html-user-language-attributes}}}>{{{html-subtitle}}}</div>
+					<div id="contentSub2">{{{html-undelete-link}}}</div>
+					{{{html-user-message}}}
+					{{!
+						Keep this empty `div` for compatibility with gadgets and user scripts
+						using this place to insert extra elements before.
+					}}
+					<div id="jump-to-nav"></div>
+					<a class="mw-jump-link" href="#mw-head">{{msg-vector-jumptonavigation}}</a>
+					<a class="mw-jump-link" href="#searchInput">{{msg-vector-jumptosearch}}</a>
+					{{{html-body-content}}}
+					{{{html-categories}}}
+				</div>
+			</main>
+			<aside id="wikigg-sl-rail" aria-hidden="true"></aside>
+		</div>
+		<aside id="wikigg-sl-footer" aria-hidden="true"><div class="wikigg-showcase__unit wikigg-showcase__reserved--lb"></div></aside>
+	</div>
+</div>
+{{{html-after-content}}}
+{{#data-footer}}{{>Footer}}{{/data-footer}}

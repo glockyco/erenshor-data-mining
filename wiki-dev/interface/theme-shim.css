@@ -184,3 +184,80 @@
 body.page-Erenshor_Wiki .mw-body .firstHeading {
 	display: none;
 }
+
+/* wiki.gg Vector layout, paired with the local skin-legacy.mustache.
+   The sidebar floats before #content. The flex row beside it clears the
+   sidebar even on pages where the shared gadget removes the body margin. */
+@media screen {
+	#wgg-netbar {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 5;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: border-box;
+		height: 35px;
+		padding: 0 12px;
+		background: #02062f;
+		color: #fff;
+		font-size: 14px;
+	}
+	#wgg-netbar > a { color: #ff5387; font-weight: bold; font-size: 19px; }
+	#wgg-netbar #p-personal { position: static; font-size: 16px; }
+	#wgg-netbar #p-personal ul { display: flex; margin: 0; align-items: center; }
+	#wgg-netbar #p-personal a { color: white; }
+	#wgg-netbar :is(#pt-anonuserpage, #pt-anontalk, #pt-anoncontribs) { display: none; }
+	.content-wrapper > #mw-navigation > #mw-panel {
+		position: static;
+		float: left;
+		padding-top: 0;
+	}
+	.content-wrapper #p-logo { position: static; margin: 0 0 16px; }
+	.content-body { display: flex; }
+	.content-body > main { width: 100%; min-width: 160px; }
+	/* Reserve anonymous article ad dimensions without loading any ads.
+	   The main page has banners only. Category pages have neither slot. */
+	#wikigg-sl-header, #wikigg-sl-footer, #wikigg-sl-rail { display: none; }
+	.ns-0.action-view:not(.page-Items_Armory, .page-Items_Catalog) :is(#wikigg-sl-header, #wikigg-sl-footer) {
+		display: flex;
+	}
+	#wikigg-sl-header { margin-bottom: 16px; }
+	#wikigg-sl-footer { margin-top: 16px; }
+	.wikigg-showcase__reserved--lb {
+		width: 100%;
+		max-height: 92px;
+		aspect-ratio: 728 / 90;
+		outline: 1px dashed rgba(128,128,128,.25);
+		outline-offset: -1px;
+	}
+}
+@media screen and (min-width: 721px) {
+	#mw-page-base, #mw-head-base { height: 80px; }
+	#mw-head-base { margin-top: -80px; }
+	#left-navigation, #right-navigation { margin-top: 40px; }
+}
+@media screen and (min-width: 982px) {
+	.content-wrapper > #content { padding-top: 20px; }
+}
+@media screen and (min-width: 993px) {
+	.ns-0.action-view:not(.page-Erenshor_Wiki, .page-Items_Armory, .page-Items_Catalog) #wikigg-sl-rail {
+		display: block;
+		flex: none;
+		width: 160px;
+		padding: 0 0 16px 16px;
+	}
+}
+@media screen and (min-width: 1191px) {
+	.ns-0.action-view .content-body #wikigg-sl-rail { width: 300px; }
+}
+@media screen and (max-width: 720px) {
+	.content-wrapper { display: flex; flex-direction: column-reverse; }
+	.content-wrapper > #content, .skin-vector #footer, .skin-vector #mw-data-after-content { margin-inline: 0; }
+	.client-js .content-wrapper > #mw-navigation > #mw-panel { position: absolute; float: none; }
+	.content-wrapper #p-logo { position: absolute; margin: 10px 0; }
+	#wgg-netbar #p-personal { font-size: 12px; }
+}
+@media print {
+	#wgg-netbar, #wikigg-sl-header, #wikigg-sl-footer, #wikigg-sl-rail { display: none; }
+}
