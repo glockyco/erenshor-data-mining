@@ -545,8 +545,13 @@ local function journalRow(parent, entry, data, following)
 						append(needs, items)
 					end
 				end
-				if addOutcome(outcomes, seen, variant, r, true) then
+				local prize = addOutcome(outcomes, seen, variant, r, true)
+				if prize then
 					row:attr("data-prize", "yes")
+					local kind = Link.subtype(prize.key)
+					if kind == "weapon" or kind == "armor" or kind == "aura" or kind == "charm" then
+						row:attr("data-gear", "yes")
+					end
 				end
 			end
 		end

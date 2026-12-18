@@ -143,3 +143,22 @@
 .jr .jr-suggestions a:hover,.jr .jr-suggestions a[aria-selected="true"] {background:#433927;text-decoration:none;}
 .jr .jr-suggestions .jr-art {flex:none;width:2.55em;height:2.55em;}
 .jr .jr-suggestions small {display:block;color:#ede5d6;}
+.jr .jr-tools {position:sticky;top:0;z-index:10;background:#202021;margin:0;padding:.6em 0;gap:.45em;}
+.jr .jr-filters {position:relative;}
+.jr .jr-filters summary {padding:.42em .6em;border:1px solid #a68b51;cursor:pointer;color:#ffdb80;}
+.jr .jr-filters:not([open]) > div {display:none;}
+.jr .jr-filters > div {position:absolute;right:0;top:100%;padding:.4em .8em;border:1px solid #977632;background:#242426;box-shadow:0 .4em 1em rgba(0,0,0,.4);}
+.jr .jr-filters label {display:block;cursor:pointer;padding:.35em 0;}
+.jr .jr-tools output {min-width:5.7em;text-align:right;}
+.jr .jr-anchor,.jr .jr-panel h2 {scroll-margin-top:10em;}
+@media (max-width:740px) {
+ .jr .jr-search {flex-basis:100%;}
+ .jr .jr-tools select {flex:1;min-width:0;}
+ .jr .jr-tools output {min-width:0;font-size:.81em;}
+ .jr .jr-tools {font-size:.92em;gap:.33em;}
+ .jr .jr-filters > div {right:auto;left:0;}
+ .jr .jr-tools select:not([hidden]) + .jr-filters > div {right:-3em;left:auto;}
+}
+@media (max-height:430px) {
+ .jr .jr-tools {position:relative;top:auto !important;}
+}

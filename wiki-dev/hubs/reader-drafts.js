@@ -115,16 +115,45 @@
   ui.bar.append( region );
   region.add( new Option( 'Events', 'Event_Quests' ) );
   region.add( new Option( 'Raids', 'Raid_Quests' ) );
+  const netbar = document.getElementById( 'wgg-netbar' );
+  if ( netbar ) {
+   const offset = () => {
+    ui.bar.style.top = ( getComputedStyle( netbar ).position === 'fixed' ? netbar.getBoundingClientRect().bottom : 0 ) + 'px';
+   };
+   offset();
+   new ResizeObserver( offset ).observe( netbar );
+  }
+  const filters = document.createElement( 'details' );
+  filters.className = 'jr-filters';
+  const summary = document.createElement( 'summary' );
+  const choices = document.createElement( 'div' );
+  filters.append( summary, choices );
+  ui.bar.append( filters );
+  ui.query.addEventListener( 'focus', () => { filters.open = false; } );
+  filters.addEventListener( 'keydown', e => {
+   if ( e.key === 'Escape' ) {
+    filters.open = false;
+    summary.focus();
+   }
+  } );
+  document.addEventListener( 'pointerdown', e => {
+   if ( !filters.contains( e.target ) ) filters.open = false;
+  } );
+  filters.addEventListener( 'focusout', e => {
+   if ( e.relatedTarget && !filters.contains( e.relatedTarget ) ) filters.open = false;
+  } );
   function toggle( name ) {
    const box = ui.input( 'checkbox', name );
    const label = document.createElement( 'label' );
    label.append( box, ' ' + name );
-   ui.bar.append( label );
+   choices.append( label );
    return box;
   }
   const repeat = toggle( 'Repeatable' );
   const prize = toggle( 'Item rewards' );
+  const gear = toggle( 'Equipment rewards' );
   const unlock = toggle( 'Vendor unlocks' );
+  const chains = toggle( 'Has a follow-up' );
   function normalize( text ) {
    return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
   }
@@ -241,9 +270,12 @@
    }
   }
   function update() {
+   const pinned = root.getBoundingClientRect().top < 0;
    restore();
    const words = normalize( ui.query.value ).split( ' ' ).filter( Boolean );
-   const filter = words.length || repeat.checked || prize.checked || unlock.checked;
+   const checked = choices.querySelectorAll( 'input:checked' ).length;
+   summary.textContent = checked ? 'Filters (' + checked + ')' : 'Filters';
+   const filter = words.length || checked;
    let id;
    try { id = decodeURIComponent( location.hash.slice( 1 ) ); } catch ( error ) { id = ''; }
    const target = document.getElementById( id );
@@ -261,7 +293,8 @@
     for ( const entry of rows ) {
      const { row } = entry;
      row.hidden = !visible || ( repeat.checked && !row.dataset.repeat ) ||
-      ( prize.checked && !row.dataset.prize ) || ( unlock.checked && !row.dataset.unlock );
+      ( prize.checked && !row.dataset.prize ) || ( unlock.checked && !row.dataset.unlock ) ||
+      ( gear.checked && !row.dataset.gear ) || ( chains.checked && !row.querySelector( '.jr-next' ) );
      if ( row.hidden ) continue;
      if ( words.length ) {
       const hit = rank( entry, words );
@@ -278,6 +311,7 @@
     highlight( entry.row, words );
     results.append( entry.row );
    }
+   if ( pinned ) root.scrollIntoView( { block: 'start' } );
    suggest( hits );
    broaden.hidden = !filter || !( selected || category );
    ui.count.textContent = areas.hidden ?
