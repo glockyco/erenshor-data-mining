@@ -86,6 +86,17 @@
  }
  mw.hook( 'wikipage.content' ).add( $content => $content.find( '.rd' ).each( function () {
   if ( this.querySelector( '.rd-tools' ) ) return;
+  const legend = this.querySelector( '.rd-legend' );
+  if ( legend ) {
+   const hint = legend.firstChild;
+   const initial = hint.textContent;
+   this.querySelectorAll( '.rd-pin a' ).forEach( pin => {
+    const show = () => { hint.textContent = pin.textContent; };
+    const clear = () => { hint.textContent = initial; };
+    pin.onfocus = pin.onpointerenter = show;
+    pin.onblur = pin.onpointerleave = clear;
+   } );
+  }
   zones( this );
  } ) );
 }() );
