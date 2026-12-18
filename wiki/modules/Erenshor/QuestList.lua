@@ -595,6 +595,7 @@ local function journalRow(parent, entry, data, following)
 	if #outcomes > 0 and outcomes[1] ~= "—" then
 		row:tag("div"):addClass("jr-reward"):wikitext(table.concat(outcomes, "<br>or "))
 	end
+	return repeats
 end
 
 function p.journal(frame)
@@ -677,23 +678,42 @@ function p.journal(frame)
 	local root = mw.html.create("div")
 	local nav = root:tag("div"):addClass("jr-areas")
 	local types = { raid = "Raid quests", other = "Other quests" }
+	local zones = mw.loadData("Module:Erenshor/Data/Zones")
+	local sections = {}
+	for _, section in ipairs({
+		{ "Outdoor", "Outdoor zones" },
+		{ "Dungeon", "Dungeons" },
+		{ "Raid", "Raids" },
+		{ "Event", "Events" },
+		{ "Other", "More quests" },
+	}) do
+		local block = nav:tag("div"):addClass("jr-section")
+		block:tag("h2"):wikitext(section[2])
+		sections[section[1]] = block:tag("div"):addClass("jr-grid")
+	end
 	for _, group in ipairs(groups) do
 		if #group.entries > 0 then
 			local id = group.id
 			local zone = not types[id] and Link.resolve("zone", { stablekey = id })
 			local name = types[id] or zone.text
 			local slug = (name:gsub(" ", "_"))
-			local card = nav:tag("div"):addClass("jr-area")
+			local kind = id == "raid" and "Raid" or "Other"
+			for _, summary in ipairs(zones[id] or {}) do
+				if summary.type == "summary" then
+					kind = summary.zoneType
+				end
+			end
+			local card = sections[kind]:tag("div"):addClass("jr-area")
 			if group.pic ~= "" then
-				card:wikitext("[[File:" .. group.pic .. "|150px|link=|alt=]]")
+				card:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
 			end
 			card:tag("span"):wikitext("[[#" .. slug .. "|" .. name .. "]]")
-			card:tag("b"):wikitext(tostring(#group.entries))
+
 			local panel = root:tag("div"):addClass("jr-panel"):attr("data-area", name)
 			local heading = panel:tag("h2")
-			if id == "zone:shiveringstep" or id == "zone:summerevent" then
+			if kind == "Event" then
 				panel:attr("data-category", "Event_Quests")
-			elseif id == "raid" or id == "zone:planeofvitheo" or id == "zone:planeofbrax" then
+			elseif kind == "Raid" then
 				panel:attr("data-category", "Raid_Quests")
 			end
 			if id == "zone:shiveringstep" then
@@ -709,8 +729,20 @@ function p.journal(frame)
 					:addClass("jr-scene")
 					:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
 			end
+			local count = 0
 			for _, entry in ipairs(group.entries) do
-				journalRow(panel, entry, data, following[entry.key])
+				if journalRow(panel, entry, data, following[entry.key]) then
+					count = count + 1
+				end
+			end
+			local n = #group.entries
+			local summary = card:tag("small"):wikitext(n .. (n == 1 and " quest" or " quests"))
+			if count > 0 then
+				summary
+					:tag("span")
+					:attr("title", "Repeatable quests")
+					:attr("aria-label", count .. " repeatable")
+					:wikitext(" · ↻ " .. count)
 			end
 		end
 	end
