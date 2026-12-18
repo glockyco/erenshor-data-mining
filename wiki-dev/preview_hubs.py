@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 FILES = {
+    "Template:Classes": HUBS / "Class template.wiki",
+    "Template:Zone/doc": WIKI / "templates/Zone/doc.wiki",
     "Classes/Directory": HUBS / "Class directory.wiki",
     "Quests/Journal": HUBS / "Journal.wiki",
     "Zones/Atlas": HUBS / "Atlas.wiki",

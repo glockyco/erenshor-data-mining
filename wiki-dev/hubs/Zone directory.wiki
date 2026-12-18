@@ -47,4 +47,10 @@
 |PlaneOfFernalla=Fernallas Plane.png;
 |PlaneOfBrax=Braxs Plane.png;
 |Azynthi=Erenshor Azynthi map.png;
-}}</includeonly>
+}}</includeonly><noinclude>
+Use <code><nowiki>{{Zone directory}}</nowiki></code> inside a reader draft with [[Template:Reader drafts/styles.css]]. Both zone drafts share this list.
+
+To update an illustration, edit the corresponding line here. In <code>Azure=Port Azure.png;</code>, the left side is the case-sensitive map ID. The right side contains the file name without the File prefix, a required semicolon and an optional short note. Leave the semicolon in place even when there is no note.
+
+Enemy levels come from the zone summary. Boss and elite counts come from the roster. The travel map shows recommended player levels separately.
+</noinclude>

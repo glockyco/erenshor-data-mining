@@ -1,0 +1,67 @@
+Use this infobox at the top of a zone article. For a list of enemies and their levels, place <code><nowiki>{{Zone roster}}</nowiki></code> under a separate heading. See [[Template:Zone roster]] for spawn conditions.
+
+== Example ==
+<pre>
+{{Zone
+|title=Port Azure
+|image=[[File:Port Azure.png|thumb]]
+|type=Zone
+|maplink={{MapLink|zone=Azure}}
+}}
+</pre>
+
+Use the exact map ID, including capitalization. Leave the level blank if you have no verified range. Label recommended player levels explicitly so readers can distinguish them from enemy levels. Articles using this infobox join [[:Category:Zones]]. Setting <code>type=Dungeon</code> also adds [[:Category:Dungeons]].
+
+== Parameters ==
+<templatedata>
+{
+  "description": "Zone infobox for an area or dungeon.",
+  "format": "block",
+  "params": {
+    "title": {
+      "label": "Name",
+      "description": "Zone name as shown in the game.",
+      "type": "content"
+    },
+    "image": {
+      "label": "Image",
+      "description": "File link for the zone image.",
+      "type": "content"
+    },
+    "imagecaption": {
+      "label": "Caption",
+      "description": "Describe the location shown.",
+      "type": "content"
+    },
+    "type": {
+      "label": "Type",
+      "description": "Use Dungeon for dungeons or Zone for ordinary zones.",
+      "type": "content"
+    },
+    "level": {
+      "label": "Level",
+      "description": "Label the range as enemy levels or recommended player levels.",
+      "type": "content"
+    },
+    "maplink": {
+      "label": "Map",
+      "description": "MapLink with the exact zone ID.",
+      "type": "content"
+    },
+    "connects": {
+      "label": "Exits",
+      "description": "Link directly connected zones and note any restrictions.",
+      "type": "content"
+    }
+  },
+  "paramOrder": [
+    "title",
+    "image",
+    "imagecaption",
+    "type",
+    "level",
+    "maplink",
+    "connects"
+  ]
+}
+</templatedata>

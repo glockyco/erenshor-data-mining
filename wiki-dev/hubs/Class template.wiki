@@ -1,0 +1,75 @@
+<infobox>
+  <title source="title1"/>
+  <image source="image">
+    <caption source="caption-image"/>
+  </image>
+  <data source="type">
+    <label>Type</label>
+  </data>
+  <data source="primary_stats">
+    <label>Primary stats</label>
+	</data>
+  <data source="secondary_stats">
+    <label>Secondary stats</label>
+    </data>
+</infobox>
+<noinclude>
+Use this infobox at the top of a playable class article. The name parameter is <code>title1</code>. Link each stat to [[Stats]] and leave unknown fields blank.
+
+== Example ==
+<pre>
+{{Classes
+|title1=Arcanist
+|type=DPS caster
+|primary_stats=[[Stats|Intelligence]], [[Stats|Wisdom]], [[Stats|Charisma]]
+}}
+</pre>
+
+== Parameters ==
+<templatedata>
+{
+  "description": "Infobox for a playable class.",
+  "format": "block",
+  "params": {
+    "title1": {
+      "label": "Class name",
+      "description": "In-game name, such as Arcanist.",
+      "type": "content"
+    },
+    "image": {
+      "label": "Image",
+      "description": "Class image.",
+      "type": "content"
+    },
+    "caption-image": {
+      "label": "Caption",
+      "description": "Caption for the class image.",
+      "type": "content"
+    },
+    "type": {
+      "label": "Role",
+      "description": "Describe the combat role briefly.",
+      "type": "content"
+    },
+    "primary_stats": {
+      "label": "Primary stats",
+      "description": "Link the main attributes.",
+      "type": "content"
+    },
+    "secondary_stats": {
+      "label": "Secondary stats",
+      "description": "Link other relevant attributes.",
+      "type": "content"
+    }
+  },
+  "paramOrder": [
+    "title1",
+    "image",
+    "caption-image",
+    "type",
+    "primary_stats",
+    "secondary_stats"
+  ]
+}
+</templatedata>
+</noinclude>
