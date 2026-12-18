@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from explorer_data import explorer_data
 from import_pages import csrf_token, login
 
 from erenshor.application.wiki_interface.gadgets import load_gadget_spec, render_definition_lines
@@ -15,6 +16,7 @@ from erenshor.application.wiki_interface.gadgets import load_gadget_spec, render
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
+EXPLORER = "Module:Erenshor/ExplorerIndex"
 FILES = {
     "Template:Classes": HUBS / "Class template.wiki",
     "Template:Zone/doc": WIKI / "templates/Zone/doc.wiki",
@@ -94,17 +96,25 @@ def save(path: Path, state: dict[str, Any]) -> None:
 
 def run(client: httpx.Client, path: Path, mode: str) -> None:
     pages = call(
-        client, "query", titles="|".join([*FILES, DEFINITION]), prop="revisions", rvprop="ids|content", rvslots="main"
+        client,
+        "query",
+        titles="|".join([*FILES, EXPLORER, DEFINITION]),
+        prop="revisions",
+        rvprop="ids|content",
+        rvslots="main",
     )["pages"]
     revisions = {p["title"]: p.get("revisions", [{}])[0] for p in pages}
     if mode == "plan":
         if path.exists():
             raise FileExistsError(path)
         changes = {}
-        for title in [*FILES, DEFINITION]:
+        for title in [*FILES, EXPLORER, DEFINITION]:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
-            new = registration(old or "") if title == DEFINITION else FILES[title].read_text()
+            if title == EXPLORER:
+                new = explorer_data(ROOT / "variants/main/erenshor-main.sqlite")
+            else:
+                new = registration(old or "") if title == DEFINITION else FILES[title].read_text()
             if old is None or old.strip() != new.strip():
                 changes[title] = {"before": old, "after": new, "base": rev.get("revid")}
                 print("Create" if old is None else "Update", title)
@@ -146,7 +156,7 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
             change["restored"] = True
         save(path, state)
         print(mode, title)
-    call(client, "purge", titles="|".join(FILES), forcelinkupdate=1)
+    call(client, "purge", titles="|".join([*FILES, EXPLORER]), forcelinkupdate=1)
 
 
 if __name__ == "__main__":
