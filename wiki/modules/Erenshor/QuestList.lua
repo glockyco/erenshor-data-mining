@@ -423,7 +423,30 @@ local function journalArea(rows)
 	return "other"
 end
 
-local function actionText(route, rows, variant)
+-- One item can occupy many slots. Sum within a resource, never across options.
+local function journalItems(rows, variant)
+	local list, byKey = {}, {}
+	for _, r in ipairs(rows) do
+		if r.type == "required" and r.variant == variant.variant then
+			local id = r.item.key
+			if not byKey[id] then
+				byKey[id] = { item = r.item, count = 0 }
+				table.insert(list, byKey[id])
+			end
+			byKey[id].count = byKey[id].count + r.quantity
+		end
+	end
+	local text = {}
+	for _, slot in ipairs(list) do
+		table.insert(
+			text,
+			(slot.count > 1 and slot.count .. " × " or "") .. entity("item", slot.item)
+		)
+	end
+	return table.concat(text, ", ")
+end
+
+local function actionText(route, items)
 	if route.method == "scripted" then
 		local note = (route.note or "Triggered by an event"):gsub("^[%w_]+%.cs %- ", "")
 		return Format.escape(note:gsub("^%l", string.upper))
@@ -445,22 +468,13 @@ local function actionText(route, rows, variant)
 	if route.method ~= "item_turnin" then
 		return (verbs[route.method] or "") .. target
 	end
-	local items = {}
-	for _, r in ipairs(rows) do
-		if r.type == "required" and r.variant == variant.variant then
-			table.insert(
-				items,
-				(r.quantity > 1 and r.quantity .. " × " or "") .. entity("item", r.item)
-			)
-		end
+	if items ~= "" then
+		return "Bring " .. items .. " to " .. target
 	end
-	if #items == 1 then
-		return "Bring " .. items[1] .. " to " .. target
-	end
-	return "Turn in " .. (#items > 1 and #items .. " items" or "items") .. " to " .. target
+	return "Turn in items to " .. target
 end
 
-local function journalRow(parent, entry, data)
+local function journalRow(parent, entry, data, following)
 	local key = entry.key
 	local row = parent:tag("div"):addClass("jr-row")
 	for _, anchor in ipairs(entry.anchors or {}) do
@@ -478,6 +492,7 @@ local function journalRow(parent, entry, data)
 	end
 	title:wikitext(Link.render({ kind = "quest", stablekey = key }))
 	local starts, outcomes, seen = {}, {}, {}
+	local needs, unlocks = {}, {}
 	local function append(list, text)
 		if not seen[text] then
 			table.insert(list, text)
@@ -500,7 +515,15 @@ local function journalRow(parent, entry, data)
 		if variant.type == "variant" then
 			local actions = uniqueRoutes(rows, "acquisition", variant.variant)
 			local finishes = uniqueRoutes(rows, "completion", variant.variant)
+			local items = journalItems(rows, variant)
+			local shown = false
+			if variant.unlocksItem then
+				append(unlocks, entity("item", variant.unlocksItem))
+			end
 			for _, r in ipairs(#actions > 0 and actions or finishes) do
+				if r.method == "item_turnin" then
+					shown = true
+				end
 				if
 					not image
 					and (r.sourceKind == "character" or r.sourceKind == "item")
@@ -511,11 +534,16 @@ local function journalRow(parent, entry, data)
 						art:addClass("jr-face")
 					end
 				end
-				append(starts, actionText(r, rows, variant))
+				append(starts, actionText(r, items))
 			end
 			for _, r in ipairs(finishes) do
-				if r.method == "item_turnin" and variant.repeatable then
-					repeats = true
+				if r.method == "item_turnin" then
+					if variant.repeatable then
+						repeats = true
+					end
+					if not shown and items ~= "" then
+						append(needs, items)
+					end
 				end
 				if addOutcome(outcomes, seen, variant, r, true) then
 					row:attr("data-prize", "yes")
@@ -546,6 +574,24 @@ local function journalRow(parent, entry, data)
 	info:tag("div")
 		:addClass("jr-action")
 		:wikitext(#starts > 0 and table.concat(starts, " or ") or fallback)
+	if #needs > 0 then
+		info:tag("div"):addClass("jr-needs"):wikitext("Bring " .. table.concat(needs, " or "))
+	end
+	if following then
+		local links = {}
+		for _, id in ipairs(following) do
+			table.insert(links, Link.render({ kind = "quest", stablekey = id }))
+		end
+		info:tag("div")
+			:addClass("jr-next")
+			:wikitext("Can start → " .. table.concat(links, " or "))
+	end
+	if #unlocks > 0 then
+		row:attr("data-unlock", "yes")
+		info:tag("div")
+			:addClass("jr-unlock")
+			:wikitext("Vendor unlock · " .. table.concat(unlocks, " or "))
+	end
 	if #outcomes > 0 and outcomes[1] ~= "—" then
 		row:tag("div"):addClass("jr-reward"):wikitext(table.concat(outcomes, "<br>or "))
 	end
@@ -554,12 +600,34 @@ end
 function p.journal(frame)
 	local data = mw.loadData("Module:Erenshor/Data/Quests")
 	local pages, used, groups, byArea = {}, {}, {}, {}
-	for key in pairs(data) do
+	-- Invert actual assignments, including scripted acquisitions. Prerequisites
+	-- and completing another active quest do not assign a follow-up.
+	local following = {}
+	for key, rows in pairs(data) do
+		local parents = {}
+		for _, r in ipairs(rows) do
+			if
+				r.type == "acquisition"
+				and r.method == "quest_chain"
+				and r.sourceKind == "quest"
+				and r.source
+			then
+				local source = r.source.key
+				if not parents[source] and source ~= key then
+					following[source] = following[source] or {}
+					table.insert(following[source], key)
+					parents[source] = true
+				end
+			end
+		end
 		local page = Link.resolve("quest", { stablekey = key }).page
 		pages[page] = pages[page] or {}
 		table.insert(pages[page], key)
 	end
 	for _, keys in pairs(pages) do
+		table.sort(keys)
+	end
+	for _, keys in pairs(following) do
 		table.sort(keys)
 	end
 	for _, arg in ipairs(frame.args) do
@@ -642,7 +710,7 @@ function p.journal(frame)
 					:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
 			end
 			for _, entry in ipairs(group.entries) do
-				journalRow(panel, entry, data)
+				journalRow(panel, entry, data, following[entry.key])
 			end
 		end
 	end

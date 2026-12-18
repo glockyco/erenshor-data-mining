@@ -125,3 +125,5 @@
  .jr .jr-reward {grid-column:2;}
  .jr .jr-art {align-self:start;}
 }
+.jr .jr-needs,.jr .jr-next,.jr .jr-unlock {font-size:.9em;color:#d2cec5;margin-top:.18em;}
+.jr .jr-next a {color:#abdcca;}
