@@ -46,6 +46,7 @@ sources = ["tooltip.css", "tooltip.js"]
         "Common.js",
         "Vector.js",
         "Sidebar",
+        "Mainpage",
         "Mainpage-description",
         "Recentchanges",
         "Randompage",

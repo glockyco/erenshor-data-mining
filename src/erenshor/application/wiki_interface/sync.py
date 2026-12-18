@@ -18,6 +18,7 @@ FIXED_INTERFACE_TITLES: tuple[str, ...] = (
     "MediaWiki:Vector.js",
     "MediaWiki:Gadgets-definition",
     "MediaWiki:Sidebar",
+    "MediaWiki:Mainpage",
     "MediaWiki:Mainpage-description",
     "MediaWiki:Recentchanges",
     "MediaWiki:Randompage",

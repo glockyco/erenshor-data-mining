@@ -44,6 +44,7 @@ REQUIRED_INTERFACE_FILES = frozenset(
         "Vector.js",
         "Gadgets-definition",
         "Sidebar",
+        "Mainpage",
         "Mainpage-description",
         "Recentchanges",
         "Randompage",

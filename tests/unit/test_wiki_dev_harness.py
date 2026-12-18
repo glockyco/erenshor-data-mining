@@ -41,6 +41,7 @@ def test_maps_interface_repo_and_fixture_pages_to_wiki_titles(tmp_path: Path) ->
     (root / "wiki-dev/interface/MediaWiki/Vector.js").write_text("", encoding="utf-8")
     (root / "wiki-dev/interface/MediaWiki/Gadgets-definition").write_text("", encoding="utf-8")
     (root / "wiki-dev/interface/MediaWiki/Sidebar").write_text("* navigation\n", encoding="utf-8")
+    (root / "wiki-dev/interface/MediaWiki/Mainpage").write_text("Erenshor Wiki", encoding="utf-8")
     (root / "wiki-dev/interface/MediaWiki/Mainpage-description").write_text("Main Page", encoding="utf-8")
     (root / "wiki-dev/interface/MediaWiki/Recentchanges").write_text("Recent Changes", encoding="utf-8")
     (root / "wiki-dev/interface/MediaWiki/Randompage").write_text("Random Page", encoding="utf-8")
@@ -66,6 +67,7 @@ def test_maps_interface_repo_and_fixture_pages_to_wiki_titles(tmp_path: Path) ->
         ("MediaWiki:Gadget-datatables.js", "wiki-dev/interface/MediaWiki/Gadget-datatables.js"),
         ("MediaWiki:Gadgets-definition", "wiki-dev/interface/MediaWiki/Gadgets-definition"),
         ("MediaWiki:Help-mediawiki", "wiki-dev/interface/MediaWiki/Help-mediawiki"),
+        ("MediaWiki:Mainpage", "wiki-dev/interface/MediaWiki/Mainpage"),
         ("MediaWiki:Mainpage-description", "wiki-dev/interface/MediaWiki/Mainpage-description"),
         ("MediaWiki:Randompage", "wiki-dev/interface/MediaWiki/Randompage"),
         ("MediaWiki:Recentchanges", "wiki-dev/interface/MediaWiki/Recentchanges"),

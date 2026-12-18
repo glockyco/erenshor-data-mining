@@ -2,6 +2,14 @@
 # Extra settings for the local Erenshor wiki development stack.
 # This file is included from wiki-dev/LocalSettings.php after install.php creates it.
 
+# MediaWiki:Mainpage uses {{SITENAME}}. Keep the local URL and database independent.
+$wgSitename = 'Erenshor Wiki';
+# The skin reserves article ad slots only in NS_MAIN.
+$wgMetaNamespace = 'Erenshor_Wiki';
+$wgMetaNamespaceTalk = 'Erenshor_Wiki_talk';
+$wgNamespaceAliases['Erenshor_Dev_Wiki'] = NS_PROJECT;
+$wgNamespaceAliases['Erenshor_Dev_Wiki_talk'] = NS_PROJECT_TALK;
+
 wfLoadSkin( 'Vector' );
 
 wfLoadExtension( 'ParserFunctions' );
