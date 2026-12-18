@@ -40,7 +40,7 @@
 .eh-hub .eh-portrait img {width:4.7em; height:auto;}
 .eh-hub button[aria-pressed="true"] {box-shadow:inset 0 -3px #dca632; font-weight:bold;}
 .eh-hub .eh-pair {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr)); gap:1.6em;}
-.eh-hub .eh-pair .eh-class {display:flex;flex-direction:column;align-items:start;gap:.5em;}
+.eh-hub .eh-pair .eh-class {flex-direction:column;align-items:start;gap:.5em;}
 .eh-hub .eh-pair .eh-style,.eh-hub .eh-pair .eh-focus {flex-basis:auto;}
 @media (max-width: 600px) {
  .eh-hub .eh-portrait img {width:3.5em;}
