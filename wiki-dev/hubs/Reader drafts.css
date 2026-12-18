@@ -290,3 +290,4 @@
 .rd-explorer .ex-inset > div:nth-child(2) {order:-1;}
 .rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset .ex-place {display:block;}
 .rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset .ex-place[hidden] {display:none;}
+.rd-explorer .ex-tools .rd-thumb img.ex-portrait {object-fit:contain;}

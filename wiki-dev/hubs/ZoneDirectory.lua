@@ -43,8 +43,11 @@ end
 
 -- Map selections are case sensitive. Stable keys are normalized to lower case.
 local function searchData(row, roster, index, quests, scene)
+	local portraits = {}
 	local people = { npc = {}, enemy = {} }
 	for _, spawn in ipairs(roster or {}) do
+		local actor = Link.resolve("character", { stablekey = spawn.character })
+		portraits[actor.text] = actor.image
 		local tier = people[spawn.tier]
 		if tier then
 			tier[spawn.character] = true
@@ -72,7 +75,21 @@ local function searchData(row, roster, index, quests, scene)
 	end
 	row:attr("data-scene", scene):attr("data-quests", (quests:gsub("\n", " · ")))
 	row:attr("data-vendors", labels(index.vendors))
-	row:attr("data-drops", labels(index.drops))
+	local loot = {}
+	for _, drop in ipairs(index.drops) do
+		local item = loot[drop.key]
+		if not item then
+			item = {
+				name = drop.name,
+				image = Link.resolve("item", { stablekey = drop.key }).image,
+				sources = {},
+			}
+			loot[drop.key] = item
+		end
+		table.insert(item.sources, drop.source)
+	end
+	row:attr("data-portraits", mw.text.jsonEncode(portraits))
+	row:attr("data-loot", mw.text.jsonEncode(loot))
 	row:attr("data-levels", mw.text.jsonEncode(levels))
 end
 

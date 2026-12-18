@@ -37,6 +37,37 @@
  function normalize( text ) {
   return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
  }
+ const thumbnails = new Map();
+ function loadThumbnails( images ) {
+  const missing = Array.from( images.keys() ).filter( name => !thumbnails.has( name ) );
+  if ( missing.length ) {
+   const params = new URLSearchParams( {
+    action: 'query', format: 'json', formatversion: 2, prop: 'imageinfo', iiprop: 'url',
+    iiurlwidth: 84, titles: missing.map( name => 'File:' + name ).join( '|' )
+   } );
+   fetch( mw.util.wikiScript( 'api' ) + '?' + params ).then( response => response.json() ).then( result => {
+    for ( const page of result.query.pages ) {
+     const info = page.imageinfo && page.imageinfo[ 0 ];
+     thumbnails.set( page.title.slice( 5 ), info && ( info.thumburl || info.url ) );
+    }
+    showThumbnails( images );
+   } ).catch( () => {
+    // The local zone artwork remains available when the API is offline.
+   } );
+  } else {
+   showThumbnails( images );
+  }
+ }
+ function showThumbnails( images ) {
+  for ( const [ name, targets ] of images ) {
+   if ( !thumbnails.get( name ) ) continue;
+   const img = new Image();
+   img.alt = '';
+   img.className = 'ex-portrait';
+   img.onload = () => targets.forEach( art => art.replaceChildren( img.cloneNode() ) );
+   img.src = thumbnails.get( name );
+  }
+ }
  function suggestions( query, labelText ) {
   const box = document.createElement( 'div' );
   box.className = 'jr-search';
@@ -51,8 +82,10 @@
   query.setAttribute( 'aria-controls', list.id );
   query.setAttribute( 'aria-autocomplete', 'list' );
   query.autocomplete = 'off';
+  let pending;
   let active = -1;
   function close() {
+   clearTimeout( pending );
    active = -1;
    list.hidden = true;
    query.setAttribute( 'aria-expanded', 'false' );
@@ -83,7 +116,8 @@
    close();
    list.replaceChildren();
    if ( document.activeElement !== query || query.value.trim().length < 2 ) return;
-   for ( const { entry, reason } of hits.slice( 0, 5 ) ) {
+   const images = new Map();
+   for ( const { entry, reason, image } of hits.slice( 0, 5 ) ) {
     const link = entry.link || entry.row.querySelector( '.jr-name a, .jr-action a' );
     if ( !link ) continue;
     const option = document.createElement( 'a' );
@@ -97,9 +131,14 @@
     detail.textContent = [ entry.area, reason ].filter( Boolean ).join( ' · ' );
     label.append( detail );
     const art = ( entry.art || entry.row.querySelector( '.jr-art' ) ).cloneNode( true );
+    if ( image ) {
+     if ( !images.has( image ) ) images.set( image, [] );
+     images.get( image ).push( art );
+    }
     option.append( art, label );
     list.append( option );
    }
+   if ( images.size ) pending = setTimeout( () => loadThumbnails( images ), 140 );
    if ( list.children.length ) {
     list.hidden = false;
     query.setAttribute( 'aria-expanded', 'true' );
@@ -651,7 +690,7 @@
   filters.onfocusout = e => {
    if ( e.relatedTarget && !filters.contains( e.relatedTarget ) ) filters.open = false;
   };
-  const labels = { boss: 'Boss', elite: 'Elite', vendors: 'Vendor', npc: 'NPC', quests: 'Quest', enemy: 'Enemy', drops: 'Boss or elite drop' };
+  const labels = { boss: 'Boss', elite: 'Elite', vendors: 'Vendor', npc: 'NPC', quests: 'Quest', enemy: 'Enemy' };
   const entries = Array.from( root.querySelectorAll( 'tr[data-scene]' ), row => {
    const data = row.dataset;
    const link = row.querySelector( '.rd-label a' );
@@ -659,8 +698,12 @@
    const info = row.querySelector( '.rd-label small' );
    const fields = [ { label: '', text: name } ];
    if ( info ) fields.push( { label: 'Location', text: info.textContent.trim() } );
+   const portraits = JSON.parse( data.portraits );
    for ( const key of Object.keys( labels ) ) {
-    if ( data[ key ] ) data[ key ].split( ' · ' ).forEach( text => fields.push( { label: labels[ key ], text } ) );
+    if ( data[ key ] ) data[ key ].split( ' · ' ).forEach( text => fields.push( { label: labels[ key ], text, image: key === 'quests' ? null : portraits[ text ] } ) );
+   }
+   for ( const item of Object.values( JSON.parse( data.loot ) ) ) {
+    fields.push( { label: 'Drop', text: item.name, image: item.image, source: item.sources.join( ', ' ) } );
    }
    for ( const field of fields ) field.value = normalize( field.text );
    const hint = document.createElement( 'small' );
@@ -677,10 +720,10 @@
    if ( !phrase ) return { entry, score: 0, reason: '' };
    const words = phrase.split( ' ' );
    let best;
-   for ( const { label, text, value } of entry.fields ) {
+   for ( const { label, text, value, image, source } of entry.fields ) {
     if ( !words.every( word => ( ' ' + value ).includes( ' ' + word ) ) ) continue;
     const score = ( label ? 3 : 0 ) + ( value === phrase ? 0 : value.startsWith( phrase ) ? 1 : 2 );
-    if ( !best || best.score > score ) best = { entry, score, reason: label ? label + ' · ' + text : '' };
+    if ( !best || best.score > score ) best = { entry, score, image, reason: label ? label + ' · ' + text + ( source ? ' from ' + source : '' ) : '' };
    }
    return best;
   }

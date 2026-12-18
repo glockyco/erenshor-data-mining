@@ -34,7 +34,7 @@ def explorer_data(path: Path) -> str:
     with DatabaseConnection(path, read_only=True) as db:
         repo = ZoneRepository(db)
         counts = coverage(repo.get_zone_overview_spawns())
-        values: dict[str, dict[str, list[str]]] = {
+        values: dict[str, dict[str, list[str | dict[str, str]]]] = {
             z.stable_key: {"vendors": [], "drops": []} for z in repo.get_all_zones() if z.wiki_page_name is not None
         }
         with db.connect() as conn:
@@ -45,17 +45,17 @@ def explorer_data(path: Path) -> str:
                     FROM wiki_character_spawns s JOIN characters c ON c.stable_key=s.character_stable_key
                     WHERE s.spawn_chance>0 OR s.source_script IS NOT NULL OR s.is_directly_placed=1
                 )
-                SELECT zone,'vendors',name FROM placed WHERE is_vendor=1
+                SELECT zone,'vendors',name,NULL,NULL FROM placed WHERE is_vendor=1
                 UNION
-                SELECT p.zone,'drops',i.display_name FROM placed p
+                SELECT p.zone,'drops',i.display_name,i.stable_key,p.name FROM placed p
                 JOIN loot_drops d ON d.character_stable_key=p.actor
                 JOIN items i ON i.stable_key=d.item_stable_key
                 WHERE p.encounter_tier IN ('boss','elite') AND d.is_visible=1
                 AND d.source_component_is_enabled=1 AND d.drop_probability>0
                 AND d.is_common_world_item=0 AND i.wiki_page_name IS NOT NULL
-                ORDER BY 1,2,3
+                ORDER BY 1,2,3,4,5
             """)
-            for zone, field, value in rows:
+            for zone, field, value, item, source in rows:
                 if zone in values:
-                    values[zone][field].append(value)
+                    values[zone][field].append({"key": item, "name": value, "source": source} if item else value)
     return module_text({key: {**fields, "levels": counts.get(key, {})} for key, fields in values.items()})
