@@ -53,55 +53,159 @@
   }
   const repeat = toggle( 'Repeatable' );
   const prize = toggle( 'Item rewards' );
+  const unlock = toggle( 'Vendor unlocks' );
   function normalize( text ) {
    return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
   }
+  // Index only reader-visible text. MediaWiki emits inline TemplateStyles among item links.
+  function read( node ) {
+   if ( !node ) return '';
+   const copy = node.cloneNode( true );
+   copy.querySelectorAll( 'style,script,[aria-hidden=true]' ).forEach( el => el.remove() );
+   return copy.textContent.trim();
+  }
+  const results = document.createElement( 'div' );
+  results.className = 'jr-results';
+  areas.after( results );
   const groups = Array.from( root.querySelectorAll( '.jr-panel' ), panel => {
+   const area = panel.dataset.area;
    const rows = Array.from( panel.querySelectorAll( '.jr-row' ), row => {
-    const text = normalize( panel.dataset.area + ' ' + Array.from( row.querySelectorAll( '.jr-name,.jr-action,.jr-reward' ), cell => cell.innerText || cell.textContent ).join( ' ' ) );
-    const clues = ( row.dataset.clues || '' ).split( ' · ' );
+    const title = row.querySelector( '.jr-name' );
+    const name = read( title.querySelector( 'a' ) || title );
     const hint = document.createElement( 'small' );
-    row.querySelector( '.jr-info' ).append( hint );
-    return { row, text, clues, hint };
+    hint.className = 'jr-match';
+    row.querySelector( '.jr-info' ).prepend( hint );
+    const fields = [];
+    function add( label, text ) {
+     if ( text ) fields.push( { label, text, value: normalize( text ) } );
+    }
+    add( 'Quest', name );
+    const action = read( row.querySelector( '.jr-action' ) );
+    add( action.startsWith( 'Bring ' ) ? 'Turn-in' : 'Start', action );
+    add( 'Required', read( row.querySelector( '.jr-needs' ) ) );
+    add( 'Reward', read( row.querySelector( '.jr-reward' ) ) );
+    add( 'Vendor unlock', read( row.querySelector( '.jr-unlock' ) ) );
+    ( row.dataset.clues || '' ).split( ' · ' ).forEach( text => add( 'Turn-in', text ) );
+    add( 'Area', area );
+    return { row, fields, name, area, hint };
    } );
    const id = panel.querySelector( '.mw-headline, h2[id]' ).id;
-   region.add( new Option( panel.dataset.area + ' (' + rows.length + ')', id ) );
+   region.add( new Option( area + ' (' + rows.length + ')', id ) );
    return { panel, rows, id };
   } );
   region.oninput = e => e.stopPropagation();
-  region.onchange = () => {
-   location.hash = region.value;
-  };
+  region.onchange = () => { location.hash = region.value; };
   const broaden = document.createElement( 'button' );
   broaden.type = 'button';
+  broaden.className = 'jr-broaden';
   broaden.textContent = 'Search all areas';
   broaden.onclick = () => { location.hash = 'List_of_Quests'; };
   ui.bar.after( broaden );
+  // Match whole words and prefixes, never the middle of a word (ring vs bring).
+  function rank( entry, words ) {
+   const phrase = words.join( ' ' );
+   const matched = new Set();
+   let score = 0;
+   for ( const word of words ) {
+    let best, cost = Infinity;
+    for ( const field of entry.fields ) {
+     const tokens = field.value.split( ' ' );
+     if ( !tokens.some( token => token.startsWith( word ) ) ) continue;
+     const weight = field.label === 'Quest' ? 0 : field.label === 'Area' ? 6 : field.label === 'Start' ? 2 : 3;
+     const points = weight + ( tokens.includes( word ) ? 0 : 1 );
+     if ( points < cost ) {
+      best = field;
+      cost = points;
+     }
+    }
+    if ( !best ) return null;
+    score += cost;
+    matched.add( best );
+   }
+   const title = entry.fields[ 0 ].value;
+   if ( title === phrase ) score = -2;
+   else if ( title.startsWith( phrase ) ) score = -1;
+   const reason = Array.from( matched, f => f.label === 'Turn-in' && !f.text.startsWith( 'Bring ' ) ?
+    'Turn-in · ' + f.text : f.label ).filter( label => label !== 'Area' && label !== 'Quest' );
+   return { entry, score, reason: reason.join( ' · ' ) };
+  }
+  function highlight( row, words ) {
+   const walker = document.createTreeWalker( row, NodeFilter.SHOW_TEXT );
+   const nodes = [];
+   while ( walker.nextNode() ) {
+    if ( !walker.currentNode.parentElement.closest( 'style,script,.jr-match' ) ) nodes.push( walker.currentNode );
+   }
+   for ( const node of nodes ) {
+    const pattern = /[a-z0-9]+(?:['’][a-z0-9]+)*/gi;
+    const text = node.data;
+    let last = 0, match;
+    const fragment = document.createDocumentFragment();
+    while ( ( match = pattern.exec( text ) ) ) {
+     if ( !words.some( word => normalize( match[ 0 ] ).startsWith( word ) ) ) continue;
+     const mark = document.createElement( 'mark' );
+     mark.textContent = match[ 0 ];
+     fragment.append( text.slice( last, match.index ), mark );
+     last = pattern.lastIndex;
+    }
+    if ( last ) {
+     fragment.append( text.slice( last ) );
+     node.replaceWith( fragment );
+    }
+   }
+  }
+  function restore() {
+   if ( !results.childElementCount ) return;
+   results.querySelectorAll( 'mark' ).forEach( mark => {
+    const parent = mark.parentElement;
+    mark.replaceWith( mark.textContent );
+    parent.normalize();
+   } );
+   for ( const { panel, rows } of groups ) {
+    if ( rows.some( entry => entry.row.parentElement === results ) ) {
+     for ( const entry of rows ) {
+      entry.hint.textContent = '';
+      panel.append( entry.row );
+     }
+    }
+   }
+  }
   function update() {
+   restore();
    const words = normalize( ui.query.value ).split( ' ' ).filter( Boolean );
-   const filter = words.length || repeat.checked || prize.checked;
+   const filter = words.length || repeat.checked || prize.checked || unlock.checked;
    let id;
    try { id = decodeURIComponent( location.hash.slice( 1 ) ); } catch ( error ) { id = ''; }
    const target = document.getElementById( id );
    const selected = target && root.contains( target ) && target.closest( '.jr-panel' );
    const category = id === 'Event_Quests' || id === 'Raid_Quests';
    areas.hidden = Boolean( filter || selected || category );
+   region.hidden = !areas.hidden;
    region.value = category ? id : 'List_of_Quests';
    let total = 0;
-   for ( const group of groups ) {
-    const { panel, rows } = group;
-    if ( !category && panel === selected ) region.value = group.id;
+   const hits = [];
+   for ( const { panel, rows, id: areaId } of groups ) {
+    if ( !category && panel === selected ) region.value = areaId;
     const visible = category ? panel.dataset.category === id : selected ? panel === selected : filter;
     const before = total;
-    for ( const { row, text, clues, hint } of rows ) {
-     const missing = words.filter( word => !text.includes( word ) );
-     const matches = clues.filter( clue => missing.some( word => normalize( clue ).includes( word ) ) );
-     row.hidden = !visible || ( repeat.checked && !row.dataset.repeat ) || ( prize.checked && !row.dataset.prize ) ||
-      !missing.every( word => normalize( matches.join( ' ' ) ).includes( word ) );
-     hint.textContent = matches.length ? 'Turn-in · ' + matches.join( ' · ' ) : '';
+    for ( const entry of rows ) {
+     const { row } = entry;
+     row.hidden = !visible || ( repeat.checked && !row.dataset.repeat ) ||
+      ( prize.checked && !row.dataset.prize ) || ( unlock.checked && !row.dataset.unlock );
+     if ( row.hidden ) continue;
+     if ( words.length ) {
+      const hit = rank( entry, words );
+      row.hidden = !hit;
+      if ( hit ) hits.push( hit );
+     }
      if ( !row.hidden ) total++;
     }
-    panel.hidden = before === total;
+    panel.hidden = before === total || words.length > 0;
+   }
+   hits.sort( ( a, b ) => a.score - b.score );
+   for ( const { entry, reason } of hits ) {
+    entry.hint.textContent = [ entry.area, reason ].filter( Boolean ).join( ' · ' );
+    highlight( entry.row, words );
+    results.append( entry.row );
    }
    broaden.hidden = !filter || !( selected || category );
    ui.count.textContent = areas.hidden ?

@@ -133,3 +133,6 @@
 }
 .jr .jr-needs,.jr .jr-next,.jr .jr-unlock {font-size:.9em;color:#d2cec5;margin-top:.18em;}
 .jr .jr-next a {color:#abdcca;}
+.jr .jr-match:not(:empty) {display:block;color:#abdcca;margin-bottom:.16em;}
+.jr .jr-results mark {background:#624a20;color:#fff4af;}
+.jr .jr-broaden {color:#ffd258;font:inherit;cursor:pointer;padding:.4em 0;background:none;border:0;text-decoration:underline;}
