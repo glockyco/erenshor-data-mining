@@ -1,0 +1,6 @@
+<!-- Synthetic example for the wiki-dev infobox rendering check. -->
+{{Zone
+|title=Port Azure
+|type=City
+|level=1
+}}

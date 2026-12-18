@@ -1,0 +1,6 @@
+<!-- Synthetic example for the wiki-dev infobox rendering check. -->
+{{Quest
+|title=A Magical Sword in Port Azure
+|location=Port Azure
+|repeatable=No
+}}

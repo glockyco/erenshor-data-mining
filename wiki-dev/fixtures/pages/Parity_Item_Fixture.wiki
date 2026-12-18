@@ -1,0 +1,7 @@
+<!-- Synthetic example for the wiki-dev infobox rendering check. -->
+{{Item
+|title=Abyssal Plate
+|type=Armor
+|slot=Chest
+|icon=Abyssal Plate icon.png
+}}

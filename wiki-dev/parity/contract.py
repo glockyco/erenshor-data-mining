@@ -64,7 +64,7 @@ PAGES: tuple[ParityPage, ...] = (
     ParityPage(
         name="infobox",
         live_path="/wiki/A_Hermit",
-        local_title="Captain_Rowan",
+        local_title="Parity_Character_Fixture",
         targets=(
             Target(
                 name="shell",
@@ -101,37 +101,37 @@ PAGES: tuple[ParityPage, ...] = (
     ParityPage(
         name="item",
         live_path="/wiki/Abyssal_Plate",
-        local_title="Abyssal_Plate",
+        local_title="Parity_Item_Fixture",
         targets=ENTITY_INFOBOX_TARGETS,
     ),
     ParityPage(
         name="quest",
         live_path="/wiki/A_Magical_Sword_in_Port_Azure",
-        local_title="A_Magical_Sword_in_Port_Azure",
+        local_title="Parity_Quest_Fixture",
         targets=ENTITY_INFOBOX_TARGETS,
     ),
     ParityPage(
         name="zone",
         live_path="/wiki/Port_Azure",
-        local_title="Port_Azure",
+        local_title="Parity_Zone_Fixture",
         targets=ENTITY_INFOBOX_TARGETS,
     ),
     ParityPage(
         name="stance",
         live_path="/wiki/Aggressive",
-        local_title="Aggressive",
+        local_title="Parity_Stance_Fixture",
         targets=ENTITY_INFOBOX_TARGETS,
     ),
     ParityPage(
         name="spell",
         live_path="/wiki/Minor_Lightning",
-        local_title="Minor_Lightning",
+        local_title="Parity_Spell_Fixture",
         targets=ENTITY_INFOBOX_TARGETS,
     ),
     ParityPage(
         name="skill",
         live_path="/wiki/Backstab",
-        local_title="Backstab",
+        local_title="Parity_Skill_Fixture",
         targets=ENTITY_INFOBOX_TARGETS,
     ),
 )

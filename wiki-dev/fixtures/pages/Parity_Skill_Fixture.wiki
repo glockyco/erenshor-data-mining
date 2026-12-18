@@ -1,0 +1,6 @@
+<!-- Synthetic example for the wiki-dev infobox rendering check. -->
+{{Ability
+|title=Backstab
+|type=Skill
+|cooldown=10
+}}

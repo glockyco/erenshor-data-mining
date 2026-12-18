@@ -1,0 +1,6 @@
+<!-- Synthetic example for the wiki-dev infobox rendering check. -->
+{{Ability
+|title=Minor Lightning
+|type=Spell
+|manacost=5
+}}
