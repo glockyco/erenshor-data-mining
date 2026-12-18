@@ -33,6 +33,61 @@
   }
   return { bar, input, query, count, bind };
  }
+ function journal( root ) {
+  const areas = root.querySelector( '.jr-areas' );
+  if ( !areas ) return;
+  const ui = tools( root, areas, 'Search all quests, characters and rewards' );
+  ui.bar.classList.add( 'jr-tools' );
+  const repeat = ui.input( 'checkbox', 'Repeatable' );
+  const label = document.createElement( 'label' );
+  label.append( repeat, ' Repeatable' );
+  ui.bar.append( label );
+  const groups = Array.from( root.querySelectorAll( '.jr-panel' ), panel => ( {
+   panel, rows: Array.from( panel.querySelectorAll( '.jr-row:not(.jr-labels)' ), row => ( {
+    row, text: ( panel.dataset.area + ' ' + Array.from( row.children, cell => cell.textContent ).join( ' ' ) ).toLowerCase()
+   } ) )
+  } ) );
+  function update() {
+   const term = ui.query.value.trim().toLowerCase();
+   const filter = term !== '' || repeat.checked;
+   let id;
+   try { id = decodeURIComponent( location.hash.slice( 1 ) ); } catch ( error ) { id = ''; }
+   const target = document.getElementById( id );
+   const selected = target && root.contains( target ) && target.closest( '.jr-panel' );
+   const category = id === 'Event_Quests' || id === 'Raid_Quests';
+   areas.hidden = Boolean( filter || selected || category );
+   let total = 0;
+   for ( const { panel, rows } of groups ) {
+    const visible = filter || ( category ? panel.dataset.category === id : panel === selected );
+    const before = total;
+    for ( const { row, text } of rows ) {
+     row.hidden = !visible || ( repeat.checked && row.dataset.repeat !== 'yes' ) ||
+      !term.split( /\s+/ ).every( word => text.includes( word ) );
+     if ( !row.hidden ) total++;
+    }
+    panel.hidden = before === total;
+   }
+   ui.count.textContent = areas.hidden ?
+    ( total ? total + ( total === 1 ? ' listing' : ' listings' ) : 'No matches' ) : groups.length + ' areas';
+  }
+  ui.bind( update );
+  function navigate() {
+   ui.query.value = '';
+   repeat.checked = false;
+   update();
+   const anchor = Array.from( root.querySelectorAll( '.jr-anchor' ) ).find( el => '#' + el.id === location.hash );
+   ( anchor || root ).scrollIntoView( { block: 'start' } );
+  }
+  window.addEventListener( 'hashchange', navigate );
+  root.addEventListener( 'click', e => {
+   const a = e.target.closest( 'a' );
+   if ( a && a.hash && a.pathname === location.pathname && a.hash === location.hash ) {
+    e.preventDefault();
+    navigate();
+   }
+  } );
+  if ( location.hash ) navigate();
+ }
  function zones( root ) {
   const groups = root.querySelectorAll( '.rd-section' );
   if ( !groups.length ) return;
@@ -127,5 +182,6 @@
    } );
   }
   zones( this );
+  journal( this );
  } ) );
 }() );

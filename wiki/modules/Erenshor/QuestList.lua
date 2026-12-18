@@ -165,12 +165,12 @@ local function requirements(rows, variant)
 	return #text > 0 and table.concat(text, "<br>and ") or "None"
 end
 
-local function rewards(variant, completion)
+local function rewards(variant, completion, concise)
 	local text = {}
 	-- Only the executed item-turn-in outcome receives the generated TradeWindow bundle.
 	if completion.method == "item_turnin" and variant.rewardMethod == "item_turnin" then
 		if variant.experience ~= 0 then
-			table.insert(text, tostring(variant.experience) .. " experience")
+			table.insert(text, tostring(variant.experience) .. (concise and " XP" or " experience"))
 		end
 		if variant.gold ~= 0 then
 			table.insert(text, tostring(variant.gold) .. " gold")
@@ -181,7 +181,8 @@ local function rewards(variant, completion)
 	elseif completion.item then
 		table.insert(text, item(completion.item, completion.quantity))
 	end
-	return #text > 0 and table.concat(text, ", ") or "No experience, gold, or item reward."
+	return #text > 0 and table.concat(text, ", ")
+		or (concise and "—" or "No experience, gold, or item reward.")
 end
 
 function p.render(args, data)
@@ -384,6 +385,226 @@ function p.directory(frame)
 	for _, page in ipairs(other) do
 		for _, key in ipairs(pages[page]) do
 			indexEntry(group, key, data[key])
+		end
+	end
+	return tostring(root)
+end
+
+-- Prefer a single start location. Only fall back to a turn-in when no
+-- acquisition location is known. Never pick an arbitrary alternative.
+local function journalArea(rows)
+	for _, kind in ipairs({ "acquisition", "completion" }) do
+		local found
+		for _, r in ipairs(rows) do
+			if r.type == kind then
+				for _, z in ipairs(r.zones or (r.sourceKind == "zone" and { r.source }) or {}) do
+					if found and found ~= z.key then
+						return "other"
+					end
+					found = z.key
+				end
+			end
+		end
+		if found then
+			return found
+		end
+	end
+	return "other"
+end
+
+local function actionText(route, rows, variant)
+	if route.method == "scripted" then
+		local note = (route.note or "Triggered by an event"):gsub("^[%w_]+%.cs %- ", "")
+		return Format.escape(note:gsub("^%l", string.upper))
+	end
+	local verbs = {
+		dialog = "Talk to ",
+		talk = "Talk to ",
+		item_read = "Read ",
+		read = "Read ",
+		zone_entry = "Enter ",
+		zone = "Enter ",
+		quest_chain = "Complete ",
+		chain = "Complete ",
+		death = "Defeat ",
+		shout = "Shout to ",
+		partial_turnin = "Start a turn-in with ",
+	}
+	local target = entity(route.sourceKind, route.source)
+	if route.method ~= "item_turnin" then
+		return (verbs[route.method] or "") .. target
+	end
+	local items = {}
+	for _, r in ipairs(rows) do
+		if r.type == "required" and r.variant == variant.variant then
+			table.insert(
+				items,
+				(r.quantity > 1 and r.quantity .. " × " or "") .. entity("item", r.item)
+			)
+		end
+	end
+	if #items == 1 then
+		return "Bring " .. items[1] .. " to " .. target
+	end
+	return "Turn in " .. (#items > 1 and #items .. " items" or "items") .. " to " .. target
+end
+
+local function journalRow(parent, entry, data)
+	local key = entry.key
+	local row = parent:tag("div"):addClass("jr-row")
+	for _, anchor in ipairs(entry.anchors or {}) do
+		row:tag("span"):attr("id", anchor):addClass("jr-anchor")
+	end
+	local title = row:tag("div"):addClass("jr-name")
+	if entry.rune then
+		title:wikitext(Format.escape(Link.resolve("quest", { stablekey = key }).text))
+		row:tag("div"):wikitext("Activate with [[" .. entry.rune .. "]]")
+		row:tag("div"):wikitext("—")
+		return
+	end
+	title:wikitext(Link.render({ kind = "quest", stablekey = key }))
+	local starts, outcomes, seen = {}, {}, {}
+	local function append(list, text)
+		if not seen[text] then
+			table.insert(list, text)
+			seen[text] = true
+		end
+	end
+	local rows = data[key]
+	local repeats = false
+	for _, variant in ipairs(rows) do
+		if variant.type == "variant" then
+			local actions = uniqueRoutes(rows, "acquisition", variant.variant)
+			local finishes = uniqueRoutes(rows, "completion", variant.variant)
+			for _, r in ipairs(#actions > 0 and actions or finishes) do
+				append(starts, actionText(r, rows, variant))
+			end
+			for _, r in ipairs(finishes) do
+				if r.method == "item_turnin" and variant.repeatable then
+					repeats = true
+				end
+				append(outcomes, rewards(variant, r, true))
+			end
+		end
+	end
+	if repeats then
+		row:attr("data-repeat", "yes")
+		title
+			:tag("span")
+			:attr("title", "Repeatable")
+			:attr("aria-label", "Repeatable")
+			:wikitext(" ↻")
+	end
+	local fallback = "Start unknown"
+	if #starts == 0 and require("Module:Erenshor/GameData").unreachable(key) then
+		fallback = "Cannot be completed"
+	end
+	if #outcomes > 1 then
+		for i, v in ipairs(outcomes) do
+			if v == "—" then
+				outcomes[i] = "No XP, gold or items"
+			end
+		end
+	end
+	row:tag("div")
+		:addClass("jr-action")
+		:wikitext(#starts > 0 and table.concat(starts, " or ") or fallback)
+	row:tag("div")
+		:addClass("jr-reward")
+		:wikitext(#outcomes > 0 and table.concat(outcomes, "<br>or ") or "—")
+end
+
+function p.journal(frame)
+	local data = mw.loadData("Module:Erenshor/Data/Quests")
+	local pages, used, groups, byArea = {}, {}, {}, {}
+	for key in pairs(data) do
+		local page = Link.resolve("quest", { stablekey = key }).page
+		pages[page] = pages[page] or {}
+		table.insert(pages[page], key)
+	end
+	for _, keys in pairs(pages) do
+		table.sort(keys)
+	end
+	for _, arg in ipairs(frame.args) do
+		local group, anchors = nil, {}
+		for raw in mw.text.gsplit(arg, "\n", true) do
+			local line = mw.text.trim(raw)
+			if line ~= "" then
+				if not group then
+					local id, pic = line:match("^([^;]+);(.*)$")
+					if not id or byArea[id] then
+						return message("Invalid journal area: " .. line)
+					end
+					group = { id = id, pic = pic, entries = {} }
+					table.insert(groups, group)
+					byArea[id] = group
+				elseif line:sub(1, 1) == "@" then
+					table.insert(anchors, line:sub(2))
+				else
+					local page, rune = line:match("^(.-) > (.+)$")
+					page = page or line
+					if not pages[page] then
+						return message("Check quest title: " .. page)
+					end
+					for _, key in ipairs(pages[page]) do
+						table.insert(group.entries, { key = key, rune = rune, anchors = anchors })
+						used[key] = true
+						anchors = {}
+					end
+				end
+			end
+		end
+	end
+	if not byArea.other then
+		return message("The journal needs a fallback area named other.")
+	end
+	local rest = {}
+	for key in pairs(data) do
+		if not used[key] then
+			table.insert(rest, key)
+		end
+	end
+	table.sort(rest)
+	for _, key in ipairs(rest) do
+		local group = byArea[journalArea(data[key])] or byArea.other
+		table.insert(group.entries, { key = key })
+	end
+	local root = mw.html.create("div")
+	local nav = root:tag("div"):addClass("jr-areas")
+	local types = { raid = "Raid quests", other = "Other quests" }
+	for _, group in ipairs(groups) do
+		if #group.entries > 0 then
+			local id = group.id
+			local zone = not types[id] and Link.resolve("zone", { stablekey = id })
+			local name = types[id] or zone.text
+			local slug = (name:gsub(" ", "_"))
+			local card = nav:tag("div"):addClass("jr-area")
+			if group.pic ~= "" then
+				card:wikitext("[[File:" .. group.pic .. "|150px|link=|alt=]]")
+			end
+			card:tag("span"):wikitext("[[#" .. slug .. "|" .. name .. "]]")
+			card:tag("b"):wikitext(tostring(#group.entries))
+			local panel = root:tag("div"):addClass("jr-panel"):attr("data-area", name)
+			local heading = panel:tag("h2")
+			if id == "zone:shiveringstep" or id == "zone:summerevent" then
+				panel:attr("data-category", "Event_Quests")
+			elseif id == "raid" or id == "zone:planeofvitheo" or id == "zone:planeofbrax" then
+				panel:attr("data-category", "Raid_Quests")
+			end
+			if id == "zone:shiveringstep" then
+				heading:tag("span"):attr("id", "Event_Quests")
+			end
+			if id == "raid" then
+				heading:tag("span"):attr("id", "Raid_Quests")
+			end
+			heading:wikitext(zone and "[[" .. zone.page .. "|" .. name .. "]]" or name)
+			local labels = panel:tag("div"):addClass("jr-row jr-labels")
+			for _, label in ipairs({ "Quest", "What to do", "Rewards" }) do
+				labels:tag("b"):wikitext(label)
+			end
+			for _, entry in ipairs(group.entries) do
+				journalRow(panel, entry, data)
+			end
 		end
 	end
 	return tostring(root)
