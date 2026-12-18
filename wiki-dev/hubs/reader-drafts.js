@@ -34,9 +34,9 @@
   return { bar, input, query, count, bind };
  }
  // Reuse the ranked matches and the wiki's own links and portraits.
-  function normalize( text ) {
-   return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
-  }
+ function normalize( text ) {
+  return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
+ }
  function suggestions( query, labelText ) {
   const box = document.createElement( 'div' );
   box.className = 'jr-search';
@@ -362,10 +362,25 @@
   world.addEventListener( 'keydown', e => {
    if ( e.key === 'Escape' ) tip.hidden = true;
   } );
+  function icon( path ) {
+   const ns = 'http://www.w3.org/2000/svg';
+   const svg = document.createElementNS( ns, 'svg' );
+   svg.setAttribute( 'viewBox', '0 0 24 24' );
+   svg.setAttribute( 'aria-hidden', 'true' );
+   const shape = document.createElementNS( ns, 'path' );
+   shape.setAttribute( 'fill', 'none' );
+   shape.setAttribute( 'stroke', 'currentColor' );
+   shape.setAttribute( 'stroke-width', '1.8' );
+   shape.setAttribute( 'stroke-linejoin', 'round' );
+   shape.setAttribute( 'd', path );
+   svg.append( shape );
+   return svg;
+  }
   for ( const entry of entries ) {
    const { row, data, name } = entry;
    const external = row.cells[ 5 ].querySelector( 'a' );
-   external.title = 'Interactive map of ' + name;
+   external.title = 'Open ' + name + ' on the interactive map';
+   external.replaceChildren( icon( 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17' ) );
    external.setAttribute( 'aria-label', external.title );
    const pin = pins.get( data.scene );
    if ( !pin ) continue;
@@ -394,7 +409,7 @@
    locate.className = 'ex-locate';
    locate.title = 'Locate ' + name + ' on the world map';
    locate.setAttribute( 'aria-label', locate.title );
-   locate.textContent = '◎';
+   locate.append( icon( 'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0' ) );
    locate.onclick = () => {
     open( true );
     link.focus( { preventScroll: true } );
