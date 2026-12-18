@@ -485,15 +485,6 @@ local function renderFrame(frame, kind)
 	return p.render(args)
 end
 
--- For the browse links on both legacy and data-backed item infoboxes.
-function p.itemSubtype(frame)
-	local key = mw.text.trim(frame.args[1] or "")
-	if not key:match("^item:") then
-		return ""
-	end
-	return p.subtype(key) or ""
-end
-
 function p.item(frame)
 	return renderFrame(frame, "item")
 end
