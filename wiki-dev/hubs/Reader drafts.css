@@ -337,3 +337,14 @@
  .zone-photos .lm-key strong {grid-column:1/-1;}
  .zone-photos .lm-key > div {gap:.35em;}
 }
+
+/* Zone directory navigation */
+.zone-links {clear:both;margin:1.6em 0;}
+.zone-links .zone-neighbors {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:1em;margin:1em 0;}
+.zone-links .zone-neighbors > div {position:relative;display:flex;align-items:center;gap:.7em;}
+.zone-links .zone-neighbors img {width:4em;height:3.3em;object-fit:cover;border:1px solid #665b41;}
+.zone-links .zone-neighbors a {font-weight:bold;}
+.zone-links .zone-neighbors a:after {content:"";position:absolute;inset:0;}
+.zone-links .zone-neighbors small {display:block;color:#cbc6bc;}
+.zone-links .zone-browse {display:flex;flex-wrap:wrap;gap:.4em 1.25em;padding-top:.7em;border-top:1px solid #615638;}
+.zone-links .zone-browse span:first-child {margin-right:auto;font-weight:bold;}

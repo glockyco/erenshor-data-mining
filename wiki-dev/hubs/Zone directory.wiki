@@ -50,6 +50,8 @@
 }}</includeonly><noinclude>
 Use <code><nowiki>{{Zone directory}}</nowiki></code> inside a reader draft with [[Template:Reader drafts/styles.css]]. Both zone drafts share this list.
 
+Use <code><nowiki>{{Zone directory|connections=Stowaway}}</nowiki></code> at the end of a zone article with the same stylesheet. Use the scene key from the list above. Each destination article appears once, including places that require a key or quest. The directory links open Explorer.
+
 To update an illustration, edit the corresponding line here. In <code>Azure=Port Azure.png;</code>, the left side is the case-sensitive map ID. The right side contains the file name without the File prefix, a required semicolon and an optional short note. Leave the semicolon in place even when there is no note.
 
 Enemy levels come from the zone summary. Boss and elite counts come from the roster. The travel map shows recommended player levels separately.

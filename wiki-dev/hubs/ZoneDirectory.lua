@@ -93,16 +93,65 @@ local function searchData(row, roster, index, quests, scene)
 	row:attr("data-levels", mw.text.jsonEncode(levels))
 end
 
+local function navigation(frame, scene, settings)
+	local zones = mw.loadData("Module:Erenshor/Data/Zones")
+	local current = "zone:" .. string.lower(scene)
+	local destinations, seen = {}, {}
+	for _, row in ipairs(zones[current] or {}) do
+		local dest = row.type == "connection" and row.destination
+		if dest and dest.page and not seen[dest.page] then
+			seen[dest.page] = true
+			table.insert(destinations, dest)
+		end
+	end
+	table.sort(destinations, function(a, b)
+		return a.page < b.page
+	end)
+	local root = mw.html.create("div"):addClass("zone-links")
+	if #destinations > 0 then
+		root:tag("h2"):wikitext("Connected zones")
+		local list = root:tag("div"):addClass("zone-neighbors")
+		for _, dest in ipairs(destinations) do
+			local cell = list:tag("div")
+			local config = settings[dest.key]
+			if config then
+				local file = frame:expandTemplate({
+					title = "Zone photograph",
+					args = { config.map, "Erenshor " .. config.map .. " overview.jpg" },
+				})
+				cell:tag("span"):wikitext("[[File:" .. file .. "|128px|link=|alt=]]")
+			end
+			local text = cell:tag("div")
+				:wikitext(Link.render({ kind = "zone", stablekey = dest.key }))
+			for _, entry in ipairs(zones[dest.key] or {}) do
+				if entry.type == "summary" then
+					text:tag("small"):wikitext(entry.zoneType)
+				end
+			end
+		end
+	end
+	local browse = root:tag("div"):addClass("zone-browse")
+	browse:tag("span"):wikitext("[[Zones/Explorer|All zones →]]")
+	for _, section in ipairs(sections) do
+		browse:tag("span"):wikitext("[[Zones/Explorer#" .. section[2] .. "|" .. section[3] .. "]]")
+	end
+	return tostring(root)
+end
+
 function p.render(frame)
 	local args = frame:getParent().args
 	local explorer = args.explorer == "yes"
 	local index = explorer and mw.loadData("Module:Erenshor/ExplorerIndex")
-	local rosters = mw.loadData("Module:Erenshor/Data/ZoneRosters")
+
 	local settings, groups = {}, {}
 	for key, value in pairs(frame.args) do
 		local file, note = value:match("^([^;]*);(.*)$")
 		settings["zone:" .. string.lower(key)] = { map = key, file = file, note = note }
 	end
+	if args.connections and args.connections ~= "" then
+		return navigation(frame, args.connections, settings)
+	end
+	local rosters = mw.loadData("Module:Erenshor/Data/ZoneRosters")
 	for key, rows in pairs(mw.loadData("Module:Erenshor/Data/Zones")) do
 		for _, s in ipairs(rows) do
 			if s.type == "summary" then
