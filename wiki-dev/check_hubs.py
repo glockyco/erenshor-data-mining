@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 
 from playwright.sync_api import Page, expect, sync_playwright
 
@@ -69,7 +70,7 @@ def layout(page: Page, title: str) -> None:
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")
     if title in {"Port_Azure", "Stowaway's_Step"}:
-        pin = root.locator(".lm-pin a").first
+        pin = root.locator(".lm-photo.lm-pin a").first
         tip = root.locator(".lm-map .ex-tip")
         pin.hover()
         expect(tip).to_be_visible()
@@ -80,6 +81,19 @@ def layout(page: Page, title: str) -> None:
         expect(tip).to_be_visible()
         page.keyboard.press("Escape")
         expect(tip).to_be_hidden()
+        entrances = root.locator(".lm-key .lm-exit a").all_text_contents()
+        pair = "Vitheo's Rest" if title == "Port_Azure" else "Island Tomb"
+        if entrances.count(pair) != 2:
+            raise AssertionError(f"Expected two plain {pair} labels, got {entrances}")
+        positions = set()
+        for marker, name in zip(root.locator(".lm-pin.lm-exit a").all(), entrances, strict=True):
+            marker.hover()
+            expect(tip).to_be_visible()
+            expect(tip.locator("strong")).to_have_text(name)
+            expect(tip).to_have_text(re.compile(re.escape(name) + r"\s*X -?\d+, Z -?\d+"))
+            positions.add(tip.inner_text().splitlines()[-1])
+        if len(positions) != 4:
+            raise AssertionError(f"Expected four distinct entrance positions on {title}")
     print("PASS layout", title)
 
 

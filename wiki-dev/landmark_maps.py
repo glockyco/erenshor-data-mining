@@ -63,7 +63,7 @@ def terrain(scene: str, output: Path) -> None:
 def render(db: sqlite3.Connection, scene: str) -> str:
     left, bottom, right, top = BOUNDS[scene]
     pins, keys = [], []
-    for mark, (name, key, target, offset) in zip("1234ABCD", POINTS[scene], strict=True):
+    for mark, (label, key, target, offset) in zip("1234ABCD", POINTS[scene], strict=True):
         query = (
             "SELECT x,z FROM wiki_character_spawns WHERE scene=? AND character_stable_key=?"
             if key.startswith("character:")
@@ -75,15 +75,13 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         x, z = points[0]
         if not (left < x < right and bottom < z < top):
             raise ValueError(f"{key} outside {scene} map")
-        label = name
-        if sum(item[2] == target for item in POINTS[scene]) > 1:
-            label += f" · X {x:.0f}"
         pos = f"left:{100 * (x - left) / (right - left):.3f}%;top:{100 * (top - z) / (top - bottom):.3f}%"
         kind = "photo" if mark.isdigit() else "exit"
         shift = f" lm-{offset}" if offset else ""
+        coords = f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" else ""
         pins.append(
             f'<span class="lm-pin lm-{kind}{shift}" style="{pos}">[[{target}|{mark}'
-            f'<span class="lm-hidden"> {label}</span>]]</span>'
+            f'<span class="lm-hidden"> {label}</span>{coords}]]</span>'
         )
         if mark in ("1", "A"):
             keys.append("<strong>" + ("Landmarks" if mark == "1" else "Entrances") + "</strong>")

@@ -51,8 +51,8 @@
     title.textContent = label;
     tip.replaceChildren( title );
     const section = pin.hash && document.getElementById( pin.hash.slice( 1 ) );
-    const details = section && section.querySelector( '.zg-name small' );
-    if ( details ) tip.append( details.textContent );
+    const details = section ? section.querySelector( '.zg-name small' ) : pin.querySelector( '.lm-coords' );
+    if ( details ) tip.append( details.textContent.trim() );
     tip.hidden = false;
     placeTip( pin, tip, map, map, '.lm-pin a' );
    }
