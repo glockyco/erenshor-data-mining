@@ -505,6 +505,39 @@
    open( true );
    root.scrollIntoView( { block: 'start' } );
   };
+  // Prefer empty map space, especially around the Port Azure cluster.
+  function placeTip( pin ) {
+   const w = tip.offsetWidth, h = tip.offsetHeight;
+   const x = pin.offsetLeft, y = pin.offsetTop;
+   const cx = x + ( pin.offsetWidth - w ) / 2;
+   const cy = y + ( pin.offsetHeight - h ) / 2;
+   const left = scroll.scrollLeft + 4, top = scroll.scrollTop + 4;
+   const right = left + scroll.clientWidth - w - 8;
+   const bottom = top + scroll.clientHeight - h - 8;
+   const nearby = Array.from( chart.querySelectorAll( '.rd-pin:not([hidden])' ) );
+   let best = Infinity, position;
+   for ( const [ px, py ] of [
+    [ cx, y - h - 7 ], [ cx, y + pin.offsetHeight + 7 ],
+    [ x + pin.offsetWidth + 7, cy ], [ x - w - 7, cy ]
+   ] ) {
+    const a = Math.max( left, Math.min( right, px ) );
+    const b = Math.max( top, Math.min( bottom, py ) );
+    let overlap = 0;
+    for ( const other of nearby ) {
+     const ox = other.offsetLeft, oy = other.offsetTop;
+     const dx = Math.min( a + w, ox + other.offsetWidth ) - Math.max( a, ox );
+     const dy = Math.min( b + h, oy + other.offsetHeight ) - Math.max( b, oy );
+     if ( dx > 0 && dy > 0 ) overlap += other === pin ? Infinity : dx * dy;
+    }
+    if ( overlap < best ) {
+     best = overlap;
+     position = { left: a + 'px', top: b + 'px' };
+    }
+    if ( !overlap ) break;
+   }
+   if ( position ) Object.assign( tip.style, position );
+   else tip.hidden = true;
+  }
   const sections = new Map();
   for ( const entry of entries ) {
    const { row, data, name } = entry;
@@ -517,7 +550,6 @@
    entry.category = key;
    const position = entrances[ scene ];
    const via = position ? position[ 2 ] : routes[ scene ];
-   const locationNote = scene === 'Detention' ? 'Near Port Azure (approximate)' : '';
    let pin = pins.get( scene );
    if ( !pin ) {
     pin = document.createElement( 'span' );
@@ -549,9 +581,11 @@
    marker.dataset.key = key;
    marker.prepend( icon( symbols[ key ] ) );
    const counts = Array.from( row.cells ).slice( 2, 5 ).map( cell => cell.dataset.sortValue || '0' );
-   const stats = 'Enemy levels ' + row.cells[ 1 ].textContent.trim() + ' · Quests ' + counts[ 0 ] +
-    ' · Bosses ' + counts[ 1 ] + ' · Elites ' + counts[ 2 ];
-   marker.setAttribute( 'aria-label', [ name, locationNote, stats ].filter( Boolean ).join( '. ' ) );
+   const range = row.cells[ 1 ].textContent.trim();
+   const levels = data.min ? 'Enemy levels ' + range : data.scales === 'yes' ? 'Scaling enemies' : '';
+   const stats = [ levels, 'Quests ' + counts[ 0 ], 'Bosses ' + counts[ 1 ], 'Elites ' + counts[ 2 ] ]
+    .filter( Boolean ).join( ' · ' );
+   marker.setAttribute( 'aria-label', name + '. ' + stats );
    entry.select = () => {
     clearSelection();
     selected = entry;
@@ -559,10 +593,9 @@
     row.classList.add( 'ex-selected' );
     const copy = document.createElement( 'div' );
     copy.append( entry.link.cloneNode( true ) );
-    if ( locationNote ) copy.append( ' · ' + locationNote );
     if ( via ) copy.append( ' · Via ' + via );
     const details = document.createElement( 'small' );
-    details.textContent = stats;
+    details.textContent = stats.split( ' · ' ).map( part => part.replace( / /g, '\u00a0' ) ).join( ' · ' );
     const quest = row.querySelector( '.ex-quests a' );
     if ( quest ) {
      const journal = quest.cloneNode( true );
@@ -577,13 +610,11 @@
     row.classList.add( 'ex-trace' );
     if ( !onChart ) return;
     const title = document.createElement( 'strong' );
-    title.textContent = locationNote ? name + ' · ' + locationNote : name;
-    tip.replaceChildren( title, document.createTextNode( stats ) );
+    title.textContent = name;
+    tip.replaceChildren( title );
+    if ( levels ) tip.append( levels );
     tip.hidden = false;
-    const x = pin.offsetLeft + pin.offsetWidth / 2 - tip.offsetWidth / 2;
-    tip.style.left = Math.max( scroll.scrollLeft + 4, Math.min( x, scroll.scrollLeft + scroll.clientWidth - tip.offsetWidth - 4 ) ) + 'px';
-    const above = pin.offsetTop - tip.offsetHeight - 4;
-    tip.style.top = ( above > scroll.scrollTop ? above : pin.offsetTop + pin.offsetHeight + 4 ) + 'px';
+    placeTip( pin );
    }
    marker.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
    marker.onfocus = show;

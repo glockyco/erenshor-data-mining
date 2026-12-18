@@ -198,8 +198,8 @@
 .rd-explorer .rd-zones .ex-locate:hover {color:#fff;}
 .rd-explorer .ex-match {color:#b4e8d4;opacity:1;}
 .rd-explorer .rd-zones td:nth-child(2) small {display:block;color:#b4e8d4;}
-.rd-explorer .ex-tip {position:absolute;pointer-events:none;z-index:3;line-height:1.45;max-width:min(18em,65vw);padding:.5em .8em;border:1px solid #ac8d42;background:#201e1c;box-shadow:0 2px 6px #131313;}
-.rd-explorer .ex-tip strong {display:block;color:#ffda75;}
+.rd-explorer .ex-tip {position:absolute;pointer-events:none;z-index:3;font-size:.88em;line-height:1.35;width:max-content;max-width:min(16em,62vw);padding:.32em .65em;border:1px solid #887449;border-radius:4px;background:#1a1918;color:#e3dfd5;box-shadow:0 2px 5px #131313;}
+.rd-explorer .ex-tip strong {display:block;font-size:1.13em;color:#ffda75;}
 .rd-explorer .ex-preview {font-size:.92em;color:#e1dbcc;}
 @media (max-width:760px) {
  .rd-explorer .ex-tools {font-size:.9em;}
