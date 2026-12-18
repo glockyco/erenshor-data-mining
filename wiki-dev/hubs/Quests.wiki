@@ -171,11 +171,7 @@ Portal of Windwashed > Rune of Winds
 Repairing the Sivakayan Rune
 Stop Sivakaya!
 }}</div>
-<div id="Arc_Quests">
-<h2>Older quest names</h2>
-<span id="Abyssal_Lake"></span>The old [[Abyssal Lake]] entry called a quest “Securing Port Azure”. Its link points to [[Sivakayan Intel for Kilkay|three different quests]]. [[Erenshor Wiki:Game Data/Maintenance#Patch checks|Check the quest log name and objective]] before restoring it. The [[Arc Quests|quest chain chart]] predates the current list.
-</div>
+<!-- Before restoring “Securing Port Azure” under Abyssal Lake, verify its quest log name and objective. The previous link to Sivakayan Intel for Kilkay covered three quests. -->
 </div>
 [[Category:Quests]]
-[[Category:Pages needing verification]]
 [[Category:Guides]]
