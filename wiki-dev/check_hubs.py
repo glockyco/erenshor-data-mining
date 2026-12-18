@@ -241,8 +241,11 @@ def explorer(page: Page) -> None:
     azure = root.locator('tr[data-scene="Azure"]')
     azure.locator(".ex-locate").click()
     expect(root.locator(".ex-preview")).to_contain_text("Port Azure")
-    expect(root.locator(".rd-pin:visible")).to_have_count(39)
-    expect(root.locator(".ex-place:visible")).to_have_count(9)
+    expect(root.locator(".rd-pin:visible")).to_have_count(41)
+    expect(root.locator(".ex-place:visible")).to_have_count(7)
+    for scene, note in (("SummerEvent", "Bellwain Island"), ("Detention", "Near Port Azure (approximate)")):
+        root.locator(f'.rd-pin[data-scene="{scene}"] button').click()
+        expect(root.locator(".ex-preview")).to_contain_text(note)
     for category, size in (("Raids", 4), ("Events", 4), ("Portals", 4), ("All", 48)):
         root.locator(f'.ex-legend [data-key="{category if category != "All" else ""}"]').click()
         expect(root.locator("tr[data-scene]:visible")).to_have_count(size)

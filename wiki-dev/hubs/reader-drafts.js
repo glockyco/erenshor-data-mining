@@ -431,6 +431,7 @@
    Tutorial: [ 20, 91, "Stowaway's Step" ], StowawayPortal: [ 10, 87, "Stowaway's Step" ],
    DuskenPortal: [ 5, 56, 'The Duskenlight Coast' ], FernallaPortal: [ 38, 60, "Fernalla's Revival Plains" ],
    RipperPortal: [ 33, 14, "Ripper's Keep" ], Glowmere: [ 9, 28, "Malaroth's Nesting Grounds or Soluna's Landing" ],
+   Detention: [ 62.22, 63.6, '' ],
    Undercity: [ 57, 68, 'Port Azure' ], VitheosEnd: [ 55, 62, 'Port Azure or Blooming Sepulcher' ],
    Reliquary: [ 67, 68, 'Port Azure' ], Azynthi: [ 93, 55, '' ]
   };
@@ -516,6 +517,7 @@
    entry.category = key;
    const position = entrances[ scene ];
    const via = position ? position[ 2 ] : routes[ scene ];
+   const locationNote = scene === 'Detention' ? 'Near Port Azure (approximate)' : '';
    let pin = pins.get( scene );
    if ( !pin ) {
     pin = document.createElement( 'span' );
@@ -549,7 +551,7 @@
    const counts = Array.from( row.cells ).slice( 2, 5 ).map( cell => cell.dataset.sortValue || '0' );
    const stats = 'Enemy levels ' + row.cells[ 1 ].textContent.trim() + ' · Quests ' + counts[ 0 ] +
     ' · Bosses ' + counts[ 1 ] + ' · Elites ' + counts[ 2 ];
-   marker.setAttribute( 'aria-label', name + '. ' + stats );
+   marker.setAttribute( 'aria-label', [ name, locationNote, stats ].filter( Boolean ).join( '. ' ) );
    entry.select = () => {
     clearSelection();
     selected = entry;
@@ -557,6 +559,7 @@
     row.classList.add( 'ex-selected' );
     const copy = document.createElement( 'div' );
     copy.append( entry.link.cloneNode( true ) );
+    if ( locationNote ) copy.append( ' · ' + locationNote );
     if ( via ) copy.append( ' · Via ' + via );
     const details = document.createElement( 'small' );
     details.textContent = stats;
@@ -574,7 +577,7 @@
     row.classList.add( 'ex-trace' );
     if ( !onChart ) return;
     const title = document.createElement( 'strong' );
-    title.textContent = name;
+    title.textContent = locationNote ? name + ' · ' + locationNote : name;
     tip.replaceChildren( title, document.createTextNode( stats ) );
     tip.hidden = false;
     const x = pin.offsetLeft + pin.offsetWidth / 2 - tip.offsetWidth / 2;
