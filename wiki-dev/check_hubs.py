@@ -10,7 +10,7 @@ from playwright.sync_api import Page, expect, sync_playwright
 def layout(page: Page, title: str) -> None:
     page.goto(f"/index.php/{title}")
     root = page.locator("#mw-content-text .mw-parser-output").first
-    expect(root.locator("aside, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
+    expect(root.locator("aside, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
     if title in {"Zones", "Classes", "Quests"}:
         duplicates = root.locator(".eh-hub [id]").evaluate_all(
@@ -24,6 +24,44 @@ def layout(page: Page, title: str) -> None:
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")
     print("PASS layout", title)
+
+
+def outcomes(page: Page, row: str, rewards: str) -> None:
+    for quest, prize in (
+        ("Journeyman: Shards to Stones", "Planar Stone"),
+        ("Lighting the Nighthollow Candle", "Nighthollow Candle"),
+    ):
+        result = page.locator(row).filter(has_text=quest).locator(rewards)
+        expect(result.get_by_text(prize, exact=True)).to_have_count(1)
+        expect(result).not_to_contain_text("or ")
+    expect(page.get_by_text("Older quest names", exact=True)).to_have_count(0)
+
+
+def journal(page: Page) -> None:
+    page.goto("/index.php/Quests/Journal")
+    expect(page.locator(".jr-tools")).to_be_visible()
+    outcomes(page, ".jr-row", ".jr-reward")
+    panels = page.locator(".jr-panel:visible")
+    expect(panels).to_have_count(0)
+    page.locator(".jr-area a").first.click()
+    expect(panels).to_have_count(1)
+    expect(panels.locator(".jr-face img").first).to_be_visible()
+    field = page.locator(".jr-tools input[type=search]")
+    field.fill("bear meat")
+    expect(page.locator(".jr-row:visible").first).to_contain_text("Bear Meat for Fredrick")
+    field.fill("unlit nighthollow")
+    expect(page.locator(".jr-row:visible").filter(has_text="Lighting the Nighthollow Candle")).to_have_count(1)
+    field.fill("belt alice")
+    expect(page.locator(".jr-row:visible").first).to_contain_text("Alice Hewer")
+    field.fill("no such quest xyz")
+    expect(page.locator(".jr-tools output")).to_have_text("No matches")
+    page.locator(".jr-tools button").click()
+    expect(panels).to_have_count(1)
+    page.locator(".jr-tools select").select_option(value="Port_Azure")
+    expect(panels.locator("h2")).to_contain_text("Port Azure")
+    page.locator(".jr .rd-nav a").first.click()
+    expect(panels).to_have_count(0)
+    print("PASS journal")
 
 
 def journeys(page: Page, width: int) -> None:
@@ -55,6 +93,7 @@ def journeys(page: Page, width: int) -> None:
     page.get_by_text("Check a change after a patch", exact=True).click()
     expect(page.locator("#Patch_checks")).to_be_in_viewport()
     page.goto("/index.php/Quests")
+    outcomes(page, ".eh-quest", ".eh-rewards")
     expect(page.locator(".eh-quest").filter(has_text="Activate with")).to_have_count(6)
     expect(page.locator(".eh-quest .eh-title strong a.new")).to_have_count(0)
     controls.locator("select").select_option(label="Port Azure")
@@ -101,6 +140,10 @@ def main(port: int) -> None:
         for title in (
             "Erenshor_Wiki",
             "Category:Items",
+            "Zones/Reference",
+            "Zones/Atlas",
+            "Classes/Directory",
+            "Quests/Journal",
             "Zones",
             "Classes",
             "Quests",
@@ -117,6 +160,7 @@ def main(port: int) -> None:
             layout(page, title)
         for width in (1440, 390):
             journeys(page, width)
+            journal(page)
         if errors:
             raise AssertionError(errors)
         plain = browser.new_page(base_url=origin, java_script_enabled=False)
@@ -124,6 +168,7 @@ def main(port: int) -> None:
             ("Zones", ".eh-zone"),
             ("Classes", ".eh-class"),
             ("Quests", ".eh-quest"),
+            ("Quests/Journal", ".jr-row"),
             ("Category:Items", ".ix-tile"),
         ):
             plain.goto("/index.php/" + title)

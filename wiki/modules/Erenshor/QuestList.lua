@@ -165,30 +165,39 @@ local function requirements(rows, variant)
 	return #text > 0 and table.concat(text, "<br>and ") or "None"
 end
 
-local function rewards(variant, completion, concise)
-	local text = {}
-	local function prize(ref, qty)
-		if concise and qty == 1 then
-			return entity("item", ref)
-		end
-		return item(ref, qty)
-	end
-	-- Only the executed item-turn-in outcome receives the generated TradeWindow bundle.
+-- Compare game data before rendering. Icon template strip markers are unique
+-- even when two different turn-ins give exactly the same item.
+local function bundleFor(variant, completion)
 	if completion.method == "item_turnin" and variant.rewardMethod == "item_turnin" then
-		if variant.experience ~= 0 then
-			table.insert(text, tostring(variant.experience) .. (concise and " XP" or " experience"))
-		end
-		if variant.gold ~= 0 then
-			table.insert(text, tostring(variant.gold) .. " gold")
-		end
-		if variant.item then
-			table.insert(text, prize(variant.item, variant.quantity))
-		end
-	elseif completion.item then
-		table.insert(text, prize(completion.item, completion.quantity))
+		return variant.experience, variant.gold, variant.item, variant.quantity
+	end
+	return 0, 0, completion.item, completion.quantity
+end
+
+local function rewards(variant, completion, concise)
+	local xp, gold, ref, qty = bundleFor(variant, completion)
+	local text = {}
+	if xp ~= 0 then
+		table.insert(text, tostring(xp) .. (concise and " XP" or " experience"))
+	end
+	if gold ~= 0 then
+		table.insert(text, tostring(gold) .. " gold")
+	end
+	if ref then
+		table.insert(text, concise and qty == 1 and entity("item", ref) or item(ref, qty))
 	end
 	return #text > 0 and table.concat(text, ", ")
 		or (concise and "—" or "No experience, gold, or item reward.")
+end
+
+local function addOutcome(results, seen, variant, finish, concise)
+	local xp, gold, ref, qty = bundleFor(variant, finish)
+	local id = table.concat({ xp, gold, ref and qty or 0, ref and ref.key or "" }, "|")
+	if not seen[id] then
+		table.insert(results, rewards(variant, finish, concise))
+		seen[id] = true
+	end
+	return ref
 end
 
 function p.render(args, data)
@@ -280,11 +289,7 @@ local function indexEntry(group, key, rows, anchor, rune)
 				end
 			end
 			for _, finish in ipairs(uniqueRoutes(rows, "completion", variant.variant)) do
-				local reward = rewards(variant, finish)
-				if not seen[reward] then
-					table.insert(results, reward)
-					seen[reward] = true
-				end
+				addOutcome(results, seen, variant, finish, false)
 				if finish.method == "item_turnin" and variant.repeatable then
 					repeatable = true
 				end
@@ -512,11 +517,9 @@ local function journalRow(parent, entry, data)
 				if r.method == "item_turnin" and variant.repeatable then
 					repeats = true
 				end
-				local bundle = r.method == "item_turnin" and variant.rewardMethod == "item_turnin"
-				if (bundle and variant.item) or (not bundle and r.item) then
+				if addOutcome(outcomes, seen, variant, r, true) then
 					row:attr("data-prize", "yes")
 				end
-				append(outcomes, rewards(variant, r, true))
 			end
 		end
 	end
