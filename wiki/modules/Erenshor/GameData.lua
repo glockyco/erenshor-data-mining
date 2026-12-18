@@ -225,6 +225,26 @@ local function fieldRows(fields)
 end
 
 -- The datasets and their fields for the data guide, from the generated declarations.
+-- Keep incoming links to generated headings usable after splitting the guide.
+function p.guideIndex(frame)
+	local links = {}
+	for _, dataset in ipairs(mw.loadData("Module:Erenshor/Data/Schema").datasets) do
+		local title = dataset.title
+		local link = "[[Erenshor Wiki:Game Data/Technical reference#"
+			.. title
+			.. "|"
+			.. title
+			.. "]]"
+		if frame.args.anchors == "yes" then
+			link = tostring(
+				mw.html.create("span"):attr("id", mw.uri.anchorEncode(title)):wikitext(link)
+			)
+		end
+		links[#links + 1] = link
+	end
+	return table.concat(links, frame.args.anchors == "yes" and "" or " · ")
+end
+
 function p.guide(frame)
 	local out = {}
 	for _, dataset in ipairs(mw.loadData("Module:Erenshor/Data/Schema").datasets) do

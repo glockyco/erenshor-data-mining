@@ -1,0 +1,156 @@
+__NOTOC__
+{{Game data navigation}}
+<div class="ec-guide">
+<div class="ec-index">[[#Editing an article that the bot maintains|Infobox fields]] · [[#Data-backed item pages|ItemData fields]] · [[#Images|Screenshots]] · [[#Removed, renamed, and unused content|Historical content]] · [[#Who maintains which pages|Page ownership]]</div>
+
+== Editing an article that the bot maintains ==
+A routine infobox update keeps surrounding prose and unrelated infoboxes. It can replace the tooltip immediately after an infobox, such as <code><nowiki>{{ItemTooltip}}</nowiki></code>. Put notes outside both templates.
+
+<div class="ec-key">
+<div><span class="ec-owner ec-game">Game data</span> WoWBot replaces unlisted fields on generated infoboxes.</div>
+<div><span class="ec-owner ec-keep">Editor maintained</span> Your entry stays as written.</div>
+<div><span class="ec-owner ec-mixed">Conditional</span> WoWBot combines values or fills a gap according to the rule below.</div>
+</div>
+
+{| class="wikitable"
+! Infobox !! Field !! Your value
+|-
+| Item || <code>othersource</code> || class="ec-keep" | Kept
+|-
+| Item || <code>type</code> || class="ec-mixed" | Merged
+|-
+| Item || <code>questsource</code> || class="ec-mixed" | Merged
+|-
+| Item || <code>relatedquest</code> || class="ec-mixed" | Merged
+|-
+| Character || <code>imagecaption</code> || class="ec-keep" | Kept
+|-
+| Character || <code>location</code> || class="ec-keep" | Kept
+|-
+| Character || <code>zones</code> || class="ec-mixed" | Replaced, kept when the game has no value
+|-
+| Character || <code>coordinates</code> || class="ec-mixed" | Replaced, kept when the game has no value
+|-
+| Character || <code>respawn</code> || class="ec-mixed" | Replaced, kept when the game has no value
+|-
+| Stance || <code>imagecaption</code> || class="ec-keep" | Kept
+|-
+| Zone || <code>image</code> || class="ec-mixed" | Kept, filled when blank
+|-
+| Zone || <code>imagecaption</code> || class="ec-mixed" | Kept, filled when blank
+|-
+| Zone || <code>level</code> || class="ec-mixed" | Kept, filled when blank
+|-
+| Zone || <code>type</code> || class="ec-mixed" | Kept, filled when blank
+|-
+| Zone || <code>maplink</code> || class="ec-mixed" | Kept, filled when blank
+|-
+| Zone || <code>connects</code> || class="ec-mixed" | Kept, filled when blank
+|}
+
+* '''Kept''': the bot does not change your value.
+* '''Kept, filled when blank''': the bot keeps your value. When the field is blank, the bot fills it from the game data.
+* '''Replaced, kept when the game has no value''': the game data replaces your value. When the game data has no value, the bot keeps yours.
+* '''Merged''': the field is a list. The bot adds its entries. When one of your entries links the same page as a bot entry, the bot entry replaces it. Your other entries stay. A bot entry goes when the game data no longer supports it.
+
+On character pages, the type (Boss, Elite, Enemy, NPC, or Chest) comes from the game data. To correct a type, report it.
+
+Each infobox that the bot makes has a <code>stablekey</code>. The key ties the infobox to one thing in the game, for example to one of several variants with the same name. Do not change or remove it.
+
+== Data-backed item pages ==
+Pages using [[Template:ItemData|ItemData]] read their item values from the game data. A data update does not rewrite the surrounding article text. Keep the call's <code>stablekey</code> unchanged, because it identifies the exact item variant.
+
+These fields belong to editors and remain unchanged:
+{| class="wikitable"
+! Template !! Field !! Your value
+|-
+| ItemData || <code>type</code> || class="ec-keep" | Kept
+|-
+| ItemData || <code>questsource</code> || class="ec-keep" | Kept
+|-
+| ItemData || <code>relatedquest</code> || class="ec-keep" | Kept
+|-
+| ItemData || <code>othersource</code> || class="ec-keep" | Kept
+|}
+
+Put strategy and other prose outside the call. Report incorrect game values instead of adding stat or source overrides.
+
+Use [[Template:ItemData/SourceNote|ItemData/SourceNote]] for an editor's source note whose item and source identities are known. When the data covers that source, compare the note with the displayed source and remove only redundant text. Leave other notes unchanged until reviewed.
+
+* [[:Category:Item data calls with invalid identities]] means the call needs the correct item key.
+* [[:Category:Item data calls with unsupported parameters]] means a parameter is not an editor field. Preserve its useful text outside the call and report any missing game data.
+* [[:Category:Item data notes covered by game data]] identifies source notes ready for review.
+
+== Images ==
+Every picture's file name says what it shows and whose it is: the name of its subject, then its role.
+{| class="wikitable"
+! File name !! Shows !! Uploaded by
+|-
+| <code>Copper Sword icon.png</code> || The game's icon of an item, spell, skill, or stance || The bot, from the game's files after each game update
+|-
+| <code>Faith render.png</code> || A character or an item rendered from the game's 3D model, alone on a transparent background || The bot, after a person reviewed the picture
+|-
+| <code>Wolfhide Boots render (male).png</code> || An item worn on the male or the female body, where the two differ || The bot, after a person reviewed the picture
+|-
+| <code>Faith screenshot.png</code> || A character or an item in the game, as a player sees it || Editors
+|-
+| <code>Shrine of Blessings interface.png</code> || A window of the game that something opens, such as a shrine's or a vendor's || Editors
+|}
+The subject is the name in the game without the characters that file names cannot hold, such as colons: the icon of ''Stance: Aggressive'' is <code>Stance Aggressive icon.png</code>. Older names, such as <code>Faith.png</code>, redirect to the file that took their place, so old links keep working, but new pages should use the names above.
+
+Icons carry no frame: [[Template:Icon]] draws items in a slot with a blue gradient ring and spells, skills, and stances in a black border, so use it to show an icon in your own text. Large infobox pictures show without a frame. Each picture has one file. When several items, spells, or skills share a picture, every other name redirects to that file, so a game update changes it once. When a game update renames something, the bot moves its file to the new name with its history and leaves a redirect behind.
+
+A character infobox shows the render first and the screenshot as a second tab, labelled Render and Screenshot. A character with only one of the two shows it alone. The infobox names both files, so you can see the name to use in its source.
+
+An item infobox shows the item's render, or its male and female renders, then its screenshot, as tabs labelled Render, Male, Female, and Screenshot. An item with none of these files shows its icon, and tooltips and item links always show the icon. Consumables, scrolls, rings, and other items without a model have no render. The item infobox also names its screenshot file.
+
+An interface picture belongs in the article's text; the infobox shows only renders, screenshots, and icons.
+
+* To add or improve a screenshot, upload it under the screenshot name that its infobox names, such as <code>Faith screenshot.png</code> or <code>Copper Sword screenshot.png</code>. The tab appears once the page is refreshed. The bot never uploads to, moves, or deletes a screenshot.
+* The bot changes an icon or render only when WoWBot or [[User:WoWMuch|WoWMuch]], who runs it, uploaded the latest version, so an upload of yours always stays.
+* Zone pictures belong to the editors. The bot does not render or upload them.
+
+== Removed, renamed, and unused content ==
+When a game update removes or renames something, its page stays on the wiki. Older links still lead to it, and readers can see what changed. A box from [[Template:Historical Content|Historical Content]] at the top of the page tells readers what happened.
+
+{| class="wikitable"
+! What happened !! What the page shows
+|-
+| The game no longer has it || A box says that it is no longer in the game. When the patch notes name the update, the box links them. The page is in [[:Category:Removed Content]].
+|-
+| It is still in the game, but players can no longer get it || A box says that it can no longer be obtained. The page is in [[:Category:Unobtainable Content]].
+|-
+| It is in the game files, but nothing in the game spawns it || A box says this. If simulated players can still name it in chat, the box says that too. The page is in [[:Category:Unused Content]].
+|-
+| The game renamed it, or simulated players call it by another name || The other name redirects to the page with the current name.
+|-
+| The game now has several versions of it || The page under the old title links each version.
+|}
+
+The bot adds these boxes, redirects, and links from a list that the project keeps. To add a page to the list, [[Erenshor Wiki:Game Data#How to report|report it]] and name your source, for example the patch notes. On an editor-maintained page, you can also add the box yourself.
+
+Do not delete these pages.
+
+== Who maintains which pages ==
+{| class="wikitable"
+! Where !! What WoWBot updates !! What you can edit
+|-
+| Items, characters, spells, skills, stances and zones || Generated infobox fields and associated tooltip templates || Article text, strategy and the [[#Editing an article that the bot maintains|editable fields]].
+|-
+| Quests || The data behind the quest journal, dialogue, requirements and rewards || Walkthrough steps, directions and advice. See [[Erenshor Wiki:Game Data/Templates#Data-backed lists and quest panels|quest panels]].
+|-
+| Vendor inventories, class abilities, zone rosters and item lists || The data that fills the tables || Introductions, notes and the choice of [[Erenshor Wiki:Game Data/Templates#Data-backed lists and quest panels|lists and filters]].
+|-
+| Guides, lore and other articles || Any game values the article displays through templates || The article itself. Check the source to see whether a number comes from a template.
+|-
+| Data modules under <code>Module:Erenshor/Data/</code> || The entire module || [[Erenshor Wiki:Game Data#How to report|Report corrections]]. The next export replaces direct edits.
+|-
+| Other [[Special:PrefixIndex/Module:Erenshor/|Erenshor modules]], [[Erenshor Wiki:Game Data/Templates#Templates that the project maintains|project templates]] and this guide || The project publishes changes through WoWBot || Suggest changes on the [[{{TALKPAGENAME:Erenshor Wiki:Game Data}}|talk page]]. Changes made directly on the wiki must be reconciled with the project before the next update.
+|}
+
+A data refresh can change a table without creating a new revision of the article. WoWBot also makes separate edits, such as converting vendor tables or splitting a shared quest page into individual walkthroughs. Check the page history to see exactly what changed.
+
+
+[[Erenshor Wiki:Community Portal|Community portal]] · [[User:WoWBot|About WoWBot]]
+</div>
+[[Category:Erenshor Wiki]]

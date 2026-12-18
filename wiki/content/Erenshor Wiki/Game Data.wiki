@@ -1,372 +1,63 @@
-The bot account [[User:WoWBot|WoWBot]] keeps the game data on this wiki current. After each Steam update of Erenshor, it reads the game files and updates the pages that show game data. This page explains which pages the bot maintains, what you can change on them, and how to report a wrong value.
+__NOTOC__
+{{Game data navigation}}
+<div class="ec-guide">
+<div class="ec">
+[[User:WoWBot|WoWBot]] reads data exported from the game files. The wiki and the [https://erenshor.compendiums.org interactive map] share that data. The wiki currently uses '''{{#invoke:Erenshor/Build|text}}'''.
 
-The game data on this wiki comes from Erenshor {{#invoke:Erenshor/Build|text}}.
-
-For everything else about editing this wiki, see the [[Erenshor Wiki:Community Portal|community portal]].
-
-== How game data reaches the wiki ==
-After a game update:
-# An export tool reads the game files and writes their data to a database. Some rules exist only in the game code, for example the chances of world drops. The export reads them from the code.
-# Run <code>uv run erenshor wiki generate-lua</code> and then <code>uv run erenshor wiki generate</code> to prepare the wiki text.
-# Review <code>uv run erenshor --dry-run wiki deploy</code> and <code>uv run erenshor --dry-run wiki deploy-repo-pages</code> before publishing.
-# The bot writes a page only when its text changed. It does not write a page that someone edited after the bot read it. It does not write a page whose new text shows a script error.
-
-Tooltips copy the game's windows, with a few deliberate differences. The wiki shows all eight equipment qualities because readers do not have a particular item in hand. A damage row says "/ 3 sec" where the game says "/ tick", but the tooltip quotes the game's description as written.
-
-The same database feeds the [https://erenshor.compendiums.org interactive map]. The export tool and the bot are open source: [https://github.com/glockyco/erenshor-data-mining erenshor-data-mining].
-
-== Who maintains which pages ==
-{| class="wikitable"
-! Pages !! Maintained by !! What this means for you
-|-
-| Data modules under <code>Module:Erenshor/Data/</code> || the bot || Do not edit them. The next update replaces them.
-|-
-| The other [[Special:PrefixIndex/Module:Erenshor/|modules under <code>Module:Erenshor/</code>]], and the templates listed below || the project || Ask for a change on the [[Erenshor Wiki talk:Game Data|talk page]]. An edit on the wiki stops the next update of that page until the change is copied into the project.
-|-
-| Item, character, ability, stance, and zone articles, and the overview tables on [[Weapons]] and [[Armor]] || the bot and you || The bot writes the infobox data and the overview tables. You write everything else. See the next section.
-|-
-| All other pages, for example guides, quests, classes, factions, lore, mechanics, and the main page || you || The bot does not edit them.
-|}
-
-== Editing an article that the bot maintains ==
-When the bot updates an article, it keeps all text outside the infoboxes. It also keeps each infobox that it does not make itself, for example a chest infobox that an editor added to a boss page. The update does not touch the "Store inventory" tables on vendor pages. <code><nowiki>{{Vendor stock}}</nowiki></code> shows a vendor's stock from the game data.
-
-In an infobox that the bot makes, the bot replaces each field with the game data, except for the fields in this table.
-
-{| class="wikitable"
-! Infobox !! Field !! Your value
-|-
-| Item || <code>othersource</code> || Kept
-|-
-| Item || <code>type</code> || Merged
-|-
-| Item || <code>questsource</code> || Merged
-|-
-| Item || <code>relatedquest</code> || Merged
-|-
-| Character || <code>imagecaption</code> || Kept
-|-
-| Character || <code>location</code> || Kept
-|-
-| Character || <code>zones</code> || Replaced, kept when the game has no value
-|-
-| Character || <code>coordinates</code> || Replaced, kept when the game has no value
-|-
-| Character || <code>respawn</code> || Replaced, kept when the game has no value
-|-
-| Stance || <code>imagecaption</code> || Kept
-|-
-| Zone || <code>image</code> || Kept, filled when blank
-|-
-| Zone || <code>imagecaption</code> || Kept, filled when blank
-|-
-| Zone || <code>level</code> || Kept, filled when blank
-|-
-| Zone || <code>type</code> || Kept, filled when blank
-|-
-| Zone || <code>maplink</code> || Kept, filled when blank
-|-
-| Zone || <code>connects</code> || Kept, filled when blank
-|}
-
-* '''Kept''': the bot does not change your value.
-* '''Kept, filled when blank''': the bot keeps your value. When the field is blank, the bot fills it from the game data.
-* '''Replaced, kept when the game has no value''': the game data replaces your value. When the game data has no value, the bot keeps yours.
-* '''Merged''': the field is a list. The bot adds its entries. When one of your entries links the same page as a bot entry, the bot entry replaces it. Your other entries stay. A bot entry goes when the game data no longer supports it.
-
-On character pages, the type (Boss, Elite, Enemy, NPC, or Chest) comes from the game data. To correct a type, report it.
-
-Each infobox that the bot makes has a <code>stablekey</code>. The key ties the infobox to one thing in the game, for example to one of several variants with the same name. Do not change or remove it.
-
-== Data-backed item pages ==
-Pages using [[Template:ItemData|ItemData]] read their item values from the game data. A data update does not rewrite the surrounding article text. Keep the call's <code>stablekey</code> unchanged, because it identifies the exact item variant.
-
-These fields belong to editors and remain unchanged:
-{| class="wikitable"
-! Template !! Field !! Your value
-|-
-| ItemData || <code>type</code> || Kept
-|-
-| ItemData || <code>questsource</code> || Kept
-|-
-| ItemData || <code>relatedquest</code> || Kept
-|-
-| ItemData || <code>othersource</code> || Kept
-|}
-
-Put strategy and other prose outside the call. Report incorrect game values instead of adding stat or source overrides.
-
-Use [[Template:ItemData/SourceNote|ItemData/SourceNote]] for an editor's source note whose item and source identities are known. When the data covers that source, compare the note with the displayed source and remove only redundant text. Leave other notes unchanged until reviewed.
-
-* [[:Category:Item data calls with invalid identities]] means the call needs the correct item key.
-* [[:Category:Item data calls with unsupported parameters]] means a parameter is not an editor field. Preserve its useful text outside the call and report any missing game data.
-* [[:Category:Item data notes covered by game data]] identifies source notes ready for review.
+<h2>What can I edit?</h2>
+<div class="ec-sample"><div>[[File:Azynthian Lute icon.png|72px|link=Azynthian Lute|alt=]]</div><div>
+<h3>{{ItemLink|Azynthian Lute}}</h3>
+<div><span class="ec-owner ec-game">Game data</span> Stats and drop chances come from the game.</div>
+<div><span class="ec-owner ec-keep">Editor maintained</span> Put advice after the tooltip. Add an unlisted source in <code>othersource</code> and [[#How to report|report it]].</div>
+</div></div>
+<div class="ec-sample"><div>[[File:Armorer Nell render.png|72x96px|link=Armorer Nell|alt=]]</div><div>
+<h3>[[Armorer Nell]]</h3>
+<div><span class="ec-owner ec-keep">Editor maintained</span> Describe a landmark in <code>location</code> or add an <code>imagecaption</code>.</div>
+<div><span class="ec-owner ec-mixed">Conditional</span> WoWBot keeps manual <code>coordinates</code> only when the game supplies none.</div>
+<div class="mw-collapsible mw-collapsed ec-source">
+'''Character field example'''
+<div class="mw-collapsible-content">
+In the existing <code>Character</code> template, fill in the blank field. Replace the bracketed text with directions you verified.
+<pre>|location=[Landmark and directions]</pre>
+</div></div></div></div>
+<div class="ec-sample" id="Quest_example"><div>[[File:Quests.png|72px|link=Quests|alt=Quests]]</div><div>
+<h3>Quest walkthroughs</h3>
+<div><span class="ec-owner ec-game">Game data</span> The quest journal comes from the game.</div>
+{{Quest journal|stablekey=quest:ripperrune}}
+<div><span class="ec-owner ec-keep">Editor maintained</span> Edit <code>text</code> in the [[Template:Quest step|quest step]]. Keep the quest, subject and dialogue keys intact.</div>
+<div class="mw-collapsible mw-collapsed ec-source">
+'''Quest step example'''
+<div class="mw-collapsible-content">
+<pre>{{Quest step
+|stablekey=quest:ripperrune
+|subject=character:jeremie galyard
+|title=1. Take the quest from Jeremie Galyard
+|text=Ask about Azynthi in [[Ripper's Keep]].
+|dialogue=start
+}}</pre>
+</div></div></div></div>
+[[Erenshor Wiki:Game Data/Editing|Check all editable fields]] · [[#How to report|Report incorrect data]]
+</div>
 
 == When the game data is wrong or missing ==
-Do not correct a value that the bot writes. The next update replaces your correction. Report the value instead. The fix then goes into the export, so that every page and the interactive map show the correct value.
-
-{| class="wikitable"
-! What you found !! What to do
-|-
-| A wrong value, for example a wrong drop chance || Report it.
-|-
-| Something that the game does but the data does not show, for example a scripted spawn || Report it. The export can usually read it from the game code.
-|-
-| A wrong name or type, or two things that the data mixes up || Report it. The export corrects these in its mapping file.
-|-
-| A source of an item that the data does not list || Write it in the item's <code>othersource</code> field, and report it.
-|-
-| Strategy, notes, and explanations || Write them in the article text.
-|}
+Report incorrect values, missing scripted events, mistaken names or types, and entries that mix up two things. A direct change to a generated value disappears on the next refresh. Fixing the export or its mapping corrects the wiki and the map together.
 
 === How to report ===
-Write in the <code>#wiki-chat</code> channel of the [https://discord.gg/DxqZc5Dc9q Erenshor Discord], or on the [[Erenshor Wiki talk:Game Data|talk page]] of this page. Name the page, the field, and what the game shows. A screenshot helps.
+Paste this form into [https://discord.gg/DxqZc5Dc9q #wiki-chat on Discord] or [{{fullurl:{{TALKPAGENAME:Erenshor Wiki:Game Data}}|action=edit&section=new}} start a discussion on the talk page].
+<pre class="ec-report">Page:
+What the wiki says:
+What the game shows:
+Game version:
+Screenshot (if available):</pre>
 
-== Removed, renamed, and unused content ==
-When a game update removes or renames something, its page stays on the wiki. Older links still lead to it, and readers can see what changed. A box from [[Template:Historical Content|Historical Content]] at the top of the page tells readers what happened.
+== Guide by topic ==
+<div class="ec-index ec-topics">
+<div><strong>[[Erenshor Wiki:Game Data/Editing|Editing]]</strong> — Find out which changes survive an update.<br><span id="Editing_an_article_that_the_bot_maintains">[[Erenshor Wiki:Game Data/Editing#Editing an article that the bot maintains|Infobox fields]]</span> · <span id="Data-backed_item_pages">[[Erenshor Wiki:Game Data/Editing#Data-backed item pages|ItemData fields]]</span> · <span id="Images">[[Erenshor Wiki:Game Data/Editing#Images|Screenshots]]</span> · <span id="Removed,_renamed,_and_unused_content">[[Erenshor Wiki:Game Data/Editing#Removed, renamed, and unused content|Historical content]]</span> · <span id="Who_maintains_which_pages">[[Erenshor Wiki:Game Data/Editing#Who maintains which pages|Page ownership]]</span></div>
+<div><strong>[[Erenshor Wiki:Game Data/Templates|Templates]]</strong> — Add game links, rewards and lists to an article.<br><span id="Links_and_tooltips">[[Erenshor Wiki:Game Data/Templates#Links and tooltips|Links and tooltips]]</span> · <span id="Data-backed_lists_and_quest_panels">[[Erenshor Wiki:Game Data/Templates#Data-backed lists and quest panels|Lists and quest panels]]</span> · <span id="Numbers_in_article_text">[[Erenshor Wiki:Game Data/Templates#Numbers in article text|Numbers]]</span> · <span id="Templates_that_the_project_maintains">[[Erenshor Wiki:Game Data/Templates#Templates that the project maintains|Template directory]]</span></div>
+<div><strong>[[Erenshor Wiki:Game Data/Technical reference|Technical reference]]</strong> — Read the data in a Lua module.<br><span id="Reading_game_data_in_your_own_modules">[[Erenshor Wiki:Game Data/Technical reference#Reading game data in your own modules|Lua API]]</span> · <span id="Progression_graph">[[Erenshor Wiki:Game Data/Technical reference#Progression graph|Progression graph]]</span> · <span id="Reading_data_in_your_own_module">[[Erenshor Wiki:Game Data/Technical reference#Reading data in your own module|Module example]]</span> · <span id="How_game_data_reaches_the_wiki">[[Erenshor Wiki:Game Data/Technical reference#How game data reaches the wiki|Export process]]</span> · [[Erenshor Wiki:Game Data/Technical reference#Datasets|Data sets]]<span class="ec-legacy">{{#invoke:Erenshor/GameData|guideIndex|anchors=yes}}</span></div>
+<div><strong>[[Erenshor Wiki:Game Data/Maintenance|Maintenance]]</strong> — Diagnose broken links and missing values.<br><span id="Maintenance_categories">[[Erenshor Wiki:Game Data/Maintenance#Maintenance categories|Categories and fixes]]</span> · <span id="For_administrators">[[Erenshor Wiki:Game Data/Maintenance#For administrators|Administrator actions]]</span></div>
+</div>
 
-{| class="wikitable"
-! What happened !! What the page shows
-|-
-| The game no longer has it || A box says that it is no longer in the game. When the patch notes name the update, the box links them. The page is in [[:Category:Removed Content]].
-|-
-| It is still in the game, but players can no longer get it || A box says that it can no longer be obtained. The page is in [[:Category:Unobtainable Content]].
-|-
-| It is in the game files, but nothing in the game spawns it || A box says this. If simulated players can still name it in chat, the box says that too. The page is in [[:Category:Unused Content]].
-|-
-| The game renamed it, or simulated players call it by another name || The other name redirects to the page with the current name.
-|-
-| The game now has several versions of it || The page under the old title links each version.
-|}
-
-The bot adds these boxes, redirects, and links from a list that the project keeps. To add a page to the list, [[#How to report|report it]] and name your source, for example the patch notes. On a page that the bot does not maintain, for example a quest, you can also add the box yourself.
-
-Do not delete these pages.
-
-== Links and tooltips ==
-Links to items, characters, abilities, quests, zones, factions, and classes use link templates. A link template shows the name with an icon. When you move the pointer over the link, a card shows the in-game tooltip.
-
-* To link a page by its name, write for example <code><nowiki>{{ItemLink|Ember Longsword}}</nowiki></code>.
-* Things that share a page and an icon need no key. Give the link a <code>stablekey</code> when their icons differ, or when several abilities share the page, because ability tooltips need an exact identity.
-* In the source editor, the '''Erenshor link''' button in the ''Insert'' group finds the correct template and key for you.
-
-The tooltip templates show the in-game tooltip on a page: [[Template:ItemTooltip|ItemTooltip]], [[Template:SpellTooltip|SpellTooltip]], [[Template:SkillTooltip|SkillTooltip]], and [[Template:StanceTooltip|StanceTooltip]].
-
-== Data-backed lists and quest panels ==
-Place a view template on a page to show a list from the game data. It changes after a data update without replacing the surrounding article text. Keep strategy and editor-written sub-area notes outside the template.
-
-{| class="wikitable"
-! View !! Data module !! Use
-|-
-| [[Template:Vendor stock|Vendor stock]] || [[Module:Erenshor/Data/VendorStock]] || A vendor's items, prices, and unlock conditions
-|-
-| [[Template:Zone roster|Zone roster]] || [[Module:Erenshor/Data/ZoneRosters]] || A zone's characters by encounter tier, with level ranges and spawn conditions
-|-
-| [[Template:Class abilities|Class abilities]] || [[Module:Erenshor/Data/ClassAbilities]] || The spells and skills taught by obtainable items, with class-specific required levels and alternative teaching items
-|-
-| [[Template:Quest data|Quest data]] || [[Module:Erenshor/Data/Quests]], [[Module:Erenshor/Data/Prerequisites]] || A quest's acquisition and completion routes, requirements, rewards, and alternatives, the quests and locked areas that it requires and opens, and a box at the top of the page when the quest cannot be completed. Such a page is in [[:Category:Quests that cannot be completed]].
-|-
-| [[Template:Game board|Game board]] || [[Module:Erenshor/Data/GameBoard]] || The Braxonian Game Board's bosses, pieces, levels, and drops
-|-
-| [[Template:World drops|World drops]] || [[Module:Erenshor/Data/WorldDrops]] || Special world drop rolls on eligible loot-bearing kills
-|-
-| [[Template:Zone list|Zone list]] || [[Module:Erenshor/Data/Zones]] || Every zone's type, hostile levels, and exits, with a notes column that editors fill in
-|-
-| [[Template:Quest list|Quest list]] || [[Module:Erenshor/Data/Quests]] || Every quest's starts, required items, and rewards
-|-
-| [[Template:Progression graph|Progression graph]] || [[Module:Erenshor/Data/Progression]] || The playthrough route to a zone, quest, item, or character, with each step's ways and requirements
-|}
-
-For example, write <code><nowiki>{{Zone roster}}</nowiki></code> on a zone page, or <code><nowiki>{{Class abilities|stablekey=class:druid}}</nowiki></code> to select a class explicitly. An entity-specific view without a key uses the entity of its kind on the current page. If several entities share that page, give the template the intended <code>stablekey</code>. Use <code><nowiki>{{Game board}}</nowiki></code> for the board's boss table. Give <code><nowiki>{{Zone list}}</nowiki></code> one note per zone, named by the zone's page, such as <code><nowiki>{{Zone list|Port Azure=Starting city}}</nowiki></code>.
-
-Spawn chances are chances per eligible spawn roll, not the chance of meeting a character anywhere in a zone. Scripted encounters do not imply a fixed spawn position. Furniture-only rows require the named set to be placed.
-
-=== Numbers in article text ===
-A number that the game data holds goes into the text through a template, so it stays right after a game update:
-
-{| class="wikitable"
-! Template !! Prints !! Example
-|-
-| [[Template:Spawn chance|Spawn chance]] || The chance that a spawn roll of a character's placement picks it || <code><nowiki>{{Spawn chance|character:parzgil}}</nowiki></code>
-|-
-| [[Template:Respawn time|Respawn time]] || How long a character takes to respawn, with a full group and the default respawn time setting || <code><nowiki>{{Respawn time|character:parzgil}}</nowiki></code>
-|-
-| [[Template:Coords|Coords]] || Where a character with one placement stands, or where the event that spawns it happens || <code><nowiki>{{Coords|character:hadden passican}}</nowiki></code>
-|-
-| [[Template:Drop chance|Drop chance]] || The chance that a source gives an item, at the default loot rate for drops || <code><nowiki>{{Drop chance|item:gen - sivak|character:bilgerat}}</nowiki></code>
-|}
-
-Respawn times and drop chances show their setting when you hover over them. The numbers come from [[Module:Erenshor/Data/Spawns]] and [[Module:Erenshor/Data/ItemProvenanceV2]].
-
-== Reading game data in your own modules ==
-A module reads item data and the steps before and after a quest or locked area through [[Module:Erenshor/GameData]] and never loads a data module itself, because the data modules split into parts whose titles change with the data.
-
-{| class="wikitable"
-! Function !! Returns
-|-
-| <code>GameData.item(key)</code> || The item's record, or nil for a key without an item page
-|-
-| <code>GameData.sources(itemKey)</code>, <code>GameData.usages(itemKey)</code> || The item's sources and uses. Each row holds its conditions as gates and the parameters of its mechanism.
-|-
-| <code>GameData.status(itemKey)</code> || Whether the item is current, removed, unobtainable or unused, with its pages
-|-
-| <code>GameData.places(placeSetKey)</code> || The zones of a source's <code>place_set_key</code>, each with its number of spawn points
-|-
-| <code>GameData.spawns(characterKey)</code> || How many placements a character key has, its spawn chances, its full-group respawn times in seconds, and the position of its single placement, or nil for a key without placements
-|-
-| <code>GameData.name(key)</code> || The name of a key that has no page. Link every other key with [[Module:Erenshor/Link]].
-|-
-| <code>GameData.outcomeItem(sourceKey)</code> || The item that a use yields, by the use's <code>outcome_key</code>
-|-
-| <code>GameData.requires(key)</code> || The quests and locked areas that every way of a quest or locked area needs, in playthrough order. Each has its <code>key</code> and its <code>reasons</code>.
-|-
-| <code>GameData.requiresOneOf(key)</code> || The alternatives of which one is enough. Each is a list like the one of <code>requires</code>.
-|-
-| <code>GameData.opens(key)</code> || The quests and locked areas that need this one. An entry with <code>choice</code> needs it as one of several alternatives.
-|-
-| <code>GameData.chain(key)</code> || The quests that a quest requires, the quest and the line of quests after it, in order, or an empty list
-|-
-| <code>GameData.unreachable(key)</code> || Whether the game gives no way to complete the quest or to enter the area
-|}
-
-A row's conditions are a list of gates. Every gate must hold, and one of a gate's <code>alternatives</code> must hold. An alternative is a list of conditions that must all hold.
-
-{{#invoke:Erenshor/GameData|guide}}
-
-=== Progression graph ===
-<code><nowiki>{{Progression graph}}</nowiki></code> shows the route to the zone, quest, item, or character of the current page, or to the entity that <code>stablekey</code> names. On a page without such an entity, it shows the routes to the four raid planes. The route is one order of play from a new character's start, not advice about your own character. Its chapters end at the areas and gates that the route opens, and each numbered step names one way to reach it in a plain sentence. "Other ways and sources" under a step lists its other ways and where to get what it needs. Any one of a step's ways is enough, and a way needs everything that its sentence names.
-
-With JavaScript, the progression-graph gadget draws a map of the chapters of one goal above the route. Choose a goal to show only the steps that it needs, choose a chapter in the map to go to it, and use "Show connections" on a step to see what it needs and what needs it. "Find a step" finds anything on the route by name. A wrong or missing requirement is a fact that the export lacks. [[#How to report|Report it]] instead of working around it in the article.
-
-=== Reading data in your own module ===
-Each data module's opening comment describes its fields and their types. Use [[Module:Erenshor/Link]] for article-backed identities so links and tooltips follow [[Module:Erenshor/Data/Links]]. Some fields carry native references with a name and an optional page. Preserve those references instead of guessing a page for an entity without an article. For example:
-
-<syntaxhighlight lang="lua">
-local data = mw.loadData("Module:Erenshor/Data/ClassAbilities")
-local Link = require("Module:Erenshor/Link")
-local p = {}
-function p.example()
-    local out = {}
-    for _, row in ipairs(data["class:druid"] or {}) do
-        table.insert(out, Link.render({ kind = "ability", stablekey = row.ability }))
-    end
-    return table.concat(out, "<br>")
-end
-return p
-</syntaxhighlight>
-
-For identities on the current page, call <code>Link.pageKeys(kind, page)</code>. It reads the compact [[Module:Erenshor/Data/PageKeys]] index without loading the full link catalog.
-
-Your own module is editor-maintained. Do not edit a generated data page to add a missing fact, because the next update replaces it. [[#How to report|Report the missing fact]] so the export and every view can use the correction.
-
-== Images ==
-Every picture's file name says what it shows and whose it is: the name of its subject, then its role.
-{| class="wikitable"
-! File name !! Shows !! Uploaded by
-|-
-| <code>Copper Sword icon.png</code> || The game's icon of an item, spell, skill, or stance || The bot, from the game's files after each game update
-|-
-| <code>Faith render.png</code> || A character or an item rendered from the game's 3D model, alone on a transparent background || The bot, after a person reviewed the picture
-|-
-| <code>Wolfhide Boots render (male).png</code> || An item worn on the male or the female body, where the two differ || The bot, after a person reviewed the picture
-|-
-| <code>Faith screenshot.png</code> || A character or an item in the game, as a player sees it || Editors
-|-
-| <code>Shrine of Blessings interface.png</code> || A window of the game that something opens, such as a shrine's or a vendor's || Editors
-|}
-The subject is the name in the game without the characters that file names cannot hold, such as colons: the icon of ''Stance: Aggressive'' is <code>Stance Aggressive icon.png</code>. Older names, such as <code>Faith.png</code>, redirect to the file that took their place, so old links keep working, but new pages should use the names above.
-
-Icons carry no frame: [[Template:Icon]] draws items in a slot with a blue gradient ring and spells, skills, and stances in a black border, so use it to show an icon in your own text. Large infobox pictures show without a frame. Each picture has one file. When several items, spells, or skills share a picture, every other name redirects to that file, so a game update changes it once. When a game update renames something, the bot moves its file to the new name with its history and leaves a redirect behind.
-
-A character infobox shows the render first and the screenshot as a second tab, labelled Render and Screenshot. A character with only one of the two shows it alone. The infobox names both files, so you can see the name to use in its source.
-
-An item infobox shows the item's render, or its male and female renders, then its screenshot, as tabs labelled Render, Male, Female, and Screenshot. An item with none of these files shows its icon, and tooltips and item links always show the icon. Consumables, scrolls, rings, and other items without a model have no render. The item infobox also names its screenshot file.
-
-An interface picture belongs in the article's text; the infobox shows only renders, screenshots, and icons.
-
-* To add or improve a screenshot, upload it under the screenshot name that its infobox names, such as <code>Faith screenshot.png</code> or <code>Copper Sword screenshot.png</code>. The tab appears once the page is refreshed. The bot never uploads to, moves, or deletes a screenshot.
-* The bot changes an icon or render only when WoWBot or [[User:WoWMuch|WoWMuch]], who runs it, uploaded the latest version, so an upload of yours always stays.
-* Zone pictures belong to the editors. The bot does not render or upload them.
-
-== Maintenance categories ==
-These hidden categories collect pages that need a fix.
-
-{| class="wikitable"
-! Category !! Pages !! What to do
-|-
-| [[:Category:Pages with script errors]] || {{PAGESINCATEGORY:Pages with script errors}} || A template or module failed on the page. Report it.
-|-
-| [[:Category:Pages with ambiguous Erenshor links]] || {{PAGESINCATEGORY:Pages with ambiguous Erenshor links}} || A link names a page shared by several abilities or by things with different icons. Give the link the correct <code>stablekey</code>. The '''Erenshor link''' button finds it.
-|-
-| [[:Category:Pages with unresolved Erenshor links]] || {{PAGESINCATEGORY:Pages with unresolved Erenshor links}} || A link has a <code>stablekey</code> that matches nothing in the game data, often because a game update renamed the thing. Choose the correct key with the '''Erenshor link''' button, or remove the key.
-|-
-| [[:Category:Pages with mismatched Erenshor link targets]] || {{PAGESINCATEGORY:Pages with mismatched Erenshor link targets}} || A link names a page that is not the page of its <code>stablekey</code>. Find out which of the two is correct, and remove the other.
-|-
-| [[:Category:Pages with Erenshor links to another kind of page]] || {{PAGESINCATEGORY:Pages with Erenshor links to another kind of page}} || A link names a page that holds another kind of thing, such as a quest link to the item of the same name. Link the page of the right kind, or give the link the <code>stablekey</code> of the thing you mean.
-|-
-| [[:Category:Needs Image]] || {{PAGESINCATEGORY:Needs Image}} || A character infobox has neither a render nor a screenshot. Its subcategories sort the pages by kind: character, chest, and summon. Upload a screenshot under the screenshot name that the infobox names. The page leaves the category once the file exists.
-|-
-| [[:Category:Pages with missing Erenshor spell data]] || {{PAGESINCATEGORY:Pages with missing Erenshor spell data}} || <code><nowiki>{{SpellTooltip}}</nowiki></code> names no spell of the game data. Give it the current <code>stablekey</code>, or remove the template.
-|-
-| [[:Category:Pages with missing Erenshor skill data]] || {{PAGESINCATEGORY:Pages with missing Erenshor skill data}} || <code><nowiki>{{SkillTooltip}}</nowiki></code> names no skill of the game data. Give it the current <code>stablekey</code>, or remove the template.
-|-
-| [[:Category:Pages with missing Erenshor stance data]] || {{PAGESINCATEGORY:Pages with missing Erenshor stance data}} || <code><nowiki>{{StanceTooltip}}</nowiki></code> names no stance of the game data. Give it the current <code>stablekey</code>, or remove the template.
-|-
-| [[:Category:Pages with missing Erenshor treasure guardian data]] || {{PAGESINCATEGORY:Pages with missing Erenshor treasure guardian data}} || <code><nowiki>{{TreasureGuardianStats}}</nowiki></code> names no treasure guardian of the game data. Give it the guardian's current <code>stablekey</code>, or remove the template.
-|-
-| [[:Category:Pages with missing Erenshor vendor stock data]] || {{PAGESINCATEGORY:Pages with missing Erenshor vendor stock data}} || <code><nowiki>{{Vendor stock}}</nowiki></code> finds no vendor or no stock for the page. Pass the vendor's <code>stablekey</code>, or remove the template.
-|-
-| [[:Category:Pages with missing Erenshor zone roster data]] || {{PAGESINCATEGORY:Pages with missing Erenshor zone roster data}} || <code><nowiki>{{Zone roster}}</nowiki></code> finds no zone or roster. Give it the intended zone key, or report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor data values]] || {{PAGESINCATEGORY:Pages with missing Erenshor data values}} || A number template finds no value for its keys, such as <code><nowiki>{{Coords}}</nowiki></code> for a character with several placements. Check the keys with the '''Erenshor link''' button, name a place in words where a character has no single position, or report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor class abilities data]] || {{PAGESINCATEGORY:Pages with missing Erenshor class abilities data}} || <code><nowiki>{{Class abilities}}</nowiki></code> finds no class or learned abilities. Give it the intended class key, or report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor quest data]] || {{PAGESINCATEGORY:Pages with missing Erenshor quest data}} || <code><nowiki>{{Quest data}}</nowiki></code> finds no quest. Give it the intended quest key, or report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor game board data]] || {{PAGESINCATEGORY:Pages with missing Erenshor game board data}} || <code><nowiki>{{Game board}}</nowiki></code> finds no board boss in the game data. Report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor progression data]] || {{PAGESINCATEGORY:Pages with missing Erenshor progression data}} || <code><nowiki>{{Progression graph}}</nowiki></code> finds several entities or no progression data. Give it the intended <code>stablekey</code>, or report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor zone list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor zone list data}} || <code><nowiki>{{Zone list}}</nowiki></code> finds no zone in the game data. Report the missing data.
-|-
-| [[:Category:Pages with unknown Erenshor zone notes]] || {{PAGESINCATEGORY:Pages with unknown Erenshor zone notes}} || A note of <code><nowiki>{{Zone list}}</nowiki></code> names no zone page. Correct the zone's page title in the note.
-|-
-| [[:Category:Pages with missing Erenshor quest list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor quest list data}} || <code><nowiki>{{Quest list}}</nowiki></code> finds no quest in the game data. Report the missing data.
-|-
-| [[:Category:Pages with missing Erenshor item list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor item list data}} || <code><nowiki>{{Item list}}</nowiki></code> finds no item of its list in the game data. Report the missing data.
-|-
-| [[:Category:Pages with unknown Erenshor list filters]] || {{PAGESINCATEGORY:Pages with unknown Erenshor list filters}} || A list template has a filter value that the list does not know, such as a misspelt class. Correct the value or remove the filter.
-|-
-| [[:Category:Pages with unknown Erenshor list notes]] || {{PAGESINCATEGORY:Pages with unknown Erenshor list notes}} || A note of a list template is not named after the page of any of its rows. Name it after the row's page, or remove it.
-|}
-
-== Templates that the project maintains ==
-Each of these templates has its documentation on its own page.
-
-; Infoboxes
-: [[Template:Item|Item]], [[Template:Character|Character]], [[Template:Ability|Ability]], [[Template:Stance|Stance]], [[Template:Quest|Quest]], [[Template:Zone|Zone]]
-; Data-backed item pages
-: [[Template:ItemData|ItemData]], [[Template:ItemData/SourceNote|ItemData/SourceNote]]
-; Item tooltips and their parts
-: [[Template:ItemTooltip|ItemTooltip]], [[Template:Item/Weapon|Item/Weapon]], [[Template:Item/Armor|Item/Armor]], [[Template:Item/General|Item/General]], [[Template:Item/Aura|Item/Aura]], [[Template:Item/Charm|Item/Charm]], [[Template:Item/CharmScaling|Item/CharmScaling]], [[Template:Item/Consumable|Item/Consumable]], [[Template:Item/Mold|Item/Mold]], [[Template:Item/SkillBook|Item/SkillBook]], [[Template:Item/SpellScroll|Item/SpellScroll]], [[Template:Item/Header|Item/Header]], [[Template:Item/Stats|Item/Stats]], [[Template:Item/Resists|Item/Resists]], [[Template:Item/Vitals|Item/Vitals]], [[Template:Item/ClassRestrictions|Item/ClassRestrictions]], [[Template:Item/Categories|Item/Categories]], [[Template:Item/SpellDetails|Item/SpellDetails]], [[Template:SparkleIcon|SparkleIcon]]
-; Ability tooltips
-: [[Template:SpellTooltip|SpellTooltip]], [[Template:SkillTooltip|SkillTooltip]], [[Template:StanceTooltip|StanceTooltip]]
-; Character parts
-: [[Template:TreasureGuardianStats|TreasureGuardianStats]], [[Template:Vendor stock|Vendor stock]]
-; Data-backed views
-: [[Template:Zone roster|Zone roster]], [[Template:Class abilities|Class abilities]], [[Template:Quest data|Quest data]], [[Template:Game board|Game board]], [[Template:Progression graph|Progression graph]], [[Template:Zone list|Zone list]], [[Template:Quest list|Quest list]]
-; Game lists
-: [[Template:Item list|Item list]]
-; Quest pages
-: [[Template:Quest data/Infobox|Quest data/Infobox]], [[Template:Quest journal|Quest journal]], [[Template:Quest step|Quest step]], [[Template:Quest chain|Quest chain]], [[Template:Reward chest|Reward chest]]
-; Links
-: [[Template:ItemLink|ItemLink]], [[Template:CharacterLink|CharacterLink]], [[Template:AbilityLink|AbilityLink]], [[Template:QuestLink|QuestLink]], [[Template:ZoneLink|ZoneLink]], [[Template:FactionLink|FactionLink]], [[Template:ClassLink|ClassLink]]
-; Other
-: [[Template:World drops|World drops]] (special world drops on eligible kills), [[Template:Spawn chance|Spawn chance]], [[Template:Respawn time|Respawn time]], [[Template:Coords|Coords]] and [[Template:Drop chance|Drop chance]] (numbers in article text), [[Template:Icon|Icon]] (an icon in its frame), [[Template:MapLink|MapLink]], [[Template:Zone Navbox|Zone Navbox]], [[Template:Historical Content|Historical Content]], [[Template:Notice box|Notice box]] (the box of a notice across the top of a page), [[Template:Gear/Slot|Gear/Slot]], [[Template:Smoke|Smoke]] (used by the project's tests)
-
-== For administrators ==
-* WoWBot is a bot account of [[User:WoWMuch|WoWMuch]]. Its edits are marked as bot edits.
-* When a bot edit is wrong, undo it and report it. The bot writes a page only when nobody changed it after the bot read it, so the next update starts from your version.
-
+[[Erenshor Wiki:Community Portal|Community portal]] · [[User:WoWBot|About WoWBot]]
+</div>
 [[Category:Erenshor Wiki]]

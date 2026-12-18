@@ -1,0 +1,15 @@
+<includeonly>{{#switch:{{{1|}}}
+| walkthrough = {{Notice box|title=Incomplete walkthrough|text={{{2|Which steps are missing?}}}}}{{#ifeq:{{NAMESPACE}}||[[Category:Incomplete walkthroughs]]}}
+| verify = {{Notice box|title=Check this in game|text={{{2|Please verify this information in the current build.}}}}}{{#ifeq:{{NAMESPACE}}||[[Category:Pages needing verification]]}}
+| #default = [[Template:Editor request|Choose walkthrough or verify for this request.]]
+}}</includeonly><noinclude>
+Place a request above the section that needs attention. Tell other players exactly what to check. Only articles are added to the queues.
+
+* <code><nowiki>{{Editor request|walkthrough|Add the route from the entrance to the quest giver.}}</nowiki></code> lists the article in [[:Category:Incomplete walkthroughs]].
+* <code><nowiki>{{Editor request|verify|Does the gate still require a key after the last patch?}}</nowiki></code> lists it in [[:Category:Pages needing verification]].
+* For information already known to be outdated, use [[Template:Update|Update]]. For a short article that needs expansion, see [[:Category:Stubs|Stubs]].
+
+Remove the request when you resolve it. For incorrect generated values, [[Erenshor Wiki:Game Data#How to report|report the discrepancy]] instead.
+
+[[Erenshor Wiki:Community Portal|Back to the community portal]]
+</noinclude>

@@ -1,4 +1,4 @@
 __HIDDENCAT__
 This hidden maintenance category collects pages where <code><nowiki>{{Game board}}</nowiki></code> finds no board boss in the game data.
 
-To fix a page, report the missing data. See [[Erenshor Wiki:Game Data#Maintenance categories]].
+To fix a page, report the missing data. See [[Erenshor Wiki:Game Data/Maintenance#Maintenance categories]].

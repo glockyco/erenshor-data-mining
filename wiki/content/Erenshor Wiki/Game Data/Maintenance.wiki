@@ -1,0 +1,68 @@
+__NOTOC__
+{{Game data navigation}}
+<div class="ec-guide">
+<div class="ec-index">[[#Maintenance categories|Categories and fixes]] · [[#For administrators|Administrator actions]]</div>
+
+== Maintenance categories ==
+Start with the page source. For a broken link, check its target and key with the '''Erenshor link''' button. Preview the fix and check the category again after saving. If a valid key still returns no data, [[Erenshor Wiki:Game Data#How to report|report it]].
+
+These hidden categories count article and other page entries, excluding files and subcategories.
+
+{| class="wikitable ec-maint"
+! Category !! Pages !! What to do
+|-
+| [[:Category:Pages with script errors]] || {{PAGESINCATEGORY:Pages with script errors|pages}} || A template or module failed on the page. Report it.
+|-
+| [[:Category:Pages with ambiguous Erenshor links]] || {{PAGESINCATEGORY:Pages with ambiguous Erenshor links|pages}} || A link names a page shared by several abilities or by things with different icons. Give the link the correct <code>stablekey</code>. The '''Erenshor link''' button finds it.
+|-
+| [[:Category:Pages with unresolved Erenshor links]] || {{PAGESINCATEGORY:Pages with unresolved Erenshor links|pages}} || A link has a <code>stablekey</code> that matches nothing in the game data, often because a game update renamed the thing. Choose the correct key with the '''Erenshor link''' button, or remove the key.
+|-
+| [[:Category:Pages with mismatched Erenshor link targets]] || {{PAGESINCATEGORY:Pages with mismatched Erenshor link targets|pages}} || A link names a page that is not the page of its <code>stablekey</code>. Find out which of the two is correct, and remove the other.
+|-
+| [[:Category:Pages with Erenshor links to another kind of page]] || {{PAGESINCATEGORY:Pages with Erenshor links to another kind of page|pages}} || A link names a page that holds another kind of thing, such as a quest link to the item of the same name. Link the page of the right kind, or give the link the <code>stablekey</code> of the thing you mean.
+|-
+| [[:Category:Needs Image]] || {{PAGESINCATEGORY:Needs Image|pages}} || A character infobox has neither a render nor a screenshot. Its subcategories sort the pages by kind: character, chest, and summon. Upload a screenshot under the screenshot name that the infobox names. The page leaves the category once the file exists.
+|-
+| [[:Category:Pages with missing Erenshor spell data]] || {{PAGESINCATEGORY:Pages with missing Erenshor spell data|pages}} || <code><nowiki>{{SpellTooltip}}</nowiki></code> names no spell of the game data. Give it the current <code>stablekey</code>, or remove the template.
+|-
+| [[:Category:Pages with missing Erenshor skill data]] || {{PAGESINCATEGORY:Pages with missing Erenshor skill data|pages}} || <code><nowiki>{{SkillTooltip}}</nowiki></code> names no skill of the game data. Give it the current <code>stablekey</code>, or remove the template.
+|-
+| [[:Category:Pages with missing Erenshor stance data]] || {{PAGESINCATEGORY:Pages with missing Erenshor stance data|pages}} || <code><nowiki>{{StanceTooltip}}</nowiki></code> names no stance of the game data. Give it the current <code>stablekey</code>, or remove the template.
+|-
+| [[:Category:Pages with missing Erenshor treasure guardian data]] || {{PAGESINCATEGORY:Pages with missing Erenshor treasure guardian data|pages}} || <code><nowiki>{{TreasureGuardianStats}}</nowiki></code> names no treasure guardian of the game data. Give it the guardian's current <code>stablekey</code>, or remove the template.
+|-
+| [[:Category:Pages with missing Erenshor vendor stock data]] || {{PAGESINCATEGORY:Pages with missing Erenshor vendor stock data|pages}} || <code><nowiki>{{Vendor stock}}</nowiki></code> finds no vendor or no stock for the page. Pass the vendor's <code>stablekey</code>, or remove the template.
+|-
+| [[:Category:Pages with missing Erenshor zone roster data]] || {{PAGESINCATEGORY:Pages with missing Erenshor zone roster data|pages}} || <code><nowiki>{{Zone roster}}</nowiki></code> finds no zone or roster. Give it the intended zone key, or report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor data values]] || {{PAGESINCATEGORY:Pages with missing Erenshor data values|pages}} || A number template finds no value for its keys, such as <code><nowiki>{{Coords}}</nowiki></code> for a character with several placements. Check the keys with the '''Erenshor link''' button, name a place in words where a character has no single position, or report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor class abilities data]] || {{PAGESINCATEGORY:Pages with missing Erenshor class abilities data|pages}} || <code><nowiki>{{Class abilities}}</nowiki></code> finds no class or learned abilities. Give it the intended class key, or report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor quest data]] || {{PAGESINCATEGORY:Pages with missing Erenshor quest data|pages}} || <code><nowiki>{{Quest data}}</nowiki></code> finds no quest. Give it the intended quest key, or report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor game board data]] || {{PAGESINCATEGORY:Pages with missing Erenshor game board data|pages}} || <code><nowiki>{{Game board}}</nowiki></code> finds no board boss in the game data. Report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor progression data]] || {{PAGESINCATEGORY:Pages with missing Erenshor progression data|pages}} || <code><nowiki>{{Progression graph}}</nowiki></code> finds several entities or no progression data. Give it the intended <code>stablekey</code>, or report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor zone list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor zone list data|pages}} || <code><nowiki>{{Zone list}}</nowiki></code> finds no zone in the game data. Report the missing data.
+|-
+| [[:Category:Pages with unknown Erenshor zone notes]] || {{PAGESINCATEGORY:Pages with unknown Erenshor zone notes|pages}} || A note of <code><nowiki>{{Zone list}}</nowiki></code> names no zone page. Correct the zone's page title in the note.
+|-
+| [[:Category:Pages with missing Erenshor quest list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor quest list data|pages}} || <code><nowiki>{{Quest list}}</nowiki></code> finds no quest in the game data. Report the missing data.
+|-
+| [[:Category:Pages with missing Erenshor item list data]] || {{PAGESINCATEGORY:Pages with missing Erenshor item list data|pages}} || <code><nowiki>{{Item list}}</nowiki></code> finds no item of its list in the game data. Report the missing data.
+|-
+| [[:Category:Pages with unknown Erenshor list filters]] || {{PAGESINCATEGORY:Pages with unknown Erenshor list filters|pages}} || A list template has a filter value that the list does not know, such as a misspelt class. Correct the value or remove the filter.
+|-
+| [[:Category:Pages with unknown Erenshor list notes]] || {{PAGESINCATEGORY:Pages with unknown Erenshor list notes|pages}} || A note of a list template is not named after the page of any of its rows. Name it after the row's page, or remove it.
+|}
+
+== For administrators ==
+* WoWBot is a bot account of [[User:WoWMuch|WoWMuch]]. Its edits are marked as bot edits.
+* When a bot edit is wrong, undo it and report it. An undo restores the page, but the next refresh can reintroduce a wrong value until the underlying data is fixed.
+
+
+[[Erenshor Wiki:Community Portal|Community portal]] · [[User:WoWBot|About WoWBot]]
+</div>
+[[Category:Erenshor Wiki]]

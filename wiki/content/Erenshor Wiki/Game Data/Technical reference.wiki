@@ -1,0 +1,81 @@
+__NOTOC__
+{{Game data navigation}}
+<div class="ec-guide">
+<div class="ec-index">[[#Reading game data in your own modules|Lua API]] · [[#Progression graph|Progression graph]] · [[#Reading data in your own module|Module example]] · [[#How game data reaches the wiki|Export process]]<div id="Datasets">'''Data sets''' · {{#invoke:Erenshor/GameData|guideIndex}}</div></div>
+
+== Reading game data in your own modules ==
+A module reads item data and the steps before and after a quest or locked area through [[Module:Erenshor/GameData]] and never loads a data module itself, because the data modules split into parts whose titles change with the data.
+
+{| class="wikitable"
+! Function !! Returns
+|-
+| <code>GameData.item(key)</code> || The item's record, or nil for a key without an item page
+|-
+| <code>GameData.sources(itemKey)</code>, <code>GameData.usages(itemKey)</code> || The item's sources and uses. Each row holds its conditions as gates and the parameters of its mechanism.
+|-
+| <code>GameData.status(itemKey)</code> || Whether the item is current, removed, unobtainable or unused, with its pages
+|-
+| <code>GameData.places(placeSetKey)</code> || The zones of a source's <code>place_set_key</code>, each with its number of spawn points
+|-
+| <code>GameData.spawns(characterKey)</code> || How many placements a character key has, its spawn chances, its full-group respawn times in seconds, and the position of its single placement, or nil for a key without placements
+|-
+| <code>GameData.name(key)</code> || The name of a key that has no page. Link every other key with [[Module:Erenshor/Link]].
+|-
+| <code>GameData.outcomeItem(sourceKey)</code> || The item that a use yields, by the use's <code>outcome_key</code>
+|-
+| <code>GameData.requires(key)</code> || The quests and locked areas that every way of a quest or locked area needs, in playthrough order. Each has its <code>key</code> and its <code>reasons</code>.
+|-
+| <code>GameData.requiresOneOf(key)</code> || The alternatives of which one is enough. Each is a list like the one of <code>requires</code>.
+|-
+| <code>GameData.opens(key)</code> || The quests and locked areas that need this one. An entry with <code>choice</code> needs it as one of several alternatives.
+|-
+| <code>GameData.chain(key)</code> || The quests that a quest requires, the quest and the line of quests after it, in order, or an empty list
+|-
+| <code>GameData.unreachable(key)</code> || Whether the game gives no way to complete the quest or to enter the area
+|}
+
+A row's conditions are a list of gates. Every gate must hold, and one of a gate's <code>alternatives</code> must hold. An alternative is a list of conditions that must all hold.
+
+{{#invoke:Erenshor/GameData|guide}}
+
+=== Progression graph ===
+<code><nowiki>{{Progression graph}}</nowiki></code> shows the route to the zone, quest, item, or character of the current page, or to the entity that <code>stablekey</code> names. On a page without such an entity, it shows the routes to the four raid planes. The route is one order of play from a new character's start, not advice about your own character. Its chapters end at the areas and gates that the route opens, and each numbered step names one way to reach it in a plain sentence. "Other ways and sources" under a step lists its other ways and where to get what it needs. Any one of a step's ways is enough, and a way needs everything that its sentence names.
+
+With JavaScript, the progression-graph gadget draws a map of the chapters of one goal above the route. Choose a goal to show only the steps that it needs, choose a chapter in the map to go to it, and use "Show connections" on a step to see what it needs and what needs it. "Find a step" finds anything on the route by name. A wrong or missing requirement is a fact that the export lacks. [[Erenshor Wiki:Game Data#How to report|Report it]] instead of working around it in the article.
+
+=== Reading data in your own module ===
+Each data module's opening comment describes its fields and their types. Use [[Module:Erenshor/Link]] for article-backed identities so links and tooltips follow [[Module:Erenshor/Data/Links]]. Some fields carry native references with a name and an optional page. Preserve those references instead of guessing a page for an entity without an article. For example:
+
+<syntaxhighlight lang="lua">
+local data = mw.loadData("Module:Erenshor/Data/ClassAbilities")
+local Link = require("Module:Erenshor/Link")
+local p = {}
+function p.example()
+    local out = {}
+    for _, row in ipairs(data["class:druid"] or {}) do
+        table.insert(out, Link.render({ kind = "ability", stablekey = row.ability }))
+    end
+    return table.concat(out, "<br>")
+end
+return p
+</syntaxhighlight>
+
+For identities on the current page, call <code>Link.pageKeys(kind, page)</code>. It reads the compact [[Module:Erenshor/Data/PageKeys]] index without loading the full link catalog.
+
+Your own module is editor-maintained. Do not edit a generated data page to add a missing fact, because the next update replaces it. [[Erenshor Wiki:Game Data#How to report|Report the missing fact]] so the export and every view can use the correction.
+
+== How game data reaches the wiki ==
+After a game update:
+# An export tool reads the game files and writes their data to a database. Some rules exist only in the game code, for example the chances of world drops. The export reads them from the code.
+# Run <code>uv run erenshor wiki generate-lua</code> and then <code>uv run erenshor wiki generate</code> to prepare the wiki text.
+# Review <code>uv run erenshor --dry-run wiki deploy</code> and <code>uv run erenshor --dry-run wiki deploy-repo-pages</code> before publishing.
+# The bot writes a page only when its text changed. It does not write a page that someone edited after the bot read it. It does not write a page whose new text shows a script error.
+
+Tooltips copy the game's windows, with a few deliberate differences. The wiki shows all eight equipment qualities because readers do not have a particular item in hand. A damage row says "/ 3 sec" where the game says "/ tick", but the tooltip quotes the game's description as written.
+
+The same database feeds the [https://erenshor.compendiums.org interactive map]. The export tool and the bot are open source: [https://github.com/glockyco/erenshor-data-mining erenshor-data-mining].
+
+
+[[Erenshor Wiki:Community Portal|Community portal]] · [[User:WoWBot|About WoWBot]]
+</div>
+[[Category:Erenshor Wiki]]

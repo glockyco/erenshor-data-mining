@@ -1,0 +1,3 @@
+Check the flagged claim in the current build. Correct the article or [[Erenshor Wiki:Game Data#How to report|report incorrect generated values]]. Mention the build in your edit summary and remove the [[Template:Editor request|editor request]] when resolved.
+
+[[Category:Maintenance]]

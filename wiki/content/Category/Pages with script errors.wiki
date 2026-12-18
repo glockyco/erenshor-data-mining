@@ -1,0 +1,2 @@
+__HIDDENCAT__
+A Lua module failed on one of these pages. Open the page and select the script error to see which module failed. Check the latest edits to the page and the template that calls the module. If you cannot fix the error, [[Erenshor Wiki:Game Data#How to report|report it]] with the page title and error message.

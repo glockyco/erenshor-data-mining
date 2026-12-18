@@ -1,0 +1,2 @@
+<includeonly><templatestyles src="Template:Contributor guide/styles.css" />
+<div class="ec-nav" role="navigation" aria-label="Game data guide">[[Erenshor Wiki:Game Data|Overview]] [[Erenshor Wiki:Game Data/Editing|Editing]] [[Erenshor Wiki:Game Data/Templates|Templates]] [[Erenshor Wiki:Game Data/Technical reference|Technical reference]] [[Erenshor Wiki:Game Data/Maintenance|Maintenance]]</div></includeonly><noinclude>Place <code><nowiki>{{Game data navigation}}</nowiki></code> at the top of each page of the [[Erenshor Wiki:Game Data|game data guide]].</noinclude>

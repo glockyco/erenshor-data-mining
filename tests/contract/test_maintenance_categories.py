@@ -26,7 +26,7 @@ def _maintenance_categories() -> set[str]:
 
 def test_each_maintenance_category_has_a_hidden_page_and_a_guide_row() -> None:
     categories = _maintenance_categories()
-    guide = (REPO_ROOT / "wiki" / "content" / "Erenshor Wiki" / "Game Data.wiki").read_text(encoding="utf-8")
+    guide = (REPO_ROOT / "wiki" / "content" / "Erenshor Wiki" / "Game Data" / "Maintenance.wiki").read_text()
     pages = REPO_ROOT / "wiki" / "content" / "Category"
 
     without_page = sorted(

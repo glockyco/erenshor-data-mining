@@ -1,0 +1,93 @@
+__NOTOC__
+{{Game data navigation}}
+<div class="ec-guide">
+<div class="ec-index">[[#Links and tooltips|Links and tooltips]] · [[#Data-backed lists and quest panels|Lists and quest panels]] · [[#Numbers in article text|Numbers]] · [[#Templates that the project maintains|Template directory]]</div>
+
+== Links and tooltips ==
+Links to items, characters, abilities, quests, zones, factions, and classes use link templates. A link template shows the name with an icon. When you move the pointer over the link, a card shows the in-game tooltip.
+
+* To link a page by its name, write for example <code><nowiki>{{ItemLink|Ember Longsword}}</nowiki></code>.
+* Things that share a page and an icon need no key. Give the link a <code>stablekey</code> when their icons differ, or when several abilities share the page, because ability tooltips need an exact identity.
+* In the source editor, the '''Erenshor link''' button in the ''Insert'' group finds the correct template and key for you.
+
+The tooltip templates show the in-game tooltip on a page: [[Template:ItemTooltip|ItemTooltip]], [[Template:SpellTooltip|SpellTooltip]], [[Template:SkillTooltip|SkillTooltip]], and [[Template:StanceTooltip|StanceTooltip]].
+
+== Data-backed lists and quest panels ==
+Place a view template on a page to show a list from the game data. It changes after a data update without replacing the surrounding article text. Keep strategy and editor-written sub-area notes outside the template.
+
+{| class="wikitable"
+! View !! Data module !! Use
+|-
+| [[Template:Item list|Item list]] || [[Module:Erenshor/Data/ItemLists]] || Weapons, armor, auras, consumables, cosmetics, molds, blueprints and quest items
+|-
+| [[Template:Vendor stock|Vendor stock]] || [[Module:Erenshor/Data/VendorStock]] || A vendor's items, prices, and unlock conditions
+|-
+| [[Template:Zone roster|Zone roster]] || [[Module:Erenshor/Data/ZoneRosters]] || A zone's characters by encounter tier, with level ranges and spawn conditions
+|-
+| [[Template:Class abilities|Class abilities]] || [[Module:Erenshor/Data/ClassAbilities]] || The spells and skills taught by obtainable items, with class-specific required levels and alternative teaching items
+|-
+| [[Template:Quest data|Quest data]] || [[Module:Erenshor/Data/Quests]], [[Module:Erenshor/Data/Prerequisites]] || A quest's acquisition and completion routes, requirements, rewards, and alternatives, the quests and locked areas that it requires and opens, and a box at the top of the page when the quest cannot be completed. Such a page is in [[:Category:Quests that cannot be completed]].
+|-
+| [[Template:Game board|Game board]] || [[Module:Erenshor/Data/GameBoard]] || The Braxonian Game Board's bosses, pieces, levels, and drops
+|-
+| [[Template:World drops|World drops]] || [[Module:Erenshor/Data/WorldDrops]] || Special world drop rolls on eligible loot-bearing kills
+|-
+| [[Template:Zone list|Zone list]] || [[Module:Erenshor/Data/Zones]] || Every zone's type, hostile levels, and exits, with a notes column that editors fill in
+|-
+| [[Template:Quest list|Quest list]] || [[Module:Erenshor/Data/Quests]] || Every quest's starts, required items, and rewards
+|-
+| [[Template:Progression graph|Progression graph]] || [[Module:Erenshor/Data/Progression]] || The playthrough route to a zone, quest, item, or character, with each step's ways and requirements
+|}
+
+For example, write <code><nowiki>{{Zone roster}}</nowiki></code> on a zone page, or <code><nowiki>{{Class abilities|stablekey=class:druid}}</nowiki></code> to select a class explicitly. An entity-specific view without a key uses the entity of its kind on the current page. If several entities share that page, give the template the intended <code>stablekey</code>. Use <code><nowiki>{{Game board}}</nowiki></code> for the board's boss table. Give <code><nowiki>{{Zone list}}</nowiki></code> one note per zone, named by the zone's page, such as <code><nowiki>{{Zone list|Port Azure=Starting city}}</nowiki></code>.
+
+Spawn chances are chances per eligible spawn roll, not the chance of meeting a character anywhere in a zone. Scripted encounters do not imply a fixed spawn position. Furniture-only rows require the named set to be placed.
+
+=== Numbers in article text ===
+A number that the game data holds goes into the text through a template, so it stays right after a game update:
+
+{| class="wikitable"
+! Template !! Prints !! Example
+|-
+| [[Template:Spawn chance|Spawn chance]] || The chance that a spawn roll of a character's placement picks it || <code><nowiki>{{Spawn chance|character:parzgil}}</nowiki></code>
+|-
+| [[Template:Respawn time|Respawn time]] || How long a character takes to respawn, with a full group and the default respawn time setting || <code><nowiki>{{Respawn time|character:parzgil}}</nowiki></code>
+|-
+| [[Template:Coords|Coords]] || Where a character with one placement stands, or where the event that spawns it happens || <code><nowiki>{{Coords|character:hadden passican}}</nowiki></code>
+|-
+| [[Template:Drop chance|Drop chance]] || The chance that a source gives an item, at the default loot rate for drops || <code><nowiki>{{Drop chance|item:gen - sivak|character:bilgerat}}</nowiki></code>
+|}
+
+Respawn times and drop chances show their setting when you hover over them. The numbers come from [[Module:Erenshor/Data/Spawns]] and [[Module:Erenshor/Data/ItemProvenanceV2]].
+
+== Templates that the project maintains ==
+Each of these templates has its documentation on its own page.
+
+; Infoboxes
+: [[Template:Item|Item]], [[Template:Character|Character]], [[Template:Ability|Ability]], [[Template:Stance|Stance]], [[Template:Quest|Quest]], [[Template:Zone|Zone]]
+; Data-backed item pages
+: [[Template:ItemData|ItemData]], [[Template:ItemData/SourceNote|ItemData/SourceNote]]
+; Item tooltips and their parts
+: [[Template:ItemTooltip|ItemTooltip]], [[Template:Item/Weapon|Item/Weapon]], [[Template:Item/Armor|Item/Armor]], [[Template:Item/General|Item/General]], [[Template:Item/Aura|Item/Aura]], [[Template:Item/Charm|Item/Charm]], [[Template:Item/CharmScaling|Item/CharmScaling]], [[Template:Item/Consumable|Item/Consumable]], [[Template:Item/Mold|Item/Mold]], [[Template:Item/SkillBook|Item/SkillBook]], [[Template:Item/SpellScroll|Item/SpellScroll]], [[Template:Item/Header|Item/Header]], [[Template:Item/Stats|Item/Stats]], [[Template:Item/Resists|Item/Resists]], [[Template:Item/Vitals|Item/Vitals]], [[Template:Item/ClassRestrictions|Item/ClassRestrictions]], [[Template:Item/Categories|Item/Categories]], [[Template:Item/SpellDetails|Item/SpellDetails]], [[Template:SparkleIcon|SparkleIcon]]
+; Ability tooltips
+: [[Template:SpellTooltip|SpellTooltip]], [[Template:SkillTooltip|SkillTooltip]], [[Template:StanceTooltip|StanceTooltip]]
+; Character parts
+: [[Template:TreasureGuardianStats|TreasureGuardianStats]], [[Template:Vendor stock|Vendor stock]]
+; Data-backed views
+: [[Template:Zone roster|Zone roster]], [[Template:Class abilities|Class abilities]], [[Template:Quest data|Quest data]], [[Template:Game board|Game board]], [[Template:Progression graph|Progression graph]], [[Template:Zone list|Zone list]], [[Template:Quest list|Quest list]]
+; Game lists
+: [[Template:Item list|Item list]]
+; Quest pages
+: [[Template:Quest data/Infobox|Quest data/Infobox]], [[Template:Quest journal|Quest journal]], [[Template:Quest step|Quest step]], [[Template:Quest chain|Quest chain]], [[Template:Reward chest|Reward chest]]
+; Links
+: [[Template:ItemLink|ItemLink]], [[Template:CharacterLink|CharacterLink]], [[Template:AbilityLink|AbilityLink]], [[Template:QuestLink|QuestLink]], [[Template:ZoneLink|ZoneLink]], [[Template:FactionLink|FactionLink]], [[Template:ClassLink|ClassLink]]
+; Other
+: [[Template:World drops|World drops]] (special world drops on eligible kills), [[Template:Spawn chance|Spawn chance]], [[Template:Respawn time|Respawn time]], [[Template:Coords|Coords]] and [[Template:Drop chance|Drop chance]] (numbers in article text), [[Template:Icon|Icon]] (an icon in its frame), [[Template:MapLink|MapLink]], [[Template:Zone Navbox|Zone Navbox]], [[Template:Historical Content|Historical Content]], [[Template:Notice box|Notice box]] (the box of a notice across the top of a page), [[Template:Gear/Slot|Gear/Slot]], [[Template:Smoke|Smoke]] (used by the project's tests)
+
+; Contributor guides
+: [[Template:Game data navigation|Game data navigation]], [[Template:Contributor task|Contributor task]], [[Template:Editor request|Editor request]]
+
+
+[[Erenshor Wiki:Community Portal|Community portal]] · [[User:WoWBot|About WoWBot]]
+</div>
+[[Category:Erenshor Wiki]]

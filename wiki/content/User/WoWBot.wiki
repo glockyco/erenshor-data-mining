@@ -1,5 +1,15 @@
-'''WoWBot''' is a bot account. It publishes the game data of Erenshor on this wiki. [[User:WoWMuch|WoWMuch]] runs it.
+'''WoWBot''' is the account [[User:WoWMuch|WoWMuch]] uses to publish game data and images on the Erenshor Wiki. See [[Special:Contributions/WoWBot|recent edits]] and [[Special:ListFiles/WoWBot|uploads]].
 
-[[Erenshor Wiki:Game Data]] explains which pages the bot maintains, what you can change on them, and how to report a wrong value.
+== What WoWBot updates ==
+* Infoboxes and tooltips for items, characters, spells, skills, stances and zones.
+* The data behind quest requirements and rewards, vendor inventories, class abilities, zone rosters and item lists.
+* Item and ability icons, reviewed character and equipment renders, and notices for [[Erenshor Wiki:Game Data/Editing#Removed, renamed, and unused content|historical content]].
+
+WoWMuch also uses this account for separate editing projects, such as reorganizing quest walkthroughs. A routine data update leaves walkthrough instructions and strategy notes in place.
+
+== Editing a page WoWBot has touched ==
+* '''Adding a tip?''' Write it in the article. See [[Erenshor Wiki:Game Data/Editing#Editing an article that the bot maintains|which infobox fields you can edit]].
+* '''Found a wrong value?''' [[Erenshor Wiki:Game Data#How to report|Report it]] with the page name and what you saw in the game.
+* '''Adding a screenshot?''' Check the [[Erenshor Wiki:Game Data/Editing#Images|file name the infobox expects]].
 
 [[Category:Erenshor Wiki]]
