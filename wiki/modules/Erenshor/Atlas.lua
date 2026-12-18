@@ -15,21 +15,37 @@ local function range(a, b)
 end
 
 local function exits(rows)
-	local out, seen = {}, {}
+	local order, destinations = {}, {}
 	for _, row in ipairs(rows) do
 		if row.type == "connection" then
 			local dest = row.destination
-			local key = (dest and dest.key or row.kind) .. tostring(row.conditional)
-			if not seen[key] then
-				seen[key] = true
+			local key = dest and dest.key or row.kind
+			if not destinations[key] then
 				local name = "Stored return"
 				if dest then
 					name = dest.page and Link.render({ kind = "zone", stablekey = dest.key })
 						or mw.text.nowiki(dest.name)
 				end
-				table.insert(out, name .. (row.conditional and " (conditional)" or ""))
+				destinations[key] = { name = name, gated = true }
+				table.insert(order, key)
+			end
+			if not row.conditional then
+				destinations[key].gated = false
 			end
 		end
+	end
+	local out = {}
+	for _, key in ipairs(order) do
+		local dest = destinations[key]
+		table.insert(
+			out,
+			dest.name
+				.. (
+					dest.gated
+						and '<sup title="May require an unlock" aria-label="May require an unlock">*</sup>'
+					or ""
+				)
+		)
 	end
 	return #out == 0 and "No recorded exits" or table.concat(out, " · ")
 end

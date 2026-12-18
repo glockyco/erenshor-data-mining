@@ -10,7 +10,7 @@ Both [[Stowaway's Step]] and [[Island Tomb]] are in the demo. In the full game, 
 </div>
 </div>
 <div class="eh-nav">[[#Outdoor Zones|Outdoors]] · [[#Dungeons|Dungeons]] · [[#Event Zones|Events]] · [[#Raids|Raids]] · [[Quests#List of Quests|Quests by zone]]</div>
-Enemy levels exclude enemies that scale with you. Conditional exits may require an unlock.
+Enemy levels exclude enemies that scale with you. <sup>*</sup> These exits may require an unlock.
 <div class="eh-directory" data-mode="zones">
 {{#invoke:Erenshor/Atlas|zones
 |Azure=Port Azure.png;
