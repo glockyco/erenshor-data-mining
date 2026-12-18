@@ -70,3 +70,11 @@ Open `/index.php/Zones/Explorer` for the integrated directory. Reference and Atl
 Keep the overview in `Template:Zone photograph` so Explorer, the Journal and the article use the same picture. Put additional views on the article only. Choose a recognizable landmark for each task. Check camera targets against `wiki_character_spawns`, verify the visible scene at full size and confirm directions and dialogue in the quest walkthrough. A spawn point alone cannot establish an entrance or a route.
 
 Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overview batch and `python wiki-dev/seed_landscapes.py --landmarks LANDMARK_DIRECTORY` for the article photographs. Each directory contains Azure and Stowaway folders with plan.json, result.jsonl and numbered PNG originals. Use the reviewed labels and order in seed_landscapes.py. The seeder checks the hashes before uploading to wiki-dev. Preview the two articles with preview_hubs.py and check both widths and image links with check_hubs.py.
+
+### Annotated zone maps
+
+Run `python wiki-dev/landmark_maps.py` to seed clean terrain from the interactive map's zoom 1 tiles before planning the local preview. The normal preview plan generates `Template:Zone landmarks` from the main database. Place `{{Zone landmarks|Azure}}` or `{{Zone landmarks|Stowaway}}` below the article's map heading within the zone-photos wrapper.
+
+In landmark_maps.py, BOUNDS gives the visible X/Z rectangle. Increasing Z points up, which can differ from compass north. POINTS lists four character placements linked to photo IDs and four usable transitions linked to destination articles. Use the up or down label offset for close neighbors. Keep the point on the actual spawn or transition. If changing the crop, use a fresh terrain filename and seed the matching image before applying the template. The seeder refuses to overwrite a different upload.
+
+Run check_hubs.py to check targets and marker spacing. Verify each photo jump with scripting disabled and compare the terrain to the coordinate view of the interactive map.

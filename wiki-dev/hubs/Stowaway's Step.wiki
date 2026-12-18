@@ -1,7 +1,7 @@
 {{Zone
 |title=Stowaway's Step
 |image=[[File:{{Zone photograph|Stowaway}}|thumb]]
-|imagecaption=The lighthouse and docks at dusk · [[#Gallery|Landmarks]]
+|imagecaption=The lighthouse and docks at dusk · [[#Gallery|Island map]]
 |type=Zone
 |level=
 |maplink={{MapLink|zone=Stowaway}}
@@ -20,14 +20,17 @@ __NOTOC__
 <templatestyles src="Reader drafts/styles.css" />
 <div class="zone-photos">
 <span id="Gallery"></span>
+==Island map==
+{{Zone landmarks|Stowaway}}
+
 ==Beyond the docks==
 <div class="zone-shots">
-<div>[[File:Erenshor Stowaway - Village.jpg|800px|alt=The village paths around the garden plots and well.]]<div>
+<div id="Village">[[File:Erenshor Stowaway - Village.jpg|800px|alt=The village paths around the garden plots and well.]]<div>
 '''The village''' · {{Coords|character:timothy allorn:stowaway:545.20:72.09:442.80}}
 
 Ask [[Timothy Allorn]] about the '''tomb''' to begin [[The Island Tomb]]. Take the stairs into the forest on the eastern edge of the island and follow the path to the entrance.
 </div></div>
-<div>[[File:Erenshor Stowaway - Coastal ruins.jpg|800px|alt=Open stone arches on a ledge overlooking the sea.]]<div>
+<div id="Coastal_ruins">[[File:Erenshor Stowaway - Coastal ruins.jpg|800px|alt=Open stone arches on a ledge overlooking the sea.]]<div>
 '''Coastal ruins''' · {{Coords|character:aragath swellsteer}}
 
 On the way to Plaxitheris, keep left and head down the slope. Visit between 11 pm and 4 am in game to find [[Aragath Swellsteer]] and start [[Aragath's Imprisonment]].
@@ -35,12 +38,12 @@ On the way to Plaxitheris, keep left and head down the slope. Visit between 11 p
 </div>
 ==Island bosses==
 <div class="zone-shots">
-<div>[[File:Erenshor Stowaway - Vevillo Polter.jpg|800px|alt=Vevillo in red beside a long table, a torch and stacked crates.]]<div>
+<div id="Vevillo_Polter">[[File:Erenshor Stowaway - Vevillo Polter.jpg|800px|alt=Vevillo in red beside a long table, a torch and stacked crates.]]<div>
 '''Vevillo Polter''' · Level 4 · {{Coords|character:vevillo polter}}
 
 Look for the torch and crates in the bandit hideout. Vevillo stands by the long table, below the level of the village.
 </div></div>
-<div>[[File:Erenshor Stowaway - Plaxitheris.jpg|800px|alt=Plaxitheris on a grassy ledge with a stone arch in the distance.]]<div>
+<div id="Plaxitheris">[[File:Erenshor Stowaway - Plaxitheris.jpg|800px|alt=Plaxitheris on a grassy ledge with a stone arch in the distance.]]<div>
 '''Plaxitheris''' · Level 7 · {{Coords|character:plaxitheris}}
 
 Go past Treven Pines' shop and through the stone arch to the northern cliffs. Take the [[Eye of Plaxitheris]] to Occuphage under the lighthouse for the repeatable [[Seaslimed Bracelet (Quest)|Seaslimed Bracelet]] quest.

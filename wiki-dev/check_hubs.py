@@ -27,6 +27,14 @@ def layout(page: Page, title: str) -> None:
                 raise AssertionError(f"Repeated landmark on {title}")
             expect(root.locator(".zone-shots a.new")).to_have_count(0)
             expect(root.locator('a[href*="Quests/Journal#' + zone + '"]')).to_have_count(1)
+            expect(root.locator(".lm-layout a.new")).to_have_count(0)
+            expect(root.locator(".lm-pin a")).to_have_count(8)
+            expect(root.locator(".lm-map img")).to_have_count(1)
+            links = root.locator(".lm-pin a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))")
+            if links != root.locator(".lm-key a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))"):
+                raise AssertionError(f"Marker and legend targets differ on {title}")
+            for target in links[:4]:
+                expect(root.locator(".zone-shots > " + target)).to_have_count(1)
             expect(root.locator("#Gallery")).to_have_count(1)
             if title == "Stowaway's_Step":
                 expect(root.locator("#Island_bosses")).to_have_count(1)
@@ -37,6 +45,17 @@ def layout(page: Page, title: str) -> None:
             expect(root.locator(f'img[src*="{primary}"]').first).to_be_attached()
     for width in (320, 390, 731, 993, 1109, 1191, 1440):
         page.set_viewport_size({"width": width, "height": 920})
+        if title in {"Port_Azure", "Stowaway's_Step"}:
+            valid = root.locator(".lm-map").evaluate("""el => {
+                const map = el.getBoundingClientRect();
+                const pins = [...el.querySelectorAll('.lm-pin a')].map(a => a.getBoundingClientRect());
+                return pins.every((a, i) => a.top >= map.top && a.bottom <= map.bottom &&
+                    a.left >= map.left && a.right <= map.right &&
+                    pins.slice(i+1).every(b => a.right + 3 <= b.left || b.right + 3 <= a.left ||
+                        a.bottom + 3 <= b.top || b.bottom + 3 <= a.top));
+            }""")
+            if not valid:
+                raise AssertionError(f"Overlapping or clipped markers on {title} at {width}px")
         overflow = root.evaluate("el => el.scrollWidth-el.clientWidth")
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")

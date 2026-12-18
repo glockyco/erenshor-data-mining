@@ -13,12 +13,12 @@ BOUNDS = {"Azure": (-32, 54, 418, 462), "Stowaway": (135, 230, 903, 878)}
 POINTS = {
     "Azure": [
         ("Dig site", "character:foreman hauck", "#Dig_site", "up"),
-        ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", ""),
+        ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", "up"),
         ("Furniture stall", "character:breena carpenter", "#Furniture_stall", ""),
         ("Lighthouse walk", "character:cerbantias flameward combined", "#Lighthouse_walk", "up"),
         ("Lost Cellar", "zoneline:azure:undercity:330.90:14.90:377.38", "Lost Cellar", "down"),
-        ("Vitheo's Rest · west", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", "down"),
-        ("Vitheo's Rest · east", "zoneline:azure:vitheosend:207.39:14.95:333.52", "Vitheo's Rest", ""),
+        ("Vitheo's Rest", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", "down"),
+        ("Vitheo's Rest", "zoneline:azure:vitheosend:207.39:14.95:333.52", "Vitheo's Rest", ""),
         ("Reliquary Hall", "zoneline:azure:reliquary:343.23:19.47:151.00", "Reliquary Hall", ""),
     ],
     "Stowaway": [
@@ -26,8 +26,8 @@ POINTS = {
         ("Coastal ruins", "character:aragath swellsteer", "#Coastal_ruins", ""),
         ("Vevillo Polter", "character:vevillo polter", "#Vevillo_Polter", ""),
         ("Plaxitheris", "character:plaxitheris", "#Plaxitheris", ""),
-        ("Island Tomb · east", "zoneline:stowaway:tutorial:809.72:19.36:645.26", "Island Tomb", ""),
-        ("Island Tomb · south", "zoneline:stowaway:tutorial:407.55:10.20:312.47", "Island Tomb", ""),
+        ("Island Tomb", "zoneline:stowaway:tutorial:809.72:19.36:645.26", "Island Tomb", ""),
+        ("Island Tomb", "zoneline:stowaway:tutorial:407.55:10.20:312.47", "Island Tomb", ""),
         ("Shivering Step", "zoneline:stowaway:shiveringstep:592.39:41.07:672.77", "Shivering Step", ""),
         ("Hidden Hills", "zoneline:stowaway:hidden:424.04:10.79:820.42", "Hidden Hills", ""),
     ],
@@ -63,7 +63,7 @@ def terrain(scene: str, output: Path) -> None:
 def render(db: sqlite3.Connection, scene: str) -> str:
     left, bottom, right, top = BOUNDS[scene]
     pins, keys = [], []
-    for mark, (label, key, target, offset) in zip("1234ABCD", POINTS[scene], strict=True):
+    for mark, (name, key, target, offset) in zip("1234ABCD", POINTS[scene], strict=True):
         query = (
             "SELECT x,z FROM wiki_character_spawns WHERE scene=? AND character_stable_key=?"
             if key.startswith("character:")
@@ -75,6 +75,9 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         x, z = points[0]
         if not (left < x < right and bottom < z < top):
             raise ValueError(f"{key} outside {scene} map")
+        label = name
+        if sum(item[2] == target for item in POINTS[scene]) > 1:
+            label += f" · X {x:.0f}"
         pos = f"left:{100 * (x - left) / (right - left):.3f}%;top:{100 * (top - z) / (top - bottom):.3f}%"
         kind = "photo" if mark.isdigit() else "exit"
         shift = f" lm-{offset}" if offset else ""

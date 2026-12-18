@@ -309,3 +309,31 @@
 .zone-photos .zone-shots img {display:block;width:100%;height:auto;}
 .zone-photos .zone-shots > div > div {font-size:.92em;color:#e3ddcf;margin-top:.45em;}
 @media (max-width:760px) { .zone-photos .zone-shots {grid-template-columns:1fr;} }
+
+/* Zone article maps */
+.zone-photos .lm-layout {display:grid;grid-template-columns:minmax(0,1fr) 13em;align-items:center;gap:1.4em;margin:1em 0 1.6em;}
+.zone-photos .lm-map {position:relative;line-height:0;border:1px solid #85703d;}
+.zone-photos .lm-map p {margin:0;line-height:0;}
+.zone-photos .lm-map img {width:100%;height:auto;display:block;}
+.zone-photos .lm-pin {position:absolute;}
+.zone-photos .lm-pin a,.zone-photos .lm-key span {display:inline-block;width:24px;height:24px;text-align:center;font:bold 14px/24px sans-serif;border-radius:50%;border:1px solid #ffeab0;background:#ffda74;color:#241e11;}
+.zone-photos .lm-pin a {position:absolute;left:-13px;top:-13px;box-shadow:0 0 0 2px #241e11,0 2px 6px #000;}
+.zone-photos .lm-pin.lm-exit a,.zone-photos .lm-key .lm-exit span {background:#143c3d;color:#bcfff2;border-color:#96ebdf;border-radius:4px;}
+.zone-photos .lm-pin a:hover,.zone-photos .lm-pin a:focus {background:white;color:black;outline:2px solid #fff;outline-offset:2px;}
+.zone-photos .lm-up a {top:-32px;}
+.zone-photos .lm-down a {top:6px;}
+.zone-photos .lm-up:before,.zone-photos .lm-down:before {content:"";position:absolute;left:-1px;width:2px;height:10px;bottom:-1px;background:white;box-shadow:0 0 2px black;}
+.zone-photos .lm-down:before {top:-1px;}
+.zone-photos .lm-hidden {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);}
+.zone-photos .lm-key strong {font: bold 1.18em Georgia,serif;display:block;margin-bottom:.3em;}
+.zone-photos .lm-key strong:nth-of-type(2) {margin-top:.7em;}
+.zone-photos .lm-key > div {display:flex;align-items:center;gap:.55em;padding:.2em 0;}
+.zone-photos .lm-key span {flex:none;}
+.zone-photos .zone-shots > div {scroll-margin-top:4em;}
+.zone-photos .zone-shots > div:target img {outline:2px solid #ffda74;}
+@media (max-width:1000px) {
+ .zone-photos .lm-layout {grid-template-columns:1fr;gap:.8em;}
+ .zone-photos .lm-key {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6em;font-size:.94em;}
+ .zone-photos .lm-key strong {grid-column:1/-1;}
+ .zone-photos .lm-key > div {gap:.35em;}
+}
