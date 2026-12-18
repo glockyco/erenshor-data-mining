@@ -20,6 +20,7 @@ WIKI = ROOT / "wiki"
 LANDMARKS = "Template:Zone landmarks"
 EXPLORER = "Module:Erenshor/ExplorerIndex"
 FILES = {
+    "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
     "Port Azure": HUBS / "Port Azure.wiki",
     "Stowaway's Step": HUBS / "Stowaway's Step.wiki",

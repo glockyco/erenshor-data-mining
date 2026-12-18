@@ -1,0 +1,12 @@
+<includeonly><div class="zg-lead">
+<div class="zg-view">[[File:{{Zone photograph|{{{scene}}}}}|1000px|alt={{{alt}}}]]</div>
+<div class="zg-start">
+<div class="zg-intro">{{{summary}}}</div>
+<div class="zg-task">[[File:{{{icon1}}} icon.png|48px|link=|alt=]]<div>{{{task1}}}</div></div>
+<div class="zg-task">[[File:{{{icon2}}} icon.png|48px|link=|alt=]]<div>{{{task2}}}</div></div>
+</div>
+</div>
+<div class="zg-nav"><span>[[#Gallery|{{{map}}}]]</span><span>[[Quests/Journal#{{PAGENAME}}|Quest journal]]</span>{{#if:{{{bosses|}}}|<span>[[#Island bosses|Island bosses]]</span>}}<span>[https://erenshor.compendiums.org/map?sel=zone%3A{{{scene}}} Interactive map]</span></div>
+{{#ifeq:{{NAMESPACENUMBER}}|0|[[Category:Zones]]}}</includeonly><noinclude>
+Use this opening for photographed outdoor zones with Reader drafts/styles.css. Supply the scene key, alt text, summary, two icon names without the icon.png suffix, two short tasks, and the map link label. Set bosses=yes when the article has an Island bosses section. Follow with the annotated map, four photographs in marker order and Zone directory with connections set to the same scene.
+</noinclude>

@@ -1,52 +1,40 @@
-{{Zone
-|title=Port Azure
-|image=[[File:{{Zone photograph|Azure}}|thumb]]
-|imagecaption=The outer wall · [[#Gallery|City map]]
-|type=Zone
-|level=
-|maplink={{MapLink|zone=Azure}}
-|connects=[[Bellwain Island]], [[Blacksalt Strand]], [[Faerie's Brake]], [[Lost Cellar]], [[Reliquary Hall]], [[Vitheo's Rest]]
-}}
-
 __NOTOC__
-'''Port Azure''' is a coastal city with shops inside the walls and a dig site outside the front gate. If you're heading to the [[Lost Cellar]], stop at the striped tent first to pick up [[Intel from the Lost Cellar]].
-
-==Dungeon entrances and bosses==
-Port Azure itself has no bosses. The [[Lost Cellar]] entrance is to the left of the front gate. Inside, look for the Spectral Torturer and the Spectral King's Guard.
-
-For the Apparition of Vitheo, enter [[Vitheo's Rest]] at X 35, Z 315 or X 207, Z 334.
-
-[[Quests/Journal#Port Azure|All Port Azure quests →]]
-
 <templatestyles src="Reader drafts/styles.css" />
 <div class="zone-photos">
-<span id="Gallery"></span>
-==City map==
+{{Zone overview
+|scene=Azure
+|alt=Port Azure's outer wall and beacon
+|summary=Port Azure is a coastal city with shops inside the walls. For boss encounters, head to the dungeons.
+|icon1=Aged Interrogation Note
+|task1='''[[Lost Cellar]]'''<br>Enter to the left of the front gate to find the Spectral Torturer and the Spectral King's Guard.
+|icon2=Key to Vitheo's Rest
+|task2='''[[Vitheo's Rest]]'''<br>Either entrance on the map leads to the dungeon where you can fight the Apparition of Vitheo.
+|map=City map
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
 {{Zone landmarks|Azure}}
-
-==Landmarks and quests==
+</div>
+<div class="zg-places">
 <div class="zone-shots">
-<div id="Dig_site">[[File:Erenshor Azure - Dig site.jpg|800px|alt=Blue and white striped tents beside a wooden wheel and piles of rock.]]<div>
-'''The dig site''' · {{Coords|character:foreman hauck}}
-
-Ask [[Foreman Hauck]] about the '''problem''', '''basement''' and '''prisoners'''. For [[Intel from the Lost Cellar]], bring him the [[Aged Interrogation Note]] dropped by Tortured Prisoners.
+<div id="Dig_site">[[File:Erenshor Azure - Dig site.jpg|480px|alt=Blue and white striped tents beside a wooden wheel and piles of rock.]]<div>
+<div class="zg-name">'''The dig site'''<small>{{Coords|character:foreman hauck}}</small></div>
+<p>Ask [[Foreman Hauck]] about the '''problem''', '''basement''' and '''prisoners'''. For [[Intel from the Lost Cellar]], bring him the [[Aged Interrogation Note]] dropped by Tortured Prisoners.</p>
 </div></div>
-<div id="Azure_Guard">[[File:Erenshor Azure - Captain Kilkay.jpg|800px|alt=Captain Kilkay on a paved walkway with iron railings and bunting.]]<div>
-'''Azure Guard''' · {{Coords|character:guard captain azure}}
-
-Ask [[Captain Kilkay]] about the '''Sivakayans''' to start [[Sivakayans in Port Azure]]. Equip the [[Watcher's Lens]] before traveling. The spectres you need never spawn in Port Azure.
+<div id="Azure_Guard">[[File:Erenshor Azure - Captain Kilkay.jpg|480px|alt=Captain Kilkay on a paved walkway with iron railings and bunting.]]<div>
+<div class="zg-name">'''Captain Kilkay'''<small>{{Coords|character:guard captain azure}}</small></div>
+<p>Ask [[Captain Kilkay]] about the '''Sivakayans''' to start [[Sivakayans in Port Azure]]. Equip the [[Watcher's Lens]] before traveling. The spectres you need never spawn in Port Azure.</p>
 </div></div>
-<div id="Furniture_stall">[[File:Erenshor Azure - Market stall.jpg|800px|alt=Chairs and a table under a blue canopy edged in gold.]]<div>
-'''Furniture stall''' · {{Coords|character:breena carpenter}}
-
-[[Breena Carpenter]] sells furniture. Look for the chairs on the red rug beneath the blue canopy.
+<div id="Furniture_stall">[[File:Erenshor Azure - Market stall.jpg|480px|alt=Chairs and a table under a blue canopy edged in gold.]]<div>
+<div class="zg-name">'''Furniture stall'''<small>{{Coords|character:breena carpenter}}</small></div>
+<p>[[Breena Carpenter]] sells furniture. Look for the chairs on the red rug beneath the blue canopy.</p>
 </div></div>
-<div id="Lighthouse_walk">[[File:Erenshor Azure - Lighthouse walk.jpg|800px|alt=Cerbantias on the waterfront beside a white building with stone steps.]]<div>
-'''By the lighthouse''' · {{Coords|character:cerbantias flameward combined}}
-
-Ask [[Cerbantias Flameward]] about his '''expeditions''' and the '''hunt''' to start [[Accessing the Ethereal Planes]]. Any class can ask, even though his greeting is for Arcanists.
+<div id="Lighthouse_walk">[[File:Erenshor Azure - Lighthouse walk.jpg|480px|alt=Cerbantias on the waterfront beside a white building with stone steps.]]<div>
+<div class="zg-name">'''By the lighthouse'''<small>{{Coords|character:cerbantias flameward combined}}</small></div>
+<p>Ask [[Cerbantias Flameward]] about his '''expeditions''' and the '''hunt''' to start [[Accessing the Ethereal Planes]]. Any class can ask, even though his greeting is for Arcanists.</p>
 </div></div>
 </div>
 </div>
-
-{{Zone Navbox}}
+</div>
+</div>
+{{Zone directory|connections=Azure}}

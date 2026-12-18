@@ -111,6 +111,9 @@ local function navigation(frame, scene, settings)
 	if #destinations > 0 then
 		root:tag("h2"):wikitext("Connected zones")
 		local list = root:tag("div"):addClass("zone-neighbors")
+		if #destinations % 3 == 0 then
+			list:addClass("zone-thirds")
+		end
 		for _, dest in ipairs(destinations) do
 			local cell = list:tag("div")
 			local config = settings[dest.key]

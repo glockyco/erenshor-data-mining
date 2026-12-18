@@ -10,7 +10,7 @@ from playwright.sync_api import Page, expect, sync_playwright
 def layout(page: Page, title: str) -> None:
     page.goto(f"/index.php/{title}")
     root = page.locator("#mw-content-text .mw-parser-output").first
-    expect(root.locator("aside, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
+    expect(root.locator("aside, .zone-photos, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
     if title in {"Zones", "Classes", "Quests"}:
         duplicates = root.locator(".eh-hub [id]").evaluate_all(
@@ -20,7 +20,11 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
     for zone, primary in [("Port_Azure", "The_outer_wall"), ("Stowaway's_Step", "Lighthouse_at_dusk")]:
         if title == zone:
-            expect(root.locator(f'aside img[src*="{primary}"]')).to_have_count(1)
+            expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
+            expect(root.locator(".zone-links a.new, .zg-lead a.new, .zg-nav a.new")).to_have_count(0)
+            neighbors = root.locator(".zone-neighbors a").all_text_contents()
+            if len(set(neighbors)) != (4 if zone == "Stowaway's_Step" else 6) or len(neighbors) != len(set(neighbors)):
+                raise AssertionError(f"Unexpected connections for {zone}: {neighbors}")
             photos = root.locator('.zone-shots a[href*="File:"] img')
             expect(photos).to_have_count(4)
             if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != 4:
@@ -59,6 +63,18 @@ def layout(page: Page, title: str) -> None:
         overflow = root.evaluate("el => el.scrollWidth-el.clientWidth")
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")
+    if title in {"Port_Azure", "Stowaway's_Step"}:
+        pin = root.locator(".lm-pin a").first
+        tip = root.locator(".lm-map .ex-tip")
+        pin.hover()
+        expect(tip).to_be_visible()
+        expect(tip).to_contain_text(pin.locator(".lm-hidden").inner_text().strip())
+        page.mouse.move(0, 0)
+        expect(tip).to_be_hidden()
+        pin.focus()
+        expect(tip).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(tip).to_be_hidden()
     print("PASS layout", title)
 
 

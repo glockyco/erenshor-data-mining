@@ -73,8 +73,16 @@ Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overvi
 
 ### Annotated zone maps
 
-Run `python wiki-dev/landmark_maps.py` to seed clean terrain from the interactive map's zoom 1 tiles before planning the local preview. The normal preview plan generates `Template:Zone landmarks` from the main database. Place `{{Zone landmarks|Azure}}` or `{{Zone landmarks|Stowaway}}` below the article's map heading within the zone-photos wrapper.
+Run `python wiki-dev/landmark_maps.py` to seed clean terrain from the interactive map's zoom 1 tiles before planning the local preview. The normal preview plan generates `Template:Zone landmarks` from the main database. Place `{{Zone landmarks|Azure}}` or `{{Zone landmarks|Stowaway}}` inside zg-chart, beside the numbered points of interest in zg-places.
 
 In landmark_maps.py, BOUNDS gives the visible X/Z rectangle. Increasing Z points up, which can differ from compass north. POINTS lists four character placements linked to photo IDs and four usable transitions linked to destination articles. Use the up or down label offset for close neighbors. Keep the point on the actual spawn or transition. If changing the crop, use a fresh terrain filename and seed the matching image before applying the template. The seeder refuses to overwrite a different upload.
 
 Run check_hubs.py to check targets and marker spacing. Verify each photo jump with scripting disabled and compare the terrain to the coordinate view of the interactive map.
+
+### Reviewing a zone article
+
+The two pilot articles use `Template:Zone overview` for the opening photograph, two tasks and navigation. Use real item icons and keep the first lines focused on what a player can do here. Keep the four photo entries in the same order as the numbered map links. Name each photo target after the landmark so bookmarks survive a reorder. The map and Explorer share tooltip positioning. The visible legend and native links must also work without scripts.
+
+At the end, `{{Zone directory|connections=Azure}}` or `{{Zone directory|connections=Stowaway}}` lists linked destinations from the zone export. This includes gated routes. Multiple entrances to one place share a single footer link. The four directory shortcuts point to the existing Explorer sections.
+
+Review the whole page at desktop and phone widths. Follow the journal link into the correct zone, return to the article, and use All zones to find it again in Explorer. Check that the selected overview photo matches in all three views.
