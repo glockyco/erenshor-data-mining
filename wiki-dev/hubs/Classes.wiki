@@ -1,0 +1,108 @@
+__NOTOC__
+<templatestyles src="Player hubs/styles.css" />
+<div class="eh-hub eh-classes">
+<div class="eh-nav">[[Stats]] · [[Ability Books|Ability books]] · [[Proficiencies]] · [[Leveling]] · [[Ascension Skills|Ascension skills]]</div>
+<div class="eh-row eh-class" id="Arcanist">
+<div class="eh-portrait">[[File:Class-icon-arcanist.png|76px|link=Arcanist|alt=Arcanist]]</div>
+<div class="eh-style">
+<h2>[[Arcanist]]</h2>
+'''Ranged magic''' · Cast a wide range of spells in [[Armor|cloth armor]] and keep enemies out of melee range.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Intelligence · Wisdom · Charisma
+
+[[Arcanist#Abilities and Spells|Abilities]] · [[Arcanist#Starting gear|Starting gear]]
+</div>
+</div>
+<div class="eh-row eh-class" id="Bard">
+<div class="eh-portrait">[[File:Class-icon-bard.png|76px|link=Bard|alt=Bard]]</div>
+<div class="eh-style">
+<h2>[[Bard]]</h2>
+'''Songs and melee''' · Play an offhand instrument between melee attacks. Combine [[Bard#Songs|notes and chords]] to heal, support allies or deal damage.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Charisma · Dexterity
+
+[[Bard#Abilities and Spells|Abilities]] · [[Bard#Starting gear|Starting gear]]
+</div>
+</div>
+<div class="eh-row eh-class" id="Druid">
+<div class="eh-portrait">[[File:Class-icon-druid.png|76px|link=Druid|alt=Druid]]</div>
+<div class="eh-style">
+<h2>[[Druid]]</h2>
+'''Nature magic''' · Draw on the forces of life and death to heal allies and harm enemies.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Intelligence · Wisdom · Charisma
+
+[[Druid#Abilities and Spells|Abilities]] · [[Druid#Starting gear|Starting gear]]
+</div>
+</div>
+<div class="eh-row eh-class" id="Paladin">
+<div class="eh-portrait">[[File:Class-icon-paladin.png|76px|link=Paladin|alt=Paladin]]</div>
+<div class="eh-style">
+<h2>[[Paladin]]</h2>
+'''Heavy armor''' · Combine weapon attacks with Solunarian magic of the Day and Night to stay in the fight.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Strength · Agility · Endurance
+
+[[Paladin#Abilities and Spells|Abilities]] · [[Paladin#Starting Gear|Starting gear]]
+</div>
+</div>
+<div class="eh-row eh-class" id="Reaver">
+<div class="eh-portrait">[[File:Class-icon-reaver.png|76px|link=Reaver|alt=Reaver]]</div>
+<div class="eh-style">
+<h2>[[Reaver]]</h2>
+'''Combat stances''' · Switch stances as the fight changes to absorb heavy hits or deal them.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Strength · Intelligence · Agility
+
+[[Reaver#Abilities and Spells|Abilities]] · [[Reaver#Starting gear|Starting gear]]
+</div>
+</div>
+<div class="eh-row eh-class" id="Stormcaller">
+<div class="eh-portrait">[[File:Class-icon-stormcaller.png|76px|link=Stormcaller|alt=Stormcaller]]</div>
+<div class="eh-style">
+<h2>[[Stormcaller]]</h2>
+'''Bows and lightning''' · Imbue arrows with lightning and use bow skills to inflict status effects.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Intelligence · Strength · Dexterity
+
+[[Stormcaller#Abilities and Spells|Abilities]] · [[Stormcaller#Starting gear|Starting gear]]
+</div>
+</div>
+<div class="eh-row eh-class" id="Windblade">
+<div class="eh-portrait">[[File:Class-icon-windblade.png|76px|link=Windblade|alt=Windblade]]</div>
+<div class="eh-style">
+<h2>[[Windblade]]</h2>
+'''Melee and sustain''' · Wear light armor, recover health by dealing damage and disrupt enemy abilities.
+</div>
+<div class="eh-focus">
+'''Stat priorities'''
+
+Strength · Dexterity · Intelligence
+
+[[Windblade#Abilities and Spells|Abilities]] · [[Windblade#Starting gear|Starting gear]]
+</div>
+</div>
+<div id="Additional_Details">
+<h2>Specialization</h2>
+[[Proficiencies]] let you specialize further. See [[Ascension Skills|ascension skills]] for late-game progression or [[Class Roles in the Planar March Raid|compare roles in the Planar March raid]].
+</div>
+</div>
+[[Category:Classes]]

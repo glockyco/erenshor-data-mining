@@ -32,3 +32,18 @@
  .eh-hub .eh-art img {height:3.3em;}
  .eh-hub .eh-title {flex-basis:7em;}
 }
+.eh-hub .eh-class {gap:1.25em; padding:1.1em 0;}
+.eh-hub .eh-class h2 {border:0; margin:0 0 .24em; padding:0; font-size:1.55em;}
+.eh-hub .eh-style {flex:2 1 14em;}
+.eh-hub .eh-focus {flex:1 1 13em;}
+.eh-hub .eh-focus p {margin:.2em 0;}
+.eh-hub .eh-portrait img {width:4.7em; height:auto;}
+.eh-hub button[aria-pressed="true"] {box-shadow:inset 0 -3px #dca632; font-weight:bold;}
+.eh-hub .eh-pair {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr)); gap:1.6em;}
+.eh-hub .eh-pair .eh-class {display:flex;flex-direction:column;align-items:start;gap:.5em;}
+.eh-hub .eh-pair .eh-style,.eh-hub .eh-pair .eh-focus {flex-basis:auto;}
+@media (max-width: 600px) {
+ .eh-hub .eh-portrait img {width:3.5em;}
+ .eh-hub .eh-class {gap:.6em;align-items:start;}
+ .eh-hub .eh-style {flex-basis:11em;}
+}
