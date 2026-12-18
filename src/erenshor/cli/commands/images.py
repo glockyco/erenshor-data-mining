@@ -858,11 +858,17 @@ def zone_capture(ctx: typer.Context, manifest: Path, output: Path) -> None:
 
 
 @zones_app.command("review")
-def zone_review(ctx: typer.Context, directory: Path, portable: bool = False) -> None:
+def zone_review(
+    ctx: typer.Context,
+    directory: Path,
+    portable: bool = False,
+    picks: Path | None = None,
+    comparisons: Path | None = None,
+) -> None:
     """Compare frames, check thumbnail crops and save a selection locally."""
     from erenshor.application.capture.landscape_review import review
 
-    page = review(directory, originals=not portable)
+    page = review(directory, originals=not portable, picks=picks, comparisons=comparisons)
     target = directory / "review.html"
     if not ctx.obj.dry_run:
         target.write_text(page, encoding="utf-8")
