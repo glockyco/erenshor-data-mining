@@ -70,10 +70,23 @@ def layout(page: Page, title: str) -> None:
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")
     if title in {"Port_Azure", "Stowaway's_Step"}:
-        pin = root.locator(".lm-photo.lm-pin a").first
+        pin = (
+            root.locator('.lm-pin a[href="#Azure_Guard"]')
+            if title == "Port_Azure"
+            else root.locator(".lm-photo.lm-pin a").first
+        )
         tip = root.locator(".lm-map .ex-tip")
         pin.hover()
         expect(tip).to_be_visible()
+        clearance = pin.evaluate("""el => {
+            const a = el.getBoundingClientRect();
+            const b = el.closest('.lm-map').querySelector('.ex-tip').getBoundingClientRect();
+            const style = getComputedStyle(el);
+            return Math.max(a.left-b.right, b.left-a.right, a.top-b.bottom, b.top-a.bottom)
+                - parseFloat(style.outlineOffset) - parseFloat(style.outlineWidth);
+        }""")
+        if clearance < 9:
+            raise AssertionError(f"Only {clearance}px between the outlined marker and tooltip on {title}")
         expect(tip).to_contain_text(pin.locator(".lm-hidden").inner_text().strip())
         page.mouse.move(0, 0)
         expect(tip).to_be_hidden()

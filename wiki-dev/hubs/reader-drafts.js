@@ -1,10 +1,13 @@
 ( function () {
  'use strict';
  function placeTip( pin, tip, chart, scroll, selector ) {
+  // Leave 10px of air beyond the 4px hover outline.
+  const gap = 14;
   const w = tip.offsetWidth, h = tip.offsetHeight;
   const bounds = chart.getBoundingClientRect();
+  const originX = bounds.left + chart.clientLeft, originY = bounds.top + chart.clientTop;
   const rect = pin.getBoundingClientRect();
-  const x = rect.left - bounds.left, y = rect.top - bounds.top;
+  const x = rect.left - originX, y = rect.top - originY;
   const cx = x + ( pin.offsetWidth - w ) / 2;
   const cy = y + ( pin.offsetHeight - h ) / 2;
   const left = scroll.scrollLeft + 4, top = scroll.scrollTop + 4;
@@ -13,15 +16,17 @@
   const nearby = Array.from( chart.querySelectorAll( selector ) );
   let best = Infinity, position;
   for ( const [ px, py ] of [
-   [ cx, y - h - 7 ], [ cx, y + pin.offsetHeight + 7 ],
-   [ x + pin.offsetWidth + 7, cy ], [ x - w - 7, cy ]
+   [ cx, y - h - gap ], [ cx, y + pin.offsetHeight + gap ],
+   [ x + pin.offsetWidth + gap, cy ], [ x - w - gap, cy ]
   ] ) {
    const a = Math.max( left, Math.min( right, px ) );
    const b = Math.max( top, Math.min( bottom, py ) );
+   // Clamping at the map edge can push a candidate back against its marker.
+   if ( Math.max( x - a - w, a - x - pin.offsetWidth, y - b - h, b - y - pin.offsetHeight ) < gap - 0.5 ) continue;
    let overlap = 0;
    for ( const other of nearby ) {
     const obstacle = other.getBoundingClientRect();
-    const ox = obstacle.left - bounds.left, oy = obstacle.top - bounds.top;
+    const ox = obstacle.left - originX, oy = obstacle.top - originY;
     const dx = Math.min( a + w, ox + other.offsetWidth ) - Math.max( a, ox );
     const dy = Math.min( b + h, oy + other.offsetHeight ) - Math.max( b, oy );
     if ( dx > 0 && dy > 0 ) overlap += other === pin ? Infinity : dx * dy;
