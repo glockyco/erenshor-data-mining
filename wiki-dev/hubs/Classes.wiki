@@ -2,7 +2,7 @@ __NOTOC__
 <templatestyles src="Player hubs/styles.css" />
 <div class="eh-hub eh-classes">
 <div class="eh-nav">[[Stats]] · [[Ability Books|Ability books]] · [[Proficiencies]] · [[Leveling]] · [[Ascension Skills|Ascension skills]]</div>
-<div class="eh-row eh-class" id="Arcanist">
+<div class="eh-row eh-class" data-class="Arcanist">
 <div class="eh-portrait">[[File:Class-icon-arcanist.png|76px|link=Arcanist|alt=Arcanist]]</div>
 <div class="eh-style">
 <h2>[[Arcanist]]</h2>
@@ -16,7 +16,7 @@ Intelligence · Wisdom · Charisma
 [[Arcanist#Abilities and Spells|Abilities]] · [[Arcanist#Starting gear|Starting gear]]
 </div>
 </div>
-<div class="eh-row eh-class" id="Bard">
+<div class="eh-row eh-class" data-class="Bard">
 <div class="eh-portrait">[[File:Class-icon-bard.png|76px|link=Bard|alt=Bard]]</div>
 <div class="eh-style">
 <h2>[[Bard]]</h2>
@@ -30,7 +30,7 @@ Charisma · Dexterity
 [[Bard#Abilities and Spells|Abilities]] · [[Bard#Starting gear|Starting gear]]
 </div>
 </div>
-<div class="eh-row eh-class" id="Druid">
+<div class="eh-row eh-class" data-class="Druid">
 <div class="eh-portrait">[[File:Class-icon-druid.png|76px|link=Druid|alt=Druid]]</div>
 <div class="eh-style">
 <h2>[[Druid]]</h2>
@@ -44,7 +44,7 @@ Intelligence · Wisdom · Charisma
 [[Druid#Abilities and Spells|Abilities]] · [[Druid#Starting gear|Starting gear]]
 </div>
 </div>
-<div class="eh-row eh-class" id="Paladin">
+<div class="eh-row eh-class" data-class="Paladin">
 <div class="eh-portrait">[[File:Class-icon-paladin.png|76px|link=Paladin|alt=Paladin]]</div>
 <div class="eh-style">
 <h2>[[Paladin]]</h2>
@@ -58,7 +58,7 @@ Strength · Agility · Endurance
 [[Paladin#Abilities and Spells|Abilities]] · [[Paladin#Starting Gear|Starting gear]]
 </div>
 </div>
-<div class="eh-row eh-class" id="Reaver">
+<div class="eh-row eh-class" data-class="Reaver">
 <div class="eh-portrait">[[File:Class-icon-reaver.png|76px|link=Reaver|alt=Reaver]]</div>
 <div class="eh-style">
 <h2>[[Reaver]]</h2>
@@ -72,7 +72,7 @@ Strength · Intelligence · Agility
 [[Reaver#Abilities and Spells|Abilities]] · [[Reaver#Starting gear|Starting gear]]
 </div>
 </div>
-<div class="eh-row eh-class" id="Stormcaller">
+<div class="eh-row eh-class" data-class="Stormcaller">
 <div class="eh-portrait">[[File:Class-icon-stormcaller.png|76px|link=Stormcaller|alt=Stormcaller]]</div>
 <div class="eh-style">
 <h2>[[Stormcaller]]</h2>
@@ -86,7 +86,7 @@ Intelligence · Strength · Dexterity
 [[Stormcaller#Abilities and Spells|Abilities]] · [[Stormcaller#Starting gear|Starting gear]]
 </div>
 </div>
-<div class="eh-row eh-class" id="Windblade">
+<div class="eh-row eh-class" data-class="Windblade">
 <div class="eh-portrait">[[File:Class-icon-windblade.png|76px|link=Windblade|alt=Windblade]]</div>
 <div class="eh-style">
 <h2>[[Windblade]]</h2>

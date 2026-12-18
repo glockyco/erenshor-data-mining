@@ -260,4 +260,126 @@ function p.list(frame)
 	return p.render(Args.parentArgs(frame))
 end
 
+-- Editors group quests by page. One page can represent several resources.
+local function indexEntry(group, key, rows, anchor)
+	local starts, results, seen = {}, {}, {}
+	local repeatable = false
+	for _, variant in ipairs(rows) do
+		if variant.type == "variant" then
+			for _, start in ipairs(uniqueRoutes(rows, "acquisition", variant.variant)) do
+				if start.source and not seen[start.source.key] then
+					seen[start.source.key] = true
+					table.insert(starts, entity(start.sourceKind, start.source))
+				end
+			end
+			for _, finish in ipairs(uniqueRoutes(rows, "completion", variant.variant)) do
+				local reward = rewards(variant, finish)
+				if not seen[reward] then
+					table.insert(results, reward)
+					seen[reward] = true
+				end
+				if finish.method == "item_turnin" and variant.repeatable then
+					repeatable = true
+				end
+			end
+		end
+	end
+	local row = group
+		:tag("div")
+		:addClass("eh-row eh-quest")
+		:attr("data-repeat", repeatable and "yes" or "no")
+	if anchor then
+		row:attr("id", anchor)
+	end
+	local title = row:tag("div"):addClass("eh-title")
+	title:tag("strong"):wikitext(Link.render({ kind = "quest", stablekey = key }))
+	if repeatable then
+		title:tag("small"):wikitext("Repeatable")
+	end
+	if #starts > 0 then
+		title:tag("span"):addClass("eh-source"):wikitext("From " .. table.concat(starts, " or "))
+	end
+	row:tag("div")
+		:addClass("eh-rewards")
+		:wikitext(#results == 0 and "—" or table.concat(results, "<br>or "))
+end
+
+function p.directory(frame)
+	local data = mw.loadData("Module:Erenshor/Data/Quests")
+	local pages, used = {}, {}
+	for key in pairs(data) do
+		local page = Link.resolve("quest", { stablekey = key }).page
+		pages[page] = pages[page] or {}
+		table.insert(pages[page], key)
+	end
+	for _, keys in pairs(pages) do
+		table.sort(keys)
+	end
+	local root = mw.html.create("div")
+	local function section(name)
+		local group = root:tag("div"):addClass("eh-group")
+		local heading = group:tag("h2")
+		local target = name:gsub(" %(3%)$", ""):gsub("Stowaway's Step · ", "")
+		if name == "Shivering Step" then
+			heading:tag("span"):attr("id", "Event_Quests")
+		end
+		if name == "Stowaway's Step · Docks" then
+			heading:tag("span"):attr("id", "Stowaway's_Step")
+		end
+		if name:find(" · ") then
+			heading:tag("span"):attr("id", target)
+		end
+		if target == "Duskenlight Coast" then
+			target = "The Duskenlight Coast"
+		end
+		if target == "Raid Quests" then
+			group:attr("id", "Raid_Quests")
+			heading:wikitext("[[Raids|Raid quests]]")
+		elseif target == "Other quests" or target == "Island" then
+			heading:wikitext(name)
+		else
+			heading:wikitext("[[" .. target .. "|" .. name .. "]]")
+		end
+		return group
+	end
+	for _, arg in ipairs(frame.args) do
+		local group, anchor
+		for line in mw.text.gsplit(arg, "\n", true) do
+			local page = mw.text.trim(line)
+			if page ~= "" then
+				if not group then
+					group = section(page)
+				elseif page:sub(1, 1) == "@" then
+					anchor = page:sub(2)
+				elseif pages[page] then
+					for _, key in ipairs(pages[page]) do
+						indexEntry(group, key, data[key], anchor)
+						anchor = nil
+					end
+					used[page] = true
+				else
+					group
+						:tag("div")
+						:addClass("eh-row")
+						:wikitext(message("Check quest title: " .. page))
+				end
+			end
+		end
+	end
+	local other = {}
+	for page in pairs(pages) do
+		if not used[page] then
+			table.insert(other, page)
+		end
+	end
+	table.sort(other)
+	local group = section("Other quests")
+	for _, page in ipairs(other) do
+		for _, key in ipairs(pages[page]) do
+			indexEntry(group, key, data[key])
+		end
+	end
+	return tostring(root)
+end
+
 return p

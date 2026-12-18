@@ -22,7 +22,7 @@
    list.append( row );
    const btn = document.createElement( 'button' );
    btn.type = 'button';
-   btn.textContent = row.id;
+   btn.textContent = row.dataset.class;
    btn.onclick = () => {
     if ( selected.has( row ) ) selected.delete( row );
     else selected.add( row );
@@ -76,22 +76,29 @@
     row, text: ( row.textContent + ' ' + group.querySelector( 'h2' ).textContent ).toLowerCase()
    } ) )
   } ) );
+  const area = document.createElement( 'select' );
+  if ( !zones ) {
+   area.setAttribute( 'aria-label', 'Quest area' );
+   area.add( new Option( 'All areas', '' ) );
+   groups.forEach( ( { group }, i ) => area.add( new Option( group.querySelector( 'h2' ).textContent, String( i ) ) ) );
+   form.insertBefore( area, query );
+  }
   function update() {
    const terms = query.value.trim().toLowerCase().split( /\s+/ );
    if ( stats ) root.querySelectorAll( '.eh-bounds' ).forEach( el => { el.hidden = !stats.checked; } );
    let total = 0;
    root.classList.toggle( 'eh-compact', compact.checked );
-   groups.forEach( ( { group, rows } ) => {
+   groups.forEach( ( { group, rows }, index ) => {
     const before = total;
     rows.forEach( ( { row, text } ) => {
      const d = row.dataset, level = filter.valueAsNumber;
      const pass = zones ? !filter.value || d.scales === 'yes' || ( level >= Number( d.min ) && level <= Number( d.max ) ) : !filter.checked || d.repeat === 'yes';
-     row.hidden = !pass || !terms.every( t => text.includes( t ) );
+     row.hidden = ( area.value !== '' && Number( area.value ) !== index ) || !pass || !terms.every( t => text.includes( t ) );
      if ( !row.hidden ) total++;
     } );
     group.hidden = total === before;
    } );
-   count.textContent = total ? total + ( zones ? ' zone' : ' quest' ) + ( total === 1 ? '' : 's' ) : 'No matches. Try resetting the filters.';
+   count.textContent = total ? total + ( zones ? ' zone' : ' listing' ) + ( total === 1 ? '' : 's' ) : 'No matches. Try resetting the filters.';
   }
   form.onsubmit = e => e.preventDefault();
   form.oninput = update;

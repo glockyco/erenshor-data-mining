@@ -81,7 +81,10 @@ function p.zones(frame)
 			local u, v = a.s.levelMax or math.huge, b.s.levelMax or math.huge
 			return u < v or u == v and a.key < b.key
 		end)
-		local group = root:tag("div"):addClass("eh-group"):attr("id", section[2]:gsub(" ", "_"))
+		local group = root:tag("div"):addClass("eh-group")
+		if section[2] ~= section[3] then
+			group:attr("id", (section[2]:gsub(" ", "_")))
+		end
 		group:tag("h2"):wikitext(section[3])
 		for _, zone in ipairs(list) do
 			local s, key = zone.s, zone.key

@@ -47,3 +47,7 @@
  .eh-hub .eh-class {gap:.6em;align-items:start;}
  .eh-hub .eh-style {flex-basis:11em;}
 }
+.eh-hub .eh-quest .eh-title {flex:3 1 16em;}
+.eh-hub .eh-rewards {flex:2 1 11em;}
+.eh-hub .eh-compact .eh-source {display:none;}
+.eh-hub .eh-quest .eh-title strong {font-size:1.04em;}

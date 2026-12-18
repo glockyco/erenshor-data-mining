@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 FILES = {
+    "Module:Erenshor/QuestList": WIKI / "modules/Erenshor/QuestList.lua",
+    "Quests": HUBS / "Quests.wiki",
     "Classes": HUBS / "Classes.wiki",
     "MediaWiki:Gadget-hub-filters.js": WIKI / "gadgets/hub-filters.js",
     "Module:Erenshor/Atlas": WIKI / "modules/Erenshor/Atlas.lua",
