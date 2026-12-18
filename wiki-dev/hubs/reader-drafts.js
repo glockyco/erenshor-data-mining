@@ -19,11 +19,11 @@
   const count = document.createElement( 'output' );
   count.setAttribute( 'aria-live', 'polite' );
   target.before( bar );
-  function bind( update ) {
+  function bind( update, preserveFilters ) {
    bar.append( reset, count );
    bar.oninput = update;
    bar.onreset = () => setTimeout( update, 0 );
-   root.querySelectorAll( '.rd-nav a' ).forEach( a => {
+   if ( !preserveFilters ) root.querySelectorAll( '.rd-nav a' ).forEach( a => {
     if ( a.hash && a.pathname === location.pathname ) a.addEventListener( 'click', () => {
      bar.reset();
      update();
@@ -42,6 +42,8 @@
   region.setAttribute( 'aria-label', 'Browse an area' );
   region.add( new Option( 'All areas', 'List_of_Quests' ) );
   ui.bar.append( region );
+  region.add( new Option( 'Events', 'Event_Quests' ) );
+  region.add( new Option( 'Raids', 'Raid_Quests' ) );
   function toggle( name ) {
    const box = ui.input( 'checkbox', name );
    const label = document.createElement( 'label' );
@@ -69,8 +71,12 @@
   region.oninput = e => e.stopPropagation();
   region.onchange = () => {
    location.hash = region.value;
-   navigate();
   };
+  const broaden = document.createElement( 'button' );
+  broaden.type = 'button';
+  broaden.textContent = 'Search all areas';
+  broaden.onclick = () => { location.hash = 'List_of_Quests'; };
+  ui.bar.after( broaden );
   function update() {
    const words = normalize( ui.query.value ).split( ' ' ).filter( Boolean );
    const filter = words.length || repeat.checked || prize.checked;
@@ -80,12 +86,12 @@
    const selected = target && root.contains( target ) && target.closest( '.jr-panel' );
    const category = id === 'Event_Quests' || id === 'Raid_Quests';
    areas.hidden = Boolean( filter || selected || category );
-   region.selectedIndex = 0;
+   region.value = category ? id : 'List_of_Quests';
    let total = 0;
    for ( const group of groups ) {
     const { panel, rows } = group;
-    if ( !filter && panel === selected ) region.value = group.id;
-    const visible = filter || ( category ? panel.dataset.category === id : panel === selected );
+    if ( !category && panel === selected ) region.value = group.id;
+    const visible = category ? panel.dataset.category === id : selected ? panel === selected : filter;
     const before = total;
     for ( const { row, text, clues, hint } of rows ) {
      const missing = words.filter( word => !text.includes( word ) );
@@ -97,14 +103,12 @@
     }
     panel.hidden = before === total;
    }
+   broaden.hidden = !filter || !( selected || category );
    ui.count.textContent = areas.hidden ?
     ( total ? total + ( total === 1 ? ' listing' : ' listings' ) : 'No matches' ) : groups.length + ' areas';
   }
-  ui.bind( update );
+  ui.bind( update, true );
   function navigate() {
-   ui.query.value = '';
-   repeat.checked = false;
-   prize.checked = false;
    update();
    const anchor = Array.from( root.querySelectorAll( '.jr-anchor' ) ).find( el => '#' + el.id === location.hash );
    ( anchor || root ).scrollIntoView( { block: 'start' } );
