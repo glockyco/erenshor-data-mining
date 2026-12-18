@@ -97,3 +97,15 @@
 .jr .jr-tools label input {vertical-align:middle;}
 .jr .jr-tools input[type="search"] {flex-basis:16em;}
 .jr .jr-areas .jr-area a:focus-visible:after {outline:2px solid currentColor;}
+
+.rd .rd-class {display:grid;grid-template-columns:4.7em 13em 1fr;align-items:center;gap:1em;padding:1em 0;border-bottom:1px solid rgba(160,144,115,.32);}
+.rd .rd-class img {display:block;width:100%;height:auto;}
+.rd .rd-class h2 {margin:0;border:0;padding:0;line-height:1.35;}
+.rd .rd-trait div {margin-top:.25em;font-size:.95em;}
+@media (max-width:1130px) {
+ .rd .rd-class {grid-template-columns:4em 1fr;gap:.45em 1em;}
+ .rd .rd-trait {grid-column:2;}
+}
+@media (max-width:600px) {
+ .rd .rd-trait {grid-column:1 / -1;}
+}
