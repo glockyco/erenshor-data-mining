@@ -20,6 +20,7 @@
 .rd .rd-thumb img {display:block;width:68px;height:36px;object-fit:cover;}
 .rd .rd-thumb {flex:none;}
 .rd .rd-label a {font-weight:bold;}
+.rd .rd-label small {display:block;line-height:1.2;}
 .rd [hidden] {display:none;}
 @media (max-width:640px) {
  .rd .rd-label {gap:.4em;}
@@ -29,7 +30,6 @@
  .rd .rd-zones th:nth-child(2) {width:26%;}
  .rd .rd-zones th:last-child {width:16%;}
  .rd .rd-zones th {font-size:.85em;}
- .rd .rd-label small {display:block;}
 }
 .rd .rd-zones th:nth-child(2) {width:20%;}
 .rd .rd-zones td:nth-child(3),.rd .rd-zones td:nth-child(4) {width:13%;}
