@@ -31,7 +31,11 @@ def outcomes(page: Page, row: str, rewards: str) -> None:
         ("Journeyman: Shards to Stones", "Planar Stone"),
         ("Lighting the Nighthollow Candle", "Nighthollow Candle"),
     ):
-        result = page.locator(row).filter(has_text=quest).locator(rewards)
+        result = (
+            page.locator(row)
+            .filter(has=page.locator(".jr-name,.eh-title strong").filter(has_text=quest))
+            .locator(rewards)
+        )
         expect(result.get_by_text(prize, exact=True)).to_have_count(1)
         expect(result).not_to_contain_text("or ")
     expect(page.get_by_text("Older quest names", exact=True)).to_have_count(0)
@@ -47,20 +51,65 @@ def journal(page: Page) -> None:
     expect(panels).to_have_count(1)
     expect(panels.locator(".jr-face img").first).to_be_visible()
     field = page.locator(".jr-tools input[type=search]")
+    rows = page.locator(".jr-row:visible")
+    region = page.locator(".jr-tools select")
+    expect(page.locator(".jr-next a.new")).to_have_count(0)
+    expect(page.locator(".jr-next a").first).to_have_text("Passage off the Island")
     field.fill("bear meat")
-    expect(page.locator(".jr-row:visible").first).to_contain_text("Bear Meat for Fredrick")
+    expect(rows).to_have_count(0)
+    page.locator(".jr-broaden").click()
+    expect(rows.first).to_contain_text("Bear Meat for Fredrick")
+    expect(field).to_have_value("bear meat")
     field.fill("unlit nighthollow")
-    expect(page.locator(".jr-row:visible").filter(has_text="Lighting the Nighthollow Candle")).to_have_count(1)
+    expect(
+        rows.filter(has=page.locator(".jr-name").filter(has_text="Lighting the Nighthollow Candle")).locator(
+            ".jr-match"
+        )
+    ).to_contain_text("Required")
+    expect(
+        rows.filter(has=page.locator(".jr-name").filter(has_text="Recovering the Nighthollow Candle")).locator(
+            ".jr-match"
+        )
+    ).to_contain_text("Reward")
     field.fill("belt alice")
-    expect(page.locator(".jr-row:visible").first).to_contain_text("Alice Hewer")
+    expect(rows.first).to_contain_text("Alice Hewer")
+    expect(page.locator(".jr-suggestions img").first).to_be_visible()
+    field.press("ArrowDown")
+    expect(page.locator(".jr-suggestions [aria-selected=true]")).to_contain_text("Alice Hewer")
+    field.press("Escape")
+    expect(page.locator(".jr-suggestions")).to_be_hidden()
+    field.fill("shards to stones")
+    expect(
+        rows.filter(has=page.locator(".jr-name").filter(has_text="Journeyman")).locator(".jr-action")
+    ).to_contain_text("10 ×")
+    expect(
+        rows.filter(has=page.locator(".jr-name").filter(has_text="Apprentice")).locator(".jr-action")
+    ).to_contain_text("12 ×")
     field.fill("no such quest xyz")
     expect(page.locator(".jr-tools output")).to_have_text("No matches")
+    field.fill("ring")
+    expect(rows.first.locator(".jr-name mark").first).to_have_text("Ring")
+    expect(page.locator(".jr-results mark").filter(has_text="Bring")).to_have_count(0)
+    region.select_option(value="Port_Azure")
+    expect(field).to_have_value("ring")
+    expect(rows.first.locator(".jr-match")).to_contain_text("Port Azure")
     page.locator(".jr-tools button").click()
     expect(panels).to_have_count(1)
-    page.locator(".jr-tools select").select_option(value="Port_Azure")
     expect(panels.locator("h2")).to_contain_text("Port Azure")
+    page.locator(".jr-filters summary").click()
+    page.locator(".jr-tools").get_by_label("Repeatable", exact=True).check()
+    expect(rows.first).to_be_visible()
+    expect(page.locator(".jr-row:visible:not([data-repeat])")).to_have_count(0)
+    expect(panels).to_have_count(1)
+    expect(region).to_have_value("Port_Azure")
+    page.locator(".jr-tools").get_by_label("Repeatable", exact=True).uncheck()
+    page.locator(".jr-tools").get_by_label("Equipment rewards").check()
+    expect(rows.first).to_be_visible()
+    expect(page.locator(".jr-row:visible:not([data-gear])")).to_have_count(0)
+    page.locator(".jr-tools button").click()
     page.locator(".jr .rd-nav a").first.click()
     expect(panels).to_have_count(0)
+    expect(region).to_be_hidden()
     print("PASS journal")
 
 

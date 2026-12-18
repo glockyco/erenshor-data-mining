@@ -35,6 +35,16 @@ Rollback restores previous text and deletes pages created by the preview. It lea
 * **Classes** uses the existing wiki icons. Confirm any changed anchor in the class article, especially Starting gear and Abilities and Spells.
 * **Items** derives search results from the generated link catalog. Legacy parameters on Category:Items pair titles with files. Append `;removed` for removed entries. Reconcile this list after every catalog migration.
 
+## Quest Journal draft
+
+Open `/index.php/Quests/Journal` to review the draft separately from `/index.php/Quests`. The preview runner loads the reader draft gadget and TemplateStyles locally. Include approved character renders from the same game export when populating a fresh mirror. Check for missing files before reviewing portraits.
+
+In `Journal.wiki`, start each area with its zone key and image filename, for example `|zone:azure;Port Azure.png`. Keep the semicolon even if no image is available. The special groups are `raid` and `other`. Quest titles, bookmarks and rune mappings follow the Quests syntax above. The journal places unlisted quests by a unique acquisition area, falling back to a unique turn-in area when no start location is known. Ambiguous or unknown locations go to Other quests.
+
+The game export supplies area types, item slots and follow-ups. Sum identical required items within one variant. Each follow-up link comes from a quest_chain acquisition referencing the preceding quest. A prerequisite, shared item or similar title alone cannot establish that relationship. Check alternate paths on the linked article. The equipment filter includes armor, weapons, charms and auras. Vendor unlocks have their own filter.
+
+When checking a new export, select Port Azure and turn on Repeatable. Confirm that only local turn-ins appear. Search all areas for Unlit Nighthollow Candle and check that the journal distinguishes a reward from a required item. Clear the query to restore the area order. Without JavaScript the area links jump directly to the complete lists.
+
 ## Before any live rollout
 
 1. Compare each editor-owned page against its latest public revision. Merge intervening edits, check filenames and preserve anchors. Agree on any outstanding verification requests with the editors.
