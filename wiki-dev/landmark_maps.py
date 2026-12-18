@@ -22,7 +22,7 @@ POINTS = {
         ("Reliquary Hall", "zoneline:azure:reliquary:343.23:19.47:151.00", "Reliquary Hall", ""),
     ],
     "Stowaway": [
-        ("Village", "character:timothy allorn:stowaway:545.20:72.09:442.80", "#Village", ""),
+        ("Wickliff", "character:timothy allorn:stowaway:545.20:72.09:442.80", "#Village", ""),
         ("Coastal ruins", "character:aragath swellsteer", "#Coastal_ruins", ""),
         ("Vevillo Polter", "character:vevillo polter", "#Vevillo_Polter", ""),
         ("Plaxitheris", "character:plaxitheris", "#Plaxitheris", ""),

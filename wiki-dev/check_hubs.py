@@ -21,7 +21,12 @@ def layout(page: Page, title: str) -> None:
     for zone, primary in [("Port_Azure", "The_outer_wall"), ("Stowaway's_Step", "Lighthouse_at_dusk")]:
         if title == zone:
             expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
-            expect(root.locator(".zone-links a.new, .zg-lead a.new, .zg-nav a.new")).to_have_count(0)
+            expect(root.locator(".zone-links a.new, .zone-photos a.new")).to_have_count(0)
+            expect(root.locator(".zg-voice small")).to_have_count(1)
+            expect(root.locator(".zg-journal a")).to_have_count(1)
+            for anchor in root.locator('.zg-nav a[href^="#"]').all():
+                target_id = anchor.get_attribute("href")
+                expect(root.locator(target_id)).to_have_count(1)
             neighbors = root.locator(".zone-neighbors a").all_text_contents()
             if len(set(neighbors)) != (4 if zone == "Stowaway's_Step" else 6) or len(neighbors) != len(set(neighbors)):
                 raise AssertionError(f"Unexpected connections for {zone}: {neighbors}")
