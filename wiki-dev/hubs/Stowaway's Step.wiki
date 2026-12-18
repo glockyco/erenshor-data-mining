@@ -1,7 +1,7 @@
 {{Zone
 |title=Stowaway's Step
 |image=[[File:{{Zone photograph|Stowaway}}|thumb]]
-|imagecaption=The lighthouse and docks at dusk · [[#Gallery|More photos]]
+|imagecaption=The lighthouse and docks at dusk · [[#Gallery|Landmarks]]
 |type=Zone
 |level=
 |maplink={{MapLink|zone=Stowaway}}
@@ -9,21 +9,42 @@
 }}
 
 __NOTOC__
-'''Stowaway's Step''' is an island where new players arrive by ship. The docks sit below the main settlement. Look for the lighthouse to find your way back to the waterfront.
+'''Stowaway's Step''' is the starting island. Beyond the dock gate are the village, the northern cliffs and a forest path to the [[Island Tomb]].
 
-==From the docks to the gate==
-# Speak to the [[Customs Guard]] on the pier to begin [[Stowaway Registration]]. Take the Dock Pass to the registration office.
-# Find [[Corporal Slate]] at the gate. In [[Kio's Papers]], he asks you to take a leave order to [[Kio the Light Keeper]] and collect the gate key.
-# Return to the gate to explore the rest of the island. From Stowaway's Step you can travel to [[Hidden Hills]].
+==Getting past the gate==
+# Speak to the [[Customs Guard]] on the pier. Give the Dock Pass to Controller Wendyl to complete [[Stowaway Registration]].
+# At the gate, take the leave order from [[Corporal Slate]] to [[Kio the Light Keeper]]. The reward for [[Kio's Papers]] is the gate key.
 
-[[Quests/Journal#Stowaway's Step|All Stowaway's Step quests →]]
+[[Quests/Journal#Stowaway's Step|All Stowaway's Step quests →]] · [[#Island bosses|Island bosses ↓]]
 
 <templatestyles src="Reader drafts/styles.css" />
 <div class="zone-photos">
-==Gallery==
+<span id="Gallery"></span>
+==Beyond the docks==
 <div class="zone-shots">
-<div>[[File:Erenshor Stowaway - Arrival by sea.jpg|800px|alt=The bridge from the ship to the waterfront. The settlement stands above the cliffs.]]<div>The bridge from the ship to the waterfront. The settlement stands above the cliffs.</div></div>
-<div>[[File:Erenshor Stowaway - The pier.jpg|800px|alt=Looking back along the pier toward the ship where you meet the Customs Guard.]]<div>Looking back along the pier toward the ship where you meet the [[Customs Guard]].</div></div>
+<div>[[File:Erenshor Stowaway - Village.jpg|800px|alt=The village paths around the garden plots and well.]]<div>
+'''The village''' · {{Coords|character:timothy allorn:stowaway:545.20:72.09:442.80}}
+
+Ask [[Timothy Allorn]] about the '''tomb''' to begin [[The Island Tomb]]. Take the stairs into the forest on the eastern edge of the island and follow the path to the entrance.
+</div></div>
+<div>[[File:Erenshor Stowaway - Coastal ruins.jpg|800px|alt=Open stone arches on a ledge overlooking the sea.]]<div>
+'''Coastal ruins''' · {{Coords|character:aragath swellsteer}}
+
+On the way to Plaxitheris, keep left and head down the slope. Visit between 11 pm and 4 am in game to find [[Aragath Swellsteer]] and start [[Aragath's Imprisonment]].
+</div></div>
+</div>
+==Island bosses==
+<div class="zone-shots">
+<div>[[File:Erenshor Stowaway - Vevillo Polter.jpg|800px|alt=Vevillo in red beside a long table, a torch and stacked crates.]]<div>
+'''Vevillo Polter''' · Level 4 · {{Coords|character:vevillo polter}}
+
+Look for the torch and crates in the bandit hideout. Vevillo stands by the long table, below the level of the village.
+</div></div>
+<div>[[File:Erenshor Stowaway - Plaxitheris.jpg|800px|alt=Plaxitheris on a grassy ledge with a stone arch in the distance.]]<div>
+'''Plaxitheris''' · Level 7 · {{Coords|character:plaxitheris}}
+
+Go past Treven Pines' shop and through the stone arch to the northern cliffs. Take the [[Eye of Plaxitheris]] to Occuphage under the lighthouse for the repeatable [[Seaslimed Bracelet (Quest)|Seaslimed Bracelet]] quest.
+</div></div>
 </div>
 </div>
 

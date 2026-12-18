@@ -21,7 +21,17 @@ def layout(page: Page, title: str) -> None:
     for zone, primary in [("Port_Azure", "The_outer_wall"), ("Stowaway's_Step", "Lighthouse_at_dusk")]:
         if title == zone:
             expect(root.locator(f'aside img[src*="{primary}"]')).to_have_count(1)
-            expect(root.locator(".zone-shots a img")).to_have_count(2)
+            photos = root.locator('.zone-shots a[href*="File:"] img')
+            expect(photos).to_have_count(4)
+            if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != 4:
+                raise AssertionError(f"Repeated landmark on {title}")
+            expect(root.locator(".zone-shots a.new")).to_have_count(0)
+            expect(root.locator('a[href*="Quests/Journal#' + zone + '"]')).to_have_count(1)
+            expect(root.locator("#Gallery")).to_have_count(1)
+            if title == "Stowaway's_Step":
+                expect(root.locator("#Island_bosses")).to_have_count(1)
+                for boss in ("Plaxitheris", "Vevillo Polter"):
+                    expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
             expect(root.locator('a[href="#Gallery"]')).to_have_count(1)
         if title in {"Zones/Explorer", "Quests/Journal"}:
             expect(root.locator(f'img[src*="{primary}"]').first).to_be_attached()
