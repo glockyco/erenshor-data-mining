@@ -5,8 +5,8 @@ using UnityEngine;
 namespace MapTileCapture;
 
 /// <summary>
-/// Loader-neutral lifecycle owner for the capture server and its two capture
-/// modes: map tiles of a zone and portraits of single characters. It routes
+/// Loader-neutral lifecycle owner for the capture server and its capture
+/// modes: map tiles, landscapes and portraits. It routes
 /// each inbound message to its mode and runs one capture at a time.
 /// </summary>
 internal sealed class MapTileCaptureRuntime
@@ -17,6 +17,7 @@ internal sealed class MapTileCaptureRuntime
     private Server.CaptureWebSocketServer? _server;
     private Capture.CaptureController? _zones;
     private Capture.PortraitController? _portraits;
+    private Capture.ViewController? _views;
     private bool _started;
 
     public MapTileCaptureRuntime(IModLogger logger, MonoBehaviour coroutineHost)
@@ -34,6 +35,7 @@ internal sealed class MapTileCaptureRuntime
         _server = new Server.CaptureWebSocketServer(_logger);
         _zones = new Capture.CaptureController(_server, _coroutineHost, _logger);
         _portraits = new Capture.PortraitController(_server, _coroutineHost, _logger);
+        _views = new Capture.ViewController(_server, _coroutineHost, _logger);
         _server.Start();
         _logger.LogInfo($"{PluginInfo.PluginName} v{PluginInfo.Version} loaded");
     }
@@ -59,6 +61,8 @@ internal sealed class MapTileCaptureRuntime
             return;
 
         _started = false;
+        _views?.Dispose();
+        _views = null;
         _zones?.Dispose();
         _zones = null;
         _portraits?.Dispose();
@@ -82,8 +86,20 @@ internal sealed class MapTileCaptureRuntime
 
         var zones = _zones!;
         var portraits = _portraits!;
+        var views = _views!;
+        if (views.IsBusy && type != "cancel_capture")
+        {
+            views.Error("A landscape batch is running.");
+            return;
+        }
         switch (type)
         {
+            case "capture_view":
+                if (portraits.IsBusy || zones.IsBusy)
+                    views.Error("Another capture is running.");
+                else
+                    views.Start(json);
+                break;
             case "capture_zone":
                 if (portraits.IsBusy)
                     zones.Reject(json, "A portrait capture is running.");
@@ -103,6 +119,7 @@ internal sealed class MapTileCaptureRuntime
                     portraits.HandleEnd();
                 break;
             case "cancel_capture":
+                views.Cancel();
                 zones.Cancel();
                 portraits.Cancel();
                 break;
