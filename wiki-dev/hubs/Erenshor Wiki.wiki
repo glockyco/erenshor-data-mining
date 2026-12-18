@@ -2,7 +2,7 @@
 <div class="ew">
 <div class="ew-top">
 <h1>Official Erenshor Wiki</h1>
-<div class="ew-start">[[Player Guide|New player guide]] [[Simulated Players|Simulated players]] [[Leveling]] [[:Category:Guides|All guides]]</div>
+<div class="ew-start">[[Player Guide|New player guide]] [[Simulated Players|Simulated players]] [[Leveling]]</div>
 </div>
 <div class="ew-warning">[[Special:Statistics|{{NUMBEROFARTICLES}} articles]] · Spoilers ahead</div>
 <div class="ew-main">
