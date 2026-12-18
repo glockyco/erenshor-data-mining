@@ -161,12 +161,12 @@ Delivering the Light
 |Bellwain Island
 The Mystery of Bellwain Island
 |Reliquary Hall
-Portal of Hidden Hills
-Portal of Ripper's Keep
-Portal of Sands
-Portal of Silkengrass
-Portal of Soluna
-Portal of Windwashed
+Portal of Hidden Hills > Rune of The Hills
+Portal of Ripper's Keep > Rune of Ripper's Keep
+Portal of Sands > Rune of Sands
+Portal of Silkengrass > Rune of Silkengrass
+Portal of Soluna > Rune of Soluna's Landing
+Portal of Windwashed > Rune of Winds
 |Raid Quests
 Repairing the Sivakayan Rune
 Stop Sivakaya!

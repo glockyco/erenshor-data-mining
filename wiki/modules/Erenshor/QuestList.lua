@@ -261,7 +261,7 @@ function p.list(frame)
 end
 
 -- Editors group quests by page. One page can represent several resources.
-local function indexEntry(group, key, rows, anchor)
+local function indexEntry(group, key, rows, anchor, rune)
 	local starts, results, seen = {}, {}, {}
 	local repeatable = false
 	for _, variant in ipairs(rows) do
@@ -292,6 +292,11 @@ local function indexEntry(group, key, rows, anchor)
 		row:attr("id", anchor)
 	end
 	local title = row:tag("div"):addClass("eh-title")
+	if rune then
+		title:tag("strong"):wikitext(Format.escape(Link.resolve("quest", { stablekey = key }).text))
+		row:tag("div"):addClass("eh-rewards"):wikitext("Activate with [[" .. rune .. "]]")
+		return
+	end
 	title:tag("strong"):wikitext(Link.render({ kind = "quest", stablekey = key }))
 	if repeatable then
 		title:tag("small"):wikitext("Repeatable")
@@ -345,7 +350,9 @@ function p.directory(frame)
 	for _, arg in ipairs(frame.args) do
 		local group, anchor
 		for line in mw.text.gsplit(arg, "\n", true) do
-			local page = mw.text.trim(line)
+			-- Portal unlocks are journal entries without separate articles.
+			local entry, rune = line:match("^(.-) > (.+)$")
+			local page = mw.text.trim(entry or line)
 			if page ~= "" then
 				if not group then
 					group = section(page)
@@ -353,7 +360,7 @@ function p.directory(frame)
 					anchor = page:sub(2)
 				elseif pages[page] then
 					for _, key in ipairs(pages[page]) do
-						indexEntry(group, key, data[key], anchor)
+						indexEntry(group, key, data[key], anchor, rune)
 						anchor = nil
 					end
 					used[page] = true

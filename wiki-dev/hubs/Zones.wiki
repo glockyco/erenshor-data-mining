@@ -63,7 +63,7 @@ Enemy levels exclude enemies that scale with you. <sup>*</sup> These exits may r
 |Azynthi=;Dark side
 }}
 </div>
-[[Sivakaya's Plane of Destruction]] is unimplemented.
+Sivakaya's Plane of Destruction is unimplemented.
 <div id="World_Map" class="eh-world">
 <h2>World map</h2>
 [[File:MapRoutesv03-iii.png|1200px|alt=Routes between zones. Select the map to enlarge.]]
