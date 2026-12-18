@@ -430,7 +430,7 @@
   const entrances = {
    Tutorial: [ 20, 91, "Stowaway's Step" ], StowawayPortal: [ 10, 87, "Stowaway's Step" ],
    DuskenPortal: [ 5, 56, 'The Duskenlight Coast' ], FernallaPortal: [ 38, 60, "Fernalla's Revival Plains" ],
-   RipperPortal: [ 33, 14, "Ripper's Keep" ], Glowmere: [ 9, 28, "Malaroth's Nesting Grounds or Soluna's Landing" ],
+   RipperPortal: [ 33, 14, "Ripper's Keep" ], Glowmere: [ 4.5, 28, "Malaroth's Nesting Grounds or Soluna's Landing" ],
    Detention: [ 62.22, 63.6, '' ],
    Undercity: [ 57, 68, 'Port Azure' ], VitheosEnd: [ 55, 62, 'Port Azure or Blooming Sepulcher' ],
    Reliquary: [ 67, 68, 'Port Azure' ], Azynthi: [ 93, 55, '' ]
