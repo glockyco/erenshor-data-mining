@@ -40,11 +40,11 @@
 |Detention=;
 |SummerEvent=Erenshor SummerEvent map.png;
 |ShiveringStep=Shivering Steps.png;
-|ShiveringTomb=;Entrance 1
-|ShiveringTomb2=Erenshor ShiveringTomb2 map.png;Entrance 2
+|ShiveringTomb=;
+|ShiveringTomb2=Erenshor ShiveringTomb2 map.png;
 |PlaneOfVitheo=Vitheos Plane.png;
 |PlaneOfSoluna=Solunas Plane.png;
 |PlaneOfFernalla=Fernallas Plane.png;
 |PlaneOfBrax=Braxs Plane.png;
-|Azynthi=Erenshor Azynthi map.png;Dark side
+|Azynthi=Erenshor Azynthi map.png;
 }}</includeonly>
