@@ -178,6 +178,67 @@ def journeys(page: Page, width: int) -> None:
     print("PASS journeys", width)
 
 
+def explorer(page: Page) -> None:
+    page.goto("/index.php/Zones/Explorer")
+    root = page.locator(".rd-explorer")
+    bar = root.locator(".ex-tools")
+    expect(bar).to_be_visible()
+    rows = root.locator("tr[data-scene]")
+    expect(rows).to_have_count(48)
+    expect(rows.locator(".rd-thumb img")).to_have_count(48)
+    expect(root.locator("a.new")).to_have_count(0)
+    expect(root.locator(".ex-world")).to_be_hidden()
+    counts = rows.locator(".ex-quests a").evaluate_all(
+        "links=>links.map(a=>[decodeURIComponent(a.hash.slice(1)),Number(a.textContent)])"
+    )
+    query = bar.locator("input[type=search]")
+    level = bar.locator("input[type=number]")
+    for term, scene in (
+        ("Rippers Keep", "Ripper"),
+        ("Armorer Nell", "Ripper"),
+        ("Corrupted Fungal Bear", "BloomingSepulcher"),
+        ("Kio's Papers", "Stowaway"),
+        ("Sivakayan Axe", "Abyssal"),
+    ):
+        query.fill(term)
+        expect(root.locator(f'tr[data-scene="{scene}"]')).to_be_visible()
+    query.fill("Rippers Keep")
+    query.press("ArrowDown")
+    expect(bar.locator("[aria-selected=true]")).to_contain_text("Ripper's Keep")
+    query.press("Escape")
+    query.fill("")
+    brake = root.locator('tr[data-scene="Brake"]')
+    level.fill("16")
+    expect(brake).to_be_hidden()
+    level.fill("9")
+    expect(brake.locator("td").nth(1)).to_contain_text("8 enemy types")
+    bar.locator("summary").click()
+    bar.get_by_label("Quests", exact=True).check()
+    expect(root.locator('tr[data-scene]:visible .ex-quests[data-sort-value="0"]')).to_have_count(0)
+    expect(brake).to_be_visible()
+    bar.get_by_text("Reset", exact=True).click()
+    expect(root.locator("tr[data-scene]:visible")).to_have_count(48)
+    azure = root.locator('tr[data-scene="Azure"]')
+    azure.locator(".ex-locate").click()
+    expect(root.locator(".ex-tip")).to_contain_text("Port Azure")
+    expect(root.locator(".rd-pin:visible")).to_have_count(29)
+    query.fill("Port Azure")
+    expect(root.locator(".rd-pin:visible")).to_have_count(1)
+    query.press("Escape")
+    bar.get_by_text("Hide map", exact=True).click()
+    azure.locator(".ex-quests a").click()
+    expect(page.locator(".jr-panel:visible")).to_have_count(1)
+    expect(page.locator(".jr-row:visible")).to_have_count(42)
+    journal = page.locator(".jr-panel").evaluate_all(
+        """panels=>Object.fromEntries(panels.map(panel=>[
+        panel.querySelector('.mw-headline,h2[id]').id,panel.querySelectorAll('.jr-row').length]))"""
+    )
+    for slug, count in counts:
+        if journal.get(slug) != count:
+            raise AssertionError(f"Journal mismatch for {slug}: {count} vs {journal.get(slug)}")
+    print("PASS zone explorer", len(counts), "journal links")
+
+
 def main(port: int) -> None:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -191,6 +252,7 @@ def main(port: int) -> None:
             "Category:Items",
             "Zones/Reference",
             "Zones/Atlas",
+            "Zones/Explorer",
             "Classes/Directory",
             "Quests/Journal",
             "Zones",
@@ -210,11 +272,13 @@ def main(port: int) -> None:
         for width in (1440, 390):
             journeys(page, width)
             journal(page)
+            explorer(page)
         if errors:
             raise AssertionError(errors)
         plain = browser.new_page(base_url=origin, java_script_enabled=False)
         for title, selector in (
             ("Zones", ".eh-zone"),
+            ("Zones/Explorer", ".ex-quests a"),
             ("Classes", ".eh-class"),
             ("Quests", ".eh-quest"),
             ("Quests/Journal", ".jr-row"),

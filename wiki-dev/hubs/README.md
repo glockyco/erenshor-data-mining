@@ -39,11 +39,21 @@ Rollback restores previous text and deletes pages created by the preview. It lea
 
 Open `/index.php/Quests/Journal` to review the draft separately from `/index.php/Quests`. The preview runner loads the reader draft gadget and TemplateStyles locally. Include approved character renders from the same game export when populating a fresh mirror. Check for missing files before reviewing portraits.
 
-In `Journal.wiki`, start each area with its zone key and image filename, for example `|zone:azure;Port Azure.png`. Keep the semicolon even if no image is available. The special groups are `raid` and `other`. Quest titles, bookmarks and rune mappings follow the Quests syntax above. The journal places unlisted quests by a unique acquisition area, falling back to a unique turn-in area when no start location is known. Ambiguous or unknown locations go to Other quests.
+In `Quest areas.wiki`, start each area with its zone key and image filename, for example `|zone:azure;Port Azure.png`. Keep the semicolon even if no image is available. The special groups are `raid` and `other`. Quest titles, bookmarks and rune mappings follow the Quests syntax above. The journal places unlisted quests by a unique acquisition area, falling back to a unique turn-in area when no start location is known. Ambiguous or unknown locations go to Other quests.
 
 The game export supplies area types, item slots and follow-ups. Sum identical required items within one variant. Each follow-up link comes from a quest_chain acquisition referencing the preceding quest. A prerequisite, shared item or similar title alone cannot establish that relationship. Check alternate paths on the linked article. The equipment filter includes armor, weapons, charms and auras. Vendor unlocks have their own filter.
 
 When checking a new export, select Port Azure and turn on Repeatable. Confirm that only local turn-ins appear. Search all areas for Unlit Nighthollow Candle and check that the journal distinguishes a reward from a required item. Clear the query to restore the area order. Without JavaScript the area links jump directly to the complete lists.
+
+## Zones Explorer draft
+
+Open `/index.php/Zones/Explorer` for the integrated directory. Reference and Atlas remain separate drafts. Run `python wiki-dev/seed_reader_maps.py` before applying the preview on a fresh mirror. This checks existing uploads against their hashes and fills in missing images from the game export and the project's interactive map gallery in `src/maps/static/maps`. The gallery contains overhead captures. Use the existing interactive map thumbnail workflow to refresh it.
+
+* Edit `Template:Quest areas` once for both the Journal and Explorer. The quest link uses the actual section name, and its number counts the listings there. General raid and unassigned sections have no single zone.
+* `Template:Zone world map` shares marker positions with Atlas. The scene key identifies a single row even when several zones share a wiki article. A blue pin locates a zone on the world map. A folded map opens the interactive zone map, including for interiors without a world position.
+* The preview plan generates `Module:Erenshor/ExplorerIndex` from the local main clean database. Refresh the mirror's Links, Zones, ZoneRosters and Quests from the same export before planning. For a live rollout, integrate this index into normal data generation and register the reader gadget first.
+* The level input uses each eligible hostile placement's actual level bounds including spawn modifiers and initialization variance. Each identity counts once per possible level. Scaling groups are excluded. The counts measure possible enemy types, not spawn frequency or recommended player levels. The travel map carries separate player recommendations.
+* Zone names, roster names, journal titles, vendors and selected boss and elite drops are searchable. Drops require a visible enabled source with positive probability and a wiki page. Common world items are excluded. Conditions such as quest gates can still apply.
 
 ## Before any live rollout
 
