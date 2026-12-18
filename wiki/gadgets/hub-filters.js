@@ -63,6 +63,8 @@
   if ( !zones ) label( filter, 'Repeatable' );
   const compact = field( 'checkbox', 'Compact' );
   label( compact, 'Compact' );
+  const stats = zones && field( 'checkbox', 'Level details' );
+  if ( stats ) label( stats, 'Level details' );
   const reset = document.createElement( 'button' );
   reset.type = 'reset';
   reset.textContent = 'Reset';
@@ -76,6 +78,7 @@
   } ) );
   function update() {
    const terms = query.value.trim().toLowerCase().split( /\s+/ );
+   if ( stats ) root.querySelectorAll( '.eh-bounds' ).forEach( el => { el.hidden = !stats.checked; } );
    let total = 0;
    root.classList.toggle( 'eh-compact', compact.checked );
    groups.forEach( ( { group, rows } ) => {

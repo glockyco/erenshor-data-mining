@@ -51,6 +51,9 @@ function p.zones(frame)
 		end
 	end
 	local root = mw.html.create("div")
+	root:tag("p"):addClass("eh-bounds"):wikitext(
+		"Each distinct enemy counts once, regardless of spawn frequency. Median low uses each enemy’s lowest possible level. Median high uses its highest."
+	)
 	for _, section in ipairs(sections) do
 		local list = groups[section[1]] or {}
 		groups[section[1]] = nil
@@ -96,11 +99,12 @@ function p.zones(frame)
 					or s.hostileCount == 0 and "No hostiles"
 					or "Scaling"
 			)
+			if s.levelMin and s.scalingCount > 0 then
+				levels:tag("small"):wikitext("Also scales")
+			end
 			if s.levelMin then
-				levels:tag("small"):wikitext(
-					"Median "
-						.. range(s.levelMedianMin, s.levelMedianMax)
-						.. (s.scalingCount > 0 and " + scaling" or "")
+				levels:tag("small"):addClass("eh-bounds"):wikitext(
+					"Median low: " .. s.levelMedianMin .. "<br>Median high: " .. s.levelMedianMax
 				)
 			end
 			row:tag("div"):addClass("eh-exits"):wikitext(exits(zone.rows))

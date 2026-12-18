@@ -5,7 +5,7 @@
 .eh-hub .eh-map { flex:1 1 12em; }
 .eh-hub .eh-map img, .eh-hub .eh-world img { width:100%; height:auto; }
 .eh-hub .eh-map img { box-sizing:border-box; max-height:11em; object-fit:cover; border:1px solid #977632; }
-.eh-hub .eh-nav { padding:.7em 0; border-top:1px solid #886816; border-bottom:1px solid #886816; font-weight:bold; word-spacing:.09em; }
+.eh-hub .eh-nav { padding:.7em 0; border-bottom:1px solid #886816; font-weight:bold; word-spacing:.09em; }
 .eh-hub .eh-row { padding:.85em 0; border-bottom:1px solid rgba(160,144,115,.32); }
 .eh-hub .eh-title { flex:2 1 10em; }
 .eh-hub .eh-title strong { display:block; font: bold 1.16em/1.26 Georgia,serif; }
