@@ -16,6 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 FILES = {
+    "MediaWiki:Gadget-reader-drafts.js": HUBS / "reader-drafts.js",
+    "Module:Erenshor/ZoneDirectory": HUBS / "ZoneDirectory.lua",
+    "Template:Zone directory": HUBS / "Zone directory.wiki",
+    "Template:Reader drafts/styles.css": HUBS / "Reader drafts.css",
+    "Zones/Reference": HUBS / "Reference.wiki",
     "Template:ItemTooltip": WIKI / "templates/ItemTooltip.wiki",
     "MediaWiki:Gadget-contributor-tools.js": WIKI / "gadgets/contributor-tools.js",
     "Template:Contributor guide/styles.css": WIKI / "templates/Contributor guide/styles.css",
@@ -49,12 +54,16 @@ FILES = {
     "Erenshor Wiki": HUBS / "Erenshor Wiki.wiki",
     "Erenshor Wiki:Community Portal": HUBS / "Community Portal.wiki",
 }
-GADGETS = {"hub-filters", "armory-search", "contributor-tools"}
+GADGETS = {"reader-drafts", "hub-filters", "armory-search", "contributor-tools"}
 DEFINITION = "MediaWiki:Gadgets-definition"
 
 
 def registration(existing: str) -> str:
-    lines = render_definition_lines(load_gadget_spec(ROOT))
+    lines = (
+        *render_definition_lines(load_gadget_spec(ROOT)),
+        "* reader-drafts[ResourceLoader|default|hidden|actions=view|namespaces=0"
+        "|dependencies=mediawiki.util]|reader-drafts.js",
+    )
 
     def managed(line: str) -> bool:
         return line.lstrip("* ").split("[", 1)[0].strip() in GADGETS
