@@ -20,8 +20,8 @@ ORDER BY d.dialog_index;
 
 ## Port Azure
 
-- Innkeeper Ryvan 0–2 names the Azure Arms and explains why it is full. Kimber Greening 0–1 and Harvey Alder 0–1 describe losing their homes. Harvey's waterfall is a memory, not a landmark in the city. Benny Bommby describes the withdrawal. His account of Goodsoil is hearsay.
+- Innkeeper Ryvan 0–2 names the Azure Arms and explains why it is full. Kimber Greening 0–1 and Harvey Alder 0–1 describe losing their homes. Harvey's waterfall is a memory, not a landmark in the city. Benny Bommby 5 describes the withdrawal. His account of Goodsoil is hearsay.
 - Captain Kilkay 0–2 identifies the perceived threats. The Sivakayans in Port Azure walkthrough distinguishes his suspicions from actual spectre spawn rules.
-- Foreman Hauck 1–2 reports the collapse secondhand. The Reliquary Guard 0–2 describes the missing plans and the haunting rumor. Keep those claims attributed.
-- Breena Carpenter 0 describes making furniture from blueprints. Cerbantias Flameward 0–3 describes the expeditions. Aphis Anglevas 0–1 explains why the Stormcallers practice outside the walls.
+- Foreman Hauck 1–3 reports the collapse secondhand. The Reliquary Guard 0–2 describes the missing plans and the haunting rumor. Keep those claims attributed.
+- Breena Carpenter 0 describes making furniture from blueprints. Cerbantias Flameward 0–3 describes the expeditions. Thella Steepleton 0 identifies her as a broker, confirmed by `auction_house_brokers`. Isaac Salaman and Parmalee Gemlyn have Fishing and Jewelry vendor descriptions. Aphis Anglevas 0–1 explains why the Stormcallers practice outside the walls.
 - Intel from the Lost Cellar and A Key to Vitheo's Rest cover the note and tomb key. The boss names belong to Undercity and VitheosEnd in the spawn export, not Azure.

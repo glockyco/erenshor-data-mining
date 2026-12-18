@@ -81,7 +81,11 @@ Run check_hubs.py to check targets and marker spacing. Verify each photo jump wi
 
 ### Reviewing a zone article
 
-The two pilot articles use `Template:Zone overview` for the opening photograph, two tasks and navigation. Use real item icons and keep the first lines focused on what a player can do here. Keep the four photo entries in the same order as the numbered map links. Name each photo target after the landmark so bookmarks survive a reorder. The map and Explorer share tooltip positioning. The visible legend and native links must also work without scripts.
+The two pilot articles use `Template:Zone overview` for the opening photograph, a brief introduction and navigation. Establish the place first. Use a short quotation from a resident when it adds a perspective the narrator cannot supply. Verify dialogue against the speaker’s placement and credit the speaker. See [the source notes](zone-sources.md) for the pilot articles.
+
+Let the setting determine which sections follow. Stowaway’s Step gives its two island bosses a separate spread. Port Azure discusses the people inside the walls and distinguishes city encounters from the dungeons below. Keep puzzle solutions in the linked walkthroughs. Use the Quests section for a few representative paths and link directly to the relevant Quest Journal area.
+
+Keep photographed entries in the same order as the numbered map links, even across sections. Name each photo target after the landmark so bookmarks survive a reorder. The map and Explorer share tooltip positioning. The visible legend and native links must also work without scripts.
 
 At the end, `{{Zone directory|connections=Azure}}` or `{{Zone directory|connections=Stowaway}}` lists linked destinations from the zone export. This includes gated routes. Multiple entrances to one place share a single footer link. The four directory shortcuts point to the existing Explorer sections.
 
