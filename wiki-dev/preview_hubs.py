@@ -10,12 +10,14 @@ from typing import Any
 import httpx
 from explorer_data import explorer_data
 from import_pages import csrf_token, login
+from landmark_maps import template as landmark_template
 
 from erenshor.application.wiki_interface.gadgets import load_gadget_spec, render_definition_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
+LANDMARKS = "Template:Zone landmarks"
 EXPLORER = "Module:Erenshor/ExplorerIndex"
 FILES = {
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
@@ -101,23 +103,30 @@ def save(path: Path, state: dict[str, Any]) -> None:
 
 
 def run(client: httpx.Client, path: Path, mode: str) -> None:
-    pages = call(
-        client,
-        "query",
-        titles="|".join([*FILES, EXPLORER, DEFINITION]),
-        prop="revisions",
-        rvprop="ids|content",
-        rvslots="main",
-    )["pages"]
+    titles = [LANDMARKS, *FILES, EXPLORER, DEFINITION]
+    pages = []
+    for start in range(0, len(titles), 50):
+        pages.extend(
+            call(
+                client,
+                "query",
+                titles="|".join(titles[start : start + 50]),
+                prop="revisions",
+                rvprop="ids|content",
+                rvslots="main",
+            )["pages"]
+        )
     revisions = {p["title"]: p.get("revisions", [{}])[0] for p in pages}
     if mode == "plan":
         if path.exists():
             raise FileExistsError(path)
         changes = {}
-        for title in [*FILES, EXPLORER, DEFINITION]:
+        for title in titles:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
-            if title == EXPLORER:
+            if title == LANDMARKS:
+                new = landmark_template()
+            elif title == EXPLORER:
                 new = explorer_data(ROOT / "variants/main/erenshor-main.sqlite")
             else:
                 new = registration(old or "") if title == DEFINITION else FILES[title].read_text()
@@ -162,7 +171,8 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
             change["restored"] = True
         save(path, state)
         print(mode, title)
-    call(client, "purge", titles="|".join([*FILES, EXPLORER]), forcelinkupdate=1)
+    for start in range(0, len(titles), 50):
+        call(client, "purge", titles="|".join(titles[start : start + 50]), forcelinkupdate=1)
 
 
 if __name__ == "__main__":
