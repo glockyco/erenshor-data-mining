@@ -855,3 +855,15 @@ def zone_capture(ctx: typer.Context, manifest: Path, output: Path) -> None:
         typer.echo(f"{zone['scene']} ({len(zone['views'])} views)")
         if not cli_ctx.dry_run:
             capture(zone, output)
+
+
+@zones_app.command("review")
+def zone_review(ctx: typer.Context, directory: Path, portable: bool = False) -> None:
+    """Compare frames, check thumbnail crops and save a selection locally."""
+    from erenshor.application.capture.landscape_review import review
+
+    page = review(directory, originals=not portable)
+    target = directory / "review.html"
+    if not ctx.obj.dry_run:
+        target.write_text(page, encoding="utf-8")
+    typer.echo(str(target))
