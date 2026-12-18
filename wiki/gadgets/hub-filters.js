@@ -1,0 +1,68 @@
+( function () {
+ 'use strict';
+ function init( root ) {
+  if ( root.querySelector( '.eh-controls' ) ) return;
+  const zones = root.dataset.mode === 'zones';
+  const form = document.createElement( 'form' );
+  form.className = 'eh-controls';
+  function field( type, label ) {
+   const el = document.createElement( 'input' );
+   el.type = type;
+   el.setAttribute( 'aria-label', label );
+   el.placeholder = label;
+   form.append( el );
+   return el;
+  }
+  const query = field( 'search', zones ? 'Zone or exit' : 'Quest, source or reward' );
+  const filter = field( zones ? 'number' : 'checkbox', zones ? 'Level' : 'Repeatable' );
+  if ( zones ) filter.min = '1';
+  function label( el, text ) {
+   const l = document.createElement( 'label' );
+   l.append( el, ' ' + text );
+   form.append( l );
+  }
+  if ( !zones ) label( filter, 'Repeatable' );
+  const compact = field( 'checkbox', 'Compact' );
+  label( compact, 'Compact' );
+  const reset = document.createElement( 'button' );
+  reset.type = 'reset';
+  reset.textContent = 'Reset';
+  const count = document.createElement( 'output' );
+  count.setAttribute( 'aria-live', 'polite' );
+  form.append( reset, count );
+  const groups = Array.from( root.querySelectorAll( '.eh-group' ), group => ( {
+   group, rows: Array.from( group.querySelectorAll( '.eh-row' ), row => ( {
+    row, text: ( row.textContent + ' ' + group.querySelector( 'h2' ).textContent ).toLowerCase()
+   } ) )
+  } ) );
+  function update() {
+   const terms = query.value.trim().toLowerCase().split( /\s+/ );
+   let total = 0;
+   root.classList.toggle( 'eh-compact', compact.checked );
+   groups.forEach( ( { group, rows } ) => {
+    const before = total;
+    rows.forEach( ( { row, text } ) => {
+     const d = row.dataset, level = filter.valueAsNumber;
+     const pass = zones ? !filter.value || d.scales === 'yes' || ( level >= Number( d.min ) && level <= Number( d.max ) ) : !filter.checked || d.repeat === 'yes';
+     row.hidden = !pass || !terms.every( t => text.includes( t ) );
+     if ( !row.hidden ) total++;
+    } );
+    group.hidden = total === before;
+   } );
+   count.textContent = total ? total + ( zones ? ' zone' : ' quest' ) + ( total === 1 ? '' : 's' ) : 'No matches. Try resetting the filters.';
+  }
+  form.onsubmit = e => e.preventDefault();
+  form.oninput = update;
+  form.onreset = () => setTimeout( update, 0 );
+  root.prepend( form );
+  root.closest( '.eh-hub' ).addEventListener( 'click', e => {
+   const a = e.target.closest( 'a' );
+   if ( a && a.hash && a.pathname === location.pathname ) {
+    form.reset();
+    update();
+   }
+  } );
+  update();
+ }
+ mw.hook( 'wikipage.content' ).add( $content => $content.find( '.eh-directory' ).each( function () { init( this ); } ) );
+}() );

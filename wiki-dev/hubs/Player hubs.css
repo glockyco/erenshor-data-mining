@@ -1,0 +1,34 @@
+.eh-hub { overflow-wrap: anywhere; }
+.eh-hub .eh-intro, .eh-hub .eh-row, .eh-hub .eh-controls { display:flex; align-items:center; gap:1em; flex-wrap:wrap; }
+.eh-hub .eh-intro { margin: .6em 0; gap:1.4em; }
+.eh-hub .eh-intro > :last-child {flex: 2 1 19em;}
+.eh-hub .eh-map { flex:1 1 12em; }
+.eh-hub .eh-map img, .eh-hub .eh-world img { width:100%; height:auto; }
+.eh-hub .eh-map img { box-sizing:border-box; max-height:11em; object-fit:cover; border:1px solid #977632; }
+.eh-hub .eh-nav { padding:.7em 0; border-top:1px solid #886816; border-bottom:1px solid #886816; font-weight:bold; word-spacing:.09em; }
+.eh-hub .eh-row { padding:.85em 0; border-bottom:1px solid rgba(160,144,115,.32); }
+.eh-hub .eh-title { flex:2 1 10em; }
+.eh-hub .eh-title strong { display:block; font: bold 1.16em/1.26 Georgia,serif; }
+.eh-hub .eh-title span {font-size:.92em; margin-right:.6em;}
+.eh-hub small { display:block; font-size:.91em; }
+.eh-hub .eh-art {width:6em;}
+.eh-hub .eh-art img {width:100%; height:4.2em; object-fit:cover;}
+.eh-hub .eh-level {flex:0 0 7em; font-variant-numeric:tabular-nums;}
+.eh-hub .eh-exits {flex:3 1 14em; font-size:.94em;}
+.eh-hub .eh-exits:before { content:"Exits · "; font-weight:bold; }
+.eh-hub .eh-controls {gap:.6em; margin-top:1em;}
+.eh-hub .eh-controls input,.eh-hub .eh-controls button,.eh-hub select { font:inherit; padding:.46em; color:inherit; background:transparent; border:1px solid #ac9259; max-width:100%; box-sizing:border-box; }
+.eh-hub select option {background:Canvas;color:CanvasText;}
+.eh-hub .eh-controls input[type="search"] {flex:1 1 13em; min-width:0;}
+.eh-hub input[type="number"] {width:5em;}
+.eh-hub button {cursor:pointer;}
+.eh-hub :focus-visible {outline:2px solid currentColor; outline-offset:2px;}
+.eh-hub .eh-compact .eh-art, .eh-hub [hidden] {display:none;}
+.eh-hub .eh-compact .eh-row {padding:.42em 0;}
+@media (max-width: 1000px) {
+ .eh-hub .eh-exits { flex-basis:100%; }
+ .eh-hub .eh-row {gap:.6em;}
+ .eh-hub .eh-art {width:4em;}
+ .eh-hub .eh-art img {height:3.3em;}
+ .eh-hub .eh-title {flex-basis:7em;}
+}

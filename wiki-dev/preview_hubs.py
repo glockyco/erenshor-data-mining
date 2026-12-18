@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 FILES = {
+    "MediaWiki:Gadget-hub-filters.js": WIKI / "gadgets/hub-filters.js",
+    "Module:Erenshor/Atlas": WIKI / "modules/Erenshor/Atlas.lua",
+    "Template:Player hubs/styles.css": HUBS / "Player hubs.css",
+    "Zones": HUBS / "Zones.wiki",
     "Module:Erenshor/Armory": WIKI / "modules/Erenshor/Armory.lua",
     "MediaWiki:Gadget-armory-search.js": WIKI / "gadgets/armory-search.js",
     "Template:Items index/styles.css": HUBS / "Items index.css",
@@ -25,7 +29,7 @@ FILES = {
     "Erenshor Wiki": HUBS / "Erenshor Wiki.wiki",
     "Erenshor Wiki:Community Portal": HUBS / "Community Portal.wiki",
 }
-GADGETS = {"armory-search", "contributor-tools"}
+GADGETS = {"hub-filters", "armory-search", "contributor-tools"}
 DEFINITION = "MediaWiki:Gadgets-definition"
 
 
