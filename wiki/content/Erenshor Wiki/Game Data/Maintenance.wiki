@@ -1,7 +1,23 @@
 __NOTOC__
 {{Game data navigation}}
 <div class="ec-guide">
-<div class="ec-index">[[#Maintenance categories|Categories and fixes]] · [[#For administrators|Administrator actions]]</div>
+<div class="ec-index">[[#Patch checks|Patch checks]] · [[#Maintenance categories|Categories and fixes]] · [[#For administrators|Administrator actions]]</div>
+
+== Patch checks ==
+The current data export is '''{{#invoke:Erenshor/Build|text}}'''. A bot edit can refresh numbers while leaving a walkthrough unchanged.
+
+# Compare the patch notes with the article. Focus on the affected step, exit or ability. Open the history and look for the last edit to that passage.
+# Reproduce the change in game. Record your build, character level, location and prerequisites in the edit summary or on the talk page. Include the exact words used for dialogue.
+# Correct the instructions and remove the resolved request. If the exported data disagrees with the game, [[Erenshor Wiki:Game Data#How to report|report it with the page and stable key]].
+# If you cannot reproduce it, leave a specific [[Template:Editor request|verification request]]. For example, <code><nowiki>{{Editor request|verify|Can a character without the key enter from the east gate?}}</nowiki></code>.
+
+Review [[:Category:Pages needing verification|open checks]] and [[:Category:Incomplete walkthroughs|incomplete walkthroughs]]. For known outdated text use [[Template:Update|Update]].
+
+=== Reader indexes ===
+* [[Zones]] uses hostile levels and exits from the export. Check the map selection and illustration when a zone changes. Test conditional exits with and without their prerequisites.
+* [[Classes]] lists editor-written playstyles and stat priorities. After a class change, check the ability and starting gear links against its article.
+* [[Quests]] groups articles by area. Add the page title under the matching area after checking where the quest starts. A page may cover multiple quest records. [[Quests#Other quests|Other quests]] collects unassigned records. Check the journal and completion route before moving one.
+* [[:Category:Items|Items]] searches the exported item catalog plus older entries listed in the page source. When an item is renamed, check the old name, icon and redirect.
 
 == Maintenance categories ==
 Start with the page source. For a broken link, check its target and key with the '''Erenshor link''' button. Preview the fix and check the category again after saving. If a valid key still returns no data, [[Erenshor Wiki:Game Data#How to report|report it]].

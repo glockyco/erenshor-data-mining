@@ -16,7 +16,17 @@ ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 FILES = {
-    "Module:Erenshor/Link": WIKI / "modules/Erenshor/Link.lua",
+    "Template:ItemTooltip": WIKI / "templates/ItemTooltip.wiki",
+    "MediaWiki:Gadget-contributor-tools.js": WIKI / "gadgets/contributor-tools.js",
+    "Template:Contributor guide/styles.css": WIKI / "templates/Contributor guide/styles.css",
+    "Template:Editor request": WIKI / "templates/Editor request.wiki",
+    "Template:Game data navigation": WIKI / "templates/Game data navigation.wiki",
+    "Template:Contributor task": WIKI / "templates/Contributor task.wiki",
+    "Erenshor Wiki:Game Data": WIKI / "content/Erenshor Wiki/Game Data.wiki",
+    "Erenshor Wiki:Game Data/Maintenance": WIKI / "content/Erenshor Wiki/Game Data/Maintenance.wiki",
+    "Erenshor Wiki:Game Data/Templates": WIKI / "content/Erenshor Wiki/Game Data/Templates.wiki",
+    "Erenshor Wiki:Game Data/Technical reference": WIKI / "content/Erenshor Wiki/Game Data/Technical reference.wiki",
+    "Erenshor Wiki:Game Data/Editing": WIKI / "content/Erenshor Wiki/Game Data/Editing.wiki",
     "Template:Quest data/Infobox": WIKI / "templates/Quest data/Infobox.wiki",
     "Template:Quest": WIKI / "templates/Quest.wiki",
     "Template:Zone": WIKI / "templates/Zone.wiki",

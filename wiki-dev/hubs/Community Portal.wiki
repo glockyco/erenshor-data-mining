@@ -24,6 +24,7 @@ Fix a typo or clarify a sentence. Preview your edit before saving.
 <div>
 <h3>Anyone can help</h3>
 <div class="ec-updates"></div>
+<div class="ec-task">[[Erenshor Wiki:Game Data/Maintenance#Patch checks|Check a change after a patch]]</div>
 {{Contributor task|Incomplete walkthroughs|Fill in a missing step}}{{Contributor task|Pages needing verification|Check a claim in game}}{{Contributor task|Stubs|Expand a stub}}{{Contributor task|Needs Image|Add a missing image}}
 <div class="ec-task">[[Special:WantedFiles|Find a requested file]]</div>
 <div class="ec-task">[[Special:ShortPages|Expand a short article]]</div>
