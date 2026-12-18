@@ -211,3 +211,55 @@ public sealed class CapturePortraitRequest
         }
     }
 }
+
+/// <summary>One scene visit with multiple reproducible perspective photographs.</summary>
+public sealed class CaptureViewRequest
+{
+    public string Scene { get; set; } = "";
+    public float[] Landing { get; set; } = Array.Empty<float>();
+    public bool Sun { get; set; }
+    public ViewSpec[] Views { get; set; } = Array.Empty<ViewSpec>();
+
+    public string? Problem()
+    {
+        if (string.IsNullOrWhiteSpace(Scene) || !ViewSpec.Point(Landing))
+            return "A scene and finite landing coordinates are required.";
+        if (Views is not { Length: > 0 and <= 100 })
+            return "Supply 1 to 100 views.";
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var view in Views)
+        {
+            if (view == null || !view.Valid() || !paths.Add(view.OutputPath))
+                return "Invalid view or duplicate PNG path.";
+        }
+        return null;
+    }
+}
+
+public sealed class ViewSpec
+{
+    public float[] Origin { get; set; } = Array.Empty<float>();
+    public float[] Target { get; set; } = Array.Empty<float>();
+    public float Height { get; set; } = 1.65f;
+    public float Fov { get; set; } = 55;
+    public float Approach { get; set; }
+    public int Width { get; set; } = 1280;
+    public int Hour { get; set; } = -1;
+    public bool HideActors { get; set; }
+    public string OutputPath { get; set; } = "";
+
+    public static bool Point(float[]? p) => p is { Length: 3 } && p.All(float.IsFinite);
+
+    public bool Valid() =>
+        Point(Origin)
+        && Point(Target)
+        && !Origin.SequenceEqual(Target)
+        && Width is >= 320 and <= 3840
+        && Width % 16 == 0
+        && Fov is >= 20 and <= 95
+        && Height is >= 0 and <= 100
+        && Approach is >= 0 and <= 500
+        && Hour is >= -1 and <= 23
+        && !string.IsNullOrWhiteSpace(OutputPath)
+        && OutputPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
+}
