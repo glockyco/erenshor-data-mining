@@ -680,6 +680,21 @@ function p.journal(frame)
 		local group = byArea[journalArea(data[key])] or byArea.other
 		table.insert(group.entries, { key = key })
 	end
+	-- Pass the actual journal entries to the directory. A zone is credited only
+	-- for its own section, never for a general raid or unassigned listing.
+	if frame.args.directory == "yes" then
+		local params = { explorer = "yes" }
+		for _, group in ipairs(groups) do
+			if group.id:sub(1, 5) == "zone:" then
+				local names = {}
+				for _, entry in ipairs(group.entries) do
+					table.insert(names, Link.resolve("quest", { stablekey = entry.key }).text)
+				end
+				params[group.id] = table.concat(names, "\n")
+			end
+		end
+		return frame:expandTemplate({ title = "Zone directory", args = params })
+	end
 	local root = mw.html.create("div")
 	local nav = root:tag("div"):addClass("jr-areas")
 	local types = { raid = "Raid quests", other = "Other quests" }
