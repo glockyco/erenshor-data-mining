@@ -643,7 +643,59 @@
    }
   };
  }
- function explorer( root, groups ) {
+ // Each column spans one fixed enemy level in this zone, including gaps.
+ function distribution( entry, describe, hide, leave ) {
+  const values = Object.keys( entry.levels ).map( key => Number( key.slice( 1 ) ) );
+  if ( !values.length ) return;
+  const low = Math.min( ...values );
+  const high = Math.max( ...values );
+  const size = high - low + 1;
+  const peak = Math.max( ...Object.values( entry.levels ) );
+  const graph = document.createElement( 'span' );
+  graph.className = 'ex-bars';
+  graph.tabIndex = 0;
+  graph.setAttribute( 'role', 'slider' );
+  graph.setAttribute( 'aria-label', entry.name + ' · Enemy types by level' );
+  graph.setAttribute( 'aria-valuemin', low );
+  graph.setAttribute( 'aria-valuemax', high );
+  for ( let i = low; i <= high; i++ ) {
+   const bar = document.createElement( 'span' );
+   bar.style.height = ( ( entry.levels[ 'L' + i ] || 0 ) / peak * 100 ) + '%';
+   graph.append( bar );
+  }
+  let current = low;
+  function show( value, visible ) {
+   graph.children[ current - low ].classList.remove( 'ex-current' );
+   current = Math.max( low, Math.min( high, value ) );
+   const n = entry.levels[ 'L' + current ] || 0;
+   const text = n + ( n === 1 ? ' enemy type' : ' enemy types' );
+   graph.setAttribute( 'aria-valuenow', current );
+   graph.setAttribute( 'aria-valuetext', 'Level ' + current + ', ' + text );
+   if ( visible ) {
+    graph.children[ current - low ].classList.add( 'ex-current' );
+    describe( graph, entry.name + ' · Level ' + current, text + ' (fixed levels only)' );
+   }
+  }
+  function point( e ) {
+   const rect = graph.getBoundingClientRect();
+   show( low + Math.floor( size * ( e.clientX - rect.left ) / rect.width ), true );
+  }
+  graph.onpointermove = e => { if ( e.pointerType === 'mouse' ) point( e ); };
+  graph.onclick = point;
+  graph.onfocus = () => show( current, true );
+  graph.onblur = hide;
+  graph.onpointerleave = e => { if ( e.pointerType === 'mouse' ) leave(); };
+  graph.onkeydown = e => {
+   const next = { ArrowRight: current + 1, ArrowUp: current + 1, ArrowLeft: current - 1, ArrowDown: current - 1, Home: low, End: high };
+   if ( Object.prototype.hasOwnProperty.call( next, e.key ) ) {
+    e.preventDefault();
+    show( next[ e.key ], true );
+   }
+  };
+  show( low, false );
+  entry.count.before( graph );
+ }
+ function explorer( root, groups, describe, hide, leave ) {
   const world = root.querySelector( '.ex-world' );
   const ui = tools( root, world, 'Zone, character, quest or boss loot' );
   ui.bar.classList.add( 'ex-tools' );
@@ -727,6 +779,7 @@
    }
    return best;
   }
+  entries.forEach( entry => distribution( entry, describe, hide, leave ) );
   const syncMap = explorerMap( root, ui, entries );
   ui.bind( () => {
    const pinned = ui.bar.getBoundingClientRect().top > root.getBoundingClientRect().top + 140;
@@ -766,7 +819,11 @@
   let owner, timer;
   function hide() {
    clearTimeout( timer );
-   if ( owner ) owner.removeAttribute( 'aria-describedby' );
+   if ( owner ) {
+    owner.removeAttribute( 'aria-describedby' );
+    const bar = owner.querySelector( '.ex-current' );
+    if ( bar ) bar.classList.remove( 'ex-current' );
+   }
    owner = null;
    tip.hidden = true;
   }
@@ -784,6 +841,22 @@
   } );
   window.addEventListener( 'scroll', hide, { passive: true } );
   window.addEventListener( 'resize', hide );
+  function describe( btn, title, detail ) {
+   if ( owner !== btn ) hide();
+   clearTimeout( timer );
+   owner = btn;
+   const heading = document.createElement( 'strong' );
+   heading.textContent = title;
+   tip.replaceChildren( heading, document.createTextNode( detail ) );
+   tip.hidden = false;
+   tip.scrollTop = 0;
+   btn.setAttribute( 'aria-describedby', tip.id );
+   const rect = btn.getBoundingClientRect();
+   const above = rect.top - tip.offsetHeight - 4;
+   const top = above >= 8 ? above : rect.bottom + 4;
+   tip.style.top = Math.max( 8, Math.min( top, innerHeight - tip.offsetHeight - 8 ) ) + 'px';
+   tip.style.left = Math.max( 8, Math.min( rect.left, document.documentElement.clientWidth - tip.offsetWidth - 8 ) ) + 'px';
+  }
   root.querySelectorAll( '.rd-zones abbr' ).forEach( abbr => {
    const cell = abbr.parentElement;
    const tr = cell.parentElement;
@@ -792,21 +865,7 @@
    btn.textContent = abbr.textContent;
    const title = tr.cells[ 0 ].querySelector( 'a' ).textContent + ' · ' + ( cell.dataset.tier === 'boss' ? 'Bosses' : 'Elites' );
    btn.setAttribute( 'aria-label', title + ' (' + btn.textContent + ')' );
-   function show() {
-    hide();
-    owner = btn;
-    const heading = document.createElement( 'strong' );
-    heading.textContent = title;
-    tip.replaceChildren( heading, document.createTextNode( abbr.title ) );
-    tip.hidden = false;
-    tip.scrollTop = 0;
-    btn.setAttribute( 'aria-describedby', tip.id );
-    const rect = btn.getBoundingClientRect();
-    const above = rect.top - tip.offsetHeight - 4;
-    const top = above >= 8 ? above : rect.bottom + 4;
-    tip.style.top = Math.max( 8, Math.min( top, innerHeight - tip.offsetHeight - 8 ) ) + 'px';
-    tip.style.left = Math.max( 8, Math.min( rect.left, document.documentElement.clientWidth - tip.offsetWidth - 8 ) ) + 'px';
-   }
+   const show = () => describe( btn, title, abbr.title );
    btn.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
    btn.onpointerleave = e => { if ( e.pointerType === 'mouse' ) leave(); };
    btn.onfocus = show;
@@ -815,7 +874,7 @@
    abbr.replaceWith( btn );
   } );
   if ( root.classList.contains( 'rd-explorer' ) ) {
-   explorer( root, groups );
+   explorer( root, groups, describe, hide, leave );
    return;
   }
   const ui = tools( root, groups[ 0 ], 'Find a zone' );

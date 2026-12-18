@@ -291,3 +291,13 @@
 .rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset .ex-place {display:block;}
 .rd-explorer .ex-layout .rd-scroll[hidden] + .ex-inset .ex-place[hidden] {display:none;}
 .rd-explorer .ex-tools .rd-thumb img.ex-portrait {object-fit:contain;}
+.rd-explorer .ex-bars {display:flex;align-items:flex-end;gap:1px;height:1.05em;max-width:7em;padding:.2em 0;cursor:crosshair;}
+.rd-explorer .ex-bars span {flex:1;background:#86bdac;}
+.rd-explorer .ex-bars .ex-current {background:#ffe192;min-height:2px;}
+.rd-explorer .ex-bars:focus-visible {outline:1px solid #ffe192;}
+@media (min-width:1000px) {
+ .rd-explorer .rd-zones .rd-thumb {width:6.5em;height:3.4em;}
+}
+@media (max-width:760px) {
+ .rd-explorer .ex-bars {gap:0;}
+}
