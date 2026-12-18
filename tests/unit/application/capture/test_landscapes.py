@@ -1,0 +1,37 @@
+import sqlite3
+
+import pytest
+from PIL import Image
+
+from erenshor.application.capture.landscapes import inspect_frame, plan_zone
+
+
+def test_landings_share_one_view_and_preserve_boss_approaches():
+    db = sqlite3.connect(":memory:")
+    db.executescript("""
+    CREATE TABLE zones(scene_name,stable_key);
+    INSERT INTO zones VALUES ('A','a');
+    CREATE TABLE zone_line_connections(destination_zone_stable_key,is_usable,landing_position_x,landing_position_y,
+        landing_position_z,use_sun_in_new_zone);
+    INSERT INTO zone_line_connections VALUES ('a',1,5,0,3,1),('a',1,5,0,3,1),('a',1,2,0,1,1),('a',0,7,0,1,1);
+    CREATE TABLE wiki_character_spawns(scene,character_stable_key,x,y,z);
+    INSERT INTO wiki_character_spawns VALUES ('A','who',80,6,3);
+    CREATE TABLE characters(stable_key,encounter_tier,display_name);
+    INSERT INTO characters VALUES ('who','boss','Guard');
+    """)
+    plan = plan_zone(db, "A")
+    assert plan["landing"] == [5, 0, 3]
+    assert sum(v["label"] == "Arrival" for v in plan["views"]) == 6
+    assert [v["approach"] for v in plan["views"] if v["label"] == "Approach to Guard"] == [18, 55]
+    with pytest.raises(ValueError, match="landing"):
+        plan_zone(db, "Missing")
+    db.close()
+
+
+def test_review_does_not_discard_dark_frames(tmp_path):
+    path = tmp_path / "view.png"
+    Image.new("RGB", (320, 180)).save(path)
+    info = inspect_frame(path, 320, {"clearance": 1, "method": "straight"})
+    assert info["flags"] == ["Near obstruction", "No walking path", "Dark", "Low contrast"]
+    with pytest.raises(ValueError, match="dimensions"):
+        inspect_frame(path, 640, {"clearance": 1, "method": "straight"})

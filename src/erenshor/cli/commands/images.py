@@ -817,3 +817,41 @@ def _print_record(console: Console, record: RunRecord) -> None:
         elif not entry.get("done"):
             console.print(f"  [yellow]skipped[/yellow] {entry['action']} {entry['title']}: {entry.get('reason', '')}")
     console.print(f"Record: {record.directory / 'run.json'}")
+
+
+zones_app = typer.Typer(help="Scout and photograph zone landscapes in the running game.")
+app.add_typer(zones_app, name="zones")
+
+
+@zones_app.command("manifest")
+@require_preconditions(database_exists, database_valid)
+def zone_manifest(ctx: typer.Context, output: Path, scenes: list[str]) -> None:
+    """Write editable camera batches for SCENES to a new OUTPUT file."""
+    from erenshor.application.capture.landscapes import plan_zone
+
+    cli_ctx: CLIContext = ctx.obj
+    path = cli_ctx.config.variants[cli_ctx.variant].resolved_database(cli_ctx.repo_root)
+    with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as db:
+        data = {"build": load_game_build(db), "zones": [plan_zone(db, scene) for scene in dict.fromkeys(scenes)]}
+    if not cli_ctx.dry_run:
+        with output.open("x", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    typer.echo(f"{len(data['zones'])} zones planned")
+
+
+@zones_app.command("capture")
+@require_preconditions(database_exists, database_valid)
+def zone_capture(ctx: typer.Context, manifest: Path, output: Path) -> None:
+    """Capture a reviewed manifest into a fresh output directory."""
+    from erenshor.application.capture.landscapes import capture
+
+    cli_ctx: CLIContext = ctx.obj
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    path = cli_ctx.config.variants[cli_ctx.variant].resolved_database(cli_ctx.repo_root)
+    with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as db:
+        if data["build"] != load_game_build(db):
+            raise typer.BadParameter("The manifest and game export builds differ")
+    for zone in data["zones"]:
+        typer.echo(f"{zone['scene']} ({len(zone['views'])} views)")
+        if not cli_ctx.dry_run:
+            capture(zone, output)
