@@ -37,9 +37,9 @@ __NOTOC__
 </div>
 <span id="Secrets"></span>
 <h2 id="Pirate_camp">Pirate camp</h2>
-<div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=Torn sails above the pier]]<p>The entrances are on the beach at [[Malaroth's Nesting Grounds]] and near the teleport pad at [[Soluna's Landing]]. Inside the walled camp by the dock, saying ''respite'' opens a passage through the wall to the [[Pirate's Ledger]].</p></div>
+<div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=Torn sails above the pier]]<p>The entrances are on the beach at [[Malaroth's Nesting Grounds]] and near the teleport pad at [[Soluna's Landing]]. Inside the walled camp by the dock, saying ''respite'' opens a passage through the wall to the {{ItemLink|Pirate's Ledger}}.</p></div>
 <h2 id="Quests">Quests</h2>
-The Ghostly Captain carries [[Pg. 7: Faded Entry|the seventh page]] of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].
+The Ghostly Captain carries {{ItemLink|Pg. 7: Faded Entry|text=the seventh page}} of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

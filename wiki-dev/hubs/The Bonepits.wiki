@@ -24,7 +24,7 @@ __NOTOC__
 </div></div>
 <div id="Captain">[[File:Erenshor Bonepits - Captain and skeleton guards.jpg|480px|alt=The armored Captain faces the passage between two smaller skeletons, with a torch behind him]]<div>
 <div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:skeleton captain}} · {{Coords|character:skeleton captain}}</small></div>
-<p>The captain has the first journal page for [[The Lost Soul]]. His room is at the far western end of the pits.</p>
+<p>The captain has {{ItemLink|Pg. 1: Faded Entry|text=the first journal page}} for [[The Lost Soul]]. His room is at the far western end of the pits.</p>
 </div></div>
 <div id="The_statue">[[File:Erenshor Bonepits - Apparition at the statue.jpg|480px|alt=A red apparition beside a brazier that lights a winged statue holding a scythe]]<div>
 <div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:an apparation of sivakaya}} · {{Coords|character:an apparation of sivakaya}}</small></div>
@@ -34,7 +34,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Quests">Quests</h2>
-For [[Clearing the Bonepits]], take the [[Ritual Stone]] from the apparition back to [[William Cardigo]] on Willowwatch Ridge. The stone only drops if you aren’t already carrying one. William gives you a [[Sivakrux]], which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
+For [[Clearing the Bonepits]], take the {{ItemLink|Ritual Stone}} from the apparition back to [[William Cardigo]] on Willowwatch Ridge. The stone only drops if you aren’t already carrying one. William gives you a {{ItemLink|Sivakrux}}, which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
 
 Back in [[Hidden Hills]], [[Brandon Uree]] sometimes hears singing from the cave at night. He has heard of skeleton soldiers clutching an old songbook. [[Benson Gamble]] is more interested in the [[Graveweed Leaf for Benson Gamble|graveweed]] that grows here.
 {{Quest areas|article=section}}

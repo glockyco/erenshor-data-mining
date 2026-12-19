@@ -5,7 +5,7 @@ __NOTOC__
 |scene=Tutorial
 |alt=A figure in blue light at the end of a stone chamber
 |summary=The path through the woods on [[Stowaway's Step]] ends at the '''Island Tomb'''. [[Timothy Allorn]] can tell you how to get there, but he couldn’t tell you who’s buried inside.
-|context=He’s seen the people who light the stones in Wickliff coming and going. Even the guards can’t get a word out of them. Behind a hidden door in the tomb, [[Stalzo]] has a greeting for visitors.
+|context=He’s seen the people who light the stones in [[Wickliff]] coming and going. Even the guards can’t get a word out of them. Behind a hidden door in the tomb, [[Stalzo]] has a greeting for visitors.
 |quote=It's been centuries since we've been graced with a living presence...
 |speaker=Stalzo
 |inhabitants=yes
@@ -25,27 +25,27 @@ __NOTOC__
 <div class="zone-shots zg-encounters">
 <div id="Failed_Cremation">[[File:Erenshor Tutorial - The oven.jpg|480px|alt=A skeleton silhouetted against the open mouth of a brick oven]]<div>
 <div class="zg-name">'''[[Failed Cremation]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:failed cremation}} · {{Coords|character:failed cremation}}</small></div>
-<p>Downstairs, two rows of flames lead to the oven. Failed Cremation drops [[Coal]], a source of fuel for the forge.</p>
+<p>Downstairs, two rows of flames lead to the oven. Failed Cremation drops {{ItemLink|Coal}}, a source of fuel for the forge.</p>
 </div></div>
 <div id="Woe">[[File:Erenshor Tutorial - Woe by candlelight.jpg|480px|alt=A robed necromancer beside candles and an open book]]<div>
 <div class="zg-name">'''[[Woe]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:woe}} · {{Coords|character:woe}}</small></div>
-<p>Woe has the [[Broken Key Blade|blade of Wyland’s key]]. You can pull the spirits away from the throne before taking him on.</p>
+<p>Woe has the {{ItemLink|Broken Key Blade|text=blade of Wyland’s key}}. You can pull the spirits away from the throne before taking him on.</p>
 </div></div>
 <div id="Mourning">[[File:Erenshor Tutorial - Mourning and the restless spirits.jpg|480px|alt=A dark robed figure beside a glowing spirit and a row of coffins]]<div>
 <div class="zg-name">'''[[Mourning]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:mourning}} · {{Coords|character:mourning}}</small></div>
-<p>Mourning drops the [[Broken Key Bow|handle of Wyland’s key]]. From the entrance, go straight to the storeroom at the end of the hall.</p>
+<p>Mourning drops the {{ItemLink|Broken Key Bow|text=handle of Wyland’s key}}. His storeroom is at the north end of the hall, across the tomb from [[#Woe|Woe]].</p>
 </div></div>
 <div id="Wyland">[[File:Erenshor Tutorial - Wyland.jpg|480px|alt=Wyland casting a spell in the blue-lit chamber]]<div>
 <div class="zg-name">'''[[Ghost of Wyland Sercher]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:ghost of wylan sercher}} · {{Coords|character:ghost of wylan sercher}}</small></div>
-<p>[[Plaxitheris]] drops the [[Mold: A Ghostly Key|mold]] you need to forge the [[Ghostly Key]] and open Wyland’s door.</p>
+<p>[[Plaxitheris]] drops the {{ItemLink|Mold: A Ghostly Key|text=mold}} you need to forge the {{ItemLink|Ghostly Key}} and open Wyland’s door.</p>
 </div></div>
 </div>
 </div>
 </div>
 <h2 id="Quests">Quests</h2>
-Ask Timothy about [[The Island Tomb]] in Wickliff. The stairs on the eastern side of the island lead into the forest. Entering the tomb completes his quest.
+Ask [[Timothy Allorn|Timothy]] about [[The Island Tomb]] in [[Wickliff]]. The stairs on the eastern side of the island lead into the forest. Entering the tomb completes his quest.
 
-During [[Whispers of Wyland]], read the [[Torn Note]] from Wyland’s ghost to begin [[Wyland's Note]]. The four ritualists have a different offer for anyone who has met Aragath at the coastal ruins. See [[Destroying Aragath]] for their side of the bargain.
+During [[Whispers of Wyland]], read the {{ItemLink|Torn Note}} from Wyland’s ghost to begin [[Wyland's Note]]. The four ritualists have a different offer for anyone who has met [[Aragath Swellsteer|Aragath]] at the coastal ruins. See [[Destroying Aragath]] for their side of the bargain.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>People to talk to</h3>

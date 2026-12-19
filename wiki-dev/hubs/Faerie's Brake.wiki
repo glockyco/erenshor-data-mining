@@ -18,9 +18,9 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=Bassalt carries a [[Note to Liam]]. You’ll find him by the burning cart on the western road.}}
-{{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=If you’re after [[Grizzlepaw's Chain]], a brown bear cub can spawn in Grizzlepaw’s place.}}
-{{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles hovering above purple grass beneath giant mushrooms|text=Tinkles sometimes takes the place of a [[Faerie Drone]] among the giant mushrooms in the northeast. She can drop the [[Ring of Clarity]].}}
+{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=Bassalt carries a {{ItemLink|Note to Liam}}. You’ll find him by the burning cart on the western road.}}
+{{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=Grizzlepaw drops the {{ItemLink|Weathered Chain}} for [[Grizzlepaw's Chain]]. A [[A Brown Bear Cub|brown bear cub]] sometimes spawns here instead.}}
+{{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles hovering above purple grass beneath giant mushrooms|text=Tinkles sometimes takes the place of a [[Faerie Drone]] among the giant mushrooms in the northeast. She can drop the {{ItemLink|Ring of Clarity}}.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>

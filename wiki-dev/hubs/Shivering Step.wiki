@@ -5,7 +5,7 @@ __NOTOC__
 |scene=ShiveringStep
 |alt=An autumn path winds past trees in the red light of the island
 |summary='''Shivering Step''' is [[Stowaway's Step]] at Halloween. The [[Gatekeeper]] knows the gate keeps things out and keeps things in. In the glow of [[Kio the Light Keeper|Kio’s]] lighthouse, it’s hard to tell which side you’re on.
-|context=The [[Crypt Keeper]] carries the [[Shivering Key (Halloween Event)|Shivering Key]]. Use it on the mausoleum door on Stowaway’s Step.
+|context=The [[Crypt Keeper]] carries the {{ItemLink|Shivering Key (Halloween Event)|text=Shivering Key}}. Use it on the mausoleum door on Stowaway’s Step.
 |inhabitants=yes
 |map=Island map
 |section=Island phases
@@ -21,7 +21,7 @@ __NOTOC__
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|image=Erenshor ShiveringStep - Mephallo.jpg|alt=A horned figure above the blue bridge|text=[[Jack]] says Mephallo hides in the sky. From the [[Bridgekeeper]], look for the illusory bridge.}}
 {{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|image=Erenshor ShiveringStep - Ghost of Plaxitheris.jpg|alt=The glowing ghost on the clifftop|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
-{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|image=Erenshor ShiveringStep - Fearantula.jpg|alt=Silhouette of the eight-legged Fearantula seen from above|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the [[Blue Burnstone]].}}
+{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|image=Erenshor ShiveringStep - Fearantula.jpg|alt=Silhouette of the eight-legged Fearantula seen from above|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the {{ItemLink|Blue Burnstone}}.}}
 {{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|image=Erenshor ShiveringStep - Nightmare.jpg|alt=Nightmare among the stone pillars of the ruins|text=After [[Warming the Isle]], Nightmare steps out of the shadows among the pillars where you met the [[Harbinger]].}}
 {{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. The beam heals him when it passes over him.}}
 </div>
@@ -30,8 +30,8 @@ __NOTOC__
 </div>
 <h2 id="Island_phases">Island phases</h2>
 <div class="zg-quests zg-phases">
-<div>[[File:Shivering Step Phase 1.png|480px|alt=Annotated map of the island on arrival]]'''On arrival'''<p>Use this map until [[Kio the Light Keeper]] gives you the [[Shivering Torch]].</p></div>
-<div>[[File:Shivering Step Phase 2.png|480px|alt=Annotated map after receiving the Shivering Torch]]'''With the torch'''<p>Light the Warming Flame and use the [[Blue Burnstone]] at the lighthouse.</p></div>
+<div>[[File:Shivering Step Phase 1.png|480px|alt=Annotated map of the island on arrival]]'''On arrival'''<p>Use this map until [[Kio the Light Keeper]] gives you the {{ItemLink|Shivering Torch}}.</p></div>
+<div>[[File:Shivering Step Phase 2.png|480px|alt=Annotated map after receiving the Shivering Torch]]'''With the torch'''<p>Light the [[Warming Flame]] and use the {{ItemLink|Blue Burnstone}} at the lighthouse.</p></div>
 <div>[[File:Shivering Step Phase 3.png|480px|alt=Annotated map after the lighthouse turns blue]]'''Blue lighthouse'''<p>Use this map once the flame has turned blue.</p></div>
 </div>
 <h2 id="Inhabitants">Inhabitants</h2>
@@ -65,7 +65,7 @@ __NOTOC__
 {{Zone inhabitant|Gasper}}
 </div>
 <h2 id="Quests">Quests</h2>
-The [[Curator]] would trim the grass if someone weren’t hiding in it. That’s your first clue for [[Find The Hider]]. For [[Stand, Angel!]], look for Kio the Darkbringer. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island’s puzzles.
+The [[Curator]] would trim the grass if someone weren’t hiding in it. That’s your first clue for [[Find The Hider]]. For [[Stand, Angel!]], look for [[#Kio|Kio the Darkbringer]]. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island’s puzzles.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=ShiveringStep}}

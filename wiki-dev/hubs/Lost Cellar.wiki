@@ -20,7 +20,7 @@ __NOTOC__
 <div class="zone-shots zg-encounters zg-wide-shots">
 {{Zone encounter|scene=Undercity|id=Spark_Royal|name=Spark Royal|key=character:spark royal|image=Erenshor Undercity - Spark Royal.jpg|alt=Blue beetle in a rock tunnel|text=The northern side tunnel ends at Spark Royal, guarded by two [[Spark Soldier|Spark Soldiers]].}}
 {{Zone encounter|scene=Undercity|id=Spark_Queen|name=Spark Queen|key=character:spark queen|image=Erenshor Undercity - Spark Queen.jpg|alt=Beetle with pink markings in the tunnel|text=The main tunnel climbs to the queen’s mound before descending into the cellar. Attacking a nearby [[Spark Soldier]] can draw her into the fight.}}
-{{Zone encounter|scene=Undercity|id=Spectral_Torturer|name=Spectral Torturer|key=character:torturer|image=Erenshor Undercity - Torturer.jpg|alt=Figures beside a rack in a vaulted stone room|text=The torturer carries the fourth page for [[The Lost Soul]].}}
+{{Zone encounter|scene=Undercity|id=Spectral_Torturer|name=Spectral Torturer|key=character:torturer|image=Erenshor Undercity - Torturer.jpg|alt=Figures beside a rack in a vaulted stone room|text=The torturer carries {{ItemLink|Pg. 4: Faded Entry|text=the fourth page}} for [[The Lost Soul]].}}
 {{Zone encounter|scene=Undercity|id=Spectral_Kings_Guard|name=Spectral King's Guard|key=character:lost king's guard|image=Erenshor Undercity - The guard.jpg|alt=A spectral guard with a polearm beneath blue banners|text=Take the stairs to the upper floor. The guard and his [[Spectral Castle Guard|escort]] defend the double doors at the end of the hall.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
@@ -41,7 +41,7 @@ __NOTOC__
 {{Zone inhabitant|Tortured Prisoner|Aged Interrogation Note}}
 </div>
 <h2 id="Quests">Quests</h2>
-For [[Intel from the Lost Cellar]], search the [[Tortured Prisoner|Tortured Prisoners]] for an [[Aged Interrogation Note]]. Bring it back to [[Foreman Hauck]] outside the gate.
+For [[Intel from the Lost Cellar]], search the [[Tortured Prisoner|Tortured Prisoners]] for an {{ItemLink|Aged Interrogation Note}}. Bring it back to [[Foreman Hauck]] outside the gate.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Undercity}}

@@ -19,14 +19,14 @@ __NOTOC__
 <div class="zone-shots">
 <div id="Stone_house">[[File:Erenshor SaltedStrand - The red carpet.jpg|480px|alt=Two skeletons beside the red carpet inside the stone house]]<div>
 <div class="zg-name">'''The stone house'''<small>{{Coords|character:the corpse of brice mathers}}</small></div>
-<p><span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span> are in the same room. Brice drops [[The Mathers Note]], which starts [[The Mathers' Demise]].</p>
+<p><span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span> are in the same room. Brice drops {{ItemLink|The Mathers Note}}, which starts [[The Mathers' Demise]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=SaltedStrand|id=Goliath|name=Goliath|key=character:goliath|image=Erenshor SaltedStrand - Goliath in the valley.jpg|alt=A gorilla in a field of yellow flowers|text=[[Felthir Bumbers]] likes the peace and quiet up here. He says he has Goliath to thank for it.}}
-{{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Only Acceptor drops [[Chapters of Descent, Passage 3|the third passage]]. An Acolyte or Prioress often spawns in its place by the church statue.}}
-{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Ecclesiarch rarely drops the fourth passage. For a guaranteed drop, go on to [[#Lazalith|Lazalith]].}}
-{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith’s courtyard.}}
+{{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. An [[Acolyte]] or [[Prioress]] often spawns in its place by the church statue.}}
+{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Ecclesiarch rarely drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}. For a sure drop, continue to [[#Lazalith|Lazalith]].}}
+{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith’s courtyard. He drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -61,8 +61,8 @@ At the mining camp, [[Gordon Iverson]] refuses to go back into [[The Elderstone 
 {{Zone inhabitant|Restless Corpse}}
 </div>
 <h2 id="Quests">Quests</h2>
-<p id="Church">For [[The Mathers' Demise, Part 2]], take Yarren’s [[Old Church Key]] to the hidden church in the hills. [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] drop the first two passages. For the last two, see [[#Acceptor|Acceptor]] and [[#Lazalith|Lazalith]].</p>
-Bring five claws to [[Annaleigh Hephan]] for [[Annaleigh's Nagalok Claws]]. She’ll let you keep whatever she makes.
+<p id="Church">For [[The Mathers' Demise, Part 2]], take [[Yarren Mathers|Yarren]]’s {{ItemLink|Old Church Key}} to the hidden church in the hills. [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] can drop {{ItemLink|Chapters of Descent, Passage 1|text=Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2|text=Passage 2}}. For the last two, see [[#Acceptor|Acceptor]] and [[#Lazalith|Lazalith]].</p>
+Bring five {{ItemLink|Nagalok Claw|text=Nagalok claws}} to [[Annaleigh Hephan]] for [[Annaleigh's Nagalok Claws]]. She’ll let you keep whatever she makes.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=SaltedStrand}}

@@ -26,7 +26,7 @@ __NOTOC__
 <div class="zone-shots zg-encounters">
 <div id="Gort">[[File:Erenshor Hidden - Approach to Gort.jpg|480px|alt=A skeleton on bare ground beside standing stones]]<div>
 <div class="zg-name">'''[[Gort]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:gort}} · {{Coords|character:gort}}</small></div>
-<p>Gort shares a spawn with the brittle and sturdy skeletons in the ruins. He can drop a [[Copper Sword]].</p>
+<p>Gort shares a spawn with the brittle and sturdy skeletons in the ruins. He can drop a {{ItemLink|Copper Sword}}.</p>
 </div></div>
 <div id="Bovo">[[File:Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg|480px|alt=Blue tents and a fire pit beside a striped canopy]]<div>
 <div class="zg-name">'''[[Priel Lieutenant Bovo]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:priel lieutenant}} · {{Coords|character:priel lieutenant}}</small></div>
@@ -34,7 +34,7 @@ __NOTOC__
 </div></div>
 <div id="Lance">[[File:Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg|480px|alt=Two blue canopies and a stack of crates]]<div>
 <div class="zg-name">'''[[Priel Lieutenant Lance]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:priel lieutenant 1}} · {{Coords|character:priel lieutenant 1}}</small></div>
-<p>Lance camps farther west. Both lieutenants can drop a [[Priel Standard]] or a [[Bear Bone Club]].</p>
+<p>Lance camps farther west. Both lieutenants can drop a {{ItemLink|Priel Standard}} or a {{ItemLink|Bear Bone Club}}.</p>
 </div></div>
 </div>
 </div>
