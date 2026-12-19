@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / "src/maps"
 # Left, top, right, bottom in the interactive map's north-up projection.
 BOUNDS = {
+    "Bonepits": (-366, -482, 16, -115),
     "Azure": (-482, -420, -24, 27),
     "Stowaway": (248, 72, 948, 780),
     "Tutorial": (-230, -105, 272, 205),
@@ -19,6 +20,7 @@ BOUNDS = {
     "Glowmere": (400, -620, 1980, 743),
 }
 ALT = {
+    "Bonepits": "The Bonepits, between Hidden Hills and Willowwatch Ridge",
     "Azure": "Port Azure city center",
     "Stowaway": "Stowaway's Step island",
     "Tutorial": "Island Tomb chambers and exits to the island",
@@ -35,6 +37,13 @@ def rotation(db: sqlite3.Connection, scene: str) -> tuple[float, float]:
 
 
 POINTS = {
+    "Bonepits": [
+        ("Zashlyn Bloodbane", "character:zashlyn bloodbane", "#Zashlyn", ""),
+        ("Skeleton Captain", "character:skeleton captain", "#Captain", ""),
+        ("Apparition of Sivakaya", "character:an apparation of sivakaya", "#The_statue", ""),
+        ("Hidden Hills", "zoneline:bonepits:hidden:71.13:94.74:163.50", "Hidden Hills", ""),
+        ("Willowwatch Ridge", "zoneline:bonepits:willowwatch:214.93:84.75:193.55", "Willowwatch Ridge", ""),
+    ],
     "Azure": [
         ("Dig site", "character:foreman hauck", "#Dig_site", "down"),
         ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", "down"),
