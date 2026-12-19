@@ -504,6 +504,7 @@ def explorer(page: Page) -> None:
         ("Armorer Nell", "Ripper"),
         ("Corrupted Fungal Bear", "BloomingSepulcher"),
         ("Kio's Papers", "Stowaway"),
+        ("Eye of Plaxitheris", "Stowaway"),
         ("Sivakayan Axe", "Abyssal"),
     ):
         query.fill(term)

@@ -110,7 +110,11 @@ class ZoneRepository(BaseRepository[Zone]):
             raise RepositoryError(f"Failed to retrieve zone overview spawns: {e}") from e
 
     def get_explorer_entries(self) -> list[tuple[str, str, str, str | None, str | None]]:
-        """Searchable vendors and visible boss or elite drops, grouped by zone."""
+        """Searchable vendors and character-specific boss or elite drops by scene.
+
+        loot_drops.is_visible describes equipment on the model. The provenance
+        processor already separates world pools and resolves active loot sources.
+        """
         rows = self._execute_raw("""
                 WITH placed AS (
                     SELECT DISTINCT s.zone_stable_key AS zone,c.stable_key AS actor,
@@ -121,11 +125,10 @@ class ZoneRepository(BaseRepository[Zone]):
                 SELECT zone,'vendors',name,NULL,NULL FROM placed WHERE is_vendor=1
                 UNION
                 SELECT p.zone,'drops',i.display_name,i.stable_key,p.name FROM placed p
-                JOIN loot_drops d ON d.character_stable_key=p.actor
+                JOIN item_sources d ON d.source_copy_stable_key=p.actor
                 JOIN items i ON i.stable_key=d.item_stable_key
-                WHERE p.encounter_tier IN ('boss','elite') AND d.is_visible=1
-                AND d.source_component_is_enabled=1 AND d.drop_probability>0
-                AND d.is_common_world_item=0 AND i.wiki_page_name IS NOT NULL
+                WHERE p.encounter_tier IN ('boss','elite') AND d.kind='character_drop'
+                AND d.probability_max>0 AND i.wiki_page_name IS NOT NULL
                 ORDER BY 1,2,3,4,5
             """)
         return [(zone, field, value, item, source) for zone, field, value, item, source in rows]

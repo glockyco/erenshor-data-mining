@@ -90,3 +90,29 @@ def test_overview_repository_retains_connection_conditions_of_lines_that_connect
     finally:
         connection.close()
         writer.conn.close()
+
+
+def test_explorer_indexes_actual_character_sources_in_their_own_scene(tmp_path: Path) -> None:
+    import sqlite3
+
+    path = tmp_path / "loot.sqlite"
+    with sqlite3.connect(path) as db:
+        db.executescript("""
+            CREATE TABLE characters(stable_key, display_name, is_vendor, encounter_tier);
+            CREATE TABLE wiki_character_spawns(zone_stable_key, character_stable_key, spawn_chance,
+                                               source_script, is_directly_placed);
+            CREATE TABLE item_sources(source_copy_stable_key, item_stable_key, kind, probability_max);
+            CREATE TABLE items(stable_key, display_name, wiki_page_name);
+            INSERT INTO characters VALUES ('boss','Plaxitheris',0,'boss'), ('other','Other',0,'enemy');
+            INSERT INTO wiki_character_spawns VALUES ('island','boss',1,NULL,0), ('island','boss',1,NULL,0),
+                ('unused','boss',0,NULL,0), ('island','other',1,NULL,0);
+            INSERT INTO items VALUES ('eye','Eye of Plaxitheris','Eye of Plaxitheris'), ('bread','Bread','Bread');
+            INSERT INTO item_sources VALUES
+                ('boss','eye','character_drop',100), ('other','eye','character_drop',10),
+                ('boss','bread','common_world_item',10), ('boss','bread','vendor',100),
+                ('boss','bread','character_drop',0);
+        """)
+    with DatabaseConnection(path, read_only=True) as connection:
+        assert ZoneRepository(connection).get_explorer_entries() == [
+            ("island", "drops", "Eye of Plaxitheris", "eye", "Plaxitheris")
+        ]
