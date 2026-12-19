@@ -2,6 +2,14 @@
 
 Local review on build 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
+## Current priority before the next illustrated zones
+
+1. Reconcile exported identities and placements, directory entries, legacy lists, category membership and historical pages. Keep discrepancies visible for review.
+2. Check consideration, level rolls, aggression, respawns and shared loot against the game. Preserve explanations and anchors before replacing galleries.
+3. Make NPCs and Enemies the reader destinations. Share search, portraits and filters. Keep categories as indexes. Add direct filters for bosses, elites and vendors and match levels to actual placements.
+4. Review services and trading. Retain the useful parts of Vendors without a second manually maintained inventory.
+5. Connect home, sidebar, categories and detail templates. Retire trial URLs with redirects. Check phones, desktop, keyboard, static browsing and recovery before moving to the [scene queue](zone-inventory.md).
+
 ## What readers can use
 
 - Zones and Quests are the canonical directories. Keep old anchors, including the island and tomb maps, and ordinary links when scripts fail. Items, both quest layouts, characters and zones have a way back near the opening.

@@ -39,3 +39,9 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 - [x] Compare the directory drafts with the existing articles. Preserve mechanics and contributor prose. Check exact names, compound searches, scrolling, empty results and reset.
 - [x] Reduce Journal image traffic and verify static links, item previews and every deferred image in the three lists.
 - [ ] Review directory entry points with contributors and measure the release candidate on staging, including thumbnail API failures.
+
+## Character directory integration
+
+- [ ] Integrate searchable NPCs and Enemies at the existing titles. Preserve old URLs and section links.
+- [ ] Check level, role and area navigation, category introductions and returns from character pages.
+- [ ] Review Vendors as a service guide and keep a single character inventory.

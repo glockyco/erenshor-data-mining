@@ -58,3 +58,7 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 
 - [x] Inventory 48 scenes across 44 articles and compare local and public titles.
 - [ ] Review the three held revisions with editors. Preserve ownership of prose, history and photos. Pilot coverage does not complete the conversion.
+
+## Character directory integration
+
+- [ ] Compare inhabitants with directory eligibility and retain distinct level intervals by placement. Resume the scene queue after reader review.

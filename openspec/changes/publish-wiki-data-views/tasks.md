@@ -115,3 +115,7 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 
 - [x] Reconcile the generated export locally with revision checks and record reader dependency and performance samples.
 - [ ] Resolve remaining content and file conflicts and rehearse the exact approved release on staging before any public change.
+
+## Character directory integration
+
+- [ ] Verify enemy mechanics against game code. Keep World drops separate from individual loot and preserve contributor attribution.
