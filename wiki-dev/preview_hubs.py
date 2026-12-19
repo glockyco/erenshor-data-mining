@@ -29,6 +29,7 @@ REDIRECTS = {
     title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
 }
 FILES = {
+    "Template:Field note": HUBS / "Field note.wiki",
     "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
     "Island Tomb": HUBS / "Island Tomb.wiki",

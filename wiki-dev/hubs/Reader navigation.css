@@ -427,3 +427,14 @@
  .zone-photos .zg-wing {display:block;}
  .zone-photos .zg-wing img {margin-bottom:.6em;}
 }
+
+.zg-note {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 1em;
+ margin: 1em 0;
+}
+.zg-note > div { flex: 1 1 16em; }
+.zg-note > span { flex: 0 1 17em; min-width: 0; }
+.zg-note img { max-width: 100%; height: auto; }

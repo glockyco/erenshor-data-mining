@@ -1,0 +1,5 @@
+<includeonly><templatestyles src="Reader navigation/styles.css" />
+<div class="zg-note">{{#if:{{{image|}}}|[[File:{{{image}}}|420px|alt={{{alt}}}]]}}<div>'''{{{place}}}'''
+<p>{{{text}}}</p></div></div></includeonly><noinclude>
+Use once in article prose outside generated data. Link place to a zone or a specific map stop. Give a recognizable landmark and a useful onward link in text. Include image and alt together only when a photograph helps readers find the spot. Keep levels, coordinates and drop rates in the data templates.
+</noinclude>
