@@ -6,6 +6,7 @@ __NOTOC__
 |alt=The great willow rising above the plane
 |summary=The '''Plane of the Willow''' is a [[Raids|raid]] in the realm of [[Fernalla, Goddess of Nature|Fernalla]]. The willow towers above a forest of red and violet trees. A round pool lies to the east of its roots.
 |context=A [[Rune of The Willow]] opens the portal in [[Reliquary Hall]]. See the [[Raid Unlocking Walkthrough|raid unlocking walkthrough]] for the steps leading up to the crossing.
+|inhabitants=yes
 |map=Raid map
 }}
 <div id="Gallery" class="zg-guide">
@@ -23,8 +24,23 @@ __NOTOC__
 </div>
 </div>
 </div>
-<h2>Inhabitants</h2>
-[[Fernallan High Guard]]s and [[Fernallan Planar Guard]]s share the plane with [[Azynthian Corruptor]]s. The wildlife includes [[Planar Cobra]]s, [[Planar Crawler]]s, [[Planar Faerie]]s, [[Planar Fungus]], [[Planar Grizzly|grizzlies]], [[Planar Minotaur|minotaurs]] and [[Planar Wolf|wolves]].
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>Guards and intruders</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Fernallan High Guard}}
+{{Zone inhabitant|Fernallan Planar Guard}}
+{{Zone inhabitant|Azynthian Corruptor}}
+</div>
+<h3>Wildlife of the plane</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Planar Cobra}}
+{{Zone inhabitant|Planar Crawler}}
+{{Zone inhabitant|Planar Faerie}}
+{{Zone inhabitant|Planar Fungus}}
+{{Zone inhabitant|Planar Grizzly}}
+{{Zone inhabitant|Planar Minotaur}}
+{{Zone inhabitant|Planar Wolf}}
+</div>
 <h2 id="Quests">Quests</h2>
 Fishing here can turn up one of the two strange artifacts sought in [[The Lost Soul Pt. 3]].
 {{Quest areas|article=section}}

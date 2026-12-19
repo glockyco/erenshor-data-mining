@@ -1,0 +1,3 @@
+<includeonly><span class="zg-resident">[[File:{{{image|{{{1}}} render.png}}}|52x52px|link=|alt=]]<span>[[{{{1}}}]]{{#if:{{{2|}}}|<small>{{{2}}}</small>}}</span></span></includeonly><noinclude>
+Use inside a zg-residents block. Give the character page, optionally followed by a short identifying detail. The default portrait is the character's render. Set image to the verified filename when it differs. Group by location, role or event condition. Omit bosses already covered by the map. Example in source form <nowiki>{{Zone inhabitant|Enterprising Spirit|Vendor}}</nowiki>.
+</noinclude>

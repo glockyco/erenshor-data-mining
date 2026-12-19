@@ -32,6 +32,7 @@ FILES = {
     "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
     "Island Tomb": HUBS / "Island Tomb.wiki",
+    "Template:Zone inhabitant": HUBS / "Zone inhabitant.wiki",
     "Template:Zone encounter": HUBS / "Zone encounter.wiki",
     "Plane of the Willow": HUBS / "Plane of the Willow.wiki",
     "Vitheo's Rest": HUBS / "Vitheo's Rest.wiki",
