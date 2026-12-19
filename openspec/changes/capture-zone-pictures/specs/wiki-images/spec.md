@@ -1,18 +1,22 @@
 ## ADDED Requirements
 
-### Requirement: Every zone has viewpoints from game data
+### Requirement: Zone viewpoints have evidence
 
-The image workflow SHALL list for every zone an overview from its main entrance and one viewpoint for each boss placement, each object that a quest needs, and each usable zone exit, chosen by rules over the clean database. Each viewpoint SHALL name the fact that chose it. The workflow SHALL report a zone that has no entrance.
+The workflow SHALL generate a manifest for selected scenes, preserving the game build, scene key, camera plan and reason for each viewpoint. Reviewers MAY replace a landing-based suggestion with a measured view.
 
-#### Scenario: The main entrance of a zone
+#### Scenario: An unsuitable landing
 
-- **WHEN** three usable zone lines land in a zone at one position and one line lands elsewhere
-- **THEN** the zone's overview stands at the shared landing position
+- **WHEN** a shared landing faces a wall
+- **THEN** the reviewer can plan a different origin and target for the same scene
 
-#### Scenario: A quest object
+### Requirement: Zone photographs serve a distinct purpose
 
-- **WHEN** a quest needs an item that lies at a place in a zone
-- **THEN** the manifest lists a viewpoint of that place and names the quest fact that chose it
+The workflow SHALL support native lighting and selected outdoor hours, hide the player and interface and record the result. The wiki SHALL reuse one selected overview across directories and the article where available.
+
+#### Scenario: A second view
+
+- **WHEN** an editor chooses an additional view of a boss approach
+- **THEN** the article can show that view while both directories retain the overview
 
 ### Requirement: Zone captures show the place as a player arrives
 
@@ -25,7 +29,7 @@ The capture SHALL stand on the walking path from the main entrance to the place,
 
 ### Requirement: Zone captures are reviewed before upload
 
-A contact sheet SHALL show every zone capture with its zone, its title and the fact that chose it. Only captures a person approves SHALL enter the picture catalog. A rejected viewpoint SHALL stay out of later runs until a person approves a new capture of it.
+A contact sheet SHALL show every zone capture with its zone, its title and the reason for the view. Only captures a person approves SHALL enter the picture catalog. A rejected viewpoint SHALL stay out of later runs until a person approves a new capture of it.
 
 #### Scenario: A viewpoint shows a wall
 

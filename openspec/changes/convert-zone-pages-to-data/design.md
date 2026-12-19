@@ -128,3 +128,9 @@ These are editorial meaning questions, not permission to bypass shared selectors
 - Hidden Hills `5-?`: the export contains lower-level hostile candidates, so this is not a complete current hostile range. Is any intended advice left to retain once the common summary is shown? Do not copy it into a new Recommendation row by default.
 
 Other numeric/ranged fields require the actual shared-summary comparison and the specific approved field disposition before removal. Their absence of explanatory prose is not itself evidence of recommendation ownership. That review is part of the complete conversion report, not a permanent override mechanism.
+
+## Illustrated article migration
+
+Compare generated output with the [five local pilots](../../../wiki-dev/hubs/roadmap.md) and the latest public revision before conversion. Keep introductions, quotations, photographic choices, section anchors and route descriptions under editorial control. Reuse shared templates for connections and markers. Avoid duplicating an existing overview with a second infobox. Label actual enemy ranges separately from travel recommendations. Compare page history and preserve contributor images on rollback.
+
+Archive `adopt-data-backed-wiki` first. It establishes the wiki-publishing requirements that this change modifies. Strict validation can pass before the target exists, so check the archive prerequisites separately.

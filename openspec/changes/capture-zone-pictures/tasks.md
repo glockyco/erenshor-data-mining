@@ -1,19 +1,20 @@
 # Tasks
 
-## 1. Viewpoints
+## 1. Capture and review
 
-- [ ] 1.1 Write the zone viewpoint manifest from zone lines, teleports, encounter placements, item places and scripted activators, with the fact behind each viewpoint and the collapse of exits that share a landing position. Verify with unit tests for the entrance rule, a boss, a quest object and a zone without an entrance, and with the manifest of Bellwain Isle.
-- [ ] 1.2 Add `erenshor images zones manifest`, and report zones without an entrance.
+- [x] 1.1 Generate scouting manifests for selected scenes and group incoming landings.
+- [x] 1.2 Capture approach and manually framed views in an isolated game session.
+- [x] 1.3 Review the six overview candidates by scene, save selections and preview the chosen images locally.
+- [x] 1.4 Test annotated articles for Stowaway's Step, Port Azure, Hidden Hills, Island Tomb and Glowmere Grotto.
+- [ ] 1.5 Review the new field shots and compare current editor images before expanding the batch.
 
-## 2. Capture
+## 2. Publication controls
 
-- [ ] 2.1 Add the `capture_view` request to `MapTileCapture`: scene load, walking path from the entrance, eye height, midday light, default camera effects, hidden player and interface, restore afterwards. Verify with a mod test of the camera placement and with one capture in the running game.
-- [ ] 2.2 Add `erenshor images zones capture`, `review` and `approve` on the portrait pipeline, with the contact sheet naming each viewpoint's fact and the rejection record. Verify with unit tests of the review sheet and the rejection record.
-- [ ] 2.3 Capture every zone in the running game, open the contact sheet for review, and approve the chosen pictures.
+- [ ] 2.1 Store approvals and rejections against exact takes. Test retakes and missing files.
+- [ ] 2.2 Generate a side-by-side comparison against each existing article image and record the editor decision.
+- [ ] 2.3 Check upload limits, dry-run the picture catalog and obtain explicit approval of the digest before publishing. Verify uploaded files.
 
-## 3. Wiki
+## 3. Optional quest integration
 
-- [ ] 3.1 Add `place` to `Template:Quest step` and `Module:Erenshor/QuestData`, with testcases for an approved and a missing place picture, and document it in the Game Data guide and the `quest-articles` skill.
-- [ ] 3.2 Publish the approved pictures through `images publish` after a dry run and an approved digest, and verify the uploads on the live wiki.
-- [ ] 3.3 Add the place picture to the Island Tomb step of The Island Tomb and publish the page.
-- [ ] 3.4 Write the comparison sheet of each zone page's current image beside its new overview and ask for the decision on each zone page.
+- [ ] 3.1 Implement and document Quest step place keys with tests for approved and missing images.
+- [ ] 3.2 Review an actual Island Tomb entrance photograph before using that key in a walkthrough.
