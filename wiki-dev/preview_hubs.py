@@ -19,24 +19,23 @@ HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 LANDMARKS = "Template:Zone landmarks"
 EXPLORER = "Module:Erenshor/ExplorerIndex"
+REDIRECTS = {
+    title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
+}
 FILES = {
     "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
     "Port Azure": HUBS / "Port Azure.wiki",
     "Stowaway's Step": HUBS / "Stowaway's Step.wiki",
-    "Zones/Explorer": HUBS / "Explorer.wiki",
     "Template:Zone world map": HUBS / "Zone world map.wiki",
     "Template:Quest areas": HUBS / "Quest areas.wiki",
     "Template:Classes": HUBS / "Class template.wiki",
     "Template:Zone/doc": WIKI / "templates/Zone/doc.wiki",
     "Classes/Directory": HUBS / "Class directory.wiki",
-    "Quests/Journal": HUBS / "Journal.wiki",
-    "Zones/Atlas": HUBS / "Atlas.wiki",
-    "MediaWiki:Gadget-reader-drafts.js": HUBS / "reader-drafts.js",
+    "MediaWiki:Gadget-reader-navigation.js": WIKI / "gadgets/reader-navigation.js",
     "Module:Erenshor/ZoneDirectory": HUBS / "ZoneDirectory.lua",
     "Template:Zone directory": HUBS / "Zone directory.wiki",
-    "Template:Reader drafts/styles.css": HUBS / "Reader drafts.css",
-    "Zones/Reference": HUBS / "Reference.wiki",
+    "Template:Reader navigation/styles.css": HUBS / "Reader navigation.css",
     "Template:ItemTooltip": WIKI / "templates/ItemTooltip.wiki",
     "MediaWiki:Gadget-contributor-tools.js": WIKI / "gadgets/contributor-tools.js",
     "Template:Contributor guide/styles.css": WIKI / "templates/Contributor guide/styles.css",
@@ -70,16 +69,12 @@ FILES = {
     "Erenshor Wiki": HUBS / "Erenshor Wiki.wiki",
     "Erenshor Wiki:Community Portal": HUBS / "Community Portal.wiki",
 }
-GADGETS = {"reader-drafts", "hub-filters", "armory-search", "contributor-tools"}
+GADGETS = {"reader-drafts", "reader-navigation", "hub-filters", "armory-search", "contributor-tools"}
 DEFINITION = "MediaWiki:Gadgets-definition"
 
 
 def registration(existing: str) -> str:
-    lines = (
-        *render_definition_lines(load_gadget_spec(ROOT)),
-        "* reader-drafts[ResourceLoader|default|hidden|actions=view|namespaces=0"
-        "|dependencies=mediawiki.util]|reader-drafts.js",
-    )
+    lines = render_definition_lines(load_gadget_spec(ROOT))
 
     def managed(line: str) -> bool:
         return line.lstrip("* ").split("[", 1)[0].strip() in GADGETS
@@ -104,7 +99,7 @@ def save(path: Path, state: dict[str, Any]) -> None:
 
 
 def run(client: httpx.Client, path: Path, mode: str) -> None:
-    titles = [LANDMARKS, *FILES, EXPLORER, DEFINITION]
+    titles = [LANDMARKS, *FILES, *REDIRECTS, EXPLORER, DEFINITION]
     pages = []
     for start in range(0, len(titles), 50):
         pages.extend(
@@ -127,6 +122,8 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
             old = rev.get("slots", {}).get("main", {}).get("content")
             if title == LANDMARKS:
                 new = landmark_template()
+            elif title in REDIRECTS:
+                new = f"#REDIRECT [[{REDIRECTS[title]}]]"
             elif title == EXPLORER:
                 new = explorer_data(ROOT / "variants/main/erenshor-main.sqlite")
             else:

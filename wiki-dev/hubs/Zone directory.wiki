@@ -48,7 +48,7 @@
 |PlaneOfBrax=Braxs Plane.png;
 |Azynthi=Erenshor Azynthi map.png;
 }}</includeonly><noinclude>
-Use <code><nowiki>{{Zone directory}}</nowiki></code> inside a reader draft with [[Template:Reader drafts/styles.css]]. Both zone drafts share this list.
+Use <code><nowiki>{{Zone directory}}</nowiki></code> inside a reader draft with [[Template:Reader navigation/styles.css]]. Both zone drafts share this list.
 
 Use <code><nowiki>{{Zone directory|connections=Stowaway}}</nowiki></code> at the end of a zone article with the same stylesheet. Use the scene key from the list above. Each destination article appears once, including places that require a key or quest. The directory links open Explorer.
 

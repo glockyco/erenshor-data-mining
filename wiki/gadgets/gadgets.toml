@@ -1,4 +1,4 @@
-owned_names = ["hub-filters", "armory-search", "contributor-tools", "erenshor", "erenshor-api", "equipment-quality", "item-tooltips", "progression-graph", "progression-graph-loader", "semantic-link-picker"]
+owned_names = ["reader-navigation", "hub-filters", "armory-search", "contributor-tools", "erenshor", "erenshor-api", "equipment-quality", "item-tooltips", "progression-graph", "progression-graph-loader", "semantic-link-picker"]
 
 [[gadgets]]
 name = "erenshor"
@@ -44,6 +44,12 @@ sources = ["contributor-tools.js"]
 name = "armory-search"
 options = ["ResourceLoader", "default", "hidden", "actions=view", "namespaces=14", "dependencies=ext.gadget.erenshor-api,mediawiki.util"]
 sources = ["armory-search.js"]
+
+[[gadgets]]
+name = "reader-navigation"
+options = ["ResourceLoader", "default", "hidden", "actions=view", "namespaces=0", "dependencies=mediawiki.util"]
+sources = ["reader-navigation.js"]
+
 
 [[gadgets]]
 name = "hub-filters"

@@ -43,7 +43,6 @@
 ** Teleportation|Teleportation
 
 * Guides
-** :Category:Guides|All guides
 ** Raid Unlocking Walkthrough|Unlocking raids
 ** Class Roles in the Planar March Raid|Class roles in raids
 ** Distributing Gear in the Planar March Raid|Distributing raid gear

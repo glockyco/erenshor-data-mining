@@ -1,72 +1,19 @@
 __NOTOC__
-<templatestyles src="Player hubs/styles.css" />
-<div class="eh-hub">
-<div class="eh-intro">
-<div class="eh-map">[[File:ErenshorMap.jpg|500px|link=#World Map|alt=View the world map]]</div>
-<div>
-'''[https://erenshor.compendiums.org/map Interactive map]''' · [[#World Map|Travel routes]] · [[Teleportation]] · [[Wishing Well]]
+<templatestyles src="Reader navigation/styles.css" />
+<div class="rd rd-explorer">
+<div class="rd-nav">[[#Outdoor Zones|Outdoors]] · [[#Dungeons|Dungeons]] · [[#Event Zones|Events]] · [[#Raids|Raids]] <span>[[#World_Map|Travel routes]] · [https://erenshor.compendiums.org/map Interactive map]</span></div>
+<div class="ex-world" id="World_atlas">
+{{Zone world map}}
+<div class="ex-preview">Select a marker to open a zone. The directory also includes areas off the world map.</div>
+</div>
+{{Quest areas|directory=yes}}
+<small>Enemy levels show the full range of fixed levels, including conditional spawns. Quest counts link to the [[Quests|Quest Journal]].</small>
 
-Both [[Stowaway's Step]] and [[Island Tomb]] are in the demo. In the full game, follow [[Hidden Hills]] through [[The Bonepits]] or [[Faerie's Brake]] to reach the bank, auction house and class vendors in [[Port Azure]].
+[[Teleportation]] · [[Wishing Well]] · [[Raids]]
+<div class="rd-routes" id="World_Map">
+<span id="World_map"></span><h2>Travel routes</h2>
+The map suggests player levels for each zone. The tables above show enemy levels.
+
+[[File:MapRoutesv03-iii.png|1200px|alt=Travel routes between zones. Open the full image to zoom in.]]
 </div>
 </div>
-<div class="eh-nav">[[#Outdoor Zones|Outdoors]] · [[#Dungeons|Dungeons]] · [[#Event Zones|Events]] · [[#Raids|Raids]] · [[Quests#List of Quests|Quests by zone]]</div>
-Enemy levels exclude enemies that scale with you. <sup>*</sup> These exits may require an unlock.
-<div class="eh-directory" data-mode="zones">
-{{#invoke:Erenshor/Atlas|zones
-|Azure=Port Azure.png;
-|Reliquary=reliquary menu.png;
-|Stowaway=Stowaway's Step.jpg;Demo
-|Willowwatch=Willowwatch Ridge.png;
-|Hidden=Hidden Hills.png;
-|Brake=Faerie's Brake.jpg;
-|Vitheo=Vitheo's Watch.jpg;
-|FernallaField=Fernalla's Revival Plains.png;
-|Duskenlight=Duskenlight Coast.png;
-|SaltedStrand=Blacksalt Strand.png;
-|Rottenfoot=Rottenfoot.png;
-|Braxonian=Braxonian Desert.png;
-|Silkengrass=Silkengrass Meadowlands.png;
-|Windwashed=Windwashed Pass.png;
-|Malaroth=Nesting Grounds.png;
-|Loomingwood=Loomingwood.png;
-|Blight=The Blight.png;
-|Soluna=Solunas Landing.png;
-|Ripper=Ripper's Keep.png;
-|AzynthiClear=Azynthis Garden.png;
-|Tutorial=Crypt.png;Demo
-|Bonepits=The Bone Pits.png;
-|Krakengard=Old Krakengard.png;
-|Underspine=;
-|DuskenPortal=MysteriousPortal.png;The Duskenlight Coast
-|Undercity=Lost Cellar.png;
-|Elderstone=Elderstone Mines.png;
-|FernallaPortal=MysteriousPortal.png;Fernalla's Revival Plains
-|Rockshade=Rockshade.png;
-|BloomingSepulcher=Blooming Sepulcher.png;
-|VitheosEnd=Vitheos Rest.png;
-|Glowmere=;
-|Abyssal=Abyssal Lake.png;
-|Braxonia=Fallen Braxonia.png;
-|PrielPlateau=;
-|RipperPortal=MysteriousPortal.png;Ripper's Keep
-|Jaws=Jaws of Sivakaya.png;
-|StowawayPortal=;
-|Detention=;
-|SummerEvent=;
-|ShiveringStep=Shivering Steps.png;
-|ShiveringTomb=;Entrance 1
-|ShiveringTomb2=;Entrance 2
-|PlaneOfVitheo=Vitheos Plane.png;
-|PlaneOfSoluna=Solunas Plane.png;
-|PlaneOfFernalla=Fernallas Plane.png;
-|PlaneOfBrax=Braxs Plane.png;
-|Azynthi=;Dark side
-}}
-</div>
-Sivakaya's Plane of Destruction is unimplemented.
-<div id="World_Map" class="eh-world">
-<h2>World map</h2>
-[[File:MapRoutesv03-iii.png|1200px|alt=Routes between zones. Select the map to enlarge.]]
-</div>
-</div>
-[[Category:Zones]]

@@ -2,12 +2,16 @@
 |directory={{{directory|}}}
 |zone:stowaway;{{Zone photograph|Stowaway}}
 @Docks
+@Stowaway's_Step_·_Docks
+@Stowaway.27s_Step_.C2.B7_Docks
 Stowaway's Step (Quest)
 Alice Hewer's Necklace
 Percy's Seaspice
 Stowaway Registration
 Kio's Papers
 @Island
+@Stowaway's_Step_·_Island
+@Stowaway.27s_Step_.C2.B7_Island
 Wally's Moongill
 Daggerhart Ancestral Coin (Quest)
 Whispers of Wyland
@@ -85,6 +89,7 @@ Bear Meat for Fredrick
 The Dark Flame
 The Life Flame
 |zone:duskenlight;Duskenlight Coast.png
+@Duskenlight_Coast
 The Duskenlight Ritual (Quest)
 The Loss Stone
 The Ancient Teachings
@@ -99,6 +104,7 @@ The Mathers' Demise
 @Repeatable_8
 Annaleigh's Nagalok Claws
 |zone:elderstone;Elderstone Mines.png
+@Elderstone_Mines
 Serra Stiles Shovel
 |zone:silkengrass;Silkengrass Meadowlands.png
 Mavik's Note
@@ -112,6 +118,7 @@ Braxonian Scripture (Quest)
 A Lost Portal
 A Lost Portal Pt. 2
 |zone:loomingwood;Loomingwood.png
+@Loomingwood
 Ritual Components
 Recovering the Nighthollow Candle
 |zone:ripper;Ripper's Keep.png
@@ -134,6 +141,8 @@ Raval's Last Wish
 Passage to Azynthi's Garden
 Wishlan's Hope (Quest)
 |zone:azynthiclear;Azynthis Garden.png
+@Azynthi's_Garden
+@Azynthi.27s_Garden
 The Riftstone
 Awakening Azynthi
 |zone:shiveringstep;Shivering Steps.png
@@ -167,7 +176,7 @@ Stop Sivakaya!
 |zone:azynthi;Erenshor Azynthi map.png
 |other;Quests.png
 }}</includeonly><noinclude>
-[[Quests/Journal]] and [[Zones/Explorer]] share these area assignments. Edit this list once for both pages. Use <code><nowiki>{{Quest areas}}</nowiki></code> for the Journal or <code><nowiki>{{Quest areas|directory=yes}}</nowiki></code> for the zone directory.
+[[Quests]] and [[Zones]] share these area assignments. Edit this list once for both pages. Use <code><nowiki>{{Quest areas}}</nowiki></code> for the Journal or <code><nowiki>{{Quest areas|directory=yes}}</nowiki></code> for the zone directory.
 
 Start an area with the stable zone key, a semicolon and its image filename. List quest article titles in reading order, one per line. Keep lines beginning with @ for existing bookmarks. A quest with several possible start locations belongs under Other quests unless an editor assigns it to a specific area. Counts include each listed quest in that area.
 </noinclude>

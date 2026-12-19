@@ -134,9 +134,9 @@ local function navigation(frame, scene, settings)
 		end
 	end
 	local browse = root:tag("div"):addClass("zone-browse")
-	browse:tag("span"):wikitext("[[Zones/Explorer|All zones →]]")
+	browse:tag("span"):wikitext("[[Zones|All zones →]]")
 	for _, section in ipairs(sections) do
-		browse:tag("span"):wikitext("[[Zones/Explorer#" .. section[2] .. "|" .. section[3] .. "]]")
+		browse:tag("span"):wikitext("[[Zones#" .. section[2] .. "|" .. section[3] .. "]]")
 	end
 	return tostring(root)
 end
@@ -238,9 +238,7 @@ function p.render(frame)
 			if explorer then
 				local n = quests == "" and 0 or #mw.text.split(quests, "\n", true)
 				local cell = row:tag("td"):addClass("ex-quests"):attr("data-sort-value", n)
-				cell:wikitext(
-					n > 0 and "[[Quests/Journal#" .. zone.name .. "|" .. n .. "]]" or "—"
-				)
+				cell:wikitext(n > 0 and "[[Quests#" .. zone.name .. "|" .. n .. "]]" or "—")
 			end
 			counts(row, rosters[key], explorer)
 			local map = row:tag("td")

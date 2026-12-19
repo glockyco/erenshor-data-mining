@@ -1,5 +1,5 @@
 __NOTOC__
-<templatestyles src="Reader drafts/styles.css" />
+<templatestyles src="Reader navigation/styles.css" />
 <div class="zone-photos">
 {{Zone overview
 |scene=Stowaway
@@ -50,6 +50,6 @@ __NOTOC__
 <div>'''Around Wickliff'''<p>[[The Island Tomb]] follows the ritualists into the forest. [[Aragath's Imprisonment]] explains the watchlights.</p></div>
 <div>'''Leaving the island'''<p>[[Passage off the Island]] starts with a promise from [[Percy Ildia]]. The search for a missing friend in [[Whispers of Wyland]] eventually opens [[A Way To Erenshor]].</p></div>
 </div>
-<div class="zg-journal">[[Quests/Journal#Stowaway's Step|All Stowaway's Step quests in the Quest Journal →]]</div>
+<div class="zg-journal">[[Quests#Stowaway's Step|All Stowaway's Step quests in the Quest Journal →]]</div>
 </div>
 {{Zone directory|connections=Stowaway}}

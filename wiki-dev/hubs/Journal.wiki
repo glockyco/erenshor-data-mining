@@ -1,7 +1,0 @@
-__NOTOC__
-<templatestyles src="Reader drafts/styles.css" />
-<div class="rd jr" id="List_of_Quests">
-<div class="rd-nav">[[#List_of_Quests|All areas]] · [[#Event_Quests|Events]] · [[#Raid_Quests|Raids]] · [[#Other_quests|Other quests]] <span>[[Quest Items|Quest items]] · [[Zones]]</span></div>
-{{Quest areas}}
-<small>Contains spoilers. ↻ marks repeatable turn-ins. Areas include starts and turn-ins. Open a quest for its prerequisites and alternate routes.</small>
-</div>

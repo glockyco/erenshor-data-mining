@@ -432,7 +432,9 @@
   ui.bind( update, true );
   function navigate() {
    update();
-   const anchor = Array.from( root.querySelectorAll( '.jr-anchor' ) ).find( el => '#' + el.id === location.hash );
+   let anchor;
+   try { anchor = document.getElementById( decodeURIComponent( location.hash.slice( 1 ) ) ); } catch ( error ) { anchor = null; }
+   if ( !anchor || !root.contains( anchor ) || !anchor.classList.contains( 'jr-anchor' ) ) anchor = null;
    ( anchor || root ).scrollIntoView( { block: 'start' } );
   }
   window.addEventListener( 'hashchange', navigate );
@@ -945,43 +947,10 @@
    btn.onclick = show;
    abbr.replaceWith( btn );
   } );
-  if ( root.classList.contains( 'rd-explorer' ) ) {
-   explorer( root, groups, describe, hide, leave );
-   return;
-  }
-  const ui = tools( root, groups[ 0 ], 'Find a zone' );
-  const level = ui.input( 'number', 'Level' );
-  level.min = '1';
-  ui.bind( () => {
-   let total = 0;
-   const term = ui.query.value.trim().toLowerCase();
-   const n = level.valueAsNumber;
-   groups.forEach( group => {
-    const before = total;
-    group.querySelectorAll( 'tr[data-scales]' ).forEach( row => {
-     const d = row.dataset;
-     const pass = !level.value || d.scales === 'yes' || ( n >= Number( d.min ) && n <= Number( d.max ) );
-     row.hidden = !pass || !row.cells[ 0 ].textContent.toLowerCase().includes( term );
-     if ( !row.hidden ) total++;
-    } );
-    group.hidden = total === before;
-   } );
-   ui.count.textContent = total ? total + ( total === 1 ? ' zone' : ' zones' ) : 'No matches';
-  } );
+  explorer( root, groups, describe, hide, leave );
  }
  mw.hook( 'wikipage.content' ).add( $content => $content.find( '.rd' ).each( function () {
   if ( this.querySelector( '.rd-tools' ) ) return;
-  const legend = this.querySelector( '.rd-legend' );
-  if ( legend ) {
-   const hint = legend.firstChild;
-   const initial = hint.textContent;
-   this.querySelectorAll( '.rd-pin a' ).forEach( pin => {
-    const show = () => { hint.textContent = pin.textContent; };
-    const clear = () => { hint.textContent = initial; };
-    pin.onfocus = pin.onpointerenter = show;
-    pin.onblur = pin.onpointerleave = clear;
-   } );
-  }
   zones( this );
   journal( this );
  } ) );

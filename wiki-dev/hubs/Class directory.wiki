@@ -1,5 +1,5 @@
 __NOTOC__
-<templatestyles src="Reader drafts/styles.css" />
+<templatestyles src="Reader navigation/styles.css" />
 <div class="rd rd-classes">
 <div class="rd-nav">[[Stats]] · [[Ability Books|Ability books]] · [[Proficiencies]] · [[Leveling]] · [[Ascension Skills|Ascension skills]]</div>
 <div class="rd-class">

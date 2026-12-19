@@ -14,7 +14,7 @@ def layout(page: Page, title: str) -> None:
     expect(root.locator("aside, .zone-photos, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
     if title in {"Zones", "Classes", "Quests"}:
-        duplicates = root.locator(".eh-hub [id]").evaluate_all(
+        duplicates = root.locator(".eh-hub [id], .rd [id]").evaluate_all(
             "nodes => nodes.map(n => n.id).filter((id,i,ids) => ids.indexOf(id)!==i)"
         )
         if duplicates:
@@ -36,7 +36,7 @@ def layout(page: Page, title: str) -> None:
             if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != 4:
                 raise AssertionError(f"Repeated landmark on {title}")
             expect(root.locator(".zone-shots a.new")).to_have_count(0)
-            expect(root.locator('a[href*="Quests/Journal#' + zone + '"]')).to_have_count(1)
+            expect(root.locator('a[href*="Quests#' + zone + '"]')).to_have_count(1)
             expect(root.locator(".lm-layout a.new")).to_have_count(0)
             expect(root.locator(".lm-pin a")).to_have_count(8)
             expect(root.locator(".lm-map img")).to_have_count(1)
@@ -53,7 +53,7 @@ def layout(page: Page, title: str) -> None:
                 for boss in ("Plaxitheris", "Vevillo Polter"):
                     expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
             expect(root.locator('a[href="#Gallery"]')).to_have_count(1)
-        if title in {"Zones/Explorer", "Quests/Journal"}:
+        if title in {"Zones", "Quests"}:
             expect(root.locator(f'img[src*="{primary}"]').first).to_be_attached()
     for width in (320, 390, 731, 993, 1109, 1191, 1440):
         page.set_viewport_size({"width": width, "height": 920})
@@ -128,7 +128,7 @@ def outcomes(page: Page, row: str, rewards: str) -> None:
 
 
 def journal(page: Page) -> None:
-    page.goto("/index.php/Quests/Journal")
+    page.goto("/index.php/Quests")
     expect(page.locator(".jr-tools")).to_be_visible()
     outcomes(page, ".jr-row", ".jr-reward")
     panels = page.locator(".jr-panel:visible")
@@ -203,17 +203,8 @@ def journeys(page: Page, width: int) -> None:
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/index.php/Erenshor_Wiki")
     page.locator(".ew-zones h2 a").click()
-    expect(page.locator(".eh-controls")).to_be_visible()
-    expect(page.locator(".eh-bounds").first).to_be_hidden()
-    page.get_by_label("Level details", exact=True).check()
-    expect(page.locator(".eh-bounds").first).to_be_visible()
-    page.locator('.eh-controls input[type="number"]').fill("1")
-    page.locator('.eh-controls input[type="search"]').fill("Port Azure")
-    expect(page.locator(".eh-zone:visible .eh-title strong").filter(has_text="Port Azure")).to_be_visible()
-    page.locator(".eh-controls button").click()
-    expect(page.locator(".eh-group:visible")).to_have_count(4)
-    expect(page.locator(".eh-zone")).not_to_have_count(0)
-    page.locator(".eh-nav a").filter(has_text="Dungeons").click()
+    expect(page.locator(".ex-tools")).to_be_visible()
+    page.locator(".rd-nav a").filter(has_text="Dungeons").click()
     expect(page.locator("#Dungeons")).to_be_in_viewport()
     page.goto("/index.php/Classes")
     controls = page.locator(".eh-controls")
@@ -227,20 +218,13 @@ def journeys(page: Page, width: int) -> None:
     page.goto("/index.php/Erenshor_Wiki:Community_Portal")
     page.get_by_text("Check a change after a patch", exact=True).click()
     expect(page.locator("#Patch_checks")).to_be_in_viewport()
-    page.goto("/index.php/Quests")
-    outcomes(page, ".eh-quest", ".eh-rewards")
-    expect(page.locator(".eh-quest").filter(has_text="Activate with")).to_have_count(6)
-    expect(page.locator(".eh-quest .eh-title strong a.new")).to_have_count(0)
-    controls.locator("select").select_option(label="Port Azure")
-    expect(page.locator(".eh-group:visible")).to_have_count(1)
-    controls.locator("button").click()
-    page.get_by_label("Repeatable", exact=True).check()
-    expect(page.locator(".eh-quest:visible")).not_to_have_count(0)
-    expect(page.locator('.eh-quest[data-repeat="no"]:visible')).to_have_count(0)
-    controls.locator("button").click()
-    controls.locator('input[type="search"]').fill("braided belt")
-    expect(page.locator(".eh-quest:visible")).to_contain_text(["Alice Hewer"])
-    page.locator(".eh-quest:visible .eh-title strong a").first.click()
+    page.goto("/index.php/Erenshor_Wiki")
+    page.locator(".ew-quests h2 a").click()
+    page.locator(".jr-tools input[type=search]").fill("braided belt")
+    page.locator(".jr-tools input[type=search]").press("Escape")
+    reward = page.locator(".jr-row:visible").filter(has_text="Alice Hewer").first
+    expect(reward).to_contain_text("Braided Belt")
+    reward.locator(".jr-name a").first.click()
     expect(page.locator("aside.portable-infobox").first).to_contain_text("All quests")
     page.goto("/index.php/Category:Items")
     field = page.locator(".ix-query")
@@ -265,7 +249,7 @@ def journeys(page: Page, width: int) -> None:
 
 
 def explorer(page: Page) -> None:
-    page.goto("/index.php/Zones/Explorer")
+    page.goto("/index.php/Zones")
     root = page.locator(".rd-explorer")
     bar = root.locator(".ex-tools")
     expect(bar).to_be_visible()
@@ -386,11 +370,7 @@ def main(port: int) -> None:
         for title in (
             "Erenshor_Wiki",
             "Category:Items",
-            "Zones/Reference",
-            "Zones/Atlas",
-            "Zones/Explorer",
             "Classes/Directory",
-            "Quests/Journal",
             "Zones",
             "Classes",
             "Quests",
@@ -414,11 +394,9 @@ def main(port: int) -> None:
             raise AssertionError(errors)
         plain = browser.new_page(base_url=origin, java_script_enabled=False)
         for title, selector in (
-            ("Zones", ".eh-zone"),
-            ("Zones/Explorer", ".ex-quests a"),
+            ("Zones", ".ex-quests a"),
             ("Classes", ".eh-class"),
-            ("Quests", ".eh-quest"),
-            ("Quests/Journal", ".jr-row"),
+            ("Quests", ".jr-row"),
             ("Category:Items", ".ix-tile"),
         ):
             plain.goto("/index.php/" + title)
