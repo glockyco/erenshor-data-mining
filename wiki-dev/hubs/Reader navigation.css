@@ -382,3 +382,7 @@
 
 .rd-explorer .ex-world .rd-pin a.ex-marker:hover,.rd-explorer .ex-world .rd-pin a.ex-marker:focus {outline:2px solid #fff;outline-offset:1px;background:#514124;}
 .rd-explorer .ex-legend button:hover {color:#ffe4a0;}
+
+.jr .jr-context {color:#abdcca;font-size:.94em;margin:.2em 0;}
+.jr .jr-context:empty {display:none;}
+.jr .jr-visit {padding:.6em 0;border-bottom:1px solid rgba(160,144,115,.32);}

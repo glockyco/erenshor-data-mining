@@ -1,4 +1,77 @@
 <includeonly>{{#invoke:Erenshor/QuestList|journal
+|objectives=
+quest:kilkaybounty > zone:azure > Defeat Guard Captain Kilkay
+quest:rippersbounty > zone:ripper > Collect the Ear of Ripper
+quest:sepulcher1 > zone:vitheosend > Find Vitheo’s tomb
+quest:sepulcher2 > zone:vitheosend > Recover the Memory of Balaste
+quest:sepulcher3 > zone:vitheosend > Recover the Memory of Elwio
+quest:sepulcher4 > zone:vitheosend > Light both braziers in the Traitor’s Halls
+quest:fernallaraidrune > zone:bloomingsepulcher > Recover the Inert Rune of Fernalla
+quest:fernallaraidrune > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
+quest:hiddencauseintro > zone:krakengard > Free Cirreus Alxanth to learn the passphrase
+quest:braxrune2 > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
+quest:bonepitnecrobook > zone:bonepits > Recover the necromancer’s book
+quest:a sivakayan horn for ludo luxo > zone:bonepits > Collect a Sivakayan Horn from a Lesser Avatar of Sivakaya
+quest:a skeleton eye for alyssa fearnon > zone:bonepits > Look for a Skeleton Eye on the skeletons
+quest:solunasraidrune > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
+quest:vitheosraidrune > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
+quest:aragath > zone:tutorial > Find the four ritualists behind the hidden door
+quest:bellwain > zone:azure > Take the Shady Fisherman’s boat
+quest:soulgemleah > zone:tutorial > Collect Leah’s Soul Gem
+quest:soulgemposta > zone:tutorial > Collect Posta’s Soul Gem
+quest:soulgemrevid > zone:tutorial > Collect Revid’s Soul Gem
+quest:soulgemstalzo > zone:tutorial > Collect Stalzo’s Soul Gem
+quest:clearbonepits > zone:bonepits > Recover the Ritual Stone from an Apparition of Sivakaya
+quest:stowawayritualcomplete > zone:duskenlight > Obtain the Loss Stone from the Arcane Headmaster
+quest:stowawayritualcomplete > zone:jaws > Collect a Remnant of Sivakaya from Vessel Siraethe
+quest:stowawayritualcomplete > zone:malaroth > Defeat the Demented Malaroth for its brain
+quest:stowawayritualcomplete > zone:ripperportal > Obtain the Nightmare Crystal from the Conductor
+quest:faerie dust for nylith valarro > zone:brake > Collect a Bag of Faerie Dust
+quest:graveweed leaf for benson gamble > zone:bonepits > Collect a Graveweed Leaf
+quest:grizzlechain > zone:brake > Defeat Grizzlepaw for the Weathered Chain
+quest:hadden2 > zone:ripper > Receive Leena’s Receipt
+quest:lostcellarintel > zone:undercity > Look for an Aged Interrogation Note on the Tortured Prisoners
+quest:valraeskeys > zone:krakengard > Collect the bunk and tower keys
+quest:valraesogrespice > zone:underspine > Collect four Ogrespice Leaves from Grassland Ogres
+quest:oldsongbook > zone:bonepits > Find the Old Song Book on a Skeleton Soldier
+quest:boatman > zone:abyssal > Find a Sivakayan Boat Pass
+quest:percy's seaspice > zone:tutorial > Collect Seaspice from the Ghost of Wyland Sercher
+quest:recoveringnighthollow > zone:abyssal > Recover the Nighthollow Wick from Darkwarden Awxa
+quest:recoveringnighthollow > zone:azynthiclear > Retrieve the Skull-Shaped Candleholder
+quest:recoveringnighthollow > zone:braxonian > Summon the Candlekeeper at the game board
+quest:ripperbadges > zone:ripper > Ripper Soldiers can drop insignia badges
+quest:ripperbadges > zone:silkengrass > Ripper Soldiers can drop insignia badges
+quest:rottenfootsash > zone:rottenfoot > Collect a Rottenfoot Sash
+quest:occuphage > zone:stowaway > Collect the Eye of Plaxitheris
+quest:occuphage > zone:tutorial > Reach Occuphage through the lighthouse
+quest:sivakayansinazure2 > zone:vitheosend > Recover the Note from Eldoth from Darkwarden Ilyth
+quest:tadahglobe > zone:abyssal > Collect three Intact Fungal Caps
+quest:captiveartisan > zone:ripper > Search Phoebe’s locked house
+quest:captiveartisan1 > zone:azure > Visit Elysia in the market
+quest:thedarkflame > zone:blight > Collect Blight Crystals
+quest:wishlanshopehint > zone:rockshade > Look for Cinder
+quest:thelifeflame > zone:bloomingsepulcher > Obtain the Gift of Fernalla
+quest:thelostsoul > zone:bonepits > Page 1 can drop from a Skeleton Captain
+quest:thelostsoul > zone:elderstone > Recover page 5 from Ravager, the First Infected
+quest:thelostsoul > zone:glowmere > Recover page 7 from the Ghostly Captain
+quest:thelostsoul > zone:krakengard > Recover page 2 from Molorai Captain Sigrid
+quest:thelostsoul > zone:rockshade > Recover page 6 from Pyroclast
+quest:thelostsoul > zone:undercity > Recover page 4 from the Spectral Torturer
+quest:thelostsoul > zone:underspine > Recover page 3 from Druo the Reborn
+quest:thelostsoul > zone:vitheo > Page 1 can drop from a Skeleton Captain
+quest:thelostsoul3 > zone:planeoffernalla > Fish for one of the two Strange Artifacts
+quest:thelostsoul3 > zone:planeofvitheo > Fish for one of the two Strange Artifacts
+quest:mathersdemise2 > zone:saltedstrand > Search the church for the first passages
+quest:mathersdemise3 > zone:jaws > Collect passages 5–8
+quest:reaversofthenorth > zone:soluna > Search the building guarded by the Ancient Celestarians
+quest:therevivalritual > zone:duskenportal > Collect both remnants from Restless Thoughts
+quest:therevivalritual > zone:elderstone > Find Gloopa beyond the lake
+quest:theripperritual > zone:fernallaportal > Obtain Unborn Phobia from the Invader of Dreams
+quest:underloftcompass > zone:duskenportal > Collect the Small Engraved Compass from Restless Thoughts
+quest:whereswyland > zone:tutorial > Find the Ghost of Wyland Sercher
+quest:wishlanshope > zone:rockshade > Recover Wishlan’s journal from Cinder
+quest:wishlanshope > zone:windwashed > Show the journal to Braxon Verono
+quest:wyland's note > zone:tutorial > Recover the Torn Note from the Ghost of Wyland Sercher
 |directory={{{directory|}}}
 |zone:stowaway;{{Zone photograph|Stowaway}}
 @Docks
@@ -127,7 +200,6 @@ A Bounty on Guard Captain Kilkay
 Sivakayan Intel for Ripper
 Sivakayan Intel for Kilkay (1)
 The Ripper Ritual
-The Great Willow's Branch
 The Captive Artisan (Ripper)
 @Repeatable_10
 A Key to Ripper's Keep
@@ -174,6 +246,24 @@ Stop Sivakaya!
 |zone:windwashed;Windwashed Pass.png
 |zone:malaroth;Nesting Grounds.png
 |zone:azynthi;Erenshor Azynthi map.png
+|zone:tutorial;{{Zone photograph|Tutorial}}
+|zone:bonepits;The Bone Pits.png
+|zone:krakengard;Old Krakengard.png
+|zone:underspine;Erenshor Underspine map.png
+|zone:duskenportal;MysteriousPortal.png
+|zone:undercity;Lost Cellar.png
+|zone:fernallaportal;MysteriousPortal.png
+|zone:rockshade;Rockshade.png
+|zone:glowmere;{{Zone photograph|Glowmere}}
+|zone:abyssal;Abyssal Lake.png
+|zone:braxonia;Fallen Braxonia.png
+|zone:prielplateau;Erenshor PrielPlateau map.png
+|zone:stowawayportal;Erenshor StowawayPortal overview.jpg
+|zone:detention;Erenshor Detention overview.jpg
+|zone:shiveringtomb;Erenshor ShiveringTomb overview.jpg
+|zone:shiveringtomb2;Erenshor ShiveringTomb2 map.png
+|zone:planeofsoluna;Solunas Plane.png
+|zone:planeoffernalla;Fernallas Plane.png
 |other;Quests.png
 }}</includeonly><noinclude>
 [[Quests]] and [[Zones]] share these area assignments. Edit this list once for both pages. Use <code><nowiki>{{Quest areas}}</nowiki></code> for the Journal or <code><nowiki>{{Quest areas|directory=yes}}</nowiki></code> for the zone directory.

@@ -401,6 +401,10 @@ function p.directory(frame)
 	return tostring(root)
 end
 
+local function routeZones(r)
+	return r.zones or (r.sourceKind == "zone" and { r.source }) or {}
+end
+
 -- Prefer a single start location. Only fall back to a turn-in when no
 -- acquisition location is known. Never pick an arbitrary alternative.
 local function journalArea(rows)
@@ -408,7 +412,7 @@ local function journalArea(rows)
 		local found
 		for _, r in ipairs(rows) do
 			if r.type == kind then
-				for _, z in ipairs(r.zones or (r.sourceKind == "zone" and { r.source }) or {}) do
+				for _, z in ipairs(routeZones(r)) do
 					if found and found ~= z.key then
 						return "other"
 					end
@@ -474,15 +478,117 @@ local function actionText(route, items)
 	return "Turn in items to " .. target
 end
 
+-- Keep reading order separate from the set of places where a player can act.
+local function indexPlaces(groups, byArea, data, objectives)
+	local zones = mw.loadData("Module:Erenshor/Data/Zones")
+	local ordered, quests = {}, {}
+	for _, group in ipairs(groups) do
+		group.members = {}
+		for _, entry in ipairs(group.entries) do
+			local key = entry.key
+			if group.members[key] then
+				return "Duplicate quest in " .. group.id .. ": " .. key
+			end
+			if not quests[key] then
+				quests[key] = { home = group, places = {}, rune = entry.rune }
+				table.insert(ordered, key)
+			end
+			group.members[key] = entry
+		end
+	end
+	local function place(quest, id)
+		quest.places[id] = quest.places[id] or {}
+		return quest.places[id]
+	end
+	for line in mw.text.gsplit(objectives or "", "\n", true) do
+		if mw.text.trim(line) ~= "" then
+			local key, id, note = mw.text.trim(line):match("^(quest:.-) > (zone:.-) > (.+)$")
+			if not quests[key] or not zones[id] or place(quests[key], id).note then
+				return "Check quest objective: " .. line
+			end
+			place(quests[key], id).note = note
+		end
+	end
+	for _, key in ipairs(ordered) do
+		local quest = quests[key]
+		for _, r in ipairs(data[key]) do
+			if r.type == "acquisition" or r.type == "completion" then
+				for _, z in ipairs(routeZones(r)) do
+					if zones[z.key] then
+						place(quest, z.key)[r.type] = true
+					end
+				end
+			end
+		end
+		local ids, starts = {}, {}
+		for id in pairs(quest.places) do
+			table.insert(ids, id)
+		end
+		table.sort(ids)
+		for _, id in ipairs(ids) do
+			if quest.places[id].acquisition then
+				table.insert(starts, Link.resolve("zone", { stablekey = id }).text)
+			end
+			if not byArea[id] then
+				local group = { id = id, pic = "Quests.png", entries = {}, members = {} }
+				byArea[id] = group
+				table.insert(groups, group)
+			end
+			local group = byArea[id]
+			if not group.members[key] then
+				local visit = { key = key, anchors = {}, rune = quest.rune }
+				group.members[key] = visit
+				table.insert(group.entries, visit)
+			end
+		end
+		quest.starts = table.concat(starts, " or ")
+	end
+	for _, group in ipairs(groups) do
+		for _, entry in ipairs(group.entries) do
+			local quest = quests[entry.key]
+			entry.secondary = group ~= quest.home
+			local here = quest.places[group.id] or {}
+			local context = {}
+			if here.note then
+				table.insert(context, here.note)
+			elseif entry.secondary then
+				if here.acquisition then
+					table.insert(context, "Starts here")
+				elseif here.completion then
+					table.insert(context, "Can finish here")
+				end
+			end
+			if not here.acquisition and quest.starts ~= "" then
+				table.insert(context, "Starts in " .. quest.starts)
+			end
+			entry.context = table.concat(context, " · ")
+		end
+	end
+end
+
 local function journalRow(parent, entry, data, following)
 	local key = entry.key
-	local row = parent:tag("div"):addClass("jr-row")
+	if entry.secondary then
+		local visit = parent:tag("div"):addClass("jr-visit"):attr("data-quest", key)
+		visit:wikitext(Link.render({ kind = "quest", stablekey = key }))
+		visit:tag("div"):addClass("jr-context"):wikitext(Format.escape(entry.context))
+		for _, variant in ipairs(data[key]) do
+			if variant.type == "variant" and variant.repeatable then
+				return true
+			end
+		end
+		return false
+	end
+	local row = parent:tag("div"):addClass("jr-row"):attr("data-quest", key)
 	for _, anchor in ipairs(entry.anchors or {}) do
 		row:tag("span"):attr("id", anchor):addClass("jr-anchor")
 	end
 	local art = row:tag("div"):addClass("jr-art")
 	local info = row:tag("div"):addClass("jr-info")
 	local title = info:tag("div"):addClass("jr-name")
+	if entry.context ~= "" then
+		info:tag("div"):addClass("jr-context"):wikitext(Format.escape(entry.context))
+	end
 	if entry.rune then
 		title:wikitext(Format.escape(Link.resolve("quest", { stablekey = key }).text))
 		art:wikitext("[[File:Quests.png|60px|link=|alt=]]")
@@ -679,6 +785,10 @@ function p.journal(frame)
 	for _, key in ipairs(rest) do
 		local group = byArea[journalArea(data[key])] or byArea.other
 		table.insert(group.entries, { key = key })
+	end
+	local issue = indexPlaces(groups, byArea, data, frame.args.objectives)
+	if issue then
+		return message(issue)
 	end
 	-- Pass the actual journal entries to the directory. A zone is credited only
 	-- for its own section, never for a general raid or unassigned listing.

@@ -279,14 +279,30 @@
   const results = document.createElement( 'div' );
   results.className = 'jr-results';
   areas.after( results );
+  // Each quest owns one card. Other zones provide a link and local directions
+  // even without scripting. Keep a fixed home for legacy fragment navigation.
+  const cards = new Map();
+  for ( const row of root.querySelectorAll( '.jr-row' ) ) {
+   const home = document.createComment( 'quest' );
+   row.before( home );
+   const hint = document.createElement( 'small' );
+   hint.className = 'jr-match';
+   row.querySelector( '.jr-info' ).prepend( hint );
+   const context = row.querySelector( '.jr-context' ) || document.createElement( 'div' );
+   context.className = 'jr-context';
+   row.querySelector( '.jr-name' ).after( context );
+   cards.set( row.dataset.quest || row, { row, home, hint, context, original: context.textContent } );
+  }
   const groups = Array.from( root.querySelectorAll( '.jr-panel' ), panel => {
    const area = panel.dataset.area;
-   const rows = Array.from( panel.querySelectorAll( '.jr-row' ), row => {
+   const rows = Array.from( panel.querySelectorAll( '.jr-row,.jr-visit' ), node => {
+    const card = cards.get( node.dataset.quest || node );
+    const { row, hint } = card;
+    const secondary = node !== row;
+    const context = read( node.querySelector( '.jr-context' ) );
+    if ( secondary ) node.hidden = true;
     const title = row.querySelector( '.jr-name' );
     const name = read( title.querySelector( 'a' ) || title );
-    const hint = document.createElement( 'small' );
-    hint.className = 'jr-match';
-    row.querySelector( '.jr-info' ).prepend( hint );
     const fields = [];
     function add( label, text ) {
      if ( text ) fields.push( { label, text, value: normalize( text ) } );
@@ -298,8 +314,9 @@
     add( 'Reward', read( row.querySelector( '.jr-reward' ) ) );
     add( 'Vendor unlock', read( row.querySelector( '.jr-unlock' ) ) );
     ( row.dataset.clues || '' ).split( ' · ' ).forEach( text => add( 'Turn-in', text ) );
+    add( 'Location', context );
     add( 'Area', area );
-    return { row, fields, name, area, hint };
+    return { row, fields, name, area, hint, secondary, card, context, node };
    } );
    const id = panel.querySelector( '.mw-headline, h2[id]' ).id;
    region.add( new Option( area + ' (' + rows.length + ')', id ) );
@@ -365,21 +382,29 @@
     }
    }
   }
+  const moved = new Set();
+  function show( entry, searching ) {
+   const { row, card, secondary, node, context } = entry;
+   row.hidden = false;
+   if ( searching || secondary ) {
+    moved.add( card );
+    card.context.textContent = context;
+    if ( searching ) results.append( row );
+    else node.after( row );
+   }
+  }
   function restore() {
-   if ( !results.childElementCount ) return;
    results.querySelectorAll( 'mark' ).forEach( mark => {
     const parent = mark.parentElement;
     mark.replaceWith( mark.textContent );
     parent.normalize();
    } );
-   for ( const { panel, rows } of groups ) {
-    if ( rows.some( entry => entry.row.parentElement === results ) ) {
-     for ( const entry of rows ) {
-      entry.hint.textContent = '';
-      panel.append( entry.row );
-     }
-    }
+   for ( const { row, home, hint, context, original } of moved ) {
+    hint.textContent = '';
+    context.textContent = original;
+    home.after( row );
    }
+   moved.clear();
   }
   function update() {
    const pinned = root.getBoundingClientRect().top < 0;
@@ -398,31 +423,42 @@
    region.hidden = !areas.hidden;
    region.value = category ? id : 'List_of_Quests';
    let total = 0;
-   const hits = [];
+   for ( const { row } of cards.values() ) row.hidden = true;
+   const matches = new Map();
+   const seen = new Set();
    for ( const { panel, rows, id: areaId } of groups ) {
     if ( !category && panel === selected ) region.value = areaId;
     const visible = category ? panel.dataset.category === id : selected ? panel === selected : all || filter;
     const before = total;
     for ( const entry of rows ) {
      const { row } = entry;
-     row.hidden = !visible || ( repeat.checked && !row.dataset.repeat ) ||
+     const key = row.dataset.quest || row;
+     if ( !visible || ( !words.length && !selected && !category && entry.secondary ) ||
+      seen.has( key ) || ( repeat.checked && !row.dataset.repeat ) ||
       ( prize.checked && !row.dataset.prize ) || ( unlock.checked && !row.dataset.unlock ) ||
-      ( gear.checked && !row.dataset.gear ) || ( chains.checked && !row.querySelector( '.jr-next' ) );
-     if ( row.hidden ) continue;
+      ( gear.checked && !row.dataset.gear ) || ( chains.checked && !row.querySelector( '.jr-next' ) ) ) continue;
      if ( words.length ) {
       const hit = rank( entry, words );
-      row.hidden = !hit;
-      if ( hit ) hits.push( hit );
+      if ( !hit ) continue;
+      const best = matches.get( key );
+      if ( !best || hit.score < best.score ||
+       ( hit.score === best.score && best.entry.secondary && !entry.secondary ) ) {
+       matches.set( key, hit );
+      }
+     } else {
+      show( entry, false );
+      seen.add( key );
+      total++;
      }
-     if ( !row.hidden ) total++;
     }
     panel.hidden = before === total || words.length > 0;
    }
-   hits.sort( ( a, b ) => a.score - b.score );
+   const hits = Array.from( matches.values() ).sort( ( a, b ) => a.score - b.score );
+   if ( words.length ) total = hits.length;
    for ( const { entry, reason } of hits ) {
+    show( entry, true );
     entry.hint.textContent = [ entry.area, reason ].filter( Boolean ).join( ' · ' );
     highlight( entry.row, words );
-    results.append( entry.row );
    }
    if ( pinned ) root.scrollIntoView( { block: 'start' } );
    suggest( hits );

@@ -211,7 +211,30 @@ def journal(page: Page) -> None:
     all_rows = page.locator(".jr-row").count()
     page.locator(".rd-nav").get_by_text("All quests", exact=True).click()
     expect(rows).to_have_count(all_rows)
-    expect(panels).to_have_count(page.locator(".jr-panel").count())
+    keys = rows.evaluate_all("rs => rs.map(r => r.dataset.quest)")
+    assert len(set(keys)) == len(keys) == 201
+    expect(rows.filter(has_text="The Great Willow's Branch")).to_have_count(1)
+    expect(rows.locator(".jr-name").filter(has_text="Bellwain's Lost Letters")).to_have_count(2)
+    for area, key, clue in (
+        ("The_Bonepits", "clearbonepits", "Starts in Willowwatch Ridge"),
+        ("Lost_Cellar", "lostcellarintel", "Aged Interrogation Note"),
+        ("Island_Tomb", "islandtomb", "Starts in Stowaway's Step"),
+        ("Glowmere_Grotto", "thelostsoul", "page 7"),
+        ("Ripper's_Keep", "willowbranch", "Starts here"),
+    ):
+        region.select_option(value=area)
+        local = page.locator(f'.jr-row[data-quest="quest:{key}"]:visible')
+        expect(local.locator(".jr-context")).to_contain_text(clue)
+        expect(panels).to_have_count(1)
+    region.select_option(value="List_of_Quests")
+    expect(rows).to_have_count(all_rows)
+    field.fill("lost soul")
+    expect(page.locator('.jr-row[data-quest="quest:thelostsoul"]:visible')).to_have_count(1)
+    field.fill("glowmere page 7")
+    expect(rows).to_have_count(1)
+    expect(rows.locator(".jr-context")).to_contain_text("Ghostly Captain")
+    field.fill("")
+    expect(rows).to_have_count(all_rows)
     page.reload()
     expect(rows).to_have_count(all_rows)
     field.fill("braided belt")
@@ -381,7 +404,10 @@ def explorer(page: Page) -> None:
     root.locator(".ex-zoom button").last.click()
     expect(root.locator('.rd-pin[data-scene="Glowmere"] a')).to_have_attribute("href", re.compile("/Glowmere_Grotto$"))
     query.fill("Port Azure")
-    expect(root.locator(".rd-pin:visible")).to_have_count(1)
+    # Sivakayans in Port Azure Pt. 2 sends players into Vitheo's Rest.
+    expect(root.locator(".rd-pin:visible")).to_have_count(2)
+    for scene in ("Azure", "VitheosEnd"):
+        expect(root.locator(f'.rd-pin[data-scene="{scene}"]')).to_be_visible()
     query.press("Escape")
     bar.get_by_text("Hide map", exact=True).click()
     world = root.locator(".ex-world")
@@ -407,14 +433,13 @@ def explorer(page: Page) -> None:
     expect(toggle).to_have_attribute("aria-expanded", "false")
     azure.locator(".ex-quests a").click()
     expect(page.locator(".jr-panel:visible")).to_have_count(1)
-    expect(page.locator(".jr-row:visible")).to_have_count(42)
-    journal = page.locator(".jr-panel").evaluate_all(
-        """panels=>Object.fromEntries(panels.map(panel=>[
-        panel.querySelector('.mw-headline,h2[id]').id,panel.querySelectorAll('.jr-row').length]))"""
-    )
+    expect(page.locator(".jr-row:visible")).to_have_count(dict(counts)["Port_Azure"])
+    region = page.locator(".jr-tools select")
     for slug, count in counts:
-        if journal.get(slug) != count:
-            raise AssertionError(f"Journal mismatch for {slug}: {count} vs {journal.get(slug)}")
+        region.select_option(value=slug)
+        expect(page.locator(".jr-panel:visible h2 .mw-headline, .jr-panel:visible h2[id]").first).to_have_id(slug)
+        expect(page.locator(".jr-row:visible")).to_have_count(count)
+    assert len(counts) == 46
     print("PASS zone explorer", len(counts), "journal links")
 
 
