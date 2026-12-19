@@ -174,7 +174,7 @@ def layout(page: Page, title: str) -> None:
             if any(a == b for a, b in zip(badges[0][0], badges[2][0], strict=True)):
                 raise AssertionError("Bosses and places must differ by shape and color")
             for boss in ("Plaxitheris", "Vevillo Polter"):
-                expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
+                expect(root.locator(".zone-shots .zg-name").get_by_text(boss, exact=True)).to_have_count(1)
         expect(root.locator('.zg-nav a[href="#Gallery"]')).to_have_count(1)
         if title in RETURN_LINKS:
             expect(root.locator(".zg-return a")).to_have_count(5 if title == "Vitheo's_Rest" else 1)
