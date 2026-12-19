@@ -77,4 +77,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     defaults = [name for name in FILES if not name.startswith(("Template:", "MediaWiki:", "Module:"))]
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
-        audit(client, args.titles or list(dict.fromkeys([*defaults, *PASSAGES, *ROUTE, "Bard", "Braided Belt"])))
+        audit(
+            client,
+            args.titles
+            or list(
+                dict.fromkeys(
+                    [*defaults, *PASSAGES, *ROUTE, "A Skeleton Captain", "Zashlyn Bloodbane", "Bard", "Braided Belt"]
+                )
+            ),
+        )

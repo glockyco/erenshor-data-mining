@@ -10,6 +10,7 @@ from playwright.sync_api import Page, expect, sync_playwright
 
 # Primary image, photo links, exits, distinct destinations, Journal area.
 ZONES = {
+    "The_Bonepits": ("Skeleton_guards", 3, 2, 2, "The_Bonepits"),
     "Port_Azure": ("The_outer_wall", 4, 4, 6, "Port_Azure"),
     "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 4, 4, "Stowaway's_Step"),
     "Island_Tomb": ("Approach_to_Ghost", 1, 2, 1, "Island_Tomb"),
@@ -29,10 +30,6 @@ def layout(page: Page, title: str) -> None:
         )
         if duplicates:
             raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
-    if title == "The_Bonepits":
-        expect(root.locator('.zg-view img[src*="Skeleton_guards"]')).to_be_visible()
-        expect(root.locator('.zg-nav a[href="#Gallery"], .zone-photos a.new, .zone-links a.new')).to_have_count(0)
-        expect(root.locator('.zg-journal a[href$="#The_Bonepits"]')).to_be_visible()
     if title in ZONES:
         primary, n, exits, destinations, area = ZONES[title]
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
@@ -113,6 +110,21 @@ def layout(page: Page, title: str) -> None:
         expect(tip).to_be_visible()
         page.keyboard.press("Escape")
         expect(tip).to_be_hidden()
+        if title == "The_Bonepits":
+            for marker, label, coords in zip(
+                root.locator(".lm-photo.lm-pin a").all(),
+                ("Zashlyn Bloodbane", "Skeleton Captain", "Apparition of Sivakaya"),
+                ("X 153, Z 277", "X 36, Z 435", "X 244, Z 280"),
+                strict=True,
+            ):
+                marker.hover()
+                expect(tip.locator("strong")).to_have_text(label)
+                expect(tip).to_contain_text(coords)
+                target = marker.get_attribute("href")
+                assert target
+                marker.click()
+                expect(root.locator(target)).to_be_in_viewport()
+                expect(root.locator(target + " .zg-name small")).to_have_text(coords)
         entrances = root.locator(".lm-key .lm-exit a").all_text_contents()
         pair = "Vitheo's Rest" if title == "Port_Azure" else "Island Tomb"
         if title in {"Port_Azure", "Stowaway's_Step"} and entrances.count(pair) != 2:
@@ -485,7 +497,6 @@ def main(port: int) -> None:
             "Azynthian_Lute",
             "Armorer_Nell",
             *ZONES,
-            "The_Bonepits",
             "Dazzle",
             "Arcane_Recovery",
             "Alice_Hewer's_Necklace",

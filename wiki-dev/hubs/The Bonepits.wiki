@@ -8,14 +8,33 @@ __NOTOC__
 |context=[[William Cardigo]] and his companions pass through on their supply runs. Lately, William has been wondering what keeps sending the undead out of the pits.
 |quote=They call it The Bonepits. It's the fastest way to the Hidden Hills settlement. We pass through now and again for supplies.
 |speaker=William Cardigo
-|section=The statue
+|map=Dungeon map
 }}
-<h2 id="The_statue">The statue</h2>
-Deep in the pits, [[An Apparition of Sivakaya|a glowing red apparition]] stands before a statue of Sivakaya. When it spots an intruder, the nearby [[Neophyte Necromancer]]s join the fight. The apparition always drops a [[Ritual Stone]].
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Bonepits}}
+</div>
+<div class="zg-places">
+<div class="zone-shots">
+<div id="Zashlyn">[[File:Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg|480px|alt=A robed figure casting a spell between two trees]]<div>
+<div class="zg-name">'''[[Zashlyn Bloodbane]]'''<small>{{Coords|character:zashlyn bloodbane}}</small></div>
+<p>Trees grow inside the stone walls of the courtyard. Look for Zashlyn on the flagstones between them, just west of the passage to [[Willowwatch Ridge]].</p>
+</div></div>
+<div id="Captain">[[File:Erenshor Bonepits - Approach to A Skeleton Captain.jpg|480px|alt=A skeleton wearing dark plate armor and a plumed helmet]]<div>
+<div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{Coords|character:skeleton captain}}</small></div>
+<p>At the western end of the pits, a red plume sets the captain apart from the other skeletons. The captain carries the first page for [[The Lost Soul]].</p>
+</div></div>
+<div id="The_statue">[[File:Erenshor Bonepits - Approach to An Apparition of Sivakaya.jpg|480px|alt=A glowing red apparition beside a brazier and a winged statue]]<div>
+<div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{Coords|character:an apparation of sivakaya}}</small></div>
+<p>Deep in the pits, the apparition stands before a statue of Sivakaya. When it spots you, nearby [[Neophyte Necromancer]]s join the fight.</p>
+</div></div>
+</div>
+</div>
+</div>
 <h2 id="Quests">Quests</h2>
-For [[Clearing the Bonepits]], take the stone back to William on Willowwatch Ridge. He gives you a [[Sivakrux]], which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
+For [[Clearing the Bonepits]], take the [[Ritual Stone]] from the apparition back to [[William Cardigo]] on Willowwatch Ridge. The stone only drops if you aren’t already carrying one. William gives you a [[Sivakrux]], which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
 
-Skeletons here can also drop the eye [[Alyssia Fearnon]] wants in Hidden Hills. For [[The Lost Soul]], look for the first page on a Skeleton Captain.
+Skeletons here can also drop the eye [[Alyssia Fearnon]] wants in Hidden Hills.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Bonepits}}

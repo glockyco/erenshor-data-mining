@@ -259,7 +259,7 @@ Stop Sivakaya!
 The Lost Soul
 |zone:azynthi;Erenshor Azynthi map.png
 |zone:tutorial;{{Zone photograph|Tutorial}}
-|zone:bonepits;The Bone Pits.png
+|zone:bonepits;{{Zone photograph|Bonepits}}
 |zone:krakengard;Old Krakengard.png
 A Hidden Cause
 |zone:underspine;Erenshor Underspine map.png
