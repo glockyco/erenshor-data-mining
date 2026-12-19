@@ -36,4 +36,6 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 - [x] Test character and legacy zone returns, historical map anchors and contextual zone footers.
 - [x] Preview separate NPC and enemy directories with static links and role, quest and item lookup.
 - [x] Verify the Eye of Plaxitheris through both searches and measure directory costs with fresh browser contexts.
-- [ ] Compare the drafts with contributor articles before changing canonical navigation. Reduce Journal image traffic without losing static links or item previews.
+- [x] Compare the directory drafts with the existing articles. Preserve mechanics and contributor prose. Check exact names, compound searches, scrolling, empty results and reset.
+- [x] Reduce Journal image traffic and verify static links, item previews and every deferred image in the three lists.
+- [ ] Review directory entry points with contributors and measure the release candidate on staging, including thumbnail API failures.

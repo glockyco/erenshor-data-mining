@@ -19,6 +19,16 @@ Use [NPCs/Directory](http://localhost:8088/index.php/NPCs/Directory) and [Enemie
 
 Run `python wiki-dev/check_people.py` for filters, search, letter links, static access and portrait loading. Update counts only after reviewing a new roster. Run `python wiki-dev/measure_hubs.py` twice to compare the Journal, Explorer and both drafts. Each visit uses a fresh browser context with a shared local server cache. Compare decoded document size, requests and filtering after readiness. These timings include browser automation and are not production benchmarks.
 
+## Journal and portrait load checks
+
+The live Quests, Zones and Weapons pages sampled on wiki.gg use native lazy loading. The local equivalent is `$wgNativeImageLazyLoading`. Purge cached article HTML after changing it. It defers many portraits, but Chromium still requested every small inline item graphic in the Journal during testing.
+
+The Journal opts into deferred item artwork in the shared Link and Icon modules. Keep those modules, TemplateStyles and the reader gadget together in the review plan. A normal item link remains usable without the gadget. IntersectionObserver batches nearby icons and character portraits through the local MediaWiki imageinfo API. Other item links retain their usual wiki file markup. The dependency audit checks deferred filenames separately because the parser cannot see them as transcluded files.
+
+Run `python wiki-dev/check_reader_images.py` to scroll through All quests and both directories. Run `python wiki-dev/check_hubs.py` for script-free links, keyboard tooltip activation and the player journeys. In the 27322019 review all 368 inline graphics, 350 NPC portraits and 536 enemy portraits loaded. The dependency sample covered 41 pages, 126 transclusions and 1,513 image titles. Treat these as build observations.
+
+For a quick manual check, search for **Braided Belt**, focus the reward and follow the link. Search for **Plaxitheris** to distinguish the boss from its ghost, then **Stowaway’s Step Fishing Pole** to find Amethi Plazzo. Try an empty result and reset. The original alphabetical order must return. Area and stock matches apply to the same article. They do not prove that every spawn or version offers the same stock.
+
 ## Preview
 
 Use the repository development environment and run from the project root. Start the wiki-dev stack first. The disposable fixture import exercises the installer, but reader tests require a populated local mirror. Keep those stacks separate. Importing synthetic fixtures on a populated stack can replace its data.
