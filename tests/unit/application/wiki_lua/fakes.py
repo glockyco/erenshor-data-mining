@@ -406,6 +406,9 @@ class FakeZoneRepository:
     def get_zone_overview_spawns(self) -> list[dict[str, object]]:
         return []
 
+    def get_explorer_entries(self) -> list[tuple[str, str, str, str | None, str | None]]:
+        return []
+
     def get_zone_overview_connections(self) -> list[dict[str, object]]:
         return []
 

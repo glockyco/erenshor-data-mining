@@ -144,7 +144,7 @@ end
 function p.render(frame)
 	local args = frame:getParent().args
 	local explorer = args.explorer == "yes"
-	local index = explorer and mw.loadData("Module:Erenshor/ExplorerIndex")
+	local index = explorer and mw.loadData("Module:Erenshor/Data/ExplorerIndex")
 
 	local settings, groups = {}, {}
 	for key, value in pairs(frame.args) do

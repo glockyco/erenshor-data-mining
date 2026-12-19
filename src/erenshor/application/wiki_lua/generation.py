@@ -13,6 +13,7 @@ from erenshor.application.wiki_lua.build import BuildDataRepository, write_build
 from erenshor.application.wiki_lua.class_abilities import ClassAbilityRepository, write_class_abilities_module
 from erenshor.application.wiki_lua.dialogs import CharacterDialogRepository, write_dialogs_module
 from erenshor.application.wiki_lua.entity_lifecycle import write_entity_lifecycle_module
+from erenshor.application.wiki_lua.explorer import ExplorerRepository, write_explorer_module
 from erenshor.application.wiki_lua.game_board import GameBoardRepository, write_game_board_module
 from erenshor.application.wiki_lua.items_v2 import CompleteItemDataRepository, write_item_dataset_modules
 from erenshor.application.wiki_lua.link_catalog import (
@@ -60,7 +61,7 @@ from erenshor.application.wiki_lua.validation import validate_lua_modules
 from erenshor.application.wiki_lua.vendor_stock import VendorStockRepository, write_vendor_stock_module
 from erenshor.application.wiki_lua.world_drops import write_world_drops_module
 from erenshor.application.wiki_lua.zone_rosters import ZoneRosterRepository, write_zone_rosters_module
-from erenshor.application.wiki_lua.zones import ZoneOverviewRepository, write_zones_module
+from erenshor.application.wiki_lua.zones import write_zones_module
 
 if TYPE_CHECKING:
     from erenshor.domain.value_objects.progression import ProgressionQuestItem
@@ -94,7 +95,7 @@ class WikiQuestRepository(LinkCatalogQuestRepository, QuestPanelRepository, Prot
     """Quest repository contract for links and quest panels."""
 
 
-class WikiZoneRepository(LinkCatalogZoneRepository, ZoneOverviewRepository, Protocol):
+class WikiZoneRepository(LinkCatalogZoneRepository, ExplorerRepository, Protocol):
     """Zone metadata, hostile populations and conditional exits needed by generated wiki data."""
 
 
@@ -171,6 +172,7 @@ TOP_LEVEL_DATA_MODULES: tuple[str, ...] = (
     "Prerequisites.lua",
     "Spawns.lua",
     "GameBoard.lua",
+    "ExplorerIndex.lua",
     "Zones.lua",
 )
 
@@ -315,6 +317,7 @@ def generate_lua_data_modules(
                 staging_root,
                 reference_catalog=character_catalog,
             ),
+            write_explorer_module(zone_repo, staging_root),
             write_zones_module(zone_repo, known_keys, staging_root, native_catalog=character_catalog),
         ]
         validate(staged_paths)

@@ -8,17 +8,19 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from explorer_data import explorer_data
 from import_pages import csrf_token, login
 from landmark_maps import template as landmark_template
 
 from erenshor.application.wiki_interface.gadgets import load_gadget_spec, render_definition_lines
+from erenshor.application.wiki_lua.explorer import explorer_data
+from erenshor.infrastructure.database.connection import DatabaseConnection
+from erenshor.infrastructure.database.repositories.zones import ZoneRepository
 
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 LANDMARKS = "Template:Zone landmarks"
-EXPLORER = "Module:Erenshor/ExplorerIndex"
+EXPLORER = "Module:Erenshor/Data/ExplorerIndex"
 REDIRECTS = {
     title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
 }
@@ -99,7 +101,7 @@ def save(path: Path, state: dict[str, Any]) -> None:
 
 
 def run(client: httpx.Client, path: Path, mode: str) -> None:
-    titles = [LANDMARKS, *FILES, *REDIRECTS, EXPLORER, DEFINITION]
+    titles = [EXPLORER, LANDMARKS, *FILES, *REDIRECTS, DEFINITION]
     pages = []
     for start in range(0, len(titles), 50):
         pages.extend(
@@ -125,7 +127,8 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
             elif title in REDIRECTS:
                 new = f"#REDIRECT [[{REDIRECTS[title]}]]"
             elif title == EXPLORER:
-                new = explorer_data(ROOT / "variants/main/erenshor-main.sqlite")
+                with DatabaseConnection(ROOT / "variants/main/erenshor-main.sqlite", read_only=True) as db:
+                    new = explorer_data(ZoneRepository(db))
             else:
                 new = registration(old or "") if title == DEFINITION else FILES[title].read_text()
             if old is None or old.strip() != new.strip():

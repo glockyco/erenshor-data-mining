@@ -11,3 +11,9 @@ Review local changes in small batches. Keep page history, contributor prose and 
 5. **Prepare a release.** Reconcile missing mirror pages with public revisions. Check generated dependencies, parser limits, signed-in editing, logged-out desktop and mobile, keyboard, cold search, static links and rollback. Review interface changes separately. See the [release checklist](README.md#before-any-live-rollout).
 
 Record evidence and unresolved issues here as each slice is tested. Treat coverage of one game build as a snapshot. Recheck after a patch.
+
+## Directory migration
+
+The two canonical directories are active locally. Static HTML retains all IDs from both previous versions. The original audits found 38 distinct missing targets across the homepage, Items and Classes. All existed publicly. Importing only those missing revisions via XML resolved the red links without changing contributors’ guides. Desktop and mobile reader checks passed, including counts for 30 Journal destinations. The preview registers reader-navigation using the same gadget manifest as the normal interface workflow.
+
+The Explorer index now belongs to the Lua export. Its placement in the generated module list must match the writer order. The unit suite caught a discrepancy here during migration. Keep this check when extending generation.

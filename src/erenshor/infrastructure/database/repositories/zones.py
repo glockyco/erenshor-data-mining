@@ -109,6 +109,27 @@ class ZoneRepository(BaseRepository[Zone]):
         except Exception as e:
             raise RepositoryError(f"Failed to retrieve zone overview spawns: {e}") from e
 
+    def get_explorer_entries(self) -> list[tuple[str, str, str, str | None, str | None]]:
+        """Searchable vendors and visible boss or elite drops, grouped by zone."""
+        rows = self._execute_raw("""
+                WITH placed AS (
+                    SELECT DISTINCT s.zone_stable_key AS zone,c.stable_key AS actor,
+                           c.display_name AS name,c.is_vendor,c.encounter_tier
+                    FROM wiki_character_spawns s JOIN characters c ON c.stable_key=s.character_stable_key
+                    WHERE s.spawn_chance>0 OR s.source_script IS NOT NULL OR s.is_directly_placed=1
+                )
+                SELECT zone,'vendors',name,NULL,NULL FROM placed WHERE is_vendor=1
+                UNION
+                SELECT p.zone,'drops',i.display_name,i.stable_key,p.name FROM placed p
+                JOIN loot_drops d ON d.character_stable_key=p.actor
+                JOIN items i ON i.stable_key=d.item_stable_key
+                WHERE p.encounter_tier IN ('boss','elite') AND d.is_visible=1
+                AND d.source_component_is_enabled=1 AND d.drop_probability>0
+                AND d.is_common_world_item=0 AND i.wiki_page_name IS NOT NULL
+                ORDER BY 1,2,3,4,5
+            """)
+        return [(zone, field, value, item, source) for zone, field, value, item, source in rows]
+
     def get_zone_overview_connections(self) -> list[dict[str, object]]:
         """Retain conditional fixed exits and stored returns without evaluating player state."""
         query = """
