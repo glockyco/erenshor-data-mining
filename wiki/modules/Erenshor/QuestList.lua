@@ -507,16 +507,12 @@ local function actionText(route, items)
 end
 
 -- Keep reading order separate from the set of places where a player can act.
-local function indexPlaces(groups, byArea, data, objectives)
-	local zones = mw.loadData("Module:Erenshor/Data/Zones")
+local function indexPlaces(groups, byArea, data, objectives, zones, warn)
 	local ordered, quests = {}, {}
 	for _, group in ipairs(groups) do
 		group.members = {}
 		for _, entry in ipairs(group.entries) do
 			local key = entry.key
-			if group.members[key] then
-				return "Duplicate quest in " .. group.id .. ": " .. key
-			end
 			if not quests[key] then
 				quests[key] = { home = group, places = {}, rune = entry.rune }
 				table.insert(ordered, key)
@@ -532,9 +528,10 @@ local function indexPlaces(groups, byArea, data, objectives)
 		if mw.text.trim(line) ~= "" then
 			local key, id, note = mw.text.trim(line):match("^(quest:.-) > (zone:.-) > (.+)$")
 			if not quests[key] or not zones[id] or place(quests[key], id).note then
-				return "Check quest objective: " .. line
+				warn("Check quest objective: " .. line)
+			else
+				place(quests[key], id).note = note
 			end
-			place(quests[key], id).note = note
 		end
 	end
 	for _, key in ipairs(ordered) do
@@ -544,6 +541,8 @@ local function indexPlaces(groups, byArea, data, objectives)
 				for _, z in ipairs(routeZones(r, data)) do
 					if zones[z.key] then
 						place(quest, z.key)[r.type] = true
+					else
+						warn("Unknown route zone for " .. key .. ": " .. z.key)
 					end
 				end
 			end
@@ -788,6 +787,22 @@ end
 
 function p.journal(frame)
 	local data = mw.loadData("Module:Erenshor/Data/Quests")
+	local zones = {}
+	local issues, reported = {}, {}
+	local function warn(text)
+		if not reported[text] then
+			reported[text] = true
+			table.insert(issues, text)
+		end
+	end
+	for id, rows in pairs(mw.loadData("Module:Erenshor/Data/Zones")) do
+		local zone = Link.resolve("zone", { stablekey = id })
+		if zone.page and zone.text then
+			zones[id] = rows
+		else
+			warn("Missing zone link: " .. id)
+		end
+	end
 	local pages, used, groups, byArea = {}, {}, {}, {}
 	-- Invert actual assignments, including scripted acquisitions. Prerequisites
 	-- and completing another active quest do not assign a follow-up.
@@ -810,8 +825,13 @@ function p.journal(frame)
 			end
 		end
 		local page = Link.resolve("quest", { stablekey = key }).page
-		pages[page] = pages[page] or {}
-		table.insert(pages[page], key)
+		if page then
+			pages[page] = pages[page] or {}
+			table.insert(pages[page], key)
+		else
+			warn("Missing quest link: " .. key)
+			used[key] = true
+		end
 	end
 	for _, keys in pairs(pages) do
 		table.sort(keys)
@@ -826,8 +846,13 @@ function p.journal(frame)
 			if line ~= "" then
 				if not group then
 					local id, pic = line:match("^([^;]+);(.*)$")
-					if not id or byArea[id] then
-						return message("Invalid journal area: " .. line)
+					if
+						not id
+						or byArea[id]
+						or (id ~= "raid" and id ~= "other" and not zones[id])
+					then
+						warn("Invalid journal area: " .. line)
+						break
 					end
 					group = { id = id, pic = pic, entries = {} }
 					table.insert(groups, group)
@@ -838,19 +863,29 @@ function p.journal(frame)
 					local page, rune = line:match("^(.-) > (.+)$")
 					page = page or line
 					if not pages[page] then
-						return message("Check quest title: " .. page)
+						warn("Check quest title: " .. page)
 					end
-					for _, key in ipairs(pages[page]) do
-						table.insert(group.entries, { key = key, rune = rune, anchors = anchors })
-						used[key] = true
-						anchors = {}
+					for _, key in ipairs(pages[page] or {}) do
+						if used[key] then
+							warn("Duplicate quest home in " .. group.id .. ": " .. key)
+						else
+							table.insert(
+								group.entries,
+								{ key = key, rune = rune, anchors = anchors }
+							)
+							used[key] = true
+							anchors = {}
+						end
 					end
+					anchors = {}
 				end
 			end
 		end
 	end
 	if not byArea.other then
-		return message("The journal needs a fallback area named other.")
+		warn("Restore the fallback area named other.")
+		byArea.other = { id = "other", pic = "Quests.png", entries = {} }
+		table.insert(groups, byArea.other)
 	end
 	local rest = {}
 	for key in pairs(data) do
@@ -863,10 +898,8 @@ function p.journal(frame)
 		local group = byArea[journalArea(data[key], data)] or byArea.other
 		table.insert(group.entries, { key = key })
 	end
-	local issue = indexPlaces(groups, byArea, data, frame.args.objectives)
-	if issue then
-		return message(issue)
-	end
+	indexPlaces(groups, byArea, data, frame.args.objectives, zones, warn)
+	-- Report errors once on the Journal, never inside every zone infobox.
 	if frame.args.article == "links" or frame.args.article == "section" then
 		return articleLinks(groups, frame.args.article)
 	end
@@ -888,7 +921,6 @@ function p.journal(frame)
 	local root = mw.html.create("div")
 	local nav = root:tag("div"):addClass("jr-areas")
 	local types = { raid = "Raid quests", other = "Other quests" }
-	local zones = mw.loadData("Module:Erenshor/Data/Zones")
 	local sections = {}
 	for _, section in ipairs({
 		{ "Outdoor", "Outdoor zones" },
@@ -955,6 +987,15 @@ function p.journal(frame)
 					:attr("aria-label", count .. " repeatable")
 					:wikitext(" · ↻ " .. count)
 			end
+		end
+	end
+	if #issues > 0 then
+		table.sort(issues)
+		local report = root:tag("div"):addClass("jr-maintenance")
+		report:wikitext("Editors: check [[Template:Quest areas]] against the current game export.")
+		local list = report:tag("ul")
+		for _, issue in ipairs(issues) do
+			list:tag("li"):wikitext(message(issue))
 		end
 	end
 	return tostring(root)

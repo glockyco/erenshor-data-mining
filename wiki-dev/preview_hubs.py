@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from check_quest_areas import validate as validate_quest_areas
 from import_pages import csrf_token, login
 from landmark_maps import template as landmark_template
 
@@ -154,6 +155,14 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
         todo[title] = change
     if not todo:
         return
+    if not undo:
+
+        def candidate(title: str) -> str:
+            if title in todo:
+                return str(todo[title]["after"])
+            return str(revisions[title]["slots"]["main"]["content"])
+
+        validate_quest_areas(client, candidate("Template:Quest areas"), candidate("Module:Erenshor/QuestList"))
     endpoint = str(client.base_url.join("/api.php"))
     login(client, endpoint, "WikiSysop", "DevWikiPassword-2026")
     token = csrf_token(client, endpoint)
