@@ -8,7 +8,7 @@
 |PlaneOfFernalla=Erenshor PlaneOfFernalla - The great willow.jpg
 |ShiveringStep=Erenshor ShiveringStep - Autumn hills.jpg
 |VitheosEnd=Vitheos Rest.png
-|Brake=Erenshor Brake - The forest road.jpg
+|Brake=Erenshor Brake - Sunlight on the forest road.jpg
 |SaltedStrand=Erenshor SaltedStrand - The valley.jpg
 |Undercity=Erenshor Undercity - The guard.jpg
 |#default={{{2|}}}

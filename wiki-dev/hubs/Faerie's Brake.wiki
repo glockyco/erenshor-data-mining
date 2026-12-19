@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=Brake
-|alt=Cottages beside a winding forest road beneath a shaft of sunlight
+|alt=Sunlight across the road beside two cottages in the woods
 |summary=To hear [[Torin Much]] tell it, the way through '''Faerie's Brake''' is simple. Follow the road past the next house and there’s [[Port Azure]]. He calls himself “just a writer”, though he makes a study of lost treasure and has a knack for piecing old maps back together.
 |context=What troubles [[Elizah Vernor]] is who else knows the way. The soldiers no longer patrol the woods, and she’s seen [[Sivakayan Raider|Sivakayan Raiders]] heading straight for Port Azure.
 |quote=Protecting the city is essential. The rest of us... we're on our own.
@@ -18,8 +18,8 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt.jpg|alt=A skeleton by a smoking fire|text=Look for the fire near the western road. Bassalt greets intruders with a hiss.}}
-{{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw.jpg|alt=A bear in a clearing between the trees|text=The bear sometimes appears in the northwest. Look here for the Weathered Chain in [[Grizzlepaw's Chain]].}}
+{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=Look for the burning cart near the western road. Bassalt greets intruders with a hiss.}}
+{{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=The bear sometimes appears in the northwest. Look here for the Weathered Chain in [[Grizzlepaw's Chain]].}}
 {{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles hovering above purple grass beneath giant mushrooms|text=Search among the giant mushrooms in the northeast. Tinkles is a rare sight even here.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>

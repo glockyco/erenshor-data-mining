@@ -10,7 +10,7 @@ from playwright.sync_api import Page, expect, sync_playwright
 
 # Primary image, numbered entries, exits, distinct destinations, Journal area.
 ZONES = {
-    "Faerie's_Brake": ("The_forest_road", 3, 4, 4, "Faerie's_Brake"),
+    "Faerie's_Brake": ("Sunlight_on_the_forest_road", 3, 4, 4, "Faerie's_Brake"),
     "Blacksalt_Strand": ("The_valley", 5, 4, 4, "Blacksalt_Strand"),
     "Lost_Cellar": ("The_guard", 4, 1, 1, "Lost_Cellar"),
     "Plane_of_the_Willow": ("The_great_willow", 6, 0, 0, "Plane_of_the_Willow"),

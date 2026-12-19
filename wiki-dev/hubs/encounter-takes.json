@@ -658,63 +658,6 @@
       }
     ]
   },
-  "brake22": {
-    "scene": "Brake",
-    "landing": [
-      238.0,
-      25.0,
-      540.0
-    ],
-    "sun": false,
-    "takes": [
-      {
-        "index": 1,
-        "view": {
-          "label": "Bassalt",
-          "origin": [
-            355.243,
-            27,
-            759.243
-          ],
-          "target": [
-            351,
-            26,
-            755
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 52,
-          "hour": -1,
-          "fillLight": 0.6
-        },
-        "sha256": "71506cbcb79d7760416aad38e399ea9f1737bcb9b7a6f61e222001e3c38026a6"
-      },
-      {
-        "index": 2,
-        "view": {
-          "label": "Grizzlepaw",
-          "origin": [
-            154.929,
-            28,
-            1157.929
-          ],
-          "target": [
-            162,
-            26,
-            1165
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 52,
-          "hour": -1,
-          "fillLight": 0.6
-        },
-        "sha256": "6906caf6a32fdc22ea820ee544c1f30eb9ef11074a35b49a87338e65a809f7b1"
-      }
-    ]
-  },
   "strand22": {
     "scene": "SaltedStrand",
     "landing": [
@@ -745,29 +688,6 @@
           "hour": 12
         },
         "sha256": "778accd28343bcdafd859b89be0020c72f3d0f5f793f9967b1c256ff4d074038"
-      },
-      {
-        "index": 2,
-        "view": {
-          "label": "Goliath",
-          "origin": [
-            422.658,
-            77.76,
-            461.066
-          ],
-          "target": [
-            436.8,
-            73.56,
-            446.924
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 47,
-          "hour": 12,
-          "fillLight": 0
-        },
-        "sha256": "fa6492229e631719fd8887532178ac93c2478203c5af159f82eeb68dcf28fa30"
       }
     ]
   },
@@ -916,40 +836,6 @@
           "fillLight": 1.6
         },
         "sha256": "d81e588a103a4de6fd0e7bc3ece50ae46d6123e826e627310ce0b3c82cc78d8b"
-      }
-    ]
-  },
-  "road23": {
-    "scene": "Brake",
-    "landing": [
-      1341,
-      57,
-      1263
-    ],
-    "sun": false,
-    "takes": [
-      {
-        "index": 0,
-        "view": {
-          "label": "The forest road",
-          "origin": [
-            604,
-            38,
-            561
-          ],
-          "target": [
-            628,
-            35,
-            554
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 56,
-          "hour": -1,
-          "fillLight": 1.2
-        },
-        "sha256": "8075f3cfa18bcb22027dfb750a0f9032b41a1f83dd3101d972399b82fa0e90ed"
       }
     ]
   },
@@ -1154,6 +1040,131 @@
           "fillLight": 2
         },
         "sha256": "1d032911c64efd8279c2af7c13702198fb576e09f81041d5c77632b63729b226"
+      }
+    ]
+  },
+  "review24road": {
+    "scene": "Brake",
+    "landing": [
+      604,
+      38,
+      561
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Sunlight on the forest road",
+          "origin": [
+            604,
+            37,
+            561
+          ],
+          "target": [
+            628,
+            35,
+            554
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 56,
+          "hour": 8,
+          "fillLight": 1.2
+        },
+        "sha256": "3941ef7ce083fd683eab6a255d90226046d18698f66fe97d3b48a9b69f5f244f"
+      }
+    ]
+  },
+  "review24Brakec": {
+    "scene": "Brake",
+    "landing": [
+      182,
+      26,
+      1180
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Grizzlepaw in the clearing",
+          "origin": [
+            159.264,
+            25.86,
+            1158.522
+          ],
+          "target": [
+            161.79,
+            26.24,
+            1164.62
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 51,
+          "hour": 14,
+          "fillLight": 1.8
+        },
+        "sha256": "cd03212c2a852d38ae021e8c8fd78e62aea61fc4fcaebf3666a35f46af159146"
+      },
+      {
+        "index": 8,
+        "view": {
+          "label": "Bassalt by the fire",
+          "origin": [
+            353.148,
+            26.14,
+            757.592
+          ],
+          "target": [
+            350.55,
+            26,
+            754.55
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 51,
+          "hour": 14,
+          "fillLight": 1.8
+        },
+        "sha256": "69a0b4103dea87ae04c2f0bc29fe9262f634467fa03644604ab99c0692641c46"
+      }
+    ]
+  },
+  "review24SaltedStrandc": {
+    "scene": "SaltedStrand",
+    "landing": [
+      455,
+      72,
+      466
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Goliath in the valley",
+          "origin": [
+            444.129,
+            73.44,
+            460.007
+          ],
+          "target": [
+            436.8,
+            73.3,
+            446.92
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 51,
+          "hour": 14,
+          "fillLight": 1.8
+        },
+        "sha256": "d45a7c6d8e75e2a74c84d39c6c72c7c848f802c628024ccdc647a7106e012074"
       }
     ]
   }
