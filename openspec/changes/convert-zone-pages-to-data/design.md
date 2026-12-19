@@ -17,14 +17,13 @@ Read-only inspection on 2026-10-17 found:
 - The remaining populated levels are numeric or ranged values, including portal-specific ranges and Blooming's `18-40`. Their pages generally do not define whether Level means enemy range, access or advice. Four blanks are Port Azure, Fernalla's Revival Plains, Underspine Hollow and Prison. Do not relabel all populated values as recommendations.
 - Live route text has real editorial corrections. Shivering Step omits raw Island Tomb lines. Reliquary contains initially disabled portal lines whose activation conditions matter. Brax's plane has an empty connects field. Soluna has a disabled unresolved TestScene destination. Old raw line enumeration is not the authoritative usable route set.
 
-Shared source interfaces were inspected in the overview worktree:
+### Current shared inputs and remaining gaps
 
-- `processor.entities.process_zones` writes `zones.zone_type`. Raid comes from the existing `_load_raid_bosses(raw).scenes`, never `raid_capable`. The shared mapping owns reviewed area designations with reasons. The intended vocabulary is Outdoor, Dungeon, Raid and Event, with no local inference in this slice.
-- `ZoneRepository.get_zone_overview_data()` returns zones, eligible spawn candidates, directed lines and gate atoms. It filters actual `c.can_be_damaged` before deduplication and applies `c.level + cs.level_mod`.
-- `wiki_lua.zones.ZONES`, `build_zone_rows(data)` and `write_zones_module` declare and serialize per-scene summary/connection/gate rows. Fixed levels use `npc_level_bounds`, including the level-one floor, the below-35 variance and group-encounter rule. The median is over distinct canonical-character/effective-level candidates, not spawn counts. Player-scaled candidates are flagged and excluded from fixed summaries.
-- Summary fields are `zoneType`, optional `mapScene`, optional `levelMin`, `levelMedian`, `levelMax`, and `scales`. Connections retain `line` and `destination`. Gate atoms retain `line`, `gate`, `group`, `condition`, `ref` and optional `slot`. All gates on a line are required, groups within a gate are alternatives, and atoms within a group are jointly required. Disabled lines without activation and unsatisfiable gates are omitted by that producer.
+The clean schema supplies zone_type and can_be_damaged. Verify these on the selected input build. ZoneRepository.get_all_zones, get_zone_overview_spawns and get_zone_overview_connections feed wiki_lua.zones.build_zone_overview_rows. Reuse ZONES and write_zones_module. Keep the public Outdoor, Dungeon, Raid and Event classifications separate from native flags and map symbol choices.
 
-The current shared main database does not yet expose `characters.can_be_damaged` or `zones.zone_type`. Conversion depends on the producer integration and rebuilt clean input. Computing a local substitute would bypass that correctness boundary.
+The summary has zoneType, hostileCount, scalingCount and optional levelMin, levelMedianMin, levelMedianMax and levelMax. The builder filters damageable, non-friendly combatants, applies placement modifiers and npc_level_bounds, then combines bounds per canonical character. Scaling characters are tracked separately. The two median fields summarize lower and upper endpoints. Explorer shows the enemy range. Keep recommended map levels separate.
+
+Connection rows have line, kind and conditional. Only fixed exits have a destination. Stored returns depend on player history. The boolean cannot identify individual requirements, alternatives or activation. The current view has neither gate atoms nor mapScene. Before converting article fields, validate map identities and extend the shared producer for any required gate detail. Preserve reviewed route text until the required comparisons pass.
 
 ## Goals / Non-Goals
 
@@ -80,6 +79,8 @@ The item integration supplies the native guarded edit/deploy/manifest/rollback p
 
 Inventory current generated page membership together with every live legacy/new zone root, including nested and namespace-qualified calls. Persist titles, revisions, hashes, field bytes, matched identities, group members and outside-root hashes. Resolve an unkeyed root only through unique canonical page membership, not display-name guessing. Unexpected roots, duplicate groups, foreign roots, unknown fields, conflicting dispositions and incomplete group coverage block the whole conversion batch. Every page has a converted, already-converted or explicit blocked disposition.
 
+Inventory the six reader pilots separately. A Zone overview is an editorial opening, never an eligible Zone root. Flag missing roots for explicit disposition and preserve annotated maps, prose, Quest areas and Zone directory calls. Coordinate any approved switch with the preview manifest so a later preview cannot overwrite a migrated article.
+
 Replace exactly the matched Zone root. Zone has no generated tooltip companions. `Zone Navbox` stays exactly where it is, as do manual rosters, notes, disabled-line comments, tables and existing view calls. No broad regenerated article is a conversion candidate.
 
 Before every write the native path checks the reviewed base revision. A newer, deleted or recreated page conflicts and requires a new fetch/plan/comparison. Save all planned base revisions and original bytes before the first edit, checkpoint successful new revisions, and report partial failures. An incomplete pass must be rolled back or completed before another pass. Rollback restores the exact legacy root and complete original article and refuses later edits.
@@ -133,4 +134,4 @@ Other numeric/ranged fields require the actual shared-summary comparison and the
 
 Compare generated output with the [five local pilots](../../../wiki-dev/hubs/roadmap.md) and the latest public revision before conversion. Keep introductions, quotations, photographic choices, section anchors and route descriptions under editorial control. Reuse shared templates for connections and markers. Avoid duplicating an existing overview with a second infobox. Label actual enemy ranges separately from travel recommendations. Compare page history and preserve contributor images on rollback.
 
-Archive `adopt-data-backed-wiki` first. It establishes the wiki-publishing requirements that this change modifies. Strict validation can pass before the target exists, so check the archive prerequisites separately.
+Complete and verify the conversion for parent task 8.4 before archive. Finish the other parent requirements and archive `adopt-data-backed-wiki` first. It establishes the wiki-publishing requirements that this change modifies. Strict validation can pass before the target exists, so check the archive prerequisites separately.
