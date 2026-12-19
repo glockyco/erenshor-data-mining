@@ -1,4 +1,5 @@
-<includeonly><div class="zg-lead">
+<includeonly><div class="zg-parent">[[Zones|← All zones]]</div>
+<div class="zg-lead">
 <div class="zg-view">[[File:{{Zone photograph|{{{scene}}}}}|1000px|alt={{{alt}}}]]</div>
 <div class="zg-intro">
 <div class="zg-facts">{{#invoke:Erenshor/ZoneDirectory|facts|{{{scene}}}}}{{#if:{{{quests|yes}}}|&#32;· {{Quest areas|article=links}}}}</div>

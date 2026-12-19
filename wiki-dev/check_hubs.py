@@ -65,6 +65,7 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
     if title in ZONES:
         primary, n, exits, destinations, area = ZONES[title]
+        expect(root.locator('.zg-parent:has(+ .zg-lead) a[href$="/Zones"]')).to_have_text("← All zones")
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
         expect(root.locator(".zone-links a.new, .zone-photos a.new, .zone-photos .mw-broken-media")).to_have_count(0)
         if title in {"Hidden_Hills", "The_Bonepits", "Stowaway's_Step", "Faerie's_Brake", "Lost_Cellar"}:

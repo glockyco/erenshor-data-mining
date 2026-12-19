@@ -281,7 +281,8 @@
 
 /* Photographed zone articles */
 .zone-photos .zg-lead,.zone-photos .zg-guide {display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:1.55em;}
-.zone-photos .zg-lead {align-items:center;margin-top:1em;}
+.zone-photos .zg-parent {margin:.45em 0 .65em;font-size:.95em;}
+.zone-photos .zg-lead {align-items:center;}
 .zone-photos p {margin:0;}
 .zone-photos .zg-view img,.zone-photos .zone-shots img {display:block;width:100%;height:auto;}
 .zone-photos .zg-view img {border:1px solid #85703d;box-sizing:border-box;}
