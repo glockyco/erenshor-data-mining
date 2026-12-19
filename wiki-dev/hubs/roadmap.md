@@ -12,7 +12,7 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 - Twelve illustrated scenes have 47 boss stops, 11 other stops, 37 exits and 243 resident entries. Port Azure includes both roads, the bank wagon and auction house. The remaining articles use the shared navigation where available. Shared destinations must not imply a particular phase.
 - The Journal covers 201 keys, 327 quest and scene pairs and 90 multi-scene quests. Keep one listing per key. Use [location evidence](quest-locations.md) to review secondary locations. Explorer links to 46 scenes with quests.
 - Search for Eye of Plaxitheris in Explorer and Enemies. Both should find Plaxitheris. Count actual character acquisitions by source copy. Equipment visibility is unrelated to drop eligibility. The current index has 1,524 zone, character and item combinations.
-- NPCs (350) and Enemies (536) share one roster with the illustrated guides. Vendors groups services by zone. Consider owns the difficulty table. Enemy mechanics explains aggression, levels and respawns. Enemies retains the shared drop table. The two /Directory trials redirect and category pages remain indexes.
+- NPCs (350) and Enemies (536) share one roster with the illustrated guides. Vendors groups services by zone. Consider owns the difficulty table. Enemy mechanics explains aggression, levels and respawns. The Enemies opening illustrates target rings and glowing loot. Global drops owns the shared table. Factions lists the 22 default standings and links to the available articles. The two /Directory trials redirect and category pages remain indexes.
 
 ## Issues and next checks
 
@@ -29,7 +29,7 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 
 ## Review each batch
 
-1. Compare existing prose, photos and revision history. Read dialogue, books and quest records. Explain what happens here and why a player might care. Cut restatements of the picture, unsupported names for buildings and directions based only on camera angle.
+1. Read the opening before using search. Can a player discover a useful mechanic from the picture and caption alone? Keep related reference material above long lists or on a linked page with a clear way back. Compare existing prose, photos and revision history. Read dialogue, books and quest records. Explain what happens here and why a player might care. Cut restatements of the picture, unsupported names for buildings and directions based only on camera angle.
 2. Run the [coverage checks](README.md) against the current export and compare [reviewed stops](reviewed-stops.json). Check each usable exit before cropping, including separate doors into the same zone. Review unlock conditions independently. Keep markers for useful decisions and destinations.
 3. Review the entire rendered page at phone, intermediate and desktop widths. Check contrast, front views, unobstructed framing, redundant imagery, first useful links and numbered drops. Follow a quest to a character, place and reward and back. Test the map by touch and keyboard and confirm the static alternative.
 4. Recheck dependencies and parser limits, including Journal Lua memory (about 40% in the last sample). Save the reviewed revision plan and rerun after applying. Record unresolved issues here before moving on. Equipment guides remain with their contributors.

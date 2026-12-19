@@ -21,8 +21,16 @@ Use the main Unity export under ExportedProject/Assets/Scripts/Assembly-CSharp. 
 | Why does its level vary? | NPC.cs around 520 checks eligibility below level 35 and rolls twice in sequence. The second 20% roll runs only after the first fails. Clamp at level 1. SpawnPoint.cs also applies placement modifiers. |
 | When will it return? | GameManager.cs around 333 sets party factors of 1, 1.1, 1.5 and 1.8. SpawnPoint.cs handles respawn configuration and rare selection. Faster timers do not guarantee the same occupant. |
 | Who provides a service? | NPC.cs around 578 checks vendor descriptions and special service names. Recheck Validus Greencent, Prestigio Valusha, Comstock Retalio and Wealthen Giallara for banking, Thella Steepleton and Goldie Retalio for auctions. |
-| Where does shared loot come from? | LootTable.cs around 136–199 replaces one in ten common rolls with a shared item. Server rate, loot blessing and the top guild bonus enter the global multiplier. Masks roll separately. Keep the existing World drops transclusion and the contributor history on Enemies. |
+| Where does shared loot come from? | LootTable.cs around 136–199 replaces one in ten common rolls with a shared item. Server rate, loot blessing and the top guild bonus enter the global multiplier. Masks roll separately. Global drops uses the existing World drops transclusion. Retain the Enemies#Global_Drops entry point and credit the original Enemies history when splitting the live page. |
 
 ## Review and recovery
 
 Save each preview plan with its before text and revision IDs. Retain the pre-migration plan for the legacy comparison. Run the [directory checks](README.md#character-directories), inspect both direct fragments and in-page links, then verify the dependency report and a second empty preview. For rollback, reverse the applied plans in order from newest to oldest, reviewing revision drift before each step. Restore consumers before removing data they require. Live publication needs its own current source comparison, attribution and approval.
+
+## Illustrated reference pages
+
+The directory introductions should answer a question prompted by the image. Keep the two short routes above search readable with scripts disabled. The original Enemies mechanics anchors lead to the relevant explanations. Archive notes belong after the list.
+
+- Consider uses the chat colors in PlayerControl.ConsiderOpponent and the serialized palette in Scenes/LoadScene.unity (DeepRed through EasyLow). The highest band is pink despite its field name. The lowest chat band uses Color.green while the targeting ring uses the serialized Green. Label every color in text. The message fragment is an illustrative combination, not a second screenshot.
+- GlobalFactionManager initializes DEFAULTVAL and applies changes. Compare all displayed standings against the factions export each build. PlayerControl uses numeric thresholds. The table shows integer standings. The quest A Skeleton Eye changes Fernalla by +1 and Sivakaya by −1. Check quest_faction_affects and the GameData quest completion path before replacing that example. The Ancients and Aquilimar Guild have records but lack local articles.
+- Vendor portraits come from the character index. Preserve merchant specialties, service links and the earlier zone anchors. Recheck the two Port Azure service destinations when editing that map.
