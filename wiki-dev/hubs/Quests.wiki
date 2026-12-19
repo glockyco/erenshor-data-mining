@@ -1,7 +1,7 @@
 __NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
 <div class="rd jr" id="By_zone">
-<div class="rd-nav">[[#By_zone|By zone]] · [[#List_of_Quests|All quests]] <span>[[Quest Items|Quest items]] · [[Zones]]</span></div>
+<div class="rd-nav">[[#By_zone|By zone]] · [[#List_of_Quests|All quests]] · [[Quest Items|Quest items]] · [[Zones]]</div>
 {{Quest areas}}
 <small>Contains spoilers. ↻ marks repeatable turn-ins. A quest can appear wherever it starts, has an objective or ends. All quests lists each quest once.</small>
 </div>
