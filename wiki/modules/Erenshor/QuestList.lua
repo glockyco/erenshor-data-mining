@@ -401,18 +401,46 @@ function p.directory(frame)
 	return tostring(root)
 end
 
-local function routeZones(r)
+-- A scripted follow-up starts where its specific parent resource finishes.
+-- An unscoped finish is safe only when the parent has one resource.
+local function routeZones(r, data)
+	if r.method == "quest_chain" and r.sourceKind == "quest" and r.source and r.sourceVariant then
+		local parent = data[r.source.key] or {}
+		local variants, matched = 0, false
+		for _, row in ipairs(parent) do
+			if row.type == "variant" then
+				variants = variants + 1
+				matched = matched or row.variant == r.sourceVariant
+			end
+		end
+		local locations = {}
+		if matched then
+			for _, row in ipairs(parent) do
+				if
+					row.type == "completion"
+					and (row.variant == r.sourceVariant or (not row.variant and variants == 1))
+				then
+					for _, zone in
+						ipairs(row.zones or (row.sourceKind == "zone" and { row.source }) or {})
+					do
+						table.insert(locations, zone)
+					end
+				end
+			end
+		end
+		return locations
+	end
 	return r.zones or (r.sourceKind == "zone" and { r.source }) or {}
 end
 
 -- Prefer a single start location. Only fall back to a turn-in when no
 -- acquisition location is known. Never pick an arbitrary alternative.
-local function journalArea(rows)
+local function journalArea(rows, data)
 	for _, kind in ipairs({ "acquisition", "completion" }) do
 		local found
 		for _, r in ipairs(rows) do
 			if r.type == kind then
-				for _, z in ipairs(routeZones(r)) do
+				for _, z in ipairs(routeZones(r, data)) do
 					if found and found ~= z.key then
 						return "other"
 					end
@@ -513,7 +541,7 @@ local function indexPlaces(groups, byArea, data, objectives)
 		local quest = quests[key]
 		for _, r in ipairs(data[key]) do
 			if r.type == "acquisition" or r.type == "completion" then
-				for _, z in ipairs(routeZones(r)) do
+				for _, z in ipairs(routeZones(r, data)) do
 					if zones[z.key] then
 						place(quest, z.key)[r.type] = true
 					end
@@ -559,6 +587,7 @@ local function indexPlaces(groups, byArea, data, objectives)
 				end
 			end
 			if not here.acquisition and quest.starts ~= "" then
+				entry.origin = quest.starts
 				table.insert(context, "Starts in " .. quest.starts)
 			end
 			entry.context = table.concat(context, " · ")
@@ -783,7 +812,7 @@ function p.journal(frame)
 	end
 	table.sort(rest)
 	for _, key in ipairs(rest) do
-		local group = byArea[journalArea(data[key])] or byArea.other
+		local group = byArea[journalArea(data[key], data)] or byArea.other
 		table.insert(group.entries, { key = key })
 	end
 	local issue = indexPlaces(groups, byArea, data, frame.args.objectives)

@@ -8,7 +8,6 @@ quest:sepulcher3 > zone:vitheosend > Recover the Memory of Elwio
 quest:sepulcher4 > zone:vitheosend > Light both braziers in the Traitor’s Halls
 quest:fernallaraidrune > zone:bloomingsepulcher > Recover the Inert Rune of Fernalla
 quest:fernallaraidrune > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
-quest:hiddencauseintro > zone:krakengard > Free Cirreus Alxanth to learn the passphrase
 quest:braxrune2 > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
 quest:bonepitnecrobook > zone:bonepits > Recover the necromancer’s book
 quest:a sivakayan horn for ludo luxo > zone:bonepits > Collect a Sivakayan Horn from a Lesser Avatar of Sivakaya
@@ -29,7 +28,6 @@ quest:stowawayritualcomplete > zone:ripperportal > Obtain the Nightmare Crystal 
 quest:faerie dust for nylith valarro > zone:brake > Collect a Bag of Faerie Dust
 quest:graveweed leaf for benson gamble > zone:bonepits > Collect a Graveweed Leaf
 quest:grizzlechain > zone:brake > Defeat Grizzlepaw for the Weathered Chain
-quest:hadden2 > zone:ripper > Receive Leena’s Receipt
 quest:lostcellarintel > zone:undercity > Look for an Aged Interrogation Note on the Tortured Prisoners
 quest:valraeskeys > zone:krakengard > Collect the bunk and tower keys
 quest:valraesogrespice > zone:underspine > Collect four Ogrespice Leaves from Grassland Ogres
@@ -115,7 +113,6 @@ Liam's Note
 Ogre Spice for Valrae
 Repairing Treasure Maps
 |zone:vitheo;Vitheo's Watch.jpg
-A Hidden Cause
 @Repeatable_4
 Aetheria for Saya Seawatcher
 |zone:fernallafield;Fernalla's Revival Plains.png
@@ -167,7 +164,6 @@ The Duskenlight Ritual (Quest)
 The Loss Stone
 The Ancient Teachings
 A Gift for Fernalla
-The Lost Soul
 |zone:jaws;Jaws of Sivakaya.png
 The Guardian Awakens
 She Sees You
@@ -245,10 +241,12 @@ Stop Sivakaya!
 |zone:planeofbrax;Braxs Plane.png
 |zone:windwashed;Windwashed Pass.png
 |zone:malaroth;Nesting Grounds.png
+The Lost Soul
 |zone:azynthi;Erenshor Azynthi map.png
 |zone:tutorial;{{Zone photograph|Tutorial}}
 |zone:bonepits;The Bone Pits.png
 |zone:krakengard;Old Krakengard.png
+A Hidden Cause
 |zone:underspine;Erenshor Underspine map.png
 |zone:duskenportal;MysteriousPortal.png
 |zone:undercity;Lost Cellar.png
