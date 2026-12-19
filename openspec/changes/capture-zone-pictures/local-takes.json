@@ -1,0 +1,254 @@
+[
+  {
+    "batch": "batch",
+    "index": 2,
+    "file": "Erenshor Azure - The outer wall.jpg",
+    "selected": true,
+    "original_sha256": "6e51d8101be2aa9c81d1803f0932e92ffb7ab88d3d415731adfe13598b089791"
+  },
+  {
+    "batch": "batch",
+    "index": 0,
+    "file": "Erenshor Bonepits - Skeleton guards.jpg",
+    "selected": true,
+    "original_sha256": "f640642bec53d44d63e6ab1118a3246b2ea62eb3647b9203fa0cded4794d9e84"
+  },
+  {
+    "batch": "batch",
+    "index": 0,
+    "file": "Erenshor Glowmere - Pirate harbor.jpg",
+    "selected": true,
+    "original_sha256": "cea802ce0f9c914f215add48c545f1d57a78e4c4b1c449f22e8dd24bb06f0669"
+  },
+  {
+    "batch": "batch",
+    "index": 2,
+    "file": "Erenshor Glowmere - Ghost ship.jpg",
+    "selected": true,
+    "original_sha256": "9b16163af7a50280a3ea0718fd805c92ae7c93e307e6629803449f380d40bc75"
+  },
+  {
+    "batch": "batch",
+    "index": 0,
+    "file": "Erenshor Hidden - The valley.jpg",
+    "selected": true,
+    "original_sha256": "5412a9305c1d1805a0ec0829e3657a8c274abd447705db61512fff3fb906b224"
+  },
+  {
+    "batch": "batch",
+    "index": 0,
+    "file": "Erenshor PlaneOfFernalla - The great willow.jpg",
+    "selected": true,
+    "original_sha256": "04c5c89b2aa1049b0ecd91fd53a950ae75591bed93124eca302b5a33194096b3"
+  },
+  {
+    "batch": "batch",
+    "index": 1,
+    "file": "Erenshor Stowaway - Lighthouse at dusk.jpg",
+    "selected": true,
+    "original_sha256": "d2a1542c494f8c9494bf610d4152a7b8683965bdc90f2be2e84a0bcf03962d93"
+  },
+  {
+    "batch": "landmarks",
+    "index": 0,
+    "file": "Erenshor Azure - Dig site.jpg",
+    "selected": true,
+    "original_sha256": "e12096cc1933cdf407c62d007e966a12469a535ea62a59c7404ef4bd1a2879a1"
+  },
+  {
+    "batch": "landmarks",
+    "index": 1,
+    "file": "Erenshor Azure - Captain Kilkay.jpg",
+    "selected": true,
+    "original_sha256": "feb79462631694ac5068c0224fe55ff5adb5a828315adaaaa0a0b0ec831c7f50"
+  },
+  {
+    "batch": "landmarks",
+    "index": 2,
+    "file": "Erenshor Azure - Market stall.jpg",
+    "selected": true,
+    "original_sha256": "dbc09bfa53c102bc6c301f21bae65ce819cf721bcfaa30d1f5462674eb3f8fd8"
+  },
+  {
+    "batch": "landmarks",
+    "index": 3,
+    "file": "Erenshor Azure - Lighthouse walk.jpg",
+    "selected": true,
+    "original_sha256": "12af438ff1c89360ef58904098d717582bf43aeeb8fbb20f2696ee852bb9eed5"
+  },
+  {
+    "batch": "landmarks",
+    "index": 0,
+    "file": "Erenshor Stowaway - Village.jpg",
+    "selected": true,
+    "original_sha256": "95df506d65cb6284ec38ab967600d130de1e7d5d000f7d6398d44c56f09791b2"
+  },
+  {
+    "batch": "landmarks",
+    "index": 1,
+    "file": "Erenshor Stowaway - Coastal ruins.jpg",
+    "selected": true,
+    "original_sha256": "234e09e618294ed47196f88466abf22864f686ac9b79596b8a3d7eded477a4c1"
+  },
+  {
+    "batch": "landmarks",
+    "index": 2,
+    "file": "Erenshor Stowaway - Plaxitheris.jpg",
+    "selected": true,
+    "original_sha256": "e783060f71d3b2a64ce1e0870788a3552eaab0c0df595f5475f8dc7bf9057432"
+  },
+  {
+    "batch": "landmarks",
+    "index": 3,
+    "file": "Erenshor Stowaway - Vevillo Polter.jpg",
+    "selected": true,
+    "original_sha256": "9c3c08841fea363cf96bc7a4c00f6c4854bff46ef7e62650194a61776c457a98"
+  },
+  {
+    "batch": "master",
+    "index": 1,
+    "file": "Erenshor Glowmere - Approach to Ghostly Oracle.jpg",
+    "selected": true,
+    "original_sha256": "eeddf7173d83ea808444501735bbc779f53bc6fa71f1b23f7d3ecd93cb839c9a"
+  },
+  {
+    "batch": "master",
+    "index": 2,
+    "file": "Erenshor Glowmere - Approach to Martin the Shipwright.jpg",
+    "selected": true,
+    "original_sha256": "a23f1ff3d5b915d96564421a7007dbce8224a93f5c6253e366bbf61b26286d65"
+  },
+  {
+    "batch": "master",
+    "index": 0,
+    "file": "Erenshor Hidden - Approach to Gort.jpg",
+    "selected": true,
+    "original_sha256": "21cdc0bbb7b40c3f15d74d0c54b913ca09c59b7b2a3b412164174984140581e6"
+  },
+  {
+    "batch": "master",
+    "index": 1,
+    "file": "Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg",
+    "selected": true,
+    "original_sha256": "0efa7147ef0773e2f42c534989e633aec2c6799fc17a167b3ded07b4d745d0ad"
+  },
+  {
+    "batch": "master",
+    "index": 2,
+    "file": "Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg",
+    "selected": true,
+    "original_sha256": "3d699d6e9e8eb7907fbd349343c7f0a342bc650afcbbed2a62250fa40fd98816"
+  },
+  {
+    "batch": "master",
+    "index": 0,
+    "file": "Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg",
+    "selected": true,
+    "original_sha256": "6fbd2d6743cbe2b7164feb85028400baf970557f282d9a306dfe5473cb8cac52"
+  },
+  {
+    "batch": "master",
+    "index": 1,
+    "file": "Erenshor Tutorial - Approach to Failed Cremation.jpg",
+    "selected": true,
+    "original_sha256": "d506ea217df2e0d53f3a96f3802fd24f5fa9418b67a4f5c79c0773f0bfab2f3c"
+  },
+  {
+    "batch": "close",
+    "index": 2,
+    "file": "Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg",
+    "selected": true,
+    "original_sha256": "ee45ad62bc00d62389b5ab95133569e35829f08baf13c0783dd0a16b97a6f3ca"
+  },
+  {
+    "batch": "apparition",
+    "index": 0,
+    "file": "Erenshor Bonepits - Apparition at the statue.jpg",
+    "selected": true,
+    "original_sha256": "507c07bcd894ab795f9816675f8a13c596e01b676975a8214125cc2e58ea535d"
+  },
+  {
+    "batch": "captain",
+    "index": 0,
+    "file": "Erenshor Bonepits - Captain and skeleton guards.jpg",
+    "selected": true,
+    "original_sha256": "d50b83099c63cec4d659305bd32257a5d15524e2f4faefc26a56226add66bdf5"
+  },
+  {
+    "batch": "harbor",
+    "index": 0,
+    "file": "Erenshor Glowmere - Walled camp.jpg",
+    "selected": true,
+    "original_sha256": "a70e9c34c29829241290439343b8f99668751d3edc1b0d5fd9ad8ee0b6e67f55"
+  },
+  {
+    "batch": "settlement-and-shore",
+    "index": 0,
+    "file": "Erenshor Glowmere - Bilgerat among the flowers.jpg",
+    "selected": true,
+    "original_sha256": "6570b6f71d009c295eb952c87b1869d58d8cef855d9718996aec1e7cdf37d841"
+  },
+  {
+    "batch": "settlement-and-shore",
+    "index": 0,
+    "file": "Erenshor Hidden - The settlement.jpg",
+    "selected": true,
+    "original_sha256": "567521f0c1300fcc3ed4835f939b1bb22d0144d99462d0d2852adab4a0c3ba0a"
+  },
+  {
+    "batch": "tomb-ritual",
+    "index": 0,
+    "file": "Erenshor Tutorial - Behind the hidden door.jpg",
+    "selected": true,
+    "original_sha256": "29eae900816eebdbf7b663cedee5ec0137c0b90c92915bb220503d8c71989d64"
+  },
+  {
+    "batch": "tomb-spirits",
+    "index": 0,
+    "file": "Erenshor Tutorial - Mourning and the restless spirits.jpg",
+    "selected": true,
+    "original_sha256": "1c5331aa7c36e0f2eca31a44b104acc6cf57974f2a5d62b767b98b4d67b680da"
+  },
+  {
+    "batch": "tomb-woe",
+    "index": 0,
+    "file": "Erenshor Tutorial - Woe by candlelight.jpg",
+    "selected": true,
+    "original_sha256": "cefc787267d38d1ca06bbc17d7bc024ff83340d431888f8d91121ff85d20664a"
+  },
+  {
+    "batch": "wings-and-event",
+    "index": 0,
+    "file": "Erenshor ShiveringStep - The mausoleum.jpg",
+    "selected": false,
+    "original_sha256": "07cf5e4537f84bd7f928286f2f10fc28d4b8c4d63202ea8fe891374541ef5e16"
+  },
+  {
+    "batch": "wings-and-event",
+    "index": 1,
+    "file": "Erenshor ShiveringStep - Autumn hills.jpg",
+    "selected": true,
+    "original_sha256": "f019499a1b270dee3d5902c3e0a02518f95f72db564e4ffd4bdfa90684d07966"
+  },
+  {
+    "batch": "wings-and-event",
+    "index": 0,
+    "file": "Erenshor VitheosEnd - Hall of pillars.jpg",
+    "selected": false,
+    "original_sha256": "f5a8807a0acd4c884ef21ac8ff38d5dec961f3eaddf24bdc15d27f1a04aaaf6d"
+  },
+  {
+    "batch": "wings-and-event",
+    "index": 1,
+    "file": "Erenshor VitheosEnd - The Shrines.jpg",
+    "selected": true,
+    "original_sha256": "9a3d5af7039d9602393c3bff5aea595c80457000f1084f233dc40277f2e05a5f"
+  },
+  {
+    "batch": "wings-and-event",
+    "index": 2,
+    "file": "Erenshor VitheosEnd - Tomb of Vitheo.jpg",
+    "selected": true,
+    "original_sha256": "48cc4c69e5f7d3701b1bf759bcf75e965bb87c4a043e4aa49bea928101cf4fb6"
+  }
+]

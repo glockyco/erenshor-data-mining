@@ -6,7 +6,13 @@
 - [x] 1.2 Capture approach and manually framed views in an isolated game session.
 - [x] 1.3 Review the six overview candidates by scene, save selections and preview the chosen images locally.
 - [x] 1.4 Test annotated articles for Stowaway's Step, Port Azure, Hidden Hills, Island Tomb, Glowmere Grotto and The Bonepits.
-- [ ] 1.5 Review the new field shots and compare current editor images before expanding the batch.
+- [x] 1.5 Review the new field shots and compare current editor images before expanding the batch.
+
+### Local selection for build 27322019
+
+[Local takes](local-takes.json) records the original PNG digest and zero-based view index for the 34 selected game frames and two unused candidates from the latest shoot. Selection applies only to wiki-dev. The scene is in the filename. Verify the digest against the original before reusing a take. The community cover for Vitheo’s Rest is separate from these captures.
+
+Use the outer wall, lighthouse, valley and harbor to establish the settings. Keep the guards and the approach to Wyland for the two dungeon openings. Keep the willow for the raid and the autumn landscape for the event. The existing Vitheos Rest.png reads better at small size than Hall of pillars. The woodland shot labeled The mausoleum does not establish that location. Keep both candidates out of the articles. Preserve hand-drawn route maps and the three event phases independently of the opening view.
 
 ## 2. Publication controls
 

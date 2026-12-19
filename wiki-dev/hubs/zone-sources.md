@@ -1,4 +1,4 @@
-# Sources for the two zone articles
+# Sources for the nine zone articles
 
 Checked against the main game export (build 27322019). Dialogue indexes here start at zero. Use the speaker's placement to distinguish different versions of the same character. A dialogue line establishes what that character says, which matters when accounts disagree.
 
@@ -42,7 +42,13 @@ Compare the harbor overview with the Ghostly Oracle and Martin the Shipwright ap
 
 Alice Hewer’s Necklace places Alice under the gazebo, describes the croc and identifies Braided Belt as the reward. Keep the full route in the walkthrough.
 
-### The wreck in the harbor
+## Sources for the wider pilot
+
+Compare each article with the corresponding community revision on erenshor.wiki.gg before release. Preserve route maps and the phase sequence in Shivering Step Walkthrough. Check the island roster across phases. Dream belongs in Shivering Tomb. Use the placement keys in reviewed-stops.json to distinguish separate wings of Vitheo’s Rest and the two tomb entrances on Shivering Step. The Ghostly Captain patrols, so the pin is a reference position.
+
+For Port Azure, resolve the bank wagon with `character:prestigio valusha 1` and the Auction House with `character:thella steepleton:azure:242.54:27.97:315.61`. Two roads leave the map crop. Keep their destination links without inventing edge coordinates.
+
+## The wreck in the harbor
 
 Both harbor views use hour 6. The ship in the view from the pier is a wreck. The light in the screenshot gives the canvas a pink cast. Check apparent colors against the material before describing the object itself.
 
