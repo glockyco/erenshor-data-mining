@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=ShiveringStep
 |alt=An autumn path winds past trees in the red light of the island
-|summary='''Shivering Step''' is [[Stowaway's Step]] at Halloween. The [[Gatekeeper]] can no longer tell which side of the gate is safe. [[Kio the Light Keeper|Kio]] has spent so long watching the sea that he says it watches him back.
+|summary='''Shivering Step''' is [[Stowaway's Step]] at Halloween. The [[Gatekeeper]] knows the gate keeps things out and keeps things in. In the glow of [[Kio the Light Keeper|Kio’s]] lighthouse, it’s hard to tell which side you’re on.
 |context=The [[Crypt Keeper]] carries the [[Shivering Key (Halloween Event)|Shivering Key]]. Use it on the mausoleum door on Stowaway’s Step.
 |inhabitants=yes
 |map=Island map

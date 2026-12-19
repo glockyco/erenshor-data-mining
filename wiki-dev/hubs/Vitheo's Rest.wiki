@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=VitheosEnd
 |alt=A red carpet leads between columns beneath a chandelier
-|summary=Beneath [[Port Azure]], the dead keep watch over '''Vitheo’s Rest'''. In the nearby [[Blooming Sepulcher]], a dying wish of [[Fernalla, Goddess of Nature|Fernalla]] still searches for a memory of her brother’s burial.
+|summary=Beneath [[Port Azure]], the dead keep watch over '''Vitheo’s Rest'''. In [[Blooming Sepulcher]], a voice asks visitors whether they’ve found her brother’s grave. The voice belongs to [[A Dying Wish]], a memory of [[Fernalla, Goddess of Nature|Fernalla]] in her final moments.
 |context=The main entrance lies behind a hidden wall near the docks. [[Vethalo Gala]] trades a [[Sivakrux]] for [[A Key to Vitheo's Rest|a key]]. [[Aareth Graveblade]] carries a spare. A separate passage runs beneath the lighthouse.
 |map=Dungeon map
 |section=Wing keys
@@ -27,7 +27,7 @@ __NOTOC__
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=VitheosEnd|id=Pamia_the_Coward|name=Pamia the Coward|key=character:pamia the cursed 1|image=Erenshor VitheosEnd - Pamia the Coward.jpg|alt=Pamia on the carpet between two rows of pale orbs|text=At the eastern end of the lower passage, two rows of pale orbs lead to Pamia.}}
 {{Zone encounter|scene=VitheosEnd|id=Oarik_the_Failure|name=Oarik the Failure|key=character:oarik the cursed|image=Erenshor VitheosEnd - Oarik the Failure.jpg|alt=Oarik flanked by two skeletons|text=Follow the same passage west from Pamia to the second shrine.}}
-{{Zone encounter|scene=VitheosEnd|id=Balaste_the_Fallen|name=Balaste the Fallen|key=character:balaste the cursed|image=Erenshor VitheosEnd - Balaste the Fallen.jpg|alt=Balaste between columns at the top of the steps|text=The stairs in the southwest lead up to Balaste. Fernalla believes his memory may tell her what happened here.}}
+{{Zone encounter|scene=VitheosEnd|id=Balaste_the_Fallen|name=Balaste the Fallen|key=character:balaste the cursed|image=Erenshor VitheosEnd - Balaste the Fallen.jpg|alt=Balaste between columns at the top of the steps|text=The stairs in the southwest lead up to Vitheo’s closest friend. Fernalla asked Balaste to keep vigil over the grave. She can no longer remember whether he did.}}
 </div>
 <div class="zg-residents">
 {{Zone inhabitant|Vithean Remains}}
@@ -49,7 +49,7 @@ __NOTOC__
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 <h3 id="Vitheos_Tomb">Vitheo’s Tomb</h3>
-<div class="zg-wing">[[File:Erenshor VitheosEnd - Tomb of Vitheo.jpg|480px|alt=A glowing circle on the floor of the tomb]]<p>The Abomination’s key opens the tomb. Speak to the [[Verdant Energy]] inside and mention Vitheo. Its humming grows louder for a moment.</p></div>
+<div class="zg-wing">[[File:Erenshor VitheosEnd - Tomb of Vitheo.jpg|480px|alt=A glowing circle on the floor of the tomb]]<p>The Abomination’s key opens the tomb. The [[Verdant Energy]] inside hums steadily. Mention ''Fernalla'' and the hum swells for a moment. The name that comes back is ''Vitheo''.</p></div>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=VitheosEnd|id=Apparition_of_Vitheo|name=Apparition of Vitheo|key=character:remains of vitheo|image=Erenshor VitheosEnd - Apparition of Vitheo.jpg|alt=Vitheo at the steps beyond the glowing floor circle|text=Past the locked door, the apparition greets challengers with “Ah, a duel for the ages!”}}
 </div>
