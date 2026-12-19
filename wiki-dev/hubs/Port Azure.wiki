@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Azure
 |alt=Port Azure's outer wall and beacon
-|summary='''Port Azure''' is a walled city on the coast of Erenshor. Its markets draw traders and adventurers, but many of the guests at the Azure Arms once had homes of their own nearby.
-|context=When the city withdrew its guards, settlers came looking for shelter. [[Kimber Greening]] left the [[Silkengrass Meadowlands]] after the Sivakayans arrived. She and [[Harvey Alder]] now lodge upstairs at the inn. Downstairs, [[Innkeeper Ryvan|Ryvan]] has run out of rooms.
+|summary=In the walled city of '''Port Azure''', [[Innkeeper Ryvan|Ryvan]] has a full house at the Azure Arms.
+|context=When the city recalled its guards, settlers followed them back. Upstairs, [[Kimber Greening]] remembers the Sivakayans arriving in the [[Silkengrass Meadowlands]]. [[Harvey Alder]] remembers the view from his bedroom.
 |quote=I used to have a shop, a home... there was a gorgeous waterfall right out my bedroom window.
 |speaker=Harvey Alder
 |inhabitants=yes
@@ -41,7 +41,7 @@ __NOTOC__
 <h2 id="Behind_the_walls">Behind the walls</h2>
 <p><span id="History"></span>According to {{ItemLink|The Birth of Port Azure}}, in 1552 the Solunarian Paladins set out to build a capital here. They believed [[Soluna]] had once walked the continent. Fernallans, Braxonians and Vitheans followed, each convinced their own gods had done the same.</p>
 <p>Part of the castle collapsed while the city was being built. Stories about Sivakayan prisoners in the [[Lost Cellar]] survive, though the city’s history records no evidence for them. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]] in response to the growing influence of [[The Children of Sivakaya]].</p>
-<p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. The guard would gladly hand the place over to a willing caretaker.</p>
+<p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. He’d gladly hand the place over to anyone willing to look after it.</p>
 
 <h2 id="Services">Services</h2>
 <div class="zg-quests">
@@ -56,9 +56,9 @@ __NOTOC__
 
 <h2 id="Quests">Quests</h2>
 <div class="zg-quests">
-<div>'''The Azure Guard'''<p>Asking Kilkay about the '''Sivakayans''' starts [[Sivakayans in Port Azure]]. The {{ItemLink|Watcher's Lens}} reveals spectres in other zones. None spawn in the city.</p></div>
+<div>'''The Azure Guard'''<p>Asking [[Captain Kilkay|Kilkay]] about the '''Sivakayans''' starts [[Sivakayans in Port Azure]]. The {{ItemLink|Watcher's Lens}} reveals spectres in other zones. None spawn in the city.</p></div>
 <div>'''Dungeon expeditions'''<p>[[Foreman Hauck|Hauck]] wants an {{ItemLink|Aged Interrogation Note}} in [[Intel from the Lost Cellar]]. In [[A Key to Vitheo's Rest]], [[Vethalo Gala]] trades a {{ItemLink|Key to Vitheo's Rest|text=tomb key}} for a {{ItemLink|Sivakrux}}.</p></div>
-<div>'''Beyond Erenshor'''<p>[[Accessing the Ethereal Planes]] begins at the lighthouse. Cerbantias greets Arcanists, but any class can ask about his expeditions and the hunt.</p></div>
+<div>'''Beyond Erenshor'''<p>[[Accessing the Ethereal Planes]] begins at the lighthouse. [[Cerbantias Flameward|Cerbantias]] greets Arcanists, but any class can ask about his expeditions and the hunt.</p></div>
 </div>
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>

@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Brake
 |alt=Sunlight across the road beside two cottages in the woods
-|summary=To hear [[Torin Much]] tell it, the way through '''Faerie's Brake''' is simple. Follow the road past the next house and there’s [[Port Azure]]. He calls himself “just a writer”, though he makes a study of lost treasure and has a knack for piecing old maps back together.
-|context=What troubles [[Elizah Vernor]] is who else knows the way. The soldiers no longer patrol the woods, and she’s seen [[Sivakayan Raider|Sivakayan Raiders]] heading straight for Port Azure.
+|summary=Ask [[Torin Much]] for directions in '''Faerie's Brake''' and he’ll point you past the next house to [[Port Azure]]. Ask him what he writes about and you’ll hear about lost treasure and the secrets he can tease out of an old map.
+|context=[[Elizah Vernor]] has been watching the same road. Since the soldiers stopped patrolling the woods, she’s seen [[Sivakayan Raider|Sivakayan Raiders]] heading for the very city the soldiers went home to defend.
 |quote=Protecting the city is essential. The rest of us... we're on our own.
 |speaker=Elizah Vernor
 |map=Forest map
@@ -62,7 +62,11 @@ __NOTOC__
 {{Zone inhabitant|Molorai Militia Warrior}}
 </div>
 <h2 id="Quests">Quests</h2>
-[[Valrae Cleary]] warns travelers to stay on the road. Her own requests include [[Keys for Valrae]] and [[Ogre Spice for Valrae]].
+[[Valrae Cleary]] advises travelers to stick to the roads. Tell her you’re looking for ''trouble'' and she’ll suggest two detours.
+
+* [[Keys for Valrae]] takes you south to [[Old Krakengard]]. Valrae wants to explore it herself and needs the {{ItemLink|Krakengard Tower Key|text=tower key}} and {{ItemLink|Krakengard Bunk Key|text=bunk key}}.
+* For [[Ogre Spice for Valrae]], head north to [[Underspine Hollow]] and bring back four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}}.
+
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Brake}}

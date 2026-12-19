@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=SaltedStrand
 |alt=The green valley and mountains above the strand
-|summary=By the time [[Gary Truoe]] learned what the tide brings in, he’d already made his home on '''Blacksalt Strand'''. Each day the currents wash a little more blighted sand onto the shore north of [[Port Azure]]. Gary warns visitors against staying long.
-|context=[[Annaleigh Hephan]] quite likes her little corner of the coast. Even the [[A Nagalok|Nagalok]] up by the rune stones mostly leave her alone. Lately, she’s been wondering what she could make out of their claws.
+|summary=[[Gary Truoe]] had already settled on '''Blacksalt Strand''' when he learned what the tide was bringing in. The currents carry the blight up onto the beach north of [[Port Azure]]. Every day a little more washes ashore.
+|context=Farther up the hill, the [[A Nagalok|Nagalok]] have moved in by the rune stones. [[Annaleigh Hephan]] doesn’t mind her new neighbors. They mostly leave her alone, and she has plans for their claws.
 |quote=I can make anything outta anything!
 |speaker=Annaleigh Hephan
 |map=Coast map
@@ -19,14 +19,14 @@ __NOTOC__
 <div class="zone-shots">
 <div id="Stone_house">[[File:Erenshor SaltedStrand - The red carpet.jpg|480px|alt=Two skeletons beside the red carpet inside the stone house]]<div>
 <div class="zg-name">'''The stone house'''<small>{{Coords|character:the corpse of brice mathers}}</small></div>
-<p><span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span> are in the same room. Brice drops {{ItemLink|The Mathers Note}}, which starts [[The Mathers' Demise]].</p>
+<p><span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span> share a room in the stone house on the coast. Brice drops {{ItemLink|The Mathers Note}}, which starts [[The Mathers' Demise]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=SaltedStrand|id=Goliath|name=Goliath|key=character:goliath|image=Erenshor SaltedStrand - Goliath in the valley.jpg|alt=A gorilla in a field of yellow flowers|text=[[Felthir Bumbers]] likes the peace and quiet up here. He says he has Goliath to thank for it.}}
 {{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. An [[Acolyte]] or [[Prioress]] often spawns in its place by the church statue.}}
-{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Ecclesiarch rarely drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}. For a sure drop, continue to [[#Lazalith|Lazalith]].}}
-{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith’s courtyard. He drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}.}}
+{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Ecclesiarch rarely drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}. If you still need it, head through the church to [[#Lazalith|Lazalith]].}}
+{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith’s courtyard. Lazalith always drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}} unless you already have it.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>

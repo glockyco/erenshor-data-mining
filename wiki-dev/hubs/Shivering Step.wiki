@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=ShiveringStep
 |alt=An autumn path winds past trees in the red light of the island
-|summary='''Shivering Step''' is [[Stowaway's Step]] at Halloween. The [[Gatekeeper]] knows the gate keeps things out and keeps things in. In the glow of [[Kio the Light Keeper|Kio’s]] lighthouse, it’s hard to tell which side you’re on.
+|summary=At Halloween, the road from the docks on '''Shivering Step''' looks familiar to anyone who’s been to [[Stowaway's Step]]. By the light of [[Kio the Light Keeper|Kio’s]] lighthouse, the [[Gatekeeper]] can’t tell whether the gate is keeping things out or keeping him in.
 |context=The [[Crypt Keeper]] carries the {{ItemLink|Shivering Key (Halloween Event)|text=Shivering Key}}. Use it on the mausoleum door on Stowaway’s Step.
 |inhabitants=yes
 |map=Island map
@@ -15,15 +15,15 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|ShiveringStep}}
-<p>These encounters span all three phases. The two tomb entrances lead to different versions of [[Shivering Tomb]]. Look for [[Dream]] inside the tomb.</p>
+<p>The map shows all three [[#Island_phases|phases]] together. Each tomb entrance leads to a different version of [[Shivering Tomb]], where you can find [[Dream]].</p>
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|image=Erenshor ShiveringStep - Mephallo.jpg|alt=A horned figure above the blue bridge|text=[[Jack]] says Mephallo hides in the sky. From the [[Bridgekeeper]], look for the illusory bridge.}}
-{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|image=Erenshor ShiveringStep - Ghost of Plaxitheris.jpg|alt=The glowing ghost on the clifftop|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
+{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|image=Erenshor ShiveringStep - Ghost of Plaxitheris.jpg|alt=The glowing ghost on the clifftop|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on [[Stowaway's Step]].}}
 {{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|image=Erenshor ShiveringStep - Fearantula.jpg|alt=Silhouette of the eight-legged Fearantula seen from above|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the {{ItemLink|Blue Burnstone}}.}}
 {{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|image=Erenshor ShiveringStep - Nightmare.jpg|alt=Nightmare among the stone pillars of the ruins|text=After [[Warming the Isle]], Nightmare steps out of the shadows among the pillars where you met the [[Harbinger]].}}
-{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. The beam heals him when it passes over him.}}
+{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. Keep him out of the lighthouse beam or it will heal him.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>

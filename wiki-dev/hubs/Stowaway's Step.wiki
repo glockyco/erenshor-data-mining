@@ -25,13 +25,13 @@ __NOTOC__
 </div></div>
 <div id="Coastal_ruins">[[File:Erenshor Stowaway - Coastal ruins.jpg|480px|alt=Open stone arches on a ledge overlooking the sea.]]<div>
 <div class="zg-name">'''Coastal ruins'''<small>{{Coords|character:aragath swellsteer}}</small></div>
-<p>Down the slope from the path to [[#Plaxitheris|Plaxitheris]], the arches of an old fortress overlook the sea. [[Staggy Garth]] warns visitors away after dark. Between 11 pm and 4 am, [[Aragath Swellsteer]] can be found here. He knows why the four watchlights still burn.</p>
+<p>The path to [[#Plaxitheris|Plaxitheris]] passes above a ruined fortress. Follow the slope down to the arches by the sea. [[Staggy Garth]] warns visitors away after dark. Between 11 pm and 4 am, [[Aragath Swellsteer]] can tell you why the four watchlights still burn.</p>
 </div></div>
 </div>
 <h3>At the lighthouse</h3>
 <p>[[Kio the Light Keeper]] has spent so long watching the sea that he thinks it watches him back. Wendyl says nobody has been inside the lighthouse since Kio took over. Kio, meanwhile, would like to borrow an eye. The lighthouse leads to [[Occuphage, Eater of Eyes]] in the [[Island Tomb]].</p>
 <h3>The boatmen</h3>
-<p>[[Jan Yarrow]] says there are boatmen who still make the crossing for a price. [[Hawley McMallis]] insists the guards would spot them. On clear days, Staggy Garth can see the beaches of Erenshor. At night, he’s seen an unmarked ship.</p>
+<p>[[Jan Yarrow]] says the boatmen will take you to the mainland for a price. [[Hawley McMallis]] insists they couldn’t get past the guards. From the ruins, [[Staggy Garth]] has seen an unmarked ship at night.</p>
 </div>
 </div>
 <h2 id="Island_bosses">Island bosses</h2>
@@ -49,7 +49,7 @@ __NOTOC__
 <h2 id="Quests">Quests</h2>
 <div class="zg-quests">
 <div>'''At the docks'''<p>Under the gazebo by the pier, [[Alice Hewer]] has lost [[Alice Hewer's Necklace|her necklace]] to a croc. The [[Customs Guard]] issues a {{ItemLink|Dock Pass}} for [[Stowaway Registration]]. At the gate, [[Corporal Slate]] sends players to collect the keeper’s {{ItemLink|Stowaway's Step Gate Key|text=gate key}} in [[Kio's Papers]].</p></div>
-<div>'''Around Wickliff'''<p>[[The Island Tomb]] follows the ritualists into the forest. At night, [[Aragath's Imprisonment]] takes players from the ruins to a hidden chamber in the tomb.</p></div>
+<div>'''Around Wickliff'''<p>Ask [[Timothy Allorn]] where the ritualists go to start [[The Island Tomb]]. At night, [[Aragath's Imprisonment]] takes players from the ruins to a hidden chamber in the tomb.</p></div>
 <div>'''Leaving the island'''<p>[[Passage off the Island]] starts with a promise from [[Percy Ildia]]. The search for a missing friend in [[Whispers of Wyland]] eventually opens [[A Way To Erenshor]].</p></div>
 </div>
 '''Returning by ferry'''<br>After leaving the island, complete [[The Angler's Ring]] and [[Meet the Fisherman]] to take the ferry back from [[Blacksalt Strand]].

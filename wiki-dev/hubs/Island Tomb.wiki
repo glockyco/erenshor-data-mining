@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Tutorial
 |alt=A figure in blue light at the end of a stone chamber
-|summary=The path through the woods on [[Stowaway's Step]] ends at the '''Island Tomb'''. [[Timothy Allorn]] can tell you how to get there, but he couldn’t tell you who’s buried inside.
-|context=He’s seen the people who light the stones in [[Wickliff]] coming and going. Even the guards can’t get a word out of them. Behind a hidden door in the tomb, [[Stalzo]] has a greeting for visitors.
+|summary=The forest path out of [[Wickliff]] leads to the '''Island Tomb''' on [[Stowaway's Step]]. [[Timothy Allorn]] has seen the people who light the ritual fires in the village walking that path in both directions.
+|context=The guards have tried questioning them. None of the visitors will speak. Behind a hidden door in the tomb, [[Stalzo]] is more forthcoming.
 |quote=It's been centuries since we've been graced with a living presence...
 |speaker=Stalzo
 |inhabitants=yes
@@ -43,7 +43,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Quests">Quests</h2>
-Ask [[Timothy Allorn|Timothy]] about [[The Island Tomb]] in [[Wickliff]]. The stairs on the eastern side of the island lead into the forest. Entering the tomb completes his quest.
+For [[The Island Tomb]], ask [[Timothy Allorn|Timothy]] about the tomb in [[Wickliff]]. Take the stairs down into the forest on the east side of the island and follow the path to its end. The quest completes as soon as you enter.
 
 During [[Whispers of Wyland]], read the {{ItemLink|Torn Note}} from Wyland’s ghost to begin [[Wyland's Note]]. The four ritualists have a different offer for anyone who has met [[Aragath Swellsteer|Aragath]] at the coastal ruins. See [[Destroying Aragath]] for their side of the bargain.
 {{Quest areas|article=section}}

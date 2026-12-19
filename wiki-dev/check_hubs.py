@@ -69,6 +69,10 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
         expect(root.locator(".zone-links a.new, .zone-photos a.new, .zone-photos .mw-broken-media")).to_have_count(0)
         expect(root.locator(".zone-photos .erenshor-link--unresolved")).to_have_count(0)
+        if title == "Vitheo's_Rest":
+            for part, word in enumerate(("one", "two", "three", "four"), 1):
+                link = root.locator(f'.zone-photos a[href$="/A_Dying_Wish,_Part_{part}"]')
+                expect(link.filter(has_text=re.compile(f"part {word}", re.I))).to_have_count(1)
         if title == "Blacksalt_Strand":
             for number, section in enumerate(("Church", "Church", "Acceptor", "Ecclesiarch"), 1):
                 target = f"Chapters of Descent, Passage {number}"

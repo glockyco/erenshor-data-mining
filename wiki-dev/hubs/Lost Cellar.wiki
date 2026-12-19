@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Undercity
 |alt=A spectral guard in a torchlit chamber beneath Port Azure
-|summary=[[Foreman Hauck]] has a standing offer for anyone willing to get past the beetles at his dig beside the gates of [[Port Azure]]. He wants information. Anything else you find in the '''Lost Cellar''' is yours to keep.
-|context=Part of the castle collapsed here. Hauck has heard that prisoners were buried alive beneath it. Beyond the beetle tunnels, the torches are still burning and the king’s men are still on duty.
+|summary=At the gates of [[Port Azure]], [[Foreman Hauck]] is digging for a jail he isn’t sure exists. He’s heard that a castle collapsed here and buried the prisoners alive. So far, his crew has found beetles.
+|context=Hauck wants to know what lies beyond their tunnels. Bring him evidence and you can keep whatever else you find in the '''Lost Cellar'''. Downstairs, the king’s men are still on duty.
 |quote=You'll fall before the Lost Guard!
 |speaker=[[Spectral King's Guard]]
 |map=Cellar map
@@ -18,7 +18,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Undercity|id=Spark_Royal|name=Spark Royal|key=character:spark royal|image=Erenshor Undercity - Spark Royal.jpg|alt=Blue beetle in a rock tunnel|text=The northern side tunnel ends at Spark Royal, guarded by two [[Spark Soldier|Spark Soldiers]].}}
+{{Zone encounter|scene=Undercity|id=Spark_Royal|name=Spark Royal|key=character:spark royal|image=Erenshor Undercity - Spark Royal.jpg|alt=Blue beetle in a rock tunnel|text=Take the northern side tunnel to find Spark Royal with two [[Spark Soldier|Spark Soldiers]].}}
 {{Zone encounter|scene=Undercity|id=Spark_Queen|name=Spark Queen|key=character:spark queen|image=Erenshor Undercity - Spark Queen.jpg|alt=Beetle with pink markings in the tunnel|text=The main tunnel climbs to the queen’s mound before descending into the cellar. Attacking a nearby [[Spark Soldier]] can draw her into the fight.}}
 {{Zone encounter|scene=Undercity|id=Spectral_Torturer|name=Spectral Torturer|key=character:torturer|image=Erenshor Undercity - Torturer.jpg|alt=Figures beside a rack in a vaulted stone room|text=The torturer carries {{ItemLink|Pg. 4: Faded Entry|text=the fourth page}} for [[The Lost Soul]].}}
 {{Zone encounter|scene=Undercity|id=Spectral_Kings_Guard|name=Spectral King's Guard|key=character:lost king's guard|image=Erenshor Undercity - The guard.jpg|alt=A spectral guard with a polearm beneath blue banners|text=Take the stairs to the upper floor. The guard and his [[Spectral Castle Guard|escort]] defend the double doors at the end of the hall.}}

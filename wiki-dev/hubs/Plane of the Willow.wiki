@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=PlaneOfFernalla
 |alt=The great willow rising above the plane
-|summary=The '''Plane of the Willow''' is the realm of [[Fernalla, Goddess of Nature|Fernalla]]. In [[Fernalla's Revival Plains]], [[Charlotte Darmask]] tells of a gate built by the goddess’s followers. Fernalla passed through it to take her place at the top of the great willow.
-|context=A {{ItemLink|Rune of The Willow}} opens the portal in [[Reliquary Hall]]. See the [[Raid Unlocking Walkthrough|raid unlocking walkthrough]] for the steps leading up to the crossing.
+|summary=Two willows figure in [[Charlotte Darmask]]’s account of [[Fernalla, Goddess of Nature|Fernalla]]. Beneath the great tree in [[Fernalla's Revival Plains]], she says, lies the goddess’s mortal body. In the '''Plane of the Willow''', Fernalla rules from the branches of another.
+|context=Charlotte says Fernalla’s followers built a gate for her in the plains. Adventurers enter through [[Reliquary Hall]] with a {{ItemLink|Rune of The Willow}}. The [[Raid Unlocking Walkthrough|raid unlocking walkthrough]] explains how to reach the portal.
 |inhabitants=yes
 |map=Raid map
 }}
@@ -16,9 +16,9 @@ __NOTOC__
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=PlaneOfFernalla|id=Arbor|name=Arbor|key=character:arbor|image=Erenshor PlaneOfFernalla - Arbor.jpg|alt=Arbor advancing across the grass|text=Arbor can drop the {{ItemLink|Treant Eye Shield}}.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Jinx|name=Jinx|key=character:jinx2|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=Jinx beside a guard under the autumn canopy|text=“You cannot pass,” Jinx warns. The path continues south from Arbor toward the great tree.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Fernallan_High_Priest|name=Fernallan High Priest|key=character:fernallan high priest|image=Erenshor PlaneOfFernalla - Fernallan High Priest.jpg|alt=The priest on a round stone platform|text=The priest stands south of Jinx, near the circular pool.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Sprinkles|name=Sprinkles|key=character:sprinkles|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on the paving beneath violet trees|text=Sprinkles is among the roots west of the priest.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Jinx|name=Jinx|key=character:jinx2|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=Jinx beside a guard under the autumn canopy|text=“You cannot pass,” Jinx warns. The path continues south from [[#Arbor|Arbor]] toward the great tree.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Fernallan_High_Priest|name=Fernallan High Priest|key=character:fernallan high priest|image=Erenshor PlaneOfFernalla - Fernallan High Priest.jpg|alt=The priest on a round stone platform|text=The priest stands south of [[#Jinx|Jinx]], near the circular pool.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Sprinkles|name=Sprinkles|key=character:sprinkles|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on the paving beneath violet trees|text=Sprinkles is among the roots west of the [[#Fernallan_High_Priest|priest]].}}
 {{Zone encounter|scene=PlaneOfFernalla|id=Xjeris|name=Xjeris|key=character:jeris|image=Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg|alt=Xjeris facing the viewer with both pincers extended and its tail raised beside blue mushrooms|text=Look for the tall blue mushrooms in the northwest. Xjeris can drop an {{ItemLink|Ethereal Shell}}.}}
 {{Zone encounter|scene=PlaneOfFernalla|id=Fernalla|name=Fernalla, Goddess of Nature|key=character:goddess fernalla|image=Erenshor PlaneOfFernalla - Fernalla.jpg|alt=Fernalla beneath blossoms in the canopy|text=Fernalla’s drops include {{ItemLink|Fernalla's Paintbrush}} and a {{ItemLink|Platinum Statue: Fernalla}}.}}
 </div>
@@ -43,7 +43,7 @@ __NOTOC__
 {{Zone inhabitant|Planar Wolf}}
 </div>
 <h2 id="Quests">Quests</h2>
-A treasure hunter’s last lead was a gift once shared by Fernalla and Vitheo. In his journal he wonders who would think to cast a fishing line in the planes. One half of the gift can be fished up here during [[The Lost Soul Pt. 3]].
+In {{ItemLink|A Treasure Hunter's Journal|text=his journal}}, a treasure hunter wonders who would ever think to fish in the planes. For [[The Lost Soul Pt. 3]], cast a line here for {{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=one half of the artifact}}. The other half lies in the waters of [[Vitheo's Plane of Valor]].
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=PlaneOfFernalla}}

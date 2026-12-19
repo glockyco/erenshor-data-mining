@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Hidden
 |alt=A green valley between cliffs with a river and trees in autumn colors
-|summary='''Hidden Hills''' is the valley beyond [[Stowaway's Step]]. Among the trees, a small settlement of adventurers offers a place to trade before the road continues through [[Faerie's Brake]] towards [[Port Azure]].
-|context=One former banker still has business in the hills. [[Finkle Maplebottom]] counts the Priel bandits, the Molorai Militia and even the skeletons among his debtors.
+|summary=The road through '''Hidden Hills''' runs from [[Stowaway's Step]] to [[Faerie's Brake]]. In a clearing along the way, adventurers have built a small settlement where travelers can trade before heading on to [[Port Azure]].
+|context=[[Finkle Maplebottom]] was a wealthy banker until, by his account, he was fed to the skeletons. He still intends to collect his debts. Even the skeletons owe him.
 |quote=Rest they say. Rest in peace. No! I won't! Not until they pay!
 |speaker=Finkle Maplebottom
 |inhabitants=yes
@@ -26,7 +26,7 @@ __NOTOC__
 <div class="zone-shots zg-encounters">
 <div id="Gort">[[File:Erenshor Hidden - Approach to Gort.jpg|480px|alt=A skeleton on bare ground beside standing stones]]<div>
 <div class="zg-name">'''[[Gort]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:gort}} · {{Coords|character:gort}}</small></div>
-<p>Gort shares a spawn with the brittle and sturdy skeletons in the ruins. He can drop a {{ItemLink|Copper Sword}}.</p>
+<p>In the ruins you may find a brittle or sturdy skeleton in Gort’s place. He can drop a {{ItemLink|Copper Sword}}.</p>
 </div></div>
 <div id="Bovo">[[File:Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg|480px|alt=Blue tents and a fire pit beside a striped canopy]]<div>
 <div class="zg-name">'''[[Priel Lieutenant Bovo]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:priel lieutenant}} · {{Coords|character:priel lieutenant}}</small></div>
@@ -34,14 +34,16 @@ __NOTOC__
 </div></div>
 <div id="Lance">[[File:Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg|480px|alt=Two blue canopies and a stack of crates]]<div>
 <div class="zg-name">'''[[Priel Lieutenant Lance]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:priel lieutenant 1}} · {{Coords|character:priel lieutenant 1}}</small></div>
-<p>Lance camps farther west. Both lieutenants can drop a {{ItemLink|Priel Standard}} or a {{ItemLink|Bear Bone Club}}.</p>
+<p>Lance camps west of [[#Bovo|Bovo]]. Both lieutenants can drop a {{ItemLink|Priel Standard}} or a {{ItemLink|Bear Bone Club}}.</p>
 </div></div>
 </div>
 </div>
 </div>
 <p>[[Samuel Thatcher]] warns that strangers are a rare sight in the settlement. At night, [[Brandon Uree]] sometimes hears singing from the cave to the north. Look beneath the statue on the cliff for the entrance to [[The Bonepits]].</p>
 <h2 id="Quests">Quests</h2>
-Alyssia asks for [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]], while [[Ludo Luxo]] takes [[A Sivakayan Horn for Ludo Luxo|Sivakayan horns]]. Both items can be found in [[The Bonepits]], the passage to [[Willowwatch Ridge]]. Finkle pays for [[Priel Rings for Finkle|rings taken from the Priel]].
+Two people in the settlement need supplies from [[The Bonepits]]. [[Alyssia Fearnon]] needs a {{ItemLink|Skeleton Eye}} for [[A Skeleton Eye for Alyssia Fearnon|a new spell]]. [[Ludo Luxo]] makes sharpening stones from the {{ItemLink|Sivakayan Horn|text=horns}} you collect for [[A Sivakayan Horn for Ludo Luxo|his quest]].
+
+For [[Priel Rings for Finkle]], bring [[Finkle Maplebottom|Finkle]] four {{ItemLink|Priel Insignia Ring|text=Priel Insignia Rings}} as proof you’ve made the bandits pay.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>Traders</h3>

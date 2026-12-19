@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=VitheosEnd
 |alt=A red carpet leads between columns beneath a chandelier
-|summary=Beneath [[Port Azure]], the dead keep watch over '''Vitheo’s Rest'''. In [[Blooming Sepulcher]], a voice asks visitors whether they’ve found her brother’s grave. The voice belongs to [[A Dying Wish]], a memory of [[Fernalla, Goddess of Nature|Fernalla]] in her final moments.
-|context=The main entrance lies behind a hidden wall near the docks. [[Vethalo Gala]] trades a {{ItemLink|Sivakrux}} for [[A Key to Vitheo's Rest|a key]]. [[Aareth Graveblade]] also drops the {{ItemLink|Key to Vitheo's Rest|text=tomb key}}. A separate passage runs beneath the lighthouse.
+|summary=Beneath [[Port Azure]], the dead keep watch over '''Vitheo’s Rest'''. In [[Blooming Sepulcher]], a voice asks visitors whether they’ve found her brother’s grave. It’s [[A Dying Wish]], a memory of [[Fernalla, Goddess of Nature|Fernalla]] in her final moments.
+|context=Near the docks, a hidden wall conceals the tunnels to the main entrance. [[Vethalo Gala]] trades a {{ItemLink|Sivakrux}} for [[A Key to Vitheo's Rest|a key]]. [[Aareth Graveblade]] also drops the {{ItemLink|Key to Vitheo's Rest|text=tomb key}}. A separate passage runs beneath the lighthouse.
 |map=Dungeon map
 |section=Wing keys
 |quote=You shall not defile this place!
@@ -19,15 +19,15 @@ __NOTOC__
 <h3 id="Entry_hall">Entrance hall</h3>
 <p>A passage at the back leads to [[Blooming Sepulcher]]. The map shows several floors together.</p>
 <div class="zone-shots zg-encounters">
-{{Zone encounter|scene=VitheosEnd|id=The_Crypt_Guardian|name=The Crypt Guardian|key=character:crypt guardian|image=Erenshor VitheosEnd - Guardian between the pillars.jpg|alt=The glowing guardian between the pillars of the entry hall|text=The guardian bars the way between two rows of pillars. Fernalla asks for a memory of the burial in [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]].}}
+{{Zone encounter|scene=VitheosEnd|id=The_Crypt_Guardian|name=The Crypt Guardian|key=character:crypt guardian|image=Erenshor VitheosEnd - Guardian between the pillars.jpg|alt=The glowing guardian between the pillars of the entry hall|text=The guardian between the pillars drops {{ItemLink|Memory of a Guardian}} for [[A Dying Wish, Part 1|A Dying Wish, part one]].}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 <h3 id="The_Shrines">The Shrines</h3>
-<div class="zg-wing">[[File:Erenshor VitheosEnd - The Shrines.jpg|480px|alt=The carpet and pale lights leading to a shrine]]<p>The second wish in [[Blooming Sepulcher]] grants the {{ItemLink|Shrines Key}} at the start of [[A Dying Wish (Quest)#Part_Two|part two]]. All three guardians answer a challenge with the same cry, “How I’ve longed for battle!”</p></div>
+<div class="zg-wing">[[File:Erenshor VitheosEnd - The Shrines.jpg|480px|alt=The carpet and pale lights leading to a shrine]]<p>The second wish in [[Blooming Sepulcher]] grants the {{ItemLink|Shrines Key}} at the start of [[A Dying Wish, Part 2|part two]]. All three guardians answer a challenge with the same cry, “How I’ve longed for battle!”</p></div>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=VitheosEnd|id=Pamia_the_Coward|name=Pamia the Coward|key=character:pamia the cursed 1|image=Erenshor VitheosEnd - Pamia the Coward.jpg|alt=Pamia on the carpet between two rows of pale orbs|text=At the eastern end of the lower passage, two rows of pale orbs lead to Pamia.}}
 {{Zone encounter|scene=VitheosEnd|id=Oarik_the_Failure|name=Oarik the Failure|key=character:oarik the cursed|image=Erenshor VitheosEnd - Oarik the Failure.jpg|alt=Oarik flanked by two skeletons|text=Follow the same passage west from [[#Pamia_the_Coward|Pamia]] to the second shrine.}}
-{{Zone encounter|scene=VitheosEnd|id=Balaste_the_Fallen|name=Balaste the Fallen|key=character:balaste the cursed|image=Erenshor VitheosEnd - Balaste the Fallen.jpg|alt=Balaste between columns at the top of the steps|text=The stairs in the southwest lead up to Vitheo’s closest friend. Fernalla asked Balaste to keep vigil over the grave. She can no longer remember whether he did.}}
+{{Zone encounter|scene=VitheosEnd|id=Balaste_the_Fallen|name=Balaste the Fallen|key=character:balaste the cursed|image=Erenshor VitheosEnd - Balaste the Fallen.jpg|alt=Balaste between columns at the top of the steps|text=Fernalla asked Vitheo’s closest friend to watch over his grave. She can no longer remember whether he did. Take the stairs in the southwest to recover the {{ItemLink|Memory of Balaste}}.}}
 </div>
 <div class="zg-residents">
 {{Zone inhabitant|Vithean Remains}}
@@ -36,9 +36,9 @@ __NOTOC__
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 <h3 id="Traitors_Halls">Traitor’s Halls</h3>
-<p>[[A Dying Wish (Quest)#Part_Three|Part three]] grants the {{ItemLink|Key to Traitor's Halls}}. In [[A Dying Wish (Quest)#Part_Four|part four]], Fernalla sends you to kindle [[The Life Flame]] and [[The Dark Flame]].</p>
+<p>[[A Dying Wish, Part 3|Part three]] grants the {{ItemLink|Key to Traitor's Halls}}. In [[A Dying Wish, Part 4|part four]], Fernalla sends you to kindle [[The Life Flame]] and [[The Dark Flame]].</p>
 <div class="zone-shots zg-encounters">
-{{Zone encounter|scene=VitheosEnd|id=Elwio_the_Traitor|name=Elwio the Traitor|key=character:elwio the traitor|image=Erenshor VitheosEnd - Elwio the Traitor.jpg|alt=Elwio in front of a blue arch|text=In the eastern hall, look for the blue arch. Fernalla remembers Elwio as her most trusted general.}}
+{{Zone encounter|scene=VitheosEnd|id=Elwio_the_Traitor|name=Elwio the Traitor|key=character:elwio the traitor|image=Erenshor VitheosEnd - Elwio the Traitor.jpg|alt=Elwio in front of a blue arch|text=Elwio guards the Life Flame Brazier in the eastern hall. Bring the {{ItemLink|Memory of Elwio}} back to Fernalla.}}
 {{Zone encounter|scene=VitheosEnd|id=Nazura_the_Traitor|name=Nazura the Traitor|key=character:nazura the cursed|image=Erenshor VitheosEnd - Nazura the Traitor.jpg|alt=Nazura in the pillared hall beside a stone coffin|text=Across the hall to the west, Nazura still calls out, “We will rekindle our cause!”}}
 {{Zone encounter|scene=VitheosEnd|id=The_Abomination|name=The Abomination|key=character:the abomination:vitheosend:286.50:0.57:175.67|image=Erenshor VitheosEnd - The Abomination.jpg|alt=A towering armored skeleton between two torches|text=Light both braziers to summon the Abomination. It carries the {{ItemLink|Key to Vitheo's Tomb}}.}}
 </div>
@@ -58,7 +58,7 @@ __NOTOC__
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 <h3 id="Lighthouse">Under the lighthouse</h3>
-<p>This passage has its own entrance in [[Port Azure]]. Use the {{ItemLink|Port Azure Lighthouse Key}} at the lighthouse. The passage runs alongside the halls on the map.</p>
+<p>The passage beside the halls on the map has a separate entrance. Return to [[Port Azure]] and use the {{ItemLink|Port Azure Lighthouse Key}} at the lighthouse.</p>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=VitheosEnd|id=Darkwarden_Ilyth|name=Darkwarden Ilyth|key=character:darkwarden ilyth|image=Erenshor VitheosEnd - Ilyth beneath the lighthouse.jpg|alt=Ilyth and two guards in a low stone passage|text=Ilyth fights for Sivakaya and carries {{ItemLink|Note from Eldoth|text=Eldoth’s note}} for [[Sivakayans in Port Azure]].}}
 </div>
