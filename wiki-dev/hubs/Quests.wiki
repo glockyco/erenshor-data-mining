@@ -3,5 +3,5 @@ __NOTOC__
 <div class="rd jr" id="By_zone">
 <div class="rd-nav">[[#By_zone|By zone]] · [[#List_of_Quests|All quests]] <span>[[Quest Items|Quest items]] · [[Zones]]</span></div>
 {{Quest areas}}
-<small>Contains spoilers. ↻ marks repeatable turn-ins. Areas include starts and turn-ins. Open a quest for its prerequisites and alternate routes.</small>
+<small>Contains spoilers. ↻ marks repeatable turn-ins. A quest can appear wherever it starts, has an objective or ends. All quests lists each quest once.</small>
 </div>

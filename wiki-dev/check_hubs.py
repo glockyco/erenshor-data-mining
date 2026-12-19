@@ -214,9 +214,11 @@ def journal(page: Page) -> None:
     keys = rows.evaluate_all("rs => rs.map(r => r.dataset.quest)")
     assert len(set(keys)) == len(keys) == 201
     expect(rows.filter(has_text="The Great Willow's Branch")).to_have_count(1)
+    expect(page.locator('.jr-panel[data-area="Malaroth\'s Nesting Grounds"]')).to_be_visible()
     expect(rows.locator(".jr-name").filter(has_text="Bellwain's Lost Letters")).to_have_count(2)
     for area, key, clue in (
         ("Port_Azure", "hiddencauseintro", "Starts in Old Krakengard"),
+        ("Shivering_Tomb_(2)", "kgti", "Warded Shadow"),
         ("The_Bonepits", "clearbonepits", "Starts in Willowwatch Ridge"),
         ("Lost_Cellar", "lostcellarintel", "Aged Interrogation Note"),
         ("Island_Tomb", "islandtomb", "Starts in Stowaway's Step"),
@@ -486,6 +488,13 @@ def main(port: int) -> None:
         ):
             plain.goto("/index.php/" + title)
             expect(plain.locator(selector).first).to_be_visible()
+        plain.goto("/index.php/Quests")
+        expect(plain.locator(".jr-row")).to_have_count(201)
+        visit = plain.locator('.jr-panel[data-area="The Bonepits"] .jr-visit[data-quest="quest:clearbonepits"]')
+        expect(visit.locator("a")).to_have_text("Clearing the Bonepits")
+        expect(visit).to_contain_text("Ritual Stone")
+        plain.goto("/index.php/Mysterious_Portal")
+        expect(plain.locator('aside a[href*="Quests#Mysterious_Portal"]')).to_have_count(3)
         browser.close()
         print("PASS static navigation")
 

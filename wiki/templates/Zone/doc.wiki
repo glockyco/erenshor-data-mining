@@ -10,6 +10,8 @@ Use this infobox at the top of a zone article. For a list of enemies and their l
 }}
 </pre>
 
+The Browse row links to the [[Quests|Quest Journal]] for this article. Separate links appear for scenes that share an article. [[Template:Quest areas]] explains which stops count.
+
 Use the exact map ID, including capitalization. Leave the level blank if you have no verified range. Label recommended player levels explicitly so readers can distinguish them from enemy levels. Articles using this infobox join [[:Category:Zones]]. Setting <code>type=Dungeon</code> also adds [[:Category:Dungeons]].
 
 == Parameters ==
