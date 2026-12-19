@@ -11,7 +11,7 @@ from playwright.sync_api import Page, expect, sync_playwright
 # Primary image, numbered entries, exits, distinct destinations, Journal area.
 ZONES = {
     "Plane_of_the_Willow": ("The_great_willow", 6, 0, 0, "Plane_of_the_Willow"),
-    "Vitheo's_Rest": ("Hall_of_pillars", 9, 3, 2, "Vitheo's_Rest"),
+    "Vitheo's_Rest": ("Vitheos_Rest.png", 9, 3, 2, "Vitheo's_Rest"),
     "Shivering_Step": ("Autumn_hills", 5, 3, 2, "Shivering_Step"),
     "The_Bonepits": ("Skeleton_guards", 3, 2, 2, "The_Bonepits"),
     "Port_Azure": ("The_outer_wall", 4, 5, 6, "Port_Azure"),
@@ -36,7 +36,9 @@ def layout(page: Page, title: str) -> None:
     if title in ZONES:
         primary, n, exits, destinations, area = ZONES[title]
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
-        expect(root.locator(".zone-links a.new, .zone-photos a.new")).to_have_count(0)
+        expect(root.locator(".zone-links a.new, .zone-photos a.new, .zone-photos .mw-broken-media")).to_have_count(0)
+        if title in {"Hidden_Hills", "The_Bonepits", "Stowaway's_Step"}:
+            expect(root.locator(".zg-chart").get_by_text("View the community map")).to_have_count(1)
         expect(root.locator(".zg-voice small")).to_have_count(
             int(title not in {"Glowmere_Grotto", "Plane_of_the_Willow"})
         )

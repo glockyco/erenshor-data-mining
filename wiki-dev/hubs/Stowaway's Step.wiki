@@ -14,6 +14,7 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Stowaway}}
+<p>[[:File:Stowaways Step.jpg|View the community map]]</p>
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-island">
@@ -54,3 +55,4 @@ __NOTOC__
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Stowaway}}
+[[Category:Stowaway's Step]]

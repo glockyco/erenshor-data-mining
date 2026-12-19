@@ -48,3 +48,6 @@ For [[Whispers of Wyland]], read the note in your bags to begin [[Wyland's Note]
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Tutorial}}
+[[Category:Island Tomb]]
+[[Category:Stowaway's Step]]
+[[Category:Dungeons]]

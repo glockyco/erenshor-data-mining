@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=VitheosEnd
-|alt=Pillars flank the torchlit entrance hall
+|alt=A red carpet leads between columns beneath a chandelier
 |summary='''Vitheo's Rest''' lies beneath [[Port Azure]]. At the back of the entrance hall, a passage leads to [[Blooming Sepulcher]]. The dead still guard the deeper wings.
 |context=The main entrance is behind a hidden wall near the docks. [[Vethalo Gala]] trades a [[Sivakrux]] for [[A Key to Vitheo's Rest|a key]]. [[Aareth Graveblade]] carries a spare. The lighthouse has a separate entrance.
 |map=Dungeon map
@@ -30,7 +30,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Wing_keys">Wing keys</h2>
-<p>The map looks down through several levels. The passage under the lighthouse runs beside the main halls. It has no entrance from inside them.</p>
+<p>The map looks down through several levels. The passage under the lighthouse runs beside the main halls. Enter it separately from Port Azure.</p>
 <div class="zg-aside">[[File:Erenshor VitheosEnd - The Shrines.jpg|720px|alt=A red carpet between white orbs leads to an illuminated shrine]]<div>
 '''The Shrines'''
 <p>Begin [[A Dying Wish (Quest)#Part_Two|part two of A Dying Wish]] in Blooming Sepulcher for the [[Shrines Key]]. [[Vithean Remains]], [[Vithean Elite]]s and [[Vithean Blademaster]]s guard these passages.</p>
@@ -44,9 +44,10 @@ __NOTOC__
 <p>The [[Port Azure Lighthouse Key]] opens this wing from the city. Inside, [[Sivakayan Unhallowed]] guard the approach to Ilyth.</p>
 </div></div>
 <h2 id="Quests">Quests</h2>
-[[Sivakayans in Port Azure]] and the first part of [[Ripper's Questline]] both award the lighthouse key. The passphrase for [[Styria Olafur]] is ''Shadowtide''.
+[[Sivakayans in Port Azure]] and the first part of [[Ripper's Questline]] both award the lighthouse key. Tell [[Styria Olafur]] the passphrase ''Shadowtide'' to avoid a fight with the Aquilamar.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=VitheosEnd}}
 [[Category:Vitheo's Rest]]
 [[Category:Port Azure]]
+[[Category:Dungeons]]

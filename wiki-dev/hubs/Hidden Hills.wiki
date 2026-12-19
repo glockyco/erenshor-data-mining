@@ -13,6 +13,7 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Hidden}}
+<p>[[:File:The Hidden Hills.jpg|View the community map]]</p>
 </div>
 <div class="zg-places">
 <div class="zone-shots">
@@ -43,3 +44,4 @@ Alyssia asks for [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]], while [[
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Hidden}}
+[[Category:Hidden Hills]]

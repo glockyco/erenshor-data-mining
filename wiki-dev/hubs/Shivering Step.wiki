@@ -19,10 +19,10 @@ __NOTOC__
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|text=[[Jack]] warns that Mephallo hides in the sky. The illusory bridge near the [[Bridgekeeper]] leads across.}}
-{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|text=The beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
-{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|text=Climb the hill where Wickliff would stand. Fearantula carries the [[Blue Burnstone]].}}
-{{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|text=Return to the ruins where you met the [[Harbinger]] to find Nightmare.}}
-{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|text=After the lighthouse turns blue, Kio appears outside the tomb. The beam heals him when it passes over him.}}
+{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
+{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the [[Blue Burnstone]].}}
+{{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|text=After [[Warming the Isle]], return to the ruins where you met the [[Harbinger]] to find Nightmare.}}
+{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. The beam heals him when it passes over him.}}
 </div>
 </div>
 </div>
