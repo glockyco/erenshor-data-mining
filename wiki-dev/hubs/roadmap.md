@@ -4,7 +4,7 @@ Review local changes in small batches. Keep page history, contributor prose and 
 
 ## Decisions and acceptance checks
 
-1. **One directory per subject.** The home tiles lead to Zones and Quests while illustrated articles link to drafts. Promote Explorer and the Journal at the established titles. Preserve section links and redirect the four review URLs. Retire the duplicate implementations and generic guides index link. Test from the homepage, sidebar and articles.
+1. **One directory per subject.** Keep home tiles and illustrated articles pointed at the canonical Zones and Quests pages. Preserve section links and redirect the four review URLs. Retire the duplicate implementations and generic guides index link. Test from the homepage, sidebar and articles.
 2. **Shared foundations.** Generate Explorer data in the game export. Separate editorial content from generated facts. Share photographs, navigation and map behavior across pages. Allow different landmark and entrance counts. Check placement, clipping, touch, keyboard and plain links.
 3. **Test different places.** Review Island Tomb for enclosed routes, Hidden Hills for outdoor orientation and Glowmere Grotto for dark terrain. Select a primary photograph for each, then add only distinct, useful views. Compare existing images before replacement. Stop for review before scaling up.
 4. **Follow one journey.** Start on Stowaway's Step. Follow a quest to a character, the location and a reward. Check how a player returns to the directory. Test a boss and its drops independently. Improve shared article components where this reveals problems. Leave contributor equipment guides alone.
@@ -20,7 +20,7 @@ The Explorer index now belongs to the Lua export. Its placement in the generated
 
 ## Journal navigation
 
-The area picker and the complete list serve different reading tasks. Keep By zone (#By_zone) and All quests (#List_of_Quests) prominent. Drop the three category shortcuts. Existing event and raid fragments still work. Both views use the same rendered rows, filters and search. Confirm the full 202 listings in the pilot snapshot survive reload and Reset. Count listings dynamically after export changes.
+The area picker and the complete list serve different reading tasks. Keep By zone (#By_zone) and All quests (#List_of_Quests) prominent. Drop the three category shortcuts. Existing event and raid fragments still work. Both views use the same rendered rows, filters and search. The original 202 listings included a repeated quest. Confirm all unique game keys survive reload and Reset. Update the test snapshot after export changes.
 
 Following Alice Hewer’s Necklace to Braided Belt exposed a malformed outer condition in the item infobox. Assert that the rendered result has no raw parser expression as well as a usable link. Purge representative transclusions after a template update.
 
@@ -34,3 +34,12 @@ Following Alice Hewer’s Necklace to Braided Belt exposed a malformed outer con
 ## Next review
 
 Check the five articles against current editor versions and compare the pictures side by side. Keep the current files until the corresponding decisions are recorded. Review packed marker groups on a physical phone, signed-in mobile editing, parser budgets and a rollback rehearsal on a disposable mirror before public rollout. Keep quest step photos pending an approved entrance view. Archive the base data-backed wiki specification before the zone conversion. No production deployment is part of this preview.
+
+
+## Multi-zone quest review
+
+The December preview covers 201 game keys, 327 distinct quest and scene pairs, 46 scenes with quests and 44 zone articles. Ninety quests span multiple scenes. The pilot has six portal unlocks without standalone walkthroughs. One record has no supported location. See [location evidence and review procedure](quest-locations.md).
+
+All 46 Explorer counts were checked against actual visible Journal entries at 1440 and 390 pixels. The article sweep covered all 44 page titles, including shared pages. A trial with full cards per visit produced about 1.2 MB of parsed HTML. The shared-card approach reduced that to about 750 KB before compression. Check the rendered size and Lua memory after future exports, especially on articles that use additional modules.
+
+Next, review disputed objectives in their walkthroughs. Add a location only when it changes what a player can do there. Keep the existing area selector and search. No new location filters or separate quest lists are planned.

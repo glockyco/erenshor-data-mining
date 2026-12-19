@@ -32,11 +32,11 @@ Check Finkle Maplebottom’s banker greeting and subsequent dialogue in `charact
 
 ## Island Tomb
 
-Use scene `Tutorial` for the interior. Timothy Allorn describes the approach from Wickliff on Stowaway’s Step. Stalzo’s greeting supplies the interior quotation. The quest starts on the island, so its Journal link should return there. An interior photograph does not establish the entrance.
+Use scene `Tutorial` for the interior. Timothy Allorn describes the approach from Wickliff on Stowaway’s Step. Stalzo’s greeting supplies the interior quotation. The Island Tomb starts on the island. Its entry routes include Tutorial and ShiveringTomb2. The article links to the local Tomb section and identifies starts on the island. An interior photograph does not establish the entrance.
 
 ## Glowmere Grotto
 
-Compare the harbor overview with the Ghostly Oracle and Martin the Shipwright approaches. Check the torn sails and the roofline visually. Confirm character names against the Glowmere roster. Keep the introduction descriptive unless a specific line of dialogue adds something. Leave the local quest jump empty while the Journal has no corresponding section.
+Compare the harbor overview with the Ghostly Oracle and Martin the Shipwright approaches. Check the torn sails and the roofline visually. Confirm character names against the Glowmere roster. Keep the introduction descriptive unless a specific line of dialogue adds something. The Lost Soul walkthrough identifies the Ghostly Captain as the source of page seven. Maps for Prichard mentions a rare alternative drop here. Leave that incidental source out of the local list.
 
 ## Docks
 
