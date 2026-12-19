@@ -121,11 +121,16 @@ def layout(page: Page, title: str) -> None:
             expect(root.locator('.zg-facts a[href*="Quests#' + area + '"]')).to_have_count(1)
             expect(root.locator(".zg-facts a")).to_have_text(re.compile(r"^\d+ quests?$"))
         expect(root.locator(".lm-layout a.new")).to_have_count(0)
-        expect(root.locator(".lm-pin a")).to_have_count(n + exits)
+        services = ["#Bank_wagon", "#Auction_house"] if title == "Port_Azure" else []
+        expect(root.locator(".lm-pin a")).to_have_count(n + len(services) + exits)
         expect(root.locator(".lm-map img")).to_have_count(1)
         links = root.locator(".lm-pin a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))")
         if links != root.locator(".lm-key a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))"):
             raise AssertionError(f"Marker and legend targets differ on {title}")
+        if links[n : n + len(services)] != services:
+            raise AssertionError(f"Incorrect service markers on {title}")
+        for target in services:
+            expect(root.locator(target + " .zg-name small")).to_have_text(re.compile(r"X \d+, Z \d+"))
         for target in links[:n]:
             expect(root.locator(".zone-shots > " + target)).to_have_count(1)
         expect(root.locator(".lm-map .lm-north")).to_have_count(1)

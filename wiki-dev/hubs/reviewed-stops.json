@@ -52,6 +52,28 @@
           245.27
         ]
       },
+      "character:prestigio valusha 1": {
+        "placements": [
+          {
+            "height": 26.028648376464844
+          }
+        ],
+        "position": [
+          221.22,
+          193.47
+        ]
+      },
+      "character:thella steepleton:azure:242.54:27.97:315.61": {
+        "placements": [
+          {
+            "height": 27.96500015258789
+          }
+        ],
+        "position": [
+          242.54,
+          315.61
+        ]
+      },
       "zoneline:azure:brake:70.33:18.80:642.45": {
         "position": [
           70.33,

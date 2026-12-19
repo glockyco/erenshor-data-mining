@@ -157,10 +157,12 @@ POINTS = {
         ("Willowwatch Ridge", "zoneline:bonepits:willowwatch:214.93:84.75:193.55", "Willowwatch Ridge", ""),
     ],
     "Azure": [
-        ("Dig site", "character:foreman hauck", "#Dig_site", "down"),
+        ("Dig site", "character:foreman hauck", "#Dig_site", "left far"),
         ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", "down"),
         ("Furniture stall", "character:breena carpenter", "#Furniture_stall", ""),
         ("Lighthouse walk", "character:cerbantias flameward combined", "#Lighthouse_walk", "left far"),
+        ("Bank wagon", "character:prestigio valusha 1", "#Bank_wagon", "right far"),
+        ("Auction house", "character:thella steepleton:azure:242.54:27.97:315.61", "#Auction_house", "up"),
         ("Lost Cellar", "zoneline:azure:undercity:330.90:14.90:377.38", "Lost Cellar", "up"),
         ("Vitheo's Rest", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", ""),
         ("Vitheo's Rest", "zoneline:azure:vitheosend:207.39:14.95:333.52", "Vitheo's Rest", "down"),
