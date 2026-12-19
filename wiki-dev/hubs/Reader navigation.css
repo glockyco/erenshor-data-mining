@@ -512,3 +512,4 @@
  .rd-illustration {float:none;margin:.75em auto;}
 }
 .rd-people > span[id] {scroll-margin-top:3em;}
+.rd-people ~ h2,.rd-people ~ .mw-heading h2,.rd-people ~ h2 .mw-headline,.rd-people ~ p span[id] {scroll-margin-top:4em;}
