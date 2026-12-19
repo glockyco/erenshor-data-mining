@@ -42,7 +42,7 @@ __NOTOC__
 </div></div>
 <div id="Plaxitheris">[[File:Erenshor Stowaway - Plaxitheris.jpg|480px|alt=Plaxitheris on a grassy ledge with a stone arch in the distance.]]<div>
 <div class="zg-name">'''[[Plaxitheris]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Stowaway|character:plaxitheris}} · {{Coords|character:plaxitheris}}</small></div>
-<p>Past Treven Pines' shop, a stone arch opens onto the northern cliffs. The red, spiny creature on the hill drops the [[Eye of Plaxitheris]]. The eye can be traded beneath the lighthouse for a [[Seaslimed Bracelet (Quest)|Seaslimed Bracelet]].</p>
+<p>Past Treven Pines' shop, a stone arch opens onto the northern cliffs. Plaxitheris drops the [[Mold: A Ghostly Key|mold for Wyland’s key]] and the [[Eye of Plaxitheris]]. Trade the eye beneath the lighthouse for a [[Seaslimed Bracelet (Quest)|Seaslimed Bracelet]].</p>
 </div></div>
 </div>
 

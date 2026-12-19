@@ -18,19 +18,19 @@ __NOTOC__
 <div class="zone-shots zg-encounters">
 <div id="Oracle">[[File:Erenshor Glowmere - Approach to Ghostly Oracle.jpg|480px|alt=A blue figure between two skeletons in a field of flowers]]<div>
 <div class="zg-name">'''[[Ghostly Oracle]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:ghostly oracle}} · {{Coords|character:ghostly oracle}}</small></div>
-<p>A patch of flowers grows at the foot of a tree. Look for the blue figure between the skeletons.</p>
+<p>Two skeletons flank the oracle in the flower field.</p>
 </div></div>
 <div id="Shipwright">[[File:Erenshor Glowmere - Approach to Martin the Shipwright.jpg|480px|alt=A figure in a black hat in front of crates on the waterfront]]<div>
 <div class="zg-name">'''[[Martin the Shipwright]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:martin}} · {{Coords|character:martin}}</small></div>
-<p>Look along the row of crates by the waterfront. Martin wears a black hat and stands near the pier.</p>
+<p>Martin is down by the pier, beside the stacked crates.</p>
 </div></div>
 <div id="Bilgerat">[[File:Erenshor Glowmere - Bilgerat among the flowers.jpg|480px|alt=A skeleton with a blue bandanna in a field of flowers]]<div>
 <div class="zg-name">'''[[Bilgerat's Remains]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:bilgerat}} · {{Coords|character:bilgerat}}</small></div>
-<p>Look for the lone tree in the flower field near the eastern edge of the grotto. The skeleton at its foot is Bilgerat.</p>
+<p>Bilgerat’s remains are under the lone tree at the eastern edge of the grotto.</p>
 </div></div>
 <div id="Ghostly_Captain">[[File:Erenshor Glowmere - Walled camp.jpg|480px|alt=The walled streets and docks along the captain’s route]]<div>
 <div class="zg-name">'''[[Ghostly Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:ghostly captain}} · {{Coords|character:ghostly captain}}</small></div>
-<p>The marker shows where the patrol starts. The captain walks a loop through the streets with a long detour down a side road.</p>
+<p>The captain patrols the streets. If you miss him at the marker, check the side road.</p>
 </div></div>
 </div>
 </div>
