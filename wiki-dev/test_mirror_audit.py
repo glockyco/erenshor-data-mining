@@ -3,10 +3,18 @@
 import unittest
 from unittest.mock import patch
 
+from fill_uploads import unsupported
 from mirror_audit import compare, inventory
 
 
 class MirrorAuditTests(unittest.TestCase):
+    @patch("fill_uploads._json_get")
+    def test_local_upload_policy(self, get):
+        get.return_value = {"query": {"fileextensions": [{"ext": "png"}]}}
+        self.assertEqual(
+            unsupported({"File:A.PNG": {"name": "A.PNG"}, "File:B.svg": {"name": "B.svg"}}), ["File:B.svg"]
+        )
+
     def test_conflicts_and_local_work(self):
         page = {"sha1": "a", "file": None}
         other = {"sha1": "b", "file": None}

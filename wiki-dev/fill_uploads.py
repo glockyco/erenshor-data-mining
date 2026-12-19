@@ -13,7 +13,7 @@ from uuid import uuid4
 import httpx
 from fill_missing import missing
 from mirror_audit import LOCAL, uploads
-from mirror_live import CONTAINER, LIVE_API, USER_AGENT
+from mirror_live import CONTAINER, LIVE_API, USER_AGENT, _json_get
 
 
 def digest(path):
@@ -40,10 +40,19 @@ def fetch(client, cache, info):
     raise ValueError(f"Original unavailable or changed for {name}")
 
 
+def unsupported(todo):
+    site = _json_get(LOCAL, {"action": "query", "meta": "siteinfo", "siprop": "fileextensions", "formatversion": "2"})
+    allowed = {row["ext"].casefold() for row in site["query"]["fileextensions"]}
+    return sorted(title for title, info in todo.items() if Path(info["name"]).suffix[1:].casefold() not in allowed)
+
+
 def run(report, cache):
     cache.mkdir(parents=True, exist_ok=True)
     public = uploads(LIVE_API)
     todo = {t: public[t] for t, v in report.items() if v["status"] == "missing" and v["public"]["file"]}
+    blocked = unsupported(todo)
+    for title in blocked:
+        del todo[title]
     for title, info in todo.items():
         if info["sha1"] != report[title]["public"]["file"]:
             raise ValueError(f"Changed upload: {title}")
@@ -80,6 +89,8 @@ def run(report, cache):
     if failures:
         raise SystemExit(f"Review skipped or conflicting files: {failures}")
     print(f"Verified {len(todo)} originals")
+    if blocked:
+        raise SystemExit(f"Skipped by local file extension policy: {blocked}")
 
 
 if __name__ == "__main__":
