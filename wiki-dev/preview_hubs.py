@@ -29,6 +29,9 @@ REDIRECTS = {
     title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
 }
 FILES = {
+    "NPCs/Directory": HUBS / "NPCs directory.wiki",
+    "Enemies/Directory": HUBS / "Enemies directory.wiki",
+    "Module:Erenshor/People": HUBS / "People.lua",
     "Template:Directory link": WIKI / "templates/Directory link.wiki",
     "Lost Cellar": HUBS / "Lost Cellar.wiki",
     "Blacksalt Strand": HUBS / "Blacksalt Strand.wiki",

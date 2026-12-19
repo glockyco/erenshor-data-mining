@@ -459,3 +459,22 @@
 .zg-note > div { flex: 1 1 16em; }
 .zg-note > span { flex: 0 1 17em; min-width: 0; }
 .zg-note img { max-width: 100%; height: auto; }
+
+.rd-people .people-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.9em 1.4em;}
+.rd-people .people-card {display:flex;align-items:center;gap:.8em;line-height:1.45;min-width:0;}
+.rd-people .people-card[hidden],.rd-people .people-group[hidden] {display:none;}
+.rd-people .people-card small {display:block;color:#dbd3c3;}
+.rd-people .people-card > span {width:3.5em;height:4.3em;flex:none;}
+.rd-people .people-card img {width:100%;height:100%;object-fit:contain;}
+.rd-people .people-zones {font-size:.92em;}
+.rd-people .people-zones a {color:#ebdfbe;}
+.rd-people .rd-tools select {color:inherit;background:#242323;border:1px solid #a68b51;font:inherit;padding:.45em;}
+
+@media screen and (max-width:600px) {
+ .rd-people .rd-tools input[type="search"] {flex-basis:100%;}
+ .rd-people .people-grid {grid-template-columns:1fr;}
+}
+
+.rd-people .people-letters a:not([hidden]) {display:inline-block;text-align:center;min-width:1.75em;line-height:2;font-weight:bold;}
+.rd-people .people-group h2 {scroll-margin-top:4em;}
+.rd-people .people-card small:last-child:not(:empty) {color:#b5eee5;}

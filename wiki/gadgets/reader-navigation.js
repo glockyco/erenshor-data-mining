@@ -67,6 +67,76 @@
   } );
   map.addEventListener( 'keydown', e => { if ( e.key === 'Escape' ) hide(); } );
  }
+ function people( root ) {
+  const list = root.querySelector( '.people' );
+  if ( !list ) return;
+  const npc = list.dataset.kind === 'npc';
+  const ui = tools( root, list, npc ? 'Name, zone, quest or item sold' : 'Name, zone, quest or boss loot' );
+  const filter = document.createElement( 'select' );
+  filter.setAttribute( 'aria-label', 'Role' );
+  filter.add( new Option( npc ? 'All NPCs' : 'All enemies', '' ) );
+  for ( const role of npc ? [ 'Vendor', 'Quest' ] : [ 'Boss', 'Elite', 'Quest' ] ) {
+   filter.add( new Option( role === 'Quest' ? 'Quest contacts' : role === 'Boss' ? 'Bosses' : role + 's', role ) );
+  }
+  ui.bar.append( filter );
+  const letters = list.querySelector( '.people-letters' );
+  const groups = list.querySelectorAll( '.people-group' );
+  const entries = Array.from( list.querySelectorAll( '.people-card' ), card => {
+   const hint = document.createElement( 'small' );
+   if ( window.IntersectionObserver && card.dataset.image ) card.prepend( document.createElement( 'span' ) );
+   card.lastElementChild.append( hint );
+   const fields = [ [ Array.from( card.lastElementChild.children, el => el.textContent ).join( ' ' ), '' ] ];
+   for ( const key of [ 'items', 'quests' ] ) {
+    for ( const label of JSON.parse( card.dataset[ key ] ) ) {
+     const prefix = key === 'quests' ? 'Quest' : npc ? 'Sells' : 'Drops';
+     fields.push( [ label, prefix + ' · ' + label ] );
+    }
+   }
+   return { card, hint, fields: fields.map( ( [ text, why ] ) => [ normalize( text ), why ] ) };
+  } );
+  if ( window.IntersectionObserver ) {
+   const observer = new IntersectionObserver( changes => {
+    const images = new Map();
+    for ( const change of changes ) {
+     if ( !change.isIntersecting ) continue;
+     const card = change.target;
+     observer.unobserve( card );
+     const art = card.firstElementChild;
+     if ( !images.has( card.dataset.image ) ) images.set( card.dataset.image, [] );
+     images.get( card.dataset.image ).push( art );
+     if ( images.size === 24 ) {
+      loadThumbnails( new Map( images ) );
+      images.clear();
+     }
+    }
+    if ( images.size ) loadThumbnails( images );
+   }, { rootMargin: '150px' } );
+   for ( const entry of entries ) {
+    if ( entry.card.dataset.image ) observer.observe( entry.card );
+   }
+  }
+  const empty = document.createElement( 'p' );
+  empty.textContent = 'No matches. Try a shorter name or reset the filters.';
+  list.before( empty );
+  ui.bind( () => {
+   let count = 0;
+   const words = normalize( ui.query.value ).split( ' ' );
+   for ( const { card, hint, fields } of entries ) {
+    const match = fields.find( ( [ text ] ) => words.every( word => text.includes( word ) ) );
+    card.hidden = !match || ( filter.value && !card.dataset.roles.split( ' ' ).includes( filter.value ) );
+    hint.textContent = match ? match[ 1 ] : '';
+    if ( !card.hidden ) count++;
+   }
+   groups.forEach( ( group, i ) => {
+    group.hidden = !group.querySelector( '.people-card:not([hidden])' );
+    letters.children[ i ].hidden = group.hidden;
+   } );
+   letters.hidden = count < 20;
+   ui.count.textContent = count + ( count === 1 ? ' result' : ' results' );
+   empty.hidden = count > 0;
+  } );
+ }
+
  mw.hook( 'wikipage.content' ).add( $content => {
   $content.find( '.zone-photos .lm-map' ).each( function () { landmarkMap( this ); } );
  } );
@@ -923,6 +993,7 @@
  }
  mw.hook( 'wikipage.content' ).add( $content => $content.find( '.rd' ).each( function () {
   if ( this.querySelector( '.rd-tools' ) ) return;
+  people( this );
   zones( this );
   journal( this );
  } ) );
