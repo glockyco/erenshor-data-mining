@@ -13,7 +13,7 @@ __NOTOC__
 {{Zone landmarks|Glowmere}}
 </div>
 <div class="zg-places">
-<div class="zone-shots">
+<div class="zone-shots zg-encounters">
 <div id="Oracle">[[File:Erenshor Glowmere - Approach to Ghostly Oracle.jpg|480px|alt=A blue figure between two skeletons in a field of flowers]]<div>
 <div class="zg-name">'''[[Ghostly Oracle]]'''<small>{{Coords|character:ghostly oracle}}</small></div>
 <p>A patch of flowers grows at the foot of a tree. Look for the blue figure between the skeletons.</p>

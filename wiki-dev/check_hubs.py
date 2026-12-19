@@ -60,23 +60,37 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator(".lm-map .lm-north")).to_have_count(1)
         expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
         expect(root.locator("#Gallery")).to_have_count(1)
+        expected_bosses = {
+            "The_Bonepits": ["1", "2", "3"],
+            "Port_Azure": [],
+            "Stowaway's_Step": ["3", "4"],
+            "Island_Tomb": ["1"],
+            "Hidden_Hills": ["1", "2", "3"],
+            "Glowmere_Grotto": ["1", "2"],
+        }[title]
+        headings = []
+        if n > len(expected_bosses):
+            headings.append("Landmarks")
+        if expected_bosses:
+            headings.append("Bosses")
+        expect(root.locator(".lm-key strong")).to_have_text([*headings, "Entrances"])
+        expect(root.locator(".lm-key .lm-boss span")).to_have_text(expected_bosses)
+        expect(root.locator(".lm-pin.lm-boss")).to_have_count(len(expected_bosses))
+        badges = root.evaluate("""root => {
+            const shape = (node, pseudo) => {
+                const css = getComputedStyle(node, pseudo);
+                return [css.backgroundColor, css.borderRadius];
+            };
+            return [...root.querySelectorAll(".lm-photo.lm-pin a")].map(pin => [
+                shape(pin),
+                shape(root.querySelector('.lm-key a[href="' + pin.hash + '"]').previousElementSibling),
+                shape(root.querySelector(pin.hash + " .zg-name"), "::before")
+            ]);
+        }""")
+        if any(pin != key or pin != caption for pin, key, caption in badges):
+            raise AssertionError("Mismatched map, key and caption markers")
         if title == "Stowaway's_Step":
             expect(root.locator("#Island_bosses")).to_have_count(1)
-            expect(root.locator(".lm-key strong")).to_have_text(["Landmarks", "Bosses", "Entrances"])
-            expect(root.locator(".lm-key .lm-boss span")).to_have_text(["3", "4"])
-            badges = root.evaluate("""root => {
-                const shape = (node, pseudo) => {
-                    const css = getComputedStyle(node, pseudo);
-                    return [css.backgroundColor, css.borderRadius];
-                };
-                return [...root.querySelectorAll(".lm-photo.lm-pin a")].map(pin => [
-                    shape(pin),
-                    shape(root.querySelector('.lm-key a[href="' + pin.hash + '"]').previousElementSibling),
-                    shape(root.querySelector(pin.hash + " .zg-name"), "::before")
-                ]);
-            }""")
-            if any(pin != key or pin != caption for pin, key, caption in badges):
-                raise AssertionError("Mismatched map, key and caption markers")
             if any(a == b for a, b in zip(badges[0][0], badges[2][0], strict=True)):
                 raise AssertionError("Bosses and places must differ by shape and color")
             for boss in ("Plaxitheris", "Vevillo Polter"):

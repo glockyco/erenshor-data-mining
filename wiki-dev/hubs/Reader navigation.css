@@ -334,7 +334,7 @@
 .zone-photos .lm-pin a,.zone-photos .lm-key span {display:inline-block;width:24px;height:24px;text-align:center;font:bold 14px/24px sans-serif;border-radius:50%;border:1px solid #ffeab0;background:#ffda74;color:#241e11;}
 .zone-photos .lm-pin a {position:absolute;left:-13px;top:-13px;box-shadow:0 0 0 2px #241e11,0 2px 6px #000;}
 .zone-photos .lm-pin.lm-exit a,.zone-photos .lm-key .lm-exit span {background:#143c3d;color:#bcfff2;border-color:#96ebdf;border-radius:4px;}
-.zone-photos .lm-pin.lm-boss a,.zone-photos .lm-key .lm-boss span,.zone-photos .zone-shots.zg-bosses .zg-name:before {background:#a62e35;color:#fff7e2;border-color:#ffb5a0;border-radius:4px 4px 50% 50% / 4px 4px 66% 66%;line-height:21px;}
+.zone-photos .lm-pin.lm-boss a,.zone-photos .lm-key .lm-boss span,.zone-photos .zone-shots.zg-encounters .zg-name:before {background:#a62e35;color:#fff7e2;border-color:#ffb5a0;border-radius:4px 4px 50% 50% / 4px 4px 66% 66%;line-height:21px;}
 .zone-photos .lm-pin a:hover,.zone-photos .lm-pin a:focus {background:white;color:black;outline:2px solid #fff;outline-offset:2px;}
 .zone-photos .lm-up a {top:-32px;}
 .zone-photos .lm-down a {top:6px;}

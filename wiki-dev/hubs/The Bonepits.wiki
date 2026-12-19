@@ -15,7 +15,7 @@ __NOTOC__
 {{Zone landmarks|Bonepits}}
 </div>
 <div class="zg-places">
-<div class="zone-shots">
+<div class="zone-shots zg-encounters">
 <div id="Zashlyn">[[File:Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg|480px|alt=A robed figure casting a spell between two trees]]<div>
 <div class="zg-name">'''[[Zashlyn Bloodbane]]'''<small>{{Coords|character:zashlyn bloodbane}}</small></div>
 <p>Trees grow inside the stone walls of the courtyard. Look for Zashlyn on the flagstones between them, just west of the passage to [[Willowwatch Ridge]].</p>

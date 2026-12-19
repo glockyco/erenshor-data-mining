@@ -15,7 +15,7 @@ __NOTOC__
 {{Zone landmarks|Hidden}}
 </div>
 <div class="zg-places">
-<div class="zone-shots">
+<div class="zone-shots zg-encounters">
 <div id="Gort">[[File:Erenshor Hidden - Approach to Gort.jpg|480px|alt=A skeleton on bare ground beside standing stones]]<div>
 <div class="zg-name">'''[[Gort]]'''<small>{{Coords|character:gort}}</small></div>
 <p>The grass gives way to bare earth around the stones. Gort is one of the skeletons here and can drop a [[Copper Sword]].</p>

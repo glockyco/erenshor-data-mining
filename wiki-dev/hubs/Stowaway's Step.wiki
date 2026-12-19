@@ -33,7 +33,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Island_bosses">Island bosses</h2>
-<div class="zone-shots zg-bosses">
+<div class="zone-shots zg-bosses zg-encounters">
 <div id="Vevillo_Polter">[[File:Erenshor Stowaway - Vevillo Polter.jpg|480px|alt=Vevillo in red beside a long table, a torch and stacked crates.]]<div>
 <div class="zg-name">'''[[Vevillo Polter]]'''<small>Level 4 · {{Coords|character:vevillo polter}}</small></div>
 <p>The Bandit's Lair lies near [[Treven Pines]]' shop. At the far end of the cave, Vevillo stands by a long table. Among the bandits' takings is [[Neziroth Daggerhart]]'s [[Daggerhart Ancestral Coin (Quest)|lucky coin]]. They want 300 gold for its return.</p>
