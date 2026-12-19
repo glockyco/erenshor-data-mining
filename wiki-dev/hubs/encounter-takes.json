@@ -390,28 +390,6 @@
         "sha256": "5e43c58164ca40cd0f9b1e00ac017b1439d787f40217f2bad8de328ed7089c84"
       },
       {
-        "index": 4,
-        "view": {
-          "label": "Xjeris",
-          "origin": [
-            1748.6,
-            11.78,
-            444.98
-          ],
-          "target": [
-            1724.6,
-            8.18,
-            444.98
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 43,
-          "hour": -1
-        },
-        "sha256": "1c1ec33475a10cf5e7ae7ece43b713993fde951c031f47b326d11cb57cee4184"
-      },
-      {
         "index": 5,
         "view": {
           "label": "Fernalla",
@@ -610,6 +588,39 @@
           "fillLight": 2
         },
         "sha256": "372989d7e57e9817c4a829886539369bf62901a6df7905c9b0501d070cfee659"
+      }
+    ]
+  },
+  "xjeris": {
+    "scene": "PlaneOfFernalla",
+    "landing": [
+      41.0,
+      22.0,
+      25.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 5,
+        "view": {
+          "label": "Xjeris and the blue mushrooms 6",
+          "origin": [
+            1701.217,
+            14.18,
+            431.48
+          ],
+          "target": [
+            1724.6,
+            8.98,
+            444.98
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 41,
+          "hour": -1
+        },
+        "sha256": "bd9c1ee7e0e96203bb1e7bf69898c2f6643aa89e2887b8c0542d1b954e402767"
       }
     ]
   }
