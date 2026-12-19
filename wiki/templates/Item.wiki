@@ -57,7 +57,7 @@
     <data source="sell"><label>Sell</label></data>
     <data source="guaranteeddrops"><label>Provides one of</label></data>
     <data source="droprates"><label>Overall Item Chances</label></data>
-    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[:Category:Items|All items]]{{#if:{{{slot|}}}|&nbsp;· [[Item Quality|Item quality]]}}</default></data>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[:Category:Items|All items]]{{#if:{{{slot|}}}|&nbsp;· [[Item Quality|Item quality]]}}}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Items]]}}</includeonly><noinclude>
 == Template:Item ==
 

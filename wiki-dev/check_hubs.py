@@ -226,7 +226,11 @@ def journeys(page: Page, width: int) -> None:
     expect(reward).to_contain_text("Braided Belt")
     reward.locator(".jr-name a").first.click()
     expect(page.locator("aside.portable-infobox").first).to_contain_text("All quests")
-    page.goto("/index.php/Category:Items")
+    page.locator("aside.portable-infobox").first.get_by_role("link", name="Braided Belt", exact=True).first.click()
+    belt = page.locator("aside.portable-infobox").first
+    expect(belt).not_to_contain_text("{{#")
+    expect(belt).to_contain_text("Alice Hewer's Necklace")
+    belt.get_by_role("link", name="All items", exact=True).click()
     field = page.locator(".ix-query")
     field.fill("ar")
     expect(page.locator(".ix-option").first).to_be_visible()
