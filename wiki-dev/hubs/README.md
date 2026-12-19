@@ -114,6 +114,15 @@ Read the encounter section in one pass. If a sentence only explains what a playe
 
 Use `Template:Community map` inside zg-chart after Zone landmarks when the original map adds a useful perspective. Preserve its anchor, identify the map’s own key and check both the thumbnail and title against the original file page.
 
+### Check the links a reader will need
+
+- Start from a search result. The opening should offer one ordinary link to its directory. Zone overview supplies “← All zones” below the page title. Leave nearby destinations at the foot of the article. Keep the link independent of browser history and JavaScript.
+- Read each encounter as if you had just arrived at its map anchor. Link the first useful mention of a character, place or quest in that passage. Link to a local anchor for directions and to the article for the subject itself. Skip repeated names within the paragraph. Keep quotations intact.
+- Use `{{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}` for named items. Check the icon, display name, destination and preview. Compare sibling drops, parts and numbered pages together. If the item and quest have similar names, open both. Use the picker’s stable key for ambiguous items.
+- Run `python wiki-dev/check_zone_coverage.py --inventory` against the matching export. It flags plain links to item titles. It cannot catch an unlinked phrase such as “the fourth passage”. Read the drops and quest objectives side by side, including alternate sources, rare replacements and existing inventory restrictions.
+- Check keyboard focus, hover and a direct tap. Keep the icon with the first word. Confirm the item can still be opened without previews. Scope photograph styles and photo counts to file links so inline icons never count as a photographed stop.
+- Read directions from every usable arrival. Compare incoming landing positions with outbound triggers. Name the door, wing or landmark before giving a turn. Record when a route is inferred from coordinates and still needs a playthrough.
+
 ### Choosing landmarks
 
 Mark something if a player can recognize it on arrival and would use it to orient themselves, find a destination or make a route decision. Include usable entrances, distinctive encounters, gathering places, important services, concealed passages and unusual interactions selectively. A view can establish the character of a zone without earning a marker. Common spawns, every quest giver and individual drops belong in their directories.
@@ -148,7 +157,7 @@ Review the whole page at desktop and phone widths. Follow the journal link into 
 
 The retake root also contains an encounters directory. Each batch in [encounter-takes.json](encounter-takes.json) names a subdirectory under encounters containing the scene directory with plan.json, result.jsonl and the numbered PNGs. Keep unused frames in their original positions. Indexes start at zero. The importer checks the scene, camera, selected PNG digest and recorded fill light. Use a fresh directory, a new filename and a new review for replacements. Keep game captures and saves outside Git.
 
-For the event, record the character's phase before shooting. The reviewed island captures use an isolated copy with Seeing the Truth, Find The Hider, Warming the Isle and Changing the Lighthouse completed. The Abomination capture uses both flames. Use a disposable profile only. Exit the game before restoring it. The capture manifest describes cameras and does not change quest progress. Supplemental light was used for Pamia, Oarik, Elwio, Nazura, Darkwarden Ilyth and Fearantula. Fearantula is a silhouette, best recognized against the ground. Keep this distinction in photo credits before release.
+For the event, record the character's phase before shooting. The reviewed island captures use an isolated copy with Seeing the Truth, Find The Hider, Warming the Isle and Changing the Lighthouse completed. The Abomination capture uses both flames. Use a disposable profile only. Exit the game before restoring it. The capture manifest describes cameras and does not change quest progress. For lighting credits check each selected view’s fillLight in the manifest, including the updated Island Tomb interiors, Crypt Guardian and Darkwarden Ilyth. Fearantula is a silhouette, best recognized against the ground. Keep this distinction in photo credits before release.
 
 Use a separate zg-encounters block for each wing, preserving map order across blocks. Put access requirements in the wing introduction. Check return links at phone width and ensure a sticky map releases before Quests. Put each resident under a meaningful role, condition or location. Use one Zone inhabitant per entry inside zg-residents. Add a short verified cue where it helps distinguish similar portraits. This is a selection of recognizable inhabitants, not a census of every spawned effect or summoned minion. Preserve older links and check the matching render files.
 

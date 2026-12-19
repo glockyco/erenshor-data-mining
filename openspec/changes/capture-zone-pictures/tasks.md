@@ -14,7 +14,9 @@
 
 Use the outer wall, lighthouse, valley and harbor to establish the settings. Keep the guards and the approach to Wyland for the two dungeon openings. Keep the willow for the raid and the autumn landscape for the event. The existing Vitheos Rest.png reads better at small size than Hall of pillars. The woodland shot labeled The mausoleum does not establish that location. Keep both candidates out of the articles. Preserve hand-drawn route maps and the three event phases independently of the opening view.
 
-The [encounter selection](../../../wiki-dev/hubs/encounter-takes.json) adds 20 locally reviewed boss photographs for Vitheo’s Rest, the Plane of the Willow and Shivering Step. The [runbook](../../../wiki-dev/hubs/README.md#encounter-and-inhabitant-review) records phase requirements and the six views using supplemental light. Recheck dark thumbnails on physical displays before publication.
+The [encounter selection](../../../wiki-dev/hubs/encounter-takes.json) adds 20 locally reviewed boss photographs for Vitheo’s Rest, the Plane of the Willow and Shivering Step. The [runbook](../../../wiki-dev/hubs/README.md#encounter-and-inhabitant-review) records phase requirements and how to identify supplemental light in the manifest. Recheck dark thumbnails on physical displays before publication.
+
+The current encounter manifest also selects new views of Mourning, Woe, the ritual chamber, the Crypt Guardian and Darkwarden Ilyth. The superseded Island Tomb plans are archived. Keep the original Fearantula silhouette until a clearer shot shows the actual event spawn.
 
 ### Port Azure and the surrounding routes
 

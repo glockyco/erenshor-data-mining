@@ -25,3 +25,5 @@
 - [x] 3.3 Add the Brake, Strand and cellar, including north-up maps, reviewed photographs, Journal links and community map access.
 - [x] 3.4 Restore inhabitants on the original six and check all twelve rosters against eligible spawns. Test expanded and script-free groups.
 - [ ] 3.5 Review the remaining 36 scenes in connected groups. Track shared articles and phase variants separately.
+- [x] 3.6 Add direct access to Explorer from each illustrated opening and review related item destinations and numbered drops across the twelve articles.
+- [ ] 3.7 Trial the parent link on an item and a quest. Check direct arrivals, long titles, touch targets and the return to each directory before extending the convention.
