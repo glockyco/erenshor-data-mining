@@ -101,6 +101,11 @@ end
 local function navigation(frame, scene, settings)
 	local zones = mw.loadData("Module:Erenshor/Data/Zones")
 	local current = "zone:" .. string.lower(scene)
+	if scene == "article" then
+		local keys = Link.pageKeys("zone", mw.title.getCurrentTitle().prefixedText)
+		-- Shared articles have different exits by phase. Never imply a combined route.
+		current = #keys == 1 and keys[1] or nil
+	end
 	local destinations, seen = {}, {}
 	for _, row in ipairs(zones[current] or {}) do
 		local dest = row.type == "connection" and row.destination

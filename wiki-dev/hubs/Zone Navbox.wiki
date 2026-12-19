@@ -1,0 +1,4 @@
+<includeonly><templatestyles src="Reader navigation/styles.css" />
+{{Zone directory|connections=article}}</includeonly><noinclude>
+Use <code><nowiki>{{Zone Navbox}}</nowiki></code> after the article. The footer lists the current zone’s connections and links to [[Zones]]. On pages shared by several scenes, give each scene its own routes in the article. The shared footer provides directory links only.
+</noinclude>

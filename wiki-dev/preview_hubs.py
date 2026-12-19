@@ -55,6 +55,7 @@ FILES = {
     "Classes/Directory": HUBS / "Class directory.wiki",
     "MediaWiki:Gadget-reader-navigation.js": WIKI / "gadgets/reader-navigation.js",
     "Module:Erenshor/ZoneDirectory": HUBS / "ZoneDirectory.lua",
+    "Template:Zone Navbox": HUBS / "Zone Navbox.wiki",
     "Template:Zone directory": HUBS / "Zone directory.wiki",
     "Template:Reader navigation/styles.css": HUBS / "Reader navigation.css",
     "Template:ItemTooltip": WIKI / "templates/ItemTooltip.wiki",
