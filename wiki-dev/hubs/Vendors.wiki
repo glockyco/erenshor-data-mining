@@ -1,9 +1,19 @@
 __NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
-In [[Port Azure]], [[Brian Meshley]] sells weapons and [[Violet Smithfield]] sells armor. To find a particular item, [[NPCs#Vendors|search merchants]] by the item's name. Some merchandise only appears after a quest.
+[[NPCs|← All NPCs]]
 
-'''Other services''' · [[NPCs#Bankers|Bankers]] store items in the [[Bank]]. [[NPCs#Brokers|Auction brokers]] handle trades with simulated players through the [[Auction House]].
-
+<div class="rd-paths">
+<div>
+[[File:Prestigio Valusha render.png|90x105px|link=Prestigio Valusha|alt=Prestigio Valusha]]
+<div><strong>[[Bank|Banking]]</strong>
+Leave spare gear with [[Prestigio Valusha]] at the [[Port Azure#Bank wagon|bank wagon]] and collect it from any [[NPCs#Bankers|banker]].</div></div>
+<div>
+[[File:Thella Steepleton render.png|90x105px|link=Thella Steepleton|alt=Thella Steepleton]]
+<div><strong>[[Auction House]]</strong>
+List items for [[Simulated Players|simulated players]] with [[Thella Steepleton]] in [[Port Azure#Auction house|Port Azure]] or find another [[NPCs#Brokers|broker]].</div></div>
+</div>
 == Services by zone ==
+[[NPCs#Vendors|Search by item]] if you know what you need. Some merchants only offer certain goods after a quest.
+
 {{#invoke:Erenshor/People|services}}
 [[Category:Vendors]]

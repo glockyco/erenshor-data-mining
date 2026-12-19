@@ -254,7 +254,8 @@ function p.services()
 			local job = services[page] or area.specialty
 			if job then
 				areas[zone] = areas[zone] or {}
-				areas[zone][page] = job == "Broker" and "Auction broker" or job
+				areas[zone][page] =
+					{ job = job == "Broker" and "Auction broker" or job, image = entry.image }
 			end
 		end
 	end
@@ -266,7 +267,16 @@ function p.services()
 		end
 		group:tag("h3"):attr("id", zone:gsub(" ", "_")):wikitext("[[" .. zone .. "]]")
 		for _, page in ipairs(sorted(areas[zone])) do
-			group:tag("div"):wikitext("[[" .. page .. "]] · " .. mw.text.nowiki(areas[zone][page]))
+			local service = areas[zone][page]
+			local person = group:tag("div")
+			if service.image then
+				person:tag("span"):wikitext("[[File:" .. service.image .. "|40x50px|link=|alt=]]")
+			end
+			person
+				:tag("div")
+				:wikitext("[[" .. page .. "]]")
+				:tag("small")
+				:wikitext(mw.text.nowiki(service.job))
 		end
 	end
 	return tostring(root)
