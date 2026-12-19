@@ -132,3 +132,8 @@ def test_roster_keeps_gaps_and_associates_chances_with_the_correct_range() -> No
     rows = build_zone_roster_rows(spawns)["zone:lake"]
     assert [(r["levelMin"], r["levelMax"], r["chanceMin"]) for r in rows] == [(20, 25, 25), (29, 31, 5)]
     assert build_zone_roster_rows(list(reversed(spawns)))["zone:lake"] == rows
+
+
+def test_roster_preserves_specialties_of_different_merchant_copies() -> None:
+    rows = build_zone_roster_rows([_spawn(tier="npc", specialty=s) for s in ("Armor", "Fishing", None)])["zone:lake"]
+    assert {row.get("specialty") for row in rows} == {"Armor", "Fishing", None}

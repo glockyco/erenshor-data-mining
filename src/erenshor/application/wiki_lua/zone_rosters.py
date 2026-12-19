@@ -22,6 +22,7 @@ ZONE_ROSTERS = DataView(
             "The canonical character key for this wiki page and encounter tier. "
             "Copies sharing a page contribute their ranges and conditions.",
         ),
+        ViewField("specialty", "text", "Merchant specialty from the vendor nameplate.", optional=True),
         ViewField("tier", "text", "The encounter tier: enemy, elite, boss, npc, or chest."),
         ViewField(
             "levelMin", "integer", "Lowest possible level, including spawn modifiers and NPC initialization variance."
@@ -63,7 +64,7 @@ class ZoneRosterRepository(Protocol):
 def build_zone_roster_rows(spawns: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
     """Fold copies with the same conditions, keeping different conditions as alternative rows."""
     groups: defaultdict[tuple[object, ...], list[dict[str, object]]] = defaultdict(list)
-    condition_fields = ("script", "furniture", "quest", "triggerItem", "protector")
+    condition_fields = ("specialty", "script", "furniture", "quest", "triggerItem", "protector")
 
     def bounds(spawn: dict[str, object]) -> tuple[int, int]:
         level = int(str(spawn["level"])) + int(str(spawn.get("levelMod", 0)))

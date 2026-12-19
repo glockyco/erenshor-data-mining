@@ -160,6 +160,7 @@ class CharacterRepository(BaseRepository[Character]):
                 GROUP BY c.wiki_page_name, c.encounter_tier
             )
             SELECT cs.zone_stable_key AS zone, page_rep.stable_key AS character, c.encounter_tier AS tier,
+                   CASE WHEN c.is_vendor = 1 THEN NULLIF(TRIM(c.vendor_desc), '') END AS specialty,
                    c.level, COALESCE(cs.level_mod, 0) AS levelMod,
                    COALESCE(c.group_encounter, 0) AS "group",
                    COALESCE(c.level_scales_with_player, 0) AS scales,
