@@ -33,3 +33,10 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 2. Run the [coverage checks](README.md) against the current export and compare [reviewed stops](reviewed-stops.json). Check each usable exit before cropping, including separate doors into the same zone. Review unlock conditions independently. Keep markers for useful decisions and destinations.
 3. Review the entire rendered page at phone, intermediate and desktop widths. Check contrast, front views, unobstructed framing, redundant imagery, first useful links and numbered drops. Follow a quest to a character, place and reward and back. Test the map by touch and keyboard and confirm the static alternative.
 4. Recheck dependencies and parser limits, including Journal Lua memory (about 40% in the last sample). Save the reviewed revision plan and rerun after applying. Record unresolved issues here before moving on. Equipment guides remain with their contributors.
+
+## Character reference follow-up
+
+1. Capture the actual Consider response with the game UI visible. Match the ring, log and explanation to one encounter.
+2. Trace quest and kill standing changes to their source records. Present both sides of any trade on individual faction pages and preserve authored lore.
+3. Illustrate rare and shared spawn points with verified encounters and routes to the relevant guides.
+4. Review the journey from each directory to individual characters, their locations and back. Check short and long articles on phones and desktop before expanding the scene queue.
