@@ -11,14 +11,25 @@ Use the repository development environment and run from the project root. Start 
 The full preview needs a coherent game export (including Links, Zones and Quests), the shared modules and templates, the wiki.gg skin approximation and the original wiki files. Include zone maps and thumbnails, class icons, item icons and the articles used by `check_hubs.py`. Use the wiki-dev mirror workflow for missing public revisions and files, preserving attribution. Never overwrite local drafts with a bulk refresh.
 
 ```sh
+# Supply the three capture directories described under Zone article photographs.
+python wiki-dev/seed_hub_assets.py --pilot "$PILOT" --landmarks "$LANDMARKS" --field "$FIELD"
+# On a fresh mirror, review the missing names and repeat with --apply.
+python wiki-dev/check_quest_areas.py
 snapshot_dir=$(mktemp -d)
 python wiki-dev/preview_hubs.py plan "$snapshot_dir/preview.json"
 # Inspect the before and after text and the recorded base revisions.
 python wiki-dev/preview_hubs.py apply "$snapshot_dir/preview.json"
 python wiki-dev/preview_hubs.py plan "$snapshot_dir/check.json"
+python wiki-dev/check_hub_dependencies.py
 python wiki-dev/check_hubs.py
 python wiki-dev/parity_check.py
 ```
+
+The asset check regenerates maps and photos in temporary storage and compares upload hashes. It needs the main game export, map gallery, zoom 1 tiles, a compatible Pillow version and the original capture folders. A conflict stops the batch before upload. A failed transfer can be resumed by rerunning the check. Page rollback does not remove uploads.
+
+The Journal check uses TemplateSandbox on the populated mirror. The apply step also validates the planned QuestList and Quest areas together before writing. Fix the source and prepare a fresh plan if the check reports a fault. Rollback remains available. The dependency audit checks pages, actual transclusions, files, parser headroom and gadget registration. It reports missing article links for review separately from missing dependencies. Investigate any resource reaching 80% of its local limit and check actual host budgets separately.
+
+For partially generated articles, passages.json contains only reviewed before and after text. Keep each anchor unique. If the passage has changed, compare revisions and edit the pair before planning. Preserve dialogue and bot-owned fields. Full-page drafts still require manual comparison against current revisions.
 
 The second plan should have zero changes. The parity check needs the captured baseline described in the parent README. Use `--port` for another local stack with the hub scripts. The Playwright check exercises desktop, touch and static navigation, including real article destinations. A changed export may require updating its representative examples.
 
@@ -72,7 +83,7 @@ Open `/index.php/Zones` for Explorer. Run `python wiki-dev/seed_reader_maps.py` 
 
 Keep the overview in `Template:Zone photograph` so Explorer, the Journal and the article use the same picture. Put additional views on the article only. Choose a recognizable landmark for each task. Check camera targets against `wiki_character_spawns`, verify the visible scene at full size and confirm directions and dialogue in the quest walkthrough. A spawn point alone cannot establish an entrance or a route.
 
-Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overview batch and `python wiki-dev/seed_landscapes.py --landmarks LANDMARK_DIRECTORY` for the article photographs. For the next batch run `python wiki-dev/seed_landscapes.py --field FIELD_DIRECTORY` with Tutorial, Hidden and Glowmere. Each batch contains scene folders with plan.json, result.jsonl and numbered PNG originals. Use the reviewed labels and order in seed_landscapes.py. The seeder checks the hashes before uploading to wiki-dev. Preview the five articles with preview_hubs.py and check both widths and image links with check_hubs.py.
+Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overview batch and `python wiki-dev/seed_landscapes.py --landmarks LANDMARK_DIRECTORY` for the article photographs. For the next batch run `python wiki-dev/seed_landscapes.py --field FIELD_DIRECTORY` with Tutorial, Hidden and Glowmere. Each batch contains scene folders with plan.json, result.jsonl and numbered PNG originals. Use the reviewed labels and order in seed_landscapes.py. The seeder checks the hashes before uploading to wiki-dev. Preview the six articles with preview_hubs.py and check both widths and image links with check_hubs.py.
 
 ### Annotated zone maps
 
@@ -86,7 +97,7 @@ Run check_hubs.py to check targets and marker spacing. Verify each photo jump wi
 
 ### Reviewing a zone article
 
-The five pilot articles use `Template:Zone overview` for the opening photograph, a brief introduction and navigation. Establish the place first. Use a short quotation from a resident when it adds a perspective the narrator cannot supply. Verify dialogue against the speaker’s placement and credit the speaker. See [the source notes](zone-sources.md) for the pilot articles.
+The six pilot articles use `Template:Zone overview` for the opening photograph, a brief introduction and navigation. Establish the place first. Use a short quotation from a resident when it adds a perspective the narrator cannot supply. Verify dialogue against the speaker’s placement and credit the speaker. See [the source notes](zone-sources.md) for the pilot articles.
 
 Let the setting determine which sections follow. Stowaway’s Step gives its two island bosses a separate spread. Port Azure discusses the people inside the walls and distinguishes city encounters from the dungeons below. Keep puzzle solutions in the linked walkthroughs. Where a local quest section exists, use it for a few representative paths and link directly to the relevant Quest Journal area.
 
