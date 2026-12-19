@@ -12,21 +12,21 @@
       "sun": false,
       "views": [
         {
-          "label": "Skeleton Captain by torchlight",
+          "label": "Captain and skeleton guards",
           "origin": [
-            29,
-            71,
-            439
+            46,
+            70,
+            431
           ],
           "target": [
             36.45,
-            69.65,
+            69.6,
             435
           ],
           "approach": 0,
           "height": 0,
           "width": 3840,
-          "fov": 43,
+          "fov": 40,
           "hour": -1
         }
       ],

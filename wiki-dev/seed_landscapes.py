@@ -27,7 +27,7 @@ BOSSES = {
     ],
 }
 
-RETAKES = {"Bonepits": ["Skeleton Captain by torchlight"]}
+RETAKES = {"Bonepits": ["Captain and skeleton guards"]}
 
 LANDMARKS = {
     "Azure": ["Dig site", "Captain Kilkay", "Market stall", "Lighthouse walk"],
