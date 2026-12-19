@@ -24,7 +24,7 @@ Seaslimed Bracelet (Quest)
 Clearing the Bonepits
 Willow Seeds
 Willow Soil (Quest)
-|zone:hidden;Hidden Hills.png
+|zone:hidden;{{Zone photograph|Hidden}}
 A Missing Person
 Samuel's Note
 A Necromancer's Book

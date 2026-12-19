@@ -10,6 +10,10 @@ from PIL import Image
 from seed_reader_maps import upload
 
 PILOT = {
+    "Hidden": ["The valley", "Winding river", "Autumn canopy"],
+    "Glowmere": ["Pirate harbor", "The docks", "Ghost ship"],
+    "PlaneOfFernalla": ["The great willow", "River crossing", "Rocky path"],
+    "Bonepits": ["Skeleton guards", "Apparition", "Hidden courtyard"],
     "Azure": ["Over the rooftops", "Evening harbor", "The outer wall"],
     "Stowaway": ["Arrival by sea", "Lighthouse at dusk", "The pier"],
 }
@@ -21,16 +25,36 @@ LANDMARKS = {
 }
 
 
-def seed(directory: Path, port: int, photos: dict[str, list[str]] = PILOT) -> None:
+# Index and caption within the verified camera batch. Preserve original ordering.
+FIELD = {
+    "Tutorial": [(0, "Approach to Ghost of Wyland Sercher"), (1, "Approach to Failed Cremation")],
+    "Hidden": [
+        (0, "Approach to Gort"),
+        (1, "Approach to Priel Lieutenant Bovo"),
+        (2, "Approach to Priel Lieutenant Lance"),
+    ],
+    "Glowmere": [(1, "Approach to Ghostly Oracle"), (2, "Approach to Martin the Shipwright")],
+}
+
+
+def seed(directory: Path, port: int, photos: dict[str, list[str]] | None = PILOT) -> None:
     with TemporaryDirectory() as temp:
         sources = {}
-        for scene, labels in photos.items():
+        batches = FIELD if photos is None else {k: list(enumerate(v)) for k, v in photos.items()}
+        for scene, selection in batches.items():
             folder = directory / scene
             plan = json.loads((folder / "plan.json").read_text())
             results = [json.loads(line) for line in (folder / "result.jsonl").read_text().splitlines()]
-            if plan["scene"] != scene or [v.get("label") for v in plan["views"]] != labels:
+            if (
+                plan["scene"] != scene
+                or not results
+                or results[-1]["type"] != "views_complete"
+                or results[-1]["cancelled"]
+            ):
                 raise ValueError(f"Unexpected photograph batch for {scene}")
-            for i, label in enumerate(labels):
+            for i, label in selection:
+                if plan["views"][i]["label"] != label or results[i]["type"] != "view_saved":
+                    raise ValueError(f"Unexpected photograph at {scene}/{i}")
                 original = folder / f"{i:02}.png"
                 if hashlib.sha256(original.read_bytes()).hexdigest() != results[i]["sha256"]:
                     raise ValueError(f"Changed original {original}")
@@ -46,6 +70,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--port", default=8088, type=int)
-    parser.add_argument("--landmarks", action="store_true", help="Use the eight zone article views")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--field", action="store_true", help="Use the Tomb, Hills and Grotto batch")
+    group.add_argument("--landmarks", action="store_true", help="Use the eight zone article views")
     args = parser.parse_args()
-    seed(args.directory, args.port, LANDMARKS if args.landmarks else PILOT)
+    seed(args.directory, args.port, LANDMARKS if args.landmarks else None if args.field else PILOT)
