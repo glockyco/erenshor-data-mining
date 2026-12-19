@@ -81,3 +81,10 @@ $wgDefaultUserOptions['usecodemirror'] = 1;
 # Legacy Vector is not responsive by default, which squeezes the local content
 # column to ~198px at a 390px viewport and makes mobile preview meaningless.
 $wgVectorResponsive = true;
+
+# Vector 1.43 registers the legacy skin separately from Vector 2022.
+# Set its native option after skin registration, before SkinFactory reads it.
+$wgHooks['SetupAfterCache'][] = static function () {
+    global $wgValidSkinNames;
+    $wgValidSkinNames['vector']['args'][0]['responsive'] = true;
+};
