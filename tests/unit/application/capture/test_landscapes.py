@@ -23,6 +23,12 @@ def test_landings_share_one_view_and_preserve_boss_approaches():
     assert plan["landing"] == [5, 0, 3]
     assert sum(v["label"] == "Arrival" for v in plan["views"]) == 6
     assert [v["approach"] for v in plan["views"] if v["label"] == "Approach to Guard"] == [18, 55]
+    db.execute("INSERT INTO characters VALUES ('other','boss','Alternate')")
+    db.execute("INSERT INTO wiki_character_spawns VALUES ('A','other',80,6,3),('A','who',80,7,3)")
+    views = [v for v in plan_zone(db, "A")["views"] if v["approach"]]
+    assert len(views) == 4
+    assert {v["label"] for v in views if v["target"][1] == 6} == {"Approach to Alternate / Guard"}
+    assert {v["label"] for v in views if v["target"][1] == 7} == {"Approach to Guard"}
     with pytest.raises(ValueError, match="landing"):
         plan_zone(db, "Missing")
     db.close()

@@ -67,10 +67,16 @@ def plan_zone(db: sqlite3.Connection, scene: str) -> dict[str, Any]:
     for x, y, z, _ in arrivals:
         for h in (1.65, 32, 72) if sun else (1.65, 8):
             add("Arrival", [x, y, z], center, h)
+    # Multiple encounters can use exactly the same spawn point. Keep all candidates
+    # in the plan without spending the view budget on identical camera paths.
+    approaches: dict[tuple[float, float, float], set[str]] = {}
     for x, y, z, tier, name in actors:
         if tier == "boss":
-            for distance in (18, 55):
-                add(f"Approach to {name}", landing, [x, y, z], distance * 0.32 if sun else 4, distance)
+            approaches.setdefault((x, y, z), set()).add(name)
+    for position, names in approaches.items():
+        label = "Approach to " + " / ".join(sorted(names))
+        for distance in (18, 55):
+            add(label, landing, list(position), distance * 0.32 if sun else 4, distance)
     x, y, z = center
     radius = min(490 if sun else 100, max(12, max(math.hypot(a[0] - x, a[2] - z) for a in actors) * 0.6))
     for i in range(6):
