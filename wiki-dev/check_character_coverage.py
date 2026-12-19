@@ -5,6 +5,7 @@ import html
 import json
 import re
 import sqlite3
+from html.parser import HTMLParser
 from pathlib import Path
 
 import httpx
@@ -12,6 +13,31 @@ from preview_hubs import ROOT, api_response, call
 
 from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.characters import CharacterRepository
+
+
+class RosterLinks(HTMLParser):
+    """Read the character heading in each card, excluding guides and zones."""
+
+    def __init__(self):
+        super().__init__()
+        self.entries = []
+        self.depth = 0
+        self.heading = False
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "div" and (self.depth or "people-card" in attributes.get("class", "").split()):
+            self.depth += 1
+        if tag == "strong" and self.depth:
+            self.heading = True
+        if tag == "a" and self.heading:
+            self.entries.append(attributes["title"])
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.depth:
+            self.depth -= 1
+        if tag == "strong":
+            self.heading = False
 
 
 def members(client, category):
@@ -55,7 +81,10 @@ def main():
             print("Legacy vendor links", len(old))
         for page, cat, tiers in [("NPCs", "Characters", {"npc"}), ("Enemies", "Enemies", {"enemy", "boss", "elite"})]:
             markup = call(client, "parse", page=page, prop="text")["text"]
-            entries = [html.unescape(t) for t in re.findall(r'<strong><a [^>]+title="([^"]+)"', markup)]
+            links = RosterLinks()
+            links.feed(markup)
+            links.close()
+            entries = links.entries
             expected = {names[r["character"]] for r in rows if r["tier"] in tiers}
             actual = set(entries)
             if not expected or actual != expected or len(entries) != len(actual):

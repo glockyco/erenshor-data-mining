@@ -1,6 +1,42 @@
 """Exercise directory filters, ordinary links, lazy portraits and small viewports in wiki-dev."""
 
+import sqlite3
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
+
+
+def check_references(browser):
+    path = Path(__file__).resolve().parents[1] / "variants/main/erenshor-main.sqlite"
+    with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
+        standings = dict(db.execute("SELECT wiki_page_name, default_value FROM factions WHERE is_wiki_generated=1"))
+    for width in (320, 1440):
+        page = browser.new_page(
+            viewport={"width": width, "height": 920}, base_url="http://localhost:8088", java_script_enabled=False
+        )
+        for title in ("Factions", "Consider", "Vendors", "Enemy_mechanics", "Global_drops"):
+            page.goto("/index.php/" + title)
+            root = page.locator("#mw-content-text .mw-parser-output").first
+            expect(root.locator(".new,.error")).to_have_count(0)
+            assert root.evaluate("e=>e.scrollWidth<=e.clientWidth+1"), (title, width)
+            if title == "Factions":
+                entries = root.locator(".rd-factions > div > div").evaluate_all("""rows=>rows.map(r=>[
+                   r.querySelector('a')?.title || r.querySelector('span').textContent,
+                   Number(r.querySelector('b').textContent.replace('\u2212','-'))])""")
+                assert len(entries) == len(standings) and dict(entries) == standings, entries
+            elif title == "Consider":
+                colors = root.locator(".rd-swatch").evaluate_all(
+                    "els=>els.map(el=>getComputedStyle(el).backgroundColor)"
+                )
+                assert len(set(colors)) == 8 and "rgba(0, 0, 0, 0)" not in colors
+            elif title == "Vendors":
+                assert root.locator(".people-services img").count() >= 50
+                assert root.locator(".service-jumps a").evaluate_all("""links=>links.length>0 && links.every(a=>{
+                    const heading = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+                    return heading && heading.textContent===a.textContent;
+                })""")
+        page.close()
+    print("PASS static reference pages and starting standings")
 
 
 def main():
@@ -99,6 +135,7 @@ def main():
                 expect(direct.locator("#Global_Drops")).to_be_in_viewport()
                 direct.close()
             print("PASS", title, count)
+        check_references(browser)
         browser.close()
 
 
