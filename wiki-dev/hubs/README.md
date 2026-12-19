@@ -131,3 +131,11 @@ Keep photographed entries in the same order as the numbered map links, even acro
 At the end, `{{Zone directory|connections=Azure}}` or `{{Zone directory|connections=Stowaway}}` lists linked destinations from the zone export. This includes gated routes. Multiple entrances to one place share a single footer link. The four directory shortcuts point to the existing Explorer sections.
 
 Review the whole page at desktop and phone widths. Follow the journal link into the correct zone, return to the article, and use All zones to find it again in Explorer. Check that the selected overview photo matches in all three views.
+
+### Encounter and inhabitant review
+
+The retake root also contains an encounters directory. Each batch in [encounter-takes.json](encounter-takes.json) names a subdirectory under encounters containing the scene directory with plan.json, result.jsonl and the numbered PNGs. Keep unused frames in their original positions. Indexes start at zero. The importer checks the scene, camera, selected PNG digest and recorded fill light. Use a fresh directory, a new filename and a new review for replacements. Keep game captures and saves outside Git.
+
+For the event, record the character's phase before shooting. The reviewed island captures use an isolated copy with Seeing the Truth, Find The Hider, Warming the Isle and Changing the Lighthouse completed. The Abomination capture uses both flames. Use a disposable profile only. Exit the game before restoring it. The capture manifest describes cameras and does not change quest progress. Supplemental light was used for Pamia, Oarik, Elwio, Nazura, Darkwarden Ilyth and Fearantula. Fearantula is a silhouette, best recognized against the ground. Keep this distinction in photo credits before release.
+
+Use a separate zg-encounters block for each wing, preserving map order across blocks. Put access requirements in the wing introduction. Check return links at phone width and ensure a sticky map releases before Quests. Put each resident under a meaningful role, condition or location. Use one Zone inhabitant per entry inside zg-residents. Add a short verified cue where it helps distinguish similar portraits. This is a selection of recognizable inhabitants, not a census of every spawned effect or summoned minion. Preserve older links and check the matching render files.
