@@ -8,7 +8,7 @@
 <div class="ew-main">
 <div class="ew-feature ew-zones"><div class="ew-piece">[[File:ErenshorMap.jpg|960px|link=|alt=]]</div><h2>[[Zones]]</h2><div class="ew-path">[[Zones#Outdoor Zones|Outdoors]] [[Zones#Dungeons|Dungeons]] [https://erenshor.compendiums.org/map Interactive map]</div></div>
 <div class="ew-feature ew-gear"><div class="ew-piece">[[File:Aetherial Hood icon.png|150px|link=|alt=]][[File:Abyssal Plate icon.png|150px|link=|alt=]]</div><h2>[[:Category:Items|Items &amp; equipment]]</h2><div class="ew-path">[[Weapons]] [[Armor]] [[Item Quality|Item quality]]</div></div>
-<div class="ew-feature ew-quests"><div class="ew-piece">[[File:Quests.png|150px|link=|alt=]][[File:Ancient Braxonian Key icon.png|150px|link=|alt=]]</div><h2>[[Quests]]</h2><div class="ew-path">[[Quests#List_of_Quests|By zone]] [[Quest Items|Quest items]]</div></div>
+<div class="ew-feature ew-quests"><div class="ew-piece">[[File:Quests.png|150px|link=|alt=]][[File:Ancient Braxonian Key icon.png|150px|link=|alt=]]</div><h2>[[Quests]]</h2><div class="ew-path">[[Quests#By_zone|By zone]] [[Quest Items|Quest items]]</div></div>
 </div>
 <div class="ew-head"><h2>[[Classes]]</h2><span>[[Classes|Compare all seven →]]</span></div>
 <div class="ew-classes">

@@ -196,7 +196,20 @@ def journal(page: Page) -> None:
     page.locator(".jr .rd-nav a").first.click()
     expect(panels).to_have_count(0)
     expect(region).to_be_hidden()
-    print("PASS journal")
+    all_rows = page.locator(".jr-row").count()
+    page.locator(".rd-nav").get_by_text("All quests", exact=True).click()
+    expect(rows).to_have_count(all_rows)
+    expect(panels).to_have_count(page.locator(".jr-panel").count())
+    page.reload()
+    expect(rows).to_have_count(all_rows)
+    field.fill("braided belt")
+    expect(rows.first).to_contain_text("Alice Hewer")
+    page.locator(".jr-tools button").click()
+    expect(rows).to_have_count(all_rows)
+    page.locator(".rd-nav").get_by_text("By zone", exact=True).click()
+    expect(panels).to_have_count(0)
+    expect(page.locator(".jr-areas")).to_be_visible()
+    print("PASS journal", all_rows, "listings")
 
 
 def journeys(page: Page, width: int) -> None:

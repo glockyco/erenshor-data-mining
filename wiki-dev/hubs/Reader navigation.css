@@ -152,7 +152,7 @@
 .rd .jr-tools output {min-width:5.7em;text-align:right;}
 .rd .jr-anchor,.rd .jr-panel h2 {scroll-margin-top:10em;}
 @media (max-width:740px) {
- .rd .jr-search {flex-basis:100%;}
+ .rd .jr-search {flex-basis:100%;position:static;}
  .rd .jr-tools select {flex:1;min-width:0;}
  .rd .jr-tools output {min-width:0;font-size:.81em;}
  .rd .jr-tools {font-size:.92em;gap:.33em;}

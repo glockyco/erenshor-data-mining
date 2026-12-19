@@ -711,6 +711,7 @@ function p.journal(frame)
 		block:tag("h2"):wikitext(section[2])
 		sections[section[1]] = block:tag("div"):addClass("jr-grid")
 	end
+	root:tag("div"):attr("id", "List_of_Quests")
 	for _, group in ipairs(groups) do
 		if #group.entries > 0 then
 			local id = group.id

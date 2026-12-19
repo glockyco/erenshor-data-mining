@@ -233,7 +233,7 @@
   const suggest = suggestions( ui.query );
   const region = document.createElement( 'select' );
   region.setAttribute( 'aria-label', 'Browse an area' );
-  region.add( new Option( 'All areas', 'List_of_Quests' ) );
+  region.add( new Option( 'All quests', 'List_of_Quests' ) );
   ui.bar.append( region );
   region.add( new Option( 'Events', 'Event_Quests' ) );
   region.add( new Option( 'Raids', 'Raid_Quests' ) );
@@ -393,14 +393,15 @@
    const target = document.getElementById( id );
    const selected = target && root.contains( target ) && target.closest( '.jr-panel' );
    const category = id === 'Event_Quests' || id === 'Raid_Quests';
-   areas.hidden = Boolean( filter || selected || category );
+   const all = id === 'List_of_Quests';
+   areas.hidden = Boolean( filter || selected || category || all );
    region.hidden = !areas.hidden;
    region.value = category ? id : 'List_of_Quests';
    let total = 0;
    const hits = [];
    for ( const { panel, rows, id: areaId } of groups ) {
     if ( !category && panel === selected ) region.value = areaId;
-    const visible = category ? panel.dataset.category === id : selected ? panel === selected : filter;
+    const visible = category ? panel.dataset.category === id : selected ? panel === selected : all || filter;
     const before = total;
     for ( const entry of rows ) {
      const { row } = entry;
@@ -440,6 +441,9 @@
   window.addEventListener( 'hashchange', navigate );
   root.addEventListener( 'click', e => {
    const a = e.target.closest( 'a' );
+   if ( a && a.closest( '.rd-nav' ) && ( a.hash === '#By_zone' || a.hash === '#List_of_Quests' ) ) {
+    ui.bar.reset();
+   }
    if ( a && a.hash && a.pathname === location.pathname && a.hash === location.hash ) {
     e.preventDefault();
     navigate();
