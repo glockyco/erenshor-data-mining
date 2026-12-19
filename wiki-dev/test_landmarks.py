@@ -3,7 +3,7 @@
 import sqlite3
 import unittest
 
-from check_zone_coverage import check_inhabitants, coverage
+from check_zone_coverage import check_inhabitants, check_item_links, coverage
 from landmark_maps import location
 
 
@@ -25,6 +25,13 @@ class LandmarkTest(unittest.TestCase):
         self.assertEqual(
             coverage("Pit", {"a", "b"}, ["b", "b", "c"]), ["Pit: missing a", "Pit: stale c", "Pit: repeated stop"]
         )
+
+    def test_nested_item_links(self) -> None:
+        self.db.executescript("CREATE TABLE items(wiki_page_name); INSERT INTO items VALUES ('Old Key');")
+        text = "{{Zone encounter|text=[[Keeper]] drops [[Old_Key|a key]].}}"
+        self.assertEqual(check_item_links(self.db, "Pit", text), ["Pit: use ItemLink for Old Key"])
+        fixed = text.replace("[[Old_Key|a key]]", "{{ItemLink|Old Key|text=a key}}")
+        self.assertEqual(check_item_links(self.db, "Pit", fixed), [])
 
     def test_residents_match_the_scene_and_portrait(self) -> None:
         self.db.executescript("""

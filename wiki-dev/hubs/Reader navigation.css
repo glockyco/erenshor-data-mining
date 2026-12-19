@@ -281,10 +281,13 @@
 
 /* Photographed zone articles */
 .zone-photos .zg-lead,.zone-photos .zg-guide {display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:1.55em;}
+/* Keep the icon beside the first word, even in narrow encounter columns. */
+.zone-photos .erenshor-link--item {white-space:nowrap;}
+.zone-photos .erenshor-link--item > a {white-space:normal;}
 .zone-photos .zg-parent {margin:.45em 0 .65em;font-size:.95em;}
 .zone-photos .zg-lead {align-items:center;}
 .zone-photos p {margin:0;}
-.zone-photos .zg-view img,.zone-photos .zone-shots img {display:block;width:100%;height:auto;}
+.zone-photos .zg-view img,.zone-photos .zone-shots .mw-file-description img {display:block;width:100%;height:auto;}
 .zone-photos .zg-view img {border:1px solid #85703d;box-sizing:border-box;}
 .zone-photos .zg-facts {margin-bottom:.55em;color:#d9cfba;font-size:.92em;}
 .zone-photos .zg-intro {line-height:1.55;}
@@ -352,7 +355,7 @@
 .zone-photos .lm-key > div {display:flex;align-items:center;gap:.55em;padding:.2em 0;}
 .zone-photos .lm-key span {flex:none;}
 .zone-photos .zone-shots > div {scroll-margin-top:4em;}
-.zone-photos .zone-shots > div:target img {outline:2px solid #ffda74;}
+.zone-photos .zone-shots > div:target .mw-file-description img {outline:2px solid #ffda74;}
 
 /* Zone directory navigation */
 .zone-links {clear:both;margin:1.6em 0;}
@@ -389,7 +392,7 @@
 .zone-photos .lm-right:before {left:-1px;}
 
 .zone-photos .zg-aside {display:grid;grid-template-columns: minmax(0,46fr) minmax(0,54fr);gap:1.55em;}
-.zone-photos .zg-aside img {display:block;width:100%;height:auto;}
+.zone-photos .zg-aside .mw-file-description img {display:block;width:100%;height:auto;}
 .zone-photos .zg-aside p {margin:0;}
 
 .rd-explorer .ex-world .rd-pin a.ex-marker:hover,.rd-explorer .ex-world .rd-pin a.ex-marker:focus {outline:2px solid #fff;outline-offset:1px;background:#514124;}
@@ -412,7 +415,7 @@
 
 .zone-photos .zg-aside + .zg-aside {margin-top:1.3em;}
 .zone-photos .zg-aside p + b {display:block;margin-top:.7em;}
-.zone-photos .zg-phases img {display:block;width:100%;height:auto;margin-bottom:.6em;}
+.zone-photos .zg-phases .mw-file-description img {display:block;width:100%;height:auto;margin-bottom:.6em;}
 
 /* Keep the role or location with the people it identifies. */
 .zone-photos .zg-residents {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:.5em 1em;margin:.55em 0 1.2em;}
@@ -430,7 +433,7 @@
 .zone-photos .zg-places h3:first-child {margin-top:0;}
 .zone-photos .zg-places h3,.zone-photos #Wing_keys {scroll-margin-top:4em;}
 .zone-photos .zg-wing {display:grid;grid-template-columns:31% 1fr;gap:1em;}
-.zone-photos .zg-wing img {width:100%;height:auto;}
+.zone-photos .zg-wing .mw-file-description img {width:100%;height:auto;}
 .zone-photos .zg-places h3 ~ .zg-encounters {margin-top:.95em;}
 .zone-photos .zg-places .zg-residents {font-size:.92em;margin:.9em 0 0;}
 .zone-photos .zg-return {display:block;text-align:right;font-size:.92em;margin-top:.7em;}
@@ -440,7 +443,7 @@
 }
 @media (max-width:560px) {
  .zone-photos .zg-wing {display:block;}
- .zone-photos .zg-wing img {margin-bottom:.6em;}
+ .zone-photos .zg-wing .mw-file-description img {margin-bottom:.6em;}
 }
 
 .zg-note {

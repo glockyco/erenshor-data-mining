@@ -68,6 +68,13 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator('.zg-parent:has(+ .zg-lead) a[href$="/Zones"]')).to_have_text("← All zones")
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
         expect(root.locator(".zone-links a.new, .zone-photos a.new, .zone-photos .mw-broken-media")).to_have_count(0)
+        expect(root.locator(".zone-photos .erenshor-link--unresolved")).to_have_count(0)
+        if title == "Blacksalt_Strand":
+            for number, section in enumerate(("Church", "Church", "Acceptor", "Ecclesiarch"), 1):
+                target = f"Chapters of Descent, Passage {number}"
+                item = root.locator(f'#{section} .erenshor-link--item[data-erenshor-page="{target}"]')
+                expect(item.locator("img")).to_have_count(1)
+                expect(item.locator(":scope > a")).to_have_attribute("title", target)
         if title in {"Hidden_Hills", "The_Bonepits", "Stowaway's_Step", "Faerie's_Brake", "Lost_Cellar"}:
             atlas = root.locator(".zg-chart .zg-atlas")
             expect(atlas.locator("img")).to_have_count(1)
@@ -97,11 +104,11 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Check duplicate or missing residents on {title}: {names}")
         expect(root.locator(".zg-resident img")).to_have_count(len(names))
         if title in RETURN_LINKS:
-            expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(0)
+            expect(root.locator(".zg-encounters > div:not(:has(.mw-file-description img))")).to_have_count(0)
             for link in root.locator(".zg-return a").all():
                 expect(link).to_have_attribute("href", "#Gallery")
         if title == "Shivering_Step":
-            expect(root.locator(".zg-phases img")).to_have_count(3)
+            expect(root.locator(".zg-phases .mw-file-description img")).to_have_count(3)
         expect(photos).to_have_count(n)
         if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != n:
             raise AssertionError(f"Repeated landmark on {title}")

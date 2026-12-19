@@ -8,6 +8,7 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
+import mwparserfromhell
 from landmark_maps import BOSS_STOPS, BOUNDS, POINTS, ROOT, location, render, rotation
 
 from erenshor.infrastructure.database.connection import DatabaseConnection
@@ -26,6 +27,17 @@ def coverage(scene: str, expected: set[str], actual: list[str]) -> list[str]:
         issues.append(f"{scene}: stale {key}")
     if len(actual) != len(set(actual)):
         issues.append(f"{scene}: repeated stop")
+    return issues
+
+
+def check_item_links(db: sqlite3.Connection, scene: str, article: str) -> list[str]:
+    """Catch plain item links even inside encounter text and piped labels."""
+    items = {r[0] for r in db.execute("SELECT DISTINCT wiki_page_name FROM items")}
+    issues = []
+    for link in mwparserfromhell.parse(article).filter_wikilinks():
+        target = str(link.title).strip().replace("_", " ")
+        if target in items:
+            issues.append(f"{scene}: use ItemLink for {target}")
     return issues
 
 
@@ -63,6 +75,7 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         article = (HUBS / (page + ".wiki")).read_text()
         if "{{Zone landmarks|" + scene + "}}" not in article:
             issues.append(f"{scene}: article does not use this map")
+        issues.extend(check_item_links(db, scene, article))
         issues.extend(check_inhabitants(db, scene, article))
         render(db, scene)
         actors = [key.split("@")[0] for _, key, target, _ in points if target in BOSS_STOPS.get(scene, set())]
