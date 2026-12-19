@@ -1,10 +1,9 @@
 <templatestyles src="Reader navigation/styles.css" />
+[[Enemies|← All enemies]]
+
 An enemy’s level tells you how it compares with you in a fight. Its attitude tells you whether it wants one. Target a creature and use [[Consider]] to check both before moving closer.
 
 == Strength and aggression ==
-<div class="rd-illustration">[[File:Greenenemyring.png|220px|alt=A creature surrounded by a green targeting ring]]
-
-The ring around the target gives a quick indication of its level.</div>
 A creature can be an even match for you and still be indifferent to you. [[Consider#Strength|The strength message]] compares levels, while [[Consider#Attitude|the attitude message]] depends on your [[Factions|faction]] standing and whether the creature can see you.
 
 An enemy normally ignores a target more than five levels above it when looking for someone to attack. Some enemies ignore that level check. Others can spot you through obstacles or see through invisibility.
@@ -31,4 +30,4 @@ At the default respawn setting, an enemy with a one-minute timer returns in abou
 
 A fresh spawn doesn’t guarantee the same creature. At a shared spawn point the game can roll for a rare encounter, then pick among the eligible creatures. You may see the common occupant several times before the rare one appears.
 
-[[Enemies|Browse enemies]] · [[Enemies#Global Drops|Global drops]] · [[Zones]]
+[[Enemies|Browse enemies]] · [[Global drops]] · [[Zones]]

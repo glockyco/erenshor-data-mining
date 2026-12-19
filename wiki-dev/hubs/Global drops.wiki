@@ -1,0 +1,16 @@
+<templatestyles src="Reader navigation/styles.css" />
+[[Enemies|← All enemies]]
+
+<div class="rd-illustration">[[File:Blueenemyglow.png|220px|alt=Blue light rising from a fallen enemy]]
+
+A blue glow marks a fallen enemy with special loot.</div>
+A [[Sivakrux]] can turn up on many different enemies. Once a creature reaches level 11, it gets a separate roll for one alongside its own loot. These shared rewards are called '''global drops'''.
+
+The table gives the minimum enemy level for each roll. For loot specific to a [[Enemies#Bosses|boss]] or [[Enemies#Elites|elite]], search [[Enemies]] by item name.
+
+{{World drops}}
+
+== Drop rates ==
+The [[Server Admin Panel#Other_Options|rare drop rate]], the [[Shrine of Blessings#Loot_effects|loot blessing]] and first place in the [[Guild#Guild_Rank|guild rankings]] affect these rolls. At the default rate the blessing doubles the base chance and first place adds another half of the base chance. [[Masks]] use a separate roll unaffected by these bonuses.
+
+A common drop also has a 10% chance to be replaced by an item from a shared pool of supplies and stones, including {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Brackfruit Juice}}, {{ItemLink|Luminstone}}, {{ItemLink|Citrine Stone}} and {{ItemLink|Star Stone}}.

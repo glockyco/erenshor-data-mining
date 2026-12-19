@@ -1,29 +1,41 @@
-Target a creature and press '''C''' (the default key for '''Consider''') to compare its [[Leveling|level]] with yours. Right-clicking can also start a fight with a hostile creature.
+<templatestyles src="Reader navigation/styles.css" />
+[[Enemies|← All enemies]] · [[#Attitude|Reading the message]]
+
+<div class="rd-illustration">[[File:Greenenemyring.png|220px|alt=A bright green targeting ring under a beetle]]
+
+This beetle is at least five levels below the player.</div>
+Target a creature and press '''C''' (the default key for '''Consider'''). The ring under its feet shows the level difference. The message in chat also tells you how it feels about you.
+
+Use the key if you’re trying to avoid a fight. Right-clicking a hostile creature in melee range can start an attack.
 
 == Strength ==
-The message compares the target’s level with yours. A warning that an opponent looks unique means it may have special abilities.
-
-{| class="wikitable"
-! Enemy level relative to yours !! Assessment
+{| class="wikitable rd-strength"
+! Color !! Enemy level !! Assessment
 |-
-| 5 or more below || Trivial
+| <span class="rd-swatch rd-green"></span>Green || 5 or more below you || Trivial
 |-
-| 3–4 below || Easy
+| <span class="rd-swatch rd-mint"></span>Mint || 3–4 below || Easy
 |-
-| 1–2 below || You have the advantage
+| <span class="rd-swatch rd-blue"></span>Blue || 1–2 below || You have the advantage
 |-
-| Same level || Even match
+| <span class="rd-swatch rd-white"></span>White || Same as yours || Even match
 |-
-| 1–2 above || Challenging
+| <span class="rd-swatch rd-yellow"></span>Yellow || 1–2 above || Challenging
 |-
-| 3–4 above || Difficult
+| <span class="rd-swatch rd-orange"></span>Orange || 3–4 above || Difficult
 |-
-| 5–6 above || A strong group is recommended
+| <span class="rd-swatch rd-red"></span>Red || 5–6 above || Bring a strong group
 |-
-| 7 or more above || Unlikely to win even with a strong group
+| <span class="rd-swatch rd-pink"></span>Pink || 7 or more above || Even a strong group is unlikely to win
 |}
 
-== Attitude ==
-The first part of the message describes the creature’s attitude toward you. With a [[Factions|faction]] standing of 1 to 150, it looks tense. At zero it looks threatening. At −400 or below it scowls and braces to attack. If you’re invisible and the creature can’t see through invisibility, the message says it’s unaware of you.
+If the message says the opponent looks '''unique''', it may have special abilities.
 
-[[Enemy mechanics#Strength and aggression|When enemies attack]] · [[Enemies|Browse enemies]]
+== Attitude ==
+A green ring doesn’t mean the creature is friendly. The first part of the message reflects your [[Factions|standing with its faction]]. For example, if you’re five levels above a creature and your standing with its faction is −400, you’ll see a message like this.
+
+<div class="rd-message">… scowls and braces to attack… <span>This opponent is trivial - you won't learn anything.</span></div>
+
+If you’re invisible and the creature can’t see through invisibility, it appears unaware of you.
+
+[[Factions#Standing|All attitude messages]] · [[Enemy mechanics#Strength and aggression|When enemies attack]] · [[Enemies|Browse enemies]]

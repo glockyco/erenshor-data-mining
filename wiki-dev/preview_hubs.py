@@ -37,6 +37,8 @@ REDIRECTS = {
     )
 }
 FILES = {
+    "Global drops": HUBS / "Global drops.wiki",
+    "Factions": HUBS / "Factions.wiki",
     "NPCs": HUBS / "NPCs.wiki",
     "Enemies": HUBS / "Enemies.wiki",
     "Vendors": HUBS / "Vendors.wiki",

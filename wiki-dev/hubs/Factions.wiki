@@ -1,0 +1,68 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+[[NPCs|← All NPCs]] · [[#Starting standings|Starting standings]]
+
+<div class="rd-illustration">[[File:Erenshor Azure - Captain Kilkay.jpg|220px|link=Captain Kilkay|alt=Captain Kilkay in Port Azure]]
+
+[[Captain Kilkay]] leads [[The Azure Guard]]. The guard and [[The Citizens of Port Azure|the citizens]] each have their own standing.</div>
+A favor for one faction can cost you standing with another. Turn in [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]] to [[Alyssia Fearnon]] in [[Hidden Hills]] and you gain a point with [[Fernalla's Children]] but lose one with [[The Children of Sivakaya]].
+
+Watch the chat log after a quest or a kill to see whose opinion changed. Target an [[NPCs|NPC]] or [[Enemies|enemy]] and press '''C''' to [[Consider|check their attitude]].
+
+== Standing ==
+The first words of the message tell you how the target regards you. The color compares your levels.
+
+{| class="wikitable rd-standing"
+! Standing !! Message
+|-
+| Above 600 || Regards you as a hero
+|-
+| 401 to 600 || Looks upon you kindly
+|-
+| 151 to 400 || Is indifferent to you
+|-
+| 1 to 150 || Looks tense in your presence
+|-
+| −199 to 0 || Looks threateningly in your direction
+|-
+| −399 to −200 || Postures, ready to fight you
+|-
+| −400 or less || Scowls and braces to attack
+|}
+
+== Starting standings ==
+These are the values for a new character, before any changes from quests or combat.
+
+<div class="rd-factions">
+<div><h3>Indifferent</h3>
+<div><span>[[The Followers of Good]]</span><b>400</b></div>
+<div><span>[[The Citizens of Stowaway's Step]]</span><b>300</b></div>
+<div><span>[[Fernalla's Children]]</span><b>250</b></div>
+<div><span>[[The Blades of Vitheo]]</span><b>250</b></div>
+<div><span>[[The Citizens of Erenshor]]</span><b>250</b></div>
+<div><span>[[The Torchbearers of Brax]]</span><b>250</b></div>
+<div><span>[[The Solunarian Brotherhood]]</span><b>200</b></div>
+</div>
+<div><h3>Tense</h3>
+<div><span>[[The Azure Guard]]</span><b>100</b></div>
+<div><span>[[The Citizens of Port Azure]]</span><b>100</b></div>
+<div><span>[[Ripper DeMerth]]</span><b>40</b></div>
+<div><span>[[The Agents of The Wisp]]</span><b>25</b></div>
+<div><span>[[The Huntsmen]]</span><b>15</b></div>
+<div><span>[[The Necromancers of the Island Tomb]]</span><b>1</b></div>
+</div>
+<div><h3>Threatening</h3>
+<div><span>The Ancients</span><b>0</b></div>
+<div><span>[[The Skyfolk]]</span><b>−10</b></div>
+<div><span>[[The Brackish Coast Nagaloks]]</span><b>−20</b></div>
+</div>
+<div><h3>Ready to fight</h3>
+<div><span>Aquilimar Guild</span><b>−200</b></div>
+<div><span>[[Savannah Priel]]</span><b>−200</b></div>
+<div><span>[[The Nightmare Collective]]</span><b>−200</b></div>
+<div><span>[[The Children of Sivakaya]]</span><b>−250</b></div>
+<div><span>[[Eldoth Molorai (Faction)|Eldoth Molorai]]</span><b>−300</b></div>
+<div><span>[[The Followers of Evil]]</span><b>−300</b></div>
+</div>
+</div>
+[[Category:Factions]]
