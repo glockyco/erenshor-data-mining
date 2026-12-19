@@ -22,6 +22,18 @@ Keep the manifest build, scene key, landing and sun flag. The generator groups m
 
 Keep the chosen PNG, camera plan, game build and result log together. Review checks file dimensions, hashes when available, exposure and path warnings. Check composition, lighting and spoilers manually before using a shot.
 
+## Dark encounters
+
+Erenshor’s PointLightFader checks the player’s distance to each light. A remote camera can see a flame without its light on the ground. Keep the scene’s sun setting. Use the regular scout first and identify walkable nearby ground from a verified path, accounting for camera height. Use that position for the player in a separate encounter batch. Coordinates are X Y Z in game units. The planner checks the character and scene but cannot certify walkability, nearby combat or lighting range.
+
+    erenshor images zones encounter captain.json Bonepits "character:skeleton captain" --landing 52 70 435
+    erenshor images zones capture captain.json captain-scout
+    erenshor images zones review captain-scout
+
+For multiple eligible placements supply `--spawn` with the full spawn point key. Inspect the eight angles at two distances. Direct cameras can land inside walls. Discard clipped and obstructed views. Compare the same camera at the original and nearby landings if illumination is uncertain. Check the game’s actual light falloff, movement and nearby actors. Keep a recognizable approach, foreground or companion in view.
+
+Use Wiki thumbnail size in the review to compare at 132 pixels wide. Check full-size detail separately. Refine the chosen camera, set width to 3840 and capture into a fresh directory. Check the final image again in the article. The [Captain manifest](../../../wiki-dev/hubs/captain-capture.json) records the reviewed framing. Preserve earlier files and use a new name for replacements.
+
 ## Photo review and the zone article pilot
 
 Generate a portable review with the six selected primaries and the previous overheads alongside them. Supply the extracted finalist directory, the original picks JSON and a folder of comparison JPEGs named after scene IDs.

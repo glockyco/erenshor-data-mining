@@ -11,8 +11,8 @@ Use the repository development environment and run from the project root. Start 
 The full preview needs a coherent game export (including Links, Zones and Quests), the shared modules and templates, the wiki.gg skin approximation and the original wiki files. Include zone maps and thumbnails, class icons, item icons and the articles used by `check_hubs.py`. Use the wiki-dev mirror workflow for missing public revisions and files, preserving attribution. Never overwrite local drafts with a bulk refresh.
 
 ```sh
-# Supply the four capture directories described under Zone article photographs.
-python wiki-dev/seed_hub_assets.py --pilot "$PILOT" --landmarks "$LANDMARKS" --field "$FIELD" --bosses "$BOSSES"
+# Supply the five capture directories described under Zone article photographs.
+python wiki-dev/seed_hub_assets.py --pilot "$PILOT" --landmarks "$LANDMARKS" --field "$FIELD" --bosses "$BOSSES" --retakes "$RETAKES"
 # On a fresh mirror, review the missing names and repeat with --apply.
 python wiki-dev/check_quest_areas.py
 snapshot_dir=$(mktemp -d)
@@ -86,6 +86,16 @@ Keep the overview in `Template:Zone photograph` so Explorer, the Journal and the
 Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overview batch and `python wiki-dev/seed_landscapes.py --landmarks LANDMARK_DIRECTORY` for the article photographs. For the next batch run `python wiki-dev/seed_landscapes.py --field FIELD_DIRECTORY` with Tutorial, Hidden and Glowmere. Each batch contains scene folders with plan.json, result.jsonl and numbered PNG originals. Use the reviewed labels and order in seed_landscapes.py. The seeder checks the hashes before uploading to wiki-dev. Preview the six articles with preview_hubs.py and check both widths and image links with check_hubs.py.
 
 The Bonepits encounter batch lives in a separate directory with its own Bonepits subfolder. Use `python wiki-dev/seed_landscapes.py --bosses "$BOSSES"` to seed it alone. For a retake on the same export, use `erenshor images zones capture wiki-dev/hubs/bonepits-capture.json NEW_DIRECTORY` in the isolated capture session. Check lighting, actor movement and identity again. The camera plan reproduces composition, not the exact frame. Preserve the selected original files and hashes separately.
+
+The [torchlit Captain retake](captain-capture.json) has a separate player landing. Keep its output directory as RETAKES. Run `python wiki-dev/seed_landscapes.py --retakes "$RETAKES"` to seed that batch alone. It uses a fresh filename so the previous article revision still works. See the [landscape runbook](../../src/mods/MapTileCapture/Landscapes.md) for nearby encounter scouting.
+
+### Choosing landmarks
+
+Mark something if a player can recognize it on arrival and would use it to orient themselves, find a destination or make a route decision. Include usable entrances, distinctive encounters, gathering places, important services, concealed passages and unusual interactions selectively. A view can establish the character of a zone without earning a marker. Common spawns, every quest giver and individual drops belong in their directories.
+
+Use one number for one stop. A nearby landmark often belongs in the caption. The torch and skeletons identify the Captain, the statue identifies the Apparition, and the trees identify Zashlyn. Separate pins for those details would cover the same ground. For a larger outdoor zone, Wickliff and the coastal ruins can serve as independent destinations. A character coordinate is a suitable anchor only when the character actually stands at the named place. Verify fixed coordinates against terrain before adding places without NPCs.
+
+Keep the same numbers on map, key and photos. Retain letters for exits. If testing a distinct boss symbol, first try a mixed zone such as Stowaway’s Step and verify number legibility, contrast and marker spacing at phone widths. Avoid making a symbol necessary to understand the page.
 
 ### Annotated zone maps
 

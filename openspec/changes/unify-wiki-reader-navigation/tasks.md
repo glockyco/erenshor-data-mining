@@ -3,7 +3,7 @@
 - [x] 1.1 Check unique Journal keys and cross-zone counts, including static navigation.
 - [x] 1.2 Exercise invalid area, home and objective references in TemplateSandbox. Validate before applying local previews.
 - [x] 1.3 Follow island and dungeon journeys at desktop and mobile widths. Verify infobox fallbacks and the local dependency report.
-- [x] 1.4 Verify all four photo batches and map sources against local files.
+- [x] 1.4 Verify all five photo batches and map sources against local files.
 
 ## 2. Editorial review and release
 
