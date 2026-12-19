@@ -1,0 +1,751 @@
+{
+  "Azure": {
+    "cover": "Erenshor Azure - The outer wall.jpg",
+    "outside": [
+      "zoneline:azure:brake:70.33:18.80:642.45",
+      "zoneline:azure:saltedstrand:439.71:24.99:11.10"
+    ],
+    "pictures": [
+      "Erenshor Azure - Dig site.jpg",
+      "Erenshor Azure - Captain Kilkay.jpg",
+      "Erenshor Azure - Market stall.jpg",
+      "Erenshor Azure - Lighthouse walk.jpg"
+    ],
+    "stops": {
+      "character:breena carpenter": {
+        "placements": [
+          {
+            "height": 25.9950008392334
+          }
+        ],
+        "position": [
+          275.51,
+          210.02
+        ]
+      },
+      "character:cerbantias flameward combined": {
+        "placements": [
+          {
+            "height": 27.371000289916992
+          }
+        ],
+        "position": [
+          23.35,
+          337.34
+        ]
+      },
+      "character:foreman hauck": {
+        "placements": [
+          {
+            "height": 21.41969871520996
+          }
+        ],
+        "position": [
+          306.98,
+          394.42
+        ]
+      },
+      "character:guard captain azure": {
+        "placements": [
+          {
+            "height": 31.600000381469727
+          }
+        ],
+        "position": [
+          230.44,
+          245.27
+        ]
+      },
+      "zoneline:azure:reliquary:343.23:19.47:151.00": {
+        "position": [
+          343.23,
+          151.0
+        ]
+      },
+      "zoneline:azure:summerevent:28.89:18.37:250.47": {
+        "position": [
+          28.89,
+          250.47
+        ]
+      },
+      "zoneline:azure:undercity:330.90:14.90:377.38": {
+        "position": [
+          330.9,
+          377.38
+        ]
+      },
+      "zoneline:azure:vitheosend:207.39:14.95:333.52": {
+        "position": [
+          207.39,
+          333.52
+        ]
+      },
+      "zoneline:azure:vitheosend:34.86:13.71:315.27": {
+        "position": [
+          34.86,
+          315.27
+        ]
+      }
+    }
+  },
+  "Bonepits": {
+    "cover": "Erenshor Bonepits - Skeleton guards.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg",
+      "Erenshor Bonepits - Captain and skeleton guards.jpg",
+      "Erenshor Bonepits - Apparition at the statue.jpg"
+    ],
+    "stops": {
+      "character:an apparation of sivakaya": {
+        "placements": [
+          {
+            "height": 43.22999954223633
+          }
+        ],
+        "position": [
+          244.4,
+          279.5
+        ]
+      },
+      "character:skeleton captain": {
+        "placements": [
+          {
+            "height": 68.58304595947266
+          }
+        ],
+        "position": [
+          36.45,
+          434.92
+        ]
+      },
+      "character:zashlyn bloodbane": {
+        "placements": [
+          {
+            "height": 74.26731872558594
+          }
+        ],
+        "position": [
+          153.14,
+          276.53
+        ]
+      },
+      "zoneline:bonepits:hidden:71.13:94.74:163.50": {
+        "position": [
+          71.13,
+          163.5
+        ]
+      },
+      "zoneline:bonepits:willowwatch:214.93:84.75:193.55": {
+        "position": [
+          214.93,
+          193.55
+        ]
+      }
+    }
+  },
+  "Glowmere": {
+    "cover": "Erenshor Glowmere - Pirate harbor.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Glowmere - Approach to Ghostly Oracle.jpg",
+      "Erenshor Glowmere - Approach to Martin the Shipwright.jpg",
+      "Erenshor Glowmere - Bilgerat among the flowers.jpg",
+      "Erenshor Glowmere - Walled camp.jpg",
+      "Erenshor Glowmere - Ghost ship.jpg"
+    ],
+    "stops": {
+      "character:bilgerat": {
+        "placements": [
+          {
+            "height": 95.71570587158203
+          }
+        ],
+        "position": [
+          1203.94,
+          1295.74
+        ]
+      },
+      "character:ghostly captain": {
+        "placements": [
+          {
+            "height": 70.05548858642578,
+            "patrol": "(236.71, 70.79, 524.31), (263.21, 70.79, 524.31), (263.21, 70.79, 614.50), (322.21, 70.79, 614.50), (317.20, 70.79, 682.50), (273.95, 70.79, 682.50), (273.95, 70.79, 748.00), (273.95, 70.79, 610.25), (322.20, 70.79, 610.25), (322.20, 70.79, 526.25), (309.20, 70.79, 501.00), (252.70, 70.79, 501.00), (236.45, 70.79, 524.50)"
+          }
+        ],
+        "position": [
+          242.23,
+          524.38
+        ]
+      },
+      "character:ghostly oracle": {
+        "placements": [
+          {
+            "height": 94.63666534423828
+          }
+        ],
+        "position": [
+          680.28,
+          1177.73
+        ]
+      },
+      "character:martin": {
+        "placements": [
+          {
+            "height": 85.05271911621094
+          }
+        ],
+        "position": [
+          198.25,
+          828.35
+        ]
+      },
+      "zoneline:glowmere:malaroth:1337.44:100.99:808.03": {
+        "position": [
+          1337.44,
+          808.03
+        ]
+      },
+      "zoneline:glowmere:soluna:425.70:119.20:1325.20": {
+        "position": [
+          425.7,
+          1325.2
+        ]
+      }
+    }
+  },
+  "Hidden": {
+    "cover": "Erenshor Hidden - The valley.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Hidden - The settlement.jpg",
+      "Erenshor Hidden - Approach to Gort.jpg",
+      "Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg",
+      "Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg"
+    ],
+    "stops": {
+      "character:alyssa fearnon": {
+        "placements": [
+          {
+            "height": -2.9468157291412354
+          }
+        ],
+        "position": [
+          -11.23,
+          -28.17
+        ]
+      },
+      "character:gort": {
+        "placements": [
+          {
+            "height": 10.260000228881836
+          }
+        ],
+        "position": [
+          153.92,
+          -135.05
+        ]
+      },
+      "character:priel lieutenant": {
+        "placements": [
+          {
+            "height": 12.90999984741211
+          }
+        ],
+        "position": [
+          13.35,
+          42.26
+        ]
+      },
+      "character:priel lieutenant 1": {
+        "placements": [
+          {
+            "height": 1.0700000524520874
+          }
+        ],
+        "position": [
+          248.31,
+          -93.56
+        ]
+      },
+      "zoneline:hidden:bonepits:-92.50:1.72:-140.20": {
+        "position": [
+          -92.5,
+          -140.2
+        ]
+      },
+      "zoneline:hidden:brake:-110.38:1.76:69.28": {
+        "position": [
+          -110.38,
+          69.28
+        ]
+      },
+      "zoneline:hidden:duskenlight:282.93:18.27:-158.88": {
+        "position": [
+          282.93,
+          -158.88
+        ]
+      }
+    }
+  },
+  "PlaneOfFernalla": {
+    "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
+    "outside": [],
+    "pictures": [],
+    "stops": {
+      "character:arbor": {
+        "placements": [
+          {
+            "height": 22.662662506103516
+          }
+        ],
+        "position": [
+          287.85,
+          309.78
+        ]
+      },
+      "character:fernallan high priest": {
+        "placements": [
+          {
+            "height": 31.440017700195312
+          }
+        ],
+        "position": [
+          356.4,
+          1279.5
+        ]
+      },
+      "character:goddess fernalla": {
+        "placements": [
+          {
+            "height": 177.050537109375
+          }
+        ],
+        "position": [
+          1674.78,
+          1601.66
+        ]
+      },
+      "character:jeris": {
+        "placements": [
+          {
+            "height": 3.180000066757202
+          }
+        ],
+        "position": [
+          1724.6,
+          444.98
+        ]
+      },
+      "character:jinx2": {
+        "placements": [
+          {
+            "height": 30.07196807861328
+          }
+        ],
+        "position": [
+          521.46,
+          608.1
+        ]
+      },
+      "character:sprinkles": {
+        "placements": [
+          {
+            "height": 27.700000762939453
+          }
+        ],
+        "position": [
+          1123.2,
+          1151.79
+        ]
+      }
+    }
+  },
+  "ShiveringStep": {
+    "cover": "Erenshor ShiveringStep - Autumn hills.jpg",
+    "outside": [],
+    "pictures": [
+      "Shivering Step Phase 1.png",
+      "Shivering Step Phase 2.png",
+      "Shivering Step Phase 3.png"
+    ],
+    "stops": {
+      "character:endkio": {
+        "placements": [
+          {
+            "height": 34.567481994628906,
+            "quest": "quest:shiver-lighthousechange"
+          }
+        ],
+        "position": [
+          781.36,
+          654.8
+        ]
+      },
+      "character:fearantula": {
+        "placements": [
+          {
+            "height": 72.12000274658203,
+            "quest": "quest:shiver-flamelit"
+          }
+        ],
+        "position": [
+          598.18,
+          450.58
+        ]
+      },
+      "character:ghost of plaxitheris": {
+        "placements": [
+          {
+            "height": 77.1067123413086,
+            "quest": "quest:shiver-hider"
+          }
+        ],
+        "position": [
+          318.96,
+          582.37
+        ]
+      },
+      "character:nightmare": {
+        "placements": [
+          {
+            "height": 53.44895553588867,
+            "quest": "quest:shiver-flamelit"
+          }
+        ],
+        "position": [
+          208.71,
+          355.75
+        ]
+      },
+      "character:phantasmal demon": {
+        "placements": [
+          {
+            "height": 64.76930236816406
+          }
+        ],
+        "position": [
+          508.94,
+          997.42
+        ]
+      },
+      "zoneline:shiveringstep:shiveringtomb2:809.72:19.36:645.26": {
+        "position": [
+          809.72,
+          645.26
+        ]
+      },
+      "zoneline:shiveringstep:shiveringtomb:431.94:-5.02:286.87": {
+        "position": [
+          431.94,
+          286.87
+        ]
+      },
+      "zoneline:shiveringstep:stowaway:592.45:37.22:671.89": {
+        "position": [
+          592.45,
+          671.89
+        ]
+      }
+    }
+  },
+  "Stowaway": {
+    "cover": "Erenshor Stowaway - Lighthouse at dusk.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Stowaway - Village.jpg",
+      "Erenshor Stowaway - Coastal ruins.jpg",
+      "Erenshor Stowaway - Vevillo Polter.jpg",
+      "Erenshor Stowaway - Plaxitheris.jpg"
+    ],
+    "stops": {
+      "character:aragath swellsteer": {
+        "placements": [
+          {
+            "height": 52.86940383911133,
+            "night": 1
+          }
+        ],
+        "position": [
+          202.02,
+          344.84
+        ]
+      },
+      "character:plaxitheris": {
+        "placements": [
+          {
+            "height": 76.99040222167969
+          }
+        ],
+        "position": [
+          319.08,
+          582.73
+        ]
+      },
+      "character:timothy allorn:stowaway:545.20:72.09:442.80": {
+        "placements": [
+          {
+            "height": 72.0904769897461
+          }
+        ],
+        "position": [
+          545.2,
+          442.8
+        ]
+      },
+      "character:vevillo polter": {
+        "placements": [
+          {
+            "height": 18.086977005004883
+          }
+        ],
+        "position": [
+          305.27,
+          331.29
+        ]
+      },
+      "zoneline:stowaway:hidden:424.04:10.79:820.42": {
+        "position": [
+          424.04,
+          820.42
+        ]
+      },
+      "zoneline:stowaway:shiveringstep:592.39:41.07:672.77": {
+        "position": [
+          592.39,
+          672.77
+        ]
+      },
+      "zoneline:stowaway:stowawayportal:425.15:71.73:532.23": {
+        "position": [
+          425.15,
+          532.23
+        ]
+      },
+      "zoneline:stowaway:tutorial:407.55:10.20:312.47": {
+        "position": [
+          407.55,
+          312.47
+        ]
+      },
+      "zoneline:stowaway:tutorial:808.08:14.08:592.64": {
+        "position": [
+          808.08,
+          592.64
+        ]
+      },
+      "zoneline:stowaway:tutorial:809.72:19.36:645.26": {
+        "position": [
+          809.72,
+          645.26
+        ]
+      }
+    }
+  },
+  "Tutorial": {
+    "cover": "Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Tutorial - Behind the hidden door.jpg",
+      "Erenshor Tutorial - Approach to Failed Cremation.jpg",
+      "Erenshor Tutorial - Woe by candlelight.jpg",
+      "Erenshor Tutorial - Mourning and the restless spirits.jpg"
+    ],
+    "stops": {
+      "character:failed cremation": {
+        "placements": [
+          {
+            "height": -8.92199993133545
+          }
+        ],
+        "position": [
+          109.08,
+          156.98
+        ]
+      },
+      "character:ghost of wylan sercher": {
+        "placements": [
+          {
+            "height": -2.875999927520752
+          }
+        ],
+        "position": [
+          138.56,
+          -20.52
+        ]
+      },
+      "character:mourning": {
+        "placements": [
+          {
+            "height": -2.8404598236083984
+          }
+        ],
+        "position": [
+          62.29,
+          -50.92
+        ]
+      },
+      "character:stalzo": {
+        "placements": [
+          {
+            "height": -8.850000381469727
+          }
+        ],
+        "position": [
+          164.98,
+          166.77
+        ]
+      },
+      "character:woe": {
+        "placements": [
+          {
+            "height": -2.8500008583068848
+          }
+        ],
+        "position": [
+          67.04,
+          132.41
+        ]
+      },
+      "zoneline:tutorial:stowaway:-216.33:14.67:120.06": {
+        "position": [
+          -216.33,
+          120.06
+        ]
+      },
+      "zoneline:tutorial:stowaway:198.31:-10.96:46.08": {
+        "position": [
+          198.31,
+          46.08
+        ]
+      }
+    }
+  },
+  "VitheosEnd": {
+    "cover": "Erenshor VitheosEnd - Hall of pillars.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor VitheosEnd - The Shrines.jpg",
+      "Erenshor VitheosEnd - Tomb of Vitheo.jpg"
+    ],
+    "stops": {
+      "character:balaste the cursed": {
+        "placements": [
+          {
+            "height": -11.433817863464355
+          }
+        ],
+        "position": [
+          489.41,
+          492.57
+        ]
+      },
+      "character:crypt guardian": {
+        "placements": [
+          {
+            "height": 10.616999626159668
+          }
+        ],
+        "position": [
+          255.91,
+          322.72
+        ]
+      },
+      "character:darkwarden ilyth": {
+        "placements": [
+          {
+            "height": 25.530000686645508
+          }
+        ],
+        "position": [
+          172.4,
+          368.87
+        ]
+      },
+      "character:elwio the traitor": {
+        "placements": [
+          {
+            "height": 0.566182017326355
+          }
+        ],
+        "position": [
+          247.1,
+          107.5
+        ]
+      },
+      "character:nazura the cursed": {
+        "placements": [
+          {
+            "height": 0.566181480884552
+          }
+        ],
+        "position": [
+          331.02,
+          123.29
+        ]
+      },
+      "character:oarik the cursed": {
+        "placements": [
+          {
+            "height": -28.933818817138672
+          }
+        ],
+        "position": [
+          433.17,
+          401.96
+        ]
+      },
+      "character:pamia the cursed 1": {
+        "placements": [
+          {
+            "height": -28.933818817138672
+          }
+        ],
+        "position": [
+          310.05,
+          402.33
+        ]
+      },
+      "character:remains of vitheo": {
+        "placements": [
+          {
+            "height": 10.319999694824219
+          }
+        ],
+        "position": [
+          451.19,
+          323.02
+        ]
+      },
+      "character:the abomination:vitheosend:286.50:0.57:175.67": {
+        "placements": [
+          {
+            "height": 0.5709872245788574
+          }
+        ],
+        "position": [
+          286.5,
+          175.67
+        ]
+      },
+      "zoneline:vitheosend:azure:152.23:22.52:322.85": {
+        "position": [
+          152.23,
+          322.85
+        ]
+      },
+      "zoneline:vitheosend:azure:174.44:37.42:543.56": {
+        "position": [
+          174.44,
+          543.56
+        ]
+      },
+      "zoneline:vitheosend:bloomingsepulcher:272.84:13.52:322.73": {
+        "position": [
+          272.84,
+          322.73
+        ]
+      }
+    }
+  }
+}

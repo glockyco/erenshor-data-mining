@@ -3,6 +3,7 @@
 import sqlite3
 import unittest
 
+from check_zone_coverage import coverage
 from landmark_maps import location
 
 
@@ -18,6 +19,12 @@ class LandmarkTest(unittest.TestCase):
               ('Pit','character:d','spawn:c',5,6,NULL),
               ('Elsewhere','character:c','spawn:d',7,8,100);
         """)
+
+    def test_audit_identifies_missing_repeated_and_retired_stops(self) -> None:
+        self.assertEqual(coverage("Pit", {"a", "b"}, ["b", "a"]), [])
+        self.assertEqual(
+            coverage("Pit", {"a", "b"}, ["b", "b", "c"]), ["Pit: missing a", "Pit: stale c", "Pit: repeated stop"]
+        )
 
     def test_excludes_zero_chance_only(self) -> None:
         self.assertEqual(location(self.db, "Pit", "character:c"), (1, 2))
