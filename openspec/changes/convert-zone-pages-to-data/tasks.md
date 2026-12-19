@@ -61,4 +61,7 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 
 ## Character directory integration
 
-- [ ] Compare inhabitants with directory eligibility and retain distinct level intervals by placement. Resume the scene queue after reader review.
+- [x] Compare inhabitants with directory eligibility and retain distinct level intervals by placement.
+- [ ] Verify dark portraits on a physical screen and walk both Island Tomb approaches before expanding the scene queue.
+
+Local evidence and limits are in [character sources](../../../wiki-dev/hubs/character-sources.md). Production review remains separate.

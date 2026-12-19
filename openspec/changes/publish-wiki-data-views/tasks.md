@@ -118,4 +118,6 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 
 ## Character directory integration
 
-- [ ] Verify enemy mechanics against game code. Keep World drops separate from individual loot and preserve contributor attribution.
+- [x] Verify enemy mechanics against game code. Keep World drops separate from individual loot and preserve contributor attribution.
+
+Local evidence and limits are in [character sources](../../../wiki-dev/hubs/character-sources.md). Production review remains separate.

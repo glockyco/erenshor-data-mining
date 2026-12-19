@@ -42,6 +42,8 @@ See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../..
 
 ## Character directory integration
 
-- [ ] Integrate searchable NPCs and Enemies at the existing titles. Preserve old URLs and section links.
-- [ ] Check level, role and area navigation, category introductions and returns from character pages.
-- [ ] Review Vendors as a service guide and keep a single character inventory.
+- [x] Integrate searchable NPCs and Enemies at the existing titles. Preserve old URLs and section links.
+- [x] Check level, role and area navigation, category introductions and returns from character pages.
+- [x] Review Vendors as a service guide and keep a single character inventory.
+
+Local evidence and limits are in [character sources](../../../wiki-dev/hubs/character-sources.md). Production review remains separate.

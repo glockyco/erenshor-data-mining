@@ -13,11 +13,13 @@ Run from the repository root with the development environment active. Back up th
 3. For generated modules, verify the local build and export first. Run `python wiki-dev/refresh_export.py plan modules.json`. Inspect the before and after text and base revisions. Use `apply modules.json` or `rollback modules.json` with that same script and checkpoint. Stop on revision drift. If a write timed out, inspect page history before continuing. Run another plan with a fresh filename.
 4. Preview the reader pages separately. Run `python wiki-dev/check_hub_dependencies.py` and inspect fallback images and outstanding links. Never treat a successful script exit as editorial review.
 
-## Character directory trials
+## Character directories
 
-Use [NPCs/Directory](http://localhost:8088/index.php/NPCs/Directory) and [Enemies/Directory](http://localhost:8088/index.php/Enemies/Directory) for local review. The original pages retain their content. People.lua groups the roster by article. The ordinary links and letter groups work without JavaScript. Reader navigation adds filters, matching quest or item text and on-demand portraits. Vendor stock and boss or elite drops have separate meanings. A missing search result does not imply that an ordinary enemy cannot drop an item.
+Start at [NPCs](http://localhost:8088/index.php/NPCs), [Enemies](http://localhost:8088/index.php/Enemies) or [Vendors](http://localhost:8088/index.php/Vendors). The two /Directory titles redirect. People.lua groups placed characters by article. Links and letter groups work without JavaScript. The gadget adds role filters, level and text search and on-demand portraits. Searchable loot covers bosses and elites. See [character sources](character-sources.md) before interpreting missing matches or changing eligibility.
 
-Run `python wiki-dev/check_people.py` for filters, search, letter links, static access and portrait loading. Update counts only after reviewing a new roster. Run `python wiki-dev/measure_hubs.py` twice to compare the Journal, Explorer and both drafts. Each visit uses a fresh browser context with a shared local server cache. Compare decoded document size, requests and filtering after readiness. These timings include browser automation and are not production benchmarks.
+Run `python wiki-dev/check_character_coverage.py` against a refreshed local export. Pass `--baseline PATH` with the saved pre-migration plan for NPCs, Enemies and Vendors to review historical differences. Keep the original plan for rollback. A new empty plan cannot reproduce the legacy comparison.
+
+Run `python wiki-dev/check_people.py` for filters, search, letter links, static access and portrait loading. Update counts only after reviewing a new roster. Run `python wiki-dev/measure_hubs.py` twice to compare the Journal, Explorer and both character directories. Each visit uses a fresh browser context with a shared local server cache. Compare decoded document size, requests and filtering after readiness. These timings include browser automation and are not production benchmarks.
 
 ## Journal and portrait load checks
 

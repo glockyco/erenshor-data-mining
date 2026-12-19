@@ -59,5 +59,7 @@
 
 ## Character directory integration
 
-- [ ] Audit legacy and current character coverage, redirects, ambiguous types and historical exclusions.
-- [ ] Identify merchant and service roles from behavior and distinguish them from quest participation.
+- [x] Audit legacy and current character coverage, redirects, ambiguous types and historical exclusions.
+- [x] Identify merchant and service roles from behavior and distinguish them from quest participation.
+
+Local evidence and limits are in [character sources](../../../wiki-dev/hubs/character-sources.md). Production review remains separate.
