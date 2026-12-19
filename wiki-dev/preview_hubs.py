@@ -22,6 +22,9 @@ HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
 LANDMARKS = "Template:Zone landmarks"
 EXPLORER = "Module:Erenshor/Data/ExplorerIndex"
+# Only replace reviewed prose on articles with generated infoboxes and dialogue.
+# A changed passage needs a fresh editorial review, even before snapshotting.
+PASSAGES = json.loads((HUBS / "passages.json").read_text())
 REDIRECTS = {
     title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
 }
@@ -106,7 +109,7 @@ def save(path: Path, state: dict[str, Any]) -> None:
 
 
 def run(client: httpx.Client, path: Path, mode: str) -> None:
-    titles = [EXPLORER, LANDMARKS, *FILES, *REDIRECTS, DEFINITION]
+    titles = [EXPLORER, LANDMARKS, *FILES, *PASSAGES, *REDIRECTS, DEFINITION]
     pages = []
     for start in range(0, len(titles), 50):
         pages.extend(
@@ -129,6 +132,13 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
             old = rev.get("slots", {}).get("main", {}).get("content")
             if title == LANDMARKS:
                 new = landmark_template()
+            elif title in PASSAGES:
+                before, after = PASSAGES[title]["before"], PASSAGES[title]["after"]
+                if old and old.count(after) == 1:
+                    continue
+                if not old or old.count(before) != 1:
+                    raise ValueError(f"Review the current passage on {title} before preparing a preview")
+                new = old.replace(before, after)
             elif title in REDIRECTS:
                 new = f"#REDIRECT [[{REDIRECTS[title]}]]"
             elif title == EXPLORER:

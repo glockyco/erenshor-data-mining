@@ -314,6 +314,21 @@ def journeys(page: Page, width: int) -> None:
     expect(page.locator(".item-quality-guide")).to_be_visible()
     page.locator("aside.portable-infobox").first.get_by_text("All items", exact=True).click()
     expect(field).to_be_visible()
+    page.goto("/index.php/Hidden_Hills")
+    for title in (
+        "The Bonepits",
+        "Clearing the Bonepits",
+        "An Apparition of Sivakaya",
+        "Ritual Stone",
+        "William Cardigo",
+        "Sivakrux",
+        "A Key to Vitheo's Rest",
+        "Vitheo's Rest",
+    ):
+        article = page.locator("#mw-content-text")
+        article.locator(f'a[title="{title}"]:visible').first.click()
+        expect(page.locator("#firstHeading")).to_have_text(title)
+        expect(article.locator(".error,.erenshor-missing-data,a.new.image,a.new.mw-file-description")).to_have_count(0)
     print("PASS journeys", width)
 
 

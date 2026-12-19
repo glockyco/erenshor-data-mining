@@ -1,0 +1,14 @@
+{
+  "Ritual Stone": {
+    "before": "}}\n\n[[Category:Items]]",
+    "after": "}}\n\nTake the '''Ritual Stone''' to [[William Cardigo]] on [[Willowwatch Ridge]] for [[Clearing the Bonepits]]. He gives you a [[Sivakrux]] in return.\n\n[[Category:Items]]"
+  },
+  "William Cardigo": {
+    "before": "William Cardigo is a questgiver for {{QuestLink|Clearing the Bonepits}}",
+    "after": "William Cardigo travels through [[The Bonepits]] for supplies. In {{QuestLink|Clearing the Bonepits}}, he offers a [[Sivakrux]] for the [[Ritual Stone]] carried by [[An Apparition of Sivakaya]]."
+  },
+  "A Key to Vitheo's Rest": {
+    "before": "[[Vethalo Gala]] trades a key to Vitheo's tomb beneath the city for a Sivakrux.",
+    "after": "[[Vethalo Gala]] accepts a [[Sivakrux]] in exchange for a key to [[Vitheo's Rest]], the tomb beneath the city."
+  }
+}
