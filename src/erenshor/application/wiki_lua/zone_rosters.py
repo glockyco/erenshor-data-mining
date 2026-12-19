@@ -13,7 +13,7 @@ from erenshor.domain.value_objects.npc_level import npc_level_bounds
 ZONE_ROSTERS = DataView(
     module="ZoneRosters",
     description="Characters placed in each zone. "
-    "Separate rows preserve alternative spawn conditions, not spawn counts.",
+    "Separate rows preserve disjoint level ranges and alternative spawn conditions, not spawn counts.",
     entity="zone",
     fields=(
         ViewField(
@@ -62,9 +62,15 @@ class ZoneRosterRepository(Protocol):
 
 def build_zone_roster_rows(spawns: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
     """Fold copies with the same conditions, keeping different conditions as alternative rows."""
-    groups: dict[tuple[object, ...], dict[str, object]] = {}
+    groups: defaultdict[tuple[object, ...], list[dict[str, object]]] = defaultdict(list)
     condition_fields = ("script", "furniture", "quest", "triggerItem", "protector")
-    for spawn in spawns:
+
+    def bounds(spawn: dict[str, object]) -> tuple[int, int]:
+        level = int(str(spawn["level"])) + int(str(spawn.get("levelMod", 0)))
+        return npc_level_bounds(level, bool(spawn["group"]))
+
+    # Process intervals in order so only the last run can touch the next one.
+    for spawn in sorted(spawns, key=bounds):
         conditions = {name: spawn[name] for name in condition_fields if spawn.get(name) is not None}
         stop_quests = sorted(set(cast("list[str]", spawn.get("stopQuests", []))))
         if stop_quests:
@@ -79,10 +85,9 @@ def build_zone_roster_rows(spawns: list[dict[str, object]]) -> dict[str, list[di
             *(spawn.get(name) for name in condition_fields),
             tuple(stop_quests),
         )
-        level = int(str(spawn["level"])) + int(str(spawn.get("levelMod", 0)))
-        low, high = npc_level_bounds(level, bool(spawn["group"]))
-        row = groups.get(key)
-        if row is None:
+        low, high = bounds(spawn)
+        runs = groups[key]
+        if not runs or low > int(str(runs[-1]["levelMax"])) + 1:
             row = {
                 "character": spawn["character"],
                 "tier": spawn["tier"],
@@ -93,9 +98,9 @@ def build_zone_roster_rows(spawns: list[dict[str, object]]) -> dict[str, list[di
                 "rare": bool(spawn["rare"]),
                 **conditions,
             }
-            groups[key] = row
+            runs.append(row)
         else:
-            row["levelMin"] = min(int(str(row["levelMin"])), low)
+            row = runs[-1]
             row["levelMax"] = max(int(str(row["levelMax"])), high)
         chance = spawn.get("chance")
         if chance is not None:
@@ -103,8 +108,8 @@ def build_zone_roster_rows(spawns: list[dict[str, object]]) -> dict[str, list[di
             row["chanceMin"] = min(float(str(row.get("chanceMin", value))), value)
             row["chanceMax"] = max(float(str(row.get("chanceMax", value))), value)
     rows: defaultdict[str, list[dict[str, object]]] = defaultdict(list)
-    for key, row in sorted(groups.items(), key=lambda entry: str(entry[0])):
-        rows[str(key[0])].append(row)
+    for key, runs in sorted(groups.items(), key=lambda entry: str(entry[0])):
+        rows[str(key[0])].extend(runs)
     return dict(rows)
 
 

@@ -125,3 +125,10 @@ def test_native_reference_validation_rejects_unknown_or_mismatched_records(refer
                 "quest:linked": {"name": "Linked quest", "page": "Linked quest"},
             },
         )
+
+
+def test_roster_keeps_gaps_and_associates_chances_with_the_correct_range() -> None:
+    spawns = [_spawn(level=30, chance=5), _spawn(level=24), _spawn(level=21)]
+    rows = build_zone_roster_rows(spawns)["zone:lake"]
+    assert [(r["levelMin"], r["levelMax"], r["chanceMin"]) for r in rows] == [(20, 25, 25), (29, 31, 5)]
+    assert build_zone_roster_rows(list(reversed(spawns)))["zone:lake"] == rows
