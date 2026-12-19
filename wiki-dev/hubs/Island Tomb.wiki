@@ -8,6 +8,7 @@ __NOTOC__
 |context=Blue light pools around the [[Ghost of Wyland Sercher]]. Elsewhere in the tomb, [[Mourning]] and [[Woe]] can also be found among the dead.
 |quote=It's been centuries since we've been graced with a living presence...
 |speaker=Stalzo
+|inhabitants=yes
 |map=Tomb map
 }}
 <div id="Gallery" class="zg-guide">
@@ -46,6 +47,27 @@ Ask Timothy about [[The Island Tomb]] in Wickliff. The stairs on the eastern sid
 
 For [[Whispers of Wyland]], read the note in your bags to begin [[Wyland's Note]]. The four ritualists have a different offer for anyone who has met Aragath at the coastal ruins. See [[Destroying Aragath]] for their side of the bargain.
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People to talk to</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Occuphage, Eater of Eyes|Lighthouse entrance}}
+{{Zone inhabitant|Stalzo|Ritual chamber}}
+</div>
+<h3>The dead</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Leah|image=Leah Body render.png}}
+{{Zone inhabitant|Posta|image=Posta's Body render.png}}
+{{Zone inhabitant|Revid|image=Revid Body render.png}}
+</div>
+<h3>Tomb encounters</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brittle Skeleton}}
+{{Zone inhabitant|A Brown Bear Cub}}
+{{Zone inhabitant|A Restless Spirit}}
+{{Zone inhabitant|A Sorrowful Spirit}}
+{{Zone inhabitant|An Enraged Spirit}}
+{{Zone inhabitant|Rotting Mummy}}
+</div>
 </div>
 {{Zone directory|connections=Tutorial}}
 [[Category:Island Tomb]]

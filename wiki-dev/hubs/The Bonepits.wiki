@@ -8,12 +8,13 @@ __NOTOC__
 |context=[[William Cardigo]] and his companions pass through on their supply runs. Lately, William has been wondering what keeps sending the undead out of the pits.
 |quote=They call it The Bonepits. It's the fastest way to the Hidden Hills settlement. We pass through now and again for supplies.
 |speaker=William Cardigo
+|inhabitants=yes
 |map=Dungeon map
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Bonepits}}
-<p>[[:File:TheBonePitsMap.jpg|View the community map]]</p>
+<p id="Dungeon_Map">[[:File:TheBonePitsMap.jpg|View the community map]]</p>
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
@@ -37,6 +38,14 @@ For [[Clearing the Bonepits]], take the [[Ritual Stone]] from the apparition bac
 
 Back in [[Hidden Hills]], [[Brandon Uree]] sometimes hears singing from the cave at night. He has heard of skeleton soldiers clutching an old songbook. [[Benson Gamble]] is more interested in the [[Graveweed Leaf for Benson Gamble|graveweed]] that grows here.
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|A Brittle Skeleton}}
+{{Zone inhabitant|A Lesser Avatar of Sivakaya}}
+{{Zone inhabitant|A Skeleton Soldier}}
+{{Zone inhabitant|A Sturdy Skeleton}}
+{{Zone inhabitant|Neophyte Necromancer}}
+</div>
 </div>
 {{Zone directory|connections=Bonepits}}
 [[Category:Dungeons]]

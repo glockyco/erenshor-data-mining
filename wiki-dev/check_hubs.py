@@ -25,6 +25,30 @@ ZONES = {
 }
 
 
+INHABITANTS = {
+    "Port_Azure": 75,
+    "Stowaway's_Step": 44,
+    "Island_Tomb": 11,
+    "The_Bonepits": 5,
+    "Hidden_Hills": 14,
+    "Glowmere_Grotto": 5,
+    "Shivering_Step": 20,
+    "Plane_of_the_Willow": 10,
+    "Vitheo's_Rest": 8,
+    "Faerie's_Brake": 26,
+    "Blacksalt_Strand": 18,
+    "Lost_Cellar": 7,
+}
+RETURN_LINKS = {
+    "Shivering_Step",
+    "Plane_of_the_Willow",
+    "Vitheo's_Rest",
+    "Faerie's_Brake",
+    "Blacksalt_Strand",
+    "Lost_Cellar",
+}
+
+
 def layout(page: Page, title: str) -> None:
     page.goto(f"/index.php/{title}")
     root = page.locator("#mw-content-text .mw-parser-output").first
@@ -58,16 +82,11 @@ def layout(page: Page, title: str) -> None:
         photos = root.locator('.zone-shots a[href*="File:"] img')
         expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
         photo_count = {"Island_Tomb": 4, "Faerie's_Brake": 2, "Blacksalt_Strand": 3}.get(title, n)
-        residents = {
-            "Shivering_Step": 20,
-            "Plane_of_the_Willow": 10,
-            "Vitheo's_Rest": 8,
-            "Faerie's_Brake": 26,
-            "Blacksalt_Strand": 18,
-            "Lost_Cellar": 7,
-        }
-        if title in residents:
-            expect(root.locator(".zg-resident img")).to_have_count(residents[title])
+        names = root.locator(".zg-resident a").all_text_contents()
+        if len(set(names)) != len(names) or len(names) != INHABITANTS[title]:
+            raise AssertionError(f"Check duplicate or missing residents on {title}: {names}")
+        expect(root.locator(".zg-resident img")).to_have_count(len(names))
+        if title in RETURN_LINKS:
             expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(n - photo_count)
             for link in root.locator(".zg-return a").all():
                 expect(link).to_have_attribute("href", "#Gallery")
@@ -140,7 +159,7 @@ def layout(page: Page, title: str) -> None:
             for boss in ("Plaxitheris", "Vevillo Polter"):
                 expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
         expect(root.locator('.zg-nav a[href="#Gallery"]')).to_have_count(1)
-        if title in residents:
+        if title in RETURN_LINKS:
             expect(root.locator(".zg-return a")).to_have_count(5 if title == "Vitheo's_Rest" else 1)
     if title in {"Zones", "Quests"}:
         for zone, (photo, *_) in ZONES.items():
@@ -602,6 +621,9 @@ def main(port: int) -> None:
         ):
             plain.goto("/index.php/" + title)
             expect(plain.locator(selector).first).to_be_visible()
+        for title in ("Port_Azure", "Stowaway's_Step"):
+            plain.goto("/index.php/" + title)
+            expect(plain.locator(".zg-resident:visible")).to_have_count(INHABITANTS[title])
         plain.goto("/index.php/Quests")
         expect(plain.locator(".jr-row")).to_have_count(201)
         visit = plain.locator('.jr-panel[data-area="The Bonepits"] .jr-visit[data-quest="quest:clearbonepits"]')

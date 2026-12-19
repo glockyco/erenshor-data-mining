@@ -4,10 +4,11 @@ __NOTOC__
 {{Zone overview
 |scene=Stowaway
 |alt=The lighthouse and docks at dusk
-|summary='''Stowaway's Step''' is the island where new players arrive aboard a cargo ship. Above the docks, a road climbs past the gate to '''[[Wickliff]]''', a village full of people who meant to be somewhere else.
+|summary='''Stowaway's Step''' is the island where new players arrive aboard a cargo ship. Above the [[Docks|docks]], a road climbs past the gate to '''[[Wickliff]]''', a village full of people who meant to be somewhere else.
 |context=In the office beside the pier, [[Controller Wendyl]] registers new arrivals and refuses them passage to the mainland. As he sees it, Erenshor has enough trouble without adventurers waking whatever sleeps in its dungeons.
 |quote=Stowaway's Step is home now. Like it or not.
 |speaker=[[Timothy Allorn]]
+|inhabitants=yes
 |map=Island map
 |section=Island bosses
 }}
@@ -28,7 +29,7 @@ __NOTOC__
 </div></div>
 </div>
 <h3>At the lighthouse</h3>
-<p>[[Kio the Light Keeper]] has spent so long watching the sea that he thinks it watches him back. Wendyl says nobody has been inside the lighthouse since Kio took over. Kio, meanwhile, would like to borrow an eye.</p>
+<p>[[Kio the Light Keeper]] has spent so long watching the sea that he thinks it watches him back. Wendyl says nobody has been inside the lighthouse since Kio took over. Kio, meanwhile, would like to borrow an eye. The lighthouse leads to [[Occuphage, Eater of Eyes]] in the [[Island Tomb]].</p>
 <h3>The boatmen</h3>
 <p>Jan Yarrow says there are boatmen who still make the crossing for a price. [[Hawley McMallis]] insists the guards would spot them. On clear days, Staggy Garth can see the beaches of Erenshor. At night, he’s seen an unmarked ship.</p>
 </div>
@@ -53,6 +54,69 @@ __NOTOC__
 </div>
 '''Returning by ferry'''<br>After leaving the island, complete [[The Angler's Ring]] and [[Meet the Fisherman]] to take the ferry back from [[Blacksalt Strand]].
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="mw-collapsible mw-collapsed zg-group">
+<h3>Docks</h3>
+<div class="zg-residents mw-collapsible-content">
+{{Zone inhabitant|A Brackish Croc Whelp|Plain Necklace}}
+{{Zone inhabitant|Alice Hewer|Lost necklace}}
+{{Zone inhabitant|Amanda Rostley|Aura gems}}
+{{Zone inhabitant|Captain Genevieve Voldance}}
+{{Zone inhabitant|Controller Wendyl|Registration}}
+{{Zone inhabitant|Corporal Slate|Gate key}}
+{{Zone inhabitant|Customs Guard}}
+{{Zone inhabitant|Garrey Ambrose}}
+{{Zone inhabitant|Kio the Light Keeper|Lighthouse}}
+{{Zone inhabitant|Margie Reever}}
+{{Zone inhabitant|Percy Ildia}}
+{{Zone inhabitant|Zachary Yelmee}}
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed zg-group">
+<h3>Wickliff</h3>
+<div class="zg-residents mw-collapsible-content">
+{{Zone inhabitant|Amethi Plazzo|Adventurer}}
+{{Zone inhabitant|Davidson Malarky|Bard}}
+{{Zone inhabitant|Hawley McMallis}}
+{{Zone inhabitant|Isabel Schegg}}
+{{Zone inhabitant|Jan Yarrow}}
+{{Zone inhabitant|Kezeal the Goat}}
+{{Zone inhabitant|Sean Figarello}}
+{{Zone inhabitant|Timothy Allorn|Island Tomb}}
+{{Zone inhabitant|Town Crier}}
+{{Zone inhabitant|Tracy Aldern}}
+{{Zone inhabitant|Validus Greencent}}
+{{Zone inhabitant|Zane Theavale|Reaver}}
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed zg-group">
+<h3>Beyond the village</h3>
+<div class="zg-residents mw-collapsible-content">
+{{Zone inhabitant|Aldoa Manday|Spells}}
+{{Zone inhabitant|Annabelle Swisher}}
+{{Zone inhabitant|Aragath Swellsteer|Coastal ruins at night}}
+{{Zone inhabitant|Chance Barlow}}
+{{Zone inhabitant|Desmond Shaffer}}
+{{Zone inhabitant|Leo McLaney}}
+{{Zone inhabitant|Lucian Revald}}
+{{Zone inhabitant|Neziroth Daggerhart}}
+{{Zone inhabitant|Revan Gavault}}
+{{Zone inhabitant|Sergeant D'Vinn}}
+{{Zone inhabitant|Staggy Garth}}
+{{Zone inhabitant|Treven Pines|General}}
+{{Zone inhabitant|Wally Waldorf}}
+{{Zone inhabitant|Watchlight}}
+</div>
+</div>
+<h3>Island encounters</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brittle Skeleton}}
+{{Zone inhabitant|A Brown Bear Cub}}
+{{Zone inhabitant|A Grass Spider}}
+{{Zone inhabitant|A Young Wolf}}
+{{Zone inhabitant|Islander Bandit}}
+{{Zone inhabitant|Rattlewrists}}
+</div>
 </div>
 {{Zone directory|connections=Stowaway}}
 [[Category:Stowaway's Step]]

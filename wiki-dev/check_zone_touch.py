@@ -1,6 +1,6 @@
 """Exercise zone articles in touch-enabled WebKit on the local wiki."""
 
-from check_hubs import ZONES
+from check_hubs import INHABITANTS, ZONES
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -15,6 +15,12 @@ def main() -> None:
                 raise AssertionError(f"Desktop viewport on {title}")
             root = page.locator(".zone-photos")
             expect(root.locator(".new,.error,.mw-broken-media")).to_have_count(0)
+            for group in root.locator(".zg-group").all():
+                content = group.locator(".zg-residents")
+                expect(content).to_be_hidden()
+                group.locator(".mw-collapsible-toggle").tap()
+                expect(content).to_be_visible()
+            expect(root.locator(".zg-resident:visible")).to_have_count(INHABITANTS[title])
             for image in root.locator("img").all():
                 image.scroll_into_view_if_needed()
                 expect(image).to_have_js_property("complete", True)

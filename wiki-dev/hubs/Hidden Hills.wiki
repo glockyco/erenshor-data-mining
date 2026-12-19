@@ -8,12 +8,13 @@ __NOTOC__
 |context=One former banker still has business in the hills. [[Finkle Maplebottom]] counts the Priel bandits, the Molorai Militia and even the skeletons among his debtors.
 |quote=Rest they say. Rest in peace. No! I won't! Not until they pay!
 |speaker=Finkle Maplebottom
+|inhabitants=yes
 |map=Valley map
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Hidden}}
-<p>[[:File:The Hidden Hills.jpg|View the community map]]</p>
+<p id="Zone_Map">[[:File:The Hidden Hills.jpg|View the community map]]</p>
 </div>
 <div class="zg-places">
 <div class="zone-shots">
@@ -42,6 +43,30 @@ __NOTOC__
 <h2 id="Quests">Quests</h2>
 Alyssia asks for [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]], while [[Ludo Luxo]] takes [[A Sivakayan Horn for Ludo Luxo|Sivakayan horns]]. Both items can be found in [[The Bonepits]], the passage to [[Willowwatch Ridge]]. Finkle pays for [[Priel Rings for Finkle|rings taken from the Priel]].
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>Traders</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Alyssia Fearnon|Druid}}
+{{Zone inhabitant|Benson Gamble|Paladin}}
+{{Zone inhabitant|Ludo Luxo|Windblade}}
+{{Zone inhabitant|Nylith Valorro|Arcanist}}
+{{Zone inhabitant|Samuel Thatcher|General}}
+{{Zone inhabitant|Xander Zaxtrough|Reaver}}
+</div>
+<h3>People to talk to</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Brachette Leafwalker}}
+{{Zone inhabitant|Trevor Ulchand}}
+</div>
+<h3>Hillside encounters</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brittle Skeleton}}
+{{Zone inhabitant|A Grass Spider}}
+{{Zone inhabitant|A Priel Bandit Recruit}}
+{{Zone inhabitant|A Sturdy Skeleton}}
+{{Zone inhabitant|A Young Wolf}}
+{{Zone inhabitant|Alpha Wolf|Elite}}
+</div>
 </div>
 {{Zone directory|connections=Hidden}}
 [[Category:Hidden Hills]]

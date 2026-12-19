@@ -8,6 +8,7 @@ __NOTOC__
 |context=When the city withdrew its guards, settlers came looking for shelter. [[Kimber Greening]] left the [[Silkengrass Meadowlands]] after the Sivakayans arrived. She and [[Harvey Alder]] now lodge upstairs at the inn. Downstairs, [[Innkeeper Ryvan|Ryvan]] has run out of rooms.
 |quote=I used to have a shop, a home... there was a gorgeous waterfall right out my bedroom window.
 |speaker=Harvey Alder
+|inhabitants=yes
 |map=City map
 |section=Services
 }}
@@ -38,8 +39,8 @@ __NOTOC__
 </div>
 
 <h2 id="Behind_the_walls">Behind the walls</h2>
-<p>In 1552 the Solunarian Paladins set out to build a capital here. They believed [[Soluna]] had once walked the continent. Fernallans, Braxonians and Vitheans followed, each convinced their own gods had done the same.</p>
-<p>The castle collapsed during construction. The [[Lost Cellar]] survives below the city, along with stories that the prisoners held there were Sivakayan agents. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]].</p>
+<p><span id="History"></span>According to [[The Birth of Port Azure]], in 1552 the Solunarian Paladins set out to build a capital here. They believed [[Soluna]] had once walked the continent. Fernallans, Braxonians and Vitheans followed, each convinced their own gods had done the same.</p>
+<p>The castle collapsed during construction. The [[Lost Cellar]] survives below the city, along with stories that the prisoners held there were Sivakayan agents. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]] in response to the growing influence of [[The Children of Sivakaya]].</p>
 <p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. The guard would gladly hand the place over to a willing caretaker.</p>
 
 <h2 id="Services">Services</h2>
@@ -60,5 +61,100 @@ __NOTOC__
 <div>'''Beyond Erenshor'''<p>[[Accessing the Ethereal Planes]] begins at the lighthouse. Cerbantias greets Arcanists, but any class can ask about his expeditions and the hunt.</p></div>
 </div>
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="mw-collapsible mw-collapsed zg-group">
+<h3>Shops and services</h3>
+<div class="zg-residents mw-collapsible-content">
+{{Zone inhabitant|Akaran Black|Paladin}}
+{{Zone inhabitant|Asaga Underloft|Oddities}}
+{{Zone inhabitant|Benny Bommby|Food}}
+{{Zone inhabitant|Braxon Lolo|Research}}
+{{Zone inhabitant|Breena Carpenter|Furniture}}
+{{Zone inhabitant|Brian Meshley|Weapons}}
+{{Zone inhabitant|Cerbantias Flameward|Spells}}
+{{Zone inhabitant|Cully Edwarse|Food}}
+{{Zone inhabitant|Edwin Ansegg|Arcanist}}
+{{Zone inhabitant|Elysia Thistlewick|Oddities}}
+{{Zone inhabitant|Innkeeper Ryvan|General}}
+{{Zone inhabitant|Isaac Salaman|Fishing}}
+{{Zone inhabitant|Leyor M'Chante|Paladin}}
+{{Zone inhabitant|Parmalee Gemlyn|Jewelry}}
+{{Zone inhabitant|Pierson Windwash|Windblade}}
+{{Zone inhabitant|Prestigio Valusha|Bank}}
+{{Zone inhabitant|Roreli Gilmare|Skill books}}
+{{Zone inhabitant|Rory Gilmare|Lore books}}
+{{Zone inhabitant|Sven Feartines|Windblade}}
+{{Zone inhabitant|Thella Steepleton|Auction house}}
+{{Zone inhabitant|Violet Smithfield|Armor}}
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed zg-group">
+<h3>Inside the walls</h3>
+<div class="zg-residents mw-collapsible-content">
+{{Zone inhabitant|Adalia Brown}}
+{{Zone inhabitant|Aldo Bernes}}
+{{Zone inhabitant|Alitho Echeswer}}
+{{Zone inhabitant|Arbant Sparrow}}
+{{Zone inhabitant|Azure Guard}}
+{{Zone inhabitant|Bella Macmonalle}}
+{{Zone inhabitant|Braxon Nelmar}}
+{{Zone inhabitant|Braxon Neziroth}}
+{{Zone inhabitant|Braxon Ulrich}}
+{{Zone inhabitant|Captain Kilkay|Azure Guard}}
+{{Zone inhabitant|Caroline Langley}}
+{{Zone inhabitant|Cerynth Duskveil}}
+{{Zone inhabitant|Chazz Pillot}}
+{{Zone inhabitant|Dalaro West}}
+{{Zone inhabitant|Dockhand Clancy}}
+{{Zone inhabitant|Dockhand Nelson}}
+{{Zone inhabitant|Fernallan Sister Hailey}}
+{{Zone inhabitant|Fernallan Sister Hawking}}
+{{Zone inhabitant|Fernallan Sister Tessa}}
+{{Zone inhabitant|Fredrick Templestone}}
+{{Zone inhabitant|Grady Thornox}}
+{{Zone inhabitant|Grayleigh Hawke}}
+{{Zone inhabitant|Harvey Alder}}
+{{Zone inhabitant|Kalia Murphy}}
+{{Zone inhabitant|Kimber Greening}}
+{{Zone inhabitant|Laiey Foster}}
+{{Zone inhabitant|Lexant Crowsilk}}
+{{Zone inhabitant|Liani Bosh}}
+{{Zone inhabitant|Malthor Sageleaf}}
+{{Zone inhabitant|Myrre Morrigane}}
+{{Zone inhabitant|Reliquary Guard}}
+{{Zone inhabitant|Sammy Asturllo}}
+{{Zone inhabitant|Supply Sergeant Tipp}}
+{{Zone inhabitant|Terlie Rossman}}
+{{Zone inhabitant|Thomas Lorning}}
+{{Zone inhabitant|Town Crier}}
+{{Zone inhabitant|Tristan Warton}}
+{{Zone inhabitant|Ubal Rousha}}
+{{Zone inhabitant|Vik Sorenson}}
+{{Zone inhabitant|Wintham McShanth}}
+</div>
+</div>
+<h3>Outskirts</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Foreman Hauck|Lost Cellar}}
+{{Zone inhabitant|Orion Mycon}}
+{{Zone inhabitant|Tiver Banes|Druid}}
+{{Zone inhabitant|Vera Pricher}}
+</div>
+<h3>Slums</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Grant Haxoway|Reaver}}
+{{Zone inhabitant|Jazmyn Challa}}
+{{Zone inhabitant|Shantee Swingblade|Reaver}}
+</div>
+<h3>Undercity tunnels</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Aareth Graveblade}}
+{{Zone inhabitant|Aquilamar Blade}}
+{{Zone inhabitant|Aquilamar Duelist}}
+{{Zone inhabitant|Aquilamar Protector}}
+{{Zone inhabitant|Aquilamar Rake}}
+{{Zone inhabitant|Styria Olafur}}
+{{Zone inhabitant|Vethalo Gala|Key to Vitheo’s Rest}}
+</div>
 </div>
 {{Zone directory|connections=Azure}}
