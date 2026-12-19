@@ -128,6 +128,23 @@ internal static class Landscape
         QualitySettings.shadowDistance = Mathf.Max(150, shadows);
         camera.fieldOfView = view.Fov;
         transform.SetPositionAndRotation(eye, Quaternion.LookRotation(direction));
+        // A short-range photographic fill for subjects beyond the scene's point lights.
+        // Destroy is deferred, so also deactivate before the next view can render.
+        if (view.FillLight > 0)
+        {
+            var lamp = new GameObject("Encounter camera fill");
+            state.Push(() =>
+            {
+                lamp.SetActive(false);
+                Object.Destroy(lamp);
+            });
+            lamp.transform.position = eye;
+            var light = lamp.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.range = Mathf.Clamp(direction.magnitude * 2.5f, 4f, 40f);
+            light.intensity = view.FillLight;
+            light.renderMode = LightRenderMode.ForcePixel;
+        }
         camera.Render();
         RenderTexture.active = rt;
         var pixels = new Texture2D(view.Width, height, TextureFormat.RGB24, false);
@@ -139,6 +156,7 @@ internal static class Landscape
         file.Write(bytes, 0, bytes.Length);
         return new
         {
+            fillLight = view.FillLight,
             far,
             mask = camera.cullingMask,
             fog = RenderSettings.fogEndDistance,

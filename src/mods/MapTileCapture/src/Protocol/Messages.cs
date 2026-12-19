@@ -245,6 +245,7 @@ public sealed class ViewSpec
     public float Approach { get; set; }
     public int Width { get; set; } = 1280;
     public int Hour { get; set; } = -1;
+    public float FillLight { get; set; }
     public bool HideActors { get; set; }
     public string OutputPath { get; set; } = "";
 
@@ -259,6 +260,7 @@ public sealed class ViewSpec
         && Fov is >= 20 and <= 95
         && Height is >= 0 and <= 100
         && Approach is >= 0 and <= 500
+        && FillLight is >= 0 and <= 2
         && Hour is >= -1 and <= 23
         && !string.IsNullOrWhiteSpace(OutputPath)
         && OutputPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase);

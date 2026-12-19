@@ -34,6 +34,8 @@ For multiple eligible placements supply `--spawn` with the full spawn point key.
 
 Use Wiki thumbnail size in the review to compare at 132 pixels wide. Check full-size detail separately. Refine the chosen camera, set width to 3840 and capture into a fresh directory. Check the final image again in the article. The [Captain manifest](../../../wiki-dev/hubs/captain-capture.json) records the reviewed framing. Preserve earlier files and use a new name for replacements.
 
+When there is no nearby light, compare a native shot with one using the optional `fillLight` view field (0 to 2, default 0). This adds a neutral point light at the camera for that frame only. Use the lowest useful intensity, verify the recorded value in result.jsonl and disclose supplemental lighting when reusing the image. Keep native lighting for scene overviews and for color or visibility claims. Never infer event lighting from a fill shot.
+
 ## Photo review and the zone article pilot
 
 Generate a portable review with the six selected primaries and the previous overheads alongside them. Supply the extracted finalist directory, the original picks JSON and a folder of comparison JPEGs named after scene IDs.

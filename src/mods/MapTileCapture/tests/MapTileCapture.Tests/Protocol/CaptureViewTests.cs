@@ -25,6 +25,15 @@ public class CaptureViewTests
         request.Views = [shot, shot];
         Assert.NotNull(request.Problem());
         request.Views = [shot];
+        Assert.Equal(0f, shot.FillLight);
+        shot.FillLight = 2;
+        Assert.Null(request.Problem());
+        foreach (var invalid in new[] { -1f, 2.1f, float.NaN, float.PositiveInfinity })
+        {
+            shot.FillLight = invalid;
+            Assert.NotNull(request.Problem());
+        }
+        shot.FillLight = 0;
         shot.Fov = float.NaN;
         Assert.NotNull(request.Problem());
         shot.Fov = 50;
