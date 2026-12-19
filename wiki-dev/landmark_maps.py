@@ -179,6 +179,15 @@ def template() -> str:
     )
 
 
+def terrain_files(folder: Path) -> dict[str, Path]:
+    sources = {}
+    for scene in POINTS:
+        path = folder / filename(scene)
+        terrain(scene, path)
+        sources[path.name] = path
+    return sources
+
+
 if __name__ == "__main__":
     from seed_reader_maps import upload
 
@@ -186,9 +195,4 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8088)
     args = parser.parse_args()
     with TemporaryDirectory() as folder:
-        sources = {}
-        for scene in POINTS:
-            path = Path(folder) / filename(scene)
-            terrain(scene, path)
-            sources[path.name] = path
-        upload(args.port, sources)
+        upload(args.port, terrain_files(Path(folder)))

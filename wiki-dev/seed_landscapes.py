@@ -39,31 +39,30 @@ FIELD = {
 
 def seed(directory: Path, port: int, photos: dict[str, list[str]] | None = PILOT) -> None:
     with TemporaryDirectory() as temp:
-        sources = {}
-        batches = FIELD if photos is None else {k: list(enumerate(v)) for k, v in photos.items()}
-        for scene, selection in batches.items():
-            folder = directory / scene
-            plan = json.loads((folder / "plan.json").read_text())
-            results = [json.loads(line) for line in (folder / "result.jsonl").read_text().splitlines()]
-            if (
-                plan["scene"] != scene
-                or not results
-                or results[-1]["type"] != "views_complete"
-                or results[-1]["cancelled"]
-            ):
-                raise ValueError(f"Unexpected photograph batch for {scene}")
-            for i, label in selection:
-                if plan["views"][i]["label"] != label or results[i]["type"] != "view_saved":
-                    raise ValueError(f"Unexpected photograph at {scene}/{i}")
-                original = folder / f"{i:02}.png"
-                if hashlib.sha256(original.read_bytes()).hexdigest() != results[i]["sha256"]:
-                    raise ValueError(f"Changed original {original}")
-                name = f"Erenshor {scene} - {label}.jpg"
-                path = Path(temp) / name
-                with Image.open(original) as image:
-                    image.convert("RGB").save(path, quality=94, subsampling=0)
-                sources[name] = path
-        upload(port, sources)
+        upload(port, photographs(directory, Path(temp), photos))
+
+
+def photographs(directory: Path, temp: Path, photos: dict[str, list[str]] | None) -> dict[str, Path]:
+    sources = {}
+    batches = FIELD if photos is None else {k: list(enumerate(v)) for k, v in photos.items()}
+    for scene, selection in batches.items():
+        folder = directory / scene
+        plan = json.loads((folder / "plan.json").read_text())
+        results = [json.loads(line) for line in (folder / "result.jsonl").read_text().splitlines()]
+        if plan["scene"] != scene or not results or results[-1]["type"] != "views_complete" or results[-1]["cancelled"]:
+            raise ValueError(f"Unexpected photograph batch for {scene}")
+        for i, label in selection:
+            if plan["views"][i]["label"] != label or results[i]["type"] != "view_saved":
+                raise ValueError(f"Unexpected photograph at {scene}/{i}")
+            original = folder / f"{i:02}.png"
+            if hashlib.sha256(original.read_bytes()).hexdigest() != results[i]["sha256"]:
+                raise ValueError(f"Changed original {original}")
+            name = f"Erenshor {scene} - {label}.jpg"
+            path = temp / name
+            with Image.open(original) as image:
+                image.convert("RGB").save(path, quality=94, subsampling=0)
+            sources[name] = path
+    return sources
 
 
 if __name__ == "__main__":

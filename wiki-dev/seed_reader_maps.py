@@ -12,36 +12,58 @@ ROOT = Path(__file__).resolve().parent
 
 
 def seed(port: int) -> None:
+    upload(port, map_files())
+
+
+def map_files() -> dict[str, Path]:
     maps = json.loads((ROOT / "hubs/maps.json").read_text())
     textures = ROOT.parent / "variants/main/unity/ExportedProject/Assets/Texture2D"
     sources = {f"Erenshor {key} map.png": textures / (source + ".png") for key, source in maps.items()}
     gallery = ROOT.parent / "src/maps/static/maps"
     for path in sorted(gallery.glob("*.jpg")):
         sources[f"Erenshor {path.stem} overview.jpg"] = path
-    upload(port, sources)
+    return sources
 
 
-def upload(port: int, sources: dict[str, Path]) -> None:
+def missing_files(client: httpx.Client, endpoint: str, sources: dict[str, Path]) -> dict[str, Path]:
+    """Check all sources and conflicts before uploading the first missing file."""
+    missing = {}
+    for name, path in sources.items():
+        digest = hashlib.sha1(path.read_bytes(), usedforsecurity=False).hexdigest()
+        response = client.get(
+            endpoint,
+            params={
+                "action": "query",
+                "titles": "File:" + name,
+                "prop": "imageinfo",
+                "iiprop": "sha1",
+                "format": "json",
+                "formatversion": 2,
+            },
+        )
+        response.raise_for_status()
+        info = response.json()["query"]["pages"][0]
+        if info.get("missing"):
+            missing[name] = path
+        elif not info.get("imageinfo") or info["imageinfo"][0]["sha1"] != digest:
+            raise RuntimeError(f"Different local file or existing description: {name}")
+    return missing
+
+
+def upload(port: int, sources: dict[str, Path], *, check_only: bool = False) -> None:
     endpoint = f"http://localhost:{port}/api.php"
     with httpx.Client(timeout=60, trust_env=False) as client:
+        missing = missing_files(client, endpoint, sources)
+        print(f"{len(sources)} checked, {len(missing)} missing")
+        if check_only:
+            if missing:
+                raise SystemExit("\n".join(missing))
+            return
+        if not missing:
+            return
         login(client, endpoint, "WikiSysop", "DevWikiPassword-2026")
         token = csrf_token(client, endpoint)
-        for name, path in sources.items():
-            info = client.get(
-                endpoint,
-                params={
-                    "action": "query",
-                    "titles": "File:" + name,
-                    "prop": "imageinfo",
-                    "iiprop": "sha1",
-                    "format": "json",
-                    "formatversion": 2,
-                },
-            ).json()["query"]["pages"][0]
-            if info.get("imageinfo"):
-                if info["imageinfo"][0]["sha1"] != hashlib.sha1(path.read_bytes(), usedforsecurity=False).hexdigest():
-                    raise RuntimeError(f"Different local file: {name}")
-                continue
+        for name, path in missing.items():
             with path.open("rb") as handle:
                 response = client.post(
                     endpoint,
