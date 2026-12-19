@@ -4406,6 +4406,22 @@
       "is_map_visible": 0,
       "reason": "Unused prefab: no GUID references in scenes or prefabs, no summoning spell and no scripted spawn path. The live Ghostly Cannoneer is character:ghostly cannoneer."
     },
+    "character:the corpse of brice mathers": {
+      "wiki_page_name": "The Corpse of Brice Mathers",
+      "display_name": "The Corpse of Brice Mathers",
+      "image_name": "The Corpse of Brice Mathers",
+      "mapping_type": "custom",
+      "reason": "Ordinary church enemy with a single fixed spawn in the Mathers room. The automatic single-spawn rule would mark it as a boss.",
+      "encounter_tier": "enemy"
+    },
+    "character:the corpse of cyndreela mathers": {
+      "wiki_page_name": "The Corpse of Cyndreela Mathers",
+      "display_name": "The Corpse of Cyndreela Mathers",
+      "image_name": "The Corpse of Cyndreela Mathers",
+      "mapping_type": "custom",
+      "reason": "Ordinary church enemy with a single fixed spawn in the Mathers room. The automatic single-spawn rule would mark it as a boss.",
+      "encounter_tier": "enemy"
+    },
     "character:the hider:shiveringstep:668.70:45.25:549.83": {
       "wiki_page_name": "The Hider",
       "display_name": "The Hider",
