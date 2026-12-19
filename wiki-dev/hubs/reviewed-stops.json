@@ -145,11 +145,12 @@
     }
   },
   "Brake": {
-    "cover": "Erenshor Brake - Forest cottage.jpg",
+    "cover": "Erenshor Brake - The forest road.jpg",
     "outside": [],
     "pictures": [
       "Erenshor Brake - Bassalt.jpg",
-      "Erenshor Brake - Grizzlepaw.jpg"
+      "Erenshor Brake - Grizzlepaw.jpg",
+      "Erenshor Brake - Tinkles.jpg"
     ],
     "stops": {
       "character:bassalt valanno": {
@@ -442,9 +443,10 @@
     "cover": "Erenshor SaltedStrand - The valley.jpg",
     "outside": [],
     "pictures": [
-      "Erenshor SaltedStrand - The statues.jpg",
-      "Erenshor SaltedStrand - Goliath.jpg",
       "Erenshor SaltedStrand - The Mathers.jpg",
+      "Erenshor SaltedStrand - Goliath.jpg",
+      "Erenshor SaltedStrand - Acceptor.jpg",
+      "Erenshor SaltedStrand - Ecclesiarch.jpg",
       "Erenshor SaltedStrand - Lazalith.jpg"
     ],
     "stops": {
@@ -501,17 +503,6 @@
         "position": [
           459.44,
           96.34
-        ]
-      },
-      "character:the corpse of cyndreela mathers": {
-        "placements": [
-          {
-            "height": 17.23932456970215
-          }
-        ],
-        "position": [
-          457.54,
-          99.89
         ]
       },
       "zoneline:saltedstrand:azure:45.92:25.15:586.10": {
@@ -734,6 +725,7 @@
       "Erenshor Tutorial - Approach to Failed Cremation.jpg",
       "Erenshor Tutorial - Woe by candlelight.jpg",
       "Erenshor Tutorial - Mourning and the restless spirits.jpg",
+      "Erenshor Tutorial - Wyland.jpg",
       "Leah Body render.png",
       "Posta's Body render.png",
       "Revid Body render.png"
@@ -812,7 +804,6 @@
     "cover": "Erenshor Undercity - The guard.jpg",
     "outside": [],
     "pictures": [
-      "Erenshor Undercity - The tunnels.jpg",
       "Erenshor Undercity - Spark Royal.jpg",
       "Erenshor Undercity - Spark Queen.jpg",
       "Erenshor Undercity - Torturer.jpg",

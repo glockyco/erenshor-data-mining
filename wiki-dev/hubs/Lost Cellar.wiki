@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Undercity
 |alt=A spectral guard in a torchlit chamber beneath Port Azure
-|summary=To the left of the front gate of [[Port Azure]], [[Foreman Hauck]] is digging for a castle said to have collapsed on its prisoners. The first sign of the '''Lost Cellar''' is a swarm of beetles.
-|context=Beyond their tunnels the walls are still standing. In the torchlight, the king’s guard still challenges intruders.
+|summary=[[Foreman Hauck]] has a standing offer for anyone willing to get past the beetles at his dig beside the gates of [[Port Azure]]. He wants information. Anything else you find in the '''Lost Cellar''' is yours to keep.
+|context=The story goes that a castle collapsed here, burying the prisoners in its jail alive. Beyond the beetle tunnels, the torches are still burning and the king’s men are still on duty.
 |quote=You'll fall before the Lost Guard!
 |speaker=[[Spectral King's Guard]]
 |map=Cellar map
@@ -15,7 +15,6 @@ __NOTOC__
 <div class="zg-chart">
 {{Zone landmarks|Undercity}}
 <p id="Dungeon_Map">[[:File:LostCellarMap.jpg|View the community map]]</p>
-[[File:Erenshor Undercity - The tunnels.jpg|540px|alt=Pink and blue beetles in the tunnels]]
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters">

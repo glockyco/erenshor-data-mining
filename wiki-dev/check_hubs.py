@@ -10,8 +10,8 @@ from playwright.sync_api import Page, expect, sync_playwright
 
 # Primary image, numbered entries, exits, distinct destinations, Journal area.
 ZONES = {
-    "Faerie's_Brake": ("Forest_cottage", 3, 4, 4, "Faerie's_Brake"),
-    "Blacksalt_Strand": ("The_valley", 6, 4, 4, "Blacksalt_Strand"),
+    "Faerie's_Brake": ("The_forest_road", 3, 4, 4, "Faerie's_Brake"),
+    "Blacksalt_Strand": ("The_valley", 5, 4, 4, "Blacksalt_Strand"),
     "Lost_Cellar": ("The_guard", 4, 1, 1, "Lost_Cellar"),
     "Plane_of_the_Willow": ("The_great_willow", 6, 0, 0, "Plane_of_the_Willow"),
     "Vitheo's_Rest": ("Vitheos_Rest.png", 9, 3, 2, "Vitheo's_Rest"),
@@ -81,19 +81,23 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Unexpected connections for {title}: {neighbors}")
         photos = root.locator('.zone-shots a[href*="File:"] img')
         expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
-        photo_count = {"Island_Tomb": 4, "Faerie's_Brake": 2, "Blacksalt_Strand": 3}.get(title, n)
+        if title in {"Blacksalt_Strand", "Lost_Cellar"}:
+            expect(root.locator(".zg-chart img:not(.lm-map img)")).to_have_count(0)
+        if title == "Blacksalt_Strand":
+            for who in ("Brice", "Cyndreela"):
+                expect(root.locator(f"#Church #The_Corpse_of_{who}_Mathers a")).to_have_count(1)
         names = root.locator(".zg-resident a").all_text_contents()
         if len(set(names)) != len(names) or len(names) != INHABITANTS[title]:
             raise AssertionError(f"Check duplicate or missing residents on {title}: {names}")
         expect(root.locator(".zg-resident img")).to_have_count(len(names))
         if title in RETURN_LINKS:
-            expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(n - photo_count)
+            expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(0)
             for link in root.locator(".zg-return a").all():
                 expect(link).to_have_attribute("href", "#Gallery")
         if title == "Shivering_Step":
             expect(root.locator(".zg-phases img")).to_have_count(3)
-        expect(photos).to_have_count(photo_count)
-        if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != photo_count:
+        expect(photos).to_have_count(n)
+        if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != n:
             raise AssertionError(f"Repeated landmark on {title}")
         expect(root.locator(".zone-shots a.new")).to_have_count(0)
         if area:
@@ -112,7 +116,7 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator("#Gallery")).to_have_count(1)
         expected_bosses = {
             "Faerie's_Brake": list("123"),
-            "Blacksalt_Strand": list("123456"),
+            "Blacksalt_Strand": list("2345"),
             "Lost_Cellar": list("1234"),
             "Plane_of_the_Willow": list("123456"),
             "Vitheo's_Rest": list("123456789"),

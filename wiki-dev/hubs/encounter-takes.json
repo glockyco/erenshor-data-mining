@@ -668,29 +668,6 @@
     "sun": false,
     "takes": [
       {
-        "index": 0,
-        "view": {
-          "label": "Forest cottage",
-          "origin": [
-            663.355,
-            44,
-            583.355
-          ],
-          "target": [
-            628,
-            32,
-            548
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 52,
-          "hour": -1,
-          "fillLight": 0.6
-        },
-        "sha256": "fed2946e7d404a44060e8790ce1c62d1d333749b81aae0626824a6c1df6d88f0"
-      },
-      {
         "index": 1,
         "view": {
           "label": "Bassalt",
@@ -768,28 +745,6 @@
           "hour": 12
         },
         "sha256": "778accd28343bcdafd859b89be0020c72f3d0f5f793f9967b1c256ff4d074038"
-      },
-      {
-        "index": 1,
-        "view": {
-          "label": "The statues",
-          "origin": [
-            47.0,
-            15.0,
-            555.0
-          ],
-          "target": [
-            740.1680297851562,
-            25.365032196044922,
-            338.0719909667969
-          ],
-          "height": 5.76,
-          "approach": 18,
-          "width": 3840,
-          "fov": 55,
-          "hour": 12
-        },
-        "sha256": "aab87112841d706a557e873378ff2b7ab117f24331cd4e619260b602fcca1c85"
       },
       {
         "index": 2,
@@ -882,28 +837,6 @@
     ],
     "sun": false,
     "takes": [
-      {
-        "index": 0,
-        "view": {
-          "label": "The tunnels",
-          "origin": [
-            59.0,
-            150.0,
-            59.0
-          ],
-          "target": [
-            252.8699951171875,
-            150.30999755859375,
-            62.65999984741211
-          ],
-          "height": 4,
-          "approach": 18,
-          "width": 3840,
-          "fov": 55,
-          "hour": -1
-        },
-        "sha256": "81cb7abf2e8c845907ee649c6e0bf35b544fc8a70e2726af5da87a92764a7e29"
-      },
       {
         "index": 1,
         "view": {
@@ -1006,6 +939,176 @@
           "fillLight": 1.6
         },
         "sha256": "d81e588a103a4de6fd0e7bc3ece50ae46d6123e826e627310ce0b3c82cc78d8b"
+      }
+    ]
+  },
+  "road23": {
+    "scene": "Brake",
+    "landing": [
+      1341,
+      57,
+      1263
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The forest road",
+          "origin": [
+            604,
+            38,
+            561
+          ],
+          "target": [
+            628,
+            35,
+            554
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 56,
+          "hour": -1,
+          "fillLight": 1.2
+        },
+        "sha256": "8075f3cfa18bcb22027dfb750a0f9032b41a1f83dd3101d972399b82fa0e90ed"
+      }
+    ]
+  },
+  "rare23Tutorial0": {
+    "scene": "Tutorial",
+    "landing": [
+      145.56,
+      -1.85,
+      -14.52
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 4,
+        "view": {
+          "label": "Wyland",
+          "origin": [
+            134.76,
+            -1.2000000000000002,
+            -20.52
+          ],
+          "target": [
+            138.56,
+            -1.85,
+            -20.52
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 46,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "3844e0942cbebf5c69e27ced9d1283bd0f6cd4caab1d926c3790ceeef442d931"
+      }
+    ]
+  },
+  "rare23Brake0": {
+    "scene": "Brake",
+    "landing": [
+      1348.14,
+      58.4,
+      1269.04
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 1,
+        "view": {
+          "label": "Tinkles",
+          "origin": [
+            1341.14,
+            59.05,
+            1267.64
+          ],
+          "target": [
+            1341.14,
+            58.4,
+            1263.04
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 46,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "a3d0a23c8edab51a9774fc6f2d823eb85b8bc8c1b7703404d3c1788b8b1af622"
+      }
+    ]
+  },
+  "rare23SaltedStrand11": {
+    "scene": "SaltedStrand",
+    "landing": [
+      771.57,
+      26.4,
+      280.83
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 2,
+        "view": {
+          "label": "Acceptor",
+          "origin": [
+            736.37,
+            27.049999999999997,
+            338.07
+          ],
+          "target": [
+            740.17,
+            26.4,
+            338.07
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 46,
+          "hour": 14,
+          "fillLight": 0.5
+        },
+        "sha256": "4dcf9ebc60c805321caf748c08acd60967123b835310ecc5801c3e595ef2d904"
+      }
+    ]
+  },
+  "rare23SaltedStrand40": {
+    "scene": "SaltedStrand",
+    "landing": [
+      771.57,
+      26.4,
+      280.83
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 2,
+        "view": {
+          "label": "Ecclesiarch",
+          "origin": [
+            767.151,
+            27.049999999999997,
+            276.965
+          ],
+          "target": [
+            764.57,
+            26.4,
+            274.83
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 46,
+          "hour": 14,
+          "fillLight": 0.1
+        },
+        "sha256": "06b8dd56e280d4a6a4bac4e45c1a48cd722673ad34cab60ea110bf16391761e1"
       }
     ]
   }

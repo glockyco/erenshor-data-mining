@@ -35,9 +35,9 @@ __NOTOC__
 <div class="zg-name">'''[[Mourning]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:mourning}} · {{Coords|character:mourning}}</small></div>
 <p>In the storeroom, look between the two pale Restless Spirits. The brown robe and the skeletal hands belong to Mourning.</p>
 </div></div>
-<div id="Wyland"><div>
+<div id="Wyland">[[File:Erenshor Tutorial - Wyland.jpg|480px|alt=Wyland casting a spell in the blue-lit chamber]]<div>
 <div class="zg-name">'''[[Ghost of Wyland Sercher]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:ghost of wylan sercher}} · {{Coords|character:ghost of wylan sercher}}</small></div>
-<p>The [[Ghostly Key]] opens the door to the blue-lit chamber pictured above. Wyland still carries the [[Torn Note]] that explains his disappearance.</p>
+<p>The [[Ghostly Key]] opens the door to the blue-lit chamber. Wyland still carries the [[Torn Note]] that explains his disappearance.</p>
 </div></div>
 </div>
 </div>
