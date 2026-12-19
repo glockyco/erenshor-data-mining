@@ -119,6 +119,28 @@ def terrain(scene: str, output: Path) -> None:
     ).save(output, quality=94, subsampling=0)
 
 
+def location(db: sqlite3.Connection, scene: str, key: str) -> tuple[float, float]:
+    """Resolve a single location. A character can have several distinct spawn points."""
+    if key.startswith("zoneline:"):
+        points = db.execute(
+            "SELECT x,z FROM zone_line_connections WHERE scene=? AND stable_key=?", (scene, key)
+        ).fetchall()
+    else:
+        character, _, spawn = key.partition("@")
+        # Rare pool entries with zero probability are still listed in the export.
+        # NULL probabilities include direct placements and triggered encounters.
+        points = db.execute(
+            """SELECT DISTINCT x,z FROM wiki_character_spawns
+               WHERE scene=? AND character_stable_key=?
+               AND (spawn_chance IS NULL OR spawn_chance > 0)
+               AND (? = '' OR spawn_point_stable_key=?)""",
+            (scene, character, spawn, spawn),
+        ).fetchall()
+    if len(points) != 1:
+        raise ValueError(f"Expected one location for {key} in {scene}, found {len(points)}")
+    return points[0]
+
+
 def render(db: sqlite3.Connection, scene: str) -> str:
     left, top, right, bottom = BOUNDS[scene]
     c, s = rotation(db, scene)
@@ -129,22 +151,16 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         raise ValueError(f"Invalid landmark list for {scene}")
     marks = [str(n + 1) for n in range(len(photos))] + list(ascii_uppercase[: len(exits)])
     for mark, (label, key, target, offset) in zip(marks, photos + exits, strict=True):
-        query = (
-            "SELECT x,z FROM wiki_character_spawns WHERE scene=? AND character_stable_key=?"
-            if key.startswith("character:")
-            else "SELECT x,z FROM zone_line_connections WHERE scene=? AND stable_key=?"
-        )
-        points = db.execute(query, (scene, key)).fetchall()
-        if len(points) != 1:
-            raise ValueError(f"Expected one location for {key}, found {len(points)}")
-        x, z = points[0]
+        x, z = location(db, scene, key)
         u, v = c * x + s * z, s * x - c * z
         if not (left < u < right and top < v < bottom):
             raise ValueError(f"{key} outside {scene} map")
         pos = f"left:{100 * (u - left) / (right - left):.3f}%;top:{100 * (v - top) / (bottom - top):.3f}%"
         kind = "photo" if mark.isdigit() else "exit"
         shift = f" lm-{offset}" if offset else ""
-        coords = f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" else ""
+        coords = (
+            f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" or "@" in key else ""
+        )
         pins.append(
             f'<span class="lm-pin lm-{kind}{shift}" style="{pos}">[[{target}|{mark}'
             f'<span class="lm-hidden"> {label}</span>{coords}]]</span>'

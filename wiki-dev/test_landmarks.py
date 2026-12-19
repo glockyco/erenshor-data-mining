@@ -1,0 +1,40 @@
+"""Location resolution checks, runnable without a game database or MediaWiki."""
+
+import sqlite3
+import unittest
+
+from landmark_maps import location
+
+
+class LandmarkTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript("""
+            CREATE TABLE wiki_character_spawns(scene,character_stable_key,spawn_point_stable_key,x,z,spawn_chance);
+            INSERT INTO wiki_character_spawns VALUES
+              ('Pit','character:c','spawn:a',1,2,100),
+              ('Pit','character:c','spawn:b',3,4,0),
+              ('Pit','character:d','spawn:c',5,6,NULL),
+              ('Elsewhere','character:c','spawn:d',7,8,100);
+        """)
+
+    def test_excludes_zero_chance_only(self) -> None:
+        self.assertEqual(location(self.db, "Pit", "character:c"), (1, 2))
+        self.assertEqual(location(self.db, "Pit", "character:d"), (5, 6))
+
+    def test_multiple_locations_need_explicit_selection(self) -> None:
+        self.db.execute("UPDATE wiki_character_spawns SET spawn_chance=5 WHERE spawn_point_stable_key='spawn:b'")
+        with self.assertRaises(ValueError):
+            location(self.db, "Pit", "character:c")
+        for spawn, expected in (("a", (1, 2)), ("b", (3, 4))):
+            self.assertEqual(location(self.db, "Pit", "character:c@spawn:" + spawn), expected)
+
+    def test_spawn_must_match_character_scene_and_chance(self) -> None:
+        for spawn in ("b", "c", "d"):
+            with self.assertRaises(ValueError):
+                location(self.db, "Pit", "character:c@spawn:" + spawn)
+
+
+if __name__ == "__main__":
+    unittest.main()
