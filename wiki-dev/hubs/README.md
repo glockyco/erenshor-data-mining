@@ -95,7 +95,7 @@ Mark something if a player can recognize it on arrival and would use it to orien
 
 Use one number for one stop. A nearby landmark often belongs in the caption. The torch and skeletons identify the Captain, the statue identifies the Apparition, and the trees identify Zashlyn. Separate pins for those details would cover the same ground. For a larger outdoor zone, Wickliff and the coastal ruins can serve as independent destinations. A character coordinate is a suitable anchor only when the character actually stands at the named place. Verify fixed coordinates against terrain before adding places without NPCs.
 
-Keep the same numbers on map, key and photos. Retain letters for exits. If testing a distinct boss symbol, first try a mixed zone such as Stowaway’s Step and verify number legibility, contrast and marker spacing at phone widths. Avoid making a symbol necessary to understand the page.
+Keep the same numbers on map, key and photos. Retain letters for exits. The Stowaway’s Step pilot uses gold circles for places, red shields for bosses and teal squares for entrances. In landmark_maps.py, BOSS_STOPS names the photo anchors for encounters. The generator verifies each boss against the game export. Keep the numbers in photo order and group boss photos together in a zg-bosses block. A place can use an NPC position without becoming an encounter. The separate key headings preserve that distinction without relying on color. Review the pilot before expanding it.
 
 ### Annotated zone maps
 

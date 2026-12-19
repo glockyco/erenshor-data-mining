@@ -36,6 +36,10 @@ def rotation(db: sqlite3.Connection, scene: str) -> tuple[float, float]:
     return math.cos(angle), math.sin(angle)
 
 
+# Only designate encounters when the photograph is about the boss itself.
+# A place can also use a character as its coordinate anchor.
+BOSS_STOPS = {"Stowaway": {"#Vevillo_Polter", "#Plaxitheris"}}
+
 POINTS = {
     "Bonepits": [
         ("Zashlyn Bloodbane", "character:zashlyn bloodbane", "#Zashlyn", ""),
@@ -158,6 +162,10 @@ def render(db: sqlite3.Connection, scene: str) -> str:
     exits = [p for p in POINTS[scene] if p[1].startswith("zoneline:")]
     if len(exits) > len(ascii_uppercase) or len(photos) + len(exits) != len(POINTS[scene]):
         raise ValueError(f"Invalid landmark list for {scene}")
+    bosses = BOSS_STOPS.get(scene, set())
+    if not bosses.issubset({photo[2] for photo in photos}):
+        raise ValueError(f"Unknown encounter in {scene}")
+    previous = ""
     marks = [str(n + 1) for n in range(len(photos))] + list(ascii_uppercase[: len(exits)])
     for mark, (label, key, target, offset) in zip(marks, photos + exits, strict=True):
         x, z = location(db, scene, key)
@@ -166,17 +174,28 @@ def render(db: sqlite3.Connection, scene: str) -> str:
             raise ValueError(f"{key} outside {scene} map")
         pos = f"left:{100 * (u - left) / (right - left):.3f}%;top:{100 * (v - top) / (bottom - top):.3f}%"
         kind = "photo" if mark.isdigit() else "exit"
+        role = kind
+        if target in bosses:
+            tier = db.execute(
+                "SELECT encounter_tier FROM characters WHERE stable_key=?", (key.partition("@")[0],)
+            ).fetchone()
+            if tier != ("boss",):
+                raise ValueError(f"Review boss marker for {key} in {scene}")
+            role = "boss"
+        classes = "lm-photo lm-boss" if role == "boss" else f"lm-{kind}"
         shift = f" lm-{offset}" if offset else ""
         coords = (
             f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" or "@" in key else ""
         )
         pins.append(
-            f'<span class="lm-pin lm-{kind}{shift}" style="{pos}">[[{target}|{mark}'
+            f'<span class="lm-pin {classes}{shift}" style="{pos}">[[{target}|{mark}'
             f'<span class="lm-hidden"> {label}</span>{coords}]]</span>'
         )
-        if mark in ("1", "A"):
-            keys.append("<strong>" + ("Landmarks" if mark == "1" else "Entrances") + "</strong>")
-        keys.append(f'<div class="lm-{kind}"><span>{mark}</span> [[{target}|{label}]]</div>')
+        if role != previous:
+            heading = {"photo": "Landmarks", "boss": "Bosses", "exit": "Entrances"}[role]
+            keys.append(f"<strong>{heading}</strong>")
+            previous = role
+        keys.append(f'<div class="{classes}"><span>{mark}</span> [[{target}|{label}]]</div>')
     alt = ALT[scene]
     return (
         f'<div class="lm-layout"><div class="lm-map">[[File:{filename(scene)}|1000px|link=|alt={alt}]]'
