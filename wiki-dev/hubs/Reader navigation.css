@@ -504,3 +504,11 @@
  .rd-people .rd-tools select {min-width:0;flex:1 1 7em;}
  .people-services {grid-template-columns:1fr;}
 }
+
+.rd-illustration {float:right;width:220px;max-width:100%;margin:0 0 1em 1.25em;font-size:.92em;color:#d4cfc3;}
+.rd-illustration img {display:block;max-width:100%;height:auto;}
+.rd-illustration p {margin:.3em 0;}
+@media (max-width:760px) {
+ .rd-illustration {float:none;margin:.75em auto;}
+}
+.rd-people > span[id] {scroll-margin-top:3em;}

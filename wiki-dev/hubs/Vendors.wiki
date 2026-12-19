@@ -1,0 +1,9 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+In [[Port Azure]], [[Brian Meshley]] sells weapons and [[Violet Smithfield]] sells armor. To find a particular item, [[NPCs#Vendors|search merchants]] by the item's name. Some merchandise only appears after a quest.
+
+'''Other services''' · [[NPCs#Bankers|Bankers]] store items in the [[Bank]]. [[NPCs#Brokers|Auction brokers]] handle trades with simulated players through the [[Auction House]].
+
+== Services by zone ==
+{{#invoke:Erenshor/People|services}}
+[[Category:Vendors]]

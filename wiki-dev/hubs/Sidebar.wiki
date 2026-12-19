@@ -29,7 +29,7 @@
 * World
 ** Zones|Zones
 ** Raids|Raids
-** :Category:Characters|Characters
+** NPCs|NPCs
 ** Enemies|Enemies
 ** Factions|Factions
 ** Lore|Lore

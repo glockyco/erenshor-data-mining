@@ -1,0 +1,29 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="rd rd-people">
+<div class="people-lead">
+[[File:Erenshor Bonepits - Captain and skeleton guards.jpg|480px|link=A Skeleton Captain|alt=The Skeleton Captain and two guards in the Bonepits]]
+<div>On [[Stowaway's Step]], [[Plaxitheris]] roams the cliffs. On [[Shivering Step]], it’s the [[Ghost of Plaxitheris|ghost]] you’ll meet.
+
+<span id="Named_Enemies"></span>Search by name, zone or quest. For bosses and elites, you can also search by an item they drop.
+<div class="rd-nav">[[#Bosses|Bosses]] · [[#Elites|Elites]] · [[Enemy mechanics]] · [[#Global Drops|Global drops]]</div></div></div>
+<span id="List_of_Enemies"></span><span id="List_of_Named_Enemies"></span><span id="Bosses"></span><span id="Elites"></span>
+<span id="Levels_1–5"></span><span id="Levels_6–10"></span><span id="Levels_11–15"></span><span id="Levels_16–20"></span><span id="Levels_21–25"></span><span id="Levels_26–30"></span><span id="Levels_31–35"></span><span id="Levels_36–37"></span><span id="Levels_1–5_2"></span><span id="Levels_6–10_2"></span><span id="Levels_11-15"></span><span id="Levels_16–20_2"></span><span id="Levels_21-25"></span><span id="Levels_26–30_2"></span><span id="Levels_31–35_2"></span><span id="Levels_36–40"></span><span id="Levels_40–45"></span>
+{{#invoke:Erenshor/People|render|enemy}}
+</div>
+== Enemy encounters ==
+<span id="Level_Variation"></span>[[Enemy mechanics#Level variation|Level variation]] · <span id="Respawn_Timers"></span>[[Enemy mechanics#Respawn timers|Respawn timers]] · <span id="Enemy_Strength_&_Aggression"></span>[[Enemy mechanics#Strength and aggression|Strength and aggression]]
+
+The [[Ancient Demon]], [[Ancient Horror]] and [[Ancient Skeleton]] have no confirmed spawn location. Older records also include [[A Rottenfoot Tribalist]] and [[Molorai Militia Archmage]].
+
+== Global Drops ==
+<div class="rd-illustration">[[File:Blueenemyglow.png|220px|alt=Blue light rising from a fallen enemy]]
+
+A blue glow marks a fallen enemy with special loot.</div>
+Enemies with loot tables can also drop items from a shared pool. The level column shows when each item becomes available. Check the enemy's own page for its individual drops.
+
+{{World drops}}
+
+The [[Server Admin Panel#Other_Options|rare drop rate]], the [[Shrine of Blessings#Loot_effects|loot blessing]] and first place in the [[Guild#Guild_Rank|guild rankings]] affect these rolls. At the default rate the blessing doubles the base chance and first place adds another half of the base chance. [[Masks]] use a separate roll unaffected by these bonuses.
+
+A common drop also has a 10% chance to be replaced by an item from a shared pool of supplies and stones, including {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Brackfruit Juice}}, {{ItemLink|Luminstone}}, {{ItemLink|Citrine Stone}} and {{ItemLink|Star Stone}}.

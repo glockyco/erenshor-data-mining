@@ -1,0 +1,3 @@
+Bosses are named and can be either fixed or rare spawn enemies that are tougher than normal creatures. They generally drop special loot unique to them only.
+
+[[Enemies#Bosses|Browse bosses by level and zone]]

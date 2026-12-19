@@ -1,0 +1,29 @@
+Target a creature and press '''C''' (the default key for '''Consider''') to compare its [[Leveling|level]] with yours. Right-clicking can also start a fight with a hostile creature.
+
+== Strength ==
+The message compares the target’s level with yours. A warning that an opponent looks unique means it may have special abilities.
+
+{| class="wikitable"
+! Enemy level relative to yours !! Assessment
+|-
+| 5 or more below || Trivial
+|-
+| 3–4 below || Easy
+|-
+| 1–2 below || You have the advantage
+|-
+| Same level || Even match
+|-
+| 1–2 above || Challenging
+|-
+| 3–4 above || Difficult
+|-
+| 5–6 above || A strong group is recommended
+|-
+| 7 or more above || Unlikely to win even with a strong group
+|}
+
+== Attitude ==
+The first part of the message describes the creature’s attitude toward you. With a [[Factions|faction]] standing of 1 to 150, it looks tense. At zero it looks threatening. At −400 or below it scowls and braces to attack. If you’re invisible and the creature can’t see through invisibility, the message says it’s unaware of you.
+
+[[Enemy mechanics#Strength and aggression|When enemies attack]] · [[Enemies|Browse enemies]]

@@ -1,0 +1,34 @@
+<templatestyles src="Reader navigation/styles.css" />
+An enemy’s level tells you how it compares with you in a fight. Its attitude tells you whether it wants one. Target a creature and use [[Consider]] to check both before moving closer.
+
+== Strength and aggression ==
+<div class="rd-illustration">[[File:Greenenemyring.png|220px|alt=A creature surrounded by a green targeting ring]]
+
+The ring around the target gives a quick indication of its level.</div>
+A creature can be an even match for you and still be indifferent to you. [[Consider#Strength|The strength message]] compares levels, while [[Consider#Attitude|the attitude message]] depends on your [[Factions|faction]] standing and whether the creature can see you.
+
+An enemy normally ignores a target more than five levels above it when looking for someone to attack. Some enemies ignore that level check. Others can spot you through obstacles or see through invisibility.
+
+== Level variation ==
+Two creatures with the same name can be a couple of levels apart. For example, an ordinary level 10 spawn can arrive at level 9, 10 or 11.
+
+For a starting level below 35, the game first rolls a 20% chance to lower the level by one. Only if that roll fails does it roll a 20% chance to raise the level. That works out to 20% lower, 64% unchanged and 16% higher. Level 1 is the minimum. Group encounters and [[Simulated Players]] skip these rolls.
+
+== Respawn timers ==
+At the default respawn setting, an enemy with a one-minute timer returns in about 33 seconds in a full party. The timer runs faster as you add [[Simulated Players|party members]].
+
+{| class="wikitable"
+! Party size including you !! Time for a 60-second spawn
+|-
+| 1 || 60 seconds
+|-
+| 2 or 3 || 54.5 seconds
+|-
+| 4 || 40 seconds
+|-
+| 5 || 33.3 seconds
+|}
+
+A fresh spawn doesn’t guarantee the same creature. At a shared spawn point the game can roll for a rare encounter, then pick among the eligible creatures. You may see the common occupant several times before the rare one appears.
+
+[[Enemies|Browse enemies]] · [[Enemies#Global Drops|Global drops]] · [[Zones]]

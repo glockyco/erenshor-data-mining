@@ -1,0 +1,14 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="rd rd-people">
+<div class="people-lead">
+[[File:Erenshor Azure - Market stall.jpg|480px|link=Breena Carpenter|alt=Breena Carpenter’s furniture stall in Port Azure]]
+<div>In [[Port Azure]], [[Breena Carpenter]] turns blueprints into furniture. In the same market, [[Isaac Salaman]] sells fishing tackle.
+
+Looking for someone you met on the road? Search by name, zone, quest or an item they sell.
+<div class="rd-nav">[[Vendors|Services by zone]] · [[Factions]] · [[Simulated Players]] · [[Enemies]]</div></div></div>
+<span id="Vendors"></span><span id="Bankers"></span><span id="Brokers"></span>
+{{#invoke:Erenshor/People|render|npc}}
+</div>
+The older [[Nightmarian Rake]] article describes a character in Port Azure. Its current whereabouts are unconfirmed.
+[[Category:Characters]]

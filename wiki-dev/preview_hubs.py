@@ -26,11 +26,26 @@ EXPLORER = "Module:Erenshor/Data/ExplorerIndex"
 # A changed passage needs a fresh editorial review, even before snapshotting.
 PASSAGES = json.loads((HUBS / "passages.json").read_text())
 REDIRECTS = {
-    title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
+    title: title.split("/")[0]
+    for title in (
+        "NPCs/Directory",
+        "Enemies/Directory",
+        "Zones/Atlas",
+        "Zones/Reference",
+        "Zones/Explorer",
+        "Quests/Journal",
+    )
 }
 FILES = {
-    "NPCs/Directory": HUBS / "NPCs directory.wiki",
-    "Enemies/Directory": HUBS / "Enemies directory.wiki",
+    "NPCs": HUBS / "NPCs.wiki",
+    "Enemies": HUBS / "Enemies.wiki",
+    "Vendors": HUBS / "Vendors.wiki",
+    "Consider": HUBS / "Consider.wiki",
+    "Enemy mechanics": HUBS / "Enemy mechanics.wiki",
+    **{
+        f"Category:{name}": HUBS / f"{name} category.wiki"
+        for name in ("Characters", "Enemies", "Vendors", "Bosses", "Elites")
+    },
     "Module:Erenshor/People": HUBS / "People.lua",
     "Template:Directory link": WIKI / "templates/Directory link.wiki",
     "Lost Cellar": HUBS / "Lost Cellar.wiki",

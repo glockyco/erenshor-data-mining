@@ -1,6 +1,0 @@
-__NOTOC__
-<templatestyles src="Reader navigation/styles.css" />
-<div class="rd rd-people">
-<div class="rd-nav">[[NPCs/Directory|NPCs]] · [[Zones]] · [[Quests]] · [[Enemies#Global Drops|Global drops]]</div>
-{{#invoke:Erenshor/People|render|enemy}}
-</div>

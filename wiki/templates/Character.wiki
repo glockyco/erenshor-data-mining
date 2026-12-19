@@ -1,4 +1,4 @@
-<includeonly>{{#switch:{{{type|}}}|NPC={{Directory link|npcs}}|Enemy|Elite|Boss={{Directory link|enemies}}}}<templatestyles src="Template:Character/styles.css" /><infobox type="Character">
+<includeonly>{{#switch:{{{type|}}}|[[:Category:Characters|NPC]]|NPC={{Directory link|npcs}}|Enemy|Elite|Boss={{Directory link|enemies}}}}<templatestyles src="Template:Character/styles.css" /><infobox type="Character">
     <title source="name"/>
     <image>
         <default>{{#tag:gallery|{{#ifexist:Media:{{{render|}}}|{{{render}}}{{!}}Render}}
@@ -9,17 +9,18 @@
         <data source="type">
             <label>Type:</label>
             <format>{{#switch:{{{type|}}}
-| NPC    = [[:Category:Characters|NPC]]
+| [[:Category:Characters|NPC]]
+| NPC    = [[NPCs|NPC]]
 | Chest  = [[:Category:Chests|Chest]]
-| Boss   = [[Enemies|Boss]]
-| Elite  = [[Enemies|Elite]]
+| Boss   = [[Enemies#Bosses|Boss]]
+| Elite  = [[Enemies#Elites|Elite]]
 | Enemy  = [[Enemies|Enemy]]
 | {{{type|}}}
 }}</format>
         </data>
         <data>
             <label>Map</label>
-            <default>{{#if:{{{zones|}}}|{{#if:{{{name|}}}|[https://erenshor.compendiums.org/map?sel={{#ifeq:{{{type|}}}|NPC|npc|enemy}}:{{urlencode:{{{name|}}}}} View on the interactive map]}}}}</default>
+            <default>{{#if:{{{zones|}}}|{{#if:{{{name|}}}|[https://erenshor.compendiums.org/map?sel={{#switch:{{{type|}}}|[[:Category:Characters|NPC]]|NPC=npc|#default=enemy}}:{{urlencode:{{{name|}}}}} View on the interactive map]}}}}</default>
         </data>
         <data source="zones"><label>Zones:</label></data>
         <data source="coordinates"><label>Coordinates:</label></data>
@@ -59,10 +60,11 @@
             <data source="void"><label>Void:</label></data>
         </group>
     </group>
-    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|{{#switch:{{{type|}}}|NPC=[[:Category:Characters|Characters]]|Chest=[[:Category:Chests|Chests]]|[[Simulated Players{{!}}Sim]]=[[Simulated Players|Simulated players]]|#default=[[Enemies]]}} · [[Zones]]}}</default></data>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|{{#switch:{{{type|}}}|[[:Category:Characters|NPC]]|NPC=[[NPCs]]|Chest=[[:Category:Chests|Chests]]|[[Simulated Players{{!}}Sim]]=[[Simulated Players|Simulated players]]|#default=[[Enemies]]}} · [[Zones]]}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | {{#switch: {{{type|}}}
 | Boss                      = [[Category:Enemies]][[Category:Bosses]]
 | Elite                     = [[Category:Enemies]][[Category:Elites]]
+| [[:Category:Characters|NPC]]
 | NPC                       = [[Category:Characters]]
 | Chest                     = [[Category:Chests]]
 | [[Simulated Players|Sim]] =

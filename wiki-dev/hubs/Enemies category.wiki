@@ -1,0 +1,1 @@
+Search [[Enemies]] by name, level, zone or loot. See [[Enemy mechanics]] for aggression and respawn times.
