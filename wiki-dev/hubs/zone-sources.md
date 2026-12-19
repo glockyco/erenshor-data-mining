@@ -1,4 +1,4 @@
-# Sources for the nine zone articles
+# Sources for the twelve zone articles
 
 Checked against the main game export (build 27322019). Dialogue indexes here start at zero. Use the speaker's placement to distinguish different versions of the same character. A dialogue line establishes what that character says, which matters when accounts disagree.
 
@@ -62,3 +62,16 @@ Read both the trigger and the response. Join by character key and scene before q
 - In the tomb, use `character:vithean energy:vitheosend:458.45:14.75:323.47`, dialogue index 1. Its keyword is fernalla and its answer names Vitheo. The Soluna placement has a different keyword. Recheck this unusual pairing on the next export.
 - Shivering Step. The Gatekeeper, Curator, Crankles and Jack speak at index 0 on ShiveringStep. Kio's remark about the sea belongs to Stowaway. Check ShiverEvent.cs against the spawn requirements and the walkthrough maps. Find The Hider, Warming the Isle and Changing the Lighthouse govern different encounters. The island map spans multiple states.
 - Plane of the Willow. Charlotte Darmask speaks at index 1 in FernallaField in response to Fernalla. Attribute the account of the gate to her. Compare the ALostSoul entry in books, page 10 with The Lost Soul Pt. 3 and the fishing location. The author's conjecture about the fate of the gift is a clue. The two siblings' history also appears in SivakayaAndBrax pages 16–17.
+
+## Roads from Port Azure
+
+- Faerie’s Brake uses the Brake dialogue at index 0 for Torin Much, the Azure Guard, Elizah Vernor and Peony Shalmo. Use the spelling Bassalt Vallano from the display name. The internal key spells it valanno. The two Hidden Hills records share the South Erenshor Road label. The second trigger at Y −380 has no verified surface approach. Keep its exact key in the unverified list. The ordinary road is at X 211, Z 524.
+- Blacksalt Strand uses the SaltedStrand greetings for Gary Truoe, Gordon Iverson, Tobin Franklin and Felthir Bumbers. The older table calls Felthir Jumbers. Brice and Cyndreela have separate placements in the same church. Keep both markers and one photograph. Use the quest objective for the first passages. Acceptor and Ecclesiarch each have a 20% placement chance. No individual portrait of either was verified in this capture pass.
+- The cellar opening follows Hauck’s account and the combat line for character:lost king's guard in Undercity. The Aged Interrogation Note belongs with the prisoners and page four with the torturer. Check the cross-zone objectives for lostcellarintel and thelostsoul in Quest areas.
+- Keep the illustrated community maps FaeriesBrakeMap.jpg and LostCellarMap.jpg alongside the north-up maps. The three new opening pictures replace two overview crops and an interior view in the local articles only. The older images remain available. No original file was overwritten.
+
+## Public revision review
+
+The original six lists were checked against eligible character placements. Preserve the city districts, dock and village groups, route notes, history, ferry requirements and the Grotto secret. The Port Azure roster now uses Cerynth Duskveil in place of Cerynth Songshade. The export places Spark Beetles in the Brake and cellar, with no eligible city placement. Occuphage is accessible through the island lighthouse and appears in the Island Tomb roster. Confirm those differences with contributors before publication. The older Island Tomb map was commented out in the public source. Keep that decision pending a new route check.
+
+The three later pilots retain the event phases, raid roles and tomb wings. Keep Vitheo’s existing opening. All five downstream passages were prepared from matching local and public page texts. The guardian’s line comes from its combat message. Xjeris and the shell use the raid encounter and aura data. Alice’s greeting and the original quest steps describe the pier, lighthouse and belt.

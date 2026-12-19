@@ -11,7 +11,17 @@
 
 ## 2. Editorial review and release
 
-- [ ] 2.1 Compare the six pilots to current public revisions, review disputed objectives and resolve the Aquilimar Guild target with editors.
+- [x] 2.1 Compare twelve local drafts with public source and opening images. Record roster changes and retain contributor routes.
 - [x] 2.2 Record local photo decisions in capture-zone-pictures before more captures. Keep the Island Tomb step image pending.
-- [ ] 2.3 Rebuild on a disposable mirror, rehearse interruption and rollback, test physical phones and signed-in editing.
+- [x] 2.3 Rehearse a seven-page interruption, resume and rollback on a populated disposable clone. Open signed-in mobile-width source editors without saving.
 - [ ] 2.4 Recheck the versioned data contract, host budgets, queued interface changes and conversion inventory. Obtain approval before live changes.
+- [ ] 2.5 Confirm disputed quest objectives, name changes, the underground forest trigger and Aquilimar Guild with editors.
+- [ ] 2.6 Check physical phones and the complete deployment bundle on staging.
+
+## 3. Connected local review
+
+- [x] 3.1 Remove class comparison and test all seven entries together.
+- [x] 3.2 Link the five downstream articles using guarded passages outside generated fields.
+- [x] 3.3 Add the Brake, Strand and cellar, including north-up maps, reviewed photographs, Journal links and community map access.
+- [x] 3.4 Restore inhabitants on the original six and check all twelve rosters against eligible spawns. Test expanded and script-free groups.
+- [ ] 3.5 Review the remaining 36 scenes in connected groups. Track shared articles and phase variants separately.

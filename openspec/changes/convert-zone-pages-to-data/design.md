@@ -79,7 +79,7 @@ The item integration supplies the native guarded edit/deploy/manifest/rollback p
 
 Inventory current generated page membership together with every live legacy/new zone root, including nested and namespace-qualified calls. Persist titles, revisions, hashes, field bytes, matched identities, group members and outside-root hashes. Resolve an unkeyed root only through unique canonical page membership, not display-name guessing. Unexpected roots, duplicate groups, foreign roots, unknown fields, conflicting dispositions and incomplete group coverage block the whole conversion batch. Every page has a converted, already-converted or explicit blocked disposition.
 
-Inventory the six reader pilots separately. A Zone overview is an editorial opening, never an eligible Zone root. Flag missing roots for explicit disposition and preserve annotated maps, prose, Quest areas and Zone directory calls. Coordinate any approved switch with the preview manifest so a later preview cannot overwrite a migrated article.
+Inventory the illustrated reader pilots listed in wiki-dev/hubs/reviewed-stops.json separately. A Zone overview is an editorial opening, never an eligible Zone root. Flag missing roots for explicit disposition and preserve annotated maps, prose, Quest areas and Zone directory calls. Coordinate any approved switch with the preview manifest so a later preview cannot overwrite a migrated article.
 
 Replace exactly the matched Zone root. Zone has no generated tooltip companions. `Zone Navbox` stays exactly where it is, as do manual rosters, notes, disabled-line comments, tables and existing view calls. No broad regenerated article is a conversion candidate.
 
@@ -132,6 +132,6 @@ Other numeric/ranged fields require the actual shared-summary comparison and the
 
 ## Illustrated article migration
 
-Compare generated output with the [five local pilots](../../../wiki-dev/hubs/roadmap.md) and the latest public revision before conversion. Keep introductions, quotations, photographic choices, section anchors and route descriptions under editorial control. Reuse shared templates for connections and markers. Avoid duplicating an existing overview with a second infobox. Label actual enemy ranges separately from travel recommendations. Compare page history and preserve contributor images on rollback.
+Compare generated output with the [current local pilots](../../../wiki-dev/hubs/roadmap.md) and the latest public revision before conversion. Keep introductions, quotations, photographic choices, section anchors and route descriptions under editorial control. Reuse shared templates for connections and markers. Avoid duplicating an existing overview with a second infobox. Label actual enemy ranges separately from travel recommendations. Compare page history and preserve contributor images on rollback.
 
 Complete and verify the conversion for parent task 8.4 before archive. Finish the other parent requirements and archive `adopt-data-backed-wiki` first. It establishes the wiki-publishing requirements that this change modifies. Strict validation can pass before the target exists, so check the archive prerequisites separately.

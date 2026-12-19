@@ -44,7 +44,7 @@ Rollback restores previous text and deletes pages created by the preview. It lea
 ## Updating the indexes
 
 * **Zones** and **Quests** use the shared area list below. Former local review titles redirect to the canonical directories. Keep the old section fragments, including World_Map and List_of_Quests.
-* **Classes** uses the existing wiki icons. Confirm any changed anchor in the class article, especially Starting gear and Abilities and Spells.
+* **Classes** shows all seven entries together with their wiki icons. Keep the homepage link labeled “All classes” and leave out the comparison controls. Confirm any changed anchor in the class article, especially Starting gear and Abilities and Spells.
 * **Items** derives search results from the generated link catalog. Legacy parameters on Category:Items pair titles with files. Append `;removed` for removed entries. Reconcile this list after every catalog migration.
 
 ## Quest Journal
@@ -122,7 +122,7 @@ Run check_hubs.py to check targets and marker spacing. Verify each stop link wit
 
 ### Reviewing a zone article
 
-The nine pilot articles use `Template:Zone overview` for the opening photograph, a brief introduction and navigation. Establish the place first. Use a short quotation from a resident when it adds a perspective the narrator cannot supply. Verify dialogue against the speaker’s placement and credit the speaker. See [the source notes](zone-sources.md) for the pilot articles.
+The twelve pilot articles use `Template:Zone overview` for the opening photograph, a brief introduction and navigation. Establish the place first. Use a short quotation from a resident when it adds a perspective the narrator cannot supply. Verify dialogue against the speaker’s placement and credit the speaker. See [the source notes](zone-sources.md) for the pilot articles.
 
 Let the setting determine which sections follow. Stowaway’s Step gives its two island bosses a separate spread. Port Azure discusses the people inside the walls and distinguishes city encounters from the dungeons below. Keep puzzle solutions in the linked walkthroughs. Where a local quest section exists, use it for a few representative paths and link directly to the relevant Quest Journal area.
 
@@ -139,3 +139,13 @@ The retake root also contains an encounters directory. Each batch in [encounter-
 For the event, record the character's phase before shooting. The reviewed island captures use an isolated copy with Seeing the Truth, Find The Hider, Warming the Isle and Changing the Lighthouse completed. The Abomination capture uses both flames. Use a disposable profile only. Exit the game before restoring it. The capture manifest describes cameras and does not change quest progress. Supplemental light was used for Pamia, Oarik, Elwio, Nazura, Darkwarden Ilyth and Fearantula. Fearantula is a silhouette, best recognized against the ground. Keep this distinction in photo credits before release.
 
 Use a separate zg-encounters block for each wing, preserving map order across blocks. Put access requirements in the wing introduction. Check return links at phone width and ensure a sticky map releases before Quests. Put each resident under a meaningful role, condition or location. Use one Zone inhabitant per entry inside zg-residents. Add a short verified cue where it helps distinguish similar portraits. This is a selection of recognizable inhabitants, not a census of every spawned effect or summoned minion. Preserve older links and check the matching render files.
+
+## Maintaining linked articles and rosters
+
+Use a Field note outside the generated template for a distinctive landmark, a short explanation and a useful next link. Supply image and alt together when the picture identifies the location. Use a normal inline link instead when the walkthrough already describes the route. Keep quest step text and dialogue intact. Review a passage against both the local source and current public revision before planning.
+
+For each zone, group Zone inhabitant calls by a useful distinction such as district, trade or event phase. Put a short service or landmark in the second parameter. Preserve the existing Services section when it explains how a service works. Do not repeat a boss from the encounter list. Specify image only where the exported portrait differs from the page title. Check the image at thumbnail size against the dark skin. The audit checks listed names and images against active placements, without requiring every spawn to be listed.
+
+For large districts use the native collapsible groups in Port Azure and Stowaway’s Step. Keep the heading visible and the roster available without scripts. Run check_zone_touch.py after changing a group. Check the complete list with scripts disabled and follow the first and last links. Run the unit checks with `python -m unittest discover -s wiki-dev -p 'test_*.py'`.
+
+For release rehearsals use a fresh Compose project, isolated database, runtime and image volumes and a separate port. Confirm the snapshot origin and both container identities. On the disposable copy only, interrupt after a saved checkpoint, resume the same plan, compare the API text of each candidate, then roll back and compare the prior text or absence of each title. Never reuse the clone plan on the working wiki. If a timeout left an unrecorded revision, reconcile it with page history before continuing. Keep uploaded files and imports separate from page rollback.

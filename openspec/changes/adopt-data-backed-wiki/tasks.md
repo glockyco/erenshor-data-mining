@@ -185,7 +185,7 @@
   - Execute task 8.6 first, followed by 8.2 to 8.5. Task identifiers stay stable for existing references.
 - [ ] 8.2 Convert Stance. Verify: its pages pass the production parse check, and its legacy generator code is deleted.
 - [ ] 8.3 Convert spells and skills, with their categories. Same verification.
-- [ ] 8.4 Convert zones. Same verification. Record the evidence from convert-zone-pages-to-data here before 10.1. Archive the child only after 10.1 establishes wiki-publishing.
+- [ ] 8.4 Convert zones. Keep the illustrated reader articles in the separate editorial inventory in convert-zone-pages-to-data. Local previews do not count as migrated production roots. Same verification. Record the evidence from convert-zone-pages-to-data here before 10.1. Archive the child only after 10.1 establishes wiki-publishing.
 - [ ] 8.5 Convert characters. Same verification.
 - [ ] 8.6 Complete `convert-item-pages-to-data`, including the item ID and canonical sources and uses, the runtime mechanics of task 5.43, and the Time Stone's unused-return zones. Versioned data supplies the icon, render, and screenshot under `wiki-images`. Verify every item page's rendered facts and editor fields, measure parser limits, exercise guarded canary rollback, and delete the superseded item generator only after conversion.
 - [ ] 8.7 Delete the merge engine, the Jinja article templates, and the full-article refresh. Verify: a game update in the local stack edits no article whose entities did not change.

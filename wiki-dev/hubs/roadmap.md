@@ -27,13 +27,13 @@ Following Alice Hewer’s Necklace to Braided Belt exposed a malformed outer con
 ## Review checkpoint
 
 - Explorer now uses one type filter shared with the legend. Locate moves focus to the marker. Each marker opens its article. Keep off-map links below the artwork. In the reviewed export 41 positions and seven additional links account for 48 rows. Verify dark marker backgrounds after updating styles and scripts together.
-- Nine articles have annotated maps. The local selection and PNG hashes are in [capture review](../../openspec/changes/capture-zone-pictures/tasks.md). Keep the original route and phase maps available.
+- Twelve articles have annotated maps. The local selection and PNG hashes are in [capture review](../../openspec/changes/capture-zone-pictures/tasks.md). Keep the original route and phase maps available.
 - The desktop and phone checks follow the island through Alice’s quest and character back to the island, then Plaxitheris to Eye of Plaxitheris. A separate path follows the Journal to Braided Belt and the Items search. Static navigation also passes. Keep contributor equipment guides outside this work.
 - The local signed-in section editors opened for Zones, Quests and Stowaway’s Step without saving. The parity sample covers seven pages and 24 targets. It cannot certify every skin state. The final preview plan contained no remaining edits.
 
-## Next review
+## Publication gates
 
-Recheck public revisions for intervening edits and confirm image decisions with editors. Review packed marker groups on a physical phone, signed-in mobile editing, parser budgets and a rollback rehearsal on a disposable mirror before public rollout. Keep quest step photos pending an approved entrance view. Verify the zone conversion before closing its parent task 8.4. Archive the parent before archiving the child. No production deployment is part of this preview.
+Recheck public revisions for intervening edits and confirm image decisions with editors. Check packed markers on physical phones, production parser budgets and the actual release bundle on a separate staging wiki. Keep quest step photos pending an approved entrance view. Verify the zone conversion before closing its parent task 8.4. Archive the parent before archiving the child. No production deployment is part of this preview.
 
 
 ## Multi-zone quest review
@@ -44,7 +44,7 @@ All 46 Explorer counts were checked against actual visible Journal entries at 14
 
 Next, review disputed objectives in their walkthroughs. Add a location only when it changes what a player can do there. Keep the existing area selector and search. No new location filters or separate quest lists are planned.
 
-## Nine-zone review
+## Earlier nine-zone checkpoint
 
 The [reader navigation change](../../openspec/changes/unify-wiki-reader-navigation/tasks.md) tracks the cross-page work. Local photographs are selected pending editorial approval. Compare existing images and record exact takes before expanding the six articles. The Bonepits now has three encounter photos, a north-up map and both exit links. Its Skeleton Captain has one eligible spawn at X 36, Z 435. The three other records have zero probability. Check this again after a patch. The front-facing Captain retake keeps the torch and both guards in frame. Check facing as well as subject visibility before selecting NPC shots. The Apparition retake shows the lit brazier, statue and surrounding floor. Compare both retakes with the originals before publication.
 
@@ -52,8 +52,25 @@ The six originals plus Vitheo’s Rest, Plane of the Willow and Shivering Step h
 
 The second browser journey goes from Hidden Hills through The Bonepits, Clearing the Bonepits, An Apparition of Sivakaya, Ritual Stone, William Cardigo and Sivakrux to A Key to Vitheo's Rest and the tomb. This tests navigation. Players can obtain a Sivakrux elsewhere. The key quest still links to Aquilimar Guild through game data. No matching public article was found. Review the faction identity with editors before creating a page or redirect.
 
-The current local check covers 133 assets, 31 pages, 118 transclusions and 726 image references. Recheck after each export. Chromium passed the layout, journey and static checks. WebKit with the iPhone 13 profile opened all numbered stops at device width. A second preview plan was empty. These checks cover an existing populated mirror.
+## Current review on build 27322019
 
-## Next batch
+- Twelve illustrated scenes have 49 boss markers, eight other stops and 35 entrance markers. Their 243 curated resident entries match eligible spawns and portrait names. Use [the snapshot](reviewed-stops.json) for the scene list. The inventory still has 36 scenes to review, including variants that can share a page.
+- Classes always shows all seven entries. Keep the homepage label “All classes”. Use the existing icons and anchors. Keep comparison controls out of the directory.
+- Follow the pier through Alice Hewer and Alice Hewer's Necklace, the Plane of the Willow through Xjeris to Ethereal Shell, and Vitheo’s Rest through The Crypt Guardian to A Dying Wish. Four short field notes and a linked quest opening leave bot fields, dialogue and walkthrough steps in place. [Source notes](zone-sources.md) record departures from older rosters.
+- The new connected group covers Faerie’s Brake, Blacksalt Strand and Lost Cellar. Port Azure links to both roads outside the city crop. The cellar exit returns to the city. Keep the second underground Hidden Hills trigger off the forest map until someone can reach it in play.
+- All 150 reviewed assets matched local uploads. The dependency sample covered 39 pages, 122 transclusions and 896 image references. The highest observed Lua memory share was about 41% on Quests. Aquilimar Guild remains unresolved. A fresh plan contained zero changes.
 
-Review all 20 new boss photographs and 38 inhabitant portraits in the three pilots before expanding. Check the visibility of Fearantula and Ilyth on a physical screen and verify the Verdant Energy keyword in play. Keep wing grouping for multi-level dungeons, phase cues for events and role groups for raids. Use check_zone_coverage.py --inventory to track the remaining 39 scenes. Scene counts include variants that can share a page. Start with Faerie’s Brake, Blacksalt Strand and Lost Cellar to follow the roads and dungeon entrance from Port Azure. Verify the exits in both directions. Continue in connected groups, reviewing phase changes, separate floors and off-map routes individually. Keep the original community material where it gives better directions. Recheck the Journal and Explorer links at each batch boundary.
+## Release evidence and limits
+
+Chromium checked seven widths from 320 to 1440 pixels, both journeys, 201 Journal listings, 46 Explorer links and static navigation. WebKit tested all twelve maps with touch emulation and expanded the longer rosters. Signed-in source editors opened without saving at 390 pixels on Port Azure, Lost Cellar, Xjeris, Classes, Quests and Zones. The fresh skin comparison passed seven pages and 24 targets. This samples specific styles. It cannot certify every wiki.gg skin state.
+
+A fresh isolated installation on a separate port received a copy of the populated developer database and original files. The search index was rebuilt from articles after the source table failed an integrity check. The working developer index was repaired, rebuilt and checked independently. Searching for Xjeris returned the article.
+
+The seven-change field note plan was interrupted after the first persisted revision checkpoint. Resume completed the plan. The API returned all seven expected texts. Reverse rollback restored six originals and removed the new template. This covers a populated clone and a saved checkpoint only. A timeout between a server write and its checkpoint requires revision inspection. No production recovery or clean-room content import is implied.
+
+## Next steps and ownership
+
+1. Have editors compare current revisions, images, spelling changes, local history and quest objectives. Verify the Verdant Energy keyword in play, the possible second forest exit and the visibility of Fearantula and Ilyth on physical screens. Keep the separate Island Tomb entrance photograph pending.
+2. Run the existing conversion inventory separately from the reader preview. Keep the editor-owned openings and the canonical Explorer and Journal. Record the fate of each old field, section and link before replacing anything. Check host limits, the data contract and the interface queue. Obtain approval for exact files and revisions. Rehearse the full candidate with backups and rollback before any canary.
+3. Review dependencies first, then the five article passages, then the three linked zones, then the directories and homepage. Stop on changed revisions or failed links. Keep deployed dependencies available while reverting consumers. The [release checklist](README.md#before-any-live-rollout) governs staging. Equipment guides remain with their contributors.
+4. For further local work follow the road to Vitheo’s Watch and Fernalla’s Revival Plains, then the Elderstone Mines. Check access conditions and separate levels individually. Keep variants together during review. Repeat the inventory after each batch.

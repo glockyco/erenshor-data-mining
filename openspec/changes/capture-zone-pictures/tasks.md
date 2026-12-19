@@ -16,6 +16,12 @@ Use the outer wall, lighthouse, valley and harbor to establish the settings. Kee
 
 The [encounter selection](../../../wiki-dev/hubs/encounter-takes.json) adds 20 locally reviewed boss photographs for Vitheo’s Rest, the Plane of the Willow and Shivering Step. The [runbook](../../../wiki-dev/hubs/README.md#encounter-and-inhabitant-review) records phase requirements and the six views using supplemental light. Recheck dark thumbnails on physical displays before publication.
 
+### Port Azure and the surrounding routes
+
+The encounter selection now includes 14 additional frames across six batches, including the gazebo on the pier. Preserve the subject’s facing, a recognizable backdrop and enough ambient light to read the room at thumbnail size. Use game data for identity and access, and dialogue for local context. An empty spawn point is not evidence of a sighting. Tinkles, Acceptor and Ecclesiarch still need verified individual shots. Keep text for those stops. The Mathers share a frame.
+
+A side-by-side local review covered all twelve openings. The older maps remain linked where available. The approved publication set is still empty. A changed original or capture log, mismatched lighting, missing PNG or invalid index fails the local tests. The local selection cannot authorize a production upload.
+
 ## 2. Publication controls
 
 - [ ] 2.1 Store approvals and rejections against exact takes. Test retakes and missing files.
