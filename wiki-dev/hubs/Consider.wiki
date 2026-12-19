@@ -32,9 +32,15 @@ Use the key if you’re trying to avoid a fight. Right-clicking a hostile creatu
 If the message says the opponent looks '''unique''', it may have special abilities.
 
 == Attitude ==
-A green ring doesn’t mean the creature is friendly. The first part of the message reflects your [[Factions|standing with its faction]]. For example, if you’re five levels above a creature and your standing with its faction is −400, you’ll see a message like this.
+<div class="rd-example">
+<div>[[File:Consider - Timothy Allorn.png|720px|alt=Timothy Allorn in the village on Stowaway’s Step. His targeting ring and the last line of chat are yellow.]]</div>
+<div>
+<div class="rd-message">Timothy Allorn looks upon you kindly... This opponent will be a challenge.</div>
 
-<div class="rd-message">… scowls and braces to attack… <span>This opponent is trivial - you won't learn anything.</span></div>
+On [[Stowaway's Step]], a level 7 player targets [[Timothy Allorn]], who is level 8 here. That one level accounts for the yellow ring and the warning in chat.
+
+The first half of the message tells a different story. Timothy looks upon the player kindly. That part depends on [[Factions#Standing|faction standing]].</div>
+</div>
 
 If you’re invisible and the creature can’t see through invisibility, it appears unaware of you.
 

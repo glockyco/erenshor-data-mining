@@ -525,7 +525,13 @@
 .rd-red {background:#ff3649;}
 .rd-pink {background:#ff64c0;}
 .rd-message {padding:.6em 1em;background:#141417;border-left:2px solid #80662e;margin:.75em 0;}
-.rd-message span {color:#00ff00;}
+.rd-example {display:grid;grid-template-columns:55% 1fr;gap:1.2em;align-items:center;margin-top:.7em;}
+.rd-example img {display:block;width:100%;height:auto;}
+.rd-example .rd-message {color:#ffe200;margin-top:0;}
+@media (max-width:950px) {
+ .rd-example {display:block;}
+ .rd-example .rd-message {margin-top:.7em;}
+}
 
 @media (max-width:950px) {
  .rd-paths,.rd-factions {grid-template-columns:1fr;}
@@ -551,3 +557,10 @@
  .service-zone h3 {margin-bottom:.55em;}
  .service-zone > small {align-self:start;}
 }
+
+.rd-standing-changes h3 {margin:.8em 0 .25em;}
+.rd-change {display:grid;grid-template-columns:4em 1fr;gap:1em;padding:.6em 0;border-top:1px solid #554e3e;}
+.rd-change b {text-align:right;font-variant-numeric:tabular-nums;}
+.rd-change small {display:block;color:#dbd3c3;margin-top:.25em;}
+.rd-gain {color:#a8e3c4;}
+.rd-loss {color:#ffaaa1;}

@@ -28,6 +28,18 @@ At the default respawn setting, an enemy with a one-minute timer returns in abou
 | 5 || 33.3 seconds
 |}
 
-A fresh spawn doesn’t guarantee the same creature. At a shared spawn point the game can roll for a rare encounter, then pick among the eligible creatures. You may see the common occupant several times before the rare one appears.
+== Shared spawns ==
+At a shared spawn point, several creatures take turns occupying the same spot. Each time the game fills that spot, it rolls again. A 20% chance doesn’t guarantee a visit on the fifth try.
+
+<div class="rd-paths">
+<div>
+[[File:Erenshor SaltedStrand - Acceptor.jpg|320px|link=Blacksalt Strand#Acceptor|alt=Acceptor on the steps by the statue]]
+<div><strong>[[Blacksalt Strand#Acceptor|The church steps]]</strong>
+[[Acceptor]] has a 20% chance to appear by the statue. An [[Acolyte]] or [[Prioress]] takes the spot the rest of the time, each with a 40% chance overall.</div></div>
+<div>
+[[File:Erenshor Brake - Tinkles.jpg|320px|link=Faerie's Brake#Tinkles|alt=Tinkles among giant mushrooms]]
+<div><strong>[[Faerie's Brake#Tinkles|The giant mushrooms]]</strong>
+[[Tinkles]] has a 33% chance to replace one particular [[Faerie Drone]]. The drones wander, so finding one next to the mushrooms doesn’t tell you where it spawned.</div></div>
+</div>
 
 [[Enemies|Browse enemies]] · [[Global drops]] · [[Zones]]
