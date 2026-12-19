@@ -348,6 +348,8 @@
 .zone-photos .lm-up a {top:-32px;}
 .zone-photos .lm-down a {top:6px;}
 .zone-photos .lm-up:before,.zone-photos .lm-down:before {content:"";position:absolute;left:-1px;width:2px;height:10px;bottom:-1px;background:white;box-shadow:0 0 2px black;}
+.zone-photos .lm-left.lm-far a {left:-41px;}
+.zone-photos .lm-left.lm-far:before {width:19px;}
 .zone-photos .lm-down:before {top:-1px;}
 .zone-photos .lm-hidden {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);}
 .zone-photos .lm-key strong {font: bold 1.18em Georgia,serif;display:block;margin-bottom:.3em;}

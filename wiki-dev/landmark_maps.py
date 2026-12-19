@@ -19,7 +19,7 @@ BOUNDS = {
     "VitheosEnd": (-550, 48, -92, 604),
     "PlaneOfFernalla": (-1980, -70, 95, 1810),
     "Bonepits": (-366, -482, 16, -115),
-    "Azure": (-482, -420, -24, 27),
+    "Azure": (-699, -487, 7, 36),
     "Stowaway": (248, 72, 948, 780),
     "Tutorial": (-230, -105, 272, 205),
     "Hidden": (-372, -215, 192, 134),
@@ -33,7 +33,7 @@ ALT = {
     "VitheosEnd": "The Shrines, the northern halls, the tomb and the separate lighthouse passage",
     "PlaneOfFernalla": "The willow, the circular pool and six raid encounters",
     "Bonepits": "The Bonepits, between Hidden Hills and Willowwatch Ridge",
-    "Azure": "Port Azure city center",
+    "Azure": "Port Azure and the roads to Faerie's Brake and Blacksalt Strand",
     "Stowaway": "Stowaway's Step island",
     "Tutorial": "Island Tomb chambers and exits to the island",
     "Hidden": "Hidden Hills settlement, camps and paths",
@@ -160,12 +160,14 @@ POINTS = {
         ("Dig site", "character:foreman hauck", "#Dig_site", "down"),
         ("Captain Kilkay", "character:guard captain azure", "#Azure_Guard", "down"),
         ("Furniture stall", "character:breena carpenter", "#Furniture_stall", ""),
-        ("Lighthouse walk", "character:cerbantias flameward combined", "#Lighthouse_walk", "left"),
+        ("Lighthouse walk", "character:cerbantias flameward combined", "#Lighthouse_walk", "left far"),
         ("Lost Cellar", "zoneline:azure:undercity:330.90:14.90:377.38", "Lost Cellar", "up"),
-        ("Vitheo's Rest", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", "right"),
-        ("Vitheo's Rest", "zoneline:azure:vitheosend:207.39:14.95:333.52", "Vitheo's Rest", ""),
-        ("Reliquary Hall", "zoneline:azure:reliquary:343.23:19.47:151.00", "Reliquary Hall", ""),
+        ("Vitheo's Rest", "zoneline:azure:vitheosend:34.86:13.71:315.27", "Vitheo's Rest", ""),
+        ("Vitheo's Rest", "zoneline:azure:vitheosend:207.39:14.95:333.52", "Vitheo's Rest", "down"),
+        ("Reliquary Hall", "zoneline:azure:reliquary:343.23:19.47:151.00", "Reliquary Hall", "up"),
         ("Bellwain Island", "zoneline:azure:summerevent:28.89:18.37:250.47", "Bellwain Island", "right"),
+        ("Blacksalt Strand", "zoneline:azure:saltedstrand:439.71:24.99:11.10", "Blacksalt Strand", "left"),
+        ("Faerie's Brake", "zoneline:azure:brake:70.33:18.80:642.45", "Faerie's Brake", ""),
     ],
     "Stowaway": [
         ("Wickliff", "character:timothy allorn:stowaway:545.20:72.09:442.80", "#Village", ""),
@@ -214,6 +216,8 @@ POINTS = {
 
 
 def filename(scene: str) -> str:
+    if scene == "Azure":
+        return "Erenshor Azure north-up city and roads.jpg"
     return f"Erenshor {scene} north-up terrain.jpg"
 
 
@@ -272,12 +276,37 @@ def location(db: sqlite3.Connection, scene: str, key: str) -> tuple[float, float
     return points[0]
 
 
+# The second South Erenshor Road trigger is 380 units below zero.
+# Recheck accessibility after updates. No crop is grounds for excluding a road.
+UNVERIFIED = {"zoneline:brake:hidden:366.60:-380.00:782.40"}
+
+
+def check_exits(db: sqlite3.Connection, scene: str, exits: list[tuple[str, str, str, str]]) -> None:
+    """Compare every trigger, including separate doors into the same zone, before cropping."""
+    expected = {
+        key: page
+        for key, page in db.execute(
+            """SELECT c.stable_key, z.wiki_page_name FROM zone_line_connections c
+               LEFT JOIN zones z ON z.stable_key=c.destination_zone_stable_key
+               WHERE c.scene=? AND c.is_usable=1""",
+            (scene,),
+        )
+        if key not in UNVERIFIED
+    }
+    for _, key, target, _ in exits:
+        if expected.pop(key, None) != target:
+            raise ValueError(f"{scene}: unexpected, repeated or misdirected exit {key} to {target}")
+    if expected:
+        raise ValueError(f"{scene}: missing exits {expected}")
+
+
 def render(db: sqlite3.Connection, scene: str) -> str:
     left, top, right, bottom = BOUNDS[scene]
     c, s = rotation(db, scene)
     pins, keys = [], []
     photos = [p for p in POINTS[scene] if p[1].startswith("character:")]
     exits = [p for p in POINTS[scene] if p[1].startswith("zoneline:")]
+    check_exits(db, scene, exits)
     if len(exits) > len(ascii_uppercase) or len(photos) + len(exits) != len(POINTS[scene]):
         raise ValueError(f"Invalid landmark list for {scene}")
     bosses = BOSS_STOPS.get(scene, set())
@@ -301,7 +330,7 @@ def render(db: sqlite3.Connection, scene: str) -> str:
                 raise ValueError(f"Review boss marker for {key} in {scene}")
             role = "boss"
         classes = "lm-photo lm-boss" if role == "boss" else f"lm-{kind}"
-        shift = f" lm-{offset}" if offset else ""
+        shift = "".join(f" lm-{part}" for part in offset.split()) if offset else ""
         coords = (
             f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" or "@" in key else ""
         )
@@ -316,7 +345,7 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         keys.append(f'<div class="{classes}"><span>{mark}</span> [[{target}|{label}]]</div>')
     alt = ALT[scene]
     # Leave the northeast corner clear where it contains a stop or exit.
-    compass = "lm-north lm-southeast" if scene in {"Brake", "SaltedStrand", "Undercity"} else "lm-north"
+    compass = "lm-north lm-southeast" if scene in {"Brake", "SaltedStrand", "Undercity", "Azure"} else "lm-north"
     return (
         f'<div class="lm-layout"><div class="lm-map">[[File:{filename(scene)}|1000px|link=|alt={alt}]]'
         f'<span class="{compass}" role="img" aria-label="North is up">N</span>'

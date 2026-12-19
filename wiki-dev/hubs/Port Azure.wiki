@@ -52,7 +52,7 @@ __NOTOC__
 <p>The [[Stormcaller]]s teach outside the walls. As [[Aphis Anglevas]] points out, the city is no place for archery practice.</p>
 <h3>Beyond the city</h3>
 <p>Port Azure has no bosses of its own. The [[Lost Cellar]], near the [[#Dig_site|dig site]] outside the gate, is home to the [[Spectral Torturer]] and the [[Spectral King's Guard]]. The two entrances to [[Vitheo's Rest]] lead to different wings. The lighthouse door requires the {{ItemLink|Port Azure Lighthouse Key}}.</p>
-<p>The city map ends at the walls. The roads beyond lead to [[Faerie's Brake]] and [[Blacksalt Strand]]. The [[Shady Fisherman]] offers passage to [[Bellwain Island]].</p>
+<p>The western road leads to [[Faerie's Brake]]. The road north follows the coast to [[Blacksalt Strand]]. The [[Shady Fisherman]] offers passage to [[Bellwain Island]].</p>
 
 <h2 id="Quests">Quests</h2>
 <div class="zg-quests">

@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import mwparserfromhell
-from landmark_maps import BOSS_STOPS, BOUNDS, POINTS, ROOT, location, render, rotation
+from landmark_maps import BOSS_STOPS, POINTS, ROOT, UNVERIFIED, location, render
 
 from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.characters import CharacterRepository
@@ -81,24 +81,9 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         actors = [key.split("@")[0] for _, key, target, _ in points if target in BOSS_STOPS.get(scene, set())]
         issues.extend(coverage(scene, bosses[scene], actors))
         exits = [key for _, key, _, _ in points if key.startswith("zoneline:")]
-        left, top, right, bottom = BOUNDS[scene]
-        c, s = rotation(db, scene)
-        inside = set()
-        outside = []
-        for key, x, z in db.execute(
-            "SELECT stable_key,x,z FROM zone_line_connections WHERE scene=? AND is_usable=1 ORDER BY stable_key",
-            (scene,),
-        ):
-            if left < c * x + s * z < right and top < s * x - c * z < bottom:
-                inside.add(key)
-            else:
-                outside.append(key)
-        # A second South Erenshor Road trigger is 380 units below zero.
-        # Keep it in the audit until its accessibility has been established.
-        unverified = inside & {"zoneline:brake:hidden:366.60:-380.00:782.40"}
-        issues.extend(coverage(scene, inside - unverified, exits))
-        if outside:
-            print(f"{scene}: beyond map crop: {', '.join(outside)}")
+        unverified = UNVERIFIED.intersection(
+            key for (key,) in db.execute("SELECT stable_key FROM zone_line_connections WHERE scene=?", (scene,))
+        )
         stops = {}
         for label, key, target, _ in points:
             x, z = location(db, scene, key)
@@ -131,7 +116,6 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
             stops[key] = detail
         report[scene] = {
             "stops": stops,
-            "outside": outside,
             **({"unverified": sorted(unverified)} if unverified else {}),
             "cover": lead_images[scene],
             "pictures": re.findall(r"(?:\[\[File:|\|image=)([^|}]+)", article),

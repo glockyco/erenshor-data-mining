@@ -1,10 +1,6 @@
 {
   "Azure": {
     "cover": "Erenshor Azure - The outer wall.jpg",
-    "outside": [
-      "zoneline:azure:brake:70.33:18.80:642.45",
-      "zoneline:azure:saltedstrand:439.71:24.99:11.10"
-    ],
     "pictures": [
       "Erenshor Azure - Dig site.jpg",
       "Erenshor Azure - Captain Kilkay.jpg",
@@ -56,10 +52,22 @@
           245.27
         ]
       },
+      "zoneline:azure:brake:70.33:18.80:642.45": {
+        "position": [
+          70.33,
+          642.45
+        ]
+      },
       "zoneline:azure:reliquary:343.23:19.47:151.00": {
         "position": [
           343.23,
           151.0
+        ]
+      },
+      "zoneline:azure:saltedstrand:439.71:24.99:11.10": {
+        "position": [
+          439.71,
+          11.1
         ]
       },
       "zoneline:azure:summerevent:28.89:18.37:250.47": {
@@ -90,7 +98,6 @@
   },
   "Bonepits": {
     "cover": "Erenshor Bonepits - Skeleton guards.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg",
       "Erenshor Bonepits - Captain and skeleton guards.jpg",
@@ -146,7 +153,6 @@
   },
   "Brake": {
     "cover": "Erenshor Brake - Sunlight on the forest road.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Brake - Bassalt by the fire.jpg",
       "Erenshor Brake - Grizzlepaw in the clearing.jpg",
@@ -217,7 +223,6 @@
   },
   "Glowmere": {
     "cover": "Erenshor Glowmere - Pirate harbor.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Glowmere - Approach to Ghostly Oracle.jpg",
       "Erenshor Glowmere - Approach to Martin the Shipwright.jpg",
@@ -287,7 +292,6 @@
   },
   "Hidden": {
     "cover": "Erenshor Hidden - The valley.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Hidden - The settlement.jpg",
       "Erenshor Hidden - Approach to Gort.jpg",
@@ -361,7 +365,6 @@
   },
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor PlaneOfFernalla - Arbor.jpg",
       "Erenshor PlaneOfFernalla - Jinx.jpg",
@@ -441,7 +444,6 @@
   },
   "SaltedStrand": {
     "cover": "Erenshor SaltedStrand - The valley.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor SaltedStrand - The red carpet.jpg",
       "Erenshor SaltedStrand - Goliath in the valley.jpg",
@@ -533,7 +535,6 @@
   },
   "ShiveringStep": {
     "cover": "Erenshor ShiveringStep - Autumn hills.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor ShiveringStep - Mephallo.jpg",
       "Erenshor ShiveringStep - Ghost of Plaxitheris.jpg",
@@ -626,7 +627,6 @@
   },
   "Stowaway": {
     "cover": "Erenshor Stowaway - Lighthouse at dusk.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Stowaway - Village.jpg",
       "Erenshor Stowaway - Coastal ruins.jpg",
@@ -719,7 +719,6 @@
   },
   "Tutorial": {
     "cover": "Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Tutorial - The ritualists.jpg",
       "Erenshor Tutorial - The oven.jpg",
@@ -802,7 +801,6 @@
   },
   "Undercity": {
     "cover": "Erenshor Undercity - The guard.jpg",
-    "outside": [],
     "pictures": [
       "Erenshor Undercity - Spark Royal.jpg",
       "Erenshor Undercity - Spark Queen.jpg",
@@ -864,7 +862,6 @@
   },
   "VitheosEnd": {
     "cover": "Vitheos Rest.png",
-    "outside": [],
     "pictures": [
       "Erenshor VitheosEnd - Guardian between the pillars.jpg",
       "Erenshor VitheosEnd - The Shrines.jpg",

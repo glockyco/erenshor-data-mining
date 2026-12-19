@@ -4,7 +4,7 @@ import sqlite3
 import unittest
 
 from check_zone_coverage import check_inhabitants, check_item_links, coverage
-from landmark_maps import location
+from landmark_maps import check_exits, location
 
 
 class LandmarkTest(unittest.TestCase):
@@ -25,6 +25,21 @@ class LandmarkTest(unittest.TestCase):
         self.assertEqual(
             coverage("Pit", {"a", "b"}, ["b", "b", "c"]), ["Pit: missing a", "Pit: stale c", "Pit: repeated stop"]
         )
+
+    def test_exit_inventory_is_independent_of_crop(self) -> None:
+        self.db.executescript("""
+            CREATE TABLE zones(stable_key, wiki_page_name);
+            INSERT INTO zones VALUES ('z','Road');
+            CREATE TABLE zone_line_connections(stable_key, scene, destination_zone_stable_key, is_usable);
+            INSERT INTO zone_line_connections VALUES ('a','Pit','z',1),('b','Pit','z',1),('c','Pit','z',0);
+        """)
+        doors = [("Road", k, "Road", "") for k in ("a", "b")]
+        check_exits(self.db, "Pit", doors)
+        with self.assertRaisesRegex(ValueError, "missing exits"):
+            check_exits(self.db, "Pit", doors[:1])
+        for extra in [doors[0], ("Road", "b", "Wrong", ""), ("Road", "c", "Road", "")]:
+            with self.assertRaisesRegex(ValueError, "misdirected"):
+                check_exits(self.db, "Pit", [doors[0], extra])
 
     def test_nested_item_links(self) -> None:
         self.db.executescript("CREATE TABLE items(wiki_page_name); INSERT INTO items VALUES ('Old Key');")

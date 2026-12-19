@@ -17,7 +17,7 @@ ZONES = {
     "Vitheo's_Rest": ("Vitheos_Rest.png", 9, 3, 2, "Vitheo's_Rest"),
     "Shivering_Step": ("Autumn_hills", 5, 3, 2, "Shivering_Step"),
     "The_Bonepits": ("Skeleton_guards", 3, 2, 2, "The_Bonepits"),
-    "Port_Azure": ("The_outer_wall", 4, 5, 6, "Port_Azure"),
+    "Port_Azure": ("The_outer_wall", 4, 7, 6, "Port_Azure"),
     "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 6, 4, "Stowaway's_Step"),
     "Island_Tomb": ("Approach_to_Ghost", 5, 2, 1, "Island_Tomb"),
     "Hidden_Hills": ("The_valley", 4, 3, 3, "Hidden_Hills"),
