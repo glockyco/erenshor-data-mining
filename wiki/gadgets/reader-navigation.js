@@ -75,8 +75,14 @@
   const filter = document.createElement( 'select' );
   filter.setAttribute( 'aria-label', 'Role' );
   filter.add( new Option( npc ? 'All NPCs' : 'All enemies', '' ) );
-  for ( const role of npc ? [ 'Vendor', 'Quest' ] : [ 'Boss', 'Elite', 'Quest' ] ) {
-   filter.add( new Option( role === 'Quest' ? 'Quest contacts' : role === 'Boss' ? 'Bosses' : role + 's', role ) );
+  const roles = npc ? { Vendor: 'Vendors', Banker: 'Bankers', Broker: 'Auction brokers' } :
+   { Ordinary: 'Ordinary enemies', Boss: 'Bosses', Elite: 'Elites', Named: 'Bosses and elites' };
+  roles.Quest = 'Quest contacts';
+  for ( const [ value, label ] of Object.entries( roles ) ) filter.add( new Option( label, value ) );
+  const level = npc ? null : ui.input( 'number', 'Level' );
+  if ( level ) {
+   level.min = '1';
+   level.setAttribute( 'aria-label', 'Enemy level' );
   }
   ui.bar.append( filter );
   pinTools( ui );
@@ -91,6 +97,10 @@
    if ( window.IntersectionObserver && card.dataset.image ) card.prepend( document.createElement( 'span' ) );
    card.lastElementChild.append( hint );
    const name = normalize( card.querySelector( 'strong' ).textContent );
+   const areas = Array.from( card.querySelectorAll( '.people-zones span[data-levels]' ), area => ( {
+    name: normalize( area.querySelector( 'a' ).textContent ),
+    levels: area.dataset.levels.split( ' ' ).filter( Boolean ).map( Number )
+   } ) );
    const details = normalize( Array.from( card.lastElementChild.children, el => el.textContent ).join( ' ' ) );
    const fields = [];
    for ( const key of [ 'items', 'quests' ] ) {
@@ -99,22 +109,30 @@
      fields.push( { text: normalize( label ), why: prefix + ' · ' + label } );
     }
    }
-   return { card, home: card.parentNode, name, details, hint, fields };
+   return { card, home: card.parentNode, name, details, hint, fields, areas };
   } );
   observeImages( list.querySelectorAll( '.people-card[data-image]' ), card => card.firstElementChild );
   const empty = document.createElement( 'p' );
   empty.textContent = 'No matches. Try a shorter name or reset the filters.';
   list.before( empty );
-  ui.bind( () => {
+  let band;
+  function update() {
    const pinned = root.getBoundingClientRect().top < 0;
    const query = normalize( ui.query.value );
    const words = query.split( ' ' ).filter( Boolean );
    const hits = [];
    const restore = !query && entries.some( entry => entry.card.parentNode !== entry.home );
-   for ( const { card, home, name, details, hint, fields } of entries ) {
+   for ( const { card, home, name, details, hint, fields, areas } of entries ) {
     if ( restore ) home.append( card );
     hint.textContent = '';
-    card.hidden = !!filter.value && !card.dataset.roles.split( ' ' ).includes( filter.value );
+    const types = card.dataset.roles.split( ' ' );
+    card.hidden = filter.value === 'Named' ? !types.includes( 'Boss' ) && !types.includes( 'Elite' ) :
+     !!filter.value && !types.includes( filter.value );
+    if ( level && ( level.value || band ) ) {
+     const located = areas.filter( area => query && query.includes( area.name ) );
+     if ( !( located.length ? located : areas ).some( area => area.levels.some( n =>
+      band ? n >= band[ 0 ] && n <= band[ 1 ] : n === level.valueAsNumber ) ) ) card.hidden = true;
+    }
     if ( card.hidden ) continue;
     // Allow a zone or character to qualify a single item or quest. Never
     // manufacture a match by combining unrelated inventory entries.
@@ -144,8 +162,51 @@
    letters.hidden = !!query || hits.length < 20;
    ui.count.textContent = hits.length + ( hits.length === 1 ? ' result' : ' results' );
    empty.hidden = hits.length > 0;
+   if ( band ) ui.count.textContent += ' · Lv. ' + band.join( '–' );
    if ( pinned ) root.scrollIntoView( { block: 'start' } );
+  }
+  let presetHash = '';
+  ui.bind( () => {
+   if ( presetHash && presetHash === location.hash ) {
+    history.replaceState( history.state, '', location.pathname + location.search );
+   }
+   presetHash = '';
+   band = null;
+   update();
+  }, true );
+  const presets = npc ? { Vendors: 'Vendor', Bankers: 'Banker', Brokers: 'Broker' } :
+   { Bosses: 'Boss', Elites: 'Elite', Named_Enemies: 'Named', List_of_Named_Enemies: 'Named', List_of_Enemies: 'Ordinary' };
+  function navigate() {
+   let id;
+   try { id = decodeURIComponent( location.hash.slice( 1 ) ); } catch ( error ) { return; }
+   const range = !npc && /^Levels_(\d+)[–-](\d+)(_2)?$/.exec( id );
+   if ( !range && !Object.hasOwn( presets, id ) ) {
+    if ( !id && presetHash ) {
+     presetHash = '';
+     band = null;
+     filter.value = '';
+     update();
+    }
+    return;
+   }
+   presetHash = location.hash;
+   ui.query.value = '';
+   if ( level ) level.value = '';
+   band = range ? [ Number( range[ 1 ] ), Number( range[ 2 ] ) ] : null;
+   filter.value = range ? ( range[ 3 ] || id.includes( '-' ) || band[ 1 ] >= 40 ? 'Named' : 'Ordinary' ) : presets[ id ];
+   update();
+   ui.bar.scrollIntoView( { block: 'start' } );
+  }
+  window.addEventListener( 'hashchange', navigate );
+  root.addEventListener( 'click', e => {
+   const a = e.target.closest( 'a' );
+   if ( a && a.pathname === location.pathname && a.hash && a.hash === location.hash &&
+    Object.hasOwn( presets, a.hash.slice( 1 ) ) ) {
+    e.preventDefault();
+    navigate();
+   }
   } );
+  navigate();
  }
 
  mw.hook( 'wikipage.content' ).add( $content => {

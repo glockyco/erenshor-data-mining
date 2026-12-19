@@ -487,3 +487,20 @@
 
 .jr .erenshor-icon--deferred {display:none;}
 .jr .erenshor-icon--pending {visibility:hidden;}
+
+.rd-people .people-lead {display:grid;grid-template-columns: minmax(0,32fr) minmax(0,68fr);gap:1.35em;align-items:center;margin-bottom:1em;}
+.rd-people .people-lead img {display:block;width:100%;height:auto;}
+.rd-people .people-lead .rd-nav {margin-bottom:0;}
+.rd-people .people-lead p {margin:.3em 0;}
+.rd-people .people-card [data-levels] {color:#dbd3c3;}
+.rd-people .rd-tools select {max-width:100%;}
+.people-services {display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:1.3em;}
+.people-services h3 {border-bottom:1px solid #80662e;margin:0 0 .45em;padding-bottom:.25em;scroll-margin-top:4em;}
+.people-services > div > div {margin:.3em 0;}
+@media screen and (max-width:600px) {
+ .rd-people .people-lead {display:block;}
+ .rd-people .people-lead img {height:8em;object-fit:cover;object-position:center 42%;margin-bottom:.75em;}
+ .rd-people .rd-tools input[type="number"] {width:4.7em;}
+ .rd-people .rd-tools select {min-width:0;flex:1 1 7em;}
+ .people-services {grid-template-columns:1fr;}
+}

@@ -29,6 +29,35 @@ local function quests()
 	return byPage
 end
 
+-- Nameplate overrides in NPC.Start. These are services, not inventory sales.
+local services = {
+	["Validus Greencent"] = "Banker",
+	["Prestigio Valusha"] = "Banker",
+	["Comstock Retalio"] = "Banker",
+	["Wealthen Giallara"] = "Banker",
+	["Thella Steepleton"] = "Broker",
+	["Goldie Retalio"] = "Broker",
+}
+
+local function levelText(levels)
+	local labels = {}
+	local first, last
+	local function flush()
+		if first then
+			table.insert(labels, first == last and tostring(first) or first .. "–" .. last)
+		end
+	end
+	for _, level in ipairs(sorted(levels)) do
+		if not last or level > last + 1 then
+			flush()
+			first = level
+		end
+		last = level
+	end
+	flush()
+	return table.concat(labels, ", ")
+end
+
 local function listings(npcs)
 	local index = mw.loadData("Module:Erenshor/Data/ExplorerIndex")
 	local stock = npcs and mw.loadData("Module:Erenshor/Data/VendorStock")
@@ -43,10 +72,26 @@ local function listings(npcs)
 				local page = actor.page
 				if page then
 					local entry = people[page]
-						or { image = actor.image, areas = {}, roles = {}, items = {} }
+						or {
+							image = actor.image,
+							areas = {},
+							roles = {},
+							items = {},
+							levels = {},
+							specialties = {},
+						}
 					people[page] = entry
-					entry.areas[place.page] = true
+					local area = entry.areas[place.page] or { levels = {} }
+					entry.areas[place.page] = area
 					if npcs then
+						if row.specialty then
+							area.specialty = row.specialty
+							entry.specialties[row.specialty] = true
+							entry.roles.Vendor = true
+						end
+						if services[page] then
+							entry.roles[services[page]] = true
+						end
 						if stock[id] then
 							entry.roles.Vendor = true
 							for _, sale in ipairs(stock[id]) do
@@ -55,6 +100,9 @@ local function listings(npcs)
 							end
 						end
 					else
+						if row.tier == "enemy" then
+							entry.roles.Ordinary = true
+						end
 						if row.tier == "boss" then
 							entry.roles.Boss = true
 						end
@@ -67,9 +115,12 @@ local function listings(npcs)
 						end
 						if row.scales then
 							entry.scales = true
+							area.scales = true
 						else
-							entry.low = math.min(entry.low or row.levelMin, row.levelMin)
-							entry.high = math.max(entry.high or row.levelMax, row.levelMax)
+							for level = row.levelMin, row.levelMax do
+								area.levels[level] = true
+								entry.levels[level] = true
+							end
 						end
 					end
 				end
@@ -132,11 +183,27 @@ function p.render(frame)
 		if entry.image then
 			card:attr("data-image", entry.image)
 		end
-		if entry.low then
-			local levels = tostring(entry.low)
-			if entry.low ~= entry.high then
-				levels = levels .. "–" .. entry.high
+		for i, role in ipairs(roles) do
+			if role == "Vendor" and next(entry.specialties) then
+				roles[i] = table.concat(sorted(entry.specialties), " / ") .. " vendor"
 			end
+			if role == "Broker" then
+				roles[i] = "Auction broker"
+			end
+			if role == "Quest" then
+				roles[i] = "Quest contact"
+			end
+		end
+		if entry.roles.Ordinary then
+			for i, role in ipairs(roles) do
+				if role == "Ordinary" then
+					table.remove(roles, i)
+					break
+				end
+			end
+		end
+		local levels = levelText(entry.levels)
+		if levels ~= "" then
 			table.insert(roles, 1, "Lv. " .. levels)
 		end
 		if entry.scales then
@@ -147,11 +214,60 @@ function p.render(frame)
 		if #roles > 0 then
 			info:tag("small"):wikitext(table.concat(roles, " · "))
 		end
-		local areas = {}
-		for _, area in ipairs(sorted(entry.areas)) do
-			table.insert(areas, "[[" .. area .. "]]")
+		local areas = info:tag("div"):addClass("people-zones")
+		for i, name in ipairs(sorted(entry.areas)) do
+			if i > 1 then
+				areas:wikitext(" · ")
+			end
+			local area = entry.areas[name]
+			local spot = areas:tag("span")
+			local text = levelText(area.levels)
+			if not npcs then
+				spot:attr("data-levels", table.concat(sorted(area.levels), " "))
+				if area.scales then
+					spot:attr("data-scales", "yes")
+				end
+			end
+			spot:wikitext("[[" .. name .. "]]")
+			if text ~= levels or area.scales ~= entry.scales then
+				if text ~= "" then
+					spot:wikitext(" (" .. text .. ")")
+				end
+				if area.scales then
+					spot:wikitext(" (scales)")
+				end
+			end
 		end
-		info:tag("div"):addClass("people-zones"):wikitext(table.concat(areas, " · "))
+	end
+	return tostring(root)
+end
+
+function p.services()
+	local areas = {}
+	local aliases = {
+		["The Duskenlight Coast"] = "Duskenlight Coast",
+		["Loomingwood Forest"] = "Loomingwood",
+		["Shivering Step"] = "Shivering Steps",
+	}
+	for page, entry in pairs(listings(true)) do
+		for zone, area in pairs(entry.areas) do
+			local job = services[page] or area.specialty
+			if job then
+				areas[zone] = areas[zone] or {}
+				areas[zone][page] = job == "Broker" and "Auction broker" or job
+			end
+		end
+	end
+	local root = mw.html.create("div"):addClass("people-services")
+	for _, zone in ipairs(sorted(areas)) do
+		local group = root:tag("div")
+		if aliases[zone] then
+			group:tag("span"):attr("id", aliases[zone]:gsub(" ", "_"))
+		end
+		group:tag("h3"):attr("id", zone:gsub(" ", "_")):wikitext("[[" .. zone .. "]]")
+		for _, page in ipairs(sorted(areas[zone])) do
+			group:tag("div"):wikitext("[[" .. page .. "]] · " .. mw.text.nowiki(areas[zone][page]))
+		end
 	end
 	return tostring(root)
 end
