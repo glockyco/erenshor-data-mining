@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import re
 
+from check_hub_dependencies import ROUTE
 from playwright.sync_api import Page, expect, sync_playwright
 
 # Primary image, photo links, exits, distinct destinations, Journal area.
@@ -267,6 +268,9 @@ def journeys(page: Page, width: int) -> None:
     for title in ("Alice Hewer", "Stowaway's Step"):
         article.locator(f'a[title="{title}"]:visible').first.click()
         expect(page.locator("#firstHeading")).to_have_text(title)
+        if title in {"Ritual Stone", "William Cardigo", "An Apparition of Sivakaya", "Sivakrux"}:
+            expect(article.locator(".pi-image-thumbnail").first).to_be_visible()
+            expect(article.locator('a.new[title^="File:"]')).to_have_count(0)
     article.locator("#Plaxitheris .zg-name a").first.click()
     article.locator('a[title="Eye of Plaxitheris"]:visible').first.click()
     expect(page.locator("#firstHeading")).to_have_text("Eye of Plaxitheris")
@@ -314,20 +318,14 @@ def journeys(page: Page, width: int) -> None:
     expect(page.locator(".item-quality-guide")).to_be_visible()
     page.locator("aside.portable-infobox").first.get_by_text("All items", exact=True).click()
     expect(field).to_be_visible()
-    page.goto("/index.php/Hidden_Hills")
-    for title in (
-        "The Bonepits",
-        "Clearing the Bonepits",
-        "An Apparition of Sivakaya",
-        "Ritual Stone",
-        "William Cardigo",
-        "Sivakrux",
-        "A Key to Vitheo's Rest",
-        "Vitheo's Rest",
-    ):
+    page.goto("/index.php/" + ROUTE[0].replace(" ", "_"))
+    for title in ROUTE[1:]:
         article = page.locator("#mw-content-text")
         article.locator(f'a[title="{title}"]:visible').first.click()
         expect(page.locator("#firstHeading")).to_have_text(title)
+        if title in {"Ritual Stone", "William Cardigo", "An Apparition of Sivakaya", "Sivakrux"}:
+            expect(article.locator(".pi-image-thumbnail").first).to_be_visible()
+            expect(article.locator('a.new[title^="File:"]')).to_have_count(0)
         expect(article.locator(".error,.erenshor-missing-data,a.new.image,a.new.mw-file-description")).to_have_count(0)
     print("PASS journeys", width)
 
