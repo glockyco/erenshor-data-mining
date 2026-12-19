@@ -1,0 +1,7 @@
+<includeonly>{{#ifeq:{{NAMESPACENUMBER}}|0|<div class="detail-parent" style="margin:.45em 0 .65em;font-size:.95em">{{#switch:{{{1|}}}
+|items=[[:Category:Items|← All items]]
+|quests=[[Quests#List_of_Quests|← All quests]]
+|zones=[[Zones|← All zones]]
+}}</div>}}</includeonly><noinclude>
+Use once at the start of the detail template. Choose <code>items</code>, <code>quests</code> or <code>zones</code>. The link opens the full directory even when the reader arrives from search. The article templates supply this link automatically.
+</noinclude>

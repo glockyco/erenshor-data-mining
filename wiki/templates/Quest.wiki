@@ -1,4 +1,4 @@
-<includeonly><infobox type="Quest">
+<includeonly>{{Directory link|quests}}<infobox type="Quest">
 	<title source="title"/>
 	<image source="image"><caption source="imagecaption"/></image>
 	    <data source="location"><label>Location:</label></data>

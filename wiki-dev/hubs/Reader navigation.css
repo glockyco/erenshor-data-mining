@@ -284,7 +284,6 @@
 /* Keep the icon beside the first word, even in narrow encounter columns. */
 .zone-photos .erenshor-link--item {white-space:nowrap;}
 .zone-photos .erenshor-link--item > a {white-space:normal;}
-.zone-photos .zg-parent {margin:.45em 0 .65em;font-size:.95em;}
 .zone-photos .zg-lead {align-items:center;}
 .zone-photos p {margin:0;}
 .zone-photos .zg-view img,.zone-photos .zone-shots .mw-file-description img {display:block;width:100%;height:auto;}

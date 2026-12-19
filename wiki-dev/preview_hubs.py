@@ -29,6 +29,7 @@ REDIRECTS = {
     title: title.split("/")[0] for title in ("Zones/Atlas", "Zones/Reference", "Zones/Explorer", "Quests/Journal")
 }
 FILES = {
+    "Template:Directory link": WIKI / "templates/Directory link.wiki",
     "Lost Cellar": HUBS / "Lost Cellar.wiki",
     "Blacksalt Strand": HUBS / "Blacksalt Strand.wiki",
     "Faerie's Brake": HUBS / "Faerie's Brake.wiki",
@@ -103,13 +104,43 @@ def registration(existing: str) -> str:
     return "\n".join(kept + [line for line in lines if managed(line)])
 
 
-def call(client: httpx.Client, action: str, **args: Any) -> dict[str, Any]:
+def api_response(client: httpx.Client, action: str, **args: Any) -> dict[str, Any]:
     response = client.post("/api.php", data={"format": "json", "formatversion": 2, "action": action, **args})
     response.raise_for_status()
     data = response.json()
     if "error" in data:
         raise RuntimeError(data["error"])
-    return data[action]
+    return data
+
+
+def call(client: httpx.Client, action: str, **args: Any) -> Any:
+    return api_response(client, action, **args)[action]
+
+
+def refresh_details(client: httpx.Client, changed: set[str]) -> None:
+    """Invalidate cached article HTML without forcing thousands of link table rebuilds."""
+    templates = {"Template:Item", "Template:Quest", "Template:Quest data/Infobox", "Template:Zone overview"}
+    if "Template:Directory link" not in changed:
+        templates &= changed
+    titles = set()
+    for template in sorted(templates):
+        more: dict[str, str] = {}
+        while True:
+            result = api_response(
+                client, "query", list="embeddedin", eititle=template, einamespace=0, eilimit=500, **more
+            )
+            titles.update(p["title"] for p in result["query"]["embeddedin"])
+            if "continue" not in result:
+                break
+            more = result["continue"]
+    pages = sorted(titles)
+    for start in range(0, len(pages), 50):
+        batch = pages[start : start + 50]
+        cleared = call(client, "purge", titles="|".join(batch))
+        if {p["title"] for p in cleared if p.get("purged")} != set(batch):
+            raise RuntimeError(f"Unable to refresh detail pages: {cleared}")
+    if pages:
+        print(f"Refreshed {len(pages)} detail pages")
 
 
 def save(path: Path, state: dict[str, Any]) -> None:
@@ -207,6 +238,7 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
         print(mode, title)
     for start in range(0, len(titles), 50):
         call(client, "purge", titles="|".join(titles[start : start + 50]), forcelinkupdate=1)
+    refresh_details(client, set(state["changes"]))
 
 
 if __name__ == "__main__":
