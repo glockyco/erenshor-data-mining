@@ -54,11 +54,12 @@ The second browser journey goes from Hidden Hills through The Bonepits, Clearing
 
 ## Current review on build 27322019
 
-- Twelve illustrated scenes have 49 boss markers, eight other stops and 35 entrance markers. Their 243 curated resident entries match eligible spawns and portrait names. Use [the snapshot](reviewed-stops.json) for the scene list. The inventory still has 36 scenes to review, including variants that can share a page.
+- Twelve illustrated scenes have 47 boss markers, nine other stops and 35 entrance markers. Their 243 curated resident entries match eligible spawns and portrait names. Use [the snapshot](reviewed-stops.json) for the scene list. The inventory still has 36 scenes to review, including variants that can share a page.
+- All 56 numbered stops have individual views. Review the [rendered article](README.md#read-the-rendered-article-before-accepting-a-scene) before accepting another scene. The Mathers share a church landmark. Both remain ordinary enemies.
 - Classes always shows all seven entries. Keep the homepage label “All classes”. Use the existing icons and anchors. Keep comparison controls out of the directory.
 - Follow the pier through Alice Hewer and Alice Hewer's Necklace, the Plane of the Willow through Xjeris to Ethereal Shell, and Vitheo’s Rest through The Crypt Guardian to A Dying Wish. Four short field notes and a linked quest opening leave bot fields, dialogue and walkthrough steps in place. [Source notes](zone-sources.md) record departures from older rosters.
 - The new connected group covers Faerie’s Brake, Blacksalt Strand and Lost Cellar. Port Azure links to both roads outside the city crop. The cellar exit returns to the city. Keep the second underground Hidden Hills trigger off the forest map until someone can reach it in play.
-- All 150 reviewed assets matched local uploads. The dependency sample covered 39 pages, 122 transclusions and 896 image references. The highest observed Lua memory share was about 41% on Quests. Aquilimar Guild remains unresolved. A fresh plan contained zero changes.
+- All 152 reviewed assets matched local uploads. The dependency sample covered 39 pages, 122 transclusions and 898 image references. The highest observed Lua memory share was about 41% on Quests. Aquilimar Guild remains unresolved. A fresh plan contained zero changes.
 
 ## Release evidence and limits
 

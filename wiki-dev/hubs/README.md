@@ -98,9 +98,17 @@ Check the torch and both guards in the Captain shot and the illuminated statue a
 
 ### Reviewing a new scene
 
-Run `python wiki-dev/check_zone_coverage.py --inventory` against the current export. Compare each eligible boss with its spawn, patrol and phase before selecting an anchor. Use `Template:Zone encounter` with the scene key, character key, page name, anchor id and a recognition cue. Add image and alt together when the picture helps. A text stop still needs a target. Use the same scene key in Zone overview for the shared levels and counts. Use `{{Quest areas|article=section}}` for cross-zone references when the article has a quest section.
+Run `python wiki-dev/check_zone_coverage.py --inventory` against the current export. Compare each eligible boss with its spawn, patrol and phase before selecting an anchor. Use `Template:Zone encounter` with the scene key, character key, page name, anchor id and a recognition cue. Pair each numbered stop with a distinct verified image and alt text. Keep a draft pending if a rare spawn is missing. Compare its appearance with the character render before selecting the frame. Use the same scene key in Zone overview for the shared levels and counts. Use `{{Quest areas|article=section}}` for cross-zone references when the article has a quest section.
 
 Generate `python wiki-dev/check_zone_coverage.py --candidate NEW_PATH` outside the tracked snapshot. Diff against reviewed-stops.json, check each change in game or against the export and account for off-map entrances in the prose. Update the snapshot only after review. Run the command without options to verify. Update ZONES in check_hubs.py. Run that suite and `python wiki-dev/check_zone_touch.py` with Playwright Chromium and WebKit installed. A narrow desktop window cannot detect a fixed mobile viewport. Also check a physical phone before release.
+
+### Read the rendered article before accepting a scene
+
+Read the article in the skin at desktop, narrow desktop and phone widths. Compare it with the adjoining zone and open it from Zones and the Quest Journal. Follow a marker through to the linked character and back. Expand resident lists and check the longest names. Look for clipped subjects, dark figures, repeated compositions, empty columns, stranded headings and photos interrupting the path from the legend to its entries. Check the actual thumbnail sizes. Passing link and layout checks alone cannot answer these questions.
+
+Give the opening a thread from local dialogue, a quest or a book. Let the reader discover something about the place through the people there. Keep the route and counts available in the map and facts. Check that the quote adds something.
+
+Keep the map column for the map, key and related map links. For a short list alongside a tall map, try `zg-wide-shots` on the `zone-shots` block. Check the resulting caption lengths before keeping it. A second view of a subject should answer a different question, such as how to recognize the approach from a distance.
 
 ### Choosing landmarks
 

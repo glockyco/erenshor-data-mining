@@ -18,7 +18,7 @@ The [encounter selection](../../../wiki-dev/hubs/encounter-takes.json) adds 20 l
 
 ### Port Azure and the surrounding routes
 
-The encounter selection now includes 14 additional frames across six batches, including the gazebo on the pier. Preserve the subject’s facing, a recognizable backdrop and enough ambient light to read the room at thumbnail size. Use game data for identity and access, and dialogue for local context. An empty spawn point is not evidence of a sighting. Tinkles, Acceptor and Ecclesiarch still need verified individual shots. Keep text for those stops. The Mathers share a frame.
+Use the reviewed encounter manifest for the selected frames, including the gazebo on the pier. Preserve the subject’s facing, a recognizable backdrop and enough ambient light to read the room at thumbnail size. Use game data for identity and access, and dialogue for local context. An empty spawn point is not evidence of a sighting. Tinkles, Acceptor, Ecclesiarch and Wyland now have verified individual shots. The Mathers share one church landmark. The forest road replaces the obstructed cottage view. Keep the duplicate beetles and rear statue view out of the map columns.
 
 A side-by-side local review covered all twelve openings. The older maps remain linked where available. The approved publication set is still empty. A changed original or capture log, mismatched lighting, missing PNG or invalid index fails the local tests. The local selection cannot authorize a production upload.
 
