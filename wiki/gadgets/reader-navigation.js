@@ -79,20 +79,27 @@
    filter.add( new Option( role === 'Quest' ? 'Quest contacts' : role === 'Boss' ? 'Bosses' : role + 's', role ) );
   }
   ui.bar.append( filter );
+  pinTools( ui );
+  const results = document.createElement( 'div' );
+  results.className = 'people-grid';
+  results.hidden = true;
+  list.append( results );
   const letters = list.querySelector( '.people-letters' );
   const groups = list.querySelectorAll( '.people-group' );
   const entries = Array.from( list.querySelectorAll( '.people-card' ), card => {
    const hint = document.createElement( 'small' );
    if ( window.IntersectionObserver && card.dataset.image ) card.prepend( document.createElement( 'span' ) );
    card.lastElementChild.append( hint );
-   const fields = [ [ Array.from( card.lastElementChild.children, el => el.textContent ).join( ' ' ), '' ] ];
+   const name = normalize( card.querySelector( 'strong' ).textContent );
+   const details = normalize( Array.from( card.lastElementChild.children, el => el.textContent ).join( ' ' ) );
+   const fields = [];
    for ( const key of [ 'items', 'quests' ] ) {
     for ( const label of JSON.parse( card.dataset[ key ] ) ) {
      const prefix = key === 'quests' ? 'Quest' : npc ? 'Sells' : 'Drops';
-     fields.push( [ label, prefix + ' · ' + label ] );
+     fields.push( { text: normalize( label ), why: prefix + ' · ' + label } );
     }
    }
-   return { card, hint, fields: fields.map( ( [ text, why ] ) => [ normalize( text ), why ] ) };
+   return { card, home: card.parentNode, name, details, hint, fields };
   } );
   if ( window.IntersectionObserver ) {
    const observer = new IntersectionObserver( changes => {
@@ -119,21 +126,45 @@
   empty.textContent = 'No matches. Try a shorter name or reset the filters.';
   list.before( empty );
   ui.bind( () => {
-   let count = 0;
-   const words = normalize( ui.query.value ).split( ' ' );
-   for ( const { card, hint, fields } of entries ) {
-    const match = fields.find( ( [ text ] ) => words.every( word => text.includes( word ) ) );
-    card.hidden = !match || ( filter.value && !card.dataset.roles.split( ' ' ).includes( filter.value ) );
-    hint.textContent = match ? match[ 1 ] : '';
-    if ( !card.hidden ) count++;
+   const pinned = root.getBoundingClientRect().top < 0;
+   const query = normalize( ui.query.value );
+   const words = query.split( ' ' ).filter( Boolean );
+   const hits = [];
+   const restore = !query && entries.some( entry => entry.card.parentNode !== entry.home );
+   for ( const { card, home, name, details, hint, fields } of entries ) {
+    if ( restore ) home.append( card );
+    hint.textContent = '';
+    card.hidden = !!filter.value && !card.dataset.roles.split( ' ' ).includes( filter.value );
+    if ( card.hidden ) continue;
+    // Allow a zone or character to qualify a single item or quest. Never
+    // manufacture a match by combining unrelated inventory entries.
+    const extra = words.filter( word => !details.includes( word ) );
+    if ( extra.length ) {
+     const field = fields.find( f => words.every( w => f.text.includes( w ) ) ) ||
+      fields.find( f => extra.every( w => f.text.includes( w ) ) );
+     if ( !field ) {
+      card.hidden = true;
+      continue;
+     }
+     hint.textContent = field.why;
+    }
+    const rank = name === query ? 0 : name.startsWith( query ) ? 1 :
+     words.every( word => name.includes( word ) ) ? 2 : 3;
+    hits.push( { card, rank } );
    }
+   if ( query ) {
+    hits.sort( ( a, b ) => a.rank - b.rank );
+    results.replaceChildren( ...hits.map( hit => hit.card ) );
+   }
+   results.hidden = !query || !hits.length;
    groups.forEach( ( group, i ) => {
-    group.hidden = !group.querySelector( '.people-card:not([hidden])' );
+    group.hidden = !!query || !group.querySelector( '.people-card:not([hidden])' );
     letters.children[ i ].hidden = group.hidden;
    } );
-   letters.hidden = count < 20;
-   ui.count.textContent = count + ( count === 1 ? ' result' : ' results' );
-   empty.hidden = count > 0;
+   letters.hidden = !!query || hits.length < 20;
+   ui.count.textContent = hits.length + ( hits.length === 1 ? ' result' : ' results' );
+   empty.hidden = hits.length > 0;
+   if ( pinned ) root.scrollIntoView( { block: 'start' } );
   } );
  }
 

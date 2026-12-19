@@ -1,6 +1,6 @@
 __NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
 <div class="rd rd-people">
-<div class="rd-nav">[[Enemies/Directory|Enemies]] · [[Zones]] · [[Quests]] <span>[[Vendors]] · [[NPCs|NPCs article]]</span></div>
+<div class="rd-nav">[[Enemies/Directory|Enemies]] · [[Zones]] · [[Quests]] · [[Vendors]]</div>
 {{#invoke:Erenshor/People|render|npc}}
 </div>

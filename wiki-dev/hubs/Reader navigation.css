@@ -475,6 +475,12 @@
  .rd-people .people-grid {grid-template-columns:1fr;}
 }
 
-.rd-people .people-letters a:not([hidden]) {display:inline-block;text-align:center;min-width:1.75em;line-height:2;font-weight:bold;}
-.rd-people .people-group h2 {scroll-margin-top:4em;}
+.rd-people .people-letters a:not([hidden]) {display:inline-block;text-align:center;min-width:2em;line-height:2.2;font-weight:bold;}
+.rd-people {scroll-margin-top:3em;}
+.rd-people .people-grid[hidden] {display:none;}
+.rd-people .people-group h2,.rd-people .people-card a {scroll-margin-top:11em;}
+.rd-people .people-letters:not([hidden]) {display:flex;flex-wrap:wrap;}
+@media screen and (min-height:480px) {
+ .rd-people .rd-tools {position:sticky;top:0;z-index:10;background:#202021;padding:.6em 0;gap:.45em;}
+}
 .rd-people .people-card small:last-child:not(:empty) {color:#b5eee5;}

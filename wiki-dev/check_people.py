@@ -24,6 +24,17 @@ def main():
                 assert root.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
                 expect(cards.first.locator("img")).to_be_visible(timeout=15000)
                 assert root.locator("img").count() < count // 2
+                before = cards.locator("strong a").all_text_contents()
+                if title == "Enemies":
+                    field.fill("Plaxitheris")
+                    expect(cards.first.locator("strong a")).to_have_text("Plaxitheris")
+                    field.fill("Stowaway\u2019s Step Eye of Plaxitheris")
+                    expect(cards).to_have_count(1)
+                    expect(cards.first).to_contain_text(match)
+                else:
+                    field.fill("Stowaway\u2019s Step Fishing Pole")
+                    expect(cards.first).to_contain_text("Amethi Plazzo")
+                    expect(cards.first).to_contain_text(match)
                 root.get_by_label("Role").select_option(role)
                 field.fill(term)
                 expect(cards.first).to_contain_text(match)
@@ -35,8 +46,22 @@ def main():
                 expect(root.get_by_text("No matches.", exact=False)).to_be_visible()
                 root.get_by_role("button", name="Reset").click()
                 expect(cards).to_have_count(count)
+                assert before == cards.locator("strong a").all_text_contents()
                 root.locator(".people-letters a").last.click()
                 expect(root.locator(".people-group h2").last).to_be_in_viewport()
+                expect(field).to_be_in_viewport()
+                field.fill(term)
+                expect(cards.first).to_be_in_viewport()
+                expect(cards.first.locator("img")).to_be_visible(timeout=15000)
+                assert (
+                    cards.first.bounding_box()["y"]
+                    >= root.locator(".rd-tools").bounding_box()["y"]
+                    + root.locator(".rd-tools").bounding_box()["height"]
+                    - 1
+                )
+                field.clear()
+                expect(cards).to_have_count(count)
+                assert before == cards.locator("strong a").all_text_contents()
                 assert not errors, errors
                 page.close()
             plain = browser.new_page(java_script_enabled=False, base_url="http://localhost:8088")
