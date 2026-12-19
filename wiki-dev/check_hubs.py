@@ -85,7 +85,7 @@ def layout(page: Page, title: str) -> None:
             expect(root.locator(".zg-chart img:not(.lm-map img)")).to_have_count(0)
         if title == "Blacksalt_Strand":
             for who in ("Brice", "Cyndreela"):
-                expect(root.locator(f"#Church #The_Corpse_of_{who}_Mathers a")).to_have_count(1)
+                expect(root.locator(f"#Stone_house #The_Corpse_of_{who}_Mathers a")).to_have_count(1)
         names = root.locator(".zg-resident a").all_text_contents()
         if len(set(names)) != len(names) or len(names) != INHABITANTS[title]:
             raise AssertionError(f"Check duplicate or missing residents on {title}: {names}")

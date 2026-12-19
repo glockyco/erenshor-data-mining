@@ -27,7 +27,7 @@ BOUNDS = {
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
-    "SaltedStrand": "The mines, the coast and the church on Blacksalt Strand",
+    "SaltedStrand": "The coastal house, mining road and hidden church on Blacksalt Strand",
     "Brake": "Forest roads between Hidden Hills and Port Azure",
     "ShiveringStep": "Shivering Step, the island paths and the crossing to Mephallo",
     "VitheosEnd": "The Shrines, the northern halls, the tomb and the separate lighthouse passage",
@@ -88,7 +88,7 @@ POINTS = {
         ("Port Azure", "zoneline:undercity:azure:55.20:160.67:42.33", "Port Azure", ""),
     ],
     "SaltedStrand": [
-        ("The church", "character:the corpse of brice mathers", "#Church", ""),
+        ("The stone house", "character:the corpse of brice mathers", "#Stone_house", ""),
         ("Goliath", "character:goliath", "#Goliath", ""),
         ("Acceptor", "character:acceptor", "#Acceptor", "left"),
         ("Ecclesiarch", "character:ecclesiarch", "#Ecclesiarch", "right"),

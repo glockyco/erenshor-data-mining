@@ -22,7 +22,7 @@ quest:kgti > zone:shiveringtomb2 > Recover a Captured Light from the Warded Shad
 quest:kilkaybounty > zone:azure > Defeat Guard Captain Kilkay
 quest:lostcellarintel > zone:undercity > Look for an Aged Interrogation Note on the Tortured Prisoners
 quest:mathersdemise > zone:fernallafield > Ask Angus Hawer and Vaneyer Dallo about Yarren
-quest:mathersdemise2 > zone:saltedstrand > Search the church for the first passages
+quest:mathersdemise2 > zone:saltedstrand > Collect passages 1–4 in the hidden church and its courtyard
 quest:mathersdemise3 > zone:jaws > Collect passages 5–8
 quest:occuphage > zone:stowaway > Collect the Eye of Plaxitheris
 quest:occuphage > zone:tutorial > Reach Occuphage through the lighthouse

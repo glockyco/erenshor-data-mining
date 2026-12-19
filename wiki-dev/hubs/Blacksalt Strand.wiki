@@ -17,16 +17,16 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots">
-<div id="Church">[[File:Erenshor SaltedStrand - The Mathers.jpg|480px|alt=Two skeletons beside the red carpet inside the church]]<div>
-<div class="zg-name">'''The church'''<small>{{Coords|character:the corpse of brice mathers}}</small></div>
-<p>Beside the red carpet stand <span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span>. The first passages of [[The Mathers' Demise]] are here.</p>
+<div id="Stone_house">[[File:Erenshor SaltedStrand - The red carpet.jpg|480px|alt=Two skeletons beside the red carpet inside the stone house]]<div>
+<div class="zg-name">'''The stone house'''<small>{{Coords|character:the corpse of brice mathers}}</small></div>
+<p>Beside the red carpet stand <span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span>. Brice drops [[The Mathers Note]], which starts [[The Mathers' Demise]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=SaltedStrand|id=Goliath|name=Goliath|key=character:goliath|image=Erenshor SaltedStrand - Goliath.jpg|alt=A gorilla in a field of yellow flowers|text=[[Felthir Bumbers]] credits Goliath with keeping watch over the valley.}}
-{{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Acceptor sometimes appears southwest of Lazalith.}}
-{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Look southeast of Lazalith. Like Acceptor, Ecclesiarch is only occasionally present.}}
-{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure beside a fire on the sand|text=Look for the fire on the sand northeast of the valley.}}
+{{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Inside the hidden church, Acceptor sometimes appears in front of the statue. It drops [[Chapters of Descent, Passage 3|the third passage]].}}
+{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Look for the white dress beside the lectern in the church. Ecclesiarch is a rare sight here.}}
+{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure beside a fire on the sand|text=Through the doors at the back of the church, Lazalith waits by the fire in the courtyard.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -61,6 +61,7 @@ At the mining camp, [[Gordon Iverson]] refuses to go back into [[The Elderstone 
 {{Zone inhabitant|Restless Corpse}}
 </div>
 <h2 id="Quests">Quests</h2>
+<p id="Church">Yarren Mathers gives you the [[Old Church Key]] to enter the Sivakayan church hidden in the hills. For [[The Mathers' Demise, Part 2]], look for the first two passages on [[Acolyte|Acolytes]] and [[Prioress|Prioresses]], the third on [[Acceptor]] and the fourth on [[Ecclesiarch]] or [[Lazalith, Soldier of Sivakaya|Lazalith]].</p>
 Bring five claws to [[Annaleigh Hephan]] for [[Annaleigh's Nagalok Claws]]. She’ll let you keep whatever she makes.
 {{Quest areas|article=section}}
 </div>

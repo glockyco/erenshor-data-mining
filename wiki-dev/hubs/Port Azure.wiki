@@ -40,7 +40,7 @@ __NOTOC__
 
 <h2 id="Behind_the_walls">Behind the walls</h2>
 <p><span id="History"></span>According to [[The Birth of Port Azure]], in 1552 the Solunarian Paladins set out to build a capital here. They believed [[Soluna]] had once walked the continent. Fernallans, Braxonians and Vitheans followed, each convinced their own gods had done the same.</p>
-<p>The castle collapsed during construction. The [[Lost Cellar]] survives below the city, along with stories that the prisoners held there were Sivakayan agents. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]] in response to the growing influence of [[The Children of Sivakaya]].</p>
+<p>Part of the castle collapsed while the city was being built. Stories about Sivakayan prisoners in the [[Lost Cellar]] survive, though the city’s history records no evidence for them. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]] in response to the growing influence of [[The Children of Sivakaya]].</p>
 <p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. The guard would gladly hand the place over to a willing caretaker.</p>
 
 <h2 id="Services">Services</h2>

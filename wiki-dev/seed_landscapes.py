@@ -46,7 +46,7 @@ LANDMARKS = {
 
 # Index and caption within the verified camera batch. Preserve original ordering.
 FIELD = {
-    "Tutorial": [(0, "Approach to Ghost of Wyland Sercher"), (1, "Approach to Failed Cremation")],
+    "Tutorial": [(0, "Approach to Ghost of Wyland Sercher")],
     "Hidden": [
         (0, "Approach to Gort"),
         (1, "Approach to Priel Lieutenant Bovo"),

@@ -5,7 +5,7 @@ __NOTOC__
 |scene=Undercity
 |alt=A spectral guard in a torchlit chamber beneath Port Azure
 |summary=[[Foreman Hauck]] has a standing offer for anyone willing to get past the beetles at his dig beside the gates of [[Port Azure]]. He wants information. Anything else you find in the '''Lost Cellar''' is yours to keep.
-|context=The story goes that a castle collapsed here, burying the prisoners in its jail alive. Beyond the beetle tunnels, the torches are still burning and the king’s men are still on duty.
+|context=Part of the castle collapsed here. Hauck has heard that prisoners were buried alive beneath it. Beyond the beetle tunnels, the torches are still burning and the king’s men are still on duty.
 |quote=You'll fall before the Lost Guard!
 |speaker=[[Spectral King's Guard]]
 |map=Cellar map

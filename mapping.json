@@ -4411,7 +4411,7 @@
       "display_name": "The Corpse of Brice Mathers",
       "image_name": "The Corpse of Brice Mathers",
       "mapping_type": "custom",
-      "reason": "Ordinary church enemy with a single fixed spawn in the Mathers room. The automatic single-spawn rule would mark it as a boss.",
+      "reason": "Ordinary enemy with a single fixed spawn in the Mathers room. The automatic single-spawn rule would mark it as a boss.",
       "encounter_tier": "enemy"
     },
     "character:the corpse of cyndreela mathers": {
@@ -4419,7 +4419,7 @@
       "display_name": "The Corpse of Cyndreela Mathers",
       "image_name": "The Corpse of Cyndreela Mathers",
       "mapping_type": "custom",
-      "reason": "Ordinary church enemy with a single fixed spawn in the Mathers room. The automatic single-spawn rule would mark it as a boss.",
+      "reason": "Ordinary enemy with a single fixed spawn in the Mathers room. The automatic single-spawn rule would mark it as a boss.",
       "encounter_tier": "enemy"
     },
     "character:the hider:shiveringstep:668.70:45.25:549.83": {

@@ -802,29 +802,6 @@
           "fillLight": 0
         },
         "sha256": "014233e013e2d81f571d5ee56b2fec53984cd20fa44e3601ec7cb4b9d385e35f"
-      },
-      {
-        "index": 2,
-        "view": {
-          "label": "The Mathers",
-          "origin": [
-            455.672,
-            19.3,
-            95.172
-          ],
-          "target": [
-            458.5,
-            18.3,
-            98
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 52,
-          "hour": 15,
-          "fillLight": 0
-        },
-        "sha256": "0d4b6fa26ac86bce1ff1257115e925a059f301b019177186311d653b2c48efcc"
       }
     ]
   },
@@ -1109,6 +1086,74 @@
           "fillLight": 0.1
         },
         "sha256": "06b8dd56e280d4a6a4bac4e45c1a48cd722673ad34cab60ea110bf16391761e1"
+      }
+    ]
+  },
+  "review24SaltedStranda": {
+    "scene": "SaltedStrand",
+    "landing": [
+      462.5,
+      18.78,
+      98.0
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 4,
+        "view": {
+          "label": "The red carpet",
+          "origin": [
+            454.5,
+            18.78,
+            98.0
+          ],
+          "target": [
+            458.5,
+            18.3,
+            98
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 51,
+          "hour": 15,
+          "fillLight": 0.5
+        },
+        "sha256": "adce1738afc7d7ee8066a6e6a8c5fe688c9a616929987052cdcf65f199684a87"
+      }
+    ]
+  },
+  "review24Tutoriala": {
+    "scene": "Tutorial",
+    "landing": [
+      114.08,
+      -7.369999999999999,
+      156.98
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 6,
+        "view": {
+          "label": "The oven",
+          "origin": [
+            109.08,
+            -7.369999999999999,
+            151.98
+          ],
+          "target": [
+            109.08,
+            -7.85,
+            156.98
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 51,
+          "hour": -1,
+          "fillLight": 2
+        },
+        "sha256": "1d032911c64efd8279c2af7c13702198fb576e09f81041d5c77632b63729b226"
       }
     ]
   }
