@@ -260,15 +260,25 @@ function p.services()
 		end
 	end
 	local root = mw.html.create("div"):addClass("people-services")
-	for _, zone in ipairs(sorted(areas)) do
-		local group = root:tag("div")
-		if aliases[zone] then
-			group:tag("span"):attr("id", aliases[zone]:gsub(" ", "_"))
+	local jumps = root:tag("div"):addClass("service-jumps"):attr("id", "Service_index")
+	for i, zone in ipairs(sorted(areas)) do
+		if i > 1 then
+			jumps:wikitext(" · ")
 		end
+		jumps:wikitext("[[#" .. zone .. "|" .. zone .. "]]")
+		if aliases[zone] then
+			root:tag("span"):attr("id", aliases[zone]:gsub(" ", "_"))
+		end
+		local group = root:tag("div"):addClass("service-zone")
 		group:tag("h3"):attr("id", zone:gsub(" ", "_")):wikitext("[[" .. zone .. "]]")
-		for _, page in ipairs(sorted(areas[zone])) do
+		local names = sorted(areas[zone])
+		if #names >= 6 then
+			group:tag("small"):wikitext("[[#Service_index|↑ Zones]]")
+		end
+		local roster = group:tag("div")
+		for _, page in ipairs(names) do
 			local service = areas[zone][page]
-			local person = group:tag("div")
+			local person = roster:tag("div")
 			if service.image then
 				person:tag("span"):wikitext("[[File:" .. service.image .. "|40x50px|link=|alt=]]")
 			end
