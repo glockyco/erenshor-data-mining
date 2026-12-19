@@ -87,7 +87,14 @@ Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overvi
 
 The Bonepits encounter batch lives in a separate directory with its own Bonepits subfolder. Use `python wiki-dev/seed_landscapes.py --bosses "$BOSSES"` to seed it alone. For a retake on the same export, use `erenshor images zones capture wiki-dev/hubs/bonepits-capture.json NEW_DIRECTORY` in the isolated capture session. Check lighting, actor movement and identity again. The camera plan reproduces composition, not the exact frame. Preserve the selected original files and hashes separately.
 
-The [torchlit Captain retake](captain-capture.json) has a separate player landing. Keep its output directory as RETAKES. Run `python wiki-dev/seed_landscapes.py --retakes "$RETAKES"` to seed that batch alone. It uses a fresh filename so the previous article revision still works. See the [landscape runbook](../../src/mods/MapTileCapture/Landscapes.md) for nearby encounter scouting.
+The [Captain](captain-capture.json) and [Apparition](apparition-capture.json) each need a separate player landing to activate nearby lights. Run each manifest in the isolated session with the corresponding output directory below. Preserve both directories under one RETAKES root.
+
+```sh
+erenshor images zones capture wiki-dev/hubs/captain-capture.json "$RETAKES/captain"
+erenshor images zones capture wiki-dev/hubs/apparition-capture.json "$RETAKES/apparition"
+```
+
+Check the torch and both guards in the Captain shot and the illuminated statue and floor in the Apparition shot. Review both at article thumbnail size. Run `python wiki-dev/seed_landscapes.py --retakes "$RETAKES"` to seed just these two batches. The importer checks the saved camera plans against the manifests and the PNG hashes against the capture logs. Distinct filenames preserve the original article revisions. See the [landscape runbook](../../src/mods/MapTileCapture/Landscapes.md) for nearby encounter scouting.
 
 ### Choosing landmarks
 

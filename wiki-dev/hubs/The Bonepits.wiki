@@ -24,7 +24,7 @@ __NOTOC__
 <div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{Coords|character:skeleton captain}}</small></div>
 <p>At the western end of the pits, look for the torch beside the scattered bones. The captain wears a plumed helmet and stands between two smaller skeletons. The captain carries the first page for [[The Lost Soul]].</p>
 </div></div>
-<div id="The_statue">[[File:Erenshor Bonepits - Approach to An Apparition of Sivakaya.jpg|480px|alt=A glowing red apparition beside a brazier and a winged statue]]<div>
+<div id="The_statue">[[File:Erenshor Bonepits - Apparition at the statue.jpg|480px|alt=A red apparition beside a brazier that lights a winged statue holding a scythe]]<div>
 <div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{Coords|character:an apparation of sivakaya}}</small></div>
 <p>Deep in the pits, the apparition stands before a statue of Sivakaya. When it spots you, nearby [[Neophyte Necromancer]]s join the fight.</p>
 </div></div>

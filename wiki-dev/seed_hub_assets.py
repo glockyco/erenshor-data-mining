@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from landmark_maps import terrain_files
-from seed_landscapes import BOSSES, LANDMARKS, PILOT, RETAKES, photographs
+from seed_landscapes import BOSSES, LANDMARKS, PILOT, photographs, retakes
 from seed_reader_maps import map_files, upload
 
 
@@ -25,7 +25,7 @@ def main() -> None:
             photographs(args.landmarks, folder, LANDMARKS),
             photographs(args.field, folder, None),
             photographs(args.bosses, folder, BOSSES),
-            photographs(args.retakes, folder, RETAKES),
+            retakes(args.retakes, folder),
         ):
             if sources.keys() & batch.keys():
                 raise ValueError(f"Duplicate filenames: {sources.keys() & batch.keys()}")

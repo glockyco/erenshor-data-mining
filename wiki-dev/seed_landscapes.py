@@ -27,7 +27,7 @@ BOSSES = {
     ],
 }
 
-RETAKES = {"Bonepits": ["Captain and skeleton guards"]}
+RETAKES = ("captain", "apparition")
 
 LANDMARKS = {
     "Azure": ["Dig site", "Captain Kilkay", "Market stall", "Lighthouse walk"],
@@ -45,6 +45,24 @@ FIELD = {
     ],
     "Glowmere": [(1, "Approach to Ghostly Oracle"), (2, "Approach to Martin the Shipwright")],
 }
+
+
+def retakes(directory: Path, temp: Path) -> dict[str, Path]:
+    """Each lighting setup needs its own player landing, even in the same scene."""
+    sources = {}
+    for batch in RETAKES:
+        manifest = Path(__file__).parent / "hubs" / f"{batch}-capture.json"
+        root = directory / batch
+        for plan in json.loads(manifest.read_text())["zones"]:
+            scene = plan["scene"]
+            if json.loads((root / scene / "plan.json").read_text()) != plan:
+                raise ValueError(f"Capture differs from {manifest.name} for {scene}")
+            labels = [view["label"] for view in plan["views"]]
+            files = photographs(root, temp, {scene: labels})
+            if len(files) != len(labels) or sources.keys() & files.keys():
+                raise ValueError(f"Duplicate retake filenames in {batch}")
+            sources.update(files)
+    return sources
 
 
 def seed(directory: Path, port: int, photos: dict[str, list[str]] | None = PILOT) -> None:
@@ -89,5 +107,7 @@ if __name__ == "__main__":
     if args.bosses:
         photos = BOSSES
     if args.retakes:
-        photos = RETAKES
-    seed(args.directory, args.port, None if args.field else photos)
+        with TemporaryDirectory() as temp:
+            upload(args.port, retakes(args.directory, Path(temp)))
+    else:
+        seed(args.directory, args.port, None if args.field else photos)

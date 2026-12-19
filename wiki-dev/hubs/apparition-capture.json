@@ -1,0 +1,37 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Bonepits",
+      "landing": [
+        220,
+        41,
+        245
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Apparition at the statue",
+          "origin": [
+            235.60556928188166,
+            48.23,
+            290.3930247564309
+          ],
+          "target": [
+            244.4,
+            48.45,
+            279.5
+          ],
+          "approach": 0,
+          "height": 0,
+          "width": 3840,
+          "fov": 45,
+          "hour": -1
+        }
+      ],
+      "title": "The Bonepits",
+      "build": "27322019"
+    }
+  ]
+}
