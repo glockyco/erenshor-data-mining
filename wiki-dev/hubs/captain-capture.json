@@ -1,0 +1,37 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Bonepits",
+      "landing": [
+        52,
+        70,
+        435
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Skeleton Captain by torchlight",
+          "origin": [
+            29,
+            71,
+            439
+          ],
+          "target": [
+            36.45,
+            69.65,
+            435
+          ],
+          "approach": 0,
+          "height": 0,
+          "width": 3840,
+          "fov": 43,
+          "hour": -1
+        }
+      ],
+      "title": "The Bonepits",
+      "build": "27322019"
+    }
+  ]
+}

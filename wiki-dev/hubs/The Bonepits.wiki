@@ -20,9 +20,9 @@ __NOTOC__
 <div class="zg-name">'''[[Zashlyn Bloodbane]]'''<small>{{Coords|character:zashlyn bloodbane}}</small></div>
 <p>Trees grow inside the stone walls of the courtyard. Look for Zashlyn on the flagstones between them, just west of the passage to [[Willowwatch Ridge]].</p>
 </div></div>
-<div id="Captain">[[File:Erenshor Bonepits - Approach to A Skeleton Captain.jpg|480px|alt=A skeleton wearing dark plate armor and a plumed helmet]]<div>
+<div id="Captain">[[File:Erenshor Bonepits - Skeleton Captain by torchlight.jpg|480px|alt=Torchlight falls on an armored skeleton flanked by two smaller skeletons]]<div>
 <div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{Coords|character:skeleton captain}}</small></div>
-<p>At the western end of the pits, a red plume sets the captain apart from the other skeletons. The captain carries the first page for [[The Lost Soul]].</p>
+<p>At the western end of the pits, look for the torch beside the scattered bones. The captain wears a plumed helmet and stands between two smaller skeletons. The captain carries the first page for [[The Lost Soul]].</p>
 </div></div>
 <div id="The_statue">[[File:Erenshor Bonepits - Approach to An Apparition of Sivakaya.jpg|480px|alt=A glowing red apparition beside a brazier and a winged statue]]<div>
 <div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{Coords|character:an apparation of sivakaya}}</small></div>

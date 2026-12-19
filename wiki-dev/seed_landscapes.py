@@ -27,6 +27,8 @@ BOSSES = {
     ],
 }
 
+RETAKES = {"Bonepits": ["Skeleton Captain by torchlight"]}
+
 LANDMARKS = {
     "Azure": ["Dig site", "Captain Kilkay", "Market stall", "Lighthouse walk"],
     "Stowaway": ["Village", "Coastal ruins", "Plaxitheris", "Vevillo Polter"],
@@ -78,6 +80,7 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--port", default=8088, type=int)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--retakes", action="store_true", help="Use the local-lighting retakes")
     group.add_argument("--bosses", action="store_true", help="Use the Bonepits encounter batch")
     group.add_argument("--field", action="store_true", help="Use the Tomb, Hills and Grotto batch")
     group.add_argument("--landmarks", action="store_true", help="Use the eight zone article views")
@@ -85,4 +88,6 @@ if __name__ == "__main__":
     photos = LANDMARKS if args.landmarks else PILOT
     if args.bosses:
         photos = BOSSES
+    if args.retakes:
+        photos = RETAKES
     seed(args.directory, args.port, None if args.field else photos)
