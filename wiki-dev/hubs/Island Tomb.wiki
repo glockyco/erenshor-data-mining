@@ -1,0 +1,30 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Tutorial
+|alt=A figure in blue light at the end of a stone chamber
+|summary=The '''Island Tomb''' lies beyond the forest on [[Stowaway's Step]]. In Wickliff, [[Timothy Allorn]] has seen ritualists coming and going. Inside, [[Stalzo]] remembers a much longer silence.
+|context=Blue light pools around the [[Ghost of Wyland Sercher]]. Elsewhere in the tomb, [[Mourning]] and [[Woe]] can also be found among the dead.
+|quote=It's been centuries since we've been graced with a living presence...
+|speaker=Stalzo
+|map=Tomb map
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Tutorial}}
+</div>
+<div class="zg-places">
+<div class="zone-shots">
+<div id="Failed_Cremation">[[File:Erenshor Tutorial - Approach to Failed Cremation.jpg|480px|alt=Flames along a patterned floor under a stone arch]]<div>
+<div class="zg-name">'''[[Failed Cremation]]'''<small>{{Coords|character:failed cremation}}</small></div>
+<p>Flames mark the approach to the arch. The passages marked A and B both lead back to [[Stowaway's Step]].</p>
+</div></div>
+</div>
+<h2 id="Quests">Quests</h2>
+For [[The Island Tomb]], ask Timothy about the tomb before leaving the village. Take the stairs into the forest on the eastern side of the island. The quest completes on entering the tomb.
+<div class="zg-journal">[[Quests#Stowaway's Step|Quests on Stowaway's Step →]]</div>
+</div>
+</div>
+</div>
+{{Zone directory|connections=Tutorial}}

@@ -7,6 +7,15 @@ import re
 
 from playwright.sync_api import Page, expect, sync_playwright
 
+# Primary image, photo links, exits, distinct destinations, Journal area.
+ZONES = {
+    "Port_Azure": ("The_outer_wall", 4, 4, 6, "Port_Azure"),
+    "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 4, 4, "Stowaway's_Step"),
+    "Island_Tomb": ("Approach_to_Ghost", 1, 2, 1, "Stowaway's_Step"),
+    "Hidden_Hills": ("The_valley", 3, 3, 3, "Hidden_Hills"),
+    "Glowmere_Grotto": ("Pirate_harbor", 2, 2, 2, None),
+}
+
 
 def layout(page: Page, title: str) -> None:
     page.goto(f"/index.php/{title}")
@@ -19,45 +28,48 @@ def layout(page: Page, title: str) -> None:
         )
         if duplicates:
             raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
-    for zone, primary in [("Port_Azure", "The_outer_wall"), ("Stowaway's_Step", "Lighthouse_at_dusk")]:
-        if title == zone:
-            expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
-            expect(root.locator(".zone-links a.new, .zone-photos a.new")).to_have_count(0)
-            expect(root.locator(".zg-voice small")).to_have_count(1)
-            expect(root.locator(".zg-journal a")).to_have_count(1)
-            for anchor in root.locator('.zg-nav a[href^="#"]').all():
-                target_id = anchor.get_attribute("href")
-                expect(root.locator(target_id)).to_have_count(1)
-            neighbors = root.locator(".zone-neighbors a").all_text_contents()
-            if len(set(neighbors)) != (4 if zone == "Stowaway's_Step" else 6) or len(neighbors) != len(set(neighbors)):
-                raise AssertionError(f"Unexpected connections for {zone}: {neighbors}")
-            photos = root.locator('.zone-shots a[href*="File:"] img')
-            expect(photos).to_have_count(4)
-            if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != 4:
-                raise AssertionError(f"Repeated landmark on {title}")
-            expect(root.locator(".zone-shots a.new")).to_have_count(0)
-            expect(root.locator('a[href*="Quests#' + zone + '"]')).to_have_count(1)
-            expect(root.locator(".lm-layout a.new")).to_have_count(0)
-            expect(root.locator(".lm-pin a")).to_have_count(8)
-            expect(root.locator(".lm-map img")).to_have_count(1)
-            links = root.locator(".lm-pin a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))")
-            if links != root.locator(".lm-key a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))"):
-                raise AssertionError(f"Marker and legend targets differ on {title}")
-            for target in links[:4]:
-                expect(root.locator(".zone-shots > " + target)).to_have_count(1)
-            expect(root.locator(".lm-map .lm-north")).to_have_count(1)
-            expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
-            expect(root.locator("#Gallery")).to_have_count(1)
-            if title == "Stowaway's_Step":
-                expect(root.locator("#Island_bosses")).to_have_count(1)
-                for boss in ("Plaxitheris", "Vevillo Polter"):
-                    expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
-            expect(root.locator('a[href="#Gallery"]')).to_have_count(1)
-        if title in {"Zones", "Quests"}:
-            expect(root.locator(f'img[src*="{primary}"]').first).to_be_attached()
+    if title in ZONES:
+        primary, n, exits, destinations, area = ZONES[title]
+        expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
+        expect(root.locator(".zone-links a.new, .zone-photos a.new")).to_have_count(0)
+        expect(root.locator(".zg-voice small")).to_have_count(int(title != "Glowmere_Grotto"))
+        expect(root.locator(".zg-journal a")).to_have_count(int(area is not None))
+        for anchor in root.locator('.zg-nav a[href^="#"]').all():
+            target_id = anchor.get_attribute("href")
+            expect(root.locator(target_id)).to_have_count(1)
+        neighbors = root.locator(".zone-neighbors a").all_text_contents()
+        if len(set(neighbors)) != destinations or len(neighbors) != len(set(neighbors)):
+            raise AssertionError(f"Unexpected connections for {title}: {neighbors}")
+        photos = root.locator('.zone-shots a[href*="File:"] img')
+        expect(photos).to_have_count(n)
+        if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != n:
+            raise AssertionError(f"Repeated landmark on {title}")
+        expect(root.locator(".zone-shots a.new")).to_have_count(0)
+        if area:
+            expect(root.locator('a[href*="Quests#' + area + '"]')).to_have_count(1)
+        expect(root.locator(".lm-layout a.new")).to_have_count(0)
+        expect(root.locator(".lm-pin a")).to_have_count(n + exits)
+        expect(root.locator(".lm-map img")).to_have_count(1)
+        links = root.locator(".lm-pin a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))")
+        if links != root.locator(".lm-key a").evaluate_all("nodes => nodes.map(n => n.getAttribute('href'))"):
+            raise AssertionError(f"Marker and legend targets differ on {title}")
+        for target in links[:n]:
+            expect(root.locator(".zone-shots > " + target)).to_have_count(1)
+        expect(root.locator(".lm-map .lm-north")).to_have_count(1)
+        expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
+        expect(root.locator("#Gallery")).to_have_count(1)
+        if title == "Stowaway's_Step":
+            expect(root.locator("#Island_bosses")).to_have_count(1)
+            for boss in ("Plaxitheris", "Vevillo Polter"):
+                expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
+        expect(root.locator('a[href="#Gallery"]')).to_have_count(1)
+    if title in {"Zones", "Quests"}:
+        for zone, (photo, *_) in ZONES.items():
+            if title == "Zones" or ZONES[zone][-1] == zone:
+                expect(root.locator(f'img[src*="{photo}"]').first).to_be_attached()
     for width in (320, 390, 731, 993, 1109, 1191, 1440):
         page.set_viewport_size({"width": width, "height": 920})
-        if title in {"Port_Azure", "Stowaway's_Step"}:
+        if title in ZONES:
             valid = root.locator(".lm-map").evaluate("""el => {
                 const map = el.getBoundingClientRect();
                 const pins = [...el.querySelectorAll('.lm-pin a, .lm-north')].map(a => a.getBoundingClientRect());
@@ -71,7 +83,7 @@ def layout(page: Page, title: str) -> None:
         overflow = root.evaluate("el => el.scrollWidth-el.clientWidth")
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")
-    if title in {"Port_Azure", "Stowaway's_Step"}:
+    if title in ZONES:
         pin = (
             root.locator('.lm-pin a[href="#Azure_Guard"]')
             if title == "Port_Azure"
@@ -98,7 +110,7 @@ def layout(page: Page, title: str) -> None:
         expect(tip).to_be_hidden()
         entrances = root.locator(".lm-key .lm-exit a").all_text_contents()
         pair = "Vitheo's Rest" if title == "Port_Azure" else "Island Tomb"
-        if entrances.count(pair) != 2:
+        if title in {"Port_Azure", "Stowaway's_Step"} and entrances.count(pair) != 2:
             raise AssertionError(f"Expected two plain {pair} labels, got {entrances}")
         positions = set()
         for marker, name in zip(root.locator(".lm-pin.lm-exit a").all(), entrances, strict=True):
@@ -107,8 +119,8 @@ def layout(page: Page, title: str) -> None:
             expect(tip.locator("strong")).to_have_text(name)
             expect(tip).to_have_text(re.compile(re.escape(name) + r"\s*X -?\d+, Z -?\d+"))
             positions.add(tip.inner_text().splitlines()[-1])
-        if len(positions) != 4:
-            raise AssertionError(f"Expected four distinct entrance positions on {title}")
+        if len(positions) != len(entrances):
+            raise AssertionError(f"Expected distinct entrance positions on {title}")
     print("PASS layout", title)
 
 
@@ -396,8 +408,7 @@ def main(port: int) -> None:
             "Erenshor_Wiki:Game_Data/Maintenance",
             "Azynthian_Lute",
             "Armorer_Nell",
-            "Port_Azure",
-            "Stowaway's_Step",
+            *ZONES,
             "Dazzle",
             "Arcane_Recovery",
             "Alice_Hewer's_Necklace",

@@ -27,6 +27,9 @@ REDIRECTS = {
 FILES = {
     "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
+    "Island Tomb": HUBS / "Island Tomb.wiki",
+    "Hidden Hills": HUBS / "Hidden Hills.wiki",
+    "Glowmere Grotto": HUBS / "Glowmere Grotto.wiki",
     "Port Azure": HUBS / "Port Azure.wiki",
     "Stowaway's Step": HUBS / "Stowaway's Step.wiki",
     "Template:Zone world map": HUBS / "Zone world map.wiki",

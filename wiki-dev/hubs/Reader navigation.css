@@ -398,3 +398,7 @@
 .zone-photos .lm-right a {left:6px;}
 .zone-photos .lm-left:before,.zone-photos .lm-right:before {content:"";position:absolute;top:-1px;width:10px;height:2px;right:-1px;background:white;box-shadow:0 0 2px black;}
 .zone-photos .lm-right:before {left:-1px;}
+
+.zone-photos .zg-aside {margin-top:1em;padding-top:1em;border-top:1px solid #544d3d;}
+.zone-photos .zg-aside img {display:block;width:100%;height:auto;}
+.zone-photos .zg-aside p {font-size:.9em;color:#d4d0c8;}

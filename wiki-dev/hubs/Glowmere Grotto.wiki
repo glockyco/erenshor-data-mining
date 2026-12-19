@@ -1,0 +1,31 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Glowmere
+|alt=A ship with torn sails moored beneath a broad rock ceiling
+|summary='''Glowmere Grotto''' shelters a harbor beneath a ceiling of red rock. From the rooftops the masts stand out against the stone, the ship’s pink sails torn into long strips.
+|context=The harbor still has a [[Ghostly Captain]] and a shipwright. Beyond the docks, flowers grow around [[Bilgerat's Remains]].
+|map=Harbor map
+|quests=
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Glowmere}}
+</div>
+<div class="zg-places">
+<div class="zone-shots">
+<div id="Oracle">[[File:Erenshor Glowmere - Approach to Ghostly Oracle.jpg|480px|alt=A blue figure between two skeletons in a field of flowers]]<div>
+<div class="zg-name">'''[[Ghostly Oracle]]'''<small>{{Coords|character:ghostly oracle}}</small></div>
+<p>A patch of flowers grows at the foot of a tree. Look for the blue figure between the skeletons.</p>
+</div></div>
+<div id="Shipwright">[[File:Erenshor Glowmere - Approach to Martin the Shipwright.jpg|480px|alt=A figure in a black hat in front of crates on the waterfront]]<div>
+<div class="zg-name">'''[[Martin the Shipwright]]'''<small>{{Coords|character:martin}}</small></div>
+<p>Look along the row of crates by the waterfront. Martin wears a black hat and stands near the pier.</p>
+</div></div>
+</div>
+<div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=A view from the pier of a ship with ragged sails.]]<p>The ship at the end of the pier, seen from the waterfront.</p></div>
+</div>
+</div>
+</div>
+{{Zone directory|connections=Glowmere}}

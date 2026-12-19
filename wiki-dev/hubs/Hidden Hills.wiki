@@ -1,0 +1,38 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Hidden
+|alt=A green valley between cliffs with a river and trees in autumn colors
+|summary='''Hidden Hills''' is the valley beyond [[Stowaway's Step]]. Among the trees, a small settlement of adventurers offers a place to trade before the road continues through [[Faerie's Brake]] towards [[Port Azure]].
+|context=One former banker still has business in the hills. [[Finkle Maplebottom]] counts the Priel bandits, the Molorai Militia and even the skeletons among his debtors.
+|quote=Rest they say. Rest in peace. No! I won't! Not until they pay!
+|speaker=Finkle Maplebottom
+|map=Valley map
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Hidden}}
+</div>
+<div class="zg-places">
+<div class="zone-shots">
+<div id="Gort">[[File:Erenshor Hidden - Approach to Gort.jpg|480px|alt=A skeleton on bare ground beside standing stones]]<div>
+<div class="zg-name">'''[[Gort]]'''<small>{{Coords|character:gort}}</small></div>
+<p>The grass gives way to bare earth around the stones. Gort is one of the skeletons here and can drop a [[Copper Sword]].</p>
+</div></div>
+<div id="Bovo">[[File:Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg|480px|alt=Blue tents and a fire pit beside a striped canopy]]<div>
+<div class="zg-name">'''[[Priel Lieutenant Bovo]]'''<small>{{Coords|character:priel lieutenant}}</small></div>
+<p>A fire pit sits between the tents at Bovo’s camp. Look for the striped canopy behind it.</p>
+</div></div>
+<div id="Lance">[[File:Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg|480px|alt=Two blue canopies and a stack of crates]]<div>
+<div class="zg-name">'''[[Priel Lieutenant Lance]]'''<small>{{Coords|character:priel lieutenant 1}}</small></div>
+<p>Lance’s camp has two open canopies. Both lieutenants can drop a [[Priel Standard]] or a [[Bear Bone Club]].</p>
+</div></div>
+</div>
+</div>
+</div>
+<h2 id="Quests">Quests</h2>
+[[Alyssia Fearnon]] welcomes fellow adventurers to the settlement. She asks for [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]], while [[Ludo Luxo]] takes [[A Sivakayan Horn for Ludo Luxo|Sivakayan horns]]. Finkle pays for [[Priel Rings for Finkle|rings taken from the Priel]].
+<div class="zg-journal">[[Quests#Hidden Hills|All Hidden Hills quests in the Quest Journal →]]</div>
+</div>
+{{Zone directory|connections=Hidden}}
