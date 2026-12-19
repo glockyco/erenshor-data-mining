@@ -51,9 +51,13 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Unexpected connections for {title}: {neighbors}")
         photos = root.locator('.zone-shots a[href*="File:"] img')
         expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
-        photo_count = {"Island_Tomb": 4, "Plane_of_the_Willow": 0, "Vitheo's_Rest": 0, "Shivering_Step": 0}.get(
-            title, n
-        )
+        photo_count = 4 if title == "Island_Tomb" else n
+        residents = {"Shivering_Step": 20, "Plane_of_the_Willow": 10, "Vitheo's_Rest": 8}
+        if title in residents:
+            expect(root.locator(".zg-resident img")).to_have_count(residents[title])
+            expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(0)
+            for link in root.locator(".zg-return a").all():
+                expect(link).to_have_attribute("href", "#Gallery")
         if title == "Shivering_Step":
             expect(root.locator(".zg-phases img")).to_have_count(3)
         expect(photos).to_have_count(photo_count)
@@ -119,7 +123,9 @@ def layout(page: Page, title: str) -> None:
                 raise AssertionError("Bosses and places must differ by shape and color")
             for boss in ("Plaxitheris", "Vevillo Polter"):
                 expect(root.locator(".zone-shots").get_by_text(boss, exact=True)).to_have_count(1)
-        expect(root.locator('a[href="#Gallery"]')).to_have_count(1)
+        expect(root.locator('.zg-nav a[href="#Gallery"]')).to_have_count(1)
+        if title in residents:
+            expect(root.locator(".zg-return a")).to_have_count(5 if title == "Vitheo's_Rest" else 1)
     if title in {"Zones", "Quests"}:
         for zone, (photo, *_) in ZONES.items():
             if title == "Zones" or ZONES[zone][-1] == zone:
@@ -141,6 +147,14 @@ def layout(page: Page, title: str) -> None:
         if overflow > 1:
             raise AssertionError(f"{title} overflows by {overflow}px at {width}px")
     if title in ZONES:
+        if title == "Vitheo's_Rest":
+            chart = root.locator(".zg-chart")
+            root.locator("#Traitors_Halls").evaluate("el => el.scrollIntoView()")
+            expect(chart).to_be_in_viewport(ratio=0.98)
+            root.locator("#Quests").evaluate("el => el.scrollIntoView()")
+            bounds = chart.bounding_box()
+            assert bounds and bounds["y"] + bounds["height"] <= root.locator("#Quests").bounding_box()["y"]
+            page.evaluate("window.scrollTo(0,0)")
         pin = (
             root.locator('.lm-pin a[href="#Azure_Guard"]')
             if title == "Port_Azure"

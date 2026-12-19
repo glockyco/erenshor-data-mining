@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=ShiveringStep
 |alt=An autumn path winds past trees in the red light of the island
-|summary='''Shivering Step''' is a Halloween version of [[Stowaway's Step]]. The paths are familiar, but the lighthouse burns a different color. Even the grass has secrets, if the [[Curator]] is to be believed.
+|summary='''Shivering Step''' is [[Stowaway's Step]] at Halloween. The [[Gatekeeper]] can no longer tell which side of the gate is safe. [[Kio the Light Keeper|Kio]] has spent so long watching the sea that he says it watches him back.
 |context=The [[Crypt Keeper]] carries the [[Shivering Key (Halloween Event)|Shivering Key]]. Use it on the mausoleum door on Stowaway’s Step.
 |inhabitants=yes
 |map=Island map
@@ -19,12 +19,13 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
-{{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|text=[[Jack]] warns that Mephallo hides in the sky. The illusory bridge near the [[Bridgekeeper]] leads across.}}
-{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
-{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the [[Blue Burnstone]].}}
-{{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|text=After [[Warming the Isle]], return to the ruins where you met the [[Harbinger]] to find Nightmare.}}
-{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. The beam heals him when it passes over him.}}
+{{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|image=Erenshor ShiveringStep - Mephallo.jpg|alt=A horned figure above the blue bridge|text=[[Jack]] says Mephallo hides in the sky. From the [[Bridgekeeper]], look for the illusory bridge.}}
+{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|image=Erenshor ShiveringStep - Ghost of Plaxitheris.jpg|alt=The glowing ghost on the clifftop|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
+{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|image=Erenshor ShiveringStep - Fearantula.jpg|alt=Silhouette of the eight-legged Fearantula seen from above|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the [[Blue Burnstone]].}}
+{{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|image=Erenshor ShiveringStep - Nightmare.jpg|alt=Nightmare among the stone pillars of the ruins|text=After [[Warming the Isle]], Nightmare steps out of the shadows among the pillars where you met the [[Harbinger]].}}
+{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. The beam heals him when it passes over him.}}
 </div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
 </div>
 <h2 id="Island_phases">Island phases</h2>
@@ -64,7 +65,7 @@ __NOTOC__
 {{Zone inhabitant|Gasper}}
 </div>
 <h2 id="Quests">Quests</h2>
-For [[Stand, Angel!]], look for Kio the Darkbringer. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island’s puzzles.
+The [[Curator]] would trim the grass if someone weren’t hiding in it. That’s your first clue for [[Find The Hider]]. For [[Stand, Angel!]], look for Kio the Darkbringer. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island’s puzzles.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=ShiveringStep}}

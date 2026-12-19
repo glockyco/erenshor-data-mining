@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=PlaneOfFernalla
 |alt=The great willow rising above the plane
-|summary=The '''Plane of the Willow''' is a [[Raids|raid]] in the realm of [[Fernalla, Goddess of Nature|Fernalla]]. The willow towers above a forest of red and violet trees. A round pool lies to the east of its roots.
+|summary=The '''Plane of the Willow''' is the realm of [[Fernalla, Goddess of Nature|Fernalla]]. In [[Fernalla's Revival Plains]], [[Charlotte Darmask]] tells of a gate built by the goddess’s followers. Fernalla passed through it to take her place at the top of the great willow.
 |context=A [[Rune of The Willow]] opens the portal in [[Reliquary Hall]]. See the [[Raid Unlocking Walkthrough|raid unlocking walkthrough]] for the steps leading up to the crossing.
 |inhabitants=yes
 |map=Raid map
@@ -15,13 +15,14 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
-{{Zone encounter|scene=PlaneOfFernalla|id=Arbor|name=Arbor|key=character:arbor|text=The approach to the willow passes Arbor. Look for the [[Treant Eye Shield]] among its drops.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Jinx|name=Jinx|key=character:jinx2|text=“You cannot pass,” Jinx warns. The path continues south from Arbor toward the great tree.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Fernallan_High_Priest|name=Fernallan High Priest|key=character:fernallan high priest|text=The priest stands south of Jinx, near the circular pool.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Sprinkles|name=Sprinkles|key=character:sprinkles|text=West of the priest, look among the roots of the willow.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Xjeris|name=Xjeris|key=character:jeris|text=Xjeris occupies the northwestern side of the plane and can drop an [[Ethereal Shell]].}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Fernalla|name=Fernalla, Goddess of Nature|key=character:goddess fernalla|text=The climb ends high above the other encounters. Fernalla can drop [[Fernalla's Paintbrush]] as well as a [[Platinum Statue: Fernalla]].}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Arbor|name=Arbor|key=character:arbor|image=Erenshor PlaneOfFernalla - Arbor.jpg|alt=Arbor advancing across the grass|text=The approach to the willow passes Arbor. Look for the [[Treant Eye Shield]] among its drops.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Jinx|name=Jinx|key=character:jinx2|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=Jinx beside a guard under the autumn canopy|text=“You cannot pass,” Jinx warns. The path continues south from Arbor toward the great tree.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Fernallan_High_Priest|name=Fernallan High Priest|key=character:fernallan high priest|image=Erenshor PlaneOfFernalla - Fernallan High Priest.jpg|alt=The priest on a round stone platform|text=The priest stands south of Jinx, near the circular pool.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Sprinkles|name=Sprinkles|key=character:sprinkles|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on the paving beneath violet trees|text=Among the roots west of the priest, a winged figure twinkles angrily at anyone who approaches.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Xjeris|name=Xjeris|key=character:jeris|image=Erenshor PlaneOfFernalla - Xjeris.jpg|alt=Xjeris among towering blue mushrooms|text=Look for the tall blue mushrooms in the northwest. Xjeris can drop an [[Ethereal Shell]].}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Fernalla|name=Fernalla, Goddess of Nature|key=character:goddess fernalla|image=Erenshor PlaneOfFernalla - Fernalla.jpg|alt=Fernalla beneath blossoms in the canopy|text=High above the forest, the blossoms surround Fernalla. Her drops include [[Fernalla's Paintbrush]] and a [[Platinum Statue: Fernalla]].}}
 </div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
 </div>
 <h2 id="Inhabitants">Inhabitants</h2>
@@ -42,7 +43,7 @@ __NOTOC__
 {{Zone inhabitant|Planar Wolf}}
 </div>
 <h2 id="Quests">Quests</h2>
-Fishing here can turn up one of the two strange artifacts sought in [[The Lost Soul Pt. 3]].
+A treasure hunter’s last lead was a gift once shared by Fernalla and Vitheo. In his journal he wonders who would think to cast a fishing line in the planes. One half of the gift can be fished up here during [[The Lost Soul Pt. 3]].
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=PlaneOfFernalla}}

@@ -27,6 +27,9 @@ def main() -> None:
                 assert target
                 pin.tap()
                 expect(root.locator(target)).to_be_in_viewport()
+            for link in root.locator(".zg-return a").all():
+                link.tap()
+                expect(root.locator(".lm-map")).to_be_in_viewport()
             print("PASS touch", title, flush=True)
         browser.close()
 

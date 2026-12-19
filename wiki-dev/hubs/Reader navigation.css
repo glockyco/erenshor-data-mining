@@ -410,3 +410,20 @@
 .zone-photos .zg-resident img {display:block;width:48px;height:48px;object-fit:contain;background:radial-gradient(ellipse,#706348 0%,transparent 72%);}
 .zone-photos .zg-resident small {display:block;color:#c9c4b8;font-size:.88em;margin-top:.18em;}
 .zone-photos .zg-residents > p {display:contents;}
+
+.zone-photos .zg-places h3 {font:normal 1.45em Georgia,serif;border-bottom:1px solid #85703d;margin:1.1em 0 .45em;padding:0 0 .25em;}
+.zone-photos .zg-places h3:first-child {margin-top:0;}
+.zone-photos .zg-places h3,.zone-photos #Wing_keys {scroll-margin-top:4em;}
+.zone-photos .zg-wing {display:grid;grid-template-columns:31% 1fr;gap:1em;}
+.zone-photos .zg-wing img {width:100%;height:auto;}
+.zone-photos .zg-places h3 ~ .zg-encounters {margin-top:.95em;}
+.zone-photos .zg-places .zg-residents {font-size:.92em;margin:.9em 0 0;}
+.zone-photos .zg-return {display:block;text-align:right;font-size:.92em;margin-top:.7em;}
+@media (min-width:1071px) and (min-height:820px) {
+ .zone-photos .zg-chart {position:sticky;top:4em;align-self:start;}
+ .zone-photos .zg-return {display:none;}
+}
+@media (max-width:560px) {
+ .zone-photos .zg-wing {display:block;}
+ .zone-photos .zg-wing img {margin-bottom:.6em;}
+}

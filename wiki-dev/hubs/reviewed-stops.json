@@ -291,7 +291,14 @@
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
     "outside": [],
-    "pictures": [],
+    "pictures": [
+      "Erenshor PlaneOfFernalla - Arbor.jpg",
+      "Erenshor PlaneOfFernalla - Jinx.jpg",
+      "Erenshor PlaneOfFernalla - Fernallan High Priest.jpg",
+      "Erenshor PlaneOfFernalla - Sprinkles.jpg",
+      "Erenshor PlaneOfFernalla - Xjeris.jpg",
+      "Erenshor PlaneOfFernalla - Fernalla.jpg"
+    ],
     "stops": {
       "character:arbor": {
         "placements": [
@@ -365,6 +372,11 @@
     "cover": "Erenshor ShiveringStep - Autumn hills.jpg",
     "outside": [],
     "pictures": [
+      "Erenshor ShiveringStep - Mephallo.jpg",
+      "Erenshor ShiveringStep - Ghost of Plaxitheris.jpg",
+      "Erenshor ShiveringStep - Fearantula.jpg",
+      "Erenshor ShiveringStep - Nightmare.jpg",
+      "Erenshor ShiveringStep - Kio the Darkbringer.jpg",
       "Shivering Step Phase 1.png",
       "Shivering Step Phase 2.png",
       "Shivering Step Phase 3.png"
@@ -625,8 +637,17 @@
     "cover": "Vitheos Rest.png",
     "outside": [],
     "pictures": [
+      "Erenshor VitheosEnd - The Crypt Guardian.jpg",
       "Erenshor VitheosEnd - The Shrines.jpg",
-      "Erenshor VitheosEnd - Tomb of Vitheo.jpg"
+      "Erenshor VitheosEnd - Pamia the Coward.jpg",
+      "Erenshor VitheosEnd - Oarik the Failure.jpg",
+      "Erenshor VitheosEnd - Balaste the Fallen.jpg",
+      "Erenshor VitheosEnd - Elwio the Traitor.jpg",
+      "Erenshor VitheosEnd - Nazura the Traitor.jpg",
+      "Erenshor VitheosEnd - The Abomination.jpg",
+      "Erenshor VitheosEnd - Tomb of Vitheo.jpg",
+      "Erenshor VitheosEnd - Apparition of Vitheo.jpg",
+      "Erenshor VitheosEnd - Darkwarden Ilyth.jpg"
     ],
     "stops": {
       "character:balaste the cursed": {
