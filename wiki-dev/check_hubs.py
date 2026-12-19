@@ -300,9 +300,17 @@ def journal(page: Page) -> None:
     outcomes(page, ".jr-row", ".jr-reward")
     panels = page.locator(".jr-panel:visible")
     expect(panels).to_have_count(0)
+    # Check parsed markup before relying on native deferral. The prefetch distance
+    # depends on the engine, connection and viewport, so avoid a fixed request count.
+    images = page.locator(".jr-row img")
+    assert images.count() > 0
+    assert images.evaluate_all("imgs => imgs.every(img => img.loading === 'lazy')")
     page.locator(".jr-area a").first.click()
     expect(panels).to_have_count(1)
-    expect(panels.locator(".jr-face img").first).to_be_visible()
+    portrait = panels.locator(".jr-face img").first
+    portrait.scroll_into_view_if_needed()
+    expect(portrait).to_be_visible()
+    portrait.evaluate("img => img.decode()")
     field = page.locator(".jr-tools input[type=search]")
     rows = page.locator(".jr-row:visible")
     region = page.locator(".jr-tools select")

@@ -10,6 +10,9 @@ $wgMetaNamespaceTalk = 'Erenshor_Wiki_talk';
 $wgNamespaceAliases['Erenshor_Dev_Wiki'] = NS_PROJECT;
 $wgNamespaceAliases['Erenshor_Dev_Wiki_talk'] = NS_PROJECT_TALK;
 
+# Match wiki.gg article images, including icons inside collapsed quest panels.
+$wgNativeImageLazyLoading = true;
+
 wfLoadSkin( 'Vector' );
 
 wfLoadExtension( 'ParserFunctions' );

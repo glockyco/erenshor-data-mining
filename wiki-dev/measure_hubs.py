@@ -12,6 +12,10 @@ def main():
             for title in ["Quests", "Zones", "NPCs/Directory", "Enemies/Directory"]:
                 page = browser.new_page(viewport={"width": width, "height": 920})
                 page.add_init_script("performance.setResourceTimingBufferSize(3000)")
+                requests = []
+                page.on(
+                    "request", lambda req, log=requests: log.append(req.url) if req.resource_type == "image" else None
+                )
                 page.goto("http://localhost:8088/index.php/" + title, timeout=90000)
                 if title.endswith("/Directory"):
                     page.wait_for_function(
@@ -22,12 +26,20 @@ def main():
                     }""",
                         timeout=20000,
                     )
+                if title == "Quests":
+                    expect(page.locator(".jr-tools")).to_be_visible()
+                    expect(page.locator(".jr-panel:visible")).to_have_count(0)
+                    page.wait_for_function("""() => [...document.querySelectorAll('.jr-area img')].every(img => {
+                        const rect = img.getBoundingClientRect();
+                        return rect.top >= innerHeight || rect.bottom < 0 || img.naturalWidth;
+                    })""")
                 stats = page.evaluate("""()=>{
                   const nav=performance.getEntriesByType('navigation')[0];
                   return {decoded:nav.decodedBodySize, load_ms:Math.round(nav.loadEventEnd),
                   image_elements:document.images.length,
-                  image_requests:performance.getEntriesByType('resource').filter(r=>r.initiatorType==='img').length};
+                  completed_images:performance.getEntriesByType('resource').filter(r=>r.initiatorType==='img').length};
                 }""")
+                stats["image_requests"] = len(requests)
                 if title == "Quests":
                     field = page.locator(".jr-tools input[type=search]")
                     expect(field).to_be_visible()
