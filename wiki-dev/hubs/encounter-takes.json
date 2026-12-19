@@ -1,38 +1,4 @@
 {
-  "entry": {
-    "scene": "VitheosEnd",
-    "landing": [
-      261.0,
-      10.600000381469727,
-      322.0
-    ],
-    "sun": false,
-    "takes": [
-      {
-        "index": 0,
-        "view": {
-          "label": "The Crypt Guardian",
-          "origin": [
-            245.908,
-            13.817,
-            322.719
-          ],
-          "target": [
-            255.908,
-            12.317,
-            322.719
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 36,
-          "hour": -1,
-          "fillLight": 0
-        },
-        "sha256": "d3f4506a1f0c6f8376e034afb24f7554260fbf5b917efcb50d424e7415dd8eb1"
-      }
-    ]
-  },
   "pamia": {
     "scene": "VitheosEnd",
     "landing": [
@@ -266,40 +232,6 @@
           "hour": -1
         },
         "sha256": "c2a11517302575218315f5b6c82ba168c7f319f05e021b891cd4951b3bc5e1f7"
-      }
-    ]
-  },
-  "ilyth": {
-    "scene": "VitheosEnd",
-    "landing": [
-      174.4,
-      26.23,
-      368.87
-    ],
-    "sun": false,
-    "takes": [
-      {
-        "index": 0,
-        "view": {
-          "label": "Darkwarden Ilyth",
-          "origin": [
-            169.395,
-            28.33,
-            363.67
-          ],
-          "target": [
-            172.395,
-            27.630000000000003,
-            368.866
-          ],
-          "height": 0,
-          "approach": 0,
-          "width": 3840,
-          "fov": 49,
-          "hour": -1,
-          "fillLight": 2
-        },
-        "sha256": "b1b9add1b4eaadcd00b6743e07dd2a1119cbf7bab847c2f3394d96e24082c734"
       }
     ]
   },
@@ -1165,6 +1097,176 @@
           "fillLight": 1.8
         },
         "sha256": "d45a7c6d8e75e2a74c84d39c6c72c7c848f802c628024ccdc647a7106e012074"
+      }
+    ]
+  },
+  "light25tomb-spirits": {
+    "scene": "Tutorial",
+    "landing": [
+      61,
+      -2,
+      12
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 3,
+        "view": {
+          "label": "Mourning in the storeroom",
+          "origin": [
+            58.59,
+            -0.8999999999999999,
+            -47.59
+          ],
+          "target": [
+            62,
+            -1.4,
+            -51
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 54,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "8ab7577fe79885385c8d3e83e1ffa42b9688774a7ac40dc09279c719b888b03a"
+      }
+    ]
+  },
+  "light25tomb-woe": {
+    "scene": "Tutorial",
+    "landing": [
+      64,
+      -2,
+      85
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 3,
+        "view": {
+          "label": "Woe at the throne",
+          "origin": [
+            70.54,
+            -0.7,
+            128.46
+          ],
+          "target": [
+            67,
+            -1.2,
+            132
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 54,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "f6e1884869d5ec963c4f077a179903b587cc176d0320a1ff7252d5c5a1d4277f"
+      }
+    ]
+  },
+  "light25tomb-ritual": {
+    "scene": "Tutorial",
+    "landing": [
+      110,
+      -8,
+      122
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The ritualists",
+          "origin": [
+            159.46,
+            -6.9,
+            161.46
+          ],
+          "target": [
+            163,
+            -7.4,
+            165
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 54,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "6bcc18de24d484aee323d5e52aaed19aec66d32992ceafeb5c3fa2ad66adbfb0"
+      }
+    ]
+  },
+  "light25entry": {
+    "scene": "VitheosEnd",
+    "landing": [
+      261.0,
+      10.600000381469727,
+      322.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Guardian between the pillars",
+          "origin": [
+            247.62,
+            12.817,
+            322.72
+          ],
+          "target": [
+            255.908,
+            12.317,
+            322.719
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 54,
+          "hour": -1,
+          "fillLight": 2
+        },
+        "sha256": "14595d25c21a2d0dc959e9313580dd12da383e9715c48e5262b9ceddba95a6dd"
+      }
+    ]
+  },
+  "light27ilyth": {
+    "scene": "VitheosEnd",
+    "landing": [
+      174.4,
+      26.23,
+      368.87
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 6,
+        "view": {
+          "label": "Ilyth beneath the lighthouse",
+          "origin": [
+            170.83,
+            28.630000000000003,
+            374.7
+          ],
+          "target": [
+            172.395,
+            27.630000000000003,
+            368.866
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 54,
+          "hour": -1,
+          "fillLight": 2
+        },
+        "sha256": "ac83001f8db43e39bf954bcf15ab9b1fb30a76744c7491d455fa98d7a7c3d3cb"
       }
     ]
   }

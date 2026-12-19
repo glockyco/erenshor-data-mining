@@ -94,7 +94,7 @@ erenshor images zones capture wiki-dev/hubs/captain-capture.json "$RETAKES/capta
 erenshor images zones capture wiki-dev/hubs/apparition-capture.json "$RETAKES/apparition"
 ```
 
-Check the torch and both guards in the Captain shot and the illuminated statue and floor in the Apparition shot. Review both at article thumbnail size. Run `python wiki-dev/seed_landscapes.py --retakes "$RETAKES"` to seed the complete retake set. Also supply tomb-spirits, tomb-woe, tomb-ritual, harbor, settlement-and-shore and wings-and-event in that root. For each, use the matching NAME-capture.json and save into "$RETAKES/NAME". The importer checks the saved camera plans against the manifests and the PNG hashes against the capture logs. Distinct filenames preserve the original article revisions. See the [landscape runbook](../../src/mods/MapTileCapture/Landscapes.md) for nearby encounter scouting.
+Check the torch and both guards in the Captain shot and the illuminated statue and floor in the Apparition shot. Review both at article thumbnail size. Run `python wiki-dev/seed_landscapes.py --retakes "$RETAKES"` to seed the complete retake set. The Island Tomb interiors are now selected in encounter-takes.json. Also supply harbor, settlement-and-shore and wings-and-event in that root. For each, use the matching NAME-capture.json and save into "$RETAKES/NAME". The importer checks the saved camera plans against the manifests and the PNG hashes against the capture logs. Distinct filenames preserve the original article revisions. See the [landscape runbook](../../src/mods/MapTileCapture/Landscapes.md) for nearby encounter scouting.
 
 ### Reviewing a new scene
 

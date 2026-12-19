@@ -19,7 +19,7 @@ __NOTOC__
 <h3 id="Entry_hall">Entrance hall</h3>
 <p>A passage at the back leads to [[Blooming Sepulcher]]. The map shows several floors together.</p>
 <div class="zone-shots zg-encounters">
-{{Zone encounter|scene=VitheosEnd|id=The_Crypt_Guardian|name=The Crypt Guardian|key=character:crypt guardian|image=Erenshor VitheosEnd - The Crypt Guardian.jpg|alt=The glowing guardian between the pillars of the entry hall|text=The guardian bars the way between two rows of pillars. Fernalla asks for a memory of the burial in [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]].}}
+{{Zone encounter|scene=VitheosEnd|id=The_Crypt_Guardian|name=The Crypt Guardian|key=character:crypt guardian|image=Erenshor VitheosEnd - Guardian between the pillars.jpg|alt=The glowing guardian between the pillars of the entry hall|text=The guardian bars the way between two rows of pillars. Fernalla asks for a memory of the burial in [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]].}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 <h3 id="The_Shrines">The Shrines</h3>
@@ -60,7 +60,7 @@ __NOTOC__
 <h3 id="Lighthouse">Under the lighthouse</h3>
 <p>This passage has its own entrance in [[Port Azure]]. Use the {{ItemLink|Port Azure Lighthouse Key}} at the lighthouse. The passage runs alongside the halls on the map.</p>
 <div class="zone-shots zg-encounters">
-{{Zone encounter|scene=VitheosEnd|id=Darkwarden_Ilyth|name=Darkwarden Ilyth|key=character:darkwarden ilyth|image=Erenshor VitheosEnd - Darkwarden Ilyth.jpg|alt=Ilyth and two guards in a low stone passage|text=Ilyth fights for Sivakaya and carries {{ItemLink|Note from Eldoth|text=Eldoth’s note}} for [[Sivakayans in Port Azure]].}}
+{{Zone encounter|scene=VitheosEnd|id=Darkwarden_Ilyth|name=Darkwarden Ilyth|key=character:darkwarden ilyth|image=Erenshor VitheosEnd - Ilyth beneath the lighthouse.jpg|alt=Ilyth and two guards in a low stone passage|text=Ilyth fights for Sivakaya and carries {{ItemLink|Note from Eldoth|text=Eldoth’s note}} for [[Sivakayans in Port Azure]].}}
 </div>
 <div class="zg-residents">
 {{Zone inhabitant|Sivakayan Unhallowed}}

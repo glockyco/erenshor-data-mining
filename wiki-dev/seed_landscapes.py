@@ -30,9 +30,6 @@ BOSSES = {
 RETAKES = (
     "captain",
     "apparition",
-    "tomb-spirits",
-    "tomb-ritual",
-    "tomb-woe",
     "harbor",
     "settlement-and-shore",
     "wings-and-event",
