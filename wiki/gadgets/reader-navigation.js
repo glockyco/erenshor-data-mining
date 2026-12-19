@@ -116,8 +116,12 @@
   empty.textContent = 'No matches. Try a shorter name or reset the filters.';
   list.before( empty );
   let band;
+  function showResults() {
+   const top = parseFloat( getComputedStyle( ui.bar ).top ) || 0;
+   window.scrollBy( 0, list.getBoundingClientRect().top - ui.bar.offsetHeight - top );
+  }
   function update() {
-   const pinned = root.getBoundingClientRect().top < 0;
+   const pinned = ui.bar.contains( document.activeElement ) && list.getBoundingClientRect().top < 0;
    const query = normalize( ui.query.value );
    const words = query.split( ' ' ).filter( Boolean );
    const hits = [];
@@ -163,7 +167,7 @@
    ui.count.textContent = hits.length + ( hits.length === 1 ? ' result' : ' results' );
    empty.hidden = hits.length > 0;
    if ( band ) ui.count.textContent += ' · Lv. ' + band.join( '–' );
-   if ( pinned ) root.scrollIntoView( { block: 'start' } );
+   if ( pinned ) showResults();
   }
   let presetHash = '';
   ui.bind( () => {
@@ -195,7 +199,7 @@
    band = range ? [ Number( range[ 1 ] ), Number( range[ 2 ] ) ] : null;
    filter.value = range ? ( range[ 3 ] || id.includes( '-' ) || band[ 1 ] >= 40 ? 'Named' : 'Ordinary' ) : presets[ id ];
    update();
-   ui.bar.scrollIntoView( { block: 'start' } );
+   showResults();
   }
   window.addEventListener( 'hashchange', navigate );
   root.addEventListener( 'click', e => {

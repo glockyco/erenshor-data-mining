@@ -9,7 +9,7 @@ def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in [390, 1440]:
-            for title in ["Quests", "Zones", "NPCs/Directory", "Enemies/Directory"]:
+            for title in ["Quests", "Zones", "NPCs", "Enemies"]:
                 page = browser.new_page(viewport={"width": width, "height": 920})
                 page.add_init_script("performance.setResourceTimingBufferSize(3000)")
                 requests = []
@@ -17,7 +17,7 @@ def main():
                     "request", lambda req, log=requests: log.append(req.url) if req.resource_type == "image" else None
                 )
                 page.goto("http://localhost:8088/index.php/" + title, timeout=90000)
-                if title.endswith("/Directory"):
+                if title in ("NPCs", "Enemies"):
                     page.wait_for_function(
                         """() => {
                       const cards = [...document.querySelectorAll('.people-card[data-image]')]

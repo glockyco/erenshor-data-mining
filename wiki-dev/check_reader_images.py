@@ -8,8 +8,8 @@ def main():
         browser = pw.chromium.launch()
         for title, selector in (
             ("Quests#List_of_Quests", ".jr-row .erenshor-icon-art[data-image]"),
-            ("NPCs/Directory", ".people-card[data-image]"),
-            ("Enemies/Directory", ".people-card[data-image]"),
+            ("NPCs", ".people-card[data-image]"),
+            ("Enemies", ".people-card[data-image]"),
         ):
             page = browser.new_page(viewport={"width": 1440, "height": 920})
             page.goto("http://localhost:8088/index.php/" + title, timeout=60000)
