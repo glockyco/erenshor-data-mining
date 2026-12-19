@@ -29,3 +29,11 @@
 	font-style: italic;
 	text-align: center;
 }
+
+/* Leave the first facts in view when the infobox stacks above the article. */
+@media screen and (max-width: 600px) {
+    .pi-type-Character .pi-image-thumbnail {
+        height: 190px;
+        padding: 6px;
+    }
+}

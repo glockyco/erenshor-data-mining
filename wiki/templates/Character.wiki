@@ -1,4 +1,4 @@
-<includeonly><templatestyles src="Template:Character/styles.css" /><infobox type="Character">
+<includeonly>{{#switch:{{{type|}}}|NPC={{Directory link|npcs}}|Enemy|Elite|Boss={{Directory link|enemies}}}}<templatestyles src="Template:Character/styles.css" /><infobox type="Character">
     <title source="name"/>
     <image>
         <default>{{#tag:gallery|{{#ifexist:Media:{{{render|}}}|{{{render}}}{{!}}Render}}
@@ -17,9 +17,6 @@
 | {{{type|}}}
 }}</format>
         </data>
-        <data source="faction"><label>Faction:</label></data>
-        <data source="factionChange"><label>Faction Changes on Kill:</label></data>
-        <data source="class"><label>Class:</label></data>
         <data>
             <label>Map</label>
             <default>{{#if:{{{zones|}}}|{{#if:{{{name|}}}|[https://erenshor.compendiums.org/map?sel={{#ifeq:{{{type|}}}|NPC|npc|enemy}}:{{urlencode:{{{name|}}}}} View on the interactive map]}}}}</default>
@@ -27,6 +24,9 @@
         <data source="zones"><label>Zones:</label></data>
         <data source="coordinates"><label>Coordinates:</label></data>
         <data source="location"><label>Location:</label></data>
+        <data source="faction"><label>Faction:</label></data>
+        <data source="factionChange"><label>Faction Changes on Kill:</label></data>
+        <data source="class"><label>Class:</label></data>
         <data source="respawn"><label>Base Respawn:</label></data>
         <data source="spawnchance"><label>Spawn Chance:</label></data>
         <data source="spawntype"><label>Spawn Type:</label><default>{{{spawnType|}}}</default></data>

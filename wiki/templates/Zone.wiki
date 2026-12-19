@@ -1,4 +1,4 @@
-<includeonly><infobox type="Zone">
+<includeonly>{{Directory link|zones}}<infobox type="Zone">
     <title source="title"/>
     <image source="image"><caption source="imagecaption"/></image>
     <data source="type"><label>Type</label></data>

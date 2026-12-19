@@ -54,3 +54,11 @@
 .pi-type-Item .item-more > .mw-collapsible-toggle .mw-collapsible-bracket {
 	display: none;
 }
+
+/* Leave the first facts in view when the infobox stacks above the article. */
+@media screen and (max-width: 600px) {
+    .pi-type-Item .pi-image-thumbnail:not([alt=""]) {
+        height: 190px;
+        padding: 6px;
+    }
+}

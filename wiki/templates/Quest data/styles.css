@@ -30,3 +30,11 @@
 	line-height: 1.35;
 	opacity: 0.7;
 }
+
+/* Leave the first facts in view when the infobox stacks above the article. */
+@media screen and (max-width: 600px) {
+    .pi-type-Quest .pi-image-thumbnail {
+        height: 190px;
+        padding: 6px;
+    }
+}

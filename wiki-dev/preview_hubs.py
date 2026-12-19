@@ -72,6 +72,9 @@ FILES = {
     "Template:Quest": WIKI / "templates/Quest.wiki",
     "Template:Zone": WIKI / "templates/Zone.wiki",
     "Template:Ability": WIKI / "templates/Ability.wiki",
+    "Template:Item/styles.css": WIKI / "templates/Item/styles.css",
+    "Template:Quest data/styles.css": WIKI / "templates/Quest data/styles.css",
+    "Template:Character/styles.css": WIKI / "templates/Character/styles.css",
     "Template:Character": WIKI / "templates/Character.wiki",
     "Template:Item": WIKI / "templates/Item.wiki",
     "Module:Erenshor/QuestList": WIKI / "modules/Erenshor/QuestList.lua",
@@ -119,7 +122,15 @@ def call(client: httpx.Client, action: str, **args: Any) -> Any:
 
 def refresh_details(client: httpx.Client, changed: set[str]) -> None:
     """Invalidate cached article HTML without forcing thousands of link table rebuilds."""
-    templates = {"Template:Item", "Template:Quest", "Template:Quest data/Infobox", "Template:Zone overview"}
+    templates = {
+        "Template:Character",
+        "Template:Zone",
+        "Template:Zone Navbox",
+        "Template:Item",
+        "Template:Quest",
+        "Template:Quest data/Infobox",
+        "Template:Zone overview",
+    }
     if "Template:Directory link" not in changed:
         templates &= changed
     titles = set()
