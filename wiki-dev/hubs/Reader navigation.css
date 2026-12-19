@@ -524,14 +524,6 @@
 .rd-orange {background:#ff7000;}
 .rd-red {background:#ff3649;}
 .rd-pink {background:#ff64c0;}
-.rd-message {padding:.6em 1em;background:#141417;border-left:2px solid #80662e;margin:.75em 0;}
-.rd-example {display:grid;grid-template-columns:55% 1fr;gap:1.2em;align-items:center;margin-top:.7em;}
-.rd-example img {display:block;width:100%;height:auto;}
-.rd-example .rd-message {color:#ffe200;margin-top:0;}
-@media (max-width:950px) {
- .rd-example {display:block;}
- .rd-example .rd-message {margin-top:.7em;}
-}
 
 @media (max-width:950px) {
  .rd-paths,.rd-factions {grid-template-columns:1fr;}

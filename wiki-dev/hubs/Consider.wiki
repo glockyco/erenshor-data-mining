@@ -3,14 +3,14 @@
 
 <div class="rd-illustration">[[File:Greenenemyring.png|220px|alt=A bright green targeting ring under a beetle]]
 
-This beetle is at least five levels below the player.</div>
-Target a creature and press '''C''' (the default key for '''Consider'''). The ring under its feet shows the level difference. The message in chat also tells you how it feels about you.
+A '''green ring''' means the beetle is at least five levels below you.</div>
+Select a target and press '''C''' to '''Consider''' it. The ring shows how its level compares to yours. Chat gives you the same comparison in words and tells you whether the target is friendly.
 
-Use the key if you’re trying to avoid a fight. Right-clicking a hostile creature in melee range can start an attack.
+If you’re close enough to hit an enemy, right-clicking it can start a fight. Use '''C''' to check first.
 
 == Strength ==
 {| class="wikitable rd-strength"
-! Color !! Enemy level !! Assessment
+! Color !! Target level !! Assessment
 |-
 | <span class="rd-swatch rd-green"></span>Green || 5 or more below you || Trivial
 |-
@@ -32,16 +32,8 @@ Use the key if you’re trying to avoid a fight. Right-clicking a hostile creatu
 If the message says the opponent looks '''unique''', it may have special abilities.
 
 == Attitude ==
-<div class="rd-example">
-<div>[[File:Consider - Timothy Allorn.png|720px|alt=Timothy Allorn in the village on Stowaway’s Step. His targeting ring and the last line of chat are yellow.]]</div>
-<div>
-<div class="rd-message">Timothy Allorn looks upon you kindly... This opponent will be a challenge.</div>
+A friendly NPC can have a red ring. To check [[Factions#Standing|faction standing]], read the first few words in chat. “Looks upon you kindly” means your standing is between 401 and 600. “Scowls and braces to attack” means it’s −400 or lower.
 
-On [[Stowaway's Step]], a level 7 player targets [[Timothy Allorn]], who is level 8 here. That one level accounts for the yellow ring and the warning in chat.
-
-The first half of the message tells a different story. Timothy looks upon the player kindly. That part depends on [[Factions#Standing|faction standing]].</div>
-</div>
-
-If you’re invisible and the creature can’t see through invisibility, it appears unaware of you.
+If the target can’t see through your invisibility, you’ll get “UNAWARE of your presence” instead.
 
 [[Factions#Standing|All attitude messages]] · [[Enemy mechanics#Strength and aggression|When enemies attack]] · [[Enemies|Browse enemies]]

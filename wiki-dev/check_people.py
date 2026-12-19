@@ -55,6 +55,10 @@ def check_references(browser):
                    Number(r.querySelector('b').textContent.replace('\u2212','-'))])""")
                 assert len(entries) == len(standings) and dict(entries) == standings, entries
             elif title == "Consider":
+                example = root.locator(".rd-illustration")
+                expect(example).to_contain_text("green ring")
+                expect(example).to_contain_text("at least five levels below")
+                expect(example.locator("img")).to_have_attribute("alt", "A bright green targeting ring under a beetle")
                 colors = root.locator(".rd-swatch").evaluate_all(
                     "els=>els.map(el=>getComputedStyle(el).backgroundColor)"
                 )

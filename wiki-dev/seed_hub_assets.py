@@ -20,7 +20,6 @@ def main() -> None:
         folder = Path(temp)
         sources = map_files()
         for batch in (
-            {"Consider - Timothy Allorn.png": Path(__file__).parent / "hubs/Consider - Timothy Allorn.png"},
             terrain_files(folder),
             photographs(args.pilot, folder, PILOT),
             photographs(args.landmarks, folder, LANDMARKS),

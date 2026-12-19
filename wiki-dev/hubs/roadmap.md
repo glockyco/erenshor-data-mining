@@ -36,8 +36,8 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 
 ## Character reference review
 
-- Consider pairs a yellow ring with the actual response to a level 7 player targeting Timothy Allorn. Enemy mechanics shows the shared spawns for Acceptor and Tinkles.
+- Consider names the ring color and level difference in the caption. Keep the comparison legible without color. Enemy mechanics shows the shared spawns for Acceptor and Tinkles.
 - All 20 existing faction articles now include starting standing. Eighteen also have confirmed changes. Verify new modifiers with [the source checks](character-sources.md) before extending coverage.
 - Acceptor, Tinkles, Plaxitheris, Timothy Allorn, Alyssia Fearnon and Thella Steepleton link to stops in their zones. On phones the article shortcut skips stacked stats. Check that the entire note clears the infobox and tap the destination. A width check alone missed an overlap.
-- The next character pass should prioritize frequently followed quest and service links. Keep existing directions where they work. Review each location before adding a photograph.
+- Review character page image drafts before changing templates or adding more field notes. Compare a merchant with a shared-spawn enemy. Keep existing directions where they work. Review each location before adding a photograph.
 - Resolve the two links to The King on the Citizens of Erenshor and Citizens of Port Azure pages once a source identifies the leader. A Key to Vitheo's Rest links to Aquilimar Guild. Both that faction and The Ancients still need sourced articles. Preserve the existing links until then.
