@@ -4,7 +4,7 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 ## Next review
 
-The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). Before expanding the [scene queue](zone-inventory.md), finish the screen and traversal checks below. Begin with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines. Keep the three history holds separate from scouting.
+The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. Resume the [scene queue](zone-inventory.md) with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines. Keep the three history holds separate from scouting.
 
 ## What readers can use
 
@@ -34,9 +34,10 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 3. Review the entire rendered page at phone, intermediate and desktop widths. Check contrast, front views, unobstructed framing, redundant imagery, first useful links and numbered drops. Follow a quest to a character, place and reward and back. Test the map by touch and keyboard and confirm the static alternative.
 4. Recheck dependencies and parser limits, including Journal Lua memory (about 40% in the last sample). Save the reviewed revision plan and rerun after applying. Record unresolved issues here before moving on. Equipment guides remain with their contributors.
 
-## Character reference follow-up
+## Character reference review
 
-1. Capture the actual Consider response with the game UI visible. Match the ring, log and explanation to one encounter.
-2. Trace quest and kill standing changes to their source records. Present both sides of any trade on individual faction pages and preserve authored lore.
-3. Illustrate rare and shared spawn points with verified encounters and routes to the relevant guides.
-4. Review the journey from each directory to individual characters, their locations and back. Check short and long articles on phones and desktop before expanding the scene queue.
+- Consider pairs a yellow ring with the actual response to a level 7 player targeting Timothy Allorn. Enemy mechanics shows the shared spawns for Acceptor and Tinkles.
+- All 20 existing faction articles now include starting standing. Eighteen also have confirmed changes. Verify new modifiers with [the source checks](character-sources.md) before extending coverage.
+- Acceptor, Tinkles, Plaxitheris, Timothy Allorn, Alyssia Fearnon and Thella Steepleton link to stops in their zones. On phones the article shortcut skips stacked stats. Check that the entire note clears the infobox and tap the destination. A width check alone missed an overlap.
+- The next character pass should prioritize frequently followed quest and service links. Keep existing directions where they work. Review each location before adding a photograph.
+- Resolve the two links to The King on the Citizens of Erenshor and Citizens of Port Azure pages once a source identifies the leader. A Key to Vitheo's Rest links to Aquilimar Guild. Both that faction and The Ancients still need sourced articles. Preserve the existing links until then.

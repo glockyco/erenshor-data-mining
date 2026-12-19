@@ -31,6 +31,16 @@ Save each preview plan with its before text and revision IDs. Retain the pre-mig
 
 The directory introductions should answer a question prompted by the image. Keep the two short routes above search readable with scripts disabled. The original Enemies mechanics anchors lead to the relevant explanations. Archive notes belong after the list.
 
-- Consider uses the chat colors in PlayerControl.ConsiderOpponent and the serialized palette in Scenes/LoadScene.unity (DeepRed through EasyLow). The highest band is pink despite its field name. The lowest chat band uses Color.green while the targeting ring uses the serialized Green. Label every color in text. The message fragment is an illustrative combination, not a second screenshot.
+- Consider uses the chat colors in PlayerControl.ConsiderOpponent and the serialized palette in Scenes/LoadScene.unity (DeepRed through EasyLow). The highest band is pink despite its field name. The lowest chat band uses Color.green while the targeting ring uses the serialized Green. Label every color in text. The Timothy Allorn capture uses the game’s ConsiderOpponent response on Stowaway’s Step. The player was level 7 and Timothy was level 8. Compare the transcript with the last chat line and the yellow ring when replacing the image.
 - GlobalFactionManager initializes DEFAULTVAL and applies changes. Compare all displayed standings against the factions export each build. PlayerControl uses numeric thresholds. The table shows integer standings. The quest A Skeleton Eye changes Fernalla by +1 and Sivakaya by −1. Check quest_faction_affects and the GameData quest completion path before replacing that example. The Ancients and Aquilimar Guild have records but lack local articles.
 - Vendor portraits come from the character index. Preserve merchant specialties, service links and the earlier zone anchors. Recheck the two Port Azure service destinations when editing that map.
+
+## Individual standing and character pages
+
+Run `python wiki-dev/test_standing.py` against the current main export. Check GameData.cs for quest awards, Character.cs and ModifyFaction.cs for kill credit. Review the titles in standing.py against the articles before previewing. The preview preserves authored lore and appends the Faction standing template. Review the saved revisions before applying.
+
+Only changes common to all eligible copies of a title within an activity appear. A quest continuation or an unplaced character can otherwise create a misleading reward. Keep NPC deaths separate from enemy kills. Check the opposing amounts on both sides of Alyssia’s quest. The Followers of Good and The Followers of Evil currently show only the starting value. An empty list does not prove that no script can change standing.
+
+For shared spawns, check wiki_character_spawns at the specific point. In Blacksalt Strand at X 740, Z 338, Acceptor has 20% and Acolyte and Prioress have 40% each. In Faerie’s Brake at X 1341, Z 1263, Tinkles has 33% and Faerie Drone has 67%. Do not apply those odds to every wandering drone.
+
+Use the reviewed before and after text in passages.json for individual changes outside generated fields. Field note is useful for short directions. On longer articles link the existing Location section to the map. Test the link after the phone shortcut, including pages with gallery tabs.

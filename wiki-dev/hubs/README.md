@@ -19,7 +19,7 @@ Start at [NPCs](http://localhost:8088/index.php/NPCs), [Enemies](http://localhos
 
 Run `python wiki-dev/check_character_coverage.py` against a refreshed local export. Pass `--baseline PATH` with the saved pre-migration plan for NPCs, Enemies and Vendors to review historical differences. Keep the original plan for rollback. A new empty plan cannot reproduce the legacy comparison.
 
-Run `python wiki-dev/check_people.py` for filters, search, letter links, static access and portrait loading. Update counts only after reviewing a new roster. Run `python wiki-dev/measure_hubs.py` twice to compare the Journal, Explorer and both character directories. Each visit uses a fresh browser context with a shared local server cache. Compare decoded document size, requests and filtering after readiness. These timings include browser automation and are not production benchmarks.
+Run `python wiki-dev/check_people.py` for filters, search, letter links, static access, portrait loading, character map links and starting standings. Run `python wiki-dev/test_standing.py` for the individual faction changes and article guards. Update counts only after reviewing a new roster. Run `python wiki-dev/measure_hubs.py` twice to compare the Journal, Explorer and both character directories. Each visit uses a fresh browser context with a shared local server cache. Compare decoded document size, requests and filtering after readiness. These timings include browser automation and are not production benchmarks.
 
 ## Journal and portrait load checks
 
