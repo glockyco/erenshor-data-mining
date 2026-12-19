@@ -9,7 +9,7 @@ __NOTOC__
 |quote=I used to have a shop, a home... there was a gorgeous waterfall right out my bedroom window.
 |speaker=Harvey Alder
 |map=City map
-|section=Behind the walls
+|section=Services
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
@@ -38,11 +38,20 @@ __NOTOC__
 </div>
 
 <h2 id="Behind_the_walls">Behind the walls</h2>
-<p>Port Azure’s merchants sell everything from fishing tackle to jewelry. [[Thella Steepleton]] handles trades at the [[Auction House]]. The [[Stormcaller]]s teach outside the walls. As [[Aphis Anglevas]] points out, the city is no place for archery practice.</p>
+<p>In 1552 the Solunarian Paladins set out to build a capital here. They believed [[Soluna]] had once walked the continent. Fernallans, Braxonians and Vitheans followed, each convinced their own gods had done the same.</p>
+<p>The castle collapsed during construction. The [[Lost Cellar]] survives below the city, along with stories that the prisoners held there were Sivakayan agents. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]].</p>
 <p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city’s construction plans. Nobody wants to go inside to carry out repairs. The guard would gladly hand the place over to a willing caretaker.</p>
 
-<h3>Dungeon entrances and bosses</h3>
-<p>Port Azure has no bosses of its own. The [[Lost Cellar]], to the left of the front gate, is home to the [[Spectral Torturer]] and the [[Spectral King's Guard]]. Both entrances to [[Vitheo's Rest]] lead to the tomb beneath the city, where adventurers can fight the [[Apparition of Vitheo]].</p>
+<h2 id="Services">Services</h2>
+<div class="zg-quests">
+<div>'''Bank and auction house'''<p>[[Prestigio Valusha]] stores items at his bank wagon ({{Coords|character:prestigio valusha 1}}). [[Thella Steepleton]] handles trades at the [[Auction House]] ({{Coords|character:thella steepleton:azure:242.54:27.97:315.61}}).</p></div>
+<div>'''Market'''<p>[[Brian Meshley]] sells weapons and [[Violet Smithfield]] sells armor. Look for [[Breena Carpenter]] under the blue awning for furniture.</p></div>
+<div>'''Books and supplies'''<p>[[Roreli Gilmare]] sells skill books ({{Coords|character:roreli gilmare:azure:143.76:26.28:342.76}}). Nearby, [[Isaac Salaman]] sells fishing tackle ({{Coords|character:isaac salaman:azure:124.92:26.25:350.89}}).</p></div>
+</div>
+<p>The [[Stormcaller]]s teach outside the walls. As [[Aphis Anglevas]] points out, the city is no place for archery practice.</p>
+<h3>Beyond the city</h3>
+<p>Port Azure has no bosses of its own. The [[Lost Cellar]], to the left of the front gate, is home to the [[Spectral Torturer]] and the [[Spectral King's Guard]]. The two entrances to [[Vitheo's Rest]] lead to different wings. The lighthouse door requires the [[Port Azure Lighthouse Key]].</p>
+<p>The city map ends at the walls. The roads beyond lead to [[Faerie's Brake]] and [[Blacksalt Strand]]. The [[Shady Fisherman]] offers passage to [[Bellwain Island]].</p>
 
 <h2 id="Quests">Quests</h2>
 <div class="zg-quests">

@@ -776,10 +776,13 @@ local function articleLinks(groups, mode)
 		return table.concat(links, " · ")
 	end
 	local block = mw.html.create("div"):addClass("zg-related")
+	if #order > 0 then
+		block:tag("h3"):wikitext("Quests that start elsewhere")
+	end
 	for _, origin in ipairs(order) do
 		local line = block:tag("div")
-		line:tag("strong"):wikitext("From " .. Format.escape(origin) .. " ")
-		line:wikitext(table.concat(origins[origin], " · "))
+		line:tag("strong"):wikitext(Format.escape(origin))
+		line:tag("span"):wikitext(table.concat(origins[origin], " · "))
 	end
 	block:tag("div"):addClass("zg-journal"):wikitext(table.concat(links, " · "))
 	return tostring(block)

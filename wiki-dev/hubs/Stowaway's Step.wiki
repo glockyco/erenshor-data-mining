@@ -47,9 +47,10 @@ __NOTOC__
 <h2 id="Quests">Quests</h2>
 <div class="zg-quests">
 <div>'''At the docks'''<p>Under the gazebo by the pier, [[Alice Hewer]] has lost [[Alice Hewer's Necklace|her necklace]] to a croc. The [[Customs Guard]] issues a [[Dock Pass]] for [[Stowaway Registration]]. At the gate, [[Corporal Slate]] sends players to collect the keeper’s [[Stowaway's Step Gate Key|gate key]] in [[Kio's Papers]].</p></div>
-<div>'''Around Wickliff'''<p>[[The Island Tomb]] follows the ritualists into the forest. [[Aragath's Imprisonment]] explains the watchlights.</p></div>
+<div>'''Around Wickliff'''<p>[[The Island Tomb]] follows the ritualists into the forest. At night, [[Aragath's Imprisonment]] takes players from the ruins to a hidden chamber in the tomb.</p></div>
 <div>'''Leaving the island'''<p>[[Passage off the Island]] starts with a promise from [[Percy Ildia]]. The search for a missing friend in [[Whispers of Wyland]] eventually opens [[A Way To Erenshor]].</p></div>
 </div>
+'''Returning by ferry'''<br>After leaving the island, complete [[The Angler's Ring]] and [[Meet the Fisherman]] to take the ferry back from [[Blacksalt Strand]].
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Stowaway}}

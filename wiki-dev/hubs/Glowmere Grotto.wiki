@@ -7,7 +7,7 @@ __NOTOC__
 |summary='''Glowmere Grotto''' shelters a harbor beneath a ceiling of red rock. From the rooftops the masts stand out against the stone, the ship’s pink sails torn into long strips.
 |context=The [[Ghostly Captain]] still walks the streets behind the walls. Far from the docks, a pirate in a blue bandanna stands alone among the flowers.
 |map=Harbor map
-|section=Harbor
+|section=Pirate camp
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
@@ -29,12 +29,12 @@ __NOTOC__
 </div></div>
 <div id="Ghostly_Captain">[[File:Erenshor Glowmere - Walled camp.jpg|480px|alt=The walled streets and docks along the captain’s route]]<div>
 <div class="zg-name">'''[[Ghostly Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:ghostly captain}} · {{Coords|character:ghostly captain}}</small></div>
-<p>The marker shows where the patrol starts. The captain follows the streets between the buildings and doubles back through the camp. Check the length of the camp if the corner is empty.</p>
+<p>The marker shows where the patrol starts. The captain walks a loop through the streets with a long detour down a side road.</p>
 </div></div>
 </div>
 </div>
 </div>
-<h2 id="Harbor">Harbor</h2>
+<h2 id="Pirate_camp">Pirate camp</h2>
 <div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=Torn sails above the pier]]<p>The entrances are on the beach at [[Malaroth's Nesting Grounds]] and near the teleport pad at [[Soluna's Landing]]. Inside the walled camp by the dock, saying ''respite'' opens a passage through the wall to the [[Pirate's Ledger]].</p></div>
 <h2 id="Quests">Quests</h2>
 The Ghostly Captain carries [[Pg. 7: Faded Entry|the seventh page]] of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].

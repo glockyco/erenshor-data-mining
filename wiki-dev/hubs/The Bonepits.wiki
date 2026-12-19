@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=Bonepits
 |alt=Two skeletons guard the steps to a torchlit stone doorway
-|summary='''The Bonepits''' connect [[Hidden Hills]] and [[Willowwatch Ridge]]. Two skeletons stand watch at the foot of a broad stone staircase.
+|summary='''The Bonepits''' connect [[Hidden Hills]] and [[Willowwatch Ridge]]. From the hills, look for the statue on the cliff. [[Trevor Ulchand]] points out the cave directly below it. Inside, two skeletons stand watch at the foot of a broad staircase.
 |context=[[William Cardigo]] and his companions pass through on their supply runs. Lately, William has been wondering what keeps sending the undead out of the pits.
 |quote=They call it The Bonepits. It's the fastest way to the Hidden Hills settlement. We pass through now and again for supplies.
 |speaker=William Cardigo
@@ -34,7 +34,7 @@ __NOTOC__
 <h2 id="Quests">Quests</h2>
 For [[Clearing the Bonepits]], take the [[Ritual Stone]] from the apparition back to [[William Cardigo]] on Willowwatch Ridge. The stone only drops if you aren’t already carrying one. William gives you a [[Sivakrux]], which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
 
-Skeletons here can also drop the eye [[Alyssia Fearnon]] wants in Hidden Hills.
+Back in [[Hidden Hills]], [[Brandon Uree]] sometimes hears singing from the cave at night. He has heard of skeleton soldiers clutching an old songbook. [[Benson Gamble]] is more interested in the [[Graveweed Leaf for Benson Gamble|graveweed]] that grows here.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Bonepits}}

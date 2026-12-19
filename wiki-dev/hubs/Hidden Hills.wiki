@@ -28,7 +28,7 @@ __NOTOC__
 </div></div>
 <div id="Bovo">[[File:Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg|480px|alt=Blue tents and a fire pit beside a striped canopy]]<div>
 <div class="zg-name">'''[[Priel Lieutenant Bovo]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:priel lieutenant}} · {{Coords|character:priel lieutenant}}</small></div>
-<p>Bovo shares this camp with other bandits. A fire pit sits between the tents at Bovo’s camp. Look for the striped canopy behind it.</p>
+<p>A fire pit sits between the tents at Bovo’s camp. Look for the striped canopy behind it.</p>
 </div></div>
 <div id="Lance">[[File:Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg|480px|alt=Two blue canopies and a stack of crates]]<div>
 <div class="zg-name">'''[[Priel Lieutenant Lance]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Hidden|character:priel lieutenant 1}} · {{Coords|character:priel lieutenant 1}}</small></div>
@@ -37,6 +37,7 @@ __NOTOC__
 </div>
 </div>
 </div>
+<p>[[Samuel Thatcher]] warns that strangers are a rare sight in the settlement. At night, [[Brandon Uree]] sometimes hears singing from the cave to the north. Look beneath the statue on the cliff for the entrance to [[The Bonepits]].</p>
 <h2 id="Quests">Quests</h2>
 Alyssia asks for [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]], while [[Ludo Luxo]] takes [[A Sivakayan Horn for Ludo Luxo|Sivakayan horns]]. Both items can be found in [[The Bonepits]], the passage to [[Willowwatch Ridge]]. Finkle pays for [[Priel Rings for Finkle|rings taken from the Priel]].
 {{Quest areas|article=section}}
