@@ -3,7 +3,7 @@
 <span class="rd-pin" data-scene="SummerEvent" style="left:81.01%;top:67.13%">[[Bellwain Island]]</span>
 <span class="rd-pin" data-scene="Stowaway" style="left:14.86%;top:91.56%">[[Stowaway's Step]]</span>
 <span class="rd-pin" data-scene="Willowwatch" style="left:32.08%;top:62.96%">[[Willowwatch Ridge]]</span>
-<span class="rd-pin" data-scene="Hidden" style="left:24.17%;top:75.26%">[[Hidden Hills]]</span>
+<span class="rd-pin" data-scene="Hidden" style="left:22.8%;top:75.26%">[[Hidden Hills]]</span>
 <span class="rd-pin" data-scene="Brake" style="left:44.31%;top:72.44%">[[Faerie's Brake]]</span>
 <span class="rd-pin" data-scene="Vitheo" style="left:56.67%;top:77.63%">[[Vitheo's Watch]]</span>
 <span class="rd-pin" data-scene="FernallaField" style="left:43.06%;top:56.00%">[[Fernalla's Revival Plains]]</span>
@@ -19,7 +19,7 @@
 <span class="rd-pin" data-scene="Soluna" style="left:11.39%;top:20.89%">[[Soluna's Landing]]</span>
 <span class="rd-pin" data-scene="Ripper" style="left:27.08%;top:14.52%">[[Ripper's Keep]]</span>
 <span class="rd-pin" data-scene="AzynthiClear" style="left:87.36%;top:52.74%">[[Azynthi's Garden]]</span>
-<span class="rd-pin" data-scene="Bonepits" style="left:25.97%;top:72.89%">[[The Bonepits]]</span>
+<span class="rd-pin" data-scene="Bonepits" style="left:27.9%;top:72.89%">[[The Bonepits]]</span>
 <span class="rd-pin" data-scene="Krakengard" style="left:49.58%;top:75.41%">[[Old Krakengard]]</span>
 <span class="rd-pin" data-scene="Underspine" style="left:26.53%;top:55.70%">[[Underspine Hollow]]</span>
 <span class="rd-pin" data-scene="Elderstone" style="left:56.94%;top:47.56%">[[The Elderstone Mines]]</span>
