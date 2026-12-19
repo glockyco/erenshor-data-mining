@@ -1,44 +1,5 @@
 ( function () {
  'use strict';
- function compare( root ) {
-  if ( root.querySelector( '.eh-controls' ) ) return;
-  const rows = Array.from( root.querySelectorAll( '.eh-class' ) );
-  const controls = document.createElement( 'div' );
-  controls.className = 'eh-controls';
-  controls.setAttribute( 'role', 'group' );
-  controls.setAttribute( 'aria-label', 'Compare classes' );
-  controls.append( 'Compare' );
-  const list = document.createElement( 'div' );
-  rows[ 0 ].before( controls, list );
-  const selected = new Set();
-  function show() {
-   list.classList.toggle( 'eh-pair', selected.size === 2 );
-   rows.forEach( ( row, i ) => {
-    row.hidden = selected.size > 0 && !selected.has( row );
-    buttons[ i ].setAttribute( 'aria-pressed', String( selected.has( row ) ) );
-   } );
-  }
-  const buttons = rows.map( row => {
-   list.append( row );
-   const btn = document.createElement( 'button' );
-   btn.type = 'button';
-   btn.textContent = row.dataset.class;
-   btn.onclick = () => {
-    if ( selected.has( row ) ) selected.delete( row );
-    else selected.add( row );
-    show();
-   };
-   controls.append( btn );
-   return btn;
-  } );
-  const all = document.createElement( 'button' );
-  all.type = 'button';
-  all.textContent = 'Show all';
-  all.onclick = () => { selected.clear(); show(); };
-  controls.append( all );
-  show();
- }
- mw.hook( 'wikipage.content' ).add( $content => $content.find( '.eh-classes' ).each( function () { compare( this ); } ) );
  function init( root ) {
   if ( root.querySelector( '.eh-controls' ) ) return;
   const zones = root.dataset.mode === 'zones';

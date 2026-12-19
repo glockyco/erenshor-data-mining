@@ -10,7 +10,7 @@
 <div class="ew-feature ew-gear"><div class="ew-piece">[[File:Aetherial Hood icon.png|150px|link=|alt=]][[File:Abyssal Plate icon.png|150px|link=|alt=]]</div><h2>[[:Category:Items|Items &amp; equipment]]</h2><div class="ew-path">[[Weapons]] [[Armor]] [[Item Quality|Item quality]]</div></div>
 <div class="ew-feature ew-quests"><div class="ew-piece">[[File:Quests.png|150px|link=|alt=]][[File:Ancient Braxonian Key icon.png|150px|link=|alt=]]</div><h2>[[Quests]]</h2><div class="ew-path">[[Quests#By_zone|By zone]] [[Quest Items|Quest items]]</div></div>
 </div>
-<div class="ew-head"><h2>[[Classes]]</h2><span>[[Classes|Compare all seven →]]</span></div>
+<div class="ew-head"><h2>[[Classes]]</h2><span>[[Classes|All classes →]]</span></div>
 <div class="ew-classes">
 <div class="ew-tile">[[File:Class-icon-arcanist.png|112px|link=|alt=]]<div>[[Arcanist]]</div></div>
 <div class="ew-tile">[[File:Class-icon-bard.png|112px|link=|alt=]]<div>[[Bard]]</div></div>

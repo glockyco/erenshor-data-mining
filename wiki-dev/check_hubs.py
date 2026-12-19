@@ -357,11 +357,7 @@ def journeys(page: Page, width: int) -> None:
     expect(page.locator("#firstHeading")).to_have_text("Eye of Plaxitheris")
     expect(article.locator('a[title="Plaxitheris"]').first).to_be_visible()
     page.goto("/index.php/Classes")
-    controls = page.locator(".eh-controls")
-    for title in ("Bard", "Reaver"):
-        controls.get_by_role("button", name=title).click()
-    expect(page.locator(".eh-class:visible")).to_have_count(2)
-    controls.get_by_role("button", name="Show all").click()
+    expect(page.locator(".eh-classes .eh-controls")).to_have_count(0)
     expect(page.locator(".eh-class:visible")).to_have_count(7)
     page.locator('[data-class="Bard"] .eh-focus a').first.click()
     expect(page.locator("#Abilities_and_Spells")).to_be_visible()
