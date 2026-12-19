@@ -71,6 +71,7 @@ quest:wishlanshope > zone:rockshade > Recover Wishlan’s journal from Cinder
 quest:wishlanshope > zone:windwashed > Show the journal to Braxon Verono
 quest:wyland's note > zone:tutorial > Recover the Torn Note from the Ghost of Wyland Sercher
 |directory={{{directory|}}}
+|article={{{article|}}}
 |zone:stowaway;{{Zone photograph|Stowaway}}
 @Docks
 @Stowaway's_Step_·_Docks

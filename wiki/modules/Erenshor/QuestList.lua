@@ -738,6 +738,54 @@ local function journalRow(parent, entry, data, following)
 	return repeats
 end
 
+-- An article may cover several scenes. Keep each destination distinct,
+-- particularly the numbered portals and both sides of Azynthi's Garden.
+local function articleLinks(groups, mode)
+	local title = mw.title.getCurrentTitle().text
+	local links, origins, order = {}, {}, {}
+	for _, group in ipairs(groups) do
+		if group.id:sub(1, 5) == "zone:" and #group.entries > 0 then
+			local zone = Link.resolve("zone", { stablekey = group.id })
+			if zone.page == title then
+				local n = #group.entries
+				local label = n .. (n == 1 and " quest" or " quests")
+				if zone.text ~= title then
+					label = zone.text .. " (" .. n .. ")"
+				elseif mode == "section" then
+					label = "View " .. label .. " in the Quest Journal →"
+				end
+				table.insert(links, "[[Quests#" .. zone.text .. "|" .. label .. "]]")
+				for _, entry in ipairs(group.entries) do
+					if entry.origin and mode == "section" then
+						if not origins[entry.origin] then
+							table.insert(order, entry.origin)
+							origins[entry.origin] = {}
+						end
+						table.insert(
+							origins[entry.origin],
+							Link.render({ kind = "quest", stablekey = entry.key })
+						)
+					end
+				end
+			end
+		end
+	end
+	if #links == 0 then
+		return "[[Quests#By_zone|Quests by zone]]"
+	end
+	if mode == "links" then
+		return table.concat(links, " · ")
+	end
+	local block = mw.html.create("div"):addClass("zg-related")
+	for _, origin in ipairs(order) do
+		local line = block:tag("div")
+		line:tag("strong"):wikitext("From " .. Format.escape(origin) .. " ")
+		line:wikitext(table.concat(origins[origin], " · "))
+	end
+	block:tag("div"):addClass("zg-journal"):wikitext(table.concat(links, " · "))
+	return tostring(block)
+end
+
 function p.journal(frame)
 	local data = mw.loadData("Module:Erenshor/Data/Quests")
 	local pages, used, groups, byArea = {}, {}, {}, {}
@@ -818,6 +866,9 @@ function p.journal(frame)
 	local issue = indexPlaces(groups, byArea, data, frame.args.objectives)
 	if issue then
 		return message(issue)
+	end
+	if frame.args.article == "links" or frame.args.article == "section" then
+		return articleLinks(groups, frame.args.article)
 	end
 	-- Pass the actual journal entries to the directory. A zone is credited only
 	-- for its own section, never for a general raid or unassigned listing.

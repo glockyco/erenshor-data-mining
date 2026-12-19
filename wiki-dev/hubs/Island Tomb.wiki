@@ -23,7 +23,7 @@ __NOTOC__
 </div>
 <h2 id="Quests">Quests</h2>
 For [[The Island Tomb]], ask Timothy about the tomb before leaving the village. Take the stairs into the forest on the eastern side of the island. The quest completes on entering the tomb.
-<div class="zg-journal">[[Quests#Stowaway's Step|Quests on Stowaway's Step →]]</div>
+{{Quest areas|article=section}}
 </div>
 </div>
 </div>

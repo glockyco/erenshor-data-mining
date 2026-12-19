@@ -33,6 +33,6 @@ __NOTOC__
 </div>
 <h2 id="Quests">Quests</h2>
 [[Alyssia Fearnon]] welcomes fellow adventurers to the settlement. She asks for [[A Skeleton Eye for Alyssia Fearnon|a skeleton eye]], while [[Ludo Luxo]] takes [[A Sivakayan Horn for Ludo Luxo|Sivakayan horns]]. Finkle pays for [[Priel Rings for Finkle|rings taken from the Priel]].
-<div class="zg-journal">[[Quests#Hidden Hills|All Hidden Hills quests in the Quest Journal →]]</div>
+{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Hidden}}

@@ -11,9 +11,9 @@ from playwright.sync_api import Page, expect, sync_playwright
 ZONES = {
     "Port_Azure": ("The_outer_wall", 4, 4, 6, "Port_Azure"),
     "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 4, 4, "Stowaway's_Step"),
-    "Island_Tomb": ("Approach_to_Ghost", 1, 2, 1, "Stowaway's_Step"),
+    "Island_Tomb": ("Approach_to_Ghost", 1, 2, 1, "Island_Tomb"),
     "Hidden_Hills": ("The_valley", 3, 3, 3, "Hidden_Hills"),
-    "Glowmere_Grotto": ("Pirate_harbor", 2, 2, 2, None),
+    "Glowmere_Grotto": ("Pirate_harbor", 2, 2, 2, "Glowmere_Grotto"),
 }
 
 
@@ -216,6 +216,7 @@ def journal(page: Page) -> None:
     expect(rows.filter(has_text="The Great Willow's Branch")).to_have_count(1)
     expect(rows.locator(".jr-name").filter(has_text="Bellwain's Lost Letters")).to_have_count(2)
     for area, key, clue in (
+        ("Port_Azure", "hiddencauseintro", "Starts in Old Krakengard"),
         ("The_Bonepits", "clearbonepits", "Starts in Willowwatch Ridge"),
         ("Lost_Cellar", "lostcellarintel", "Aged Interrogation Note"),
         ("Island_Tomb", "islandtomb", "Starts in Stowaway's Step"),
@@ -405,8 +406,9 @@ def explorer(page: Page) -> None:
     expect(root.locator('.rd-pin[data-scene="Glowmere"] a')).to_have_attribute("href", re.compile("/Glowmere_Grotto$"))
     query.fill("Port Azure")
     # Sivakayans in Port Azure Pt. 2 sends players into Vitheo's Rest.
-    expect(root.locator(".rd-pin:visible")).to_have_count(2)
-    for scene in ("Azure", "VitheosEnd"):
+    # Ripper can also assign Secure Port Azure.
+    expect(root.locator(".rd-pin:visible")).to_have_count(3)
+    for scene in ("Azure", "VitheosEnd", "Ripper"):
         expect(root.locator(f'.rd-pin[data-scene="{scene}"]')).to_be_visible()
     query.press("Escape")
     bar.get_by_text("Hide map", exact=True).click()

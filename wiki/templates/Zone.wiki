@@ -5,5 +5,5 @@
     <data source="level"><label>Level</label></data>
     <data source="maplink"><label>Map</label></data>
     <data source="connects"><label>Connects to</label></data>
-    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[Zones|All zones]] · [[Quests#By_zone|Quests by zone]]}}</default></data>
+    <data><label>Browse</label><default>{{#ifeq:{{NAMESPACENUMBER}}|0|[[Zones|All zones]] · {{Quest areas|article=links}}}}</default></data>
 </infobox>{{#ifeq: {{NAMESPACENUMBER}} | 0 | [[Category:Zones]]{{#ifeq: {{{type|}}} | Dungeon | [[Category:Dungeons]]}}}}</includeonly><noinclude>{{Documentation}}</noinclude>

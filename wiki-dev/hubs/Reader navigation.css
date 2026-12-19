@@ -386,3 +386,5 @@
 .jr .jr-context {color:#abdcca;font-size:.94em;margin:.2em 0;}
 .jr .jr-context:empty {display:none;}
 .jr .jr-visit {padding:.6em 0;border-bottom:1px solid rgba(160,144,115,.32);}
+.zone-photos .zg-related {margin-top:.8em;}
+.zone-photos .zg-related strong {margin-right:.5em;}

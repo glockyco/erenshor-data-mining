@@ -7,7 +7,6 @@ __NOTOC__
 |summary='''Glowmere Grotto''' shelters a harbor beneath a ceiling of red rock. From the rooftops the masts stand out against the stone, the ship’s pink sails torn into long strips.
 |context=The harbor still has a [[Ghostly Captain]] and a shipwright. Beyond the docks, flowers grow around [[Bilgerat's Remains]].
 |map=Harbor map
-|quests=
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
@@ -27,5 +26,8 @@ __NOTOC__
 <div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=A view from the pier of a ship with ragged sails.]]<p>The ship at the end of the pier, seen from the waterfront.</p></div>
 </div>
 </div>
+<h2 id="Quests">Quests</h2>
+The [[Ghostly Captain]] carries the seventh page of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].
+{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Glowmere}}

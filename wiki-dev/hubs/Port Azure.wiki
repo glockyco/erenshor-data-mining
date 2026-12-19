@@ -50,6 +50,6 @@ __NOTOC__
 <div>'''Dungeon expeditions'''<p>Hauck wants an [[Aged Interrogation Note]] in [[Intel from the Lost Cellar]]. In [[A Key to Vitheo's Rest]], [[Vethalo Gala]] trades a tomb key for a [[Sivakrux]].</p></div>
 <div>'''Beyond Erenshor'''<p>[[Accessing the Ethereal Planes]] begins at the lighthouse. Cerbantias greets Arcanists, but any class can ask about his expeditions and the hunt.</p></div>
 </div>
-<div class="zg-journal">[[Quests#Port Azure|All Port Azure quests in the Quest Journal →]]</div>
+{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Azure}}
