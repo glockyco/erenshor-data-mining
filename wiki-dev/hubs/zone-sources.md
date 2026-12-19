@@ -41,3 +41,9 @@ Compare the harbor overview with the Ghostly Oracle and Martin the Shipwright ap
 ## Docks
 
 Alice Hewer’s Necklace places Alice under the gazebo, describes the croc and identifies Braided Belt as the reward. Keep the full route in the walkthrough.
+
+### The wreck in the harbor
+
+Both harbor views use hour 6. The ship in the view from the pier is a wreck. The light in the screenshot gives the canvas a pink cast. Check apparent colors against the material before describing the object itself.
+
+In build 27322019, follow the MeshFilter and MeshRenderer references of `SM_Prop_Shipwreck_01_Sails`, `_02_Sails` and `_03_Sails` in `Scenes/Glowmere.unity`. All three renderers use `PolygonPirates_Material_01_A`, with white multiplicative tint, zero emission and an untransformed main texture (`Texture2D/Texture_01_A.png`, GUID `24b9be803cd25f446a4c1968c15d7c5b`). For this export, UV0 is a pair of half floats at byte 28 of each 32-byte vertex. Sample at (u, 1 − v) in the PNG. The sail vertices and triangle centroids all sample RGB (192, 175, 151). This is the base color before scene lighting.

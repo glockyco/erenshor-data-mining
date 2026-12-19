@@ -3,8 +3,8 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=Glowmere
-|alt=A ship with torn sails moored beneath a broad rock ceiling
-|summary='''Glowmere Grotto''' shelters a harbor beneath a ceiling of red rock. From the rooftops the masts stand out against the stone, the ship’s pink sails torn into long strips.
+|alt=Tattered sails above the rooftops of an underground harbor
+|summary='''Glowmere Grotto''' shelters a harbor beneath a ceiling of red rock. Above the rooftops, the morning light catches long strips of canvas hanging from the masts of a wreck.
 |context=The [[Ghostly Captain]] still walks the streets behind the walls. Far from the docks, a pirate in a blue bandanna stands alone among the flowers.
 |map=Harbor map
 |section=Pirate camp
