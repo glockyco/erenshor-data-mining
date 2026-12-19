@@ -78,9 +78,11 @@ def retakes(directory: Path, temp: Path) -> dict[str, Path]:
     return sources | selected
 
 
-def encounter_photos(directory: Path, temp: Path) -> dict[str, Path]:
+def encounter_photos(
+    directory: Path, temp: Path, manifest: Path = Path(__file__).parent / "hubs/encounter-takes.json"
+) -> dict[str, Path]:
     """Reproduce only reviewed frames, even in batches containing unused shots."""
-    batches = json.loads((Path(__file__).parent / "hubs/encounter-takes.json").read_text())
+    batches = json.loads(manifest.read_text())
     sources = {}
     for batch, spec in batches.items():
         scene = spec["scene"]
@@ -92,6 +94,8 @@ def encounter_photos(directory: Path, temp: Path) -> dict[str, Path]:
         selection = []
         for take in spec["takes"]:
             i, view = take["index"], take["view"]
+            if type(i) is not int or not 0 <= i < min(len(plan["views"]), len(results)):
+                raise ValueError(f"Missing encounter frame in {batch}/{i}")
             if plan["views"][i] != view or results[i]["sha256"] != take["sha256"]:
                 raise ValueError(f"Unreviewed encounter frame in {batch}/{i}")
             if results[i]["result"].get("fillLight", 0) != view.get("fillLight", 0):
