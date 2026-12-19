@@ -6,6 +6,36 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_details(browser):
+    for width in (390, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 850}, base_url="http://localhost:8088")
+        for title, directory, anchor in (
+            ("Acceptor", "Enemies", "Acceptor"),
+            ("Tinkles", "Enemies", "Tinkles"),
+            ("Plaxitheris", "Enemies", "Plaxitheris"),
+            ("Alyssia_Fearnon", "NPCs", "Settlement"),
+            ("Thella_Steepleton", "NPCs", "Auction_house"),
+            ("Timothy_Allorn", "NPCs", "Village"),
+        ):
+            page.goto("/index.php/" + title)
+            nav = page.locator(".detail-parent")
+            expect(nav.locator("a").first).to_have_attribute("href", "/index.php/" + directory)
+            jump = nav.locator(".character-jump")
+            expect(jump).to_have_count(1)
+            if width == 390:
+                jump.click()
+                start = page.locator(".character-start")
+                expect(start).to_be_in_viewport()
+                assert start.bounding_box()["y"] >= 40, title
+            else:
+                expect(jump).to_be_hidden()
+            link = page.locator(f'#mw-content-text a[href$="#{anchor}"]').first
+            link.click()
+            expect(page.locator("#" + anchor)).to_be_in_viewport(timeout=15000)
+        page.close()
+    print("PASS character routes")
+
+
 def check_references(browser):
     path = Path(__file__).resolve().parents[1] / "variants/main/erenshor-main.sqlite"
     with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
@@ -135,6 +165,7 @@ def main():
                 expect(direct.locator("#Global_Drops")).to_be_in_viewport()
                 direct.close()
             print("PASS", title, count)
+        check_details(browser)
         check_references(browser)
         browser.close()
 

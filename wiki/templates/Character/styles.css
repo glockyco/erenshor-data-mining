@@ -32,8 +32,30 @@
 
 /* Leave the first facts in view when the infobox stacks above the article. */
 @media screen and (max-width: 600px) {
+    aside.portable-infobox.pi-type-Character {
+        float: none;
+        margin: 0 auto 1em;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
     .pi-type-Character .pi-image-thumbnail {
         height: 190px;
         padding: 6px;
+    }
+}
+
+.detail-parent .character-jump {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+    .detail-parent .character-jump {
+        display: inline-block;
+        margin-left: 1.5em;
+    }
+
+    .character-start {
+        scroll-margin-top: 5em;
     }
 }

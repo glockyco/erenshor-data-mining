@@ -30,5 +30,29 @@
   "Alice Hewer's Necklace": {
     "before": "A croc ate Alice Hewer's necklace and ran off toward the lighthouse.",
     "after": "A croc ate [[Alice Hewer]]'s necklace and ran off toward the lighthouse. Follow the road past the registration office to find [[A Brackish Croc Whelp]]."
+  },
+  "Acceptor": {
+    "before": "Rare spawn inside the Church in front of the Statue of Sivakaya",
+    "after": "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Inside the hidden church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] in front of the statue of Sivakaya. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]].}}"
+  },
+  "Alyssia Fearnon": {
+    "before": "Alyssia is a vendor in [[Hidden Hills]], she is a Druid Merchant. She is the quest giver for {{QuestLink | link=A Skeleton Eye for Alyssia Fearnon}}.",
+    "after": "{{Field note|place=[[Hidden Hills#Settlement|Hidden Hills]]|image=Erenshor Hidden - The settlement.jpg|alt=Timber houses around a glowing blue stone|text=Alyssia sells supplies to [[Druid|Druids]] in the settlement. She needs a {{ItemLink|Skeleton Eye}} for a new spell. Bringing her [[A Skeleton Eye for Alyssia Fearnon|the eye]] earns a point with [[Fernalla's Children#Standing|Fernalla's Children]] and costs one with [[The Children of Sivakaya#Standing|the Children of Sivakaya]].}}"
+  },
+  "Thella Steepleton": {
+    "before": "Thella is an NPC located in [[Port Azure]]. She functions as Port Azure's [[Auction House|auction broker]]. You are able to buy items from other sim players through her.",
+    "after": "{{Field note|place=[[Port Azure#Auction house|Port Azure]]|text=Thella runs the [[Auction House]] in Port Azure. Talk to her to buy from [[Simulated Players|simulated players]] or list your own items for sale. See [[NPCs#Brokers|brokers]] for other locations.}}"
+  },
+  "Timothy Allorn": {
+    "before": "Timothy Allorn is an NPC at the first house when arriving at [[Wickliff]] following the road.",
+    "after": "{{Field note|place=[[Stowaway's Step#Village|Stowaway's Step]]|image=Erenshor Stowaway - Village.jpg|alt=Village paths around the garden plots and well|text=Follow the road into [[Wickliff]]. Timothy is at the first house. Ask him about the tomb to start [[The Island Tomb]].}}"
+  },
+  "Tinkles": {
+    "before": "=Location=",
+    "after": "=Location=\n[[Faerie's Brake#Tinkles|See the spawn point on the map]] · [[Enemy mechanics#Shared spawns|How shared spawns work]]\n"
+  },
+  "Plaxitheris": {
+    "before": "=Location=",
+    "after": "=Location=\n[[Stowaway's Step#Plaxitheris|See the northern cliffs on the map]]\n"
   }
 }

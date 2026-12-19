@@ -1105,6 +1105,26 @@
   } );
   explorer( root, groups, describe, hide, leave );
  }
+ // Character stats stack before the article on phones. Skip empty or metadata-only pages.
+ mw.hook( 'wikipage.content' ).add( $content => {
+  const box = $content.find( '.mw-parser-output > aside.pi-type-Character' )[ 0 ];
+  if ( !box ) return;
+  const nav = box.parentElement.querySelector( ':scope > .detail-parent' );
+  if ( !nav || nav.querySelector( '.character-jump' ) ) return;
+  let start = box.nextElementSibling;
+  while ( start && ( !start.matches( '.zg-note,p,h1,h2,.mw-heading,table.wikitable' ) || !start.textContent.trim() ) ) {
+   start = start.nextElementSibling;
+  }
+  if ( !start ) return;
+  const target = start.querySelector( '.mw-headline[id]' ) || start;
+  if ( !target.id ) target.id = 'Character_article';
+  target.classList.add( 'character-start' );
+  const jump = document.createElement( 'a' );
+  jump.className = 'character-jump';
+  jump.href = '#' + encodeURIComponent( target.id );
+  jump.textContent = target.id === 'Location' ? 'Location ↓' : 'Skip stats ↓';
+  nav.append( jump );
+ } );
  mw.hook( 'wikipage.content' ).add( $content => $content.find( '.rd' ).each( function () {
   if ( this.querySelector( '.rd-tools' ) ) return;
   people( this );
