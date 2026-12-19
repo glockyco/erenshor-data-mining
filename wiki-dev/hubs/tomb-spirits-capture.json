@@ -1,0 +1,35 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Tutorial",
+      "landing": [
+        61,
+        -2,
+        12
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Mourning and the restless spirits",
+          "origin": [
+            65.32340187157678,
+            -0.2999999999999998,
+            -47.67659812842323
+          ],
+          "target": [
+            62,
+            -1.4,
+            -51
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 50,
+          "hour": -1
+        }
+      ]
+    }
+  ]
+}

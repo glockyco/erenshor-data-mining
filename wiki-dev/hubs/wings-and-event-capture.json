@@ -1,0 +1,123 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "ShiveringStep",
+      "landing": [
+        784.0,
+        35.0,
+        650.0
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "The mausoleum",
+          "origin": [
+            784.0,
+            35.0,
+            650.0
+          ],
+          "target": [
+            505.74495985243055,
+            55.15655261145697,
+            511.3035838939525
+          ],
+          "height": 8,
+          "approach": 0,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1
+        },
+        {
+          "label": "Autumn hills",
+          "origin": [
+            555.7449598524306,
+            55.15655261145697,
+            597.9061242723964
+          ],
+          "target": [
+            505.74495985243055,
+            55.15655261145697,
+            511.3035838939525
+          ],
+          "height": 42.0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1
+        }
+      ],
+      "title": "Shivering Step",
+      "build": "27322019"
+    },
+    {
+      "type": "capture_view",
+      "scene": "VitheosEnd",
+      "landing": [
+        261.0,
+        10.600000381469727,
+        322.0
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Hall of pillars",
+          "origin": [
+            168.0,
+            11.0,
+            322.0
+          ],
+          "target": [
+            346.8341977074033,
+            -6.780569659528278,
+            329.8622198558989
+          ],
+          "height": 1.65,
+          "approach": 0,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1
+        },
+        {
+          "label": "The Shrines",
+          "origin": [
+            261.0,
+            10.600000381469727,
+            322.0
+          ],
+          "target": [
+            310.0531921386719,
+            -28.933818817138672,
+            402.3335266113281
+          ],
+          "height": 4,
+          "approach": 18,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1
+        },
+        {
+          "label": "Tomb of Vitheo",
+          "origin": [
+            261.0,
+            10.600000381469727,
+            322.0
+          ],
+          "target": [
+            451.19000244140625,
+            10.319999694824219,
+            323.0199890136719
+          ],
+          "height": 4,
+          "approach": 18,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1
+        }
+      ],
+      "title": "Vitheo's Rest",
+      "build": "27322019"
+    }
+  ]
+}

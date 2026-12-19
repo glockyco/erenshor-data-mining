@@ -1,0 +1,35 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Tutorial",
+      "landing": [
+        110,
+        -8,
+        122
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Behind the hidden door",
+          "origin": [
+            157.34314575050763,
+            -6.3,
+            159.34314575050763
+          ],
+          "target": [
+            163,
+            -7.4,
+            165
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 50,
+          "hour": -1
+        }
+      ]
+    }
+  ]
+}

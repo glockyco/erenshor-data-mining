@@ -1,0 +1,35 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Glowmere",
+      "landing": [
+        471,
+        95,
+        1327
+      ],
+      "sun": true,
+      "views": [
+        {
+          "label": "Walled camp",
+          "origin": [
+            137.0,
+            180,
+            599.0
+          ],
+          "target": [
+            272,
+            77,
+            599
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": 12
+        }
+      ]
+    }
+  ]
+}

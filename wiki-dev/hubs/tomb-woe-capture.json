@@ -1,0 +1,35 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Tutorial",
+      "landing": [
+        64,
+        -2,
+        85
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Woe by candlelight",
+          "origin": [
+            62.05025253169417,
+            -0.6000000000000001,
+            127.05025253169417
+          ],
+          "target": [
+            67,
+            -1.2,
+            132
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": -1
+        }
+      ]
+    }
+  ]
+}

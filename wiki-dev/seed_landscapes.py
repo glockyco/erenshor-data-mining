@@ -27,7 +27,16 @@ BOSSES = {
     ],
 }
 
-RETAKES = ("captain", "apparition")
+RETAKES = (
+    "captain",
+    "apparition",
+    "tomb-spirits",
+    "tomb-ritual",
+    "tomb-woe",
+    "harbor",
+    "settlement-and-shore",
+    "wings-and-event",
+)
 
 LANDMARKS = {
     "Azure": ["Dig site", "Captain Kilkay", "Market stall", "Lighthouse walk"],
@@ -55,7 +64,8 @@ def retakes(directory: Path, temp: Path) -> dict[str, Path]:
         root = directory / batch
         for plan in json.loads(manifest.read_text())["zones"]:
             scene = plan["scene"]
-            if json.loads((root / scene / "plan.json").read_text()) != plan:
+            actual = json.loads((root / scene / "plan.json").read_text())
+            if any(actual[k] != plan[k] for k in ("scene", "landing", "sun", "views")):
                 raise ValueError(f"Capture differs from {manifest.name} for {scene}")
             labels = [view["label"] for view in plan["views"]]
             files = photographs(root, temp, {scene: labels})

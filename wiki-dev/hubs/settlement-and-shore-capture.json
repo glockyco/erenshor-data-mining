@@ -1,0 +1,65 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Glowmere",
+      "landing": [
+        471.0,
+        95.0,
+        1327.0
+      ],
+      "sun": true,
+      "views": [
+        {
+          "label": "Bilgerat among the flowers",
+          "origin": [
+            1203.9429931640625,
+            99.51570587158203,
+            1285.7362060546875
+          ],
+          "target": [
+            1203.9429931640625,
+            98.11570587158204,
+            1295.7362060546875
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 48,
+          "hour": 12
+        }
+      ]
+    },
+    {
+      "type": "capture_view",
+      "scene": "Hidden",
+      "landing": [
+        -103.0,
+        -1.5,
+        56.0
+      ],
+      "sun": true,
+      "views": [
+        {
+          "label": "The settlement",
+          "origin": [
+            -11.227772712707525,
+            7.053184270858765,
+            -54.16904258728027
+          ],
+          "target": [
+            -11.22777271270752,
+            0.05318427085876465,
+            -28.169042587280273
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 48,
+          "hour": 12
+        }
+      ]
+    }
+  ]
+}
