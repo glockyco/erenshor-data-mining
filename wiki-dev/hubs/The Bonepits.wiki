@@ -17,15 +17,15 @@ __NOTOC__
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
 <div id="Zashlyn">[[File:Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg|480px|alt=A robed figure casting a spell between two trees]]<div>
-<div class="zg-name">'''[[Zashlyn Bloodbane]]'''<small>{{Coords|character:zashlyn bloodbane}}</small></div>
+<div class="zg-name">'''[[Zashlyn Bloodbane]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:zashlyn bloodbane}} · {{Coords|character:zashlyn bloodbane}}</small></div>
 <p>Trees grow inside the stone walls of the courtyard. Look for Zashlyn on the flagstones between them, just west of the passage to [[Willowwatch Ridge]].</p>
 </div></div>
 <div id="Captain">[[File:Erenshor Bonepits - Captain and skeleton guards.jpg|480px|alt=The armored Captain faces the passage between two smaller skeletons, with a torch behind him]]<div>
-<div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{Coords|character:skeleton captain}}</small></div>
+<div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:skeleton captain}} · {{Coords|character:skeleton captain}}</small></div>
 <p>At the western end of the pits, look for the torch beside the scattered bones. The captain wears a plumed helmet and stands between two smaller skeletons. The captain carries the first page for [[The Lost Soul]].</p>
 </div></div>
 <div id="The_statue">[[File:Erenshor Bonepits - Apparition at the statue.jpg|480px|alt=A red apparition beside a brazier that lights a winged statue holding a scythe]]<div>
-<div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{Coords|character:an apparation of sivakaya}}</small></div>
+<div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:an apparation of sivakaya}} · {{Coords|character:an apparation of sivakaya}}</small></div>
 <p>Deep in the pits, the apparition stands before a statue of Sivakaya. When it spots you, nearby [[Neophyte Necromancer]]s join the fight.</p>
 </div></div>
 </div>

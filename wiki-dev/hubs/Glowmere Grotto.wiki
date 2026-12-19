@@ -15,11 +15,11 @@ __NOTOC__
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
 <div id="Oracle">[[File:Erenshor Glowmere - Approach to Ghostly Oracle.jpg|480px|alt=A blue figure between two skeletons in a field of flowers]]<div>
-<div class="zg-name">'''[[Ghostly Oracle]]'''<small>{{Coords|character:ghostly oracle}}</small></div>
+<div class="zg-name">'''[[Ghostly Oracle]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:ghostly oracle}} · {{Coords|character:ghostly oracle}}</small></div>
 <p>A patch of flowers grows at the foot of a tree. Look for the blue figure between the skeletons.</p>
 </div></div>
 <div id="Shipwright">[[File:Erenshor Glowmere - Approach to Martin the Shipwright.jpg|480px|alt=A figure in a black hat in front of crates on the waterfront]]<div>
-<div class="zg-name">'''[[Martin the Shipwright]]'''<small>{{Coords|character:martin}}</small></div>
+<div class="zg-name">'''[[Martin the Shipwright]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:martin}} · {{Coords|character:martin}}</small></div>
 <p>Look along the row of crates by the waterfront. Martin wears a black hat and stands near the pier.</p>
 </div></div>
 </div>

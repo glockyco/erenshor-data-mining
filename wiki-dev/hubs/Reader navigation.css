@@ -285,6 +285,7 @@
 .zone-photos p {margin:0;}
 .zone-photos .zg-view img,.zone-photos .zone-shots img {display:block;width:100%;height:auto;}
 .zone-photos .zg-view img {border:1px solid #85703d;box-sizing:border-box;}
+.zone-photos .zg-facts {margin-bottom:.55em;color:#d9cfba;font-size:.92em;}
 .zone-photos .zg-intro {line-height:1.55;}
 .zone-photos .zg-intro p + p,.zone-photos > p + p {margin-top:.7em;}
 .zone-photos .zg-voice {margin:.85em 0 0;padding-left:.9em;border-left:2px solid #aa8b46;font:italic 1.14em/1.4 Georgia,serif;color:#f7e7c2;}

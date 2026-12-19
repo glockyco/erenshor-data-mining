@@ -15,7 +15,7 @@ local function range(a, b)
 end
 
 -- Count identities once even when the roster lists multiple placements.
-local function counts(row, roster, explorer)
+local function identities(roster)
 	local tiers = { boss = {}, elite = {} }
 	for _, spawn in ipairs(roster or {}) do
 		local set = tiers[spawn.tier]
@@ -23,6 +23,11 @@ local function counts(row, roster, explorer)
 			set[spawn.character] = true
 		end
 	end
+	return tiers
+end
+
+local function counts(row, roster, explorer)
+	local tiers = identities(roster)
 	for _, tier in ipairs({ "boss", "elite" }) do
 		local names = {}
 		for id in pairs(tiers[tier]) do
@@ -141,6 +146,56 @@ local function navigation(frame, scene, settings)
 	return tostring(root)
 end
 
+local function levelText(s, cell)
+	if s.levelMin then
+		local text = range(s.levelMin, s.levelMax)
+		if s.scalingCount > 0 then
+			return text .. (cell and "<small> + scaling</small>" or " + scaling")
+		end
+		return text
+	end
+	return s.hostileCount == 0 and "None" or "Scaling"
+end
+
+function p.facts(frame)
+	local key = "zone:" .. string.lower(frame.args[1])
+	local roster = mw.loadData("Module:Erenshor/Data/ZoneRosters")[key]
+	if frame.args[2] then
+		local low, high
+		for _, row in ipairs(roster or {}) do
+			if row.character == frame.args[2] and row.tier == "boss" then
+				if row.scales then
+					return "Scaling"
+				end
+				low = math.min(low or row.levelMin, row.levelMin)
+				high = math.max(high or row.levelMax, row.levelMax)
+			end
+		end
+		assert(low, "Unknown boss in " .. key .. ": " .. frame.args[2])
+		return "Level " .. range(low, high)
+	end
+	for _, s in ipairs(mw.loadData("Module:Erenshor/Data/Zones")[key] or {}) do
+		if s.type == "summary" then
+			if key == "zone:azure" or key == "zone:ripper" then
+				return "Settlement"
+			end
+			local parts = { s.zoneType }
+			if s.hostileCount > 0 then
+				table.insert(parts, "Enemy levels " .. levelText(s))
+			end
+			local count = 0
+			for _ in pairs(identities(roster).boss) do
+				count = count + 1
+			end
+			if count > 0 then
+				table.insert(parts, count .. (count == 1 and " boss" or " bosses"))
+			end
+			return table.concat(parts, " · ")
+		end
+	end
+	error("Unknown scene " .. key)
+end
+
 function p.render(frame)
 	local args = frame:getParent().args
 	local explorer = args.explorer == "yes"
@@ -227,14 +282,7 @@ function p.render(frame)
 				name:tag("small"):wikitext(" " .. mw.text.nowiki(config.note))
 			end
 			local level = row:tag("td"):attr("data-sort-value", s.levelMin or 999)
-			level:wikitext(
-				s.levelMin and range(s.levelMin, s.levelMax)
-					or s.hostileCount == 0 and "None"
-					or "Scaling"
-			)
-			if s.levelMin and s.scalingCount > 0 then
-				level:tag("small"):wikitext(" + scaling")
-			end
+			level:wikitext(levelText(s, true))
 			if explorer then
 				local n = quests == "" and 0 or #mw.text.split(quests, "\n", true)
 				local cell = row:tag("td"):addClass("ex-quests"):attr("data-sort-value", n)

@@ -48,7 +48,8 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Repeated landmark on {title}")
         expect(root.locator(".zone-shots a.new")).to_have_count(0)
         if area:
-            expect(root.locator('a[href*="Quests#' + area + '"]')).to_have_count(1)
+            expect(root.locator('.zg-facts a[href*="Quests#' + area + '"]')).to_have_count(1)
+            expect(root.locator(".zg-facts a")).to_have_text(re.compile(r"^\d+ quests?$"))
         expect(root.locator(".lm-layout a.new")).to_have_count(0)
         expect(root.locator(".lm-pin a")).to_have_count(n + exits)
         expect(root.locator(".lm-map img")).to_have_count(1)

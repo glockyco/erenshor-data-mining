@@ -17,7 +17,7 @@ __NOTOC__
 <div class="zg-places">
 <div class="zone-shots zg-encounters">
 <div id="Failed_Cremation">[[File:Erenshor Tutorial - Approach to Failed Cremation.jpg|480px|alt=Flames along a patterned floor under a stone arch]]<div>
-<div class="zg-name">'''[[Failed Cremation]]'''<small>{{Coords|character:failed cremation}}</small></div>
+<div class="zg-name">'''[[Failed Cremation]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:failed cremation}} · {{Coords|character:failed cremation}}</small></div>
 <p>Flames mark the approach to the arch. The passages marked A and B both lead back to [[Stowaway's Step]].</p>
 </div></div>
 </div>
