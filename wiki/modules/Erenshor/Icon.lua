@@ -48,9 +48,14 @@ function Icon.render(frame, args)
 			:css("bottom", inset)
 			:css("left", inset)
 	end
-	local art = root:tag("span")
-		:addClass("erenshor-icon-art")
-		:wikitext("[[File:" .. file .. "|" .. options .. "]]")
+	local art = root:tag("span"):addClass("erenshor-icon-art")
+	-- The Journal keeps a native text link and enhances it only when in view.
+	if args.defer == true then
+		root:addClass("erenshor-icon--deferred")
+		art:attr("data-image", file)
+	else
+		art:wikitext("[[File:" .. file .. "|" .. options .. "]]")
+	end
 	if border > 0 then
 		art:css("top", border .. "px")
 			:css("left", border .. "px")

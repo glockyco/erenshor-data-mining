@@ -81,6 +81,8 @@ FILES = {
     "Template:Character/styles.css": WIKI / "templates/Character/styles.css",
     "Template:Character": WIKI / "templates/Character.wiki",
     "Template:Item": WIKI / "templates/Item.wiki",
+    "Module:Erenshor/Icon": WIKI / "modules/Erenshor/Icon.lua",
+    "Module:Erenshor/Link": WIKI / "modules/Erenshor/Link.lua",
     "Module:Erenshor/QuestList": WIKI / "modules/Erenshor/QuestList.lua",
     "Quests": HUBS / "Quests.wiki",
     "Classes": HUBS / "Classes.wiki",

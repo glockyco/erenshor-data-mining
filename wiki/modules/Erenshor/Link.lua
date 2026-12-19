@@ -395,6 +395,7 @@ local function renderResolved(kind, args, result)
 			imageLink = Icon.render(mw.getCurrentFrame(), {
 				file = image,
 				kind = "item",
+				defer = args.deferIcon == true,
 				alt = text,
 				size = 24,
 				link = page,

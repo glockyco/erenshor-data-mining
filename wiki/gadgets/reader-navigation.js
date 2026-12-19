@@ -101,27 +101,7 @@
    }
    return { card, home: card.parentNode, name, details, hint, fields };
   } );
-  if ( window.IntersectionObserver ) {
-   const observer = new IntersectionObserver( changes => {
-    const images = new Map();
-    for ( const change of changes ) {
-     if ( !change.isIntersecting ) continue;
-     const card = change.target;
-     observer.unobserve( card );
-     const art = card.firstElementChild;
-     if ( !images.has( card.dataset.image ) ) images.set( card.dataset.image, [] );
-     images.get( card.dataset.image ).push( art );
-     if ( images.size === 24 ) {
-      loadThumbnails( new Map( images ) );
-      images.clear();
-     }
-    }
-    if ( images.size ) loadThumbnails( images );
-   }, { rootMargin: '150px' } );
-   for ( const entry of entries ) {
-    if ( entry.card.dataset.image ) observer.observe( entry.card );
-   }
-  }
+  observeImages( list.querySelectorAll( '.people-card[data-image]' ), card => card.firstElementChild );
   const empty = document.createElement( 'p' );
   empty.textContent = 'No matches. Try a shorter name or reset the filters.';
   list.before( empty );
@@ -208,6 +188,28 @@
  function normalize( text ) {
   return text.toLowerCase().replace( /['’]/g, '' ).replace( /[^a-z0-9]+/g, ' ' ).trim();
  }
+ function observeImages( sources, target ) {
+  if ( window.IntersectionObserver ) {
+   const observer = new IntersectionObserver( changes => {
+    const images = new Map();
+    for ( const change of changes ) {
+     if ( !change.isIntersecting ) continue;
+     const source = change.target;
+     observer.unobserve( source );
+     const art = target( source );
+     const name = source.dataset.image.replace( /_/g, ' ' );
+     if ( !images.has( name ) ) images.set( name, [] );
+     images.get( name ).push( art );
+     if ( images.size === 24 ) {
+      loadThumbnails( new Map( images ) );
+      images.clear();
+     }
+    }
+    if ( images.size ) loadThumbnails( images );
+   }, { rootMargin: '150px' } );
+   for ( const source of sources ) observer.observe( source );
+  }
+ }
  const thumbnails = new Map();
  function loadThumbnails( images ) {
   const missing = Array.from( images.keys() ).filter( name => !thumbnails.has( name ) );
@@ -235,7 +237,12 @@
    const img = new Image();
    img.alt = '';
    img.className = 'ex-portrait';
-   img.onload = () => targets.forEach( art => art.replaceChildren( img.cloneNode() ) );
+   img.onload = () => targets.forEach( art => {
+    art.replaceChildren( img.cloneNode() );
+    if ( art.classList.contains( 'erenshor-icon-art' ) ) {
+     art.parentNode.classList.remove( 'erenshor-icon--pending' );
+    }
+   } );
    img.src = thumbnails.get( name );
   }
  }
@@ -331,6 +338,17 @@
   if ( !areas || !root.querySelector( '.jr-info' ) ) return;
   const ui = tools( root, areas, 'Quest, character, item or reward' );
   ui.bar.classList.add( 'jr-tools' );
+  if ( window.IntersectionObserver ) {
+   const icons = root.querySelectorAll( '.erenshor-icon--deferred .erenshor-icon-art[data-image]' );
+   for ( const art of icons ) {
+    const icon = art.parentNode;
+    const link = icon.parentNode.querySelector( 'a' );
+    if ( !link ) continue;
+    link.prepend( icon, ' ' );
+    icon.classList.replace( 'erenshor-icon--deferred', 'erenshor-icon--pending' );
+   }
+   observeImages( icons, art => art );
+  }
   const suggest = suggestions( ui.query );
   const region = document.createElement( 'select' );
   region.setAttribute( 'aria-label', 'Browse an area' );

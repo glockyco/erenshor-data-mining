@@ -300,6 +300,7 @@ def journal(page: Page) -> None:
     outcomes(page, ".jr-row", ".jr-reward")
     panels = page.locator(".jr-panel:visible")
     expect(panels).to_have_count(0)
+    expect(page.locator(".jr-row .erenshor-icon-art img")).to_have_count(0)
     # Check parsed markup before relying on native deferral. The prefetch distance
     # depends on the engine, connection and viewport, so avoid a fixed request count.
     images = page.locator(".jr-row img")
@@ -447,6 +448,11 @@ def journeys(page: Page, width: int) -> None:
     page.locator(".jr-tools input[type=search]").press("Escape")
     reward = page.locator(".jr-row:visible").filter(has_text="Alice Hewer").first
     expect(reward).to_contain_text("Braided Belt")
+    belt = reward.locator('.jr-reward a[title="Braided Belt"]')
+    expect(belt.locator(".erenshor-icon img")).to_be_visible(timeout=12000)
+    belt.focus()
+    expect(page.locator("#erenshor-tooltip[data-state=ready]")).to_be_visible(timeout=12000)
+    belt.blur()
     reward.locator(".jr-name a").first.click()
     expect(page.locator("aside.portable-infobox").first).to_contain_text("All quests")
     parent = page.locator(".detail-parent a")
@@ -679,6 +685,9 @@ def main(port: int) -> None:
             expect(plain.locator(".zg-resident:visible")).to_have_count(INHABITANTS[title])
         plain.goto("/index.php/Quests")
         expect(plain.locator(".jr-row")).to_have_count(201)
+        belt = plain.locator('.jr-reward a[title="Braided Belt"]').first
+        expect(belt).to_be_visible()
+        expect(belt).to_have_attribute("href", re.compile("/Braided_Belt$"))
         visit = plain.locator('.jr-panel[data-area="The Bonepits"] .jr-visit[data-quest="quest:clearbonepits"]')
         expect(visit.locator("a")).to_have_text("Clearing the Bonepits")
         expect(visit).to_contain_text("Ritual Stone")

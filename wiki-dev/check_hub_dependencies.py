@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import re
 
 import httpx
@@ -37,6 +38,9 @@ def audit(client: httpx.Client, titles: list[str]) -> None:
         if 'class="pi-image-thumbnail"' in data["text"]:
             for name in re.findall(r"^\|screenshot=([^|\n{}]+)$", data["wikitext"], re.M):
                 optional.setdefault("File:" + name.strip().replace("_", " "), set()).add(title)
+        # On-demand images are deliberately absent from the parser's file list.
+        for image in re.findall(r'data-image="([^"]+)"', data["text"]):
+            images.setdefault("File:" + html.unescape(image).replace("_", " "), set()).add(title)
         for image in data["images"]:
             images.setdefault("File:" + image.replace("_", " "), set()).add(title)
         if 'class="error' in data["text"] or 'class="erenshor-missing-data' in data["text"]:

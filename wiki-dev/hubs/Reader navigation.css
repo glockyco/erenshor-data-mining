@@ -484,3 +484,6 @@
  .rd-people .rd-tools {position:sticky;top:0;z-index:10;background:#202021;padding:.6em 0;gap:.45em;}
 }
 .rd-people .people-card small:last-child:not(:empty) {color:#b5eee5;}
+
+.jr .erenshor-icon--deferred {display:none;}
+.jr .erenshor-icon--pending {visibility:hidden;}

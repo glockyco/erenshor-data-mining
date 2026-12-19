@@ -8,15 +8,15 @@ local function message(text)
 	return '<span class="erenshor-missing-data">' .. mw.text.nowiki(text) .. "</span>" .. CATEGORY
 end
 
-local function entity(kind, reference)
+local function entity(kind, reference, deferIcon)
 	if reference.page then
-		return Link.render({ kind = kind, stablekey = reference.key })
+		return Link.render({ kind = kind, stablekey = reference.key, deferIcon = deferIcon })
 	end
 	return Format.escape(reference.name)
 end
 
-local function item(reference, quantity)
-	return tostring(quantity) .. " x " .. entity("item", reference)
+local function item(reference, quantity, deferIcon)
+	return tostring(quantity) .. " x " .. entity("item", reference, deferIcon)
 end
 
 local function sourceOption(row, data)
@@ -184,7 +184,10 @@ local function rewards(variant, completion, concise)
 		table.insert(text, tostring(gold) .. " gold")
 	end
 	if ref then
-		table.insert(text, concise and qty == 1 and entity("item", ref) or item(ref, qty))
+		table.insert(
+			text,
+			concise and qty == 1 and entity("item", ref, true) or item(ref, qty, concise)
+		)
 	end
 	return #text > 0 and table.concat(text, ", ")
 		or (concise and "—" or "No experience, gold, or item reward.")
@@ -472,7 +475,7 @@ local function journalItems(rows, variant)
 	for _, slot in ipairs(list) do
 		table.insert(
 			text,
-			(slot.count > 1 and slot.count .. " × " or "") .. entity("item", slot.item)
+			(slot.count > 1 and slot.count .. " × " or "") .. entity("item", slot.item, true)
 		)
 	end
 	return table.concat(text, ", ")
@@ -496,7 +499,7 @@ local function actionText(route, items)
 		shout = "Shout to ",
 		partial_turnin = "Start a turn-in with ",
 	}
-	local target = entity(route.sourceKind, route.source)
+	local target = entity(route.sourceKind, route.source, true)
 	if route.method ~= "item_turnin" then
 		return (verbs[route.method] or "") .. target
 	end
@@ -652,7 +655,7 @@ local function journalRow(parent, entry, data, following)
 			local items = journalItems(rows, variant)
 			local shown = false
 			if variant.unlocksItem then
-				append(unlocks, entity("item", variant.unlocksItem))
+				append(unlocks, entity("item", variant.unlocksItem, true))
 			end
 			for _, r in ipairs(#actions > 0 and actions or finishes) do
 				if r.method == "item_turnin" then
