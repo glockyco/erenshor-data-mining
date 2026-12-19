@@ -231,6 +231,16 @@ def journeys(page: Page, width: int) -> None:
     expect(page.locator(".ex-tools")).to_be_visible()
     page.locator(".rd-nav a").filter(has_text="Dungeons").click()
     expect(page.locator("#Dungeons")).to_be_in_viewport()
+    page.locator('tr[data-scene="Stowaway"] .rd-label a').first.click()
+    article = page.locator("#mw-content-text")
+    article.get_by_role("link", name="her necklace", exact=True).click()
+    for title in ("Alice Hewer", "Stowaway's Step"):
+        article.locator(f'a[title="{title}"]:visible').first.click()
+        expect(page.locator("#firstHeading")).to_have_text(title)
+    article.locator("#Plaxitheris .zg-name a").first.click()
+    article.locator('a[title="Eye of Plaxitheris"]:visible').first.click()
+    expect(page.locator("#firstHeading")).to_have_text("Eye of Plaxitheris")
+    expect(article.locator('a[title="Plaxitheris"]').first).to_be_visible()
     page.goto("/index.php/Classes")
     controls = page.locator(".eh-controls")
     for title in ("Bard", "Reaver"):
