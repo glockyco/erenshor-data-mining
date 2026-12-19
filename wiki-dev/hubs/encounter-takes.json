@@ -1,0 +1,616 @@
+{
+  "entry": {
+    "scene": "VitheosEnd",
+    "landing": [
+      261.0,
+      10.600000381469727,
+      322.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The Crypt Guardian",
+          "origin": [
+            245.908,
+            13.817,
+            322.719
+          ],
+          "target": [
+            255.908,
+            12.317,
+            322.719
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 36,
+          "hour": -1,
+          "fillLight": 0
+        },
+        "sha256": "d3f4506a1f0c6f8376e034afb24f7554260fbf5b917efcb50d424e7415dd8eb1"
+      }
+    ]
+  },
+  "pamia": {
+    "scene": "VitheosEnd",
+    "landing": [
+      312.05,
+      -28.23,
+      402.33
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Pamia the Coward",
+          "origin": [
+            305.353,
+            -25.534,
+            402.334
+          ],
+          "target": [
+            310.053,
+            -26.684,
+            402.334
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 56,
+          "hour": -1,
+          "fillLight": 1
+        },
+        "sha256": "103ac42a7b8f288991370e89462ab57e585d84e0c17b44f1e69408078086572a"
+      }
+    ]
+  },
+  "oarik": {
+    "scene": "VitheosEnd",
+    "landing": [
+      435.17,
+      -28.23,
+      401.96
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Oarik the Failure",
+          "origin": [
+            437.871,
+            -25.434,
+            401.957
+          ],
+          "target": [
+            433.171,
+            -26.584,
+            401.957
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 56,
+          "hour": -1,
+          "fillLight": 1
+        },
+        "sha256": "4ab60a86818d892da6fa8b8492e1ace23e970cd02eb05fc1fd24475a035a0a5f"
+      }
+    ]
+  },
+  "balaste": {
+    "scene": "VitheosEnd",
+    "landing": [
+      491.41,
+      -10.73,
+      492.57
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Balaste the Fallen",
+          "origin": [
+            497.415,
+            -8.434,
+            492.571
+          ],
+          "target": [
+            489.415,
+            -9.634,
+            492.571
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 51,
+          "hour": -1
+        },
+        "sha256": "5df1a1c740353328bb243719a7c57b803952225f60348804b891f36a6731fbb8"
+      }
+    ]
+  },
+  "elwio": {
+    "scene": "VitheosEnd",
+    "landing": [
+      249.1,
+      1.27,
+      107.5
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Elwio the Traitor",
+          "origin": [
+            247.101,
+            3.166,
+            113.499
+          ],
+          "target": [
+            247.101,
+            2.266,
+            107.499
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 45,
+          "hour": -1,
+          "fillLight": 0.4
+        },
+        "sha256": "c4a8275aa2dd44a3a1034ff1c294159fd5af39c7d8a11b65468d7e133d5f2971"
+      }
+    ]
+  },
+  "nazura": {
+    "scene": "VitheosEnd",
+    "landing": [
+      333.02,
+      1.27,
+      123.29
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Nazura the Traitor",
+          "origin": [
+            337.085,
+            3.216,
+            126.795
+          ],
+          "target": [
+            331.023,
+            2.166,
+            123.295
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 39,
+          "hour": -1,
+          "fillLight": 0.5
+        },
+        "sha256": "a149443c2caaf2f3dc4d7688d64d672093ca2c77a45b0eb067738d3af5471889"
+      }
+    ]
+  },
+  "abomination": {
+    "scene": "VitheosEnd",
+    "landing": [
+      288.5,
+      1.27,
+      175.67
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The Abomination",
+          "origin": [
+            286.5,
+            7.271,
+            193.67
+          ],
+          "target": [
+            286.5,
+            4.571,
+            175.67
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 44,
+          "hour": -1,
+          "fillLight": 0
+        },
+        "sha256": "ae25255160725977855ced61a9a45c3d5e4bcc2c6c7d0780a77bcecdc41d1e1d"
+      }
+    ]
+  },
+  "apparition": {
+    "scene": "VitheosEnd",
+    "landing": [
+      453.19,
+      11.02,
+      323.02
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Apparition of Vitheo",
+          "origin": [
+            443.19,
+            13.32,
+            323.02
+          ],
+          "target": [
+            451.19,
+            12.12,
+            323.02
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 42,
+          "hour": -1
+        },
+        "sha256": "c2a11517302575218315f5b6c82ba168c7f319f05e021b891cd4951b3bc5e1f7"
+      }
+    ]
+  },
+  "ilyth": {
+    "scene": "VitheosEnd",
+    "landing": [
+      174.4,
+      26.23,
+      368.87
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Darkwarden Ilyth",
+          "origin": [
+            169.395,
+            28.33,
+            363.67
+          ],
+          "target": [
+            172.395,
+            27.630000000000003,
+            368.866
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 49,
+          "hour": -1,
+          "fillLight": 2
+        },
+        "sha256": "b1b9add1b4eaadcd00b6743e07dd2a1119cbf7bab847c2f3394d96e24082c734"
+      }
+    ]
+  },
+  "grove": {
+    "scene": "PlaneOfFernalla",
+    "landing": [
+      41.0,
+      22.0,
+      25.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Arbor",
+          "origin": [
+            255.85,
+            33.223,
+            309.78
+          ],
+          "target": [
+            287.85,
+            30.663,
+            309.78
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 45,
+          "hour": -1
+        },
+        "sha256": "8894ead51b4a5018c06563d4771f36fa0bbfa25959cb5016c80ce4d858211728"
+      },
+      {
+        "index": 1,
+        "view": {
+          "label": "Jinx",
+          "origin": [
+            508.732,
+            36.512,
+            620.828
+          ],
+          "target": [
+            521.46,
+            35.072,
+            608.1
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 33,
+          "hour": -1
+        },
+        "sha256": "0c61abba3ddbe8c252b965bff2d68eeb226e59fcbf1ddc4fbb173bce22017741"
+      }
+    ]
+  },
+  "plane": {
+    "scene": "PlaneOfFernalla",
+    "landing": [
+      41.0,
+      22.0,
+      25.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 2,
+        "view": {
+          "label": "Fernallan High Priest",
+          "origin": [
+            338.015,
+            43.34,
+            1261.115
+          ],
+          "target": [
+            356.4,
+            39.44,
+            1279.5
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 45,
+          "hour": -1
+        },
+        "sha256": "5e43c58164ca40cd0f9b1e00ac017b1439d787f40217f2bad8de328ed7089c84"
+      },
+      {
+        "index": 4,
+        "view": {
+          "label": "Xjeris",
+          "origin": [
+            1748.6,
+            11.78,
+            444.98
+          ],
+          "target": [
+            1724.6,
+            8.18,
+            444.98
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 43,
+          "hour": -1
+        },
+        "sha256": "1c1ec33475a10cf5e7ae7ece43b713993fde951c031f47b326d11cb57cee4184"
+      },
+      {
+        "index": 5,
+        "view": {
+          "label": "Fernalla",
+          "origin": [
+            1644.78,
+            190.551,
+            1601.66
+          ],
+          "target": [
+            1674.78,
+            186.051,
+            1601.66
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 42,
+          "hour": -1
+        },
+        "sha256": "7ca61eaaf60dbc110d91a9cf3fa6d5223375988b5eca10de1ee9776303af2086"
+      }
+    ]
+  },
+  "sprinkles": {
+    "scene": "PlaneOfFernalla",
+    "landing": [
+      41.0,
+      22.0,
+      25.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Sprinkles",
+          "origin": [
+            1110.2,
+            32.65,
+            1151.79
+          ],
+          "target": [
+            1123.2,
+            30.7,
+            1151.79
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 50,
+          "hour": -1,
+          "fillLight": 0
+        },
+        "sha256": "7004c96a34ce8a33721b3a5e71f5a8f077713a7a6a4ec5df2df0dc7877927e66"
+      }
+    ]
+  },
+  "mephallo": {
+    "scene": "ShiveringStep",
+    "landing": [
+      784.0,
+      35.0,
+      650.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Mephallo",
+          "origin": [
+            508.938,
+            71.169,
+            1013.42
+          ],
+          "target": [
+            508.938,
+            68.769,
+            997.42
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 49,
+          "hour": -1
+        },
+        "sha256": "83e068c4778c38c14bb7f381019a39ac3729c2f48938c12ab39c1d5a8ba448f2"
+      }
+    ]
+  },
+  "lighthouse": {
+    "scene": "ShiveringStep",
+    "landing": [
+      784.0,
+      35.0,
+      650.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Ghost of Plaxitheris",
+          "origin": [
+            337.958,
+            82.627,
+            582.372
+          ],
+          "target": [
+            318.958,
+            81.107,
+            582.372
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": -1
+        },
+        "sha256": "c797397976299a26ec4fcc7365b156bce0a6fdd663faf75adf56711886d4e8dc"
+      },
+      {
+        "index": 1,
+        "view": {
+          "label": "Nightmare",
+          "origin": [
+            208.712,
+            55.609,
+            362.753
+          ],
+          "target": [
+            208.712,
+            55.049,
+            355.753
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 40,
+          "hour": -1
+        },
+        "sha256": "a64bb5cd1544b16bf71a79d5a4d8c7201573d6867397d86c6e7818f490de27c2"
+      },
+      {
+        "index": 2,
+        "view": {
+          "label": "Kio the Darkbringer",
+          "origin": [
+            760.36,
+            42.247,
+            654.8
+          ],
+          "target": [
+            781.36,
+            40.567,
+            654.8
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 46,
+          "hour": -1
+        },
+        "sha256": "e0fad1daba7eb53f15f0e2f6d52b058c2e7119ffa05701dc037aa69c6ddae9d2"
+      }
+    ]
+  },
+  "fearantula": {
+    "scene": "ShiveringStep",
+    "landing": [
+      784.0,
+      35.0,
+      650.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Fearantula",
+          "origin": [
+            598.18,
+            90.72,
+            443.582
+          ],
+          "target": [
+            598.18,
+            74.72,
+            450.582
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1,
+          "fillLight": 2
+        },
+        "sha256": "372989d7e57e9817c4a829886539369bf62901a6df7905c9b0501d070cfee659"
+      }
+    ]
+  }
+}

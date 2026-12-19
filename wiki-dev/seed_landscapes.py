@@ -72,6 +72,35 @@ def retakes(directory: Path, temp: Path) -> dict[str, Path]:
             if len(files) != len(labels) or sources.keys() & files.keys():
                 raise ValueError(f"Duplicate retake filenames in {batch}")
             sources.update(files)
+    selected = encounter_photos(directory / "encounters", temp)
+    if sources.keys() & selected.keys():
+        raise ValueError("Duplicate encounter filename")
+    return sources | selected
+
+
+def encounter_photos(directory: Path, temp: Path) -> dict[str, Path]:
+    """Reproduce only reviewed frames, even in batches containing unused shots."""
+    batches = json.loads((Path(__file__).parent / "hubs/encounter-takes.json").read_text())
+    sources = {}
+    for batch, spec in batches.items():
+        scene = spec["scene"]
+        folder = directory / batch / scene
+        plan = json.loads((folder / "plan.json").read_text())
+        results = [json.loads(line) for line in (folder / "result.jsonl").read_text().splitlines()]
+        if any(plan[k] != spec[k] for k in ("scene", "landing", "sun")):
+            raise ValueError(f"Unexpected scene settings for {batch}")
+        selection = []
+        for take in spec["takes"]:
+            i, view = take["index"], take["view"]
+            if plan["views"][i] != view or results[i]["sha256"] != take["sha256"]:
+                raise ValueError(f"Unreviewed encounter frame in {batch}/{i}")
+            if results[i]["result"].get("fillLight", 0) != view.get("fillLight", 0):
+                raise ValueError(f"Lighting mismatch in {batch}/{i}")
+            selection.append((i, view["label"]))
+        files = selected_photos(directory / batch, temp, {scene: selection})
+        if len(files) != len(selection) or sources.keys() & files.keys():
+            raise ValueError(f"Repeated encounter in {batch}")
+        sources.update(files)
     return sources
 
 
@@ -81,8 +110,12 @@ def seed(directory: Path, port: int, photos: dict[str, list[str]] | None = PILOT
 
 
 def photographs(directory: Path, temp: Path, photos: dict[str, list[str]] | None) -> dict[str, Path]:
-    sources = {}
     batches = FIELD if photos is None else {k: list(enumerate(v)) for k, v in photos.items()}
+    return selected_photos(directory, temp, batches)
+
+
+def selected_photos(directory: Path, temp: Path, batches: dict[str, list[tuple[int, str]]]) -> dict[str, Path]:
+    sources = {}
     for scene, selection in batches.items():
         folder = directory / scene
         plan = json.loads((folder / "plan.json").read_text())
