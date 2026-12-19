@@ -6,7 +6,7 @@
 {{#if:{{{quote|}}}|<div class="zg-voice">“{{{quote}}}” <small>— {{{speaker}}}</small></div>}}
 </div>
 </div>
-<div class="zg-nav"><span>[[#Gallery|{{{map}}}]]</span>{{#if:{{{section|}}}|<span>[[#{{{section}}}|{{{section}}}]]</span>}}{{#if:{{{quests|yes}}}|<span>[[#Quests|Quests]]</span>}}<span>[https://erenshor.compendiums.org/map?sel=zone%3A{{{scene}}} Interactive map]</span></div>
+<div class="zg-nav">{{#if:{{{map|}}}|<span>[[#Gallery|{{{map}}}]]</span>}}{{#if:{{{section|}}}|<span>[[#{{{section}}}|{{{section}}}]]</span>}}{{#if:{{{quests|yes}}}|<span>[[#Quests|Quests]]</span>}}<span>[https://erenshor.compendiums.org/map?sel=zone%3A{{{scene}}} Interactive map]</span></div>
 {{#ifeq:{{NAMESPACENUMBER}}|0|[[Category:Zones]]}}</includeonly><noinclude>
-Use this opening for photographed zones with Reader navigation/styles.css. Supply the scene key, alt text, a summary of the location, a second paragraph of local context and a map label. An optional section names an article heading, such as Island bosses. For a short in-game quotation supply both quote and speaker. Keep rumors attributed. Use an empty quests parameter when there is no Quests section. Link only to existing Journal areas.
+Use this opening for photographed zones with Reader navigation/styles.css. Supply the scene key, alt text, a summary of the location, a second paragraph of local context and, only when the page includes an annotated Gallery, a map label. An optional section names an article heading, such as Island bosses. For a short in-game quotation supply both quote and speaker. Keep rumors attributed. Use an empty quests parameter when there is no Quests section. Link only to existing Journal areas.
 </noinclude>

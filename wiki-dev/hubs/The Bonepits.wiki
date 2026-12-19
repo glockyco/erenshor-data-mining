@@ -1,0 +1,22 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Bonepits
+|alt=Two skeletons guard the steps to a torchlit stone doorway
+|summary='''The Bonepits''' connect [[Hidden Hills]] and [[Willowwatch Ridge]]. Two skeletons stand watch at the foot of a broad stone staircase.
+|context=[[William Cardigo]] and his companions pass through on their supply runs. Lately, William has been wondering what keeps sending the undead out of the pits.
+|quote=They call it The Bonepits. It's the fastest way to the Hidden Hills settlement. We pass through now and again for supplies.
+|speaker=William Cardigo
+|section=The statue
+}}
+<h2 id="The_statue">The statue</h2>
+Deep in the pits, [[An Apparition of Sivakaya|a glowing red apparition]] stands before a statue of Sivakaya. When it spots an intruder, the nearby [[Neophyte Necromancer]]s join the fight. The apparition always drops a [[Ritual Stone]].
+<h2 id="Quests">Quests</h2>
+For [[Clearing the Bonepits]], take the stone back to William on Willowwatch Ridge. He gives you a [[Sivakrux]], which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
+
+Skeletons here can also drop the eye [[Alyssia Fearnon]] wants in Hidden Hills. For [[The Lost Soul]], look for the first page on a Skeleton Captain.
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Bonepits}}
+[[Category:Dungeons]]

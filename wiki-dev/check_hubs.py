@@ -28,6 +28,10 @@ def layout(page: Page, title: str) -> None:
         )
         if duplicates:
             raise AssertionError(f"Duplicate bookmarks on {title}: {duplicates}")
+    if title == "The_Bonepits":
+        expect(root.locator('.zg-view img[src*="Skeleton_guards"]')).to_be_visible()
+        expect(root.locator('.zg-nav a[href="#Gallery"], .zone-photos a.new, .zone-links a.new')).to_have_count(0)
+        expect(root.locator('.zg-journal a[href$="#The_Bonepits"]')).to_be_visible()
     if title in ZONES:
         primary, n, exits, destinations, area = ZONES[title]
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
@@ -468,6 +472,7 @@ def main(port: int) -> None:
             "Azynthian_Lute",
             "Armorer_Nell",
             *ZONES,
+            "The_Bonepits",
             "Dazzle",
             "Arcane_Recovery",
             "Alice_Hewer's_Necklace",

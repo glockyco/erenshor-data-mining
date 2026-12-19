@@ -29,6 +29,7 @@ FILES = {
     "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
     "Island Tomb": HUBS / "Island Tomb.wiki",
+    "The Bonepits": HUBS / "The Bonepits.wiki",
     "Hidden Hills": HUBS / "Hidden Hills.wiki",
     "Glowmere Grotto": HUBS / "Glowmere Grotto.wiki",
     "Port Azure": HUBS / "Port Azure.wiki",
