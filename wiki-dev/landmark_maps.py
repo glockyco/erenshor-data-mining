@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / "src/maps"
 # Left, top, right, bottom in the interactive map's north-up projection.
 BOUNDS = {
+    "ShiveringStep": (215, 8, 1180, 770),
+    "VitheosEnd": (-550, 48, -92, 604),
+    "PlaneOfFernalla": (-1980, -70, 95, 1810),
     "Bonepits": (-366, -482, 16, -115),
     "Azure": (-482, -420, -24, 27),
     "Stowaway": (248, 72, 948, 780),
@@ -20,6 +23,9 @@ BOUNDS = {
     "Glowmere": (400, -620, 1980, 743),
 }
 ALT = {
+    "ShiveringStep": "Shivering Step, the island paths and the crossing to Mephallo",
+    "VitheosEnd": "The Shrines, the northern halls, the tomb and the separate lighthouse passage",
+    "PlaneOfFernalla": "The willow, the circular pool and six raid encounters",
     "Bonepits": "The Bonepits, between Hidden Hills and Willowwatch Ridge",
     "Azure": "Port Azure city center",
     "Stowaway": "Stowaway's Step island",
@@ -39,6 +45,19 @@ def rotation(db: sqlite3.Connection, scene: str) -> tuple[float, float]:
 # Roles describe a stop regardless of whether it has a photograph.
 # A place can also use a character as its coordinate anchor.
 BOSS_STOPS = {
+    "ShiveringStep": {"#Mephallo", "#Ghost_of_Plaxitheris", "#Fearantula", "#Nightmare", "#Kio"},
+    "VitheosEnd": {
+        "#Darkwarden_Ilyth",
+        "#Apparition_of_Vitheo",
+        "#Elwio_the_Traitor",
+        "#The_Abomination",
+        "#Oarik_the_Failure",
+        "#Balaste_the_Fallen",
+        "#Nazura_the_Traitor",
+        "#Pamia_the_Coward",
+        "#The_Crypt_Guardian",
+    },
+    "PlaneOfFernalla": {"#Xjeris", "#Fernalla", "#Jinx", "#Arbor", "#Sprinkles", "#Fernallan_High_Priest"},
     "Bonepits": {"#Zashlyn", "#Captain", "#The_statue"},
     "Stowaway": {"#Vevillo_Polter", "#Plaxitheris"},
     "Tutorial": {"#Failed_Cremation", "#Mourning", "#Woe", "#Wyland"},
@@ -47,6 +66,43 @@ BOSS_STOPS = {
 }
 
 POINTS = {
+    "ShiveringStep": [
+        ("Mephallo", "character:phantasmal demon", "#Mephallo", ""),
+        ("Ghost of Plaxitheris", "character:ghost of plaxitheris", "#Ghost_of_Plaxitheris", ""),
+        ("Fearantula", "character:fearantula", "#Fearantula", "left"),
+        ("Nightmare", "character:nightmare", "#Nightmare", ""),
+        ("Kio the Darkbringer", "character:endkio", "#Kio", "right"),
+        ("Stowaway's Step", "zoneline:shiveringstep:stowaway:592.45:37.22:671.89", "Stowaway's Step", ""),
+        ("Shivering Tomb", "zoneline:shiveringstep:shiveringtomb:431.94:-5.02:286.87", "Shivering Tomb", ""),
+        ("Shivering Tomb", "zoneline:shiveringstep:shiveringtomb2:809.72:19.36:645.26", "Shivering Tomb", "left"),
+    ],
+    "VitheosEnd": [
+        ("The Crypt Guardian", "character:crypt guardian", "#The_Crypt_Guardian", "right"),
+        ("Pamia the Coward", "character:pamia the cursed 1", "#Pamia_the_Coward", ""),
+        ("Oarik the Failure", "character:oarik the cursed", "#Oarik_the_Failure", ""),
+        ("Balaste the Fallen", "character:balaste the cursed", "#Balaste_the_Fallen", ""),
+        ("Elwio the Traitor", "character:elwio the traitor", "#Elwio_the_Traitor", "right"),
+        ("Nazura the Traitor", "character:nazura the cursed", "#Nazura_the_Traitor", "left"),
+        ("The Abomination", "character:the abomination:vitheosend:286.50:0.57:175.67", "#The_Abomination", "down"),
+        ("Apparition of Vitheo", "character:remains of vitheo", "#Apparition_of_Vitheo", ""),
+        ("Darkwarden Ilyth", "character:darkwarden ilyth", "#Darkwarden_Ilyth", ""),
+        ("Port Azure", "zoneline:vitheosend:azure:174.44:37.42:543.56", "Port Azure", ""),
+        ("Port Azure", "zoneline:vitheosend:azure:152.23:22.52:322.85", "Port Azure", "right"),
+        (
+            "Blooming Sepulcher",
+            "zoneline:vitheosend:bloomingsepulcher:272.84:13.52:322.73",
+            "Blooming Sepulcher",
+            "left",
+        ),
+    ],
+    "PlaneOfFernalla": [
+        ("Arbor", "character:arbor", "#Arbor", "left"),
+        ("Jinx", "character:jinx2", "#Jinx", ""),
+        ("Fernallan High Priest", "character:fernallan high priest", "#Fernallan_High_Priest", ""),
+        ("Sprinkles", "character:sprinkles", "#Sprinkles", ""),
+        ("Xjeris", "character:jeris", "#Xjeris", ""),
+        ("Fernalla, Goddess of Nature", "character:goddess fernalla", "#Fernalla", ""),
+    ],
     "Bonepits": [
         ("Zashlyn Bloodbane", "character:zashlyn bloodbane", "#Zashlyn", ""),
         ("Skeleton Captain", "character:skeleton captain", "#Captain", ""),

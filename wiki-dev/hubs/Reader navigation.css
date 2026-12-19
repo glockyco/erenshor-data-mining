@@ -399,3 +399,7 @@
 @media (max-width:760px) {
  .zone-photos .zg-aside,.zone-photos .zg-related > div:not(.zg-journal) {grid-template-columns:1fr;gap:.3em;}
 }
+
+.zone-photos .zg-aside + .zg-aside {margin-top:1.3em;}
+.zone-photos .zg-aside p + b {display:block;margin-top:.7em;}
+.zone-photos .zg-phases img {display:block;width:100%;height:auto;margin-bottom:.6em;}

@@ -1,0 +1,42 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=ShiveringStep
+|alt=An autumn path winds past trees in the red light of the island
+|summary='''Shivering Step''' is a Halloween version of [[Stowaway's Step]]. The paths are familiar, but the lighthouse burns a different color. Even the grass has secrets, if the [[Curator]] is to be believed.
+|context=The [[Crypt Keeper]] carries the [[Shivering Key (Halloween Event)|Shivering Key]]. Use it on the mausoleum door on Stowaway’s Step.
+|map=Island map
+|section=Island phases
+|quote=The nightmares are too much. It's the light. Kio keeps it that way.
+|speaker=[[Crankles]]
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|ShiveringStep}}
+<p>These encounters span all three phases. The two tomb entrances lead to different versions of [[Shivering Tomb]]. Look for [[Dream]] inside the tomb.</p>
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters">
+{{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|text=[[Jack]] warns that Mephallo hides in the sky. The illusory bridge near the [[Bridgekeeper]] leads across.}}
+{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|text=The beast haunts the same cliffs where [[Plaxitheris]] lives on the ordinary island.}}
+{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|text=Climb the hill where Wickliff would stand. Fearantula carries the [[Blue Burnstone]].}}
+{{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|text=Return to the ruins where you met the [[Harbinger]] to find Nightmare.}}
+{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|text=After the lighthouse turns blue, Kio appears outside the tomb. The beam heals him when it passes over him.}}
+</div>
+</div>
+</div>
+<h2 id="Island_phases">Island phases</h2>
+<div class="zg-quests zg-phases">
+<div>[[File:Shivering Step Phase 1.png|480px|alt=Annotated map of the island on arrival]]'''On arrival'''<p>Use this map until [[Kio the Light Keeper]] gives you the [[Shivering Torch]].</p></div>
+<div>[[File:Shivering Step Phase 2.png|480px|alt=Annotated map after receiving the Shivering Torch]]'''With the torch'''<p>Light the Warming Flame and use the [[Blue Burnstone]] at the lighthouse.</p></div>
+<div>[[File:Shivering Step Phase 3.png|480px|alt=Annotated map after the lighthouse turns blue]]'''Blue lighthouse'''<p>Use this map once the flame has turned blue.</p></div>
+</div>
+<h2>Inhabitants</h2>
+The island is also home to [[Daggerlegs]], [[Shadow of Sleep]], [[Fright]], [[Gasper]] and [[Shiverman]]. Among its residents are [[The Hider]], [[Enterprising Spirit]], [[Sockets]], [[Rumors]], [[Cackles]], [[Founder]], [[Skelunker]], [[Outgrown Terror]], [[Bridgekeeper]], [[Harbinger]] and [[Gatekeeper]].
+<h2 id="Quests">Quests</h2>
+For [[Stand, Angel!]], look for Kio the Darkbringer. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island’s puzzles.
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=ShiveringStep}}
+[[Category:Shivering Step]]

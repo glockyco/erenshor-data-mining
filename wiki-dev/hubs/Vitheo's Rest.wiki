@@ -1,0 +1,52 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=VitheosEnd
+|alt=Pillars flank the torchlit entrance hall
+|summary='''Vitheo's Rest''' lies beneath [[Port Azure]]. At the back of the entrance hall, a passage leads to [[Blooming Sepulcher]]. The dead still guard the deeper wings.
+|context=The main entrance is behind a hidden wall near the docks. [[Vethalo Gala]] trades a [[Sivakrux]] for [[A Key to Vitheo's Rest|a key]]. [[Aareth Graveblade]] carries a spare. The lighthouse has a separate entrance.
+|map=Dungeon map
+|section=Wing keys
+|quote=You shall not defile this place!
+|speaker=[[The Crypt Guardian]]
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|VitheosEnd}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters">
+{{Zone encounter|scene=VitheosEnd|id=The_Crypt_Guardian|name=The Crypt Guardian|key=character:crypt guardian|text=The guardian waits in the entry chamber. Defeating it is part of [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]].}}
+{{Zone encounter|scene=VitheosEnd|id=Pamia_the_Coward|name=Pamia the Coward|key=character:pamia the cursed 1|text=Pamia stands at the eastern end of the lower passage in the Shrines.}}
+{{Zone encounter|scene=VitheosEnd|id=Oarik_the_Failure|name=Oarik the Failure|key=character:oarik the cursed|text=Oarik is west of Pamia, on the same level.}}
+{{Zone encounter|scene=VitheosEnd|id=Balaste_the_Fallen|name=Balaste the Fallen|key=character:balaste the cursed|text=Balaste waits higher up, at the southwestern end of the Shrines.}}
+{{Zone encounter|scene=VitheosEnd|id=Elwio_the_Traitor|name=Elwio the Traitor|key=character:elwio the traitor|text=Elwio guards the eastern side of the Traitor's Halls.}}
+{{Zone encounter|scene=VitheosEnd|id=Nazura_the_Traitor|name=Nazura the Traitor|key=character:nazura the cursed|text=Nazura stands across the halls to the west of Elwio.}}
+{{Zone encounter|scene=VitheosEnd|id=The_Abomination|name=The Abomination|key=character:the abomination:vitheosend:286.50:0.57:175.67|text=Complete [[The Life Flame]] and [[The Dark Flame]] to summon the Abomination. It carries the [[Key to Vitheo's Tomb]].}}
+{{Zone encounter|scene=VitheosEnd|id=Apparition_of_Vitheo|name=Apparition of Vitheo|key=character:remains of vitheo|text=Past the locked door, the apparition greets challengers with “Ah, a duel for the ages!”}}
+{{Zone encounter|scene=VitheosEnd|id=Darkwarden_Ilyth|name=Darkwarden Ilyth|key=character:darkwarden ilyth|text=Use the separate lighthouse entrance in Port Azure. Ilyth carries the note from Eldoth for [[Sivakayans in Port Azure]].}}
+</div>
+</div>
+</div>
+<h2 id="Wing_keys">Wing keys</h2>
+<p>The map looks down through several levels. The passage under the lighthouse runs beside the main halls. It has no entrance from inside them.</p>
+<div class="zg-aside">[[File:Erenshor VitheosEnd - The Shrines.jpg|720px|alt=A red carpet between white orbs leads to an illuminated shrine]]<div>
+'''The Shrines'''
+<p>Begin [[A Dying Wish (Quest)#Part_Two|part two of A Dying Wish]] in Blooming Sepulcher for the [[Shrines Key]]. [[Vithean Remains]], [[Vithean Elite]]s and [[Vithean Blademaster]]s guard these passages.</p>
+'''Traitor's Halls'''
+<p>Part three grants the [[Key to Traitor's Halls]]. Look for the [[Cursed Vithean Conspirer]], [[Vithean Betrayer]] and [[Cursed Vithean Traitor]]. Part four leads to the two flames needed for the Abomination.</p>
+</div></div>
+<div class="zg-aside">[[File:Erenshor VitheosEnd - Tomb of Vitheo.jpg|720px|alt=A blue circle on the floor before a violet light in the tomb]]<div>
+'''Vitheo's Tomb'''
+<p>Use the key from the Abomination to reach the [[Vithean Immortal]] and [[Verdant Energy]].</p>
+'''Under the lighthouse'''
+<p>The [[Port Azure Lighthouse Key]] opens this wing from the city. Inside, [[Sivakayan Unhallowed]] guard the approach to Ilyth.</p>
+</div></div>
+<h2 id="Quests">Quests</h2>
+[[Sivakayans in Port Azure]] and the first part of [[Ripper's Questline]] both award the lighthouse key. The passphrase for [[Styria Olafur]] is ''Shadowtide''.
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=VitheosEnd}}
+[[Category:Vitheo's Rest]]
+[[Category:Port Azure]]

@@ -1,0 +1,33 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=PlaneOfFernalla
+|alt=The great willow rising above the plane
+|summary=The '''Plane of the Willow''' is a [[Raids|raid]] in the realm of [[Fernalla, Goddess of Nature|Fernalla]]. The willow towers above a forest of red and violet trees. A round pool lies to the east of its roots.
+|context=A [[Rune of The Willow]] opens the portal in [[Reliquary Hall]]. See the [[Raid Unlocking Walkthrough|raid unlocking walkthrough]] for the steps leading up to the crossing.
+|map=Raid map
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|PlaneOfFernalla}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters">
+{{Zone encounter|scene=PlaneOfFernalla|id=Arbor|name=Arbor|key=character:arbor|text=The approach to the willow passes Arbor. Look for the [[Treant Eye Shield]] among its drops.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Jinx|name=Jinx|key=character:jinx2|text=“You cannot pass,” Jinx warns. The path continues south from Arbor toward the great tree.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Fernallan_High_Priest|name=Fernallan High Priest|key=character:fernallan high priest|text=The priest stands south of Jinx, near the circular pool.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Sprinkles|name=Sprinkles|key=character:sprinkles|text=West of the priest, look among the roots of the willow.}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Xjeris|name=Xjeris|key=character:jeris|text=Xjeris occupies the northwestern side of the plane and can drop an [[Ethereal Shell]].}}
+{{Zone encounter|scene=PlaneOfFernalla|id=Fernalla|name=Fernalla, Goddess of Nature|key=character:goddess fernalla|text=The climb ends high above the other encounters. Fernalla can drop [[Fernalla's Paintbrush]] as well as a [[Platinum Statue: Fernalla]].}}
+</div>
+</div>
+</div>
+<h2>Inhabitants</h2>
+[[Fernallan High Guard]]s and [[Fernallan Planar Guard]]s share the plane with [[Azynthian Corruptor]]s. The wildlife includes [[Planar Cobra]]s, [[Planar Crawler]]s, [[Planar Faerie]]s, [[Planar Fungus]], [[Planar Grizzly|grizzlies]], [[Planar Minotaur|minotaurs]] and [[Planar Wolf|wolves]].
+<h2 id="Quests">Quests</h2>
+Fishing here can turn up one of the two strange artifacts sought in [[The Lost Soul Pt. 3]].
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=PlaneOfFernalla}}
+[[Category:Plane of the Willow]]

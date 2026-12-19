@@ -8,8 +8,11 @@ import re
 from check_hub_dependencies import ROUTE
 from playwright.sync_api import Page, expect, sync_playwright
 
-# Primary image, photo links, exits, distinct destinations, Journal area.
+# Primary image, numbered entries, exits, distinct destinations, Journal area.
 ZONES = {
+    "Plane_of_the_Willow": ("The_great_willow", 6, 0, 0, "Plane_of_the_Willow"),
+    "Vitheo's_Rest": ("Hall_of_pillars", 9, 3, 2, "Vitheo's_Rest"),
+    "Shivering_Step": ("Autumn_hills", 5, 3, 2, "Shivering_Step"),
     "The_Bonepits": ("Skeleton_guards", 3, 2, 2, "The_Bonepits"),
     "Port_Azure": ("The_outer_wall", 4, 5, 6, "Port_Azure"),
     "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 6, 4, "Stowaway's_Step"),
@@ -34,7 +37,9 @@ def layout(page: Page, title: str) -> None:
         primary, n, exits, destinations, area = ZONES[title]
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
         expect(root.locator(".zone-links a.new, .zone-photos a.new")).to_have_count(0)
-        expect(root.locator(".zg-voice small")).to_have_count(int(title != "Glowmere_Grotto"))
+        expect(root.locator(".zg-voice small")).to_have_count(
+            int(title not in {"Glowmere_Grotto", "Plane_of_the_Willow"})
+        )
         expect(root.locator(".zg-journal a")).to_have_count(int(area is not None))
         for anchor in root.locator('.zg-nav a[href^="#"]').all():
             target_id = anchor.get_attribute("href")
@@ -44,7 +49,11 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Unexpected connections for {title}: {neighbors}")
         photos = root.locator('.zone-shots a[href*="File:"] img')
         expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
-        photo_count = n - int(title == "Island_Tomb")
+        photo_count = {"Island_Tomb": 4, "Plane_of_the_Willow": 0, "Vitheo's_Rest": 0, "Shivering_Step": 0}.get(
+            title, n
+        )
+        if title == "Shivering_Step":
+            expect(root.locator(".zg-phases img")).to_have_count(3)
         expect(photos).to_have_count(photo_count)
         if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != photo_count:
             raise AssertionError(f"Repeated landmark on {title}")
@@ -64,6 +73,9 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
         expect(root.locator("#Gallery")).to_have_count(1)
         expected_bosses = {
+            "Plane_of_the_Willow": list("123456"),
+            "Vitheo's_Rest": list("123456789"),
+            "Shivering_Step": list("12345"),
             "The_Bonepits": ["1", "2", "3"],
             "Port_Azure": [],
             "Stowaway's_Step": ["3", "4"],
@@ -79,7 +91,11 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator(".zg-encounters small")).to_have_count(len(expected_bosses))
         for badge in root.locator(".zg-encounters small").all():
             expect(badge).to_have_text(re.compile(r"^Level \d+(?:\u2013\d+)? · X -?\d+, Z -?\d+$"))
-        expect(root.locator(".lm-key strong")).to_have_text([*headings, "Entrances"])
+        if exits:
+            headings.append("Entrances")
+        expect(root.locator(".lm-key strong")).to_have_text(headings)
+        if expected_bosses:
+            expect(root.locator(".zg-facts")).to_contain_text(f"{len(expected_bosses)} bosses")
         expect(root.locator(".lm-key .lm-boss span")).to_have_text(expected_bosses)
         expect(root.locator(".lm-pin.lm-boss")).to_have_count(len(expected_bosses))
         badges = root.evaluate("""root => {

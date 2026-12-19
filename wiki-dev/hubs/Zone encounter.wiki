@@ -1,0 +1,6 @@
+<includeonly><div id="{{{id}}}">{{#if:{{{image|}}}|[[File:{{{image}}}|480px|alt={{{alt}}}]]}}<div>
+<div class="zg-name">'''[[{{{name}}}]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|{{{scene}}}|{{{key}}}}} · {{Coords|{{{key}}}}}</small></div>
+<p>{{{text}}}</p>
+</div></div></includeonly><noinclude>
+Use one per numbered boss inside a zone-shots zg-encounters block, in map order. Supply scene, id (the map target without #), name (the article title), key (the roster character key) and text. Optional image takes a filename without File and requires alt. Describe patrols or summoning conditions explicitly. Never type a level or a map number by hand.
+</noinclude>

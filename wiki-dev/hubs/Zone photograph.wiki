@@ -6,5 +6,7 @@
 |Glowmere=Erenshor Glowmere - Pirate harbor.jpg
 |Bonepits=Erenshor Bonepits - Skeleton guards.jpg
 |PlaneOfFernalla=Erenshor PlaneOfFernalla - The great willow.jpg
+|ShiveringStep=Erenshor ShiveringStep - Autumn hills.jpg
+|VitheosEnd=Erenshor VitheosEnd - Hall of pillars.jpg
 |#default={{{2|}}}
 }}</includeonly><noinclude>Returns the selected photograph for a case-sensitive map scene key. The optional second argument is the fallback file name. Use the same key as the interactive map.</noinclude>

@@ -170,7 +170,7 @@ Rottenfoot Sashes for Alitho Echeswer
 Ripper's Insignia Badges
 Wolf Meat for Fredrick
 Bear Meat for Fredrick
-|zone:vitheosend;Vitheos Rest.png
+|zone:vitheosend;{{Zone photograph|VitheosEnd}}
 The Dark Flame
 The Life Flame
 |zone:duskenlight;Duskenlight Coast.png
@@ -228,7 +228,7 @@ Wishlan's Hope (Quest)
 @Azynthi.27s_Garden
 The Riftstone
 Awakening Azynthi
-|zone:shiveringstep;Shivering Steps.png
+|zone:shiveringstep;{{Zone photograph|ShiveringStep}}
 The Curator
 The Bridgekeeper
 The Harbinger
@@ -276,7 +276,7 @@ A Hidden Cause
 |zone:shiveringtomb;Erenshor ShiveringTomb overview.jpg
 |zone:shiveringtomb2;Erenshor ShiveringTomb2 map.png
 |zone:planeofsoluna;Solunas Plane.png
-|zone:planeoffernalla;Fernallas Plane.png
+|zone:planeoffernalla;{{Zone photograph|PlaneOfFernalla}}
 |other;Quests.png
 }}</includeonly><noinclude>
 [[Quests]] and [[Zones]] share these area assignments. Edit this list once for the Journal, Explorer and zone articles. Use <code><nowiki>{{Quest areas}}</nowiki></code> for the Journal or <code><nowiki>{{Quest areas|directory=yes}}</nowiki></code> for the zone directory.
