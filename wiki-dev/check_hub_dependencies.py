@@ -7,6 +7,7 @@ import html
 import re
 
 import httpx
+import standing
 from preview_hubs import DEFINITION, FILES, PASSAGES, call, registration
 
 ROUTE = (
@@ -79,7 +80,9 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8088)
     parser.add_argument("titles", nargs="*")
     args = parser.parse_args()
-    defaults = [name for name in FILES if not name.startswith(("Template:", "MediaWiki:", "Module:"))]
+    defaults = sorted(standing.ARTICLES) + [
+        name for name in FILES if not name.startswith(("Template:", "MediaWiki:", "Module:"))
+    ]
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
         audit(
             client,

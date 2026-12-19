@@ -8,12 +8,14 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+import standing
 from check_quest_areas import validate as validate_quest_areas
 from import_pages import csrf_token, login
 from landmark_maps import template as landmark_template
 
 from erenshor.application.wiki_interface.gadgets import load_gadget_spec, render_definition_lines
 from erenshor.application.wiki_lua.explorer import explorer_data
+from erenshor.application.wiki_lua.lua_writer import module_text
 from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.zones import ZoneRepository
 
@@ -37,6 +39,8 @@ REDIRECTS = {
     )
 }
 FILES = {
+    "Module:Erenshor/Standing": HUBS / "Standing.lua",
+    "Template:Faction standing": HUBS / "Faction standing.wiki",
     "Global drops": HUBS / "Global drops.wiki",
     "Factions": HUBS / "Factions.wiki",
     "NPCs": HUBS / "NPCs.wiki",
@@ -184,7 +188,7 @@ def save(path: Path, state: dict[str, Any]) -> None:
 
 
 def run(client: httpx.Client, path: Path, mode: str) -> None:
-    titles = [EXPLORER, LANDMARKS, *FILES, *PASSAGES, *REDIRECTS, DEFINITION]
+    titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, *REDIRECTS, DEFINITION]
     pages = []
     for start in range(0, len(titles), 50):
         pages.extend(
@@ -205,7 +209,11 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
         for title in titles:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
-            if title == LANDMARKS:
+            if title == standing.DATA:
+                new = module_text(standing.load(ROOT / "variants/main/erenshor-main.sqlite"))
+            elif title in standing.ARTICLES:
+                new = standing.article(old)
+            elif title == LANDMARKS:
                 new = landmark_template()
             elif title in PASSAGES:
                 before, after = PASSAGES[title]["before"], PASSAGES[title]["after"]

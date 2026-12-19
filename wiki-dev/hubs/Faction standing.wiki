@@ -1,0 +1,3 @@
+<includeonly><templatestyles src="Reader navigation/styles.css" />{{#invoke:Erenshor/Standing|render}}</includeonly><noinclude>
+Use <code><nowiki>{{Faction standing}}</nowiki></code> beneath the Standing heading on a faction page. The current article title selects the faction. Values are changes per completion or credited death. When an article covers multiple eligible variants, only changes common to those variants are shown.
+</noinclude>
