@@ -13,7 +13,7 @@ __NOTOC__
 |section=Island bosses
 }}
 <div id="Gallery" class="zg-guide">
-<div class="zg-chart">
+<div id="Zone_Map" class="zg-chart">
 {{Zone landmarks|Stowaway}}
 {{Community map|file=Stowaways Step.jpg|title=Community island map|detail=Follow the roads from the pier through the village to the cliffs.}}
 </div>

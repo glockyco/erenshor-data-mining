@@ -12,7 +12,7 @@ __NOTOC__
 |map=Tomb map
 }}
 <div id="Gallery" class="zg-guide">
-<div class="zg-chart">
+<div id="Dungeon_Map" class="zg-chart">
 {{Zone landmarks|Tutorial}}
 </div>
 <div class="zg-places">

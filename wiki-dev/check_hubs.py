@@ -136,6 +136,9 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator(".lm-map .lm-north")).to_have_count(1)
         expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
         expect(root.locator("#Gallery")).to_have_count(1)
+        legacy = {"Stowaway's_Step": "Zone_Map", "Island_Tomb": "Dungeon_Map"}.get(title)
+        if legacy:
+            expect(root.locator(f"#{legacy} .lm-map")).to_have_count(1)
         expected_bosses = {
             "Faerie's_Brake": list("123"),
             "Blacksalt_Strand": list("2345"),
