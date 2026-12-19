@@ -25,3 +25,19 @@ ORDER BY d.dialog_index;
 - Foreman Hauck 1–3 reports the collapse secondhand. The Reliquary Guard 0–2 describes the missing plans and the haunting rumor. Keep those claims attributed.
 - Breena Carpenter 0 describes making furniture from blueprints. Cerbantias Flameward 0–3 describes the expeditions. Thella Steepleton 0 identifies her as a broker, confirmed by `auction_house_brokers`. Isaac Salaman and Parmalee Gemlyn have Fishing and Jewelry vendor descriptions. Aphis Anglevas 0–1 explains why the Stormcallers practice outside the walls.
 - Intel from the Lost Cellar and A Key to Vitheo's Rest cover the note and tomb key. The boss names belong to Undercity and VitheosEnd in the spawn export, not Azure.
+
+## Hidden Hills
+
+Check Finkle Maplebottom’s banker greeting and subsequent dialogue in `character_dialogs` (indices 0–2). The quotation comes from the later exchange. Gort’s Copper Sword and the lieutenants’ drops are possible rewards. Keep drop rates in the generated articles.
+
+## Island Tomb
+
+Use scene `Tutorial` for the interior. Timothy Allorn describes the approach from Wickliff on Stowaway’s Step. Stalzo’s greeting supplies the interior quotation. The quest starts on the island, so its Journal link should return there. An interior photograph does not establish the entrance.
+
+## Glowmere Grotto
+
+Compare the harbor overview with the Ghostly Oracle and Martin the Shipwright approaches. Check the torn sails and the roofline visually. Confirm character names against the Glowmere roster. Keep the introduction descriptive unless a specific line of dialogue adds something. Leave the local quest jump empty while the Journal has no corresponding section.
+
+## Docks
+
+Alice Hewer’s Necklace places Alice under the gazebo, describes the croc and identifies Braided Belt as the reward. Keep the full route in the walkthrough.

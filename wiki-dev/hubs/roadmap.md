@@ -23,3 +23,14 @@ The Explorer index now belongs to the Lua export. Its placement in the generated
 The area picker and the complete list serve different reading tasks. Keep By zone (#By_zone) and All quests (#List_of_Quests) prominent. Drop the three category shortcuts. Existing event and raid fragments still work. Both views use the same rendered rows, filters and search. Confirm the full 202 listings in the pilot snapshot survive reload and Reset. Count listings dynamically after export changes.
 
 Following Alice Hewer’s Necklace to Braided Belt exposed a malformed outer condition in the item infobox. Assert that the rendered result has no raw parser expression as well as a usable link. Purge representative transclusions after a template update.
+
+## Review checkpoint
+
+- Explorer now uses one type filter shared with the legend. Locate moves focus to the marker. Each marker opens its article. Keep off-map links below the artwork. In the reviewed export 41 positions and seven additional links account for 48 rows. Verify dark marker backgrounds after updating styles and scripts together.
+- The six selected overviews are available locally. The five illustrated articles now include the Tomb, Hills and Grotto. Keep variable marker counts, a north indicator and a shared tooltip layout. Review the dark terrain margins around Glowmere and the new approach photographs before requesting another batch. Pilot filenames and selection order are recorded in seed_landscapes.py. Retain the matching capture directories separately.
+- The desktop and phone checks follow the island through Alice’s quest and character back to the island, then Plaxitheris to Eye of Plaxitheris. A separate path follows the Journal to Braided Belt and the Items search. Static navigation also passes. Keep contributor equipment guides outside this work.
+- The local signed-in section editors opened for Zones, Quests and Stowaway’s Step without saving. The parity sample covers seven pages and 24 targets. It cannot certify every skin state. The final preview plan contained no remaining edits.
+
+## Next review
+
+Check the five articles against current editor versions and compare the pictures side by side. Keep the current files until the corresponding decisions are recorded. Review packed marker groups on a physical phone, signed-in mobile editing, parser budgets and a rollback rehearsal on a disposable mirror before public rollout. Keep quest step photos pending an approved entrance view. Archive the base data-backed wiki specification before the zone conversion. No production deployment is part of this preview.
