@@ -21,6 +21,11 @@ def main() -> None:
                 group.locator(".mw-collapsible-toggle").tap()
                 expect(content).to_be_visible()
             expect(root.locator(".zg-resident:visible")).to_have_count(INHABITANTS[title])
+            for group in root.locator(".zg-residents").all():
+                if group.locator(".zg-resident").count() > 1:
+                    tracks = group.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")
+                    if len(tracks) != 2:
+                        raise AssertionError(f"Expected two resident columns on {title}, got {tracks}")
             for image in root.locator("img").all():
                 image.scroll_into_view_if_needed()
                 expect(image).to_have_js_property("complete", True)

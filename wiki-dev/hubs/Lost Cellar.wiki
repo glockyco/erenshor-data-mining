@@ -17,7 +17,7 @@ __NOTOC__
 <p id="Dungeon_Map">[[:File:LostCellarMap.jpg|View the community map]]</p>
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters">
+<div class="zone-shots zg-encounters zg-wide-shots">
 {{Zone encounter|scene=Undercity|id=Spark_Royal|name=Spark Royal|key=character:spark royal|image=Erenshor Undercity - Spark Royal.jpg|alt=Blue beetle in a rock tunnel|text=Look for blue legs in the northern tunnels. The Spark Queen is farther west.}}
 {{Zone encounter|scene=Undercity|id=Spark_Queen|name=Spark Queen|key=character:spark queen|image=Erenshor Undercity - Spark Queen.jpg|alt=Beetle with pink markings in the tunnel|text=Look for pink markings along the western bend of the tunnels.}}
 {{Zone encounter|scene=Undercity|id=Spectral_Torturer|name=Spectral Torturer|key=character:torturer|image=Erenshor Undercity - Torturer.jpg|alt=Figures beside a rack in a vaulted stone room|text=The torturer carries the fourth page for [[The Lost Soul]].}}

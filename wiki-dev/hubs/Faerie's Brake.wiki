@@ -17,7 +17,7 @@ __NOTOC__
 <p id="Zone_Map">[[:File:FaeriesBrakeMap.jpg|View the community map]]</p>
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters">
+<div class="zone-shots zg-encounters zg-wide-shots">
 {{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt.jpg|alt=A skeleton by a smoking fire|text=Look for the fire near the western road. Bassalt greets intruders with a hiss.}}
 {{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw.jpg|alt=A bear in a clearing between the trees|text=The bear sometimes appears in the northwest. Look here for the Weathered Chain in [[Grizzlepaw's Chain]].}}
 {{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles hovering above purple grass beneath giant mushrooms|text=Search among the giant mushrooms in the northeast. Tinkles is a rare sight even here.}}
