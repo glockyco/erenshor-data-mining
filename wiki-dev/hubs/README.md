@@ -11,8 +11,8 @@ Use the repository development environment and run from the project root. Start 
 The full preview needs a coherent game export (including Links, Zones and Quests), the shared modules and templates, the wiki.gg skin approximation and the original wiki files. Include zone maps and thumbnails, class icons, item icons and the articles used by `check_hubs.py`. Use the wiki-dev mirror workflow for missing public revisions and files, preserving attribution. Never overwrite local drafts with a bulk refresh.
 
 ```sh
-# Supply the three capture directories described under Zone article photographs.
-python wiki-dev/seed_hub_assets.py --pilot "$PILOT" --landmarks "$LANDMARKS" --field "$FIELD"
+# Supply the four capture directories described under Zone article photographs.
+python wiki-dev/seed_hub_assets.py --pilot "$PILOT" --landmarks "$LANDMARKS" --field "$FIELD" --bosses "$BOSSES"
 # On a fresh mirror, review the missing names and repeat with --apply.
 python wiki-dev/check_quest_areas.py
 snapshot_dir=$(mktemp -d)
@@ -85,13 +85,15 @@ Keep the overview in `Template:Zone photograph` so Explorer, the Journal and the
 
 Run `python wiki-dev/seed_landscapes.py PILOT_DIRECTORY` for the original overview batch and `python wiki-dev/seed_landscapes.py --landmarks LANDMARK_DIRECTORY` for the article photographs. For the next batch run `python wiki-dev/seed_landscapes.py --field FIELD_DIRECTORY` with Tutorial, Hidden and Glowmere. Each batch contains scene folders with plan.json, result.jsonl and numbered PNG originals. Use the reviewed labels and order in seed_landscapes.py. The seeder checks the hashes before uploading to wiki-dev. Preview the six articles with preview_hubs.py and check both widths and image links with check_hubs.py.
 
+The Bonepits encounter batch lives in a separate directory with its own Bonepits subfolder. Use `python wiki-dev/seed_landscapes.py --bosses "$BOSSES"` to seed it alone. For a retake on the same export, use `erenshor images zones capture wiki-dev/hubs/bonepits-capture.json NEW_DIRECTORY` in the isolated capture session. Check lighting, actor movement and identity again. The camera plan reproduces composition, not the exact frame. Preserve the selected original files and hashes separately.
+
 ### Annotated zone maps
 
 Run `python wiki-dev/landmark_maps.py` to seed clean terrain from the interactive map's zoom 1 tiles before planning the local preview. The normal preview plan generates `Template:Zone landmarks` from the main database. Place `{{Zone landmarks|Azure}}` or `{{Zone landmarks|Stowaway}}` inside zg-chart, beside the numbered points of interest in zg-places.
 
 In landmark_maps.py, BOUNDS gives the left, top, right and bottom edges after rotation to compass north. Terrain and markers use the same scene rotation (180° minus north_bearing), matching transformToMapCoords in src/maps/src/lib/map/config.ts. Tooltips show the original game X/Z coordinates. Keep the upper right clear for the north arrow.
 
-POINTS lists character placements linked to photo IDs and usable transitions linked to destination articles. Counts vary by scene. Use unique marker labels for repeated entrances and put both coordinates on their own line. Use the up, down, left or right label offset for close neighbors. Keep the point on the actual spawn or transition. If changing the crop, use a fresh terrain filename and seed the matching image before applying the template. The seeder refuses to overwrite a different upload.
+POINTS lists character placements linked to photo IDs and usable transitions linked to destination articles. Counts vary by scene. Repeated entrances keep their destination name. Distinguish them by letter and show the full X and Z on a second line. For character markers the generator ignores zero-probability rows and accepts a single distinct location. If several remain, use a separate character:key@spawn:key entry for each reviewed placement. Each pin then uses its own coordinates in the tooltip. Use a distinct photo anchor per location and describe the place in the caption when Coords cannot resolve a unique character location. Run `python wiki-dev/test_landmarks.py` after changing the selector. Use the up, down, left or right label offset for close neighbors. Keep the point on the actual spawn or transition. If changing the crop, use a fresh terrain filename and seed the matching image before applying the template. The seeder refuses to overwrite a different upload.
 
 Run check_hubs.py to check targets and marker spacing. Verify each photo jump with scripting disabled and compare the terrain to the compass view of the interactive map.
 

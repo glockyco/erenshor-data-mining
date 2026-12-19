@@ -1,0 +1,73 @@
+{
+  "build": "27322019",
+  "zones": [
+    {
+      "type": "capture_view",
+      "scene": "Bonepits",
+      "landing": [
+        69.0,
+        88.0,
+        175.0
+      ],
+      "sun": false,
+      "views": [
+        {
+          "label": "Approach to A Skeleton Captain",
+          "origin": [
+            41.67315304530303,
+            70.38304595947265,
+            436.6519300482324
+          ],
+          "target": [
+            36.45235824584961,
+            69.98304595947266,
+            434.92181396484375
+          ],
+          "approach": 0,
+          "height": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": -1
+        },
+        {
+          "label": "Approach to An Apparition of Sivakaya",
+          "origin": [
+            253.59238205190948,
+            48.22999954223633,
+            288.69238815542514
+          ],
+          "target": [
+            244.39999389648438,
+            47.22999954223633,
+            279.5
+          ],
+          "approach": 0,
+          "height": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": -1
+        },
+        {
+          "label": "Approach to Zashlyn Bloodbane",
+          "origin": [
+            153.14395141601562,
+            76.06731872558593,
+            269.53057861328125
+          ],
+          "target": [
+            153.14395141601562,
+            75.66731872558594,
+            276.53057861328125
+          ],
+          "approach": 0,
+          "height": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": -1
+        }
+      ],
+      "title": "The Bonepits",
+      "build": "27322019"
+    }
+  ]
+}
