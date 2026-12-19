@@ -14,7 +14,7 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Bonepits}}
-<p id="Dungeon_Map">[[:File:TheBonePitsMap.jpg|View the community map]]</p>
+{{Community map|file=TheBonePitsMap.jpg|title=Community floor plan|detail=The long drop, pools and stairs. Letters mark bosses.|anchor=Dungeon_Map}}
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters">

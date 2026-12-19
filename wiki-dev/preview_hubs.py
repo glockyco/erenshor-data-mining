@@ -33,6 +33,7 @@ FILES = {
     "Blacksalt Strand": HUBS / "Blacksalt Strand.wiki",
     "Faerie's Brake": HUBS / "Faerie's Brake.wiki",
     "Template:Field note": HUBS / "Field note.wiki",
+    "Template:Community map": HUBS / "Community map.wiki",
     "Template:Zone overview": HUBS / "Zone overview.wiki",
     "Template:Zone photograph": HUBS / "Zone photograph.wiki",
     "Island Tomb": HUBS / "Island Tomb.wiki",

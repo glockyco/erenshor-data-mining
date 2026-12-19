@@ -14,7 +14,7 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Hidden}}
-<p id="Zone_Map">[[:File:The Hidden Hills.jpg|View the community map]]</p>
+{{Community map|file=The Hidden Hills.jpg|title=Community valley map|detail=A closer look at the settlement and the roads through the hills.|anchor=Zone_Map}}
 </div>
 <div class="zg-places">
 <div class="zone-shots">

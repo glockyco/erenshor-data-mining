@@ -377,6 +377,9 @@
 .zone-photos .lm-north:before,.zone-photos .lm-north:after {content:"";position:absolute;top:17px;border-bottom:18px solid #ffdf91;}
 .zone-photos .lm-southeast {top:auto;bottom:9px;}
 .zone-photos .zg-chart img {max-width:100%;height:auto;}
+.zone-photos .zg-atlas {display:flex;align-items:center;gap:1em;border-top:1px solid #544d3d;margin-top:1em;padding-top:.85em;scroll-margin-top:4em;}
+.zone-photos .zg-atlas img {display:block;width:6em;height:4.7em;object-fit:contain;}
+.zone-photos .zg-atlas small {display:block;color:#d4cfc3;line-height:1.4;margin-top:.18em;font-size:.92em;}
 .zone-photos .lm-north:before {right:50%;border-left:7px solid transparent;}
 .zone-photos .lm-north:after {left:50%;border-right:7px solid transparent;border-bottom-color:#b99752;}
 .zone-photos .lm-left a {left:-32px;}

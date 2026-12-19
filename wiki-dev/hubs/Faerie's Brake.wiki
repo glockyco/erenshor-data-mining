@@ -14,7 +14,7 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Brake}}
-<p id="Zone_Map">[[:File:FaeriesBrakeMap.jpg|View the community map]]</p>
+{{Community map|file=FaeriesBrakeMap.jpg|title=Community trail map|detail=Cottages, ruins and the roads to neighboring zones.|anchor=Zone_Map}}
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters zg-wide-shots">

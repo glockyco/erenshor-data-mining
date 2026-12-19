@@ -14,7 +14,7 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Undercity}}
-<p id="Dungeon_Map">[[:File:LostCellarMap.jpg|View the community map]]</p>
+{{Community map|file=LostCellarMap.jpg|title=Community floor plan|detail=Stairs and archways on both floors. Letters mark bosses.|anchor=Dungeon_Map}}
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters zg-wide-shots">
