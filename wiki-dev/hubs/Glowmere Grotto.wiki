@@ -5,8 +5,9 @@ __NOTOC__
 |scene=Glowmere
 |alt=A ship with torn sails moored beneath a broad rock ceiling
 |summary='''Glowmere Grotto''' shelters a harbor beneath a ceiling of red rock. From the rooftops the masts stand out against the stone, the ship’s pink sails torn into long strips.
-|context=The harbor still has a [[Ghostly Captain]] and a shipwright. Beyond the docks, flowers grow around [[Bilgerat's Remains]].
+|context=The [[Ghostly Captain]] still walks the streets behind the walls. Far from the docks, a pirate in a blue bandanna stands alone among the flowers.
 |map=Harbor map
+|section=Harbor
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
@@ -22,12 +23,22 @@ __NOTOC__
 <div class="zg-name">'''[[Martin the Shipwright]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:martin}} · {{Coords|character:martin}}</small></div>
 <p>Look along the row of crates by the waterfront. Martin wears a black hat and stands near the pier.</p>
 </div></div>
+<div id="Bilgerat">[[File:Erenshor Glowmere - Bilgerat among the flowers.jpg|480px|alt=A skeleton with a blue bandanna in a field of flowers]]<div>
+<div class="zg-name">'''[[Bilgerat's Remains]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:bilgerat}} · {{Coords|character:bilgerat}}</small></div>
+<p>Look for the lone tree in the flower field near the eastern edge of the grotto. The skeleton at its foot is Bilgerat.</p>
+</div></div>
+<div id="Ghostly_Captain">[[File:Erenshor Glowmere - Walled camp.jpg|480px|alt=The walled streets and docks along the captain’s route]]<div>
+<div class="zg-name">'''[[Ghostly Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:ghostly captain}} · {{Coords|character:ghostly captain}}</small></div>
+<p>The marker shows where the patrol starts. The captain follows the streets between the buildings and doubles back through the camp. Check the length of the camp if the corner is empty.</p>
+</div></div>
 </div>
-<div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=A view from the pier of a ship with ragged sails.]]<p>The ship at the end of the pier, seen from the waterfront.</p></div>
 </div>
 </div>
+<h2 id="Harbor">Harbor</h2>
+<div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=Torn sails above the pier]]<p>The entrances are on the beach at [[Malaroth's Nesting Grounds]] and near the teleport pad at [[Soluna's Landing]]. Inside the walled camp by the dock, saying ''respite'' opens a passage through the wall to the [[Pirate's Ledger]].</p></div>
 <h2 id="Quests">Quests</h2>
-The [[Ghostly Captain]] carries the seventh page of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].
+The Ghostly Captain carries [[Pg. 7: Faded Entry|the seventh page]] of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Glowmere}}
+[[Category:Dungeons]]

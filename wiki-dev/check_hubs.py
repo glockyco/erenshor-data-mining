@@ -11,11 +11,11 @@ from playwright.sync_api import Page, expect, sync_playwright
 # Primary image, photo links, exits, distinct destinations, Journal area.
 ZONES = {
     "The_Bonepits": ("Skeleton_guards", 3, 2, 2, "The_Bonepits"),
-    "Port_Azure": ("The_outer_wall", 4, 4, 6, "Port_Azure"),
-    "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 4, 4, "Stowaway's_Step"),
-    "Island_Tomb": ("Approach_to_Ghost", 1, 2, 1, "Island_Tomb"),
-    "Hidden_Hills": ("The_valley", 3, 3, 3, "Hidden_Hills"),
-    "Glowmere_Grotto": ("Pirate_harbor", 2, 2, 2, "Glowmere_Grotto"),
+    "Port_Azure": ("The_outer_wall", 4, 5, 6, "Port_Azure"),
+    "Stowaway's_Step": ("Lighthouse_at_dusk", 4, 6, 4, "Stowaway's_Step"),
+    "Island_Tomb": ("Approach_to_Ghost", 5, 2, 1, "Island_Tomb"),
+    "Hidden_Hills": ("The_valley", 4, 3, 3, "Hidden_Hills"),
+    "Glowmere_Grotto": ("Pirate_harbor", 4, 2, 2, "Glowmere_Grotto"),
 }
 
 
@@ -43,8 +43,10 @@ def layout(page: Page, title: str) -> None:
         if len(set(neighbors)) != destinations or len(neighbors) != len(set(neighbors)):
             raise AssertionError(f"Unexpected connections for {title}: {neighbors}")
         photos = root.locator('.zone-shots a[href*="File:"] img')
-        expect(photos).to_have_count(n)
-        if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != n:
+        expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
+        photo_count = n - int(title == "Island_Tomb")
+        expect(photos).to_have_count(photo_count)
+        if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != photo_count:
             raise AssertionError(f"Repeated landmark on {title}")
         expect(root.locator(".zone-shots a.new")).to_have_count(0)
         if area:
@@ -65,15 +67,18 @@ def layout(page: Page, title: str) -> None:
             "The_Bonepits": ["1", "2", "3"],
             "Port_Azure": [],
             "Stowaway's_Step": ["3", "4"],
-            "Island_Tomb": ["1"],
-            "Hidden_Hills": ["1", "2", "3"],
-            "Glowmere_Grotto": ["1", "2"],
+            "Island_Tomb": ["2", "3", "4", "5"],
+            "Hidden_Hills": ["2", "3", "4"],
+            "Glowmere_Grotto": ["1", "2", "3", "4"],
         }[title]
         headings = []
         if n > len(expected_bosses):
             headings.append("Landmarks")
         if expected_bosses:
             headings.append("Bosses")
+        expect(root.locator(".zg-encounters small")).to_have_count(len(expected_bosses))
+        for badge in root.locator(".zg-encounters small").all():
+            expect(badge).to_have_text(re.compile(r"^Level \d+(?:\u2013\d+)? · X -?\d+, Z -?\d+$"))
         expect(root.locator(".lm-key strong")).to_have_text([*headings, "Entrances"])
         expect(root.locator(".lm-key .lm-boss span")).to_have_text(expected_bosses)
         expect(root.locator(".lm-pin.lm-boss")).to_have_count(len(expected_bosses))
@@ -156,11 +161,11 @@ def layout(page: Page, title: str) -> None:
                 assert target
                 marker.click()
                 expect(root.locator(target)).to_be_in_viewport()
-                expect(root.locator(target + " .zg-name small")).to_have_text(coords)
+                expect(root.locator(target + " .zg-name small")).to_contain_text(coords)
         entrances = root.locator(".lm-key .lm-exit a").all_text_contents()
         pair = "Vitheo's Rest" if title == "Port_Azure" else "Island Tomb"
-        if title in {"Port_Azure", "Stowaway's_Step"} and entrances.count(pair) != 2:
-            raise AssertionError(f"Expected two plain {pair} labels, got {entrances}")
+        if title in {"Port_Azure", "Stowaway's_Step"} and entrances.count(pair) != (2 if title == "Port_Azure" else 3):
+            raise AssertionError(f"Unexpected number of plain {pair} labels, got {entrances}")
         positions = set()
         for marker, name in zip(root.locator(".lm-pin.lm-exit a").all(), entrances, strict=True):
             marker.hover()
