@@ -623,5 +623,390 @@
         "sha256": "bd9c1ee7e0e96203bb1e7bf69898c2f6643aa89e2887b8c0542d1b954e402767"
       }
     ]
+  },
+  "pier22": {
+    "scene": "Stowaway",
+    "landing": [
+      434.0,
+      70.0,
+      534.0
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The gazebo on the pier",
+          "origin": [
+            747.0,
+            22,
+            432.0
+          ],
+          "target": [
+            747,
+            20,
+            440
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": 15,
+          "fillLight": 0
+        },
+        "sha256": "eb5bbe26091dafa8f8e10cea0ebf731e33299167b2feea5b32e7ff631d4cad27"
+      }
+    ]
+  },
+  "brake22": {
+    "scene": "Brake",
+    "landing": [
+      238.0,
+      25.0,
+      540.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Forest cottage",
+          "origin": [
+            663.355,
+            44,
+            583.355
+          ],
+          "target": [
+            628,
+            32,
+            548
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": -1,
+          "fillLight": 0.6
+        },
+        "sha256": "fed2946e7d404a44060e8790ce1c62d1d333749b81aae0626824a6c1df6d88f0"
+      },
+      {
+        "index": 1,
+        "view": {
+          "label": "Bassalt",
+          "origin": [
+            355.243,
+            27,
+            759.243
+          ],
+          "target": [
+            351,
+            26,
+            755
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": -1,
+          "fillLight": 0.6
+        },
+        "sha256": "71506cbcb79d7760416aad38e399ea9f1737bcb9b7a6f61e222001e3c38026a6"
+      },
+      {
+        "index": 2,
+        "view": {
+          "label": "Grizzlepaw",
+          "origin": [
+            154.929,
+            28,
+            1157.929
+          ],
+          "target": [
+            162,
+            26,
+            1165
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": -1,
+          "fillLight": 0.6
+        },
+        "sha256": "6906caf6a32fdc22ea820ee544c1f30eb9ef11074a35b49a87338e65a809f7b1"
+      }
+    ]
+  },
+  "strand22": {
+    "scene": "SaltedStrand",
+    "landing": [
+      47.0,
+      15.0,
+      555.0
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The valley",
+          "origin": [
+            47.0,
+            15.0,
+            555.0
+          ],
+          "target": [
+            429.0492611453958,
+            33.41528848099382,
+            300.67250332767014
+          ],
+          "height": 72,
+          "approach": 0,
+          "width": 3840,
+          "fov": 55,
+          "hour": 12
+        },
+        "sha256": "778accd28343bcdafd859b89be0020c72f3d0f5f793f9967b1c256ff4d074038"
+      },
+      {
+        "index": 1,
+        "view": {
+          "label": "The statues",
+          "origin": [
+            47.0,
+            15.0,
+            555.0
+          ],
+          "target": [
+            740.1680297851562,
+            25.365032196044922,
+            338.0719909667969
+          ],
+          "height": 5.76,
+          "approach": 18,
+          "width": 3840,
+          "fov": 55,
+          "hour": 12
+        },
+        "sha256": "aab87112841d706a557e873378ff2b7ab117f24331cd4e619260b602fcca1c85"
+      },
+      {
+        "index": 2,
+        "view": {
+          "label": "Goliath",
+          "origin": [
+            422.658,
+            77.76,
+            461.066
+          ],
+          "target": [
+            436.8,
+            73.56,
+            446.924
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": 12,
+          "fillLight": 0
+        },
+        "sha256": "fa6492229e631719fd8887532178ac93c2478203c5af159f82eeb68dcf28fa30"
+      }
+    ]
+  },
+  "mathers22": {
+    "scene": "SaltedStrand",
+    "landing": [
+      47.0,
+      15.0,
+      555.0
+    ],
+    "sun": true,
+    "takes": [
+      {
+        "index": 1,
+        "view": {
+          "label": "Lazalith",
+          "origin": [
+            808.636,
+            28,
+            344.364
+          ],
+          "target": [
+            815,
+            27,
+            338
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": 15,
+          "fillLight": 0
+        },
+        "sha256": "014233e013e2d81f571d5ee56b2fec53984cd20fa44e3601ec7cb4b9d385e35f"
+      },
+      {
+        "index": 2,
+        "view": {
+          "label": "The Mathers",
+          "origin": [
+            455.672,
+            19.3,
+            95.172
+          ],
+          "target": [
+            458.5,
+            18.3,
+            98
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": 15,
+          "fillLight": 0
+        },
+        "sha256": "0d4b6fa26ac86bce1ff1257115e925a059f301b019177186311d653b2c48efcc"
+      }
+    ]
+  },
+  "cellar22": {
+    "scene": "Undercity",
+    "landing": [
+      59.0,
+      150.0,
+      59.0
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The tunnels",
+          "origin": [
+            59.0,
+            150.0,
+            59.0
+          ],
+          "target": [
+            252.8699951171875,
+            150.30999755859375,
+            62.65999984741211
+          ],
+          "height": 4,
+          "approach": 18,
+          "width": 3840,
+          "fov": 55,
+          "hour": -1
+        },
+        "sha256": "81cb7abf2e8c845907ee649c6e0bf35b544fc8a70e2726af5da87a92764a7e29"
+      },
+      {
+        "index": 1,
+        "view": {
+          "label": "Spark Queen",
+          "origin": [
+            373.44,
+            153.701,
+            104.152
+          ],
+          "target": [
+            382.44,
+            151.811,
+            104.152
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": -1,
+          "fillLight": 1
+        },
+        "sha256": "f6d38408dc29e2b8064ed6b202d7bfe133a75f18814dce2e20fc589720a21271"
+      },
+      {
+        "index": 2,
+        "view": {
+          "label": "Spark Royal",
+          "origin": [
+            243.87,
+            154.02,
+            62.66
+          ],
+          "target": [
+            252.87,
+            152.13,
+            62.66
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 47,
+          "hour": -1,
+          "fillLight": 1
+        },
+        "sha256": "c4e8c50cadc1625c7c78cda0a992199e41a9fab5797c71108fefe186d8c2e27c"
+      }
+    ]
+  },
+  "guard22": {
+    "scene": "Undercity",
+    "landing": [
+      271,
+      134,
+      271
+    ],
+    "sun": false,
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "The guard",
+          "origin": [
+            312.05,
+            150.5,
+            411.95
+          ],
+          "target": [
+            317,
+            149.5,
+            407
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "611540844a69b79c70fe25c55bd1a1d293e946a9c226c805bc2eb37532913413"
+      },
+      {
+        "index": 1,
+        "view": {
+          "label": "Torturer",
+          "origin": [
+            269.0,
+            135.5,
+            277.0
+          ],
+          "target": [
+            269,
+            134.5,
+            271
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 52,
+          "hour": -1,
+          "fillLight": 1.6
+        },
+        "sha256": "d81e588a103a4de6fd0e7bc3ece50ae46d6123e826e627310ce0b3c82cc78d8b"
+      }
+    ]
   }
 }
