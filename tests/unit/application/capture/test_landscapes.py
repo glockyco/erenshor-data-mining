@@ -3,7 +3,7 @@ import sqlite3
 import pytest
 from PIL import Image
 
-from erenshor.application.capture.landscapes import inspect_frame, plan_zone
+from erenshor.application.capture.landscapes import inspect_frame, plan_encounter, plan_zone
 
 
 def test_landings_share_one_view_and_preserve_boss_approaches():
@@ -35,3 +35,29 @@ def test_review_does_not_discard_dark_frames(tmp_path):
     assert info["flags"] == ["Near obstruction", "No walking path", "Dark", "Low contrast"]
     with pytest.raises(ValueError, match="dimensions"):
         inspect_frame(path, 640, {"clearance": 1, "method": "straight"})
+
+
+def test_encounter_uses_local_lighting_and_only_eligible_positions():
+    db = sqlite3.connect(":memory:")
+    db.executescript("""
+        CREATE TABLE zones(scene_name,stable_key);
+        INSERT INTO zones VALUES ('Pit','p');
+        CREATE TABLE zone_line_connections(destination_zone_stable_key,is_usable,use_sun_in_new_zone);
+        INSERT INTO zone_line_connections VALUES ('p',1,0);
+        CREATE TABLE characters(stable_key,display_name);
+        INSERT INTO characters VALUES ('guard','Guard');
+        CREATE TABLE wiki_character_spawns(scene,character_stable_key,spawn_point_stable_key,spawn_chance,x,y,z);
+        INSERT INTO wiki_character_spawns VALUES ('Pit','guard','a',100,10,20,30),('Pit','guard','b',0,40,50,60);
+    """)
+    landing = (22.0, 20.0, 30.0)
+    plan = plan_encounter(db, "Pit", "guard", landing)
+    assert plan["landing"] == list(landing) and not plan["sun"]
+    assert len({tuple(v["origin"]) for v in plan["views"]}) == 16
+    assert all(v["hour"] == -1 and v["target"] == [10, 21.2, 30] for v in plan["views"])
+    with pytest.raises(ValueError, match="found 0"):
+        plan_encounter(db, "Pit", "guard", landing, "b")
+    db.execute("UPDATE wiki_character_spawns SET spawn_chance=50")
+    with pytest.raises(ValueError, match="found 2"):
+        plan_encounter(db, "Pit", "guard", landing)
+    assert plan_encounter(db, "Pit", "guard", landing, "b")["views"][0]["target"] == [40, 51.2, 60]
+    db.close()

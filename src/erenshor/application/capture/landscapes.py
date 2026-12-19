@@ -79,6 +79,53 @@ def plan_zone(db: sqlite3.Connection, scene: str) -> dict[str, Any]:
     return {"type": "capture_view", "scene": scene, "landing": landing, "sun": sun, "views": views}
 
 
+def plan_encounter(
+    db: sqlite3.Connection, scene: str, character: str, landing: tuple[float, float, float], spawn: str | None = None
+) -> dict[str, Any]:
+    """Scout around one spawn with the player on reviewed nearby ground for native point lights."""
+    if len(landing) != 3 or not all(math.isfinite(v) for v in landing):
+        raise ValueError("Supply finite player coordinates")
+    rows = db.execute(
+        """
+        SELECT DISTINCT s.x,s.y,s.z,c.display_name FROM wiki_character_spawns s
+        JOIN characters c ON c.stable_key=s.character_stable_key
+        WHERE s.scene=? AND s.character_stable_key=? AND (? IS NULL OR s.spawn_point_stable_key=?)
+          AND (s.spawn_chance IS NULL OR s.spawn_chance>0)
+          AND s.x IS NOT NULL AND s.y IS NOT NULL AND s.z IS NOT NULL
+        """,
+        (scene, character, spawn, spawn),
+    ).fetchall()
+    if len(rows) != 1:
+        raise ValueError(
+            f"Expected one eligible placement for {character} in {scene}, found {len(rows)}. Check --spawn."
+        )
+    x, y, z, name = rows[0]
+    sun = db.execute(
+        """SELECT DISTINCT use_sun_in_new_zone FROM zone_line_connections
+           WHERE is_usable=1 AND destination_zone_stable_key=(SELECT stable_key FROM zones WHERE scene_name=?)""",
+        (scene,),
+    ).fetchall()
+    if len(sun) != 1 or sun[0][0] is None:
+        raise ValueError(f"Ambiguous or missing arrival lighting for {scene}")
+    views = []
+    for i in range(8):
+        angle = i * math.pi / 4
+        for radius, height in ((8, 2.4), (14, 3.8)):
+            views.append(
+                {
+                    "label": f"{name} from angle {i + 1} at {radius} units",
+                    "origin": [x + radius * math.cos(angle), y + height, z + radius * math.sin(angle)],
+                    "target": [x, y + 1.2, z],
+                    "height": 0,
+                    "approach": 0,
+                    "width": 960,
+                    "fov": 46,
+                    "hour": 12 if sun[0][0] else -1,
+                }
+            )
+    return {"type": "capture_view", "scene": scene, "landing": list(landing), "sun": bool(sun[0][0]), "views": views}
+
+
 def inspect_frame(path: Path, width: int, result: dict[str, Any]) -> dict[str, Any]:
     """Flag likely obstructions and exposure problems without discarding the original."""
     with Image.open(path) as image:

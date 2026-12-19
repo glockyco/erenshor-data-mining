@@ -839,6 +839,38 @@ def zone_manifest(ctx: typer.Context, output: Path, scenes: list[str]) -> None:
     typer.echo(f"{len(data['zones'])} zones planned")
 
 
+@zones_app.command("encounter")
+@require_preconditions(database_exists, database_valid)
+def zone_encounter(
+    ctx: typer.Context,
+    output: Path,
+    scene: str,
+    character: str,
+    *,
+    landing: Annotated[
+        tuple[float, float, float], typer.Option(help="Verified nearby player position X Y Z for native lighting.")
+    ],
+    spawn: Annotated[
+        str | None, typer.Option(help="Exact spawn point key for a character with multiple placements.")
+    ] = None,
+) -> None:
+    """Plan close and contextual views of one encounter from eight directions."""
+    from erenshor.application.capture.landscapes import plan_encounter
+
+    cli_ctx: CLIContext = ctx.obj
+    path = cli_ctx.config.variants[cli_ctx.variant].resolved_database(cli_ctx.repo_root)
+    with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as db:
+        try:
+            plan = plan_encounter(db, scene, character, landing, spawn)
+        except ValueError as exc:
+            raise typer.BadParameter(str(exc)) from exc
+        data = {"build": load_game_build(db), "zones": [plan]}
+    if not cli_ctx.dry_run:
+        with output.open("x", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    typer.echo(f"{scene}: {len(plan['views'])} views planned")
+
+
 @zones_app.command("capture")
 @require_preconditions(database_exists, database_valid)
 def zone_capture(ctx: typer.Context, manifest: Path, output: Path) -> None:

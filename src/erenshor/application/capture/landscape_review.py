@@ -101,6 +101,8 @@ label{cursor:pointer;margin-top:6px}input{accent-color:#ffc752}footer{font-size:
 article[data-role=Primary]{outline:2px solid #e1bc68}
 article[data-role=Additional]{outline:2px solid #77c4a4}
 article[data-role=Reshoot]{outline:2px dashed #e2956c}
+.thumbnails .photo{width:132px;margin:12px auto}
+#size[aria-pressed=true]{background:#ffdc86;color:#241e11}
 .photo{display:block;width:100%;padding:0;border:0;cursor:zoom-in}
 img{display:block;width:100%}dialog{background:#141415;color:white;max-width:96vw;
 border:1px solid #917745;padding:8px}dialog img{max-height:80vh;object-fit:contain}
@@ -117,12 +119,14 @@ aside{margin-bottom:18px}aside[hidden]{display:none}section div{align-items:star
 </style><h1>Erenshor · Landscape review</h1>
 <p>Choose one primary per zone and keep as many additional shots as you like. Save a JSON copy to carry your edits
 to another browser or batch. Nothing is published.</p>
-<nav><button id="compare">Compare references</button><button id="load">Import picks</button>
+<nav><button id="size" aria-pressed="false">Wiki thumbnail size</button>
+<button id="compare">Compare references</button><button id="load">Import picks</button>
 <input hidden style="display:none" type="file" accept=".json"><button id="save">Save picks</button>
 <output aria-live="polite"></output></nav>"""
 _FOOTER = """<dialog><img alt=""><button>Close</button><p></p></dialog>
 <script>
 const $=q=>document.querySelector(q),dialog=$('dialog'),statusLine=$('output');
+$('#size').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(document.body.classList.toggle('thumbnails')));
 const cards=[...document.querySelectorAll('article')],fields=['select','.place','textarea','.notes'];
 const id=c=>c.dataset.path.split('/')[0]+'-'+c.dataset.hash;
 const sliders=c=>[...c.querySelectorAll('[type=range]')];
