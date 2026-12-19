@@ -29,6 +29,31 @@ def coverage(scene: str, expected: set[str], actual: list[str]) -> list[str]:
     return issues
 
 
+def check_inhabitants(db: sqlite3.Connection, scene: str, article: str) -> list[str]:
+    """Curated lists can be partial, but each portrait needs a matching spawn."""
+    portraits: dict[str, set[str]] = defaultdict(set)
+    for page, image in db.execute(
+        """SELECT DISTINCT c.wiki_page_name,c.image_name
+           FROM characters c JOIN wiki_character_spawns s ON s.character_stable_key=c.stable_key
+           WHERE s.scene=? AND coalesce(s.spawn_chance,1)>0""",
+        (scene,),
+    ):
+        portraits[page].add(f"{image} render.png")
+    issues = []
+    seen = set()
+    for entry in re.findall(r"{{Zone inhabitant\|([^{}]+)}}", article):
+        name, *params = entry.split("|")
+        image = next((p.removeprefix("image=") for p in params if p.startswith("image=")), name + " render.png")
+        if name in seen:
+            issues.append(f"{scene}: repeated inhabitant {name}")
+        seen.add(name)
+        if name not in portraits:
+            issues.append(f"{scene}: no eligible spawn for {name}")
+        elif image not in portraits[name]:
+            issues.append(f"{scene}: review {image} for {name}")
+    return issues
+
+
 def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, list[str]]:
     issues = []
     report = {}
@@ -38,6 +63,7 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         article = (HUBS / (page + ".wiki")).read_text()
         if "{{Zone landmarks|" + scene + "}}" not in article:
             issues.append(f"{scene}: article does not use this map")
+        issues.extend(check_inhabitants(db, scene, article))
         render(db, scene)
         actors = [key.split("@")[0] for _, key, target, _ in points if target in BOSS_STOPS.get(scene, set())]
         issues.extend(coverage(scene, bosses[scene], actors))

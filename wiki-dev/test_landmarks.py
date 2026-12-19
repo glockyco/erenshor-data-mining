@@ -3,7 +3,7 @@
 import sqlite3
 import unittest
 
-from check_zone_coverage import coverage
+from check_zone_coverage import check_inhabitants, coverage
 from landmark_maps import location
 
 
@@ -24,6 +24,22 @@ class LandmarkTest(unittest.TestCase):
         self.assertEqual(coverage("Pit", {"a", "b"}, ["b", "a"]), [])
         self.assertEqual(
             coverage("Pit", {"a", "b"}, ["b", "b", "c"]), ["Pit: missing a", "Pit: stale c", "Pit: repeated stop"]
+        )
+
+    def test_residents_match_the_scene_and_portrait(self) -> None:
+        self.db.executescript("""
+            CREATE TABLE characters(stable_key,wiki_page_name,image_name);
+            INSERT INTO characters VALUES ('character:c','Leah','Leah Body'), ('character:d','Visitor','Visitor');
+        """)
+        entry = "{{Zone inhabitant|Leah|image=Leah Body render.png}}"
+        self.assertEqual(check_inhabitants(self.db, "Pit", entry + "{{Zone inhabitant|Visitor}}"), [])
+        self.assertEqual(check_inhabitants(self.db, "Pit", entry * 2), ["Pit: repeated inhabitant Leah"])
+        self.assertEqual(
+            check_inhabitants(self.db, "Pit", "{{Zone inhabitant|Leah}}"), ["Pit: review Leah render.png for Leah"]
+        )
+        self.assertEqual(
+            check_inhabitants(self.db, "Elsewhere", "{{Zone inhabitant|Visitor}}"),
+            ["Elsewhere: no eligible spawn for Visitor"],
         )
 
     def test_excludes_zero_chance_only(self) -> None:
