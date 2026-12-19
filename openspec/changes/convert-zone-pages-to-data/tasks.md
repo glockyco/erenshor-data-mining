@@ -51,3 +51,10 @@ The design's open questions concern specific editorial content dispositions. The
 
 - [ ] 8.1 After coverage and demonstrated rollback acceptance, remove obsolete zone fact/connection generation, `zone.jinja2`, Zone-only preservation and legacy validation branches/tests. Keep useful shared map validation, native guarded deploy/rollback, hand-written legacy Zone/MapLink/navbox compatibility and every shared generator still used by other types. Search callers before deleting repository interfaces.
 - [ ] 8.2 Run changed-path and full repository checks after removal, confirm compact new stubs and membership-only updates, and retain original publication bytes and dependency readers for the rollback window. Produce an administrator deletion list only for genuinely unused data pages after no-reader and closed-window checks. Leave final shared merge/Jinja/full-article deletion to the actual last converted type.
+
+## Reader review on build 27322019
+
+See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../../../wiki-dev/hubs/zone-inventory.md).
+
+- [x] Inventory 48 scenes across 44 articles and compare local and public titles.
+- [ ] Review the three held revisions with editors. Preserve ownership of prose, history and photos. Pilot coverage does not complete the conversion.

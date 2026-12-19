@@ -28,3 +28,12 @@
 - [x] 3.6 Add direct access to Explorer from each illustrated opening and review related item destinations and numbered drops across the twelve articles.
 - [x] 3.7 Extend the directory link to items and both quest layouts. Check direct arrivals, long titles, touch targets and the return to each directory before extending the convention.
 - [x] 3.8 Review the twelve illustrated articles against dialogue and quest records. Validate outgoing transitions before cropping. Cover both Port Azure roads and link the bank wagon and auction house to Services.
+
+## Reader review on build 27322019
+
+See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../../../wiki-dev/hubs/zone-inventory.md).
+
+- [x] Test character and legacy zone returns, historical map anchors and contextual zone footers.
+- [x] Preview separate NPC and enemy directories with static links and role, quest and item lookup.
+- [x] Verify the Eye of Plaxitheris through both searches and measure directory costs with fresh browser contexts.
+- [ ] Compare the drafts with contributor articles before changing canonical navigation. Reduce Journal image traffic without losing static links or item previews.

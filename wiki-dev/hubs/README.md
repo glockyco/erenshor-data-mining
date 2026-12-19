@@ -4,6 +4,21 @@ The wikitext and TemplateStyles here are review copies of editor-owned pages. Ke
 
 See the [reader rollout](roadmap.md) for milestones and validation evidence.
 
+## Refresh a populated local mirror
+
+Run from the repository root with the development environment active. Back up the database and uploads first and keep snapshots outside the repository. Use a fresh path for each plan. These steps read public data and write only to the local development stack. They are separate from publishing.
+
+1. Run `python wiki-dev/mirror_audit.py audit.json`. Compare revision hashes for main, category and file pages and original file hashes separately. A file redirect can have text without a binary. A matching title alone does not establish parity.
+2. Review missing entries. Run `python wiki-dev/fill_missing.py audit.json` for absent, unmanaged text and redirects. It checks revision IDs and absence again before importing. Run `python wiki-dev/fill_uploads.py audit.json cache` for absent originals. It checks allowed extensions and hashes and reports excluded files. Keep upload protections enabled. Review local edits and conflicts separately. Rerun the audit to check results.
+3. For generated modules, verify the local build and export first. Run `python wiki-dev/refresh_export.py plan modules.json`. Inspect the before and after text and base revisions. Use `apply modules.json` or `rollback modules.json` with that same script and checkpoint. Stop on revision drift. If a write timed out, inspect page history before continuing. Run another plan with a fresh filename.
+4. Preview the reader pages separately. Run `python wiki-dev/check_hub_dependencies.py` and inspect fallback images and outstanding links. Never treat a successful script exit as editorial review.
+
+## Character directory trials
+
+Use [NPCs/Directory](http://localhost:8088/index.php/NPCs/Directory) and [Enemies/Directory](http://localhost:8088/index.php/Enemies/Directory) for local review. The original pages retain their content. People.lua groups the roster by article. The ordinary links and letter groups work without JavaScript. Reader navigation adds filters, matching quest or item text and on-demand portraits. Vendor stock and boss or elite drops have separate meanings. A missing search result does not imply that an ordinary enemy cannot drop an item.
+
+Run `python wiki-dev/check_people.py` for filters, search, letter links, static access and portrait loading. Update counts only after reviewing a new roster. Run `python wiki-dev/measure_hubs.py` twice to compare the Journal, Explorer and both drafts. Each visit uses a fresh browser context with a shared local server cache. Compare decoded document size, requests and filtering after readiness. These timings include browser automation and are not production benchmarks.
+
 ## Preview
 
 Use the repository development environment and run from the project root. Start the wiki-dev stack first. The disposable fixture import exercises the installer, but reader tests require a populated local mirror. Keep those stacks separate. Importing synthetic fixtures on a populated stack can replace its data.

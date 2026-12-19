@@ -34,3 +34,10 @@ A side-by-side local review covered all twelve openings. The older maps remain l
 
 - [ ] 3.1 Implement and document Quest step place keys with tests for approved and missing images.
 - [ ] 3.2 Review an actual Island Tomb entrance photograph before using that key in a walkthrough.
+
+## Reader review on build 27322019
+
+See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../../../wiki-dev/hubs/zone-inventory.md).
+
+- [x] Review six sets of approach and panorama frames. Group duplicate camera paths for shared spawns and retain candidate names.
+- [ ] Confirm dark thumbnails and alternate routes in play before selecting new covers. Check separate encounters at shared positions.

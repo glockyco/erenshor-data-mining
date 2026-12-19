@@ -108,3 +108,10 @@ The views that are not live yet move to the declarations, `GameData` and `Module
 - [ ] 9.2 `docs(skills): describe the view workflow`: describe adding and deploying a view in `.agent/skills/wiki-templates/SKILL.md`, and the view refresh after a data deploy in `.agent/skills/refreshing-game-data/SKILL.md`. Verify: `uv run pytest tests/contract/test_document_paths.py` passes.
 - [ ] 9.3 Run `uv run erenshor test ci` and `uv run erenshor test wiki --warm`. Both pass.
 - [ ] 9.4 Archive the change with `openspec archive publish-wiki-data-views --yes`. Verify: `openspec/specs/wiki-data-views/spec.md` exists.
+
+## Reader review on build 27322019
+
+See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../../../wiki-dev/hubs/zone-inventory.md).
+
+- [x] Reconcile the generated export locally with revision checks and record reader dependency and performance samples.
+- [ ] Resolve remaining content and file conflicts and rehearse the exact approved release on staging before any public change.
