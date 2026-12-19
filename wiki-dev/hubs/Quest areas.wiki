@@ -121,7 +121,7 @@ A Skeleton Eye for Alyssia Fearnon
 Faerie Dust for Nylith Valorro
 Graveweed Leaf for Benson Gamble
 Grizzlepaw's Chain
-|zone:brake;Faerie's Brake.jpg
+|zone:brake;{{Zone photograph|Brake}}
 Keys for Valrae
 Liam's Note
 @Repeatable_3
@@ -183,7 +183,7 @@ A Gift for Fernalla
 The Guardian Awakens
 She Sees You
 A Pious Guest
-|zone:saltedstrand;Blacksalt Strand.png
+|zone:saltedstrand;{{Zone photograph|SaltedStrand}}
 The Mathers' Demise
 @Repeatable_8
 Annaleigh's Nagalok Claws
@@ -264,7 +264,7 @@ The Lost Soul
 A Hidden Cause
 |zone:underspine;Erenshor Underspine map.png
 |zone:duskenportal;MysteriousPortal.png
-|zone:undercity;Lost Cellar.png
+|zone:undercity;{{Zone photograph|Undercity}}
 |zone:fernallaportal;MysteriousPortal.png
 |zone:rockshade;Rockshade.png
 |zone:glowmere;{{Zone photograph|Glowmere}}

@@ -54,7 +54,10 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
                 inside.add(key)
             else:
                 outside.append(key)
-        issues.extend(coverage(scene, inside, exits))
+        # A second South Erenshor Road trigger is 380 units below zero.
+        # Keep it in the audit until its accessibility has been established.
+        unverified = inside & {"zoneline:brake:hidden:366.60:-380.00:782.40"}
+        issues.extend(coverage(scene, inside - unverified, exits))
         if outside:
             print(f"{scene}: beyond map crop: {', '.join(outside)}")
         stops = {}
@@ -90,6 +93,7 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         report[scene] = {
             "stops": stops,
             "outside": outside,
+            **({"unverified": sorted(unverified)} if unverified else {}),
             "cover": lead_images[scene],
             "pictures": re.findall(r"(?:\[\[File:|\|image=)([^|}]+)", article),
         }

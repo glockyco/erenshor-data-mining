@@ -1,0 +1,63 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=SaltedStrand
+|alt=The green valley and mountains above the strand
+|summary=North of [[Port Azure]], the road through '''Blacksalt Strand''' passes a mining camp on its way to the [[Braxonian Desert]]. Down on the shore, [[Gary Truoe]] sees more blighted sand wash up every day.
+|context=[[Gordon Iverson]] refuses to go back into [[The Elderstone Mines]]. Outside the mines, [[Tobin Franklin]] thinks they dug too deep.
+|quote=I think we dug into something we shouldn't have down there - I saw demons!
+|speaker=[[Tobin Franklin]]
+|map=Coast map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|SaltedStrand}}
+[[File:Erenshor SaltedStrand - The statues.jpg|540px|alt=Stone statue flanked by candle stands]]
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters">
+{{Zone encounter|scene=SaltedStrand|id=Goliath|name=Goliath|key=character:goliath|image=Erenshor SaltedStrand - Goliath.jpg|alt=A gorilla in a field of yellow flowers|text=[[Felthir Bumbers]] credits Goliath with keeping watch over the valley.}}
+{{Zone encounter|scene=SaltedStrand|id=The_Corpse_of_Brice_Mathers|name=The Corpse of Brice Mathers|key=character:the corpse of brice mathers|image=Erenshor SaltedStrand - The Mathers.jpg|alt=Two skeletons beside a red carpet in a stone building|text=Look inside the church for Brice and Cyndreela. The first passages in [[The Mathers' Demise]] are here.}}
+{{Zone encounter|scene=SaltedStrand|id=The_Corpse_of_Cyndreela_Mathers|name=The Corpse of Cyndreela Mathers|key=character:the corpse of cyndreela mathers|text=Cyndreela shares the room with Brice. Look for the two skeletons beside the red carpet.}}
+{{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|text=Acceptor sometimes appears southwest of Lazalith.}}
+{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|text=Look southeast of Lazalith. Like Acceptor, Ecclesiarch is only occasionally present.}}
+{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure beside a fire on the sand|text=Look for the fire on the sand northeast of the valley.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People on the strand</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Annaleigh Hephan|Nagalok claws}}
+{{Zone inhabitant|Azure Guard}}
+{{Zone inhabitant|Bassle Wavebreaker}}
+{{Zone inhabitant|Felthir Bumbers|Goliath}}
+{{Zone inhabitant|Gary Truoe|Blighted sand}}
+{{Zone inhabitant|Gordon Iverson|The mines}}
+{{Zone inhabitant|Myles Matheson|Mining camp}}
+{{Zone inhabitant|Tobin Franklin|The miners’ discovery}}
+</div>
+<h3>Wildlife</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brackish Croc}}
+{{Zone inhabitant|A Grizzly Bear}}
+{{Zone inhabitant|A Mature Grass Spider}}
+{{Zone inhabitant|A Seaside Gorilla}}
+</div>
+<h3>Other encounters</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Nagalok}}
+{{Zone inhabitant|An Immature Nagalok}}
+{{Zone inhabitant|A Seafiend}}
+{{Zone inhabitant|Acolyte}}
+{{Zone inhabitant|Prioress}}
+{{Zone inhabitant|Restless Corpse}}
+</div>
+<h2 id="Quests">Quests</h2>
+[[Annaleigh Hephan]] has settled on the strand. Bring her claws for [[Annaleigh's Nagalok Claws]].
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=SaltedStrand}}

@@ -1,0 +1,69 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Brake
+|alt=Lamplight through cottage windows beside a forest road
+|summary=The road through '''Faerie's Brake''' runs from [[Hidden Hills]] to [[Port Azure]]. Among the trees, [[Torin Much]] offers directions with a disclaimer. He’s only a writer.
+|context=[[Elizah Vernor]] has seen [[Sivakayan Raider|Sivakayan Raiders]] passing through the woods. [[Peony Shalmo]] worries more about what’s already in the ruins.
+|quote=Careful in the Brake. There are strange things among those trees.
+|speaker=[[Azure Guard]]
+|map=Forest map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Brake}}
+<p id="Zone_Map">[[:File:FaeriesBrakeMap.jpg|View the community map]]</p>
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters">
+{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt.jpg|alt=A skeleton by a smoking fire|text=Look for the fire near the western road. Bassalt greets intruders with a hiss.}}
+{{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw.jpg|alt=A bear in a clearing between the trees|text=The bear sometimes appears in the northwest. Look here for the Weathered Chain in [[Grizzlepaw's Chain]].}}
+{{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|text=Search among the giant mushrooms in the northeast. Tinkles is a rare sight even here.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>Along the road</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Torin Much|Directions}}
+{{Zone inhabitant|Elizah Vernor|Raider sightings}}
+{{Zone inhabitant|Peony Shalmo|The ruins}}
+{{Zone inhabitant|Valrae Cleary|Keys and ogre spice}}
+{{Zone inhabitant|Pierson Obero}}
+{{Zone inhabitant|Arabetha Songshade|Envoy of Eldoth Molorai}}
+{{Zone inhabitant|Damien Torno}}
+{{Zone inhabitant|Azure Guard}}
+{{Zone inhabitant|Ferdinant}}
+</div>
+<h3>In the woods</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brown Bear Cub}}
+{{Zone inhabitant|A Brown Bear}}
+{{Zone inhabitant|A Grass Spider}}
+{{Zone inhabitant|A Young Wolf}}
+{{Zone inhabitant|Spark Beetle}}
+{{Zone inhabitant|Faerie Drone}}
+{{Zone inhabitant|Faerie Guard}}
+</div>
+<h3>Ruins and patrols</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brittle Skeleton}}
+{{Zone inhabitant|A Sturdy Skeleton}}
+{{Zone inhabitant|A Skeleton Soldier}}
+{{Zone inhabitant|Risen Druid}}
+{{Zone inhabitant|Worn Ancient Guardian}}
+{{Zone inhabitant|A Priel Bandit Recruit}}
+{{Zone inhabitant|Sivakayan Raider}}
+{{Zone inhabitant|Molorai Militia Arcanist}}
+{{Zone inhabitant|Molorai Militia Druid}}
+{{Zone inhabitant|Molorai Militia Warrior}}
+</div>
+<h2 id="Quests">Quests</h2>
+[[Valrae Cleary]] warns travelers to stay on the road. Her own requests include [[Keys for Valrae]] and [[Ogre Spice for Valrae]].
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Brake}}
+[[Category:Faerie's Brake]]

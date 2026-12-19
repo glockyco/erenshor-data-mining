@@ -8,5 +8,8 @@
 |PlaneOfFernalla=Erenshor PlaneOfFernalla - The great willow.jpg
 |ShiveringStep=Erenshor ShiveringStep - Autumn hills.jpg
 |VitheosEnd=Vitheos Rest.png
+|Brake=Erenshor Brake - Forest cottage.jpg
+|SaltedStrand=Erenshor SaltedStrand - The valley.jpg
+|Undercity=Erenshor Undercity - The guard.jpg
 |#default={{{2|}}}
 }}</includeonly><noinclude>Returns the selected photograph for a case-sensitive map scene key. The optional second argument is the fallback file name. Use the same key as the interactive map.</noinclude>

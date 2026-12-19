@@ -10,6 +10,9 @@ from playwright.sync_api import Page, expect, sync_playwright
 
 # Primary image, numbered entries, exits, distinct destinations, Journal area.
 ZONES = {
+    "Faerie's_Brake": ("Forest_cottage", 3, 4, 4, "Faerie's_Brake"),
+    "Blacksalt_Strand": ("The_valley", 6, 4, 4, "Blacksalt_Strand"),
+    "Lost_Cellar": ("The_guard", 4, 1, 1, "Lost_Cellar"),
     "Plane_of_the_Willow": ("The_great_willow", 6, 0, 0, "Plane_of_the_Willow"),
     "Vitheo's_Rest": ("Vitheos_Rest.png", 9, 3, 2, "Vitheo's_Rest"),
     "Shivering_Step": ("Autumn_hills", 5, 3, 2, "Shivering_Step"),
@@ -27,6 +30,9 @@ def layout(page: Page, title: str) -> None:
     root = page.locator("#mw-content-text .mw-parser-output").first
     expect(root.locator("aside, .zone-photos, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
+    if title in {"Xjeris", "The_Crypt_Guardian", "Alice_Hewer", "Ethereal_Shell"}:
+        expect(root.locator(".zg-note")).to_have_count(1)
+        expect(root.locator(".zg-note .new, .zg-note .mw-broken-media")).to_have_count(0)
     if title in {"Zones", "Classes", "Quests"}:
         duplicates = root.locator(".eh-hub [id], .rd [id]").evaluate_all(
             "nodes => nodes.map(n => n.id).filter((id,i,ids) => ids.indexOf(id)!==i)"
@@ -37,7 +43,7 @@ def layout(page: Page, title: str) -> None:
         primary, n, exits, destinations, area = ZONES[title]
         expect(root.locator(f'.zg-view img[src*="{primary}"]')).to_have_count(1)
         expect(root.locator(".zone-links a.new, .zone-photos a.new, .zone-photos .mw-broken-media")).to_have_count(0)
-        if title in {"Hidden_Hills", "The_Bonepits", "Stowaway's_Step"}:
+        if title in {"Hidden_Hills", "The_Bonepits", "Stowaway's_Step", "Faerie's_Brake", "Lost_Cellar"}:
             expect(root.locator(".zg-chart").get_by_text("View the community map")).to_have_count(1)
         expect(root.locator(".zg-voice small")).to_have_count(
             int(title not in {"Glowmere_Grotto", "Plane_of_the_Willow"})
@@ -51,11 +57,18 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Unexpected connections for {title}: {neighbors}")
         photos = root.locator('.zone-shots a[href*="File:"] img')
         expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
-        photo_count = 4 if title == "Island_Tomb" else n
-        residents = {"Shivering_Step": 20, "Plane_of_the_Willow": 10, "Vitheo's_Rest": 8}
+        photo_count = {"Island_Tomb": 4, "Faerie's_Brake": 2, "Blacksalt_Strand": 3}.get(title, n)
+        residents = {
+            "Shivering_Step": 20,
+            "Plane_of_the_Willow": 10,
+            "Vitheo's_Rest": 8,
+            "Faerie's_Brake": 26,
+            "Blacksalt_Strand": 18,
+            "Lost_Cellar": 7,
+        }
         if title in residents:
             expect(root.locator(".zg-resident img")).to_have_count(residents[title])
-            expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(0)
+            expect(root.locator(".zg-encounters > div:not(:has(img))")).to_have_count(n - photo_count)
             for link in root.locator(".zg-return a").all():
                 expect(link).to_have_attribute("href", "#Gallery")
         if title == "Shivering_Step":
@@ -79,6 +92,9 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator('.lm-map img[src*="north-up"]')).to_have_count(1)
         expect(root.locator("#Gallery")).to_have_count(1)
         expected_bosses = {
+            "Faerie's_Brake": list("123"),
+            "Blacksalt_Strand": list("123456"),
+            "Lost_Cellar": list("1234"),
             "Plane_of_the_Willow": list("123456"),
             "Vitheo's_Rest": list("123456789"),
             "Shivering_Step": list("12345"),
@@ -564,6 +580,10 @@ def main(port: int) -> None:
             *ZONES,
             "Dazzle",
             "Arcane_Recovery",
+            "Xjeris",
+            "The_Crypt_Guardian",
+            "Alice_Hewer",
+            "Ethereal_Shell",
             "Alice_Hewer's_Necklace",
         ):
             layout(page, title)

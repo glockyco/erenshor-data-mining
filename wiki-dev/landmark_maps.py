@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / "src/maps"
 # Left, top, right, bottom in the interactive map's north-up projection.
 BOUNDS = {
+    "Undercity": (-463, -30, 20, 480),
+    "SaltedStrand": (-700, -1020, 265, -10),
+    "Brake": (20, -1430, 1540, 65),
     "ShiveringStep": (215, 8, 1180, 770),
     "VitheosEnd": (-550, 48, -92, 604),
     "PlaneOfFernalla": (-1980, -70, 95, 1810),
@@ -23,6 +26,9 @@ BOUNDS = {
     "Glowmere": (400, -620, 1980, 743),
 }
 ALT = {
+    "Undercity": "The beetle tunnels and the chambers of the lost castle",
+    "SaltedStrand": "The mines, the coast and the church on Blacksalt Strand",
+    "Brake": "Forest roads between Hidden Hills and Port Azure",
     "ShiveringStep": "Shivering Step, the island paths and the crossing to Mephallo",
     "VitheosEnd": "The Shrines, the northern halls, the tomb and the separate lighthouse passage",
     "PlaneOfFernalla": "The willow, the circular pool and six raid encounters",
@@ -45,6 +51,16 @@ def rotation(db: sqlite3.Connection, scene: str) -> tuple[float, float]:
 # Roles describe a stop regardless of whether it has a photograph.
 # A place can also use a character as its coordinate anchor.
 BOSS_STOPS = {
+    "Undercity": {"#Spark_Royal", "#Spark_Queen", "#Spectral_Kings_Guard", "#Spectral_Torturer"},
+    "SaltedStrand": {
+        "#Acceptor",
+        "#Ecclesiarch",
+        "#Goliath",
+        "#Lazalith",
+        "#The_Corpse_of_Brice_Mathers",
+        "#The_Corpse_of_Cyndreela_Mathers",
+    },
+    "Brake": {"#Grizzlepaw", "#Bassalt_Vallano", "#Tinkles"},
     "ShiveringStep": {"#Mephallo", "#Ghost_of_Plaxitheris", "#Fearantula", "#Nightmare", "#Kio"},
     "VitheosEnd": {
         "#Darkwarden_Ilyth",
@@ -66,6 +82,49 @@ BOSS_STOPS = {
 }
 
 POINTS = {
+    "Undercity": [
+        ("Spark Royal", "character:spark royal", "#Spark_Royal", ""),
+        ("Spark Queen", "character:spark queen", "#Spark_Queen", ""),
+        ("Spectral Torturer", "character:torturer", "#Spectral_Torturer", ""),
+        ("Spectral King's Guard", "character:lost king's guard", "#Spectral_Kings_Guard", ""),
+        ("Port Azure", "zoneline:undercity:azure:55.20:160.67:42.33", "Port Azure", ""),
+    ],
+    "SaltedStrand": [
+        ("Goliath", "character:goliath", "#Goliath", ""),
+        (
+            "The Corpse of Brice Mathers",
+            "character:the corpse of brice mathers",
+            "#The_Corpse_of_Brice_Mathers",
+            "right",
+        ),
+        (
+            "The Corpse of Cyndreela Mathers",
+            "character:the corpse of cyndreela mathers",
+            "#The_Corpse_of_Cyndreela_Mathers",
+            "left",
+        ),
+        ("Acceptor", "character:acceptor", "#Acceptor", "left"),
+        ("Ecclesiarch", "character:ecclesiarch", "#Ecclesiarch", "right"),
+        ("Lazalith, Soldier of Sivakaya", "character:soldier of sivakaya", "#Lazalith", "up"),
+        ("Port Azure", "zoneline:saltedstrand:azure:45.92:25.15:586.10", "Port Azure", ""),
+        ("Braxonian Desert", "zoneline:saltedstrand:braxonian:706.02:38.99:621.11", "Braxonian Desert", ""),
+        ("The Elderstone Mines", "zoneline:saltedstrand:elderstone:264.63:64.31:772.45", "The Elderstone Mines", ""),
+        ("Stowaway's Step", "zoneline:saltedstrand:stowaway:61.56:12.87:192.07", "Stowaway's Step", ""),
+    ],
+    "Brake": [
+        ("Bassalt Vallano", "character:bassalt valanno", "#Bassalt_Vallano", ""),
+        ("Grizzlepaw", "character:grizzlepaw", "#Grizzlepaw", "down"),
+        ("Tinkles", "character:tinkles", "#Tinkles", ""),
+        ("Port Azure", "zoneline:brake:azure:1397.70:61.30:613.80", "Port Azure", ""),
+        (
+            "Fernalla's Revival Plains",
+            "zoneline:brake:fernallafield:349.20:59.80:1293.00",
+            "Fernalla's Revival Plains",
+            "",
+        ),
+        ("Hidden Hills", "zoneline:brake:hidden:211.10:49.69:524.20", "Hidden Hills", ""),
+        ("Vitheo's Watch", "zoneline:brake:vitheo:771.00:80.00:70.70", "Vitheo's Watch", ""),
+    ],
     "ShiveringStep": [
         ("Mephallo", "character:phantasmal demon", "#Mephallo", ""),
         ("Ghost of Plaxitheris", "character:ghost of plaxitheris", "#Ghost_of_Plaxitheris", ""),
@@ -269,9 +328,11 @@ def render(db: sqlite3.Connection, scene: str) -> str:
             previous = role
         keys.append(f'<div class="{classes}"><span>{mark}</span> [[{target}|{label}]]</div>')
     alt = ALT[scene]
+    # Leave the northeast corner clear where it contains a stop or exit.
+    compass = "lm-north lm-southeast" if scene in {"Brake", "SaltedStrand", "Undercity"} else "lm-north"
     return (
         f'<div class="lm-layout"><div class="lm-map">[[File:{filename(scene)}|1000px|link=|alt={alt}]]'
-        '<span class="lm-north" role="img" aria-label="North is up">N</span>'
+        f'<span class="{compass}" role="img" aria-label="North is up">N</span>'
         + "".join(pins)
         + '</div><div class="lm-key">'
         + "".join(keys)

@@ -1,0 +1,50 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Undercity
+|alt=A spectral guard in a torchlit chamber beneath Port Azure
+|summary=To the left of the front gate of [[Port Azure]], [[Foreman Hauck]] is digging for a castle said to have collapsed on its prisoners. The first sign of the '''Lost Cellar''' is a swarm of beetles.
+|context=Beyond their tunnels the walls are still standing. In the torchlight, the king’s guard still challenges intruders.
+|quote=You'll fall before the Lost Guard!
+|speaker=[[Spectral King's Guard]]
+|map=Cellar map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Undercity}}
+<p id="Dungeon_Map">[[:File:LostCellarMap.jpg|View the community map]]</p>
+[[File:Erenshor Undercity - The tunnels.jpg|540px|alt=Pink and blue beetles in the tunnels]]
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters">
+{{Zone encounter|scene=Undercity|id=Spark_Royal|name=Spark Royal|key=character:spark royal|image=Erenshor Undercity - Spark Royal.jpg|alt=Blue beetle in a rock tunnel|text=Look for blue legs in the northern tunnels. The Spark Queen is farther west.}}
+{{Zone encounter|scene=Undercity|id=Spark_Queen|name=Spark Queen|key=character:spark queen|image=Erenshor Undercity - Spark Queen.jpg|alt=Beetle with pink markings in the tunnel|text=Look for pink markings along the western bend of the tunnels.}}
+{{Zone encounter|scene=Undercity|id=Spectral_Torturer|name=Spectral Torturer|key=character:torturer|image=Erenshor Undercity - Torturer.jpg|alt=Figures beside a rack in a vaulted stone room|text=The torturer carries the fourth page for [[The Lost Soul]].}}
+{{Zone encounter|scene=Undercity|id=Spectral_Kings_Guard|name=Spectral King's Guard|key=character:lost king's guard|image=Erenshor Undercity - The guard.jpg|alt=A spectral guard with a polearm beneath blue banners|text=Look for the blue banners in the southern hall.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>Beetle tunnels</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Spark Beetle}}
+{{Zone inhabitant|Spark Soldier}}
+</div>
+<h3>Castle chambers</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Rotting Royal Hound}}
+{{Zone inhabitant|Spectral Guard}}
+{{Zone inhabitant|Spectral High Guard}}
+{{Zone inhabitant|Spectral Castle Guard}}
+{{Zone inhabitant|Tortured Prisoner|Aged Interrogation Note}}
+</div>
+<h2 id="Quests">Quests</h2>
+For [[Intel from the Lost Cellar]], search the [[Tortured Prisoner|Tortured Prisoners]] for an [[Aged Interrogation Note]]. Bring it back to [[Foreman Hauck]] outside the gate.
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Undercity}}
+[[Category:Lost Cellar]]
+[[Category:Dungeons]]

@@ -144,6 +144,76 @@
       }
     }
   },
+  "Brake": {
+    "cover": "Erenshor Brake - Forest cottage.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Brake - Bassalt.jpg",
+      "Erenshor Brake - Grizzlepaw.jpg"
+    ],
+    "stops": {
+      "character:bassalt valanno": {
+        "placements": [
+          {
+            "height": 25.0
+          }
+        ],
+        "position": [
+          350.55,
+          754.55
+        ]
+      },
+      "character:grizzlepaw": {
+        "placements": [
+          {
+            "height": 25.04543685913086
+          }
+        ],
+        "position": [
+          161.79,
+          1164.62
+        ]
+      },
+      "character:tinkles": {
+        "placements": [
+          {
+            "height": 56.63361358642578
+          }
+        ],
+        "position": [
+          1341.14,
+          1263.04
+        ]
+      },
+      "zoneline:brake:azure:1397.70:61.30:613.80": {
+        "position": [
+          1397.7,
+          613.8
+        ]
+      },
+      "zoneline:brake:fernallafield:349.20:59.80:1293.00": {
+        "position": [
+          349.2,
+          1293.0
+        ]
+      },
+      "zoneline:brake:hidden:211.10:49.69:524.20": {
+        "position": [
+          211.1,
+          524.2
+        ]
+      },
+      "zoneline:brake:vitheo:771.00:80.00:70.70": {
+        "position": [
+          771.0,
+          70.7
+        ]
+      }
+    },
+    "unverified": [
+      "zoneline:brake:hidden:366.60:-380.00:782.40"
+    ]
+  },
   "Glowmere": {
     "cover": "Erenshor Glowmere - Pirate harbor.jpg",
     "outside": [],
@@ -364,6 +434,108 @@
         "position": [
           1123.2,
           1151.79
+        ]
+      }
+    }
+  },
+  "SaltedStrand": {
+    "cover": "Erenshor SaltedStrand - The valley.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor SaltedStrand - The statues.jpg",
+      "Erenshor SaltedStrand - Goliath.jpg",
+      "Erenshor SaltedStrand - The Mathers.jpg",
+      "Erenshor SaltedStrand - Lazalith.jpg"
+    ],
+    "stops": {
+      "character:acceptor": {
+        "placements": [
+          {
+            "height": 25.365032196044922
+          }
+        ],
+        "position": [
+          740.17,
+          338.07
+        ]
+      },
+      "character:ecclesiarch": {
+        "placements": [
+          {
+            "height": 25.365032196044922
+          }
+        ],
+        "position": [
+          764.57,
+          274.83
+        ]
+      },
+      "character:goliath": {
+        "placements": [
+          {
+            "height": 69.76000213623047
+          }
+        ],
+        "position": [
+          436.8,
+          446.92
+        ]
+      },
+      "character:soldier of sivakaya": {
+        "placements": [
+          {
+            "height": 24.8326358795166
+          }
+        ],
+        "position": [
+          815.44,
+          337.96
+        ]
+      },
+      "character:the corpse of brice mathers": {
+        "placements": [
+          {
+            "height": 17.23932456970215
+          }
+        ],
+        "position": [
+          459.44,
+          96.34
+        ]
+      },
+      "character:the corpse of cyndreela mathers": {
+        "placements": [
+          {
+            "height": 17.23932456970215
+          }
+        ],
+        "position": [
+          457.54,
+          99.89
+        ]
+      },
+      "zoneline:saltedstrand:azure:45.92:25.15:586.10": {
+        "position": [
+          45.92,
+          586.1
+        ]
+      },
+      "zoneline:saltedstrand:braxonian:706.02:38.99:621.11": {
+        "position": [
+          706.02,
+          621.11
+        ]
+      },
+      "zoneline:saltedstrand:elderstone:264.63:64.31:772.45": {
+        "position": [
+          264.63,
+          772.45
+        ]
+      },
+      "zoneline:saltedstrand:stowaway:61.56:12.87:192.07": {
+        "position": [
+          61.56,
+          192.07
         ]
       }
     }
@@ -629,6 +801,69 @@
         "position": [
           198.31,
           46.08
+        ]
+      }
+    }
+  },
+  "Undercity": {
+    "cover": "Erenshor Undercity - The guard.jpg",
+    "outside": [],
+    "pictures": [
+      "Erenshor Undercity - The tunnels.jpg",
+      "Erenshor Undercity - Spark Royal.jpg",
+      "Erenshor Undercity - Spark Queen.jpg",
+      "Erenshor Undercity - Torturer.jpg",
+      "Erenshor Undercity - The guard.jpg"
+    ],
+    "stops": {
+      "character:lost king's guard": {
+        "placements": [
+          {
+            "height": 148.16807556152344
+          }
+        ],
+        "position": [
+          316.63,
+          406.66
+        ]
+      },
+      "character:spark queen": {
+        "placements": [
+          {
+            "height": 149.9908447265625
+          }
+        ],
+        "position": [
+          382.44,
+          104.15
+        ]
+      },
+      "character:spark royal": {
+        "placements": [
+          {
+            "height": 150.30999755859375
+          }
+        ],
+        "position": [
+          252.87,
+          62.66
+        ]
+      },
+      "character:torturer": {
+        "placements": [
+          {
+            "height": 133.00003051757812
+          }
+        ],
+        "position": [
+          269.49,
+          271.13
+        ]
+      },
+      "zoneline:undercity:azure:55.20:160.67:42.33": {
+        "position": [
+          55.2,
+          42.33
         ]
       }
     }
