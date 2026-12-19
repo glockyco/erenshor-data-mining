@@ -46,7 +46,7 @@ Alice Hewer’s Necklace places Alice under the gazebo, describes the croc and i
 
 Compare each article with the corresponding community revision on erenshor.wiki.gg before release. Preserve route maps and the phase sequence in Shivering Step Walkthrough. Check the island roster across phases. Dream belongs in Shivering Tomb. Use the placement keys in reviewed-stops.json to distinguish separate wings of Vitheo’s Rest and the two tomb entrances on Shivering Step. The Ghostly Captain patrols, so the pin is a reference position.
 
-For Port Azure, resolve the bank wagon with `character:prestigio valusha 1` and the Auction House with `character:thella steepleton:azure:242.54:27.97:315.61`. Two roads leave the map crop. Keep their destination links without inventing edge coordinates.
+For Port Azure, resolve the bank wagon with `character:prestigio valusha 1` and the Auction House with `character:thella steepleton:azure:242.54:27.97:315.61`. The north-up map includes the road to Blacksalt Strand at X 439.71, Z 11.10 and the road to Faerie’s Brake at X 70.33, Z 642.45. Bank and auction markers follow the vendor placements at X 221, Z 193 and X 243, Z 316.
 
 ## The wreck in the harbor
 
@@ -91,3 +91,10 @@ The three later pilots retain the event phases, raid roles and tomb wings. Keep 
 - For The Lost Soul, compare the captain in The Bonepits, Spectral Torturer and Ghostly Captain with Faded Entry pages 1, 4 and 7 respectively. Darkwarden Ilyth drops Note from Eldoth (item:gen - ilyth's note). A Note from Eldoth is a different item.
 - Usable zone_line_connections from Stowaway land in Tutorial at X/Z −75/151, −217/98 and 189/44. The two return triggers are at 198/46 and −216/120. The north-up map places Mourning above Woe. A direction from “the entrance” misses the other approaches.
 - In Azure the triggers at 35/315 and 207/334 land in VitheosEnd at 168/526 and 168/322. Keep the separate lighthouse approach. For the Lost Cellar use Hauck’s dig site to orient readers approaching the gate from either direction. These are map and export checks. Confirm the actual walks in play.
+
+## Dialogue and quest link review
+
+- For Stowaway’s Step and the tomb, compare Timothy Allorn 2–3 and Stalzo 0. For Shivering Step use Gatekeeper 0. In Hidden Hills, Finkle Maplebottom 0–2 explains his plans to collect. William Cardigo 0–2 describes the supply route in The Bonepits.
+- Valrae Cleary 0–3 gives the advice about roads and the errands in Faerie’s Brake. Compare Gary Truoe 0–1 and Annaleigh Hephan 0–2 on Blacksalt Strand. For the road to Port Azure check Elizah Vernor 0–1 and Torin Much.
+- In the Plane of the Willow compare Charlotte Darmask 1–2 and ALostSoul 10. Keep the account of the burial attributed to its speaker.
+- In Vitheo’s Rest link each part of A Dying Wish to its numbered quest page. The old quest title with part fragments redirects readers to the first quest. Test the prose links separately from the generated quest list.
