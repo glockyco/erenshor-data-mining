@@ -468,7 +468,15 @@
    toggle.textContent = state ? 'Hide map' : 'World map';
    toggle.setAttribute( 'aria-expanded', String( state ) );
   }
-  open( location.hash === '#' + world.id );
+  const mapKey = 'erenshor-zones-map-visible';
+  const mapHash = '#' + world.id;
+  open( location.hash === mapHash || mw.storage.get( mapKey ) === '1' );
+  window.addEventListener( 'hashchange', () => {
+   if ( location.hash === mapHash && world.hidden ) {
+    open( true );
+    world.scrollIntoView();
+   }
+  } );
   world.addEventListener( 'keydown', e => {
    if ( e.key === 'Escape' ) tip.hidden = true;
   } );
@@ -558,6 +566,10 @@
   button( zoom, 'Fit', () => magnify( 0 ) );
   toggle.onclick = () => {
    open( world.hidden );
+   mw.storage.set( mapKey, world.hidden ? '0' : '1' );
+   if ( world.hidden && location.hash === mapHash ) {
+    history.replaceState( history.state, '', location.pathname + location.search );
+   }
    root.scrollIntoView( { block: 'start' } );
   };
   // Prefer empty map space, especially around the Port Azure cluster.
