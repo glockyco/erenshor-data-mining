@@ -110,6 +110,10 @@ Give the opening a thread from local dialogue, a quest or a book. Let the reader
 
 Keep the map column for the map, key and related map links. For a short list alongside a tall map, try `zg-wide-shots` on the `zone-shots` block. Check the resulting caption lengths before keeping it. A second view of a subject should answer a different question, such as how to recognize the approach from a distance.
 
+Read the encounter section in one pass. If a sentence only explains what a player can already see on the nameplate or in the photograph, cut it. Keep visual descriptions in alt text. A short direction, a shared spawn or the connection between two drops often answers the actual question. Let the individual article carry the full loot table. Check named places against [scene objects and written sources](zone-sources.md#checking-scene-objects-on-build-27322019).
+
+Use `Template:Community map` inside zg-chart after Zone landmarks when the original map adds a useful perspective. Preserve its anchor, identify the map’s own key and check both the thumbnail and title against the original file page.
+
 ### Choosing landmarks
 
 Mark something if a player can recognize it on arrival and would use it to orient themselves, find a destination or make a route decision. Include usable entrances, distinctive encounters, gathering places, important services, concealed passages and unusual interactions selectively. A view can establish the character of a zone without earning a marker. Common spawns, every quest giver and individual drops belong in their directories.
