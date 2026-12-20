@@ -37,7 +37,7 @@
   },
   "Treasure Map": {
     "kind": "Treasure",
-    "lead": "Right-click a '''Treasure Map''' to find out which zone holds the treasure. Finish the [[Treasure Hunting|hunt]] before you read another map. A new map replaces the old one, even if you haven’t found the treasure yet.",
+    "lead": "Right-click a '''Treasure Map''' to reveal the zone where the treasure lies. You can only have one [[Treasure Hunting|treasure hunt]] active at a time. Reading another map abandons the first hunt.",
     "compare": "sources",
     "replaceParagraphs": [
       "See Treasure Hunting"
@@ -57,7 +57,7 @@
   },
   "A Way To Erenshor": {
     "kind": "Alternate completion",
-    "lead": "For finding [[Wyland's Note|Wyland]], the cultists owe you a ride to the mainland. [[Chance Barlow]] waits on the sandbar beneath the statue of Vitheo on [[Stowaway's Step]]."
+    "lead": "The cultists offer you passage to the mainland for finding [[Wyland's Note|Wyland]]. Look for [[Chance Barlow]] on the sandbar beneath the statue of Vitheo on [[Stowaway's Step]]."
   },
   "Malaroth Food": {
     "kind": "Two recipes",
@@ -79,7 +79,7 @@
   "The Life Flame": {
     "kind": "Summoning",
     "lead": "The Life Flame is one of two braziers in the Traitor’s Halls of [[Vitheo's Rest]]. Light it and [[The Dark Flame]] to wake [[The Abomination]], who carries the {{ItemLink|Key to Vitheo's Tomb}}. [[The Abomination#Summoning|Compare both recipes]].",
-    "note": "== Fernalla’s request ==\nFinish [[A Dying Wish, Part 3]] before you visit [[Fallen Fernalla (NPC)|Fernalla]] for the gemstone. She asks for the {{ItemLink|Memory of Vitheo}} in [[A Dying Wish, Part 4]].\n\nInside the tomb, the [[Apparition of Vitheo]] drops both the memory and the {{ItemLink|Inert Rune of Vitheo}}. Keep the rune for [[A Vithean Rune]]."
+    "note": "== Beyond the braziers ==\nAfter [[A Dying Wish, Part 3]], Fernalla gives you the gemstone for the Life Flame. In return, she asks you to [[A Dying Wish, Part 4|bring back]] the {{ItemLink|Memory of Vitheo}}.\n\nThe [[Apparition of Vitheo]] drops both the memory and the {{ItemLink|Inert Rune of Vitheo}}. Keep the rune for [[A Vithean Rune]]."
   },
   "Water": {
     "kind": "Conditional sources",
@@ -89,7 +89,7 @@
   "Celestine Portal": {
     "kind": "No price or drop table",
     "lead": "The [[Spirit of Soluna]] gives you the '''Celestine Portal''' for [[Stop Sivakaya!]]. It fits in any of the eight decoration slots in [[Reliquary Hall]].",
-    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}.\n\nTo finish [[Stop Sivakaya!]], build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]]. The portal lights up when the quest is complete. Sivakaya’s plane isn’t a playable zone, so there’s no further step to unlock travel.",
+    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}.\n\nTo finish [[Stop Sivakaya!]], build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]]. The portal lights up and the quest ends. You can’t step through it. Sivakaya’s plane isn’t a playable zone.",
     "replaceParagraphs": [
       "Acquired from Soluna",
       "Required for the quest Stop Sivakaya!"

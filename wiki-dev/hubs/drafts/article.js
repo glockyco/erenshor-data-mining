@@ -1,5 +1,29 @@
 ({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs }) => {
 
+// Factor shared gates only when both branches have the same location and condition.
+function sharedRegion(region, make) {
+ const nodes = [...region.childNodes];
+ const sameLink = (a,b,kind) => a.matches?.('.erenshor-link--'+kind) &&
+  a.querySelector('a').href===b.querySelector?.('a')?.href;
+ const pair = nodes.filter(n=>n.matches?.('.erenshor-link--zone'));
+ if (pair.length!==2 || !sameLink(...pair,'zone')) return;
+ const [zone] = pair;
+ if (nodes.length===12 && nodes[1].textContent===' (requires ' &&
+     nodes[3].textContent===' and the ' && nodes[5].textContent===' in its room) or ' &&
+     nodes[7].textContent===nodes[1].textContent && nodes[9].textContent===nodes[3].textContent &&
+     nodes[11].textContent===' in its room)' && sameLink(nodes[2],nodes[8],'quest') &&
+     [nodes[4],nodes[10]].every(n=>n.matches?.('.erenshor-link--item'))) {
+  const condition = make('div','room-options','Complete ');
+  condition.append(nodes[2],', then place either the ',nodes[4],' or the ',nodes[10],' in the room.');
+  region.replaceChildren(zone,condition);
+ } else if (nodes.length===6 && nodes[1].textContent===' or ' && nodes[3].textContent===' (requires ' &&
+            nodes[4].matches?.('.erenshor-link--item') && nodes[5].textContent===')') {
+  const condition = make('div','partial-access','Some spawn points require ');
+  condition.append(nodes[4],'.');
+  region.replaceChildren(zone,condition);
+ }
+}
+
 // Preserve inline wiki links, including nested conditions, when separating rate and location.
 function catalogue(content, vendors, make) {
  const more = content.querySelector('.item-more');
@@ -43,6 +67,7 @@ function catalogue(content, vendors, make) {
   who.remove();
   const region = make('div','region');
   region.append(...line.childNodes);
+  sharedRegion(region,make);
   const info = make('div','person-info');
   info.append(who,region);
   line.append(info);
@@ -277,6 +302,7 @@ function catalogue(content, vendors, make) {
   if (other) acquisition.append(make('h2','','From items'),other);
   if (!acquisition.children.length) acquisition.remove();
   else if (layout==='guide-first') body.prepend(acquisition);
+
 
  }
 

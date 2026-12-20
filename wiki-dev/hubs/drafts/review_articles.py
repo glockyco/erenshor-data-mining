@@ -115,10 +115,24 @@ def review(client, page, title, parts, path):
             const name = row.querySelector('.person-info > .erenshor-link').textContent;
             const rate = row.querySelector('.rate strong');
             const quantity = row.querySelector('.rate small');
-            const region = row.querySelector('.region').textContent;
+            const region = row.querySelector('.region').cloneNode(true);
+            const room = region.querySelector('.room-options');
+            const access = region.querySelector('.partial-access');
+            if (room) {
+                const zone = region.firstElementChild;
+                const quest = room.querySelector('.erenshor-link--quest');
+                const items = room.querySelectorAll('.erenshor-link--item');
+                region.replaceChildren(zone,' (requires ',quest,' and the ',items[0],' in its room) or ',
+                    zone.cloneNode(true),' (requires ',quest.cloneNode(true),' and the ',items[1],' in its room)');
+            } else if (access) {
+                const zone = region.firstElementChild;
+                region.replaceChildren(zone,' or ',zone.cloneNode(true),' (requires ',
+                    access.querySelector('.erenshor-link--item'),')');
+            }
             const prefix = rate ? rate.textContent+' per kill, ' : '';
             const count = quantity ? quantity.textContent.replace(String.fromCodePoint(8211),' to ')+', ' : '';
-            return [name+' ('+prefix+count+'in '+region+')',[...row.querySelectorAll('a')].map(a=>a.href)];
+            const links = [row.querySelector('.person-info > .erenshor-link a'),...region.querySelectorAll('a')];
+            return [name+' ('+prefix+count+'in '+region.textContent+')',links.map(a=>a.href)];
         })""")
         expected = []
         for line in source:
