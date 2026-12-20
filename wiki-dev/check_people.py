@@ -37,7 +37,7 @@ def check_details(browser):
                     assert start.bounding_box()["y"] >= 40, title
                 else:
                     expect(jump).to_be_hidden()
-            link = page.locator(f'#mw-content-text a[href$="#{anchor}"]').first
+            link = page.locator(f'#mw-content-text a[href$="#{anchor}"]:visible').first
             link.click()
             expect(page.locator("#" + anchor)).to_be_in_viewport(timeout=15000)
         page.close()
