@@ -79,17 +79,37 @@ local function hasConditions(rows)
 	return false
 end
 
-local function stockTable(rows)
+local function stockTable(rows, profile)
 	local conditions = hasConditions(rows)
-	local header = "! Item name !! Item type !! Price"
+	local header = profile and "! Item" or "! Item name !! Item type !! Price"
 	if conditions then
-		header = header .. " !! Unlock condition"
+		header = header .. (profile and " !! Unlock" or " !! Unlock condition")
 	end
-	local out = { '{| class="wikitable sortable"', "|+ Store inventory", header }
+	local out = { '{| class="wikitable sortable"' }
+	if profile then
+		header = header .. " !! Gold"
+	else
+		table.insert(out, "|+ Store inventory")
+	end
+	table.insert(out, header)
 	for _, row in ipairs(rows) do
-		local cells = { "| " .. itemCell(row), typeCell(row), tostring(row.price) }
+		local cells = { "| " .. itemCell(row) }
+		if not profile then
+			table.insert(cells, typeCell(row))
+			table.insert(cells, tostring(row.price))
+		end
 		if conditions then
-			table.insert(cells, conditionCell(row))
+			local condition = conditionCell(row)
+			table.insert(cells, profile and condition == "" and "Always available" or condition)
+		end
+		if profile then
+			table.insert(
+				cells,
+				'data-sort-value="'
+					.. row.price
+					.. '" | '
+					.. mw.language.getContentLanguage():formatNum(row.price)
+			)
 		end
 		table.insert(out, "|-")
 		table.insert(out, table.concat(cells, " || "))
@@ -108,7 +128,7 @@ function p.render(args)
 	if rows == nil then
 		return message("Missing vendor stock data: " .. stableKey)
 	end
-	return stockTable(rows)
+	return stockTable(rows, Args.bool(args, "profile", false))
 end
 
 function p.stock(frame)

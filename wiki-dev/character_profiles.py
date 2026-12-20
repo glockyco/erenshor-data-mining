@@ -18,6 +18,8 @@ DATABASE = ROOT / "variants/main/erenshor-main.sqlite"
 REVIEW = json.loads((FOLDER / "review.json").read_text())
 MODULE = "Module:Erenshor/Character profile"
 FILES = {
+    "Module:Erenshor/Data/VendorStock": ROOT / "variants/main/wiki/lua/Erenshor/Data/VendorStock.lua",
+    "Module:Erenshor/VendorStock": ROOT / "wiki/modules/Erenshor/VendorStock.lua",
     "Module:Erenshor/Link": ROOT / "wiki/modules/Erenshor/Link.lua",
     "Template:Interactive map link": ROOT / "wiki/templates/Interactive map link.wiki",
     MODULE: FOLDER / "Profile.lua",

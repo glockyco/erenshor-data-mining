@@ -6,7 +6,9 @@ Say '''favor''' to start [[A Skeleton Eye for Alyssia Fearnon]]. Only [[Druid|Dr
 Each turn-in earns 155 XP and a {{ItemLink|Bonestudded Belt}}. You gain one point with [[Fernalla's Children#Standing|Fernalla’s Children]] and lose one with [[The Children of Sivakaya#Standing|the Children of Sivakaya]].
 
 == Items sold ==
-{{Vendor stock}}
+<div class="cp-shop">
+{{Vendor stock|profile=yes}}
+</div>
 
 == Dialogue ==
 {{#invoke:Erenshor/Character profile|dialogue|character:alyssa fearnon}}

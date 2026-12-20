@@ -3,7 +3,9 @@
 == Items sold ==
 Breena sells wooden furniture from the start. Bring her [[Blueprints|blueprints]] to add more pieces to the shop.
 
-{{Vendor stock}}
+<div class="cp-shop">
+{{Vendor stock|profile=yes}}
+</div>
 
 == Dialogue ==
 {{#invoke:Erenshor/Character profile|dialogue|character:breena carpenter}}

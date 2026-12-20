@@ -87,3 +87,8 @@
 }
 .cp-profile .cp-hidden { display:none; }
 .cp-profile .cp-switch { background:transparent; color:#ffda69; border:0; padding:.4em 0; cursor:pointer; font:inherit; text-decoration:underline; }
+
+.cp-profile .cp-shop table.wikitable tr > :last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cp-profile .cp-shop table.wikitable tr > :first-child { width:43%; }
+.cp-profile .cp-notes { display:flow-root; }
+.cp-profile h2 { scroll-margin-top:3em; }
