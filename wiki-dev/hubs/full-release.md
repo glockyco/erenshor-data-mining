@@ -2,15 +2,15 @@
 
 Private preparation only. Keep the public wiki unchanged until explicit approval. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
 
-## Baseline and open decisions
+## Reviewed scope and remaining holds
 
 The 20 December review used Steam build 27450925. The local refresh changed 15 data modules. The second pass found no differences across 599 generated modules. Retain the previous snapshot until rollback has been exercised.
 
 - The broad comparison covered 13,766 titles. The reader audit covered 122 local pages and 163 transclusions. A dependency or smoke test alone does not justify replacing an article.
-- Review 114 edits and 92 additions including 22 generated modules. Compare every diff against current contributor revisions. Preserve newer public fixes, including Bard. Both Mathers corpses change from Boss to Enemy and lose the Bosses category. All other text on those two pages matches the public revisions. Keep Bellwain, Fallen Braxonia, Brax's Plane of Elements, Ripper's Keep and site-wide Common CSS and JS out of this change set.
-- Reconcile the remaining non-file differences separately. Check 185 divergent titles for missed work and 376 local additions for reader content versus fixtures. Keep 185 public-only titles. The public walkthrough for A Bounty on Guard Captain Kilkay illustrates why copying local pages wholesale loses information.
+- The candidate contains 114 edits and 92 additions including 22 generated modules. A second inventory found no public revision changes. Preserve newer public fixes, including Bard. Both Mathers corpses change from Boss to Enemy and lose the Bosses category. All other text on those two pages matches the public revisions. Keep Bellwain, Fallen Braxonia, Brax's Plane of Elements, Ripper's Keep and site-wide Common CSS and JS out of this change set.
+- Keep the public versions of all 185 divergent titles outside the candidate, including 166 reader articles, 16 maintenance categories, Common.css, Common.js and Module:Hatnote. Exclude 376 local additions, including experiments, compatibility helpers and legacy spellings. Preserve all 185 public-only titles. The public walkthrough for A Bounty on Guard Captain Kilkay illustrates why copying local pages wholesale loses information.
 - The contributor manifest adds 14 maintenance categories, eight documented templates, six Lua modules and two stylesheets. The ten local Hatnote dependencies are compatibility code. Hosted parses of Tinkles, An Apparition of Sivakaya and Zashlyn Bloodbane used the public Hatnote module without script errors. Aquilimar Guild and The King were already missing. Confirm an actual destination before changing those links.
-- Of 1,683 image references, four have intentional fallbacks, 1,266 match, 263 differ in file hashes and 150 new files match local source bytes. Of the 263 comparisons, 236 served images decoded to identical pixels, 24 had different dimensions and three had different pixels at the same size. Keep the public originals and credits for all 263. Check how the 27 different images fit on the host. Following redirects resolved 337 apparent omissions. The source report proposes descriptions for six game textures, 36 gallery images, 28 terrain views and 80 screenshots. Verify credits and reuse terms before upload.
+- Of 1,683 image references, four have intentional fallbacks, 1,266 match, 263 differ in file hashes and 150 new files match local source bytes. Of the 263 comparisons, 236 served images decoded to identical pixels, 24 had different dimensions and three had different pixels at the same size. Keep the public originals and credits for all 263. The 27 visual decisions are below. Following redirects resolved 337 apparent omissions. The source report proposes descriptions for six game textures, 36 gallery images, 28 terrain views and 80 screenshots. Each new description includes its source in the hosted game template.
 - All seven interface targets and 347 of 349 ordinary targets passed the action checks. The administrator session passed deletion preflight for 242 additions. Repeat checks after any change. An action check on a missing title cannot guarantee actual rollback.
 - Erenshor Wiki (71787) has cascading protection inherited by Template:Main page/styles.css (45138). The administrator API login has editprotected but lacks protect. Ordinary sysop-protected Main Page is a separate title. The signed-in browser offered preview and save controls on both actual titles. No edits were submitted. Recheck both before an approved manual edit. Keep protection intact. See [MediaWiki's permission checks](https://doc.wikimedia.org/mediawiki-core/master/php/PermissionManager_8php_source.html).
 
@@ -25,10 +25,27 @@ python wiki-dev/release_review.py "$RUN/inventory.json" "$RUN/reader.json" "$RUN
 python wiki-dev/release_sources.py "$RUN/review.json" "$RUN/sources.json" \
   --pilot "$PILOT" --field "$FIELD" --landmarks "$LANDMARKS" --bosses "$BOSSES" \
   --retakes "$RETAKES" --profiles "$PROFILES" --guardian "$GUARDIAN"
+python wiki-dev/release_lock.py "$RUN/inventory.json" "$RUN/review.json" "$RUN/sources.json"
 python wiki-dev/release_access.py "$RUN/review.json" "$RUN/access.json"
 ```
 
 The access check exits unsuccessfully on drift or denied actions, even when it records a second session's diagnostic results. Inspect each denial before selecting a deployment path.
+
+## Contributor review
+
+- Keep the route from the demo through Hidden Hills and Faerie's Brake in the Zones travel section. Soluna links to the [earlier guide](https://erenshor.wiki.gg/wiki/Special:PermanentLink/72000#Soluna_Boss_Fight) for the comparison with Vitheo, Brax and Fernalla. Treat relative difficulty as player experience.
+- Preserve the Port Azure founding account, the Stowaway return trip, both routes to the key in Vitheo's Rest, Shadowtide, the Shivering Step walkthrough and the pirate ledger clue. Keep Sylvan Giant's shared spawns and the Acceptor statue qualification. For generated rosters and directories, check rendered links as well as source diffs.
+- Do not copy wiki-dev's older Bard and song titles over the public corrections. Keep the public Crafting list, quest walkthroughs and newer public revisions outside the candidate. Keep the local Pirate's Ledger route note for a future item review alongside the public article. Do not copy the whole local infobox to transfer one clue.
+
+## Media decisions
+
+The 22 item pairs have transparent hosted art and old 150 px local composites. The latter already contain the blue slot and dark well. Brax's Touch and Ethereal Rending have 128 px hosted artwork and old black-framed local copies. Keep styling in Template:Icon/styles.css and Module:Erenshor/Icon. Never add CSS exceptions for a stale preview. Use native hosted textures when refreshing the local mirror. Inspect Droplet of the First Frost for the color difference too.
+
+The remaining pairs show the same armor, bear and Skald with minor differences in pixels or shading. Keep hosted files, descriptions and aliases, including Grizzlepaw's redirect to A Grizzly Bear. Keep local previews out of any replacement batch. The private HTML review shows all 27 pairs. Chromium and WebKit displayed the hosted textures using parsed local Icon markup at 24 and 48 px on 390 and 1,000 px layouts. This leaves real hosted cache and delivery checks for rollout.
+
+The six game textures name their source texture. Gallery files link to the project map and name the original gallery file. Terrain and locator views credit the interactive map tiles. The 80 captures identify the game and wiki capture work. Read-only hosted parses of one example per source family displayed the source and Burgee Media notice. Avoid inferring personal authorship from an upload account.
+
+The [release lock](release-lock.json) records content fingerprints of the reviewed revisions and proposals, retained targets and hashes, new file identities and credits, and the four hosted license revisions. Rebuild the inputs before checking it. Investigate differences against public revisions and rerun affected rehearsals before updating reviewed signatures with release_lock.decisions. Keep raw article text, image responses and backups private. A matching lock does not authorize publication.
 
 ## Private rehearsal results
 
@@ -36,11 +53,11 @@ On 20 December, the disposable text mirror started from the public revisions for
 
 Additional checks covered 89 articles and 77 song, note and skill book pages. Stats needs the public Template:MarginNote and Template:MarginNote/styles.css. Include both when seeding the baseline. All 166 parses passed with those dependencies present.
 
-A second empty loopback wiki accepted all 150 verified binaries with draft descriptions. Checked hashes and file text after upload, checked revision and file identity before removal and confirmed all titles and binaries absent afterwards. The hosted MediaWiki:Licenses and Template:License/doc specify {{License|Game}} for Erenshor content. Confirm usage rights separately. This test did not simulate production file caches or apply a license to any hosted content.
+A second empty loopback wiki accepted all 150 verified binaries with draft descriptions. Checked hashes and file text after upload, checked revision and file identity before removal and confirmed all titles and binaries absent afterwards. The hosted MediaWiki:Licenses and Template:License/doc specify `{{License|Game|source=...}}` for Erenshor content. Confirm usage rights separately. This test did not simulate production file caches or apply a license to any hosted content.
 
 ## Remaining release checks
 
-1. Freeze a reviewed allowlist with public base revisions, media hashes, contributor merges and rollback content. Keep draft galleries separate. Check the game build again.
+1. Recheck the reviewed allowlist with public base revisions, media hashes, contributor merges and rollback content. Keep draft galleries separate. Check the game build again.
 2. For each new rehearsal, seed a separate private stack from the public originals. Apply approved media, data, shared components and registrations before their dependent articles and navigation. Verify older consumers after each batch.
 3. Exercise the homepage, sidebar, directories and cross-links into the twelve illustrated zones, fourteen profiles and four Mathers articles. Include classes, item browsing, mechanics, services, contributor resources, older articles and signed-out readers. Measure parser limits, missing images, redirects, cache behavior, no-script navigation and narrow layouts.
 4. Reverse the batches and compare restored text, files and registrations with the baseline. Stop on concurrent changes. Recheck permissions and revisions immediately before requesting release approval. Reserve actual hosted cache and delivery checks for the approved rollout.
