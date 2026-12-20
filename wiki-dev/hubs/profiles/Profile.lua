@@ -173,10 +173,11 @@ function p.dialogue(frame)
 		error("Missing dialogue for " .. frame.args[1])
 	end
 	local out = {}
-	local function quote(label, text)
+	local function quote(label, text, prompt)
 		table.insert(
 			out,
 			'<div class="cp-label">'
+				.. (prompt and '<span class="cp-keyword">' .. mw.text.nowiki(prompt) .. "</span>" or "")
 				.. mw.text.nowiki(label)
 				.. '</div><div class="cp-quote">'
 				.. mw.text.nowiki(text)
@@ -184,11 +185,23 @@ function p.dialogue(frame)
 		)
 	end
 	for _, line in ipairs(rows) do
-		local label = line.keywords[1] and "[" .. join(line.keywords, ", ") .. "]" or "Greeting"
+		-- NPCDialogManager compares typed prompts case-insensitively.
+		local seen, words = {}, {}
+		for _, word in ipairs(line.keywords) do
+			local key = mw.ustring.lower(word)
+			if not seen[key] then
+				table.insert(words, word)
+				seen[key] = #words
+			elseif word ~= key then
+				words[seen[key]] = word
+			end
+		end
+		local prompt = words[1] and ("[" .. table.concat(words, ", ") .. "]") or nil
+		local label = prompt and "" or "Greeting"
 		if line.classes then
 			label = label .. " · " .. join(line.classes, ", ")
 		end
-		quote(label, join(line.text, " "))
+		quote(label, join(line.text, " "), prompt)
 		if line.rejection then
 			quote("Other classes", line.rejection)
 		end

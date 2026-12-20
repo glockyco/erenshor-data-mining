@@ -23,16 +23,20 @@ def handins(db: sqlite3.Connection) -> None:
     ):
         items[quest, item] += quantity
     listed = Counter()
-    for title in ("The Abomination", "Captain Kilkay"):
-        text = (FOLDER / f"{title}.wiki").read_text()
-        for row in text.splitlines():
-            if not row.startswith("| ") or " || " not in row:
-                continue
-            left, right = row.split(" || ")
-            quest, materials = (left, right) if title == "The Abomination" else (right, left)
+    for row in (FOLDER / "Captain Kilkay.wiki").read_text().splitlines():
+        if row.startswith("| ") and " || " in row:
+            materials, quest = row.split(" || ")
             name = quest.split("[[")[1].split("]]")[0].split("|")[0]
-            for count, item in re.findall(r"(?:(\d+) × )?\{\{ItemLink\|([^|}]+)", materials):
-                listed[name, item] += int(count or 1)
+            for item in re.findall(r"\{\{ItemLink\|([^|}]+)", materials):
+                listed[name, item] += 1
+    summoning = (FOLDER / "The Abomination.wiki").read_text().split('class="wikitable cp-braziers"')[1].split("|}")[0]
+    names = re.findall(r"\[\[([^]]+)\]\]", summoning)
+    columns = [line for line in summoning.split("|-")[-1].splitlines() if line.startswith("| ")]
+    for name, column in zip(names, columns, strict=True):
+        for link in column[2:].split("<br>"):
+            item = link[2:-2].split("|")[1]
+            count = re.search(r"×(\d+)", link)
+            listed[name, item] += int(count[1]) if count else 1
     if listed != items:
         raise ValueError(f"Review hand-ins. Missing {items - listed}, unexpected {listed - items}")
 

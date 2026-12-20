@@ -90,8 +90,20 @@
 .cp-profile .cp-hidden { display:none; }
 .cp-profile .cp-switch { background:transparent; color:#ffda69; border:0; padding:.4em 0; cursor:pointer; font:inherit; text-decoration:underline; }
 
-.cp-profile .cp-shop table.wikitable tr > :last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.cp-profile .cp-shop table.wikitable tr > :first-child { width:43%; }
+.cp-profile .cp-shop table.wikitable tr > :last-child { width:1%; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* Let names use all space left by the price. Keep icons in their own column on wrap. */
+.cp-shop td:first-child .erenshor-link--item,
+.cp-braziers .erenshor-link--item,
+.cp-row .erenshor-link--ability > span {
+ display:grid; grid-template-columns:24px minmax(0,1fr); align-items:start; gap:.4em;
+}
+.cp-row .erenshor-link--ability > span > a { text-shadow:none; }
+.cp-row .erenshor-link--ability { display:block; margin-bottom:.3em; }
+.cp-row .erenshor-link--ability + br,.cp-braziers br { display:none; }
+.cp-profile .cp-keyword { color:#16ec00; font-weight:bold; }
+.cp-profile table.cp-braziers { table-layout:fixed; }
+.cp-profile table.cp-braziers td { vertical-align:top; }
+.cp-braziers .erenshor-link--item ~ .erenshor-link--item { margin-top:.4em; }
 .cp-profile .cp-notes { display:flow-root; }
 .cp-profile h2 { scroll-margin-top:3em; }
 

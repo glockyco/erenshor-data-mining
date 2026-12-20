@@ -3,7 +3,7 @@
 <div class="cp-scene">[[File:Erenshor Azure - Captain Kilkay.jpg|1600px|alt=Captain Kilkay on a walkway beside iron railings]]<small>[[Port Azure#Azure_Guard|Kilkay’s post in Port Azure]]</small></div>
 
 == Quests ==
-Ask Kilkay about '''Sivakayans''' to start [[Sivakayans in Port Azure]]. Say '''Ripper's''' to hear about [[A Bounty on Ripper DeMerth|the bounty]].
+Ask Kilkay about <span class="cp-keyword">[Sivakayans]</span> to start [[Sivakayans in Port Azure]]. Say <span class="cp-keyword">[Ripper's]</span> to hear about [[A Bounty on Ripper DeMerth|the bounty]].
 
 {| class="wikitable"
 ! Bring to Kilkay !! Quest
