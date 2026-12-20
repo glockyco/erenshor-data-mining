@@ -14,6 +14,7 @@ Use the ordered candidate recorded under integrated acceptance. The private host
 - Data passed on 21 December. Verified all 22 modules and parsed Braided Belt, Alice Hewer's Necklace, Bard, A Skeleton Captain, Quests, Zones, Acceptor and Old Church Key on the host. No data errors or parser limit warnings.
 - The host rejected :focus-visible in Article layout before the first component save. Verified absence and cleared that pending operation. Replaced newer focus selectors in six unpublished stylesheets. All seven local suites and twelve keyboard checks passed. Verified 356 targets and retained all 172 prior receipts. The active ordered signature is `sha256:b99d532b48f7f119ee67c6c2352913b78803766af88ab6d80b327bd1464b7e7a`. This supersedes the earlier rehearsal signature.
 - The host accepted Article layout, then rejected nested min() in a grid track and overscroll-behavior. Used explicit grid widths, narrow breakpoints, bounded locator sizes and ordinary scrolling. Rechecked affected layouts, phones, touch markers and script-free pages. Confirmed all eleven component styles on the host. The current signature is `sha256:b8fd76f0a0a2395505c652709d0cadcb13922eb0f8e936f8a618187b15261a08`, superseding the earlier signatures. Preserved all 182 existing receipts at the final amendment.
+- Batch 3 verified. All 69 shared components matched the release, 166 earlier articles passed hosted parser checks and Braided Belt and Alice Hewer's Necklace rendered in the signed-in browser. The journal now holds 241 receipts.
 
 ## Reviewed scope and remaining holds
 
