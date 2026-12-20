@@ -15,9 +15,11 @@ Start with Cinder of Birth and Malaroth Food. Ten samples have alternatives. Bot
 ## Reader conventions
 
 - Keep the item and its activation effect together with one divider. Explain the consequences of using a second map in the lead and link Treasure Hunting there. Link class names in the infobox. Keep the game text and visual treatment inside the tooltip.
+- Use the same image, name and rate columns for From items and Dropped by. Keep the original item link and icon. Label rates by action (per use or per kill). Check Treasure Map against Water at 320px.
+- Include portraits even in expandable lists. The review runner batches character lookups and checks expanded rows too. For Water, verify all 12 vendors and 58 named drop sources. Plan for lazy image loading in production.
 - In the article body put Vendors before Dropped by. Keep chance per kill and stack size separate. Lead with the global drop rule when applicable. Merge equivalent rows only if all displayed facts and destinations match. Retain the identities behind them in the data. A shared room with two furniture choices is one location with alternatives. Some spawns may require a key even when others in the same zone do not.
 - Read each quest link as a claim about a specific action. A start requirement, an ingredient source, an alternative completion and an automatic follow-up are different. Include links where players need them in the steps or chain. Use prose for a relationship that the route leaves unexplained. Check every original destination survives. Recheck the order of generated chains before migration, especially where parallel objectives are numbered.
-- Describe an observable event and its consequence. A lit portal confirms quest completion. The zone inventory and Stop Sivakaya! support the travel limitation. Recheck this on game updates. Avoid guessing about future access or assigning a voice to a game notification.
+- Describe an observable event and its consequence. A lit portal confirms quest completion. The zone inventory and Stop Sivakaya! support the travel limitation. Recheck this on game updates. Explain why the quest log still mentions entering the plane. Travel requires a future update. Promise no release or date without developer confirmation. Avoid assigning a voice to a game notification.
 
 ## Real data cases
 

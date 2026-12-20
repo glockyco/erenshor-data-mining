@@ -89,7 +89,7 @@
   "Celestine Portal": {
     "kind": "No price or drop table",
     "lead": "The [[Spirit of Soluna]] gives you the '''Celestine Portal''' for [[Stop Sivakaya!]]. It fits in any of the eight decoration slots in [[Reliquary Hall]].",
-    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}.\n\nTo finish [[Stop Sivakaya!]], build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]]. The portal lights up and the quest ends. You can’t step through it. Sivakaya’s plane isn’t a playable zone.",
+    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}. Build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]].\n\nThe quest log asks you to enter Sivakaya’s plane, but [[Stop Sivakaya!]] is complete as soon as the portal lights up. There’s no second key to find. Travel through the portal will have to wait for a future update that adds the plane.",
     "replaceParagraphs": [
       "Acquired from Soluna",
       "Required for the quest Stop Sivakaya!"
