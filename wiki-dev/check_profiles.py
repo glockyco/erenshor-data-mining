@@ -72,6 +72,20 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         assert root.evaluate(
             """n=>[n,...n.querySelectorAll('table,.cp-card,.cp-body,.cp-items')].every(i=>i.scrollWidth<=i.clientWidth+1)"""
         ), (title, w)
+        if w <= 390:
+            broken = root.locator(".cp-sites th").evaluate_all(r"""cells => cells.flatMap(cell => {
+                const words = [], walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+                for (let node; (node = walker.nextNode());) {
+                    for (const match of node.data.matchAll(/\S+/g)) {
+                        const range = document.createRange();
+                        range.setStart(node, match.index);
+                        range.setEnd(node, match.index + match[0].length);
+                        if (range.getClientRects().length > 1) words.push(match[0]);
+                    }
+                }
+                return words;
+            })""")
+            assert not broken, (title, w, broken)
         if w == 390 and root.locator(".cp-extra > *").count():
             details = root.locator(".cp-extra")
             expect(details).to_be_hidden()

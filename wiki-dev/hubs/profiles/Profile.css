@@ -133,9 +133,10 @@
 .cp-map-choice { display:block; font-weight:bold; margin-top:1em; }
 .cp-map-choice select { max-width:100%; padding:.35em; font:inherit; background:#202020; color:#ffda69; border:1px solid #816933; }
 .cp-selected-area { max-width:25em; }
-.cp-profile table.cp-sites th { overflow-wrap:normal; }
+.cp-profile table.wikitable.cp-sites th { overflow-wrap:normal; }
 .cp-sites td:not(:first-child) { white-space:nowrap; }
 @media (max-width:560px) {
- .cp-profile table.cp-sites th { padding:.45em .2em; font-size:.94em; }
+ .cp-profile table.wikitable.cp-sites:not(.sortable) th { padding-right:.2em; }
+ .cp-profile table.wikitable.cp-sites th { padding-block:.45em; padding-left:.2em; font-size:.94em; }
 
 }
