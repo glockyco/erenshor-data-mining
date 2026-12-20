@@ -34,7 +34,7 @@
 .cp-row strong { color:#e0e5eb; }
 
 /* Leave heading typography, ordinary link colour and game tooltips to their owners. */
-.cp-nav a:focus-visible {outline:2px solid #ffda69;outline-offset:2px}
+.cp-nav a:focus {outline:2px solid #ffda69;outline-offset:2px}
 .cp-reading {display:flow-root;line-height:1.55;overflow-wrap:anywhere}
 .cp-reading h2,.cp-reading h3 {clear:none}
 .cp-reading .overview {float:left;width:calc(68% - 2em);margin:0 0 1.15em}
@@ -95,7 +95,7 @@
 .cp-quest .erenshor-quest-chain {margin:0}
 .cp-quest .erenshor-quest-foldout button.mw-collapsible-toggle {color:#ffd558;background:transparent;border:0;padding:0 .25em;font:inherit;cursor:pointer}
 .cp-quest .erenshor-quest-foldout .mw-collapsible-toggle .mw-collapsible-text {color:#ffd558;font-weight:600}
-.cp-quest .erenshor-quest-foldout .mw-collapsible-toggle:focus-visible {outline:2px solid #ffd558;outline-offset:2px}
+.cp-quest .erenshor-quest-foldout .mw-collapsible-toggle:focus {outline:2px solid #ffd558;outline-offset:2px}
 @media (max-width:760px) {
  .cp-quest .erenshor-quest-step {display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:.45em .7em}
  .cp-quest .erenshor-quest-step-content {display:contents}

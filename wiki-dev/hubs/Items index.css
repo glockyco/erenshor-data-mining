@@ -14,7 +14,7 @@
 .ix-tile { position:relative; font-weight:bold; min-height:54px; }
 .ix-tile img { width:42px; height:42px; object-fit:contain; }
 .ix-tile a::after { content:""; position:absolute; top:0; bottom:0; right:0; left:0; }
-.ix-tile:hover a,.ix-tile:focus-within a { text-decoration:underline; }
+.ix-tile:hover a,.ix-tile a:focus { text-decoration:underline; }
 .ix-right .ix-tile { flex-direction:row-reverse; }
 .ix-doll .ix-tile img { border:1px solid var(--border-color-base,#866806); background:var(--wiki-content-text-mix-color-95,#292929); padding:2px; border-radius:3px; }
 .ix-weapons,.ix-bag,.ix-grid,.ix-letters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.45rem; }

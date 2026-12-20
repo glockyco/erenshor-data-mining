@@ -9,7 +9,7 @@
 .rd .rd-tools input[type="search"] {flex:1 1 11em;}
 .rd .rd-tools input[type="number"] {width:5.7em;}
 .rd .rd-tools output,.rd small {font-size:.89em;opacity:.86;}
-.rd :focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+.rd :focus {outline:2px solid currentColor;outline-offset:2px;}
 .rd h2 {margin-top:.7em;font-size:1.55em;}
 .rd table.rd-zones {background:transparent;color:inherit;border-collapse:collapse;width:100%;margin:0;}
 .rd .rd-zones th,.rd .rd-zones td {padding:.25em .42em;border-bottom:1px solid rgba(160,144,115,.32);text-align:left;}
@@ -59,7 +59,7 @@
 .rd .rd-pin a {display:block;width:100%;height:100%;overflow:hidden;text-indent:-100em;white-space:nowrap;line-height:30px;}
 .rd .rd-pin a:not(.ex-marker):after {content:"";position:absolute;top:9px;left:9px;width:10px;height:10px;background:#ffce48;border:1px solid #fff3bb;box-shadow:0 0 0 2px #302010,0 1px 5px 3px #20150d;border-radius:50%;}
 .rd .rd-pin a:not(.ex-marker):hover:after,.rd .rd-pin a:not(.ex-marker):focus:after {background:white;box-shadow:0 0 0 4px #a06d04,0 0 0 6px white;}
-.rd .rd-pin a:not(.ex-marker):focus-visible {outline-offset:-3px;}
+.rd .rd-pin a:not(.ex-marker):focus {outline-offset:-3px;}
 .rd .rd-encounters strong {display:block;color:#ffda69;margin-bottom:.3em;}
 .rd .rd-zones tr > :nth-child(3),.rd .rd-zones tr > :nth-child(4) {text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums;}
 .rd .rd-zones tr button {padding:0;vertical-align:baseline;line-height:1.55;}
@@ -90,7 +90,7 @@
 .jr .jr-tools {padding:.6em 0;border-bottom:1px solid rgba(160,144,115,.32);}
 .jr .jr-tools label input {vertical-align:middle;}
 .jr .jr-tools input[type="search"] {flex-basis:16em;}
-.jr .jr-areas .jr-area a:focus-visible:after {outline:2px solid currentColor;}
+.jr .jr-areas .jr-area a:focus:after {outline:2px solid currentColor;}
 
 .rd .rd-class {display:grid;grid-template-columns:4.7em 13em 1fr;align-items:center;gap:1em;padding:1em 0;border-bottom:1px solid rgba(160,144,115,.32);}
 .rd .rd-class img {display:block;width:100%;height:auto;}
@@ -112,7 +112,7 @@
 .jr .jr-columns {padding-block:.38em;background:rgba(160,144,115,.12);border-bottom:1px solid #887348;font-size:1em;}
 .jr .jr-columns strong:first-child {grid-column:span 2;}
 .jr .jr-row {border-bottom:1px solid rgba(160,144,115,.32);position:relative;line-height:1.45;}
-.jr .jr-row:hover,.jr .jr-row:focus-within {background:rgba(160,144,115,.07);}
+.jr .jr-row:hover {background:rgba(160,144,115,.07);}
 .jr .jr-art {width:3.1em;height:3.1em;position:relative;}
 .jr .jr-art img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
 .jr .jr-face {overflow:hidden;border-radius:2px;border:1px solid #6b798f;background:linear-gradient(#364359,#202b3b);}
@@ -281,7 +281,7 @@
 .rd-explorer .ex-bars {display:flex;align-items:flex-end;gap:1px;height:1.05em;max-width:7em;padding:.2em 0;cursor:crosshair;}
 .rd-explorer .ex-bars span {flex:1;background:#86bdac;}
 .rd-explorer .ex-bars .ex-current {background:#ffe192;min-height:2px;}
-.rd-explorer .ex-bars:focus-visible {outline:1px solid #ffe192;}
+.rd-explorer .ex-bars:focus {outline:1px solid #ffe192;}
 @media (min-width:1000px) {
  .rd-explorer .rd-zones .rd-thumb {width:6.5em;height:3.4em;}
 }

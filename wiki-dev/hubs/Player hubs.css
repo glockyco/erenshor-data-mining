@@ -22,7 +22,7 @@
 .eh-hub .eh-controls input[type="search"] {flex:1 1 13em; min-width:0;}
 .eh-hub input[type="number"] {width:5em;}
 .eh-hub button {cursor:pointer;}
-.eh-hub :focus-visible {outline:2px solid currentColor; outline-offset:2px;}
+.eh-hub :focus {outline:2px solid currentColor; outline-offset:2px;}
 .eh-hub .eh-compact .eh-art, .eh-hub [hidden] {display:none;}
 .eh-hub .eh-compact .eh-row {padding:.42em 0;}
 @media (max-width: 1000px) {

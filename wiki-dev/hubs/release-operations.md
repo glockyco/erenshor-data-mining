@@ -107,3 +107,17 @@ python wiki-dev/check_hosted_release.py "$RUN/bundle" "$RUN/hosted.json" --compa
 Investigate differences before accepting the result. For example, hosted Hatnote dependencies can differ from the mirror's local compatibility layer. Compare the affected pages and rendered links. Never deploy the local substitute to resolve such a difference.
 
 Keep hosted API calls paced across actions. Read requests can back off and retry. Never automatically replay an ambiguous write. If verification fails after an upload, confirm the description revision, uploader and original hash before using the acknowledgement procedure above.
+
+### Hosted stylesheet compatibility
+
+Wiki-dev and the host use different CSS sanitizer builds. Use `:focus` on links and controls in TemplateStyles. Avoid `:focus-visible` and `:focus-within` there. Check the focus outline in both keyboard and touch layouts. A successful source preview alone does not establish that the stylesheet can be saved.
+
+If the host rejects a stylesheet, stop the batch and check the title and history. Cancel a pending operation only after confirming the old revision or absence. Preserve the old bundle, its lock and its journal. Correct the source and verify the affected pages in wiki-dev. Review the diff, update the release lock, and rebuild the candidate using the original public bases. Keep the old public originals even for titles already saved.
+
+For a reviewed correction limited to unsaved stylesheets, use this read-only preflight with one `--style` argument per corrected title.
+
+```sh
+python wiki-dev/amend_release_styles.py "$RUN/bundle" "$RUN/previous-lock.json" "$RUN/hosted.json" "$RUN/corrected-bundle" "$RUN/corrected-hosted.json" --style "$TITLE"
+```
+
+The check requires the same order, original content, credits, binaries and receipts. It rejects changes to published titles. After verifying the result use the corrected bundle and journal together for all further operations, including recovery. Archive the superseded journal. Never edit its signature in place.

@@ -2,7 +2,7 @@
 .ec-nav, .ec-note, .ec-task { display:flex; align-items:center; gap:1em; }
 .ec-nav { flex-wrap:wrap; gap:.3em 1.4em; border-bottom:1px solid var(--border-color-base,#866806); padding:.3em 0 .7em; margin-bottom:1em; font-weight:bold; }
 .ec-nav .selflink { border-bottom:2px solid currentColor; }
-.ec a:focus-visible, .ec-nav a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.ec a:focus, .ec-nav a:focus { outline:2px solid currentColor; outline-offset:3px; }
 .ec-lead { font:1.15rem/1.5 Georgia,serif; max-width: 60em; }
 .ec-ways, .ec-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em 2em; }
 .ec-ways { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3em; margin:1.4em 0 2em; }
