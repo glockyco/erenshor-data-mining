@@ -37,11 +37,17 @@ def verify(media, sources):
                 descriptions.add(description(label, path))
         if len(descriptions) > 1:
             raise ValueError(f"Conflicting source descriptions for {title}")
+        summary = next(iter(descriptions), None)
         report[title] = {
             "file": expected,
             "sources": matches,
             "pages": entry["pages"],
-            "proposed_description": next(iter(descriptions), None),
+            "proposed_description": summary,
+            # The host's MediaWiki:Licenses labels game content with License|Game.
+            # This is draft file-page text, not permission to upload or relicense.
+            "proposed_file_page": f"== Summary ==\n{summary}\n\n== Licensing ==\n{{{{License|Game}}}}"
+            if summary
+            else None,
         }
     return report
 

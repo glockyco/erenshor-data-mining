@@ -75,10 +75,12 @@ class ReleaseReviewTests(unittest.TestCase):
             review = {"File:A": {"action": "check source and credit", "local": digest, "pages": ["NPCs"]}}
             source = {"capture": {"A": path}}
             self.assertEqual(verify(review, source)["File:A"]["sources"], ["capture"])
+            self.assertIn("{{License|Game}}", verify(review, source)["File:A"]["proposed_file_page"])
             with self.assertRaisesRegex(ValueError, "Conflicting"):
                 verify(review, {**source, "Game textures": {"A": path}})
             path.write_bytes(b"changed")
             self.assertIsNone(verify(review, source)["File:A"]["proposed_description"])
+            self.assertIsNone(verify(review, source)["File:A"]["proposed_file_page"])
             self.assertEqual(verify(review, source)["File:A"]["sources"], [])
             with self.assertRaisesRegex(ValueError, "Stale"):
                 verified_export(current, files)
