@@ -4,6 +4,8 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 ## Journal release rehearsal
 
+Use the [local rehearsal and recovery procedure](journal-release.md). Keep the review directory private.
+
 The installed Steam public build is 27450925. Keep the 27322019 baseline until a clean extraction, validation and comparison of the Journal inputs succeed. A partial texture export cannot qualify a build. Track game changes separately from the reader interface.
 
 The nine-change trial against Quests revision 69217 downloaded 355 images on desktop at entry. Include Icon and the opt-in item rendering change from Link before QuestList. Leave Link's separate map changes out. The revised candidate has eleven text changes. Rehearse on an isolated wiki with the public modules, served images and runtime tooltip dependencies. Verify the complete file set, rendered rows, navigation, host budgets and recovery before handing off a private review package. Leave publication and any public file changes for a separate decision.
