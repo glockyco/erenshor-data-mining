@@ -1,6 +1,6 @@
 # Character article review
 
-Build 27322019. Fourteen saved wiki-dev pilots use the opt-in Character profile template. Acceptor, Captain Kilkay, Plaxitheris and The Abomination have location photos and one portrait. Six locators open an exact zone stop, including Alyssia at the Hidden Hills settlement. The separate interactive map link uses the source selection. Soluna uses the arena marker. Characters with multiple placements have no single position unless the eligible copies share a site.
+Build 27322019. Fourteen saved wiki-dev pilots use the opt-in Character profile template. Thirteen articles have an environmental photo and one portrait. Nine have locators and four have grouped maps. The Pocket Vendor is player-placed and still needs an in-game photograph. Six locators open an exact zone stop, including Alyssia at the Hidden Hills settlement. The separate interactive map link uses the source selection. Soluna uses the arena marker. Characters with multiple placements have no single position unless the eligible copies share a site.
 
 ## Local review and recovery
 
@@ -123,3 +123,27 @@ Every article needs a recognizable identity and role, a useful introduction, a r
 Use a locator for a fixed site, and group positive spawn points by zone for roaming or widespread enemies. Compare site counts with the table. Check separation at phone size, vertical overlaps, north and the destination of every map. Preserve access instructions and text alternatives. A placed service needs placement instructions. A spawn point alone cannot establish a patrol.
 
 Check access, replacements, timing, dialogue branches, quest roles, services, abilities, strategy, loot, faction consequences and relationships for relevance. Omit empty sections. Trace important claims to the game or attributed player experience. Link both ways where a destination exists. Review names and classification independently of internal ranks. Inspect the complete article with and without scripts, by keyboard and at phone and desktop sizes. Keep article-specific evidence and unresolved questions with the pilot review.
+
+
+## Reference collection review, build 27322019
+
+Use fresh output paths. The snapshot is the consolidated applied history described above. Keep the original frames, plans, capture logs and history outside version control.
+
+```sh
+python wiki-dev/seed_landscapes.py /path/to/captures --profiles
+python wiki-dev/profile_inventory.py consolidated.json character-review.csv
+python wiki-dev/profile_links.py character-paths.csv
+```
+
+The inventory lists 969 generated identities. Join by stable key. The 27 without a selection need a source check before adding a map. The scene counts describe distinct positive X/Z coordinates, including eligible copies. They exclude null-chance scripts and cannot distinguish floors at the same X/Z. Evidence columns count raw records. Sixteen vendor copies can represent one shop. Only applied pilots have media assessments. Unreviewed means unknown. Keep human decisions on lore, combat and return paths separate from these counts.
+
+The link audit parses main-namespace destinations on localhost. A stale backlink index missed 21 direct returns for Joan. On this pass 272 of 390 outgoing pilot links had a direct return. A one-way link can be useful. For example, Blight Crystals leads through The Dark Flame to The Abomination, and Nighthollow Wax leads through Sylvan Giant's Blood to Sylvan Giant. Both furniture sets now lead through Breena to the Pocket Vendor. Check the actual journey before adding links.
+
+### Maps and encounters
+
+- Generate terrain before planning. For grouped sites, set map_key to the reviewed stable key, add cp-sites to the location table and place the local directive `{{Character spawn maps}}` after it. Use a linked zone followed by the number of sites. The builder checks counts and follows table order. More than three areas use a native selector. All maps remain readable without scripts. Never merge quest alternatives just because the coordinates coincide. Lucian has two markers at one location and keeps the interactive character search.
+- The Legionnaire has 21 forest sites and two in Malaroth's Nesting Grounds. Four in the forest always roll a legionnaire. The export gives 550 seconds solo and about 306 seconds for five. Check SpawnPoint.Update and the Enemy mechanics article before citing respawn times. A Skeleton Soldier has 47 sites, A Brittle Skeleton 223 and Sylvan Giant 14. Check dense pins against the full map.
+- Shivering Step uses SpawnUponQuestComplete in SpawnPoint.Start and Update. Ghost of Plaxitheris requires Find The Hider, Kio the Darkbringer requires Changing the Lighthouse. Check StopIfQuestComplete separately. Completion alone does not establish a transformation.
+- Three Azure Guard groups share one title. Port Azure and FernallaField use the guard faction. Brake and SaltedStrand use the citizen faction. All use GoodGuard. A standing relationship alone cannot establish hostility.
+- Joan's Bard and Fernalla responses explain the Minstrels. The Campfire Lute and Mino Hatchet descriptions support the item details. All 16 Pocket Vendor greetings say it does not speak. The 15 unique placement coordinates do not identify permanent merchants.
+- The nine selections in profile-takes.json include the reviewed camera and original hash. The Legionnaire and Skeleton Soldier used supplemental light, disclosed in their captions. The Silkengrass point produced a cobra, bear and giant on different visits. Check each take before approving it. Never reuse an earlier crop to stand in for a different spawn.

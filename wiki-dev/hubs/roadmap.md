@@ -39,7 +39,7 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 - Consider names the ring color and level difference in the caption. Keep the comparison legible without color. Enemy mechanics shows the shared spawns for Acceptor and Tinkles.
 - All 20 existing faction articles now include starting standing. Eighteen also have confirmed changes. Verify new modifiers with [the source checks](character-sources.md) before extending coverage.
 - Acceptor, Tinkles, Plaxitheris, Timothy Allorn, Alyssia Fearnon and Thella Steepleton link to stops in their zones. On phones the article shortcut skips stacked stats. Check that the entire note clears the infobox and tap the destination. A width check alone missed an overlap.
-- Four illustrated profiles now use one portrait. Keep alternate appearances and irreplaceable contributor images available for review. Keep existing directions where they work. Review each location before adding a photograph.
+- Thirteen illustrated profiles now use one portrait. Keep alternate appearances and irreplaceable contributor images available for review. Keep existing directions where they work. Review each location before adding a photograph.
 - Resolve the two links to The King on the Citizens of Erenshor and Citizens of Port Azure pages once a source identifies the leader. A Key to Vitheo's Rest links to Aquilimar Guild. Both that faction and The Ancients still need sourced articles. Preserve the existing links until then.
 
 ## Character rollout checklist
@@ -56,14 +56,15 @@ Update the status after each local review. A saved pilot is a test case. Product
 ### Still open before wider character rollout
 
 - [ ] Verify Soluna's timing and player advice in a real raid. Distinguish tactics from script thresholds. Check summons, immunities, cast conditions, triggers and special attacks before extending ability summaries. Retain the shared AbilityLink table convention until a second verified case justifies another component.
-- [ ] Investigate Ghost of Plaxitheris after Find The Hider, Kio the Darkbringer after Changing the Lighthouse, and the two Azure Guard faction records. Verify access, changes of appearance and actual changes in hostility independently. Exercise a genuinely missing portrait and a nonstandard quest trigger. Compare phone, keyboard and desktop behavior.
+- [ ] Investigate Ghost of Plaxitheris after Find The Hider, Kio the Darkbringer after Changing the Lighthouse, and the three Azure Guard identities across two factions. Verify access, changes of appearance and actual changes in hostility independently. Exercise a genuinely missing portrait and a nonstandard quest trigger. Compare phone, keyboard and desktop behavior.
 - [ ] Review dense spawn clusters, patrol paths and map sizes before adding terrain to more enemies. Compare with the eight-zone skeleton list and check whether multiple maps add navigation value. Check conditional loot by copy and game state before sharing results between identities.
 - [ ] Verify reverse quest, faction, ability and recipe relationships in both directions. Reconcile local pilot templates with the managed generator, prove regeneration preserves a real contributor edit outside owned fields and run recovery on a disposable clone before any live deployment. Keep contributor guides outside bot management.
 
 ### Character reference collection
 
-- [ ] Audit every pilot against the [article standard](character-articles.md). Track missing maps, photography, mechanics, lore and reverse links separately. Keep exceptions explicit.
-- [ ] Give single sites locators and grouped sites north-up maps. Test the Legionnaire, both skeletons, an arena and a placed vendor. Reconcile positive sites, dense clusters, elevations and patrols.
-- [ ] Review photography at reading size and high density. Capture missing environments, check variants, remove duplicated views and preserve original files.
-- [ ] Review each lead against dialogue, books, item descriptions and scene evidence. Check access, combat consequences, services, quest roles, conditional drops and two-way links. Review phone, keyboard and script-free reading before expanding.
-- [ ] Carry forward the edge cases and publication safeguards above. Treat a passing layout test as separate from editorial approval.
+- [x] Inventory 969 export identities by stable key. Audit rendered return links, including item and quest intermediaries. See [review instructions and evidence](character-articles.md#reference-collection-review-build-27322019).
+- [x] Check nine locators, four sets of maps and a player-placed vendor. Validate all 307 grouped sites against the four tables. Exercise the eight-zone selector, keyboard input, image fallback, no-image card and script-free layout.
+- [x] Review all fourteen layouts at desktop and phone sizes. Add nine reviewed in-game photos to the original four. Check full-party timer labels and the two quest gates against the export.
+- [ ] Photograph the Pocket Vendor in a genuinely furnished room. Check both sets and the five extra offers. Keep the placement explanation instead of a fixed map pin.
+- [ ] Check the pale Soluna arena terrain and overlapping points at phone size. Confirm patrols and elevation before extending the projection. Double-check variant hostility in play.
+- [ ] Continue the individual lore and combat review. Prioritize conditional loot, shared spawns and useful return paths over generic directory backlinks. Check the key and church route from The Mathers' Demise. Keep the raid, ownership and recovery work above open until independently verified.
