@@ -4,11 +4,25 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
+from pathlib import Path
 
+import character_profiles as profiles
 import httpx
 import standing
-from preview_hubs import DEFINITION, FILES, PASSAGES, call, registration
+from preview_hubs import (
+    DEFINITION,
+    EXPLORER,
+    FILES,
+    LANDMARKS,
+    MATHERS_FILES,
+    MATHERS_ORIGINALS,
+    PASSAGES,
+    REDIRECTS,
+    call,
+    registration,
+)
 
 ROUTE = (
     "Hidden Hills",
@@ -23,13 +37,15 @@ ROUTE = (
 )
 
 
-def audit(client: httpx.Client, titles: list[str]) -> None:
+def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -> None:
+    pages = {}
+    fallback = set()
     failures = set()
     images: dict[str, set[str]] = {}
     optional: dict[str, set[str]] = {}
     modules = set()
     for title in titles:
-        data = call(client, "parse", page=title, prop="templates|images|limitreportdata|text|links|wikitext")
+        data = call(client, "parse", page=title, prop="templates|images|limitreportdata|text|links|wikitext|revid")
         for template in data["templates"]:
             modules.add(template["title"])
             if not template["exists"]:
@@ -47,6 +63,12 @@ def audit(client: httpx.Client, titles: list[str]) -> None:
         if 'class="error' in data["text"] or 'class="erenshor-missing-data' in data["text"]:
             failures.add(f"Check parser or data errors on {title}")
         missing = [link["title"] for link in data["links"] if link["ns"] == 0 and not link["exists"]]
+        pages[title] = {
+            "revision": data["revid"],
+            "dependencies": sorted(t["title"] for t in data["templates"]),
+            "links": sorted(link["title"] for link in data["links"] if link["ns"] in (0, 4, 10, 14)),
+            "red_links": missing,
+        }
         if missing:
             print(f"Review links on {title} ({len(missing)}):", ", ".join(sorted(missing)[:5]))
         for metric in data["limitreportdata"]:
@@ -55,14 +77,22 @@ def audit(client: httpx.Client, titles: list[str]) -> None:
                 print(f"{title} {metric['name']} {fraction:.1%}")
                 if fraction >= 0.8:
                     failures.add(f"Review parser headroom on {title}: {metric['name']}")
-    required = sorted(set(images) | {name for name in FILES if name.startswith("MediaWiki:")})
+    components = (
+        set(FILES) | set(MATHERS_FILES) | set(profiles.FILES) | {EXPLORER, LANDMARKS, standing.DATA, DEFINITION}
+    )
+    required = sorted(set(images) | {name for name in components if name.startswith("MediaWiki:")})
     for i in range(0, len(required), 50):
         batch = required[i : i + 50]
         result = call(client, "query", titles="|".join(batch), redirects=1, prop="imageinfo", iiprop="size")
+        if "redirects" in result:
+            for redirect in result["redirects"]:
+                if redirect["from"] in images:
+                    images.setdefault(redirect["to"], set()).update(images[redirect["from"]])
         for page in result["pages"]:
             if page.get("missing") or (page["ns"] == 6 and not page.get("imageinfo")):
                 name = page["title"]
                 if name in optional and images.get(name) == optional[name]:
+                    fallback.add(name)
                     print(f"Using infobox fallback for {name}")
                 else:
                     failures.add(f"Missing {name}")
@@ -74,10 +104,25 @@ def audit(client: httpx.Client, titles: list[str]) -> None:
     if failures:
         raise SystemExit("\n".join(sorted(failures)))
 
+    if report:
+        with report.open("x") as stream:
+            json.dump(
+                {
+                    "pages": pages,
+                    "components": sorted(components),
+                    "images": {name: sorted(users) for name, users in sorted(images.items())},
+                    "optional_missing": sorted(fallback),
+                },
+                stream,
+                indent=2,
+                ensure_ascii=False,
+            )
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8088)
+    parser.add_argument("--report", type=Path, help="Record reader dependencies and image consumers")
     parser.add_argument("titles", nargs="*")
     args = parser.parse_args()
     defaults = sorted(standing.ARTICLES) + [
@@ -89,7 +134,19 @@ if __name__ == "__main__":
             args.titles
             or list(
                 dict.fromkeys(
-                    [*defaults, *PASSAGES, *ROUTE, "A Skeleton Captain", "Zashlyn Bloodbane", "Bard", "Braided Belt"]
+                    [
+                        *defaults,
+                        *PASSAGES,
+                        *ROUTE,
+                        *profiles.REVIEW,
+                        *MATHERS_ORIGINALS,
+                        *REDIRECTS,
+                        "A Skeleton Captain",
+                        "Zashlyn Bloodbane",
+                        "Bard",
+                        "Braided Belt",
+                    ]
                 )
             ),
+            args.report,
         )

@@ -126,6 +126,17 @@ FILES = {
     "Erenshor Wiki": HUBS / "Erenshor Wiki.wiki",
     "Erenshor Wiki:Community Portal": HUBS / "Community Portal.wiki",
 }
+MATHERS_FILES = {
+    "Template:Article layout/styles.css": HUBS / "Article layout.css",
+    "Module:Erenshor/Item profile": HUBS / "Item profile.lua",
+    "Template:Item profile": HUBS / "Item profile.wiki",
+    "Module:Erenshor/Item sources": HUBS / "Item sources.lua",
+    "Template:Item sources": HUBS / "Item sources.wiki",
+    "Module:Erenshor/Quest profile": HUBS / "Quest profile.lua",
+    "Template:Quest profile": HUBS / "Quest profile.wiki",
+    "MediaWiki:Gadget-character-profile.js": HUBS / "profiles/Profile.js",
+}
+MATHERS_FILES.update({title: MATHERS / f"{title}.wiki" for title in MATHERS_ORIGINALS})
 GADGETS = {"reader-drafts", "reader-navigation", "hub-filters", "armory-search", "contributor-tools"}
 DEFINITION = "MediaWiki:Gadgets-definition"
 
@@ -392,15 +403,5 @@ if __name__ == "__main__":
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
         pilot = {"Quests": FILES["Quests"]} if args.journal else None
         if args.mathers:
-            pilot = {
-                "Template:Article layout/styles.css": HUBS / "Article layout.css",
-                "Module:Erenshor/Item profile": HUBS / "Item profile.lua",
-                "Template:Item profile": HUBS / "Item profile.wiki",
-                "Module:Erenshor/Item sources": HUBS / "Item sources.lua",
-                "Template:Item sources": HUBS / "Item sources.wiki",
-                "Module:Erenshor/Quest profile": HUBS / "Quest profile.lua",
-                "Template:Quest profile": HUBS / "Quest profile.wiki",
-                "MediaWiki:Gadget-character-profile.js": HUBS / "profiles/Profile.js",
-            }
-            pilot.update({title: MATHERS / f"{title}.wiki" for title in MATHERS_ORIGINALS})
+            pilot = MATHERS_FILES
         run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous, pilot=pilot)
