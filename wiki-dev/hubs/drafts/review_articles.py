@@ -1,5 +1,6 @@
 """Preview native wiki-dev components in a browser. No wiki edits."""
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -102,10 +103,50 @@ def character_details(client, page, title):
     return details
 
 
+def reviewed_original(client, title):
+    expected = json.loads((HERE.parent / "mathers/review.json").read_text())[title]["local_sha256"]
+    params = {
+        "action": "query",
+        "titles": title,
+        "prop": "revisions",
+        "rvprop": "ids|content",
+        "rvslots": "main",
+        "rvlimit": 10,
+        "format": "json",
+        "formatversion": 2,
+    }
+    while True:
+        response = client.get("/api.php", params=params).raise_for_status().json()
+        for rev in response["query"]["pages"][0]["revisions"]:
+            text = rev["slots"]["main"]["content"]
+            if hashlib.sha256(text.encode()).hexdigest() == expected:
+                return rev["revid"]
+        if "continue" not in response:
+            raise ValueError(f"No reviewed predecessor for {title}")
+        params.update(response["continue"])
+
+
 def review(client, page, title, parts, path):
     page.goto("/index.php/" + quote(title.replace(" ", "_")))
     page.set_default_timeout(15000)
     root = page.locator("#mw-content-text")
+    if root.locator(".cp-reading,.cp-quest").count():
+        # A saved pilot is already the proposed design. Compare against its reviewed predecessor.
+        if parts["layout"] == "reference-first":
+            capture(page, path)
+            previous = reviewed_original(client, title)
+            page.goto("/index.php/" + quote(title.replace(" ", "_")) + "?oldid=" + str(previous))
+            capture(page, path.with_name("before-" + path.name))
+        elif parts.get("compare") == "sources":
+            root.locator(".cp-source").evaluate("""row => {
+                const heading = row.previousElementSibling;
+                const tooltip = row.parentElement.querySelector('.item-tooltip');
+                tooltip.before(heading,row);
+            }""")
+            capture(page, path)
+        else:
+            raise ValueError(f"No alternate layout for saved pilot {title}")
+        return
     expect(root.locator("aside.portable-infobox")).to_have_count(1)
     if root.locator(".item-tooltip-quality-set").count():
         expect(root.locator("[role=tablist]").first).to_be_visible()
