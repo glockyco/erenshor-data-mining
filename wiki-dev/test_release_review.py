@@ -5,11 +5,30 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from release_access import inspect_page, targets
 from release_review import media, resolve_files, texts, verified_export
 from release_sources import verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_access_review_covers_only_proposed_writes_and_new_title_rollback(self):
+        groups = targets(
+            {
+                "changes": {"MediaWiki:Sidebar": {"base": 3}, "NPCs": {"base": None}},
+                "media": {"File:New": {"action": "check source and credit"}, "File:Live": {"action": "retain"}},
+            }
+        )
+        self.assertEqual(groups["administrator"], {"NPCs": None, "File:New": None})
+        self.assertEqual(groups["interface"], {"MediaWiki:Sidebar": 3})
+        self.assertEqual(groups["bot"], {"NPCs": None, "File:New": None})
+        page = {"lastrevid": 3, "ns": 8, "actions": {"edit": False}}
+        self.assertEqual(inspect_page(page, 3, False), ["edit"])
+        self.assertEqual(inspect_page(page, 4, False), ["revision changed"])
+        self.assertEqual(inspect_page(page, None, True), ["revision changed"])
+        new = {"missing": True, "ns": 6, "actions": {"create": True, "edit": True, "delete": True}}
+        self.assertEqual(inspect_page(new, None, False), ["upload"])
+        self.assertEqual(inspect_page(new, None, True), [])
+
     def test_require_exact_export_and_source(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / "record"
