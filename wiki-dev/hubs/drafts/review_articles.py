@@ -46,9 +46,27 @@ def capture(page, path):
     page.screenshot(path=path, full_page=True, animations="disabled")
 
 
-def review(page, title, parts, path):
+def character_details(client, page, title):
+    """Use the same render and zones that wiki-dev uses on each character page."""
+    details = {}
+    anchors = page.locator(
+        "aside [data-source=source] .erenshor-link--character, "
+        "aside [data-source=vendorsource] .erenshor-link--character"
+    )
+    for name in anchors.evaluate_all("nodes => nodes.map(n => n.dataset.erenshorPage)"):
+        raw = client.get("/index.php/" + quote(name.replace(" ", "_")), params={"action": "raw"})
+        raw.raise_for_status()
+        fields = dict(line[1:].split("=", 1) for line in raw.text.splitlines() if line.startswith("|") and "=" in line)
+        zones = fields["zones"].replace("<br>", " · ")
+        render = fields.get("render")
+        photo = f"[[File:{render}|80x84px|link=|alt=]]" if render else ""
+        details[name] = parse(client, title, f'<div class="portrait">{photo}</div><div class="region">{zones}</div>')
+    return details
+
+
+def review(client, page, title, parts, path):
     page.goto("/index.php/" + quote(title.replace(" ", "_")))
-    page.set_default_timeout(4500)
+    page.set_default_timeout(15000)
     root = page.locator("#mw-content-text")
     expect(root.locator("aside.portable-infobox")).to_have_count(1)
     if root.locator(".item-tooltip-quality-set").count():
@@ -57,8 +75,11 @@ def review(page, title, parts, path):
         ".erenshor-quest-step,.erenshor-quest-step-map,.erenshor-quest-foldout,.item-tooltip,.erenshor-quest-chain-part"
     )
     counts = {selector: root.locator(selector).count() for selector in controls.split(",")}
-    capture(page, path.with_name("before-" + path.name))
+    if parts["layout"] == "reference-first":
+        capture(page, path.with_name("before-" + path.name))
     page.add_style_tag(content=CSS)
+    if "people" not in parts:
+        parts["people"] = character_details(client, page, title)
     page.evaluate(JS, parts)
     for selector, count in counts.items():
         expect(root.locator(selector)).to_have_count(count)
@@ -119,15 +140,20 @@ def main():
             browser = engine.launch()
             page = browser.new_page(base_url=ORIGIN, viewport={"width": width, "height": 920})
             for i, (title, parts) in enumerate(samples.items()):
-                try:
-                    review(page, title, parts, out / f"{i}-{width}.png")
-                except (AssertionError, Error, ValueError) as e:
-                    failures.append((title, width, str(e)[:250]))
-                    print("FAIL", failures[-1], flush=True)
+                layouts = [("reference-first", "")]
+                if parts.get("compare"):
+                    layouts.append(("guide-first", "guide-"))
+                for layout, prefix in layouts:
+                    parts["layout"] = layout
+                    try:
+                        review(client, page, title, parts, out / f"{prefix}{i}-{width}.png")
+                    except (AssertionError, Error, ValueError) as e:
+                        failures.append((title, layout, width, str(e)[:250]))
+                        print("FAIL", failures[-1], flush=True)
             browser.close()
     if failures:
         raise RuntimeError(failures)
-    samples_index = [[title, data["kind"]] for title, data in ARTICLES.items()]
+    samples_index = [[title, data["kind"], data.get("compare")] for title, data in ARTICLES.items()]
     template = (HERE / "gallery.html").read_text()
     (out / "index.html").write_text(template.replace("__SAMPLES__", json.dumps(samples_index)))
 

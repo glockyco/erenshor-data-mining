@@ -1,16 +1,19 @@
 {
   "Mino Hatchet": {
     "kind": "Weapon",
-    "lead": "The '''Mino Hatchet''' drops from [[Loomingwood Minotaur Soldier|Loomingwood Minotaur Soldiers]] and [[Loomingwood Minotaur Legionnaire#Locations|Legionnaires]]. You can hunt the legionnaires in [[Loomingwood Forest]] or at two spawn points in [[Malaroth's Nesting Grounds]]."
+    "lead": "The '''Mino Hatchet''' is a one-handed weapon carried by the minotaurs of [[Loomingwood Forest]]. The [[Loomingwood Minotaur Legionnaire#Locations|Loomingwood Minotaur Legionnaires]] also have two more spawn points in [[Malaroth's Nesting Grounds]].",
+    "compare": "sources"
   },
   "Cinder of Birth": {
     "kind": "Relic",
-    "lead": "[[Beady]] drops the '''Cinder of Birth''' in [[Rottenfoot]]. Its flame can flare up on an attack, casting {{AbilityLink|Brax's Rage}}."
+    "lead": "The '''Cinder of Birth''' still holds a spark of the fire that forged the world. In either hand, it gives each attack a 10% chance to cast {{AbilityLink|Brax's Rage}}.",
+    "compare": "sources"
   },
   "Sylvan Giant's Blood": {
     "kind": "Crafting material",
     "lead": "[[Larviso Poltir]] needs {{ItemLink|Nighthollow Wax}} for [[Recovering the Nighthollow Candle]]. The blood of a [[Sylvan Giant]] is one of four kinds that go into the mold.",
-    "note": "== Finding a giant ==\n[[Fernalla's Revival Plains]] has 13 possible spawn points, each with a 1% chance. In [[Silkengrass Meadowlands]] there’s just one, south of [[Edgar Taether]], with a 25% chance. [[Sylvan Giant#Locations|See both spawn maps]]."
+    "note": "== Finding a giant ==\n[[Fernalla's Revival Plains]] has 13 possible spawn points, each with a 1% chance. In [[Silkengrass Meadowlands]] there’s just one, south of [[Edgar Taether]], with a 25% chance. [[Sylvan Giant#Locations|See both spawn maps]].",
+    "compare": "sources"
   },
   "Old Church Key": {
     "kind": "Key",
@@ -19,20 +22,23 @@
   },
   "The Mathers Note": {
     "kind": "Letter",
-    "lead": "Read '''The Mathers Note''' in your inventory to start [[The Mathers' Demise]]. Keep it for [[Yarren Mathers|Yarren]]. The address Brice gives for his brother is out of date."
+    "lead": "Read '''The Mathers Note''' in your inventory to start [[The Mathers' Demise]]. Keep it for [[Yarren Mathers|Yarren]]. The address Brice gives for his brother is out of date.",
+    "compare": "sources"
   },
   "Spell Scroll: Tangle": {
     "kind": "Spell scroll",
-    "lead": "A level 8 [[Druid]] can learn {{AbilityLink|Tangle}} from this scroll. The spell roots a target in place. [[Aldoa Manday]] sells it on [[Stowaway's Step]]."
+    "lead": "A level 8 [[Druid]] can learn {{AbilityLink|Tangle}} from this scroll. The spell roots a target in place. [[Aldoa Manday]] sells it on [[Stowaway's Step]].",
+    "compare": "sources"
   },
   "Gift of Fernalla": {
     "kind": "Quest item",
-    "lead": "[[Fallen Fernalla]] gives you the gemstone for [[The Life Flame]]. Take it to the Traitor’s Halls in [[Vitheo's Rest]].",
+    "lead": "In [[Blooming Sepulcher]], [[Fallen Fernalla]] hands you a gemstone to take to her brother’s tomb. It’s one of four offerings for [[The Life Flame]] in [[Vitheo's Rest]].",
     "note": "== At the brazier ==\nThe other ingredients are {{ItemLink|Essence of Nature}}, {{ItemLink|Loomingwood Branch}} and {{ItemLink|Droplet of the First Frost}}. [[The Abomination#Summoning|Compare the two braziers]] before you leave for the tomb."
   },
   "Treasure Map": {
     "kind": "Treasure",
-    "lead": "Five different enemies can drop a '''Treasure Map'''. You can also get one by [[Repairing Treasure Maps|repairing a damaged map]] or using a {{ItemLink|Braxonian Fossil}}."
+    "lead": "Even the dead pirates of [[Glowmere Grotto]] carry treasure maps. If you’ve already found a damaged one, you can [[Repairing Treasure Maps|repair it]] rather than wait for another to drop.",
+    "compare": "sources"
   },
   "Alice Hewer's Necklace": {
     "kind": "Starter quest",
@@ -48,23 +54,24 @@
   },
   "A Way To Erenshor": {
     "kind": "Alternate completion",
-    "lead": "After [[Wyland's Note]], the cultists offer you passage from [[Stowaway's Step]] to [[Hidden Hills]]. [[Chance Barlow]] waits on the sandbar beneath the statue of Vitheo."
+    "lead": "For finding [[Wyland's Note|Wyland]], the cultists owe you a ride to the mainland. [[Chance Barlow]] waits on the sandbar beneath the statue of Vitheo on [[Stowaway's Step]]."
   },
   "Malaroth Food": {
     "kind": "Two recipes",
-    "lead": "The difference between the two feeds is a single fish. If you’re cooking for [[Completing the Ritual]], add {{ItemLink|A Moongill}} to the trade at the oven."
+    "lead": "Bake fish and mead together in a [[Baking Oven]] and you’ll have a meal fit for [[Shivunax]]. Add a {{ItemLink|A Moongill|text=Moongill}}, though, and the oven tells you the food “smells strange.”\n\nTake that batch to the feeding bowl in [[Malaroth's Nesting Grounds]] and the [[Demented Malaroth]] will turn up instead. Its {{ItemLink|Demented Brain}} is one of the four artifacts [[Lucian Revald]] needs for [[Completing the Ritual|his ritual]].",
+    "compare": "recipes"
   },
   "Seaslimed Bracelet (Quest)": {
     "kind": "Repeatable",
-    "lead": "Carry the {{ItemLink|Eye of Plaxitheris}} down the lighthouse on [[Stowaway's Step]]. The drop at the bottom leads to [[Occuphage, Eater of Eyes]] in a hidden part of the [[Island Tomb]]. You won’t see the quest in your log before the hand-in."
+    "lead": "Beneath the lighthouse on [[Stowaway's Step]] lives [[Occuphage, Eater of Eyes]]. Bring it the {{ItemLink|Eye of Plaxitheris}} and it’ll give you a bracelet. The exchange only appears in your journal once you’ve fed it."
   },
   "Accessing the Ethereal Planes": {
     "kind": "Raid access",
-    "lead": "[[Cerbantias Flameward]] greets Arcanists by the lighthouse in [[Port Azure]], but anyone can ask him about the hunt. Entering any one of the four raid planes completes the quest."
+    "lead": "Ask [[Cerbantias Flameward]] what he’s doing by the lighthouse in [[Port Azure]] and, unless you’re an [[Arcanist]], all you’ll get is “I’m busy.” Ask about his {{Keyword|expeditions}}, though, and he’ll tell you about the hunt for artifacts that were never meant for human hands."
   },
   "A Dying Wish, Part 4": {
     "kind": "Quest chain",
-    "lead": "[[Fallen Fernalla]] asks you to put her brother Vitheo to rest. The journey takes you from [[Blooming Sepulcher]] to the locked tomb in [[Vitheo's Rest]] and back again."
+    "lead": "“Vitheo cannot rest, nor can I.” At the end of [[Blooming Sepulcher]], [[Fallen Fernalla]] tells you what became of her brother. He escaped the darkness that took her, but something still holds him in [[Vitheo's Rest|his tomb]]."
   },
   "The Life Flame": {
     "kind": "Summoning",

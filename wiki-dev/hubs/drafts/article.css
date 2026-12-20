@@ -27,8 +27,6 @@
 .article-study .erenshor-quest-step-title {font-size:1.07em}
 .article-study .erenshor-quest-journal {margin:.85em 0;padding-left:.9em}
 .article-study .erenshor-quest-chain {margin:0}
-.article-study .common {display:flex;flex-wrap:wrap;gap:.45em 1em;padding:.5em 0 .75em}
-.article-study .recipe {display:grid;grid-template-columns:1fr 1fr;gap:1em;align-items:center;padding:.5em 0;border-top:1px solid #554e3e}
 .article-study summary {cursor:pointer;color:#ffda69;padding:.5em;font-weight:bold}
 .article-study [id] {scroll-margin-top:4em}
 .cp-nav {margin:.6em 0 1.2em}
@@ -41,10 +39,75 @@
  .article-study .cp-photo img {max-height:9em}
  .article-study .cp-photo {padding:.5em}
  .article-study .cp-name {font-size:1.15em}
- .article-study .game .erenshor-quality-tablist {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .article-study .game .erenshor-quality-tablist {grid-template-columns:repeat(6,minmax(0,1fr))}
+ .article-study .game .erenshor-quality-tablist button {grid-column:span 2}
+ .article-study .game .erenshor-quality-tablist button:nth-child(n+7) {grid-column:span 3}
  .article-study .game .erenshor-quality-tablist button {white-space:normal;padding:.4em .1em}
  .article-study .cp-row {padding:.5em}
  .cp-nav {gap:.4em .85em}
  .article-study .values {overflow-wrap:anywhere}
 }
 .article-study .related {border-top:1px solid #554e3e;padding:.7em 0;margin-top:1.25em;font-weight:bold}
+.item-article .people, .recipes ul {list-style:none;margin:0;padding:0}
+.item-article .person {display:flex;align-items:center;gap:.85em;margin:0;padding:.6em 0;border-bottom:1px solid #494636}
+.item-article .portrait {flex:none;width:3.4em;text-align:center;background:radial-gradient(ellipse,#414854,transparent 71%)}
+.item-article .portrait img {width:100%;height:3.8em;object-fit:contain}
+.item-article .person-info {flex:1;min-width:0;font-weight:bold}
+.item-article .region {font-size:.92em;font-weight:400;margin-top:.18em}
+.item-article .region a {color:#dfd8c6}
+.item-article .portrait p,.item-article .region p,.item-article .item-quality-guide p {margin:0}
+.item-article .rate {font-variant-numeric:tabular-nums}
+.item-article .cp-card .person {padding:.6em;gap:.5em;flex-wrap:wrap}
+.item-article .cp-card .person-info {min-width:7em}
+.item-article .cp-card .portrait {width:2.55em}
+.item-article .cp-card .rate {margin-left:auto}
+.item-article .trade {display:grid;grid-template-columns:repeat(2,1fr)}
+.item-article .trade .cp-row {display:block;text-align:center;padding:.5em .1em}
+.item-article .trade .cp-row+div {border-left:1px solid #35414b}
+.item-article .trade .values {color:#ffe49e;font-variant-numeric:tabular-nums}
+.item-article .auction {padding:.7em .9em;border-top:1px solid #35414b;font-size:.95em}
+.item-article .source-heading,.item-article .equipment-title {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35em 1em;margin:1.2em 0 .45em;border-bottom:1px solid #816933;padding-bottom:.32em}
+.item-article .source-heading h2,.item-article .equipment-title h2 {border:0;margin:0;padding:0}
+.item-article .source-heading span {font-size:.88em;color:#d9d3c7}
+.item-article .equipment-title .item-quality-guide {margin:0;font-size:.9em}
+.item-article .sources:first-child .source-heading:first-child,.item-article .game:first-child .equipment-title {margin-top:0}
+.item-article .sources {margin-bottom:1.65em}
+.item-article .game .erenshor-quality-tablist {gap:0;background:#172531;margin-bottom:0}
+.item-article .game .erenshor-quality-tablist button {border:0;border-bottom:2px solid #35414b;color:#e3e5ee}
+.item-article .game .erenshor-quality-tablist button[aria-selected=true] {border-color:#ffda69;color:#ffda69}
+.item-article .game .erenshor-quality-tablist button:hover {background:#29455c}
+.article-study .feeds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+.article-study .feed h3 {background:#153958;font-weight:600;margin:0;padding:.6em;border-bottom:1px solid #947633;font-size:1.05em}
+.article-study .feed ul {padding:.25em .7em}
+.article-study .feed li {padding:.25em 0;margin:0}
+.article-study .feed {background:#172531}
+.article-study .recipes .erenshor-link--item {display:inline-flex;gap:.4em;align-items:center;white-space:normal}
+.article-study .recipes .erenshor-icon {flex:none}
+.article-study .recipes {margin-bottom:1em}
+.article-study .ingredients {width:100%;border-collapse:collapse;line-height:1.35}
+.article-study .ingredients :is(th,td) {padding:.55em;text-align:center;border-bottom:1px solid #494636}
+.article-study .ingredients th:first-child {text-align:left}
+.article-study .ingredients thead th {background:#172531;border-color:#947633}
+.article-study .ingredients tbody th {font-weight:400}
+.article-study .entries summary {padding:.5em 0}
+@media (max-width:760px) {
+ .item-article .cp-card {display:grid;grid-template-columns:30% minmax(0,1fr)}
+ .item-article .cp-name {grid-column:1/-1}
+ .item-article .cp-photo {display:grid;place-items:center;align-content:center}
+ .item-article .cp-card .cp-row {grid-template-columns:minmax(4em,32%) 1fr}
+ .item-article .cp-card .person {display:flex}
+ .item-article .cp-card.equipment .facts {grid-column:1/-1}
+ .item-article .cp-card .rate {text-align:right}
+ .article-study .feeds {grid-template-columns:1fr}
+ .article-study .ingredients {font-size:.9em;table-layout:fixed}
+ .article-study .ingredients th:first-child {width:44%}
+ .article-study .ingredients :is(th,td) {padding:.45em .2em}
+ .article-study .ingredients thead .erenshor-link--item {flex-direction:column}
+}
+
+.article-study .feed {display:flex;flex-direction:column}
+.article-study .summons {margin-top:auto;border-top:1px solid #35414b;padding:.6em .7em}
+.article-study .ingredients tfoot {background:#172531}
+.article-study .ingredients tfoot :is(th,td) {border-top:1px solid #947633;border-bottom:none}
+.item-article .auction a {white-space:nowrap}
+.article-study .recipes h2 {margin-top:0}

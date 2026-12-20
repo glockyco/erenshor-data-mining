@@ -1,4 +1,4 @@
-({ lead, note, jump }) => {
+({ lead, note, jump, kind, layout, people }) => {
  const root = document.querySelector('#mw-content-text > .mw-parser-output');
  const box = root.querySelector('aside.portable-infobox');
  const quest = box.classList.contains('pi-type-Quest');
@@ -107,6 +107,84 @@
   body.prepend(game);
  }
  if (acquisition.children.length > 1) body.append(acquisition);
+ if (!quest) {
+  main.classList.add('item-article', layout);
+  const game = body.querySelector('.game');
+  const first = game.querySelector('.item-tooltip');
+  const field = (label, value) => {
+   const row = make('div','cp-row');
+   row.append(make('strong','',label),value);
+   return row;
+  };
+  if (tab) {
+   const identity = first.querySelector('.item-tooltip-type a');
+   const classes = [...first.querySelectorAll('.item-tooltip-class')].map(e=>e.textContent);
+   const detail = make('div','identity');
+   detail.append(field('Type',kind),field('Slot',identity.cloneNode(true)),field('Classes',classes.join(', ')));
+   const proc = first.querySelector('.item-tooltip-proc-name');
+   if (proc) detail.append(field('On attack',proc.querySelector('.erenshor-link').cloneNode(true)));
+   card.append(detail);
+   card.append(facts);
+   const guide = game.querySelector('.item-quality-guide');
+   const heading = make('div','equipment-title');
+   heading.id = 'Quality';
+   heading.append(make('h2','','Item quality'));
+   if (guide) heading.append(guide);
+   game.prepend(heading);
+  }
+  if (tab) card.classList.add('equipment');
+  const trade = make('div','trade');
+  for (const key of ['Buy','Sell']) {
+   const value = rows.get(key);
+   if (!value) continue;
+   const cell = value.parentNode;
+   value.textContent = Number(value.textContent.replaceAll(',','')).toLocaleString('en-US')+' gold';
+   trade.append(cell);
+  }
+  if (trade.children.length) {
+   facts.append(make('div','cp-sub','Trade'),trade);
+   if (rows.has('Auction House')) {
+    const auction = make('div','auction');
+    auction.append('Simulated players may list this on the ',rows.get('Auction House').querySelector('a'),'.');
+    facts.append(auction);
+   }
+  }
+  acquisition.replaceChildren();
+  const sources = ['Sold by','Dropped by'].filter(key=>rows.has(key));
+  const compact = layout==='reference-first' && sources.length===1 &&
+    rows.get(sources[0]).querySelectorAll('.erenshor-link--character').length<=2;
+  for (const key of sources) {
+   const vendors = key==='Sold by';
+   const list = make('ul','people');
+   for (const person of rows.get(key).querySelectorAll('.erenshor-link--character')) {
+    const name = person.dataset.erenshorPage;
+    const profile = fragment(people[name]);
+    const entry = make('li','person');
+    const info = make('div','person-info');
+    const chance = person.nextSibling?.textContent.match(/\(([\d.]+%)\)/);
+    if (!vendors && !chance) throw Error('Missing drop chance for '+name);
+    info.append(person,profile.querySelector('.region'));
+    entry.append(profile.querySelector('.portrait'),info);
+    if (chance) entry.append(make('strong','rate',chance[1]));
+    list.append(entry);
+   }
+   if (!list.children.length) throw Error('Missing sources for '+title);
+   if (compact) {
+    facts.prepend(make('div','cp-sub',vendors?key:'Dropped by · Chance per kill'),list);
+   } else {
+    const heading = make('div','source-heading');
+    heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
+    if (!vendors) heading.append(make('span','','Chance per kill'));
+    acquisition.append(heading,list);
+   }
+  }
+  const other = rows.get('Obtained by using');
+  if (other) acquisition.append(make('h2','','From items'),other);
+  if (!acquisition.children.length) acquisition.remove();
+  else if (layout==='guide-first') body.prepend(acquisition);
+
+ }
+
  if (note) {
   const section = fragment(note);
   body.append(...section.childNodes);
@@ -122,7 +200,8 @@
   steps.forEach((s,i)=>{ if (!s.id) s.id = 'Route_'+(i+1); });
   if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
- for (const [id,label] of [['Sources','Sources'],['Walkthrough','Walkthrough'],['Connections','Progression'],['Quest_chain','Quest chain'],['Notes','Notes']]) {
+ for (const [id,label] of [['Sources','Sources'],['Quality','Item quality'],['Walkthrough','Walkthrough'],['Connections','Progression'],['Quest_chain','Quest chain'],['Notes','Notes']]) {
+  if (id==='Sources' && layout==='reference-first' && body.querySelector('#Quality')) continue;
   if (id==='Connections' && body.querySelector('#Quest_chain')) continue;
   if (body.querySelector('#'+id)) nav.insertBefore(link(id,label),nav.querySelector('span'));
  }
@@ -134,21 +213,62 @@
   if (items.length!==7 || rewards.length!==2) throw Error('Review recipe variants');
   const base = items.slice(0,3);
   if (!base.every((item,i)=>item.dataset.erenshorKey===items[i+3].dataset.erenshorKey)) throw Error('Review ingredients');
-  head(outcomes,'Recipes','At the baking oven');
-  outcomes.append(make('p','','Give the oven one of each in the same trade.'));
-  const common=make('div','common');
-  common.append(...base);
-  outcomes.append(common);
-  ['Those three alone','Add one '].forEach((label,i)=>{
-   const row = make('div','recipe');
-   const method = make('span','',label);
-   if (i) method.append(items[6]);
-   row.append(method,rewards[i]);
-   outcomes.append(row);
-  });
-  input.replaceChildren(link('Recipes','Two recipes'));
-  output.replaceChildren(link('Recipes','Compare feeds'));
+  const summons = ['Shivunax','Demented Malaroth'].map(name =>
+   overview.querySelector('a[title="'+name+'"]').cloneNode(true));
+  head(outcomes,'Recipes','Baking oven recipes');
+  outcomes.append(make('p','','Trade one of each ingredient to the oven at the same time.'));
+  if (layout==='guide-first') {
+   const pair = make('div','feeds');
+   for (const [i,reward] of rewards.entries()) {
+    const recipe = make('section','feed');
+    const heading = make('h3','');
+    heading.append(reward);
+    const list = make('ul','');
+    for (const ingredient of i ? items.slice(3) : base) {
+     const li = make('li','');
+     li.append(ingredient);
+     list.append(li);
+    }
+    const result = make('div','summons','Summons ');
+    result.append(summons[i]);
+    recipe.append(heading,list,result);
+    pair.append(recipe);
+   }
+   outcomes.append(pair);
+  } else {
+   const table = make('table','ingredients');
+   const header = table.createTHead().insertRow();
+   for (const text of ['Ingredient',...rewards]) {
+    const th = make('th','');
+    th.scope = 'col';
+    th.append(text);
+    header.append(th);
+   }
+   const tbody = table.createTBody();
+   for (const item of [...base,items[6]]) {
+    const row = tbody.insertRow();
+    const th = make('th','');
+    th.scope = 'row';
+    th.append(item);
+    row.append(th);
+    row.insertCell().textContent = item===items[6]?'—':'1';
+    row.insertCell().textContent = '1';
+   }
+   const result = table.createTFoot().insertRow();
+   const label = make('th','','Summons');
+   label.scope = 'row';
+   result.append(label);
+   for (const creature of summons) result.insertCell().append(creature);
+   outcomes.append(table);
+  }
+  input.parentNode.remove();
+  output.parentNode.previousElementSibling.remove();
+  output.parentNode.remove();
+  const row = make('div','cp-row');
+  row.append(make('strong','','Recipes'),link('Recipes','Compare feeds'));
+  facts.append(row);
   before.before(outcomes);
+
  }
  if (quest) {
   const journals=[...body.querySelectorAll('.erenshor-quest-journal')];
@@ -160,10 +280,9 @@
   }
  }
  if (related.children.length) body.append(related);
- if (matchMedia('(max-width:760px)').matches) {
+ if (quest && matchMedia('(max-width:760px)').matches) {
   const info=make('details','reference');
-  info.append(make('summary','',quest?'Quest details':'Item details'));
-  info.open = !quest && facts.children.length<=3;
+  info.append(make('summary','','Quest details'));
   info.append(facts);
   card.append(info);
  }
