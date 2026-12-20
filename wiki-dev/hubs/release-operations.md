@@ -19,16 +19,22 @@ The access report should show only the two known cascading restrictions. Inspect
 Seed a disposable loopback wiki from the public revisions of every edited title. All additions must be absent, including both file descriptions and binaries. Include existing media, runtime dependencies, public Hatnote behavior or documented local compatibility modules, and both MarginNote resources. Verify the image volume is private and writable by the web server. Never seed by deleting anything from wiki-dev or the public wiki.
 
 ```sh
+set -eu
 export WIKI_READER_PORT=18781
 stage_release() {
     python wiki-dev/deploy_release.py "$1" "$RUN/bundle" "$RUN/stage.json" --port "$WIKI_READER_PORT" "${@:2}"
 }
 stage_release plan
 for batch in media data components gadgets articles directories homepage sidebar; do
-    stage_release apply --batch "$batch" || break
+    stage_release apply --batch "$batch"
+    if [ "$batch" = components ]; then
+        python wiki-dev/check_release_consumers.py "$WIKI_READER_PORT" "$RUN/bundle"
+    fi
 done
 stage_release check
 ```
+
+Run the rehearsal blocks in one Bash script. Failures must stop the script. Check the last receipt before resuming with the unfinished batch. The first legacy check runs while the original articles and navigation are still live. The second runs after the complete rollout. Within the component batch, load common Lua dependencies before the entry points, then template helpers before their consumers. For example, Character needs Directory link and Zone Navbox needs Zone directory. Review these dependencies whenever the scope changes. Reverse the order during rollback.
 
 Require all 356 receipts and no pending write before reader acceptance. The disposable mirror may already have the same files in deleted history. Only the local adapter can confirm warnings limited to deleted history after rechecking absence. Any hosted warning stops the upload.
 
@@ -48,7 +54,7 @@ Record failures and stop forward progress. Reverse a complete rehearsal in this 
 
 ```sh
 for batch in sidebar homepage directories articles gadgets components data media; do
-    stage_release rollback --batch "$batch" || break
+    stage_release rollback --batch "$batch"
 done
 stage_release refresh
 stage_release check
