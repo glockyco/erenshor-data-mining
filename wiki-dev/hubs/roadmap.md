@@ -8,7 +8,7 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 Test search, all quests, zone anchors, rewards, keyboard, touch and script-free links on a fresh instance with candidate media. Compare parse budgets and request counts with the host. Verify edits and recovery in reverse order. Record exact baselines, credits, outstanding conflicts and the operator decision before publication. A blocker on one page should hold only its dependents. Rehearse the next self-contained batch while that issue is resolved.
 
-**Article design**. The [full-page review](drafts/README.md) covers twelve items and ten quests at three widths, with ten alternative layouts. Use the current and proposed captures to decide where mobile rewards belong, when drops fit in the infobox, how to preserve source restrictions and whether the recipe comparison helps. No article migration is part of the Journal release.
+**Article design**. The [full-page review](drafts/README.md) covers twelve items and ten quests at three widths, with ten alternative layouts. Use the current and proposed captures to decide where mobile rewards belong, how to preserve source restrictions and whether the recipe comparison helps. Keep vendors and drops in the article body at every list length. Keep activation effects attached to their items and integrate quest dependencies into the steps or chain. No article migration is part of the Journal release.
 
 ### First candidate inventory
 
