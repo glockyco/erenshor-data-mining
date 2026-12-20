@@ -190,7 +190,7 @@ def save(path: Path, state: dict[str, Any]) -> None:
     temp.replace(path)
 
 
-def run(client: httpx.Client, path: Path, mode: str, *, characters: bool = False) -> None:
+def run(client: httpx.Client, path: Path, mode: str, *, characters: bool = False, previous: Path | None = None) -> None:
     titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, *REDIRECTS, DEFINITION]
     if characters:
         titles = [*profiles.FILES, DEFINITION, *profiles.REVIEW]
@@ -211,6 +211,12 @@ def run(client: httpx.Client, path: Path, mode: str, *, characters: bool = False
         if path.exists():
             raise FileExistsError(path)
         changes = {}
+        baseline = {}
+        if previous:
+            prior = json.loads(previous.read_text())
+            if not characters or prior["origin"] != str(client.base_url):
+                raise ValueError("Expected a prior character preview from this wiki-dev instance")
+            baseline = prior["changes"]
         for title in titles:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
@@ -220,7 +226,12 @@ def run(client: httpx.Client, path: Path, mode: str, *, characters: bool = False
                 elif title in profiles.FILES:
                     new = profiles.FILES[title].read_text()
                 elif old and "{{Character profile\n" in old:
-                    continue
+                    if not previous:
+                        continue
+                    entry = baseline[title]
+                    if old.strip() != entry["after"].strip():
+                        raise ValueError(f"{title} changed since the previous pilot. Review its current text.")
+                    new = profiles.article(title, entry["before"])
                 else:
                     new = profiles.article(title, old or "")
             elif title == standing.DATA:
@@ -310,6 +321,7 @@ if __name__ == "__main__":
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", type=int, default=8088)
     parser.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
+    parser.add_argument("--previous", type=Path, help="Rebuild reviewed pilot articles from the initial local snapshot")
     args = parser.parse_args()
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
-        run(client, args.snapshot, args.mode, characters=args.characters)
+        run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous)

@@ -44,7 +44,7 @@ function p.profile(frame)
 	if not npc then
 		table.insert(out, row("Base level", a.level))
 	end
-	table.insert(out, row("Zone", a.zones))
+	table.insert(out, row(a.locations and "Zones" or "Zone", a.zones))
 	table.insert(out, row("Position", a.position))
 	table.insert(out, row("Faction", a.faction))
 	table.insert(out, '<div class="cp-extra">')
@@ -112,6 +112,15 @@ function p.profile(frame)
 	return table.concat(out)
 end
 
+-- mw.loadData exposes read-only proxies. Length and table.concat need ordinary arrays.
+local function join(values, separator)
+	local parts = {}
+	for _, value in ipairs(values) do
+		table.insert(parts, value)
+	end
+	return table.concat(parts, separator)
+end
+
 function p.dialogue(frame)
 	local rows = mw.loadData("Module:Erenshor/Data/Dialogs")[frame.args[1]]
 	if not rows then
@@ -129,12 +138,11 @@ function p.dialogue(frame)
 		)
 	end
 	for _, line in ipairs(rows) do
-		local label = #line.keywords > 0 and "[" .. table.concat(line.keywords, ", ") .. "]"
-			or "Greeting"
+		local label = line.keywords[1] and "[" .. join(line.keywords, ", ") .. "]" or "Greeting"
 		if line.classes then
-			label = label .. " · " .. table.concat(line.classes, ", ")
+			label = label .. " · " .. join(line.classes, ", ")
 		end
-		quote(label, table.concat(line.text, " "))
+		quote(label, join(line.text, " "))
 		if line.rejection then
 			quote("Other classes", line.rejection)
 		end

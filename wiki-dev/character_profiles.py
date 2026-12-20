@@ -107,6 +107,7 @@ def article(title: str, old: str) -> str:
     key = args["stablekey"]
     content = (FOLDER / f"{title}.wiki").read_text().strip()
     sections = re.findall(r"^== ([^=]+) ==$", content, re.M)
+    lead, body = content.split("\n\n", 1)
     rates = args.pop("droprates")
     if rates:
         sections.append("Drops")
@@ -134,11 +135,14 @@ def article(title: str, old: str) -> str:
             '<div class="cp-profile">',
             *header,
             "}}",
+            '<div class="cp-lead">',
+            lead,
+            "</div>",
             '<div class="cp-body">',
-            content,
+            body,
             "</div>",
             loot,
-            "<references />" if "<ref>" in loot else "",
+            '<div class="cp-notes"><references /></div>' if "<ref>" in loot else "",
             f'<div class="cp-bottom">[[{directory}]] · [[Zones]] · [[Quests]]</div>',
             "</div>",
             *categories,
