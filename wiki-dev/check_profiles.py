@@ -29,7 +29,13 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
     top = root.locator(".cp-nav span a").get_attribute("href")
     selection = parse_qs(urlsplit(top).query)["sel"][0]
     if info.get("terrain"):
-        expect(root.locator(".cp-map a")).to_have_attribute("href", top)
+        destination = root.locator(".cp-map a").get_attribute("href")
+        assert destination and urlsplit(destination).fragment
+        zone = browser.new_page(base_url=ORIGIN)
+        zone.goto(destination)
+        expect(zone.locator(".lm-pin a[aria-current]")).to_have_attribute("href", "#" + urlsplit(destination).fragment)
+        zone.close()
+        expect(root.locator(".cp-caption a").last).to_have_attribute("href", top)
         expect(root.locator(".cp-pin")).to_be_visible()
         assert selection.startswith("marker:spawn:")
     else:
@@ -37,14 +43,21 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
     if title in {"A Skeleton Soldier", "Sylvan Giant"}:
         assert selection == "enemy:" + title
     # Breena has a portrait but no screenshot file on either wiki.
-    if title == "Breena Carpenter":
+    single = title == "Breena Carpenter" or root.locator(".cp-scene").count() > 0
+    if single:
         expect(root.locator(".cp-tabs")).to_have_count(0)
         expect(root.locator('.cp-photo[data-label="Render"] img')).to_be_visible()
-    for label in () if title == "Breena Carpenter" else ("Screenshot", "Render"):
+    for label in () if single else ("Screenshot", "Render"):
         root.get_by_role("button", name=label, exact=True).click()
         photo = root.locator(".cp-photo:visible img")
         photo.evaluate("i=>i.decode()")
         assert label.lower() in photo.get_attribute("src").lower()
+    if root.locator(".cp-npc-combat").count():
+        combat = root.locator(".cp-npc-combat")
+        expect(combat).to_be_hidden()
+        root.locator(".cp-always").click()
+        expect(combat).to_be_visible()
+        root.locator(".cp-always").click()
     for scene in root.locator(".cp-scene img").all():
         scene.evaluate("i=>i.decode()")
         assert scene.evaluate("i=>i.naturalWidth>=i.clientWidth*devicePixelRatio"), title
@@ -56,9 +69,9 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         if w == 390:
             details = root.locator(".cp-extra")
             expect(details).to_be_hidden()
-            root.locator(".cp-fold").click()
+            root.locator(".cp-fold:not(.cp-always)").click()
             expect(details).to_be_visible()
-            root.locator(".cp-fold").click()
+            root.locator(".cp-fold:not(.cp-always)").click()
     expect(root.locator(".cp-extra")).to_be_visible()
     if root.locator(".cp-switch").count():
         items = root.locator(".cp-item")

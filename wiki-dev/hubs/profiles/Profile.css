@@ -71,6 +71,8 @@
 .cp-profile .cp-compact { margin-bottom:1em; }
 .cp-compact .cp-group { display:grid; grid-template-columns:5em 1fr; gap:1em; border-bottom:1px solid #554d3e; padding:.65em .25em; }
 .cp-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:.55em; }
+.cp-fold.cp-always { display:block; border-top:1px solid #35414b; }
+.cp-npc-combat.cp-closed { display:none; }
 @media (max-width: 900px) {
  .cp-profile { display:flex; flex-direction:column; }
  .cp-nav { order:-3; }

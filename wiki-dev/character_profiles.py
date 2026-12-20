@@ -9,6 +9,7 @@ from pathlib import Path
 import landmark_maps
 
 from erenshor.application.wiki.generators.link_lists import format_chance, group_by_page_and_label
+from erenshor.application.wiki_lua.zone_rosters import build_zone_roster_rows
 from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.characters import CharacterRepository
 
@@ -55,7 +56,15 @@ def terrain(key: str, selection: str) -> list[str]:
         u, v = (c * x + s * z - left) / (right - left), (s * x - c * z - top) / (bottom - top)
         if not (0 < u < 1 and 0 < v < 1):
             raise ValueError(f"Marker outside terrain for {key}")
-        return [f"|terrain={landmark_maps.filename(scene)}", f"|x={100 * u:.4f}", f"|y={100 * v:.4f}"]
+        fields = [f"|terrain={landmark_maps.filename(scene)}", f"|x={100 * u:.4f}", f"|y={100 * v:.4f}"]
+        targets = [target for _, identity, target, _ in landmark_maps.POINTS[scene] if identity == key]
+        if targets:
+            (target,) = targets
+            (page,) = db.execute("SELECT wiki_page_name FROM zones WHERE scene_name=?", (scene,)).fetchone()
+            if not page or not target.startswith("#"):
+                raise ValueError(f"Unresolved zone entry for {key}")
+            fields.append(f"|zoneentry={page}{target}")
+        return fields
     finally:
         db.close()
 
@@ -99,6 +108,29 @@ def rewards(repo: CharacterRepository, key: str, rates: str) -> str:
     )
 
 
+def encounter_levels(repo: CharacterRepository, key: str) -> str:
+    """Preserve gaps and player scaling instead of extrapolating from one base level."""
+    rows = build_zone_roster_rows([r for r in repo.get_zone_roster_spawns() if r["character"] == key])
+    levels = set()
+    scales = False
+    for placements in rows.values():
+        for placement in placements:
+            if placement["scales"]:
+                scales = True
+            else:
+                levels.update(range(int(str(placement["levelMin"])), int(str(placement["levelMax"])) + 1))
+    runs: list[list[int]] = []
+    for value in sorted(levels):
+        if not runs or value > runs[-1][1] + 1:
+            runs.append([value, value])
+        else:
+            runs[-1][1] = value
+    labels = [str(lo) if lo == hi else f"{lo}\u2013{hi}" for lo, hi in runs]
+    if scales:
+        labels.append("Scales with player")
+    return ", ".join(labels)
+
+
 def article(title: str, old: str) -> str:
     info = REVIEW[title]
     # Only replace an exact reviewed article. New contributor revisions require another read.
@@ -114,6 +146,8 @@ def article(title: str, old: str) -> str:
     if rates:
         sections.append("Drops")
     args.update(role=info["role"], sections=";".join(sections))
+    if '<div class="cp-scene">' in content:
+        args["illustrated"] = "yes"
     if args["coordinates"]:
         x, _, z = args["coordinates"].split(" x ")
         args["position"] = f"X {float(x):.0f}, Z {float(z):.0f}"
@@ -125,6 +159,9 @@ def article(title: str, old: str) -> str:
     with DatabaseConnection(DATABASE, read_only=True) as db:
         repo = CharacterRepository(db)
         scenes = set(json.loads((ROOT / "src/maps/src/lib/data/zone-positions.json").read_text()))
+        levels = encounter_levels(repo, key)
+        if levels:
+            header.append(f"|encounterlevels={levels}")
         selection = repo.get_map_selections(scenes).get(key)
         if selection and info.get("terrain"):
             header.extend(terrain(key, selection))

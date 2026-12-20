@@ -38,11 +38,15 @@ function p.profile(frame)
 		table.insert(out, "<span>[" .. url .. " Interactive map]</span>")
 	end
 	table.insert(out, '</div><div class="cp-card"><div class="cp-name">' .. a.name .. "</div>")
-	table.insert(out, image(a.render, "Render", a.name))
-	table.insert(out, image(a.screenshot, "Screenshot", a.name))
+	local render = image(a.render, "Render", a.name)
+	table.insert(out, render)
+	if render == "" or a.illustrated ~= "yes" then
+		table.insert(out, image(a.screenshot, "Screenshot", a.name))
+	end
+	local level = row(a.encounterlevels and "Level" or "Base level", a.encounterlevels or a.level)
 	table.insert(out, row("Role", a.role or a.type))
 	if not npc then
-		table.insert(out, row("Base level", a.level))
+		table.insert(out, level)
 	end
 	table.insert(out, row(a.locations and "Zones" or "Zone", a.zones))
 	table.insert(out, row("Position", a.position))
@@ -54,20 +58,29 @@ function p.profile(frame)
 			'<div class="cp-map">[[File:'
 				.. a.terrain
 				.. "|600px|link="
-				.. url
+				.. (a.zoneentry or url)
 				.. "|alt="
 				.. a.name
-				.. ' on the interactive map]]<span class="cp-pin" style="left:'
+				.. (a.zoneentry and " on the zone page" or " on the interactive map")
+				.. ']]<span class="cp-pin" style="left:'
 				.. tonumber(a.x)
 				.. "%;top:"
 				.. tonumber(a.y)
 				.. '%"></span><b>↑ N</b></div>'
 		)
-		table.insert(out, '<div class="cp-caption">[' .. url .. " Interactive map]</div>")
+		local localLink = a.zoneentry and ("[[" .. a.zoneentry .. "|Zone entry]] · ") or ""
+		table.insert(
+			out,
+			'<div class="cp-caption">' .. localLink .. "[" .. url .. " Interactive map]</div>"
+		)
 	end
-	table.insert(out, '<div class="cp-sub">Combat</div>')
 	if npc then
-		table.insert(out, row("Base level", a.level))
+		table.insert(out, '</div><div class="cp-npc-combat">')
+	else
+		table.insert(out, '<div class="cp-sub">Combat</div>')
+	end
+	if npc then
+		table.insert(out, level)
 	end
 	if not a.locations then
 		table.insert(out, row("Respawn", a.respawn))

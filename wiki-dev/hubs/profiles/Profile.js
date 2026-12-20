@@ -66,18 +66,25 @@
    if ( !card || card.dataset.ready ) return;
    card.dataset.ready = '1';
    portraits( card );
+   const npc = card.querySelector( '.cp-npc-combat' );
    const extra = card.querySelector( '.cp-extra' );
-   const label = extra.querySelector( '.cp-map' ) ? 'Map and combat details' : 'Combat details';
-   const fold = button( label );
-   fold.className = 'cp-fold';
-   extra.before( fold );
-   function expand( open ) {
-    fold.setAttribute( 'aria-expanded', String( open ) );
-    fold.textContent = ( open ? '▾ ' : '▸ ' ) + label;
-    extra.classList.toggle( 'cp-closed', !open );
+   function disclosure( panel, label, always ) {
+    const fold = button( label );
+    fold.className = always ? 'cp-fold cp-always' : 'cp-fold';
+    panel.before( fold );
+    function expand( open ) {
+     fold.setAttribute( 'aria-expanded', String( open ) );
+     fold.textContent = ( open ? '▾ ' : '▸ ' ) + label;
+     panel.classList.toggle( 'cp-closed', !open );
+    }
+    fold.onclick = () => expand( panel.classList.contains( 'cp-closed' ) );
+    expand( false );
    }
-   fold.onclick = () => expand( extra.classList.contains( 'cp-closed' ) );
-   expand( false );
+   if ( npc ) disclosure( npc, 'Combat details', true );
+   if ( extra.children.length ) {
+    const label = extra.querySelector( '.cp-map' ) ? ( npc ? 'Map' : 'Map and combat details' ) : 'Combat details';
+    disclosure( extra, label, false );
+   }
    this.querySelectorAll( 'table.cp-rates' ).forEach( loot );
   } );
  } );
