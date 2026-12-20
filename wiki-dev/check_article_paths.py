@@ -6,6 +6,7 @@ from urllib.parse import quote, unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
 PATHS = [
+    ["Quests", "The Mathers' Demise", "The Mathers Note", "The Corpse of Brice Mathers", "Blacksalt Strand", "Quests"],
     [
         "Fernalla's Revival Plains",
         "Sylvan Giant",
@@ -30,6 +31,8 @@ def run(browser, width):
     for start, *targets in PATHS:
         page.goto("/index.php/" + quote(start.replace(" ", "_")))
         for target in targets:
+            if start == "Quests" and target == targets[0]:
+                page.locator(".jr-tools input[type=search]").fill("Mathers")
             if target == "Sylvan Giant" and start == "Sylvan Giant":
                 page.locator(".pi-collapse-closed").get_by_text("Used By", exact=True).click(timeout=5000)
             links = page.locator("#mw-content-text a[href]:visible:not(.new)")
