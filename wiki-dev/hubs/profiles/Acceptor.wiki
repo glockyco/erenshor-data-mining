@@ -1,9 +1,9 @@
 '''Acceptor''' is a rare boss in the hidden church on [[Blacksalt Strand]]. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]].
 
-The passage calls [[Sivakaya]]’s transformation an ascension. Its author condemns the Wisp for trying to change her back.
+In the third passage, Azynthi’s gift to [[Sivakaya]] is an “ascension.” The author accuses the Wisp of treachery for trying to change her back.
 
 == Location ==
-Get the {{ItemLink|Old Church Key}} from [[Yarren Mathers]]. The key still bears traces of Sivakayan runes. Inside, Acceptor can appear between the benches and a winged statue thought to depict Sivakaya. The same figure appears as [[A Memory of Sivakaya]] in [[Jaws of Sivakaya]].
+[[Yarren Mathers]] has the {{ItemLink|Old Church Key}}, its Sivakayan runes nearly worn away. Inside, Acceptor can appear between the benches and a winged statue thought to depict Sivakaya. The same figure appears as [[A Memory of Sivakaya]] in [[Jaws of Sivakaya]].
 
 <div class="cp-scene">[[File:Erenshor SaltedStrand - Acceptor.jpg|1600px|alt=Acceptor on the wooden floor between two pale figures]]<small>[[Blacksalt Strand#Acceptor|Acceptor’s spawn point]] · The statue is behind the camera.</small></div>
 

@@ -1,4 +1,4 @@
-'''A Skeleton Soldier''' is an undead enemy found in three zones. The soldiers in [[The Bonepits]] can drop the {{ItemLink|Skeleton Eye}} that [[Alyssia Fearnon]] needs for [[A Skeleton Eye for Alyssia Fearnon|her spell]].
+'''A Skeleton Soldier''' can drop a {{ItemLink|Skeleton Eye}} in any of the three zones below. The eye still looks around after you pick it up. [[Alyssia Fearnon]] needs one for [[A Skeleton Eye for Alyssia Fearnon|a spell she’s working on]].
 
 == Locations ==
 {| class="wikitable"

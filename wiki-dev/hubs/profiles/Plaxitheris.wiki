@@ -3,10 +3,10 @@
 == Location ==
 Follow the path past [[Treven Pines]]’ shop and through the stone arch. Plaxitheris waits on a rock at the top of the hill.
 
-<div class="cp-scene">[[File:Erenshor Stowaway - Plaxitheris.jpg|1600px|alt=A red Malaroth with two large horns and a spiked back standing on the cliff]]<small>[[Stowaway's Step#Plaxitheris|Northern cliffs]] · The stone arch is behind Plaxitheris.</small></div>
+<div class="cp-scene">[[File:Erenshor Stowaway - Plaxitheris.jpg|1600px|alt=A red Malaroth with two large horns and a spiked back standing on the cliff]]<small>[[Stowaway's Step#Plaxitheris|Northern cliffs]]</small></div>
 
 == Combat ==
-Plaxitheris can spot players from well down the hill. Its attacks are entirely physical and can overwhelm a poorly equipped tank. If your [[Paladin]] is taking damage faster than you can heal it, have a second party member help with healing.
+Plaxitheris can spot players from well down the hill. If your [[Paladin]] struggles to survive the first few hits, put a second party member on healing before you climb the hill.
 
 == Quest items ==
 Take the eye to [[Occuphage, Eater of Eyes]] beneath the lighthouse for a [[Seaslimed Bracelet (Quest)|Seaslimed Bracelet]]. Plaxitheris can also drop {{ItemLink|A Moongill}} for [[Wally's Moongill]], saving you a [[Fishing|fishing]] trip.

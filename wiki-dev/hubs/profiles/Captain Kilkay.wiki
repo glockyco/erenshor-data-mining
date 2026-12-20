@@ -8,21 +8,21 @@ Ask Kilkay about '''Sivakayans''' to start [[Sivakayans in Port Azure]]. Say '''
 {| class="wikitable"
 ! Bring to Kilkay !! Quest
 |-
-| [[Sivakayan Encrypted Plans]] and all four codex pages || [[Sivakayans in Port Azure]]
+| {{ItemLink|Sivakayan Encrypted Plans}} and all four pages of the Sivakayan Codex ({{ItemLink|Sivakayan Codex 1 of 4|text=1}} · {{ItemLink|Sivakayan Codex 2 of 4|text=2}} · {{ItemLink|Sivakayan Codex 3 of 4|text=3}} · {{ItemLink|Sivakayan Codex 4 of 4|text=4}}) || [[Sivakayans in Port Azure]]
 |-
-| [[Note from Eldoth]] || [[Sivakayans in Port Azure Pt. 2]]
+| {{ItemLink|Note from Eldoth}} || [[Sivakayans in Port Azure Pt. 2]]
 |-
-| [[Ear of Ripper]] || [[A Bounty on Ripper DeMerth]]
+| {{ItemLink|Ear of Ripper}} || [[A Bounty on Ripper DeMerth]]
 |-
-| [[Mavik Easton's Note]] || [[Mavik's Note]]
+| {{ItemLink|Mavik Easton's Note}} || [[Mavik's Note]]
 |-
-| [[Ripper Insignia Badge]] || [[Ripper's Insignia Badges]] (repeatable)
+| {{ItemLink|Ripper Insignia Badge}} || [[Ripper's Insignia Badges]] (repeatable)
 |-
-| [[Ealdred's Journal]] || [[Secure Port Azure]]
+| {{ItemLink|Ealdred's Journal}} || [[Secure Port Azure]]
 |-
-| [[Sivakayan Intel]] || [[Sivakayan Intel for Kilkay (1)]]
+| {{ItemLink|Sivakayan Intel}} || [[Sivakayan Intel for Kilkay (1)]]
 |-
-| [[Marching Orders]] || [[Sivakayan Intel for Kilkay (2)]]
+| {{ItemLink|Marching Orders}} || [[Sivakayan Intel for Kilkay (2)]]
 |}
 
 == Dialogue ==

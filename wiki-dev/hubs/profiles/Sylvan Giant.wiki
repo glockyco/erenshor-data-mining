@@ -16,7 +16,7 @@ In '''Fernalla’s Revival Plains''', search the west side for a grey-bearded fi
 [[Spectre|Spectres]] sometimes kill a giant before you reach it. You can still loot the corpse even if you missed the fight and earned no experience.
 
 == Combat ==
-Both spells hinder movement. Give yourself room to fight away from other enemies. Players have reported tanking the giant well below its level with a well-equipped [[Paladin]].
+Draw the giant away from other enemies before it roots you with {{AbilityLink|Tangle}}. Players have reported tanking the giant well below its level with a well-equipped [[Paladin]].
 
 == Abilities ==
 {| class="wikitable"

@@ -1,7 +1,7 @@
 '''Breena Carpenter''' makes furniture for [[Reliquary Hall]]. Her stall is under the blue awning in [[Port Azure#Furniture_stall|Port Azure’s market]]. By her own account, some of the pieces have a little magic in them.
 
 == Items sold ==
-Breena sells wooden furniture from the start. Bring her [[Blueprints|blueprints]] to add more pieces to the shop.
+Breena sells wooden furniture from the start. Bring her the [[Blueprints|blueprint]] for a piece you want to unlock. The price below is what she charges once it’s in stock.
 
 <div class="cp-shop">
 {{Vendor stock|profile=yes}}

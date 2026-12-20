@@ -1,7 +1,7 @@
 '''Soluna''' is the final boss of [[Soluna's Celestial Plane]]. The Order of [[Paladin|Paladins]] traces its arrival in Erenshor to her landing on the northern coast, at what is now [[Soluna's Landing]].
 
 == Raid strategy ==
-Players have compared this fight to [[Vitheo the Tactician]]. It’s a step up from the earlier encounters in the plane. For group assignments and equipment, see [[Class Roles in the Planar March Raid]] and [[Distributing Gear in the Planar March Raid]].
+Players familiar with [[Vitheo the Tactician]] will recognize the scramble to deal with adds. See [[Class Roles in the Planar March Raid|raid roles]] and [[Distributing Gear in the Planar March Raid|gear distribution]] for help organizing the raid.
 
 The [[Forming Constellation|Forming Constellations]] from the [[Zenith]] and [[Nadir]] encounters return here, this time from four directions. Try setting two groups to '''Get Adds'''. [[Arcanist|Arcanists]] and [[Stormcaller|Stormcallers]] spend less time running between targets. If a group falls behind, pick off a constellation yourself.
 
@@ -13,6 +13,8 @@ Soluna periodically knocks players away. Magic resistance gives you a chance to 
 |-
 | Above 80% || Destroy each Forming Constellation before it turns into a bear, cobra, warrior or wolf. You have about 12–17 seconds.
 |-
+| 80% to 75% || New constellation waves pause. Finish off any stragglers.
+|-
 | Below 75% || Switch the raid to the [[Azynthian Corruptor]]. Each time a [[Growing Void]] appears, kill it before going back to the Corruptor.
 |-
 | Below 60% || Constellations return. Keep the assigned groups on them.
@@ -21,7 +23,9 @@ Soluna periodically knocks players away. Magic resistance gives you a chance to 
 |-
 | Below 40% || Constellation waves come faster. Switch back to Soluna between waves.
 |-
-| Below 10% || Soluna can summon [[Azynthian Shadow|Azynthian Shadows]] until she falls below 4% health. If your raid can finish her quickly, focus on her and clear the shadows afterward.
+| Below 10% || [[Azynthian Shadow|Azynthian Shadows]] replace the constellations.
+|-
+| Below 4% || New waves stop. If your raid can finish Soluna quickly, focus on her and clear the remaining shadows afterward.
 |}
 
 <div class="mw-collapsible mw-collapsed"><strong>After the fight · Story spoilers</strong><div class="mw-collapsible-content">Speak to the [[Spirit of Soluna]] in the plane to continue the story.</div></div>

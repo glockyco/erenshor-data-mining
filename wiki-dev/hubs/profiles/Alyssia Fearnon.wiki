@@ -1,4 +1,4 @@
-'''Alyssia Fearnon''' sells spell scrolls and armor in the [[Hidden Hills#Settlement|Hidden Hills settlement]]. She’s working on a new spell and needs a {{ItemLink|Skeleton Eye}} from [[The Bonepits]].
+'''Alyssia Fearnon''' sells spell scrolls and armor in the [[Hidden Hills#Settlement|Hidden Hills settlement]]. She’s working on a new spell and needs a {{ItemLink|Skeleton Eye}}. She suggests [[The Bonepits]], but [[A Skeleton Soldier|skeleton soldiers]] in [[Faerie's Brake]] and [[Vitheo's Watch]] can drop one too.
 
 == Quest ==
 Say '''favor''' to start [[A Skeleton Eye for Alyssia Fearnon]]. Only [[Druid|Druids]] get the friendly greeting, but Alyssia accepts the eye from any class.

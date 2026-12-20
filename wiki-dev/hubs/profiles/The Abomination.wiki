@@ -1,17 +1,17 @@
 '''The Abomination''' sits on a throne in the Traitor’s Halls of [[Vitheo's Rest]]. Lighting both braziers brings it to its feet.
 
 == Summoning ==
-In [[A Dying Wish, Part 4]], Fernalla asks you to rekindle two flames. Follow the recipes below and light the braziers in the [[Vitheo's Rest#Traitors_Halls|Traitor’s Halls]].
+In [[A Dying Wish, Part 4]], Fernalla asks you to rekindle two flames. Place the ingredients in their respective braziers in the [[Vitheo's Rest#Traitors_Halls|Traitor’s Halls]].
 
 {| class="wikitable"
-! Quest !! Recipe
+! Brazier !! Ingredients
 |-
-| [[The Life Flame]] || {{ItemLink|Life Flame Recipe}}
+| [[The Life Flame]]<br>{{ItemLink|Life Flame Recipe}} || {{ItemLink|Essence of Nature}}<br>{{ItemLink|Gift of Fernalla}}<br>{{ItemLink|Loomingwood Branch}}<br>{{ItemLink|Droplet of the First Frost}}
 |-
-| [[The Dark Flame]] || {{ItemLink|Dark Flame Recipe}}
+| [[The Dark Flame]]<br>{{ItemLink|Dark Flame Recipe}} || 2 × {{ItemLink|Blight Crystals}}<br>{{ItemLink|Blightwood Slab}}<br>{{ItemLink|Spark of the First Flame}}
 |}
 
 <div class="cp-scene">[[File:Erenshor VitheosEnd - The Abomination.jpg|1600px|alt=The Abomination between the two flames]]<small>[[Vitheo's Rest#The_Abomination|The throne in Vitheo’s Rest]]</small></div>
 
 == Beyond the throne ==
-The {{ItemLink|Key to Vitheo's Tomb}} opens the way to the [[Apparition of Vitheo]].
+The {{ItemLink|Key to Vitheo's Tomb}} opens [[Vitheo's Rest#Apparition_of_Vitheo|Vitheo’s tomb]], where the [[Apparition of Vitheo]] awaits.
