@@ -105,7 +105,25 @@
   toggle.onclick = () => display( !table.classList.contains( 'cp-hidden' ) );
   display( true );
  }
+ function disclosure( panel, label, always ) {
+  const fold = button( label );
+  fold.className = always ? 'cp-fold cp-always' : 'cp-fold';
+  panel.before( fold );
+  function expand( open ) {
+   fold.setAttribute( 'aria-expanded', String( open ) );
+   fold.textContent = ( open ? '▾ ' : '▸ ' ) + label;
+   panel.classList.toggle( 'cp-closed', !open );
+  }
+  fold.onclick = () => expand( panel.classList.contains( 'cp-closed' ) );
+  expand( false );
+ }
  mw.hook( 'wikipage.content' ).add( $content => {
+  $content.find( '.cp-quest-card' ).each( function () {
+   const panel = this.querySelector( '.cp-quest-details' );
+   if ( panel && panel.children.length && !this.querySelector( '.cp-fold' ) ) {
+    disclosure( panel, 'Quest details', false );
+   }
+  } );
   $content.find( '.cp-profile' ).each( function () {
    const card = this.querySelector( '.cp-card' );
    if ( !card || card.dataset.ready ) return;
@@ -113,18 +131,6 @@
    portraits( card );
    const npc = card.querySelector( '.cp-npc-combat' );
    const extra = card.querySelector( '.cp-extra' );
-   function disclosure( panel, label, always ) {
-    const fold = button( label );
-    fold.className = always ? 'cp-fold cp-always' : 'cp-fold';
-    panel.before( fold );
-    function expand( open ) {
-     fold.setAttribute( 'aria-expanded', String( open ) );
-     fold.textContent = ( open ? '▾ ' : '▸ ' ) + label;
-     panel.classList.toggle( 'cp-closed', !open );
-    }
-    fold.onclick = () => expand( panel.classList.contains( 'cp-closed' ) );
-    expand( false );
-   }
    const maps = this.querySelector( '.cp-areas' );
    if ( maps && maps.children.length > 3 ) {
     const choices = Array.from( maps.children );

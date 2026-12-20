@@ -272,7 +272,8 @@ def run(
                 if (
                     title in MATHERS_ORIGINALS
                     and (old or "").strip() != new.strip()
-                    and hashlib.sha256((old or "").encode()).hexdigest() != MATHERS_ORIGINALS[title]["local_sha256"]
+                    and hashlib.sha256((old or "").encode()).hexdigest()
+                    not in {MATHERS_ORIGINALS[title]["local_sha256"], *MATHERS_ORIGINALS[title].get("previous", [])}
                 ):
                     raise ValueError(f"Review changes to {title} before replacing the local article.")
             elif characters:
@@ -391,6 +392,11 @@ if __name__ == "__main__":
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
         pilot = {"Quests": FILES["Quests"]} if args.journal else None
         if args.mathers:
-            pilot = {"Template:Article layout/styles.css": HUBS / "Article layout.css"}
+            pilot = {
+                "Template:Article layout/styles.css": HUBS / "Article layout.css",
+                "Module:Erenshor/Quest profile": HUBS / "Quest profile.lua",
+                "Template:Quest profile": HUBS / "Quest profile.wiki",
+                "MediaWiki:Gadget-character-profile.js": HUBS / "profiles/Profile.js",
+            }
             pilot.update({title: MATHERS / f"{title}.wiki" for title in MATHERS_ORIGINALS})
         run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous, pilot=pilot)

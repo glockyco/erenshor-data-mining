@@ -1,9 +1,13 @@
 <templatestyles src="Article layout/styles.css" />
-<div class="cp-quest">
 {{spoiler}}
-{{Quest data}}
+<div class="cp-nav">[[Quests#List_of_Quests|← All quests]] [[#Walkthrough|Walkthrough]] [[#Quest_chain|Quest chain]]</div>
+<div class="cp-quest">
+<div class="overview">
 Before his death, Brice entrusted his brother [[Yarren Mathers|Yarren]] with the key to a church in the hills of [[Blacksalt Strand]]. Yarren wants the first four passages of the ''Chapters of Descent'' from inside. You can collect them in any order.
 
+</div>
+{{Quest profile}}
+<div class="study-body">
 {{Quest journal}}
 
 ==Walkthrough==
@@ -38,6 +42,9 @@ Before his death, Brice entrusted his brother [[Yarren Mathers|Yarren]] with the
 
 ==Quest chain==
 {{Quest chain|summary quest:mathersdemise=Take Brice's note to his brother Yarren.|summary quest:mathersdemise2=Search the old church in Blacksalt Strand for Passages 1 to 4.|summary quest:mathersdemise3=Find Passages 5 to 8 in the Jaws of Sivakaya.}}
+
+[[Quest Items|Quest items]]
+</div>
 </div>
 [[Category:Quests]]
 [[Category:Vitheo's Watch]]

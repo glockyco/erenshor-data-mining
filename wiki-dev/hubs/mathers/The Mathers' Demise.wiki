@@ -1,11 +1,15 @@
 <templatestyles src="Article layout/styles.css" />
-<div class="cp-quest">
 {{spoiler}}
-{{Quest data}}
+<div class="cp-nav">[[Quests#List_of_Quests|← All quests]] [[#Walkthrough|Walkthrough]] [[#Quest_chain|Quest chain]]</div>
+<div class="cp-quest">
+<div class="overview">
 Brice Mathers saw cloaked figures on the beach after dark. Fearing they’d come for him, he left a letter asking whoever found it to look for his brother [[Yarren Mathers|Yarren]] in Goodsoil. By the time you find {{ItemLink|The Mathers Note}}, Goodsoil has burned.
 
 Already have the letter? [[#Find_Yarren|Find Yarren on the beach at night]]. You can skip the two conversations along the way.
 
+</div>
+{{Quest profile}}
+<div class="study-body">
 {{Quest journal}}
 
 ==Walkthrough==
@@ -49,6 +53,9 @@ Already have the letter? [[#Find_Yarren|Find Yarren on the beach at night]]. You
 
 ==Quest chain==
 {{Quest chain|summary quest:mathersdemise=Take Brice's note to his brother Yarren.|summary quest:mathersdemise2=Search the old church in Blacksalt Strand for Passages 1 to 4.|summary quest:mathersdemise3=Find Passages 5 to 8 in the Jaws of Sivakaya.}}
+
+[[Quest Items|Quest items]]
+</div>
 </div>
 [[Category:Quests]]
 [[Category:Blacksalt Strand]]

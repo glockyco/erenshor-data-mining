@@ -10,8 +10,7 @@
  font-size:.94em;
 }
 .cp-nav span { margin-left:auto; }
-.cp-card,
-.cp-quest .portable-infobox.pi-type-Quest {
+.cp-card{
  float:right;
  width:32%;
  max-width:21em;
@@ -23,17 +22,16 @@
  line-height:1.42;
  overflow-wrap:anywhere;
 }
-.cp-name,.cp-sub,
-.cp-quest .pi-type-Quest .pi-title,.cp-quest .pi-type-Quest .pi-header { background:#153958; padding:.45em; font-weight:bold; text-align:center; }
-.cp-name,.cp-quest .pi-type-Quest .pi-title { font-size:1.35em; }
-.cp-photo,.cp-quest .pi-type-Quest .pi-image {
+.cp-name,.cp-sub{ background:#153958; padding:.45em; font-weight:bold; text-align:center; }
+.cp-name{ font-size:1.35em; }
+.cp-photo{
  background:radial-gradient(ellipse at center,#445167,#252f40);
  text-align:center;
  padding:.65em;
 }
 .cp-photo img { width:100%; height:16em; object-fit:contain; }
-.cp-row,.cp-quest .pi-type-Quest .pi-data { display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
-.cp-row strong,.cp-quest .pi-type-Quest .pi-data-label { color:#e0e5eb; }
+.cp-row{ display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
+.cp-row strong{ color:#e0e5eb; }
 
 /* Leave heading typography, ordinary link colour and game tooltips to their owners. */
 .cp-nav a:focus-visible {outline:2px solid #ffda69;outline-offset:2px}
@@ -58,7 +56,7 @@
 @media (max-width:760px) {
  .cp-nav {gap:.4em .85em}
  .cp-nav span {margin-left:0}
- .cp-reading .cp-card,.article-study .cp-card,.cp-quest .portable-infobox.pi-type-Quest {float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
+ .cp-reading .cp-card,.article-study .cp-card{float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
  .cp-reading .overview {float:none;width:auto;margin-bottom:1em}
  .cp-reading .cp-card,.item-article .cp-card {display:grid;grid-template-columns:30% minmax(0,1fr)}
  .cp-reading .cp-photo,.item-article .cp-photo {display:grid;justify-items:center;align-items:center;align-content:center;padding:.5em}
@@ -68,28 +66,31 @@
 
 .cp-letter .item-tooltip .item-tooltip-description {text-align:left;padding:.6em 1em}
 
-/* The Quest data template supplies the fields, groups, links and fallback image. */
-.cp-quest .portable-infobox.pi-type-Quest {box-sizing:content-box;box-shadow:none}
-.cp-quest .pi-type-Quest .pi-group {border:0}
-.cp-quest .pi-type-Quest .pi-title,.cp-quest .pi-type-Quest .pi-header {
- margin:0;border:0;line-height:inherit;font-family:inherit;color:inherit
-}
-.cp-quest .pi-type-Quest .pi-image {margin:0;border:0}
-.cp-quest .pi-type-Quest .pi-image .pi-image-thumbnail {
- background:transparent;padding:0;width:auto;max-width:100%;height:auto;max-height:16em;object-fit:contain
-}
-.cp-quest .pi-type-Quest .pi-image .pi-caption,.article-study .cp-photo .caption {
- font-size:.92em;margin:.4em 0 0;padding:0;color:#e3e5ee;font-style:normal
-}
-.cp-quest .pi-type-Quest .pi-data {grid-template-columns:34% minmax(0,1fr);border-bottom:0}
-.cp-quest .pi-type-Quest .pi-data .pi-data-value,.cp-quest .pi-type-Quest .pi-data .pi-data-label {
- width:auto;min-width:0;margin:0;padding:0;font-size:inherit;line-height:inherit;overflow-wrap:anywhere
-}
-.cp-quest .pi-type-Quest .pi-data .pi-data-label {font-weight:bold}
-.cp-quest .pi-type-Quest .pi-header,.article-study .cp-sub {font-size:1.05em}
+.cp-quest {display:flow-root;line-height:1.55;overflow-wrap:anywhere}
+.cp-quest .overview {float:left;width:calc(68% - 2em);margin:0 0 1.15em}
+.cp-quest .overview p:first-child {margin-top:0}
+.cp-quest .study-body {display:flow-root;clear:left}
 .cp-quest .erenshor-quest-foldout .mw-collapsible-text {color:#ffd558}
+.cp-quest-card .cp-photo {padding:.8em}
+.cp-quest-card .cp-photo img {width:auto;max-width:100%;height:auto;max-height:16em}
+.cp-quest-card .caption {font-size:.92em;margin-top:.4em;color:#e3e5ee}
+.cp-quest-card .cp-sub,.article-study .cp-sub {font-size:1.05em}
+.cp-quest-card .cp-row {grid-template-columns:34% minmax(0,1fr)}
+.cp-quest-card .values {min-width:0}
+.cp-quest-card .erenshor-link {white-space:normal}
+.cp-quest-card .cp-fold {display:none;color:#ffda69;cursor:pointer;background:transparent;border:0;padding:.65em;font:inherit;text-align:left;font-weight:bold}
+@media (max-width:1000px) {
+ .cp-quest .cp-card {min-width:0;width:34%;margin-left:1em}
+ .cp-quest .overview {width:calc(66% - 1.3em)}
+}
 @media (max-width:760px) {
- .cp-quest .pi-type-Quest .pi-image .pi-image-thumbnail {max-height:9em}
- .cp-quest .pi-type-Quest .pi-title,.article-study .cp-name {font-size:1.15em}
- .cp-quest .pi-type-Quest .pi-data,.article-study .cp-row {padding:.5em}
+ .cp-quest .cp-card,.cp-quest .overview {float:none;min-width:0;max-width:none;width:auto;margin:0 0 1em}
+ .cp-quest-card {display:flex;flex-direction:column}
+ .cp-quest-card .cp-fold {display:block;order:1}
+ .cp-quest-card .cp-quest-details {order:2}
+ .cp-quest-card .cp-quest-details.cp-closed {display:none}
+ .cp-quest-card .cp-photo {padding:.5em}
+ .cp-quest-card .cp-photo img {max-height:9em}
+ .cp-quest-card .cp-name,.article-study .cp-name {font-size:1.15em}
+ .cp-quest-card .cp-row,.article-study .cp-row {padding:.5em}
 }

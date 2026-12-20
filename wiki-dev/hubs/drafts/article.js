@@ -1,4 +1,4 @@
-({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection, recipe, playableClasses }) => {
+({ profile, lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection, recipe, playableClasses }) => {
 
 // Factor shared gates only when both branches have the same location and condition.
 function sharedRegion(region, make) {
@@ -155,8 +155,7 @@ function questDrops(block) {
  if (more) block.append(last[0]);
 }
 
- const outputRoot = document.querySelector('#mw-content-text > .mw-parser-output');
- const root = outputRoot.querySelector(':scope > .cp-quest') || outputRoot;
+ const root = document.querySelector('#mw-content-text > .mw-parser-output');
  const box = root.querySelector('aside.portable-infobox');
  const quest = box.classList.contains('pi-type-Quest');
  const make = (tag, cls, text) => {
@@ -181,25 +180,18 @@ function questDrops(block) {
  const nav = root.querySelector('.detail-parent');
  nav.removeAttribute('style');
  nav.className = 'cp-nav';
- const main = make('div','article-study');
- const card = make('aside','cp-card');
+ const main = make('div',quest ? 'article-study cp-quest' : 'article-study');
+ const rendered = quest ? fragment(profile) : null;
+ const card = quest ? rendered.querySelector('.cp-quest-card') : make('aside','cp-card');
+ if (!card) throw Error('Missing native quest profile');
  const facts = make('div','facts');
  const body = make('div','study-body');
  const intro = fragment(lead);
  const overview = make('div','overview');
- if (root !== outputRoot) {
-  // Retain the saved lead and any shortcuts ahead of the journal.
-  const journal = root.querySelector(':scope > .erenshor-quest-journal');
-  if (!journal) throw Error('Review quest lead boundary');
-  for (const paragraph of original) {
-   if (paragraph.compareDocumentPosition(journal) & Node.DOCUMENT_POSITION_FOLLOWING)
-    overview.append(paragraph);
-  }
- } else overview.append(...intro.childNodes);
+ overview.append(...intro.childNodes);
  const title = box.querySelector('.pi-title').textContent;
- if (quest) card.append(make('div','cp-name',title));
- else card.setAttribute('aria-label',title);
- for (const fig of pictures) {
+ if (!quest) card.setAttribute('aria-label',title);
+ if (!quest) for (const fig of pictures) {
   const photo = make('div','cp-photo');
   const img = fig.querySelector('img');
   const caption = fig.querySelector('figcaption')?.textContent.trim();
@@ -211,7 +203,7 @@ function questDrops(block) {
  }
  const rows = new Map();
  const acquisition = make('section','sources');
- const connections = new Set();
+
  const head = (node,id,label) => {
   node.id = id;
   node.append(make('h2','',label));
@@ -224,6 +216,11 @@ function questDrops(block) {
   const label = field.querySelector('.pi-data-label')?.textContent.trim();
   const value = field.querySelector('.pi-data-value');
   if (!value) throw Error('Unrecognized infobox row');
+  if (quest) {
+   // Keep the original ingredient nodes for the two recipe comparisons.
+   if (label === 'Bring' || label === 'Items') rows.set(label,value);
+   if (label !== 'Browse') continue;
+  }
   if (!label) { facts.append(value); continue; }
   if (label === 'Component for' && recipe) continue;
   if (label === 'Starting item of') {
@@ -255,8 +252,6 @@ function questDrops(block) {
   rows.set(label,content);
   if (!quest && ['Dropped by','Sold by','Auction House','Obtained by using'].includes(label)) {
    acquisition.append(row);
-  } else if (quest && group === 'Progression') {
-   for (const a of content.querySelectorAll('a')) connections.add(a.href);
   } else {
    if (group && group !== 'Details') facts.append(make('div','cp-sub',group));
    group = null;
@@ -289,10 +284,13 @@ function questDrops(block) {
    if (/^Entry [0-9]+:$/.test(paragraph.textContent)) paragraph.classList.add('entry-title');
   }
  }
- if (quest && root === outputRoot && original.length) original[0].remove();
+ if (quest && original.length) original[0].remove();
  box.replaceWith(main);
  main.append(overview,card,body);
- card.append(facts);
+ if (quest) {
+  main.prepend(...rendered.querySelectorAll('style'));
+  mw.hook('wikipage.content').fire($(main));
+ } else card.append(facts);
  while (main.nextSibling) body.append(main.nextSibling);
  if (tool) {
   const game = make('section','game');
@@ -410,7 +408,7 @@ function questDrops(block) {
  }
  if (steps.length) {
   steps.forEach((s,i)=>{ if (!s.id) s.id = 'Route_'+(i+1); });
-  if (jump && root === outputRoot) overview.append(link(steps[jump[1]-1].id,jump[0]));
+  if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
  const sections = { Sources:'Sources', Quality:'Item quality', Uses:'Uses', Walkthrough:'Walkthrough', Quest_chain:'Quest chain', Notes:'Notes' };
  for (const section of body.querySelectorAll(Object.keys(sections).map(id=>'#'+id).join(','))) {
@@ -453,7 +451,7 @@ function questDrops(block) {
   paragraph.textContent = 'Each boss always drops its page. Pick them up in any order as you travel.';
   paragraph.after(table);
   steps[0].classList.add('collection');
-  rows.get('Bring').replaceChildren(link('Journal_pages','All seven journal pages'));
+
  }
  if (title==='Malaroth Food') {
   const outcomes = make('section','recipes');
@@ -511,12 +509,6 @@ function questDrops(block) {
    for (const creature of summons) result.insertCell().append(creature);
    outcomes.append(table);
   }
-  input.parentNode.remove();
-  output.parentNode.previousElementSibling.remove();
-  output.parentNode.remove();
-  const row = make('div','cp-row');
-  row.append(make('strong','','Recipes'),link('Recipes','Compare feeds'));
-  facts.append(row);
   before.before(outcomes);
 
  }
@@ -551,20 +543,5 @@ function questDrops(block) {
   }
  }
  if (related.children.length) body.append(related);
- if (quest && matchMedia('(max-width:760px)').matches) {
-  const info=make('details','reference');
-  for (const key of ['Repeatable','Experience','Gold','Items']) {
-   const row = rows.get(key)?.parentElement;
-   if (row && facts.contains(row)) card.append(row);
-  }
-  for (const heading of facts.querySelectorAll('.cp-sub')) {
-   if (!heading.nextElementSibling?.matches('.cp-row')) heading.remove();
-  }
-  info.append(make('summary','','Quest details'));
-  info.append(facts);
-  card.append(info);
- }
- for (const anchor of main.querySelectorAll('a')) connections.delete(anchor.href);
- if (connections.size) throw Error('Missing quest relationships: '+[...connections].join(', '));
  return {steps:steps.length,quest};
 }

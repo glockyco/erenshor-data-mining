@@ -9,10 +9,16 @@
   },
   "The Mathers' Demise": {
     "local_sha256": "107b1a6b3a957085a680b0ac779ee2f123d6cf5c87e1ca3d1e53118bc68b433a",
-    "public_revision": 76135
+    "public_revision": 76135,
+    "previous": [
+      "bb3a1fe6fb3e6f4525e6a8666bc7c0d47a63433751021ff2b8a527a146bd713d"
+    ]
   },
   "The Mathers' Demise, Part 2": {
     "local_sha256": "16479ceddf1a43ae99977466953bbebdaed826475150f2ca4f01fd224076d7af",
-    "public_revision": 76136
+    "public_revision": 76136,
+    "previous": [
+      "96ffbe33ceb8bceed66a8ccf5ee8c10a6b22c0f043c1d60c28975317607a19a5"
+    ]
   }
 }

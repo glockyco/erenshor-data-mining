@@ -47,7 +47,7 @@ def check_layout(page, path):
         """root => {
             const issues = [];
             const bounds = root.getBoundingClientRect();
-            const study = root.querySelector('.article-study');
+            const study = root.querySelector('.article-study,.cp-quest');
             const item = root.querySelector('.item-article,.cp-reading');
             if (item && innerWidth<=760) {
                 const picture = item.querySelector('.cp-photo').getBoundingClientRect();
@@ -184,9 +184,26 @@ def reviewed_original(client, title):
         params.update(response["continue"])
 
 
+def check_quest_card(root):
+    card = root.locator(".cp-quest-card")
+    expect(card.locator(".cp-fold")).to_have_count(1)
+    expect(card.locator(".cp-name")).to_be_visible()
+    if root.page.viewport_size["width"] <= 760:
+        button = card.locator(".cp-fold")
+        details = card.locator(".cp-quest-details")
+        expect(details).to_be_hidden()
+        button.press("Enter")
+        expect(details).to_be_visible()
+        button.press("Space")
+        expect(details).to_be_hidden()
+        button.blur()
+    else:
+        expect(card.locator(".cp-quest-details")).to_be_visible()
+
+
 def quest_style(root):
     """Compare actual computed styles, including MediaWiki skin and TemplateStyles overrides."""
-    return root.locator(".article-study > .cp-card").evaluate(
+    return root.locator(".cp-quest-card").evaluate(
         """card => {
             const result = {};
             for (const selector of ['.cp-card','.cp-photo','.cp-name','.cp-row']) {
@@ -204,6 +221,15 @@ def review(client, page, title, parts, path):
     page.goto("/index.php/" + quote(title.replace(" ", "_")))
     page.set_default_timeout(15000)
     root = page.locator("#mw-content-text")
+    if root.locator(".cp-quest").count():
+        expect(root.locator(".cp-quest-card")).to_have_count(1)
+        check_quest_card(root)
+        capture(page, path)
+        style = quest_style(root)
+        previous = reviewed_original(client, title)
+        page.goto("/index.php/" + quote(title.replace(" ", "_")) + "?oldid=" + str(previous))
+        capture(page, path.with_name("before-" + path.name))
+        return style
     if root.locator(".cp-reading").count():
         # A saved item is already the proposed design. Compare against its reviewed predecessor.
         if parts["layout"] == "reference-first":
@@ -249,6 +275,16 @@ def review(client, page, title, parts, path):
             n.textContent, [...n.querySelectorAll('a')].map(a=>a.href)
         ]);
     })""")
+    quest = root.locator("aside.pi-type-Quest")
+    destinations = set()
+    if quest.count():
+        destinations = set(quest.locator("a[href]:not(.image)").evaluate_all("aa=>aa.map(a=>a.href)"))
+        options = ""
+        if parts.get("compare") == "recipes":
+            options = "|recipes=[[#Recipes|Compare feeds]]"
+        if parts.get("compare") == "pages" and parts["layout"] == "reference-first":
+            options = "|collection=[[#Journal pages|All seven journal pages]]"
+        parts["profile"] = parse(client, title, "{{Quest profile" + options + "}}")
     # Load the proposal after MediaWiki's inline TemplateStyles, in the same scope.
     root.evaluate(
         """(root,css) => {
@@ -256,11 +292,16 @@ def review(client, page, title, parts, path):
         style.textContent = css;
         root.append(style);
     }""",
-        CSS,
+        (HERE / "article.css").read_text() if quest.count() else CSS,
     )
     if "people" not in parts:
         parts["people"] = character_details(client, page, title)
     page.evaluate(JS, parts)
+    if parts.get("profile"):
+        check_quest_card(root)
+        links = root.locator("a[href]").evaluate_all("aa=>aa.map(a=>a.href)")
+        if missing := destinations.difference(links):
+            raise ValueError(("Missing quest links", missing))
     for selector, count in counts.items():
         expect(root.locator(selector)).to_have_count(count)
     issues = root.locator(".new,.error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
