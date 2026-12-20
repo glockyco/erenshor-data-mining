@@ -10,6 +10,15 @@ Test search, all quests, zone anchors, rewards, keyboard, touch and script-free 
 
 **Article design**. Supersede the seven excerpt studies with full-page item and quest comparisons. Audit existing functions, game data and contributor ownership first. Compare wiki patterns and the current character shell. Test seven item types and seven quest paths on desktop and phones. Review native tooltip and quality controls, infobox hierarchy, maps, optional dialogue, branches, progression and return links together. Keep the design review independent of the first release.
 
+### First candidate inventory
+
+Run `python wiki-dev/journal_baseline.py NEW_REPORT.json` with wiki-dev running. It reads the local Journal, including deferred media, then compares local and public revision IDs and hashes. The report is a review list, never a deployment manifest. The initial comparison covered 459 titles.
+
+- Nine identical code or data pages can stay on the host. Review eight differences including Quests itself, gadget registration, QuestList, GameData, Icon, Link, Data/Links and Quest data/Infobox. Compare all consumers of shared changes. Keep the existing registration and merge the required entry only.
+- Five new components are Directory link, Quest areas, Zone photograph, Reader navigation/styles.css and the reader-navigation gadget. Review the gadget's other consumers before enabling it. Check runtime requests beyond parser dependencies. Limit return navigation to Quest data articles. Leave the legacy Quest template and the Bellwain article untouched.
+- Seventeen new media titles require provenance and credits. Preserve the 192 public descriptions where file hashes already match. Test the public binaries for the 228 differences first. Identify a specific defect before proposing any replacement. Compare the output against the local parser baseline and check the actual host limits separately.
+- Before staging, compare Quests with its public revision, account for contributor text and anchors, assemble exact sources, and exclude unreconciled changes. Re-run the report after review. Stage and reverse this exact set on a clean copy. The text-only character rehearsal does not cover the Journal.
+
 ## Next review
 
 The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. The [character article review](character-articles.md) covers fourteen saved pilots. Check Lucian's later dialogue on phones. See [connected article findings](connected-review.md) for map checks and paired item and quest previews. Resolve ownership and the remaining encounter cases below before broad character migration. Then resume the [scene queue](zone-inventory.md) with Fernalla’s Revival Plains, Vitheo’s Watch and the Elderstone Mines. Keep the three history holds separate from scouting.
