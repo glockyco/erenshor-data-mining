@@ -108,7 +108,15 @@ Investigate differences before accepting the result. For example, hosted Hatnote
 
 Keep hosted API calls paced across actions. Read requests can back off and retry. Never automatically replay an ambiguous write. If verification fails after an upload, confirm the description revision, uploader and original hash before using the acknowledgement procedure above.
 
+### Hosted reader checks
+
+Check the ordinary logged-out URL as well as a signed-in session. Confirm the page revision, sidebar destinations and labels together. Matching content can still come with an older sidebar. After registration, check both the default startup registry and the served modules. Test keyboard selection in the item directory and the Mathers search on the Journal. A returning browser can have a previous startup registry for up to an hour. Recheck the same session after expiry. Do not edit the gadget definitions to clear a client cache.
+
+Check the two protected sources against the reviewed originals and proposals. MediaWiki's source editor can append a trailing newline. Compare the full digest with the bundle after accounting for that single newline. Preview before saving. For the homepage, ensure the default title is suppressed and only one main heading is visible if the heading filter warns. Restore any editor preferences changed during review.
+
 ### Hosted stylesheet compatibility
+
+Inspect the final hosted HTML at desktop and phone widths. MediaWiki can emit either `a.image` or `a.mw-file-description` for the same file. Check both formats in the layout suite, including in-page anchor outlines. Confirm each loaded photograph fits its link and leaves its caption readable.
 
 Wiki-dev and the host use different CSS sanitizer builds. Use `:focus` on links and controls in TemplateStyles. Avoid `:focus-visible` and `:focus-within` there. Check the focus outline in both keyboard and touch layouts. A successful source preview alone does not establish that the stylesheet can be saved.
 
