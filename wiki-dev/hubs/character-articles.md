@@ -54,3 +54,23 @@ Link the first meaningful occurrence in prose and repeat where sections stand al
 - Soluna. Compare SolunaFight.cs with the existing guide. The faster waves begin below 40% and shadows below 10%. The spawn loop stops below 4%. Magic resistance can prevent knockback. Verify timings, raid tiers and tactics in play. Preserve the full background and community strategy during migration.
 
 Open design questions include map usefulness at phone size, the default loot view for long lists, and the balance between a compact infobox and visible combat information. Keep these questions separate from live release approval.
+
+## Evidence and layout checks for the next preview
+
+For location advice, check the scene hierarchy and the camera direction together. A landmark behind the camera can be a good direction but makes a poor caption. For Acceptor, show the reverse angle from the benches alongside the front view. See zone-sources.md for the placement evidence. Keep model identifiers in the review notes.
+
+### Soluna
+
+- PlaneOfSoluna.unity links four add positions and Constellation.prefab. Constellation.cs starts a random 720–999 tick countdown at 60 ticks per game second. A survivor becomes a bear, cobra, warrior or wolf after roughly 12–17 seconds. Explain this before asking players to switch targets.
+- SolunaFight.cs switches to faster constellation waves below 40% HP. The guide says 30%. The timer carries over, so crossing 40% need not cause an immediate wave. New shadow waves can start from 4% up to but excluding 10%. An existing wave can finish spawning.
+- Both Corruptor references resolve to Soluna Azynthian Corruptor.prefab. NPCFightEvent.cs subtracts 28 percentage points from 100 repeatedly. Growing Voids trigger below 72%, 44% and 16% of the Corruptor’s own health.
+- Preserve the guide's advice on two groups using Get Adds, switching to Voids and finishing Soluna before clearing Shadows when damage allows. These are player choices. Check the feel of that last push in a raid before generalizing across tiers.
+
+### Edge cases
+
+The isolated Chromium review used eight article drafts, one stock sample and five layout fixtures at 320, 390, 768, 850, 851, 900, 1024, 1051 and 1440 pixels. Repeat on saved wiki-dev templates before rollout. Inspect the result visually even when the width tests pass.
+
+- Use the long Loomingwood Minotaur Legionnaire title with optional content omitted. Without a portrait the facts should span both mobile columns. Omit empty controls and map slots.
+- Check Lucian Revald's eight dialogue records and Joan Jetty's 31 distinct items. Keep a single text column left aligned and check sorting in both directions.
+- A Brittle Skeleton has eight scene identifiers. Resolve scene names and player access before counting zones. Prefer a location list to a single pin. Avoid duplicating the list in the infobox.
+- Summoned: Pocket Vendor has 136 offer rows across 16 copy keys. Eight copies carry six distinct items and eight carry eleven. Six items are common to all. Check which copies players reach before explaining the five extras. Group by copy, eligibility and offer kind before combining stock.
