@@ -23,6 +23,37 @@ local function image(file, label, name)
 		.. ")]]</div>"
 end
 
+function p.spawns(frame)
+	local key, zone, terrain, points = frame.args[1], frame.args[2], frame.args[3], frame.args[4]
+	local url = assert(Link.mapUrl(key), "Missing character selection")
+	local locations = mw.text.split(points, ";", true)
+	local label = #locations == 1 and "1 spawn point" or #locations .. " spawn points"
+	local out = {
+		'<div><div class="cp-area">[[File:'
+			.. terrain
+			.. "|600px|link="
+			.. url
+			.. "|alt="
+			.. zone
+			.. ", "
+			.. label
+			.. " on the interactive map]]<b>↑ N</b>",
+	}
+	for _, coords in ipairs(locations) do
+		local pair = mw.text.split(coords, ",", true)
+		table.insert(
+			out,
+			'<span class="cp-pin" style="left:'
+				.. tonumber(pair[1])
+				.. "%;top:"
+				.. tonumber(pair[2])
+				.. '%"></span>'
+		)
+	end
+	table.insert(out, "</div>[[" .. zone .. "]]</div>")
+	return table.concat(out)
+end
+
 function p.profile(frame)
 	local a = frame:getParent().args
 	local npc = a.type == "NPC"

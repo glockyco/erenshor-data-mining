@@ -6,6 +6,7 @@ import re
 import sqlite3
 from pathlib import Path
 
+import character_maps
 import landmark_maps
 
 from erenshor.application.wiki.generators.link_lists import format_chance, group_by_page_and_label
@@ -170,6 +171,8 @@ def article(title: str, old: str) -> str:
     args = dict(line.removeprefix("|").split("=", 1) for line in fields.splitlines())
     key = args["stablekey"]
     content = (FOLDER / f"{title}.wiki").read_text().strip()
+    if "{{Character spawn maps}}" in content:
+        content = content.replace("{{Character spawn maps}}", character_maps.spawn_maps(key))
     sections = re.findall(r"^== ([^=]+) ==$", content, re.M)
     lead, body = content.split("\n\n", 1)
     rates = args.pop("droprates")

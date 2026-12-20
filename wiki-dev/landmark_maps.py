@@ -223,32 +223,34 @@ def filename(scene: str) -> str:
     return f"Erenshor {scene} north-up terrain.jpg"
 
 
-def terrain(scene: str, output: Path) -> None:
+def terrain(scene: str, output: Path, *, bounds: tuple[int, int, int, int] | None = None) -> None:
     from PIL import Image
 
     cfg = json.loads((MAPS / "src/lib/data/zone-capture-config.json").read_text())[scene]
     size = cfg["tileSize"]
-    cols, rows = cfg["baseTilesX"] * 2, cfg["baseTilesY"] * 2
+    zoom = min(cfg["maxZoom"], 1)
+    scale = 2**zoom
+    cols, rows = cfg["baseTilesX"] * scale, cfg["baseTilesY"] * scale
     canvas = Image.new("RGB", (cols * size, rows * size))
     for col in range(cols):
         for row in range(rows):
-            tile = MAPS / f"static/tiles/{scene}/1/{col}/{row - rows}.webp"
+            tile = MAPS / f"static/tiles/{scene}/{zoom}/{col}/{row - rows}.webp"
             with Image.open(tile) as im:
                 if im.size != (size, size):
                     raise ValueError(tile)
                 canvas.paste(im, (col * size, row * size))
-    x, z = cfg["originX"], cfg["originY"] + rows * size // 2
-    left, top, right, bottom = BOUNDS[scene]
+    x, z = cfg["originX"], cfg["originY"] + rows * size // scale
+    left, top, right, bottom = bounds or BOUNDS[scene]
     db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
     try:
         c, s = rotation(db, scene)
     finally:
         db.close()
     # Pillow samples source pixels from output coordinates. Invert the pin transform
-    # and account for the two pixels per game unit at zoom 1.
-    inverse = (c, s, 2 * (c * left + s * top - x), -s, c, 2 * (z - s * left + c * top))
+    # and account for the tile resolution of the selected scene.
+    inverse = (c, s, scale * (c * left + s * top - x), -s, c, scale * (z - s * left + c * top))
     canvas.transform(
-        (2 * (right - left), 2 * (bottom - top)),
+        (scale * (right - left), scale * (bottom - top)),
         Image.Transform.AFFINE,
         inverse,
         resample=Image.Resampling.BICUBIC,

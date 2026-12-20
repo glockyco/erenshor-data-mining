@@ -134,6 +134,17 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         assert lines and all(s.strip() for s in lines)
     if title == "Captain Kilkay":
         expect(root.locator(".cp-start").first).to_contain_text("Sivakayans in Port Azure")
+    if title == "Sylvan Giant":
+        maps = root.locator(".cp-area")
+        expect(maps).to_have_count(2)
+        for area, count in zip(maps.all(), (13, 1), strict=True):
+            expect(area.locator(".cp-pin")).to_have_count(count)
+            expect(area.locator("a")).to_have_attribute("href", top)
+            area.locator("img").evaluate("i=>i.decode()")
+            assert area.evaluate("""map=>[...map.querySelectorAll('.cp-pin')].every(pin=>{
+                const r=pin.getBoundingClientRect(), m=map.getBoundingClientRect();
+                return r.left>=m.left && r.right<=m.right && r.top>=m.top && r.bottom<=m.bottom;
+            })""")
     if title == "A Brittle Skeleton":
         expect(root.locator(".cp-body tbody tr")).to_have_count(8)
         expect(root.locator(".cp-card")).not_to_contain_text("Position")
@@ -158,6 +169,12 @@ def main():
         browser = pw.chromium.launch()
         for title, info in json.loads((HERE / "hubs/profiles/review.json").read_text()).items():
             check(browser, title, info, db)
+        page = browser.new_page(base_url=ORIGIN, java_script_enabled=False)
+        for title, selector in (("Acceptor", ".cp-rates"), ("Joan_Jetty", ".cp-shop"), ("Sylvan_Giant", ".cp-areas")):
+            page.goto("/index.php/" + title)
+            expect(page.locator(selector)).to_be_visible()
+            expect(page.locator(".cp-card .cp-row").first).to_be_visible()
+            expect(page.locator(".cp-fold,.cp-tabs,.cp-switch")).to_have_count(0)
         browser.close()
 
 
