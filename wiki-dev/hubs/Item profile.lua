@@ -16,10 +16,14 @@ local function reference(key)
 	return Link.render({ kind = key:match("^([^:]+)"), stablekey = key })
 end
 
-function p.card(frame)
+function p.render(frame)
 	local args = Args.parentArgs(frame)
 	local key = args.stablekey
 	local item = assert(Game.item(key), "Unknown item")
+	if args.view == "tooltip" then
+		return require("Module:Erenshor/ItemData/Details").render(frame, item)
+	end
+	assert(not args.view or args.view == "card", "Unknown item profile view")
 	local card =
 		mw.html.create("div"):addClass("cp-card cp-item-card"):attr("aria-label", item.name)
 	card:tag("div"):addClass("cp-name"):wikitext(item.name)

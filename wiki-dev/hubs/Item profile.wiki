@@ -1,3 +1,3 @@
-<includeonly><templatestyles src="Article layout/styles.css" />{{#invoke:Erenshor/Item profile|card}}</includeonly><noinclude>
-Item facts for the local article pilot. Supply stablekey. Use type for an editorial classification, relatedquest for a verified additional quest and starting for a checked summary of starting classes.
+<includeonly><templatestyles src="Article layout/styles.css" />{{#invoke:Erenshor/Item profile|render}}</includeonly><noinclude>
+Item facts for the local article pilot. Supply stablekey. Use view=tooltip with the same stablekey in the article to render the in-game description from the same record. Use type for an editorial classification, relatedquest for a verified additional quest and starting for a checked summary of starting classes.
 </noinclude>
