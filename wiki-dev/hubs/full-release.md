@@ -12,6 +12,7 @@ Use the ordered candidate recorded under integrated acceptance. The private host
 - The host throttled verification after the Bonepits terrain upload. Checked its sole file version, binary, credit text and uploader. Reconciled revision 78209 before resuming the media batch. Use the paced release client and keep writes single-attempt.
 - Media passed. All 150 new uploads matched the original hashes, sizes, types and credited descriptions. Decoded 240 px previews for all 11 source groups and checked their hosted description pages. Existing hosted files remain unchanged.
 - Data passed on 21 December. Verified all 22 modules and parsed Braided Belt, Alice Hewer's Necklace, Bard, A Skeleton Captain, Quests, Zones, Acceptor and Old Church Key on the host. No data errors or parser limit warnings.
+- The host rejected :focus-visible in Article layout before the first component save. Verified absence and cleared that pending operation. Replaced newer focus selectors in six unpublished stylesheets. All seven local suites and twelve keyboard checks passed. Verified 356 targets and retained all 172 prior receipts. The active ordered signature is `sha256:b99d532b48f7f119ee67c6c2352913b78803766af88ab6d80b327bd1464b7e7a`. This supersedes the earlier rehearsal signature.
 
 ## Reviewed scope and remaining holds
 
