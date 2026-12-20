@@ -1,14 +1,18 @@
 # Reader experience rollout
 
-Local review on build 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
+Journal verified against Steam public build 27450925. Earlier article reviews used 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
 ## Journal release rehearsal
 
 Use the [local rehearsal and recovery procedure](journal-release.md). Keep the review directory private.
 
-The installed Steam public build is 27450925. Keep the 27322019 baseline until a clean extraction, validation and comparison of the Journal inputs succeed. A partial texture export cannot qualify a build. Track game changes separately from the reader interface.
+**Private candidate, 20 December 2026.** The installed, extracted and clean database builds all match [Steam public 27450925](https://steamdb.info/app/2382520/depots/). Retained the previous 27322019 snapshot. After three native exporter crashes at different textures, a complete staged rip with concurrent GC disabled succeeded. All 50 scenes exported, 402 code facts extracted, 237 data tests passed, 3,066 pages validated and 599 Lua modules compiled. The spawn and exclusion reports match the earlier build. Source tracing identified three Ancient chained spawns and an unused Trick Target.
 
-The nine-change trial against Quests revision 69217 downloaded 355 images on desktop at entry. Include Icon and the opt-in item rendering change from Link before QuestList. Leave Link's separate map changes out. The revised candidate has eleven text changes. Rehearse on an isolated wiki with the public modules, served images and runtime tooltip dependencies. Verify the complete file set, rendered rows, navigation, host budgets and recovery before handing off a private review package. Leave publication and any public file changes for a separate decision.
+The regenerated Quests, Zones and both prerequisite modules match the public versions apart from final newlines. The link catalog gained a map selection for Transcendent Presence. The public catalog also retains the earlier Mathers corpse classifications. TemplateSandbox showed no change to the Journal with the new catalog apart from trailing blank lines and parser comments. Keep the public data modules. Review Fernalla's new drop and revised rates, Flaming Staff delay, stance and chord descriptions, Waste spell line and existing cast-time rounding changes in the separate data rollout.
+
+**Final rehearsal.** Against Quests revision 69217 the first nine edits triggered 355 desktop image requests. Adding opt-in deferred rendering in Icon and Link reduced that to 68. Keep unrelated map functions unchanged. The packaged eleven changes passed two local applications and reversals. The stale revision test stopped before any write. Verified 508 baseline titles including runtime dependencies, 634 public link targets, 437 Journal images and five supporting files. All 201 rows and 48 area entries matched wiki-dev. Desktop and phone loaded 368 deferred icons and decoded all 665 placements. The 320px script-free view retained links. Signed-in local search passed. The isolated project is stopped.
+
+**Hold for publication approval.** Local expansion was 817,178 of 4,194,304 bytes. The host desktop browser probe returned HTTP 403. Recheck hosted rendering and requests with an authorized operator, verify interface JavaScript rights and repeat the drift check. No public mutations. Earlier rehearsals below are historical.
 
 Run `python wiki-dev/journal_package.py BASELINE CANDIDATE AUDIT IMAGES NEW_DIRECTORY` for private review. Use the same input snapshots as the rehearsal. The tool rechecks the proposed edits, preserves their originals, and includes only new images and their proposed descriptions. Check `shasum -a 256 -c SHA256SUMS` inside the directory before review. Rebuild the baseline before any future publication and compare all dependencies.
 
