@@ -3,7 +3,7 @@
 <div class="cp-scene">[[File:Erenshor PlaneOfSoluna - Soluna 4.jpg|1600px|alt=Soluna in armor with a sword on a raised platform]]<small>Soluna in [[Soluna's Celestial Plane]]</small></div>
 
 == Raid strategy ==
-Players familiar with [[Vitheo the Tactician]] will recognize the scramble to deal with adds. See [[Class Roles in the Planar March Raid|raid roles]] and [[Distributing Gear in the Planar March Raid|gear distribution]] for help organizing the raid.
+The [https://erenshor.wiki.gg/wiki/Special:PermanentLink/72000#Soluna_Boss_Fight player guide] rates Soluna about as difficult as [[Vitheo the Tactician]] and easier than [[Brax, God of Elements|Brax]] and [[Fernalla, Goddess of Nature|Fernalla]]. As with Vitheo, much depends on how quickly the raid can deal with adds. See [[Class Roles in the Planar March Raid|raid roles]] and [[Distributing Gear in the Planar March Raid|gear distribution]] for help organizing the raid.
 
 The [[Forming Constellation|Forming Constellations]] from the [[Zenith]] and [[Nadir]] encounters return here, this time from four directions. Try setting two groups to '''Get Adds'''. [[Arcanist|Arcanists]] and [[Stormcaller|Stormcallers]] spend less time running between targets. If a group falls behind, pick off a constellation yourself.
 
