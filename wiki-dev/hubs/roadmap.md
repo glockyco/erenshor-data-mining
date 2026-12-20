@@ -6,6 +6,8 @@ Journal verified against Steam public build 27450925. Earlier article reviews us
 
 ## Full wiki release
 
+Prepare one locked production manifest and exercise its exact ordering on a disposable wiki. Start with the 150 files absent. Verify the complete reader experience before reversing text and media together. Keep the two protected homepage edits as browser checkpoints. No production writes during preparation.
+
 The private [full release rehearsal](full-release.md) passed for 206 text changes and, on a separate clean wiki, 150 file additions. Both were reversed and verified. Browser edit controls were available on the two protected homepage titles. Keep the API hold for those two edits. The reviewed candidate now pins the contributor revisions, 150 file credits and retained media. Preserve every hosted original. The local mirror now matches 26 catalog originals and the current optimized Armor.png response. The private report retains the earlier visual comparisons. Recheck the release lock, permissions and game build before requesting approval. Repeat the rehearsal if the scope changes.
 
 The next release covers the whole body of saved work. The earlier Journal-only boundary now describes a rehearsal component. Use one release review with ordered, reversible changes. No public writes have been authorized.
