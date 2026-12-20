@@ -2,6 +2,14 @@
 
 Local review on build 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
+## Release and design in parallel
+
+**First release candidate**. Freeze one useful, reversible reading path before widening coverage. Start with the Quest Journal and return navigation on existing quest articles. Inventory its modules, generated data, shared link and tooltip prerequisites, styles, assets and gadget registration against public revisions. If a dependency is shared, compare existing consumers and preserve unrelated registrations. Stage dependencies first, then the directory, then return links. Keep the homepage, new article layouts, unreviewed scenes and contributor guides outside this batch.
+
+Test search, all quests, zone anchors, rewards, keyboard, touch and script-free links on a fresh instance with candidate media. Compare parse budgets and request counts with the host. Verify edits and recovery in reverse order. Record exact baselines, credits, outstanding conflicts and the operator decision before publication. A blocker on one page should hold only its dependents. Rehearse the next self-contained batch while that issue is resolved.
+
+**Article design**. Supersede the seven excerpt studies with full-page item and quest comparisons. Audit existing functions, game data and contributor ownership first. Compare wiki patterns and the current character shell. Test seven item types and seven quest paths on desktop and phones. Review native tooltip and quality controls, infobox hierarchy, maps, optional dialogue, branches, progression and return links together. Keep the design review independent of the first release.
+
 ## Next review
 
 The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. The [character article review](character-articles.md) covers fourteen saved pilots. Check Lucian's later dialogue on phones. See [connected article findings](connected-review.md) for map checks and paired item and quest previews. Resolve ownership and the remaining encounter cases below before broad character migration. Then resume the [scene queue](zone-inventory.md) with Fernalla’s Revival Plains, Vitheo’s Watch and the Elderstone Mines. Keep the three history holds separate from scouting.
@@ -71,10 +79,10 @@ Update the status after each local review. A saved pilot is a test case. Product
 
 ## From pilots to connected articles
 
-Work in dependency order. A successful preview does not authorize publication.
+Work in dependency order within each track. A successful preview does not authorize publication.
 
 1. **Finish character reading paths.** Heading, map camera, dense pin and arena layout checks are recorded in [the review](connected-review.md). Prioritize loot grouping, ability effects, Pocket Vendor placement photography and Soluna in play. Keep unresolved encounter cases above.
 2. **Protect authorship.** The scalar stat rehearsal preserved a signed-in edit on a fresh instance. Separate reusable game facts from editorial decisions and prose. Integrate with managed generation, test independent contributor edits, stale data and rollback. Document shared components and test relationship lookups with actual journeys through quests, vendors, drops, abilities, crafting and factions.
 3. **Review a connected batch.** Start in Fernalla’s Revival Plains. Follow the giant to related creatures, quests, blood, wax and faction context. Continue through Vitheo’s Watch and the Elderstone Mines. Check environmental photos, floors, access, return trips and phase changes. Keep the revision holds above.
-4. **Draft quest and item articles.** Seven visual drafts are ready for review. Keep full walkthroughs, quality variants, coordinates and contributor credit intact during migration. Audit simple and branching quests, hidden starts, chain navigation, hand-ins and raid access. Compare equipment, materials, keys, books and acquisition paths in visual drafts before implementing. Leave contributor equipment guides alone.
+4. **Draft quest and item articles.** The first seven excerpts are historical writing studies only. Keep full walkthroughs, quality variants, coordinates and contributor credit intact during migration. Audit simple and branching quests, hidden starts, chain navigation, hand-ins and raid access. Compare equipment, materials, keys, books and acquisition paths in visual drafts before implementing. Leave contributor equipment guides alone.
 5. **Rehearse release.** Repeat the mirror comparison at release, reconcile credits and local edits, test clean installation and recovery on a disposable clone, signed-in editing, anonymous reading, host limits, performance and small reversible batches. Live changes require a separate decision.
