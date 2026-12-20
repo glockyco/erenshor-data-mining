@@ -42,6 +42,27 @@ def handins(db: sqlite3.Connection) -> None:
 
 
 def profile_details(db: sqlite3.Connection) -> None:
+    gates = db.execute(
+        """SELECT DISTINCT c.wiki_page_name,q.wiki_page_name
+           FROM wiki_character_spawns s JOIN characters c ON c.stable_key=s.character_stable_key
+           LEFT JOIN quests q ON q.stable_key=s.spawn_upon_quest_complete_stable_key
+           WHERE s.scene='ShiveringStep' AND c.wiki_page_name IN ('Kio the Darkbringer','Ghost of Plaxitheris')
+           AND s.spawn_chance>0 ORDER BY 1"""
+    ).fetchall()
+    if gates != [("Ghost of Plaxitheris", "Find The Hider"), ("Kio the Darkbringer", "Changing the Lighthouse")]:
+        raise ValueError(f"Review Shivering Step quest gates: {gates}")
+    factions = db.execute(
+        """SELECT DISTINCT s.scene,c.my_world_faction_stable_key
+           FROM wiki_character_spawns s JOIN characters c ON c.stable_key=s.character_stable_key
+           WHERE c.wiki_page_name='Azure Guard' AND s.spawn_chance>0 ORDER BY 1"""
+    ).fetchall()
+    if factions != [
+        ("Azure", "faction:azureguard"),
+        ("Brake", "faction:azurecitizens"),
+        ("FernallaField", "faction:azureguard"),
+        ("SaltedStrand", "faction:azurecitizens"),
+    ]:
+        raise ValueError(f"Check Azure Guard membership by scene: {factions}")
     timers = db.execute(
         """SELECT scene,round(spawn_delay_1),round(spawn_delay_4),count(*),sum(spawn_chance=100)
            FROM wiki_character_spawns WHERE character_stable_key='character:forest minotaur  lego'

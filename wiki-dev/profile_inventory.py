@@ -46,6 +46,19 @@ def records(db: sqlite3.Connection, selections: dict[str, str], articles: dict[s
             )
         )
     names = dict(db.execute("SELECT stable_key,wiki_page_name FROM characters"))
+    conditions: dict[str, set[str]] = {}
+    factions: dict[str, set[str]] = {}
+    for group_id, scene, quest, faction in db.execute(
+        """SELECT DISTINCT m.group_key,s.scene,q.wiki_page_name,c.my_world_faction_stable_key
+           FROM character_deduplications m JOIN characters c ON c.stable_key=m.member_stable_key
+           JOIN wiki_character_spawns s ON s.character_stable_key=c.stable_key
+           LEFT JOIN quests q ON q.stable_key=s.spawn_upon_quest_complete_stable_key
+           WHERE s.spawn_chance>0 OR s.spawn_chance IS NULL"""
+    ):
+        if quest:
+            conditions.setdefault(group_id, set()).add(f"{scene} after {quest}")
+        if faction:
+            factions.setdefault(group_id, set()).add(f"{scene} {faction}")
     for group, key in sorted(groups.items(), key=lambda pair: pair[1]):
         page = article_keys.get(key)
         coords = sites(db, key)
@@ -65,6 +78,8 @@ def records(db: sqlite3.Connection, selections: dict[str, str], articles: dict[s
             map_selection=selections.get(key, ""),
             positive_xz_sites=sum(map(len, coords.values())),
             scenes=" | ".join(coords),
+            quest_gates=" | ".join(sorted(conditions.get(group, ()))),
+            factions_by_scene=" | ".join(sorted(factions.get(group, ()))),
             embedded_map=locator,
             photo=photo,
             **{name: counts.get(group, 0) for name, counts in evidence.items()},

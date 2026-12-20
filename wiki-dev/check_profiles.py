@@ -5,7 +5,9 @@ import sqlite3
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+import httpx
 from playwright.sync_api import Browser, expect, sync_playwright
+from preview_hubs import call
 
 HERE = Path(__file__).parent
 ORIGIN = "http://localhost:8088"
@@ -204,12 +206,34 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
     print("PASS", title, flush=True)
 
 
+def check_fallbacks(browser: Browser) -> None:
+    """Parse the real template without editing article text or removing any wiki files."""
+    with httpx.Client(base_url=ORIGIN, trust_env=False, timeout=60) as client:
+        for missing, expected in [(False, 1), (True, 0)]:
+            screenshot = "" if missing else "Acceptor screenshot.png"
+            text = (
+                "{{Character profile|name=Acceptor|stablekey=character:acceptor|type=Boss|illustrated=yes"
+                "|render=Missing portrait for preview test.png|screenshot=" + screenshot + "}}"
+            )
+            result = call(client, "parse", title="Acceptor", text=text, contentmodel="wikitext", prop="text")
+            page = browser.new_page(java_script_enabled=False)
+            page.set_content(result["text"])
+            expect(page.locator(".cp-photo")).to_have_count(expected)
+            expect(page.locator(".cp-name")).to_have_text("Acceptor")
+            expect(page.locator(".new,.error,.mw-broken-media")).to_have_count(0)
+            if expected:
+                expect(page.locator(".cp-photo")).to_have_attribute("data-label", "Screenshot")
+            page.close()
+    print("PASS portrait fallback and image-free card")
+
+
 def main():
     with (
         sync_playwright() as pw,
         sqlite3.connect(f"file:{HERE.parent}/variants/main/erenshor-main.sqlite?mode=ro", uri=True) as db,
     ):
         browser = pw.chromium.launch()
+        check_fallbacks(browser)
         for title, info in json.loads((HERE / "hubs/profiles/review.json").read_text()).items():
             check(browser, title, info, db)
         page = browser.new_page(base_url=ORIGIN, java_script_enabled=False)
@@ -222,7 +246,9 @@ def main():
             page.goto("/index.php/" + title)
             expect(page.locator(selector)).to_be_visible()
             expect(page.locator(".cp-card .cp-row").first).to_be_visible()
-            expect(page.locator(".cp-fold,.cp-tabs,.cp-switch")).to_have_count(0)
+            expect(page.locator(".cp-fold,.cp-tabs,.cp-switch,.cp-map-choice")).to_have_count(0)
+            if title == "A_Brittle_Skeleton":
+                expect(page.locator(".cp-area:visible")).to_have_count(8)
         browser.close()
 
 
