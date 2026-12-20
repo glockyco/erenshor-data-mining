@@ -642,7 +642,7 @@ local function journalRow(parent, entry, data, following)
 	title:wikitext(Link.render({ kind = "quest", stablekey = key }))
 	local starts, outcomes, seen = {}, {}, {}
 	local needs, unlocks, steps = {}, {}, {}
-	local alternateZone, limitedGift
+	local alternateZone, limitedGift, stepMethod
 	local function append(list, text)
 		if not seen[text] then
 			table.insert(list, text)
@@ -712,7 +712,13 @@ local function journalRow(parent, entry, data, following)
 					and r.source
 					and (r.method == "read" or r.method == "zone" or r.method == "talk")
 				then
-					append(steps, actionText(r, ""))
+					if not stepMethod then
+						stepMethod = r.method
+					end
+					if r.method ~= stepMethod then
+						stepMethod = "mixed"
+					end
+					append(steps, entity(r.sourceKind, r.source, true))
 				end
 				if prize then
 					row:attr("data-prize", "yes")
@@ -744,6 +750,7 @@ local function journalRow(parent, entry, data, following)
 				.. entity(limitedGift.sourceKind, limitedGift.source, true)
 				.. " if you don't already have it.",
 		}
+		stepMethod = "alternative"
 		steps = {
 			actionText(limitedGift, "")
 				.. " or enter "
@@ -764,8 +771,11 @@ local function journalRow(parent, entry, data, following)
 		local required = task:tag("div"):addClass("jr-needs")
 		required:tag("span"):addClass("jr-verb"):wikitext("Bring ")
 		required:tag("span"):addClass("jr-items"):wikitext(table.concat(needs, " or "))
-	elseif #steps > 0 then
-		task:tag("div"):addClass("jr-finish"):wikitext(table.concat(steps, " or "))
+	elseif #steps > 0 and stepMethod ~= "mixed" then
+		local verbs = { read = "Read ", zone = "Enter ", talk = "Talk to ", alternative = "" }
+		task:tag("div")
+			:addClass("jr-finish")
+			:wikitext(verbs[stepMethod] .. table.concat(steps, " or "))
 	end
 	if following then
 		local links = {}
