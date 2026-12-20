@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import release_runner as runner
+from check_release_consumers import consumers, issues
 from deploy_release import account, apply_batch, endpoint, preflight, reconcile, refresh
 from release_bundle import BROWSER, operations, signature
 
@@ -153,3 +154,21 @@ class RolloutTests(unittest.TestCase):
         ):
             preflight(["Zones"], self.rows, self.state, lambda _: self.client, False)
         self.client.safe_edit_page.assert_not_called()
+
+    def test_existing_readers(self):
+        titles = {
+            "Bard": "review",
+            "Chord: Song": "review",
+            "Note: Song": "review",
+            "Skill Book: Kick": "review",
+            "Template:Example": "missing",
+            "Prototype": "local-only",
+            "Bellwain Island": "review",
+        }
+        self.assertEqual(
+            consumers({"outside_review": titles}), ["Bard", "Chord: Song", "Note: Song", "Skill Book: Kick"]
+        )
+        metric = {"name": "scribunto-limitreport-memusage", "0": 8, "1": 10}
+        self.assertEqual(issues({"text": "ok", "limitreportdata": [metric]}), [metric["name"]])
+        self.assertTrue(issues({"text": '<span class="scribunto-error">', "limitreportdata": []}))
+        self.assertFalse(issues({"text": "ok", "limitreportdata": []}))
