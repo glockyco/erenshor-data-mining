@@ -1,4 +1,71 @@
 ({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs }) => {
+
+// Preserve inline wiki links, including nested conditions, when separating rate and location.
+function catalogue(content, vendors, make) {
+ const more = content.querySelector('.item-more');
+ const extra = more.querySelector('.mw-collapsible-content') || more;
+ more.remove();
+ const lines = [];
+ for (const section of [content,extra]) {
+  let line = make('li','source-line');
+  for (const node of [...section.childNodes]) {
+   if (node.nodeName==='BR') {
+    if (line.textContent.trim()) lines.push(line);
+    line = make('li','source-line');
+   } else line.append(node);
+  }
+  if (line.textContent.trim()) lines.push(line);
+ }
+ const group = make('section','catalogue');
+ const heading = make('div','source-heading');
+ heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
+ if (!vendors) heading.append(make('span','','Chance per kill'));
+ group.append(heading);
+ const entries = make('ul','conditions');
+ const signatures = new Set();
+ for (const line of lines) {
+  const who = line.querySelector(':scope > .erenshor-link--character');
+  if (!who) {
+   const rule = line.textContent.match(/^Any enemy with common drops \(([\d.]+%) to ([\d.]+%) per kill, (\d+) to (\d+) items\)$/);
+   if (!rule || line.querySelector('a')) throw Error('Review general drop rule');
+   group.append(make('p','global-rule','Any enemy with common drops can also drop '+rule[3]+'–'+rule[4]+' bottles ('+rule[1]+'–'+rule[2]+' per kill).'));
+   continue;
+  }
+  const signature = JSON.stringify([line.textContent,[...line.querySelectorAll('a')].map(a=>a.href)]);
+  if (signatures.has(signature)) continue;
+  signatures.add(signature);
+  const prefix = who.nextSibling;
+  const rate = prefix.textContent.match(/^ \(([\d.]+%) per kill, (?:(\d+) to (\d+) items, )?in $/);
+  const end = line.lastChild;
+  if ((vendors ? prefix.textContent!==' (in ' : !rate) || !end.textContent.endsWith(')')) throw Error('Unknown source format');
+  end.textContent = end.textContent.slice(0,-1);
+  prefix.remove();
+  who.remove();
+  const region = make('div','region');
+  region.append(...line.childNodes);
+  const info = make('div','person-info');
+  info.append(who,region);
+  line.append(info);
+  if (rate) {
+   const chance = make('div','rate');
+   chance.append(make('strong','',rate[1]));
+   if (rate[2]) chance.append(make('small','',rate[2]+'–'+rate[3]+' items'));
+   line.append(chance);
+  }
+  entries.append(line);
+ }
+ const visible = make('ul','conditions');
+ visible.append(...[...entries.children].slice(0,5));
+ group.append(visible);
+ if (entries.children.length) {
+  const details = make('details','');
+  const label = vendors?'More vendors':'More drops';
+  details.append(make('summary','',label+' ('+entries.children.length+')'),entries);
+  group.append(details);
+ }
+ return group;
+}
+
  const root = document.querySelector('#mw-content-text > .mw-parser-output');
  const box = root.querySelector('aside.portable-infobox');
  const quest = box.classList.contains('pi-type-Quest');
@@ -45,13 +112,13 @@
  }
  const rows = new Map();
  const acquisition = make('section','sources');
- const requires = make('section','progress');
+ const connections = new Set();
  const head = (node,id,label) => {
   node.id = id;
   node.append(make('h2','',label));
  };
  head(acquisition,'Sources','Where to get it');
- head(requires,'Connections','Quest progression');
+
  let group;
  for (const field of box.querySelectorAll('.pi-header,.pi-data')) {
   if (field.matches('.pi-header')) { group = field.textContent.trim(); continue; }
@@ -81,7 +148,7 @@
   if (!quest && ['Dropped by','Sold by','Auction House','Obtained by using'].includes(label)) {
    acquisition.append(row);
   } else if (quest && group === 'Progression') {
-   requires.append(row);
+   for (const a of content.querySelectorAll('a')) connections.add(a.href);
   } else {
    if (group && group !== 'Details') facts.append(make('div','cp-sub',group));
    group = null;
@@ -122,6 +189,8 @@
  if (tool) {
   const game = make('section','game');
   game.append(tool);
+  const effect = body.querySelector(':scope > .item-spell-details');
+  if (effect) game.append(effect);
   const guide = body.querySelector('.item-quality-guide');
   if (guide) game.append(guide);
   body.prepend(game);
@@ -138,9 +207,16 @@
   };
   if (tab) {
    const identity = first.querySelector('.item-tooltip-type a');
-   const classes = [...first.querySelectorAll('.item-tooltip-class')].map(e=>e.textContent);
+   const classes = make('div','classes');
+   for (const label of first.querySelectorAll('.item-tooltip-class')) {
+    const name = label.textContent.trim();
+    const anchor = make('a','',name);
+    anchor.href = mw.util.getUrl(name);
+    if (classes.childNodes.length) classes.append(', ');
+    classes.append(anchor);
+   }
    const detail = make('div','identity');
-   detail.append(field('Type',kind),field('Slot',identity.cloneNode(true)),field('Classes',classes.join(', ')));
+   detail.append(field('Type',kind),field('Slot',identity.cloneNode(true)),field('Classes',classes));
    const proc = first.querySelector('.item-tooltip-proc-name');
    if (proc) detail.append(field('On attack',proc.querySelector('.erenshor-link').cloneNode(true)));
    card.append(detail);
@@ -171,37 +247,11 @@
   }
   acquisition.replaceChildren();
   const sources = ['Sold by','Dropped by'].filter(key=>rows.has(key));
-  const compact = layout==='reference-first' && sources.length===1 && !rows.get(sources[0]).querySelector('.item-more') &&
-    rows.get(sources[0]).querySelectorAll('.erenshor-link--character').length<=2;
   for (const key of sources) {
    const vendors = key==='Sold by';
    const content = rows.get(key);
    if (content.querySelector('.item-more')) {
-    const title = vendors ? 'Vendors' : 'Drops';
-    const more = content.querySelector('.item-more');
-    const hidden = more.querySelector('.mw-collapsible-content') || more;
-    const entries = make('ul','conditions');
-    const addLines = parent => {
-     let row = make('li','');
-     for (const node of [...parent.childNodes]) {
-      if (node.nodeName==='BR') {
-       if (row.textContent.trim()) entries.append(row);
-       row = make('li','');
-      } else row.append(node);
-     }
-     if (row.textContent.trim()) entries.append(row);
-    };
-    more.remove();
-    addLines(content);
-    addLines(hidden);
-    const group = make('section','catalogue');
-    group.append(make('h2','',title));
-    const show = make('ul','conditions');
-    show.append(...[...entries.children].slice(0,5));
-    const details = make('details','');
-    details.append(make('summary','',vendors?'More vendors ('+entries.children.length+')':'More drops ('+entries.children.length+')'),entries);
-    group.append(show,details);
-    acquisition.append(group);
+    acquisition.append(catalogue(content,vendors,make));
     continue;
    }
    const list = make('ul','people');
@@ -218,14 +268,10 @@
     list.append(entry);
    }
    if (!list.children.length) throw Error('Missing sources for '+title);
-   if (compact) {
-    facts.prepend(make('div','cp-sub',vendors?key:'Dropped by · Chance per kill'),list);
-   } else {
-    const heading = make('div','source-heading');
-    heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
-    if (!vendors) heading.append(make('span','','Chance per kill'));
-    acquisition.append(heading,list);
-   }
+   const heading = make('div','source-heading');
+   heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
+   if (!vendors) heading.append(make('span','','Chance per kill'));
+   acquisition.append(heading,list);
   }
   const other = rows.get('Obtained by using');
   if (other) acquisition.append(make('h2','','From items'),other);
@@ -238,20 +284,13 @@
   const section = fragment(note);
   body.append(...section.childNodes);
  }
- if (requires.children.length > 1) {
-  const chain = body.querySelector('#Quest_chain')?.closest('h2');
-  if (chain) {
-   requires.firstElementChild.remove();
-   chain.after(requires);
-  } else body.append(requires);
- }
  if (steps.length) {
   steps.forEach((s,i)=>{ if (!s.id) s.id = 'Route_'+(i+1); });
   if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
- for (const [id,label] of [['Sources','Sources'],['Quality','Item quality'],['Walkthrough','Walkthrough'],['Connections','Progression'],['Quest_chain','Quest chain'],['Notes','Notes']]) {
+ for (const [id,label] of [['Sources','Sources'],['Quality','Item quality'],['Walkthrough','Walkthrough'],['Quest_chain','Quest chain'],['Notes','Notes']]) {
 
-  if (id==='Connections' && body.querySelector('#Quest_chain')) continue;
+
   if (body.querySelector('#'+id)) nav.insertBefore(link(id,label),nav.querySelector('span'));
  }
  if (compare==='pages' && layout==='reference-first') {
@@ -374,5 +413,7 @@
   info.append(facts);
   card.append(info);
  }
+ for (const anchor of main.querySelectorAll('a')) connections.delete(anchor.href);
+ if (connections.size) throw Error('Missing quest relationships: '+[...connections].join(', '));
  return {steps:steps.length,quest};
 }

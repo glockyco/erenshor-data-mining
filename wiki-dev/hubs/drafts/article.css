@@ -16,7 +16,6 @@
 .article-study .study-body {clear:left}
 .article-study h2 {clear:none;margin:.9em 0 .45em}
 .article-study .cp-row strong {font-weight:bold}
-.article-study .sources .cp-row,.article-study .progress .cp-row {grid-template-columns:26% minmax(0,1fr);padding:.55em 0;border-color:#554e3e}
 .article-study .game {--erenshor-tooltip-width:100%;margin:.3em 0 1em}
 .article-study .game .item-tooltip,.article-study .game .item-tooltip-quality-set {max-width:100%;margin-inline:0}
 .article-study .game .item-tooltip {width:100%}
@@ -57,10 +56,6 @@
 .item-article .region a {color:#dfd8c6}
 .item-article .portrait p,.item-article .region p,.item-article .item-quality-guide p {margin:0}
 .item-article .rate {font-variant-numeric:tabular-nums}
-.item-article .cp-card .person {padding:.6em;gap:.5em;flex-wrap:wrap}
-.item-article .cp-card .person-info {min-width:7em}
-.item-article .cp-card .portrait {width:2.55em}
-.item-article .cp-card .rate {margin-left:auto}
 .item-article .trade {display:grid;grid-template-columns:repeat(2,1fr)}
 .item-article .trade .cp-row {display:block;text-align:center;padding:.5em .1em}
 .item-article .trade .cp-row+div {border-left:1px solid #35414b}
@@ -95,9 +90,7 @@
  .item-article .cp-name {grid-column:1/-1}
  .item-article .cp-photo {display:grid;place-items:center;align-content:center}
  .item-article .cp-card .cp-row {grid-template-columns:minmax(4em,32%) 1fr}
- .item-article .cp-card .person {display:flex}
  .item-article .cp-card.equipment .facts {grid-column:1/-1}
- .item-article .cp-card .rate {text-align:right}
  .article-study .feeds {grid-template-columns:1fr}
  .article-study .ingredients {font-size:.9em;table-layout:fixed}
  .article-study .ingredients th:first-child {width:44%}
@@ -140,3 +133,11 @@
  .mw-parser-output .article-study .erenshor-quest-step-picture + .erenshor-quest-step-content > .erenshor-quest-step-title {grid-column:2}
  .item-article .book {padding:.2em .8em .8em}
 }
+.item-article .game > .item-tooltip {margin:0}
+.item-article .game > .item-tooltip + .item-spell-details {margin:0;border-top:0}
+.item-article .source-line {display:flex;align-items:center;gap:1em}
+.item-article .source-line .rate {text-align:right}
+.item-article .source-line small {display:block;color:#dfd8c6;white-space:nowrap}
+.item-article .source-line .region .erenshor-link:not(.erenshor-link--zone) a {color:#ffd558}
+.item-article .global-rule {margin:.75em 0;color:#e3ddcf}
+.item-article .catalogue summary {font-weight:normal}

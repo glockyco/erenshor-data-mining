@@ -81,10 +81,21 @@ def review(client, page, title, parts, path):
         capture(page, path.with_name("before-" + path.name))
 
     expanded = root.locator("aside .pi-data-value:has(.item-more)")
-    original = expanded.evaluate_all("""values=>values.map(el=>({
-        text:el.textContent.replace(/\\s+/g,'').replace(el.querySelector('button')?.textContent.replace(/\\s+/g,'')||'',''),
-        links:[...el.querySelectorAll('a')].map(a=>a.href)
-    }))""")
+    original = expanded.evaluate_all("""values=>values.map(el=>{
+        const lines = [];
+        for (const section of [el,el.querySelector('.mw-collapsible-content')]) {
+            if (!section) throw Error('Expected expanded source markup');
+            let line = document.createElement('div');
+            for (const child of section.childNodes) {
+                if (child.nodeName==='BR') { lines.push(line); line=document.createElement('div'); }
+                else if (!child.classList?.contains('item-more')) line.append(child.cloneNode(true));
+            }
+            lines.push(line);
+        }
+        return lines.filter(n=>n.textContent.trim()).map(n=>[
+            n.textContent, [...n.querySelectorAll('a')].map(a=>a.href)
+        ]);
+    })""")
     page.add_style_tag(content=CSS)
     if "people" not in parts:
         parts["people"] = character_details(client, page, title)
@@ -100,10 +111,34 @@ def review(client, page, title, parts, path):
     for group, source in zip(groups.all(), original, strict=True):
         group.locator("summary").click()
         expect(group.locator("details ul")).to_be_visible()
-        links = group.locator("a").evaluate_all("nodes=>nodes.map(a=>a.href)")
-        entries = "".join(group.locator("li").all_text_contents())
-        if links != source["links"] or "".join(entries.split()) != source["text"]:
+        actual = group.locator("li").evaluate_all("""rows=>rows.map(row=>{
+            const name = row.querySelector('.person-info > .erenshor-link').textContent;
+            const rate = row.querySelector('.rate strong');
+            const quantity = row.querySelector('.rate small');
+            const region = row.querySelector('.region').textContent;
+            const prefix = rate ? rate.textContent+' per kill, ' : '';
+            const count = quantity ? quantity.textContent.replace(String.fromCodePoint(8211),' to ')+', ' : '';
+            return [name+' ('+prefix+count+'in '+region+')',[...row.querySelectorAll('a')].map(a=>a.href)];
+        })""")
+        expected = []
+        for line in source:
+            if line[0].startswith("Any enemy with common drops"):
+                expect(group.locator(".global-rule")).to_have_text(
+                    "Any enemy with common drops can also drop 1\u20138 bottles (0.917%\u20138.12% per kill)."
+                )
+            elif line not in expected:
+                expected.append(line)
+        if actual != expected:
             raise ValueError("Source conditions or destinations changed")
+    for anchor in root.locator(".classes a").all():
+        response = client.get(anchor.get_attribute("href"), follow_redirects=True)
+        response.raise_for_status()
+    for effect in root.locator(".game > .item-spell-details").all():
+        gap = effect.evaluate(
+            "e=>e.getBoundingClientRect().top-e.previousElementSibling.getBoundingClientRect().bottom"
+        )
+        if abs(gap) > 1:
+            raise ValueError(("Effect detached", gap))
     ref = root.locator(".reference")
     if ref.count() and ref.get_attribute("open") is None:
         ref.locator("summary").click()
