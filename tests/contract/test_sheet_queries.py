@@ -497,7 +497,7 @@ def test_quest_summaries_keep_variant_rewards_requirements_and_unlocks(writer: W
                 material_slot=material_slot,
             )
     _source(writer, "vendor:locked", "vendor", item_stable_key="item:bread:1")
-    _condition(writer, "vendor:locked", gate_key="stock_unlock")
+    _condition(writer, "vendor:locked", gate_key="gate:vendor-item-fixture")
     rows = {row["quest_name"]: row for row in _rows(writer, "quests")}
     assert rows["quest-resource:1"]["reward_item"] == "Bread"
     assert rows["quest-resource:2"]["reward_item"] == "Other Bread"

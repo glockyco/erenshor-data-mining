@@ -176,7 +176,7 @@ def test_character_loot_does_not_require_raw_drop_row(database: tuple[Writer, Da
 
 def test_vendor_stock_uses_canonical_copy_and_location_gates(database: tuple[Writer, DatabaseConnection]) -> None:
     writer, db = database
-    unlock = ProvenanceCondition("stock_unlock", 0, 0, "quest_done", "quest:unlock")
+    unlock = ProvenanceCondition("gate:vendor-item-fixture", 0, 0, "quest_done", "quest:unlock")
     furnished = ProvenanceCondition("furniture", 0, 0, "room_furnished", "item:furniture")
     _persist(
         writer,

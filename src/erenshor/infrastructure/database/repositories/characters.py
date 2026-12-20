@@ -667,7 +667,7 @@ class CharacterRepository(BaseRepository[Character]):
                 quests = {
                     atom.reference_stable_key
                     for atom in source.conditions
-                    if atom.gate_key == "stock_unlock" and atom.predicate == "quest_done"
+                    if atom.phase == "availability" and atom.predicate == "quest_done"
                 }
                 for quest in sorted(quests, key=lambda key: key or "") if quests else (None,):
                     stock.append(

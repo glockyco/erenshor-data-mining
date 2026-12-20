@@ -27,7 +27,7 @@ SELECT
      JOIN item_conditions c ON c.owner_key = a.source_key
      LEFT JOIN items i ON i.stable_key = a.item_stable_key
      WHERE a.kind = 'vendor'
-         AND c.gate_key = 'stock_unlock' AND c.predicate = 'quest_done'
+         AND c.phase = 'availability' AND c.predicate = 'quest_done'
          AND c.reference_stable_key = q.stable_key) AS unlock_item_for_vendor,
 
     -- NPC Relationships (aggregated)
