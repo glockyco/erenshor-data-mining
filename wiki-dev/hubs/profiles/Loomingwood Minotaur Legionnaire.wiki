@@ -3,8 +3,8 @@ The '''Loomingwood Minotaur Legionnaire''' is a blue-skinned minotaur found in [
 <div class="cp-scene">[[File:Erenshor Loomingwood - Loomingwood Minotaur Legionnaire 2.jpg|1600px|alt=A blue minotaur in crossed straps beside a green one holding an axe]]<small>A legionnaire beside a torch in [[Loomingwood Forest]] · Supplemental lighting</small></div>
 
 == Locations ==
-{| class="wikitable"
-! Zone !! Spawn points !! Chance per point
+{| class="wikitable cp-sites"
+! Zone !! Sites !! Chance per site
 |-
 | [[Loomingwood Forest]] || 21 || 33–100%
 |-

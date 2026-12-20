@@ -168,13 +168,18 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         from character_maps import sites
 
         groups = sites(db, info["map_key"])
-        if len(groups) > 3:
-            expect(root.locator(".cp-areas")).to_be_hidden()
-            root.get_by_role("button", name="Spawn maps", exact=False).click()
+        expected = {
+            db.execute("select wiki_page_name from zones where scene_name=?", (scene,)).fetchone()[0]: len(coords)
+            for scene, coords in groups.items()
+        }
         maps = root.locator(".cp-area")
         expect(maps).to_have_count(len(groups))
-        for area, coords in zip(maps.all(), groups.values(), strict=True):
-            count = len(coords)
+        for area in maps.all():
+            zone = area.locator("..").locator(".cp-area + a").inner_text()
+            count = expected.pop(zone)
+            if len(groups) > 3:
+                root.get_by_role("combobox", name="Spawn map").select_option(label=zone)
+                expect(root.locator(".cp-area:visible")).to_have_count(1)
             expect(area).to_be_visible()
             expect(area.locator(".cp-pin")).to_have_count(count)
             expect(area.locator("a")).to_have_attribute("href", top)
@@ -208,7 +213,12 @@ def main():
         for title, info in json.loads((HERE / "hubs/profiles/review.json").read_text()).items():
             check(browser, title, info, db)
         page = browser.new_page(base_url=ORIGIN, java_script_enabled=False)
-        for title, selector in (("Acceptor", ".cp-rates"), ("Joan_Jetty", ".cp-shop"), ("Sylvan_Giant", ".cp-areas")):
+        for title, selector in (
+            ("Acceptor", ".cp-rates"),
+            ("Joan_Jetty", ".cp-shop"),
+            ("Sylvan_Giant", ".cp-areas"),
+            ("A_Brittle_Skeleton", ".cp-areas"),
+        ):
             page.goto("/index.php/" + title)
             expect(page.locator(selector)).to_be_visible()
             expect(page.locator(".cp-card .cp-row").first).to_be_visible()

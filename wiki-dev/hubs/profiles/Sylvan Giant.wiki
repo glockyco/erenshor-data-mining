@@ -1,8 +1,8 @@
 The '''Sylvan Giant''' is a wandering elite found in [[Fernalla's Revival Plains]] and [[Silkengrass Meadowlands]]. It attacks nearby wildlife as well as players. A fight in the distance can give away its position.
 
 == Locations ==
-{| class="wikitable"
-! Zone !! Points !! Chance per point !! Respawn
+{| class="wikitable cp-sites"
+! Zone !! Sites !! Chance !! Respawn
 |-
 | [[Fernalla's Revival Plains]] || 13 || 1% || 5 min
 |-

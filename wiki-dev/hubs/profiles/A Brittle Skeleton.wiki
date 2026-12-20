@@ -3,10 +3,10 @@
 <div class="cp-scene">[[File:Erenshor Hidden - A Brittle Skeleton 2.jpg|1600px|alt=A skeleton in a torn blue shirt with two more by the rocks]]<small>Brittle skeletons in the [[Hidden Hills]]</small></div>
 
 == Locations ==
-[[Faerie's Brake]] has the most spawn points. In the [[Braxonian Desert]] there’s just one.
+[[Faerie's Brake]] has the most spawn points. In the [[Braxonian Desert]] there’s just one. The table gives respawn times in minutes and the chance of a brittle skeleton at each site.
 
-{| class="wikitable sortable"
-! Zone !! Points !! Respawn (min) !! Chance per point
+{| class="wikitable cp-sites sortable"
+! Zone !! Sites !! Minutes !! Chance
 |-
 | [[Braxonian Desert]] || 1 || 6 || 100%
 |-

@@ -178,7 +178,12 @@ def article(title: str, old: str) -> str:
         raise ValueError(f"Check map identity for {title}")
     content = (FOLDER / f"{title}.wiki").read_text().strip()
     if "{{Character spawn maps}}" in content:
-        content = content.replace("{{Character spawn maps}}", character_maps.spawn_maps(key))
+        table = content.split('class="wikitable cp-sites', 1)[1].split("|}", 1)[0]
+        rows = re.findall(r"^\| \[\[([^\]]+)\]\] \|\| (\d+) ", table, re.M)
+        counts = {zone: int(count) for zone, count in rows}
+        if len(rows) != len(counts):
+            raise ValueError(f"Duplicate site rows for {key}")
+        content = content.replace("{{Character spawn maps}}", character_maps.spawn_maps(key, counts))
     sections = re.findall(r"^== ([^=]+) ==$", content, re.M)
     lead, body = content.split("\n\n", 1)
     rates = args.pop("droprates")

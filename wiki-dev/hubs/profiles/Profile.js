@@ -81,7 +81,26 @@
     expand( false );
    }
    const maps = this.querySelector( '.cp-areas' );
-   if ( maps && maps.children.length > 3 ) disclosure( maps, 'Spawn maps', true );
+   if ( maps && maps.children.length > 3 ) {
+    const choices = Array.from( maps.children );
+    const label = document.createElement( 'label' );
+    label.className = 'cp-map-choice';
+    label.textContent = 'Spawn map ';
+    const select = document.createElement( 'select' );
+    choices.forEach( area => {
+     const option = document.createElement( 'option' );
+     option.textContent = area.querySelector( '.cp-area + a' ).textContent;
+     select.appendChild( option );
+    } );
+    function showMap() {
+     choices.forEach( ( area, index ) => area.classList.toggle( 'cp-hidden', index !== select.selectedIndex ) );
+    }
+    label.appendChild( select );
+    maps.before( label );
+    maps.classList.add( 'cp-selected-area' );
+    select.onchange = showMap;
+    showMap();
+   }
    if ( npc ) disclosure( npc, 'Combat details', true );
    if ( extra.children.length ) {
     const label = extra.querySelector( '.cp-map' ) ? ( npc ? 'Map' : 'Map and combat details' ) : 'Combat details';

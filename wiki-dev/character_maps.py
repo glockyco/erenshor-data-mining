@@ -55,17 +55,19 @@ def project(db: sqlite3.Connection, scene: str, points: list[tuple[float, float]
     ]
 
 
-def spawn_maps(key: str) -> str:
+def spawn_maps(key: str, counts: dict[str, int]) -> str:
     db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
     try:
         by_scene = sites(db, key)
         if not by_scene:
             raise ValueError(f"No sites for {key}")
-        maps = []
+        maps = {}
         for scene, coords in by_scene.items():
             bounds, points = project(db, scene, coords)
             (page,) = db.execute("SELECT wiki_page_name FROM zones WHERE scene_name=?", (scene,)).fetchone()
-            maps.append(
+            if counts.get(page) != len(points) or page in maps:
+                raise ValueError(f"Check {key} site count in {page}")
+            maps[page] = (
                 "{{#invoke:Erenshor/Character profile|spawns|"
                 + key
                 + "|"
@@ -76,7 +78,10 @@ def spawn_maps(key: str) -> str:
                 + ";".join(points)
                 + "}}"
             )
-        return '<div class="cp-areas">' + "".join(maps) + "</div>"
+        if maps.keys() != counts.keys():
+            raise ValueError(f"Check zones for {key}")
+        layout = "cp-areas cp-trio" if len(maps) == 3 else "cp-areas"
+        return f'<div class="{layout}">' + "".join(maps[name] for name in counts) + "</div>"
     finally:
         db.close()
 
