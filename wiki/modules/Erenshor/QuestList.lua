@@ -641,7 +641,8 @@ local function journalRow(parent, entry, data, following)
 	end
 	title:wikitext(Link.render({ kind = "quest", stablekey = key }))
 	local starts, outcomes, seen = {}, {}, {}
-	local needs, unlocks = {}, {}
+	local needs, unlocks, steps = {}, {}, {}
+	local alternateZone, limitedGift
 	local function append(list, text)
 		if not seen[text] then
 			table.insert(list, text)
@@ -695,6 +696,24 @@ local function journalRow(parent, entry, data, following)
 					end
 				end
 				local prize = addOutcome(outcomes, seen, variant, r, true)
+				-- Describe the actual route when entering a zone bypasses a one-time gift.
+				if
+					r.method == "talk"
+					and prize
+					and r.notOwnedItem
+					and r.notOwnedItem.key == prize.key
+				then
+					limitedGift = r
+				elseif r.method == "zone" and not prize then
+					alternateZone = r
+				end
+				if
+					#actions > 0
+					and r.source
+					and (r.method == "read" or r.method == "zone" or r.method == "talk")
+				then
+					append(steps, actionText(r, ""))
+				end
 				if prize then
 					row:attr("data-prize", "yes")
 					local kind = Link.subtype(prize.key)
@@ -717,10 +736,23 @@ local function journalRow(parent, entry, data, following)
 	if #starts == 0 and require("Module:Erenshor/GameData").unreachable(key) then
 		fallback = "Cannot be completed"
 	end
-	if #outcomes > 1 then
+	if #outcomes == 2 and alternateZone and limitedGift then
+		local gift = outcomes[1] == "—" and outcomes[2] or outcomes[1]
+		outcomes = {
+			gift
+				.. " from "
+				.. entity(limitedGift.sourceKind, limitedGift.source, true)
+				.. " if you don't already have it.",
+		}
+		steps = {
+			actionText(limitedGift, "")
+				.. " or enter "
+				.. entity(alternateZone.sourceKind, alternateZone.source, true),
+		}
+	elseif #outcomes > 1 then
 		for i, v in ipairs(outcomes) do
 			if v == "—" then
-				outcomes[i] = i == 1 and "No XP, gold or items" or "no XP, gold or items"
+				outcomes[i] = "no item, gold or XP on this route"
 			end
 		end
 	end
@@ -729,7 +761,11 @@ local function journalRow(parent, entry, data, following)
 		:addClass("jr-action")
 		:wikitext(#starts > 0 and table.concat(starts, " or ") or fallback)
 	if #needs > 0 then
-		task:tag("div"):addClass("jr-needs"):wikitext("Bring " .. table.concat(needs, " or "))
+		local required = task:tag("div"):addClass("jr-needs")
+		required:tag("span"):addClass("jr-verb"):wikitext("Bring ")
+		required:tag("span"):addClass("jr-items"):wikitext(table.concat(needs, " or "))
+	elseif #steps > 0 then
+		task:tag("div"):addClass("jr-finish"):wikitext(table.concat(steps, " or "))
 	end
 	if following then
 		local links = {}
@@ -742,15 +778,16 @@ local function journalRow(parent, entry, data, following)
 	if hasReward or #unlocks > 0 then
 		local benefits = row:tag("div"):addClass("jr-benefits")
 		benefits:tag("span"):addClass("jr-label"):wikitext("Rewards")
+		local details = benefits:tag("div"):addClass("jr-details")
 		if hasReward then
-			local reward = benefits:tag("div"):addClass("jr-reward")
+			local reward = details:tag("div"):addClass("jr-reward")
 			for i, outcome in ipairs(outcomes) do
 				reward:tag("div"):wikitext((i > 1 and "or " or "") .. outcome)
 			end
 		end
 		if #unlocks > 0 then
 			row:attr("data-unlock", "yes")
-			benefits
+			details
 				:tag("div")
 				:addClass("jr-unlock")
 				:wikitext("Vendor unlock · " .. table.concat(unlocks, " or "))
@@ -998,7 +1035,7 @@ function p.journal(frame)
 					:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
 			end
 			local columns = panel:tag("div"):addClass("jr-columns")
-			for _, label in ipairs({ "Quest", "Getting started", "Rewards" }) do
+			for _, label in ipairs({ "Quest", "Quest steps", "Rewards" }) do
 				columns:tag("strong"):wikitext(label)
 			end
 			local count = 0

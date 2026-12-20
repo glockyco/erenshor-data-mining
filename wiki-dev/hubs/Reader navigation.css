@@ -118,7 +118,7 @@
 .jr .jr-face {overflow:hidden;border-radius:2px;border:1px solid #6b798f;background:linear-gradient(#364359,#202b3b);}
 .jr .jr-face img {object-fit:cover;object-position:center 4%;}
 .jr .jr-name {font-size:1.06em;font-weight:bold;line-height:1.35;}
-.jr .jr-needs,.jr .jr-next,.jr .jr-unlock {margin-top:.22em;}
+.jr .jr-needs,.jr .jr-finish,.jr .jr-next,.jr .jr-unlock {margin-top:.22em;}
 .jr .jr-next,.jr .jr-unlock,.jr .jr-pay {font-size:.92em;color:#d2cec5;}
 .jr .jr-pay {display:block;margin-top:.14em;}
 .jr .jr-label {display:none;}
@@ -128,11 +128,16 @@
 .jr .jr-tools input[type="search"] {flex-basis:18em;}
 @media (max-width:950px) {
  .jr .jr-columns {display:none;}
- .jr .jr-row {grid-template-columns:3.2em minmax(0,1fr);gap:.26em .75em;align-items:start;padding:.85em 0;}
- .jr .jr-task,.jr .jr-benefits {grid-column:2;}
- .jr .jr-art {grid-row:span 3;}
- .jr .jr-label {display:block;color:#d2cec5;font-size:.9em;font-weight:bold;}
- .jr .jr-pay {display:inline;white-space:nowrap;margin-left:.4em;}
+ .jr .jr-row {grid-template-columns:4em minmax(0,1fr);gap:.32em .7em;align-items:start;padding:.9em 0;}
+ .jr .jr-art {grid-column:1;grid-row:1 / span 2;justify-self:center;}
+ .jr .jr-info,.jr .jr-task {display:contents;}
+ .jr .jr-info > *,.jr .jr-action,.jr .jr-finish {grid-column:2;}
+ .jr .jr-match:empty {display:none;}
+ .jr .jr-needs,.jr .jr-benefits {display:grid;grid-column:1 / -1;grid-template-columns:4em minmax(0,1fr);column-gap:.7em;margin-top:.18em;}
+ .jr .jr-label,.jr .jr-verb {display:block;text-align:right;color:#d2cec5;font-size:.9em;font-weight:bold;line-height:1.9;}
+ .jr .jr-component:first-child {margin-top:0;}
+ .jr .jr-next {order:1;}
+ .jr .jr-pay {margin-top:.1em;}
 }
 .jr .jr-match:not(:empty) {display:block;color:#abdcca;margin-bottom:.16em;}
 .jr .jr-results mark {background:#624a20;color:#fff4af;}
@@ -160,7 +165,8 @@
  .rd .jr-filters > div {right:auto;left:0;}
  .rd .jr-tools select:not([hidden]) + .jr-filters > div {right:-3em;left:auto;}
 }
-@media (max-height:430px) {
+@media (max-width:950px), (max-height:430px) {
+ .rd .jr-anchor,.rd .jr-panel h2 {scroll-margin-top:1em;}
  .rd .jr-tools {position:relative;top:auto !important;}
 }
 .rd-explorer .rd-zones .rd-thumb {display:block;width:5.7em;height:3.1em;overflow:hidden;background:#171819;border-radius:2px;}

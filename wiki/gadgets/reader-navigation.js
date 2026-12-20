@@ -530,6 +530,7 @@
     const action = read( row.querySelector( '.jr-action' ) );
     add( action.startsWith( 'Bring ' ) ? 'Turn-in' : 'Start', action );
     add( 'Required', read( row.querySelector( '.jr-needs' ) ) );
+    add( 'Finish', read( row.querySelector( '.jr-finish' ) ) );
     add( 'Reward', read( row.querySelector( '.jr-reward' ) ) );
     add( 'Vendor unlock', read( row.querySelector( '.jr-unlock' ) ) );
     ( row.dataset.clues || '' ).split( ' · ' ).forEach( text => add( 'Turn-in', text ) );
