@@ -222,9 +222,7 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
                 after = passage["after"]
                 if old and old.count(after) == 1:
                     continue
-                candidates = [passage["before"]]
-                if "previous" in passage:
-                    candidates.append(passage["previous"])
+                candidates = [passage["before"], *passage.get("previous", [])]
                 matches = [text for text in candidates if old and text in old]
                 if not old or len(matches) != 1 or old.count(matches[0]) != 1 or after in old:
                     raise ValueError(f"Review the current passage on {title} before preparing a preview")

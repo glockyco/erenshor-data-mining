@@ -57,7 +57,7 @@ Open design questions include map usefulness at phone size, the default loot vie
 
 ## Evidence and layout checks for the next preview
 
-For location advice, check the scene hierarchy and the camera direction together. A landmark behind the camera can be a good direction but makes a poor caption. For Acceptor, show the reverse angle from the benches alongside the front view. See zone-sources.md for the placement evidence. Keep model identifiers in the review notes.
+For location advice, check the scene hierarchy and the camera direction together. A landmark behind the camera can be a good direction but makes a poor caption. For Acceptor, show the reverse angle from the benches alongside the front view. See zone-sources.md for the placement evidence. Keep model identifiers in the review notes. Trace player interpretations through revision history, dialogue, books and item lore. Preserve plausible identifications with a qualifier when the evidence is indirect. A generic model name alone is no reason to discard them.
 
 ### Soluna
 
