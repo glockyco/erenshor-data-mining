@@ -1,13 +1,32 @@
 # Full article comparisons
 
-Run `python wiki-dev/hubs/drafts/review_articles.py OUTPUT_FOLDER` from the repository root with wiki-dev on port 8088, httpx, Playwright, Chromium and WebKit. Choose a fresh folder outside Git. Open `index.html` there and choose Compare. Share only with reviewers who can see the source pages. The link to the current article requires wiki-dev.
+Run `python wiki-dev/hubs/drafts/review_articles.py OUTPUT_FOLDER` from the repository root with wiki-dev on port 8088, httpx, Playwright, Chromium and WebKit. Choose a fresh folder outside Git. Open `index.html` there and choose Compare with wiki-dev. Use Compare designs on samples with two treatments. Share only with reviewers who can see the source pages. The link to the current article requires wiki-dev.
 
-The gallery pairs 96 full-page images from 16 articles at desktop 1440, WebKit 390 and Chromium 320. They are static captures. The runner parses proposed wikitext locally and rearranges the existing article in memory. It does not save wiki pages. The older reader-drafts excerpts remain for review history.
+The gallery pairs 162 full-page images from 22 articles at desktop 1440, WebKit 390 and Chromium 320. They are static captures. The runner parses proposed wikitext locally and rearranges the existing article in memory. It does not save wiki pages. The older reader-drafts excerpts remain for review history.
+
+## Decisions to test before implementation
+
+Start with Cinder of Birth and Malaroth Food. Ten samples have alternatives. Proposed shows the item first, with one or two straightforward drops in the infobox. Alternative places sources before the game card. Try both on Tangle and Water before picking an order. For the oven compare a single ingredient table with two independent recipes. For The Lost Soul compare the seven-page table with the current walkthrough paragraph.
+
+- Give a short source list the same care as a long one. Preserve the character, zone, rate and its unit. Check each restriction before borrowing a character's general locations for a specific drop. Keep vendor conditions, counts, quantity ranges, global rules and quest gates together. Use portraits only when they help identify someone. Never invent filler fields for a sparse item.
+- Read the item text, relevant dialogue, journal and follow-up quest before writing an opening. Lead with the detail that explains the player's choice. For Malaroth Food the oven reports a strange smell, the bowl draws a different creature and Lucian needs its brain. Credit the dialogue and preserve the original game lines in context. Keep the route and coordinates in the steps.
+- On phones keep the picture by the step heading so instructions, dialogue and tables can use the full column. Review a long word, a stack of identical items and a collection of distinct items separately. Do not lose the map or item links when shortening visible names.
+
+## Real data cases
+
+| Sample | What to check |
+| --- | --- |
+| Water | Both source groups expand. Compare every destination and the full condition text with the original, including the general drop rule. Check the Hydrated panel and starting classes. |
+| Celestine Portal | No price or enemy. Stop Sivakaya! explains how to build and power it. Check the current zone export before promising travel. The old plane link is red. |
+| Faded Journal Entry | A long inscription, one guaranteed drop and a turn-in. Keep the letter distinct from the wiki's instructions. |
+| A Treasure Hunter's Journal | The same thirteen paragraphs appear twice. Keep one only where markup matches after trimming outer whitespace. Stop for review on any difference. |
+| The Lost Soul | Seven separate pages with different bosses. The first can be found in two zones. Keep the nighttime hand-in. Check the journal's coast wording against the ghost's actual position before migration. |
+| Apprentice: Shards to Stones | Preserve the stack of twelve and the cheaper ten-shard golem alternative. Reconcile repeated advice in the walkthrough and Notes with contributors. |
 
 ## Review as a player
 
 - Follow **The Mathers Note → The Mathers' Demise → Old Church Key → Acceptor**. Can someone who already found the note skip to Yarren? Keep the spoiler warning, journal, step maps, optional dialogue, key reward and link into the church. Check nighttime access in play.
-- Compare **Mino Hatchet** and **Cinder of Birth**. Keep the actual quality switcher, stats, restrictions and triggered ability in the game card. Put the render and transaction facts in the character-style sidebar. Allow space in the article for drop rates and other sources. Test whether prices alone justify a separate panel on sparse equipment.
+- Compare **Mino Hatchet** and **Cinder of Birth**. Keep the actual quality switcher, stats, restrictions and triggered ability in the game card. Put the render and transaction facts in the character-style sidebar. Allow space in the article for drop rates and other sources. Check how the classes, slot and trade information read beside the detailed stats.
 - Compare **Sylvan Giant's Blood**, **Gift of Fernalla**, **Spell Scroll: Tangle** and **Treasure Map**. Explain what each unlocks, where to find it and when a recipe, spell, vendor or map deserves a direct link. Preserve the difference between a spawn roll and a drop roll. Check links in both directions.
 - Start with **Alice Hewer's Necklace** and **Seaslimed Bracelet**. Separate quest pickup, hand-in and physical location. Check the route from the island into the tomb. On mobile, compare how quickly readers reach the steps with how easily they find rewards behind Quest details.
 - Compare **A Way To Erenshor**, **Malaroth Food**, **Accessing the Ethereal Planes**, **A Dying Wish, Part 4** and **The Life Flame**. Keep alternate outcomes together. Show shared ingredients once and identify the addition that changes the result. Keep prerequisites next to the chain and retain branches, faction effects and notes.
@@ -16,8 +35,8 @@ The [Guild Wars 2 item layout](https://wiki.guildwars2.com/wiki/Glob_of_Ectoplas
 
 ## Implementation boundary
 
-The study reuses Profile.css, existing images and live local component markup. The browser checks image decoding, unresolved links, selected overflow boundaries, counts of steps, maps, foldouts, chains and game cards, first and last quality selection, opening a dialogue where present and one desktop item hover. These checks passed for the initial set. Manually check map destinations, prices at each quality, keyboard focus, touch, anchors, alternate paths and the reading order without scripts before accepting a pilot.
+The study reuses Profile.css, existing images and live local component markup. The browser checks image decoding, unresolved links, selected overflow boundaries, counts of steps, maps, foldouts, chains and game cards, first and last quality selection, opening a dialogue where present and one desktop item hover. The runner also opens the long source lists and compares the text and links. Review any existing red link and preserve the original in the baseline capture. Manually check map destinations, prices at each quality, keyboard focus, touch, anchors, alternate paths and the reading order without scripts before accepting a pilot.
 
-The first quest paragraph is replaced for comparison only. Compare every changed passage with the credited original and preserve player advice and references. In production generate stable markup from the existing item and quest modules. Share the character heading, navigation and fact styles. Keep tooltips independently usable on other pages. Derive recipe groups from exact ingredient identities, quantities and results. The oven example and authored jump in these studies are specific to their samples. Never migrate by rewriting rendered HTML or by assuming step numbers stay fixed.
+The first quest paragraph and individually reviewed item passages are replaced for comparison only. The study reads character renders and zones from local wiki source. Use typed game data and resolved wiki links for production. The short-source renderer assumes simple drops and unconditional vendors for these samples. Do not generalize it to arbitrary short lists with conditions. Compare every changed passage with the credited original and preserve player advice and references. In production generate stable markup from the existing item and quest modules. Share the character heading, navigation and fact styles. Keep tooltips independently usable on other pages. Derive recipe groups from exact ingredient identities, quantities and results. The oven example and authored jump in these studies are specific to their samples. Never migrate by rewriting rendered HTML or by assuming step numbers stay fixed.
 
 Keep these proposals out of the [Journal release](../roadmap.md#first-candidate-inventory). Pilot one linked route after review, including edit preservation, old anchors, caches, page budgets and rollback.
