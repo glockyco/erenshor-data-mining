@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import release_runner as runner
+from check_hosted_release import hosted_reader
 from check_release_consumers import consumers, issues
 from deploy_release import account, apply_batch, endpoint, preflight, reconcile, refresh
 from release_bundle import BROWSER, operations, signature
@@ -172,6 +173,20 @@ class RolloutTests(unittest.TestCase):
         ):
             preflight(["Zones"], self.rows, self.state, lambda _: self.client, False)
         self.client.safe_edit_page.assert_not_called()
+
+    def test_hosted_reader_rejects_writes_partial_results_and_stale_parses(self):
+        read = hosted_reader(self.client, {"Zones": 7})
+        with self.assertRaises(ValueError):
+            read("edit")
+        self.client._request.assert_not_called()
+        self.client._request.return_value = {"continue": {}, "query": {}}
+        with self.assertRaises(ValueError):
+            read("query")
+        self.client._request.return_value = {"parse": {"revid": 6}}
+        with self.assertRaises(ValueError):
+            read("parse", page="Zones")
+        self.client._request.return_value = {"parse": {"revid": 7}}
+        self.assertEqual(read("parse", page="Zones"), {"revid": 7})
 
     def test_existing_readers(self):
         titles = {

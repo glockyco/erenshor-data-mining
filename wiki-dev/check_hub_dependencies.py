@@ -1,4 +1,4 @@
-"""Audit the local reader mirror without changing pages or importing files."""
+"""Audit reader pages without changing pages or importing files."""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ import argparse
 import html
 import json
 import re
+from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 import character_profiles as profiles
@@ -86,6 +88,10 @@ CONTRIBUTOR_FILES = {
 
 
 def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -> None:
+    audit_readers(partial(call, client), titles, report)
+
+
+def audit_readers(read: Callable[..., dict], titles: list[str], report: Path | None = None) -> None:
     pages = {}
     fallback = set()
     failures = set()
@@ -93,7 +99,7 @@ def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -
     optional: dict[str, set[str]] = {}
     modules = set()
     for title in titles:
-        data = call(client, "parse", page=title, prop="templates|images|limitreportdata|text|links|wikitext|revid")
+        data = read("parse", page=title, prop="templates|images|limitreportdata|text|links|wikitext|revid")
         for template in data["templates"]:
             modules.add(template["title"])
             if not template["exists"]:
@@ -131,7 +137,7 @@ def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -
     required = sorted(set(images) | {name for name in components if name.startswith("MediaWiki:")})
     for i in range(0, len(required), 50):
         batch = required[i : i + 50]
-        result = call(client, "query", titles="|".join(batch), redirects=1, prop="imageinfo", iiprop="size")
+        result = read("query", titles="|".join(batch), redirects=1, prop="imageinfo", iiprop="size")
         if "redirects" in result:
             for redirect in result["redirects"]:
                 if redirect["from"] in images:
@@ -144,7 +150,7 @@ def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -
                     print(f"Using infobox fallback for {name}")
                 else:
                     failures.add(f"Missing {name}")
-    definitions = call(client, "query", titles=DEFINITION, prop="revisions", rvprop="content", rvslots="main")
+    definitions = read("query", titles=DEFINITION, prop="revisions", rvprop="content", rvslots="main")
     current = definitions["pages"][0]["revisions"][0]["slots"]["main"]["content"]
     if current.strip() != registration(current).strip():
         failures.add("Reader gadget registration differs from the preview manifest")

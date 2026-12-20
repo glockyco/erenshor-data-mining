@@ -94,3 +94,16 @@ python wiki-dev/deploy_release.py acknowledge "$RUN/bundle" "$RUN/hosted.json" -
 Every operation records intent before sending the request. After a timeout, wait for the server to finish and inspect the history. Never retry a pending change blindly. Acknowledge only a matching author, parent, content, saved revision and file identity. For a confirmed deletion there is no new revision, so omit the revision argument. If the write definitely never landed, use `cancel-pending` with the exact title instead. This checks the old source, hash and revision. Resume the same batch for remaining entries. Stop for manual review if the page changed in the meantime.
 
 For an approved reversal use `rollback` in place of `apply` with the same signed-off scope and journal. Reverse one batch at a time. Browser checkpoints also apply in reverse. Creation rollback uses the administrator session. MediaWiki deletes by title and cannot atomically guarantee that no edit arrives between the final check and deletion. Check current usage before removing files, coordinate the rollback window and stop if any contributor has intervened. Recheck the journal and reader paths after refresh. A reversed release needs a fresh review before reapplication.
+
+### Read-only hosted checks
+
+After installing shared components, parse the existing articles before changing their content. After the last batch, compare the live pages to the private reader report. Use a fresh output filename for each comparison. Both commands take the journal lock and reject pending operations. Run them separately from writes.
+
+```sh
+python wiki-dev/check_hosted_release.py "$RUN/bundle" "$RUN/hosted.json"
+python wiki-dev/check_hosted_release.py "$RUN/bundle" "$RUN/hosted.json" --compare "$RUN/reader.json" --report "$RUN/hosted-readers.json"
+```
+
+Investigate differences before accepting the result. For example, hosted Hatnote dependencies can differ from the mirror's local compatibility layer. Compare the affected pages and rendered links. Never deploy the local substitute to resolve such a difference.
+
+Keep hosted API calls paced across actions. Read requests can back off and retry. Never automatically replay an ambiguous write. If verification fails after an upload, confirm the description revision, uploader and original hash before using the acknowledgement procedure above.
