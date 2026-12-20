@@ -2,9 +2,17 @@
 
 Journal verified against Steam public build 27450925. Earlier article reviews used 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
+## Full wiki release
+
+The next release covers the whole body of saved work. The earlier Journal-only boundary now describes a rehearsal component. Use one release review with ordered, reversible changes. No public writes have been authorized.
+
+1. Compare articles, project pages, help, categories, files, templates, modules and interface pages using `mirror_audit.py --release`. Keep contributor revisions, redirects and media credits. Exclude local infrastructure, review galleries and experiments from public edits. Keep Bellwain unchanged.
+2. Reconcile generated data and shared templates, links, maps, tooltips, navigation and gadget registrations. Check consumers on older articles too. Review the homepage, sidebar, classes, item index, contributor resources, Journal, Explorer, people and faction directories, mechanics and service pages, twelve illustrated zones, character profiles and connected Mathers articles. Account separately for draft-only item and quest designs.
+3. Build from public originals with explicit content and media provenance. Resolve divergent edits individually. Exercise each reader path, caches and rollback on the integrated candidate. Check the current game build and repeat rights, revision and file checks before any approved release. Do not use the narrower Journal package as the full release.
+
 ## Final Journal review
 
-Before freezing the candidate, audit completion routes, vendor unlocks, unavailable quests, secondary zones and rows without a listed reward. Test mobile reading order, long collections, the toolbar and return navigation against real data. Compare the shared directory controls with Zones, NPCs and Enemies. Keep the public scope limited to the Journal package. Rebuild and rehearse it against the current baseline before requesting approval. Leave Bellwain untouched.
+Before freezing the candidate, audit completion routes, vendor unlocks, unavailable quests, secondary zones and rows without a listed reward. Test mobile reading order, long collections, the toolbar and return navigation against real data. Compare the shared directory controls with Zones, NPCs and Enemies. Retest these changes together with all shared consumers. Leave Bellwain untouched.
 
 ## Journal release rehearsal
 
@@ -28,7 +36,7 @@ Run `python wiki-dev/journal_package.py BASELINE CANDIDATE AUDIT IMAGES NEW_DIRE
 
 ## Release and design in parallel
 
-**First release candidate**. Freeze one useful, reversible reading path before widening coverage. Start with the Quest Journal and return navigation on existing quest articles. Inventory its modules, generated data, shared link and tooltip prerequisites, styles, assets and gadget registration against public revisions. If a dependency is shared, compare existing consumers and preserve unrelated registrations. Stage dependencies first, then the directory, then return links. Keep the homepage, new article layouts, unreviewed scenes and contributor guides outside this batch.
+**Historical Journal-only plan**. Freeze one useful, reversible reading path before widening coverage. Start with the Quest Journal and return navigation on existing quest articles. Inventory its modules, generated data, shared link and tooltip prerequisites, styles, assets and gadget registration against public revisions. If a dependency is shared, compare existing consumers and preserve unrelated registrations. Stage dependencies first, then the directory, then return links. Keep the homepage, new article layouts, unreviewed scenes and contributor guides outside this batch.
 
 Test search, all quests, zone anchors, rewards, keyboard, touch and script-free links on a fresh instance with candidate media. Compare parse budgets and request counts with the host. Verify edits and recovery in reverse order. Record exact baselines, credits, outstanding conflicts and the operator decision before publication. A blocker on one page should hold only its dependents. Rehearse the next self-contained batch while that issue is resolved.
 
