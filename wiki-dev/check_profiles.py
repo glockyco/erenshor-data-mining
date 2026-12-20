@@ -247,6 +247,14 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         if title == "Lucian Revald":
             expect(spoiler.locator(".cp-quote")).to_have_count(9)
             expect(spoiler).to_contain_text("nightmare")
+            for width in (320, 390):
+                page.set_viewport_size({"width": width, "height": 850})
+                last = spoiler.locator(".cp-quote").last
+                last.scroll_into_view_if_needed()
+                expect(last).to_be_visible()
+                assert spoiler.locator(".cp-quote").evaluate_all(
+                    "nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)"
+                )
     assert not errors, errors
     page.close()
     print("PASS", title, flush=True)
@@ -299,7 +307,7 @@ def main():
         browser.close()
         browser = pw.webkit.launch()
         for title, info in profiles.items():
-            if info.get("map_key") and not info.get("terrain"):
+            if title == "Lucian Revald" or (info.get("map_key") and not info.get("terrain")):
                 check(browser, title, info, db)
         browser.close()
 

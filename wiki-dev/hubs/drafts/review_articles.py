@@ -239,7 +239,8 @@ def review(client, page, title, parts, path):
         tabs.first.click()
     fold = root.locator(".erenshor-quest-foldout .mw-collapsible-toggle").first
     if fold.count():
-        fold.click()
+        expect(fold.locator(".mw-collapsible-text")).to_have_css("color", "rgb(255, 213, 88)")
+        fold.press("Enter")
         expect(root.locator(".erenshor-quest-foldout .mw-collapsible-content").first).to_be_visible()
     print(path.name, title, flush=True)
 
