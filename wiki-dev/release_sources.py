@@ -12,6 +12,16 @@ from seed_landscapes import BOSSES, LANDMARKS, PILOT, encounter_photos, photogra
 from seed_reader_maps import map_files
 
 
+def description(label, path):
+    if label == "Interactive map gallery":
+        return f"Overhead screenshot from the Erenshor interactive map gallery ({path.name})."
+    if label == "Game textures":
+        return f"In-game map from Erenshor, taken from the {path.stem} texture."
+    if label in {"North-up zone terrain", "Character locator maps"}:
+        return "North-up view assembled from the Erenshor interactive map terrain tiles."
+    return "In-game screenshot captured in Erenshor for the wiki."
+
+
 def verify(media, sources):
     report = {}
     for title, entry in media.items():
@@ -19,11 +29,20 @@ def verify(media, sources):
             continue
         expected = entry["local"]
         matches = []
+        descriptions = set()
         for label, files in sources.items():
             path = files.get(title.removeprefix("File:"))
             if path and hashlib.sha1(path.read_bytes(), usedforsecurity=False).hexdigest() == expected:
                 matches.append(label)
-        report[title] = {"file": expected, "sources": matches, "pages": entry["pages"]}
+                descriptions.add(description(label, path))
+        if len(descriptions) > 1:
+            raise ValueError(f"Conflicting source descriptions for {title}")
+        report[title] = {
+            "file": expected,
+            "sources": matches,
+            "pages": entry["pages"],
+            "proposed_description": next(iter(descriptions), None),
+        }
     return report
 
 
@@ -42,8 +61,10 @@ def main():
             path.mkdir()
             return path
 
+        maps = map_files()
         sources = {
-            "Game textures and gallery maps": map_files(),
+            "Game textures": {name: path for name, path in maps.items() if path.suffix == ".png"},
+            "Interactive map gallery": {name: path for name, path in maps.items() if path.suffix == ".jpg"},
             "North-up zone terrain": terrain_files(folder("terrain")),
             "Character locator maps": locator_files(folder("locations")),
             "Zone overviews": photographs(args.pilot, folder("pilot"), PILOT),
