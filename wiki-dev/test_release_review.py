@@ -1,11 +1,14 @@
 """Offline release checks. Never contact either wiki."""
 
+import re
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from check_hub_dependencies import compare_readers
+from character_profiles import FILES as PROFILE_FILES
+from check_hub_dependencies import CONTRIBUTOR_FILES, compare_readers
+from preview_hubs import FILES, MATHERS_FILES
 from rehearse_release import snapshot
 from release_access import cascade_holds, inspect_page, targets
 from release_review import media, resolve_files, texts, verified_export
@@ -13,6 +16,18 @@ from release_sources import credit, verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_hosted_template_style_compatibility(self):
+        # The farm rejects these on save even when the mirror accepts them.
+        styles = {**FILES, **MATHERS_FILES, **PROFILE_FILES, **CONTRIBUTOR_FILES}
+        self.assertIn("Template:Character profile/styles.css", styles)
+        self.assertIn("Template:Article layout/styles.css", styles)
+        for title, path in styles.items():
+            if title.startswith("Template:") and title.endswith("/styles.css"):
+                with self.subTest(title=title):
+                    css = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S).lower()
+                    self.assertNotRegex(css, r":focus-visible\b")
+                    self.assertNotRegex(css, r"\bminmax\(\s*min\(")
+
     def test_rehearsal_checks_reader_links_across_revision_ids(self):
         page = {"dependencies": [], "links": ["Bard"], "red_links": [], "revision": 82}
         report = {"components": [], "images": {}, "optional_missing": [], "pages": {"Classes": page}}
