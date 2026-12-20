@@ -354,7 +354,7 @@ function p.parameters(rows)
 	return conditionSections(out)
 end
 
-local MAP = "https://erenshor.compendiums.org/map?sel="
+local Link = require("Module:Erenshor/Link")
 
 -- One line per zone of a place set, with the number of its spawn points and a map link for a single one.
 local function locations(rows)
@@ -394,8 +394,7 @@ local function locations(rows)
 		end
 		if location.marker_stable_key then
 			parts[#parts + 1] = "["
-				.. MAP
-				.. mw.uri.encode("marker:" .. location.marker_stable_key, "QUERY")
+				.. Link.selectionUrl("marker:" .. location.marker_stable_key)
 				.. " Map]"
 		end
 		out[#out + 1] = table.concat(parts, ", ")

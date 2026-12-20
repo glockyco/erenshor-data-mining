@@ -101,6 +101,8 @@ FILES = {
     "Template:Quest data/styles.css": WIKI / "templates/Quest data/styles.css",
     "Template:Character/styles.css": WIKI / "templates/Character/styles.css",
     "Template:Character": WIKI / "templates/Character.wiki",
+    "Template:Interactive map link": WIKI / "templates/Interactive map link.wiki",
+    "Template:MapLink": WIKI / "templates/MapLink.wiki",
     "Template:Item": WIKI / "templates/Item.wiki",
     "Module:Erenshor/Icon": WIKI / "modules/Erenshor/Icon.lua",
     "Module:Erenshor/Link": WIKI / "modules/Erenshor/Link.lua",

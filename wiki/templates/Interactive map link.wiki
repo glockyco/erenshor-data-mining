@@ -1,0 +1,4 @@
+<includeonly>{{#invoke:Erenshor/Link|map|stablekey={{{stablekey|}}}|zone={{{zone|}}}}}</includeonly><noinclude>
+Use <nowiki>{{Interactive map link|stablekey=character:alyssa fearnon}}</nowiki> for a character or item. A single spawn opens its marker. Multiple spawns open the search results. Unmapped entities omit the link. Pass an unencoded scene name in <code>zone</code> for a zone instead.
+[[Category:Templates]]
+</noinclude>

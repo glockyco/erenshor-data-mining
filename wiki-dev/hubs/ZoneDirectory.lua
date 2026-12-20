@@ -297,8 +297,8 @@ function p.render(frame)
 			local map = row:tag("td")
 			if config.map then
 				map:wikitext(
-					"[https://erenshor.compendiums.org/map?sel=zone%3A"
-						.. mw.uri.encode(config.map)
+					"["
+						.. Link.selectionUrl("zone:" .. config.map)
 						.. (explorer and " ◈]" or " Map]")
 				)
 			end

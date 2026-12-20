@@ -15,7 +15,7 @@
     <data source="item_db_index"><label>Item database index</label></data>
     <data>
         <label>Map</label>
-        <default>{{#if:{{{stablekey|}}}|[https://erenshor.compendiums.org/map?sel=item:{{urlencode:{{{stablekey|}}}}} View on the interactive map]}}</default>
+            <default>{{Interactive map link|stablekey={{{stablekey|}}}}}</default>
     </data>
     <data source="vendorsource"><label>Sold by</label></data>
     <data source="dialogsource"><label>Given by</label></data>

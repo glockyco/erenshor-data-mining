@@ -49,6 +49,17 @@ function p.catalog()
 end
 
 function p.run()
+	assertEqual(Link.map({ args = { stablekey = "character:missing" } }), "", "unmapped entity")
+	assertEqual(
+		Link.map({ args = { zone = "A & B" } }),
+		"[https://erenshor.compendiums.org/map?sel=zone%3AA+%26+B Map]",
+		"map zone escaping"
+	)
+	assertEqual(
+		Link.selectionUrl("marker:spawn:hidden:-1"),
+		"https://erenshor.compendiums.org/map?sel=marker%3Aspawn%3Ahidden%3A-1",
+		"exact marker"
+	)
 	assertEqual(
 		Link.resolve("item", { [1] = "Priel Note (1)" }).state,
 		"manual",

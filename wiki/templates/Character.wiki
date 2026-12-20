@@ -20,7 +20,7 @@
         </data>
         <data>
             <label>Map</label>
-            <default>{{#if:{{{zones|}}}|{{#if:{{{name|}}}|[https://erenshor.compendiums.org/map?sel={{#switch:{{{type|}}}|[[:Category:Characters|NPC]]|NPC=npc|#default=enemy}}:{{urlencode:{{{name|}}}}} View on the interactive map]}}}}</default>
+            <default>{{Interactive map link|stablekey={{{stablekey|}}}}}</default>
         </data>
         <data source="zones"><label>Zones:</label></data>
         <data source="coordinates"><label>Coordinates:</label></data>

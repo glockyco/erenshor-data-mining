@@ -269,6 +269,14 @@ end
 
 local MAP_URL = "https://erenshor.compendiums.org/map?sel="
 
+-- Selection values come from the link catalog, a scene, or an exact source marker.
+function p.selectionUrl(selection)
+	if isBlank(selection) then
+		return nil
+	end
+	return MAP_URL .. mw.uri.encode(selection, "QUERY")
+end
+
 -- The interactive map with the entity of a key selected, or nil when the map does not show it.
 -- Data/Links holds each entity's selection, so the map link follows the map's own markers.
 function p.mapUrl(stableKey)
@@ -278,7 +286,16 @@ function p.mapUrl(stableKey)
 	local kind = tostring(stableKey):match("^(%a+):")
 	local record = kind and resolveRecord(kind, stableKey)
 	local selection = record and record.mapSelection
-	return selection and (MAP_URL .. mw.uri.encode(selection, "QUERY")) or nil
+	return p.selectionUrl(selection)
+end
+
+function p.map(frame)
+	local args = frame.args
+	if not isBlank(args.zone) then
+		return "[" .. p.selectionUrl("zone:" .. args.zone) .. " Map]"
+	end
+	local url = p.mapUrl(args.stablekey)
+	return url and ("[" .. url .. " View on the interactive map]") or ""
 end
 
 -- The catalog subtype of a key, such as Enemy, Boss or NPC, or nil for a key without a catalog record.

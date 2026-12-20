@@ -106,11 +106,9 @@ function p.zones(frame)
 				title:tag("small"):wikitext(mw.text.nowiki(config.note))
 			end
 			if config.map then
-				title:tag("span"):wikitext(
-					"[https://erenshor.compendiums.org/map?sel=zone%3A"
-						.. mw.uri.encode(config.map)
-						.. " Map]"
-				)
+				title
+					:tag("span")
+					:wikitext("[" .. Link.selectionUrl("zone:" .. config.map) .. " Map]")
 			end
 			local levels = row:tag("div"):addClass("eh-level")
 			levels:tag("b"):wikitext(
