@@ -80,6 +80,24 @@ local function hasConditions(rows)
 end
 
 local function stockTable(rows, profile)
+	-- Without the item type column, a type-first order looks arbitrary. Keep equal prices stable.
+	if profile then
+		local order = {}
+		for i in ipairs(rows) do
+			table.insert(order, i)
+		end
+		table.sort(order, function(a, b)
+			if rows[a].price == rows[b].price then
+				return a < b
+			end
+			return rows[a].price < rows[b].price
+		end)
+		local sorted = {}
+		for _, i in ipairs(order) do
+			table.insert(sorted, rows[i])
+		end
+		rows = sorted
+	end
 	local conditions = hasConditions(rows)
 	local header = profile and "! Item" or "! Item name !! Item type !! Price"
 	if conditions then
