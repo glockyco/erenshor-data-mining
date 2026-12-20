@@ -488,6 +488,8 @@
    if ( !node ) return '';
    const copy = node.cloneNode( true );
    copy.querySelectorAll( 'style,script,[aria-hidden=true]' ).forEach( el => el.remove() );
+   // textContent omits the visual breaks between components and outcomes.
+   copy.querySelectorAll( '.jr-component, :scope > div' ).forEach( el => el.before( ' ' ) );
    return copy.textContent.trim();
   }
   const results = document.createElement( 'div' );

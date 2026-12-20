@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from itertools import pairwise
 
 from check_hub_dependencies import ROUTE
 from playwright.sync_api import Page, expect, sync_playwright
@@ -58,7 +59,7 @@ def layout(page: Page, title: str) -> None:
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
     parents = {"Alice_Hewer": "NPCs", "Plaxitheris": "Enemies", "Vitheo's_Watch": "Zones"}
     if title in parents:
-        expect(root.locator(".detail-parent a, .cp-nav > a:first-child")).to_have_attribute(
+        expect(root.locator(".detail-parent a:first-child, .cp-nav > a:first-child")).to_have_attribute(
             "href", f"/index.php/{parents[title]}"
         )
     if title in {"Xjeris", "The_Crypt_Guardian", "Alice_Hewer", "Ethereal_Shell"}:
@@ -340,6 +341,21 @@ def journal(page: Page) -> None:
             ".jr-match"
         )
     ).to_contain_text("Reward")
+    field.fill("mathers")
+    collection = rows.filter(has=page.locator(".jr-name").filter(has_text="Demise, Part 2"))
+    components = collection.locator(".jr-component")
+    expect(components).to_have_count(4)
+    tops = components.evaluate_all("nodes => nodes.map(n => n.getBoundingClientRect().top)")
+    assert all(a < b for a, b in pairwise(tops)), tops
+    headings = page.locator(".jr-results .jr-columns")
+    if page.viewport_size["width"] > 950:
+        expect(headings).to_be_visible()
+        for index, selector in enumerate((".jr-task", ".jr-benefits"), 1):
+            column = headings.locator("strong").nth(index)
+            assert abs(column.bounding_box()["x"] - collection.locator(selector).bounding_box()["x"]) < 1
+    else:
+        expect(headings).to_be_hidden()
+        expect(collection.locator(".jr-label")).to_be_visible()
     field.fill("belt alice")
     expect(rows.first).to_contain_text("Alice Hewer")
     expect(page.locator(".jr-suggestions img").first).to_be_visible()
@@ -355,6 +371,7 @@ def journal(page: Page) -> None:
         rows.filter(has=page.locator(".jr-name").filter(has_text="Apprentice")).locator(".jr-action")
     ).to_contain_text("12 ×")
     field.fill("no such quest xyz")
+    expect(page.locator(".jr-results")).to_be_hidden()
     expect(page.locator(".jr-tools output")).to_have_text("No matches")
     field.fill("ring")
     expect(rows.first.locator(".jr-name mark").first).to_have_text("Ring")
