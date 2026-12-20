@@ -336,8 +336,9 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         coords = (
             f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" or "@" in key else ""
         )
+        anchor = f' id="Map_{target[1:]}"' if target.startswith("#") else ""
         pins.append(
-            f'<span class="lm-pin {classes}{shift}" style="{pos}">[[{target}|{mark}'
+            f'<span{anchor} class="lm-pin {classes}{shift}" style="{pos}">[[{target}|{mark}'
             f'<span class="lm-hidden"> {label}</span>{coords}]]</span>'
         )
         if role != previous:

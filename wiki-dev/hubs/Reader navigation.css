@@ -339,7 +339,11 @@
 .zone-photos .lm-map {position:relative;line-height:0;border:1px solid #85703d;}
 .zone-photos .lm-map p {margin:0;line-height:0;}
 .zone-photos .lm-map img {width:100%;height:auto;display:block;}
-.zone-photos .lm-pin {position:absolute;}
+.zone-photos .lm-pin {position:absolute;scroll-margin-top:40vh;}
+.zone-photos .lm-pin a[aria-current],.zone-photos .lm-pin a.lm-preview {
+ z-index:2;box-shadow:0 0 0 2px #191713,0 0 0 5px #fff3bd,0 0 0 7px #221b13;
+}
+.zone-photos .lm-key a[aria-current] {color:#fff3bd;text-decoration:underline;font-weight:bold;}
 .zone-photos .lm-pin a,.zone-photos .lm-key span {display:inline-block;width:24px;height:24px;text-align:center;font:bold 14px/24px sans-serif;border-radius:50%;border:1px solid #ffeab0;background:#ffda74;color:#241e11;}
 .zone-photos .lm-pin a {position:absolute;left:-13px;top:-13px;box-shadow:0 0 0 2px #241e11,0 2px 6px #000;}
 .zone-photos .lm-pin.lm-exit a,.zone-photos .lm-key .lm-exit span {background:#143c3d;color:#bcfff2;border-color:#96ebdf;border-radius:4px;}

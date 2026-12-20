@@ -38,6 +38,20 @@ def main() -> None:
                 assert target
                 pin.tap()
                 expect(root.locator(target)).to_be_in_viewport()
+                expect(pin).to_have_attribute("aria-current", "location")
+                expect(root.locator(".lm-key a[aria-current]")).to_have_attribute("href", target)
+            if title == "Vitheo's_Rest":
+                page.goto("/index.php/Vitheo%27s_Rest#The_Abomination")
+                selected = root.locator(".lm-pin a[aria-current]")
+                expect(selected).to_have_attribute("href", "#The_Abomination")
+                root.locator(".zg-return a").nth(2).tap()
+                expect(selected).to_be_in_viewport()
+                page.go_back()
+                expect(root.locator("#The_Abomination")).to_be_in_viewport()
+                page.go_forward()
+                expect(selected).to_be_in_viewport()
+                page.evaluate("location.hash='Gallery'")
+                expect(selected).to_have_count(0)
             for link in root.locator(".zg-return a").all():
                 link.tap()
                 expect(root.locator(".lm-map")).to_be_in_viewport()

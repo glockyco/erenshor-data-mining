@@ -42,6 +42,36 @@
  }
  function landmarkMap( map ) {
   if ( map.querySelector( '.ex-tip' ) ) return;
+  const zone = map.closest( '.zone-photos' );
+  const returns = Array.from( zone.querySelectorAll( '.zg-return a' ), link =>
+   ( { link, original: link.getAttribute( 'href' ) } ) );
+  const stops = [];
+  for ( const pin of map.querySelectorAll( '.lm-pin[id] a' ) ) {
+   const entry = document.getElementById( pin.hash.slice( 1 ) );
+   if ( !entry || !zone.contains( entry ) ) continue;
+   const key = Array.from( zone.querySelectorAll( '.lm-key a' ) ).find( a => a.hash === pin.hash );
+   const links = key ? [ pin, key ] : [ pin ];
+   const preview = on => pin.classList.toggle( 'lm-preview', on );
+   for ( const el of [ entry, ...links ] ) {
+    el.addEventListener( 'pointerenter', e => { if ( e.pointerType === 'mouse' ) preview( true ); } );
+    el.addEventListener( 'pointerleave', () => preview( false ) );
+   }
+   stops.push( { links, anchor: '#' + pin.parentElement.id, target: pin.hash } );
+  }
+  function selectStop() {
+   const selected = stops.find( stop => location.hash === stop.target || location.hash === stop.anchor );
+   for ( const stop of stops ) {
+    for ( const link of stop.links ) {
+     if ( stop === selected ) link.setAttribute( 'aria-current', 'location' );
+     else link.removeAttribute( 'aria-current' );
+    }
+   }
+   for ( const { link, original } of returns ) {
+    link.setAttribute( 'href', selected ? selected.anchor : original );
+   }
+  }
+  window.addEventListener( 'hashchange', selectStop );
+  selectStop();
   const tip = document.createElement( 'div' );
   tip.className = 'ex-tip';
   tip.hidden = true;
