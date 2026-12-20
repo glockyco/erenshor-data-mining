@@ -17,6 +17,7 @@ operations, designed to work with wiki.gg (https://erenshor.wiki.gg).
 """
 
 import hashlib
+import mimetypes
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -2314,8 +2315,9 @@ class MediaWikiClient:
         data = {"action": "upload", "filename": filename, "comment": comment, "text": text}
         if ignore_warnings:
             data["ignorewarnings"] = "1"
+        mime = mimetypes.guess_type(filename)[0] or "application/octet-stream"
         with Path(file_path).open("rb") as handle:
-            return self._post_upload(filename, data, {"file": (filename, handle, "image/png")})
+            return self._post_upload(filename, data, {"file": (filename, handle, mime)})
 
     def confirm_upload(self, filekey: str, filename: str, comment: str, text: str = "") -> dict[str, Any]:
         """Publish a stashed upload, accepting the warnings MediaWiki gave for it.

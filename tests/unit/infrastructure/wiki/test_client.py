@@ -2392,6 +2392,19 @@ class TestMediaWikiClientSemanticLinkReads:
         assert titles == ("File:Braxonian Chest.png", "File:Vithean Chest.png")
         assert (api.requests[0].query["list"], api.requests[0].query["aisha1"]) == ("allimages", "ab12")
 
+    @pytest.mark.parametrize(("filename", "mime"), [("Map.jpg", "image/jpeg"), ("Icon.png", "image/png")])
+    def test_upload_uses_destination_type_for_content_addressed_source(
+        self, tmp_path: Path, filename: str, mime: str
+    ) -> None:
+        from unittest.mock import patch
+
+        image = tmp_path / "digest"
+        image.write_bytes(b"capture")
+        client, _ = _mock_client([], clock=MockClock())
+        with patch.object(client, "_post_upload") as post:
+            client.upload_file(str(image), filename, "Upload")
+        assert post.call_args.args[2]["file"][2] == mime
+
     def test_upload_warnings_reach_the_caller_one_by_one(self, tmp_path: Path) -> None:
         image = tmp_path / "Faith.png"
         image.write_bytes(b"png")
