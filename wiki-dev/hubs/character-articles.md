@@ -74,3 +74,9 @@ The isolated Chromium review used eight article drafts, one stock sample and fiv
 - Check Lucian Revald's eight dialogue records and Joan Jetty's 31 distinct items. Keep a single text column left aligned and check sorting in both directions.
 - A Brittle Skeleton has eight scene identifiers. Resolve scene names and player access before counting zones. Prefer a location list to a single pin. Avoid duplicating the list in the infobox.
 - Summoned: Pocket Vendor has 136 offer rows across 16 copy keys. Eight copies carry six distinct items and eight carry eleven. Six items are common to all. Check which copies players reach before explaining the five extras. Group by copy, eligibility and offer kind before combining stock.
+
+### Image and lore review
+
+Check the loaded image's natural width against its rendered width times device pixel ratio. Inspect full-size location shots at 2× and test both portrait tabs. Never stretch a small infobox thumbnail across the article. Keep the original capture available and use density-appropriate derivatives for the final wiki layout. Preserve the intended CSS width of gallery previews at high density.
+
+For a lore connection, compare item descriptions, books, dialogue, quest text and scene references. Check the actual mesh, trigger and inventory references when object labels disagree. Record which details come from a character's perspective. See the Jaws of Sivakaya example in zone-sources.md.
