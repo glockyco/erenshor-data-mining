@@ -11,6 +11,7 @@ Use the ordered candidate recorded under integrated acceptance. The private host
 - Preflight on 20 December matched Steam public build 27450925, the extracted build and the clean database. The inventory, release review, file evidence and access report matched rehearsal. The two protected browser checkpoints remain in the homepage batch.
 - The host throttled verification after the Bonepits terrain upload. Checked its sole file version, binary, credit text and uploader. Reconciled revision 78209 before resuming the media batch. Use the paced release client and keep writes single-attempt.
 - Media passed. All 150 new uploads matched the original hashes, sizes, types and credited descriptions. Decoded 240 px previews for all 11 source groups and checked their hosted description pages. Existing hosted files remain unchanged.
+- Data passed on 21 December. Verified all 22 modules and parsed Braided Belt, Alice Hewer's Necklace, Bard, A Skeleton Captain, Quests, Zones, Acceptor and Old Church Key on the host. No data errors or parser limit warnings.
 
 ## Reviewed scope and remaining holds
 
