@@ -103,3 +103,17 @@ Work in dependency order within each track. A successful preview does not author
 3. Reuse acquisition rows in walkthroughs. Rank comparable rates before folding. Preserve restrictions and link the full list. Audit reverse relationships for ingredients, trades, upgrades, quest objectives, keys, activation and housing before generating Uses. Verify consumption, quantities, buy prices and access separately.
 4. Check phone rewards and repeatability before opening details, universal class eligibility, repeated conditions, dialogue controls and map labels. Review dense maps with keyboard and touch, including the 87-site case. Record shared component rules alongside the drafts.
 5. Exercise a complete path from the Journal through a quest, an item, a character and a zone and back. Verify editorial changes survive refresh. Keep lore grounded in dialogue, books, item descriptions and scene evidence. Resume the scene queue and character exceptions above only after their review gates.
+
+### Isolated Journal rehearsal against Quests revision 69217
+
+The second 459-title inventory matched the initial counts. A fresh local MediaWiki on loopback port 18765 started with 17 pinned public text revisions. The trial added the five new components above, replaced QuestList, Quests and Quest data/Infobox, and appended just reader-navigation to the public gadget list. Keep the four shared modules Links data, GameData, Icon and Link at public revisions for further testing. Neither additional local gadget registrations nor a data refresh was necessary for the tested Journal content.
+
+Run `python wiki-dev/check_journal_stage.py PORT ORIGINAL_WIKITEXT REPORT.json` with that isolated stage and wiki-dev running. This read-only check compares normalized names, actions, rewards and zone labels and reports possible lost anchors and quest names. It checks keyboard and touch area selection, broadening a search, and script-free links. All three widths returned 201 rows and 48 area entries. Purge Quests after media import. The first cached parse still had missing thumbnails.
+
+The rehearsal reversed the text changes and checked all 22 original texts or missing titles. The 437 images were test fixtures in an isolated volume. Public media requests returned different bytes for some files and hit rate limits. Local copies filled gaps. Do not publish these test files. Stop the isolated project after testing.
+
+**Release holds.** Compare public delivery, credits, host budgets, runtime gadget dependencies, search and tooltip behavior with the actual article targets installed. Test the return links on real articles. Repeat the installation and reversal with fully reviewed media and a manifest pinned to current revisions. A successful text comparison cannot detect broken article destinations or missing tooltips.
+
+- Preserve the Arc_Quests fragment, review the Arc Quests chart destination, and reconcile both existing categories with contributors.
+- Map the four A Dying Wish fragments to the four numbered articles. The export spells Nylith's surname Valorro where the old listing used Valarro.
+- Resolve the unnumbered Sivakayan Intel for Kilkay and Securing Port Azure by objective. There are three numbered records. Soluna's Flameblade has unknown rewards in the old listing and no matching quest name in this export. Seek contributor evidence. Leave Bellwain unchanged.

@@ -1,0 +1,93 @@
+"""Compare a disposable Journal stage with wiki-dev and flag legacy content for review."""
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def inventory(page):
+    return page.locator("#mw-content-text").evaluate("""root=>{
+        const text = n=>n.textContent.trim().split(/\\s+/).join(' ');
+        const rows = [...root.querySelectorAll('.jr-row')].map(n=>[
+            n.dataset.quest, ...[...n.querySelectorAll('.jr-name,.jr-action,.jr-reward')].map(text)
+        ]);
+        return {rows,areas:[...root.querySelectorAll('.jr-area')].map(text),
+            names:[...root.querySelectorAll('.jr-name a')].map(text),
+            titles:[...root.querySelectorAll('.jr-name [data-erenshor-page]')].map(n=>n.dataset.erenshorPage),
+            ids:[...root.querySelectorAll('[id]')].map(n=>n.id)};
+    }""")
+
+
+def legacy(text, current):
+    headings = []
+    for match in re.finditer(r"^(=+)\s*(.+?)\s*\1$", text, re.M):
+        label = match[2].replace("[[", "").replace("]]", "").strip().replace(" ", "_")
+        suffix = 2
+        anchor = label
+        while anchor in headings:
+            anchor = f"{label}_{suffix}"
+            suffix += 1
+        headings.append(anchor)
+    names = set(current["names"] + current["titles"])
+    links = re.findall(r"{{QuestLink\|([^}|]+)", text.replace("{{!}}", "|"), re.I)
+    return {
+        "check_section_targets": [h for h in headings if h not in current["ids"]],
+        "check_quest_labels": sorted({name.strip().removeprefix("link=") for name in links} - names),
+        "check_categories": re.findall(r"\[\[Category:([^]\|]+)", text),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("port", type=int)
+    parser.add_argument("original", type=Path, help="Public Quests wikitext at the reviewed revision")
+    parser.add_argument("report", type=Path)
+    args = parser.parse_args()
+    if args.port == 8088:
+        parser.error("Use a separate staging wiki")
+    results = []
+    with sync_playwright() as pw:
+        for engine, width, js in [(pw.chromium, 1440, True), (pw.webkit, 390, True), (pw.chromium, 320, False)]:
+            browser = engine.launch()
+            pages = []
+            for port in (8088, args.port):
+                page = browser.new_page(
+                    viewport={"width": width, "height": 850}, java_script_enabled=js, has_touch=width < 500
+                )
+                pages.append(page)
+                page.goto(f"http://localhost:{port}/index.php/Quests", wait_until="domcontentloaded", timeout=90000)
+                expect(page.locator("#mw-content-text .error,.scribunto-error")).to_have_count(0)
+                if js:
+                    expect(page.locator(".jr-tools")).to_be_visible()
+            reference, stage = pages
+            current = inventory(stage)
+            other = inventory(reference)
+            if not current["rows"] or current["rows"] != other["rows"] or current["areas"] != other["areas"]:
+                raise ValueError(f"Different Journal data at {width}px")
+            if len({r[0] for r in current["rows"]}) != len(current["rows"]):
+                raise ValueError("Duplicate quest key")
+            if js:
+                area = stage.locator(".jr-area a").filter(has_text="Stowaway").first
+                if width < 500:
+                    area.tap()
+                else:
+                    area.press("Enter")
+                expect(stage.locator(".jr-panel:visible")).to_have_count(1)
+                stage.locator(".jr-tools input[type=search]").fill("bear meat")
+                stage.locator(".jr-broaden").click()
+                expect(stage.locator(".jr-row:visible").first).to_contain_text("Bear Meat for Fredrick")
+            else:
+                expect(stage.locator(".jr-reward a[title='Braided Belt']").first).to_be_visible()
+                expect(stage.locator("#List_of_Quests")).to_have_count(1)
+            results.append([width, len(current["rows"]), len(current["areas"])])
+            browser.close()
+    report = {"width_rows_areas": results, **legacy(args.original.read_text(), current)}
+    with args.report.open("x") as out:
+        json.dump(report, out, indent=2, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()
