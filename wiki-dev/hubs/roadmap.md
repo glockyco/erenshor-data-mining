@@ -2,6 +2,10 @@
 
 Journal verified against Steam public build 27450925. Earlier article reviews used 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
+## Final Journal review
+
+Before freezing the candidate, audit completion routes, vendor unlocks, unavailable quests, secondary zones and rows without a listed reward. Test mobile reading order, long collections, the toolbar and return navigation against real data. Compare the shared directory controls with Zones, NPCs and Enemies. Keep the public scope limited to the Journal package. Rebuild and rehearse it against the current baseline before requesting approval. Leave Bellwain untouched.
+
 ## Journal release rehearsal
 
 Use the [local rehearsal and recovery procedure](journal-release.md). Keep the review directory private.
