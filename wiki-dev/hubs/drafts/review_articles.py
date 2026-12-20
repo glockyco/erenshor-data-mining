@@ -1,6 +1,7 @@
 """Preview native wiki-dev components in a browser. No wiki edits."""
 
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -171,6 +172,8 @@ def review(client, page, title, parts, path):
                 )
             elif line not in expected:
                 expected.append(line)
+        if group.locator(".rate").count():
+            expected.sort(key=lambda row: float(re.search(r"([0-9.]+)% per kill", row[0])[1]), reverse=True)
         if actual != expected:
             raise ValueError("Source conditions or destinations changed")
     for anchor in root.locator(".classes a").all():
@@ -183,6 +186,10 @@ def review(client, page, title, parts, path):
         if abs(gap) > 1:
             raise ValueError(("Effect detached", gap))
     for group in root.locator(".sources .people, .sources .conditions").all():
+        rates = group.locator("strong.rate, .rate strong").all_text_contents()
+        chances = [float(rate.removesuffix("%")) for rate in rates]
+        if chances != sorted(chances, reverse=True):
+            raise ValueError(("Source order", title, rates))
         rows = group.locator("li")
         expect(group.locator("li img")).not_to_have_count(0)
         expect(group.locator(".portrait img, .item-source img")).to_have_count(rows.count())

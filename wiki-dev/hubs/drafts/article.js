@@ -24,6 +24,12 @@ function sharedRegion(region, make) {
  }
 }
 
+// Rank the complete list before folding it. Stable ties retain the source order.
+function rankSources(list) {
+ const chance = row => Number(row.querySelector('.rate strong, strong.rate').textContent.slice(0,-1));
+ list.replaceChildren(...[...list.children].sort((a,b)=>chance(b)-chance(a)));
+}
+
 // Preserve inline wiki links, including nested conditions, when separating rate and location.
 function catalogue(content, vendors, make, portrait) {
  const more = content.querySelector('.item-more');
@@ -79,6 +85,7 @@ function catalogue(content, vendors, make, portrait) {
   }
   entries.append(line);
  }
+ if (!vendors) rankSources(entries);
  const visible = make('ul','conditions');
  visible.append(...[...entries.children].slice(0,5));
  group.append(visible);
@@ -293,6 +300,7 @@ function catalogue(content, vendors, make, portrait) {
     if (chance) entry.append(make('strong','rate',chance[1]));
     list.append(entry);
    }
+   if (!vendors) rankSources(list);
    if (!list.children.length) throw Error('Missing sources for '+title);
    const heading = make('div','source-heading');
    heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
@@ -316,6 +324,7 @@ function catalogue(content, vendors, make, portrait) {
     list.append(entry);
    }
    if (!list.children.length) throw Error('No item sources');
+   rankSources(list);
    acquisition.append(heading,list);
   }
   if (!acquisition.children.length) acquisition.remove();
