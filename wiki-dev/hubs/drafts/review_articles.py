@@ -48,6 +48,13 @@ def check_layout(page, path):
             const issues = [];
             const bounds = root.getBoundingClientRect();
             const study = root.querySelector('.article-study');
+            const item = root.querySelector('.item-article,.cp-reading');
+            if (item && innerWidth<=760) {
+                const picture = item.querySelector('.cp-photo').getBoundingClientRect();
+                const facts = item.querySelector('.cp-photo + :is(.identity,.facts)').getBoundingClientRect();
+                if (picture.right > facts.left+1 || Math.abs(picture.top-facts.top)>1)
+                    issues.push(['mobile item card', picture.right, facts.left]);
+            }
             if (study && study.querySelector('.erenshor-quest-step')) {
                 const card = study.querySelector(':scope > .cp-card');
                 if (!card || !card.querySelector('.cp-name') || !card.querySelector('.cp-photo img'))
@@ -177,6 +184,22 @@ def reviewed_original(client, title):
         params.update(response["continue"])
 
 
+def quest_style(root):
+    """Compare actual computed styles, including MediaWiki skin and TemplateStyles overrides."""
+    return root.locator(".article-study > .cp-card").evaluate(
+        """card => {
+            const result = {};
+            for (const selector of ['.cp-card','.cp-photo','.cp-name','.cp-row']) {
+                const node = selector === '.cp-card' ? card : card.querySelector(selector);
+                const style = getComputedStyle(node);
+                result[selector] = [node.offsetWidth,style.fontSize,style.lineHeight,style.backgroundColor,
+                    style.backgroundImage,style.borderTop,style.padding,style.gridTemplateColumns];
+            }
+            return result;
+        }"""
+    )
+
+
 def review(client, page, title, parts, path):
     page.goto("/index.php/" + quote(title.replace(" ", "_")))
     page.set_default_timeout(15000)
@@ -197,7 +220,7 @@ def review(client, page, title, parts, path):
             capture(page, path)
         else:
             raise ValueError(f"No alternate layout for saved pilot {title}")
-        return
+        return None
     expect(root.locator("aside.portable-infobox")).to_have_count(1)
     if root.locator(".item-tooltip-quality-set").count():
         expect(root.locator("[role=tablist]").first).to_be_visible()
@@ -349,6 +372,9 @@ def review(client, page, title, parts, path):
         fold.press("Enter")
         expect(root.locator(".erenshor-quest-foldout .mw-collapsible-content").first).to_be_visible()
     print(path.name, title, flush=True)
+    if counts[".erenshor-quest-step"]:
+        return quest_style(root)
+    return None
 
 
 def recipe_use(db, title, recipe):
@@ -419,6 +445,7 @@ def main():
         ]:
             browser = engine.launch()
             page = browser.new_page(base_url=ORIGIN, viewport={"width": width, "height": 920})
+            reference = None
             for i, (title, parts) in enumerate(samples.items()):
                 layouts = [("reference-first", "")]
                 if parts.get("compare"):
@@ -426,7 +453,13 @@ def main():
                 for layout, prefix in layouts:
                     parts["layout"] = layout
                     try:
-                        review(client, page, title, parts, out / f"{prefix}{i}-{width}.png")
+                        style = review(client, page, title, parts, out / f"{prefix}{i}-{width}.png")
+                        if style:
+                            if reference is None:
+                                reference = style
+                            for name, actual in style.items():
+                                if actual != reference[name]:
+                                    raise ValueError(("Quest style", name, actual, reference[name]))
                     except (AssertionError, Error, ValueError) as e:
                         failures.append((title, layout, width, str(e)[:250]))
                         print("FAIL", failures[-1], flush=True)

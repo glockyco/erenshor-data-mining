@@ -39,7 +39,13 @@
 .cp-nav a:focus-visible {outline:2px solid #ffda69;outline-offset:2px}
 .cp-reading {display:flow-root;line-height:1.55;overflow-wrap:anywhere}
 .cp-reading h2,.cp-reading h3 {clear:none}
-.cp-reading .cp-main {display:flow-root}
+.cp-reading .overview {float:left;width:calc(68% - 2em);margin:0 0 1.15em}
+.cp-reading .overview p {margin-top:0}
+.cp-reading .cp-main {display:flow-root;clear:left}
+@media (max-width:1000px) {
+ .cp-reading .cp-card {min-width:0;width:34%;margin-left:1em}
+ .cp-reading .overview {width:calc(66% - 1.3em)}
+}
 .cp-reading .cp-photo img {height:auto;max-height:16em;width:auto;max-width:100%}
 .cp-reading .item-tooltip {width:100%;max-width:100%;box-sizing:border-box;margin:.9em 0}
 .cp-reading .cp-source {display:flex;align-items:center;gap:.8em;padding:.55em 0;border-bottom:1px solid #494636}
@@ -53,6 +59,10 @@
  .cp-nav {gap:.4em .85em}
  .cp-nav span {margin-left:0}
  .cp-reading .cp-card,.article-study .cp-card,.cp-quest .portable-infobox.pi-type-Quest {float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
+ .cp-reading .overview {float:none;width:auto;margin-bottom:1em}
+ .cp-reading .cp-card,.item-article .cp-card {display:grid;grid-template-columns:30% minmax(0,1fr)}
+ .cp-reading .cp-photo,.item-article .cp-photo {display:grid;justify-items:center;align-items:center;align-content:center;padding:.5em}
+ .cp-reading .cp-card .cp-row,.item-article .cp-card .cp-row {grid-template-columns:minmax(4em,32%) 1fr;padding:.5em}
  .cp-reading .cp-photo img {max-height:9em}
 }
 

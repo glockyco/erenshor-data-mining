@@ -82,10 +82,7 @@
 .article-study .ingredients tbody th {font-weight:400}
 .article-study .entries summary {padding:.5em 0}
 @media (max-width:760px) {
- .item-article .cp-card {display:grid;grid-template-columns:30% minmax(0,1fr)}
  .item-article .cp-name {grid-column:1/-1}
- .item-article .cp-photo {display:grid;place-items:center;align-content:center}
- .item-article .cp-card .cp-row {grid-template-columns:minmax(4em,32%) 1fr}
  .item-article .cp-card.equipment .facts {grid-column:1/-1}
  .article-study .feeds {grid-template-columns:1fr}
  .article-study .ingredients {font-size:.9em;table-layout:fixed}
