@@ -1,20 +1,30 @@
 # Character article review
 
-Build 27322019. Nine saved wiki-dev pilots use the opt-in Character profile template. Acceptor, Captain Kilkay, Plaxitheris and The Abomination have location photos. Alyssia Fearnon, A Skeleton Soldier, Sylvan Giant and Soluna have a second image in the card only. Breena Carpenter has a render alone. Six characters have a single placement suitable for a locator map. Use the arena link for Soluna and search for the two multi-location characters.
+Build 27322019. Fourteen saved wiki-dev pilots use the opt-in Character profile template. Acceptor, Captain Kilkay, Plaxitheris and The Abomination have location photos and one portrait. Six locators open an exact zone stop, including Alyssia at the Hidden Hills settlement. The separate interactive map link uses the source selection. Soluna uses the arena marker. Characters with multiple placements have no single position unless the eligible copies share a site.
 
 ## Local review and recovery
 
 Generate the main data with `erenshor wiki generate-lua` first. From the repository root, choose an unused local snapshot path. Review every proposed change before applying it.
 
 ```sh
+python wiki-dev/character_maps.py
+python wiki-dev/check_profile_evidence.py
 python wiki-dev/preview_hubs.py plan pilot.json --characters
 python wiki-dev/preview_hubs.py apply pilot.json --characters
 python wiki-dev/check_profiles.py
+python wiki-dev/check_character_links.py
+python wiki-dev/check_zone_touch.py
 ```
 
 Keep the applied file outside version control. To undo a single deployment use `python wiki-dev/preview_hubs.py rollback pilot.json --characters`. For a revised plan supply each applied snapshot with `--previous` in chronological order. Preserve the earliest source and latest saved revision for each title in a consolidated recovery snapshot before rolling back layered edits. Review intervening edits individually.
 
+For example, after a second applied pass run `python wiki-dev/preview_hubs.py consolidate combined.json --characters --previous pilot.json --previous second.json`. This reads the revision chain without changing the wiki. A missing intermediate revision, changed content or an intervening edit stops consolidation. Use the resulting file as the sole previous snapshot for the next plan. Keep the separate zone navigation snapshot. Recovery of article revisions leaves uploaded terrain files intact.
+
 The browser checks cover seven widths from 320 to 1440 at 2× density. Inspect the pages visually at 390, 1024 and 1440 too. Test the links from NPCs and Enemies. Check Breena's seven initial offers and fourteen quest unlocks against availability predicates. The profile option on Vendor stock adds sortable prices and separates unlocks.
+
+## Editing and ownership
+
+The bot supplies character facts, encounter ranges, drop chances and quantities, inventory restrictions, offer eligibility, dialogue records and map selection. Editors own the lead, directions, lore, tactical advice, selected interactions, captions and photo choices. Keep quoted text faithful, including unusual spelling. Do not infer identity or allegiance from a reused mesh. Use the source revision hash and previous saved revision as review gates. A changed article needs a new editorial comparison. The production bot still needs a field-preserving integration test before migration.
 
 Keep this pilot local. Before wider use, reconcile template ownership with bot updates, preserve contributor prose and original dialogue, and verify Soluna's player tactics in a raid.
 
@@ -30,7 +40,7 @@ Start with the character's name, role and place. Add the reason a reader might r
 | Boss | Access or summoning, combat, quest uses, drops |
 | Raid boss | Access, mechanics and strategy in fight order, optional story outcome, drops |
 
-Use the same infobox shell, typography, table conventions and section names. The pilot pairs an available screenshot with the render. For the next design review, try a single render when a location photo already shows the character. Preserve useful contributor photos. A distinct form warrants its own descriptive label. Check pages without a scene separately. The initial facts are role, level when meaningful, faction and location. Show coordinates only for one unambiguous placement. Preserve base level labels until actual encounter ranges are verified. Put HP, mana where relevant, armor and four named resistances together. Separate faction membership from signed changes on a credited kill. For friendly NPCs try folding the secondary stats. On phones keep the direct map link accessible even when the map and stats are closed.
+Use the same infobox shell, typography, table conventions and section names. Use the render alone when a location photo shows the character, retaining the screenshot as a fallback. Document distinct forms separately. Show a short role, the encounter levels, faction and verified location. Use one location table for multiple zones. Keep the overview and external map links accessible at the top. Put HP, mana where relevant, armor and four named resistances together. Separate faction membership from signed changes on a credited kill. Friendly NPCs keep secondary combat stats folded when scripts run. On phones keep the direct map link accessible even when the map and stats are closed.
 
 A map thumbnail earns space when it helps orient the reader. Use the same north-up projection as the zone, test the pin against the full map and label the destination. Do not select an arbitrary point for multi-zone characters. On short articles let the text and loot continue beside the infobox to avoid a gap below the location section. Check the image at actual size for blocked paths and repeat photography.
 
@@ -59,7 +69,7 @@ The local audit found 969 character records, 564 markers, 338 enemy searches, 40
 
 Link the first meaningful occurrence in prose and repeat where sections stand alone. Use entity templates in tables. Follow the return journey from a quest, shop, faction, drop or zone. Check direct sources separately from crafting dependencies. Audit reverse ability and faction lists before generating them. Keep contributor notes and unsupported links for review.
 
-## Cases to review before implementation
+## Regression cases
 
 - Alyssia Fearnon and Breena Carpenter. Greeting eligibility differs from quest eligibility. Fixed stock and blueprint unlocks should be readable without empty columns.
 - Captain Kilkay. Asking about Sivakayans starts Sivakayans in Port Azure. Secure Port Azure is a separate hand-in. Preserve all authored interactions when migrating.
@@ -71,9 +81,9 @@ Link the first meaningful occurrence in prose and repeat where sections stand al
 
 Open design questions include map usefulness at phone size, the default loot view for long lists, and the balance between a compact infobox and visible combat information. Keep these questions separate from live release approval.
 
-## Evidence and layout checks for the next preview
+## Evidence and layout checks
 
-For location advice, check the scene hierarchy and the camera direction together. A landmark behind the camera can be a good direction but makes a poor caption. For Acceptor, show the reverse angle from the benches alongside the front view. See zone-sources.md for the placement evidence. Keep model identifiers in the review notes. Trace player interpretations through revision history, dialogue, books and item lore. Preserve plausible identifications with a qualifier when the evidence is indirect. A generic model name alone is no reason to discard them.
+For location advice, check the scene hierarchy and the camera direction together. A landmark behind the camera can be a good direction but makes a poor caption. For Acceptor, the statue is behind the camera. Keep the direct link to the scene and verify the reverse view before adding another photograph. See zone-sources.md for the placement evidence. Keep model identifiers in the review notes. Trace player interpretations through revision history, dialogue, books and item lore. Preserve plausible identifications with a qualifier when the evidence is indirect. A generic model name alone is no reason to discard them.
 
 ### Soluna
 
@@ -84,12 +94,14 @@ For location advice, check the scene hierarchy and the camera direction together
 
 ### Edge cases
 
-The isolated Chromium review used eight article drafts, one stock sample and five layout fixtures at 320, 390, 768, 850, 851, 900, 1024, 1051 and 1440 pixels. Repeat these edge cases on saved templates before expanding the pilot. Inspect the result visually even when the width tests pass.
+The original eight isolated drafts and stock sample are superseded by saved skin checks at 320, 390, 731, 900, 901, 1024 and 1440 pixels. With scripts disabled, test the loot table, shop, map and facts without empty controls.
 
-- Use the long Loomingwood Minotaur Legionnaire title with optional content omitted. Without a portrait the facts should span both mobile columns. Omit empty controls and map slots.
-- Check Lucian Revald's eight dialogue records and Joan Jetty's 31 distinct items. Keep a single text column left aligned and check sorting in both directions.
-- A Brittle Skeleton has eight scene identifiers. Resolve scene names and player access before counting zones. Prefer a location list to a single pin. Avoid duplicating the list in the infobox.
-- Summoned: Pocket Vendor has 136 offer rows across 16 copy keys. Eight copies carry six distinct items and eight carry eleven. Six items are common to all. Check which copies players reach before explaining the five extras. Group by copy, eligibility and offer kind before combining stock.
+- Lucian has two dialogue records at the same altar with different sets of lines. Preserve both identities. Show the early conversation first and place the later eight responses and artifact hand-in behind the spoiler control.
+- Joan has 31 offers. Verify both numeric sort directions. A Brittle Skeleton appears in eight zones. Tutorial resolves to Island Tomb. Count distinct positive-chance sites and label respawn estimates as full-group values. Loomingwood Minotaur Legionnaire tests long titles and sparse copy.
+- Pocket Vendor has 136 offer rows across 16 copy keys. Joining each copy to its furniture placement gives eight Wood Vendor Sets with six items and eight Stone Vendor Sets with those same six plus five. A representative room coordinate would mislead readers.
+- LootTable.cs uses the unique inventory check but never filters drops by ZoneThisLootIsFrom. That field also feeds the knowledge database. The same Skeleton Soldier copy and eye reward apply in all three zones. Recheck acquisition conditions if a build changes the identities.
+- SolunaFight.cs pauses new constellation waves at 80% through 75% inclusive. Constellation.cs uses 720–999 ticks at 60 ticks per second. The phase rows describe new waves only. Existing adds may still be alive.
+- The Sylvan Giant layout uses the local source directive `{{Character spawn maps}}`, expanded before saving. Regenerate the two crops from the tile pyramid using `character_maps.py`. The detail maps share the zone projection. The dots are spawn sites, not roaming boundaries. Compare them with the table counts and confirm the single Silkengrass point south of Edgar. The attack records confirm Tangle roots and Biting Vines slows and deals damage over time.
 
 ### Image and lore review
 
