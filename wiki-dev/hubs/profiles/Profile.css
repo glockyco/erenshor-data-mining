@@ -109,7 +109,7 @@
 
 .cp-areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:1em; margin:1em 0; }
 .cp-area { position:relative; border:1px solid #816933; margin-bottom:.35em; }
-.cp-area > .cp-pin { width:max(4px,2%); height:max(4px,2%); border-width:1px; box-shadow:0 0 0 1px #171816; }
+.cp-area > .cp-pin { box-sizing:border-box; width:clamp(5px,2%,8px); height:clamp(5px,2%,8px); border-width:1px; box-shadow:0 0 0 1px #171816; }
 
 @media (max-width: 560px) {
  .cp-profile .cp-shop table.cp-unlocks,
@@ -140,3 +140,6 @@
  .cp-profile table.wikitable.cp-sites th { padding-block:.45em; padding-left:.2em; font-size:.94em; }
 
 }
+
+.cp-area.cp-dense > .cp-pin { width:5px; height:5px; }
+.cp-site-count { font-size:.92em; color:#d5cdbc; }

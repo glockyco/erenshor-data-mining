@@ -200,6 +200,9 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
                 expect(root.locator(".cp-area:visible")).to_have_count(1)
             expect(area).to_be_visible()
             expect(area.locator(".cp-pin")).to_have_count(count)
+            expect(area.locator("..").locator(".cp-site-count")).to_have_text(
+                "· 1 spawn point" if count == 1 else f"· {count} spawn points"
+            )
             target = area.locator("a").get_attribute("href")
             assert target and top and target.startswith(top + "&x=")
             query = parse_qs(urlsplit(target).query)

@@ -35,7 +35,9 @@ function p.spawns(frame)
 	local locations = mw.text.split(points, ";", true)
 	local label = #locations == 1 and "1 spawn point" or #locations .. " spawn points"
 	local out = {
-		'<div><div class="cp-area">[[File:'
+		'<div><div class="cp-area'
+			.. (#locations > 20 and " cp-dense" or "")
+			.. '">[[File:'
 			.. terrain
 			.. "|600px|link="
 			.. url
@@ -56,7 +58,10 @@ function p.spawns(frame)
 				.. '%"></span>'
 		)
 	end
-	table.insert(out, "</div>[[" .. zone .. "]]</div>")
+	table.insert(
+		out,
+		"</div>[[" .. zone .. ']] <span class="cp-site-count">· ' .. label .. "</span></div>"
+	)
 	return table.concat(out)
 end
 
