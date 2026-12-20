@@ -697,7 +697,10 @@
     }
     panel.hidden = before === total || words.length > 0;
    }
-   const hits = Array.from( matches.values() ).sort( ( a, b ) => a.score - b.score );
+   // Zone order can put a numbered sequel before the original quest.
+   const hits = Array.from( matches.values() ).sort( ( a, b ) =>
+    a.score - b.score || a.entry.name.localeCompare( b.entry.name, 'en', { numeric: true } )
+   );
    results.hidden = !hits.length;
    if ( words.length ) total = hits.length;
    for ( const { entry, reason } of hits ) {

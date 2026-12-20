@@ -342,6 +342,9 @@ def journal(page: Page) -> None:
         )
     ).to_contain_text("Reward")
     field.fill("mathers")
+    expect(rows.locator(".jr-name a")).to_have_text(
+        ["The Mathers' Demise", "The Mathers' Demise, Part 2", "The Mathers' Demise, Part 3"]
+    )
     collection = rows.filter(has=page.locator(".jr-name").filter(has_text="Demise, Part 2"))
     components = collection.locator(".jr-component")
     expect(components).to_have_count(4)
