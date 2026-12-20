@@ -219,11 +219,21 @@ def character_history(origin: str, paths: list[Path], revisions: dict[str, Any])
 
 
 def run(
-    client: httpx.Client, path: Path, mode: str, *, characters: bool = False, previous: list[Path] | None = None
+    client: httpx.Client,
+    path: Path,
+    mode: str,
+    *,
+    characters: bool = False,
+    pilot: dict[str, Path] | None = None,
+    previous: list[Path] | None = None,
 ) -> None:
     titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, *REDIRECTS, DEFINITION]
     if characters:
         titles = [*profiles.FILES, DEFINITION, *profiles.REVIEW]
+    if pilot is not None:
+        if characters or previous or mode == "consolidate":
+            raise ValueError("Choose one preview scope")
+        titles = list(pilot)
     pages = []
     for start in range(0, len(titles), 50):
         pages.extend(
@@ -254,7 +264,9 @@ def run(
         for title in titles:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
-            if characters:
+            if pilot is not None:
+                new = pilot[title].read_text()
+            elif characters:
                 if title == DEFINITION:
                     new = profiles.registration(old or "")
                 elif title in profiles.FILES:
@@ -317,7 +329,7 @@ def run(
         todo[title] = change
     if not todo:
         return
-    if not undo and not characters:
+    if not undo and not characters and pilot is None:
 
         def candidate(title: str) -> str:
             if title in todo:
@@ -356,7 +368,9 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=("plan", "apply", "rollback", "consolidate"))
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", type=int, default=8088)
-    parser.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--journal", action="store_true", help="Only the Journal landing page in wiki-dev")
+    scope.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
     parser.add_argument(
         "--previous",
         action="append",
@@ -365,4 +379,5 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
-        run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous)
+        pilot = {"Quests": FILES["Quests"]} if args.journal else None
+        run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous, pilot=pilot)

@@ -1,7 +1,9 @@
 __NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
 <div class="rd jr" id="By_zone">
-<div class="rd-nav">[[#By_zone|By zone]] · [[#List_of_Quests|All quests]] · [[Quest Items|Quest items]] · [[Zones]]</div>
+<div class="rd-nav" id="Arc_Quests">[[#By_zone|By zone]] · [[#List_of_Quests|All quests]] · [[Arc Quests|Quest chains]] · [[Quest Items|Quest items]] · [[Zones]]</div>
 {{Quest areas}}
-<small>Contains spoilers. ↻ marks repeatable turn-ins. A quest can appear wherever it starts, has an objective or ends. All quests lists each quest once.</small>
+<small>Contains spoilers. ↻ marks repeatable turn-ins. Quests appear in each zone you visit for them. All quests lists each quest once.</small>
 </div>
+[[Category:Quests]]
+[[Category:Guides]]
