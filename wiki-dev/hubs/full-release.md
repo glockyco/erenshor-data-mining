@@ -9,6 +9,7 @@ See [release operations](release-operations.md) for the frozen bundle, read-only
 Use the ordered candidate recorded under integrated acceptance. The private hosted journal is authoritative for individual receipts, interruptions and recovery. Preserve all protection settings.
 
 - Preflight on 20 December matched Steam public build 27450925, the extracted build and the clean database. The inventory, release review, file evidence and access report matched rehearsal. The two protected browser checkpoints remain in the homepage batch.
+- The host throttled verification after the Bonepits terrain upload. Checked its sole file version, binary, credit text and uploader. Reconciled revision 78209 before resuming the media batch. Use the paced release client and keep writes single-attempt.
 
 ## Reviewed scope and remaining holds
 
