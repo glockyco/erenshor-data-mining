@@ -247,7 +247,7 @@
 .rd-explorer .rd-zones th.headerSort:nth-child(2) {overflow-wrap:normal;word-break:normal;}
 .rd-explorer .ex-world {margin:.3em 0 1.2em;}
 .rd-explorer .ex-world [hidden],.rd-explorer .ex-tools [hidden] {display:none;}
-.rd-explorer .ex-layout .rd-scroll {flex:1;min-width:0;max-height:62vh;overscroll-behavior:contain;}
+.rd-explorer .ex-layout .rd-scroll {flex:1;min-width:0;max-height:62vh;}
 .rd-explorer .ex-layout .rd-map {min-width:690px;}
 .rd-explorer .ex-world button {font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0;}
 .rd-explorer .ex-world [data-key="Outdoors"] svg {color:#ffd668;}
@@ -368,7 +368,7 @@
 .zone-photos .lm-right.lm-far a {left:15px;}
 .zone-photos .lm-far.lm-left:before,.zone-photos .lm-far.lm-right:before {width:19px;}
 .zone-photos .lm-down:before {top:-1px;}
-.zone-photos .lm-hidden {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);}
+.zone-photos .lm-hidden {position:absolute;overflow:hidden;width:1px;height:1px;opacity:0;pointer-events:none;}
 .zone-photos .lm-key strong {font: bold 1.18em Georgia,serif;display:block;margin-bottom:.3em;}
 .zone-photos .lm-key strong:not(:first-child) {margin-top:.7em;}
 .zone-photos .lm-key > div {display:flex;align-items:center;gap:.55em;padding:.2em 0;}
@@ -436,7 +436,7 @@
 /* Keep the role or location with the people it identifies. */
 .zone-photos .zg-residents {display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:.5em 1em;margin:.55em 0 1.2em;}
 .zone-photos .zg-resident {display:flex;align-items:center;gap:.6em;line-height:1.3;}
-.zone-photos .zg-resident img {display:block;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.32));}
+.zone-photos .zg-resident img {display:block;width:48px;height:48px;object-fit:contain;background:radial-gradient(ellipse at center,rgba(255,255,255,.09),transparent 72%);}
 .zone-photos .zg-resident small {display:block;color:#c9c4b8;font-size:.88em;margin-top:.18em;}
 .zone-photos .zg-residents > p {display:contents;}
 @media (max-width:560px) {

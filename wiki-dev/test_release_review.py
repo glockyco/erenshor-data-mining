@@ -26,6 +26,7 @@ class ReleaseReviewTests(unittest.TestCase):
                 with self.subTest(title=title):
                     css = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S).lower()
                     self.assertNotRegex(css, r":focus-visible\b")
+                    self.assertNotRegex(css, r"\boverscroll-behavior\s*:")
                     self.assertNotRegex(css, r"\bminmax\(\s*min\(")
 
     def test_rehearsal_checks_reader_links_across_revision_ids(self):
