@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 from landmark_maps import ROOT, rotation, terrain
 
 BOUNDS = {
+    # Include the central junction and both paths to the platform.
+    "PlaneOfSoluna": (-590, 775, -150, 1215),
     "FernallaField": (30, -1000, 630, -400),
     "Silkengrass": (-1500, -960, -900, -360),
 }
