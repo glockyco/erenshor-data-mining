@@ -334,6 +334,15 @@ def run(
         path.parent.mkdir(parents=True, exist_ok=True)
         save(path, {"origin": str(client.base_url), "changes": changes})
         return
+    execute_snapshot(client, path, mode, revisions, validate_areas=not characters and pilot is None)
+
+
+def execute_snapshot(
+    client: httpx.Client, path: Path, mode: str, revisions: dict[str, Any], *, validate_areas: bool
+) -> None:
+    if mode not in {"apply", "rollback"}:
+        raise ValueError("Expected apply or rollback")
+    titles = list(revisions)
     state = json.loads(path.read_text())
     if state["origin"] != str(client.base_url):
         raise ValueError("This plan belongs to another wiki-dev instance")
@@ -350,7 +359,7 @@ def run(
         todo[title] = change
     if not todo:
         return
-    if not undo and not characters and pilot is None:
+    if not undo and validate_areas:
 
         def candidate(title: str) -> str:
             if title in todo:

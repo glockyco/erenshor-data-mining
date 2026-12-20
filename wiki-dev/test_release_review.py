@@ -5,12 +5,28 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from rehearse_release import snapshot
 from release_access import cascade_holds, inspect_page, targets
 from release_review import media, resolve_files, texts, verified_export
 from release_sources import verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_stage_uses_local_revision_and_releases_dependencies_first(self):
+        changes = {
+            "Quests": {"before": "old", "proposed": "new", "base": 55},
+            "Module:Erenshor/QuestList": {"before": None, "proposed": "module", "base": None},
+        }
+        revisions = {"Quests": {"revid": 21, "slots": {"main": {"content": "old"}}}, "Module:Erenshor/QuestList": {}}
+        plan = snapshot(changes, revisions)
+        self.assertEqual(list(plan), ["Module:Erenshor/QuestList", "Quests"])
+        self.assertEqual(plan["Quests"]["base"], 21)
+        revisions["Quests"]["slots"]["main"]["content"] = "newer"
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            snapshot(changes, revisions)
+        with self.assertRaisesRegex(ValueError, "scope"):
+            snapshot({"Bellwain Island": {}}, {"Bellwain Island": {}})
+
     def test_cascading_protection_distinguishes_session_rights(self):
         records = {
             name: {"blocked": ["edit"], "protection": [{"type": "edit", **attrs}]}
