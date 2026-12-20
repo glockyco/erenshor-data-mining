@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from check_hub_dependencies import compare_readers
 from rehearse_release import snapshot
 from release_access import cascade_holds, inspect_page, targets
 from release_review import media, resolve_files, texts, verified_export
@@ -12,6 +13,16 @@ from release_sources import verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_rehearsal_checks_reader_links_across_revision_ids(self):
+        page = {"dependencies": [], "links": ["Bard"], "red_links": [], "revision": 82}
+        report = {"components": [], "images": {}, "optional_missing": [], "pages": {"Classes": page}}
+        latest = {**page, "revision": 15}
+        stage = {**report, "pages": {"Classes": latest}}
+        compare_readers(report, stage)
+        latest["red_links"] = ["Bard"]
+        with self.assertRaisesRegex(ValueError, "red_links on Classes"):
+            compare_readers(report, stage)
+
     def test_stage_uses_local_revision_and_releases_dependencies_first(self):
         changes = {
             "Quests": {"before": "old", "proposed": "new", "base": 55},

@@ -167,12 +167,28 @@ def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -
             )
 
 
+def compare_readers(expected, actual):
+    """Revision ids are local to each mirror. Compare reader-visible dependencies."""
+    for key in ("components", "images", "optional_missing"):
+        if expected[key] != actual[key]:
+            raise ValueError(f"Different {key} on the rehearsal wiki")
+    if expected["pages"].keys() != actual["pages"].keys():
+        raise ValueError("Different reader scope")
+    for title, page in expected["pages"].items():
+        for key in ("dependencies", "links", "red_links"):
+            if sorted(page[key]) != sorted(actual["pages"][title][key]):
+                raise ValueError(f"Different {key} on {title}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8088)
     parser.add_argument("--report", type=Path, help="Record reader dependencies and image consumers")
+    parser.add_argument("--compare", type=Path, help="Require the same reader dependencies as this report")
     parser.add_argument("titles", nargs="*")
     args = parser.parse_args()
+    if args.compare and not args.report:
+        parser.error("--compare requires --report")
     defaults = sorted(standing.ARTICLES) + [
         name for name in FILES if not name.startswith(("Template:", "MediaWiki:", "Module:"))
     ]
@@ -201,3 +217,5 @@ if __name__ == "__main__":
             ),
             args.report,
         )
+    if args.compare:
+        compare_readers(json.loads(args.compare.read_text()), json.loads(args.report.read_text()))
