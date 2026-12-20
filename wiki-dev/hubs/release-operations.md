@@ -1,0 +1,90 @@
+# Full wiki deployment
+
+Use the [review checklist](full-release.md) to rebuild the inventory, reader report, review, verified sources, access report and release lock check in a new private directory. Keep wiki-dev on 8088. All examples assume the repository root and its project Python environment.
+
+## Read-only production plan
+
+```sh
+python wiki-dev/release_bundle.py "$RUN/bundle" "$RUN/inventory.json" "$RUN/review.json" "$RUN/sources.json"
+python wiki-dev/deploy_release.py plan "$RUN/bundle" "$RUN/hosted.json" --hosted
+python wiki-dev/deploy_release.py check "$RUN/bundle" "$RUN/hosted.json" --hosted
+```
+
+These commands read hosted content and write private local files. The bundle contains the exact previous text, proposals, source credits and 150 binaries. Its plan lists titles, order, roles, public revision IDs, file hashes and the signature of the ordered changes. Store the bundle and both journals outside the checkout with restricted access. Never put credentials or browser session data in a bundle. Review the diff again if a single base changes. Treat the earlier Journal-only archive as obsolete for this release.
+
+The access report should show only the two known cascading restrictions. Inspect any other denial before proceeding. Recheck Steam's public build, the export and the database. Repeat the inventory and lock check just before approval. The production plan checks all affected titles against their expected public revisions and all upload names for absence. A successfully generated plan gives no authority to publish.
+
+## Private integrated rehearsal
+
+Seed a disposable loopback wiki from the public revisions of every edited title. All additions must be absent, including both file descriptions and binaries. Include existing media, runtime dependencies, public Hatnote behavior or documented local compatibility modules, and both MarginNote resources. Verify the image volume is private and writable by the web server. Never seed by deleting anything from wiki-dev or the public wiki.
+
+```sh
+export WIKI_READER_PORT=18781
+stage_release() {
+    python wiki-dev/deploy_release.py "$1" "$RUN/bundle" "$RUN/stage.json" --port "$WIKI_READER_PORT" "${@:2}"
+}
+stage_release plan
+for batch in media data components gadgets articles directories homepage sidebar; do
+    stage_release apply --batch "$batch" || break
+done
+stage_release check
+```
+
+Require all 356 receipts and no pending write before reader acceptance. The disposable mirror may already have the same files in deleted history. Only the local adapter can confirm warnings limited to deleted history after rechecking absence. Any hosted warning stops the upload.
+
+```sh
+stage_release refresh
+python wiki-dev/check_hub_dependencies.py --port "$WIKI_READER_PORT" --report "$RUN/stage-readers.json" --compare "$RUN/reader.json"
+python wiki-dev/check_quest_areas.py --port "$WIKI_READER_PORT"
+python wiki-dev/check_hubs.py --port "$WIKI_READER_PORT"
+python wiki-dev/check_people.py
+python wiki-dev/check_zone_touch.py
+python wiki-dev/check_profiles.py
+python wiki-dev/check_article_paths.py
+python wiki-dev/check_release_consumers.py "$WIKI_READER_PORT" "$RUN/bundle"
+```
+
+Record failures and stop forward progress. Reverse a complete rehearsal in this order. For partial runs start with the last batch containing a verified write.
+
+```sh
+for batch in sidebar homepage directories articles gadgets components data media; do
+    stage_release rollback --batch "$batch" || break
+done
+stage_release refresh
+stage_release check
+```
+
+Require equal applied and restored counts. Rollback restores previous source with new revision IDs and removes the additions from current pages and file listings. The server retains logs and deleted history. Stop the disposable stack after verification.
+
+## Hosted release only after explicit approval
+
+Use the exact signature from the reviewed private plan. Pass one batch per invocation. Never loop through the production batches unattended.
+
+```sh
+python wiki-dev/deploy_release.py apply "$RUN/bundle" "$RUN/hosted.json" --hosted --batch "$BATCH" --approved-manifest "$APPROVED_SIGNATURE"
+```
+
+| Batch | Operations | Verify before advancing |
+| --- | ---: | --- |
+| media | 150 | Check original hashes, credits, terrain, portraits and JPEG thumbnails. No replacements. |
+| data | 22 | Check the build module, cross-links, quest and item data. |
+| components | 69 | Confirm shared styles, Lua and templates on older pages, tooltips, class links and infoboxes. |
+| gadgets | 6 | Check five scripts before registration, signed-in and signed-out loading, keyboard and no-script behavior. |
+| articles | 89 | Follow the Mathers chain, check boss locations, entrances, vendor inventories and service links. |
+| directories | 17 | Check 201 Journal listings, alternative rewards, Explorer markers and zone filters on phones and desktop. |
+| homepage | 2 | Handle the stylesheet first and the homepage second through the browser checkpoints below. |
+| sidebar | 1 | Check the landing page, navigation and contributor links as a signed-out reader. |
+
+Use the same arguments with mode `refresh` and no batch to verify cache refresh responses when needed. This is a write-side operation. Check fresh loads on the hosted skin. Stop on missing artwork, script errors, broken links introduced by this release, unexpected protection or revision changes. Never lower protection or replace unrelated gadget definitions.
+
+### Protected edits and recovery
+
+The homepage batch pauses before each browser save. Use the signed-in administrator account. Confirm the current revision, compare the exact source in the private review, preview the change, then save only if authorized. Use `before` for rollback and `proposed` for forward changes. Keep the saved revision ID. Reconcile each receipt before requesting the next operation. If the homepage batch has both receipts, continue with the sidebar.
+
+```sh
+python wiki-dev/deploy_release.py acknowledge "$RUN/bundle" "$RUN/hosted.json" --hosted --title "$TITLE" --revision "$REVISION"
+```
+
+Every operation records intent before sending the request. After a timeout, wait for the server to finish and inspect the history. Never retry a pending change blindly. Acknowledge only a matching author, parent, content, saved revision and file identity. For a confirmed deletion there is no new revision, so omit the revision argument. If the write definitely never landed, use `cancel-pending` with the exact title instead. This checks the old source, hash and revision. Resume the same batch for remaining entries. Stop for manual review if the page changed in the meantime.
+
+For an approved reversal use `rollback` in place of `apply` with the same signed-off scope and journal. Reverse one batch at a time. Browser checkpoints also apply in reverse. Creation rollback uses the administrator session. MediaWiki deletes by title and cannot atomically guarantee that no edit arrives between the final check and deletion. Check current usage before removing files, coordinate the rollback window and stop if any contributor has intervened. Recheck the journal and reader paths after refresh. A reversed release needs a fresh review before reapplication.

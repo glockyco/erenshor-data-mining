@@ -2,6 +2,8 @@
 
 Private preparation only. Keep the public wiki unchanged until explicit approval. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
 
+See [release operations](release-operations.md) for the frozen bundle, read-only production plan, private integrated rehearsal, recovery and browser checkpoints. The older text-only rehearsal is useful for focused debugging.
+
 ## Reviewed scope and remaining holds
 
 The 20 December review used Steam build 27450925. The local refresh changed 15 data modules. The second pass found no differences across 599 generated modules. Retain the previous snapshot until rollback has been exercised.
@@ -45,17 +47,23 @@ Leave Armor.png alone. An earlier response matched the 39,270 byte archive origi
 
 A new inventory found no public changes. The 26 local file updates were the only differences. All 206 proposals, 150 file sources and credits, and reader dependencies remained identical. The access check confirmed the same two protected titles. Recheck the browser controls immediately before any authorized save.
 
-The six game textures name their source texture. Gallery files link to the project map and name the original gallery file. Terrain and locator views credit the interactive map tiles. The 80 captures identify the game and wiki capture work. Read-only hosted parses of one example per source family displayed the source and Burgee Media notice. Avoid inferring personal authorship from an upload account. The [developer announcement](https://store.steampowered.com/news/app/2382520/view/6652451880916886397) endorses the official wiki. The [game template](https://erenshor.wiki.gg/wiki/Template:License/Game) supplies attribution. No separate blanket grant was found in the reviewed sources. Keep this distinction in any rights review.
+The six game textures name their source texture. Gallery files link to the project map and name the original gallery file. Terrain and locator views credit the interactive map tiles. The 80 captures identify the game and wiki capture work. Read-only hosted parses of one example per source family displayed the source and Burgee Media notice. Avoid inferring personal authorship from an upload account. The [developer announcement](https://store.steampowered.com/news/app/2382520/view/6652451880916886397) endorses the official wiki. The [game template](https://erenshor.wiki.gg/wiki/Template:License/Game) supplies attribution. The project owner confirmed Brian supports this use of Erenshor content on the wiki. Keep the credits and restrict this decision to the wiki.
 
 The [release lock](release-lock.json) records content fingerprints of the reviewed revisions and proposals, retained targets and hashes, new file identities and credits, and the four hosted license revisions. Rebuild the inputs before checking it. Investigate differences against public revisions and rerun affected rehearsals before updating reviewed signatures with release_lock.decisions. Keep raw article text, image responses and backups private. A matching lock does not authorize publication.
 
-## Private rehearsal results
+## Release candidate
+
+The private release contains 356 operations across eight batches. The hosted plan matched 114 edit bases, 92 absent page titles and 150 absent file titles. The API access report has two known cascading restrictions. The private command journal is distinct from the hosted plan. Never reuse revision IDs across origins.
+
+The first integrated run paused at the media boundary, resumed and verified all 356 writes. Seven reader suites and 166 additional article parses passed before reversal. An anonymous refresh failed to confirm a batch. The authenticated refresh completed and the workflow now checks acknowledgements. Rollback restored the 114 original sources and removed all 242 additions from the current namespace. Deleted history remains on the disposable mirror.
+
+## Earlier rehearsal results
 
 On 20 December, the disposable text mirror started from the public revisions for all 206 target titles, with new titles absent. It reused wiki-dev media and local runtime helpers. Applied all 206 changes, refreshed 3,000 detail pages, verified the resulting text, ran all seven checks below, reversed the changes and verified every original or absence. The 122 readers had the same links, red links, dependencies and image consumers as wiki-dev.
 
 Additional checks covered 89 articles and 77 song, note and skill book pages. Stats needs the public Template:MarginNote and Template:MarginNote/styles.css. Include both when seeding the baseline. All 166 parses passed with those dependencies present.
 
-A second empty loopback wiki accepted all 150 verified binaries with draft descriptions. Checked hashes and file text after upload, checked revision and file identity before removal and confirmed all titles and binaries absent afterwards. The hosted MediaWiki:Licenses and Template:License/doc specify `{{License|Game|source=...}}` for Erenshor content. Confirm usage rights separately. This test did not simulate production file caches or apply a license to any hosted content.
+A second empty loopback wiki accepted all 150 verified binaries with draft descriptions. Checked hashes and file text after upload, checked revision and file identity before removal and confirmed all titles and binaries absent afterwards. The hosted MediaWiki:Licenses and Template:License/doc specify `{{License|Game|source=...}}` for Erenshor content. This test did not simulate production file caches or apply a license to any hosted content.
 
 ## Remaining release checks
 
@@ -64,7 +72,7 @@ A second empty loopback wiki accepted all 150 verified binaries with draft descr
 3. Exercise the homepage, sidebar, directories and cross-links into the twelve illustrated zones, fourteen profiles and four Mathers articles. Include classes, item browsing, mechanics, services, contributor resources, older articles and signed-out readers. Measure parser limits, missing images, redirects, cache behavior, no-script navigation and narrow layouts.
 4. Reverse the batches and compare restored text, files and registrations with the baseline. Stop on concurrent changes. Recheck permissions and revisions immediately before requesting release approval. Reserve actual hosted cache and delivery checks for the approved rollout.
 
-## Text rehearsal commands
+## Earlier text-only rehearsal
 
 Use a separate loopback mirror seeded with the public text for every target, including absence for new titles. Use only a disposable local wiki. Keep the public gadget registration as the starting point. The review and snapshot contain complete text. The release script validates the origin and baseline, checks each local revision before editing and records every written revision. Rollback removes additions and restores edits in reverse order.
 
@@ -82,4 +90,4 @@ python wiki-dev/check_article_paths.py
 python wiki-dev/rehearse_release.py rollback "$WIKI_READER_PORT" "$RUN/review.json" "$RUN/stage.json"
 ```
 
-If a large gallery times out, check the last saved revision before retrying. The server may finish rendering after the client disconnects. Stop on any unknown revision. This procedure exercises text changes on existing media. Track upload and file rollback testing separately.
+If a large gallery times out, check the last saved revision before retrying. The server may finish rendering after the client disconnects. Stop on any unknown revision. This procedure exercises text changes on existing media. Use the integrated workflow above for release acceptance.
