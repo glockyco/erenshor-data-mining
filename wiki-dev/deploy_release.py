@@ -39,7 +39,9 @@ def session(stack, api, role):
             bot_username=username,
             bot_password=password,
             timeout=600,
-            request_policy=MediaWikiRequestPolicy(max_retries=0),
+            request_policy=MediaWikiRequestPolicy(
+                max_retries=0, read_retries=5, min_request_interval=0.8 if api == LIVE_API else 0
+            ),
         )
     )
     client.login()

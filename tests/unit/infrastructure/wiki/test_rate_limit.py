@@ -282,3 +282,21 @@ def test_fails_after_bounded_retries() -> None:
         requestor.get({"action": "query"})
 
     assert len(client.requests) == 4
+
+
+def test_release_paces_mixed_actions_and_only_retries_reads() -> None:
+    clock = MockClock()
+    client = FakeHttpClient([response(429, headers={"Retry-After": "12"}), response(), response(), response(429)])
+    client.clock = clock
+    requestor = MediaWikiRequestor(
+        api_url="https://erenshor.wiki.gg/api.php",
+        http_client=client,
+        clock=clock,
+        policy=MediaWikiRequestPolicy(max_retries=0, read_retries=2, min_request_interval=1, jitter=0),
+    )
+    requestor.get({"action": "query"})
+    requestor.set_rate_limits({"edit": RateLimit(hits=1, seconds=3)})
+    requestor.get({"action": "parse"})
+    with pytest.raises(MediaWikiRetryableRequestError):
+        requestor.post({}, data={"action": "edit"})
+    assert [t - client.times[0] for t in client.times] == [0, 12, 13, 14]

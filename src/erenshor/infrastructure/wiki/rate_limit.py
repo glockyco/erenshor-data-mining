@@ -79,6 +79,8 @@ class MediaWikiRequestPolicy:
     base_backoff: float = 5.0
     max_backoff: float = 120.0
     jitter: float = 0.25
+    read_retries: int | None = None
+    min_request_interval: float = 0.0
 
 
 class _ResponseLike(Protocol):
@@ -130,6 +132,7 @@ class MediaWikiRequestor:
         self.policy = policy or MediaWikiRequestPolicy()
         self.clock = clock or RealClock()
         self._rate_limits: dict[str, RateLimit] = {}
+        self._last_request_time: float | None = None
         self._last_action_time: dict[str, float] = {}
         self._lock = Lock()
         self._formatversion = formatversion
@@ -246,8 +249,11 @@ class MediaWikiRequestor:
         files: Mapping[str, Any] | None,
     ) -> JsonObject:
         action = data.get("action", request_params.get("action")) if data is not None else request_params.get("action")
+        retries = self.policy.max_retries
+        if action in _READ_ACTIONS and self.policy.read_retries is not None:
+            retries = self.policy.read_retries
         file_positions = _capture_file_positions(files)
-        for attempt in range(self.policy.max_retries + 1):
+        for attempt in range(retries + 1):
             _restore_file_positions(file_positions)
             self._pace(action)
             try:
@@ -255,13 +261,13 @@ class MediaWikiRequestor:
             except httpx.TransportError:
                 # A dropped connection loses no write only for a request that
                 # writes nothing, so only reads are sent again.
-                if action not in _READ_ACTIONS or attempt == self.policy.max_retries:
+                if action not in _READ_ACTIONS or attempt == retries:
                     raise
                 self.clock.sleep(_backoff_delay(attempt, self.policy))
                 continue
             retry_delay = self._retry_delay(response, attempt)
             if retry_delay is not None:
-                if attempt == self.policy.max_retries:
+                if attempt == retries:
                     raise MediaWikiRetryableRequestError(
                         "MediaWiki request exhausted retries",
                         status_code=response.status_code,
@@ -279,7 +285,7 @@ class MediaWikiRequestor:
                 json_error = error
             api_retry_delay = self._api_retry_delay(payload, response, attempt)
             if api_retry_delay is not None:
-                if attempt == self.policy.max_retries:
+                if attempt == retries:
                     raise MediaWikiRetryableRequestError(
                         "MediaWiki API request exhausted retries", attempts=attempt + 1
                     )
@@ -291,7 +297,7 @@ class MediaWikiRequestor:
                 if (
                     response.status_code in _TRANSIENT_DOWNLOAD_STATUSES
                     and action in _READ_ACTIONS
-                    and attempt < self.policy.max_retries
+                    and attempt < retries
                 ):
                     self.clock.sleep(_retry_after_or_backoff(response.headers, attempt, self.policy))
                     continue
@@ -335,6 +341,15 @@ class MediaWikiRequestor:
         return request_params
 
     def _pace(self, action: str | None) -> None:
+        # A host may also throttle mixed requests across all API actions.
+        if self.policy.min_request_interval and self._last_request_time is not None:
+            remaining = self._last_request_time + self.policy.min_request_interval - self.clock.time()
+            if remaining > 0:
+                self.clock.sleep(remaining)
+        self._pace_action(action)
+        self._last_request_time = self.clock.time()
+
+    def _pace_action(self, action: str | None) -> None:
         if action is None or (limit := self._rate_limits.get(action)) is None:
             return
         now = self.clock.time()
