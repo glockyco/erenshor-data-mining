@@ -29,7 +29,7 @@ img{display:block;width:100%;border:1px solid #515359}
 <button id="next" aria-label="Next article">→</button>
 <nav>
 <select id="view" aria-label="Compare versions">
-<option value="draft">Proposed</option><option value="guide">Alternative</option><option value="ab">Compare designs</option><option value="both">Compare with wiki-dev</option><option value="old">Current wiki-dev</option>
+<option value="draft">Proposed</option><option value="guide">Alternative</option><option value="ab">Compare designs</option><option value="both">Compare with baseline</option><option value="old">Baseline</option>
 </select>
 <select id="size" aria-label="Viewport">
 <option value="1440">Desktop · 1440</option><option value="390">Phone · 390</option><option value="320">Narrow · 320</option>
@@ -38,7 +38,7 @@ img{display:block;width:100%;border:1px solid #515359}
 </header>
 <main>
 <h1></h1>
-<p><span></span> · Full-page screenshots. Select an image for its original size. <a id="local">Open current wiki-dev article</a></p>
+<p><span></span> · Full-page screenshots. Baseline shows the layout before the proposal. Select an image for its original size. <a id="local">Open current wiki-dev article</a></p>
 <section aria-live="polite"></section>
 </main>
 <script>
@@ -65,7 +65,7 @@ function show() {
   const fig = document.createElement('figure');
   fig.style.maxWidth = size.value+'px';
   const label = document.createElement('figcaption');
-  label.textContent = prefix==='before-' ? 'Current wiki-dev' : variants ? names[prefix?0:1] : 'Proposed article';
+  label.textContent = prefix==='before-' ? 'Baseline' : variants ? names[prefix?0:1] : 'Proposed article';
   const link = document.createElement('a');
   const image = new Image();
   image.alt = title+' · '+label.textContent+' · '+size.value+'px';

@@ -1,11 +1,9 @@
 .article-study {display:flow-root;line-height:1.55;overflow-wrap:anywhere}
 .article-study .cp-photo img {max-height:16em;width:auto;max-width:100%;height:auto}
 .article-study .cp-photo {padding:.8em}
-.article-study .caption {font-size:.92em;margin-top:.4em;color:#e3e5ee}
 .article-study .cp-row {grid-template-columns:34% minmax(0,1fr)}
 .article-study .values {min-width:0}
 .article-study .values .erenshor-link {white-space:normal}
-.article-study .cp-sub {font-size:1.05em}
 .article-study .cp-card .erenshor-icon {vertical-align:middle}
 .article-study .overview {margin:0 0 1.15em}
 .article-study .overview p {margin-top:0}
@@ -37,12 +35,10 @@
  .article-study .cp-card,.article-study .overview {float:none;width:auto;max-width:none;min-width:0;margin:0 0 1em}
  .article-study .cp-photo img {max-height:9em}
  .article-study .cp-photo {padding:.5em}
- .article-study .cp-name {font-size:1.15em}
  .article-study .game .erenshor-quality-tablist {grid-template-columns:repeat(6,minmax(0,1fr))}
  .article-study .game .erenshor-quality-tablist button {grid-column:span 2}
  .article-study .game .erenshor-quality-tablist button:nth-child(n+7) {grid-column:span 3}
  .article-study .game .erenshor-quality-tablist button {white-space:normal;padding:.4em .1em}
- .article-study .cp-row {padding:.5em}
  .cp-nav {gap:.4em .85em}
  .article-study .values {overflow-wrap:anywhere}
 }
@@ -76,8 +72,8 @@
 .article-study .feed ul {padding:.25em .7em}
 .article-study .feed li {padding:.25em 0;margin:0}
 .article-study .feed {background:#172531}
-.article-study .recipes .erenshor-link--item {display:inline-flex;gap:.4em;align-items:center;white-space:normal}
-.article-study .recipes .erenshor-icon {flex:none}
+.article-study .recipes :is(li,th) .erenshor-link--item {display:inline-flex;gap:.4em;align-items:center;white-space:normal}
+.article-study .recipes :is(li,th) .erenshor-icon {flex:none}
 .article-study .recipes {margin-bottom:1em}
 .article-study .ingredients {width:100%;border-collapse:collapse;line-height:1.35}
 .article-study .ingredients :is(th,td) {padding:.55em;text-align:center;border-bottom:1px solid #494636}

@@ -41,6 +41,55 @@ def parse(client, title, text):
     return data["parse"]["text"]
 
 
+def check_layout(page, path):
+    """Check the rendered text, including links inside sentences and left-side clipping."""
+    issues = page.locator("#mw-content-text").evaluate(
+        """root => {
+            const issues = [];
+            const bounds = root.getBoundingClientRect();
+            const study = root.querySelector('.article-study');
+            if (study && study.querySelector('.erenshor-quest-step')) {
+                const card = study.querySelector(':scope > .cp-card');
+                if (!card || !card.querySelector('.cp-name') || !card.querySelector('.cp-photo img'))
+                    issues.push(['quest card structure']);
+                else if (innerWidth<=760 && Math.abs(card.getBoundingClientRect().width-bounds.width)>2)
+                    issues.push(['quest card width',card.offsetWidth,bounds.width]);
+            }
+            const blocks = '.cp-card,.cp-row,.study-body,.item-tooltip,.recipes,.recipes li,.erenshor-quest-step,'
+                + '.cp-quest aside,.pi-data-value,.ledger,.conditions,.source-line,.person,.ingredients,.cp-source';
+            for (const el of root.querySelectorAll(blocks)) {
+                const r = el.getBoundingClientRect();
+                if (r.width && (r.left < bounds.left-1 || r.right > bounds.right+1 || el.scrollWidth>el.clientWidth+2))
+                    issues.push([el.className || el.tagName, r.left, r.right, el.scrollWidth-el.clientWidth]);
+            }
+            // Compare glyph boxes on the same line. Checking the link container misses
+            // an inline flex box whose first baseline belongs to the icon.
+            for (const p of root.querySelectorAll('.article-study p,.cp-main p,.cp-quest p')) {
+                if (!p.querySelector('.erenshor-link--item')) continue;
+                const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+                const range = document.createRange();
+                const lines = [];
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+                    if (!node.textContent.trim() || node.parentElement.closest('small,sup,sub,style,script')) continue;
+                    range.selectNodeContents(node);
+                    for (const r of range.getClientRects()) {
+                        if (!r.width || !r.height) continue;
+                        const mid = (r.top+r.bottom)/2;
+                        const line = lines.find(other=>Math.abs(mid-other.mid)<Math.min(r.height,other.height)*.85);
+                        if (!line) lines.push({mid,height:r.height,text:node.textContent});
+                        else if (Math.abs(mid-line.mid)>2)
+                            issues.push(['baseline',line.text,node.textContent,mid-line.mid]);
+                    }
+                }
+            }
+            return issues;
+        }"""
+    )
+    if issues:
+        raise ValueError(("LAYOUT", path.name, issues[:5]))
+
+
 def capture(page, path):
     page.evaluate(
         """async () => {
@@ -50,6 +99,8 @@ def capture(page, path):
             window.scrollTo(0,0);
         }"""
     )
+    if not path.name.startswith("before-"):
+        check_layout(page, path)
     page.screenshot(path=path, full_page=True, animations="disabled")
 
 
@@ -130,8 +181,8 @@ def review(client, page, title, parts, path):
     page.goto("/index.php/" + quote(title.replace(" ", "_")))
     page.set_default_timeout(15000)
     root = page.locator("#mw-content-text")
-    if root.locator(".cp-reading,.cp-quest").count():
-        # A saved pilot is already the proposed design. Compare against its reviewed predecessor.
+    if root.locator(".cp-reading").count():
+        # A saved item is already the proposed design. Compare against its reviewed predecessor.
         if parts["layout"] == "reference-first":
             capture(page, path)
             previous = reviewed_original(client, title)
@@ -158,6 +209,8 @@ def review(client, page, title, parts, path):
         capture(page, path.with_name("before-" + path.name))
 
     expanded = root.locator("aside .pi-data-value:has(.item-more)")
+    for row in expanded.all():
+        expect(row.locator(".item-more .mw-collapsible-content")).to_have_count(1)
     original = expanded.evaluate_all("""values=>values.map(el=>{
         const lines = [];
         for (const section of [el,el.querySelector('.mw-collapsible-content')]) {
@@ -173,7 +226,15 @@ def review(client, page, title, parts, path):
             n.textContent, [...n.querySelectorAll('a')].map(a=>a.href)
         ]);
     })""")
-    page.add_style_tag(content=CSS)
+    # Load the proposal after MediaWiki's inline TemplateStyles, in the same scope.
+    root.evaluate(
+        """(root,css) => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        root.append(style);
+    }""",
+        CSS,
+    )
     if "people" not in parts:
         parts["people"] = character_details(client, page, title)
     page.evaluate(JS, parts)

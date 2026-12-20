@@ -10,7 +10,8 @@
  font-size:.94em;
 }
 .cp-nav span { margin-left:auto; }
-.cp-card {
+.cp-card,
+.cp-quest .portable-infobox.pi-type-Quest {
  float:right;
  width:32%;
  max-width:21em;
@@ -22,16 +23,17 @@
  line-height:1.42;
  overflow-wrap:anywhere;
 }
-.cp-name,.cp-sub { background:#153958; padding:.45em; font-weight:bold; text-align:center; }
-.cp-name { font-size:1.35em; }
-.cp-photo {
+.cp-name,.cp-sub,
+.cp-quest .pi-type-Quest .pi-title,.cp-quest .pi-type-Quest .pi-header { background:#153958; padding:.45em; font-weight:bold; text-align:center; }
+.cp-name,.cp-quest .pi-type-Quest .pi-title { font-size:1.35em; }
+.cp-photo,.cp-quest .pi-type-Quest .pi-image {
  background:radial-gradient(ellipse at center,#445167,#252f40);
  text-align:center;
  padding:.65em;
 }
 .cp-photo img { width:100%; height:16em; object-fit:contain; }
-.cp-row { display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
-.cp-row strong { color:#e0e5eb; }
+.cp-row,.cp-quest .pi-type-Quest .pi-data { display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
+.cp-row strong,.cp-quest .pi-type-Quest .pi-data-label { color:#e0e5eb; }
 
 /* Leave heading typography, ordinary link colour and game tooltips to their owners. */
 .cp-nav a:focus-visible {outline:2px solid #ffda69;outline-offset:2px}
@@ -50,18 +52,34 @@
 @media (max-width:760px) {
  .cp-nav {gap:.4em .85em}
  .cp-nav span {margin-left:0}
- .cp-reading .cp-card {float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
+ .cp-reading .cp-card,.article-study .cp-card,.cp-quest .portable-infobox.pi-type-Quest {float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
  .cp-reading .cp-photo img {max-height:9em}
 }
 
 .cp-letter .item-tooltip .item-tooltip-description {text-align:left;padding:.6em 1em}
-.cp-quest .portable-infobox.pi-type-Quest {width:32%;min-width:16em;max-width:21em}
-.cp-quest .pi-type-Quest .pi-image-thumbnail {height:16em;background:radial-gradient(ellipse at center,#445167,#252f40)}
-.cp-quest .erenshor-quest-foldout .mw-collapsible-text {color:#ffda69}
+
+/* The Quest data template supplies the fields, groups, links and fallback image. */
+.cp-quest .portable-infobox.pi-type-Quest {box-sizing:content-box;box-shadow:none}
+.cp-quest .pi-type-Quest .pi-group {border:0}
+.cp-quest .pi-type-Quest .pi-title,.cp-quest .pi-type-Quest .pi-header {
+ margin:0;border:0;line-height:inherit;font-family:inherit;color:inherit
+}
+.cp-quest .pi-type-Quest .pi-image {margin:0;border:0}
+.cp-quest .pi-type-Quest .pi-image .pi-image-thumbnail {
+ background:transparent;padding:0;width:auto;max-width:100%;height:auto;max-height:16em;object-fit:contain
+}
+.cp-quest .pi-type-Quest .pi-image .pi-caption,.article-study .cp-photo .caption {
+ font-size:.92em;margin:.4em 0 0;padding:0;color:#e3e5ee;font-style:normal
+}
+.cp-quest .pi-type-Quest .pi-data {grid-template-columns:34% minmax(0,1fr);border-bottom:0}
+.cp-quest .pi-type-Quest .pi-data .pi-data-value,.cp-quest .pi-type-Quest .pi-data .pi-data-label {
+ width:auto;min-width:0;margin:0;padding:0;font-size:inherit;line-height:inherit;overflow-wrap:anywhere
+}
+.cp-quest .pi-type-Quest .pi-data .pi-data-label {font-weight:bold}
+.cp-quest .pi-type-Quest .pi-header,.article-study .cp-sub {font-size:1.05em}
+.cp-quest .erenshor-quest-foldout .mw-collapsible-text {color:#ffd558}
 @media (max-width:760px) {
- .cp-quest .portable-infobox.pi-type-Quest {float:none;width:100%;min-width:0;max-width:none;margin:0 0 1em;overflow-wrap:anywhere}
- .cp-quest .pi-type-Quest .pi-image-thumbnail {height:9em}
- .cp-quest .pi-type-Quest .pi-data {display:grid;grid-template-columns:30% minmax(0,1fr);gap:.5em}
- .cp-quest .pi-type-Quest .pi-data .pi-data-value {width:auto;min-width:0;margin:0;padding:0}
- .cp-quest .pi-type-Quest .pi-data .pi-data-label {width:auto;min-width:0;margin:0}
+ .cp-quest .pi-type-Quest .pi-image .pi-image-thumbnail {max-height:9em}
+ .cp-quest .pi-type-Quest .pi-title,.article-study .cp-name {font-size:1.15em}
+ .cp-quest .pi-type-Quest .pi-data,.article-study .cp-row {padding:.5em}
 }

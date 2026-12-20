@@ -155,7 +155,8 @@ function questDrops(block) {
  if (more) block.append(last[0]);
 }
 
- const root = document.querySelector('#mw-content-text > .mw-parser-output');
+ const outputRoot = document.querySelector('#mw-content-text > .mw-parser-output');
+ const root = outputRoot.querySelector(':scope > .cp-quest') || outputRoot;
  const box = root.querySelector('aside.portable-infobox');
  const quest = box.classList.contains('pi-type-Quest');
  const make = (tag, cls, text) => {
@@ -186,7 +187,15 @@ function questDrops(block) {
  const body = make('div','study-body');
  const intro = fragment(lead);
  const overview = make('div','overview');
- overview.append(...intro.childNodes);
+ if (root !== outputRoot) {
+  // Retain the saved lead and any shortcuts ahead of the journal.
+  const journal = root.querySelector(':scope > .erenshor-quest-journal');
+  if (!journal) throw Error('Review quest lead boundary');
+  for (const paragraph of original) {
+   if (paragraph.compareDocumentPosition(journal) & Node.DOCUMENT_POSITION_FOLLOWING)
+    overview.append(paragraph);
+  }
+ } else overview.append(...intro.childNodes);
  const title = box.querySelector('.pi-title').textContent;
  if (quest) card.append(make('div','cp-name',title));
  else card.setAttribute('aria-label',title);
@@ -280,7 +289,7 @@ function questDrops(block) {
    if (/^Entry [0-9]+:$/.test(paragraph.textContent)) paragraph.classList.add('entry-title');
   }
  }
- if (quest && original.length) original[0].remove();
+ if (quest && root === outputRoot && original.length) original[0].remove();
  box.replaceWith(main);
  main.append(overview,card,body);
  card.append(facts);
@@ -401,7 +410,7 @@ function questDrops(block) {
  }
  if (steps.length) {
   steps.forEach((s,i)=>{ if (!s.id) s.id = 'Route_'+(i+1); });
-  if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
+  if (jump && root === outputRoot) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
  const sections = { Sources:'Sources', Quality:'Item quality', Uses:'Uses', Walkthrough:'Walkthrough', Quest_chain:'Quest chain', Notes:'Notes' };
  for (const section of body.querySelectorAll(Object.keys(sections).map(id=>'#'+id).join(','))) {
