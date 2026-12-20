@@ -25,7 +25,7 @@ function sharedRegion(region, make) {
 }
 
 // Preserve inline wiki links, including nested conditions, when separating rate and location.
-function catalogue(content, vendors, make) {
+function catalogue(content, vendors, make, portrait) {
  const more = content.querySelector('.item-more');
  const extra = more.querySelector('.mw-collapsible-content') || more;
  more.remove();
@@ -70,7 +70,7 @@ function catalogue(content, vendors, make) {
   sharedRegion(region,make);
   const info = make('div','person-info');
   info.append(who,region);
-  line.append(info);
+  line.append(portrait(who),info);
   if (rate) {
    const chance = make('div','rate');
    chance.append(make('strong','',rate[1]));
@@ -276,7 +276,8 @@ function catalogue(content, vendors, make) {
    const vendors = key==='Sold by';
    const content = rows.get(key);
    if (content.querySelector('.item-more')) {
-    acquisition.append(catalogue(content,vendors,make));
+    acquisition.append(catalogue(content,vendors,make,who=>
+     fragment(people[who.dataset.erenshorPage]).querySelector('.portrait')));
     continue;
    }
    const list = make('ul','people');
@@ -299,7 +300,24 @@ function catalogue(content, vendors, make) {
    acquisition.append(heading,list);
   }
   const other = rows.get('Obtained by using');
-  if (other) acquisition.append(make('h2','','From items'),other);
+  if (other) {
+   const heading = make('div','source-heading');
+   heading.append(make('h2','','From items'),make('span','','Chance per use'));
+   const list = make('ul','people');
+   for (const item of other.querySelectorAll('.erenshor-link--item')) {
+    const rate = item.nextSibling?.textContent.trim().match(/^\(([\d.]+%)\)$/);
+    if (!rate) throw Error('Review item source quantities');
+    const entry = make('li','person item-source');
+    const icon = item.querySelector('.erenshor-icon');
+    const slot = make('span','item-art');
+    icon.replaceWith(slot);
+    slot.append(icon);
+    entry.append(item,make('strong','rate',rate[1]));
+    list.append(entry);
+   }
+   if (!list.children.length) throw Error('No item sources');
+   acquisition.append(heading,list);
+  }
   if (!acquisition.children.length) acquisition.remove();
   else if (layout==='guide-first') body.prepend(acquisition);
 
@@ -314,10 +332,9 @@ function catalogue(content, vendors, make) {
   steps.forEach((s,i)=>{ if (!s.id) s.id = 'Route_'+(i+1); });
   if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
- for (const [id,label] of [['Sources','Sources'],['Quality','Item quality'],['Walkthrough','Walkthrough'],['Quest_chain','Quest chain'],['Notes','Notes']]) {
-
-
-  if (body.querySelector('#'+id)) nav.insertBefore(link(id,label),nav.querySelector('span'));
+ const sections = { Sources:'Sources', Quality:'Item quality', Walkthrough:'Walkthrough', Quest_chain:'Quest chain', Notes:'Notes' };
+ for (const section of body.querySelectorAll(Object.keys(sections).map(id=>'#'+id).join(','))) {
+  nav.insertBefore(link(section.id,sections[section.id]),nav.querySelector('span'));
  }
  if (compare==='pages' && layout==='reference-first') {
   const paragraph = steps[0].querySelector('.erenshor-quest-step-content > p');

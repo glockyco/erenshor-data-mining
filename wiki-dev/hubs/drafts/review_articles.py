@@ -53,16 +53,45 @@ def character_details(client, page, title):
         "aside [data-source=source] .erenshor-link--character, "
         "aside [data-source=vendorsource] .erenshor-link--character"
     )
-    if page.locator("aside .item-more").count():
-        return details
-    for name in anchors.evaluate_all("nodes => nodes.map(n => n.dataset.erenshorPage)"):
-        raw = client.get("/index.php/" + quote(name.replace(" ", "_")), params={"action": "raw"})
-        raw.raise_for_status()
-        fields = dict(line[1:].split("=", 1) for line in raw.text.splitlines() if line.startswith("|") and "=" in line)
-        zones = fields["zones"].replace("<br>", " · ")
-        render = fields.get("render")
-        photo = f"[[File:{render}|80x84px|link=|alt=]]" if render else ""
-        details[name] = parse(client, title, f'<div class="portrait">{photo}</div><div class="region">{zones}</div>')
+    names = sorted(set(anchors.evaluate_all("nodes => nodes.map(n => n.dataset.erenshorPage)")))
+    long_list = page.locator("aside .item-more").count()
+    for start in range(0, len(names), 40):
+        response = client.post(
+            "/api.php",
+            data={
+                "action": "query",
+                "prop": "revisions",
+                "rvprop": "content",
+                "rvslots": "main",
+                "format": "json",
+                "formatversion": 2,
+                "titles": "|".join(names[start : start + 40]),
+            },
+        )
+        response.raise_for_status()
+        titles = []
+        markup = []
+        for record in response.json()["query"]["pages"]:
+            name = record["title"]
+            text = record["revisions"][0]["slots"]["main"]["content"]
+            fields = dict(line[1:].split("=", 1) for line in text.splitlines() if line.startswith("|") and "=" in line)
+            if not fields.get("render"):
+                raise ValueError(f"Check character artwork for {name}")
+            photo = f"[[File:{fields['render']}|80x84px|link=|alt=]]"
+            zones = "" if long_list else fields["zones"].replace("<br>", " · ")
+            markup.append(f'<div class="portrait">{photo}</div><div class="region">{zones}</div>')
+            titles.append(name)
+        html = parse(client, title, "\n".join(markup))
+        nodes = page.evaluate(
+            """html=>{
+            const t=document.createElement('template');
+            t.innerHTML=html;
+            return [...t.content.querySelectorAll('.portrait')].map(img=>
+                '<div class="mw-parser-output">'+img.outerHTML+img.nextElementSibling.outerHTML+'</div>');
+        }""",
+            html,
+        )
+        details.update(zip(titles, nodes, strict=True))
     return details
 
 
@@ -153,6 +182,10 @@ def review(client, page, title, parts, path):
         )
         if abs(gap) > 1:
             raise ValueError(("Effect detached", gap))
+    for group in root.locator(".sources .people, .sources .conditions").all():
+        rows = group.locator("li")
+        expect(group.locator("li img")).not_to_have_count(0)
+        expect(group.locator(".portrait img, .item-source img")).to_have_count(rows.count())
     ref = root.locator(".reference")
     if ref.count() and ref.get_attribute("open") is None:
         ref.locator("summary").click()
