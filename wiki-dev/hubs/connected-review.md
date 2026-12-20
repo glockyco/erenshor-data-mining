@@ -2,6 +2,8 @@
 
 Build 27322019, wiki-dev only. Run the scripts below from the repository root in the project environment. Keep private snapshots and browser images outside Git.
 
+The [full article gallery](drafts/README.md) supersedes the earlier excerpt previews for item and quest design. Keep the source checks below for migration.
+
 ## Reader checks
 
 - Run `python wiki-dev/check_profiles.py`. The 14 pilots include nine single locators, four sets of area maps and one placed vendor. Narrow viewports now check individual words in spawn headings. A table can fit the viewport while splitting a label.
