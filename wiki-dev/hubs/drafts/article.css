@@ -1,0 +1,50 @@
+.article-study {display:flow-root;line-height:1.55;overflow-wrap:anywhere}
+.article-study .cp-photo img {max-height:16em;width:auto;max-width:100%;height:auto}
+.article-study .cp-photo {padding:.8em}
+.article-study .caption {font-size:.92em;margin-top:.4em;color:#e3e5ee}
+.article-study .cp-row {grid-template-columns:34% minmax(0,1fr)}
+.article-study .values {min-width:0}
+.article-study .values .erenshor-link {white-space:normal}
+.article-study .cp-sub {font-size:1.05em}
+.article-study .cp-card .erenshor-icon {vertical-align:middle}
+.article-study .overview {margin:0 0 1.15em}
+.article-study .overview p {margin-top:0}
+.article-study .overview>a {display:inline-block;margin:.35em 0;font-weight:bold}
+.article-study .cp-card {float:right;width:32%;min-width:16em;max-width:21em;margin:0 0 1.2em 1.6em}
+.article-study .overview,.article-study .study-body {display:flow-root}
+.article-study .overview {float:left;width:calc(68% - 1.9em)}
+.article-study .study-body {clear:left}
+.article-study h2 {clear:none;margin:.9em 0 .45em}
+.article-study .cp-row strong {font-weight:bold}
+.article-study .sources .cp-row,.article-study .progress .cp-row {grid-template-columns:26% minmax(0,1fr);padding:.55em 0;border-color:#554e3e}
+.article-study .game {--erenshor-tooltip-width:100%;margin:.3em 0 1em}
+.article-study .game .item-tooltip,.article-study .game .item-tooltip-quality-set {max-width:100%;margin-inline:0}
+.article-study .game .item-tooltip {width:100%}
+.article-study .game .erenshor-quality-tablist {gap:3px}
+.article-study .game .erenshor-quality-tablist button {background:#172531;border:1px solid #625840;color:#ffda69;font-family:inherit}
+.article-study .game .erenshor-quality-tablist button[aria-selected=true] {background:#153958;border-color:#d6ad56;color:white}
+.article-study .erenshor-quest-step {padding:.85em 0;border-color:#544c39}
+.article-study .erenshor-quest-step-title {font-size:1.07em}
+.article-study .erenshor-quest-journal {margin:.85em 0;padding-left:.9em}
+.article-study .erenshor-quest-chain {margin:0}
+.article-study .common {display:flex;flex-wrap:wrap;gap:.45em 1em;padding:.5em 0 .75em}
+.article-study .recipe {display:grid;grid-template-columns:1fr 1fr;gap:1em;align-items:center;padding:.5em 0;border-top:1px solid #554e3e}
+.article-study summary {cursor:pointer;color:#ffda69;padding:.5em;font-weight:bold}
+.article-study [id] {scroll-margin-top:4em}
+.cp-nav {margin:.6em 0 1.2em}
+@media (max-width:1000px){
+ .article-study .cp-card {min-width:0;width:34%;margin-left:1em}
+ .article-study .overview {width:calc(66% - 1.3em)}
+}
+@media (max-width:760px){
+ .article-study .cp-card,.article-study .overview {float:none;width:auto;max-width:none;min-width:0;margin:0 0 1em}
+ .article-study .cp-photo img {max-height:9em}
+ .article-study .cp-photo {padding:.5em}
+ .article-study .cp-name {font-size:1.15em}
+ .article-study .game .erenshor-quality-tablist {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .article-study .game .erenshor-quality-tablist button {white-space:normal;padding:.4em .1em}
+ .article-study .cp-row {padding:.5em}
+ .cp-nav {gap:.4em .85em}
+ .article-study .values {overflow-wrap:anywhere}
+}
+.article-study .related {border-top:1px solid #554e3e;padding:.7em 0;margin-top:1.25em;font-weight:bold}
