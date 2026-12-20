@@ -203,6 +203,24 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
             expect(area.locator("..").locator(".cp-site-count")).to_have_text(
                 "· 1 spawn point" if count == 1 else f"· {count} spawn points"
             )
+            if count > 20:
+                toggle = area.locator("..").locator(".cp-magnify")
+                toggle.press("Enter")
+                expect(toggle).to_have_attribute("aria-expanded", "true")
+                expect(area.locator(".cp-canvas .cp-pin")).to_have_count(count)
+                assert area.evaluate("""a => {
+                    const view = a.getBoundingClientRect();
+                    return a.scrollWidth > a.clientWidth && [...a.querySelectorAll('.cp-pin')].some(pin=>{
+                        const r = pin.getBoundingClientRect();
+                        return r.left >= view.left && r.right <= view.right &&
+                            r.top >= view.top && r.bottom <= view.bottom;
+                    });
+                }""")
+                area.focus()
+                area.press("ArrowRight")
+                toggle.click()
+                expect(area.locator(":scope > .cp-pin")).to_have_count(count)
+                expect(toggle).to_have_attribute("aria-expanded", "false")
             target = area.locator("a").get_attribute("href")
             assert target and top and target.startswith(top + "&x=")
             query = parse_qs(urlsplit(target).query)

@@ -37,9 +37,9 @@
 .cp-standing { padding:.55em .85em; }
 .cp-map { position:relative; margin:.75em .75em 0; }
 .cp-map img,.cp-area img,.cp-scene img { display:block; width:100%; height:auto; }
-.cp-map b,.cp-area b,.cp-area > .cp-pin,.cp-map > .cp-pin { position:absolute; pointer-events:none; }
+.cp-map b,.cp-area b,.cp-area .cp-pin,.cp-map > .cp-pin { position:absolute; pointer-events:none; }
 .cp-map b,.cp-area b { right:.25em; top:.25em; background:#171816; padding:.1em .5em; border-radius:1em; color:#ffe19b; }
-.cp-area > .cp-pin,.cp-map > .cp-pin { width:12px; height:12px; transform:translate(-50%,-50%); border:2px solid white; box-shadow:0 0 0 3px #171816; border-radius:50%; background:#ffda69; }
+.cp-area .cp-pin,.cp-map > .cp-pin { width:12px; height:12px; transform:translate(-50%,-50%); border:2px solid white; box-shadow:0 0 0 3px #171816; border-radius:50%; background:#ffda69; }
 .cp-caption { text-align:center; padding:.35em; }
 .cp-tabs { display:flex; justify-content:center; gap:1.4em; }
 .cp-tabs button,.cp-fold { cursor:pointer; padding:.65em .2em; font:inherit; border:0; color:#ffda69; background:transparent; }
@@ -109,7 +109,7 @@
 
 .cp-areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:1em; margin:1em 0; }
 .cp-area { position:relative; border:1px solid #816933; margin-bottom:.35em; }
-.cp-area > .cp-pin { box-sizing:border-box; width:clamp(5px,2%,8px); height:clamp(5px,2%,8px); border-width:1px; box-shadow:0 0 0 1px #171816; }
+.cp-area .cp-pin { box-sizing:border-box; width:clamp(5px,2%,8px); height:clamp(5px,2%,8px); border-width:1px; box-shadow:0 0 0 1px #171816; }
 
 @media (max-width: 560px) {
  .cp-profile .cp-shop table.cp-unlocks,
@@ -141,5 +141,11 @@
 
 }
 
-.cp-area.cp-dense > .cp-pin { width:5px; height:5px; }
+.cp-area.cp-dense .cp-pin { width:5px; height:5px; }
 .cp-site-count { font-size:.92em; color:#d5cdbc; }
+
+.cp-magnify { display:block; margin:0 0 .35em auto; padding:.35em .1em; background:transparent; color:#ffda69; font:inherit; border:0; cursor:pointer; }
+.cp-magnify:hover,.cp-magnify:focus { text-decoration:underline; }
+.cp-dense[tabindex] { overflow:auto; max-height:55vh; }
+.cp-canvas { position:relative; width:900px; }
+.cp-dense[tabindex]:focus { outline:2px solid #ffda69; }

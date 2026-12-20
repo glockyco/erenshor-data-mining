@@ -41,3 +41,7 @@ These are leads from the scene export and scouting frames. Confirm access in pla
 Run `python wiki-dev/hubs/drafts/render_drafts.py OUTPUT_DIRECTORY` to parse the examples in wiki-dev and capture article excerpts at 1440 and 390 pixels. The browser replaces the article in memory. No edit requests are sent.
 
 Review the sources and uses together for blood and wax. Compare the key with the letter, where the full text matters. Keep all equipment qualities accessible beyond the standard hatchet preview. Compare a hidden start, an alternate completion and a two-brazier encounter. These excerpts are layout studies. Preserve existing walkthroughs, optional dialogue, spoiler controls, quest chains, map links, prices and reward conditions before any replacement. The next comparison needs a genuinely branching quest and raid access.
+
+### Dense spawn maps
+
+Maps with more than 20 sites now offer Enlarge map in wiki-dev. The native scroll region opens on the pin-centred view containing the most sites, keeps the map link, and supports keyboard navigation. Fit map restores the overview. Without script, the original map and site count remain. At 320px in Chromium and WebKit the 87-site Brake map had 54 pins within seven pixels of another in the overview and 22 in the enlarged view. This measure includes the outline. Nearby sites can still coincide. Never jitter their coordinates. Ground detail is limited by the 600px thumbnail.
