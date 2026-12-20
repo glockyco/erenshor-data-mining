@@ -492,6 +492,9 @@
   }
   const results = document.createElement( 'div' );
   results.className = 'jr-results';
+  const columns = root.querySelector( '.jr-columns' );
+  if ( columns ) results.append( columns.cloneNode( true ) );
+  results.hidden = true;
   areas.after( results );
   // Each quest owns one card. Other zones provide a link and local directions
   // even without scripting. Keep a fixed home for legacy fragment navigation.
@@ -668,6 +671,7 @@
     panel.hidden = before === total || words.length > 0;
    }
    const hits = Array.from( matches.values() ).sort( ( a, b ) => a.score - b.score );
+   results.hidden = !hits.length;
    if ( words.length ) total = hits.length;
    for ( const { entry, reason } of hits ) {
     show( entry, true );

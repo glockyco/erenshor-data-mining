@@ -184,10 +184,11 @@ local function rewards(variant, completion, concise)
 		table.insert(text, tostring(gold) .. " gold")
 	end
 	if ref then
-		table.insert(
-			text,
-			concise and qty == 1 and entity("item", ref, true) or item(ref, qty, concise)
-		)
+		local prize = concise and qty == 1 and entity("item", ref, true) or item(ref, qty, concise)
+		if concise and #text > 0 then
+			return prize .. ' <span class="jr-pay">' .. table.concat(text, ", ") .. "</span>"
+		end
+		table.insert(text, prize)
 	end
 	return #text > 0 and table.concat(text, ", ")
 		or (concise and "—" or "No experience, gold, or item reward.")
@@ -617,13 +618,14 @@ local function journalRow(parent, entry, data, following)
 	local art = row:tag("div"):addClass("jr-art")
 	local info = row:tag("div"):addClass("jr-info")
 	local title = info:tag("div"):addClass("jr-name")
+	local task = row:tag("div"):addClass("jr-task")
 	if entry.context ~= "" then
 		info:tag("div"):addClass("jr-context"):wikitext(Format.escape(entry.context))
 	end
 	if entry.rune then
 		title:wikitext(Format.escape(Link.resolve("quest", { stablekey = key }).text))
 		art:wikitext("[[File:Quests.png|60px|link=|alt=]]")
-		info:tag("div"):addClass("jr-action"):wikitext("Activate with [[" .. entry.rune .. "]]")
+		task:tag("div"):addClass("jr-action"):wikitext("Activate with [[" .. entry.rune .. "]]")
 
 		return
 	end
@@ -713,11 +715,11 @@ local function journalRow(parent, entry, data, following)
 		end
 	end
 	art:wikitext("[[File:" .. (image or "Quests.png") .. "|110px|link=|alt=]]")
-	info:tag("div")
+	task:tag("div")
 		:addClass("jr-action")
 		:wikitext(#starts > 0 and table.concat(starts, " or ") or fallback)
 	if #needs > 0 then
-		info:tag("div"):addClass("jr-needs"):wikitext("Bring " .. table.concat(needs, " or "))
+		task:tag("div"):addClass("jr-needs"):wikitext("Bring " .. table.concat(needs, " or "))
 	end
 	if following then
 		local links = {}
@@ -728,14 +730,20 @@ local function journalRow(parent, entry, data, following)
 			:addClass("jr-next")
 			:wikitext("Can start → " .. table.concat(links, " or "))
 	end
-	if #unlocks > 0 then
-		row:attr("data-unlock", "yes")
-		info:tag("div")
-			:addClass("jr-unlock")
-			:wikitext("Vendor unlock · " .. table.concat(unlocks, " or "))
-	end
-	if #outcomes > 0 and outcomes[1] ~= "—" then
-		row:tag("div"):addClass("jr-reward"):wikitext(table.concat(outcomes, "<br>or "))
+	local hasReward = #outcomes > 0 and outcomes[1] ~= "—"
+	if hasReward or #unlocks > 0 then
+		local benefits = row:tag("div"):addClass("jr-benefits")
+		benefits:tag("span"):addClass("jr-label"):wikitext("Rewards")
+		if hasReward then
+			benefits:tag("div"):addClass("jr-reward"):wikitext(table.concat(outcomes, "<br>or "))
+		end
+		if #unlocks > 0 then
+			row:attr("data-unlock", "yes")
+			benefits
+				:tag("div")
+				:addClass("jr-unlock")
+				:wikitext("Vendor unlock · " .. table.concat(unlocks, " or "))
+		end
 	end
 	return repeats
 end
@@ -977,6 +985,10 @@ function p.journal(frame)
 					:tag("span")
 					:addClass("jr-scene")
 					:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
+			end
+			local columns = panel:tag("div"):addClass("jr-columns")
+			for _, label in ipairs({ "Quest", "Getting started", "Rewards" }) do
+				columns:tag("strong"):wikitext(label)
 			end
 			local count = 0
 			for _, entry in ipairs(group.entries) do
