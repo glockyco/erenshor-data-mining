@@ -47,23 +47,23 @@
  .article-study .values {overflow-wrap:anywhere}
 }
 .article-study .related {border-top:1px solid #554e3e;padding:.7em 0;margin-top:1.25em;font-weight:bold}
-.item-article .people, .recipes ul {list-style:none;margin:0;padding:0}
-.item-article .person,.item-article .source-line {display:flex;align-items:center;gap:.85em;margin:0;padding:.6em 0;border-bottom:1px solid #494636}
-.item-article .portrait {flex:none;width:3.4em;text-align:center;background:radial-gradient(ellipse,#414854,transparent 71%)}
-.item-article .portrait img {width:100%;height:3.8em;object-fit:contain}
-.item-article .person-info {flex:1;min-width:0;font-weight:bold}
-.item-article .region {font-size:.92em;font-weight:400;margin-top:.18em}
-.item-article .region a {color:#dfd8c6}
-.item-article .portrait p,.item-article .region p,.item-article .item-quality-guide p {margin:0}
-.item-article .rate {font-variant-numeric:tabular-nums}
+.article-study .people, .recipes ul {list-style:none;margin:0;padding:0}
+.article-study .person,.item-article .source-line {display:flex;align-items:center;gap:.85em;margin:0;padding:.6em 0;border-bottom:1px solid #494636}
+.article-study .portrait {flex:none;width:3.4em;text-align:center;background:radial-gradient(ellipse,#414854,transparent 71%)}
+.article-study .portrait img {width:100%;height:3.8em;object-fit:contain}
+.article-study .person-info {flex:1;min-width:0;font-weight:bold}
+.article-study .region {font-size:.92em;font-weight:400;margin-top:.18em}
+.article-study .region a {color:#dfd8c6}
+.article-study .portrait p,.article-study .region p,.item-article .item-quality-guide p {margin:0}
+.article-study .rate {font-variant-numeric:tabular-nums}
 .item-article .trade {display:grid;grid-template-columns:repeat(2,1fr)}
 .item-article .trade .cp-row {display:block;text-align:center;padding:.5em .1em}
 .item-article .trade .cp-row+div {border-left:1px solid #35414b}
 .item-article .trade .values {color:#ffe49e;font-variant-numeric:tabular-nums}
 .item-article .auction {padding:.7em .9em;border-top:1px solid #35414b;font-size:.95em}
-.item-article .source-heading,.item-article .equipment-title {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35em 1em;margin:1.2em 0 .45em;border-bottom:1px solid #816933;padding-bottom:.32em}
-.item-article .source-heading h2,.item-article .equipment-title h2 {border:0;margin:0;padding:0}
-.item-article .source-heading span {font-size:.88em;color:#d9d3c7}
+.article-study .source-heading,.item-article .equipment-title {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35em 1em;margin:1.2em 0 .45em;border-bottom:1px solid #816933;padding-bottom:.32em}
+.article-study .source-heading h2,.item-article .equipment-title h2 {border:0;margin:0;padding:0}
+.article-study .source-heading span {font-size:.88em;color:#d9d3c7}
 .item-article .equipment-title .item-quality-guide {margin:0;font-size:.9em}
 .item-article .sources:first-child .source-heading:first-child,.item-article .game:first-child .equipment-title {margin-top:0}
 .item-article .sources {margin-bottom:1.65em}
@@ -143,3 +143,11 @@
 .item-article .source-line .region .erenshor-link:not(.erenshor-link--zone) a {color:#ffd558}
 .item-article .global-rule {margin:.75em 0;color:#e3ddcf}
 .item-article .catalogue summary {font-weight:normal}
+
+.article-study .erenshor-quest-sources .source-heading {margin-top:.55em}
+.article-study .erenshor-quest-sources .person {padding:.35em 0}
+.article-study .erenshor-quest-sources .portrait {width:2.6em}
+.article-study .erenshor-quest-sources .portrait img {height:3em}
+.article-study .erenshor-quest-sources > a {display:inline-block;margin-top:.5em}
+.article-study .erenshor-quest-foldout .mw-collapsible-toggle a {color:#ffd558}
+.article-study .ingredients-title {margin-top:.9em}

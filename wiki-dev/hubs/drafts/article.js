@@ -1,4 +1,4 @@
-({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs }) => {
+({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection }) => {
 
 // Factor shared gates only when both branches have the same location and condition.
 function sharedRegion(region, make) {
@@ -96,6 +96,49 @@ function catalogue(content, vendors, make, portrait) {
   group.append(details);
  }
  return group;
+}
+
+function personRow(art, who, region, chance) {
+ const entry = make('li','person');
+ const info = make('div','person-info');
+ info.append(who,region);
+ entry.append(art,info);
+ if (chance) entry.append(make('strong','rate',chance));
+ return entry;
+}
+
+// Only homogeneous, unconditional drops are comparable. Leave mixed or qualified prose intact.
+function questDrops(block) {
+ const lines = [[]];
+ for (const n of block.childNodes) {
+  if (n.nodeName==='BR') lines.push([]);
+  else lines.at(-1).push(n);
+ }
+ const last = lines.at(-1);
+ const more = last.length===1 && last[0].matches?.('a') && last[0].textContent==='See all sources';
+ if (more) lines.pop();
+ if (!lines.length) return;
+ const drops = [];
+ for (const line of lines) {
+  const [who,preposition,zone,text] = line;
+  if (line.length!==4 || !who.matches?.('.erenshor-link--character') ||
+      preposition.textContent!==' in ' || !zone.matches?.('.erenshor-link--zone')) return;
+  const rate = text.textContent.match(/^ drops it \(([0-9]+(?:\.[0-9]+)?%)\)$/);
+  if (!rate) return;
+  drops.push({who,zone,rate:rate[1]});
+ }
+ const list = make('ul','people');
+ for (const {who,zone,rate} of drops) {
+  const region = make('div','region');
+  region.append(zone);
+  const art = fragment(people[who.dataset.erenshorPage]).querySelector('.portrait');
+  list.append(personRow(art,who,region,rate));
+ }
+ rankSources(list);
+ const header = make('div','source-heading');
+ header.append(make('strong','','Dropped by'),make('span','','Chance per kill'));
+ block.replaceChildren(header,list);
+ if (more) block.append(last[0]);
 }
 
  const root = document.querySelector('#mw-content-text > .mw-parser-output');
@@ -291,14 +334,9 @@ function catalogue(content, vendors, make, portrait) {
    for (const person of rows.get(key).querySelectorAll('.erenshor-link--character')) {
     const name = person.dataset.erenshorPage;
     const profile = fragment(people[name]);
-    const entry = make('li','person');
-    const info = make('div','person-info');
     const chance = person.nextSibling?.textContent.match(/\(([\d.]+%)\)/);
     if (!vendors && !chance) throw Error('Missing drop chance for '+name);
-    info.append(person,profile.querySelector('.region'));
-    entry.append(profile.querySelector('.portrait'),info);
-    if (chance) entry.append(make('strong','rate',chance[1]));
-    list.append(entry);
+    list.append(personRow(profile.querySelector('.portrait'),person,profile.querySelector('.region'),chance?.[1]));
    }
    if (!vendors) rankSources(list);
    if (!list.children.length) throw Error('Missing sources for '+title);
@@ -450,6 +488,17 @@ function catalogue(content, vendors, make, portrait) {
 
  }
  if (quest) {
+  for (const block of body.querySelectorAll('.erenshor-quest-sources')) questDrops(block);
+  if (collection) {
+   const titles = steps.map(step=>step.querySelector('.erenshor-quest-step-title > span:first-child'));
+   if (titles.length!==collection.length+2) throw Error('Review collection steps');
+   for (const [i,name] of collection.entries()) {
+    if (!titles[i+1].textContent.endsWith(name)) throw Error('Check ingredient '+name);
+    titles[i+1].textContent=name;
+   }
+   steps[1].before(make('h3','ingredients-title','2. Gather the ingredients'));
+   titles.at(-1).textContent=titles.at(-1).textContent.replace(/^\d+\. /,'3. ');
+  }
   const journals=[...body.querySelectorAll('.erenshor-quest-journal')];
   if (journals.length>1) {
    const details=make('details','entries');
@@ -461,6 +510,13 @@ function catalogue(content, vendors, make, portrait) {
  if (related.children.length) body.append(related);
  if (quest && matchMedia('(max-width:760px)').matches) {
   const info=make('details','reference');
+  for (const key of ['Repeatable','Experience','Gold','Items']) {
+   const row = rows.get(key)?.parentElement;
+   if (row && facts.contains(row)) card.append(row);
+  }
+  for (const heading of facts.querySelectorAll('.cp-sub')) {
+   if (!heading.nextElementSibling?.matches('.cp-row')) heading.remove();
+  }
   info.append(make('summary','','Quest details'));
   info.append(facts);
   card.append(info);

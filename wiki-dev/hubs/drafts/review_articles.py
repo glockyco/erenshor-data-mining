@@ -52,10 +52,11 @@ def character_details(client, page, title):
     details = {}
     anchors = page.locator(
         "aside [data-source=source] .erenshor-link--character, "
-        "aside [data-source=vendorsource] .erenshor-link--character"
+        "aside [data-source=vendorsource] .erenshor-link--character, "
+        ".erenshor-quest-sources .erenshor-link--character"
     )
     names = sorted(set(anchors.evaluate_all("nodes => nodes.map(n => n.dataset.erenshorPage)")))
-    long_list = page.locator("aside .item-more").count()
+    long_list = page.locator("aside .item-more, .erenshor-quest-sources").count()
     for start in range(0, len(names), 40):
         response = client.post(
             "/api.php",
@@ -185,7 +186,7 @@ def review(client, page, title, parts, path):
         )
         if abs(gap) > 1:
             raise ValueError(("Effect detached", gap))
-    for group in root.locator(".sources .people, .sources .conditions").all():
+    for group in root.locator(".article-study .people, .sources .conditions").all():
         rates = group.locator("strong.rate, .rate strong").all_text_contents()
         chances = [float(rate.removesuffix("%")) for rate in rates]
         if chances != sorted(chances, reverse=True):
