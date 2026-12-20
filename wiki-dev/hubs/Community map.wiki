@@ -1,7 +1,4 @@
-<includeonly><div class="zg-atlas" id="{{{anchor|Community_map}}}">
-[[File:{{{file}}}|160x132px|link=File:{{{file}}}|alt=Open the community map of {{PAGENAME}}]]
-<div>'''[[:File:{{{file}}}|{{{title}}}]]'''<small>{{{detail}}}</small></div>
-</div></includeonly><noinclude>
-Use once after Zone landmarks inside zg-chart when an existing community map adds something useful. Link to the file page so readers can see the full image and its credits. Describe what this particular map shows. Mention a different orientation or key if it could confuse readers. Preserve existing bookmarks with anchor.
+<includeonly><span class="zg-atlas" id="{{{anchor|Community_map}}}" title="{{{detail}}}">[[:File:{{{file}}}|{{{title}}}]]</span></includeonly><noinclude>
+Use in the community parameter of Zone overview. The file page provides the full image and its credits. Retain the original bookmark and describe the map’s own key in detail.
 <pre>{{Community map|file=LostCellarMap.jpg|title=Community floor plan|detail=Stairs and archways on both floors. Letters mark bosses.|anchor=Dungeon_Map}}</pre>
 </noinclude>

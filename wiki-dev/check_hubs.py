@@ -87,12 +87,11 @@ def layout(page: Page, title: str) -> None:
                 expect(item.locator("img")).to_have_count(1)
                 expect(item.locator(":scope > a")).to_have_attribute("title", target)
         if title in {"Hidden_Hills", "The_Bonepits", "Stowaway's_Step", "Faerie's_Brake", "Lost_Cellar"}:
-            atlas = root.locator(".zg-chart .zg-atlas")
-            expect(atlas.locator("img")).to_have_count(1)
-            expect(atlas.locator("small")).not_to_be_empty()
-            links = atlas.locator("a").evaluate_all("nodes => nodes.map(a => a.href)")
-            if len(links) != 2 or links[0] != links[1] or "File:" not in links[0]:
-                raise AssertionError(f"Check community map links on {title}: {links}")
+            atlas = root.locator(".zg-nav .zg-maps .zg-atlas")
+            expect(atlas).to_be_visible()
+            expect(atlas).to_have_attribute("title", re.compile(".+"))
+            expect(atlas.locator("a")).to_have_attribute("href", re.compile(r"/File:"))
+            expect(root.locator(".zg-chart .zg-atlas")).to_have_count(0)
         expect(root.locator(".zg-voice small")).to_have_count(
             int(title not in {"Glowmere_Grotto", "Plane_of_the_Willow"})
         )
@@ -106,7 +105,7 @@ def layout(page: Page, title: str) -> None:
         photos = root.locator('.zone-shots a[href*="File:"] img')
         expect(root.locator(".zone-shots > div[id]")).to_have_count(n)
         if title in {"Blacksalt_Strand", "Lost_Cellar"}:
-            expect(root.locator(".zg-chart img:not(.lm-map img, .zg-atlas img)")).to_have_count(0)
+            expect(root.locator(".zg-chart img:not(.lm-map img)")).to_have_count(0)
         if title == "Blacksalt_Strand":
             for who in ("Brice", "Cyndreela"):
                 expect(root.locator(f"#Stone_house #The_Corpse_of_{who}_Mathers a")).to_have_count(1)

@@ -2,6 +2,7 @@ __NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
 <div class="zone-photos">
 {{Zone overview
+|community={{Community map|file=Stowaways Step.jpg|title=Community island map|detail=Follow the roads from the pier through the village to the cliffs.}}
 |scene=Stowaway
 |alt=The lighthouse and docks at dusk
 |summary='''Stowaway's Step''' is the island where new players arrive aboard a cargo ship. Above the [[Docks|docks]], a road climbs past the gate to '''[[Wickliff]]''', a village full of people who meant to be somewhere else.
@@ -15,7 +16,6 @@ __NOTOC__
 <div id="Gallery" class="zg-guide">
 <div id="Zone_Map" class="zg-chart">
 {{Zone landmarks|Stowaway}}
-{{Community map|file=Stowaways Step.jpg|title=Community island map|detail=Follow the roads from the pier through the village to the cliffs.}}
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-island">

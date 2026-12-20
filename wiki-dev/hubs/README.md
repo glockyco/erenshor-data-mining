@@ -141,7 +141,7 @@ Keep the map column for the map, key and related map links. For a short list alo
 
 Read the encounter section in one pass. If a sentence only explains what a player can already see on the nameplate or in the photograph, cut it. Keep visual descriptions in alt text. A short direction, a shared spawn or the connection between two drops often answers the actual question. Let the individual article carry the full loot table. Check named places against [scene objects and written sources](zone-sources.md#checking-scene-objects-on-build-27322019).
 
-Use `Template:Community map` inside zg-chart after Zone landmarks when the original map adds a useful perspective. Preserve its anchor, identify the map’s own key and check both the thumbnail and title against the original file page.
+Pass `Template:Community map` as `community` in Zone overview when the original map adds a useful perspective. Preserve its anchor, identify the map’s own key and check the navigation link against the original file page.
 
 ### Check the links a reader will need
 
