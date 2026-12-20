@@ -2,6 +2,12 @@
 
 Local review on build 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
+## Journal release rehearsal
+
+The installed Steam public build is 27450925. Keep the 27322019 baseline until a clean extraction, validation and comparison of the Journal inputs succeed. A partial texture export cannot qualify a build. Track game changes separately from the reader interface.
+
+The new read-only inventory reproduces the nine changes against Quests revision 69217. Rehearse on an isolated wiki with the public modules, served images and runtime tooltip dependencies. Verify the complete file set, rendered rows, navigation, host budgets and recovery before handing off a private review package. Leave publication and any public file changes for a separate decision.
+
 ## Release and design in parallel
 
 **First release candidate**. Freeze one useful, reversible reading path before widening coverage. Start with the Quest Journal and return navigation on existing quest articles. Inventory its modules, generated data, shared link and tooltip prerequisites, styles, assets and gadget registration against public revisions. If a dependency is shared, compare existing consumers and preserve unrelated registrations. Stage dependencies first, then the directory, then return links. Keep the homepage, new article layouts, unreviewed scenes and contributor guides outside this batch.
