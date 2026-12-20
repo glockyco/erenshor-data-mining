@@ -1,0 +1,86 @@
+.cp-nav {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:.4em 1.25em;
+ border-bottom:1px solid #816933;
+ padding:.35em 0 .75em;
+ margin-bottom:1.15em;
+ font-weight:bold;
+ font-size:.94em;
+}
+.cp-nav span { margin-left:auto; }
+.cp-card {
+ float:right;
+ width:32%;
+ max-width:21em;
+ min-width:16em;
+ margin:0 0 1.5em 2em;
+ background:#172531;
+ border:1px solid #947633;
+ font-size:.94em;
+ line-height:1.42;
+ overflow-wrap:anywhere;
+}
+.cp-name,.cp-sub { background:#153958; padding:.45em; font-weight:bold; text-align:center; }
+.cp-name { font-size:1.35em; }
+.cp-photo {
+ background:radial-gradient(ellipse at center,#445167,#252f40);
+ text-align:center;
+ padding:.65em;
+}
+.cp-photo img { width:100%; height:16em; object-fit:contain; }
+.cp-row { display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
+.cp-row strong { color:#e0e5eb; }
+.cp-res { display:grid; grid-template-columns:1fr 1fr; }
+.cp-res .cp-row { display:flex; flex-wrap:wrap; justify-content:space-between; font-size:.9em; }
+.cp-standing { padding:.55em .85em; }
+.cp-map { position:relative; margin:.75em .75em 0; }
+.cp-map img,.cp-scene img { display:block; width:100%; height:auto; }
+.cp-map b,.cp-map > .cp-pin { position:absolute; pointer-events:none; }
+.cp-map b { right:.25em; top:.25em; background:#171816; padding:.1em .5em; border-radius:1em; color:#ffe19b; }
+.cp-map > .cp-pin { width:12px; height:12px; transform:translate(-50%,-50%); border:2px solid white; box-shadow:0 0 0 3px #171816; border-radius:50%; background:#ffda69; }
+.cp-caption { text-align:center; padding:.35em; }
+.cp-tabs { display:flex; justify-content:center; gap:1.4em; }
+.cp-tabs button,.cp-fold { cursor:pointer; padding:.65em .2em; font:inherit; border:0; color:#ffda69; background:transparent; }
+.cp-tabs button[aria-pressed="true"] { color:white; box-shadow:inset 0 -3px #ffda69; }
+.cp-fold { width:100%; display:none; }
+.cp-profile .cp-body { display:flow-root; overflow-wrap:anywhere; }
+.cp-profile .cp-body h2,.cp-profile .cp-body h3 { clear:none; }
+.cp-profile .cp-body h2,.cp-profile .cp-loot h2 { margin:1.15em 0 .5em; }
+.cp-profile .cp-body p:first-child { margin-top:0; font-size:1.07em; }
+.cp-scene { margin:1em 0; }
+.cp-scene small { display:block; margin-top:.4em; color:#dfd7c8; }
+.cp-label { font-weight:bold; color:#a3d8c8; margin-top:1em; }
+.cp-quote { border-left:2px solid #957d46; padding:.25em 0 .25em .9em; margin:.35em 0; }
+.cp-start { font-size:.92em; margin-left:1em; }
+.cp-profile table.wikitable { width:100%; background:transparent; border:0; margin:.8em 0; color:inherit; }
+.cp-profile table.wikitable > * > tr > th,.cp-profile table.wikitable > * > tr > td {
+ padding:.52em .55em;
+ border:0;
+ border-bottom:1px solid #554d3e;
+ text-align:left;
+ background:transparent;
+ overflow-wrap:anywhere;
+}
+.cp-profile table.wikitable > * > tr > th { background-color:#ffffff0b; border-bottom-color:#977c3b; }
+.cp-profile table.sortable > * > tr > th { padding-right:22px; }
+.cp-profile .cp-loot { clear:both; }
+.cp-profile .cp-loot table.wikitable tr > :last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.cp-bottom { clear:both; border-top:1px solid #816933; padding:.85em 0; margin:1.5em 0 0; }
+.cp-profile .cp-compact { margin-bottom:1em; }
+.cp-compact .cp-group { display:grid; grid-template-columns:5em 1fr; gap:1em; border-bottom:1px solid #554d3e; padding:.65em .25em; }
+.cp-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:.55em; }
+@media (max-width: 900px) {
+ .cp-profile .cp-card { float:none; width:auto; min-width:0; max-width:none; margin:1em 0; }
+ .cp-nav span { margin-left:0; }
+ .cp-card .cp-photo img { height:11em; }
+ .cp-fold { display:block; }
+ .cp-card .cp-extra.cp-closed { display:none; }
+ .cp-map { max-width:24em; margin:.75em auto 0; }
+ .cp-profile table.wikitable { font-size:.92em; }
+ .cp-profile table.wikitable > * > tr > td { padding:.48em .28em; }
+ .cp-compact .cp-group { grid-template-columns:3.6em 1fr; gap:.4em; }
+}
+.cp-profile .cp-hidden { display:none; }
+.cp-profile .cp-switch { background:transparent; color:#ffda69; border:0; padding:.4em 0; cursor:pointer; font:inherit; text-decoration:underline; }
