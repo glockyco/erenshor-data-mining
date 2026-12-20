@@ -17,7 +17,14 @@ from erenshor.infrastructure.database.repositories.characters import CharacterRe
 PROBE = """
 function p.inspectMaps()
     local results = {}
+    assert(p.map({args={zone="A & B"}}) == "[https://erenshor.compendiums.org/map?sel=zone%3AA+%26+B Map]")
+    assert(p.map({args={stablekey="character:absent"}}) == "")
     for key, record in pairs(mw.loadData("Module:Erenshor/Data/Links").byKey) do
+        if record.kind == "character" or record.kind == "item" then
+            local link = p.map({args={stablekey=key}})
+            local url = p.mapUrl(key)
+            assert(link == (url and ("[" .. url .. " View on the interactive map]") or ""), key)
+        end
         if record.kind == "character" then
             results[key] = p.mapUrl(key) or ""
         end
