@@ -1,0 +1,72 @@
+{
+  "Sylvan Giant's Blood": {
+    "directory": ":Category:Items",
+    "context": "Crafting material · Buy 8 gold · Sell 5 gold",
+    "extract": "Tiny leaves and twigs can be seen floating about in the substance.",
+    "lead": "The [[Sylvan Giant]] drops this blood in [[Fernalla's Revival Plains]] and [[Silkengrass Meadowlands]]. It’s one of four kinds of giant’s blood you need for {{ItemLink|Nighthollow Wax}}.",
+    "sections": {
+      "Where to get it": "'''[[Sylvan Giant]]''' · 86.3% per kill\n\nFernalla’s plains have 13 possible spawn points. In Silkengrass there’s just one, south of [[Edgar Taether]], but the giant has a 25% chance to appear there. [[Sylvan Giant#Locations|See both spawn maps]].\n\n[[Simulated Players]] can also list the blood at the [[Auction House]].",
+      "Crafting": "Use {{ItemLink|Mold: Nighthollow Wax}} with one of each ingredient.\n\n* {{ItemLink|Sylvan Giant's Blood}}\n* {{ItemLink|Dusken Giant's Blood}}\n* {{ItemLink|Ghostly Giant's Blood}}\n* {{ItemLink|Stone Giant's Blood}}\n* {{ItemLink|Vampire Fang}}\n\n[[Larviso Poltir]] asks for the wax in [[Recovering the Nighthollow Candle]]."
+    }
+  },
+  "Old Church Key": {
+    "directory": ":Category:Items",
+    "context": "Key · Unsellable",
+    "extract": "Decorated in fading Sivakayan runes",
+    "lead": "The key opens the old church in [[Blacksalt Strand]]. Several passages of the ''Chapters of Descent'' describe [[Sivakaya]].",
+    "sections": {
+      "Where to get it": "Give {{ItemLink|The Mathers Note}} to [[Yarren Mathers]] on the coast of [[Vitheo's Watch]] at night. He gives you the key at the end of [[The Mathers' Demise]].",
+      "Inside the church": "[[The Mathers' Demise, Part 2]] sends you after the passages. Only [[Acceptor]] drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}."
+    }
+  },
+  "Mino Hatchet": {
+    "directory": ":Category:Items",
+    "context": "Primary · Windblade, Paladin, Reaver",
+    "extract": "Just a standard hatchet for a minotaur",
+    "lead": "The '''Mino Hatchet''' drops from minotaurs in [[Loomingwood Forest]].",
+    "sections": {
+      "Standard quality": "'''14''' damage · '''1.15''' seconds between swings · Range '''1'''\n\nPoison resistance +5%\n\nBuy 2,975 gold · Sell 1,934 gold",
+      "Where to get it": "{| class=\"wikitable\"\n! Enemy !! Chance per kill\n|-\n| [[Loomingwood Minotaur Legionnaire]] || 12.9%\n|-\n| [[Loomingwood Minotaur Soldier]] || 12.9%\n|}\n\n[[Simulated Players]] can also list the hatchet at the [[Auction House]]."
+    }
+  },
+  "The Mathers Note": {
+    "directory": ":Category:Items",
+    "context": "Quest item · Unsellable",
+    "extract": "",
+    "lead": "Brice left a letter for whoever found his body. He asks the reader to find his brother [[Yarren Mathers|Yarren]] in Goodsoil.",
+    "sections": {
+      "Where to get it": "[[The Corpse of Brice Mathers]] drops the note in the house in eastern [[Blacksalt Strand]]. Read it to start [[The Mathers' Demise]]. Keep the note for Yarren.",
+      "The letter": "I fear for our safety. I fear that our time is nearing its end.\n\nThere have been cloaked figures lurking on the beach at night, after dark. I wonder if they know what knowledge I possess... and how they plan to extract it from me. I can only wonder what Eldoth has asked of them...\n\nIf you find this letter after my demise, see my Brother Yarren in Goodsoil. I've given something of great interest to him for safe keeping. Ask for him - he's often toiling away out of sight."
+    }
+  },
+  "The Mathers' Demise": {
+    "directory": "Quests",
+    "context": "Quest · Part 1 of 3 · Story spoilers",
+    "extract": "You've found a note in the pocket of Brice Mathers. It instructs you to find his brother in Goodsoil.",
+    "lead": "Brice’s letter is already out of date. Goodsoil has burned, and his brother [[Yarren Mathers|Yarren]] has moved on.",
+    "sections": {
+      "Finding Yarren": "'''1 · Blacksalt Strand'''\n\nLoot {{ItemLink|The Mathers Note}} from [[The Corpse of Brice Mathers]] in the house to the east. Hover over the note in your inventory to start the quest.\n\n'''2 · Vitheo’s Watch'''\n\nHead to the beach near [[Old Krakengard]] (X 415, Z 129). Yarren can appear between 11 PM and 4 AM. If he’s still there after 4 AM, you have until 7 AM to give him the note.\n\nYou can also follow the trail from Goodsoil. Ask [[Angus Hawer]] about <b class=\"word\">[Yarren]</b> at the refugee camp, then ask [[Vaneyer Dallo]] in Restful Valley.",
+      "Rewards": "{{ItemLink|Old Church Key}} · 55 XP · [[Eldoth Molorai]] −5\n\n'''Next''' · [[The Mathers' Demise, Part 2]] starts when you hand in the note."
+    }
+  },
+  "A Way To Erenshor": {
+    "directory": "Quests",
+    "context": "Quest · After [[Wyland's Note]]",
+    "extract": "You've earned the favor of a mysterious brotherhood by finding their lost friend.",
+    "lead": "The cultists offer you passage from [[Stowaway's Step]] to [[Hidden Hills]].",
+    "sections": {
+      "Leaving the island": "Find [[Chance Barlow]] on the sandbar beneath the statue of Vitheo (X 433, Z 811). Say <b class=\"word\">[ready]</b> or use <b class=\"word\">[yes]</b> or <b class=\"word\">[go]</b>. Then step onto a rowboat to reach the ship.\n\nIf you already have {{ItemLink|The Game Continues...}}, the dialogue option won’t appear. Entering [[Hidden Hills]] also completes the quest.",
+      "Coming back": "[[Bassle Wavebreaker]] can take you back to Stowaway’s Step in [[Meet the Fisherman]]."
+    }
+  },
+  "The Life Flame": {
+    "directory": "Quests",
+    "context": "Quest · [[Vitheo's Rest]]",
+    "extract": "",
+    "lead": "Read {{ItemLink|Life Flame Recipe}} to start. The Life Flame is one of two braziers in the Traitor’s Halls. Light both to wake [[The Abomination]].",
+    "sections": {
+      "At the Life Flame Brazier": "Bring one of each ingredient to the brazier.\n\n* {{ItemLink|Loomingwood Branch}}\n* {{ItemLink|Essence of Nature}}\n* {{ItemLink|Gift of Fernalla}} · [[A Dying Wish, Part 3]]\n* {{ItemLink|Droplet of the First Frost}}\n\nLighting the brazier awards 15 XP.",
+      "The other brazier": "[[The Dark Flame]] takes a different set of ingredients. [[The Abomination#Summoning|Compare both recipes]]."
+    }
+  }
+}
