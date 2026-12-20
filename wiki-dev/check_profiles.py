@@ -262,7 +262,8 @@ def main():
     ):
         browser = pw.chromium.launch()
         check_fallbacks(browser)
-        for title, info in json.loads((HERE / "hubs/profiles/review.json").read_text()).items():
+        profiles = json.loads((HERE / "hubs/profiles/review.json").read_text())
+        for title, info in profiles.items():
             check(browser, title, info, db)
         page = browser.new_page(base_url=ORIGIN, java_script_enabled=False)
         for title, selector in (
@@ -277,6 +278,11 @@ def main():
             expect(page.locator(".cp-fold,.cp-tabs,.cp-switch,.cp-map-choice")).to_have_count(0)
             if title == "A_Brittle_Skeleton":
                 expect(page.locator(".cp-area:visible")).to_have_count(8)
+        browser.close()
+        browser = pw.webkit.launch()
+        for title, info in profiles.items():
+            if info.get("map_key") and not info.get("terrain"):
+                check(browser, title, info, db)
         browser.close()
 
 
