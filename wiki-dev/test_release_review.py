@@ -1,12 +1,31 @@
 """Offline release checks. Never contact either wiki."""
 
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from release_review import media, resolve_files, texts
+from release_review import media, resolve_files, texts, verified_export
+from release_sources import verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_require_exact_export_and_source(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "record"
+            path.write_bytes(b"abc")
+            digest = "a9993e364706816aba3e25717850c26c9cd0d89d"
+            current = {"Module:Test": {"local": {"sha1": digest}}}
+            files = {"Module:Test": path}
+            self.assertEqual(verified_export(current, files), {"Module:Test"})
+            review = {"File:A": {"action": "check source and credit", "local": digest, "pages": ["NPCs"]}}
+            source = {"capture": {"A": path}}
+            self.assertEqual(verify(review, source)["File:A"]["sources"], ["capture"])
+            path.write_bytes(b"changed")
+            self.assertEqual(verify(review, source)["File:A"]["sources"], [])
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                verified_export(current, files)
+
     @patch("release_review.fetch")
     def test_existing_redirect_keeps_credits(self, fetch):
         fetch.return_value = [

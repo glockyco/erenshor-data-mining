@@ -2,6 +2,7 @@
 
 import argparse
 import difflib
+import hashlib
 import json
 import time
 from collections import Counter
@@ -10,6 +11,7 @@ from pathlib import Path
 import character_profiles
 from mirror_audit import LIVE_API, LOCAL, _json_get
 from preview_hubs import DEFINITION, MATHERS_ORIGINALS, registration
+from refresh_export import modules
 
 PROTECTED = {
     "Bellwain Island",
@@ -97,10 +99,23 @@ def media(rows, report):
     return output
 
 
+def verified_export(rows, files):
+    stale = []
+    for title, path in files.items():
+        text = path.read_text().strip()
+        hashes = {hashlib.sha1(content.encode(), usedforsecurity=False).hexdigest() for content in (text, text + "\n")}
+        if (rows.get(title, {}).get("local") or {}).get("sha1") not in hashes:
+            stale.append(title)
+    if stale:
+        raise ValueError(f"Stale or missing local export: {stale}")
+    return set(files)
+
+
 def review(rows, report):
     if not {DEFINITION, "Quests", "NPCs", "Zones", "Enemies", "Category:Items", "Erenshor Wiki"} <= rows.keys():
         raise ValueError("Use mirror_audit.py --release")
-    titles = set(report["components"]) | set(report["pages"])
+    generated = verified_export(rows, modules())
+    titles = set(report["components"]) | set(report["pages"]) | generated
     for title, page in report["pages"].items():
         if page["revision"] != rows[title]["local"]["revid"]:
             raise ValueError(f"Reparse {title}")
@@ -134,6 +149,7 @@ def review(rows, report):
             ),
         }
     return {
+        "generated_modules": sorted(generated),
         "changes": changes,
         "media": media(rows, report),
         "fallbacks": report["optional_missing"],
