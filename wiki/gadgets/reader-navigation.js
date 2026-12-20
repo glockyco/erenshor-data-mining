@@ -267,6 +267,30 @@
   target.before( bar );
   function bind( update, preserveFilters ) {
    bar.append( reset, count );
+   // Keep filters with the departing history entry. A fresh visit starts clean.
+   const fields = Array.from( bar.querySelectorAll( 'input,select' ) );
+   const key = fields.map( field => field.type + ':' + field.getAttribute( 'aria-label' ) ).join( '|' );
+   root.addEventListener( 'click', event => {
+    const link = event.target.closest( 'a[href]' );
+    if ( !link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey ||
+     link.target === '_blank' || link.pathname === location.pathname ) return;
+    const values = fields.map( field => field.type === 'checkbox' ? field.checked : field.value );
+    const directory = { key, values, url: location.href, y: window.scrollY };
+    history.replaceState( Object.assign( {}, history.state, { erenshorDirectory: directory } ), '' );
+   } );
+   const saved = history.state && history.state.erenshorDirectory;
+   if ( saved && saved.url === location.href && saved.key === key &&
+    performance.getEntriesByType( 'navigation' ).some( entry => entry.type === 'back_forward' ) ) {
+    // Let preset and fragment navigation finish before rebuilding the filtered view.
+    queueMicrotask( () => {
+     fields.forEach( ( field, i ) => {
+      if ( field.type === 'checkbox' ) field.checked = saved.values[ i ];
+      else field.value = saved.values[ i ];
+     } );
+     update();
+     window.scrollTo( 0, saved.y );
+    } );
+   }
    bar.oninput = update;
    bar.onreset = () => setTimeout( update, 0 );
    if ( !preserveFilters ) root.querySelectorAll( '.rd-nav a' ).forEach( a => {
