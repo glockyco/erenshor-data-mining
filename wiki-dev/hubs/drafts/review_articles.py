@@ -12,7 +12,11 @@ from playwright.sync_api import Error, expect, sync_playwright
 
 HERE = Path(__file__).parent
 ORIGIN = "http://localhost:8088"
-CSS = (HERE.parent / "profiles/Profile.css").read_text() + (HERE / "article.css").read_text()
+CSS = (
+    (HERE.parent / "Article layout.css").read_text()
+    + (HERE.parent / "profiles/Profile.css").read_text()
+    + (HERE / "article.css").read_text()
+)
 JS = (HERE / "article.js").read_text()
 ARTICLES = json.loads((HERE / "articles.json").read_text())
 
@@ -272,10 +276,8 @@ def recipe_use(db, title, recipe):
         "",
         "== Uses ==",
         '<div class="recipes">',
-        f'<div class="recipe-result"><strong>Recipe</strong>{item(mold)}'
-        f"<strong>Makes</strong><span>{item(result)} × {amount}</span></div>",
+        f"Use {item(mold)} to make {item(result)}" + ("." if amount == 1 else f" × {amount}."),
         "",
-        "'''Ingredients'''",
     ]
     lines.extend(f"* {item(name)} × {quantity}" for name, quantity in materials)
     return "\n".join([*lines, "</div>"])

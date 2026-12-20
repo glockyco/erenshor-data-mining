@@ -1,4 +1,4 @@
-<includeonly><templatestyles src="Character profile/styles.css" />{{#invoke:Erenshor/Character profile|profile}}</includeonly><noinclude>
+<includeonly><templatestyles src="Article layout/styles.css" /><templatestyles src="Character profile/styles.css" />{{#invoke:Erenshor/Character profile|profile}}</includeonly><noinclude>
 Local character article preview. Use inside a div with class cp-profile. Keep the existing Character data fields. Set sections to the semicolon-separated list of visible headings and role to the short label shown in the card. Only use terrain, x and y together for one verified spawn point. The percentages refer to the north-up terrain image. Omit these for multiple locations.
 
 Use <code>illustrated=yes</code> when the body already shows the character in the scene. The render is preferred, with the screenshot as a fallback. Keep a second view when it documents a distinct appearance. Set <code>zoneentry</code> to the exact zone article and fragment of a mapped stop. Without an entry the locator goes to the interactive map. Keep <code>encounterlevels</code> in sync with ZoneRosters, including gaps and scaling. The base level is the fallback.

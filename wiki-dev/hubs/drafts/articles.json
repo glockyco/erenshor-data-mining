@@ -13,7 +13,7 @@
     "kind": "Crafting material",
     "recipe": "item:template - nighthollow wax mold",
     "lead": "[[Larviso Poltir]] needs {{ItemLink|Nighthollow Wax}} for [[Recovering the Nighthollow Candle]]. The blood of a [[Sylvan Giant]] is one of four kinds that go into the mold.",
-    "note": "== Finding a giant ==\n[[Fernalla's Revival Plains]] has 13 possible spawn points, each with a 1% chance. In [[Silkengrass Meadowlands]] there’s just one, south of [[Edgar Taether]], with a 25% chance. [[Sylvan Giant#Locations|See both spawn maps]].",
+    "note": "[[Fernalla's Revival Plains]] has 13 possible spawn points, each with a 1% chance. In [[Silkengrass Meadowlands]] there’s just one, south of [[Edgar Taether]], with a 25% chance. [[Sylvan Giant#Locations|See both spawn maps]].",
     "compare": "sources"
   },
   "Old Church Key": {

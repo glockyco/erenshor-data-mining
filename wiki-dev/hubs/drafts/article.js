@@ -1,4 +1,4 @@
-({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection, playableClasses }) => {
+({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection, recipe, playableClasses }) => {
 
 // Factor shared gates only when both branches have the same location and condition.
 function sharedRegion(region, make) {
@@ -188,7 +188,8 @@ function questDrops(block) {
  const overview = make('div','overview');
  overview.append(...intro.childNodes);
  const title = box.querySelector('.pi-title').textContent;
- card.append(make('div','cp-name',title));
+ if (quest) card.append(make('div','cp-name',title));
+ else card.setAttribute('aria-label',title);
  for (const fig of pictures) {
   const photo = make('div','cp-photo');
   const img = fig.querySelector('img');
@@ -215,6 +216,7 @@ function questDrops(block) {
   const value = field.querySelector('.pi-data-value');
   if (!value) throw Error('Unrecognized infobox row');
   if (!label) { facts.append(value); continue; }
+  if (label === 'Component for' && recipe) continue;
   if (label === 'Starting item of') {
    const classes = [...value.querySelectorAll('.erenshor-link--class')].map(n=>n.dataset.erenshorPage).sort();
    if (classes.length && classes.join('|')===playableClasses.join('|')) {
@@ -335,7 +337,7 @@ function questDrops(block) {
    trade.append(cell);
   }
   if (trade.children.length) {
-   facts.append(make('div','cp-sub','Trade'),trade);
+   facts.append(trade);
    if (rows.has('Auction House')) {
     const auction = make('div','auction');
     auction.append('Simulated players may list this on the ',rows.get('Auction House').querySelector('a'),'.');

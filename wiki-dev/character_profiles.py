@@ -24,6 +24,7 @@ FILES = {
     "Module:Erenshor/VendorStock": ROOT / "wiki/modules/Erenshor/VendorStock.lua",
     "Module:Erenshor/Link": ROOT / "wiki/modules/Erenshor/Link.lua",
     "Template:Interactive map link": ROOT / "wiki/templates/Interactive map link.wiki",
+    "Template:Article layout/styles.css": FOLDER.parent / "Article layout.css",
     MODULE: FOLDER / "Profile.lua",
     "Template:Character profile/styles.css": FOLDER / "Profile.css",
     "Template:Character profile": FOLDER / "Profile.wiki",
