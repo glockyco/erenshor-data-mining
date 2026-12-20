@@ -6,13 +6,13 @@ Private preparation only. Keep the public wiki unchanged until explicit approval
 
 The 20 December review used Steam build 27450925. The local refresh changed 15 data modules. The second pass found no differences across 599 generated modules. Retain the previous snapshot until rollback has been exercised.
 
-- The broad comparison covered 13,766 titles. The reader audit covered 98 local pages and 163 transclusions. A dependency or smoke test alone does not justify replacing an article.
-- Review 113 edits and 62 additions including 22 generated modules. Compare every diff against current contributor revisions. Preserve newer public fixes, including Bard. Keep Bellwain, Fallen Braxonia, Brax's Plane of Elements, Ripper's Keep and site-wide Common CSS and JS out of this change set.
-- Reconcile the remaining non-file differences separately. Check 186 divergent titles for missed work and 406 local additions for reader content versus fixtures. Keep 185 public-only titles. The public walkthrough for A Bounty on Guard Captain Kilkay illustrates why copying local pages wholesale loses information.
-- Check ten runtime dependencies against hosted equivalents. Resolve 24 absent link targets, including the Game Data maintenance links. Aquilimar Guild and The King were already missing. Confirm an actual destination before changing those links.
-- Of 1,680 image references, four have intentional fallbacks, 1,264 match, 262 need comparison and 150 new files match local source bytes. Preserve hosted originals and credits by default. Following redirects resolved 337 apparent omissions. Document authorship, rights and descriptions before including new files.
-- All seven interface targets and 316 of 318 ordinary targets passed the action checks. The administrator session passed deletion preflight for 212 additions. Repeat checks after any change. An action check on a missing title cannot guarantee actual rollback.
-- Erenshor Wiki (71787) has cascading protection inherited by Template:Main page/styles.css (45138). The administrator API login has editprotected but lacks protect. Ordinary sysop-protected Main Page is a separate title. Verify the two actual targets with an authorized browser login without saving. Keep protection intact. See [MediaWiki's permission checks](https://doc.wikimedia.org/mediawiki-core/master/php/PermissionManager_8php_source.html).
+- The broad comparison covered 13,766 titles. The reader audit covered 122 local pages and 163 transclusions. A dependency or smoke test alone does not justify replacing an article.
+- Review 114 edits and 92 additions including 22 generated modules. Compare every diff against current contributor revisions. Preserve newer public fixes, including Bard. Both Mathers corpses change from Boss to Enemy and lose the Bosses category. All other text on those two pages matches the public revisions. Keep Bellwain, Fallen Braxonia, Brax's Plane of Elements, Ripper's Keep and site-wide Common CSS and JS out of this change set.
+- Reconcile the remaining non-file differences separately. Check 185 divergent titles for missed work and 376 local additions for reader content versus fixtures. Keep 185 public-only titles. The public walkthrough for A Bounty on Guard Captain Kilkay illustrates why copying local pages wholesale loses information.
+- The contributor manifest adds 14 maintenance categories, eight documented templates, six Lua modules and two stylesheets. The ten local Hatnote dependencies are compatibility code. Hosted parses of Tinkles, An Apparition of Sivakaya and Zashlyn Bloodbane used the public Hatnote module without script errors. Aquilimar Guild and The King were already missing. Confirm an actual destination before changing those links.
+- Of 1,683 image references, four have intentional fallbacks, 1,266 match, 263 differ in file hashes and 150 new files match local source bytes. Of the 263 comparisons, 236 served images decoded to identical pixels, 24 had different dimensions and three had different pixels at the same size. Keep the public originals and credits for all 263. Check how the 27 different images fit on the host. Following redirects resolved 337 apparent omissions. The source report proposes descriptions for six game textures, 36 gallery images, 28 terrain views and 80 screenshots. Verify credits and reuse terms before upload.
+- All seven interface targets and 347 of 349 ordinary targets passed the action checks. The administrator session passed deletion preflight for 242 additions. Repeat checks after any change. An action check on a missing title cannot guarantee actual rollback.
+- Erenshor Wiki (71787) has cascading protection inherited by Template:Main page/styles.css (45138). The administrator API login has editprotected but lacks protect. Ordinary sysop-protected Main Page is a separate title. The signed-in browser offered preview and save controls on both actual titles. No edits were submitted. Recheck both before an approved manual edit. Keep protection intact. See [MediaWiki's permission checks](https://doc.wikimedia.org/mediawiki-core/master/php/PermissionManager_8php_source.html).
 
 ## Reproduce the review
 
@@ -30,9 +30,37 @@ python wiki-dev/release_access.py "$RUN/review.json" "$RUN/access.json"
 
 The access check exits unsuccessfully on drift or denied actions, even when it records a second session's diagnostic results. Inspect each denial before selecting a deployment path.
 
-## Integrated rehearsal still required
+## Private rehearsal results
+
+On 20 December, the disposable text mirror started from the public revisions for all 206 target titles, with new titles absent. It reused wiki-dev media and local runtime helpers. Applied all 206 changes, refreshed 3,000 detail pages, verified the resulting text, ran all seven checks below, reversed the changes and verified every original or absence. The 122 readers had the same links, red links, dependencies and image consumers as wiki-dev.
+
+Additional checks covered 89 articles and 77 song, note and skill book pages. Stats needs the public Template:MarginNote and Template:MarginNote/styles.css. Include both when seeding the baseline. All 166 parses passed with those dependencies present.
+
+A second empty loopback wiki accepted all 150 verified binaries with draft descriptions. Checked hashes and file text after upload, checked revision and file identity before removal and confirmed all titles and binaries absent afterwards. The hosted MediaWiki:Licenses and Template:License/doc specify {{License|Game}} for Erenshor content. Confirm usage rights separately. This test did not simulate production file caches or apply a license to any hosted content.
+
+## Remaining release checks
 
 1. Freeze a reviewed allowlist with public base revisions, media hashes, contributor merges and rollback content. Keep draft galleries separate. Check the game build again.
-2. Seed a separate private stack from the public originals. Apply approved media, data, shared components and registrations before their dependent articles and navigation. Verify older consumers after each batch.
+2. For each new rehearsal, seed a separate private stack from the public originals. Apply approved media, data, shared components and registrations before their dependent articles and navigation. Verify older consumers after each batch.
 3. Exercise the homepage, sidebar, directories and cross-links into the twelve illustrated zones, fourteen profiles and four Mathers articles. Include classes, item browsing, mechanics, services, contributor resources, older articles and signed-out readers. Measure parser limits, missing images, redirects, cache behavior, no-script navigation and narrow layouts.
 4. Reverse the batches and compare restored text, files and registrations with the baseline. Stop on concurrent changes. Recheck permissions and revisions immediately before requesting release approval. Reserve actual hosted cache and delivery checks for the approved rollout.
+
+## Text rehearsal commands
+
+Use a separate loopback mirror seeded with the public text for every target, including absence for new titles. Use only a disposable local wiki. Keep the public gadget registration as the starting point. The review and snapshot contain complete text. The release script validates the origin and baseline, checks each local revision before editing and records every written revision. Rollback removes additions and restores edits in reverse order.
+
+```sh
+export WIKI_READER_PORT=18781
+python wiki-dev/rehearse_release.py plan "$WIKI_READER_PORT" "$RUN/review.json" "$RUN/stage.json"
+python wiki-dev/rehearse_release.py apply "$WIKI_READER_PORT" "$RUN/review.json" "$RUN/stage.json"
+python wiki-dev/check_hub_dependencies.py --port "$WIKI_READER_PORT" --report "$RUN/stage-readers.json" --compare "$RUN/reader.json"
+python wiki-dev/check_quest_areas.py --port "$WIKI_READER_PORT"
+python wiki-dev/check_hubs.py --port "$WIKI_READER_PORT"
+python wiki-dev/check_people.py
+python wiki-dev/check_zone_touch.py
+python wiki-dev/check_profiles.py
+python wiki-dev/check_article_paths.py
+python wiki-dev/rehearse_release.py rollback "$WIKI_READER_PORT" "$RUN/review.json" "$RUN/stage.json"
+```
+
+If a large gallery times out, check the last saved revision before retrying. The server may finish rendering after the client disconnects. Stop on any unknown revision. This procedure exercises text changes on existing media. Track upload and file rollback testing separately.

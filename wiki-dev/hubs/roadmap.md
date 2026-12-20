@@ -6,6 +6,8 @@ Journal verified against Steam public build 27450925. Earlier article reviews us
 
 ## Full wiki release
 
+The private [full release rehearsal](full-release.md) passed for 206 text changes and, on a separate clean wiki, 150 file additions. Both were reversed and verified. Browser edit controls were available on the two protected homepage titles. Keep the API hold for those two edits. Review the final contributor merges, credits and hosted media differences before requesting approval. Repeat the rehearsal if the scope changes.
+
 The next release covers the whole body of saved work. The earlier Journal-only boundary now describes a rehearsal component. Use one release review with ordered, reversible changes. No public writes have been authorized.
 
 1. Compare articles, project pages, help, categories, files, templates, modules and interface pages using `mirror_audit.py --release`. Keep contributor revisions, redirects and media credits. Exclude local infrastructure, review galleries and experiments from public edits. Keep Bellwain unchanged.
@@ -16,7 +18,7 @@ The next release covers the whole body of saved work. The earlier Journal-only b
 
 All 201 Journal listings fit at 320, 390, 1024, 1280 and 1440 pixels. Keep the start, requirements, rewards and follow-ups in reading order on phones. Distinguish required collections from alternative endings. Show a completion action when a reward alone would leave the route unclear. Test Whispers of Wyland, A Way To Erenshor, Aragath's Imprisonment and the Mathers chain.
 
-Keep search and scroll position on Back across Quests, Zones, NPCs and Enemies. Check direct links, natural title ordering, keyboard navigation and narrow screens with real data. Avoid sticky controls covering the current row. The browser checks passed on wiki-dev after the data refresh. The updated Journal-only rehearsal decoded 667 placements including 370 deferred icons before the latest data and sorting changes. Rehearse the combined release separately.
+Keep search and scroll position on Back across Quests, Zones, NPCs and Enemies. Check direct links, natural title ordering, keyboard navigation and narrow screens with real data. Avoid sticky controls covering the current row. The browser checks passed on wiki-dev after the data refresh. The updated Journal-only rehearsal decoded 667 placements including 370 deferred icons before the latest data and sorting changes. The combined text rehearsal now covers those changes.
 
 ## Earlier Journal release rehearsals
 
