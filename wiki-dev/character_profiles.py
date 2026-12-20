@@ -141,6 +141,26 @@ def encounter_levels(repo: CharacterRepository, key: str) -> str:
     return ", ".join(labels)
 
 
+def has_single_position(key: str) -> bool:
+    """Count eligible coordinates across copies before displaying a single position."""
+    db = sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True)
+    try:
+        return (
+            len(
+                db.execute(
+                    """SELECT DISTINCT s.scene, s.x, s.z
+               FROM character_deduplications rep JOIN character_deduplications member USING (group_key)
+               JOIN wiki_character_spawns s ON s.character_stable_key=member.member_stable_key
+               WHERE rep.member_stable_key=? AND (s.spawn_chance IS NULL OR s.spawn_chance>0) LIMIT 2""",
+                    (key,),
+                ).fetchall()
+            )
+            == 1
+        )
+    finally:
+        db.close()
+
+
 def article(title: str, old: str) -> str:
     info = REVIEW[title]
     # Only replace an exact reviewed article. New contributor revisions require another read.
@@ -158,7 +178,7 @@ def article(title: str, old: str) -> str:
     args.update(role=info["role"], sections=";".join(sections))
     if '<div class="cp-scene">' in content:
         args["illustrated"] = "yes"
-    if args["coordinates"]:
+    if args["coordinates"] and has_single_position(key):
         x, _, z = args["coordinates"].split(" x ")
         args["position"] = f"X {float(x):.0f}, Z {float(z):.0f}"
     if "Locations" in sections:

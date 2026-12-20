@@ -1,0 +1,6 @@
+'''Joan Jetty''' sells [[Bard]] notes, chords and skill books in [[Port Azure]]. She also stocks the {{ItemLink|Campfire Lute}}.
+
+== Items sold ==
+<div class="cp-shop">
+{{Vendor stock|profile=yes}}
+</div>

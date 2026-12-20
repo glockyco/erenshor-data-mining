@@ -1,0 +1,12 @@
+The '''Loomingwood Minotaur Legionnaire''' can drop a {{ItemLink|Mino Hatchet}}. Most of the legionnaires are in [[Loomingwood Forest]], with two more spawn points in [[Malaroth's Nesting Grounds]].
+
+== Locations ==
+{| class="wikitable"
+! Zone !! Spawn points !! Chance per point
+|-
+| [[Loomingwood Forest]] || 21 || 33–100%
+|-
+| [[Malaroth's Nesting Grounds]] || 2 || 33%
+|}
+
+Both zones have a five-minute respawn time.

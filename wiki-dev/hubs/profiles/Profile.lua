@@ -48,7 +48,9 @@ function p.profile(frame)
 	if not npc then
 		table.insert(out, level)
 	end
-	table.insert(out, row(a.locations and "Zones" or "Zone", a.zones))
+	if not a.locations then
+		table.insert(out, row("Zone", a.zones))
+	end
 	table.insert(out, row("Position", a.position))
 	table.insert(out, row("Faction", a.faction))
 	table.insert(out, '<div class="cp-extra">')

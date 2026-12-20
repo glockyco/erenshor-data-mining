@@ -42,8 +42,9 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         expect(root.locator(".cp-map")).to_have_count(0)
     if title in {"A Skeleton Soldier", "Sylvan Giant"}:
         assert selection == "enemy:" + title
-    # Breena has a portrait but no screenshot file on either wiki.
-    single = title == "Breena Carpenter" or root.locator(".cp-scene").count() > 0
+    single = (
+        title in {"Breena Carpenter", "Joan Jetty", "Summoned: Pocket Vendor"} or root.locator(".cp-scene").count() > 0
+    )
     if single:
         expect(root.locator(".cp-tabs")).to_have_count(0)
         expect(root.locator('.cp-photo[data-label="Render"] img')).to_be_visible()
@@ -66,13 +67,16 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         assert root.evaluate(
             """n=>[n,...n.querySelectorAll('table,.cp-card,.cp-body,.cp-items')].every(i=>i.scrollWidth<=i.clientWidth+1)"""
         ), (title, w)
-        if w == 390:
+        if w == 390 and root.locator(".cp-extra > *").count():
             details = root.locator(".cp-extra")
             expect(details).to_be_hidden()
             root.locator(".cp-fold:not(.cp-always)").click()
             expect(details).to_be_visible()
             root.locator(".cp-fold:not(.cp-always)").click()
-    expect(root.locator(".cp-extra")).to_be_visible()
+    if root.locator(".cp-extra > *").count():
+        expect(root.locator(".cp-extra")).to_be_visible()
+    else:
+        expect(root.locator(".cp-fold:not(.cp-always)")).to_have_count(0)
     if root.locator(".cp-switch").count():
         items = root.locator(".cp-item")
         original = sorted(items.all_text_contents())
@@ -89,28 +93,58 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
             """n=>[...n.querySelectorAll('sup.reference a')]
             .every(a=>document.getElementById(a.hash.slice(1)))"""
         )
-    if title in ("Breena Carpenter", "Alyssia Fearnon"):
+    if title in ("Breena Carpenter", "Alyssia Fearnon", "Joan Jetty", "Summoned: Pocket Vendor"):
         shop = root.locator(".cp-shop")
         count, locked = db.execute(
-            """SELECT count(distinct item_stable_key),count(distinct quest_stable_key)
+            """SELECT count(distinct item_stable_key),
+                   count(distinct case when quest_stable_key is not null then item_stable_key end)
         FROM vendor_offers JOIN characters c ON vendor_stable_key=c.stable_key WHERE c.wiki_page_name=?""",
             (title,),
         ).fetchone()
         expect(shop.locator("tbody tr")).to_have_count(count)
+        if title == "Summoned: Pocket Vendor":
+            expect(root.locator(".cp-card")).not_to_contain_text("Position")
+            memberships = db.execute(
+                """SELECT DISTINCT s.furniture_item_stable_key, v.copy_stable_key, i.wiki_page_name
+                   FROM vendor_offers v JOIN characters c ON v.vendor_stable_key=c.stable_key
+                   JOIN wiki_character_spawns s ON s.character_stable_key=v.copy_stable_key
+                   JOIN items i ON i.stable_key=v.item_stable_key WHERE c.wiki_page_name=?""",
+                (title,),
+            )
+            inventories = {}
+            for furniture, copy, item in memberships:
+                inventories.setdefault((furniture, copy), set()).add(item)
+            assert len(inventories) == 16
+            wood = [items for (f, _), items in inventories.items() if f == "item:furniture - wood vendor"]
+            stone = [items for (f, _), items in inventories.items() if f == "item:furniture - stone vendor"]
+            assert len(wood) == len(stone) == 8
+            assert all(items == wood[0] for items in wood) and all(items == stone[0] for items in stone)
+            assert wood[0] < stone[0]
+            locked = len(stone[0] - wood[0])
+            expect(shop.locator("td", has_text="Stone Vendor Set")).to_have_count(locked)
         expect(shop.locator("td", has_text="Requires")).to_have_count(locked)
         shop.locator("th").last.click()
         prices = [int(v.strip().replace(",", "")) for v in shop.locator("tbody tr td:last-child").all_text_contents()]
         assert prices == sorted(prices)
+        shop.locator("th").last.click()
+        descending = [int(v.strip().replace(",", "")) for v in shop.locator("td:last-child").all_text_contents()]
+        assert descending == list(reversed(prices))
     if title in ("Alyssia Fearnon", "Captain Kilkay", "Breena Carpenter"):
         lines = root.locator(".cp-quote").all_text_contents()
         assert lines and all(s.strip() for s in lines)
     if title == "Captain Kilkay":
         expect(root.locator(".cp-start").first).to_contain_text("Sivakayans in Port Azure")
-    if title == "Soluna":
+    if title == "A Brittle Skeleton":
+        expect(root.locator(".cp-body tbody tr")).to_have_count(8)
+        expect(root.locator(".cp-card")).not_to_contain_text("Position")
+    if title in {"Soluna", "Lucian Revald"}:
         spoiler = root.locator(".mw-collapsible-content")
         expect(spoiler).to_be_hidden()
         root.locator(".mw-collapsible-toggle").click()
         expect(spoiler).to_be_visible()
+        if title == "Lucian Revald":
+            expect(spoiler.locator(".cp-quote")).to_have_count(9)
+            expect(spoiler).to_contain_text("nightmare")
     assert not errors, errors
     page.close()
     print("PASS", title, flush=True)

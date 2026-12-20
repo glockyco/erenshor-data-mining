@@ -1,0 +1,27 @@
+'''A Brittle Skeleton''' wears a torn blue shirt, ragged grey trousers and a pair of manacles. These small skeletons roam southern Erenshor. They attack on sight and are most dangerous in groups.
+
+== Locations ==
+[[Faerie's Brake]] has the most spawn points. In the [[Braxonian Desert]] there’s just one.
+
+{| class="wikitable sortable"
+! Zone !! Points !! Respawn (min) !! Chance per point
+|-
+| [[Braxonian Desert]] || 1 || 6 || 100%
+|-
+| [[Faerie's Brake]] || 87 || 4–5 || 33–100%
+|-
+| [[Hidden Hills]] || 30 || 1–3 || 8.5–100%
+|-
+| [[Island Tomb]] || 14 || 5 || 100%
+|-
+| [[Port Azure]] || 14 || 4 || 33%
+|-
+| [[Stowaway's Step]] || 25 || 4 || 17–100%
+|-
+| [[The Bonepits]] || 14 || 3 || 7.5–100%
+|-
+| [[Willowwatch Ridge]] || 38 || 4–5 || 25–100%
+|}
+
+== Combat ==
+Brittle skeletons have no spells. Pull one away from the others if you can.

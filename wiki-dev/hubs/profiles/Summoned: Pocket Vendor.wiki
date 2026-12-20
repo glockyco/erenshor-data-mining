@@ -1,0 +1,8 @@
+The '''Summoned: Pocket Vendor''' appears in [[Reliquary Hall]] when you place a {{ItemLink|Wood Vendor Set}} or a {{ItemLink|Stone Vendor Set}}. [[Breena Carpenter]] sells both sets in [[Port Azure]].
+
+== Items sold ==
+Both sets supply food, drinks and {{ItemLink|Elixir of Enlightenment I}}. The stone set adds five items, including {{ItemLink|Merging Vessel}} and {{ItemLink|Malaroth Feed}}.
+
+<div class="cp-shop">
+{{Vendor stock|profile=yes}}
+</div>

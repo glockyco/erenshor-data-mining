@@ -1,0 +1,18 @@
+'''Lucian Revald''' watches the flames at the altar on [[Stowaway's Step]]. He sends strangers away without looking up. Mention '''Hawthorne''' and he wants to know where you heard that word.
+
+== Leaving the island ==
+Bring Lucian the {{ItemLink|Torn Note}} during [[Whispers of Wyland]]. He offers you passage off the island in [[A Way To Erenshor]]. Swim out to the sandbar from the rocks beneath the statue of Vitheo.
+
+== Dialogue ==
+{{#invoke:Erenshor/Character profile|dialogue|character:lucian revald:stowaway:432.19:69.90:532.04:1}}
+<div class="cp-label">Giving Lucian the Torn Note</div>
+<div class="cp-quote">You've found a spectre of Wyland? Thankfully you've put it to rest. We are in your debt. If you want passage off of this island, come with us. Leap off the rocks under the statue of Vitheo with his sword and swim to the sandbar. We'll meet you there, along with our ship. Speak not of this conversation or you'll put us all in danger.</div>
+<div class="cp-label">Giving him another note</div>
+<div class="cp-quote">We're square.</div>
+
+<div class="mw-collapsible mw-collapsed"><strong>Returning to the altar · Story spoilers</strong><div class="mw-collapsible-content">
+Lucian offers clues about the four items for [[Completing The Ritual|completing the ritual]]. Bring him a {{ItemLink|Loss Stone}} or another of the artifacts to hear what the scripture calls for.
+<div class="cp-label">Showing Lucian an artifact</div>
+<div class="cp-quote">You have something interesting here... with the right artifacts we could give ourselves the best chance. The scripture lists some... fabled... items - and you have one already! It calls for A Loss Stone, A Remnant of Sivakaya Herself, A Brain warped by her Dementia, and a Nightmare Crystal. Can you search for these things? Feel free to ask me about any of them for more details.</div>
+{{#invoke:Erenshor/Character profile|dialogue|character:lucian revald:stowaway:432.19:69.90:532.04}}
+</div></div>
