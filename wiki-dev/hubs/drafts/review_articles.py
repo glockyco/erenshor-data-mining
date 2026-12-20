@@ -79,7 +79,7 @@ def review(client, page, title, parts, path):
     counts = {selector: root.locator(selector).count() for selector in controls.split(",")}
     if parts["layout"] == "reference-first":
         capture(page, path.with_name("before-" + path.name))
-    missing = root.locator(".new").all_text_contents()
+
     expanded = root.locator("aside .pi-data-value:has(.item-more)")
     original = expanded.evaluate_all("""values=>values.map(el=>({
         text:el.textContent.replace(/\\s+/g,'').replace(el.querySelector('button')?.textContent.replace(/\\s+/g,'')||'',''),
@@ -91,11 +91,7 @@ def review(client, page, title, parts, path):
     page.evaluate(JS, parts)
     for selector, count in counts.items():
         expect(root.locator(selector)).to_have_count(count)
-    if root.locator(".new").all_text_contents() != missing:
-        raise ValueError(("Changed red links", root.locator(".new").all_text_contents()))
-    if missing:
-        print("Existing red links", title, missing, flush=True)
-    issues = root.locator(".error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
+    issues = root.locator(".new,.error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
     if issues:
         raise ValueError(("LINK", title, issues))
     capture(page, path)

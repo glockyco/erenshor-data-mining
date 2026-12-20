@@ -84,16 +84,26 @@
   },
   "Celestine Portal": {
     "kind": "No price or drop table",
-    "lead": "The '''Celestine Portal''' is a furnishing from [[Soluna's Celestial Plane]]."
+    "lead": "A '''Celestine Portal''' takes up one of the eight decoration slots in [[Reliquary Hall]]. Once built, it has a [[Portal Receptacle|receptacle]] for the {{ItemLink|Powered Sivakayan Rune}}.",
+    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}. She gives you the portal.\n\nFollow [[Stop Sivakaya!]] to build and power it. The portal lights up, but you can’t travel to Sivakaya’s plane in this version of the game.",
+    "replaceParagraphs": [
+      "Acquired from Soluna",
+      "Required for the quest Stop Sivakaya!"
+    ]
   },
   "Faded Journal Entry": {
     "kind": "Long inscription",
     "compare": "sources",
-    "lead": "Beyond the canyon, a beast has scattered itself into stardust. Whoever wrote this '''Faded Journal Entry''' fears it could put itself back together at any moment."
+    "lead": "The writer of the '''Faded Journal Entry''' prays for Soluna’s return. Beyond the canyon a beast has disguised itself as stardust, and the guardians refuse to leave the shrine.",
+    "note": "Give the entry to [[Valao the Holy]] to start and finish [[Note to Soluna]] in the same visit.",
+    "replaceParagraphs": [
+      "Give to give to"
+    ]
   },
   "A Treasure Hunter's Journal": {
     "kind": "Quest reward and clue",
-    "lead": "The last clues in '''A Treasure Hunter’s Journal''' lead to two halves of an artifact, each on a different plane. [[The Lost Soul Pt. 3|Returning both halves]] finally puts the treasure hunter’s ghost to rest."
+    "lead": "After searching caves, dungeons and pits all over Erenshor, Benjamin finally works out why he can’t find his treasure. “It is in The Planes!” His notes in '''A Treasure Hunter’s Journal''' lead to [[The Lost Soul Pt. 3|two halves of an artifact]].",
+    "book": true
   },
   "The Lost Soul": {
     "kind": "Seven distinct hand-ins",
@@ -102,6 +112,6 @@
   },
   "Apprentice: Shards to Stones": {
     "kind": "Stacked hand-in",
-    "lead": "At the forge in [[Port Azure]], the [[Apprentice Smith]] will turn a dozen {{ItemLink|Planar Stone Shards}} into one {{ItemLink|Planar Stone}} for free. If you have a [[Forge Golem]] at home, [[Journeyman: Shards to Stones|the same job costs ten shards]]."
+    "lead": "The [[Apprentice Smith]] at the forge in [[Port Azure]] works for free. He’s still learning, though, and goes through a dozen {{ItemLink|Planar Stone Shards}} to make a single {{ItemLink|Planar Stone}}."
   }
 }

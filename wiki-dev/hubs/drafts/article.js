@@ -1,4 +1,4 @@
-({ lead, note, jump, kind, layout, people, compare }) => {
+({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs }) => {
  const root = document.querySelector('#mw-content-text > .mw-parser-output');
  const box = root.querySelector('aside.portable-infobox');
  const quest = box.classList.contains('pi-type-Quest');
@@ -94,6 +94,26 @@
  const tool = tab || root.querySelector(':scope > .item-tooltip');
  if (!quest && !tool) throw Error('Missing item card');
  const before = root.querySelector(':scope > .erenshor-quest-journal');
+ if (replaceParagraphs) {
+  if (original.length!==replaceParagraphs.length ||
+      original.some((node,i)=>!node.innerText.trim().startsWith(replaceParagraphs[i]))) {
+   throw Error('Review changed article prose before trying the new copy');
+  }
+  original.forEach(node=>node.remove());
+ }
+ if (book) {
+  const quote = root.querySelector(':scope > blockquote');
+  const blocks = [...quote.querySelectorAll(':scope > p')];
+  if (!blocks.length || original.length!==blocks.length ||
+      original.some((node,i)=>node.attributes.length || node.innerHTML.trim()!==blocks[i].innerHTML.trim())) {
+   throw Error('Transcriptions differ. Retain both for editorial review.');
+  }
+  original.forEach(node=>node.remove());
+  quote.classList.add('book');
+  for (const paragraph of blocks) {
+   if (/^Entry [0-9]+:$/.test(paragraph.textContent)) paragraph.classList.add('entry-title');
+  }
+ }
  if (quest && original.length) original[0].remove();
  box.replaceWith(main);
  main.append(overview,card,body);
@@ -230,7 +250,7 @@
   if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
  for (const [id,label] of [['Sources','Sources'],['Quality','Item quality'],['Walkthrough','Walkthrough'],['Connections','Progression'],['Quest_chain','Quest chain'],['Notes','Notes']]) {
-  if (id==='Sources' && layout==='reference-first' && body.querySelector('#Quality')) continue;
+
   if (id==='Connections' && body.querySelector('#Quest_chain')) continue;
   if (body.querySelector('#'+id)) nav.insertBefore(link(id,label),nav.querySelector('span'));
  }
@@ -256,6 +276,8 @@
    const row = tbody.insertRow();
    const th = make('th','');
    th.scope = 'row';
+   const label = [...page.querySelectorAll('a')].find(a=>a.textContent.includes('Pg. '));
+   label.textContent = 'Page '+(i+1);
    th.append(page);
    row.append(th);
    row.insertCell().append(refs.shift());
@@ -268,6 +290,7 @@
   if (paragraph.querySelector('a')) throw Error('Unaccounted quest link');
   paragraph.textContent = 'Each boss always drops its page. Pick them up in any order as you travel.';
   paragraph.after(table);
+  steps[0].classList.add('collection');
   rows.get('Bring').replaceChildren(link('Journal_pages','All seven journal pages'));
  }
  if (title==='Malaroth Food') {
