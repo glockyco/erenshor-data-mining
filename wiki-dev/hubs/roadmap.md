@@ -8,7 +8,7 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 Test search, all quests, zone anchors, rewards, keyboard, touch and script-free links on a fresh instance with candidate media. Compare parse budgets and request counts with the host. Verify edits and recovery in reverse order. Record exact baselines, credits, outstanding conflicts and the operator decision before publication. A blocker on one page should hold only its dependents. Rehearse the next self-contained batch while that issue is resolved.
 
-**Article design**. The [full-page review](drafts/README.md) covers twelve items and ten quests at three widths, with ten alternative layouts. Use the current and proposed captures to decide where mobile rewards belong, how to preserve source restrictions and whether the recipe comparison helps. Keep vendors and drops in the article body at every list length. Keep activation effects attached to their items and integrate quest dependencies into the steps or chain. No article migration is part of the Journal release.
+**Article design**. The [full-page review](drafts/README.md) covers twelve items and ten quests at three widths, with ten alternative layouts. Keep mobile rewards visible and compare the recipe alternatives with the original. Keep vendors and drops in the article body at every list length. Keep activation effects attached to their items and integrate quest dependencies into the steps or chain. No article migration is part of the Journal release.
 
 ### First candidate inventory
 
@@ -21,7 +21,7 @@ Run `python wiki-dev/journal_baseline.py NEW_REPORT.json` with wiki-dev running.
 
 ## Next review
 
-The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. The [character article review](character-articles.md) covers fourteen saved pilots. Check Lucian's later dialogue on phones. See [connected article findings](connected-review.md) for map checks and paired item and quest previews. Resolve ownership and the remaining encounter cases below before broad character migration. Then resume the [scene queue](zone-inventory.md) with Fernalla’s Revival Plains, Vitheo’s Watch and the Elderstone Mines. Keep the three history holds separate from scouting.
+The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). Seven linked routes passed local review. The [character article review](character-articles.md) covers fourteen saved pilots. Keep the phone checks for Lucian's later dialogue. See [connected article findings](connected-review.md) for map checks and paired item and quest previews. Resolve ownership and the remaining encounter cases below before broad character migration. Then resume the [scene queue](zone-inventory.md) with Fernalla’s Revival Plains, Vitheo’s Watch and the Elderstone Mines. Keep the three history holds separate from scouting.
 
 ## What readers can use
 
@@ -117,3 +117,9 @@ The rehearsal reversed the text changes and checked all 22 original texts or mis
 - Preserve the Arc_Quests fragment, review the Arc Quests chart destination, and reconcile both existing categories with contributors.
 - Map the four A Dying Wish fragments to the four numbered articles. The export spells Nylith's surname Valorro where the old listing used Valarro.
 - Resolve the unnumbered Sivakayan Intel for Kilkay and Securing Port Azure by objective. There are three numbered records. Soluna's Flameblade has unknown rewards in the old listing and no matching quest name in this export. Seek contributor evidence. Leave Bellwain unchanged.
+
+### Connected review status
+
+The [component contract and item inventory](drafts/README.md) document the new drafts. The 22-article gallery remains separate from saved pages. Next implement a source-data pilot for the Mathers route, including the complete source set and author-preserving refresh. Test a real build change before widening it. The release rehearsal above remains independent.
+
+Seven saved paths now pass in Chromium desktop and WebKit phone, including Journal search → The Mathers' Demise → The Mathers Note → Brice's corpse → Blacksalt Strand → Journal. The profile suite checks all nine later Lucian quotations on narrow screens. Dense maps have an optional magnifier in wiki-dev. The [scene queue](zone-inventory.md) has dialogue, exits and shot lists for the next three scenes. Counts stay at twelve illustrated scenes and fourteen saved character pilots until those reviews finish.

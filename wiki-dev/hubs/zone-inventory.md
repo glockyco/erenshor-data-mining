@@ -42,3 +42,25 @@ The first scouting run produced 170 frames across six scenes. Numbers below iden
 | Vitheo | Vitheo's Watch | 3 | Review 01–02 for the approach and 16–17 for the tents. Reject 11 where a trunk fills the frame. |
 | Willowwatch | Willowwatch Ridge | 6 |  |
 | Windwashed | Windwashed Pass | 4 |  |
+
+## Next three scenes, research before capture
+
+These are opening drafts and shooting notes for build 27322019. The places come from usable zone_line_connections. The counts are distinct map-visible spawn_point_stable_key values and include shared sites. Verify the route in both directions and check scripted travel separately. Match character_dialogs to the placed character key. There are several versions of Saya with different lines.
+
+### Fernalla's Revival Plains
+
+Ask [[Charlotte Darmask]] where Fernalla became a goddess and she'll tell you it happened right here in the field. The willow is the largest in Erenshor, she says. Some say Fernalla's mortal body lies beneath it.
+
+Charlotte 1–2, keywords Fernalla and Willow. She describes a cavern by the tree. Check its entrance and the gate separately. Distinguish the local willow from the Great Willow in the other plane. Capture the tree in context and the way into the cavern. Check the giant route against the wax ingredients and both spawn maps. Review 163 sites and six destinations, Underspine Hollow, Blooming Sepulcher, Faerie's Brake, Rottenfoot, Mysterious Portal and Willowwatch Ridge.
+
+### Vitheo's Watch
+
+[[Saya Seawatcher]] keeps the militia fed. Every so often they clear the ghosts of sea giants out of the ruins and bring her aetheria. “Business is business, you know.”
+
+Saya 1–2, keywords Militia and aetheria. Urland Garry 1 describes the old beach fort, crocodiles and ruins. Verify the fort faction name and distinguish the fort from the ruins in the photographs. Review 51 sites and both routes, Faerie's Brake and Old Krakengard.
+
+### The Elderstone Mines
+
+[[Serra Stiles]] left her shovel behind. It was a family heirloom. The last she saw of it, something slimy had slithered over it.
+
+Serra 0 describes losing the shovel. Gilmore Davids 0 remembers the monsters emerging. Roger Rivers 0 wants the wall rebuilt. Locate the wall, trace the route to the shovel and check overlapping floors before adding markers. Review 95 sites and the passages to Blacksalt Strand and Rottenfoot.

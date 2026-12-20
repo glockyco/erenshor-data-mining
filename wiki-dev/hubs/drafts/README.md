@@ -61,3 +61,19 @@ sqlite3 -readonly -header -csv variants/main/erenshor-main.sqlite < wiki-dev/hub
 On build 27322019 this reports 909 candidate rows across 658 item keys. One row can represent a route to the same quest, a different reward slot or a second door. Preserve these distinctions until review. Empty article names need identity checks. Eleven required slots lack a direct same-variant turn-in. Never infer a recipient from the nearest character. A named spell, a disposable item and actual consumption are separate facts.
 
 Sum repeated inputs within their recipe or quest variant. The apprentice uses 12 shards and the journeyman 10. For Sylvan Giant's Blood check the four blood types plus Vampire Fang against the mold and its one wax result. Require explicit evidence for station, vendor price, upgrade outcome and housing slot. The furniture flag alone cannot locate a piece. The Celestine Portal has a separate PortalCelestine entry in the Reliquary planning table. Designer-controlled alternatives still require individual treatment.
+
+## Component contract for the first linked pilot
+
+| Reader need | Shared behavior | Optional content and limits |
+| --- | --- | --- |
+| Return to the directory | Parent link first, then existing sections in reading order | Use ordinary links. Keep original IDs and a working no-script route. |
+| Recognize the subject | Character-style facts and artwork, native item or ability card | Omit unavailable facts. Keep quest rewards and repeatability visible on phones. Derive All classes from the current roster. |
+| Find a source | Portrait or item icon, linked name, location and right-aligned numeric chance | Compare like units. Keep unlocks, partial access and quantity with their row. A percentage alone doesn't establish the fastest route. |
+| Follow a walkthrough | Name the action, explain any trap, attach supporting information | Use the compact acquisition rows for comparable drops. Keep mixed sources, ranges and limited availability explicit. Preserve exact map links. |
+| Gather ingredients | One step per actual change of phase | The Life Flame uses four slots in one trade. A separate row per ingredient does not imply order. Show the seven Lost Soul pages separately. Keep alternate oven results and required quantities together. |
+| Read dialogue | Keyboard-operable disclosure, visible focus, green game keywords | Keep dialogue wording and speaker intact. Keep indispensable instructions outside the disclosure. |
+| Understand a route | Link the destination, item or character where the player needs it | Label the interactive map by subject. Show the zone overview for context, the exact spawn link for travel and the community plan only where it adds information. |
+
+The walkthrough study ranks the existing visible subset. QuestData currently selects up to four sources using NPC status, proximity, vendor status and distance. Before migration, supply the whole eligible set to the shared renderer and sort comparable drops before limiting. Keep locality and friendly-NPC warnings visible. Verify ties, restricted sources and different quest variants. Never reorder a mixed set as if every source had a per-kill rate.
+
+Keep generated values keyed to their export identity, manual guidance in editor-owned wikitext and layout in templates or modules. Compare the last generated value, current page and new export before writing. Retain the current revision and test restoration after an intervening edit. Do not copy the draft DOM transformations into a gadget.
