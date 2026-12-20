@@ -1,5 +1,7 @@
 # Reader experience rollout
 
+See the [full release review](full-release.md) for current scope, evidence, access checks and remaining publication holds.
+
 Journal verified against Steam public build 27450925. Earlier article reviews used 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
 ## Full wiki release
@@ -10,11 +12,13 @@ The next release covers the whole body of saved work. The earlier Journal-only b
 2. Reconcile generated data and shared templates, links, maps, tooltips, navigation and gadget registrations. Check consumers on older articles too. Review the homepage, sidebar, classes, item index, contributor resources, Journal, Explorer, people and faction directories, mechanics and service pages, twelve illustrated zones, character profiles and connected Mathers articles. Account separately for draft-only item and quest designs.
 3. Build from public originals with explicit content and media provenance. Resolve divergent edits individually. Exercise each reader path, caches and rollback on the integrated candidate. Check the current game build and repeat rights, revision and file checks before any approved release. Do not use the narrower Journal package as the full release.
 
-## Final Journal review
+## Directory review for the full release
 
-Before freezing the candidate, audit completion routes, vendor unlocks, unavailable quests, secondary zones and rows without a listed reward. Test mobile reading order, long collections, the toolbar and return navigation against real data. Compare the shared directory controls with Zones, NPCs and Enemies. Retest these changes together with all shared consumers. Leave Bellwain untouched.
+All 201 Journal listings fit at 320, 390, 1024, 1280 and 1440 pixels. Keep the start, requirements, rewards and follow-ups in reading order on phones. Distinguish required collections from alternative endings. Show a completion action when a reward alone would leave the route unclear. Test Whispers of Wyland, A Way To Erenshor, Aragath's Imprisonment and the Mathers chain.
 
-## Journal release rehearsal
+Keep search and scroll position on Back across Quests, Zones, NPCs and Enemies. Check direct links, natural title ordering, keyboard navigation and narrow screens with real data. Avoid sticky controls covering the current row. The browser checks passed on wiki-dev after the data refresh. The updated Journal-only rehearsal decoded 667 placements including 370 deferred icons before the latest data and sorting changes. Rehearse the combined release separately.
+
+## Earlier Journal release rehearsals
 
 Use the [local rehearsal and recovery procedure](journal-release.md). Keep the review directory private.
 
@@ -28,7 +32,7 @@ The regenerated Quests, Zones and both prerequisite modules match the public ver
 
 All 201 listings fit at 320, 390, 1024, 1280 and 1440 pixels. The desktop and phone browser tests cover column alignment, search, collection rows, empty results and 46 links from Zones. The updated eleven changes were applied and rolled back on the isolated wiki. All 665 image placements decoded at both widths. The rehearsal stack is stopped and wiki-dev retains the revised lists.
 
-**Hold for publication approval.** Revised local expansion was 876,266 of 4,194,304 bytes. Earlier hosted checks covered the public baseline. Headless Chromium received a Cloudflare challenge (403 with cf-mitigated set to challenge). WebKit read the published directory at both widths. A local preview with the three host ResourceLoader stylesheets and the platform layout shim matched the 898px live desktop content width. Search and all 201 rows passed at desktop and phone widths. The candidate itself has only run locally.
+**Earlier Journal scope only.** Revised local expansion was 876,266 of 4,194,304 bytes. Earlier hosted checks covered the public baseline. Headless Chromium received a Cloudflare challenge (403 with cf-mitigated set to challenge). WebKit read the published directory at both widths. A local preview with the three host ResourceLoader stylesheets and the platform layout shim matched the 898px live desktop content width. Search and all 201 rows passed at desktop and phone widths. The candidate itself has only run locally.
 
 Read-only authenticated rights and title checks passed for the ordinary account on nine content targets and seventeen files, the interface account on both gadget targets and the administrator on all 22 new titles for rollback. Recheck grants and revision drift immediately before an authorized rollout. Verify the actual host gadget registration, cache and file delivery during that rollout. No public writes. The ZIP is a private review snapshot, never an import or deployment mechanism. Earlier rehearsals below are historical.
 

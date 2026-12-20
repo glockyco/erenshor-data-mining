@@ -1,5 +1,7 @@
 # Quest Journal release procedure
 
+See the [full release review](full-release.md) for current scope, evidence, access checks and remaining publication holds.
+
 Private review only. No public writes have been authorized. Use the [roadmap](roadmap.md) for the current build and results.
 
 ## Scope
