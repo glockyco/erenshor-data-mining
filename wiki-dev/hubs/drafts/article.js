@@ -1,4 +1,4 @@
-({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection }) => {
+({ lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection, playableClasses }) => {
 
 // Factor shared gates only when both branches have the same location and condition.
 function sharedRegion(region, make) {
@@ -6,6 +6,20 @@ function sharedRegion(region, make) {
  const sameLink = (a,b,kind) => a.matches?.('.erenshor-link--'+kind) &&
   a.querySelector('a').href===b.querySelector?.('a')?.href;
  const pair = nodes.filter(n=>n.matches?.('.erenshor-link--zone'));
+ // Only combine repeated predicates with identical operators on one zone.
+ if (pair.length===1 && nodes[0]===pair[0] && nodes.length>=6 && nodes.length%2===0 &&
+     nodes[1].textContent===' (only before ' && nodes.at(-1).textContent===')' &&
+     nodes.slice(2,-1).every((n,i)=>i%2 ? n.textContent===' and only before ' :
+      n.matches?.('.erenshor-link--quest'))) {
+  const limits = make('div','before-quests','Only before ');
+  const quests = nodes.slice(2).filter(n=>n.matches?.('.erenshor-link--quest'));
+  quests.forEach((q,i)=>{
+   if (i) limits.append(i===quests.length-1 ? ' and ' : ', ');
+   limits.append(q);
+  });
+  region.replaceChildren(pair[0],limits);
+  return;
+ }
  if (pair.length!==2 || !sameLink(...pair,'zone')) return;
  const [zone] = pair;
  if (nodes.length===12 && nodes[1].textContent===' (requires ' &&
@@ -201,6 +215,14 @@ function questDrops(block) {
   const value = field.querySelector('.pi-data-value');
   if (!value) throw Error('Unrecognized infobox row');
   if (!label) { facts.append(value); continue; }
+  if (label === 'Starting item of') {
+   const classes = [...value.querySelectorAll('.erenshor-link--class')].map(n=>n.dataset.erenshorPage).sort();
+   if (classes.length && classes.join('|')===playableClasses.join('|')) {
+    const all = make('a','','All classes');
+    all.href=mw.util.getUrl('Classes');
+    value.replaceChildren(all);
+   }
+  }
   if (label === 'Map') {
    const more = make('span','');
    const map = value.querySelector('a');
@@ -497,7 +519,17 @@ function questDrops(block) {
     titles[i+1].textContent=name;
    }
    steps[1].before(make('h3','ingredients-title','2. Gather the ingredients'));
+   const hint = steps[1].querySelector('.erenshor-quest-step-content > p');
+   if (hint.textContent.trim().replace(/\s+/g,' ')!=='Enemies in several zones can drop the Essence of Nature.') throw Error('Review ingredient hint');
+   const essence = hint.querySelector('.erenshor-link--item');
+   const sepulcher = steps[1].querySelector('.region .erenshor-link[data-erenshor-page="Blooming Sepulcher"]');
+   hint.replaceChildren('If you still need the Gift of Fernalla, try ',sepulcher.cloneNode(true),
+    '. Fernallan Guardians and Rotting Guardians there can drop the ',essence,'.');
    titles.at(-1).textContent=titles.at(-1).textContent.replace(/^\d+\. /,'3. ');
+  }
+  for (const map of body.querySelectorAll('.erenshor-quest-step-map a')) {
+   const step = map.closest('.erenshor-quest-step-title');
+   if (step) map.setAttribute('aria-label','Open interactive map for '+step.firstElementChild.textContent);
   }
   const journals=[...body.querySelectorAll('.erenshor-quest-journal')];
   if (journals.length>1) {

@@ -149,5 +149,7 @@
 .article-study .erenshor-quest-sources .portrait {width:2.6em}
 .article-study .erenshor-quest-sources .portrait img {height:3em}
 .article-study .erenshor-quest-sources > a {display:inline-block;margin-top:.5em}
-.article-study .erenshor-quest-foldout .mw-collapsible-toggle a {color:#ffd558}
+.mw-parser-output .article-study .erenshor-quest-foldout button.mw-collapsible-toggle {color:#ffd558;background:transparent;border:0;padding:0 .25em;font:inherit;cursor:pointer}
+.article-study .before-quests {margin-top:.25em}
+.article-study .before-quests a {color:#ffd558}
 .article-study .ingredients-title {margin-top:.9em}

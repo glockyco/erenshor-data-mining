@@ -2,6 +2,7 @@
 
 import json
 import re
+import sqlite3
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -136,6 +137,16 @@ def review(client, page, title, parts, path):
     issues = root.locator(".new,.error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
     if issues:
         raise ValueError(("LINK", title, issues))
+    if title == "Water":
+        expect(root.locator(".before-quests")).to_have_count(4)
+        expect(root.locator(".cp-card a[href$='/Classes']")).to_have_text("All classes")
+    if parts.get("collection"):
+        expect(root.locator(".ingredients-title")).to_have_count(1)
+        expect(root.locator(".erenshor-quest-sources .people")).to_have_count(3)
+    if page.viewport_size["width"] <= 760:
+        for label in ["Experience", "Repeatable", "Items", "Gold"]:
+            for row in root.locator(".cp-row > strong").filter(has_text=re.compile(f"^{label}$")).all():
+                expect(row).to_be_visible()
     capture(page, path)
     groups = root.locator(".catalogue")
     expect(groups).to_have_count(len(original))
@@ -149,7 +160,17 @@ def review(client, page, title, parts, path):
             const region = row.querySelector('.region').cloneNode(true);
             const room = region.querySelector('.room-options');
             const access = region.querySelector('.partial-access');
-            if (room) {
+            const limits = region.querySelector('.before-quests');
+            if (limits) {
+                const zone = region.firstElementChild;
+                const quests = [...limits.querySelectorAll('.erenshor-link--quest')];
+                region.replaceChildren(zone,' (only before ');
+                quests.forEach((q,i)=>{
+                    if (i) region.append(' and only before ');
+                    region.append(q);
+                });
+                region.append(')');
+            } else if (room) {
                 const zone = region.firstElementChild;
                 const quest = room.querySelector('.erenshor-link--quest');
                 const items = room.querySelectorAll('.erenshor-link--item');
@@ -231,9 +252,19 @@ def main():
         sync_playwright() as pw,
         httpx.Client(base_url=ORIGIN, trust_env=False, timeout=60) as client,
     ):
+        database = HERE.parents[2] / "variants/main/erenshor-main.sqlite"
+        with sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True) as db:
+            classes = [
+                row[0]
+                for row in db.execute(
+                    "SELECT display_name FROM classes WHERE class_name != 'Default' ORDER BY display_name"
+                )
+            ]
+        db.close()
         samples = {
             title: {
                 **data,
+                "playableClasses": classes,
                 "lead": parse(client, title, data["lead"]),
                 "note": parse(client, title, data.get("note")),
             }
