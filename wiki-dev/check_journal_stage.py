@@ -21,6 +21,25 @@ def inventory(page):
     }""")
 
 
+def check_media(page):
+    """Check actual thumbnails, including native lazy images below the fold."""
+    expect(page.locator("#mw-content-text .mw-broken-media")).to_have_count(0)
+    report = page.locator("#mw-content-text").evaluate("""async root => {
+        const images = [...root.querySelectorAll('img')];
+        const failed = [];
+        for (let i=0; i<images.length; i+=16) {
+            await Promise.all(images.slice(i,i+16).map(async img => {
+                img.loading = 'eager';
+                try { await img.decode(); } catch { failed.push(img.src); }
+            }));
+        }
+        return {images:images.length, urls:new Set(images.map(i=>i.currentSrc)).size, failed};
+    }""")
+    if not report["images"] or report["failed"]:
+        raise ValueError(f"Check Journal images: {report}")
+    return report
+
+
 def legacy(text, current):
     headings = []
     for match in re.finditer(r"^(=+)\s*(.+?)\s*\1$", text, re.M):
@@ -49,6 +68,7 @@ def main():
     if args.port == 8088:
         parser.error("Use a separate staging wiki")
     results = []
+    media = {}
     with sync_playwright() as pw:
         for engine, width, js in [(pw.chromium, 1440, True), (pw.webkit, 390, True), (pw.chromium, 320, False)]:
             browser = engine.launch()
@@ -69,6 +89,9 @@ def main():
                 raise ValueError(f"Different Journal data at {width}px")
             if len({r[0] for r in current["rows"]}) != len(current["rows"]):
                 raise ValueError("Duplicate quest key")
+            if stage.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                raise ValueError(f"Horizontal overflow at {width}px")
+            media[width] = check_media(stage)
             if js:
                 area = stage.locator(".jr-area a").filter(has_text="Stowaway").first
                 if width < 500:
@@ -86,6 +109,7 @@ def main():
                 back = stage.locator(".detail-parent a")
                 expect(back).to_have_text("← All quests")
                 expect(stage.locator(".mw-broken-media,.error")).to_have_count(0)
+                check_media(stage)
                 back.click()
                 search.fill("braided belt")
                 search.press("Escape")
@@ -99,7 +123,7 @@ def main():
                 expect(stage.locator("#List_of_Quests")).to_have_count(1)
             results.append([width, len(current["rows"]), len(current["areas"])])
             browser.close()
-    report = {"width_rows_areas": results, **legacy(args.original.read_text(), current)}
+    report = {"media": media, "width_rows_areas": results, **legacy(args.original.read_text(), current)}
     with args.report.open("x") as out:
         json.dump(report, out, indent=2, ensure_ascii=False)
 
