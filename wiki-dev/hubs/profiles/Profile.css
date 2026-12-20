@@ -36,7 +36,7 @@
 .cp-bottom { clear:both; border-top:1px solid #816933; padding:.85em 0; margin:1.5em 0 0; }
 .cp-profile .cp-compact { margin-bottom:1em; }
 .cp-compact .cp-group { display:grid; grid-template-columns:5em 1fr; gap:1em; border-bottom:1px solid #554d3e; padding:.65em .25em; }
-.cp-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:.55em; }
+.cp-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(14em,1fr)); gap:.55em; }
 .cp-fold.cp-always { display:block; border-top:1px solid #35414b; }
 .cp-npc-combat.cp-closed { display:none; }
 @media (max-width: 900px) {
@@ -73,9 +73,9 @@
 .cp-profile .cp-notes { display:flow-root; }
 .cp-profile h2 { scroll-margin-top:3em; }
 
-.cp-areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:1em; margin:1em 0; }
+.cp-areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(14em,1fr)); gap:1em; margin:1em 0; }
 .cp-area { position:relative; border:1px solid #816933; margin-bottom:.35em; }
-.cp-area .cp-pin { box-sizing:border-box; width:clamp(5px,2%,8px); height:clamp(5px,2%,8px); border-width:1px; box-shadow:0 0 0 1px #171816; }
+.cp-area .cp-pin { box-sizing:border-box; width:2%; min-width:5px; max-width:8px; height:2%; min-height:5px; max-height:8px; border-width:1px; box-shadow:0 0 0 1px #171816; }
 
 @media (max-width: 560px) {
  .cp-profile .cp-shop table.cp-unlocks,
@@ -103,7 +103,7 @@
 .cp-sites td:not(:first-child) { white-space:nowrap; }
 @media (max-width:560px) {
  .cp-profile table.wikitable.cp-sites:not(.sortable) th { padding-right:.2em; }
- .cp-profile table.wikitable.cp-sites th { padding-block:.45em; padding-left:.2em; font-size:.94em; }
+ .cp-profile table.wikitable.cp-sites th { padding-top:.45em;padding-bottom:.45em; padding-left:.2em; font-size:.94em; }
 
 }
 
@@ -115,3 +115,6 @@
 .cp-dense[tabindex] { overflow:auto; max-height:55vh; }
 .cp-canvas { position:relative; width:900px; }
 .cp-dense[tabindex]:focus { outline:2px solid #ffda69; }
+@media (max-width: 24em) {
+ .cp-items,.cp-areas {grid-template-columns:minmax(0,1fr)}
+}

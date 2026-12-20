@@ -38,7 +38,7 @@
 .eh-hub .eh-focus {flex:1 1 13em;}
 .eh-hub .eh-focus p {margin:.2em 0;}
 .eh-hub .eh-portrait img {width:4.7em; height:auto;}
-.eh-hub .eh-pair {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr)); gap:1.6em;}
+.eh-hub .eh-pair {display:grid; grid-template-columns:repeat(auto-fit,minmax(16em,1fr)); gap:1.6em;}
 .eh-hub .eh-pair .eh-class {flex-direction:column;align-items:start;gap:.5em;}
 .eh-hub .eh-pair .eh-style,.eh-hub .eh-pair .eh-focus {flex-basis:auto;}
 @media (max-width: 600px) {
@@ -50,3 +50,6 @@
 .eh-hub .eh-rewards {flex:2 1 11em;}
 .eh-hub .eh-compact .eh-source {display:none;}
 .eh-hub .eh-quest .eh-title strong {font-size:1.04em;}
+@media (max-width: 24em) {
+ .eh-hub .eh-pair {grid-template-columns:minmax(0,1fr)}
+}
