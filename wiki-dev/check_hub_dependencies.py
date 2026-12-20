@@ -190,6 +190,8 @@ if __name__ == "__main__":
                         *profiles.REVIEW,
                         *MATHERS_ORIGINALS,
                         *REDIRECTS,
+                        "The Corpse of Brice Mathers",
+                        "The Corpse of Cyndreela Mathers",
                         "A Skeleton Captain",
                         "Zashlyn Bloodbane",
                         "Bard",
