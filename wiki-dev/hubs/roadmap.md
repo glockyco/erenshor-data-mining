@@ -4,7 +4,7 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 ## Next review
 
-The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. Before resuming zone work, audit character relationships and map selections against the export. Review isolated previews of the five initial articles, Sylvan Giant, The Abomination and a raid encounter. Compare grouped and sortable loot, map context, mobile order, dialogue, conditional stock and combat. Keep contributor text intact and defer broad deployment until review. Then resume the [scene queue](zone-inventory.md) with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines. Keep the three history holds separate from scouting.
+The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. The [character article review](character-articles.md) covers eight isolated drafts, a stock sample and the tested map resolver. Review thumbnail maps, conditional dialogue and long loot tables before integrating the layout. Verify the new map wrapper and consumers together in wiki-dev before deployment. Then resume the [scene queue](zone-inventory.md) with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines. Keep the three history holds separate from scouting.
 
 ## What readers can use
 
