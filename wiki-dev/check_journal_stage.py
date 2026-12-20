@@ -91,9 +91,32 @@ def main():
                 raise ValueError("Duplicate quest key")
             if stage.evaluate("document.documentElement.scrollWidth > innerWidth"):
                 raise ValueError(f"Horizontal overflow at {width}px")
+            deferred = stage.locator(".jr .erenshor-icon-art[data-image]")
+            expect(deferred).to_have_count(reference.locator(".jr .erenshor-icon-art[data-image]").count())
             media[width] = check_media(stage)
             if js:
+                stage.locator('.rd-nav a[href$="#List_of_Quests"]').first.click()
+                expect(stage.locator(".jr-row:visible")).to_have_count(len(current["rows"]))
+                # Visit every deferred icon through normal viewport intersections.
+                pending = stage.locator(".jr .erenshor-icon--pending")
+                media[width]["deferred"] = deferred.count()
+                deferred.evaluate_all("""async nodes => {
+                    let bottom = 0;
+                    for (const node of nodes) {
+                        const y = node.getBoundingClientRect().top + scrollY;
+                        if (y < bottom) continue;
+                        node.scrollIntoView({block:'start'});
+                        bottom = scrollY + innerHeight;
+                        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                    }
+                }""")
+                expect(pending).to_have_count(0, timeout=30000)
+                expect(deferred.locator("img")).to_have_count(deferred.count())
+                media[width]["all_quests"] = check_media(stage)
+                stage.locator('.rd-nav a[href$="#By_zone"]').first.click()
+            if js:
                 area = stage.locator(".jr-area a").filter(has_text="Stowaway").first
+                expect(area).to_be_in_viewport()
                 if width < 500:
                     area.tap()
                 else:
@@ -113,8 +136,12 @@ def main():
                 back.click()
                 search.fill("braided belt")
                 search.press("Escape")
-                # The icon wrapper uses display:contents. Test the actual keyboard target.
-                belt = stage.locator('.jr-row:visible .jr-reward a[title="Braided Belt"]:not(:has(img))').first
+                # The enhanced text link contains its icon after intersection.
+                belt = (
+                    stage.locator(".jr-row:visible .jr-reward")
+                    .get_by_role("link", name="Braided Belt", exact=True)
+                    .first
+                )
                 belt.focus()
                 expect(belt).to_be_focused()
                 expect(stage.locator("#erenshor-tooltip[data-state=ready]")).to_be_visible(timeout=12000)
