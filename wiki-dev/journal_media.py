@@ -33,7 +33,19 @@ def audit(bundle, sources, responses):
             entry.update(inspect(path))
             if entry["sha1"] != entry["local"]:
                 raise ValueError(f"Unverified local source for {title}")
-            entry.update(origin=origin, decision="Hold for credit and permission review")
+            if origin.startswith("Erenshor game texture"):
+                description = "In-game map from Erenshor. Source texture " + origin.split(" / ")[-1] + "."
+            elif origin.startswith("Interactive map gallery"):
+                description = (
+                    "Overhead view captured in Erenshor for the interactive map. Source image "
+                    + origin.split(" / ")[-1]
+                    + "."
+                )
+            else:
+                description = "In-game screenshot captured in Erenshor for the zone guides."
+            entry.update(
+                origin=origin, decision="New file with verified project source", proposed_description=description
+            )
         elif public == entry["local"]:
             entry.update(decision="Retain public file and description")
         else:

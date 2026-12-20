@@ -16,7 +16,7 @@ Run `python wiki-dev/journal_baseline.py NEW_REPORT.json` with wiki-dev running.
 
 - Nine identical code or data pages can stay on the host. Review eight differences including Quests itself, gadget registration, QuestList, GameData, Icon, Link, Data/Links and Quest data/Infobox. Compare all consumers of shared changes. Keep the existing registration and merge the required entry only.
 - Five new components are Directory link, Quest areas, Zone photograph, Reader navigation/styles.css and the reader-navigation gadget. Review the gadget's other consumers before enabling it. Check runtime requests beyond parser dependencies. Limit return navigation to Quest data articles. Leave the legacy Quest template and the Bellwain article untouched.
-- Seventeen new media titles require provenance and credits. Preserve the 192 public descriptions where file hashes already match. Test the public binaries for the 228 differences first. Identify a specific defect before proposing any replacement. Compare the output against the local parser baseline and check the actual host limits separately.
+- Seventeen new media titles have verified project sources and proposed descriptions. Preserve the 192 public descriptions where file hashes already match. Test the public binaries for the 228 differences first. Identify a specific defect before proposing any replacement. Compare the output against the local parser baseline and check the actual host limits separately.
 - The [isolated rehearsal](#isolated-journal-rehearsal-against-quests-revision-69217) narrowed this to nine text changes. Recheck the contributor diff, anchors and dependencies against fresh revisions before repeating the deployment and rollback with the final media.
 
 ## Decisions for the next pass
@@ -135,8 +135,10 @@ The refreshed nine-page text candidate passed the isolated stage at 1440, 390 an
 
 Run `python wiki-dev/journal_media.py CANDIDATE PILOT FIELD RETAKES RESPONSES NEW_REPORT` with the capture directories from the asset checklist. RESPONSES holds the public downloads under file titles with spaces replaced by underscores. Keep downloads and the report outside the repository. Review the report for missing responses.
 
-- All 17 local files matched the reviewed sources. Eleven are in-game captures, five are exported map textures and one comes from the interactive map gallery. Verify permission and agree credits before any upload.
-- Keep the 192 matching public files and descriptions. All 228 other public responses decoded at the reported dimensions. Only 34 matched the published SHA-1. Retain all public originals and resolve the remaining 194 discrepancies with the host before treating downloads as archival originals.
+- All 17 local files matched the reviewed sources. Eleven are in-game captures, five are exported map textures and one comes from the interactive map gallery. The gallery overhead was generated in project commit cf18e74b0. Include source descriptions with uploads. No separate third-party contributor or outstanding permission request was identified.
+- Keep the 192 matching public files and descriptions. All 228 other public responses decoded at the reported dimensions. Only 34 matched the published SHA-1. All 194 other downloads were smaller than the stored files. Sampled responses reported Cloudflare Polish with the corresponding original byte counts. Treat delivery hashes separately from archive hashes. Keep public files and descriptions in place. No hash reconciliation is required to reference them.
+
+Across the 228, 174 responses matched wiki-dev byte for byte and 16 more matched after decoding. A visual comparison of the other 38 icon pairs found the same subjects, with differences including baked-in frames and image dimensions. Check framing in the final host skin. Never use an optimized response as a byte-exact rollback copy.
 - The isolated stage still used fixture images. Test the final media mix on the intended host, including image decoding, deferred loading, accessibility, parser and request limits. Refresh the baseline and repeat rollback before proposing publication.
 
 ### Connected review status
