@@ -6,7 +6,7 @@ Journal verified against Steam public build 27450925. Earlier article reviews us
 
 ## Full wiki release
 
-The [combined deployment workflow](release-operations.md) now uses one ordered bundle and separate journals per origin. The [full release review](full-release.md) tracks rehearsal evidence. Two integrated cycles restored all 356 targets. The revised sequence installs shared helpers before live templates. Repeat the legacy article check at the component boundary and after the full rollout. The read-only hosted plan matched all 356 targets. Keep the two protected homepage changes on the browser route. Check the build, public revisions, permissions, source hashes and release lock again before any approved rollout. Keep all existing hosted media and the local artwork refresh.
+The [combined deployment workflow](release-operations.md) now uses one ordered bundle and separate journals per origin. The [full release review](full-release.md) tracks rehearsal evidence. Three integrated cycles restored all 356 targets. The final run verified 166 older articles both at the component boundary and after the full rollout. Preserve these checks when revising the sequence. The read-only hosted plan matched all 356 targets. Keep the two protected homepage changes on the browser route. Check the build, public revisions, permissions, source hashes and release lock again before any approved rollout. Keep all existing hosted media and the local artwork refresh.
 
 The next release covers the whole body of saved work. The earlier Journal-only boundary now describes a rehearsal component. Use one release review with ordered, reversible changes. No public writes have been authorized.
 

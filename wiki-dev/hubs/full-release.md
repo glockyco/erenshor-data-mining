@@ -57,6 +57,15 @@ The private release contains 356 operations across eight batches. The hosted pla
 
 The first integrated run paused at the media boundary, resumed and verified all 356 writes. Seven reader suites and 166 additional article parses passed before reversal. An anonymous refresh failed to confirm a batch. The authenticated refresh completed and the workflow now checks acknowledgements. Rollback restored the 114 original sources and removed all 242 additions from the current namespace. Deleted history remains on the disposable mirror.
 
+### Integrated acceptance on 20 December
+
+The second run used the batch CLI throughout. The final run moved helper modules and templates ahead of existing consumers. Only the order and ranks changed. All three journals matched their respective deployment sequences in both directions. Use only the final order. Its signature is `sha256:e530902a96b9a3d9f46823e3c37e56dbfa683df93357469f13d3fd69458088b3`.
+
+- Verified all 356 receipts and confirmed refresh responses for 3,181 pages. The 166 older articles passed immediately after the components batch and again after the full rollout.
+- All seven suites passed. Compared 122 readers, 163 transclusions and 1,683 image references with wiki-dev. The same four optional images used infobox fallbacks. Checked the homepage, Journal search, The Mathers' Demise, Port Azure and Acceptor at 390 px in WebKit and 1,280 px in Chromium. The separate wiki-dev dependency report still matched.
+- Reversed all eight batches, refreshed 3,089 pages and verified 114 restored texts and 242 absent additions. No pending receipts remained. This checks current content and file presence. It does not rewind revision history.
+- The final hosted read-only check matched all 356 original targets. The private wiki used one local administrator. Production uses separate accounts and two protected browser saves. Actual hosted writes, cache propagation and gadget delivery still need verification during the authorized rollout.
+
 ## Earlier rehearsal results
 
 On 20 December, the disposable text mirror started from the public revisions for all 206 target titles, with new titles absent. It reused wiki-dev media and local runtime helpers. Applied all 206 changes, refreshed 3,000 detail pages, verified the resulting text, ran all seven checks below, reversed the changes and verified every original or absence. The 122 readers had the same links, red links, dependencies and image consumers as wiki-dev.
@@ -65,12 +74,11 @@ Additional checks covered 89 articles and 77 song, note and skill book pages. St
 
 A second empty loopback wiki accepted all 150 verified binaries with draft descriptions. Checked hashes and file text after upload, checked revision and file identity before removal and confirmed all titles and binaries absent afterwards. The hosted MediaWiki:Licenses and Template:License/doc specify `{{License|Game|source=...}}` for Erenshor content. This test did not simulate production file caches or apply a license to any hosted content.
 
-## Remaining release checks
+## Before and during an authorized release
 
-1. Recheck the reviewed allowlist with public base revisions, media hashes, contributor merges and rollback content. Keep draft galleries separate. Check the game build again.
-2. For each new rehearsal, seed a separate private stack from the public originals. Apply approved media, data, shared components and registrations before their dependent articles and navigation. Verify older consumers after each batch.
-3. Exercise the homepage, sidebar, directories and cross-links into the twelve illustrated zones, fourteen profiles and four Mathers articles. Include classes, item browsing, mechanics, services, contributor resources, older articles and signed-out readers. Measure parser limits, missing images, redirects, cache behavior, no-script navigation and narrow layouts.
-4. Reverse the batches and compare restored text, files and registrations with the baseline. Stop on concurrent changes. Recheck permissions and revisions immediately before requesting release approval. Reserve actual hosted cache and delivery checks for the approved rollout.
+1. Recheck the game build, public revisions, media hashes, contributor changes and account permissions. Confirm the lock and the exact ordered signature. If anything changes, review the differences and rehearse the revised candidate before proceeding.
+2. Obtain explicit approval. Follow the [batch gates](release-operations.md#hosted-release-only-after-explicit-approval) one at a time. Preserve Bellwain, protected stories and existing hosted media. Leave local compatibility code and draft galleries out.
+3. Check signed-in and anonymous readers, hosted caches and gadget delivery. Verify both protected browser receipts. Stop on any conflict or regression. Use the private journal to reverse affected batches in reverse order when authorized.
 
 ## Earlier text-only rehearsal
 
