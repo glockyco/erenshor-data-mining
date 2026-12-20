@@ -571,6 +571,8 @@ class CharacterRepository(BaseRepository[Character]):
                         is_guaranteed=source.guaranteed,
                         is_visible=bool(row["is_visible"]),
                         item_unique=bool(row["item_unique"]),
+                        quantity_min=source.quantity_min,
+                        quantity_max=source.quantity_max,
                     )
                 )
             return sorted(drops, key=lambda drop: (-drop.drop_probability, drop.item_link.display_name.casefold()))

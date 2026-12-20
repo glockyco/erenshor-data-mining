@@ -36,3 +36,5 @@ class LootDropDisplayInfo:
     is_guaranteed: bool
     is_visible: bool
     item_unique: bool
+    quantity_min: float | None = None
+    quantity_max: float | None = None

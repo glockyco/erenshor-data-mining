@@ -86,11 +86,19 @@ def rewards(repo: CharacterRepository, key: str, rates: str) -> str:
         note = entry.removeprefix(prefix)
         if bool(note) != any(d.item_unique for d in group):
             raise ValueError(f"Review inventory restriction on {key}: {entry}")
+        quantities = {(d.quantity_min, d.quantity_max) for d in group}
+        if len(quantities) != 1:
+            raise ValueError(f"Review alternative quantities on {key}: {link}")
+        low, high = quantities.pop()
+        quantity = ""
+        if low is not None and high is not None and high > 1:
+            count = f"{low:g}" if low == high else f"{low:g}\u2013{high:g}"
+            quantity = f" <small>({count})</small>"
         identity = ",".join(str(x) for x in sorted(set(chances)))
         rows.extend(
             [
                 f'|- data-group="{identity}"',
-                f'| <div class="cp-item">{link}{note}</div>',
+                f'| <div class="cp-item">{link}{quantity}{note}</div>',
                 f'| data-sort-value="{min(chances)}" | {chance}',
             ]
         )
@@ -98,7 +106,9 @@ def rewards(repo: CharacterRepository, key: str, rates: str) -> str:
         [
             '<div class="cp-loot">',
             "== Drops ==",
-            "Chance per item on each kill.",
+            "Chance of at least one drop per kill. Numbers in parentheses show how many can drop."
+            if any((d.quantity_max or 0) > 1 for d in drops)
+            else "Chance per kill.",
             '{| class="wikitable sortable cp-rates"',
             "! Item !! Chance",
             *rows,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -132,13 +133,15 @@ def test_character_loot_keeps_differing_copy_outcomes(database: tuple[Writer, Da
     writer, db = database
     _persist(
         writer,
-        _drop("drop:a", "character:copy-a", 12.5),
+        replace(_drop("drop:a", "character:copy-a", 12.5), quantity_kind="bounded", quantity_min=1, quantity_max=3),
         _drop("drop:b", "character:copy-b", 87.5, guaranteed=True),
     )
     repo = CharacterRepository(db)
 
     first = repo.get_character_loot_drops("character:copy-a")
     second = repo.get_character_loot_drops("character:copy-b")
+    assert (first[0].quantity_min, first[0].quantity_max) == (1, 3)
+    assert (second[0].quantity_min, second[0].quantity_max) == (None, None)
     assert [(drop.drop_probability, drop.is_guaranteed) for drop in first] == [(12.5, False)]
     assert [(drop.drop_probability, drop.is_guaranteed) for drop in second] == [(87.5, True)]
 
