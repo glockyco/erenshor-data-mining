@@ -11,6 +11,8 @@ __NOTOC__
 [[Teleportation]] · [[Wishing Well]] · [[Raids]]
 <div class="rd-routes" id="World_Map">
 <span id="World_map"></span><h2>Travel routes</h2>
+After [[Stowaway's Step]] and [[Island Tomb]], the two zones in the demo, the road to [[Port Azure]] leads through [[Hidden Hills]] and [[Faerie's Brake]]. The entrance to [[The Bonepits]] is in Hidden Hills. In Port Azure you'll find the bank, the [[Auction House]] and [[Vendors|class vendors]].
+
 The map suggests player levels for each zone. The tables above show enemy levels.
 
 [[File:MapRoutesv03-iii.png|1200px|alt=Travel routes between zones. Open the full image to zoom in.]]
