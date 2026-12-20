@@ -9,4 +9,6 @@ The '''Loomingwood Minotaur Legionnaire''' can drop a {{ItemLink|Mino Hatchet}}.
 | [[Malaroth's Nesting Grounds]] || 2 || 33%
 |}
 
+{{Character spawn maps}}
+
 Both zones have a five-minute respawn time.

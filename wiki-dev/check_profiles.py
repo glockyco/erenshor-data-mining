@@ -30,14 +30,17 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
     selection = parse_qs(urlsplit(top).query)["sel"][0]
     if info.get("terrain"):
         destination = root.locator(".cp-map a").get_attribute("href")
-        assert destination and urlsplit(destination).fragment
-        zone = browser.new_page(base_url=ORIGIN)
-        zone.goto(destination)
-        expect(zone.locator(".lm-pin a[aria-current]")).to_have_attribute("href", "#" + urlsplit(destination).fragment)
-        zone.close()
+        if destination != top:
+            assert destination and urlsplit(destination).fragment
+            zone = browser.new_page(base_url=ORIGIN)
+            zone.goto(destination)
+            expect(zone.locator(".lm-pin a[aria-current]")).to_have_attribute(
+                "href", "#" + urlsplit(destination).fragment
+            )
+            zone.close()
         expect(root.locator(".cp-caption a").last).to_have_attribute("href", top)
         expect(root.locator(".cp-pin")).to_be_visible()
-        assert selection.startswith("marker:spawn:")
+        assert selection == "npc:Lucian Revald" if title == "Lucian Revald" else selection.startswith("marker:spawn:")
     else:
         expect(root.locator(".cp-map")).to_have_count(0)
     if title in {"A Skeleton Soldier", "Sylvan Giant"}:
@@ -161,10 +164,18 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
         assert row.evaluate("r=>r.scrollWidth<=r.clientWidth+1")
     if title == "Captain Kilkay":
         expect(root.locator(".cp-start").first).to_contain_text("Sivakayans in Port Azure")
-    if title == "Sylvan Giant":
+    if info.get("map_key") and not info.get("terrain"):
+        from character_maps import sites
+
+        groups = sites(db, info["map_key"])
+        if len(groups) > 3:
+            expect(root.locator(".cp-areas")).to_be_hidden()
+            root.get_by_role("button", name="Spawn maps", exact=False).click()
         maps = root.locator(".cp-area")
-        expect(maps).to_have_count(2)
-        for area, count in zip(maps.all(), (13, 1), strict=True):
+        expect(maps).to_have_count(len(groups))
+        for area, coords in zip(maps.all(), groups.values(), strict=True):
+            count = len(coords)
+            expect(area).to_be_visible()
             expect(area.locator(".cp-pin")).to_have_count(count)
             expect(area.locator("a")).to_have_attribute("href", top)
             area.locator("img").evaluate("i=>i.decode()")

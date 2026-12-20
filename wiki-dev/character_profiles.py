@@ -39,19 +39,23 @@ def registration(old: str) -> str:
 
 
 def terrain(key: str, selection: str) -> list[str]:
-    if not selection.startswith("marker:"):
-        return []
     db = sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True)
     try:
-        points = db.execute(
-            "SELECT DISTINCT scene,x,z FROM map_character_spawns WHERE spawn_point_stable_key=?",
-            (selection.removeprefix("marker:"),),
-        ).fetchall()
+        # Two map markers can represent alternate copies in one physical place.
+        if selection.startswith("marker:"):
+            points = db.execute(
+                "SELECT DISTINCT scene,x,z FROM map_character_spawns WHERE spawn_point_stable_key=?",
+                (selection.removeprefix("marker:"),),
+            ).fetchall()
+        else:
+            points = [(scene, x, z) for scene, sites in character_maps.sites(db, key).items() for x, z in sites]
         if len(points) != 1:
-            raise ValueError(f"Ambiguous marker for {key}")
+            raise ValueError(f"Ambiguous locator for {key}")
         scene, x, z = points[0]
         if scene not in landmark_maps.BOUNDS:
-            return []
+            bounds, coords = character_maps.project(db, scene, [(x, z)])
+            u, v = coords[0].split(",")
+            return [f"|terrain={character_maps.filename(scene, bounds)}", f"|x={u}", f"|y={v}"]
         left, top, right, bottom = landmark_maps.BOUNDS[scene]
         c, s = landmark_maps.rotation(db, scene)
         u, v = (c * x + s * z - left) / (right - left), (s * x - c * z - top) / (bottom - top)
@@ -170,6 +174,8 @@ def article(title: str, old: str) -> str:
     fields, prose = old.removeprefix("{{Character\n").split("\n}}", 1)
     args = dict(line.removeprefix("|").split("=", 1) for line in fields.splitlines())
     key = args["stablekey"]
+    if info.get("map_key", key) != key:
+        raise ValueError(f"Check map identity for {title}")
     content = (FOLDER / f"{title}.wiki").read_text().strip()
     if "{{Character spawn maps}}" in content:
         content = content.replace("{{Character spawn maps}}", character_maps.spawn_maps(key))

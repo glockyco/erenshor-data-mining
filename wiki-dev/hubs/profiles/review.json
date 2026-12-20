@@ -1,11 +1,13 @@
 {
   "A Brittle Skeleton": {
     "role": "Enemy",
-    "source": "2d98a885c4e148c3fbc35aded65427bfe5afe01393381ec5afc7e189a7fba485"
+    "source": "2d98a885c4e148c3fbc35aded65427bfe5afe01393381ec5afc7e189a7fba485",
+    "map_key": "character:brittle skeelton"
   },
   "A Skeleton Soldier": {
     "role": "Enemy",
-    "source": "e7aad62252776b19b22f08d852c43c3143c7348217a92a01ad52377965cc86eb"
+    "source": "e7aad62252776b19b22f08d852c43c3143c7348217a92a01ad52377965cc86eb",
+    "map_key": "character:skeleton soldier"
   },
   "Acceptor": {
     "role": "Boss",
@@ -29,15 +31,18 @@
   },
   "Joan Jetty": {
     "role": "Bard merchant",
-    "source": "90336b3ade2476335d264833495b47bf3c1c5bb667066a5b1b957b0c78a33d06"
+    "source": "90336b3ade2476335d264833495b47bf3c1c5bb667066a5b1b957b0c78a33d06",
+    "terrain": true
   },
   "Loomingwood Minotaur Legionnaire": {
     "role": "Enemy",
-    "source": "987b72fde3385d3632adc9e1779b968c3470626bd9421b74cba63d208ba7bb2e"
+    "source": "987b72fde3385d3632adc9e1779b968c3470626bd9421b74cba63d208ba7bb2e",
+    "map_key": "character:forest minotaur  lego"
   },
   "Lucian Revald": {
     "role": "Quest contact",
-    "source": "9534763ddd5c8ac6463572582349078f538e55bfb0d1a883216e4e3a35581dd4"
+    "source": "9534763ddd5c8ac6463572582349078f538e55bfb0d1a883216e4e3a35581dd4",
+    "terrain": true
   },
   "Plaxitheris": {
     "role": "Boss",
@@ -46,7 +51,9 @@
   },
   "Soluna": {
     "role": "Raid boss",
-    "source": "33f8915a91d449cfa4408eb837ec5a30d2cc0cd45770494c3d6300d02f89534d"
+    "source": "33f8915a91d449cfa4408eb837ec5a30d2cc0cd45770494c3d6300d02f89534d",
+    "terrain": true,
+    "map_key": "character:soluna"
   },
   "Summoned: Pocket Vendor": {
     "role": "Furniture vendor",
@@ -54,7 +61,8 @@
   },
   "Sylvan Giant": {
     "role": "Elite",
-    "source": "99371cf5427382809f2d16672a27f394df629ec10c5d8742a3186ea66932e2b7"
+    "source": "99371cf5427382809f2d16672a27f394df629ec10c5d8742a3186ea66932e2b7",
+    "map_key": "character:sylvan giant"
   },
   "The Abomination": {
     "role": "Boss",

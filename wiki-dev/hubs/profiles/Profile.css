@@ -72,7 +72,7 @@
 .cp-compact .cp-group { display:grid; grid-template-columns:5em 1fr; gap:1em; border-bottom:1px solid #554d3e; padding:.65em .25em; }
 .cp-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:.55em; }
 .cp-fold.cp-always { display:block; border-top:1px solid #35414b; }
-.cp-npc-combat.cp-closed { display:none; }
+.cp-areas.cp-closed,.cp-npc-combat.cp-closed { display:none; }
 @media (max-width: 900px) {
  .cp-profile { display:flex; flex-direction:column; }
  .cp-nav { order:-3; }
@@ -109,7 +109,7 @@
 
 .cp-areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:1em; margin:1em 0; }
 .cp-area { position:relative; border:1px solid #816933; margin-bottom:.35em; }
-.cp-area > .cp-pin { width:2%; height:2%; border-width:1px; box-shadow:0 0 0 1px #171816; }
+.cp-area > .cp-pin { width:max(4px,2%); height:max(4px,2%); border-width:1px; box-shadow:0 0 0 1px #171816; }
 
 @media (max-width: 560px) {
  .cp-profile .cp-shop table.cp-unlocks,

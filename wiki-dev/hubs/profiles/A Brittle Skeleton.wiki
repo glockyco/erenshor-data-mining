@@ -23,5 +23,7 @@
 | [[Willowwatch Ridge]] || 38 || 4–5 || 25–100%
 |}
 
+{{Character spawn maps}}
+
 == Combat ==
 Brittle skeletons have no spells. Pull one away from the others if you can.

@@ -80,6 +80,8 @@
     fold.onclick = () => expand( panel.classList.contains( 'cp-closed' ) );
     expand( false );
    }
+   const maps = this.querySelector( '.cp-areas' );
+   if ( maps && maps.children.length > 3 ) disclosure( maps, 'Spawn maps', true );
    if ( npc ) disclosure( npc, 'Combat details', true );
    if ( extra.children.length ) {
     const label = extra.querySelector( '.cp-map' ) ? ( npc ? 'Map' : 'Map and combat details' ) : 'Combat details';

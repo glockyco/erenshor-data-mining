@@ -1,5 +1,7 @@
 """North-up detail maps with the same projection as the zone articles."""
 
+import json
+import math
 import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,32 +14,56 @@ BOUNDS = {
 }
 
 
-def filename(scene: str) -> str:
-    return f"Erenshor {scene} north-up {' '.join(map(str, BOUNDS[scene]))}.jpg"
+Bounds = tuple[int, int, int, int]
+
+
+def filename(scene: str, bounds: Bounds) -> str:
+    return f"Erenshor {scene} north-up {' '.join(map(str, bounds))}.jpg"
+
+
+def crop(points: list[tuple[float, float]]) -> Bounds:
+    xs, ys = zip(*points, strict=True)
+    width = max(240, math.ceil(max(max(xs) - min(xs), max(ys) - min(ys)) * 1.3))
+    left = round((min(xs) + max(xs) - width) / 2)
+    top = round((min(ys) + max(ys) - width) / 2)
+    return left, top, left + width, top + width
+
+
+def sites(db: sqlite3.Connection, key: str) -> dict[str, list[tuple[float, float]]]:
+    groups: dict[str, list[tuple[float, float]]] = {}
+    for scene, x, z in db.execute(
+        """SELECT DISTINCT s.scene,s.x,s.z FROM wiki_character_spawns s
+           JOIN character_deduplications member ON member.member_stable_key=s.character_stable_key
+           JOIN character_deduplications rep ON rep.group_key=member.group_key
+           WHERE rep.member_stable_key=? AND s.spawn_chance>0
+           ORDER BY s.scene,s.x,s.z""",
+        (key,),
+    ):
+        groups.setdefault(scene, []).append((x, z))
+    return groups
+
+
+def project(db: sqlite3.Connection, scene: str, points: list[tuple[float, float]]) -> tuple[Bounds, list[str]]:
+    c, s = rotation(db, scene)
+    positions = [(c * x + s * z, s * x - c * z) for x, z in points]
+    bounds = BOUNDS.get(scene)
+    if not bounds or not all(bounds[0] < x < bounds[2] and bounds[1] < y < bounds[3] for x, y in positions):
+        bounds = crop(positions)
+    left, top, right, bottom = bounds
+    return bounds, [
+        f"{100 * (x - left) / (right - left):.4f},{100 * (y - top) / (bottom - top):.4f}" for x, y in positions
+    ]
 
 
 def spawn_maps(key: str) -> str:
     db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
     try:
-        by_scene: dict[str, list[str]] = {}
-        for scene, x, z in db.execute(
-            """SELECT DISTINCT s.scene,s.x,s.z FROM wiki_character_spawns s
-               JOIN character_deduplications member ON member.member_stable_key=s.character_stable_key
-               JOIN character_deduplications rep ON rep.group_key=member.group_key
-               WHERE rep.member_stable_key=? AND s.spawn_chance>0
-               ORDER BY s.scene,s.x,s.z""",
-            (key,),
-        ):
-            left, top, right, bottom = BOUNDS[scene]
-            c, s = rotation(db, scene)
-            u, v = (c * x + s * z - left) / (right - left), (s * x - c * z - top) / (bottom - top)
-            if not (0 < u < 1 and 0 < v < 1):
-                raise ValueError(f"{key} outside {scene} crop")
-            by_scene.setdefault(scene, []).append(f"{100 * u:.4f},{100 * v:.4f}")
-        if len(by_scene) < 2:
-            raise ValueError(f"Expected multiple scenes for {key}")
+        by_scene = sites(db, key)
+        if not by_scene:
+            raise ValueError(f"No sites for {key}")
         maps = []
-        for scene, points in by_scene.items():
+        for scene, coords in by_scene.items():
+            bounds, points = project(db, scene, coords)
             (page,) = db.execute("SELECT wiki_page_name FROM zones WHERE scene_name=?", (scene,)).fetchone()
             maps.append(
                 "{{#invoke:Erenshor/Character profile|spawns|"
@@ -45,7 +71,7 @@ def spawn_maps(key: str) -> str:
                 + "|"
                 + page
                 + "|"
-                + filename(scene)
+                + filename(scene, bounds)
                 + "|"
                 + ";".join(points)
                 + "}}"
@@ -60,8 +86,17 @@ if __name__ == "__main__":
 
     with TemporaryDirectory() as folder:
         sources = {}
-        for scene, bounds in BOUNDS.items():
-            path = Path(folder) / filename(scene)
-            terrain(scene, path, bounds=bounds)
-            sources[path.name] = path
+        db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
+        try:
+            reviews = json.loads((ROOT / "wiki-dev/hubs/profiles/review.json").read_text())
+            for info in reviews.values():
+                if "map_key" not in info:
+                    continue
+                for scene, points in sites(db, info["map_key"]).items():
+                    bounds, _ = project(db, scene, points)
+                    path = Path(folder) / filename(scene, bounds)
+                    terrain(scene, path, bounds=bounds)
+                    sources[path.name] = path
+        finally:
+            db.close()
         upload(8088, sources)
