@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import release_runner as runner
+from amend_release_styles import amend
 from check_hosted_release import hosted_reader
 from check_release_consumers import consumers, issues
 from deploy_release import account, apply_batch, endpoint, preflight, reconcile, refresh
@@ -187,6 +188,30 @@ class RolloutTests(unittest.TestCase):
             read("parse", page="Zones")
         self.client._request.return_value = {"parse": {"revid": 7}}
         self.assertEqual(read("parse", page="Zones"), {"revid": 7})
+
+    def test_only_unwritten_styles_can_be_amended(self):
+        title = "Template:Example/styles.css"
+        old = {**self.rows, title: dict(self.rows["Zones"])}
+        new = {**old, title: {**old[title], "proposed": "corrected"}}
+        state = {**self.state, "signature": signature(old), "written": {"Zones": 32}}
+        updated = amend(old, new, state, [title])
+        self.assertEqual(updated["written"], {"Zones": 32})
+        self.assertEqual(updated["signature"], signature(new))
+        self.assertEqual(updated["previous_signature"], signature(old))
+        for bad in (
+            dict(reversed(new.items())),
+            {**new, title: {**new[title], "before": "changed"}},
+            {**new, "Zones": new[title]},
+        ):
+            with self.assertRaises(ValueError):
+                amend(old, bad, state, [title])
+        for bad_state in (
+            {**state, "pending": {"title": title}},
+            {**state, "written": {"Zones": 32, title: 33}},
+            {**state, "reversing": True},
+        ):
+            with self.assertRaises(ValueError):
+                amend(old, new, bad_state, [title])
 
     def test_existing_readers(self):
         titles = {

@@ -95,9 +95,9 @@ def verified(path, sha):
     return hashlib.sha256(data).hexdigest()
 
 
-def manifest(folder):
+def manifest(folder, *, lock=LOCK):
     inventory, review, sources = [load(folder / name) for name in ("inventory.json", "review.json", "sources.json")]
-    check(load(LOCK), decisions(inventory, review, sources))
+    check(load(lock), decisions(inventory, review, sources))
     rows = operations(review, sources)
     for row in rows.values():
         if row["file"]:
