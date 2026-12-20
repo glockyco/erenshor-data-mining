@@ -115,12 +115,31 @@ def layout(page: Page, title: str) -> None:
             raise AssertionError(f"Check duplicate or missing residents on {title}: {names}")
         expect(root.locator(".zg-resident img")).to_have_count(len(names))
         if title in RETURN_LINKS:
-            expect(root.locator(".zg-encounters > div:not(:has(.mw-file-description img))")).to_have_count(0)
+            expect(root.locator(".zg-encounters > div:not(:has(:is(.image, .mw-file-description) img))")).to_have_count(
+                0
+            )
             for link in root.locator(".zg-return a").all():
                 expect(link).to_have_attribute("href", "#Gallery")
         if title == "Shivering_Step":
-            expect(root.locator(".zg-phases .mw-file-description img")).to_have_count(3)
+            expect(root.locator(".zg-phases :is(.image, .mw-file-description) img")).to_have_count(3)
         expect(photos).to_have_count(n)
+        # Older MediaWiki parsers use a.image for the same file links.
+        for wrapper in ("image", "mw-file-description"):
+            overflow = photos.evaluate_all(
+                """(images, wrapper) => images.filter(img => {
+                    const link = img.closest('a');
+                    const original = link.className;
+                    try {
+                        link.className = wrapper;
+                        return img.getBoundingClientRect().right > link.getBoundingClientRect().right + 1;
+                    } finally {
+                        link.className = original;
+                    }
+                }).map(img => img.alt)""",
+                wrapper,
+            )
+            if overflow:
+                raise AssertionError(f"Landmark images overflow {wrapper} on {title}: {overflow}")
         if len(set(photos.evaluate_all("images => images.map(img => img.src)"))) != n:
             raise AssertionError(f"Repeated landmark on {title}")
         expect(root.locator(".zone-shots a.new")).to_have_count(0)
