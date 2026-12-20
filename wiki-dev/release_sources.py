@@ -22,6 +22,19 @@ def description(label, path):
     return "In-game screenshot captured in Erenshor for the wiki."
 
 
+def credit(label, path):
+    # The host displays source through License -> License/Game -> License/template.
+    # No claim about the uploader, photographer or ownership of the game art.
+    gallery = "[https://erenshor.compendiums.org/map Erenshor interactive map]"
+    if label == "Interactive map gallery":
+        return f"{gallery}, gallery image {path.name}"
+    if label == "Game textures":
+        return f"Erenshor game data, map texture {path.stem}"
+    if label in {"North-up zone terrain", "Character locator maps"}:
+        return f"{gallery}, terrain tiles assembled for the wiki"
+    return "Erenshor, captured in game for the Erenshor Wiki"
+
+
 def verify(media, sources):
     report = {}
     for title, entry in media.items():
@@ -34,18 +47,20 @@ def verify(media, sources):
             path = files.get(title.removeprefix("File:"))
             if path and hashlib.sha1(path.read_bytes(), usedforsecurity=False).hexdigest() == expected:
                 matches.append(label)
-                descriptions.add(description(label, path))
+                descriptions.add((description(label, path), credit(label, path)))
         if len(descriptions) > 1:
             raise ValueError(f"Conflicting source descriptions for {title}")
-        summary = next(iter(descriptions), None)
+        summary, attribution = next(iter(descriptions), (None, None))
         report[title] = {
             "file": expected,
             "sources": matches,
             "pages": entry["pages"],
             "proposed_description": summary,
+            "attribution": attribution,
             # The host's MediaWiki:Licenses labels game content with License|Game.
             # This is draft file-page text, not permission to upload or relicense.
-            "proposed_file_page": f"== Summary ==\n{summary}\n\n== Licensing ==\n{{{{License|Game}}}}"
+            "proposed_file_page": f"== Summary ==\n{summary}\n\n== Licensing ==\n"
+            f"{{{{License|Game|source={attribution}}}}}"
             if summary
             else None,
         }

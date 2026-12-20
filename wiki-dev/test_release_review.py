@@ -9,7 +9,7 @@ from check_hub_dependencies import compare_readers
 from rehearse_release import snapshot
 from release_access import cascade_holds, inspect_page, targets
 from release_review import media, resolve_files, texts, verified_export
-from release_sources import verify
+from release_sources import credit, verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
@@ -75,7 +75,13 @@ class ReleaseReviewTests(unittest.TestCase):
             review = {"File:A": {"action": "check source and credit", "local": digest, "pages": ["NPCs"]}}
             source = {"capture": {"A": path}}
             self.assertEqual(verify(review, source)["File:A"]["sources"], ["capture"])
-            self.assertIn("{{License|Game}}", verify(review, source)["File:A"]["proposed_file_page"])
+            page = verify(review, source)["File:A"]["proposed_file_page"]
+            self.assertIn("{{License|Game|source=Erenshor, captured in game for the Erenshor Wiki}}", page)
+            self.assertIn("gallery image record", credit("Interactive map gallery", path))
+            self.assertIn("map texture record", credit("Game textures", path))
+            for label in ("Character locator maps", "North-up zone terrain"):
+                self.assertIn("terrain tiles", credit(label, path))
+            self.assertNotIn(str(path.parent), page)
             with self.assertRaisesRegex(ValueError, "Conflicting"):
                 verify(review, {**source, "Game textures": {"A": path}})
             path.write_bytes(b"changed")
