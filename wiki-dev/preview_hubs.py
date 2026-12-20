@@ -134,7 +134,9 @@ def registration(existing: str) -> str:
         return line.lstrip("* ").split("[", 1)[0].strip() in GADGETS
 
     kept = [line for line in existing.splitlines() if not managed(line)]
-    return "\n".join(kept + [line for line in lines if managed(line)])
+    result = "\n".join(kept + [line for line in lines if managed(line)])
+    # Keep an installed local pilot after the managed gadgets in either preview order.
+    return profiles.registration(result) if profiles.GADGET in kept else result
 
 
 def api_response(client: httpx.Client, action: str, **args: Any) -> dict[str, Any]:
@@ -190,6 +192,32 @@ def save(path: Path, state: dict[str, Any]) -> None:
     temp.replace(path)
 
 
+def character_history(origin: str, paths: list[Path], revisions: dict[str, Any]) -> dict[str, Any]:
+    """Recover the initial sources only across a continuous chain of applied local edits."""
+    merged: dict[str, Any] = {}
+    for path in paths:
+        prior = json.loads(path.read_text())
+        if prior["origin"] != origin:
+            raise ValueError(f"{path} belongs to another instance")
+        for title, change in prior["changes"].items():
+            if title not in revisions or not change.get("written") or change.get("restored"):
+                raise ValueError(f"Expected an applied character change for {title}")
+            if title in merged:
+                last = merged[title]
+                if last["written"] != change["base"] or last["after"].strip() != change["before"].strip():
+                    raise ValueError(f"Missing or out-of-order revisions for {title}")
+                change.update(before=last["before"], base=last["base"])
+            merged[title] = change
+    for title, change in merged.items():
+        current = revisions[title]
+        if (
+            current.get("revid") != change["written"]
+            or current["slots"]["main"]["content"].strip() != change["after"].strip()
+        ):
+            raise ValueError(f"Review intervening edits to {title}")
+    return merged
+
+
 def run(
     client: httpx.Client, path: Path, mode: str, *, characters: bool = False, previous: list[Path] | None = None
 ) -> None:
@@ -209,20 +237,20 @@ def run(
             )["pages"]
         )
     revisions = {p["title"]: p.get("revisions", [{}])[0] for p in pages}
-    if mode == "plan":
+    if mode in {"plan", "consolidate"}:
         if path.exists():
             raise FileExistsError(path)
+        if previous and not characters:
+            raise ValueError("Only character previews support --previous")
+        baseline = character_history(str(client.base_url), previous or [], revisions)
+        if mode == "consolidate":
+            if not baseline:
+                raise ValueError("Supply the applied character snapshots with --previous")
+            # Dependencies first so rollback restores articles before removing the pilot.
+            ordered = {name: baseline[name] for name in titles if name in baseline}
+            save(path, {"origin": str(client.base_url), "changes": ordered})
+            return
         changes = {}
-        baseline = {}
-        for prior_path in previous or []:
-            prior = json.loads(prior_path.read_text())
-            if not characters or prior["origin"] != str(client.base_url):
-                raise ValueError("Expected a prior character preview from this wiki-dev instance")
-            for name, change in prior["changes"].items():
-                if name in profiles.REVIEW:
-                    if not change.get("written") or change.get("restored"):
-                        raise ValueError(f"{name} needs an applied snapshot")
-                    baseline[name] = {"before": baseline.get(name, change)["before"], "after": change["after"]}
         for title in titles:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
@@ -234,6 +262,8 @@ def run(
                 elif old and "{{Character profile\n" in old:
                     if not previous:
                         continue
+                    if title not in baseline:
+                        raise ValueError(f"Missing original character snapshot for {title}")
                     entry = baseline[title]
                     if old.strip() != entry["after"].strip():
                         raise ValueError(f"{title} changed since the previous pilot. Review its current text.")
@@ -323,7 +353,7 @@ def run(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("plan", "apply", "rollback"))
+    parser.add_argument("mode", choices=("plan", "apply", "rollback", "consolidate"))
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", type=int, default=8088)
     parser.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
