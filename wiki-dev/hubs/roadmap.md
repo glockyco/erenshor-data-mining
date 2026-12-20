@@ -8,6 +8,8 @@ The installed Steam public build is 27450925. Keep the 27322019 baseline until a
 
 The new read-only inventory reproduces the nine changes against Quests revision 69217. Rehearse on an isolated wiki with the public modules, served images and runtime tooltip dependencies. Verify the complete file set, rendered rows, navigation, host budgets and recovery before handing off a private review package. Leave publication and any public file changes for a separate decision.
 
+Run `python wiki-dev/journal_package.py BASELINE CANDIDATE AUDIT IMAGES NEW_DIRECTORY` for private review. Use the same input snapshots as the rehearsal. The tool rechecks the proposed edits, preserves their originals, and includes only new images and their proposed descriptions. Check `shasum -a 256 -c SHA256SUMS` inside the directory before review. Rebuild the baseline before any future publication and compare all dependencies.
+
 ## Release and design in parallel
 
 **First release candidate**. Freeze one useful, reversible reading path before widening coverage. Start with the Quest Journal and return navigation on existing quest articles. Inventory its modules, generated data, shared link and tooltip prerequisites, styles, assets and gadget registration against public revisions. If a dependency is shared, compare existing consumers and preserve unrelated registrations. Stage dependencies first, then the directory, then return links. Keep the homepage, new article layouts, unreviewed scenes and contributor guides outside this batch.
