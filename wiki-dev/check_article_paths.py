@@ -57,7 +57,7 @@ def run(browser, width):
         assert not article.locator(
             ".new,.error,.mw-broken-media,.erenshor-link--unresolved,.erenshor-missing-data"
         ).count(), title
-        card = article.locator(".cp-card, .pi-type-Quest")
+        card = article.locator(".cp-card")
         assert card.count() == 1, title
         if article.locator(".cp-reading").count():
             assert article.locator(".item-tooltip").count() == 1
@@ -65,7 +65,13 @@ def run(browser, width):
                 assert article.locator(".cp-source").count() == 1
         else:
             assert article.locator(".erenshor-quest-step").count() == 5
+            assert article.locator(".cp-quest-card").count() == 1
             assert card.locator('[data-source="repeatable"]').is_visible()
+            assert card.locator('[data-source="experience"]').is_visible()
+            if width <= 760:
+                card.locator(".cp-fold").press("Enter")
+            assert card.locator('[data-source="bring"]').is_visible()
+            assert card.locator('[data-source="opens"]').is_visible()
         outside = article.evaluate("""root => {
             const box = root.getBoundingClientRect();
             const nodes = root.querySelectorAll(
@@ -78,6 +84,16 @@ def run(browser, width):
         assert not outside, (width, title, outside)
         print("PASS", width, title, flush=True)
     page.close()
+    with browser.new_page(
+        base_url=ORIGIN, viewport={"width": width, "height": 920}, java_script_enabled=False
+    ) as plain:
+        for title, count in [("The Mathers' Demise", 1), ("The Mathers' Demise, Part 2", 4)]:
+            plain.goto("/index.php/" + quote(title.replace(" ", "_")))
+            card = plain.locator(".cp-quest-card")
+            assert card.locator('[data-source="bring"] .erenshor-link--item').count() == count
+            for key in ["start", "bring", "turnin", "opens", "experience", "repeatable"]:
+                assert card.locator(f'[data-source="{key}"]').is_visible(), (title, key)
+            print("PASS", width, title, "without scripts", flush=True)
 
 
 if __name__ == "__main__":

@@ -221,9 +221,11 @@ def review(client, page, title, parts, path):
     page.goto("/index.php/" + quote(title.replace(" ", "_")))
     page.set_default_timeout(15000)
     root = page.locator("#mw-content-text")
-    if root.locator(".cp-quest").count():
+    if parts.get("saved"):
         expect(root.locator(".cp-quest-card")).to_have_count(1)
         check_quest_card(root)
+        expect(root.locator(".new,.error,.mw-broken-media,.erenshor-missing-data")).to_have_count(0)
+        expect(root.locator(".erenshor-quest-step")).to_have_count(5)
         capture(page, path)
         style = quest_style(root)
         previous = reviewed_original(client, title)
@@ -474,7 +476,7 @@ def main():
             title: {
                 **data,
                 "playableClasses": classes,
-                "lead": parse(client, title, data["lead"]),
+                "lead": None if data.get("saved") else parse(client, title, data["lead"]),
                 "note": parse(client, title, (data.get("note") or "") + uses[title]),
             }
             for title, data in ARTICLES.items()

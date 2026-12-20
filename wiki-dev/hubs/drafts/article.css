@@ -20,10 +20,6 @@
 .article-study .game .erenshor-quality-tablist {gap:3px}
 .article-study .game .erenshor-quality-tablist button {background:#172531;border:1px solid #625840;color:#ffda69;font-family:inherit}
 .article-study .game .erenshor-quality-tablist button[aria-selected=true] {background:#153958;border-color:#d6ad56;color:white}
-.article-study .erenshor-quest-step {padding:.85em 0;border-color:#544c39}
-.article-study .erenshor-quest-step-title {font-size:1.07em}
-.article-study .erenshor-quest-journal {margin:.85em 0;padding-left:.9em}
-.article-study .erenshor-quest-chain {margin:0}
 .article-study summary {cursor:pointer;color:#ffda69;padding:.5em;font-weight:bold}
 .article-study [id] {scroll-margin-top:4em}
 .cp-nav {margin:.6em 0 1.2em}
@@ -118,12 +114,6 @@
 .item-article .book .entry-title {font-weight:bold;color:#f1d996;margin:1.25em 0 .25em}
 .article-study .collection .ledger th {white-space:nowrap}
 @media (max-width:760px) {
- .mw-parser-output .article-study .erenshor-quest-step {display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:.45em .7em}
- .mw-parser-output .article-study .erenshor-quest-step-content {display:contents}
- .mw-parser-output .article-study .erenshor-quest-step-content > * {grid-column:1/-1;min-width:0}
- .mw-parser-output .article-study .erenshor-quest-step-picture {height:auto}
- .mw-parser-output .article-study .erenshor-quest-step-picture img {max-width:46px;max-height:46px}
- .mw-parser-output .article-study .erenshor-quest-step-picture + .erenshor-quest-step-content > .erenshor-quest-step-title {grid-column:2}
  .item-article .book {padding:.2em .8em .8em}
 }
 .item-article .game > .item-tooltip {margin:0}
@@ -142,12 +132,9 @@
 .article-study .erenshor-quest-sources .portrait {width:2.6em}
 .article-study .erenshor-quest-sources .portrait img {height:3em}
 .article-study .erenshor-quest-sources > a {display:inline-block;margin-top:.5em}
-.mw-parser-output .article-study .erenshor-quest-foldout button.mw-collapsible-toggle {color:#ffd558;background:transparent;border:0;padding:0 .25em;font:inherit;cursor:pointer}
 .article-study .before-quests {margin-top:.25em}
 .article-study .before-quests a {color:#ffd558}
 .article-study .ingredients-title {margin-top:.9em}
 
 .item-article .recipes ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:.5em 1em;margin-top:.7em}
 .item-article .recipes li {display:flex;align-items:center;justify-content:space-between;gap:.45em;padding:.35em 0;border-bottom:1px solid #494636;white-space:nowrap}
-.article-study .erenshor-quest-foldout .mw-collapsible-toggle .mw-collapsible-text {color:#ffd558;font-weight:600}
-.article-study .erenshor-quest-foldout .mw-collapsible-toggle:focus-visible {outline:2px solid #ffd558;outline-offset:2px}

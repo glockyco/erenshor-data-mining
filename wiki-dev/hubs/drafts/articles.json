@@ -50,11 +50,7 @@
   },
   "The Mathers' Demise": {
     "kind": "Hidden start",
-    "lead": "Brice Mathers left a letter for whoever found his body in [[Blacksalt Strand]]. It asks you to find his brother [[Yarren Mathers|Yarren]] in Goodsoil. By the time you arrive, the town has burned.",
-    "jump": [
-      "Already have the note? Find Yarren at night",
-      4
-    ]
+    "saved": true
   },
   "A Way To Erenshor": {
     "kind": "Alternate completion",
@@ -119,5 +115,9 @@
   "Apprentice: Shards to Stones": {
     "kind": "Stacked hand-in",
     "lead": "The [[Apprentice Smith]] at the forge in [[Port Azure]] works for free. He’s still learning, though, and goes through a dozen {{ItemLink|Planar Stone Shards}} to make a single {{ItemLink|Planar Stone}}."
+  },
+  "The Mathers' Demise, Part 2": {
+    "kind": "Four passages in one trade",
+    "saved": true
   }
 }

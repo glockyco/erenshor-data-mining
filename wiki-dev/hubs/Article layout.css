@@ -10,7 +10,7 @@
  font-size:.94em;
 }
 .cp-nav span { margin-left:auto; }
-.cp-card{
+.cp-card {
  float:right;
  width:32%;
  max-width:21em;
@@ -22,16 +22,16 @@
  line-height:1.42;
  overflow-wrap:anywhere;
 }
-.cp-name,.cp-sub{ background:#153958; padding:.45em; font-weight:bold; text-align:center; }
-.cp-name{ font-size:1.35em; }
-.cp-photo{
+.cp-name,.cp-sub { background:#153958; padding:.45em; font-weight:bold; text-align:center; }
+.cp-name { font-size:1.35em; }
+.cp-photo {
  background:radial-gradient(ellipse at center,#445167,#252f40);
  text-align:center;
  padding:.65em;
 }
 .cp-photo img { width:100%; height:16em; object-fit:contain; }
-.cp-row{ display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
-.cp-row strong{ color:#e0e5eb; }
+.cp-row { display:grid; grid-template-columns:37% minmax(0,1fr); gap:.45em; border-top:1px solid #35414b; padding:.5em .8em; }
+.cp-row strong { color:#e0e5eb; }
 
 /* Leave heading typography, ordinary link colour and game tooltips to their owners. */
 .cp-nav a:focus-visible {outline:2px solid #ffda69;outline-offset:2px}
@@ -56,7 +56,7 @@
 @media (max-width:760px) {
  .cp-nav {gap:.4em .85em}
  .cp-nav span {margin-left:0}
- .cp-reading .cp-card,.article-study .cp-card{float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
+ .cp-reading .cp-card,.article-study .cp-card {float:none;max-width:none;min-width:0;width:auto;margin:0 0 1em}
  .cp-reading .overview {float:none;width:auto;margin-bottom:1em}
  .cp-reading .cp-card,.item-article .cp-card {display:grid;grid-template-columns:30% minmax(0,1fr)}
  .cp-reading .cp-photo,.item-article .cp-photo {display:grid;justify-items:center;align-items:center;align-content:center;padding:.5em}
@@ -70,7 +70,6 @@
 .cp-quest .overview {float:left;width:calc(68% - 2em);margin:0 0 1.15em}
 .cp-quest .overview p:first-child {margin-top:0}
 .cp-quest .study-body {display:flow-root;clear:left}
-.cp-quest .erenshor-quest-foldout .mw-collapsible-text {color:#ffd558}
 .cp-quest-card .cp-photo {padding:.8em}
 .cp-quest-card .cp-photo img {width:auto;max-width:100%;height:auto;max-height:16em}
 .cp-quest-card .caption {font-size:.92em;margin-top:.4em;color:#e3e5ee}
@@ -93,4 +92,20 @@
  .cp-quest-card .cp-photo img {max-height:9em}
  .cp-quest-card .cp-name,.article-study .cp-name {font-size:1.15em}
  .cp-quest-card .cp-row,.article-study .cp-row {padding:.5em}
+}
+
+.cp-quest .erenshor-quest-step {padding:.85em 0;border-color:#544c39}
+.cp-quest .erenshor-quest-step-title {font-size:1.07em}
+.cp-quest .erenshor-quest-journal {margin:.85em 0;padding-left:.9em}
+.cp-quest .erenshor-quest-chain {margin:0}
+.cp-quest .erenshor-quest-foldout button.mw-collapsible-toggle {color:#ffd558;background:transparent;border:0;padding:0 .25em;font:inherit;cursor:pointer}
+.cp-quest .erenshor-quest-foldout .mw-collapsible-toggle .mw-collapsible-text {color:#ffd558;font-weight:600}
+.cp-quest .erenshor-quest-foldout .mw-collapsible-toggle:focus-visible {outline:2px solid #ffd558;outline-offset:2px}
+@media (max-width:760px) {
+ .cp-quest .erenshor-quest-step {display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:.45em .7em}
+ .cp-quest .erenshor-quest-step-content {display:contents}
+ .cp-quest .erenshor-quest-step-content > * {grid-column:1/-1;min-width:0}
+ .cp-quest .erenshor-quest-step-picture {height:auto}
+ .cp-quest .erenshor-quest-step-picture img {max-width:46px;max-height:46px}
+ .cp-quest .erenshor-quest-step-picture + .erenshor-quest-step-content > .erenshor-quest-step-title {grid-column:2}
 }
