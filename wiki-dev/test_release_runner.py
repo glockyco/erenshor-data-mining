@@ -76,6 +76,24 @@ class RolloutTests(unittest.TestCase):
         self.assertEqual(account({**rows["Quests"], "base": None}, True), "administrator")
         self.assertNotEqual(signature(rows), signature(dict(reversed(rows.items()))))
 
+    def test_components_precede_live_consumers(self):
+        edges = [
+            ("Module:Erenshor/Icon", "Module:Erenshor/Link"),
+            ("Module:Erenshor/Link", "Module:Erenshor/Atlas"),
+            ("Module:Erenshor/QuestList", "Template:Quest areas"),
+            ("Template:Zone photograph", "Template:Quest areas"),
+            ("Template:Quest areas", "Template:Zone overview"),
+            ("Template:Zone directory", "Template:Zone Navbox"),
+            ("Template:Directory link", "Template:Character"),
+            ("Template:ItemTooltip", "Template:Item"),
+            ("Template:ItemData/SourceNote", "Template:ItemData"),
+        ]
+        titles = {title for edge in edges for title in edge}
+        order = list(operations({"changes": dict.fromkeys(titles, self.rows["Zones"])}, {}))
+        for helper, consumer in edges:
+            with self.subTest(helper=helper, consumer=consumer):
+                self.assertLess(order.index(helper), order.index(consumer))
+
     def step(self):
         runner.step(
             self.client,

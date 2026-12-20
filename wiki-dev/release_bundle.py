@@ -36,13 +36,27 @@ def placement(title):
     return content_placement(title)
 
 
+# Shared templates are live on existing articles during rollout. Install
+# their helpers first, and keep the helpers until consumers are restored.
+def component_rank(title):
+    if title.endswith(".css"):
+        return 0
+    if title in {"Module:Erenshor/GameData", "Module:Erenshor/Icon"}:
+        return 1
+    if title.startswith("Module:"):
+        return 2 if title == "Module:Erenshor/Link" else 3
+    if title in {"Template:Directory link", "Template:Zone photograph", "Template:ItemData/SourceNote"}:
+        return 4
+    if title in {"Template:Quest areas", "Template:Zone directory", "Template:ItemTooltip"}:
+        return 5
+    return 6
+
+
 def content_placement(title):
     if title.startswith("Module:Erenshor/Data/"):
         return "data", 0, "bot"
-    if title.startswith("Module:"):
-        return "components", 1, "bot"
-    if title.startswith("Template:"):
-        return "components", 0 if title.endswith(".css") else 2, "bot"
+    if title.startswith(("Module:", "Template:")):
+        return "components", component_rank(title), "bot"
     if title.split("/")[0] in DIRECTORIES:
         return "directories", int("/" not in title), "bot"
     return "articles", 0, "bot"
