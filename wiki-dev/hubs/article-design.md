@@ -38,3 +38,9 @@ Change shared values at their source. Keep a single definition for a visual deci
 1. Test the quest profile with multi-reward quests, quests without a giver and incomplete quests. Compare all fields against the existing public template. Verify the no-script view and the phone disclosure before any wider rollout.
 2. Extend [Item sources](Item%20sources.lua) only after checking the next data shape. The item pilot covers vendors, named and common drops and item openings. It groups copies by source, rate and quantity, preserves location conditions and ranks before folding. Multiple conditional alternatives, variable named rates and alternative probability units need their own tests. Keep QuestData's nearby shortlist distinct from complete item provenance. Pass structured rows to the same presentation once its selection rules are settled.
 3. Audit directories and maps against the same colour roles, focus treatment and link behaviour. Keep distinct marker shapes. Avoid repainting the skin or shipping the draft stylesheet wholesale.
+
+## Reader copy
+
+Use straight double quotes and straight apostrophes throughout articles, captions, labels and drafts. Keep original revision snapshots intact. Preserve the wording of dialogue and distinguish a character's belief from established lore.
+
+Give the detail that changes what a player does. For a night spawn, distinguish when the character can appear from when they leave. Cut repeated instructions, unsupported claims such as "the only hint", and descriptions of things already obvious from a nameplate. Read the opening, infobox and first section together before deciding what to repeat.

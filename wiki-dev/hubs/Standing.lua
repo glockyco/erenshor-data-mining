@@ -11,7 +11,7 @@ function p.render()
 	root:tag("p"):wikitext(
 		"Starting standing is '''"
 			.. record.start
-			.. "'''. Use [[Consider]] to check the faction’s attitude toward you."
+			.. "'''. Use [[Consider]] to check the faction's attitude toward you."
 	)
 	local last
 	for _, row in ipairs(record.rows) do

@@ -17,15 +17,24 @@
   },
   "The Crypt Guardian": {
     "before": "==Notes==\n\n[[Category:Bosses]]",
-    "after": "{{Field note|place=[[Vitheo's Rest#The_Crypt_Guardian|Vitheo’s Rest]]|image=Erenshor VitheosEnd - The Crypt Guardian.jpg|alt=The guardian between two rows of stone pillars|text=“You shall not defile this place!” The Crypt Guardian bars the entry hall. In [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]], Fernalla sends you here for a memory of the burial.}}\n\n[[Category:Bosses]]"
+    "after": "{{Field note|place=[[Vitheo's Rest#The_Crypt_Guardian|Vitheo's Rest]]|image=Erenshor VitheosEnd - The Crypt Guardian.jpg|alt=The guardian between two rows of stone pillars|text=\"You shall not defile this place!\" The Crypt Guardian bars the entry hall. In [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]], Fernalla sends you here for a memory of the burial.}}\n\n[[Category:Bosses]]",
+    "previous": [
+      "{{Field note|place=[[Vitheo's Rest#The_Crypt_Guardian|Vitheo’s Rest]]|image=Erenshor VitheosEnd - The Crypt Guardian.jpg|alt=The guardian between two rows of stone pillars|text=“You shall not defile this place!” The Crypt Guardian bars the entry hall. In [[A Dying Wish (Quest)#Part_One|A Dying Wish, part one]], Fernalla sends you here for a memory of the burial.}}\n\n[[Category:Bosses]]"
+    ]
   },
   "Ethereal Shell": {
     "before": "[[Category:Auras]]",
-    "after": "{{Field note|place=[[Plane of the Willow#Xjeris|Plane of the Willow]]|text=[[Xjeris]] can drop Ethereal Shell in the northwest of the plane. Equip it in an [[Auras|aura slot]] to increase your party’s armor and resistances.}}\n\n[[Category:Auras]]"
+    "after": "{{Field note|place=[[Plane of the Willow#Xjeris|Plane of the Willow]]|text=[[Xjeris]] can drop Ethereal Shell in the northwest of the plane. Equip it in an [[Auras|aura slot]] to increase your party's armor and resistances.}}\n\n[[Category:Auras]]",
+    "previous": [
+      "{{Field note|place=[[Plane of the Willow#Xjeris|Plane of the Willow]]|text=[[Xjeris]] can drop Ethereal Shell in the northwest of the plane. Equip it in an [[Auras|aura slot]] to increase your party’s armor and resistances.}}\n\n[[Category:Auras]]"
+    ]
   },
   "Alice Hewer": {
     "before": "Greeting message:",
-    "after": "{{Field note|place=[[Stowaway's Step#Gallery|Stowaway’s Step]]|image=Erenshor Stowaway - The gazebo on the pier.jpg|alt=Open wooden gazebo beside the stone dock wall|text=Look under the gazebo on the pier. Alice offers a [[Braided Belt]] for the return of her necklace.}}\n\nGreeting message:"
+    "after": "{{Field note|place=[[Stowaway's Step#Gallery|Stowaway's Step]]|image=Erenshor Stowaway - The gazebo on the pier.jpg|alt=Open wooden gazebo beside the stone dock wall|text=Look under the gazebo on the pier. Alice offers a [[Braided Belt]] for the return of her necklace.}}\n\nGreeting message:",
+    "previous": [
+      "{{Field note|place=[[Stowaway's Step#Gallery|Stowaway’s Step]]|image=Erenshor Stowaway - The gazebo on the pier.jpg|alt=Open wooden gazebo beside the stone dock wall|text=Look under the gazebo on the pier. Alice offers a [[Braided Belt]] for the return of her necklace.}}\n\nGreeting message:"
+    ]
   },
   "Alice Hewer's Necklace": {
     "before": "A croc ate Alice Hewer's necklace and ran off toward the lighthouse.",
@@ -33,10 +42,11 @@
   },
   "Acceptor": {
     "before": "Rare spawn inside the Church in front of the Statue of Sivakaya",
-    "after": "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=The {{ItemLink|Old Church Key}} still bears traces of Sivakayan runes. Inside the church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] at the foot of a winged statue thought to depict [[Sivakaya]]. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]]. Its author calls Sivakaya’s transformation an ascension and condemns the Wisp for trying to reverse it.}}",
+    "after": "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=The {{ItemLink|Old Church Key}} still bears traces of Sivakayan runes. Inside the church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] at the foot of a winged statue thought to depict [[Sivakaya]]. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]]. Its author calls Sivakaya's transformation an ascension and condemns the Wisp for trying to reverse it.}}",
     "previous": [
       "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor between two pale figures on the stone steps|text=Inside the hidden church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] in front of the statue of Sivakaya. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]].}}",
-      "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=Inside the hidden church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] by the statue. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]].}}"
+      "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=Inside the hidden church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] by the statue. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]].}}",
+      "{{Field note|place=[[Blacksalt Strand#Acceptor|Blacksalt Strand]]|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=The {{ItemLink|Old Church Key}} still bears traces of Sivakayan runes. Inside the church, Acceptor [[Enemy mechanics#Shared spawns|shares a spawn point]] with an [[Acolyte]] and a [[Prioress]] at the foot of a winged statue thought to depict [[Sivakaya]]. Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}} for [[The Mathers' Demise, Part 2]]. Its author calls Sivakaya’s transformation an ascension and condemns the Wisp for trying to reverse it.}}"
     ]
   },
   "Alyssia Fearnon": {

@@ -6,7 +6,7 @@
 A '''green ring''' means the beetle is at least five levels below you.</div>
 Select a target and press '''C''' to '''Consider''' it. The ring shows how its level compares to yours. Chat gives you the same comparison in words and tells you whether the target is friendly.
 
-If you’re close enough to hit an enemy, right-clicking it can start a fight. Use '''C''' to check first.
+If you're close enough to hit an enemy, right-clicking it can start a fight. Use '''C''' to check first.
 
 == Strength ==
 {| class="wikitable rd-strength"
@@ -32,8 +32,8 @@ If you’re close enough to hit an enemy, right-clicking it can start a fight. U
 If the message says the opponent looks '''unique''', it may have special abilities.
 
 == Attitude ==
-A friendly NPC can have a red ring. To check [[Factions#Standing|faction standing]], read the first few words in chat. “Looks upon you kindly” means your standing is between 401 and 600. “Scowls and braces to attack” means it’s −400 or lower.
+A friendly NPC can have a red ring. To check [[Factions#Standing|faction standing]], read the first few words in chat. "Looks upon you kindly" means your standing is between 401 and 600. "Scowls and braces to attack" means it's −400 or lower.
 
-If the target can’t see through your invisibility, you’ll get “UNAWARE of your presence” instead.
+If the target can't see through your invisibility, you'll get "UNAWARE of your presence" instead.
 
 [[Factions#Standing|All attitude messages]] · [[Enemy mechanics#Strength and aggression|When enemies attack]] · [[Enemies|Browse enemies]]

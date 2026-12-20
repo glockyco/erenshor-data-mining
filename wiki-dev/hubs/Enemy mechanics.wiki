@@ -1,7 +1,7 @@
 <templatestyles src="Reader navigation/styles.css" />
 [[Enemies|← All enemies]]
 
-An enemy’s level tells you how it compares with you in a fight. Its attitude tells you whether it wants one. Target a creature and use [[Consider]] to check both before moving closer.
+An enemy's level tells you how it compares with you in a fight. Its attitude tells you whether it wants one. Target a creature and use [[Consider]] to check both before moving closer.
 
 == Strength and aggression ==
 A creature can be an even match for you and still be indifferent to you. [[Consider#Strength|The strength message]] compares levels, while [[Consider#Attitude|the attitude message]] depends on your [[Factions|faction]] standing and whether the creature can see you.
@@ -29,7 +29,7 @@ At the default respawn setting, an enemy with a one-minute timer returns in abou
 |}
 
 == Shared spawns ==
-At a shared spawn point, several creatures take turns occupying the same spot. Each time the game fills that spot, it rolls again. A 20% chance doesn’t guarantee a visit on the fifth try.
+At a shared spawn point, several creatures take turns occupying the same spot. Each time the game fills that spot, it rolls again. A 20% chance doesn't guarantee a visit on the fifth try.
 
 <div class="rd-paths">
 <div>
@@ -39,7 +39,7 @@ At a shared spawn point, several creatures take turns occupying the same spot. E
 <div>
 [[File:Erenshor Brake - Tinkles.jpg|320px|link=Faerie's Brake#Tinkles|alt=Tinkles among giant mushrooms]]
 <div><strong>[[Faerie's Brake#Tinkles|The giant mushrooms]]</strong>
-[[Tinkles]] has a 33% chance to replace one particular [[Faerie Drone]]. The drones wander, so finding one next to the mushrooms doesn’t tell you where it spawned.</div></div>
+[[Tinkles]] has a 33% chance to replace one particular [[Faerie Drone]]. The drones wander, so finding one next to the mushrooms doesn't tell you where it spawned.</div></div>
 </div>
 
 [[Enemies|Browse enemies]] · [[Global drops]] · [[Zones]]

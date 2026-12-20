@@ -1,4 +1,4 @@
 <includeonly><span class="zg-atlas" id="{{{anchor|Community_map}}}" title="{{{detail}}}">[[:File:{{{file}}}|{{{title}}}]]</span></includeonly><noinclude>
-Use in the community parameter of Zone overview. The file page provides the full image and its credits. Retain the original bookmark and describe the map’s own key in detail.
+Use in the community parameter of Zone overview. The file page provides the full image and its credits. Retain the original bookmark and describe the map's own key in detail.
 <pre>{{Community map|file=LostCellarMap.jpg|title=Community floor plan|detail=Stairs and archways on both floors. Letters mark bosses.|anchor=Dungeon_Map}}</pre>
 </noinclude>

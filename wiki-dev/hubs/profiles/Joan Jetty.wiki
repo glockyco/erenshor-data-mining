@@ -1,6 +1,6 @@
-'''Joan Jetty''' sells [[Bard]] notes, chords and skill books in [[Port Azure]]. She calls herself one of the Minstrels of Erenshor and says [[Fernalla, Goddess of Nature|Fernalla]]’s willows sing the secrets of the breeze to them.
+'''Joan Jetty''' sells [[Bard]] notes, chords and skill books in [[Port Azure]]. She calls herself one of the Minstrels of Erenshor and says [[Fernalla, Goddess of Nature|Fernalla]]'s willows sing the secrets of the breeze to them.
 
-<div class="cp-scene">[[File:Erenshor Azure - Joan Jetty 5.jpg|1600px|alt=Joan beside a red-lined case and a purple rug on a wooden platform]]<small>Joan’s spot in the [[Port Azure]] market</small></div>
+<div class="cp-scene">[[File:Erenshor Azure - Joan Jetty 5.jpg|1600px|alt=Joan beside a red-lined case and a purple rug on a wooden platform]]<small>Joan's spot in the [[Port Azure]] market</small></div>
 
 == Items sold ==
 Joan also sells a {{ItemLink|Campfire Lute}}, its wood stained with smoke.

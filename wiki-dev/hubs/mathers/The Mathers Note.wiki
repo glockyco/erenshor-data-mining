@@ -63,7 +63,7 @@ Read '''The Mathers Note''' in your inventory to start [[The Mathers' Demise]]. 
 {{Item sources|stablekey=item:gen - the mathers note|location=[[Blacksalt Strand#The_Corpse_of_Brice_Mathers|Stone house on the coast of Blacksalt Strand]]}}
 
 == Finding Yarren ==
-[[Yarren Mathers]] spends his nights on the beach in [[Vitheo's Watch]]. [[The Mathers' Demise#Find_Yarren|Visit his tent at night]] and give him the letter for the {{ItemLink|Old Church Key}}.
+[[Yarren Mathers]] now camps on the beach in [[Vitheo's Watch]]. He appears [[The Mathers' Demise#Find_Yarren|by his tent between 11 PM and 4 AM]]. Give him the letter for the {{ItemLink|Old Church Key}}.
 </div>
 </div>
 [[Category:Items]]

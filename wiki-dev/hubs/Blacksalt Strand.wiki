@@ -5,7 +5,7 @@ __NOTOC__
 |scene=SaltedStrand
 |alt=The green valley and mountains above the strand
 |summary=[[Gary Truoe]] had already settled on '''Blacksalt Strand''' when he learned what the tide was bringing in. The currents carry the blight up onto the beach north of [[Port Azure]]. Every day a little more washes ashore.
-|context=Farther up the hill, the [[A Nagalok|Nagalok]] have moved in by the rune stones. [[Annaleigh Hephan]] doesn’t mind her new neighbors. They mostly leave her alone, and she has plans for their claws.
+|context=Farther up the hill, the [[A Nagalok|Nagalok]] have moved in by the rune stones. [[Annaleigh Hephan]] doesn't mind her new neighbors. They mostly leave her alone, and she has plans for their claws.
 |quote=I can make anything outta anything!
 |speaker=Annaleigh Hephan
 |map=Coast map
@@ -26,7 +26,7 @@ __NOTOC__
 {{Zone encounter|scene=SaltedStrand|id=Goliath|name=Goliath|key=character:goliath|image=Erenshor SaltedStrand - Goliath in the valley.jpg|alt=A gorilla in a field of yellow flowers|text=[[Felthir Bumbers]] likes the peace and quiet up here. He says he has Goliath to thank for it.}}
 {{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. An [[Acolyte]] or [[Prioress]] often spawns in its place by the winged statue thought to depict [[Sivakaya]].}}
 {{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Ecclesiarch rarely drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}. If you still need it, head through the church to [[#Lazalith|Lazalith]].}}
-{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith’s courtyard. Lazalith always drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}} unless you already have it.}}
+{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith's courtyard. Lazalith always drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}} unless you already have it.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -42,7 +42,7 @@ At the mining camp, [[Gordon Iverson]] refuses to go back into [[The Elderstone 
 {{Zone inhabitant|Gary Truoe|Blighted sand}}
 {{Zone inhabitant|Gordon Iverson|The mines}}
 {{Zone inhabitant|Myles Matheson|Mining camp}}
-{{Zone inhabitant|Tobin Franklin|The miners’ discovery}}
+{{Zone inhabitant|Tobin Franklin|The miners' discovery}}
 </div>
 <h3>Wildlife</h3>
 <div class="zg-residents">
@@ -61,8 +61,8 @@ At the mining camp, [[Gordon Iverson]] refuses to go back into [[The Elderstone 
 {{Zone inhabitant|Restless Corpse}}
 </div>
 <h2 id="Quests">Quests</h2>
-<p id="Church">For [[The Mathers' Demise, Part 2]], take [[Yarren Mathers|Yarren]]’s {{ItemLink|Old Church Key}} to the hidden church in the hills. [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] can drop {{ItemLink|Chapters of Descent, Passage 1|text=Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2|text=Passage 2}}. For the last two, see [[#Acceptor|Acceptor]] and [[#Lazalith|Lazalith]].</p>
-Bring five {{ItemLink|Nagalok Claw|text=Nagalok claws}} to [[Annaleigh Hephan]] for [[Annaleigh's Nagalok Claws]]. She’ll let you keep whatever she makes.
+<p id="Church">For [[The Mathers' Demise, Part 2]], take [[Yarren Mathers|Yarren]]'s {{ItemLink|Old Church Key}} to the hidden church in the hills. [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] can drop {{ItemLink|Chapters of Descent, Passage 1|text=Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2|text=Passage 2}}. For the last two, see [[#Acceptor|Acceptor]] and [[#Lazalith|Lazalith]].</p>
+Bring five {{ItemLink|Nagalok Claw|text=Nagalok claws}} to [[Annaleigh Hephan]] for [[Annaleigh's Nagalok Claws]]. She'll let you keep whatever she makes.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=SaltedStrand}}

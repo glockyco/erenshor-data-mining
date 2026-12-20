@@ -13,7 +13,7 @@ The '''Sylvan Giant''' is a wandering elite found in [[Fernalla's Revival Plains
 
 {{Character spawn maps}}
 
-In '''Fernalla’s Revival Plains''', search the west side. The giant shares spawn points with [[A Brown Bear Cub|brown bear cubs]], [[A Brown Bear|brown bears]], [[Spectral Bear|spectral bears]] and [[Dryad Spirit|dryad spirits]]. Clearing those creatures gives the giant another chance to appear when they respawn. Several giants can be alive at once.
+In '''Fernalla's Revival Plains''', search the west side. The giant shares spawn points with [[A Brown Bear Cub|brown bear cubs]], [[A Brown Bear|brown bears]], [[Spectral Bear|spectral bears]] and [[Dryad Spirit|dryad spirits]]. Clearing those creatures gives the giant another chance to appear when they respawn. Several giants can be alive at once.
 
 In '''Silkengrass''', head south from [[Edgar Taether]] to X 893, Z 1047. The giant shares this spot with a [[Silk Cobra]] and a [[Kodiak]] (37.5% each). It can wander away after spawning.
 

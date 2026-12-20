@@ -16,12 +16,12 @@
     "kind": "Crafting material",
     "recipe": "item:template - nighthollow wax mold",
     "lead": "[[Larviso Poltir]] needs {{ItemLink|Nighthollow Wax}} for [[Recovering the Nighthollow Candle]]. The blood of a [[Sylvan Giant]] is one of four kinds that go into the mold.",
-    "note": "[[Fernalla's Revival Plains]] has 13 possible spawn points, each with a 1% chance. In [[Silkengrass Meadowlands]] there’s just one, south of [[Edgar Taether]], with a 25% chance. [[Sylvan Giant#Locations|See both spawn maps]].",
+    "note": "[[Fernalla's Revival Plains]] has 13 possible spawn points, each with a 1% chance. In [[Silkengrass Meadowlands]] there's just one, south of [[Edgar Taether]], with a 25% chance. [[Sylvan Giant#Locations|See both spawn maps]].",
     "compare": "sources"
   },
   "Old Church Key": {
     "kind": "Key",
-    "lead": "The '''Old Church Key''' opens the church hidden in the hills of [[Blacksalt Strand]]. [[Yarren Mathers]] gives it to you in exchange for his brother’s letter.",
+    "lead": "The '''Old Church Key''' opens the church hidden in the hills of [[Blacksalt Strand]]. [[Yarren Mathers]] gives it to you in exchange for his brother's letter.",
     "note": "== Inside the church ==\nIn [[The Mathers' Demise, Part 2]], Yarren asks for the first four passages of the ''Chapters of Descent''. [[Acceptor]] is the only source of {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. For {{ItemLink|Chapters of Descent, Passage 4|text=the fourth}}, try [[Ecclesiarch]] or go through the back doors to [[Lazalith, Soldier of Sivakaya|Lazalith]]."
   },
   "The Mathers Note": {
@@ -38,7 +38,7 @@
   "Gift of Fernalla": {
     "itemProfile": "stablekey=item:gen - gift of fernalla|type=[[Quest Items|Quest Item]]|relatedquest={{QuestLink|A Dying Wish, Part 4}}",
     "kind": "Quest item",
-    "lead": "In [[Blooming Sepulcher]], [[Fallen Fernalla (NPC)|Fallen Fernalla]] hands you a gemstone to take to her brother’s tomb. It’s one of four offerings for [[The Life Flame]] in [[Vitheo's Rest]].",
+    "lead": "In [[Blooming Sepulcher]], [[Fallen Fernalla (NPC)|Fallen Fernalla]] hands you a gemstone to take to her brother's tomb. It's one of four offerings for [[The Life Flame]] in [[Vitheo's Rest]].",
     "note": "== At the brazier ==\nThe other ingredients are {{ItemLink|Essence of Nature}}, {{ItemLink|Loomingwood Branch}} and {{ItemLink|Droplet of the First Frost}}. [[The Abomination#Summoning|Compare the two braziers]] before you leave for the tomb."
   },
   "Treasure Map": {
@@ -52,7 +52,7 @@
   },
   "Alice Hewer's Necklace": {
     "kind": "Starter quest",
-    "lead": "A crocodile swallowed [[Alice Hewer|Alice’s]] necklace. Follow the road from the pier toward the lighthouse on [[Stowaway's Step]] to find it."
+    "lead": "A crocodile swallowed [[Alice Hewer|Alice's]] necklace. Follow the road from the pier toward the lighthouse on [[Stowaway's Step]] to find it."
   },
   "The Mathers' Demise": {
     "kind": "Hidden start",
@@ -64,25 +64,25 @@
   },
   "Malaroth Food": {
     "kind": "Two recipes",
-    "lead": "Bake fish and mead together in a [[Baking Oven]] and you’ll have a meal fit for [[Shivunax]]. Add a {{ItemLink|A Moongill|text=Moongill}} and the mixture takes on a strange smell as it boils.\n\nCarry the odd batch to the feeding bowl in [[Malaroth's Nesting Grounds]] and the [[Demented Malaroth]] will turn up instead. Its {{ItemLink|Demented Brain}} is one of the four artifacts [[Lucian Revald]] needs for [[Completing the Ritual|his ritual]].",
+    "lead": "Bake fish and mead together in a [[Baking Oven]] and you'll have a meal fit for [[Shivunax]]. Add a {{ItemLink|A Moongill|text=Moongill}} and the mixture takes on a strange smell as it boils.\n\nCarry the odd batch to the feeding bowl in [[Malaroth's Nesting Grounds]] and the [[Demented Malaroth]] will turn up instead. Its {{ItemLink|Demented Brain}} is one of the four artifacts [[Lucian Revald]] needs for [[Completing the Ritual|his ritual]].",
     "compare": "recipes"
   },
   "Seaslimed Bracelet (Quest)": {
     "kind": "Repeatable",
-    "lead": "Beneath the lighthouse on [[Stowaway's Step]] lives [[Occuphage, Eater of Eyes]]. Bring it the {{ItemLink|Eye of Plaxitheris}} and it’ll give you a bracelet. The exchange only appears in your journal once you’ve fed it."
+    "lead": "Beneath the lighthouse on [[Stowaway's Step]] lives [[Occuphage, Eater of Eyes]]. Bring it the {{ItemLink|Eye of Plaxitheris}} and it'll give you a bracelet. The exchange only appears in your journal once you've fed it."
   },
   "Accessing the Ethereal Planes": {
     "kind": "Raid access",
-    "lead": "Ask [[Cerbantias Flameward]] what he’s doing by the lighthouse in [[Port Azure]] and, unless you’re an [[Arcanist]], all you’ll get is “I’m busy.” Ask about his {{Keyword|expeditions}}, though, and he’ll tell you about the hunt for artifacts that were never meant for human hands."
+    "lead": "Ask [[Cerbantias Flameward]] what he's doing by the lighthouse in [[Port Azure]] and, unless you're an [[Arcanist]], all you'll get is \"I'm busy.\" Ask about his {{Keyword|expeditions}}, though, and he'll tell you about the hunt for artifacts that were never meant for human hands."
   },
   "A Dying Wish, Part 4": {
     "kind": "Quest chain",
-    "lead": "“Vitheo cannot rest, nor can I.” At the end of [[Blooming Sepulcher]], [[Fallen Fernalla (NPC)|Fallen Fernalla]] tells you what became of her brother. He escaped the darkness that took her, but something still holds him in [[Vitheo's Rest|his tomb]]."
+    "lead": "\"Vitheo cannot rest, nor can I.\" At the end of [[Blooming Sepulcher]], [[Fallen Fernalla (NPC)|Fallen Fernalla]] tells you what became of her brother. He escaped the darkness that took her, but something still holds him in [[Vitheo's Rest|his tomb]]."
   },
   "The Life Flame": {
     "kind": "Summoning",
     "collection": ["Essence of Nature", "Gift of Fernalla", "Loomingwood Branch", "Droplet of the First Frost"],
-    "lead": "The Life Flame is one of two braziers in the Traitor’s Halls of [[Vitheo's Rest]]. Light it and [[The Dark Flame]] to wake [[The Abomination]], who carries the {{ItemLink|Key to Vitheo's Tomb}}. [[The Abomination#Summoning|Compare both recipes]].",
+    "lead": "The Life Flame is one of two braziers in the Traitor's Halls of [[Vitheo's Rest]]. Light it and [[The Dark Flame]] to wake [[The Abomination]], who carries the {{ItemLink|Key to Vitheo's Tomb}}. [[The Abomination#Summoning|Compare both recipes]].",
     "note": "== Beyond the braziers ==\nAfter [[A Dying Wish, Part 3]], Fernalla gives you the gemstone for the Life Flame. In return, she asks you to [[A Dying Wish, Part 4|bring back]] the {{ItemLink|Memory of Vitheo}}.\n\nThe [[Apparition of Vitheo]] drops both the memory and the {{ItemLink|Inert Rune of Vitheo}}. Keep the rune for [[A Vithean Rune]]."
   },
   "Water": {
@@ -96,7 +96,7 @@
     "itemProfile": "stablekey=item:furniture - celestial portal",
     "kind": "No price or drop table",
     "lead": "The [[Spirit of Soluna]] gives you the '''Celestine Portal''' for [[Stop Sivakaya!]]. It fits in any of the eight decoration slots in [[Reliquary Hall]].",
-    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}. Build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]].\n\nThe quest log asks you to enter Sivakaya’s plane, but [[Stop Sivakaya!]] is complete as soon as the portal lights up. There’s no second key to find. Travel through the portal will have to wait for a future update that adds the plane.",
+    "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}. Build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]].\n\nThe quest log asks you to enter Sivakaya's plane, but [[Stop Sivakaya!]] is complete as soon as the portal lights up. There's no second key to find. Travel through the portal will have to wait for a future update that adds the plane.",
     "replaceParagraphs": [
       "Acquired from Soluna",
       "Required for the quest Stop Sivakaya!"
@@ -106,7 +106,7 @@
     "itemProfile": "stablekey=item:gen - faded journal (soluna)|type=[[Quest Items|Quest Item]]",
     "kind": "Long inscription",
     "compare": "sources",
-    "lead": "The writer of the '''Faded Journal Entry''' prays for Soluna’s return. Beyond the canyon a beast has disguised itself as stardust, and the guardians refuse to leave the shrine.",
+    "lead": "The writer of the '''Faded Journal Entry''' prays for Soluna's return. Beyond the canyon a beast has disguised itself as stardust, and the guardians refuse to leave the shrine.",
     "note": "Give the entry to [[Valao the Holy]] to start and finish [[Note to Soluna]] in the same visit.",
     "replaceParagraphs": [
       "Give to give to"
@@ -115,7 +115,7 @@
   "A Treasure Hunter's Journal": {
     "itemProfile": "stablekey=item:book - a treasure hunter's journal|type=[[Quest Items|Quest Item]]",
     "kind": "Quest reward and clue",
-    "lead": "After searching caves, dungeons and pits all over Erenshor, Benjamin finally works out why he can’t find his treasure. “It is in The Planes!” His notes in '''A Treasure Hunter’s Journal''' lead to [[The Lost Soul Pt. 3|two halves of an artifact]].",
+    "lead": "After searching caves, dungeons and pits all over Erenshor, Benjamin finally works out why he can't find his treasure. \"It is in The Planes!\" His notes in '''A Treasure Hunter's Journal''' lead to [[The Lost Soul Pt. 3|two halves of an artifact]].",
     "book": true
   },
   "The Lost Soul": {
@@ -125,7 +125,7 @@
   },
   "Apprentice: Shards to Stones": {
     "kind": "Stacked hand-in",
-    "lead": "The [[Apprentice Smith]] at the forge in [[Port Azure]] works for free. He’s still learning, though, and goes through a dozen {{ItemLink|Planar Stone Shards}} to make a single {{ItemLink|Planar Stone}}."
+    "lead": "The [[Apprentice Smith]] at the forge in [[Port Azure]] works for free. He's still learning, though, and goes through a dozen {{ItemLink|Planar Stone Shards}} to make a single {{ItemLink|Planar Stone}}."
   },
   "The Mathers' Demise, Part 2": {
     "kind": "Four passages in one trade",

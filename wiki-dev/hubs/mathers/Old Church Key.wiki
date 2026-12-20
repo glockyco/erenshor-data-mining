@@ -61,7 +61,7 @@ The '''Old Church Key''' opens the [[Blacksalt Strand#Church|hidden church in Bl
 }}
 
 == Getting the key ==
-Take {{ItemLink|The Mathers Note}} to [[The Mathers' Demise#Find_Yarren|Yarren’s tent]] on the shore of [[Vitheo's Watch]] at night. He’ll give you the key in exchange.
+Give {{ItemLink|The Mathers Note}} to [[The Mathers' Demise#Find_Yarren|Yarren]] at his tent on the beach in [[Vitheo's Watch]]. He appears between 11 PM and 4 AM and leaves at 7 AM.
 
 == Inside the church ==
 In [[The Mathers' Demise, Part 2]], Yarren asks for the first four passages of the ''Chapters of Descent''. Only [[Acceptor]] drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. For {{ItemLink|Chapters of Descent, Passage 4|text=the fourth}}, click the wall facing the winged statue and follow the passage to [[Lazalith, Soldier of Sivakaya|Lazalith]]. [[Ecclesiarch]] can also drop it.

@@ -3,12 +3,12 @@
 quest:a sivakayan horn for ludo luxo > zone:bonepits > Collect a Sivakayan Horn from a Lesser Avatar of Sivakaya
 quest:a skeleton eye for alyssa fearnon > zone:bonepits > Look for a Skeleton Eye on the skeletons
 quest:aragath > zone:tutorial > Find the four ritualists behind the hidden door
-quest:bellwain > zone:azure > Take the Shady Fisherman’s boat
+quest:bellwain > zone:azure > Take the Shady Fisherman's boat
 quest:boatman > zone:abyssal > Find a Sivakayan Boat Pass
-quest:bonepitnecrobook > zone:bonepits > Recover the necromancer’s book
+quest:bonepitnecrobook > zone:bonepits > Recover the necromancer's book
 quest:braxrune > zone:braxonia > Collect shards from both Braxonian Planar Guards
 quest:braxrune2 > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
-quest:captiveartisan > zone:ripper > Search Phoebe’s locked house
+quest:captiveartisan > zone:ripper > Search Phoebe's locked house
 quest:captiveartisan1 > zone:azure > Visit Elysia in the market
 quest:claimreliquary > zone:azure > Ask the Reliquary Guard for the key
 quest:clearbonepits > zone:bonepits > Recover the Ritual Stone from an Apparition of Sivakaya
@@ -38,19 +38,19 @@ quest:ripperquestline2 > zone:azure > Open the lighthouse door to reach the hidd
 quest:ripperquestline2 > zone:vitheosend > Recover the Note from Eldoth from Darkwarden Ilyth
 quest:rippersbounty > zone:ripper > Collect the Ear of Ripper
 quest:rottenfootsash > zone:rottenfoot > Collect a Rottenfoot Sash
-quest:sepulcher1 > zone:vitheosend > Find Vitheo’s tomb
+quest:sepulcher1 > zone:vitheosend > Find Vitheo's tomb
 quest:sepulcher2 > zone:vitheosend > Recover the Memory of Balaste
 quest:sepulcher3 > zone:vitheosend > Recover the Memory of Elwio
-quest:sepulcher4 > zone:vitheosend > Light both braziers in the Traitor’s Halls
+quest:sepulcher4 > zone:vitheosend > Light both braziers in the Traitor's Halls
 quest:shiver-ending > zone:shiveringtomb2 > Recover a Captured Light from the Warded Shadow
 quest:sivakayansinazure2 > zone:vitheosend > Recover the Note from Eldoth from Darkwarden Ilyth
 quest:solunascelestialblade > zone:azynthi > Return the Stolen Memories to Apostalo Ostagla
 quest:solunascelestialblade1 > zone:azynthiclear > Ask A Strange Hermit about Azynthi
 quest:solunasraidrune > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
-quest:soulgemleah > zone:tutorial > Collect Leah’s Soul Gem
-quest:soulgemposta > zone:tutorial > Collect Posta’s Soul Gem
-quest:soulgemrevid > zone:tutorial > Collect Revid’s Soul Gem
-quest:soulgemstalzo > zone:tutorial > Collect Stalzo’s Soul Gem
+quest:soulgemleah > zone:tutorial > Collect Leah's Soul Gem
+quest:soulgemposta > zone:tutorial > Collect Posta's Soul Gem
+quest:soulgemrevid > zone:tutorial > Collect Revid's Soul Gem
+quest:soulgemstalzo > zone:tutorial > Collect Stalzo's Soul Gem
 quest:standangel > zone:shiveringstep > Recover Awaken the Angel from Kio the Darkbringer
 quest:stowawayritualcomplete > zone:duskenlight > Obtain the Loss Stone from the Arcane Headmaster
 quest:stowawayritualcomplete > zone:jaws > Collect a Remnant of Sivakaya from Vessel Siraethe
@@ -80,7 +80,7 @@ quest:valraeskeys > zone:krakengard > Collect the bunk and tower keys
 quest:valraesogrespice > zone:underspine > Collect four Ogrespice Leaves from Grassland Ogres
 quest:vitheosraidrune > zone:stowawayportal > Collect an Eldrich Crystal from the Azynthian Keeper
 quest:whereswyland > zone:tutorial > Find the Ghost of Wyland Sercher
-quest:wishlanshope > zone:rockshade > Recover Wishlan’s journal from Cinder
+quest:wishlanshope > zone:rockshade > Recover Wishlan's journal from Cinder
 quest:wishlanshope > zone:windwashed > Show the journal to Braxon Verono
 quest:wishlanshopehint > zone:rockshade > Look for Cinder
 quest:wyland's note > zone:tutorial > Recover the Torn Note from the Ghost of Wyland Sercher
@@ -281,7 +281,7 @@ A Hidden Cause
 }}</includeonly><noinclude>
 [[Quests]] and [[Zones]] share these area assignments. Edit this list once for the Journal, Explorer and zone articles. Use <code><nowiki>{{Quest areas}}</nowiki></code> for the Journal or <code><nowiki>{{Quest areas|directory=yes}}</nowiki></code> for the zone directory.
 
-Start an area with the stable zone key, a semicolon and its image filename. List quest article titles in reading order, one per line. Keep lines beginning with @ for existing bookmarks. A title sets the quest’s home in All quests. Starts and finishes from the game also appear under their own zones. Count each game quest once per zone, even when it has several routes.
+Start an area with the stable zone key, a semicolon and its image filename. List quest article titles in reading order, one per line. Keep lines beginning with @ for existing bookmarks. A title sets the quest's home in All quests. Starts and finishes from the game also appear under their own zones. Count each game quest once per zone, even when it has several routes.
 
 Under <code>objectives</code>, add one line per verified quest and scene. For example, <code>quest:clearbonepits &gt; zone:bonepits &gt; Recover the Ritual Stone from an Apparition of Sivakaya</code>. Use the keys from [[Module:Erenshor/Data/Quests]] and [[Module:Erenshor/Data/Zones]]. The last field is plain text. Check the walkthrough before adding a stop. A nearby landmark, ordinary vendor, prerequisite or possible source of a common material is insufficient.
 

@@ -84,7 +84,7 @@ buttonlabel=Create
 <div>
 <h3>Game &amp; community</h3>
 <p>Join [https://discord.gg/DxqZc5Dc9q Discord] and visit <code>#wiki-chat</code> to talk with editors.</p>
-<p>[https://store.steampowered.com/app/2382520/Erenshor/ Steam] · [https://store.steampowered.com/app/2522260/Erenshor_Demo/ Free demo] · [https://www.youtube.com/watch?v=5oVA7tEMqME Trailer] · [https://erenshor.com/gallery/ESPPG.pdf Player’s guide (PDF)]</p>
+<p>[https://store.steampowered.com/app/2382520/Erenshor/ Steam] · [https://store.steampowered.com/app/2522260/Erenshor_Demo/ Free demo] · [https://www.youtube.com/watch?v=5oVA7tEMqME Trailer] · [https://erenshor.com/gallery/ESPPG.pdf Player's guide (PDF)]</p>
 <p>[https://erenshor.com/ Official website] · [https://discord.gg/u8AJzEtTRV Community Discord] · [https://www.patreon.com/BurgeeMedia Patreon] · [https://www.youtube.com/@BurgeeMedia YouTube] · [https://x.com/BurgeeGames X] · [https://www.instagram.com/burgee_media/ Instagram] · [https://www.facebook.com/Erenshor/ Facebook]</p>
 </div>
 </div>

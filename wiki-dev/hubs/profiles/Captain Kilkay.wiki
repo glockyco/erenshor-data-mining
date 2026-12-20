@@ -1,6 +1,6 @@
 '''Captain Kilkay''' leads [[The Azure Guard|the Azure Guard]] in [[Port Azure]]. He suspects Sivakayans have slipped into the city and has put a bounty on [[Ripper DeMerth]], who deserted with a legion of his troops.
 
-<div class="cp-scene">[[File:Erenshor Azure - Captain Kilkay.jpg|1600px|alt=Captain Kilkay on a walkway beside iron railings]]<small>[[Port Azure#Azure_Guard|Kilkay’s post in Port Azure]]</small></div>
+<div class="cp-scene">[[File:Erenshor Azure - Captain Kilkay.jpg|1600px|alt=Captain Kilkay on a walkway beside iron railings]]<small>[[Port Azure#Azure_Guard|Kilkay's post in Port Azure]]</small></div>
 
 == Quests ==
 Ask Kilkay about <span class="cp-keyword">[Sivakayans]</span> to start [[Sivakayans in Port Azure]]. Say <span class="cp-keyword">[Ripper's]</span> to hear about [[A Bounty on Ripper DeMerth|the bounty]].
@@ -27,7 +27,7 @@ Ask Kilkay about <span class="cp-keyword">[Sivakayans]</span> to start [[Sivakay
 
 == Dialogue ==
 {{#invoke:Erenshor/Character profile|dialogue|character:guard captain azure}}
-<div class="cp-label">Giving Kilkay Mavik Easton’s Note</div>
+<div class="cp-label">Giving Kilkay Mavik Easton's Note</div>
 <div class="cp-quote">Ripper is a traitor to Erenshor who will be dealt with right along with the Sivakayans. In cat.. tell ya what: wipe them out and bring me back their Insignia badges, and I'll make it worth your while for every one of 'em</div>
 <div class="cp-label">Giving Kilkay a Ripper Insignia Badge</div>
 <div class="cp-quote">Ah Yes. a fine one! Here you go!</div>

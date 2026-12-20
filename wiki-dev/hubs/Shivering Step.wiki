@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=ShiveringStep
 |alt=An autumn path winds past trees in the red light of the island
-|summary=At Halloween, the road from the docks on '''Shivering Step''' looks familiar to anyone who’s been to [[Stowaway's Step]]. By the light of [[Kio the Light Keeper|Kio’s]] lighthouse, the [[Gatekeeper]] can’t tell whether the gate is keeping things out or keeping him in.
-|context=The [[Crypt Keeper]] carries the {{ItemLink|Shivering Key (Halloween Event)|text=Shivering Key}}. Use it on the mausoleum door on Stowaway’s Step.
+|summary=At Halloween, the road from the docks on '''Shivering Step''' looks familiar to anyone who's been to [[Stowaway's Step]]. By the light of [[Kio the Light Keeper|Kio's]] lighthouse, the [[Gatekeeper]] can't tell whether the gate is keeping things out or keeping him in.
+|context=The [[Crypt Keeper]] carries the {{ItemLink|Shivering Key (Halloween Event)|text=Shivering Key}}. Use it on the mausoleum door on Stowaway's Step.
 |inhabitants=yes
 |map=Island map
 |section=Island phases
@@ -42,7 +42,7 @@ __NOTOC__
 {{Zone inhabitant|Gatekeeper}}
 {{Zone inhabitant|Curator|Hints about the grass}}
 {{Zone inhabitant|Harbinger}}
-{{Zone inhabitant|Jack|Mephallo’s hiding place}}
+{{Zone inhabitant|Jack|Mephallo's hiding place}}
 {{Zone inhabitant|Crankles|The nightmares}}
 {{Zone inhabitant|Founder|A trade for light}}
 {{Zone inhabitant|Enterprising Spirit|Vendor}}
@@ -65,7 +65,7 @@ __NOTOC__
 {{Zone inhabitant|Gasper}}
 </div>
 <h2 id="Quests">Quests</h2>
-The [[Curator]] would trim the grass if someone weren’t hiding in it. That’s your first clue for [[Find The Hider]]. For [[Stand, Angel!]], look for [[#Kio|Kio the Darkbringer]]. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island’s puzzles.
+The [[Curator]] would trim the grass if someone weren't hiding in it. That's your first clue for [[Find The Hider]]. For [[Stand, Angel!]], look for [[#Kio|Kio the Darkbringer]]. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island's puzzles.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=ShiveringStep}}

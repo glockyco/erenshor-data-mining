@@ -29,15 +29,15 @@ __NOTOC__
 </div></div>
 <div id="Woe">[[File:Erenshor Tutorial - Woe at the throne.jpg|480px|alt=Woe casting a spell by a lectern and candles]]<div>
 <div class="zg-name">'''[[Woe]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:woe}} · {{Coords|character:woe}}</small></div>
-<p>Woe has the {{ItemLink|Broken Key Blade|text=blade of Wyland’s key}}. You can pull the spirits away from the throne before taking him on.</p>
+<p>Woe has the {{ItemLink|Broken Key Blade|text=blade of Wyland's key}}. You can pull the spirits away from the throne before taking him on.</p>
 </div></div>
 <div id="Mourning">[[File:Erenshor Tutorial - Mourning in the storeroom.jpg|480px|alt=A dark robed figure beside a glowing spirit and a row of coffins]]<div>
 <div class="zg-name">'''[[Mourning]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:mourning}} · {{Coords|character:mourning}}</small></div>
-<p>Mourning drops the {{ItemLink|Broken Key Bow|text=handle of Wyland’s key}}. His storeroom is at the north end of the hall, across the tomb from [[#Woe|Woe]].</p>
+<p>Mourning drops the {{ItemLink|Broken Key Bow|text=handle of Wyland's key}}. His storeroom is at the north end of the hall, across the tomb from [[#Woe|Woe]].</p>
 </div></div>
 <div id="Wyland">[[File:Erenshor Tutorial - Wyland.jpg|480px|alt=Wyland casting a spell in the blue-lit chamber]]<div>
 <div class="zg-name">'''[[Ghost of Wyland Sercher]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Tutorial|character:ghost of wylan sercher}} · {{Coords|character:ghost of wylan sercher}}</small></div>
-<p>[[Plaxitheris]] drops the {{ItemLink|Mold: A Ghostly Key|text=mold}} you need to forge the {{ItemLink|Ghostly Key}} and open Wyland’s door.</p>
+<p>[[Plaxitheris]] drops the {{ItemLink|Mold: A Ghostly Key|text=mold}} you need to forge the {{ItemLink|Ghostly Key}} and open Wyland's door.</p>
 </div></div>
 </div>
 </div>
@@ -45,7 +45,7 @@ __NOTOC__
 <h2 id="Quests">Quests</h2>
 For [[The Island Tomb]], ask [[Timothy Allorn|Timothy]] about the tomb in [[Wickliff]]. Take the stairs down into the forest on the east side of the island and follow the path to its end. The quest completes as soon as you enter.
 
-During [[Whispers of Wyland]], read the {{ItemLink|Torn Note}} from Wyland’s ghost to begin [[Wyland's Note]]. The four ritualists have a different offer for anyone who has met [[Aragath Swellsteer|Aragath]] at the coastal ruins. See [[Destroying Aragath]] for their side of the bargain.
+During [[Whispers of Wyland]], read the {{ItemLink|Torn Note}} from Wyland's ghost to begin [[Wyland's Note]]. The four ritualists have a different offer for anyone who has met [[Aragath Swellsteer|Aragath]] at the coastal ruins. See [[Destroying Aragath]] for their side of the bargain.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>People to talk to</h3>

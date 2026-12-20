@@ -5,8 +5,8 @@ __NOTOC__
 |community={{Community map|file=FaeriesBrakeMap.jpg|title=Community trail map|detail=Cottages, ruins and the roads to neighboring zones.|anchor=Zone_Map}}
 |scene=Brake
 |alt=Sunlight across the road beside two cottages in the woods
-|summary=Ask [[Torin Much]] for directions in '''Faerie's Brake''' and he’ll point you past the next house to [[Port Azure]]. Ask him what he writes about and you’ll hear about lost treasure and the secrets he can tease out of an old map.
-|context=[[Elizah Vernor]] has been watching the same road. Since the soldiers stopped patrolling the woods, she’s seen [[Sivakayan Raider|Sivakayan Raiders]] heading for the very city the soldiers went home to defend.
+|summary=Ask [[Torin Much]] for directions in '''Faerie's Brake''' and he'll point you past the next house to [[Port Azure]]. Ask him what he writes about and you'll hear about lost treasure and the secrets he can tease out of an old map.
+|context=[[Elizah Vernor]] has been watching the same road. Since the soldiers stopped patrolling the woods, she's seen [[Sivakayan Raider|Sivakayan Raiders]] heading for the very city the soldiers went home to defend.
 |quote=Protecting the city is essential. The rest of us... we're on our own.
 |speaker=Elizah Vernor
 |map=Forest map
@@ -18,7 +18,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=Bassalt carries a {{ItemLink|Note to Liam}}. You’ll find him by the burning cart on the western road.}}
+{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=Bassalt carries a {{ItemLink|Note to Liam}}. You'll find him by the burning cart on the western road.}}
 {{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=Grizzlepaw drops the {{ItemLink|Weathered Chain}} for [[Grizzlepaw's Chain]]. A [[A Brown Bear Cub|brown bear cub]] sometimes spawns here instead.}}
 {{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles hovering above purple grass beneath giant mushrooms|text=Tinkles sometimes takes the place of a [[Faerie Drone]] among the giant mushrooms in the northeast. She can drop the {{ItemLink|Ring of Clarity}}.}}
 </div>
@@ -62,7 +62,7 @@ __NOTOC__
 {{Zone inhabitant|Molorai Militia Warrior}}
 </div>
 <h2 id="Quests">Quests</h2>
-[[Valrae Cleary]] advises travelers to stick to the roads. Tell her you’re looking for ''trouble'' and she’ll suggest two detours.
+[[Valrae Cleary]] advises travelers to stick to the roads. Tell her you're looking for ''trouble'' and she'll suggest two detours.
 
 * [[Keys for Valrae]] takes you south to [[Old Krakengard]]. Valrae wants to explore it herself and needs the {{ItemLink|Krakengard Tower Key|text=tower key}} and {{ItemLink|Krakengard Bunk Key|text=bunk key}}.
 * For [[Ogre Spice for Valrae]], head north to [[Underspine Hollow]] and bring back four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}}.

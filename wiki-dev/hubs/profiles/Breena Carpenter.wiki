@@ -1,6 +1,6 @@
-'''Breena Carpenter''' makes furniture for [[Reliquary Hall]]. Her stall is under the blue awning in [[Port Azure#Furniture_stall|Port Azure’s market]]. By her own account, some of the pieces have a little magic in them.
+'''Breena Carpenter''' makes furniture for [[Reliquary Hall]]. Her stall is under the blue awning in [[Port Azure#Furniture_stall|Port Azure's market]]. By her own account, some of the pieces have a little magic in them.
 
-<div class="cp-scene">[[File:Erenshor Azure - Breena at the market 4.jpg|1600px|alt=Breena stands between cabinets and chairs under a market canopy]]<small>[[Port Azure#Furniture_stall|Breena’s furniture stall]] in the market</small></div>
+<div class="cp-scene">[[File:Erenshor Azure - Breena at the market 4.jpg|1600px|alt=Breena stands between cabinets and chairs under a market canopy]]<small>[[Port Azure#Furniture_stall|Breena's furniture stall]] in the market</small></div>
 
 == Items sold ==
 Breena sells wooden furniture from the start. Bring her the [[Blueprints|blueprint]] for a piece you want to unlock. Place either of her vendor sets in a room to summon a [[Summoned: Pocket Vendor|Pocket Vendor]]. The stone set adds five items to the shop.

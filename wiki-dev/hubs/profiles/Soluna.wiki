@@ -7,11 +7,11 @@ Players familiar with [[Vitheo the Tactician]] will recognize the scramble to de
 
 The [[Forming Constellation|Forming Constellations]] from the [[Zenith]] and [[Nadir]] encounters return here, this time from four directions. Try setting two groups to '''Get Adds'''. [[Arcanist|Arcanists]] and [[Stormcaller|Stormcallers]] spend less time running between targets. If a group falls behind, pick off a constellation yourself.
 
-Soluna periodically knocks players away. Magic resistance gives you a chance to resist the push. Close the gap again if you land outside melee range. Watch the raid’s health during her meteor showers.
+Soluna periodically knocks players away. Magic resistance gives you a chance to resist the push. Close the gap again if you land outside melee range. Watch the raid's health during her meteor showers.
 
 == Encounter phases ==
 {| class="wikitable"
-! Soluna’s HP !! What to watch for
+! Soluna's HP !! What to watch for
 |-
 | Above 80% || Destroy each Forming Constellation before it turns into a bear, cobra, warrior or wolf. You have about 12–17 seconds.
 |-

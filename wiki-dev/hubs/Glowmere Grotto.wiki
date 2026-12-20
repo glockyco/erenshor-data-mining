@@ -26,9 +26,9 @@ __NOTOC__
 </div></div>
 <div id="Bilgerat">[[File:Erenshor Glowmere - Bilgerat among the flowers.jpg|480px|alt=A skeleton with a blue bandanna in a field of flowers]]<div>
 <div class="zg-name">'''[[Bilgerat's Remains]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:bilgerat}} · {{Coords|character:bilgerat}}</small></div>
-<p>Bilgerat’s remains are under the lone tree at the eastern edge of the grotto.</p>
+<p>Bilgerat's remains are under the lone tree at the eastern edge of the grotto.</p>
 </div></div>
-<div id="Ghostly_Captain">[[File:Erenshor Glowmere - Walled camp.jpg|480px|alt=The walled streets and docks along the captain’s route]]<div>
+<div id="Ghostly_Captain">[[File:Erenshor Glowmere - Walled camp.jpg|480px|alt=The walled streets and docks along the captain's route]]<div>
 <div class="zg-name">'''[[Ghostly Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Glowmere|character:ghostly captain}} · {{Coords|character:ghostly captain}}</small></div>
 <p>The captain patrols the streets. If you miss him at the marker, check the side road.</p>
 </div></div>
@@ -39,7 +39,7 @@ __NOTOC__
 <h2 id="Pirate_camp">Pirate camp</h2>
 <div class="zg-aside">[[File:Erenshor Glowmere - Ghost ship.jpg|720px|alt=Torn sails above the pier]]<p>The entrances are on the beach at [[Malaroth's Nesting Grounds]] and near the teleport pad at [[Soluna's Landing]]. Inside the walled camp by the dock, saying ''respite'' opens a passage through the wall to the {{ItemLink|Pirate's Ledger}}.</p></div>
 <h2 id="Quests">Quests</h2>
-The [[#Ghostly_Captain|Ghostly Captain]] carries {{ItemLink|Pg. 7: Faded Entry|text=the seventh page}} of a treasure hunter’s journal. The pages can be collected in any order for [[The Lost Soul]].
+The [[#Ghostly_Captain|Ghostly Captain]] carries {{ItemLink|Pg. 7: Faded Entry|text=the seventh page}} of a treasure hunter's journal. The pages can be collected in any order for [[The Lost Soul]].
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

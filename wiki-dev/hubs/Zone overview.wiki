@@ -5,7 +5,7 @@
 <div class="zg-facts">{{#invoke:Erenshor/ZoneDirectory|facts|{{{scene}}}}}{{#if:{{{quests|yes}}}|&#32;· {{Quest areas|article=links}}}}</div>
 <p>{{{summary}}}</p>
 <p>{{{context}}}</p>
-{{#if:{{{quote|}}}|<div class="zg-voice">“{{{quote}}}” <small>— {{{speaker}}}</small></div>}}
+{{#if:{{{quote|}}}|<div class="zg-voice">"{{{quote}}}" <small>— {{{speaker}}}</small></div>}}
 </div>
 </div>
 <div class="zg-nav">{{#if:{{{map|}}}|<span>[[#Gallery|{{{map}}}]]</span>}}{{#if:{{{section|}}}|<span>[[#{{{section}}}|{{{section}}}]]</span>}}{{#if:{{{inhabitants|}}}|<span>[[#Inhabitants|Inhabitants]]</span>}}{{#if:{{{quests|yes}}}|<span>[[#Quests|Quests]]</span>}}<span class="zg-maps {{#if:{{{community|}}}|zg-pair}}">{{#if:{{{community|}}}|{{{community}}}}}[https://erenshor.compendiums.org/map?sel=zone%3A{{{scene}}} Interactive map]</span></div>

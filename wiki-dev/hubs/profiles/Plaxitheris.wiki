@@ -1,7 +1,7 @@
-'''Plaxitheris''' is a [[Mature Malaroth]] on the northern cliffs of [[Stowaway's Step]]. The {{ItemLink|Mold: A Ghostly Key|text=mold for Wyland’s key}} and the {{ItemLink|Eye of Plaxitheris}} both drop on every kill.
+'''Plaxitheris''' is a [[Mature Malaroth]] on the northern cliffs of [[Stowaway's Step]]. The {{ItemLink|Mold: A Ghostly Key|text=mold for Wyland's key}} and the {{ItemLink|Eye of Plaxitheris}} both drop on every kill.
 
 == Location ==
-Follow the path past [[Treven Pines]]’ shop and through the stone arch. Plaxitheris waits on a rock at the top of the hill.
+Follow the path past [[Treven Pines]]' shop and through the stone arch. Plaxitheris waits on a rock at the top of the hill.
 
 <div class="cp-scene">[[File:Erenshor Stowaway - Plaxitheris.jpg|1600px|alt=A red Malaroth with two large horns and a spiked back standing on the cliff]]<small>[[Stowaway's Step#Plaxitheris|Northern cliffs]]</small></div>
 
