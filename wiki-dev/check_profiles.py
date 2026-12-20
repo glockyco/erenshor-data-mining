@@ -181,24 +181,35 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
     if title == "Captain Kilkay":
         expect(root.locator(".cp-start").first).to_contain_text("Sivakayans in Port Azure")
     if info.get("map_key") and not info.get("terrain"):
-        from character_maps import sites
+        from character_maps import sites, world_positions
+        from landmark_maps import rotation
 
         groups = sites(db, info["map_key"])
         expected = {
-            db.execute("select wiki_page_name from zones where scene_name=?", (scene,)).fetchone()[0]: len(coords)
+            db.execute("select wiki_page_name from zones where scene_name=?", (scene,)).fetchone()[0]: (scene, coords)
             for scene, coords in groups.items()
         }
         maps = root.locator(".cp-area")
         expect(maps).to_have_count(len(groups))
         for area in maps.all():
             zone = area.locator("..").locator(".cp-area + a").inner_text()
-            count = expected.pop(zone)
+            scene, coords = expected.pop(zone)
+            count = len(coords)
             if len(groups) > 3:
                 root.get_by_role("combobox", name="Spawn map").select_option(label=zone)
                 expect(root.locator(".cp-area:visible")).to_have_count(1)
             expect(area).to_be_visible()
             expect(area.locator(".cp-pin")).to_have_count(count)
-            expect(area.locator("a")).to_have_attribute("href", top)
+            target = area.locator("a").get_attribute("href")
+            assert target and top and target.startswith(top + "&x=")
+            query = parse_qs(urlsplit(target).query)
+            x, y, zoom = (float(query[k][0]) for k in ("x", "y", "z"))
+            offset = world_positions()[scene]
+            c, s = rotation(db, scene)
+            for gx, gz in coords:
+                dx = offset["worldX"] + c * gx + s * gz - x
+                dy = offset["worldY"] + s * gx - c * gz - y
+                assert max(abs(dx), abs(dy)) * 2**zoom <= 141, (title, scene, gx, gz)
             area.locator("img").evaluate("i=>i.decode()")
             assert area.evaluate("""map=>[...map.querySelectorAll('.cp-pin')].every(pin=>{
                 const r=pin.getBoundingClientRect(), m=map.getBoundingClientRect();

@@ -26,6 +26,12 @@ end
 function p.spawns(frame)
 	local key, zone, terrain, points = frame.args[1], frame.args[2], frame.args[3], frame.args[4]
 	local url = assert(Link.mapUrl(key), "Missing character selection")
+	-- Old revisions without a camera still open the whole character selection.
+	if frame.args[5] then
+		local x, y, zoom = tonumber(frame.args[5]), tonumber(frame.args[6]), tonumber(frame.args[7])
+		assert(x and y and zoom and zoom >= -6 and zoom <= 4, "Invalid spawn map camera")
+		url = url .. "&x=" .. x .. "&y=" .. y .. "&z=" .. zoom
+	end
 	local locations = mw.text.split(points, ";", true)
 	local label = #locations == 1 and "1 spawn point" or #locations .. " spawn points"
 	local out = {

@@ -3,6 +3,7 @@
 import json
 import math
 import sqlite3
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -55,6 +56,23 @@ def project(db: sqlite3.Connection, scene: str, points: list[tuple[float, float]
     ]
 
 
+@cache
+def world_positions() -> dict[str, dict[str, float]]:
+    return json.loads((ROOT / "src/maps/src/lib/data/zone-positions.json").read_text())
+
+
+def map_camera(scene: str, bounds: Bounds) -> tuple[float, float, float]:
+    """Fit the north-up detail crop in a 280px map viewport at deck.gl's 2**zoom scale."""
+    offset = world_positions()[scene]
+    left, top, right, bottom = bounds
+    x = offset["worldX"] + (left + right) / 2
+    y = offset["worldY"] + (top + bottom) / 2
+    zoom = math.log2(280 / max(right - left, bottom - top))
+    if not all(map(math.isfinite, (x, y, zoom))) or not -6 <= zoom <= 4:
+        raise ValueError(f"Invalid interactive map view for {scene}")
+    return round(x, 2), round(y, 2), round(zoom, 2)
+
+
 def spawn_maps(key: str, counts: dict[str, int]) -> str:
     db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
     try:
@@ -76,6 +94,8 @@ def spawn_maps(key: str, counts: dict[str, int]) -> str:
                 + filename(scene, bounds)
                 + "|"
                 + ";".join(points)
+                + "|"
+                + "|".join(map(str, map_camera(scene, bounds)))
                 + "}}"
             )
         if maps.keys() != counts.keys():
