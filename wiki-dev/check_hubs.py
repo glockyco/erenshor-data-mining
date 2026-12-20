@@ -52,11 +52,15 @@ RETURN_LINKS = {
 def layout(page: Page, title: str) -> None:
     page.goto(f"/index.php/{title}")
     root = page.locator("#mw-content-text .mw-parser-output").first
-    expect(root.locator("aside, .zone-photos, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first).to_be_visible()
+    expect(
+        root.locator("aside, .cp-profile, .zone-photos, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first
+    ).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
     parents = {"Alice_Hewer": "NPCs", "Plaxitheris": "Enemies", "Vitheo's_Watch": "Zones"}
     if title in parents:
-        expect(root.locator(".detail-parent a")).to_have_attribute("href", f"/index.php/{parents[title]}")
+        expect(root.locator(".detail-parent a, .cp-nav > a:first-child")).to_have_attribute(
+            "href", f"/index.php/{parents[title]}"
+        )
     if title in {"Xjeris", "The_Crypt_Guardian", "Alice_Hewer", "Ethereal_Shell"}:
         expect(root.locator(".zg-note")).to_have_count(1)
         expect(root.locator(".zg-note .new, .zg-note .mw-broken-media")).to_have_count(0)
@@ -200,7 +204,11 @@ def layout(page: Page, title: str) -> None:
     for width in (320, 390, 731, 993, 1109, 1191, 1440):
         page.set_viewport_size({"width": width, "height": 920})
         if width == 390 and title in {"Alice_Hewer", "Plaxitheris", "Alice_Hewer's_Necklace"}:
-            expect(root.locator("aside .pi-image-thumbnail:visible").first).to_have_css("height", "190px")
+            if root.locator(".cp-card").count():
+                expect(root.locator(".cp-photo:visible img")).to_be_visible()
+                expect(root.locator(".cp-extra")).to_be_hidden()
+            else:
+                expect(root.locator("aside .pi-image-thumbnail:visible").first).to_have_css("height", "190px")
         if title in ZONES:
             valid = root.locator(".lm-map").evaluate("""el => {
                 const map = el.getBoundingClientRect();

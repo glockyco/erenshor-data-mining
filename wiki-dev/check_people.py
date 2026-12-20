@@ -18,17 +18,25 @@ def check_details(browser):
             ("Timothy_Allorn", "NPCs", "Village"),
         ):
             page.goto("/index.php/" + title)
-            nav = page.locator(".detail-parent")
-            expect(nav.locator("a").first).to_have_attribute("href", "/index.php/" + directory)
-            jump = nav.locator(".character-jump")
-            expect(jump).to_have_count(1)
-            if width == 390:
-                jump.click()
-                start = page.locator(".character-start")
-                expect(start).to_be_in_viewport()
-                assert start.bounding_box()["y"] >= 40, title
+            if page.locator(".cp-profile").count():
+                nav = page.locator(".cp-nav")
+                expect(nav.locator("a").first).to_have_attribute("href", "/index.php/" + directory)
+                expect(page.locator(".cp-lead")).to_be_visible()
+                if width == 390:
+                    expect(page.locator(".cp-extra")).to_be_hidden()
+                    assert page.locator(".cp-lead").bounding_box()["y"] < page.locator(".cp-card").bounding_box()["y"]
             else:
-                expect(jump).to_be_hidden()
+                nav = page.locator(".detail-parent")
+                expect(nav.locator("a").first).to_have_attribute("href", "/index.php/" + directory)
+                jump = nav.locator(".character-jump")
+                expect(jump).to_have_count(1)
+                if width == 390:
+                    jump.click()
+                    start = page.locator(".character-start")
+                    expect(start).to_be_in_viewport()
+                    assert start.bounding_box()["y"] >= 40, title
+                else:
+                    expect(jump).to_be_hidden()
             link = page.locator(f'#mw-content-text a[href$="#{anchor}"]').first
             link.click()
             expect(page.locator("#" + anchor)).to_be_in_viewport(timeout=15000)

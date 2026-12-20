@@ -1,0 +1,118 @@
+"""Check saved character pages and interactions against the local export."""
+
+import json
+import sqlite3
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import Browser, expect, sync_playwright
+
+HERE = Path(__file__).parent
+ORIGIN = "http://localhost:8088"
+
+
+def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> None:
+    page = browser.new_page(base_url=ORIGIN, viewport={"width": 1440, "height": 920}, device_scale_factor=2)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto("/index.php/" + title.replace(" ", "_"))
+    root = page.locator(".cp-profile")
+    expect(root.locator(".cp-card")).to_have_attribute("data-ready", "1")
+    expect(
+        root.locator(".new,.error,.mw-broken-media,.erenshor-link--unresolved,.erenshor-missing-data")
+    ).to_have_count(0)
+    expect(root.locator(".cp-lead")).to_contain_text(title)
+    assert root.evaluate(
+        """n=>[...n.querySelectorAll('.cp-nav a[href^="#"]')]
+            .every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))"""
+    )
+    top = root.locator(".cp-nav span a").get_attribute("href")
+    selection = parse_qs(urlsplit(top).query)["sel"][0]
+    if info.get("terrain"):
+        expect(root.locator(".cp-map a")).to_have_attribute("href", top)
+        expect(root.locator(".cp-pin")).to_be_visible()
+        assert selection.startswith("marker:spawn:")
+    else:
+        expect(root.locator(".cp-map")).to_have_count(0)
+    if title in {"A Skeleton Soldier", "Sylvan Giant"}:
+        assert selection == "enemy:" + title
+    # Breena has a portrait but no screenshot file on either wiki.
+    if title == "Breena Carpenter":
+        expect(root.locator(".cp-tabs")).to_have_count(0)
+        expect(root.locator('.cp-photo[data-label="Render"] img')).to_be_visible()
+    for label in () if title == "Breena Carpenter" else ("Screenshot", "Render"):
+        root.get_by_role("button", name=label, exact=True).click()
+        photo = root.locator(".cp-photo:visible img")
+        photo.evaluate("i=>i.decode()")
+        assert label.lower() in photo.get_attribute("src").lower()
+    for scene in root.locator(".cp-scene img").all():
+        scene.evaluate("i=>i.decode()")
+        assert scene.evaluate("i=>i.naturalWidth>=i.clientWidth*devicePixelRatio"), title
+    for w in (320, 390, 731, 900, 901, 1024, 1440):
+        page.set_viewport_size({"width": w, "height": 920})
+        assert root.evaluate(
+            """n=>[n,...n.querySelectorAll('table,.cp-card,.cp-body,.cp-items')].every(i=>i.scrollWidth<=i.clientWidth+1)"""
+        ), (title, w)
+        if w == 390:
+            details = root.locator(".cp-extra")
+            expect(details).to_be_hidden()
+            root.locator(".cp-fold").click()
+            expect(details).to_be_visible()
+            root.locator(".cp-fold").click()
+    expect(root.locator(".cp-extra")).to_be_visible()
+    if root.locator(".cp-switch").count():
+        items = root.locator(".cp-item")
+        original = sorted(items.all_text_contents())
+        root.locator(".cp-switch").click()
+        expect(root.locator(".cp-rates")).to_be_visible()
+        root.locator(".cp-rates th").last.click()
+        chances = root.locator(".cp-rates tbody td:last-child").evaluate_all(
+            "cells=>cells.map(c=>Number(c.dataset.sortValue))"
+        )
+        assert chances and chances == sorted(chances)
+        root.locator(".cp-switch").click()
+        assert sorted(items.all_text_contents()) == original
+        assert root.evaluate(
+            """n=>[...n.querySelectorAll('sup.reference a')]
+            .every(a=>document.getElementById(a.hash.slice(1)))"""
+        )
+    if title in ("Breena Carpenter", "Alyssia Fearnon"):
+        shop = root.locator(".cp-shop")
+        count, locked = db.execute(
+            """SELECT count(distinct item_stable_key),count(distinct quest_stable_key)
+        FROM vendor_offers JOIN characters c ON vendor_stable_key=c.stable_key WHERE c.wiki_page_name=?""",
+            (title,),
+        ).fetchone()
+        expect(shop.locator("tbody tr")).to_have_count(count)
+        expect(shop.locator("td", has_text="Requires")).to_have_count(locked)
+        shop.locator("th").last.click()
+        prices = [int(v.strip().replace(",", "")) for v in shop.locator("tbody tr td:last-child").all_text_contents()]
+        assert prices == sorted(prices)
+    if title in ("Alyssia Fearnon", "Captain Kilkay", "Breena Carpenter"):
+        lines = root.locator(".cp-quote").all_text_contents()
+        assert lines and all(s.strip() for s in lines)
+    if title == "Captain Kilkay":
+        expect(root.locator(".cp-start").first).to_contain_text("Sivakayans in Port Azure")
+    if title == "Soluna":
+        spoiler = root.locator(".mw-collapsible-content")
+        expect(spoiler).to_be_hidden()
+        root.locator(".mw-collapsible-toggle").click()
+        expect(spoiler).to_be_visible()
+    assert not errors, errors
+    page.close()
+    print("PASS", title, flush=True)
+
+
+def main():
+    with (
+        sync_playwright() as pw,
+        sqlite3.connect(f"file:{HERE.parent}/variants/main/erenshor-main.sqlite?mode=ro", uri=True) as db,
+    ):
+        browser = pw.chromium.launch()
+        for title, info in json.loads((HERE / "hubs/profiles/review.json").read_text()).items():
+            check(browser, title, info, db)
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
