@@ -116,7 +116,7 @@ function p.profile(frame)
 		table.insert(out, level)
 	end
 	if not a.locations then
-		table.insert(out, row("Respawn", a.respawn))
+		table.insert(out, row("[[Enemy mechanics#Respawn timers|Respawn]] (full party)", a.respawn))
 		table.insert(out, row("Spawn chance", a.spawnchance))
 	end
 	for _, field in ipairs({ { "Health", "health" }, { "Mana", "mana" }, { "Armor class", "ac" } }) do

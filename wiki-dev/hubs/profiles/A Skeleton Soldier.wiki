@@ -3,7 +3,8 @@
 <div class="cp-scene">[[File:Erenshor Brake - A Skeleton Soldier 0.jpg|1600px|alt=Two helmeted skeletons in the grass below a rock face]]<small>Skeleton soldiers in [[Faerie's Brake]] · Supplemental lighting</small></div>
 
 == Locations ==
-The chance at each site depends on what else can spawn there.
+[[Enemy mechanics#Respawn timers|Respawn times]] are approximate for a full party. Chances are per site.
+
 {| class="wikitable cp-sites"
 ! Zone !! Sites !! Respawn !! Chance
 |-

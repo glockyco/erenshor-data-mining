@@ -13,4 +13,4 @@ The '''Loomingwood Minotaur Legionnaire''' is a blue-skinned minotaur found in [
 
 {{Character spawn maps}}
 
-Four spots in Loomingwood Forest always spawn a legionnaire. At the other sites you may find a [[Loomingwood Minotaur]] or a [[Loomingwood Minotaur Soldier|Soldier]] instead. Respawns take five minutes in both zones.
+Four spots in Loomingwood Forest always spawn a legionnaire. At the other sites you may find a [[Loomingwood Minotaur]] or a [[Loomingwood Minotaur Soldier|Soldier]] instead. In either zone, the [[Enemy mechanics#Respawn timers|respawn timer]] runs for 9 minutes and 10 seconds solo, or about 5 minutes with a full party.

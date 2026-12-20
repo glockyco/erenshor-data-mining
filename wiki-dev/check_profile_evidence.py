@@ -41,6 +41,27 @@ def handins(db: sqlite3.Connection) -> None:
         raise ValueError(f"Review hand-ins. Missing {items - listed}, unexpected {listed - items}")
 
 
+def profile_details(db: sqlite3.Connection) -> None:
+    timers = db.execute(
+        """SELECT scene,round(spawn_delay_1),round(spawn_delay_4),count(*),sum(spawn_chance=100)
+           FROM wiki_character_spawns WHERE character_stable_key='character:forest minotaur  lego'
+           AND spawn_chance>0 GROUP BY 1,2,3 ORDER BY 1"""
+    ).fetchall()
+    if timers != [("Loomingwood", 550, 306, 21, 4), ("Malaroth", 550, 306, 2, 0)]:
+        raise ValueError(f"Review legionnaire timing and guaranteed spawns: {timers}")
+    greetings = db.execute(
+        """SELECT DISTINCT c.dialog_text FROM character_dialogs c JOIN wiki_character_spawns s
+           ON s.character_stable_key=c.character_stable_key
+           WHERE s.furniture_item_stable_key IN ('item:furniture - wood vendor','item:furniture - stone vendor')"""
+    ).fetchall()
+    if greetings != [("... *it does not speak*",)]:
+        raise ValueError(f"Review pocket vendor dialogue: {greetings}")
+    for source in FOLDER.glob("*.wiki"):
+        text = source.read_text()
+        if "{{Character spawn maps}}" in text and "full party" not in text:
+            raise ValueError(f"Missing party size on {source}")
+
+
 def encounters(db: sqlite3.Connection) -> None:
     spawns = db.execute(
         """SELECT z.scene_name, count(distinct s.spawn_point_stable_key), min(s.spawn_chance),
@@ -78,5 +99,6 @@ if __name__ == "__main__":
     with sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True) as connection:
         handins(connection)
         encounters(connection)
+        profile_details(connection)
     drops()
-    print("PASS quest hand-ins, flame ingredients, Sylvan Giant and Skeleton Eye")
+    print("PASS quest hand-ins, flame ingredients, Sylvan Giant, Skeleton Eye, respawns and vendor dialogue")
