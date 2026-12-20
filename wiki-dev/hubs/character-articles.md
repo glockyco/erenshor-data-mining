@@ -1,6 +1,22 @@
 # Character article review
 
-Build 27322019. The eight articles are isolated design previews. Keep the saved articles, original dialogue and revision history intact. Review the screenshots at 1440, 1024 and 390 pixels. The interactive examples demonstrate controls in isolation. They do not prove that the skin, PortableInfobox and TemplateStyles will render an implementation identically.
+Build 27322019. Nine saved wiki-dev pilots use the opt-in Character profile template. Acceptor, Captain Kilkay, Plaxitheris and The Abomination have location photos. Alyssia Fearnon, A Skeleton Soldier, Sylvan Giant and Soluna have a second image in the card only. Breena Carpenter has a render alone. Six characters have a single placement suitable for a locator map. Use the arena link for Soluna and search for the two multi-location characters.
+
+## Local review and recovery
+
+Generate the main data with `erenshor wiki generate-lua` first. From the repository root, choose an unused local snapshot path. Review every proposed change before applying it.
+
+```sh
+python wiki-dev/preview_hubs.py plan pilot.json --characters
+python wiki-dev/preview_hubs.py apply pilot.json --characters
+python wiki-dev/check_profiles.py
+```
+
+Keep the applied file outside version control. To undo a single deployment use `python wiki-dev/preview_hubs.py rollback pilot.json --characters`. For a revised plan supply each applied snapshot with `--previous` in chronological order. Preserve the earliest source and latest saved revision for each title in a consolidated recovery snapshot before rolling back layered edits. Review intervening edits individually.
+
+The browser checks cover seven widths from 320 to 1440 at 2× density. Inspect the pages visually at 390, 1024 and 1440 too. Test the links from NPCs and Enemies. Check Breena's seven initial offers and fourteen quest unlocks against availability predicates. The profile option on Vendor stock adds sortable prices and separates unlocks.
+
+Keep this pilot local. Before wider use, reconcile template ownership with bot updates, preserve contributor prose and original dialogue, and verify Soluna's player tactics in a raid.
 
 ## Article order
 
@@ -14,7 +30,7 @@ Start with the character's name, role and place. Add the reason a reader might r
 | Boss | Access or summoning, combat, quest uses, drops |
 | Raid boss | Access, mechanics and strategy in fight order, optional story outcome, drops |
 
-Use the same infobox shell, typography, table conventions and section names. Keep the render and screenshot together. The initial facts are role, level when meaningful, faction and location. Show coordinates only for one unambiguous placement. Preserve base level labels until actual encounter ranges are verified. Put HP, mana where relevant, armor and four named resistances together. Separate faction membership from signed changes on a credited kill. For friendly NPCs try folding the secondary stats. On phones keep the direct map link accessible even when the map and stats are closed.
+Use the same infobox shell, typography, table conventions and section names. The pilot pairs an available screenshot with the render. For the next design review, try a single render when a location photo already shows the character. Preserve useful contributor photos. A distinct form warrants its own descriptive label. Check pages without a scene separately. The initial facts are role, level when meaningful, faction and location. Show coordinates only for one unambiguous placement. Preserve base level labels until actual encounter ranges are verified. Put HP, mana where relevant, armor and four named resistances together. Separate faction membership from signed changes on a credited kill. For friendly NPCs try folding the secondary stats. On phones keep the direct map link accessible even when the map and stats are closed.
 
 A map thumbnail earns space when it helps orient the reader. Use the same north-up projection as the zone, test the pin against the full map and label the destination. Do not select an arbitrary point for multi-zone characters. On short articles let the text and loot continue beside the infobox to avoid a gap below the location section. Check the image at actual size for blocked paths and repeat photography.
 
@@ -68,7 +84,7 @@ For location advice, check the scene hierarchy and the camera direction together
 
 ### Edge cases
 
-The isolated Chromium review used eight article drafts, one stock sample and five layout fixtures at 320, 390, 768, 850, 851, 900, 1024, 1051 and 1440 pixels. Repeat on saved wiki-dev templates before rollout. Inspect the result visually even when the width tests pass.
+The isolated Chromium review used eight article drafts, one stock sample and five layout fixtures at 320, 390, 768, 850, 851, 900, 1024, 1051 and 1440 pixels. Repeat these edge cases on saved templates before expanding the pilot. Inspect the result visually even when the width tests pass.
 
 - Use the long Loomingwood Minotaur Legionnaire title with optional content omitted. Without a portrait the facts should span both mobile columns. Omit empty controls and map slots.
 - Check Lucian Revald's eight dialogue records and Joan Jetty's 31 distinct items. Keep a single text column left aligned and check sorting in both directions.

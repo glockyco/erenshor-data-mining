@@ -4,7 +4,7 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 ## Next review
 
-The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. The [character article review](character-articles.md) covers eight isolated drafts, a stock sample and the tested map resolver. Review thumbnail maps, conditional dialogue and long loot tables before integrating the layout. Verify the new map wrapper and consumers together in wiki-dev before deployment. Then resume the [scene queue](zone-inventory.md) with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines. Keep the three history holds separate from scouting.
+The character and service directories are integrated in wiki-dev. See [evidence and exceptions](character-sources.md). The first six character routes passed local review. The [character article review](character-articles.md) tracks nine saved wiki-dev pilots. Local checks cover map links, portrait controls, dialogue, loot and vendor unlocks. Verify bot ownership and raid advice before wider rollout. Then resume the [scene queue](zone-inventory.md) with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines. Keep the three history holds separate from scouting.
 
 ## What readers can use
 
@@ -39,5 +39,5 @@ The character and service directories are integrated in wiki-dev. See [evidence 
 - Consider names the ring color and level difference in the caption. Keep the comparison legible without color. Enemy mechanics shows the shared spawns for Acceptor and Tinkles.
 - All 20 existing faction articles now include starting standing. Eighteen also have confirmed changes. Verify new modifiers with [the source checks](character-sources.md) before extending coverage.
 - Acceptor, Tinkles, Plaxitheris, Timothy Allorn, Alyssia Fearnon and Thella Steepleton link to stops in their zones. On phones the article shortcut skips stacked stats. Check that the entire note clears the infobox and tap the destination. A width check alone missed an overlap.
-- Review character page image drafts before changing templates or adding more field notes. Compare a merchant with a shared-spawn enemy. Keep existing directions where they work. Review each location before adding a photograph.
+- Review whether the four illustrated profiles need a second portrait tab. Test sparse, long and multi-copy encounters before expanding. Keep existing directions where they work. Review each location before adding a photograph.
 - Resolve the two links to The King on the Citizens of Erenshor and Citizens of Port Azure pages once a source identifies the leader. A Key to Vitheo's Rest links to Aquilimar Guild. Both that faction and The Ancients still need sourced articles. Preserve the existing links until then.
