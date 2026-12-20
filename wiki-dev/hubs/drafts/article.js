@@ -401,7 +401,7 @@ function questDrops(block) {
   steps.forEach((s,i)=>{ if (!s.id) s.id = 'Route_'+(i+1); });
   if (jump) overview.append(link(steps[jump[1]-1].id,jump[0]));
  }
- const sections = { Sources:'Sources', Quality:'Item quality', Walkthrough:'Walkthrough', Quest_chain:'Quest chain', Notes:'Notes' };
+ const sections = { Sources:'Sources', Quality:'Item quality', Uses:'Uses', Walkthrough:'Walkthrough', Quest_chain:'Quest chain', Notes:'Notes' };
  for (const section of body.querySelectorAll(Object.keys(sections).map(id=>'#'+id).join(','))) {
   nav.insertBefore(link(section.id,sections[section.id]),nav.querySelector('span'));
  }

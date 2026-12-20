@@ -153,3 +153,8 @@
 .article-study .before-quests {margin-top:.25em}
 .article-study .before-quests a {color:#ffd558}
 .article-study .ingredients-title {margin-top:.9em}
+
+.item-article .recipes ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:.5em 1em;margin-top:.7em}
+.item-article .recipes li {display:flex;align-items:center;justify-content:space-between;gap:.45em;padding:.35em 0;border-bottom:1px solid #494636;white-space:nowrap}
+.item-article .recipe-result {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.45em 1em;margin:.75em 0;padding:.65em;background:#172531;border-top:1px solid #816933}
+.item-article .recipe-result .erenshor-link--item {vertical-align:middle}

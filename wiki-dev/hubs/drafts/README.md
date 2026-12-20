@@ -49,3 +49,15 @@ The study reuses Profile.css, existing images and live local component markup. T
 The first quest paragraph and individually reviewed item passages are replaced for comparison only. The study reads character renders and zones from local wiki source. Use typed game data and resolved wiki links for production. The short-source renderer assumes simple drops and unconditional vendors for these samples. Do not generalize it to arbitrary short lists with conditions. Compare every changed passage with the credited original and preserve player advice and references. In production generate stable markup from the existing item and quest modules. Share the character heading, navigation and fact styles. Keep tooltips independently usable on other pages. Derive recipe groups from exact ingredient identities, quantities and results. The oven example and authored jump in these studies are specific to their samples. Never migrate by rewriting rendered HTML or by assuming step numbers stay fixed.
 
 Keep these proposals out of the [Journal release](../roadmap.md#first-candidate-inventory). Pilot one linked route after review, including edit preservation, old anchors, caches, page budgets and rollback.
+
+## Item uses
+
+The renderer now reads the main SQLite export in read-only mode for playable class names and reviewed recipes. Run this inventory from the repository root.
+
+```sh
+sqlite3 -readonly -header -csv variants/main/erenshor-main.sqlite < wiki-dev/hubs/drafts/item_uses.sql > item-uses.csv
+```
+
+On build 27322019 this reports 909 candidate rows across 658 item keys. One row can represent a route to the same quest, a different reward slot or a second door. Preserve these distinctions until review. Empty article names need identity checks. Eleven required slots lack a direct same-variant turn-in. Never infer a recipient from the nearest character. A named spell, a disposable item and actual consumption are separate facts.
+
+Sum repeated inputs within their recipe or quest variant. The apprentice uses 12 shards and the journeyman 10. For Sylvan Giant's Blood check the four blood types plus Vampire Fang against the mold and its one wax result. Require explicit evidence for station, vendor price, upgrade outcome and housing slot. The furniture flag alone cannot locate a piece. The Celestine Portal has a separate PortalCelestine entry in the Reliquary planning table. Designer-controlled alternatives still require individual treatment.

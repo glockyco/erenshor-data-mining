@@ -244,6 +244,42 @@ def review(client, page, title, parts, path):
     print(path.name, title, flush=True)
 
 
+def recipe_use(db, title, recipe):
+    """Preview one reviewed recipe. Do not mix alternative rewards or guess a station."""
+    if not recipe:
+        return ""
+    materials = db.execute(
+        """SELECT i.wiki_page_name, sum(m.material_quantity)
+           FROM crafting_recipes m LEFT JOIN items i ON i.stable_key=m.material_item_stable_key
+           WHERE recipe_item_stable_key=? GROUP BY m.material_item_stable_key ORDER BY min(m.material_slot)""",
+        (recipe,),
+    ).fetchall()
+    [(mold, result, amount)] = db.execute(
+        """SELECT m.wiki_page_name, i.wiki_page_name, r.reward_quantity
+           FROM crafting_rewards r JOIN items m ON m.stable_key=r.recipe_item_stable_key
+           JOIN items i ON i.stable_key=r.reward_item_stable_key WHERE r.recipe_item_stable_key=?""",
+        (recipe,),
+    ).fetchall()
+    if title not in dict(materials) or not mold or not result or not all(n and q for n, q in materials):
+        raise ValueError(f"Check recipe {recipe}")
+
+    def item(name):
+        return "{{ItemLink|" + name + "}}"
+
+    lines = [
+        "",
+        "",
+        "== Uses ==",
+        '<div class="recipes">',
+        f'<div class="recipe-result"><strong>Recipe</strong>{item(mold)}'
+        f"<strong>Makes</strong><span>{item(result)} × {amount}</span></div>",
+        "",
+        "'''Ingredients'''",
+    ]
+    lines.extend(f"* {item(name)} × {quantity}" for name, quantity in materials)
+    return "\n".join([*lines, "</div>"])
+
+
 def main():
     out = Path(sys.argv[1])
     out.mkdir(exist_ok=True, parents=True)
@@ -260,13 +296,14 @@ def main():
                     "SELECT display_name FROM classes WHERE class_name != 'Default' ORDER BY display_name"
                 )
             ]
+            uses = {title: recipe_use(db, title, data.get("recipe")) for title, data in ARTICLES.items()}
         db.close()
         samples = {
             title: {
                 **data,
                 "playableClasses": classes,
                 "lead": parse(client, title, data["lead"]),
-                "note": parse(client, title, data.get("note")),
+                "note": parse(client, title, (data.get("note") or "") + uses[title]),
             }
             for title, data in ARTICLES.items()
         }
