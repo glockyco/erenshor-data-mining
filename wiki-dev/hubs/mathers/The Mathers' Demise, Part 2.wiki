@@ -1,0 +1,43 @@
+<templatestyles src="Article layout/styles.css" />
+<div class="cp-quest">
+{{spoiler}}
+{{Quest data}}
+Before his death, Brice entrusted his brother [[Yarren Mathers|Yarren]] with the key to a church in the hills of [[Blacksalt Strand]]. Yarren wants the first four passages of the ''Chapters of Descent'' from inside. You can collect them in any order.
+
+{{Quest journal}}
+
+==Walkthrough==
+{{Quest step
+|subject=item:key - old church key
+|title=1. Find the old church
+|text=The [[Blacksalt Strand#Church|church]] is hidden in the hills of [[Blacksalt Strand]], between the exit to the [[Braxonian Desert]] and the small graveyard. Walk into the bushes there to find a gap in the mountains, and follow it to the church. The {{ItemLink|Old Church Key}} opens its door.
+}}
+{{Quest step
+|subject=item:gen - cod - pg 1
+|title=2. Passages 1 and 2
+|text=[[Acolyte|Acolytes]] and [[Prioress|Prioresses]] can drop {{ItemLink|Chapters of Descent, Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2}}.
+|sources=item:gen - cod - pg 1, item:gen - cod - pg 2
+}}
+{{Quest step
+|subject=character:acceptor
+|title=3. Passage 3
+|text=The winged statue in the church is thought to depict Sivakaya. [[Acceptor]] has a {{Spawn chance|character:acceptor}} chance to appear in front of it and always drops {{ItemLink|Chapters of Descent, Passage 3}} if you don't already have it. If an [[Acolyte]] or a [[Prioress]] stands there instead, kill it and wait {{Respawn time|character:acceptor}} for the next spawn. Keep killing the church's enemies for Passages 1 and 2 while you wait.
+}}
+{{Quest step
+|subject=character:soldier of sivakaya
+|title=4. Passage 4
+|text=Click the wall that the statue faces to open a secret passage. At its end, [[Lazalith, Soldier of Sivakaya]] always drops {{ItemLink|Chapters of Descent, Passage 4}} if you don't already have it. The rare boss [[Ecclesiarch]] can drop it too, at {{Drop chance|item:gen - cod - pg 4|character:ecclesiarch}}.
+|sources=item:gen - cod - pg 4
+}}
+{{Quest step
+|subject=character:yarren mathers
+|title=5. Bring the passages to Yarren at night
+|text=Head back to Yarren's tent on the beach of [[Vitheo's Watch]] at night, between 11 PM and 4 AM. Give him Passages 1 to 4 in one trade, and he asks for the rest of the book in {{QuestLink|The Mathers' Demise, Part 3}}.
+|dialogue=turnin
+}}
+
+==Quest chain==
+{{Quest chain|summary quest:mathersdemise=Take Brice's note to his brother Yarren.|summary quest:mathersdemise2=Search the old church in Blacksalt Strand for Passages 1 to 4.|summary quest:mathersdemise3=Find Passages 5 to 8 in the Jaws of Sivakaya.}}
+</div>
+[[Category:Quests]]
+[[Category:Vitheo's Watch]]

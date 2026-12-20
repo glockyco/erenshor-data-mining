@@ -1,0 +1,74 @@
+<templatestyles src="Article layout/styles.css" />
+<div class="cp-reading">
+<div class="cp-nav">[[:Category:Items|← All items]] [[#Getting_the_key|Getting the key]] [[#Inside_the_church|Inside the church]] <span>{{Interactive map link|stablekey=item:key - old church key}}</span></div>
+<div class="cp-card">
+<div class="cp-photo">[[File:Old Church Key icon.png|96px|link=|alt=]]</div>
+<div class="cp-row"><strong>Type</strong><span>[[Keys|Key]]</span></div>
+<div class="cp-row"><strong>Reward from</strong><span>{{QuestLink|stablekey=quest:mathersdemise}}</span></div>
+</div>
+<div class="cp-main">
+The '''Old Church Key''' opens the [[Blacksalt Strand#Church|hidden church in Blacksalt Strand]]. Brice Mathers left it with his brother [[Yarren Mathers|Yarren]] for safekeeping.
+
+{{Item/General
+|icon=Old Church Key icon.png
+|name=Old Church Key
+|description=Decorated in fading Sivakayan runes
+|value=Unsellable
+|classes=
+|stack_size=
+|disposable=
+|effect_style=
+|effect_spell_icon=
+|effect_spell_name=
+|effect_spell_level=
+|effect_spell_duration_ticks=
+|effect_spell_type=
+|effect_spell_line=
+|effect_target_damage=
+|effect_target_healing=
+|effect_damage_type=
+|effect_cast_time=
+|effect_cooldown=
+|effect_spell_range=
+|effect_lifetap=
+|effect_group_effect=
+|effect_stun_target=
+|effect_charm_target=
+|effect_root_target=
+|effect_taunt_spell=
+|effect_aggro=
+|effect_status_effect_name=
+|effect_hp=
+|effect_ac=
+|effect_mana=
+|effect_str=
+|effect_dex=
+|effect_end=
+|effect_agi=
+|effect_wis=
+|effect_int=
+|effect_cha=
+|effect_mr=
+|effect_er=
+|effect_pr=
+|effect_vr=
+|effect_movement_speed=
+|effect_damage_shield=
+|effect_haste=
+|effect_percent_lifesteal=
+|effect_atk_roll_modifier=
+|effect_resonate_chance=
+|effect_add_proc_name=
+|effect_add_proc_chance=
+|effect_special_descriptor=
+}}
+
+== Getting the key ==
+Take {{ItemLink|The Mathers Note}} to [[The Mathers' Demise#Find_Yarren|Yarren’s tent]] on the shore of [[Vitheo's Watch]] at night. He’ll give you the key in exchange.
+
+== Inside the church ==
+In [[The Mathers' Demise, Part 2]], Yarren asks for the first four passages of the ''Chapters of Descent''. Only [[Acceptor]] drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. For {{ItemLink|Chapters of Descent, Passage 4|text=the fourth}}, click the wall facing the winged statue and follow the passage to [[Lazalith, Soldier of Sivakaya|Lazalith]]. [[Ecclesiarch]] can also drop it.
+</div>
+</div>
+[[Category:Items]]
+[[Category:Keys]]

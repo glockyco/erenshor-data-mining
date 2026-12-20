@@ -1,0 +1,54 @@
+<templatestyles src="Article layout/styles.css" />
+<div class="cp-quest">
+{{spoiler}}
+{{Quest data}}
+Brice Mathers saw cloaked figures on the beach after dark. Fearing they’d come for him, he left a letter asking whoever found it to look for his brother [[Yarren Mathers|Yarren]] in Goodsoil. By the time you find {{ItemLink|The Mathers Note}}, Goodsoil has burned.
+
+Already have the letter? [[#Find_Yarren|Find Yarren on the beach at night]]. You can skip the two conversations along the way.
+
+{{Quest journal}}
+
+==Walkthrough==
+{{Quest step
+|subject=character:the corpse of brice mathers
+|title=1. Find the note on Brice Mathers
+|text=Head to the [[Blacksalt Strand#The_Corpse_of_Brice_Mathers|stone house on the Blacksalt Strand coast]]. Kill [[The Corpse of Brice Mathers]] inside and loot {{ItemLink|The Mathers Note}}. Hover over the note in your bags to read it and start the quest. If the note won’t open, hold down the right mouse button over it.
+|dialogue=note
+}}
+{{Quest step
+|subject=character:angus hawer
+|title=2. Ask Angus Hawer about Yarren
+|optional=yes
+|text=The note sends you to Yarren in Goodsoil, but Goodsoil has been attacked and Yarren is gone. [[Angus Hawer]], a survivor, is at the refugee camp in [[Fernalla's Revival Plains]]. Ask him about {{Keyword|Yarren}}, and he tells you Yarren went off toward Restful Valley.
+|dialogue=talk
+|keywords=yarren
+}}
+{{Quest step
+|subject=character:vaneyer dallo
+|title=3. Ask Vaneyer Dallo about Yarren
+|optional=yes
+|text=[[Vaneyer Dallo]] is in Restful Valley in [[Fernalla's Revival Plains]]. Ask him about {{Keyword|Yarren}}. He says Yarren spends his nights on the beach by [[Old Krakengard]], waiting for Eldoth. This is the only hint the game gives about where Yarren is.
+|dialogue=talk
+|keywords=yarren
+}}
+<div id="Find_Yarren"></div>
+{{Quest step
+|subject=character:yarren mathers
+|title=4. Find Yarren at night
+|text=[[Yarren Mathers]] appears by his tent on the beach in [[Vitheo's Watch]] ({{Coords|character:yarren mathers}}) between 11 PM and 4 AM. He leaves at 7 AM. If you get there after 4 AM and he isn't around, come back the next night. To hear his story, ask what he's {{Keyword|looking}} for, then about {{Keyword|Eldoth}} and {{Keyword|Brice}}.
+|dialogue=talk
+|greeting=yes
+|keywords=looking, Eldoth, brice
+}}
+{{Quest step
+|subject=character:yarren mathers
+|title=5. Give the note to Yarren
+|text=Give Yarren {{ItemLink|The Mathers Note}}. He gives you the {{ItemLink|Old Church Key}} and sends you to the church his brother found in {{QuestLink|The Mathers' Demise, Part 2}}.
+|dialogue=turnin
+}}
+
+==Quest chain==
+{{Quest chain|summary quest:mathersdemise=Take Brice's note to his brother Yarren.|summary quest:mathersdemise2=Search the old church in Blacksalt Strand for Passages 1 to 4.|summary quest:mathersdemise3=Find Passages 5 to 8 in the Jaws of Sivakaya.}}
+</div>
+[[Category:Quests]]
+[[Category:Blacksalt Strand]]

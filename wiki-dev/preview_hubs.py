@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,8 @@ from erenshor.infrastructure.database.repositories.zones import ZoneRepository
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = ROOT / "wiki-dev" / "hubs"
 WIKI = ROOT / "wiki"
+MATHERS = HUBS / "mathers"
+MATHERS_ORIGINALS = json.loads((MATHERS / "review.json").read_text())
 LANDMARKS = "Template:Zone landmarks"
 EXPLORER = "Module:Erenshor/Data/ExplorerIndex"
 # Only replace reviewed prose on articles with generated infoboxes and dialogue.
@@ -266,6 +269,12 @@ def run(
             old = rev.get("slots", {}).get("main", {}).get("content")
             if pilot is not None:
                 new = pilot[title].read_text()
+                if (
+                    title in MATHERS_ORIGINALS
+                    and (old or "").strip() != new.strip()
+                    and hashlib.sha256((old or "").encode()).hexdigest() != MATHERS_ORIGINALS[title]["local_sha256"]
+                ):
+                    raise ValueError(f"Review changes to {title} before replacing the local article.")
             elif characters:
                 if title == DEFINITION:
                     new = profiles.registration(old or "")
@@ -369,6 +378,7 @@ if __name__ == "__main__":
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", type=int, default=8088)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--mathers", action="store_true", help="Only the two Mathers quests and two items")
     scope.add_argument("--journal", action="store_true", help="Only the Journal landing page in wiki-dev")
     scope.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
     parser.add_argument(
@@ -380,4 +390,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
         pilot = {"Quests": FILES["Quests"]} if args.journal else None
+        if args.mathers:
+            pilot = {"Template:Article layout/styles.css": HUBS / "Article layout.css"}
+            pilot.update({title: MATHERS / f"{title}.wiki" for title in MATHERS_ORIGINALS})
         run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous, pilot=pilot)
