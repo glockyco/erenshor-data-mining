@@ -233,6 +233,7 @@ def review(client, page, title, parts, path):
         capture(page, path.with_name("before-" + path.name))
         return style
     if root.locator(".cp-reading").count():
+        expect(root.locator(".cp-item-card .cp-name")).to_have_text(title)
         # A saved item is already the proposed design. Compare against its reviewed predecessor.
         if parts["layout"] == "reference-first":
             capture(page, path)
@@ -287,6 +288,8 @@ def review(client, page, title, parts, path):
         if parts.get("compare") == "pages" and parts["layout"] == "reference-first":
             options = "|collection=[[#Journal pages|All seven journal pages]]"
         parts["profile"] = parse(client, title, "{{Quest profile" + options + "}}")
+    else:
+        parts["profile"] = parse(client, title, "{{Item profile|" + parts["itemProfile"] + "}}")
     # Load the proposal after MediaWiki's inline TemplateStyles, in the same scope.
     root.evaluate(
         """(root,css) => {
@@ -299,7 +302,7 @@ def review(client, page, title, parts, path):
     if "people" not in parts:
         parts["people"] = character_details(client, page, title)
     page.evaluate(JS, parts)
-    if parts.get("profile"):
+    if not parts.get("itemProfile"):
         check_quest_card(root)
         links = root.locator("a[href]").evaluate_all("aa=>aa.map(a=>a.href)")
         if missing := destinations.difference(links):
@@ -370,7 +373,10 @@ def review(client, page, title, parts, path):
             expected.sort(key=lambda row: float(re.search(r"([0-9.]+)% per kill", row[0])[1]), reverse=True)
         if actual != expected:
             raise ValueError("Source conditions or destinations changed")
-    for anchor in root.locator(".classes a").all():
+    if parts.get("itemProfile") and root.locator(".item-tooltip-quality-set").count():
+        expect(root.locator(".cp-item-card .cp-row").first.locator(".values")).to_have_text(parts["kind"])
+        expect(root.locator(".cp-item-card .erenshor-link--class").first).to_be_visible()
+    for anchor in root.locator(".cp-item-card .erenshor-link--class a").all():
         response = client.get(anchor.get_attribute("href"), follow_redirects=True)
         response.raise_for_status()
     for effect in root.locator(".game > .item-spell-details").all():
@@ -464,18 +470,11 @@ def main():
     ):
         database = HERE.parents[2] / "variants/main/erenshor-main.sqlite"
         with sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True) as db:
-            classes = [
-                row[0]
-                for row in db.execute(
-                    "SELECT display_name FROM classes WHERE class_name != 'Default' ORDER BY display_name"
-                )
-            ]
             uses = {title: recipe_use(db, title, data.get("recipe")) for title, data in ARTICLES.items()}
         db.close()
         samples = {
             title: {
                 **data,
-                "playableClasses": classes,
                 "lead": None if data.get("saved") else parse(client, title, data["lead"]),
                 "note": parse(client, title, (data.get("note") or "") + uses[title]),
             }

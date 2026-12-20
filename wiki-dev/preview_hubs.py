@@ -394,6 +394,8 @@ if __name__ == "__main__":
         if args.mathers:
             pilot = {
                 "Template:Article layout/styles.css": HUBS / "Article layout.css",
+                "Module:Erenshor/Item profile": HUBS / "Item profile.lua",
+                "Template:Item profile": HUBS / "Item profile.wiki",
                 "Module:Erenshor/Quest profile": HUBS / "Quest profile.lua",
                 "Template:Quest profile": HUBS / "Quest profile.wiki",
                 "MediaWiki:Gadget-character-profile.js": HUBS / "profiles/Profile.js",

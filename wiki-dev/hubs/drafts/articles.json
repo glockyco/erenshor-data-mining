@@ -1,15 +1,18 @@
 {
   "Mino Hatchet": {
+    "itemProfile": "stablekey=item:weap - 24 - mino hatchet",
     "kind": "Weapon",
     "lead": "Both the soldiers and the [[Loomingwood Minotaur Legionnaire#Locations|legionnaires]] of [[Loomingwood Forest]] carry the '''Mino Hatchet'''. You can also hunt them in [[Malaroth's Nesting Grounds]].",
     "compare": "sources"
   },
   "Cinder of Birth": {
+    "itemProfile": "stablekey=item:hand - 20 - cinder of birth",
     "kind": "Relic",
     "lead": "The '''Cinder of Birth''' still holds a spark of the fire that forged the world. In either hand, it gives each attack a 10% chance to cast {{AbilityLink|Brax's Rage}}.",
     "compare": "sources"
   },
   "Sylvan Giant's Blood": {
+    "itemProfile": "stablekey=item:gen - sylvan giants blood|type=[[Crafting]]",
     "kind": "Crafting material",
     "recipe": "item:template - nighthollow wax mold",
     "lead": "[[Larviso Poltir]] needs {{ItemLink|Nighthollow Wax}} for [[Recovering the Nighthollow Candle]]. The blood of a [[Sylvan Giant]] is one of four kinds that go into the mold.",
@@ -27,16 +30,19 @@
     "compare": "sources"
   },
   "Spell Scroll: Tangle": {
+    "itemProfile": "stablekey=item:spell scroll - tangle|type=[[Ability Books]]",
     "kind": "Spell scroll",
     "lead": "A level 8 [[Druid]] can learn {{AbilityLink|Tangle}} from this scroll. The spell roots a target in place. [[Aldoa Manday]] sells it on [[Stowaway's Step]].",
     "compare": "sources"
   },
   "Gift of Fernalla": {
+    "itemProfile": "stablekey=item:gen - gift of fernalla|type=[[Quest Items|Quest Item]]|relatedquest={{QuestLink|A Dying Wish, Part 4}}",
     "kind": "Quest item",
     "lead": "In [[Blooming Sepulcher]], [[Fallen Fernalla (NPC)|Fallen Fernalla]] hands you a gemstone to take to her brother’s tomb. It’s one of four offerings for [[The Life Flame]] in [[Vitheo's Rest]].",
     "note": "== At the brazier ==\nThe other ingredients are {{ItemLink|Essence of Nature}}, {{ItemLink|Loomingwood Branch}} and {{ItemLink|Droplet of the First Frost}}. [[The Abomination#Summoning|Compare the two braziers]] before you leave for the tomb."
   },
   "Treasure Map": {
+    "itemProfile": "stablekey=item:gen - treasure map|type=[[Consumables|Consumable]], [[Quest Items|Quest Item]]",
     "kind": "Treasure",
     "lead": "Right-click a '''Treasure Map''' to reveal the zone where the treasure lies. You can only have one [[Treasure Hunting|treasure hunt]] active at a time. Reading another map abandons the first hunt.",
     "compare": "sources",
@@ -80,11 +86,13 @@
     "note": "== Beyond the braziers ==\nAfter [[A Dying Wish, Part 3]], Fernalla gives you the gemstone for the Life Flame. In return, she asks you to [[A Dying Wish, Part 4|bring back]] the {{ItemLink|Memory of Vitheo}}.\n\nThe [[Apparition of Vitheo]] drops both the memory and the {{ItemLink|Inert Rune of Vitheo}}. Keep the rune for [[A Vithean Rune]]."
   },
   "Water": {
+    "itemProfile": "stablekey=item:cons - water|type=[[Consumables|Consumable]]|starting=[[Classes|All classes]]",
     "kind": "Conditional sources",
     "compare": "sources",
     "lead": "Every class starts with '''Water'''. A drink keeps you {{AbilityLink|Hydrated}} for 11 minutes, raising six attributes by 5 each and haste by 3%."
   },
   "Celestine Portal": {
+    "itemProfile": "stablekey=item:furniture - celestial portal",
     "kind": "No price or drop table",
     "lead": "The [[Spirit of Soluna]] gives you the '''Celestine Portal''' for [[Stop Sivakaya!]]. It fits in any of the eight decoration slots in [[Reliquary Hall]].",
     "note": "== Lighting the portal ==\nAfter defeating [[Soluna]] in [[Soluna's Celestial Plane]], ask the [[Spirit of Soluna]] where Sivakaya is {{Keyword|condemned}}. Build the portal in [[Reliquary Hall]] and give the {{ItemLink|Powered Sivakayan Rune}} to the [[Portal Receptacle]].\n\nThe quest log asks you to enter Sivakaya’s plane, but [[Stop Sivakaya!]] is complete as soon as the portal lights up. There’s no second key to find. Travel through the portal will have to wait for a future update that adds the plane.",
@@ -94,6 +102,7 @@
     ]
   },
   "Faded Journal Entry": {
+    "itemProfile": "stablekey=item:gen - faded journal (soluna)|type=[[Quest Items|Quest Item]]",
     "kind": "Long inscription",
     "compare": "sources",
     "lead": "The writer of the '''Faded Journal Entry''' prays for Soluna’s return. Beyond the canyon a beast has disguised itself as stardust, and the guardians refuse to leave the shrine.",
@@ -103,6 +112,7 @@
     ]
   },
   "A Treasure Hunter's Journal": {
+    "itemProfile": "stablekey=item:book - a treasure hunter's journal|type=[[Quest Items|Quest Item]]",
     "kind": "Quest reward and clue",
     "lead": "After searching caves, dungeons and pits all over Erenshor, Benjamin finally works out why he can’t find his treasure. “It is in The Planes!” His notes in '''A Treasure Hunter’s Journal''' lead to [[The Lost Soul Pt. 3|two halves of an artifact]].",
     "book": true

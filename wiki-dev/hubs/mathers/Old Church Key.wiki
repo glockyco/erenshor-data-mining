@@ -4,13 +4,7 @@
 <div class="overview">
 The '''Old Church Key''' opens the [[Blacksalt Strand#Church|hidden church in Blacksalt Strand]]. Brice Mathers left it with his brother [[Yarren Mathers|Yarren]] for safekeeping.
 </div>
-<div class="cp-card">
-<div class="cp-photo">[[File:Old Church Key icon.png|96px|link=|alt=]]</div>
-<div class="facts">
-<div class="cp-row"><strong>Type</strong><span>[[Keys|Key]]</span></div>
-<div class="cp-row"><strong>Reward from</strong><span>{{QuestLink|stablekey=quest:mathersdemise}}</span></div>
-</div>
-</div>
+{{Item profile|stablekey=item:key - old church key|type=[[Keys|Key]]}}
 <div class="cp-main">
 {{Item/General
 |icon=Old Church Key icon.png

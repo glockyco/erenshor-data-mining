@@ -4,13 +4,7 @@
 <div class="overview">
 Read '''The Mathers Note''' in your inventory to start [[The Mathers' Demise]]. Brice asks you to find his brother in Goodsoil. The town has burned down, but [[Yarren Mathers|Yarren]] survived.
 </div>
-<div class="cp-card">
-<div class="cp-photo">[[File:The Mathers Note icon.png|96px|link=|alt=]]</div>
-<div class="facts">
-<div class="cp-row"><strong>Type</strong><span>[[Quest Items|Quest Item]]</span></div>
-<div class="cp-row"><strong>Starts</strong><span>{{QuestLink|stablekey=quest:mathersdemise}}</span></div>
-</div>
-</div>
+{{Item profile|stablekey=item:gen - the mathers note|type=[[Quest Items|Quest Item]]}}
 <div class="cp-main cp-letter">
 {{Item/General
 |icon=The Mathers Note icon.png

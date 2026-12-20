@@ -1,4 +1,4 @@
-({ profile, lead, note, jump, kind, layout, people, compare, book, replaceParagraphs, collection, recipe, playableClasses }) => {
+({ profile, lead, note, jump, layout, people, compare, book, replaceParagraphs, collection }) => {
 
 // Factor shared gates only when both branches have the same location and condition.
 function sharedRegion(region, make) {
@@ -175,32 +175,19 @@ function questDrops(block) {
   return t.content.querySelector('.mw-parser-output');
  };
  const original = [...root.querySelectorAll(':scope > p')];
- const pictures = [...box.querySelectorAll('figure')];
  const steps = [...root.querySelectorAll('.erenshor-quest-step')];
  const nav = root.querySelector('.detail-parent');
  nav.removeAttribute('style');
  nav.className = 'cp-nav';
  const main = make('div',quest ? 'article-study cp-quest' : 'article-study');
- const rendered = quest ? fragment(profile) : null;
- const card = quest ? rendered.querySelector('.cp-quest-card') : make('aside','cp-card');
- if (!card) throw Error('Missing native quest profile');
- const facts = make('div','facts');
+ const rendered = fragment(profile);
+ const card = rendered.querySelector(quest ? '.cp-quest-card' : '.cp-item-card');
+ if (!card) throw Error('Missing native profile');
  const body = make('div','study-body');
  const intro = fragment(lead);
  const overview = make('div','overview');
  overview.append(...intro.childNodes);
  const title = box.querySelector('.pi-title').textContent;
- if (!quest) card.setAttribute('aria-label',title);
- if (!quest) for (const fig of pictures) {
-  const photo = make('div','cp-photo');
-  const img = fig.querySelector('img');
-  const caption = fig.querySelector('figcaption')?.textContent.trim();
-  if (!img || !img.naturalWidth) throw Error('Missing picture ' + title);
-  img.alt = caption && caption !== 'Render' ? caption : title;
-  photo.append(fig.querySelector('a') || img);
-  if (caption && !['Render','Screenshot',title].includes(caption)) photo.append(make('div','caption',caption));
-  card.append(photo);
- }
  const rows = new Map();
  const acquisition = make('section','sources');
 
@@ -210,26 +197,13 @@ function questDrops(block) {
  };
  head(acquisition,'Sources','Where to get it');
 
- let group;
- for (const field of box.querySelectorAll('.pi-header,.pi-data')) {
-  if (field.matches('.pi-header')) { group = field.textContent.trim(); continue; }
+ for (const field of box.querySelectorAll('.pi-data')) {
   const label = field.querySelector('.pi-data-label')?.textContent.trim();
   const value = field.querySelector('.pi-data-value');
-  if (!value) throw Error('Unrecognized infobox row');
-  if (quest) {
-   // Keep the original ingredient nodes for the two recipe comparisons.
-   if (label === 'Bring' || label === 'Items') rows.set(label,value);
-   if (label !== 'Browse') continue;
-  }
-  if (!label) { facts.append(value); continue; }
-  if (label === 'Component for' && recipe) continue;
-  if (label === 'Starting item of') {
-   const classes = [...value.querySelectorAll('.erenshor-link--class')].map(n=>n.dataset.erenshorPage).sort();
-   if (classes.length && classes.join('|')===playableClasses.join('|')) {
-    const all = make('a','','All classes');
-    all.href=mw.util.getUrl('Classes');
-    value.replaceChildren(all);
-   }
+  if (quest && ['Bring','Items'].includes(label)) rows.set(label,value);
+  if (!quest && ['Dropped by','Sold by','Obtained by using'].includes(label)) {
+   rows.set(label,value);
+   acquisition.append(value);
   }
   if (label === 'Map') {
    const more = make('span','');
@@ -242,20 +216,6 @@ function questDrops(block) {
   if (label === 'Browse') {
    [...value.querySelectorAll('a')].filter(a=>!a.textContent.startsWith('All ')).forEach(a=>body.append(a));
    continue;
-  }
-  if (label === 'Other sources' && value.innerText.trim() === rows.get('Reward from')?.textContent.trim()) continue;
-  const row = make('div','cp-row');
-  const name = make('strong','',label);
-  const content = make('div','values');
-  content.append(...value.childNodes);
-  row.append(name,content);
-  rows.set(label,content);
-  if (!quest && ['Dropped by','Sold by','Auction House','Obtained by using'].includes(label)) {
-   acquisition.append(row);
-  } else {
-   if (group && group !== 'Details') facts.append(make('div','cp-sub',group));
-   group = null;
-   facts.append(row);
   }
  }
  const related = make('nav','related');
@@ -287,10 +247,8 @@ function questDrops(block) {
  if (quest && original.length) original[0].remove();
  box.replaceWith(main);
  main.append(overview,card,body);
- if (quest) {
-  main.prepend(...rendered.querySelectorAll('style'));
-  mw.hook('wikipage.content').fire($(main));
- } else card.append(facts);
+ main.prepend(...rendered.querySelectorAll('style'));
+ mw.hook('wikipage.content').fire($(main));
  while (main.nextSibling) body.append(main.nextSibling);
  if (tool) {
   const game = make('section','game');
@@ -305,51 +263,13 @@ function questDrops(block) {
  if (!quest) {
   main.classList.add('item-article', layout);
   const game = body.querySelector('.game');
-  const first = game.querySelector('.item-tooltip');
-  const field = (label, value) => {
-   const row = make('div','cp-row');
-   row.append(make('strong','',label),value);
-   return row;
-  };
   if (tab) {
-   const identity = first.querySelector('.item-tooltip-type a');
-   const classes = make('div','classes');
-   for (const label of first.querySelectorAll('.item-tooltip-class')) {
-    const name = label.textContent.trim();
-    const anchor = make('a','',name);
-    anchor.href = mw.util.getUrl(name);
-    if (classes.childNodes.length) classes.append(', ');
-    classes.append(anchor);
-   }
-   const detail = make('div','identity');
-   detail.append(field('Type',kind),field('Slot',identity.cloneNode(true)),field('Classes',classes));
-   const proc = first.querySelector('.item-tooltip-proc-name');
-   if (proc) detail.append(field('On attack',proc.querySelector('.erenshor-link').cloneNode(true)));
-   card.append(detail);
-   card.append(facts);
    const guide = game.querySelector('.item-quality-guide');
    const heading = make('div','equipment-title');
    heading.id = 'Quality';
    heading.append(make('h2','','Item quality'));
    if (guide) heading.append(guide);
    game.prepend(heading);
-  }
-  if (tab) card.classList.add('equipment');
-  const trade = make('div','trade');
-  for (const key of ['Buy','Sell']) {
-   const value = rows.get(key);
-   if (!value) continue;
-   const cell = value.parentNode;
-   value.textContent = Number(value.textContent.replaceAll(',','')).toLocaleString('en-US')+' gold';
-   trade.append(cell);
-  }
-  if (trade.children.length) {
-   facts.append(trade);
-   if (rows.has('Auction House')) {
-    const auction = make('div','auction');
-    auction.append('Simulated players may list this on the ',rows.get('Auction House').querySelector('a'),'.');
-    facts.append(auction);
-   }
   }
   acquisition.replaceChildren();
   const sources = ['Sold by','Dropped by'].filter(key=>rows.has(key));

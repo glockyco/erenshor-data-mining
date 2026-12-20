@@ -109,3 +109,20 @@
  .cp-quest .erenshor-quest-step-picture img {max-width:46px;max-height:46px}
  .cp-quest .erenshor-quest-step-picture + .erenshor-quest-step-content > .erenshor-quest-step-title {grid-column:2}
 }
+
+/* Shared item facts */
+.cp-item-card .cp-photo img {max-height:16em;width:auto;max-width:100%;height:auto}
+.cp-item-card .cp-photo {padding:.8em}
+.cp-item-card .cp-row {grid-template-columns:34% minmax(0,1fr)}
+.cp-item-card .values {min-width:0}
+.cp-item-card .values .erenshor-link {white-space:normal}
+.cp-item-card .erenshor-icon {vertical-align:middle}
+.cp-item-card .trade {display:grid;grid-template-columns:repeat(2,1fr)}
+.cp-item-card .trade .cp-row {display:block;text-align:center;padding:.5em .1em}
+.cp-item-card .trade .cp-row+div {border-left:1px solid #35414b}
+.cp-item-card .trade .values {color:#ffe49e;font-variant-numeric:tabular-nums}
+.cp-item-card .auction {padding:.7em .9em;border-top:1px solid #35414b;font-size:.95em}
+@media (max-width:760px) {
+ .cp-item-card .cp-name {grid-column:1/-1;font-size:1.15em}
+ .cp-item-card .cp-photo img {max-height:9em}
+}

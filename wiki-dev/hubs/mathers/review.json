@@ -1,11 +1,17 @@
 {
   "The Mathers Note": {
     "local_sha256": "f2683d50b4d370aaca9b74e44d6a935a403c9df65da998a96acb920703c999a5",
-    "public_revision": 74001
+    "public_revision": 74001,
+    "previous": [
+      "a391e3fc1b11f0e0ec49905872eef4afe9b1b9e884cbb8cfb3edfa2a30d2da95"
+    ]
   },
   "Old Church Key": {
     "local_sha256": "302e350c6252f920043e48a03d3db86f3609c48e9522b1c69544c796eb260a4e",
-    "public_revision": 73497
+    "public_revision": 73497,
+    "previous": [
+      "084294ec29f832573f48fa8acd341582e5b22433de64121d9aeb25d158c60f3b"
+    ]
   },
   "The Mathers' Demise": {
     "local_sha256": "107b1a6b3a957085a680b0ac779ee2f123d6cf5c87e1ca3d1e53118bc68b433a",

@@ -1,10 +1,4 @@
 .article-study {display:flow-root;line-height:1.55;overflow-wrap:anywhere}
-.item-article .cp-photo img {max-height:16em;width:auto;max-width:100%;height:auto}
-.item-article .cp-photo {padding:.8em}
-.item-article .cp-row {grid-template-columns:34% minmax(0,1fr)}
-.item-article .values {min-width:0}
-.item-article .values .erenshor-link {white-space:normal}
-.item-article .cp-card .erenshor-icon {vertical-align:middle}
 .article-study .overview {margin:0 0 1.15em}
 .article-study .overview p {margin-top:0}
 .article-study .overview>a {display:inline-block;margin:.35em 0;font-weight:bold}
@@ -29,14 +23,11 @@
 }
 @media (max-width:760px){
  .item-article .cp-card,.article-study .overview {float:none;width:auto;max-width:none;min-width:0;margin:0 0 1em}
- .item-article .cp-photo img {max-height:9em}
- .item-article .cp-photo {padding:.5em}
  .article-study .game .erenshor-quality-tablist {grid-template-columns:repeat(6,minmax(0,1fr))}
  .article-study .game .erenshor-quality-tablist button {grid-column:span 2}
  .article-study .game .erenshor-quality-tablist button:nth-child(n+7) {grid-column:span 3}
  .article-study .game .erenshor-quality-tablist button {white-space:normal;padding:.4em .1em}
  .cp-nav {gap:.4em .85em}
- .item-article .values {overflow-wrap:anywhere}
 }
 .article-study .related {border-top:1px solid #554e3e;padding:.7em 0;margin-top:1.25em;font-weight:bold}
 .article-study .people, .recipes ul {list-style:none;margin:0;padding:0}
@@ -48,11 +39,6 @@
 .article-study .region a {color:#dfd8c6}
 .article-study .portrait p,.article-study .region p,.item-article .item-quality-guide p {margin:0}
 .article-study .rate {font-variant-numeric:tabular-nums}
-.item-article .trade {display:grid;grid-template-columns:repeat(2,1fr)}
-.item-article .trade .cp-row {display:block;text-align:center;padding:.5em .1em}
-.item-article .trade .cp-row+div {border-left:1px solid #35414b}
-.item-article .trade .values {color:#ffe49e;font-variant-numeric:tabular-nums}
-.item-article .auction {padding:.7em .9em;border-top:1px solid #35414b;font-size:.95em}
 .article-study .source-heading,.item-article .equipment-title {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35em 1em;margin:1.2em 0 .45em;border-bottom:1px solid #816933;padding-bottom:.32em}
 .article-study .source-heading h2,.item-article .equipment-title h2 {border:0;margin:0;padding:0}
 .article-study .source-heading span {font-size:.88em;color:#d9d3c7}
@@ -78,8 +64,6 @@
 .article-study .ingredients tbody th {font-weight:400}
 .article-study .entries summary {padding:.5em 0}
 @media (max-width:760px) {
- .item-article .cp-name {grid-column:1/-1}
- .item-article .cp-card.equipment .facts {grid-column:1/-1}
  .article-study .feeds {grid-template-columns:1fr}
  .article-study .ingredients {font-size:.9em;table-layout:fixed}
  .article-study .ingredients th:first-child {width:44%}
