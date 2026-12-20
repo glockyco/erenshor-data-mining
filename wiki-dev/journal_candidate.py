@@ -9,10 +9,13 @@ from journal_baseline import LIVE_API, LOCAL, revisions
 from mirror_live import _json_get
 
 REGISTRATION = "MediaWiki:Gadgets-definition"
+LINK = "Module:Erenshor/Link"
 ORDER = (
     "Template:Reader navigation/styles.css",
     "Template:Zone photograph",
     "Template:Directory link",
+    "Module:Erenshor/Icon",
+    LINK,
     "Module:Erenshor/QuestList",
     "Template:Quest areas",
     "MediaWiki:Gadget-reader-navigation.js",
@@ -30,6 +33,20 @@ def merge_registration(public, local):
     if entries(public):
         raise ValueError("Check existing registration before merging")
     return public + ("" if public.endswith("\n") else "\n") + entry
+
+
+def merge_item_icon(public, local):
+    """Take only the opt-in item icon change, leaving map functions untouched."""
+    start = 'imageLink = Icon.render(mw.getCurrentFrame(), {\n\t\t\t\tfile = image,\n\t\t\t\tkind = "item",\n'
+    end = "\n\t\tlocal body"
+    prefix, rest = public.split(start)
+    old, suffix = rest.split(end, 1)
+    _, rest = local.split(start)
+    new, _ = rest.split(end, 1)
+    option = "\t\t\t\tdefer = args.deferIcon == true,\n"
+    if new.count(option) != 1 or new.replace(option, "") != old:
+        raise ValueError("Re-review the shared item renderer")
+    return prefix + start + new + end + suffix
 
 
 def pinned(api, rows, side):
@@ -66,6 +83,7 @@ def build(rows):
     old = pinned(LIVE_API, rows, "public")
     new = pinned(LOCAL, rows, "local")
     new[REGISTRATION] = merge_registration(old[REGISTRATION], new[REGISTRATION])
+    new[LINK] = merge_item_icon(old[LINK], new[LINK])
     changes = {}
     for title in ORDER:
         if new[title] == old.get(title):

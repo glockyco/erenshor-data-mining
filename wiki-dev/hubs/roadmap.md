@@ -6,7 +6,7 @@ Local review on build 27322019. The [review history](review-history.md) records 
 
 The installed Steam public build is 27450925. Keep the 27322019 baseline until a clean extraction, validation and comparison of the Journal inputs succeed. A partial texture export cannot qualify a build. Track game changes separately from the reader interface.
 
-The new read-only inventory reproduces the nine changes against Quests revision 69217. Rehearse on an isolated wiki with the public modules, served images and runtime tooltip dependencies. Verify the complete file set, rendered rows, navigation, host budgets and recovery before handing off a private review package. Leave publication and any public file changes for a separate decision.
+The nine-change trial against Quests revision 69217 downloaded 355 images on desktop at entry. Include Icon and the opt-in item rendering change from Link before QuestList. Leave Link's separate map changes out. The revised candidate has eleven text changes. Rehearse on an isolated wiki with the public modules, served images and runtime tooltip dependencies. Verify the complete file set, rendered rows, navigation, host budgets and recovery before handing off a private review package. Leave publication and any public file changes for a separate decision.
 
 Run `python wiki-dev/journal_package.py BASELINE CANDIDATE AUDIT IMAGES NEW_DIRECTORY` for private review. Use the same input snapshots as the rehearsal. The tool rechecks the proposed edits, preserves their originals, and includes only new images and their proposed descriptions. Check `shasum -a 256 -c SHA256SUMS` inside the directory before review. Rebuild the baseline before any future publication and compare all dependencies.
 
@@ -129,7 +129,7 @@ The rehearsal reversed the text changes and checked all 22 original texts or mis
 
 ### Second rehearsal and release holds
 
-Run `python wiki-dev/journal_candidate.py FRESH_BASELINE.json NEW_BUNDLE.json` after the baseline check. It verifies the nine target revisions, reads pinned originals and appends only the reader-navigation entry. Keep the bundle private for review and rollback. Recheck all dependencies and media before use.
+Run `python wiki-dev/journal_candidate.py FRESH_BASELINE.json NEW_BUNDLE.json` after the baseline check. It verifies the target revisions, reads pinned originals and appends only the reader-navigation entry. Keep the bundle private for review and rollback. Recheck all dependencies and media before use.
 
 The second isolated install and reversal covered five creations and four edits. The candidate kept both categories and the Arc_Quests jump to Arc Quests. The 201 rows, 48 area entries and section targets survived. Expansion was 836,284 of 4,194,304 bytes. Chromium desktop and WebKit phone reached the Mathers walkthrough from search, returned to the Journal and opened Braided Belt's tooltip. Include the public ItemTooltip dependencies when constructing the fixture. Verify actual image decoding after import. A fresh server render cleared stale broken image markup. The disposable instance is stopped.
 
