@@ -1,5 +1,4 @@
 <templatestyles src="Article layout/styles.css" />
-{{spoiler}}
 <div class="cp-nav">[[Quests#List_of_Quests|← All quests]] [[#Walkthrough|Walkthrough]] [[#Quest_chain|Quest chain]]</div>
 <div class="cp-quest">
 <div class="overview">

@@ -44,3 +44,5 @@ Change shared values at their source. Keep a single definition for a visual deci
 Use straight double quotes and straight apostrophes throughout articles, captions, labels and drafts. Keep original revision snapshots intact. Preserve the wording of dialogue and distinguish a character's belief from established lore.
 
 Give the detail that changes what a player does. For a night spawn, distinguish when the character can appear from when they leave. Cut repeated instructions, unsupported claims such as "the only hint", and descriptions of things already obvious from a nameplate. Read the opening, infobox and first section together before deciding what to repeat.
+
+Quest pages and the Journal can describe objectives and rewards without a blanket spoiler banner. If a passage gives away a different storyline or a late reveal outside the current task, label that passage and keep it optional. Leave directions and rewards visible.

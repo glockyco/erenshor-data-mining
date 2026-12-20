@@ -19,3 +19,8 @@ class ReaderCopyTest(unittest.TestCase):
                     i for i, line in enumerate(text.splitlines(), 1) if set(line) & set("\u2018\u2019\u201c\u201d")
                 ]
                 self.assertEqual(lines, [], "Use straight quotes and apostrophes on these lines")
+
+    def test_quest_pages_skip_blanket_warnings(self):
+        for path in [HUBS / "Quests.wiki", *(HUBS / "mathers").glob("*.wiki")]:
+            with self.subTest(page=path.stem):
+                self.assertNotRegex(path.read_text(), r"(?i)\{\{\s*spoiler\s*[}|]|contains spoilers")
