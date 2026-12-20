@@ -56,6 +56,7 @@
     "map_key": "character:soluna"
   },
   "Summoned: Pocket Vendor": {
+    "map_exception": "Player-placed furniture",
     "role": "Furniture vendor",
     "source": "ca48ddd312ce634b3a1404b08ef9a67700cfb6942142745969c793152e4aa4cc"
   },
