@@ -11,11 +11,13 @@ The '''Sylvan Giant''' is a wandering elite found in [[Fernalla's Revival Plains
 
 {{Character spawn maps}}
 
-In '''Fernalla’s Revival Plains''', search the west side for a grey-bearded figure in a horned helmet, sash and green and brown kilt. The giant shares spawn points with [[A Brown Bear Cub|brown bear cubs]], [[A Brown Bear|brown bears]], [[Spectral Bear|spectral bears]] and [[Dryad Spirit|dryad spirits]]. Clearing those creatures gives the giant another chance to appear when they respawn. Several giants can be alive at once.
+In '''Fernalla’s Revival Plains''', search the west side. The giant shares spawn points with [[A Brown Bear Cub|brown bear cubs]], [[A Brown Bear|brown bears]], [[Spectral Bear|spectral bears]] and [[Dryad Spirit|dryad spirits]]. Clearing those creatures gives the giant another chance to appear when they respawn. Several giants can be alive at once.
 
 In '''Silkengrass''', head south from [[Edgar Taether]] to X 893, Z 1047. The giant shares this spot with a [[Silk Cobra]] and a [[Kodiak]] (37.5% each). It can wander away after spawning.
 
 [[Spectre|Spectres]] sometimes kill a giant before you reach it. You can still loot the corpse even if you missed the fight and earned no experience.
+
+<div class="cp-scene">[[File:Erenshor Silkengrass - Sylvan Giant 3.jpg|1600px|alt=A bearded giant in a green kilt near the pavilion and waterfall]]<small>The giant at the [[Silkengrass Meadowlands]] spawn</small></div>
 
 == Combat ==
 Draw the giant away from other enemies before it roots you with {{AbilityLink|Tangle}}. Players have reported tanking the giant well below its level with a well-equipped [[Paladin]].

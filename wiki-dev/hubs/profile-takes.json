@@ -1,0 +1,298 @@
+{
+  "final127-Loomingwood": {
+    "directory": "final127",
+    "scene": "Loomingwood",
+    "sun": false,
+    "landing": [
+      162.0,
+      26.5,
+      344.0
+    ],
+    "takes": [
+      {
+        "index": 1,
+        "view": {
+          "label": "Loomingwood Minotaur Legionnaire 2",
+          "origin": [
+            895.0130615234375,
+            32.904225540161136,
+            628.7780639648438
+          ],
+          "target": [
+            895.0130615234375,
+            31.654225540161132,
+            617.5780639648438
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 48,
+          "hour": -1,
+          "fillLight": 1.2
+        },
+        "sha256": "bbf8584be57a922ee058152c7302059547fdb847811342814a11d85bb2099ccb"
+      }
+    ]
+  },
+  "final127-Azure": {
+    "directory": "final127",
+    "scene": "Azure",
+    "sun": true,
+    "landing": [
+      38.25,
+      13.369999885559082,
+      250.3000030517578
+    ],
+    "takes": [
+      {
+        "index": 0,
+        "view": {
+          "label": "Joan Jetty 5",
+          "origin": [
+            245.95938720558576,
+            29.329998321533203,
+            216.71524658058576
+          ],
+          "target": [
+            251.61624145507812,
+            28.209998321533202,
+            222.37210083007812
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 36,
+          "hour": 12
+        },
+        "sha256": "37c1775f77cd7f918327eb441cd20a7a20b00ff2280d53de689710d608d3594b"
+      }
+    ]
+  },
+  "stall131-Azure": {
+    "directory": "stall131",
+    "scene": "Azure",
+    "sun": true,
+    "landing": [
+      38.25,
+      13.369999885559082,
+      250.3000030517578
+    ],
+    "takes": [
+      {
+        "index": 4,
+        "view": {
+          "label": "Breena at the market 4",
+          "origin": [
+            281,
+            28,
+            211
+          ],
+          "target": [
+            275.50628662109375,
+            27.195000839233398,
+            210.0229034423828
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 42,
+          "hour": 12
+        },
+        "sha256": "e26f45cca95166c73e61bbb72bd2d785a317d280c9fc014fcd6ca66e30c671f0"
+      }
+    ]
+  },
+  "final127-Hidden": {
+    "directory": "final127",
+    "scene": "Hidden",
+    "sun": true,
+    "landing": [
+      -103.0,
+      -1.5,
+      56.0
+    ],
+    "takes": [
+      {
+        "index": 1,
+        "view": {
+          "label": "Alyssia Fearnon 2",
+          "origin": [
+            -11.22777271270752,
+            -0.6268157291412355,
+            -20.169042587280273
+          ],
+          "target": [
+            -11.22777271270752,
+            -1.7468157291412354,
+            -28.169042587280273
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 36,
+          "hour": 12
+        },
+        "sha256": "b387b93a00796b0bf0fba58e675f981a70b10c731f04775cb7a97799935dfbc5"
+      },
+      {
+        "index": 2,
+        "view": {
+          "label": "A Brittle Skeleton 2",
+          "origin": [
+            -70.62803649902344,
+            2.2044432830810545,
+            -106.22541046142578
+          ],
+          "target": [
+            -70.62803649902344,
+            1.0844432830810546,
+            -114.22541046142578
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 36,
+          "hour": 12
+        },
+        "sha256": "d0448fa4c9e3767fbd16c3f3c74e5a50bec6e6a24eb7f7b228f514a2a976ea0a"
+      }
+    ]
+  },
+  "final127-Stowaway": {
+    "directory": "final127",
+    "scene": "Stowaway",
+    "sun": true,
+    "landing": [
+      438,
+      70,
+      538
+    ],
+    "takes": [
+      {
+        "index": 1,
+        "view": {
+          "label": "Lucian Revald 7",
+          "origin": [
+            437.847924806133,
+            72.21600372314452,
+            526.3848327622263
+          ],
+          "target": [
+            432.1910705566406,
+            71.09600372314453,
+            532.0416870117188
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 44,
+          "hour": 12
+        },
+        "sha256": "eaa89aa30fb29522919a741a75aacb7b39eb3bedbd78692e469e600cc05f4d64"
+      }
+    ]
+  },
+  "final127-PlaneOfSoluna": {
+    "directory": "final127",
+    "scene": "PlaneOfSoluna",
+    "sun": false,
+    "landing": [
+      601.0,
+      318.0,
+      998.0
+    ],
+    "takes": [
+      {
+        "index": 1,
+        "view": {
+          "label": "Soluna 4",
+          "origin": [
+            182.66000366210938,
+            422.003466796875,
+            995.780029296875
+          ],
+          "target": [
+            206.66000366210938,
+            421.503466796875,
+            995.780029296875
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 43,
+          "hour": -1
+        },
+        "sha256": "1ec5815f52e540a2fc96499d86cefd7ce1e06430f517e783ac74fb504967d492"
+      }
+    ]
+  },
+  "retake130-Silkengrass": {
+    "directory": "retake130",
+    "scene": "Silkengrass",
+    "sun": true,
+    "landing": [
+      188.5,
+      63.52000045776367,
+      712.9000244140625
+    ],
+    "takes": [
+      {
+        "index": 2,
+        "view": {
+          "label": "Sylvan Giant 3",
+          "origin": [
+            867.7638824397843,
+            95.6588348388672,
+            1072.2518646305284
+          ],
+          "target": [
+            893.2197265625,
+            95.9088348388672,
+            1046.7960205078125
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 41,
+          "hour": 12
+        },
+        "sha256": "8e5cfda4f4c7c744fc2240351f4f95b24e71d09f73809f43fe36e26675a36035"
+      }
+    ]
+  },
+  "retake129-Brake": {
+    "directory": "retake129",
+    "scene": "Brake",
+    "sun": false,
+    "landing": [
+      238.0,
+      25.0,
+      540.0
+    ],
+    "takes": [
+      {
+        "index": 3,
+        "view": {
+          "label": "A Skeleton Soldier 0",
+          "origin": [
+            233.8390350341797,
+            27.365425415039063,
+            886.8497924804688
+          ],
+          "target": [
+            225.8390350341797,
+            26.245425415039062,
+            886.8497924804688
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 3840,
+          "fov": 33,
+          "hour": -1,
+          "fillLight": 1.5
+        },
+        "sha256": "c2aabfb308ee7180ccd87a8e4ea675f67f2a5cef51c829f47b31b77d04af8d71"
+      }
+    ]
+  }
+}

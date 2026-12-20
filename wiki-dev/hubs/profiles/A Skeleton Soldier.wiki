@@ -1,15 +1,16 @@
 '''A Skeleton Soldier''' can drop a {{ItemLink|Skeleton Eye}} in any of the three zones below. The eye still looks around after you pick it up. [[Alyssia Fearnon]] needs one for [[A Skeleton Eye for Alyssia Fearnon|a spell she’s working on]].
 
+<div class="cp-scene">[[File:Erenshor Brake - A Skeleton Soldier 0.jpg|1600px|alt=Two helmeted skeletons in the grass below a rock face]]<small>Skeleton soldiers in [[Faerie's Brake]] · Supplemental lighting</small></div>
+
 == Locations ==
-Respawn times are in minutes.
 {| class="wikitable"
-! Zone !! Points !! Min. !! Chance
+! Zone !! Points !! Respawn !! Chance
 |-
-| [[Faerie's Brake]] || 14 || 5 || 67%
+| [[Faerie's Brake]] || 14 || 5 min || 67%
 |-
-| [[The Bonepits]] || 24 || 3 || 33–100%
+| [[The Bonepits]] || 24 || 3 min || 33–100%
 |-
-| [[Vitheo's Watch]] || 9 || 4–6 || 33–100%
+| [[Vitheo's Watch]] || 9 || 4–6 min || 33–100%
 |}
 
 {{Character spawn maps}}

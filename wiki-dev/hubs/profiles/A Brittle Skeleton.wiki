@@ -1,4 +1,6 @@
-'''A Brittle Skeleton''' wears a torn blue shirt, ragged grey trousers and a pair of manacles. These small skeletons roam southern Erenshor. They attack on sight and are most dangerous in groups.
+'''A Brittle Skeleton''' wears a torn blue shirt, ragged grey trousers and a pair of manacles. These small skeletons turn up as early as [[Stowaway's Step]].
+
+<div class="cp-scene">[[File:Erenshor Hidden - A Brittle Skeleton 2.jpg|1600px|alt=A skeleton in a torn blue shirt with two more by the rocks]]<small>Brittle skeletons in the [[Hidden Hills]]</small></div>
 
 == Locations ==
 [[Faerie's Brake]] has the most spawn points. In the [[Braxonian Desert]] there’s just one.
@@ -26,4 +28,4 @@
 {{Character spawn maps}}
 
 == Combat ==
-Brittle skeletons have no spells. Pull one away from the others if you can.
+Brittle skeletons attack on sight. Try to pull one at a time.

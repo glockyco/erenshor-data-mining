@@ -1,5 +1,7 @@
 '''Soluna''' is the final boss of [[Soluna's Celestial Plane]]. The Order of [[Paladin|Paladins]] traces its arrival in Erenshor to her landing on the northern coast, at what is now [[Soluna's Landing]].
 
+<div class="cp-scene">[[File:Erenshor PlaneOfSoluna - Soluna 4.jpg|1600px|alt=Soluna in armor with a sword on a raised platform]]<small>Soluna in [[Soluna's Celestial Plane]]</small></div>
+
 == Raid strategy ==
 Players familiar with [[Vitheo the Tactician]] will recognize the scramble to deal with adds. See [[Class Roles in the Planar March Raid|raid roles]] and [[Distributing Gear in the Planar March Raid|gear distribution]] for help organizing the raid.
 

@@ -81,8 +81,9 @@ def encounter_photos(
     """Reproduce only reviewed frames, even in batches containing unused shots."""
     batches = json.loads(manifest.read_text())
     sources = {}
-    for batch, spec in batches.items():
+    for name, spec in batches.items():
         scene = spec["scene"]
+        batch = spec.get("directory", name)
         folder = directory / batch / scene
         plan = json.loads((folder / "plan.json").read_text())
         results = [json.loads(line) for line in (folder / "result.jsonl").read_text().splitlines()]
@@ -142,6 +143,7 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--port", default=8088, type=int)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--profiles", action="store_true", help="Review-approved character environments")
     group.add_argument("--retakes", action="store_true", help="Use the local-lighting retakes")
     group.add_argument("--bosses", action="store_true", help="Use the Bonepits encounter batch")
     group.add_argument("--field", action="store_true", help="Use the Tomb, Hills and Grotto batch")
@@ -150,7 +152,13 @@ if __name__ == "__main__":
     photos = LANDMARKS if args.landmarks else PILOT
     if args.bosses:
         photos = BOSSES
-    if args.retakes:
+    if args.profiles:
+        with TemporaryDirectory() as temp:
+            upload(
+                args.port,
+                encounter_photos(args.directory, Path(temp), Path(__file__).parent / "hubs/profile-takes.json"),
+            )
+    elif args.retakes:
         with TemporaryDirectory() as temp:
             upload(args.port, retakes(args.directory, Path(temp)))
     else:

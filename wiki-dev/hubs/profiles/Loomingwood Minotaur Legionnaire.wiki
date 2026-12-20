@@ -1,4 +1,6 @@
-The '''Loomingwood Minotaur Legionnaire''' can drop a {{ItemLink|Mino Hatchet}}. Most of the legionnaires are in [[Loomingwood Forest]], with two more spawn points in [[Malaroth's Nesting Grounds]].
+The '''Loomingwood Minotaur Legionnaire''' is a blue-skinned minotaur found in [[Loomingwood Forest]] and [[Malaroth's Nesting Grounds]]. It can drop a {{ItemLink|Mino Hatchet}}, an ordinary hand axe by minotaur standards.
+
+<div class="cp-scene">[[File:Erenshor Loomingwood - Loomingwood Minotaur Legionnaire 2.jpg|1600px|alt=A blue minotaur in crossed straps beside a green one holding an axe]]<small>A legionnaire beside a torch in [[Loomingwood Forest]] · Supplemental lighting</small></div>
 
 == Locations ==
 {| class="wikitable"
@@ -11,4 +13,4 @@ The '''Loomingwood Minotaur Legionnaire''' can drop a {{ItemLink|Mino Hatchet}}.
 
 {{Character spawn maps}}
 
-Both zones have a five-minute respawn time.
+Four spots in Loomingwood Forest always spawn a legionnaire. At the other sites you may find a [[Loomingwood Minotaur]] or a [[Loomingwood Minotaur Soldier|Soldier]] instead. Respawns take five minutes in both zones.
