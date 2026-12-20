@@ -1,0 +1,40 @@
+# Article design in wiki-dev
+
+Start with the questions a reader brings to the page. A letter should be comfortable to read. A shopping list should be easy to scan. A walkthrough should help someone who has already done the first few steps. Keep the same places for navigation, facts and supporting detail across those tasks.
+
+[Article layout.css](Article%20layout.css) is the shared TemplateStyles source. Character profiles and the four Mathers articles load it. The [comparison gallery](drafts/README.md) also loads it, alongside experimental styles. Older articles, directories and maps still have independent styles. A gallery experiment is a proposal until someone has tested the actual template on wiki-dev.
+
+## Ownership
+
+| Owner | What readers see | Rule |
+| --- | --- | --- |
+| Wiki skin | Title, section headings and rules, body type, links and category footer | Inherit the skin. Avoid inline font, background and link overrides. |
+| Article | Parent link and local jumps, facts beside prose, sources and walkthroughs | Use one fact panel. Keep ordinary sections on the page background. Put the parent first, map last. Retain the native Directory link when the existing template supplies it. |
+| Game | Item and spell tooltips, dialogue keywords, rarity, encounter markers | Preserve recognizable cues. Pair colour with text, shape or a label. Keep an effect next to the item. Use left alignment for long letters. |
+
+## Shared visual choices
+
+| Role | Value in the shared sheet |
+| --- | --- |
+| Fact surface and group headings | Deep navy `#172531` and blue `#153958` |
+| Transparent artwork | Slate `#445167` to `#252f40`, contained and uncropped |
+| Structure | Outer rule `#947633`, navigation `#816933`, quiet dividers `#35414b` in facts and `#494636` in lists |
+| Text | Inherit body and links. Labels `#e0e5eb`, supporting text `#dfd8c6`, focus `#ffda69`. Preserve Keyword green for words a player can say. |
+| Scale | Body line height 1.55, compact rows about half an em of padding, a full em or more between groups. Let the skin define heading sizes. |
+| Layout | Desktop facts about one third of the column, capped at 21em. Stack at 760px and below. Verify narrow columns separately. |
+
+Change shared values at their source. Keep a single definition for a visual decision wherever the markup permits it. The existing Quest portable infobox still needs its own selectors. Check the sanitized CSS in MediaWiki before adopting new syntax. Avoid global overrides of other contributors’ templates.
+
+## Decisions for editors
+
+- Use the existing ItemLink, CharacterLink, QuestLink, Keyword, Quest step, Quest chain and map helpers. Preserve stable keys, tooltip behaviour, fragment IDs, keyboard focus and the plain link underneath each enhancement.
+- Reserve the facts panel for scan-friendly properties. Drop sources always belong in the article. Give the name and location a common left edge and align quantities or rates at the right. Keep the number with its unit. A spawn chance and a drop rate answer different questions.
+- Use ordinary prose for one finding. A recipe with one result can introduce its ingredients in a sentence. Use a table for genuine comparisons. Avoid a special banner, heading or inset when the sentence already explains the relationship.
+- Before adding a component, show the problem on real pages. Try the smallest, densest and most unusual examples. Record which existing pattern failed, who owns the replacement, and which obsolete selectors can go. Keep exceptional story content in the article.
+- Inspect entire pages side by side at 1440, 390 and 320px. Check both edges of the content column, image clarity, line breaks, repeated names and what comes before the first useful action. Follow a link away and back. Verify the destination, focus, dialogue, tooltips and script-free reading order. Record failures as regression cases.
+
+## Next consolidation
+
+1. Compare the Mathers portable infobox with the character panel. Align its portrait, labels, navigation and first phone screen while keeping rewards and repeatability visible. Check a multi-reward quest and a quest without a giver.
+2. Promote the acquisition row into a reusable template backed by checked data. Test Water, the Mathers note, a container, a restricted vendor and a quest with several sources. Keep the complete list, phase conditions and rate units. Retire the draft DOM transformation once equivalent.
+3. Audit directories and maps against the same colour roles, focus treatment and link behaviour. Keep distinct marker shapes. Avoid repainting the skin or shipping the draft stylesheet wholesale.
