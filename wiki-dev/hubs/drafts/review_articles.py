@@ -13,11 +13,7 @@ from playwright.sync_api import Error, expect, sync_playwright
 
 HERE = Path(__file__).parent
 ORIGIN = "http://localhost:8088"
-CSS = (
-    (HERE.parent / "Article layout.css").read_text()
-    + (HERE.parent / "profiles/Profile.css").read_text()
-    + (HERE / "article.css").read_text()
-)
+CSS = (HERE / "article.css").read_text()
 JS = (HERE / "article.js").read_text()
 ARTICLES = json.loads((HERE / "articles.json").read_text())
 
@@ -114,11 +110,7 @@ def capture(page, path):
 def character_details(client, page, title):
     """Use the same render and zones that wiki-dev uses on each character page."""
     details = {}
-    anchors = page.locator(
-        "aside [data-source=source] .erenshor-link--character, "
-        "aside [data-source=vendorsource] .erenshor-link--character, "
-        ".erenshor-quest-sources .erenshor-link--character"
-    )
+    anchors = page.locator(".erenshor-quest-sources .erenshor-link--character")
     names = sorted(set(anchors.evaluate_all("nodes => nodes.map(n => n.dataset.erenshorPage)")))
     long_list = page.locator("aside .item-more, .erenshor-quest-sources").count()
     for start in range(0, len(names), 40):
@@ -241,10 +233,10 @@ def review(client, page, title, parts, path):
             page.goto("/index.php/" + quote(title.replace(" ", "_")) + "?oldid=" + str(previous))
             capture(page, path.with_name("before-" + path.name))
         elif parts.get("compare") == "sources":
-            root.locator(".cp-source").evaluate("""row => {
-                const heading = row.previousElementSibling;
+            root.locator(".sources").evaluate("""row => {
+
                 const tooltip = row.parentElement.querySelector('.item-tooltip');
-                tooltip.before(heading,row);
+                tooltip.before(row);
             }""")
             capture(page, path)
         else:
@@ -274,12 +266,18 @@ def review(client, page, title, parts, path):
             }
             lines.push(line);
         }
+        for (const line of lines) line.querySelectorAll("style").forEach(style=>style.remove());
         return lines.filter(n=>n.textContent.trim()).map(n=>[
             n.textContent, [...n.querySelectorAll('a')].map(a=>a.href)
         ]);
     })""")
     quest = root.locator("aside.pi-type-Quest")
     destinations = set()
+    if not quest.count():
+        sources = root.locator(
+            "aside [data-source=source],aside [data-source=vendorsource],aside [data-source=itemusesource]"
+        )
+        destinations = set(sources.locator("a[href]").evaluate_all("aa=>aa.map(a=>a.href)"))
     if quest.count():
         destinations = set(quest.locator("a[href]:not(.image)").evaluate_all("aa=>aa.map(a=>a.href)"))
         options = ""
@@ -289,7 +287,11 @@ def review(client, page, title, parts, path):
             options = "|collection=[[#Journal pages|All seven journal pages]]"
         parts["profile"] = parse(client, title, "{{Quest profile" + options + "}}")
     else:
-        parts["profile"] = parse(client, title, "{{Item profile|" + parts["itemProfile"] + "}}")
+        key = parts["itemProfile"].split("|", 1)[0]
+        unit = "|unit=" + parts["unit"] if "unit" in parts else ""
+        parts["profile"] = parse(
+            client, title, "{{Item profile|" + parts["itemProfile"] + "}}\n{{Item sources|" + key + unit + "}}"
+        )
     # Load the proposal after MediaWiki's inline TemplateStyles, in the same scope.
     root.evaluate(
         """(root,css) => {
@@ -297,22 +299,26 @@ def review(client, page, title, parts, path):
         style.textContent = css;
         root.append(style);
     }""",
-        (HERE / "article.css").read_text() if quest.count() else CSS,
+        CSS,
     )
-    if "people" not in parts:
+    if quest.count() and "people" not in parts:
         parts["people"] = character_details(client, page, title)
     page.evaluate(JS, parts)
     if not parts.get("itemProfile"):
         check_quest_card(root)
-        links = root.locator("a[href]").evaluate_all("aa=>aa.map(a=>a.href)")
-        if missing := destinations.difference(links):
-            raise ValueError(("Missing quest links", missing))
+    links = root.locator(".sources a[href]" if parts.get("itemProfile") else "a[href]").evaluate_all(
+        "aa=>aa.map(a=>a.href)"
+    )
+    if missing := destinations.difference(links):
+        raise ValueError(("Missing article links", missing))
     for selector, count in counts.items():
         expect(root.locator(selector)).to_have_count(count)
     issues = root.locator(".new,.error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
     if issues:
         raise ValueError(("LINK", title, issues))
     if title == "Water":
+        expect(root.locator("#Sources .catalogue").first.locator("li")).to_have_count(12)
+        expect(root.locator("#Sources .catalogue").last.locator("li")).to_have_count(58)
         expect(root.locator(".before-quests")).to_have_count(4)
         expect(root.locator(".cp-card a[href$='/Classes']")).to_have_text("All classes")
     if parts.get("collection"):
@@ -326,8 +332,9 @@ def review(client, page, title, parts, path):
     groups = root.locator(".catalogue")
     expect(groups).to_have_count(len(original))
     for group, source in zip(groups.all(), original, strict=True):
-        group.locator("summary").click()
-        expect(group.locator("details ul")).to_be_visible()
+        expect(group.locator(".cp-source-extra")).to_be_hidden()
+        group.locator("button.cp-fold").press("Enter")
+        expect(group.locator(".cp-source-extra")).to_be_visible()
         actual = group.locator("li").evaluate_all("""rows=>rows.map(row=>{
             const name = row.querySelector('.person-info > .erenshor-link').textContent;
             const rate = row.querySelector('.rate strong');
@@ -372,7 +379,12 @@ def review(client, page, title, parts, path):
         if group.locator(".rate").count():
             expected.sort(key=lambda row: float(re.search(r"([0-9.]+)% per kill", row[0])[1]), reverse=True)
         if actual != expected:
-            raise ValueError("Source conditions or destinations changed")
+            raise ValueError(
+                (
+                    "Source conditions or destinations changed",
+                    next(((a, b) for a, b in zip(actual, expected, strict=True) if a != b), None),
+                )
+            )
     if parts.get("itemProfile") and root.locator(".item-tooltip-quality-set").count():
         expect(root.locator(".cp-item-card .cp-row").first.locator(".values")).to_have_text(parts["kind"])
         expect(root.locator(".cp-item-card .erenshor-link--class").first).to_be_visible()

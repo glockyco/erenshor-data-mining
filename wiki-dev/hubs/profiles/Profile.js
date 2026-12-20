@@ -118,6 +118,11 @@
   expand( false );
  }
  mw.hook( 'wikipage.content' ).add( $content => {
+  $content.find( '.cp-source-extra' ).each( function () {
+   if ( !this.parentElement.querySelector( '.cp-fold' ) ) {
+    disclosure( this, this.dataset.label, true );
+   }
+  } );
   $content.find( '.cp-quest-card' ).each( function () {
    const panel = this.querySelector( '.cp-quest-details' );
    if ( panel && panel.children.length && !this.querySelector( '.cp-fold' ) ) {

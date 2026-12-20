@@ -1,0 +1,3 @@
+<includeonly><templatestyles src="Article layout/styles.css" />{{#invoke:Erenshor/Item sources|render}}</includeonly><noinclude>
+Item pilot only. Supply stablekey. Optional unit names the common drop stack in the plural. Supply location only to describe a single unconditional drop location more precisely.
+</noinclude>

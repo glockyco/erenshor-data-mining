@@ -1,115 +1,9 @@
 ({ profile, lead, note, jump, layout, people, compare, book, replaceParagraphs, collection }) => {
 
-// Factor shared gates only when both branches have the same location and condition.
-function sharedRegion(region, make) {
- const nodes = [...region.childNodes];
- const sameLink = (a,b,kind) => a.matches?.('.erenshor-link--'+kind) &&
-  a.querySelector('a').href===b.querySelector?.('a')?.href;
- const pair = nodes.filter(n=>n.matches?.('.erenshor-link--zone'));
- // Only combine repeated predicates with identical operators on one zone.
- if (pair.length===1 && nodes[0]===pair[0] && nodes.length>=6 && nodes.length%2===0 &&
-     nodes[1].textContent===' (only before ' && nodes.at(-1).textContent===')' &&
-     nodes.slice(2,-1).every((n,i)=>i%2 ? n.textContent===' and only before ' :
-      n.matches?.('.erenshor-link--quest'))) {
-  const limits = make('div','before-quests','Only before ');
-  const quests = nodes.slice(2).filter(n=>n.matches?.('.erenshor-link--quest'));
-  quests.forEach((q,i)=>{
-   if (i) limits.append(i===quests.length-1 ? ' and ' : ', ');
-   limits.append(q);
-  });
-  region.replaceChildren(pair[0],limits);
-  return;
- }
- if (pair.length!==2 || !sameLink(...pair,'zone')) return;
- const [zone] = pair;
- if (nodes.length===12 && nodes[1].textContent===' (requires ' &&
-     nodes[3].textContent===' and the ' && nodes[5].textContent===' in its room) or ' &&
-     nodes[7].textContent===nodes[1].textContent && nodes[9].textContent===nodes[3].textContent &&
-     nodes[11].textContent===' in its room)' && sameLink(nodes[2],nodes[8],'quest') &&
-     [nodes[4],nodes[10]].every(n=>n.matches?.('.erenshor-link--item'))) {
-  const condition = make('div','room-options','Complete ');
-  condition.append(nodes[2],', then place either the ',nodes[4],' or the ',nodes[10],' in the room.');
-  region.replaceChildren(zone,condition);
- } else if (nodes.length===6 && nodes[1].textContent===' or ' && nodes[3].textContent===' (requires ' &&
-            nodes[4].matches?.('.erenshor-link--item') && nodes[5].textContent===')') {
-  const condition = make('div','partial-access','Some spawn points require ');
-  condition.append(nodes[4],'.');
-  region.replaceChildren(zone,condition);
- }
-}
-
 // Rank the complete list before folding it. Stable ties retain the source order.
 function rankSources(list) {
  const chance = row => Number(row.querySelector('.rate strong, strong.rate').textContent.slice(0,-1));
  list.replaceChildren(...[...list.children].sort((a,b)=>chance(b)-chance(a)));
-}
-
-// Preserve inline wiki links, including nested conditions, when separating rate and location.
-function catalogue(content, vendors, make, portrait) {
- const more = content.querySelector('.item-more');
- const extra = more.querySelector('.mw-collapsible-content') || more;
- more.remove();
- const lines = [];
- for (const section of [content,extra]) {
-  let line = make('li','source-line');
-  for (const node of [...section.childNodes]) {
-   if (node.nodeName==='BR') {
-    if (line.textContent.trim()) lines.push(line);
-    line = make('li','source-line');
-   } else line.append(node);
-  }
-  if (line.textContent.trim()) lines.push(line);
- }
- const group = make('section','catalogue');
- const heading = make('div','source-heading');
- heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
- if (!vendors) heading.append(make('span','','Chance per kill'));
- group.append(heading);
- const entries = make('ul','conditions');
- const signatures = new Set();
- for (const line of lines) {
-  const who = line.querySelector(':scope > .erenshor-link--character');
-  if (!who) {
-   const rule = line.textContent.match(/^Any enemy with common drops \(([\d.]+%) to ([\d.]+%) per kill, (\d+) to (\d+) items\)$/);
-   if (!rule || line.querySelector('a')) throw Error('Review general drop rule');
-   group.append(make('p','global-rule','Any enemy with common drops can also drop '+rule[3]+'–'+rule[4]+' bottles ('+rule[1]+'–'+rule[2]+' per kill).'));
-   continue;
-  }
-  const signature = JSON.stringify([line.textContent,[...line.querySelectorAll('a')].map(a=>a.href)]);
-  if (signatures.has(signature)) continue;
-  signatures.add(signature);
-  const prefix = who.nextSibling;
-  const rate = prefix.textContent.match(/^ \(([\d.]+%) per kill, (?:(\d+) to (\d+) items, )?in $/);
-  const end = line.lastChild;
-  if ((vendors ? prefix.textContent!==' (in ' : !rate) || !end.textContent.endsWith(')')) throw Error('Unknown source format');
-  end.textContent = end.textContent.slice(0,-1);
-  prefix.remove();
-  who.remove();
-  const region = make('div','region');
-  region.append(...line.childNodes);
-  sharedRegion(region,make);
-  const info = make('div','person-info');
-  info.append(who,region);
-  line.append(portrait(who),info);
-  if (rate) {
-   const chance = make('div','rate');
-   chance.append(make('strong','',rate[1]));
-   if (rate[2]) chance.append(make('small','',rate[2]+'–'+rate[3]+' items'));
-   line.append(chance);
-  }
-  entries.append(line);
- }
- if (!vendors) rankSources(entries);
- const visible = make('ul','conditions');
- visible.append(...[...entries.children].slice(0,5));
- group.append(visible);
- if (entries.children.length) {
-  const details = make('details','');
-  const label = vendors?'More vendors':'More drops';
-  details.append(make('summary','',label+' ('+entries.children.length+')'),entries);
-  group.append(details);
- }
- return group;
 }
 
 function personRow(art, who, region, chance) {
@@ -189,22 +83,15 @@ function questDrops(block) {
  overview.append(...intro.childNodes);
  const title = box.querySelector('.pi-title').textContent;
  const rows = new Map();
- const acquisition = make('section','sources');
-
+ const acquisition = rendered.querySelector('.sources');
  const head = (node,id,label) => {
   node.id = id;
   node.append(make('h2','',label));
  };
- head(acquisition,'Sources','Where to get it');
-
  for (const field of box.querySelectorAll('.pi-data')) {
   const label = field.querySelector('.pi-data-label')?.textContent.trim();
   const value = field.querySelector('.pi-data-value');
   if (quest && ['Bring','Items'].includes(label)) rows.set(label,value);
-  if (!quest && ['Dropped by','Sold by','Obtained by using'].includes(label)) {
-   rows.set(label,value);
-   acquisition.append(value);
-  }
   if (label === 'Map') {
    const more = make('span','');
    const map = value.querySelector('a');
@@ -248,7 +135,7 @@ function questDrops(block) {
  box.replaceWith(main);
  main.append(overview,card,body);
  main.prepend(...rendered.querySelectorAll('style'));
- mw.hook('wikipage.content').fire($(main));
+
  while (main.nextSibling) body.append(main.nextSibling);
  if (tool) {
   const game = make('section','game');
@@ -259,7 +146,7 @@ function questDrops(block) {
   if (guide) game.append(guide);
   body.prepend(game);
  }
- if (acquisition.children.length > 1) body.append(acquisition);
+
  if (!quest) {
   main.classList.add('item-article', layout);
   const game = body.querySelector('.game');
@@ -271,56 +158,12 @@ function questDrops(block) {
    if (guide) heading.append(guide);
    game.prepend(heading);
   }
-  acquisition.replaceChildren();
-  const sources = ['Sold by','Dropped by'].filter(key=>rows.has(key));
-  for (const key of sources) {
-   const vendors = key==='Sold by';
-   const content = rows.get(key);
-   if (content.querySelector('.item-more')) {
-    acquisition.append(catalogue(content,vendors,make,who=>
-     fragment(people[who.dataset.erenshorPage]).querySelector('.portrait')));
-    continue;
-   }
-   const list = make('ul','people');
-   for (const person of rows.get(key).querySelectorAll('.erenshor-link--character')) {
-    const name = person.dataset.erenshorPage;
-    const profile = fragment(people[name]);
-    const chance = person.nextSibling?.textContent.match(/\(([\d.]+%)\)/);
-    if (!vendors && !chance) throw Error('Missing drop chance for '+name);
-    list.append(personRow(profile.querySelector('.portrait'),person,profile.querySelector('.region'),chance?.[1]));
-   }
-   if (!vendors) rankSources(list);
-   if (!list.children.length) throw Error('Missing sources for '+title);
-   const heading = make('div','source-heading');
-   heading.append(make('h2','',vendors?'Vendors':'Dropped by'));
-   if (!vendors) heading.append(make('span','','Chance per kill'));
-   acquisition.append(heading,list);
+  if (acquisition?.children.length) {
+   if (layout==='guide-first') body.prepend(acquisition);
+   else body.append(acquisition);
   }
-  const other = rows.get('Obtained by using');
-  if (other) {
-   const heading = make('div','source-heading');
-   heading.append(make('h2','','From items'),make('span','','Chance per use'));
-   const list = make('ul','people');
-   for (const item of other.querySelectorAll('.erenshor-link--item')) {
-    const rate = item.nextSibling?.textContent.trim().match(/^\(([\d.]+%)\)$/);
-    if (!rate) throw Error('Review item source quantities');
-    const entry = make('li','person item-source');
-    const icon = item.querySelector('.erenshor-icon');
-    const slot = make('span','item-art');
-    icon.replaceWith(slot);
-    slot.append(icon);
-    entry.append(item,make('strong','rate',rate[1]));
-    list.append(entry);
-   }
-   if (!list.children.length) throw Error('No item sources');
-   rankSources(list);
-   acquisition.append(heading,list);
-  }
-  if (!acquisition.children.length) acquisition.remove();
-  else if (layout==='guide-first') body.prepend(acquisition);
-
-
  }
+ mw.hook('wikipage.content').fire($(main));
 
  if (note) {
   const section = fragment(note);

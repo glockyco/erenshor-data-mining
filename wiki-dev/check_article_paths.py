@@ -60,9 +60,10 @@ def run(browser, width):
         card = article.locator(".cp-card")
         assert card.count() == 1, title
         if article.locator(".cp-reading").count():
+            assert article.locator(".cp-item-card .cp-name").inner_text() == title
             assert article.locator(".item-tooltip").count() == 1
             if title == "The Mathers Note":
-                assert article.locator(".cp-source").count() == 1
+                assert article.locator(".cp-sources .source-line").count() == 1
         else:
             assert article.locator(".erenshor-quest-step").count() == 5
             assert article.locator(".cp-quest-card").count() == 1
@@ -75,7 +76,7 @@ def run(browser, width):
         outside = article.evaluate("""root => {
             const box = root.getBoundingClientRect();
             const nodes = root.querySelectorAll(
-                '.cp-card,.cp-source,.item-tooltip,aside,.pi-data,.pi-data-value,.erenshor-quest-step');
+                '.cp-card,.cp-sources .source-line,.item-tooltip,aside,.pi-data,.pi-data-value,.erenshor-quest-step');
             return Array.from(nodes).filter(node=>{
                 const r = node.getBoundingClientRect();
                 return r.width && (r.left < box.left-1 || r.right > box.right+1);

@@ -3,7 +3,8 @@
     "local_sha256": "f2683d50b4d370aaca9b74e44d6a935a403c9df65da998a96acb920703c999a5",
     "public_revision": 74001,
     "previous": [
-      "a391e3fc1b11f0e0ec49905872eef4afe9b1b9e884cbb8cfb3edfa2a30d2da95"
+      "a391e3fc1b11f0e0ec49905872eef4afe9b1b9e884cbb8cfb3edfa2a30d2da95",
+      "58ceb6246b285eaeefeb7ba407f0c7b65e8a84187be774a1313d54e8cf7244d5"
     ]
   },
   "Old Church Key": {

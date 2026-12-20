@@ -60,8 +60,7 @@ Read '''The Mathers Note''' in your inventory to start [[The Mathers' Demise]]. 
 |effect_special_descriptor=
 }}
 
-== Dropped by ==
-<div class="cp-source">[[File:The Corpse of Brice Mathers render.png|64px|link=|alt=]]<div>{{CharacterLink|stablekey=character:the corpse of brice mathers}}<small>[[Blacksalt Strand#The_Corpse_of_Brice_Mathers|Stone house on the coast of Blacksalt Strand]]</small></div><strong>{{Drop chance|item:gen - the mathers note|character:the corpse of brice mathers}}</strong></div>
+{{Item sources|stablekey=item:gen - the mathers note|location=[[Blacksalt Strand#The_Corpse_of_Brice_Mathers|Stone house on the coast of Blacksalt Strand]]}}
 
 == Finding Yarren ==
 [[Yarren Mathers]] spends his nights on the beach in [[Vitheo's Watch]]. [[The Mathers' Demise#Find_Yarren|Visit his tent at night]] and give him the letter for the {{ItemLink|Old Church Key}}.

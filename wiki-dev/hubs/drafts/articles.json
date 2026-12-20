@@ -86,6 +86,7 @@
     "note": "== Beyond the braziers ==\nAfter [[A Dying Wish, Part 3]], Fernalla gives you the gemstone for the Life Flame. In return, she asks you to [[A Dying Wish, Part 4|bring back]] the {{ItemLink|Memory of Vitheo}}.\n\nThe [[Apparition of Vitheo]] drops both the memory and the {{ItemLink|Inert Rune of Vitheo}}. Keep the rune for [[A Vithean Rune]]."
   },
   "Water": {
+    "unit": "bottles",
     "itemProfile": "stablekey=item:cons - water|type=[[Consumables|Consumable]]|starting=[[Classes|All classes]]",
     "kind": "Conditional sources",
     "compare": "sources",

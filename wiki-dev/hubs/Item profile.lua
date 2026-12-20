@@ -78,10 +78,10 @@ function p.card(frame)
 	field(facts, "Talk to", table.concat(dialog, "<br>"))
 	field(facts, "Starting item of", args.starting or table.concat(starts, ", "))
 	field(facts, "Used in", table.concat(required, "<br>"))
-	field(facts, "Component for", table.concat(ingredients, "<br>"))
+	field(facts, "Recipe", table.concat(ingredients, "<br>"))
 	if item.buyValue > 0 or (not item.playerCannotSell and item.sellValue > 0) then
-		facts:tag("div"):addClass("cp-sub"):wikitext("Trade")
-		local trade = facts:tag("div"):addClass("trade")
+		card:tag("div"):addClass("cp-sub"):wikitext("Trade")
+		local trade = card:tag("div"):addClass("trade")
 		if item.buyValue > 0 then
 			field(
 				trade,
@@ -98,8 +98,7 @@ function p.card(frame)
 		end
 	end
 	if auction then
-		facts
-			:tag("div")
+		card:tag("div")
 			:addClass("auction")
 			:wikitext("Simulated players may list this on the [[Auction House]].")
 	end
