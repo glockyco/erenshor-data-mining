@@ -11,9 +11,14 @@ from mirror_live import LIVE_API, _json_get
 LOCAL = "http://localhost:8088/api.php"
 
 
-def inventory(url):
+DEFAULT_NAMESPACES = (0, 14, 6)
+# Project, interface, templates, help and Scribunto support the reader pages.
+RELEASE_NAMESPACES = (*DEFAULT_NAMESPACES, 4, 8, 10, 12, 828)
+
+
+def inventory(url, namespaces=DEFAULT_NAMESPACES):
     rows = {}
-    for namespace in (0, 14, 6):
+    for namespace in namespaces:
         params = {
             "action": "query",
             "formatversion": "2",
@@ -27,7 +32,13 @@ def inventory(url):
             for attempt in range(4):
                 try:
                     data = _json_get(url, params)
-                    pages = data["query"]["pages"]
+                    if "warnings" in data or "error" in data:
+                        raise ValueError(
+                            f"Incomplete namespace {namespace}: {data.get('warnings') or data.get('error')}"
+                        )
+                    pages = data.get("query", {}).get("pages", [])
+                    if not pages and "batchcomplete" not in data:
+                        raise ValueError(f"Invalid query response for namespace {namespace}")
                     break
                 except (OSError, KeyError, ValueError):
                     if attempt == 3:
@@ -84,8 +95,10 @@ def compare(public, local):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--release", action="store_true", help="Include shared wiki code and project pages")
     args = parser.parse_args()
-    rows = compare(inventory(LIVE_API), inventory(LOCAL))
+    namespaces = RELEASE_NAMESPACES if args.release else DEFAULT_NAMESPACES
+    rows = compare(inventory(LIVE_API, namespaces), inventory(LOCAL, namespaces))
     with args.output.open("x") as f:
         json.dump(rows, f, indent=2)
     print(Counter(r["status"] for r in rows.values()))

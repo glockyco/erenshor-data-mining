@@ -15,6 +15,16 @@ class MirrorAuditTests(unittest.TestCase):
             unsupported({"File:A.PNG": {"name": "A.PNG"}, "File:B.svg": {"name": "B.svg"}}), ["File:B.svg"]
         )
 
+    @patch("mirror_audit.uploads", return_value={})
+    @patch("mirror_audit._json_get")
+    def test_release_includes_code_after_empty_help_namespace(self, get, uploads):
+        get.side_effect = [
+            {"batchcomplete": True},
+            {"query": {"pages": [{"title": "Module:Example", "revisions": [{"sha1": "a"}]}]}},
+        ]
+        self.assertIn("Module:Example", inventory("test", (12, 828)))
+        self.assertEqual([c.args[1]["gapnamespace"] for c in get.call_args_list], ["12", "828"])
+
     def test_conflicts_and_local_work(self):
         page = {"sha1": "a", "file": None}
         other = {"sha1": "b", "file": None}
