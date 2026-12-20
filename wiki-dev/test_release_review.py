@@ -5,12 +5,20 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from release_access import inspect_page, targets
+from release_access import cascade_holds, inspect_page, targets
 from release_review import media, resolve_files, texts, verified_export
 from release_sources import verify
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_cascading_protection_distinguishes_session_rights(self):
+        records = {
+            name: {"blocked": ["edit"], "protection": [{"type": "edit", **attrs}]}
+            for name, attrs in [("Home", {"cascade": True}), ("Style", {"source": "Home"}), ("Other", {})]
+        }
+        self.assertEqual(cascade_holds(records, {"editprotected"}), ["Home", "Style"])
+        self.assertEqual(cascade_holds(records, {"protect"}), [])
+
     def test_access_review_covers_only_proposed_writes_and_new_title_rollback(self):
         groups = targets(
             {

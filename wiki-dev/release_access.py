@@ -37,6 +37,17 @@ def inspect_page(page, base, rollback):
     return [action for action in required if page["actions"].get(action) is not True]
 
 
+def cascade_holds(results, rights):
+    if "protect" in rights:
+        return []
+    return [
+        title
+        for title, record in results.items()
+        if "edit" in record["blocked"]
+        and any(rule["type"] == "edit" and (rule.get("cascade") or rule.get("source")) for rule in record["protection"])
+    ]
+
+
 def check(client, user, titles, rollback):
     names = sorted(titles)
     results = {}
@@ -72,7 +83,8 @@ def main():
     if config.api_url != LIVE_API:
         raise ValueError("Expected the public Erenshor wiki")
     results = {}
-    for role, group in targets(json.loads(args.review.read_text())).items():
+    groups = targets(json.loads(args.review.read_text()))
+    for role, group in groups.items():
         username = getattr(config, role + "_username")
         password = getattr(config, role + "_password")
         if not username or not password:
@@ -80,12 +92,21 @@ def main():
         client = MediaWikiClient(api_url=LIVE_API, bot_username=username, bot_password=password)
         try:
             client.login()
-            results[role] = check(client, username.partition("@")[0], group, role == "administrator")
+            user = username.partition("@")[0]
+            results[role] = check(client, user, group, role == "administrator")
+            # A sysop account can have narrower bot-password grants than its browser session.
+            if role == "administrator":
+                failed = {t: groups["bot"][t] for t, v in results["bot"].items() if "edit" in v["blocked"]}
+                if failed:
+                    results["administrator_edit_check"] = check(client, user, failed, False)
+                    rights = client.get_current_user_rights(assertion="user", assert_user=user)
+                    for title in cascade_holds(results["administrator_edit_check"], rights):
+                        print(f"{title} has cascading protection and the administrator API session lacks protect")
         finally:
             client.close()
     with args.output.open("x") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
-    blocked = [t for group in results.values() for t, v in group.items() if v["blocked"]]
+    blocked = [t for role in groups for t, v in results[role].items() if v["blocked"]]
     if blocked:
         raise SystemExit("Check access or revisions for " + ", ".join(blocked))
 
