@@ -110,3 +110,19 @@
 .cp-areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); gap:1em; margin:1em 0; }
 .cp-area { position:relative; border:1px solid #816933; margin-bottom:.35em; }
 .cp-area > .cp-pin { width:2%; height:2%; border-width:1px; box-shadow:0 0 0 1px #171816; }
+
+@media (max-width: 560px) {
+ .cp-profile .cp-shop table.cp-unlocks,
+ .cp-shop .cp-unlocks > thead,.cp-shop .cp-unlocks > tbody { display:block; }
+ .cp-shop .cp-unlocks tr {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) 6.4em;
+  border-bottom:1px solid #554d3e;
+ }
+ .cp-profile .cp-shop table.cp-unlocks tr > :last-child { width:auto; grid-column:3; grid-row:1; }
+ .cp-profile .cp-shop table.cp-unlocks tr > td { border:0; }
+ .cp-shop .cp-unlocks td:first-child { grid-column:1/3; grid-row:1; }
+ .cp-profile .cp-shop table.cp-unlocks td:nth-child(2) {
+  grid-column:1/-1; grid-row:2; color:#d4cfc3; font-size:.94em;
+  padding:.05em .3em .6em calc(24px + .73em);
+ }
+}

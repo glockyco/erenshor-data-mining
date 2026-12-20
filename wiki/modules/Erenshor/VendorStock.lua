@@ -103,7 +103,8 @@ local function stockTable(rows, profile)
 	if conditions then
 		header = header .. (profile and " !! Unlock" or " !! Unlock condition")
 	end
-	local out = { '{| class="wikitable sortable"' }
+	local class = profile and conditions and "wikitable sortable cp-unlocks" or "wikitable sortable"
+	local out = { '{| class="' .. class .. '"' }
 	if profile then
 		header = header .. " !! Gold"
 	else

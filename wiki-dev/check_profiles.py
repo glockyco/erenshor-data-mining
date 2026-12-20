@@ -132,6 +132,33 @@ def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> N
     if title in ("Alyssia Fearnon", "Captain Kilkay", "Breena Carpenter"):
         lines = root.locator(".cp-quote").all_text_contents()
         assert lines and all(s.strip() for s in lines)
+    if title == "The Abomination":
+        recipes = root.locator(".cp-braziers")
+        expect(recipes.locator("th")).to_have_text(["The Life Flame", "The Dark Flame"])
+        expect(recipes.locator("img")).to_have_count(9)
+        expect(recipes).to_contain_text("Blight Crystals ×2")
+        for cell in recipes.locator("td").all():
+            icons = cell.locator(".erenshor-icon").evaluate_all("aa=>aa.map(i=>i.getBoundingClientRect().left)")
+            assert max(icons) - min(icons) < 1
+    if title == "Lucian Revald":
+        prompt = root.locator(".cp-label .cp-keyword").first
+        expect(prompt).to_have_text("[Hawthorne]")
+        expect(prompt).to_have_css("color", "rgb(22, 236, 0)")
+        expect(root.locator(".cp-label").first).not_to_have_css("color", "rgb(22, 236, 0)")
+    if title == "Joan Jetty":
+        harmony = root.locator(".cp-shop td:first-child").filter(has_text="Chord: Elemental Harmony")
+        assert harmony.locator(".erenshor-link > a").evaluate(
+            "a=>a.offsetHeight<=parseFloat(getComputedStyle(a).lineHeight)+1"
+        )
+    if title in {"Breena Carpenter", "Summoned: Pocket Vendor"}:
+        page.set_viewport_size({"width": 320, "height": 920})
+        shop = root.locator(".cp-shop")
+        shop.locator("th").nth(1).click()
+        row = shop.locator("tbody tr").first
+        assert row.evaluate(
+            """r=>r.cells[1].getBoundingClientRect().top>=r.cells[0].getBoundingClientRect().bottom-1"""
+        )
+        assert row.evaluate("r=>r.scrollWidth<=r.clientWidth+1")
     if title == "Captain Kilkay":
         expect(root.locator(".cp-start").first).to_contain_text("Sivakayans in Port Azure")
     if title == "Sylvan Giant":

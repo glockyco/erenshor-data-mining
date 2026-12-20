@@ -44,6 +44,13 @@ Use the same infobox shell, typography, table conventions and section names. Use
 
 A map thumbnail earns space when it helps orient the reader. Use the same north-up projection as the zone, test the pin against the full map and label the destination. Do not select an arbitrary point for multi-zone characters. On short articles let the text and loot continue beside the infobox to avoid a gap below the location section. Check the image at actual size for blocked paths and repeat photography.
 
+## Readability checks
+
+- Match NPCDialogManager.cs for typed prompts. Use brackets and green `#16EC00`. Collapse case variants within one response because the game lowercases both strings. Keep greetings, class conditions and hand-ins visually distinct.
+- Give icons a fixed slot so long ability and vendor names wrap under their text. Check the slot edge when comparing alignment. Some source artwork is narrower than its frame.
+- Let Gold claim only the space needed for the price. On narrow screens show each unlock under its item and keep all three sort controls. Check both Joan Jetty and the furniture vendors.
+- Use linked quest names as column headings for the two braziers. Separate recipes from ingredients and put quantities after item names. Check the material counts with `check_profile_evidence.py`.
+
 ## Ownership and sources
 
 | Source | Generate or derive | Editor review |
