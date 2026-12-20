@@ -218,12 +218,17 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
             elif title == LANDMARKS:
                 new = landmark_template()
             elif title in PASSAGES:
-                before, after = PASSAGES[title]["before"], PASSAGES[title]["after"]
+                passage = PASSAGES[title]
+                after = passage["after"]
                 if old and old.count(after) == 1:
                     continue
-                if not old or old.count(before) != 1:
+                candidates = [passage["before"]]
+                if "previous" in passage:
+                    candidates.append(passage["previous"])
+                matches = [text for text in candidates if old and text in old]
+                if not old or len(matches) != 1 or old.count(matches[0]) != 1 or after in old:
                     raise ValueError(f"Review the current passage on {title} before preparing a preview")
-                new = old.replace(before, after)
+                new = old.replace(matches[0], after)
             elif title in REDIRECTS:
                 new = f"#REDIRECT [[{REDIRECTS[title]}]]"
             elif title == EXPLORER:
