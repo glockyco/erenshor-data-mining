@@ -1,14 +1,14 @@
 # Reader experience rollout
 
-See the [full release review](full-release.md) for current scope, evidence, access checks and remaining publication holds.
+See the [full release review](full-release.md) for published scope, live checks, recovery records and exclusions.
 
 Journal verified against Steam public build 27450925. Earlier article reviews used 27322019. The [review history](review-history.md) records earlier counts, migration decisions and rollback exercises. Keep the [release checklist](README.md#before-any-live-rollout) separate from local acceptance.
 
 ## Full wiki release
 
-The [combined deployment workflow](release-operations.md) now uses one ordered bundle and separate journals per origin. The [full release review](full-release.md) tracks rehearsal evidence. Three integrated cycles restored all 356 targets. The final run verified 166 older articles both at the component boundary and after the full rollout. Preserve these checks when revising the sequence. The read-only hosted plan matched all 356 targets. Keep the two protected homepage changes on the browser route. Check the build, public revisions, permissions, source hashes and release lock again before any approved rollout. Keep all existing hosted media and the local artwork refresh.
+All eight batches were published on 20–21 December 2026. The [live release log](full-release.md#hosted-rollout) records the verified changes, including the two protected browser saves, the host-specific style corrections and remaining cache checks. Use the [deployment workflow](release-operations.md) with a new comparison and separate journals for future updates. Keep the three original rollback exercises as historical evidence.
 
-The approved release covers the whole body of saved work. The earlier Journal-only boundary now describes a rehearsal component. Use one release review with ordered, reversible changes. The owner authorized supervised publication of this candidate on 20 December 2026. Verify each batch before advancing and record results in the full release review.
+The release covers saved pages and reviewed media. The earlier Journal-only boundary and private candidates below are historical. The two Mathers quests use the new article design. Other quest and item designs remain pilots unless explicitly listed in the published scope. Preserve the following checks for future releases.
 
 1. Compare articles, project pages, help, categories, files, templates, modules and interface pages using `mirror_audit.py --release`. Keep contributor revisions, redirects and media credits. Exclude local infrastructure, review galleries and experiments from public edits. Keep Bellwain unchanged.
 2. Reconcile generated data and shared templates, links, maps, tooltips, navigation and gadget registrations. Check consumers on older articles too. Review the homepage, sidebar, classes, item index, contributor resources, Journal, Explorer, people and faction directories, mechanics and service pages, twelve illustrated zones, character profiles and connected Mathers articles. Account separately for draft-only item and quest designs.
@@ -59,7 +59,7 @@ Run `python wiki-dev/journal_baseline.py NEW_REPORT.json` with wiki-dev running.
 
 ## Decisions for the next pass
 
-1. Finish the Journal media review first. Track a decision, attribution and evidence per file. Test the smallest useful candidate with the public assets retained wherever possible. Hold publication until the host checks and rollback pass.
+1. Follow up on returning readers after the hosted startup cache expires. Check both file link formats and the default skin on a phone. Keep existing media and attribution intact. Review The King and Aquilimar Guild as separate editorial gaps.
 2. Extend the sandboxed key refresh to a full export change on the connected Mathers route. Change a generated fact and a hand-written direction independently. Check both survive together, a conflicting edit stops the update, and reversal preserves contributor text. Check the original game tooltip and the new card against the same export.
 3. Review the walkthrough selection policy with The Life Flame and the multi-outcome and collection examples. A nearby quest source and the highest global rate can answer different questions. Keep the route context and a link to the complete item list. Audit item uses in both directions before generating them.
 4. Resume wider coverage after these checks. Prioritize routes readers already follow into unfinished pages. Record map exceptions, alternate phases, encounter evidence and unmatched links in the existing queues.

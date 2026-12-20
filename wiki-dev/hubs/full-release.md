@@ -1,12 +1,12 @@
 # Full wiki release review
 
-The owner approved supervised publication of the rehearsed candidate on 20 December 2026. Record batch verification here. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
+The owner approved supervised publication of the rehearsed candidate on 20 December 2026. All eight batches were saved by 21 December 2026. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
 
 See [release operations](release-operations.md) for the frozen bundle, read-only production plan, private integrated rehearsal, recovery and browser checkpoints. The older text-only rehearsal is useful for focused debugging.
 
 ## Hosted rollout
 
-Use the ordered candidate recorded under integrated acceptance. The private hosted journal is authoritative for individual receipts, interruptions and recovery. Preserve all protection settings.
+For recovery use the final hosted signature at the article gate below, not the earlier rehearsal signatures. The private hosted journal is authoritative for individual receipts, interruptions and recovery. Preserve all protection settings.
 
 - Preflight on 20 December matched Steam public build 27450925, the extracted build and the clean database. The inventory, release review, file evidence and access report matched rehearsal. The two protected browser checkpoints remain in the homepage batch.
 - The host throttled verification after the Bonepits terrain upload. Checked its sole file version, binary, credit text and uploader. Reconciled revision 78209 before resuming the media batch. Use the paced release client and keep writes single-attempt.
@@ -21,7 +21,9 @@ Use the ordered candidate recorded under integrated acceptance. The private host
 - Batch 6 passed. Checked all 17 hosted parses and six anonymous pages. Rechecked 14 links after Enemy mechanics was created. At desktop and 390 px, verified Journal search (201 listings, three Mathers results), A Way To Erenshor rewards and Explorer (48 zones, 41 mapped, two settlements, four portals). Restored the prior map preference. Default English in a returning browser still had the previous registry. Checked fresh English (UK) startup and the default public registry separately.
 - Batch 7 passed. Verified the protected stylesheet 45138 to 78542 and Erenshor Wiki 71787 to 78543 under WoWMuch, in that order. Matched both SHA-256 values before preview and both saved sources, authors and parents afterwards. MediaWiki flagged the custom h1. The homepage suppresses the default title and renders one visible h1. Checked the signed-out revision, desktop preview, artwork, links and 390 px layout. Protection remains in place.
 
-## Reviewed scope and remaining holds
+- Batch 8 saved MediaWiki:Sidebar from 45405 to 78544. Verified all 356 targets with zero pending operations. The first signed-out homepage response still contained the previous navigation. Verify anonymous traffic after refresh.
+
+## Reviewed scope and exclusions
 
 The 20 December review used Steam build 27450925. The local refresh changed 15 data modules. The second pass found no differences across 599 generated modules. Retain the previous snapshot until rollback has been exercised.
 
