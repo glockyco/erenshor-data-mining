@@ -68,3 +68,13 @@ Update the status after each local review. A saved pilot is a test case. Product
 - [ ] Photograph the Pocket Vendor in a genuinely furnished room. Check both sets and the five extra offers. Keep the placement explanation instead of a fixed map pin.
 - [ ] Check the pale Soluna arena terrain and overlapping points at phone size. Confirm patrols and elevation before extending the projection. Double-check variant hostility in play.
 - [ ] Continue the individual lore and combat review. Prioritize conditional loot, shared spawns and useful return paths over generic directory backlinks. Check the key and church route from The Mathers' Demise. Keep the raid, ownership and recovery work above open until independently verified.
+
+## From pilots to connected articles
+
+Work in dependency order. A successful preview does not authorize publication.
+
+1. **Finish character reading paths.** Check single-word headings, counts and icons at 320px in Chromium and WebKit. Preserve zone context when opening spawn maps. Review dense pins, pale terrain, loot grouping, ability effects, Pocket Vendor placement photography and Soluna in play. Keep unresolved encounter cases above.
+2. **Protect authorship.** Separate reusable game facts from editorial decisions and prose. Integrate with managed generation, test independent contributor edits, stale data and rollback. Document shared components and test relationship lookups with actual journeys through quests, vendors, drops, abilities, crafting and factions.
+3. **Review a connected batch.** Start in Fernalla’s Revival Plains. Follow the giant to related creatures, quests, blood, wax and faction context. Continue through Vitheo’s Watch and the Elderstone Mines. Check environmental photos, floors, access, return trips and phase changes. Keep the revision holds above.
+4. **Draft quest and item articles.** Audit simple and branching quests, hidden starts, chain navigation, hand-ins and raid access. Compare equipment, materials, keys, books and acquisition paths in visual drafts before implementing. Leave contributor equipment guides alone.
+5. **Rehearse release.** Refresh the mirror comparison, reconcile credits and local edits, test clean installation and recovery on a disposable clone, signed-in editing, anonymous reading, host limits, performance and small reversible batches. Live changes require a separate decision.
