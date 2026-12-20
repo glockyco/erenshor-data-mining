@@ -2,7 +2,7 @@
 
 Build 27322019 has 48 scenes across 44 articles. See [reviewed stops](reviewed-stops.json) for the twelve pilots. These 36 remaining scenes include 153 boss placements. Run `python wiki-dev/check_zone_coverage.py --inventory` after a build or batch and reconcile by scene. Keep shared articles together.
 
-The first scouting run produced 170 frames across six scenes. Numbers below identify original local frames before duplicate approaches were grouped. They are review notes only. Recheck the camera plan when recapturing. Start with Vitheo’s Watch, Fernalla’s Revival Plains and the Elderstone Mines after the [open checks](roadmap.md). A blank review means scouting is pending.
+The first scouting run produced 170 frames across six scenes. Numbers below identify original local frames before duplicate approaches were grouped. They are review notes only. Recheck the camera plan when recapturing. Start with Fernalla’s Revival Plains, Vitheo’s Watch and the Elderstone Mines after the [open checks](roadmap.md). See [the connected review](connected-review.md) for the next three zones. A blank review means scouting is pending.
 
 | Scene | Article | Bosses | Review |
 | --- | --- | ---: | --- |
