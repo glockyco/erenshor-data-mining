@@ -1,0 +1,12 @@
+'''A Skeleton Soldier''' is an undead enemy found in three zones. The soldiers in [[The Bonepits]] can drop the {{ItemLink|Skeleton Eye}} that [[Alyssia Fearnon]] needs for [[A Skeleton Eye for Alyssia Fearnon|her spell]].
+
+== Locations ==
+{| class="wikitable"
+! Zone !! Respawn !! Spawn chance
+|-
+| [[Faerie's Brake]] || 5 minutes || 67%
+|-
+| [[The Bonepits]] || 3 minutes || 33–100%
+|-
+| [[Vitheo's Watch]] || 4–6 minutes || 33–100%
+|}

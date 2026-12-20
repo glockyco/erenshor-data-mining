@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import character_profiles as profiles
 import httpx
 import standing
 from check_quest_areas import validate as validate_quest_areas
@@ -189,8 +190,10 @@ def save(path: Path, state: dict[str, Any]) -> None:
     temp.replace(path)
 
 
-def run(client: httpx.Client, path: Path, mode: str) -> None:
+def run(client: httpx.Client, path: Path, mode: str, *, characters: bool = False) -> None:
     titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, *REDIRECTS, DEFINITION]
+    if characters:
+        titles = [*profiles.FILES, DEFINITION, *profiles.REVIEW]
     pages = []
     for start in range(0, len(titles), 50):
         pages.extend(
@@ -211,13 +214,24 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
         for title in titles:
             rev = revisions[title]
             old = rev.get("slots", {}).get("main", {}).get("content")
-            if title == standing.DATA:
+            if characters:
+                if title == DEFINITION:
+                    new = profiles.registration(old or "")
+                elif title in profiles.FILES:
+                    new = profiles.FILES[title].read_text()
+                elif old and "{{Character profile\n" in old:
+                    continue
+                else:
+                    new = profiles.article(title, old or "")
+            elif title == standing.DATA:
                 new = module_text(standing.load(ROOT / "variants/main/erenshor-main.sqlite"))
             elif title in standing.ARTICLES:
                 new = standing.article(old)
             elif title == LANDMARKS:
                 new = landmark_template()
             elif title in PASSAGES:
+                if title in profiles.REVIEW and old and "{{Character profile\n" in old:
+                    continue
                 passage = PASSAGES[title]
                 after = passage["after"]
                 if old and old.count(after) == 1:
@@ -243,6 +257,8 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
     state = json.loads(path.read_text())
     if state["origin"] != str(client.base_url):
         raise ValueError("This plan belongs to another wiki-dev instance")
+    if not set(state["changes"]).issubset(titles):
+        raise ValueError("Snapshot does not match the selected preview")
     undo = mode == "rollback"
     todo = {}
     for title, change in state["changes"].items():
@@ -254,7 +270,7 @@ def run(client: httpx.Client, path: Path, mode: str) -> None:
         todo[title] = change
     if not todo:
         return
-    if not undo:
+    if not undo and not characters:
 
         def candidate(title: str) -> str:
             if title in todo:
@@ -293,6 +309,7 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=("plan", "apply", "rollback"))
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", type=int, default=8088)
+    parser.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
     args = parser.parse_args()
     with httpx.Client(base_url=f"http://localhost:{args.port}", trust_env=False, timeout=60) as client:
-        run(client, args.snapshot, args.mode)
+        run(client, args.snapshot, args.mode, characters=args.characters)

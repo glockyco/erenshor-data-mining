@@ -1,0 +1,31 @@
+The '''Sylvan Giant''' is a wandering elite found in [[Fernalla's Revival Plains]] and [[Silkengrass Meadowlands]]. It attacks nearby wildlife as well as players. A fight in the distance can give away its position.
+
+== Locations ==
+{| class="wikitable"
+! Zone !! Points !! Chance per point !! Respawn
+|-
+| [[Fernalla's Revival Plains]] || 13 || 1% || 5 min
+|-
+| [[Silkengrass Meadowlands]] || 1 || 25% || 4 min
+|}
+
+In '''Silkengrass''', check the shrine near [[Edgar Taether]]. [[Silk Cobra|A Silk Cobra]] or a [[Kodiak]] can appear in the giant’s place (37.5% each). The giant can wander away from the shrine.
+
+In '''Fernalla’s Revival Plains''', search the west side for a grey-bearded figure in a horned helmet, sash and green and brown kilt. The giant shares spawn points with [[A Brown Bear Cub|brown bear cubs]], [[A Brown Bear|brown bears]], [[Spectral Bear|spectral bears]] and [[Dryad Spirit|dryad spirits]]. Clearing those creatures gives the giant another chance to appear when they respawn. Several giants can be alive at once.
+
+[[Spectre|Spectres]] sometimes kill a giant before you reach it. You can still loot the corpse even if you missed the fight and earned no experience.
+
+== Combat ==
+Both spells hinder movement. Give yourself room to fight away from other enemies. Players have reported tanking the giant well below its level with a well-equipped [[Paladin]].
+
+== Abilities ==
+{| class="wikitable"
+! Ability !! Effect
+|-
+| {{AbilityLink|Biting Vines}} || Slows the target and deals damage over time.
+|-
+| {{AbilityLink|Tangle}} || Briefly holds the target in place.
+|}
+
+== Crafting ==
+{{ItemLink|Sylvan Giant's Blood}} is an ingredient in {{ItemLink|Nighthollow Wax}}, used in making the [[Nighthollow Candle]].

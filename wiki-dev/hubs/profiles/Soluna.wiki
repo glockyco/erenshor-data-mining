@@ -1,0 +1,32 @@
+'''Soluna''' is the final boss of [[Soluna's Celestial Plane]]. The Order of [[Paladin|Paladins]] traces its arrival in Erenshor to her landing on the northern coast, at what is now [[Soluna's Landing]].
+
+== Raid strategy ==
+Players have compared this fight to [[Vitheo the Tactician]]. It’s a step up from the earlier encounters in the plane. For group assignments and equipment, see [[Class Roles in the Planar March Raid]] and [[Distributing Gear in the Planar March Raid]].
+
+The [[Forming Constellation|Forming Constellations]] from the [[Zenith]] and [[Nadir]] encounters return here, this time from four directions. Try setting two groups to '''Get Adds'''. [[Arcanist|Arcanists]] and [[Stormcaller|Stormcallers]] spend less time running between targets. If a group falls behind, pick off a constellation yourself.
+
+Soluna periodically knocks players away. Magic resistance gives you a chance to resist the push. Close the gap again if you land outside melee range. Watch the raid’s health during her meteor showers.
+
+== Encounter phases ==
+{| class="wikitable"
+! Soluna’s HP !! What to watch for
+|-
+| Above 80% || Destroy each Forming Constellation before it turns into a bear, cobra, warrior or wolf. You have about 12–17 seconds.
+|-
+| Below 75% || Switch the raid to the [[Azynthian Corruptor]]. Each time a [[Growing Void]] appears, kill it before going back to the Corruptor.
+|-
+| Below 60% || Constellations return. Keep the assigned groups on them.
+|-
+| Below 50% || A second Corruptor appears. Deal with the Voids as before.
+|-
+| Below 40% || Constellation waves come faster. Switch back to Soluna between waves.
+|-
+| Below 10% || Soluna can summon [[Azynthian Shadow|Azynthian Shadows]] until she falls below 4% health. If your raid can finish her quickly, focus on her and clear the shadows afterward.
+|}
+
+<div class="mw-collapsible mw-collapsed"><strong>After the fight · Story spoilers</strong><div class="mw-collapsible-content">Speak to the [[Spirit of Soluna]] in the plane to continue the story.</div></div>
+
+== The celestial goddess ==
+Soluna draws power from the sun, the moon and other celestial bodies. Said to be as old as the universe, she is described as leaping from star to star.
+
+One account holds that she came to guide the people of Erenshor after the disappearance of [[Brax, God of Elements|Brax]]. Why she left Amarion so soon and what became of the first Paladins remain open questions. Their trail leads back to [[Soluna's Landing]].

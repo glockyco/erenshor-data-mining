@@ -1,0 +1,14 @@
+'''Alyssia Fearnon''' sells spell scrolls and armor in the [[Hidden Hills#Settlement|Hidden Hills settlement]]. She’s working on a new spell and needs a {{ItemLink|Skeleton Eye}} from [[The Bonepits]].
+
+== Quest ==
+Say '''favor''' to start [[A Skeleton Eye for Alyssia Fearnon]]. Only [[Druid|Druids]] get the friendly greeting, but Alyssia accepts the eye from any class.
+
+Each turn-in earns 155 XP and a {{ItemLink|Bonestudded Belt}}. You gain one point with [[Fernalla's Children#Standing|Fernalla’s Children]] and lose one with [[The Children of Sivakaya#Standing|the Children of Sivakaya]].
+
+== Items sold ==
+{{Vendor stock}}
+
+== Dialogue ==
+{{#invoke:Erenshor/Character profile|dialogue|character:alyssa fearnon}}
+<div class="cp-label">Giving Alyssia a Skeleton Eye</div>
+<div class="cp-quote">Wonderful! Thank you! I can use this to create a new spell I think. As a thanks, take this belt - you can put it to good use or just sell it if you like.</div>
