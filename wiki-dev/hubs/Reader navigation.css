@@ -122,6 +122,9 @@
 .jr .jr-next,.jr .jr-unlock,.jr .jr-pay {font-size:.92em;color:#d2cec5;}
 .jr .jr-pay {display:block;margin-top:.14em;}
 .jr .jr-label {display:none;}
+.jr .jr-component {display:block;margin-top:.18em;}
+.jr .jr-bundle {display:block;margin-bottom:.3em;}
+.jr .jr-bundle:last-child {margin-bottom:0;}
 .jr .jr-tools input[type="search"] {flex-basis:18em;}
 @media (max-width:950px) {
  .jr .jr-columns {display:none;}

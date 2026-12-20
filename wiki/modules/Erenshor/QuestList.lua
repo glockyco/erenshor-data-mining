@@ -479,10 +479,17 @@ local function journalItems(rows, variant)
 			(slot.count > 1 and slot.count .. " × " or "") .. entity("item", slot.item, true)
 		)
 	end
-	return table.concat(text, ", ")
+	if #text <= 1 then
+		return text[1] or "", false
+	end
+	local bundle = mw.html.create("span"):addClass("jr-bundle")
+	for _, item in ipairs(text) do
+		bundle:tag("span"):addClass("jr-component"):wikitext(item)
+	end
+	return tostring(bundle), true
 end
 
-local function actionText(route, items)
+local function actionText(route, items, multiple)
 	if route.method == "scripted" then
 		local note = (route.note or "Triggered by an event"):gsub("^[%w_]+%.cs %- ", "")
 		return Format.escape(note:gsub("^%l", string.upper))
@@ -503,6 +510,9 @@ local function actionText(route, items)
 	local target = entity(route.sourceKind, route.source, true)
 	if route.method ~= "item_turnin" then
 		return (verbs[route.method] or "") .. target
+	end
+	if multiple then
+		return "Bring to " .. target .. items
 	end
 	if items ~= "" then
 		return "Bring " .. items .. " to " .. target
@@ -654,7 +664,7 @@ local function journalRow(parent, entry, data, following)
 		if variant.type == "variant" then
 			local actions = uniqueRoutes(rows, "acquisition", variant.variant)
 			local finishes = uniqueRoutes(rows, "completion", variant.variant)
-			local items = journalItems(rows, variant)
+			local items, multiple = journalItems(rows, variant)
 			local shown = false
 			if variant.unlocksItem then
 				append(unlocks, entity("item", variant.unlocksItem, true))
@@ -673,7 +683,7 @@ local function journalRow(parent, entry, data, following)
 						art:addClass("jr-face")
 					end
 				end
-				append(starts, actionText(r, items))
+				append(starts, actionText(r, items, multiple))
 			end
 			for _, r in ipairs(finishes) do
 				if r.method == "item_turnin" then
@@ -710,7 +720,7 @@ local function journalRow(parent, entry, data, following)
 	if #outcomes > 1 then
 		for i, v in ipairs(outcomes) do
 			if v == "—" then
-				outcomes[i] = "No XP, gold or items"
+				outcomes[i] = i == 1 and "No XP, gold or items" or "no XP, gold or items"
 			end
 		end
 	end
@@ -726,16 +736,17 @@ local function journalRow(parent, entry, data, following)
 		for _, id in ipairs(following) do
 			table.insert(links, Link.render({ kind = "quest", stablekey = id }))
 		end
-		info:tag("div")
-			:addClass("jr-next")
-			:wikitext("Can start → " .. table.concat(links, " or "))
+		info:tag("div"):addClass("jr-next"):wikitext("May lead to " .. table.concat(links, " or "))
 	end
 	local hasReward = #outcomes > 0 and outcomes[1] ~= "—"
 	if hasReward or #unlocks > 0 then
 		local benefits = row:tag("div"):addClass("jr-benefits")
 		benefits:tag("span"):addClass("jr-label"):wikitext("Rewards")
 		if hasReward then
-			benefits:tag("div"):addClass("jr-reward"):wikitext(table.concat(outcomes, "<br>or "))
+			local reward = benefits:tag("div"):addClass("jr-reward")
+			for i, outcome in ipairs(outcomes) do
+				reward:tag("div"):wikitext((i > 1 and "or " or "") .. outcome)
+			end
 		end
 		if #unlocks > 0 then
 			row:attr("data-unlock", "yes")
