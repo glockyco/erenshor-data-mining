@@ -79,6 +79,21 @@ def main():
                 stage.locator(".jr-tools input[type=search]").fill("bear meat")
                 stage.locator(".jr-broaden").click()
                 expect(stage.locator(".jr-row:visible").first).to_contain_text("Bear Meat for Fredrick")
+                search = stage.locator(".jr-tools input[type=search]")
+                search.fill("Mathers")
+                search.press("Escape")
+                stage.locator(".jr-name:visible").get_by_role("link", name="The Mathers' Demise", exact=True).click()
+                back = stage.locator(".detail-parent a")
+                expect(back).to_have_text("← All quests")
+                expect(stage.locator(".mw-broken-media,.error")).to_have_count(0)
+                back.click()
+                search.fill("braided belt")
+                search.press("Escape")
+                # The icon wrapper uses display:contents. Test the actual keyboard target.
+                belt = stage.locator('.jr-row:visible .jr-reward a[title="Braided Belt"]:not(:has(img))').first
+                belt.focus()
+                expect(belt).to_be_focused()
+                expect(stage.locator("#erenshor-tooltip[data-state=ready]")).to_be_visible(timeout=12000)
             else:
                 expect(stage.locator(".jr-reward a[title='Braided Belt']").first).to_be_visible()
                 expect(stage.locator("#List_of_Quests")).to_have_count(1)
