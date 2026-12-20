@@ -8,15 +8,23 @@ Build 27322019, wiki-dev only. Run the scripts below from the repository root in
 - Each of the 15 area maps preserves the character selection and passes the camera for its own terrain crop. The main link keeps the complete selection. Checks compare all 307 projected sites with the saved links. Verify the deployed external client separately, including the sidebar, zoom limits and returning to the wiki.
 - On a 320px screen the 87-site Faerie’s Brake map had 57 pins touching another pin. After reducing the diameter, 37 still overlap. Preserve exact coordinates. Use the count beside each zone and open the interactive map for detail. Soluna’s locator now includes the junction west of the platform. Check actual traversal in game.
 - Run `python wiki-dev/check_article_paths.py` against the seeded local wiki. The six paths use visible article links on Chromium desktop and WebKit phone. They cover the giant through the candle, Tangle’s collapsed caster list, vendor stock and standing, player housing, Brice’s note and a summoning recipe. Continue with reciprocal links for quest branches, triggered summons and characters who change faction.
-- Tangle’s charge is 75 ticks, or 1.25 seconds. The generator now rounds to 1.3 like the tooltip. Rebuild and compare affected ability pages before releasing. Existing saved ability text does not change until regenerated.
+- Tangle’s charge is 75 ticks, or 1.25 seconds. The generator now rounds to 1.3 like the tooltip. Checked the complete set of generated spells. Refreshed only the cast time on Tangle, Envenomed Arrow, Sever, Blessed Quiver, Ionize, Static Invocation, Synchrotron Burst, Targeted Gust and Targeted Windstorm in wiki-dev. Verified each saved ability and tooltip agree.
 
 ## Authorship and release
 
 Run `python wiki-dev/profile_refresh.py PATH_TO_CONSOLIDATED_SNAPSHOT` to compare a reviewed source with the current character generator. Run `python -m unittest discover -s wiki-dev -p 'test_profile_refresh.py'` to exercise edits and rollback. Keep the last generated fields separate from the last saved page. Using the merged page as the next generator baseline can erase an independent change during rollback.
 
-This rehearsal handles 14 scalar combat fields only. An unknown identity, duplicate template, duplicate field or competing change requires review. It does not publish. Leave prose, role, links, location, photos, levels, dialogue and drop tables outside that refresh. Before integration, rehearse a changed export with actual signed-in edits and recovery on a disposable wiki. Retain the strict revision checks on preview snapshots.
+This rehearsal handles 14 scalar combat fields only. An unknown identity, duplicate template, duplicate field or competing change requires review. It does not publish. Leave prose, role, links, location, photos, levels, dialogue and drop tables outside that refresh. Retain strict revision checks on preview snapshots. Before integrating, exercise a real build change beyond the single simulated health delta.
 
-The public revision comparison found 3,435 matching main or category pages and 249 differences. Of the 1,012 file conflicts, 232 have two differing binaries, 777 have a local binary only and three have a public binary only. Separately, 3,935 equal binaries have differing description revisions. Preserve credits and check redirects before resolving them. Construction.svg, Disambig gray.svg and Site-favicon.ico were absent locally. The comparison preceded the new local arena terrain upload. Repeat it against the release candidate.
+### Disposable character installation
+
+A fresh local MediaWiki installation with separate database, image and runtime volumes received the reviewed originals and their template dependencies. It had no imported gallery. The installer stopped after four checkpointed writes. Resuming the same plan restored the expected articles and dependencies. Checked all 23 results and then compared all 23 original texts or missing titles after rollback.
+
+A second application exercised a signed-in addition to Acceptor. After logging in again, obtain a fresh edit token. A simulated one-point health change and its reversal preserved the note byte for byte. Attempting to roll back the pre-note snapshot failed the revision guard as intended. All fourteen articles rendered anonymously without Lua errors. The isolated project was stopped. Repeat with full media, credits and a changed export before release.
+
+### Mirror inventory
+
+The public revision comparison found 3,435 matching main or category pages and 249 differences. Of the 1,012 file conflicts, 232 have two differing binaries, 777 have a local binary only and three have a public binary only. Separately, 3,935 equal binaries have differing description revisions. Preserve credits and check redirects before resolving them. Construction.svg, Disambig gray.svg and Site-favicon.ico were absent locally. The comparison preceded the new local arena terrain upload and nine cast-time updates. Repeat it against the release candidate.
 
 ## Scouting decisions
 
