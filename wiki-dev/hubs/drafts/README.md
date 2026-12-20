@@ -1,8 +1,14 @@
 # Full article comparisons
 
-Run `python wiki-dev/hubs/drafts/review_articles.py OUTPUT_FOLDER` from the repository root with wiki-dev on port 8088, httpx, Playwright, Chromium and WebKit. Choose a fresh folder outside Git. Open `index.html` there and choose Compare with wiki-dev. Use Compare designs on samples with two treatments. Share only with reviewers who can see the source pages. The link to the current article requires wiki-dev.
+Run `python wiki-dev/hubs/drafts/review_articles.py OUTPUT_FOLDER` from the repository root with wiki-dev on port 8088, httpx, Playwright, Chromium and WebKit. Choose a fresh folder outside Git. Open `index.html` there and choose Compare with baseline. Use Compare designs on samples with two treatments. Share only with reviewers who can see the source pages. The link to the current article requires wiki-dev.
 
-The gallery pairs 162 full-page images from 22 articles at desktop 1440, WebKit 390 and Chromium 320. They are static captures. For saved Mathers pilots, the baseline comes from the reviewed local revision and the proposal from the saved page. For the other samples the runner parses proposed wikitext locally and rearranges the existing article in memory. It does not save wiki pages. The older reader-drafts excerpts remain for review history.
+The gallery pairs 162 full-page images from 22 articles at desktop 1440, WebKit 390 and Chromium 320. They are static captures. For the two saved Mathers items, the baseline comes from the reviewed local revision and the proposal from the saved page. All quest proposals use the same draft renderer, including The Mathers' Demise. It keeps the saved lead, shortcuts and walkthrough. The baseline for quests and the remaining items shows the current wiki-dev page at capture time. It does not save wiki pages. The older reader-drafts excerpts remain for review history.
+
+## Review before sharing
+
+Generate into a fresh directory. A failed run can leave partial images. Only replace the review gallery and archive after the runner succeeds and the index opens. Check the original-size images as well as the scaled gallery. Compare Alice and Mathers side by side, then compare the long letter with Water, Cinder and the key on a phone. Check the Sylvan Giant recipe sentence on both sides of each icon, including punctuation. Review the saved pages independently of the proposals.
+
+The runner compares computed card, portrait, title and row styling between quest proposals at each width. It checks inline item text against adjoining prose, both edges of the article, compact mobile facts and a full-width quest card. Keep flex layouts for icons inside list and table cells. In prose, inherit ItemLink's inline alignment. Wait for MediaWiki to initialize the expandable lists before comparing source text.
 
 ## Decisions to test before implementation
 

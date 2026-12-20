@@ -35,6 +35,6 @@ Change shared values at their source. Keep a single definition for a visual deci
 
 ## Next consolidation
 
-1. Compare the Mathers portable infobox with the character panel. Align its portrait, labels, navigation and first phone screen while keeping rewards and repeatability visible. Check a multi-reward quest and a quest without a giver.
+1. Compare the Mathers portable infobox with the character panel. Portraits and rows now share styles. Next reconcile navigation, progression and the first phone screen while keeping rewards and repeatability visible. Check a multi-reward quest and a quest without a giver.
 2. Promote the acquisition row into a reusable template backed by checked data. Test Water, the Mathers note, a container, a restricted vendor and a quest with several sources. Keep the complete list, phase conditions and rate units. Retire the draft DOM transformation once equivalent.
 3. Audit directories and maps against the same colour roles, focus treatment and link behaviour. Keep distinct marker shapes. Avoid repainting the skin or shipping the draft stylesheet wholesale.
