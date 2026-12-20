@@ -8,9 +8,10 @@ from urllib.parse import parse_qs, urlsplit
 import httpx
 from playwright.sync_api import Browser, expect, sync_playwright
 from preview_hubs import call
+from reader_origin import reader_origin
 
 HERE = Path(__file__).parent
-ORIGIN = "http://localhost:8088"
+ORIGIN = reader_origin()
 
 
 def check(browser: Browser, title: str, info: dict, db: sqlite3.Connection) -> None:

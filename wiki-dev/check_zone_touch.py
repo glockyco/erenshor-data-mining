@@ -2,12 +2,13 @@
 
 from check_hubs import INHABITANTS, ZONES
 from playwright.sync_api import expect, sync_playwright
+from reader_origin import reader_origin
 
 
 def main() -> None:
     with sync_playwright() as pw:
         browser = pw.webkit.launch()
-        page = browser.new_page(base_url="http://localhost:8088", **pw.devices["iPhone 13"])
+        page = browser.new_page(base_url=reader_origin(), **pw.devices["iPhone 13"])
         page.set_default_timeout(12000)
         for title in ZONES:
             page.goto("/index.php/" + title)

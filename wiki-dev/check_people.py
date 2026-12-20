@@ -4,11 +4,12 @@ import sqlite3
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from reader_origin import reader_origin
 
 
 def check_details(browser):
     for width in (390, 1440):
-        page = browser.new_page(viewport={"width": width, "height": 850}, base_url="http://localhost:8088")
+        page = browser.new_page(viewport={"width": width, "height": 850}, base_url=reader_origin())
         for title, directory, anchor in (
             ("Acceptor", "Enemies", "Acceptor"),
             ("Tinkles", "Enemies", "Tinkles"),
@@ -50,7 +51,7 @@ def check_references(browser):
         standings = dict(db.execute("SELECT wiki_page_name, default_value FROM factions WHERE is_wiki_generated=1"))
     for width in (320, 1440):
         page = browser.new_page(
-            viewport={"width": width, "height": 920}, base_url="http://localhost:8088", java_script_enabled=False
+            viewport={"width": width, "height": 920}, base_url=reader_origin(), java_script_enabled=False
         )
         for title in ("Factions", "Consider", "Vendors", "Enemy_mechanics", "Global_drops"):
             page.goto("/index.php/" + title)
@@ -89,7 +90,7 @@ def main():
             ("NPCs", 350, "Vendor", "Fishing Pole", "Sells · Fishing Pole"),
         ):
             for width in (320, 390, 1440):
-                page = browser.new_page(viewport={"width": width, "height": 920}, base_url="http://localhost:8088")
+                page = browser.new_page(viewport={"width": width, "height": 920}, base_url=reader_origin())
                 errors = []
                 page.on("pageerror", lambda error, target=errors: target.append(str(error)))
                 page.goto(f"/index.php/{title}")
@@ -166,12 +167,12 @@ def main():
                         expect(cards).to_have_count(number)
                 assert not errors, errors
                 page.close()
-            plain = browser.new_page(java_script_enabled=False, base_url="http://localhost:8088")
+            plain = browser.new_page(java_script_enabled=False, base_url=reader_origin())
             plain.goto(f"/index.php/{title}")
             expect(plain.locator(".people-card strong a")).to_have_count(count)
             plain.close()
             if title == "Enemies":
-                direct = browser.new_page(base_url="http://localhost:8088")
+                direct = browser.new_page(base_url=reader_origin())
                 direct.goto("/index.php/Enemies#Global_Drops")
                 expect(direct.get_by_label("Enemy level")).to_be_attached()
                 expect(direct.locator("#Global_Drops")).to_be_in_viewport()

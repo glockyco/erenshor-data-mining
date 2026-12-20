@@ -4,6 +4,7 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
+from reader_origin import reader_origin
 
 PATHS = [
     ["Quests", "The Mathers' Demise", "The Mathers Note", "The Corpse of Brice Mathers", "Blacksalt Strand", "Quests"],
@@ -24,7 +25,7 @@ PATHS = [
     ["Old Church Key", "The Mathers' Demise, Part 2", "Acceptor", "Old Church Key"],
     ["The Abomination", "The Life Flame", "The Abomination"],
 ]
-ORIGIN = "http://localhost:8088"
+ORIGIN = reader_origin()
 
 
 def run(browser, width):
