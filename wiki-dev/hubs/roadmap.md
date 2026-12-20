@@ -59,3 +59,11 @@ Update the status after each local review. A saved pilot is a test case. Product
 - [ ] Investigate Ghost of Plaxitheris after Find The Hider, Kio the Darkbringer after Changing the Lighthouse, and the two Azure Guard faction records. Verify access, changes of appearance and actual changes in hostility independently. Exercise a genuinely missing portrait and a nonstandard quest trigger. Compare phone, keyboard and desktop behavior.
 - [ ] Review dense spawn clusters, patrol paths and map sizes before adding terrain to more enemies. Compare with the eight-zone skeleton list and check whether multiple maps add navigation value. Check conditional loot by copy and game state before sharing results between identities.
 - [ ] Verify reverse quest, faction, ability and recipe relationships in both directions. Reconcile local pilot templates with the managed generator, prove regeneration preserves a real contributor edit outside owned fields and run recovery on a disposable clone before any live deployment. Keep contributor guides outside bot management.
+
+### Character reference collection
+
+- [ ] Audit every pilot against the [article standard](character-articles.md). Track missing maps, photography, mechanics, lore and reverse links separately. Keep exceptions explicit.
+- [ ] Give single sites locators and grouped sites north-up maps. Test the Legionnaire, both skeletons, an arena and a placed vendor. Reconcile positive sites, dense clusters, elevations and patrols.
+- [ ] Review photography at reading size and high density. Capture missing environments, check variants, remove duplicated views and preserve original files.
+- [ ] Review each lead against dialogue, books, item descriptions and scene evidence. Check access, combat consequences, services, quest roles, conditional drops and two-way links. Review phone, keyboard and script-free reading before expanding.
+- [ ] Carry forward the edge cases and publication safeguards above. Treat a passing layout test as separate from editorial approval.

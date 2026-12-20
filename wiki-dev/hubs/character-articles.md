@@ -115,3 +115,11 @@ The original eight isolated drafts and stock sample are superseded by saved skin
 Check the loaded image's natural width against its rendered width times device pixel ratio. Inspect full-size location shots at 2× and test both portrait tabs. Never stretch a small infobox thumbnail across the article. Keep the original capture available and use density-appropriate derivatives for the final wiki layout. Preserve the intended CSS width of gallery previews at high density.
 
 For a lore connection, compare item descriptions, books, dialogue, quest text and scene references. Check the actual mesh, trigger and inventory references when object labels disagree. Record which details come from a character's perspective. See the Jaws of Sivakaya example in zone-sources.md.
+
+## Completion standard
+
+Every article needs a recognizable identity and role, a useful introduction, a route back to its directory and an explanation of where or how the character appears. Link the interactive map wherever a verified selection exists. Review the render, an environmental photograph and spatial guidance independently. Record an exception when the subject has no meaningful fixed site, or a shot cannot add information. A missing capture stays open. Do not mark an article complete from file existence alone.
+
+Use a locator for a fixed site, and group positive spawn points by zone for roaming or widespread enemies. Compare site counts with the table. Check separation at phone size, vertical overlaps, north and the destination of every map. Preserve access instructions and text alternatives. A placed service needs placement instructions. A spawn point alone cannot establish a patrol.
+
+Check access, replacements, timing, dialogue branches, quest roles, services, abilities, strategy, loot, faction consequences and relationships for relevance. Omit empty sections. Trace important claims to the game or attributed player experience. Link both ways where a destination exists. Review names and classification independently of internal ranks. Inspect the complete article with and without scripts, by keyboard and at phone and desktop sizes. Keep article-specific evidence and unresolved questions with the pilot review.
