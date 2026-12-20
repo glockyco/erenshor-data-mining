@@ -6,6 +6,7 @@ from pathlib import Path
 
 import release_runner as runner
 from mirror_live import LIVE_API
+from release_access import check as check_actions
 from release_bundle import BATCHES, manifest, signature
 
 from erenshor.infrastructure.config import load_config
@@ -77,13 +78,49 @@ def reconcile(args, rows, state, connect):
         runner.save(args.journal, state)
 
 
+def require_approval(args, rows):
+    if args.port is None and args.approved_manifest != signature(rows):
+        raise ValueError("Hosted execution requires the explicitly approved manifest signature")
+
+
+def refresh(client, rows, state):
+    # Refresh the touched pages first and let MediaWiki schedule link-table
+    # updates on dependent articles. Do not force thousands of synchronous parses.
+    opts = {"assertion": "user", "assert_user": client.edit_account}
+    changed = {t for t in state["written"] if not rows[t]["file"] and runner.current(state, t)}
+    dependents = set()
+    for template in ("Character", "Zone", "Zone Navbox", "Item", "Quest", "Quest data/Infobox", "Zone overview"):
+        dependents.update(client.get_embeddedin_pages("Template:" + template, **opts))
+    for titles, force in ((changed, True), (dependents - changed, False)):
+        for start in range(0, len(titles), 40):
+            batch = sorted(titles)[start : start + 40]
+            cleared = client.purge_pages(batch, force_link_update=force, **opts)
+            if set(cleared) != set(batch):
+                raise ValueError(f"Unconfirmed purge for {sorted(set(batch) - set(cleared))}")
+    print("Refreshed", len(changed | dependents), "pages")
+
+
+def preflight(todo, rows, state, connect, undo):
+    groups = {}
+    for t in todo:
+        role = account(rows[t], undo)
+        if rows[t]["role"] != "browser":
+            groups.setdefault((role, undo and rows[t]["base"] is None), {})[t] = runner.current(state, t)
+    for (role, deleting), targets in groups.items():
+        client = connect(role)
+        result = check_actions(client, client.edit_account, targets, deleting)
+        failures = {t: row["blocked"] for t, row in result.items() if row["blocked"]}
+        if failures:
+            raise ValueError(f"Batch permissions or revisions changed: {failures}")
+
+
 def apply_batch(args, rows, state, connect):
     undo = args.mode == "rollback"
     todo = runner.next_batch(rows, state, undo)
     if not todo or rows[todo[0]]["batch"] != args.batch:
         raise ValueError("Out of order or already complete")
-    if args.port is None and args.approved_manifest != signature(rows):
-        raise ValueError("Hosted execution requires the explicitly approved manifest signature")
+    require_approval(args, rows)
+    preflight(todo, rows, state, connect, undo)
     for title in todo:
         row = rows[title]
         client = connect(account(row, undo))
@@ -102,6 +139,9 @@ def run(args, rows, api, connect):
     if state["pending"]:
         raise ValueError(f"Check saved revision first: {state['pending']}")
     runner.verify_all(client, rows, state)
+    if args.mode == "refresh":
+        require_approval(args, rows)
+        refresh(client, rows, state)
     if args.mode in ("apply", "rollback"):
         apply_batch(args, rows, state, connect)
         runner.verify_all(client, rows, state)
@@ -110,7 +150,9 @@ def run(args, rows, api, connect):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("plan", "check", "apply", "rollback", "acknowledge", "cancel-pending"))
+    parser.add_argument(
+        "mode", choices=("plan", "check", "refresh", "apply", "rollback", "acknowledge", "cancel-pending")
+    )
     parser.add_argument("folder", type=Path)
     parser.add_argument("journal", type=Path)
     destination = parser.add_mutually_exclusive_group(required=True)

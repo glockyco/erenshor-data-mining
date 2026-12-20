@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import release_runner as runner
-from deploy_release import account, apply_batch, endpoint, reconcile
+from deploy_release import account, apply_batch, endpoint, preflight, reconcile, refresh
 from release_bundle import BROWSER, operations, signature
 
 from erenshor.infrastructure.wiki.client import MediaWikiUploadWarningError
@@ -138,3 +138,18 @@ class RolloutTests(unittest.TestCase):
         with patch("release_runner.verified", return_value="verified"), self.assertRaises(MediaWikiUploadWarningError):
             runner.upload(self.client, self.path.parent, "File:Art", row, "test", hosted=True)
         self.client.confirm_upload.assert_not_called()
+
+    def test_purge_must_be_confirmed(self):
+        self.state["written"]["Zones"] = 32
+        self.client.get_embeddedin_pages.return_value = ("Bard",)
+        self.client.purge_pages.side_effect = [("Zones",), ()]
+        with self.assertRaisesRegex(ValueError, "Bard"):
+            refresh(self.client, self.rows, self.state)
+
+    def test_preflight_halts_entire_batch(self):
+        with (
+            patch("deploy_release.check_actions", return_value={"Zones": {"blocked": ["edit"]}}),
+            self.assertRaisesRegex(ValueError, "Zones"),
+        ):
+            preflight(["Zones"], self.rows, self.state, lambda _: self.client, False)
+        self.client.safe_edit_page.assert_not_called()
