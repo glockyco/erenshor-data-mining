@@ -1,8 +1,14 @@
 # Full wiki release review
 
-Private preparation only. Keep the public wiki unchanged until explicit approval. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
+The owner approved supervised publication of the rehearsed candidate on 20 December 2026. Record batch verification here. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
 
 See [release operations](release-operations.md) for the frozen bundle, read-only production plan, private integrated rehearsal, recovery and browser checkpoints. The older text-only rehearsal is useful for focused debugging.
+
+## Hosted rollout
+
+Use the ordered candidate recorded under integrated acceptance. The private hosted journal is authoritative for individual receipts, interruptions and recovery. Preserve all protection settings.
+
+- Preflight on 20 December matched Steam public build 27450925, the extracted build and the clean database. The inventory, release review, file evidence and access report matched rehearsal. The two protected browser checkpoints remain in the homepage batch.
 
 ## Reviewed scope and remaining holds
 
