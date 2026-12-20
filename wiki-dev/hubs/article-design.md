@@ -23,7 +23,7 @@ Start with the questions a reader brings to the page. A letter should be comfort
 | Scale | Body line height 1.55, compact rows about half an em of padding, a full em or more between groups. Let the skin define heading sizes. |
 | Layout | Desktop facts about one third of the column, capped at 21em. Stack at 760px and below. Verify narrow columns separately. |
 
-Change shared values at their source. Keep a single definition for a visual decision wherever the markup permits it. The existing Quest portable infobox still needs its own selectors. Check the sanitized CSS in MediaWiki before adopting new syntax. Avoid global overrides of other contributors’ templates.
+Change shared values at their source. Keep a single definition for a visual decision wherever the markup permits it. The saved and proposed quest cards come from Template:Quest profile and use QuestData.fields. The separate public Quest data template remains unchanged. Check the sanitized CSS in MediaWiki before adopting new syntax. Avoid global overrides of other contributors’ templates.
 
 ## Decisions for editors
 
@@ -35,6 +35,6 @@ Change shared values at their source. Keep a single definition for a visual deci
 
 ## Next consolidation
 
-1. Compare the Mathers portable infobox with the character panel. Portraits and rows now share styles. Next reconcile navigation, progression and the first phone screen while keeping rewards and repeatability visible. Check a multi-reward quest and a quest without a giver.
+1. Test the quest profile with multi-reward quests, quests without a giver and incomplete quests. Compare all fields against the existing public template. Verify the no-script view and the phone disclosure before any wider rollout.
 2. Promote the acquisition row into a reusable template backed by checked data. Test Water, the Mathers note, a container, a restricted vendor and a quest with several sources. Keep the complete list, phase conditions and rate units. Retire the draft DOM transformation once equivalent.
 3. Audit directories and maps against the same colour roles, focus treatment and link behaviour. Keep distinct marker shapes. Avoid repainting the skin or shipping the draft stylesheet wholesale.
