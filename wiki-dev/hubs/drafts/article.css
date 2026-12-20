@@ -111,3 +111,19 @@
 .article-study .ingredients tfoot :is(th,td) {border-top:1px solid #947633;border-bottom:none}
 .item-article .auction a {white-space:nowrap}
 .article-study .recipes h2 {margin-top:0}
+.article-study .conditions {list-style:none;padding:0;margin:0}
+.article-study .conditions li {margin:0;padding:.6em 0;border-bottom:1px solid #494636}
+.article-study .conditions .erenshor-link--character {font-weight:bold}
+.article-study .catalogue summary {padding:.6em 0}
+.article-study .catalogue {margin-bottom:1.2em}
+.article-study .ledger {width:100%;border-collapse:collapse;line-height:1.45}
+.article-study .ledger :is(th,td) {text-align:left;padding:.45em;border-bottom:1px solid #494636}
+.article-study .ledger thead {background:#172531}
+.article-study .ledger tbody th {font-weight:400}
+@media (max-width:760px) {
+ .article-study .ledger tbody tr {display:grid;grid-template-columns:41% minmax(0,1fr);align-items:center;border-bottom:1px solid #494636;padding:.45em 0}
+ .article-study .ledger tbody th {grid-row:span 2}
+ .article-study .ledger :is(th,td) {border:none;padding:.2em}
+ .article-study .ledger thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .article-study .ledger td:last-child {font-size:.92em}
+}

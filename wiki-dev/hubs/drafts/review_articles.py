@@ -53,6 +53,8 @@ def character_details(client, page, title):
         "aside [data-source=source] .erenshor-link--character, "
         "aside [data-source=vendorsource] .erenshor-link--character"
     )
+    if page.locator("aside .item-more").count():
+        return details
     for name in anchors.evaluate_all("nodes => nodes.map(n => n.dataset.erenshorPage)"):
         raw = client.get("/index.php/" + quote(name.replace(" ", "_")), params={"action": "raw"})
         raw.raise_for_status()
@@ -77,23 +79,42 @@ def review(client, page, title, parts, path):
     counts = {selector: root.locator(selector).count() for selector in controls.split(",")}
     if parts["layout"] == "reference-first":
         capture(page, path.with_name("before-" + path.name))
+    missing = root.locator(".new").all_text_contents()
+    expanded = root.locator("aside .pi-data-value:has(.item-more)")
+    original = expanded.evaluate_all("""values=>values.map(el=>({
+        text:el.textContent.replace(/\\s+/g,'').replace(el.querySelector('button')?.textContent.replace(/\\s+/g,'')||'',''),
+        links:[...el.querySelectorAll('a')].map(a=>a.href)
+    }))""")
     page.add_style_tag(content=CSS)
     if "people" not in parts:
         parts["people"] = character_details(client, page, title)
     page.evaluate(JS, parts)
     for selector, count in counts.items():
         expect(root.locator(selector)).to_have_count(count)
-    issues = root.locator(".new,.error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
+    if root.locator(".new").all_text_contents() != missing:
+        raise ValueError(("Changed red links", root.locator(".new").all_text_contents()))
+    if missing:
+        print("Existing red links", title, missing, flush=True)
+    issues = root.locator(".error,.erenshor-link--unresolved,.erenshor-missing-data").all_text_contents()
     if issues:
         raise ValueError(("LINK", title, issues))
     capture(page, path)
+    groups = root.locator(".catalogue")
+    expect(groups).to_have_count(len(original))
+    for group, source in zip(groups.all(), original, strict=True):
+        group.locator("summary").click()
+        expect(group.locator("details ul")).to_be_visible()
+        links = group.locator("a").evaluate_all("nodes=>nodes.map(a=>a.href)")
+        entries = "".join(group.locator("li").all_text_contents())
+        if links != source["links"] or "".join(entries.split()) != source["text"]:
+            raise ValueError("Source conditions or destinations changed")
     ref = root.locator(".reference")
     if ref.count() and ref.get_attribute("open") is None:
         ref.locator("summary").click()
     problem = root.evaluate(
         """n => {
             const selectors = '.article-study,.cp-card,.cp-row,.study-body,.game,.item-tooltip,'
-                + '.erenshor-quest-step,.erenshor-quest-chain';
+                + '.erenshor-quest-step,.erenshor-quest-chain,.ledger,.conditions';
             return [n,...n.querySelectorAll(selectors)].filter(e => e.scrollWidth > e.clientWidth+2)
                 .map(e => [e.className,e.scrollWidth,e.clientWidth]);
         }"""

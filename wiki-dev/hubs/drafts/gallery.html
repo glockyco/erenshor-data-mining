@@ -60,7 +60,7 @@ function show() {
  const box = document.querySelector('section');
  box.replaceChildren();
  const prefixes = {both:['before-',''],draft:[''],guide:['guide-'],old:['before-'],ab:['guide-','']};
- const names = variants==='recipes' ? ['Separate recipes','Ingredient table'] : ['Sources first','Item first'];
+ const names = variants==='pages' ? ['Full paragraph','Boss and zone table'] : variants==='recipes' ? ['Separate recipes','Ingredient table'] : ['Sources first','Item first'];
  for (const prefix of prefixes[view.value]) {
   const fig = document.createElement('figure');
   fig.style.maxWidth = size.value+'px';

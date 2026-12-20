@@ -76,5 +76,32 @@
   "The Life Flame": {
     "kind": "Summoning",
     "lead": "The Life Flame is one of two braziers in the Traitor’s Halls of [[Vitheo's Rest]]. Light it and [[The Dark Flame]] to wake [[The Abomination]], who carries the {{ItemLink|Key to Vitheo's Tomb}}. [[The Abomination#Summoning|Compare both recipes]]."
+  },
+  "Water": {
+    "kind": "Conditional sources",
+    "compare": "sources",
+    "lead": "Every class starts with '''Water'''. Drinking it grants {{AbilityLink|Hydrated}}, a small boost to six attributes and attack speed."
+  },
+  "Celestine Portal": {
+    "kind": "No price or drop table",
+    "lead": "The '''Celestine Portal''' is a furnishing from [[Soluna's Celestial Plane]]."
+  },
+  "Faded Journal Entry": {
+    "kind": "Long inscription",
+    "compare": "sources",
+    "lead": "Beyond the canyon, a beast has scattered itself into stardust. Whoever wrote this '''Faded Journal Entry''' fears it could put itself back together at any moment."
+  },
+  "A Treasure Hunter's Journal": {
+    "kind": "Quest reward and clue",
+    "lead": "The last clues in '''A Treasure Hunter’s Journal''' lead to two halves of an artifact, each on a different plane. [[The Lost Soul Pt. 3|Returning both halves]] finally puts the treasure hunter’s ghost to rest."
+  },
+  "The Lost Soul": {
+    "kind": "Seven distinct hand-ins",
+    "compare": "pages",
+    "lead": "At night, a ghost appears in [[Malaroth's Nesting Grounds]]. The treasure hunter has forgotten his own name. Seven pages of his journal survive, scattered from [[The Bonepits]] to [[Glowmere Grotto]]."
+  },
+  "Apprentice: Shards to Stones": {
+    "kind": "Stacked hand-in",
+    "lead": "At the forge in [[Port Azure]], the [[Apprentice Smith]] will turn a dozen {{ItemLink|Planar Stone Shards}} into one {{ItemLink|Planar Stone}} for free. If you have a [[Forge Golem]] at home, [[Journeyman: Shards to Stones|the same job costs ten shards]]."
   }
 }

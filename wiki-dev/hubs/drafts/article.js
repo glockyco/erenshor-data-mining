@@ -1,4 +1,4 @@
-({ lead, note, jump, kind, layout, people }) => {
+({ lead, note, jump, kind, layout, people, compare }) => {
  const root = document.querySelector('#mw-content-text > .mw-parser-output');
  const box = root.querySelector('aside.portable-infobox');
  const quest = box.classList.contains('pi-type-Quest');
@@ -151,10 +151,39 @@
   }
   acquisition.replaceChildren();
   const sources = ['Sold by','Dropped by'].filter(key=>rows.has(key));
-  const compact = layout==='reference-first' && sources.length===1 &&
+  const compact = layout==='reference-first' && sources.length===1 && !rows.get(sources[0]).querySelector('.item-more') &&
     rows.get(sources[0]).querySelectorAll('.erenshor-link--character').length<=2;
   for (const key of sources) {
    const vendors = key==='Sold by';
+   const content = rows.get(key);
+   if (content.querySelector('.item-more')) {
+    const title = vendors ? 'Vendors' : 'Drops';
+    const more = content.querySelector('.item-more');
+    const hidden = more.querySelector('.mw-collapsible-content') || more;
+    const entries = make('ul','conditions');
+    const addLines = parent => {
+     let row = make('li','');
+     for (const node of [...parent.childNodes]) {
+      if (node.nodeName==='BR') {
+       if (row.textContent.trim()) entries.append(row);
+       row = make('li','');
+      } else row.append(node);
+     }
+     if (row.textContent.trim()) entries.append(row);
+    };
+    more.remove();
+    addLines(content);
+    addLines(hidden);
+    const group = make('section','catalogue');
+    group.append(make('h2','',title));
+    const show = make('ul','conditions');
+    show.append(...[...entries.children].slice(0,5));
+    const details = make('details','');
+    details.append(make('summary','',vendors?'More vendors ('+entries.children.length+')':'More drops ('+entries.children.length+')'),entries);
+    group.append(show,details);
+    acquisition.append(group);
+    continue;
+   }
    const list = make('ul','people');
    for (const person of rows.get(key).querySelectorAll('.erenshor-link--character')) {
     const name = person.dataset.erenshorPage;
@@ -204,6 +233,42 @@
   if (id==='Sources' && layout==='reference-first' && body.querySelector('#Quality')) continue;
   if (id==='Connections' && body.querySelector('#Quest_chain')) continue;
   if (body.querySelector('#'+id)) nav.insertBefore(link(id,label),nav.querySelector('span'));
+ }
+ if (compare==='pages' && layout==='reference-first') {
+  const paragraph = steps[0].querySelector('.erenshor-quest-step-content > p');
+  const pages = [...paragraph.querySelectorAll(':scope > .erenshor-link--item')];
+  if (pages.length!==7) throw Error('Review journal page count');
+  const table = make('table','ledger');
+  table.id = 'Journal_pages';
+  const header = table.createTHead().insertRow();
+  for (const label of ['Page','Boss','Zone']) {
+   const cell = make('th','',label);
+   cell.scope = 'col';
+   header.append(cell);
+  }
+  const tbody = table.createTBody();
+  for (const [i,page] of pages.entries()) {
+   const refs = [];
+   for (let n=page.nextElementSibling; n && n!==pages[i+1]; n=n.nextElementSibling) {
+    if (n.matches('a')) refs.push(n);
+   }
+   if (refs.length<2 || !page.innerText.includes('Pg. '+(i+1))) throw Error('Check journal sources');
+   const row = tbody.insertRow();
+   const th = make('th','');
+   th.scope = 'row';
+   th.append(page);
+   row.append(th);
+   row.insertCell().append(refs.shift());
+   const zones = row.insertCell();
+   for (const ref of refs) {
+    if (zones.children.length) zones.append(' or ');
+    zones.append(ref);
+   }
+  }
+  if (paragraph.querySelector('a')) throw Error('Unaccounted quest link');
+  paragraph.textContent = 'Each boss always drops its page. Pick them up in any order as you travel.';
+  paragraph.after(table);
+  rows.get('Bring').replaceChildren(link('Journal_pages','All seven journal pages'));
  }
  if (title==='Malaroth Food') {
   const outcomes = make('section','recipes');
