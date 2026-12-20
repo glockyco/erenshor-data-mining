@@ -1,0 +1,78 @@
+"""Flag game changes that invalidate reviewed character prose and quest tables."""
+
+import re
+import sqlite3
+from collections import Counter
+
+from character_profiles import DATABASE, FOLDER
+
+from erenshor.infrastructure.database.connection import DatabaseConnection
+from erenshor.infrastructure.database.repositories.item_public_view import ItemPublicViewRepository
+
+
+def handins(db: sqlite3.Connection) -> None:
+    items = Counter()
+    for quest, item, quantity in db.execute(
+        """SELECT q.wiki_page_name,i.wiki_page_name,r.quantity
+           FROM quests q JOIN quest_variants v ON v.quest_stable_key=q.stable_key
+           JOIN quest_required_items r ON r.quest_variant_resource_name=v.resource_name
+           JOIN items i ON i.stable_key=r.item_stable_key
+           WHERE q.stable_key IN ('quest:thelifeflame','quest:thedarkflame')
+           OR EXISTS (SELECT 1 FROM quest_completion_sources s WHERE s.quest_stable_key=q.stable_key
+           AND s.method='item_turnin' AND s.source_stable_key='character:guard captain azure')"""
+    ):
+        items[quest, item] += quantity
+    listed = Counter()
+    for title in ("The Abomination", "Captain Kilkay"):
+        text = (FOLDER / f"{title}.wiki").read_text()
+        for row in text.splitlines():
+            if not row.startswith("| ") or " || " not in row:
+                continue
+            left, right = row.split(" || ")
+            quest, materials = (left, right) if title == "The Abomination" else (right, left)
+            name = quest.split("[[")[1].split("]]")[0].split("|")[0]
+            for count, item in re.findall(r"(?:(\d+) × )?\{\{ItemLink\|([^|}]+)", materials):
+                listed[name, item] += int(count or 1)
+    if listed != items:
+        raise ValueError(f"Review hand-ins. Missing {items - listed}, unexpected {listed - items}")
+
+
+def encounters(db: sqlite3.Connection) -> None:
+    spawns = db.execute(
+        """SELECT z.scene_name, count(distinct s.spawn_point_stable_key), min(s.spawn_chance),
+                  max(s.spawn_chance), round(min(s.spawn_delay_4)/60), round(max(s.spawn_delay_4)/60)
+           FROM wiki_character_spawns s JOIN zones z ON z.stable_key=s.zone_stable_key
+           WHERE s.character_stable_key='character:sylvan giant' AND s.spawn_chance>0 GROUP BY 1 ORDER BY 1"""
+    ).fetchall()
+    if spawns != [("FernallaField", 13, 1, 1, 5, 5), ("Silkengrass", 1, 25, 25, 4, 4)]:
+        raise ValueError(f"Review giant maps and respawn table: {spawns}")
+    effects = db.execute(
+        """SELECT s.wiki_page_name,s.target_damage>0,s.movement_speed<0,s.root_target,s.spell_duration_in_ticks>0
+           FROM character_attack_spells a JOIN spells s ON s.stable_key=a.spell_stable_key
+           WHERE a.character_stable_key='character:sylvan giant' ORDER BY 1"""
+    ).fetchall()
+    if effects != [("Biting Vines", 1, 1, 0, 1), ("Tangle", 0, 0, 1, 1)]:
+        raise ValueError(f"Review giant combat advice: {effects}")
+    placements = db.execute(
+        """SELECT DISTINCT s.scene,s.character_stable_key FROM wiki_character_spawns s
+           JOIN characters c ON c.stable_key=s.character_stable_key
+           WHERE c.wiki_page_name='A Skeleton Soldier' AND s.spawn_chance>0"""
+    ).fetchall()
+    if set(placements) != {(scene, "character:skeleton soldier") for scene in ("Bonepits", "Brake", "Vitheo")}:
+        raise ValueError(f"Review Skeleton Eye locations: {placements}")
+
+
+def drops() -> None:
+    with DatabaseConnection(DATABASE, read_only=True) as db:
+        sources = ItemPublicViewRepository(db).sources_from_copies(("character:skeleton soldier",))
+        (eye,) = [s for s in sources if s.kind == "character_drop" and s.item_stable_key == "item:gen - skeleton eye"]
+        if eye.conditions or eye.probability_basis != "per_kill" or eye.quantity_max != 1:
+            raise ValueError(f"Review Skeleton Eye eligibility: {eye}")
+
+
+if __name__ == "__main__":
+    with sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True) as connection:
+        handins(connection)
+        encounters(connection)
+    drops()
+    print("PASS quest hand-ins, flame ingredients, Sylvan Giant and Skeleton Eye")
