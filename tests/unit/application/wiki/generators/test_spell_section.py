@@ -109,3 +109,12 @@ def test_taught_bard_spells_link_to_composition_rules() -> None:
             "Note",
         )
         assert ("|song_mechanics=1\n" in wikitext) is bool(teaching_items)
+
+
+def test_tangle_cast_time_matches_game_tooltip_rounding() -> None:
+    spell = make_spell(stable_key="spell:dru - tangle", display_name="Tangle", spell_charge_time=75)
+    wikitext = SpellSectionGenerator(Mock()).generate_template(
+        EnrichedSpellData(spell=spell, classes=[], items_with_effect=[], teaching_items=[], used_by_characters=[]),
+        "Tangle",
+    )
+    assert "|casttime=1.3 seconds" in wikitext

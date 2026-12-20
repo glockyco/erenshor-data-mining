@@ -8,6 +8,7 @@ assembly is handled by PageGenerator classes.
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
 from loguru import logger
@@ -17,7 +18,7 @@ from erenshor.application.wiki.generators.link_lists import format_visible_links
 from erenshor.application.wiki.generators.sections.base import SectionGeneratorBase
 from erenshor.domain.value_objects.wiki_filename import picture_file_title
 from erenshor.domain.value_objects.wiki_link import ClassLink, class_stable_key
-from erenshor.shared.game_constants import GAME_TICKS_PER_SECOND
+from erenshor.shared.game_constants import ticks_to_seconds
 
 if TYPE_CHECKING:
     from erenshor.application.wiki.services.class_display_service import ClassDisplayNameService
@@ -219,12 +220,14 @@ class SpellSectionGenerator(SectionGeneratorBase):
         if spell_charge_time is None or spell_charge_time == 0:
             return "Instant"
 
-        seconds = spell_charge_time / GAME_TICKS_PER_SECOND
+        seconds = ticks_to_seconds(spell_charge_time)
 
         if seconds < 0.05:
             return "Instant"
 
-        return f"{seconds:.1f} seconds"
+        # Match Spell/Tooltip.lua at half-tenths, including Tangle (75 ticks).
+        tenths = math.floor(seconds * 10 + 0.5)
+        return f"{tenths / 10:.1f} seconds"
 
     def _format_duration(self, duration_in_ticks: int) -> str:
         """Format spell duration from ticks to human-readable string."""
