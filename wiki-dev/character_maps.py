@@ -108,22 +108,26 @@ def spawn_maps(key: str, counts: dict[str, int]) -> str:
         db.close()
 
 
+def locator_files(folder: Path) -> dict[str, Path]:
+    sources = {}
+    db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
+    try:
+        reviews = json.loads((ROOT / "wiki-dev/hubs/profiles/review.json").read_text())
+        for info in reviews.values():
+            if "map_key" not in info:
+                continue
+            for scene, points in sites(db, info["map_key"]).items():
+                bounds, _ = project(db, scene, points)
+                path = Path(folder) / filename(scene, bounds)
+                terrain(scene, path, bounds=bounds)
+                sources[path.name] = path
+    finally:
+        db.close()
+    return sources
+
+
 if __name__ == "__main__":
     from seed_reader_maps import upload
 
     with TemporaryDirectory() as folder:
-        sources = {}
-        db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
-        try:
-            reviews = json.loads((ROOT / "wiki-dev/hubs/profiles/review.json").read_text())
-            for info in reviews.values():
-                if "map_key" not in info:
-                    continue
-                for scene, points in sites(db, info["map_key"]).items():
-                    bounds, _ = project(db, scene, points)
-                    path = Path(folder) / filename(scene, bounds)
-                    terrain(scene, path, bounds=bounds)
-                    sources[path.name] = path
-        finally:
-            db.close()
-        upload(8088, sources)
+        upload(8088, locator_files(Path(folder)))
