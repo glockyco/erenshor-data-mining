@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 import character_profiles
+from check_hub_dependencies import CONTRIBUTOR_FILES
 from mirror_audit import LIVE_API, LOCAL, _json_get
 from preview_hubs import DEFINITION, MATHERS_ORIGINALS, registration
 from refresh_export import modules
@@ -111,9 +112,17 @@ def verified_export(rows, files):
     return set(files)
 
 
+def verified_contributors(rows, report):
+    missing = CONTRIBUTOR_FILES.keys() - set(report["components"])
+    if missing:
+        raise ValueError(f"Refresh contributor dependencies: {sorted(missing)}")
+    verified_export(rows, CONTRIBUTOR_FILES)
+
+
 def review(rows, report):
     if not {DEFINITION, "Quests", "NPCs", "Zones", "Enemies", "Category:Items", "Erenshor Wiki"} <= rows.keys():
         raise ValueError("Use mirror_audit.py --release")
+    verified_contributors(rows, report)
     generated = verified_export(rows, modules())
     titles = set(report["components"]) | set(report["pages"]) | generated
     for title, page in report["pages"].items():
@@ -123,7 +132,8 @@ def review(rows, report):
     links = {name for page in report["pages"].values() for name in page["links"]}
     # Shared host modules can be provided by the farm. Never copy a local compatibility shim.
     titles.update(n for n in dependencies if n.startswith(("Module:Erenshor/", "Template:")) and n in rows)
-    titles -= PROTECTED
+    # Compatibility readers exercise shared code without replacing public articles.
+    titles -= PROTECTED | {"Bard", "Braided Belt", "A Skeleton Captain", "Zashlyn Bloodbane"}
     changed = {t for t in titles if rows[t]["status"] in {"local-only", "review"}}
     before = texts(rows, changed, "public")
     after = texts(rows, changed, "local")

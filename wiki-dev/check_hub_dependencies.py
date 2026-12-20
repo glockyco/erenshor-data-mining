@@ -20,6 +20,7 @@ from preview_hubs import (
     MATHERS_ORIGINALS,
     PASSAGES,
     REDIRECTS,
+    WIKI,
     call,
     registration,
 )
@@ -35,6 +36,53 @@ ROUTE = (
     "A Key to Vitheo's Rest",
     "Vitheo's Rest",
 )
+
+
+# Include tools documented on the Game Data pages even when no reader article
+# transcludes them yet. Keep test modules and example galleries outside the pilot.
+CONTRIBUTOR_FILES = {
+    "Category:Incomplete walkthroughs": WIKI / "content/Category/Incomplete walkthroughs.wiki",
+    "Category:Item data calls with invalid identities": WIKI
+    / "content/Category/Item data calls with invalid identities.wiki",
+    "Category:Item data calls with unsupported parameters": WIKI
+    / "content/Category/Item data calls with unsupported parameters.wiki",
+    "Category:Item data notes covered by game data": WIKI
+    / "content/Category/Item data notes covered by game data.wiki",
+    "Category:Pages needing verification": WIKI / "content/Category/Pages needing verification.wiki",
+    "Category:Pages with missing Erenshor class abilities data": WIKI
+    / "content/Category/Pages with missing Erenshor class abilities data.wiki",
+    "Category:Pages with missing Erenshor game board data": WIKI
+    / "content/Category/Pages with missing Erenshor game board data.wiki",
+    "Category:Pages with missing Erenshor progression data": WIKI
+    / "content/Category/Pages with missing Erenshor progression data.wiki",
+    "Category:Pages with missing Erenshor quest data": WIKI
+    / "content/Category/Pages with missing Erenshor quest data.wiki",
+    "Category:Pages with missing Erenshor quest list data": WIKI
+    / "content/Category/Pages with missing Erenshor quest list data.wiki",
+    "Category:Pages with missing Erenshor zone list data": WIKI
+    / "content/Category/Pages with missing Erenshor zone list data.wiki",
+    "Category:Pages with missing Erenshor zone roster data": WIKI
+    / "content/Category/Pages with missing Erenshor zone roster data.wiki",
+    "Category:Pages with script errors": WIKI / "content/Category/Pages with script errors.wiki",
+    "Category:Pages with unknown Erenshor zone notes": WIKI
+    / "content/Category/Pages with unknown Erenshor zone notes.wiki",
+    "Module:Erenshor/ClassAbilities": WIKI / "modules/Erenshor/ClassAbilities.lua",
+    "Module:Erenshor/GameBoard": WIKI / "modules/Erenshor/GameBoard.lua",
+    "Module:Erenshor/ItemData": WIKI / "modules/Erenshor/ItemData.lua",
+    "Module:Erenshor/Progression": WIKI / "modules/Erenshor/Progression.lua",
+    "Module:Erenshor/ZoneList": WIKI / "modules/Erenshor/ZoneList.lua",
+    "Module:Erenshor/ZoneRoster": WIKI / "modules/Erenshor/ZoneRoster.lua",
+    "Template:Class abilities": WIKI / "templates/Class abilities.wiki",
+    "Template:Game board": WIKI / "templates/Game board.wiki",
+    "Template:ItemData": WIKI / "templates/ItemData.wiki",
+    "Template:ItemData/SourceNote": WIKI / "templates/ItemData/SourceNote.wiki",
+    "Template:ItemData/styles.css": WIKI / "templates/ItemData/styles.css",
+    "Template:Progression graph": WIKI / "templates/Progression graph.wiki",
+    "Template:Progression graph/styles.css": WIKI / "templates/Progression graph/styles.css",
+    "Template:Quest list": WIKI / "templates/Quest list.wiki",
+    "Template:Zone list": WIKI / "templates/Zone list.wiki",
+    "Template:Zone roster": WIKI / "templates/Zone roster.wiki",
+}
 
 
 def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -> None:
@@ -77,7 +125,7 @@ def audit(client: httpx.Client, titles: list[str], report: Path | None = None) -
                 print(f"{title} {metric['name']} {fraction:.1%}")
                 if fraction >= 0.8:
                     failures.add(f"Review parser headroom on {title}: {metric['name']}")
-    components = (
+    components = set(CONTRIBUTOR_FILES) | (
         set(FILES) | set(MATHERS_FILES) | set(profiles.FILES) | {EXPLORER, LANDMARKS, standing.DATA, DEFINITION}
     )
     required = sorted(set(images) | {name for name in components if name.startswith("MediaWiki:")})
@@ -136,6 +184,7 @@ if __name__ == "__main__":
                 dict.fromkeys(
                     [
                         *defaults,
+                        *(t for t in CONTRIBUTOR_FILES if not t.startswith("Module:") and not t.endswith(".css")),
                         *PASSAGES,
                         *ROUTE,
                         *profiles.REVIEW,
