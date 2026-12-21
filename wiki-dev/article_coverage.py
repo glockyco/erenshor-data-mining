@@ -6,6 +6,8 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from mirror_live import LIVE_API
+
 HUBS = Path(__file__).resolve().parent / "hubs"
 DB = HUBS.parents[1] / "variants/main/erenshor-main.sqlite"
 HELD = {"Fallen Braxonia", "Brax's Plane of Elements", "Ripper's Keep"}
@@ -17,7 +19,13 @@ def receipts(paths):
         journal = json.loads(path.read_text())
         if any(journal.get(k) for k in ("restored", "pending", "reversing")):
             raise ValueError(f"Unsettled deployment in {path}")
-        result.update(journal["written"])
+        written = journal["written"]
+        if journal.get("api") != LIVE_API or not written or written.keys() != journal.get("base", {}).keys():
+            raise ValueError(f"Expected a complete public deployment in {path}")
+        for title, revision in written.items():
+            if type(revision) is not int or revision <= result.get(title, 0):
+                raise ValueError(f"Invalid or out-of-order receipt for {title} in {path}")
+        result.update(written)
     return result
 
 

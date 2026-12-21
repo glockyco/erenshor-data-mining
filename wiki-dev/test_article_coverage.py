@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from article_coverage import classify, receipts
+from article_coverage import LIVE_API, classify, receipts
 
 
 class CoverageTest(unittest.TestCase):
@@ -20,9 +20,19 @@ class CoverageTest(unittest.TestCase):
     def test_followup_and_incomplete_journals(self):
         with tempfile.TemporaryDirectory() as folder:
             a, b = (Path(folder) / f for f in ("a", "b"))
-            a.write_text(json.dumps({"written": {"x": 1, "y": 2}}))
-            b.write_text(json.dumps({"written": {"x": 3}}))
+            first = {"api": LIVE_API, "base": {"x": 0, "y": 0}, "written": {"x": 1, "y": 2}}
+            later = {"api": LIVE_API, "base": {"x": 1}, "written": {"x": 3}}
+            a.write_text(json.dumps(first))
+            b.write_text(json.dumps(later))
             self.assertEqual(receipts([a, b]), {"x": 3, "y": 2})
-            b.write_text(json.dumps({"written": {"x": 3}, "pending": "x"}))
             with self.assertRaises(ValueError):
-                receipts([a, b])
+                receipts([b, a])
+            for change in (
+                {"pending": "x"},
+                {"api": "http://localhost"},
+                {"base": first["base"]},
+                {"written": {"x": None}},
+            ):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    b.write_text(json.dumps(later | change))
+                    receipts([a, b])
