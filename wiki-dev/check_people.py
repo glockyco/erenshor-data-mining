@@ -78,6 +78,23 @@ def check_references(browser):
                     const heading = document.getElementById(decodeURIComponent(a.hash.slice(1)));
                     return heading && heading.textContent===a.textContent;
                 })""")
+        for name in ("Aquilimar_Guild", "Fernalla%27s_Children", "The_Azure_Guard"):
+            page.goto("/index.php/" + name)
+            root = page.locator("#mw-content-text")
+            box = root.locator("aside.pi-type-Faction")
+            expect(box).to_be_visible()
+            assert box.evaluate("""box => {
+                const b = box.closest('#mw-content-text').getBoundingClientRect();
+                return [box,...box.querySelectorAll('img,.pi-data')].every(node=>{
+                    const r = node.getBoundingClientRect();
+                    return r.left >= b.left-1 && r.right <= b.right+1;
+                });
+            }"""), (name, width)
+            if name == "Aquilimar_Guild":
+                expect(root.locator(".new,.error,.mw-broken-media")).to_have_count(0)
+                changes = root.locator(".rd-standing-changes")
+                expect(changes).to_contain_text("A Hidden Cause")
+                expect(changes).to_contain_text("A Key to Vitheo's Rest")
         page.close()
     print("PASS static reference pages and starting standings")
 

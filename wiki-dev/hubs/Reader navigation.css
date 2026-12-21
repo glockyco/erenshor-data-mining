@@ -563,6 +563,12 @@
  .service-zone > small {align-self:start;}
 }
 
+.portable-infobox.pi-type-Faction {box-sizing:border-box;max-width:100%;}
+.portable-infobox.pi-type-Faction .pi-image-thumbnail {max-width:100%;height:auto;max-height:18em;object-fit:contain;}
+@media (max-width:760px) {
+ .portable-infobox.pi-type-Faction {float:none;margin:1em auto;}
+ .portable-infobox.pi-type-Faction .pi-image-thumbnail {max-height:12em;}
+}
 .rd-standing-changes h3 {margin:.8em 0 .25em;}
 .rd-change {display:grid;grid-template-columns:4em 1fr;gap:1em;padding:.6em 0;border-top:1px solid #554e3e;}
 .rd-change b {text-align:right;font-variant-numeric:tabular-nums;}
