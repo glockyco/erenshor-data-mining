@@ -77,6 +77,13 @@ def run(browser, width):
             if title in PAGES:
                 expected = [2, 2, 1, 2, 6, 6, 6, 6][PAGES.index(title)]
                 assert article.locator(".cp-sources .source-line").count() == expected, title
+                if expected == 6:
+                    access = article.locator(".cp-sources .access")
+                    for quest in ["The Guardian Awakens", "She Sees You"]:
+                        assert access.inner_text().count(quest) == 1, title
+                    assert article.locator(".cp-sources .region").filter(has_text="A Pious Guest").count() == 4
+                    assert article.locator(".cp-sources .source-line:visible").count() == 6
+
             if title == "The Mathers Note":
                 assert article.locator(".cp-sources .source-line").count() == 1
         else:

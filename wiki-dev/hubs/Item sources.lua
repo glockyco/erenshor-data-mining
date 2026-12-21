@@ -153,7 +153,9 @@ local function draw(list, entry, location)
 				:wikitext("[[File:" .. image .. "|80x84px|link=|alt=]]")
 		end
 		local info = line:tag("div"):addClass("person-info"):wikitext(ref(entry.key))
-		info:tag("div"):addClass("region"):wikitext(location)
+		if location ~= "" then
+			info:tag("div"):addClass("region"):wikitext(location)
+		end
 	end
 	if source.probability_min then
 		local rate = line:tag("div"):addClass("rate")
@@ -166,6 +168,74 @@ local function draw(list, entry, location)
 			rate:tag("small"):wikitext(qty .. " items")
 		end
 	end
+end
+
+-- Factor out only quest gates shared by every placement in the same zone.
+-- Keep narrower access requirements attached to the relevant enemies.
+local function sharedAccess(entries)
+	if #entries < 2 or entries[1].source.kind ~= "character_drop" then
+		return
+	end
+	local zone, shared
+	for _, entry in ipairs(entries) do
+		if #entry.places == 0 then
+			return
+		end
+		for _, place in ipairs(entry.places) do
+			if zone and zone ~= place.zone then
+				return
+			end
+			zone = place.zone
+			local here = {}
+			for _, term in ipairs(place.conditions) do
+				if term[1] ~= "quest_done" then
+					return
+				end
+				here[term[2]] = true
+			end
+			shared = shared or here
+			for key in pairs(shared) do
+				if not here[key] then
+					shared[key] = nil
+				end
+			end
+		end
+	end
+	local required = {}
+	for _, term in ipairs(entries[1].places[1].conditions) do
+		if shared[term[2]] then
+			table.insert(required, ref(term[2]))
+		end
+	end
+	if #required == 0 then
+		return
+	end
+	local notes = {}
+	for _, entry in ipairs(entries) do
+		local restricted, extra = 0, {}
+		for _, place in ipairs(entry.places) do
+			local terms = {}
+			for _, term in ipairs(place.conditions) do
+				if not shared[term[2]] then
+					table.insert(terms, ref(term[2]))
+				end
+			end
+			if #terms > 0 then
+				restricted = restricted + 1
+				table.insert(extra, table.concat(terms, " and "))
+			end
+		end
+		if restricted > 1 then
+			return -- Preserve complex alternatives in the full per-row description.
+		end
+		local prefix = #entry.places > 1 and "Some spawn points also require " or "Also requires "
+		notes[entry] = restricted == 0 and "" or prefix .. extra[1] .. "."
+	end
+	return "To reach these enemies in " .. ref(zone) .. ", complete " .. table.concat(
+		required,
+		" and "
+	) .. ".",
+		notes
 end
 
 local function section(root, entries, label, basis, common, args)
@@ -200,12 +270,16 @@ local function section(root, entries, label, basis, common, args)
 				.. " per kill)."
 		)
 	end
+	local access, notes = sharedAccess(entries)
+	if access then
+		group:tag("p"):addClass("access"):wikitext(access)
+	end
 	local seen = {}
 	local list = group:tag("ul"):addClass("conditions")
 	local count = 0
 	for _, entry in ipairs(entries) do
 		local s = entry.source
-		local location = region(entry.places)
+		local location = notes and notes[entry] or region(entry.places)
 		if args.location and s.kind == "character_drop" then
 			assert(
 				#entries == 1 and #entry.places == 1 and #entry.places[1].conditions == 0,
@@ -225,14 +299,14 @@ local function section(root, entries, label, basis, common, args)
 		if not seen[sig] then
 			seen[sig] = true
 			count = count + 1
-			if count == 6 then
+			if count == 6 and #entries > 6 then
 				group:addClass("catalogue")
 				list = group:tag("ul"):addClass("conditions cp-source-extra")
 			end
 			draw(list, entry, location)
 		end
 	end
-	if count > 5 then
+	if count > 5 and #entries > 6 then
 		list:attr(
 			"data-label",
 			(basis and "More drops" or "More vendors") .. " (" .. (count - 5) .. ")"
