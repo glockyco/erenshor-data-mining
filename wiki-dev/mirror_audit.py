@@ -97,6 +97,8 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--release", action="store_true", help="Include shared wiki code and project pages")
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error(f"Choose a new audit path. Already exists: {args.output}")
     namespaces = RELEASE_NAMESPACES if args.release else DEFAULT_NAMESPACES
     rows = compare(inventory(LIVE_API, namespaces), inventory(LOCAL, namespaces))
     with args.output.open("x") as f:

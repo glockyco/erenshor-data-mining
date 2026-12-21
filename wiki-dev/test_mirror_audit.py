@@ -1,13 +1,22 @@
 """Reader mirror safety checks, with no network or writes."""
 
+import io
 import unittest
 from unittest.mock import patch
 
 from fill_uploads import unsupported
-from mirror_audit import compare, inventory
+from mirror_audit import compare, inventory, main
 
 
 class MirrorAuditTests(unittest.TestCase):
+    @patch("mirror_audit.inventory")
+    def test_existing_output_stops_before_network_requests(self, inventory):
+        with patch("sys.argv", ["mirror_audit.py", __file__]), patch("sys.stderr", new_callable=io.StringIO) as stderr:
+            with self.assertRaises(SystemExit):
+                main()
+            self.assertIn("Already exists", stderr.getvalue())
+        inventory.assert_not_called()
+
     @patch("fill_uploads._json_get")
     def test_local_upload_policy(self, get):
         get.return_value = {"query": {"fileextensions": [{"ext": "png"}]}}
