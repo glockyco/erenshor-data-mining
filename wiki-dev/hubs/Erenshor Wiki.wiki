@@ -61,7 +61,7 @@
 |date=1 December 2026
 |name=Verses of Adventure
 |art=Verses of Adventure.png
-|summary=The [[Bard]] joined the party. [[Ripper's Keep]] became a bustling city, [[Faerie's Brake]] grew, and [[Glowmere Grotto]] opened its underground harbor to adventurers.
+|summary=The [[Bard]] weaves [[Bard#Songs|notes and chords]] between melee attacks. This update also rebuilt [[Ripper's Keep]], expanded [[Faerie's Brake]] and added [[Glowmere Grotto]], a coastal dungeon for levels 21–30.
 |notes=688647770090767425
 |announcement=688649404028029769
 }}
@@ -70,7 +70,7 @@
 |date=13 July 2026
 |name=The Planar March
 |art=The Planar March.png
-|summary=Erenshor's first four [[Raids|raids]] opened together. Once you've [[Raid Unlocking Walkthrough|unlocked a plane]], pick your A Team in the [[Guild|guild]] window to invite the same crew each time.
+|summary=Erenshor's first [[Raids|raids]] opened the [[Raid Unlocking Walkthrough|planes of Brax, Fernalla, Soluna and Vitheo]]. Up to 14 [[Simulated Players|SimPlayers]] could join you in three parties of five.
 |notes=704398048038486301
 |announcement=670622499729311278
 }}
@@ -79,7 +79,7 @@
 |date=2 February 2026
 |name=Rising Shadows
 |art=Rising Shadows.png
-|summary=The [[Reaver]] became playable. In [[Port Azure]], players could furnish the [[Reliquary Hall|Reliquary]] and summon their [[Guild|guild]] there. Furniture placed by one character stayed there for the others.
+|summary=The [[Reaver]] joined as the sixth class, and the Duelist became the [[Windblade]]. Players could now form a [[Guild|guild]] and summon their guildmates to the [[Reliquary Hall|Reliquary]] in [[Port Azure]].
 |notes=170707010027785623
 |announcement=498345050117244174
 }}
@@ -88,7 +88,7 @@
 |date=26 September 2025
 |name=Call of the Storm
 |art=Call of the Storm.png
-|summary=The [[Stormcaller]] brought archery and storm magic to Erenshor. Parties grew to five. New characters could start on [[Willowwatch Ridge]] and skip the tutorial on [[Stowaway's Step]].
+|summary=The [[Stormcaller]] brought bows and storm magic to Erenshor, and parties grew from four to five. New characters could skip the tutorial on [[Stowaway's Step]] and start on [[Willowwatch Ridge]] instead.
 |notes=527606395421329223
 |announcement=527607029268742607
 }}
@@ -96,7 +96,7 @@
 |date=14 April 2025
 |name=Erenshor enters Early Access
 |art=Erenshor Early Access.png
-|summary=Everyone started on the docks of [[Stowaway's Step]]. The [[Simulated Players|simulated players]] you grouped with kept gaining levels between sessions, so your friends could keep up with you.
+|summary=The original four [[Classes|classes]] were Arcanist, Druid, Paladin and Duelist. Erenshor launched with over 1,000 [[:Category:Items|items]] and more than 35 [[Zones|zones and dungeons]].
 |notes=497192590186120494
 |announcement=521959141351097402
 }}

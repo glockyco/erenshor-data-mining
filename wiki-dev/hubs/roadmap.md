@@ -29,6 +29,8 @@ Reuse Verses of Adventure.png. The four additional Burgee Media originals are st
 
 Keep the [14 April 2025 launch](https://steamcommunity.com/games/2382520/announcements/detail/521959141351097402) last. Omit the version on that card so the same template labels it Launch and links to the [first patch notes](https://steamcommunity.com/games/2382520/announcements/detail/497192590186120494).
 
+Use the [launch-day press release](https://www.gamespress.com/Erenshor-The-Single-Player-Simulated-MMO-Available-NOW) for historical counts. The 35+ figure covers zones and dungeons together. Keep the original Duelist name at launch and explain the rename in Rising Shadows. Favor changes a player can place in the game's history, such as the fifth party slot and the first raids.
+
 Update the expected release order in `check_hubs.py` when adding a card. Check artwork, wrapping and the transition to Community on narrow phones, tablets and desktop. The initial local review covered 320, 390, 768, 1024 and 1440 px, plus the hub and dependency checks.
 
 ## Directory review for the full release
