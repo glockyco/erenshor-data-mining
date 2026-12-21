@@ -23,6 +23,18 @@ For recovery use the final hosted signature at the article gate below, not the e
 
 - Batch 8 saved MediaWiki:Sidebar from 45405 to 78544. Verified all 356 targets with zero pending operations. The first signed-out homepage response still contained the previous navigation. After cache refresh, all 36 custom link labels and destinations matched on each of 15 anonymous pages. Retried three anonymous reads at a slower pace after HTTP 429. Verified the new Journal and the equipment index in the returning default English session, including keyboard navigation to Old Church Key. MediaWiki confirmed 2,990 refreshes including 206 direct link updates.
 
+### Live reader audit
+
+Publication complete on 21 December 2026. All 166 older articles passed again after refresh. The final read-back at 01:09 CET matched all 356 current targets, with no pending writes or reversals. Keep the final private journal and matching bundle together with the original bases and the stylesheet correction receipt.
+
+The 122 hosted pages passed parser, image availability and gadget registration checks. The largest expansion used 27.0% on Zones. The highest Lua memory use was 43.1% on Quests. Checked the default English enemy search for Acceptor and opened Vendors, Factions and Classes after refresh. The two missing article targets remain The King and Aquilimar Guild.
+
+The raw cross-environment comparison flagged different image names. Retain the strict comparison and investigate future differences independently.
+
+- Wiki-dev reported 1,683 filenames and the host reported 1,723. Queried the union and resolved 342 redirects. All 2,168 distinct page and canonical file pairs matched. For example, the Solunarian Armguard icon redirect runs in opposite directions, but the file bytes match. Both environments used the same four optional screenshot fallbacks for Braided Belt, Ethereal Shell, Ritual Stone and Sivakrux.
+- The host used 154 transclusions against 163 locally. Nine development modules only appeared in the local Hatnote chain on Tinkles, An Apparition of Sivakaya and Zashlyn Bloodbane.
+- The Community Portal omits tasks when counts are zero. Verified zero pages for missing Erenshor quest data, script errors and unresolved Erenshor links. All other compared links matched.
+
 ## Reviewed scope and exclusions
 
 The 20 December review used Steam build 27450925. The local refresh changed 15 data modules. The second pass found no differences across 599 generated modules. Retain the previous snapshot until rollback has been exercised.
