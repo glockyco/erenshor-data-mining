@@ -1,5 +1,7 @@
 # Character article review
 
+Historical review baseline. See the [active roadmap](roadmap.md) for published scope and the next checks.
+
 Build 27322019. Fourteen saved wiki-dev pilots use the opt-in Character profile template. Thirteen articles have an environmental photo and one portrait. Nine have locators and four have grouped maps. The Pocket Vendor is player-placed and still needs an in-game photograph. Six locators open an exact zone stop, including Alyssia at the Hidden Hills settlement. The separate interactive map link uses the source selection. Soluna uses the arena marker. Characters with multiple placements have no single position unless the eligible copies share a site.
 
 ## Local review and recovery

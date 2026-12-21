@@ -1,5 +1,7 @@
 # Reader hubs in wiki-dev
 
+Start with the [active roadmap](roadmap.md) for priorities and release boundaries.
+
 See the [full release review](full-release.md) for published scope, live checks, recovery records and exclusions.
 
 See [character article review](character-articles.md) for the separate fourteen-page pilot, browser checks and recovery steps.

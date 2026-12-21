@@ -54,7 +54,7 @@ See the [shared article design guide](../article-design.md). The study reuses Ar
 
 The first quest paragraph and individually reviewed item passages are replaced for comparison only. The study reads character renders and zones from local wiki source. Use typed game data and resolved wiki links for production. The short-source renderer assumes simple drops and unconditional vendors for these samples. Do not generalize it to arbitrary short lists with conditions. Compare every changed passage with the credited original and preserve player advice and references. In production generate stable markup from the existing item and quest modules. Share the character heading, navigation and fact styles. Keep tooltips independently usable on other pages. Derive recipe groups from exact ingredient identities, quantities and results. The oven example and authored jump in these studies are specific to their samples. Never migrate by rewriting rendered HTML or by assuming step numbers stay fixed.
 
-Keep these proposals out of the [Journal release](../roadmap.md#first-candidate-inventory). Use the saved Mathers route to check edit preservation, old anchors, caches, page budgets and rollback.
+Keep these proposals out of the [Journal release](../rollout-history.md#first-candidate-inventory). Use the saved Mathers route to check edit preservation, old anchors, caches, page budgets and rollback.
 
 ## Item uses
 
