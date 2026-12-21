@@ -6,9 +6,22 @@ from unittest.mock import patch
 
 from fill_uploads import unsupported
 from mirror_audit import compare, inventory, main
+from preview_hubs import refresh_details
 
 
 class MirrorAuditTests(unittest.TestCase):
+    @patch("preview_hubs.call")
+    @patch("preview_hubs.api_response")
+    def test_new_article_refreshes_referring_pages(self, query, purge):
+        query.side_effect = [
+            {"query": {"backlinks": [{"title": "A Hidden Cause"}]}, "continue": {"blcontinue": "next"}},
+            {"query": {"backlinks": [{"title": "Vethalo Gala"}]}},
+        ]
+        purge.return_value = [{"title": t, "purged": True} for t in ["A Hidden Cause", "Vethalo Gala"]]
+        refresh_details(None, set(), existence_changes={"Aquilimar Guild"})
+        self.assertEqual(query.call_args.kwargs["blcontinue"], "next")
+        purge.assert_called_once_with(None, "purge", titles="A Hidden Cause|Vethalo Gala")
+
     @patch("mirror_audit.inventory")
     def test_existing_output_stops_before_network_requests(self, inventory):
         with patch("sys.argv", ["mirror_audit.py", __file__]), patch("sys.stderr", new_callable=io.StringIO) as stderr:

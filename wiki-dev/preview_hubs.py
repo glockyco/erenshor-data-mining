@@ -167,7 +167,7 @@ def call(client: httpx.Client, action: str, **args: Any) -> Any:
     return api_response(client, action, **args)[action]
 
 
-def refresh_details(client: httpx.Client, changed: set[str]) -> None:
+def refresh_details(client: httpx.Client, changed: set[str], *, existence_changes: set[str] | None = None) -> None:
     """Invalidate cached article HTML without forcing thousands of link table rebuilds."""
     templates = {
         "Template:Character",
@@ -181,6 +181,16 @@ def refresh_details(client: httpx.Client, changed: set[str]) -> None:
     if "Template:Directory link" not in changed:
         templates &= changed
     titles = set()
+    for article in sorted(existence_changes or ()):
+        cursor = {}
+        while True:
+            result = api_response(
+                client, "query", list="backlinks", bltitle=article, blnamespace=0, bllimit=500, **cursor
+            )
+            titles.update(p["title"] for p in result["query"]["backlinks"])
+            if "continue" not in result:
+                break
+            cursor = result["continue"]
     for template in sorted(templates):
         more: dict[str, str] = {}
         while True:
@@ -396,7 +406,10 @@ def execute_snapshot(
         print(mode, title)
     for start in range(0, len(titles), 50):
         call(client, "purge", titles="|".join(titles[start : start + 50]), forcelinkupdate=1)
-    refresh_details(client, set(state["changes"]))
+    existence_changes = {
+        name for name, entry in state["changes"].items() if ":" not in name and entry["before"] is None
+    }
+    refresh_details(client, set(state["changes"]), existence_changes=existence_changes)
 
 
 if __name__ == "__main__":
