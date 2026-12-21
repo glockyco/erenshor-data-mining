@@ -9,6 +9,8 @@ from reader_origin import reader_origin
 FINAL = "The Mathers' Demise, Part 3"
 PAGES = [f"Chapters of Descent, Passage {i}" for i in range(1, 9)]
 PATHS = [
+    ["Vitheo's Watch", "Yarren Mathers", "The Mathers' Demise", "Old Church Key", "Blacksalt Strand"],
+    [FINAL, "Vitheo's Watch", "Yarren Mathers", FINAL],
     [FINAL, "Yarren Mathers", "The Mathers Note", "The Mathers' Demise"],
     ["The Mathers' Demise, Part 2", FINAL, PAGES[4], PAGES[5], FINAL, "Jaws of Sivakaya"],
     [PAGES[3], PAGES[4], PAGES[3], "The Mathers' Demise, Part 2"],
@@ -31,6 +33,39 @@ PATHS = [
     ["The Abomination", "The Life Flame", "The Abomination"],
 ]
 ORIGIN = reader_origin()
+
+
+def check_fragments(browser):
+    """Check actual rendered fragment targets including hand-authored IDs and old links."""
+    page = browser.new_page(base_url=ORIGIN, java_script_enabled=False)
+    targets = {}
+    for title in [
+        "Yarren Mathers",
+        "The Mathers Note",
+        "Old Church Key",
+        "The Mathers' Demise",
+        "The Mathers' Demise, Part 2",
+        FINAL,
+        *PAGES,
+    ]:
+        page.goto("/index.php/" + quote(title.replace(" ", "_")))
+        urls = page.locator("#mw-content-text a[href*='#']").evaluate_all(
+            """links => links.filter(a => a.origin === location.origin && a.hash)
+                              .map(a => [a.pathname + a.search, decodeURIComponent(a.hash.slice(1))])"""
+        )
+        for path, fragment in urls:
+            targets.setdefault(path, {}).setdefault(fragment, []).append(title)
+    assert targets, "No local fragment links found"
+    for path, refs in targets.items():
+        page.goto(path)
+        missing = page.evaluate(
+            """ids => ids.filter(id => !document.getElementById(id)
+                                              && !document.getElementsByName(id).length)""",
+            list(refs),
+        )
+        assert not missing, (path, {key: refs[key] for key in missing})
+    print("PASS", sum(map(len, targets.values())), "fragment targets")
+    page.close()
 
 
 def run(browser, width):
@@ -127,5 +162,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         for engine, width in [(pw.chromium, 1440), (pw.webkit, 390), (pw.chromium, 320)]:
             browser = engine.launch()
+            if width == 1440:
+                check_fragments(browser)
             run(browser, width)
             browser.close()
