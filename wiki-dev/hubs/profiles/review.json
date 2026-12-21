@@ -2,72 +2,86 @@
   "A Brittle Skeleton": {
     "role": "Enemy",
     "source": "2d98a885c4e148c3fbc35aded65427bfe5afe01393381ec5afc7e189a7fba485",
-    "map_key": "character:brittle skeelton"
+    "map_key": "character:brittle skeelton",
+    "article_key": "character:brittle skeelton"
   },
   "A Skeleton Soldier": {
     "role": "Enemy",
     "source": "e7aad62252776b19b22f08d852c43c3143c7348217a92a01ad52377965cc86eb",
-    "map_key": "character:skeleton soldier"
+    "map_key": "character:skeleton soldier",
+    "article_key": "character:skeleton soldier"
   },
   "Acceptor": {
     "role": "Boss",
     "source": "6558887f12f404738e506fa0b957cecbc924e746b19f1d530d2ebf947c95e98a",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:acceptor"
   },
   "Alyssia Fearnon": {
     "role": "Druid merchant",
     "source": "c8ca0677021eae5725edb3803dc708d03d009f7c50cd361c48680ee4d01c9535",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:alyssa fearnon"
   },
   "Breena Carpenter": {
     "role": "Furniture vendor",
     "source": "d94552b4cb4cb78a08bd888edd1e9f6627221f5f0ae5f2ef86fce516211952c3",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:breena carpenter"
   },
   "Captain Kilkay": {
     "role": "Guard captain",
     "source": "bff7dd08c8be6a21acac415a09e8456d70608e56a2b2a3aeb370cc0cda345a35",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:guard captain azure"
   },
   "Joan Jetty": {
     "role": "Bard merchant",
     "source": "90336b3ade2476335d264833495b47bf3c1c5bb667066a5b1b957b0c78a33d06",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:joan jetty"
   },
   "Loomingwood Minotaur Legionnaire": {
     "role": "Enemy",
     "source": "987b72fde3385d3632adc9e1779b968c3470626bd9421b74cba63d208ba7bb2e",
-    "map_key": "character:forest minotaur  lego"
+    "map_key": "character:forest minotaur  lego",
+    "article_key": "character:forest minotaur  lego"
   },
   "Lucian Revald": {
     "role": "Quest contact",
     "source": "9534763ddd5c8ac6463572582349078f538e55bfb0d1a883216e4e3a35581dd4",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:lucian revald:stowaway:432.19:69.90:532.04"
   },
   "Plaxitheris": {
     "role": "Boss",
     "source": "b30ba60b03f8e2c53e02366c75a3d67813ce085baf92ec1aca78e631d202b77d",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:plaxitheris"
   },
   "Soluna": {
     "role": "Raid boss",
     "source": "33f8915a91d449cfa4408eb837ec5a30d2cc0cd45770494c3d6300d02f89534d",
     "terrain": true,
-    "map_key": "character:soluna"
+    "map_key": "character:soluna",
+    "article_key": "character:soluna"
   },
   "Summoned: Pocket Vendor": {
     "map_exception": "Player-placed furniture",
     "role": "Furniture vendor",
-    "source": "ca48ddd312ce634b3a1404b08ef9a67700cfb6942142745969c793152e4aa4cc"
+    "source": "ca48ddd312ce634b3a1404b08ef9a67700cfb6942142745969c793152e4aa4cc",
+    "article_key": "character:a rift vendor:reliquary:268.28:1.44:349.00"
   },
   "Sylvan Giant": {
     "role": "Elite",
     "source": "99371cf5427382809f2d16672a27f394df629ec10c5d8742a3186ea66932e2b7",
-    "map_key": "character:sylvan giant"
+    "map_key": "character:sylvan giant",
+    "article_key": "character:sylvan giant"
   },
   "The Abomination": {
     "role": "Boss",
     "source": "fc969f5dedff8378d0d92469cda6396f0f20d13143d72c8cf9bed71676f2e79f",
-    "terrain": true
+    "terrain": true,
+    "article_key": "character:the abomination:vitheosend:286.50:0.57:175.67"
   }
 }

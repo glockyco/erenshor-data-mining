@@ -1,10 +1,11 @@
-"""Rehearse character stat updates offline. Never write to MediaWiki."""
+"""Rehearse character stat updates without saving changes. Never write to MediaWiki."""
 
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
+import httpx
 import mwparserfromhell
 from character_profiles import DATABASE, REVIEW
 
@@ -101,7 +102,60 @@ def rehearse(snapshot: Path) -> None:
             print(f"PASS {title}")
 
 
+def generated_profiles(database, keys):
+    with DatabaseConnection(database, read_only=True) as db:
+        entities = {c.stable_key: c for c in CharacterRepository(db).get_characters_for_wiki_generation()}
+        spawns = SpawnPointRepository(db)
+        generator = CharacterSectionGenerator()
+        return {
+            title: generator.generate_template(
+                EnrichedCharacterData(entities[key], spawns.get_spawn_info_for_character(key), []), title
+            )
+            for title, key in keys.items()
+        }
+
+
+def compare_builds(previous: Path, database: Path, pages: dict[str, str]) -> list[str]:
+    """Use independent exports as generator baselines. Only the current page owns prose."""
+    keys = {title: identity(parse(text, "Character profile")[1]) for title, text in pages.items()}
+    for title, key in keys.items():
+        if REVIEW[title]["article_key"] != key:
+            raise ValueError(f"Check identity of {title}")
+    before = generated_profiles(previous, keys)
+    after = generated_profiles(database, keys)
+    changed = []
+    for title, current in pages.items():
+        old, new = before[title], after[title]
+        candidate = merge(old, current, new)
+        if candidate != current:
+            changed.append(title)
+            if merge(new, candidate, old) != current:
+                raise ValueError(f"Reversal changed independent edits on {title}")
+        if merge(old, candidate, new) != candidate:
+            raise ValueError(f"Repeated merge changed {title}")
+    return changed
+
+
+def check_saved(previous):
+    from refresh_export import revisions
+
+    with httpx.Client(base_url="http://localhost:8088", trust_env=False, timeout=60) as client:
+        saved = revisions(client, sorted(REVIEW))
+        if saved.keys() != REVIEW.keys():
+            raise ValueError("Check missing or normalized character titles")
+        changed = compare_builds(previous, DATABASE, {title: text for title, (_, text) in saved.items()})
+        if saved != revisions(client, sorted(REVIEW)):
+            raise ValueError("Profile revisions changed during rehearsal")
+        print(f"Checked {len(saved)} profiles. Review scalar changes in {changed}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("snapshot", type=Path)
-    rehearse(parser.parse_args().snapshot)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("snapshot", type=Path, nargs="?")
+    source.add_argument("--previous-db", type=Path, help="Compare two generated builds against saved wiki-dev profiles")
+    args = parser.parse_args()
+    if args.previous_db:
+        check_saved(args.previous_db)
+    else:
+        rehearse(args.snapshot)

@@ -14,6 +14,10 @@ The [full article gallery](drafts/README.md) supersedes the earlier excerpt prev
 - Run `python wiki-dev/check_article_paths.py` against the seeded local wiki. The six paths use visible article links on Chromium desktop and WebKit phone. They cover the giant through the candle, Tangle’s collapsed caster list, vendor stock and standing, player housing, Brice’s note and a summoning recipe. Continue with reciprocal links for quest branches, triggered summons and characters who change faction.
 - Tangle’s charge is 75 ticks, or 1.25 seconds. The generator now rounds to 1.3 like the tooltip. Checked the complete set of generated spells. Refreshed only the cast time on Tangle, Envenomed Arrow, Sever, Blessed Quiver, Ionize, Static Invocation, Synchrotron Burst, Targeted Gust and Targeted Windstorm in wiki-dev. Verified each saved ability and tooltip agree.
 
+## Comparing saved profiles across builds
+
+Use `python wiki-dev/profile_refresh.py --previous-db SAVED/erenshor-main.sqlite` after rebuilding the clean database. The tool reads the actual wiki-dev articles, checks pinned article identities independently of optional map keys, and compares scalar fields generated from each export. A second merge must be identical and reversing a delta must restore the exact current text. It never writes to the wiki. A conflict requires editorial review. The previous snapshot procedure below is for checking migration originals.
+
 ## Authorship and release
 
 Run `python wiki-dev/profile_refresh.py PATH_TO_CONSOLIDATED_SNAPSHOT` to compare a reviewed source with the current character generator. Run `python -m unittest discover -s wiki-dev -p 'test_profile_refresh.py'` to exercise edits and rollback. Keep the last generated fields separate from the last saved page. Using the merged page as the next generator baseline can erase an independent change during rollback.

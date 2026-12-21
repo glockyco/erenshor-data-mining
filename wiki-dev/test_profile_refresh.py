@@ -1,8 +1,9 @@
 """Exercise contributor changes independently of a wiki or game export."""
 
 import unittest
+from unittest.mock import patch
 
-from profile_refresh import merge
+from profile_refresh import compare_builds, merge
 
 BASE = """<div class="cp-profile">
 {{Character profile
@@ -42,3 +43,16 @@ class RefreshTest(unittest.TestCase):
         for generated in (NEW.replace("character:a", "character:b"), NEW.replace("150", ""), NEW + NEW):
             with self.subTest(generated=generated), self.assertRaises(ValueError):
                 merge(OLD, BASE, generated)
+
+
+class SavedBuildTest(unittest.TestCase):
+    @patch("profile_refresh.REVIEW", {"A": {"article_key": "character:a"}})
+    @patch("profile_refresh.generated_profiles")
+    def test_build_comparison(self, generate):
+        generate.side_effect = [{"A": OLD}, {"A": NEW}]
+        self.assertEqual(compare_builds("old", "new", {"A": BASE + "\nNew directions"}), ["A"])
+        with self.assertRaisesRegex(ValueError, "identity"):
+            compare_builds("old", "new", {"A": BASE.replace("character:a", "character:b")})
+        generate.side_effect = [{"A": OLD}, {"A": NEW}]
+        with self.assertRaisesRegex(ValueError, "health"):
+            compare_builds("old", "new", {"A": BASE.replace("100", "110")})

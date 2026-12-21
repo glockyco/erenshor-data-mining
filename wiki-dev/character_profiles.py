@@ -175,8 +175,8 @@ def article(title: str, old: str) -> str:
     fields, prose = old.removeprefix("{{Character\n").split("\n}}", 1)
     args = dict(line.removeprefix("|").split("=", 1) for line in fields.splitlines())
     key = args["stablekey"]
-    if info.get("map_key", key) != key:
-        raise ValueError(f"Check map identity for {title}")
+    if info["article_key"] != key or info.get("map_key", key) != key:
+        raise ValueError(f"Check article and map identity for {title}")
     content = (FOLDER / f"{title}.wiki").read_text().strip()
     if "{{Character spawn maps}}" in content:
         table = content.split('class="wikitable cp-sites', 1)[1].split("|}", 1)[0]
