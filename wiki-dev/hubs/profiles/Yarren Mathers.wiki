@@ -1,0 +1,23 @@
+'''Yarren Mathers''' spends his nights on the beach in [[Vitheo's Watch]], waiting for [[Eldoth]]. His brother Brice left him the only key to an old church in [[Blacksalt Strand]]. Ask Yarren about {{Keyword|Brice}} and his first question is whether his brother sent a message.
+
+== Location ==
+Look for the blue tent on the shore near [[Old Krakengard]]. Yarren appears between 11 PM and 4 AM. If he's already there, you have until 7 AM to speak to him.
+
+<div class="cp-scene">[[File:Erenshor Vitheo - Yarren by the tent 5.jpg|1600px|alt=Yarren beside the blue tent and a cooking tripod overlooking the sea]]<small>Yarren's camp at dawn</small></div>
+
+== The Mathers' Demise ==
+Read {{ItemLink|The Mathers Note}} and give it to Yarren for the {{ItemLink|Old Church Key}}. Brice asks you to look in Goodsoil, but you can [[The Mathers' Demise#Find_Yarren|go straight to the beach]].
+
+* [[The Mathers' Demise, Part 2|Part 2]]. Bring him the first four passages of the ''Chapters of Descent'' from the [[Blacksalt Strand#Church|old church]].
+* [[The Mathers' Demise, Part 3|Part 3]]. Bring him Passages 5 to 8 from the [[Jaws of Sivakaya]] for an {{ItemLink|Elixir of Enlightenment IV}}.
+
+== Dialogue ==
+{{#invoke:Erenshor/Character profile|dialogue|character:yarren mathers}}
+<div class="cp-label">Giving Yarren the note</div>
+<div class="cp-quote">Oh no... this was Brice's worst fear! We believe Eldoth is involved with The Wisp and that he is behind something far more sinister than I have time to explain. Brice gave me this key for safe keeping. He was afraid Eldoth's men would come for it. He discovered an old Sivakayan church buried in the hills of Blacksalt and this key is the only one in existence. See what's in there... and bring any tomes you find back to me. For Brice...</div>
+<div class="cp-label">Offering a second note</div>
+<div class="cp-quote">You have the key... if you've lost it I don't know what to tell you. I do not have another.</div>
+<div class="cp-label">Giving him Passages 1 to 4</div>
+<div class="cp-quote">Oh my, this is alarming! These are the pages Eldoth must have been after when he killed Brice for the church key! Eldoth is trying to uncover information about Sivakaya or The Wisp... but why? You must find more of these pages!</div>
+<div class="cp-label">Giving him Passages 5 to 8</div>
+<div class="cp-quote">Eldoth must have known Sivakaya's followers were split... he was trying to take over and rally those lost souls behind himself. I fear that even though you've dispatched Eldoth, he may not be truly gone. Be wary my friend. Have this, as a token of my gratitude.</div>

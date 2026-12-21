@@ -116,10 +116,50 @@ def drops() -> None:
             raise ValueError(f"Review Skeleton Eye eligibility: {eye}")
 
 
+def mathers(db: sqlite3.Connection) -> None:
+    camp = db.execute(
+        """SELECT DISTINCT scene,night_spawn,round(x),round(z) FROM wiki_character_spawns
+        WHERE character_stable_key='character:yarren mathers' AND spawn_chance>0"""
+    ).fetchall()
+    if camp != [("Vitheo", 1, 415, 129)]:
+        raise ValueError(f"Review Yarren's camp and locator: {camp}")
+    page = (FOLDER / "Yarren Mathers.wiki").read_text()
+    for part in ("", "2", "3"):
+        [(reply, repeat)] = db.execute(
+            "SELECT dialog_on_success,disable_text FROM quest_variants WHERE quest_stable_key=?",
+            ("quest:mathersdemise" + part,),
+        )
+        for text in [reply] if part else [reply, repeat]:
+            if not text.strip() or text.strip() not in page:
+                raise ValueError(f"Review Yarren's dialogue for Mathers {part or '1'}")
+    required = db.execute(
+        """SELECT v.quest_stable_key,r.item_stable_key,r.quantity FROM quest_variants v
+        JOIN quest_required_items r ON v.resource_name=r.quest_variant_resource_name
+        WHERE v.quest_stable_key IN ('quest:mathersdemise2','quest:mathersdemise3')
+        ORDER BY 1,2"""
+    ).fetchall()
+    expected = [("quest:mathersdemise" + ("2" if i <= 4 else "3"), f"item:gen - cod - pg {i}", 1) for i in range(1, 9)]
+    if required != expected:
+        raise ValueError(f"Review the two sets of passages: {required}")
+    jaws = {"aeiros", "astorim", "balthom", "karsith", "orinthar", "vextral"}
+    regular = {"acolyte", "prioress"}
+    for i, sources in enumerate(
+        [regular, regular, {"acceptor"}, {"ecclesiarch", "soldier of sivakaya"}, jaws, jaws, jaws, jaws], 1
+    ):
+        rows = db.execute(
+            """SELECT DISTINCT character_stable_key,zone FROM loot_drops
+            WHERE item_stable_key=? AND drop_probability>0 AND source_component_is_enabled""",
+            (f"item:gen - cod - pg {i}",),
+        ).fetchall()
+        if set(rows) != {("character:" + name, "Jaws" if i > 4 else "Blacksalt Strand") for name in sources}:
+            raise ValueError(f"Review passage {i} sources: {rows}")
+
+
 if __name__ == "__main__":
     with sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True) as connection:
+        mathers(connection)
         handins(connection)
         encounters(connection)
         profile_details(connection)
     drops()
-    print("PASS quest hand-ins, flame ingredients, Sylvan Giant, Skeleton Eye, respawns and vendor dialogue")
+    print("PASS Mathers, hand-ins, flame ingredients, Sylvan Giant, Skeleton Eye, respawns and vendor dialogue")

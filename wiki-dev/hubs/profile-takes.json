@@ -294,5 +294,40 @@
         "sha256": "c2aabfb308ee7180ccd87a8e4ea675f67f2a5cef51c829f47b31b77d04af8d71"
       }
     ]
+  },
+  "watch-dawn-Vitheo": {
+    "scene": "Vitheo",
+    "sun": true,
+    "landing": [
+      415.2,
+      12.6,
+      129.4
+    ],
+    "directory": "watch-dawn",
+    "takes": [
+      {
+        "index": 4,
+        "view": {
+          "label": "Yarren by the tent 5",
+          "origin": [
+            409.07184448242185,
+            14.144404487609863,
+            130.23711853027345
+          ],
+          "target": [
+            415.1718444824219,
+            13.544404487609862,
+            128.83711853027344
+          ],
+          "height": 0,
+          "approach": 0,
+          "width": 1920,
+          "fov": 32,
+          "hour": 5,
+          "fillLight": 0.95
+        },
+        "sha256": "f940fcffcb01245f0f919b9a507fd2dd26db2298ebdbae68dc344b498ae09992"
+      }
+    ]
   }
 }

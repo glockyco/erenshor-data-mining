@@ -83,5 +83,12 @@
     "source": "fc969f5dedff8378d0d92469cda6396f0f20d13143d72c8cf9bed71676f2e79f",
     "terrain": true,
     "article_key": "character:the abomination:vitheosend:286.50:0.57:175.67"
+  },
+  "Yarren Mathers": {
+    "role": "Quest giver",
+    "source": "d6b085f75039cad90088d865302d3a525d2c93b990b28df0b1deeb3aeb3d37e6",
+    "terrain": true,
+    "map_key": "character:yarren mathers",
+    "article_key": "character:yarren mathers"
   }
 }

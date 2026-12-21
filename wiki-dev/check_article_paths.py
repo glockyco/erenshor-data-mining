@@ -9,6 +9,7 @@ from reader_origin import reader_origin
 FINAL = "The Mathers' Demise, Part 3"
 PAGES = [f"Chapters of Descent, Passage {i}" for i in range(1, 9)]
 PATHS = [
+    [FINAL, "Yarren Mathers", "The Mathers Note", "The Mathers' Demise"],
     ["The Mathers' Demise, Part 2", FINAL, PAGES[4], PAGES[5], FINAL, "Jaws of Sivakaya"],
     [PAGES[3], PAGES[4], PAGES[3], "The Mathers' Demise, Part 2"],
     ["Quests", "The Mathers' Demise", "The Mathers Note", "The Corpse of Brice Mathers", "Blacksalt Strand", "Quests"],

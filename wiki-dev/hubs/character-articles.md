@@ -149,3 +149,11 @@ The link audit parses main-namespace destinations on localhost. A stale backlink
 - Three Azure Guard groups share one title. Port Azure and FernallaField use the guard faction. Brake and SaltedStrand use the citizen faction. All use GoodGuard. A standing relationship alone cannot establish hostility.
 - Joan's Bard and Fernalla responses explain the Minstrels. The Campfire Lute and Mino Hatchet descriptions support the item details. All 16 Pocket Vendor greetings say it does not speak. The 15 unique placement coordinates do not identify permanent merchants.
 - The nine selections in profile-takes.json include the reviewed camera and original hash. The Legionnaire and Skeleton Soldier used supplemental light, disclosed in their captions. The Silkengrass point produced a cobra, bear and giant on different visits. Check each take before approving it. Never reuse an earlier crop to stand in for a different spawn.
+
+## Yarren Mathers follow-up in wiki-dev
+
+The fifteenth profile uses the blue tent at dawn, frame 04 from the isolated watch-dawn session on build 27574246. The selected frame and capture settings are in [profile takes](profile-takes.json). The locator uses the single Vitheo night spawn. The yellow tents in the scouting set are a different landmark.
+
+SpawnPoint checks the hour before spawning a night NPC and again before removing it. Yarren can appear from 23:00 until 04:00 and remains until 07:00. Check this logic after game updates. Compare the three success replies and first quest's repeat reply to the quest variants. The older end of the second reply differed from the game. Keep the current wording and preserve the original in revision history.
+
+Run `python wiki-dev/check_profile_evidence.py` for spawn, text, quest requirements and loot sources. Follow Part 3 to Yarren, the note and the first quest with `python wiki-dev/check_article_paths.py`. Check the north-up locator and the external spawn link separately. The local character snapshot for this addition is independent of the original migration.
