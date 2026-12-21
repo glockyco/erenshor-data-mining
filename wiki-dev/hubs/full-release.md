@@ -8,7 +8,7 @@ See [release operations](release-operations.md) for the frozen bundle, read-only
 
 For recovery use the final hosted signature at the article gate below, not the earlier rehearsal signatures. The private hosted journal is authoritative for individual receipts, interruptions and recovery. Preserve all protection settings.
 
-- Preflight on 20 December matched Steam public build 27450925, the extracted build and the clean database. The inventory, release review, file evidence and access report matched rehearsal. The two protected browser checkpoints remain in the homepage batch.
+- Preflight on 20 December matched Steam public build 27450925, the extracted build and the clean database. The inventory, release review, file evidence and access report matched rehearsal. Two protected titles required browser checkpoints.
 - The host throttled verification after the Bonepits terrain upload. Checked its sole file version, binary, credit text and uploader. Reconciled revision 78209 before resuming the media batch. Use the paced release client and keep writes single-attempt.
 - Media passed. All 150 new uploads matched the original hashes, sizes, types and credited descriptions. Decoded 240 px previews for all 11 source groups and checked their hosted description pages. Existing hosted files remain unchanged.
 - Data passed on 21 December. Verified all 22 modules and parsed Braided Belt, Alice Hewer's Necklace, Bard, A Skeleton Captain, Quests, Zones, Acceptor and Old Church Key on the host. No data errors or parser limit warnings.
@@ -21,7 +21,7 @@ For recovery use the final hosted signature at the article gate below, not the e
 - Batch 6 passed. Checked all 17 hosted parses and six anonymous pages. Rechecked 14 links after Enemy mechanics was created. At desktop and 390 px, verified Journal search (201 listings, three Mathers results), A Way To Erenshor rewards and Explorer (48 zones, 41 mapped, two settlements, four portals). Restored the prior map preference. Default English in a returning browser still had the previous registry. Checked fresh English (UK) startup and the default public registry separately.
 - Batch 7 passed. Verified the protected stylesheet 45138 to 78542 and Erenshor Wiki 71787 to 78543 under WoWMuch, in that order. Matched both SHA-256 values before preview and both saved sources, authors and parents afterwards. MediaWiki flagged the custom h1. The homepage suppresses the default title and renders one visible h1. Checked the signed-out revision, desktop preview, artwork, links and 390 px layout. Protection remains in place.
 
-- Batch 8 saved MediaWiki:Sidebar from 45405 to 78544. Verified all 356 targets with zero pending operations. The first signed-out homepage response still contained the previous navigation. Verify anonymous traffic after refresh.
+- Batch 8 saved MediaWiki:Sidebar from 45405 to 78544. Verified all 356 targets with zero pending operations. The first signed-out homepage response still contained the previous navigation. After cache refresh, all 36 custom link labels and destinations matched on each of 15 anonymous pages. Retried three anonymous reads at a slower pace after HTTP 429. Verified the new Journal and the equipment index in the returning default English session, including keyboard navigation to Old Church Key. MediaWiki confirmed 2,990 refreshes including 206 direct link updates.
 
 ## Reviewed scope and exclusions
 
@@ -33,7 +33,7 @@ The 20 December review used Steam build 27450925. The local refresh changed 15 d
 - The contributor manifest adds 14 maintenance categories, eight documented templates, six Lua modules and two stylesheets. The ten local Hatnote dependencies are compatibility code. Hosted parses of Tinkles, An Apparition of Sivakaya and Zashlyn Bloodbane used the public Hatnote module without script errors. Aquilimar Guild and The King were already missing. Confirm an actual destination before changing those links.
 - Of 1,683 image references, four have intentional fallbacks, 1,292 match, 237 differ in stored file hashes and 150 new files match local source bytes. Of the remaining 237, 236 served images decoded to identical pixels and the current optimized Armor.png response matches the local bytes. Keep all hosted originals and credits. The 27 visual decisions are below. Following redirects resolved 337 apparent omissions. The source report proposes descriptions for six game textures, 36 gallery images, 28 terrain views and 80 screenshots. Each new description includes its source in the hosted game template.
 - All seven interface targets and 347 of 349 ordinary targets passed the action checks. The administrator session passed deletion preflight for 242 additions. Repeat checks after any change. An action check on a missing title cannot guarantee actual rollback.
-- Erenshor Wiki (71787) has cascading protection inherited by Template:Main page/styles.css (45138). The administrator API login has editprotected but lacks protect. Ordinary sysop-protected Main Page is a separate title. The signed-in browser offered preview and save controls on both actual titles. No edits were submitted. Recheck both before an approved manual edit. Keep protection intact. See [MediaWiki's permission checks](https://doc.wikimedia.org/mediawiki-core/master/php/PermissionManager_8php_source.html).
+- Erenshor Wiki (71787) has cascading protection inherited by Template:Main page/styles.css (45138). The administrator API login has editprotected but lacks protect. Ordinary sysop-protected Main Page is a separate title. The signed-in browser offered preview and save controls on both actual titles. No edits were submitted during preflight. See batch 7 for the later administrator saves. Keep protection intact. See [MediaWiki's permission checks](https://doc.wikimedia.org/mediawiki-core/master/php/PermissionManager_8php_source.html).
 
 ## Reproduce the review
 
@@ -70,7 +70,7 @@ The six game textures name their source texture. Gallery files link to the proje
 
 The [release lock](release-lock.json) records content fingerprints of the reviewed revisions and proposals, retained targets and hashes, new file identities and credits, and the four hosted license revisions. Rebuild the inputs before checking it. Investigate differences against public revisions and rerun affected rehearsals before updating reviewed signatures with release_lock.decisions. Keep raw article text, image responses and backups private. A matching lock does not authorize publication.
 
-## Release candidate
+## Pre-publication rehearsal
 
 The private release contains 356 operations across eight batches. The hosted plan matched 114 edit bases, 92 absent page titles and 150 absent file titles. The API access report has two known cascading restrictions. The private command journal is distinct from the hosted plan. Never reuse revision IDs across origins.
 
@@ -78,7 +78,7 @@ The first integrated run paused at the media boundary, resumed and verified all 
 
 ### Integrated acceptance on 20 December
 
-The second run used the batch CLI throughout. The final run moved helper modules and templates ahead of existing consumers. Only the order and ranks changed. All three journals matched their respective deployment sequences in both directions. Use only the final order. Its signature is `sha256:e530902a96b9a3d9f46823e3c37e56dbfa683df93357469f13d3fd69458088b3`.
+The second run used the batch CLI throughout. The final run moved helper modules and templates ahead of existing consumers. Only the order and ranks changed. All three journals matched their respective deployment sequences in both directions. This rehearsal predates the hosted CSS changes. Its historical signature was `sha256:e530902a96b9a3d9f46823e3c37e56dbfa683df93357469f13d3fd69458088b3`.
 
 - Verified all 356 receipts and confirmed refresh responses for 3,181 pages. The 166 older articles passed immediately after the components batch and again after the full rollout.
 - All seven suites passed. Compared 122 readers, 163 transclusions and 1,683 image references with wiki-dev. The same four optional images used infobox fallbacks. Checked the homepage, Journal search, The Mathers' Demise, Port Azure and Acceptor at 390 px in WebKit and 1,280 px in Chromium. The separate wiki-dev dependency report still matched.

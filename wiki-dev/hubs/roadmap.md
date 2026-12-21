@@ -6,7 +6,7 @@ Journal verified against Steam public build 27450925. Earlier article reviews us
 
 ## Full wiki release
 
-All eight batches were published on 20–21 December 2026. The [live release log](full-release.md#hosted-rollout) records the verified changes, including the two protected browser saves, the host-specific style corrections and remaining cache checks. Use the [deployment workflow](release-operations.md) with a new comparison and separate journals for future updates. Keep the three original rollback exercises as historical evidence.
+All eight batches were published on 20–21 December 2026. The [live release log](full-release.md#hosted-rollout) records the verified changes, including the two protected browser saves, the host-specific style corrections and completed cache checks. Use the [deployment workflow](release-operations.md) with a new comparison and separate journals for future updates. Keep the three original rollback exercises as historical evidence.
 
 The release covers saved pages and reviewed media. The earlier Journal-only boundary and private candidates below are historical. The two Mathers quests use the new article design. Other quest and item designs remain pilots unless explicitly listed in the published scope. Preserve the following checks for future releases.
 
@@ -59,7 +59,7 @@ Run `python wiki-dev/journal_baseline.py NEW_REPORT.json` with wiki-dev running.
 
 ## Decisions for the next pass
 
-1. Follow up on returning readers after the hosted startup cache expires. Check both file link formats and the default skin on a phone. Keep existing media and attribution intact. Review The King and Aquilimar Guild as separate editorial gaps.
+1. Keep the returning-reader check after startup cache expiry for future releases. Check both file link formats and the default skin on a phone. Keep existing media and attribution intact. Review The King and Aquilimar Guild as separate editorial gaps.
 2. Extend the sandboxed key refresh to a full export change on the connected Mathers route. Change a generated fact and a hand-written direction independently. Check both survive together, a conflicting edit stops the update, and reversal preserves contributor text. Check the original game tooltip and the new card against the same export.
 3. Review the walkthrough selection policy with The Life Flame and the multi-outcome and collection examples. A nearby quest source and the highest global rate can answer different questions. Keep the route context and a link to the complete item list. Audit item uses in both directions before generating them.
 4. Resume wider coverage after these checks. Prioritize routes readers already follow into unfinished pages. Record map exceptions, alternate phases, encounter evidence and unmatched links in the existing queues.
