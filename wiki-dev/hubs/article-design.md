@@ -2,7 +2,7 @@
 
 Start with the questions a reader brings to the page. A letter should be comfortable to read. A shopping list should be easy to scan. A walkthrough should help someone who has already done the first few steps. Keep the same places for navigation, facts and supporting detail across those tasks.
 
-[Article layout.css](Article%20layout.css) is the shared TemplateStyles source. Character profiles and the four Mathers articles load it. The [comparison gallery](drafts/README.md) also loads it, alongside experimental styles. Older articles, directories and maps still have independent styles. A gallery experiment is a proposal until someone has tested the actual template on wiki-dev.
+[Article layout.css](Article%20layout.css) is the shared TemplateStyles source. Character profiles and the Mathers articles load it. The [comparison gallery](drafts/README.md) also loads it, alongside experimental styles. Older articles, directories and maps still have independent styles. A gallery experiment is a proposal until someone has tested the actual template on wiki-dev.
 
 ## Ownership
 
@@ -46,3 +46,15 @@ Use straight double quotes and straight apostrophes throughout articles, caption
 Give the detail that changes what a player does. For a night spawn, distinguish when the character can appear from when they leave. Cut repeated instructions, unsupported claims such as "the only hint", and descriptions of things already obvious from a nameplate. Read the opening, infobox and first section together before deciding what to repeat.
 
 Quest pages and the Journal can describe objectives and rewards without a blanket spoiler banner. If a passage gives away a different storyline or a late reveal outside the current task, label that passage and keep it optional. Leave directions and rewards visible.
+
+## Compare saved components
+
+Run `python wiki-dev/component_review.py NEW_OUTPUT_DIRECTORY` in the project environment with wiki-dev running. Open the resulting index outside the wiki. Each example is a screenshot of a saved page at 1440, 390 and 320 CSS pixels. The linked local pages exercise their own templates, styles and gadgets. Keep the output private. Compare one change at a time against the previous capture, then read the whole article. The gallery cannot check surrounding spacing or interaction by itself.
+
+## Editorial review
+
+1. Follow the route from the directory through the article and back. Check the first useful link, the actual destination after a redirect, the selected map stop, keyboard focus and the return trip. Include readers who arrive halfway through a quest.
+2. Start with a detail that changes what a player understands or does. Read the journal, dialogue, books and item descriptions. Attribute a character's beliefs. Keep conflicting accounts distinct. For example, Passages 2 and 3 disagree about Sivakaya, and Passage 5 explains the split. Use straight quotes in authored prose. Remove filler, generic spoiler notices and descriptions that merely identify something visible under a nameplate.
+3. Check scene and model names against the environment, visible approach and game logic. A shared mesh alone cannot identify a deity. Capture a recognizable setting, a clear subject facing the camera and nearby landmarks. Check the actual rare spawn. Keep a distinct purpose for every photo and avoid duplicating a scene in the infobox.
+4. Verify entrances and return routes separately. Include the compass, accessible labels and coordinates, using letters for distinct entrances even if the destination repeats. Check conditions by spawn, time, phase and quest. Distinguish an encounter chance from a drop chance.
+5. Exercise a long name, an empty reward, a conditional source, a missing image, a dense vendor and a quest with no successor. Check links and tooltips in prose and tables. Try keyboard controls and no scripts. Compare actual anonymous desktop and phone layouts before calling a batch ready.
