@@ -79,7 +79,7 @@
 |date=2 February 2026
 |name=Rising Shadows
 |art=Rising Shadows.png
-|summary=The [[Reaver]] joined the ranks of playable classes. Players could form a [[Guild|guild]] and gather in [[Reliquary Hall]], a home shared by all their characters.
+|summary=The [[Reaver]] became playable. In [[Port Azure]], players could furnish the [[Reliquary Hall|Reliquary]] and summon their [[Guild|guild]] there. Furniture placed by one character stayed there for the others.
 |notes=170707010027785623
 |announcement=498345050117244174
 }}
@@ -88,7 +88,7 @@
 |date=26 September 2025
 |name=Call of the Storm
 |art=Call of the Storm.png
-|summary=The [[Stormcaller]] brought archery and storm magic to Erenshor. Parties grew to five, and new characters could skip [[Stowaway's Step]] and start on the mainland.
+|summary=The [[Stormcaller]] brought archery and storm magic to Erenshor. Parties grew to five. New characters could start on [[Willowwatch Ridge]] and skip the tutorial on [[Stowaway's Step]].
 |notes=527606395421329223
 |announcement=527607029268742607
 }}
