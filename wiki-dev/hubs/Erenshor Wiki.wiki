@@ -92,6 +92,14 @@
 |notes=527606395421329223
 |announcement=527607029268742607
 }}
+{{Major update
+|date=14 April 2025
+|name=Erenshor enters Early Access
+|art=Erenshor Early Access.png
+|summary=Everyone started on the docks of [[Stowaway's Step]]. The [[Simulated Players|simulated players]] you grouped with kept gaining levels between sessions, so your friends could keep up with you.
+|notes=497192590186120494
+|announcement=521959141351097402
+}}
 <h2 class="ew-title">Community</h2>
 <div class="ew-foot">
 <div>

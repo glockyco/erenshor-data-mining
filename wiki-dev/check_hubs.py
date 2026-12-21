@@ -61,14 +61,22 @@ def layout(page: Page, title: str) -> None:
         expect(root.locator('[id="Major_updates"]')).to_have_count(1)
         cards = root.locator(".ew-news")
         expect(cards.locator("h3")).to_have_text(
-            ["Verses of Adventure", "The Planar March", "Rising Shadows", "Call of the Storm"]
+            [
+                "Verses of Adventure",
+                "The Planar March",
+                "Rising Shadows",
+                "Call of the Storm",
+                "Erenshor enters Early Access",
+            ]
         )
         expect(cards.locator(".new, .mw-broken-media")).to_have_count(0)
         destinations = set()
-        for card in cards.all():
+        for index, card in enumerate(cards.all()):
             expect(card.locator(".ew-patch img")).to_be_visible()
             links = card.locator("a.external")
-            expect(links).to_have_text(["Patch notes", "Announcement"])
+            expect(links).to_have_text(
+                ["First patch notes" if index == cards.count() - 1 else "Patch notes", "Announcement"]
+            )
             for link in links.all():
                 url = link.get_attribute("href")
                 assert url and re.fullmatch(

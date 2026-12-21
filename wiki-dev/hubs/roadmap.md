@@ -16,15 +16,18 @@ The release covers saved pages and reviewed media. The earlier Journal-only boun
 
 ## Homepage major updates (wiki-dev only)
 
-[Preview the four releases](http://localhost:8088/index.php/Erenshor_Wiki#Major_updates) above Community. Keep named major releases newest first using one `Template:Major update` call each. Give each a date, official 16:9 art, a short summary linking to relevant articles, patch notes and the release announcement. Leave smaller patches to All updates. The [Planar March notes](https://steamcommunity.com/games/2382520/announcements/detail/704398048038486301) explain the jump from 0.3 to 0.7.
+[Preview the five milestones](http://localhost:8088/index.php/Erenshor_Wiki#Major_updates) above Community. Keep named major releases newest first using one `Template:Major update` call each. Give each a date, official 16:9 art, a short summary linking to relevant articles, patch notes and the release announcement. Leave smaller patches to All updates. The [Planar March notes](https://steamcommunity.com/games/2382520/announcements/detail/704398048038486301) explain the jump from 0.3 to 0.7.
 
-Reuse Verses of Adventure.png. The three additional Burgee Media originals are stored in wiki-dev with Game attribution. Before a future publication, compare the live homepage and stylesheet for contributor edits, verify the files and credits, and stage the shared template and artwork before the homepage. Keep the published release manifest unchanged.
+Reuse Verses of Adventure.png. The four additional Burgee Media originals are stored in wiki-dev with Game attribution. Before a future publication, compare the live homepage and stylesheet for contributor edits, verify the files and credits, and stage the shared template and artwork before the homepage. Keep the published release manifest unchanged.
 
 | Wiki file | Original Steam artwork (SHA-1) |
 | --- | --- |
 | The Planar March.png | [a254d80bf12def2fd29e00f50f6ec7a644e16cbc](https://clan.fastly.steamstatic.com/images/43905293/a254d80bf12def2fd29e00f50f6ec7a644e16cbc.png) |
 | Rising Shadows.png | [17182005032b67326b95776bd66e301dfd2aa5b7](https://clan.fastly.steamstatic.com/images/43905293/17182005032b67326b95776bd66e301dfd2aa5b7.png) |
 | Call of the Storm.png | [e4374bd15770f78d21ce8bce847ed6850656b3d1](https://clan.fastly.steamstatic.com/images/43905293/e4374bd15770f78d21ce8bce847ed6850656b3d1.png) |
+| Erenshor Early Access.png | [484f46d27f0195c1d61eb767dc1727f6baeb72c9](https://clan.fastly.steamstatic.com/images/43905293/484f46d27f0195c1d61eb767dc1727f6baeb72c9.png) |
+
+Keep the [14 April 2025 launch](https://steamcommunity.com/games/2382520/announcements/detail/521959141351097402) last. Omit the version on that card so the same template labels it Launch and links to the [first patch notes](https://steamcommunity.com/games/2382520/announcements/detail/497192590186120494).
 
 Update the expected release order in `check_hubs.py` when adding a card. Check artwork, wrapping and the transition to Community on narrow phones, tablets and desktop. The initial local review covered 320, 390, 768, 1024 and 1440 px, plus the hub and dependency checks.
 
