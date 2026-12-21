@@ -14,6 +14,20 @@ The release covers saved pages and reviewed media. The earlier Journal-only boun
 2. Reconcile generated data and shared templates, links, maps, tooltips, navigation and gadget registrations. Check consumers on older articles too. Review the homepage, sidebar, classes, item index, contributor resources, Journal, Explorer, people and faction directories, mechanics and service pages, twelve illustrated zones, character profiles and connected Mathers articles. Account separately for draft-only item and quest designs.
 3. Build from public originals with explicit content and media provenance. Resolve divergent edits individually. Exercise each reader path, caches and rollback on the integrated candidate. Check the current game build and repeat rights, revision and file checks before any approved release. Do not use the narrower Journal package as the full release.
 
+## Homepage major updates (wiki-dev only)
+
+[Preview the four releases](http://localhost:8088/index.php/Erenshor_Wiki#Major_updates) above Community. Keep named major releases newest first using one `Template:Major update` call each. Give each a date, official 16:9 art, a short summary linking to relevant articles, patch notes and the release announcement. Leave smaller patches to All updates. The [Planar March notes](https://steamcommunity.com/games/2382520/announcements/detail/704398048038486301) explain the jump from 0.3 to 0.7.
+
+Reuse Verses of Adventure.png. The three additional Burgee Media originals are stored in wiki-dev with Game attribution. Before a future publication, compare the live homepage and stylesheet for contributor edits, verify the files and credits, and stage the shared template and artwork before the homepage. Keep the published release manifest unchanged.
+
+| Wiki file | Original Steam artwork (SHA-1) |
+| --- | --- |
+| The Planar March.png | [a254d80bf12def2fd29e00f50f6ec7a644e16cbc](https://clan.fastly.steamstatic.com/images/43905293/a254d80bf12def2fd29e00f50f6ec7a644e16cbc.png) |
+| Rising Shadows.png | [17182005032b67326b95776bd66e301dfd2aa5b7](https://clan.fastly.steamstatic.com/images/43905293/17182005032b67326b95776bd66e301dfd2aa5b7.png) |
+| Call of the Storm.png | [e4374bd15770f78d21ce8bce847ed6850656b3d1](https://clan.fastly.steamstatic.com/images/43905293/e4374bd15770f78d21ce8bce847ed6850656b3d1.png) |
+
+Update the expected release order in `check_hubs.py` when adding a card. Check artwork, wrapping and the transition to Community on narrow phones, tablets and desktop. The initial local review covered 320, 390, 768, 1024 and 1440 px, plus the hub and dependency checks.
+
 ## Directory review for the full release
 
 All 201 Journal listings fit at 320, 390, 1024, 1280 and 1440 pixels. Keep the start, requirements, rewards and follow-ups in reading order on phones. Distinguish required collections from alternative endings. Show a completion action when a reward alone would leave the route unclear. Test Whispers of Wyland, A Way To Erenshor, Aragath's Imprisonment and the Mathers chain.
