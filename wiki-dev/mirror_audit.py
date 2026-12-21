@@ -25,7 +25,7 @@ def inventory(url, namespaces=DEFAULT_NAMESPACES):
             "generator": "allpages",
             "gapnamespace": str(namespace),
             "gaplimit": "500",
-            "prop": "revisions",
+            "prop": "info|revisions",
             "rvprop": "sha1|timestamp|ids|user",
         }
         while True:
@@ -46,7 +46,7 @@ def inventory(url, namespaces=DEFAULT_NAMESPACES):
                     time.sleep(2**attempt)
             for page in pages:
                 rev = page["revisions"][0]
-                rows[page["title"]] = dict(rev, file=None)
+                rows[page["title"]] = dict(rev, file=None, redirect=bool(page.get("redirect")))
             if "continue" not in data:
                 break
             params.update(data["continue"])

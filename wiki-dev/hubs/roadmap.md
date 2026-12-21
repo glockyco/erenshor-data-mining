@@ -22,3 +22,9 @@ The [first release](full-release.md#hosted-rollout) and [homepage follow-up](rol
 ## Release boundaries
 
 Leave Bellwain alone. Hold Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep for attributed review and explicit approval. Keep contributor guides outside bot management. Exclude local galleries and experiments. Start from fresh public revisions, retain redirects and media credits, verify permissions and rehearse recovery before requesting publication. Check each published batch logged out before continuing.
+
+## Repeat the coverage check
+
+Run `python wiki-dev/mirror_audit.py --release AUDIT.json` then `python wiki-dev/article_coverage.py AUDIT.json RELEASE.json FOLLOWUP.json --output COVERAGE.json` with completed private journals in publication order. Keep these files outside Git. A review entry and a matching public revision establish released coverage. Other pages can contain substantial contributor work. Local differences alone never authorize replacement. Review unassigned identities, redirects and shared titles separately.
+
+The 27450925 comparison matched all 361 public revisions across both journals. Reviewed articles covered 12 of 44 zone titles, 14 of 914 character titles, 2 of 199 quest titles and 2 of 1640 item titles. The six missing quest titles are the portals of Hidden Hills, Ripper's Keep, Sands, Silkengrass, Soluna and Windwashed. Blaze Fiend (Game Piece) redirects to Blaze Fiend. Check the target's identity before changing that redirect.
