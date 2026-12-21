@@ -10,7 +10,7 @@ python wiki-dev/deploy_release.py plan "$RUN/bundle" "$RUN/hosted.json" --hosted
 python wiki-dev/deploy_release.py check "$RUN/bundle" "$RUN/hosted.json" --hosted
 ```
 
-These commands read hosted content and write private local files. The bundle contains the exact previous text, proposals, source credits and 150 binaries. Its plan lists titles, order, roles, public revision IDs, file hashes and the signature of the ordered changes. Store the bundle and both journals outside the checkout with restricted access. Never put credentials or browser session data in a bundle. Review the diff again if a single base changes. Treat the earlier Journal-only archive as obsolete for this release.
+These commands read hosted content and write private local files. The bundle contains the exact previous text, proposals, source credits and the reviewed binaries. Its plan lists titles, order, roles, public revision IDs, file hashes and the signature of the ordered changes. Store the bundle and both journals outside the checkout with restricted access. Never put credentials or browser session data in a bundle. Review the diff again if a single base changes. Keep the first release lock and journals as historical evidence. Build each new review from the current public state. Verify previous receipts against fresh revision IDs before advancing a review base. Inspect any intervening edits and preserve contributor work.
 
 The access report should show only the two known cascading restrictions. Inspect any other denial before proceeding. Recheck Steam's public build, the export and the database. Repeat the inventory and lock check just before approval. The production plan checks all affected titles against their expected public revisions and all upload names for absence. A successfully generated plan gives no authority to publish.
 
@@ -36,7 +36,7 @@ stage_release check
 
 Run the rehearsal blocks in one Bash script. Failures must stop the script. Check the last receipt before resuming with the unfinished batch. The first legacy check runs while the original articles and navigation are still live. The second runs after the complete rollout. Within the component batch, load common Lua dependencies before the entry points, then template helpers before their consumers. For example, Character needs Directory link and Zone Navbox needs Zone directory. Review these dependencies whenever the scope changes. Reverse the order during rollback.
 
-Require all 356 receipts and no pending write before reader acceptance. The disposable mirror may already have the same files in deleted history. Only the local adapter can confirm warnings limited to deleted history after rechecking absence. Any hosted warning stops the upload.
+Require one verified receipt for each operation in the reviewed plan and no pending write before reader acceptance. The disposable mirror may already have the same files in deleted history. Only the local adapter can confirm warnings limited to deleted history after rechecking absence. Any hosted warning stops the upload.
 
 ```sh
 stage_release refresh
@@ -70,7 +70,9 @@ Use the exact signature from the reviewed private plan. Pass one batch per invoc
 python wiki-dev/deploy_release.py apply "$RUN/bundle" "$RUN/hosted.json" --hosted --batch "$BATCH" --approved-manifest "$APPROVED_SIGNATURE"
 ```
 
-| Batch | Operations | Verify before advancing |
+The counts below describe the first release. Take batch sizes, directory counts and checks for later releases from their own plans and reader reports. Skip absent batches.
+
+| Batch | First release | Verify before advancing |
 | --- | ---: | --- |
 | media | 150 | Check original hashes, credits, terrain, portraits and JPEG thumbnails. No replacements. |
 | data | 22 | Check the build module, cross-links, quest and item data. |
