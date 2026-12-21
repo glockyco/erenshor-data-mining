@@ -1,0 +1,22 @@
+<templatestyles src="Article layout/styles.css" />
+<div class="cp-reading">
+<div class="cp-nav">[[:Category:Items|← All items]] [[#Dropped_by|Dropped by]] [[The Mathers' Demise, Part 2|Quest walkthrough]] <span>{{Interactive map link|stablekey=item:gen - cod - pg 1}}</span></div>
+<div class="overview">
+The opening page of the ''Chapters of Descent'' accuses the Wisp of rewriting the story of [[Sivakaya]], the Goddess of War.
+
+</div>
+{{Item profile|stablekey=item:gen - cod - pg 1|type=[[Lore Items|Lore]], [[Quest Items|Quest Item]]}}
+<div class="cp-main cp-letter">
+{{Item profile|view=tooltip|stablekey=item:gen - cod - pg 1}}
+
+[[Chapters of Descent, Passage 2|Passage 2 →]]
+
+{{Item sources|stablekey=item:gen - cod - pg 1}}
+
+== Returning the passages ==
+Take Passages 1 to 4 to [[Yarren Mathers]] in one trade for [[The Mathers' Demise, Part 2]]. He appears at his tent on the beach in [[Vitheo's Watch]] between 11 PM and 4 AM.
+</div>
+</div>
+[[Category:Items]]
+[[Category:Lore Items]]
+[[Category:Quest Items]]

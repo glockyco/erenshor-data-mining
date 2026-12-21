@@ -1,0 +1,22 @@
+<templatestyles src="Article layout/styles.css" />
+<div class="cp-reading">
+<div class="cp-nav">[[:Category:Items|← All items]] [[#Dropped_by|Dropped by]] [[The Mathers' Demise, Part 3|Quest walkthrough]] <span>{{Interactive map link|stablekey=item:gen - cod - pg 6}}</span></div>
+<div class="overview">
+Some of [[Sivakaya]]'s followers went to war. Others kept vigil by candlelight. Both groups still feared Eldrin.
+
+</div>
+{{Item profile|stablekey=item:gen - cod - pg 6|type=[[Lore Items|Lore]], [[Quest Items|Quest Item]]}}
+<div class="cp-main cp-letter">
+{{Item profile|view=tooltip|stablekey=item:gen - cod - pg 6}}
+
+[[Chapters of Descent, Passage 5|← Passage 5]] · [[Chapters of Descent, Passage 7|Passage 7 →]]
+
+{{Item sources|stablekey=item:gen - cod - pg 6}}
+
+== Returning the passages ==
+Take Passages 5 to 8 to [[Yarren Mathers]] in one trade for [[The Mathers' Demise, Part 3]]. He appears at his tent on the beach in [[Vitheo's Watch]] between 11 PM and 4 AM.
+</div>
+</div>
+[[Category:Items]]
+[[Category:Lore Items]]
+[[Category:Quest Items]]

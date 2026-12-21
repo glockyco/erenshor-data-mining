@@ -34,5 +34,68 @@
       "96ffbe33ceb8bceed66a8ccf5ee8c10a6b22c0f043c1d60c28975317607a19a5",
       "8f6a14636d32071f723409197c525c77765e16f50796e6d2d41e53ef9dc63c0c"
     ]
+  },
+  "The Mathers' Demise, Part 3": {
+    "local_sha256": "10ee8f7a3879469392a0b42b73f4ff1d6d6e152ea958d99a1519de5f0fe00e15",
+    "public_revision": 76137,
+    "previous": [
+      "51809e2cbc48a9568857f7e0ba8f59f32ae7e32a5e19da85933949204a134352"
+    ]
+  },
+  "Chapters of Descent, Passage 1": {
+    "local_sha256": "ea330c2aef2051be9949b18e33e7f1fd742940804f34a8ca9c35cc97fdd8d039",
+    "public_revision": 72919,
+    "previous": [
+      "eb6756ea25232b8657c0e541bb590da164844cf82b9ec7bdc86b935b05108898"
+    ]
+  },
+  "Chapters of Descent, Passage 2": {
+    "local_sha256": "646598754e9ef5168a164690e2e937344c0ce30cb12324e68753c2803ca5c448",
+    "public_revision": 72920,
+    "previous": [
+      "340c8985fbc27e1d1251e2deee01b9ea09ce61783814369505380b4644ad0bb7"
+    ]
+  },
+  "Chapters of Descent, Passage 3": {
+    "local_sha256": "d7acccd368b5fb4761724aab369342a7b331ed1e1e1aa73ab57e02140fcacbf4",
+    "public_revision": 72921,
+    "previous": [
+      "a113ce78aaedee4f401454d2835b3955e7114bc490eb21837be38c147a6f9a01"
+    ]
+  },
+  "Chapters of Descent, Passage 4": {
+    "local_sha256": "de80f5879c012bdec01c14a4b278c278eab37d3a55aba6647c70cc6d45ba9ba2",
+    "public_revision": 72922,
+    "previous": [
+      "12f376f2ad0a80f901de0c18bd7c6ab5c3524ab2121b98a237e0228f2a428a89"
+    ]
+  },
+  "Chapters of Descent, Passage 5": {
+    "local_sha256": "2af84153c4bffa6cef4cb032b8426a694ab8f4be143e325a242a4d8f2f89f306",
+    "public_revision": 72923,
+    "previous": [
+      "e4bc4b43d945cd1a9278d919b540a089f4ec8879d35ccd64d1c1d4ea84767f8c"
+    ]
+  },
+  "Chapters of Descent, Passage 6": {
+    "local_sha256": "c64236f93941953c373886b06ca6207d5b61ddfe3201dfbecde4d92baeca90f0",
+    "public_revision": 72924,
+    "previous": [
+      "8a1226f568f1577ad2ac96214adda7f841b4fb6709950b914e69560035636a43"
+    ]
+  },
+  "Chapters of Descent, Passage 7": {
+    "local_sha256": "6ce6846feaeec00841d9be49cebf3c418b3397575f75c33a1e9e5cb57d51af01",
+    "public_revision": 72925,
+    "previous": [
+      "1b79fd47b21d0b131c15bf3c09373adfad59ed71efe1891655af7f9eec1ae79d"
+    ]
+  },
+  "Chapters of Descent, Passage 8": {
+    "local_sha256": "53f2b2f8d9ebc36f79988b8deaf19d5c1cafd192f2974d1405161e0fca8e1cb0",
+    "public_revision": 72926,
+    "previous": [
+      "779a64332aad4f951c094191eeb8bebd85f1484731a7226ba7c44654c3c123fb"
+    ]
   }
 }

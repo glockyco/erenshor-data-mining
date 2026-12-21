@@ -400,7 +400,9 @@ if __name__ == "__main__":
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", type=int, default=8088)
     scope = parser.add_mutually_exclusive_group()
-    scope.add_argument("--mathers", action="store_true", help="Only the two Mathers quests and two items")
+    scope.add_argument(
+        "--mathers", action="store_true", help="Only the reviewed Mathers route and its shared templates"
+    )
     scope.add_argument("--journal", action="store_true", help="Only the Journal landing page in wiki-dev")
     scope.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
     parser.add_argument(

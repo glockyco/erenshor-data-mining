@@ -6,7 +6,11 @@ from urllib.parse import quote, unquote, urlsplit
 from playwright.sync_api import sync_playwright
 from reader_origin import reader_origin
 
+FINAL = "The Mathers' Demise, Part 3"
+PAGES = [f"Chapters of Descent, Passage {i}" for i in range(1, 9)]
 PATHS = [
+    ["The Mathers' Demise, Part 2", FINAL, PAGES[4], PAGES[5], FINAL, "Jaws of Sivakaya"],
+    [PAGES[3], PAGES[4], PAGES[3], "The Mathers' Demise, Part 2"],
     ["Quests", "The Mathers' Demise", "The Mathers Note", "The Corpse of Brice Mathers", "Blacksalt Strand", "Quests"],
     [
         "Fernalla's Revival Plains",
@@ -52,7 +56,14 @@ def run(browser, width):
             assert unquote(urlsplit(page.url).path).replace("_", " ") == "/index.php/" + target, (page.url, target)
             assert page.locator("#mw-content-text .noarticletext, #mw-content-text .error").count() == 0, target
         print("PASS", width, start, targets[-1], flush=True)
-    for title in ["The Mathers Note", "Old Church Key", "The Mathers' Demise", "The Mathers' Demise, Part 2"]:
+    for title in [
+        "The Mathers Note",
+        "Old Church Key",
+        "The Mathers' Demise",
+        "The Mathers' Demise, Part 2",
+        FINAL,
+        *PAGES,
+    ]:
         page.goto("/index.php/" + quote(title.replace(" ", "_")))
         article = page.locator("#mw-content-text")
         assert not article.locator(
@@ -63,17 +74,20 @@ def run(browser, width):
         if article.locator(".cp-reading").count():
             assert article.locator(".cp-item-card .cp-name").inner_text() == title
             assert article.locator(".item-tooltip").count() == 1
+            if title in PAGES:
+                expected = [2, 2, 1, 2, 6, 6, 6, 6][PAGES.index(title)]
+                assert article.locator(".cp-sources .source-line").count() == expected, title
             if title == "The Mathers Note":
                 assert article.locator(".cp-sources .source-line").count() == 1
         else:
-            assert article.locator(".erenshor-quest-step").count() == 5
+            assert article.locator(".erenshor-quest-step").count() == (2 if title == FINAL else 5)
             assert article.locator(".cp-quest-card").count() == 1
             assert card.locator('[data-source="repeatable"]').is_visible()
             assert card.locator('[data-source="experience"]').is_visible()
             if width <= 760:
                 card.locator(".cp-fold").press("Enter")
             assert card.locator('[data-source="bring"]').is_visible()
-            assert card.locator('[data-source="opens"]').is_visible()
+            assert card.locator('[data-source="opens"]').is_visible() == (title != FINAL)
         outside = article.evaluate("""root => {
             const box = root.getBoundingClientRect();
             const nodes = root.querySelectorAll(
@@ -89,12 +103,15 @@ def run(browser, width):
     with browser.new_page(
         base_url=ORIGIN, viewport={"width": width, "height": 920}, java_script_enabled=False
     ) as plain:
-        for title, count in [("The Mathers' Demise", 1), ("The Mathers' Demise, Part 2", 4)]:
+        for title, count in [("The Mathers' Demise", 1), ("The Mathers' Demise, Part 2", 4), (FINAL, 4)]:
             plain.goto("/index.php/" + quote(title.replace(" ", "_")))
             card = plain.locator(".cp-quest-card")
             assert card.locator('[data-source="bring"] .erenshor-link--item').count() == count
             for key in ["start", "bring", "turnin", "opens", "experience", "repeatable"]:
-                assert card.locator(f'[data-source="{key}"]').is_visible(), (title, key)
+                assert card.locator(f'[data-source="{key}"]').is_visible() == (title != FINAL or key != "opens"), (
+                    title,
+                    key,
+                )
             print("PASS", width, title, "without scripts", flush=True)
 
 

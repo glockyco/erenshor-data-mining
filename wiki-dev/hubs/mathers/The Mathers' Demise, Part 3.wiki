@@ -1,0 +1,36 @@
+<templatestyles src="Article layout/styles.css" />
+<div class="cp-nav">[[Quests#List_of_Quests|← All quests]] [[#Walkthrough|Walkthrough]] [[#Quest_chain|Quest chain]]</div>
+<div class="cp-quest">
+<div class="overview">
+[[Yarren Mathers|Yarren]] suspects [[Eldoth]] killed Brice for the pages you found [[The Mathers' Demise, Part 2|in the old church]]. The rest of the ''Chapters of Descent'' lie across Erenshor in the [[Jaws of Sivakaya]].
+
+</div>
+{{Quest profile}}
+<div class="study-body">
+{{Quest journal}}
+
+==Walkthrough==
+{{Quest step
+|subject=item:gen - cod - pg 5
+|title=1. Collect Passages 5 to 8
+|text=If the way past the statue is still sealed, see [[Jaws of Sivakaya#Unsealing the Jaws|Unsealing the Jaws]]. Each enemy below can drop any of the four passages. So can the two bosses, [[Aeiros, Soldier of Sivakaya|Aeiros]] and [[Balthom, Soldier of Sivakaya|Balthom]]. You don't have to wait for either boss to respawn to finish the set.
+|sources=item:gen - cod - pg 5, item:gen - cod - pg 6, item:gen - cod - pg 7, item:gen - cod - pg 8
+}}
+{{Quest step
+|subject=character:yarren mathers
+|title=2. Return to Yarren at night
+|text=Take all four passages to [[Yarren Mathers]] in one trade. He appears by his tent on the beach in [[Vitheo's Watch]] between 11 PM and 4 AM and leaves at 7 AM.
+|dialogue=turnin
+}}
+
+==The two accounts==
+{{ItemLink|Chapters of Descent, Passage 2|text=Passage 2}} calls Sivakaya's transformation a sacrifice. The very {{ItemLink|Chapters of Descent, Passage 3|text=next page}} calls it an ascension. In {{ItemLink|Chapters of Descent, Passage 5|text=Passage 5}}, the disagreement splits her followers. By the {{ItemLink|Chapters of Descent, Passage 8|text=last page}}, Sireaethe claims to speak for the absent goddess.
+
+==Quest chain==
+{{Quest chain|summary quest:mathersdemise=Take Brice's note to his brother Yarren.|summary quest:mathersdemise2=Search the old church in Blacksalt Strand for Passages 1 to 4.|summary quest:mathersdemise3=Find Passages 5 to 8 in the Jaws of Sivakaya.}}
+
+[[Quest Items|Quest items]]
+</div>
+</div>
+[[Category:Quests]]
+[[Category:Vitheo's Watch]]
