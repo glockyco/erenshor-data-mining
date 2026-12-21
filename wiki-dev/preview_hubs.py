@@ -121,6 +121,7 @@ FILES = {
     "MediaWiki:Gadget-armory-search.js": WIKI / "gadgets/armory-search.js",
     "Template:Items index/styles.css": HUBS / "Items index.css",
     "Template:Main page/styles.css": HUBS / "Main page.css",
+    "Template:Major update": HUBS / "Major update.wiki",
     "MediaWiki:Sidebar": HUBS / "Sidebar.wiki",
     "Category:Items": HUBS / "Items.wiki",
     "Erenshor Wiki": HUBS / "Erenshor Wiki.wiki",

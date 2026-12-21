@@ -55,15 +55,43 @@
 <div><div class="ew-symbol">[[File:Watcher's Lens icon.png|100px|link=|alt=]]</div><div><h3>Secrets</h3>[[Watcher's Lens]] · [[The Mystery of Bellwain Island]]</div></div>
 <div><div class="ew-symbol">[[File:A Guide To Songwriting icon.png|100px|link=|alt=]]</div><div><h3>Reference</h3>[[Lore|History of Erenshor]] · [[Achievements]] · [[Server Admin Panel|Server admin panel]]</div></div>
 </div>
-<div class="ew-news">
-<div class="ew-patch">[[File:Verses of Adventure.png|600px|link=Bard|alt=Verses of Adventure patch artwork]]</div>
-<div>
-<div class="ew-kicker">Patch 0.8 &nbsp; ◆ &nbsp; 1 December 2026</div>
-<h2>Verses of Adventure</h2>
-<p>Play the [[Bard]], explore [[Glowmere Grotto]] at levels 22–30, and revisit the rebuilt [[Ripper's Keep]] and [[Faerie's Brake]]. The update also redesigns the game interface.</p>
-<div>[https://steamcommunity.com/games/2382520/announcements/detail/688647770090767425 Full patch notes] &nbsp; · &nbsp; [https://steamcommunity.com/games/2382520/announcements/detail/688649404028029769 Announcement] &nbsp; · &nbsp; [https://store.steampowered.com/news/app/2382520 All updates]</div>
-</div>
-</div>
+<div class="ew-head"><h2>Major updates</h2>[https://store.steampowered.com/news/app/2382520 All updates]</div>
+{{Major update
+|version=0.8
+|date=1 December 2026
+|name=Verses of Adventure
+|art=Verses of Adventure.png
+|summary=The [[Bard]] joined the party. [[Ripper's Keep]] became a bustling city, [[Faerie's Brake]] grew, and [[Glowmere Grotto]] opened its underground harbor to adventurers.
+|notes=688647770090767425
+|announcement=688649404028029769
+}}
+{{Major update
+|version=0.7
+|date=13 July 2026
+|name=The Planar March
+|art=The Planar March.png
+|summary=Erenshor's first four [[Raids|raids]] opened together. Once you've [[Raid Unlocking Walkthrough|unlocked a plane]], pick your A Team in the [[Guild|guild]] window to invite the same crew each time.
+|notes=704398048038486301
+|announcement=670622499729311278
+}}
+{{Major update
+|version=0.3
+|date=2 February 2026
+|name=Rising Shadows
+|art=Rising Shadows.png
+|summary=The [[Reaver]] joined the ranks of playable classes. Players could form a [[Guild|guild]] and gather in [[Reliquary Hall]], a home shared by all their characters.
+|notes=170707010027785623
+|announcement=498345050117244174
+}}
+{{Major update
+|version=0.2
+|date=26 September 2025
+|name=Call of the Storm
+|art=Call of the Storm.png
+|summary=The [[Stormcaller]] brought archery and storm magic to Erenshor. Parties grew to five, and new characters could skip [[Stowaway's Step]] and start on the mainland.
+|notes=527606395421329223
+|announcement=527607029268742607
+}}
 <h2 class="ew-title">Community</h2>
 <div class="ew-foot">
 <div>

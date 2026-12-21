@@ -1,0 +1,9 @@
+<includeonly><div class="ew-news">
+<div class="ew-patch">[[File:{{{art}}}|600px|link=https://steamcommunity.com/games/2382520/announcements/detail/{{{announcement}}}|alt={{{name}}} release announcement on Steam]]</div>
+<div>
+<div class="ew-kicker">Patch {{{version}}} &nbsp; ◆ &nbsp; {{{date}}}</div>
+<h3>{{{name}}}</h3>
+<p>{{{summary}}}</p>
+<div>[https://steamcommunity.com/games/2382520/announcements/detail/{{{notes}}} Patch notes] · [https://steamcommunity.com/games/2382520/announcements/detail/{{{announcement}}} Announcement]</div>
+</div>
+</div></includeonly><noinclude>Displays a major release on the [[Erenshor Wiki|homepage]]. Use the release date and 16:9 artwork. The notes and announcement fields take the numeric IDs from the two Steam community announcement URLs. The artwork links to the release announcement.</noinclude>

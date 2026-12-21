@@ -57,6 +57,26 @@ def layout(page: Page, title: str) -> None:
         root.locator("aside, .cp-profile, .zone-photos, .rd, .eh-hub, .ew, .ix-armory, .ec, .ec-guide").first
     ).to_be_visible()
     expect(root.locator(".error,.erenshor-missing-data")).to_have_count(0)
+    if title == "Erenshor_Wiki":
+        expect(root.locator('[id="Major_updates"]')).to_have_count(1)
+        cards = root.locator(".ew-news")
+        expect(cards.locator("h3")).to_have_text(
+            ["Verses of Adventure", "The Planar March", "Rising Shadows", "Call of the Storm"]
+        )
+        expect(cards.locator(".new, .mw-broken-media")).to_have_count(0)
+        destinations = set()
+        for card in cards.all():
+            expect(card.locator(".ew-patch img")).to_be_visible()
+            links = card.locator("a.external")
+            expect(links).to_have_text(["Patch notes", "Announcement"])
+            for link in links.all():
+                url = link.get_attribute("href")
+                assert url and re.fullmatch(
+                    r"https://steamcommunity[.]com/games/2382520/announcements/detail/[0-9]+", url
+                )
+                assert url not in destinations, f"Repeated release link: {url}"
+                destinations.add(url)
+            expect(card.locator(".ew-patch a")).to_have_attribute("href", links.last.get_attribute("href") or "")
     parents = {"Alice_Hewer": "NPCs", "Plaxitheris": "Enemies", "Vitheo's_Watch": "Zones"}
     if title in parents:
         expect(root.locator(".detail-parent a:first-child, .cp-nav > a:first-child")).to_have_attribute(
