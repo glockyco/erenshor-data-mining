@@ -1,7 +1,7 @@
 {
   "The Mathers Note": {
     "local_sha256": "f2683d50b4d370aaca9b74e44d6a935a403c9df65da998a96acb920703c999a5",
-    "public_revision": 74001,
+    "public_revision": 78510,
     "previous": [
       "a391e3fc1b11f0e0ec49905872eef4afe9b1b9e884cbb8cfb3edfa2a30d2da95",
       "58ceb6246b285eaeefeb7ba407f0c7b65e8a84187be774a1313d54e8cf7244d5",
@@ -11,7 +11,7 @@
   },
   "Old Church Key": {
     "local_sha256": "302e350c6252f920043e48a03d3db86f3609c48e9522b1c69544c796eb260a4e",
-    "public_revision": 73497,
+    "public_revision": 78482,
     "previous": [
       "084294ec29f832573f48fa8acd341582e5b22433de64121d9aeb25d158c60f3b",
       "2bca69fea6d22de44c0c12a7f5524af523fe27ee765c1b54351c8c41e1c2c00f",
@@ -20,7 +20,7 @@
   },
   "The Mathers' Demise": {
     "local_sha256": "107b1a6b3a957085a680b0ac779ee2f123d6cf5c87e1ca3d1e53118bc68b433a",
-    "public_revision": 76135,
+    "public_revision": 78511,
     "previous": [
       "bb3a1fe6fb3e6f4525e6a8666bc7c0d47a63433751021ff2b8a527a146bd713d",
       "07ad899ce7c99edbb9a4d681486a78811548f4a44f61a6024889ecf8294a0ec8",
@@ -29,7 +29,7 @@
   },
   "The Mathers' Demise, Part 2": {
     "local_sha256": "16479ceddf1a43ae99977466953bbebdaed826475150f2ca4f01fd224076d7af",
-    "public_revision": 76136,
+    "public_revision": 78512,
     "previous": [
       "96ffbe33ceb8bceed66a8ccf5ee8c10a6b22c0f043c1d60c28975317607a19a5",
       "8f6a14636d32071f723409197c525c77765e16f50796e6d2d41e53ef9dc63c0c"
