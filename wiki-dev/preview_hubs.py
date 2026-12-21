@@ -239,10 +239,15 @@ def run(
     mode: str,
     *,
     characters: bool = False,
+    factions: bool = False,
     pilot: dict[str, Path] | None = None,
     previous: list[Path] | None = None,
 ) -> None:
     titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, *REDIRECTS, DEFINITION]
+    if factions:
+        if characters or pilot is not None:
+            raise ValueError("Choose one preview scope")
+        titles = ["Template:Reader navigation/styles.css", standing.DATA, *sorted(standing.ARTICLES), "Factions"]
     if characters:
         titles = [*profiles.FILES, DEFINITION, *profiles.REVIEW]
     if pilot is not None:
@@ -307,7 +312,7 @@ def run(
             elif title == standing.DATA:
                 new = module_text(standing.load(ROOT / "variants/main/erenshor-main.sqlite"))
             elif title in standing.ARTICLES:
-                new = standing.article(old)
+                new = standing.article(old, title)
             elif title == LANDMARKS:
                 new = landmark_template()
             elif title in PASSAGES:
@@ -335,7 +340,7 @@ def run(
         path.parent.mkdir(parents=True, exist_ok=True)
         save(path, {"origin": str(client.base_url), "changes": changes})
         return
-    execute_snapshot(client, path, mode, revisions, validate_areas=not characters and pilot is None)
+    execute_snapshot(client, path, mode, revisions, validate_areas=not (characters or factions) and pilot is None)
 
 
 def execute_snapshot(
@@ -404,6 +409,7 @@ if __name__ == "__main__":
         "--mathers", action="store_true", help="Only the reviewed Mathers route and its shared templates"
     )
     scope.add_argument("--journal", action="store_true", help="Only the Journal landing page in wiki-dev")
+    scope.add_argument("--factions", action="store_true", help="Only faction articles, standings and their directory")
     scope.add_argument("--characters", action="store_true", help="Only the reviewed character pilot and dependencies")
     parser.add_argument(
         "--previous",
@@ -416,4 +422,12 @@ if __name__ == "__main__":
         pilot = {"Quests": FILES["Quests"]} if args.journal else None
         if args.mathers:
             pilot = MATHERS_FILES
-        run(client, args.snapshot, args.mode, characters=args.characters, previous=args.previous, pilot=pilot)
+        run(
+            client,
+            args.snapshot,
+            args.mode,
+            characters=args.characters,
+            factions=args.factions,
+            previous=args.previous,
+            pilot=pilot,
+        )

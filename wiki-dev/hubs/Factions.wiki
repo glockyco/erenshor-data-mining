@@ -57,7 +57,7 @@ These are the values for a new character, before any changes from quests or comb
 <div><span>[[The Brackish Coast Nagaloks]]</span><b>−20</b></div>
 </div>
 <div><h3>Ready to fight</h3>
-<div><span>Aquilimar Guild</span><b>−200</b></div>
+<div><span>[[Aquilimar Guild]]</span><b>−200</b></div>
 <div><span>[[Savannah Priel]]</span><b>−200</b></div>
 <div><span>[[The Nightmare Collective]]</span><b>−200</b></div>
 <div><span>[[The Children of Sivakaya]]</span><b>−250</b></div>

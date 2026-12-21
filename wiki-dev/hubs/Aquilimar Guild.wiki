@@ -1,0 +1,16 @@
+[[Factions|← All factions]] · [[#Standing|Standing]]
+{{Faction
+|title=Aquilimar Guild
+|image=[[File:Vethalo Gala render.png|thumb]]
+|imagecaption=[[Vethalo Gala]]
+|noteablemembers=[[Aareth Graveblade]]<br>[[Vethalo Gala]]
+}}
+'''Aquilimar Guild''' members have uncovered a tomb beneath [[Port Azure]]. [[Aareth Graveblade]] thinks Vitheo's own sword might still be down there. His men haven't been able to get past the spirits guarding it.
+
+== Under the docks ==
+Free [[Cirreus Alxanth]] in [[Old Krakengard]] and he'll tell you where to find his friends in the walls of the docks. He also gives you the passphrase for [[A Hidden Cause]].
+
+[[Vethalo Gala]] has a spare [[A Key to Vitheo's Rest|key to the tomb]]. He collects rarities and will part with the key for a {{ItemLink|Sivakrux}}. Ask him where to find one and he'll suggest looking in the belly of a wolf.
+
+== Standing ==
+{{Faction standing}}

@@ -4,9 +4,11 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
-# Only these articles have been reviewed for the additive standing section.
+# Existing pages keep their contributor prose. New articles have a reviewed source.
+NEW_ARTICLES = {"Aquilimar Guild": Path(__file__).parent / "hubs/Aquilimar Guild.wiki"}
 ARTICLES = frozenset(
     {
+        *NEW_ARTICLES,
         "The Citizens of Erenshor",
         "The Children of Sivakaya",
         "The Solunarian Brotherhood",
@@ -33,7 +35,12 @@ ARTICLES = frozenset(
 DATA = "Module:Erenshor/Data/Standing"
 
 
-def article(old):
+def article(old, title=None):
+    if title in NEW_ARTICLES:
+        source = NEW_ARTICLES[title].read_text()
+        if old is not None and old.strip() != source.strip():
+            raise ValueError(f"Review existing text on {title}")
+        return source
     if not old or "{{Faction\n" not in old:
         raise ValueError("Missing faction infobox, review the article")
     include = "{{Faction standing}}"
