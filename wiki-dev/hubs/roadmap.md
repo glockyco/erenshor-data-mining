@@ -14,11 +14,15 @@ The release covers saved pages and reviewed media. The earlier Journal-only boun
 2. Reconcile generated data and shared templates, links, maps, tooltips, navigation and gadget registrations. Check consumers on older articles too. Review the homepage, sidebar, classes, item index, contributor resources, Journal, Explorer, people and faction directories, mechanics and service pages, twelve illustrated zones, character profiles and connected Mathers articles. Account separately for draft-only item and quest designs.
 3. Build from public originals with explicit content and media provenance. Resolve divergent edits individually. Exercise each reader path, caches and rollback on the integrated candidate. Check the current game build and repeat rights, revision and file checks before any approved release. Do not use the narrower Journal package as the full release.
 
-## Homepage major updates (wiki-dev only)
+## Homepage major updates (publication in progress)
+
+On 21 December 2026 the four credited images were published and verified in revisions 78545–78548 (Call of the Storm, Early Access, Rising Shadows, The Planar March). The Planar March image matched a deleted, previously unused upload. Verified its deletion log and absence before confirming the archived duplicate. Template:Major update is live at 78549. The hosted preview rendered five cards. Browser access stopped before the protected edits. Rechecked both original revisions and cleared the unsubmitted checkpoint. The separate homepage journal has five receipts and no pending write.
+
+Resume with Template:Main page/styles.css at 78542 and then Erenshor Wiki at 78543. Recheck both before editing, reconcile each saved revision and verify the signed-out homepage on desktop and mobile. Keep these changes separate from the earlier full release.
 
 [Preview the five milestones](http://localhost:8088/index.php/Erenshor_Wiki#Major_updates) above Community. Keep named major releases newest first using one `Template:Major update` call each. Give each a date, official 16:9 art, a short summary linking to relevant articles, patch notes and the release announcement. Leave smaller patches to All updates. The [Planar March notes](https://steamcommunity.com/games/2382520/announcements/detail/704398048038486301) explain the jump from 0.3 to 0.7.
 
-Reuse Verses of Adventure.png. The four additional Burgee Media originals are stored in wiki-dev with Game attribution. Before a future publication, compare the live homepage and stylesheet for contributor edits, verify the files and credits, and stage the shared template and artwork before the homepage. Keep the published release manifest unchanged.
+Reuse Verses of Adventure.png. The four additional Burgee Media originals have Game attribution in wiki-dev and on the hosted wiki. Keep the published release manifest unchanged.
 
 | Wiki file | Original Steam artwork (SHA-1) |
 | --- | --- |
