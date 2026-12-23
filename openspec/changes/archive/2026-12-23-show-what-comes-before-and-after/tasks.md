@@ -31,7 +31,7 @@
 
 ## 5. Other page kinds and views
 
-These tasks move to the changes that own the pages. They are plain bullets here because this change does not complete them.
+These tasks are part of the changes that own the pages.
 
 - `convert-zone-pages-to-data`: show what an area requires and opens with `Requirement`.
 - `convert-character-pages-to-data` and `convert-item-pages-to-data`: show what a boss or a key item opens.

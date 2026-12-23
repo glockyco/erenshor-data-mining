@@ -21,6 +21,7 @@
 - [ ] 3.2 Render canonical loot and conditional locations without Lua queries or reselected sources. Show one line per zone with the number of supported placements and a map link for actual mapped placements using supported selectors, keep source-backed unplaced characters, and reuse the guardian scaling renderer exactly once. Suppress chest combat/XP blocks without hiding ordinary released enemies.
 - [ ] 3.3 Implement the seven optional editor fields and their precise D1 semantics, complete existing-file galleries, canonical render-first ordering, one-file behavior, exact captions and correct Character/Summon/Chest image tracking. Emit the main-namespace tier/vendor/zone-category union and documented invalid-identity, unsupported-parameter and covered-location-note categories.
 - [ ] 3.4 Add host-rendering behavior coverage for the new rows, zero/null distinction, unsupported overrides, covered fallback retention, class variants, picture existence/captions, multi-root category union, scaling and legacy authored Sim compatibility. Update existing Game Data and template guidance in place to describe the new call, field ownership, fact reporting and tracking-category actions. Do not add permanent copied-count, wiring or wording tests.
+- [ ] 3.5 Show what defeating a boss opens with `Module:Erenshor/Requirement`. Verify it on a boss that opens an area and on one that opens nothing.
 
 ## 4. feat(wiki) prove coordinate-key lineage in native reconciliation
 

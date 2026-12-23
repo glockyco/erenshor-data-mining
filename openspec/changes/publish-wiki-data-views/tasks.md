@@ -106,6 +106,7 @@ The views that are not live yet move to the declarations, `GameData` and `Module
 
 - [ ] 9.1 `docs(wiki): explain the views and data modules to editors`: add a section to `wiki/content/Erenshor Wiki/Game Data.wiki` that lists the view templates and the data modules, shows how a module reads a data module and renders links, and says where to report a missing fact. Deploy it after approval. Verify: the guide links every view template and data module, and the contract tests pass.
 - [ ] 9.2 `docs(skills): describe the view workflow`: describe adding and deploying a view in `.agents/skills/wiki-templates/SKILL.md`, and the view refresh after a data deploy in `.agents/skills/refreshing-game-data/SKILL.md`. Verify: `uv run pytest tests/contract/test_document_paths.py` passes.
+- [ ] 9.5 Move `ZoneRoster` and `VendorStock` to `Module:Erenshor/Requirement` when their datasets take the declared format. Verify that the rendered requirements read as before.
 - [ ] 9.3 Run `uv run erenshor test ci` and `uv run erenshor test wiki --warm`. Both pass.
 - [ ] 9.4 Archive the change with `openspec archive publish-wiki-data-views --yes`. Verify: the completed plan is in the archive and no longer appears in `openspec list`.
 
