@@ -95,7 +95,7 @@ Unity exports, code-facts runs, and clean builds of the main variant run in the 
 
 ## 7. Way ranks (design D13)
 
-- [x] 7.1 `feat(pipeline): store the rank and facts of each way`: store each usable way's tier and depth in `progression_ways`, add `progression_way_facts` with the clean facts of each way, and raise the progression contract version. Add unit tests for a way whose need has no tier and for one way from two facts. Verify: the first way of every node with a tier has its node's tier and the lowest rank, and the scenarios of the `progression-requirements` delta hold on build 24405256.
+- [x] 7.1 `feat(pipeline): store the rank and facts of each way`: store each usable way's tier and depth in `progression_ways`, add `progression_way_facts` with the clean facts of each way, and raise the progression contract version. Verify: a way with a need that has no tier has no rank, a way can retain two facts, and the first way of every node with a tier has its node's tier and the lowest rank on build 24405256.
   - 7,970 of 8,304 ways have a rank, and 23,091 facts name their ways. Nodes and needs are unchanged. The build and a data test check that each first way has its node's tier and the lowest rank. Vithean Arena Fee (1) ranks the An Arena Token trade at tier 29, the buy-back at 31, and the round 8 chest at 39.
 - [x] 7.2 `fix(guide): rank sources that need something by their way rank`: carry the lowest rank of each acquisition's ways to its guide sources, prefer the lower rank among candidates with an unmet requirement, and stop failing a reward whose proxy scene has no route. Verify: the mod tests pass with the regenerated guide data, including `Shipped_arena_chest_source_transitions_from_fee_to_site_to_enemy_to_chest`.
   - The guide data, schema version 9, ranks 2,022 of its 2,104 acquisitions in `_source_ranks`. Vithean Arena Fee (1) now leads to the Planar Stone trade. All 769 mod tests and 4,365 Python unit and data tests pass. The mod reads its schema version from one constant.
@@ -112,7 +112,6 @@ Unity exports, code-facts runs, and clean builds of the main variant run in the 
 
 ## 9. Integration
 
-- [ ] 9.1 After `model-guide-gates` archives, move the shared requirements of `guide-gate-data` into `progression-mechanics` with a delta that removes them there and adds them here. Verify: `openspec validate --specs` passes.
 - [ ] 9.2 Run `uv run erenshor test ci`. Verify: it passes.
   - With every task but 8.2 done, all six leaves pass: dependency state, static, unit, contract, maps, and mods. The run repeats once 8.2 lands.
-- [ ] 9.3 Archive with `openspec archive model-progression-mechanics --yes`. Verify: the behaviour catalog has no `pending` entry, and `openspec/specs/progression-mechanics/spec.md` exists.
+- [ ] 9.3 Archive the change after every check passes. Verify: the behaviour catalog has no `pending` entry and `openspec list` no longer lists the change.

@@ -14,16 +14,6 @@ The guarded publishing commands protect individual operations, but an operator's
 - Stop the plan after the first failed operation. Record partial success and resume only through an explicit command that reconciles existing manifests and remote receipts.
 - Reuse wiki deploy and rollback services, maps build/deploy, and the sheet formatter/table-aware publisher. Add narrowly scoped plan inputs and receipts where their current interfaces cannot enforce approved payloads.
 
-## Capabilities
-
-### New Capabilities
-
-- `ordered-publishing`: Explicit selected-surface publish plans, immutable approval, dependency execution, and partial recovery across existing wiki, maps, and sheets operations.
-
-### Modified Capabilities
-
-None. The new orchestration contract composes existing command-failure and map database contracts. Existing command behavior stays available, including standalone multi-tab Sheets failure collection.
-
 ## Impact
 
 Implementation will add a Typer group and application-level planning and coordination beside existing commands. Narrow additions will expose prepared wiki edits, generated corpus inputs, frozen sheet rows, remote snapshots, and deployment receipts without another HTTP write implementation. Existing manifests remain authoritative for wiki rollback.

@@ -16,16 +16,6 @@ Editors keep the lists that span entities by hand, and those lists fall behind t
 
 Non-goals: Cargo, a query language on the wiki, the item sources and character drops of item and character pages (they come with the data-backed templates of step 4 of `adopt-data-backed-wiki`), sub-areas of zones that the export does not record, and the conversion of articles.
 
-## Capabilities
-
-### New Capabilities
-
-- `wiki-data-views`: how lists that span entities reach wiki pages from generated data, what each view shows, and how editors use and extend them.
-
-### Modified Capabilities
-
-- `special-world-drops`: the item outputs that show world drops name the wiki's Lua item data, which no longer has a Cargo counterpart.
-
 ## Impact
 
 - New: view builders in `src/erenshor/application/wiki_lua/`, the data modules `Module:Erenshor/Data/VendorStock`, `WorldDrops`, `ZoneRosters`, `ClassAbilities`, `Quests`, `Zones`, and `GameBoard`, the export of the piece that summons each Game Board boss, the view modules under `wiki/modules/Erenshor/` with testcases, the view templates under `wiki/templates/`, and a section of `wiki/content/Erenshor Wiki/Game Data.wiki`.

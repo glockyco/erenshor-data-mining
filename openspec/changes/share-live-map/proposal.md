@@ -14,13 +14,6 @@ Players want the live map on a second PC or a phone while they play, and today t
 - `Server.AllowLanConnections` is removed: nothing listens on the network for the WebSocket any more.
 - READMEs and the /mod page describe second devices and the new privacy statement (data stays on the player's network).
 
-## Capabilities
-
-### New Capabilities
-- `live-map-sharing`: how the companion mod and the map carry live game state to the game PC and to other devices on the same network, including pairing, consent and the map's Live controls.
-
-### Modified Capabilities
-
 ## Impact
 
 - `src/mods/InteractiveMapCompanion` (server, protocol, config, overlay URL, READMEs, packaging: DLL grows to about 5.6 MB with BouncyCastle).

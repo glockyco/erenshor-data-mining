@@ -40,7 +40,7 @@ Do not write to the live wiki without explicit approval of the reviewed dry run.
 
 ## 5. Place lists
 
-- [ ] 5.1 `feat(wiki): build and render fishing lists`: declare fishing records by zone with each water's day and night chances, night pools that fall back to the day pool, and the bonus catches. Add `Module:Erenshor/FishingList` and `Template:Fishing list` with testcases and smoke rows. Verify: the tests pass, and a water without a night pool shows its day chances at night.
+- [ ] 5.1 Build fishing lists by zone with each water's day and night chances and the bonus catches that apply to every water. Add `Module:Erenshor/FishingList` and `Template:Fishing list` with testcases and smoke rows. Verify that a water without a night pool shows its day chances at night.
 - [ ] 5.2 `feat(wiki): build and render place lists`: declare forge, wishing well, mining node and treasure location records by zone with their map marker links, mining ores with chances, and the treasure pool by level. Add `Module:Erenshor/PlaceList` and `Template:Place list` with testcases and smoke rows. Verify: the tests pass, and each row's map link opens its marker in the local map.
 - [ ] 5.3 Deploy after a dry run and approval. Compare and replace the tables of Fishing, Forge, Wishing Well, Mineral Deposit, Treasure Hunting and the Mining tables of Crafting after review. Document the lists in the data guide. Verify: each page renders its lists, and the rollback manifests list every edit.
 
@@ -51,12 +51,12 @@ Do not write to the live wiki without explicit approval of the reviewed dry run.
 
 ## 7. Class lists and progression
 
-- [ ] 7.1 `feat(wiki): build and render class lists`: declare starting stats, level gains, proficiency benefits, starting gear and ascensions per class, the general ascensions, and the experience by level. Add `Module:Erenshor/ClassList`, `Template:Class list`, `Module:Erenshor/ExperienceTable` and `Template:Experience table` with testcases and smoke rows. Verify: the tests pass, and every playable class of `progression.playable_classes` has rows.
+- [ ] 7.1 Build starting stats, level gains, proficiency benefits, starting gear, ascension ranks and effects per class, separate general ascensions, and experience by level. Add `Module:Erenshor/ClassList`, `Template:Class list`, `Module:Erenshor/ExperienceTable` and `Template:Experience table` with testcases and smoke rows. Verify that every playable class of `progression.playable_classes` has rows.
 - [ ] 7.2 Deploy after a dry run and approval. Compare and replace the tables of Leveling, Proficiencies, Stats, Ascension Skills, and the starting gear and ascension tables of the class pages after review. Document the lists in the data guide. Verify: Leveling lists all eight classes, and the rollback manifests list every edit.
 
 ## 8. Achievements, world drops and quest arcs
 
-- [ ] 8.1 `feat(wiki): build and render the achievement list`: declare achievements with their names, descriptions and every unlock route from tasks 4.1 to 4.3. Add `Module:Erenshor/AchievementList` and `Template:Achievement list` with testcases and smoke rows. Verify: the tests pass, and an achievement on a boss links the boss.
+- [ ] 8.1 Build the achievement list with names, descriptions and every unlock route from quests, character spawns or defeats, place entries and shipped code. Add `Module:Erenshor/AchievementList` and `Template:Achievement list` with testcases and smoke rows. Verify that a boss achievement links the boss and an area-entry unlock names its place.
 - [ ] 8.2 `feat(wiki): show world drops with the blessing bonus`: add `blessing=yes` to `{{World drops}}` with the chance that `LootTable.InitLootTable` gives with the `LootBlessBonus` constant. Verify: the testcases pass, and the blessed chance of one roll matches a HotRepl read of the loot table in the game.
 - [ ] 8.3 Deploy after a dry run and approval. Compare and replace the tables of Achievements, the world drop table of Shrine of Blessings, and the Arc Quests tables with one `{{Quest chain}}` per arc after review. Verify: each page renders from data, and the rollback manifests list every edit.
 

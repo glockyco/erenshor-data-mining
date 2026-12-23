@@ -15,21 +15,8 @@ Zone infoboxes still copy facts into articles, while their current refresh delib
 
 Goals are data-only factual refreshes, complete preservation and a reviewed cutover. This change does not replace hand-written rosters, add overview/view tables, convert other entity types, redesign the map, change database publication or companion URLs, or authorize implementation or live writes.
 
-## Capabilities
-
-### New Capabilities
-
-- `data-backed-zones`: Zone infobox rendering, editor ownership, scene grouping, map and route semantics, and guarded conversion acceptance.
-
-### Modified Capabilities
-
-- `wiki-article-refresh`: Scope legacy zone merging to unconverted pages and require membership-only reconciliation after cutover.
-- `wiki-publishing`: Permit a grouped zone infobox to represent its declared scene identities without duplicating infoboxes.
-
 ## Impact
 
 The implementation will touch zone serialization and generation orchestration, the new zone renderer/template and documentation, narrow page relations, semantic validation and the existing guarded migration interfaces. The overview slice owns the shared selectors and `zone_type` producer. Editors keep article prose, tables, notes, pictures and captions. Repository code owns renderers and templates, and generation owns data modules.
 
 Conversion follows item integration and the shared zone overview producer. No live module changes structure in place. New data and readers publish before a separately approved canary, demonstrated rollback and separately approved broad conversion. Full production text parses, measured limits and local browser screenshots are gates, not inferred from fixture success.
-
-The `wiki-publishing` delta modifies the requirements currently introduced by `adopt-data-backed-wiki`. Apply or archive that parent spec before this delta is synced or archived. Reconcile its type-specific ownership wording with the item and other conversion deltas rather than replacing their newer contracts.

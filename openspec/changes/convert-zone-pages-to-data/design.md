@@ -63,7 +63,7 @@ Add `Module:Erenshor/Data/ZonePages` only for the missing page relation. Declare
 
 All members resolve the same page record. A call for a non-anchor member resolves the declared record through a generated direct index, not a name search. Duplicate calls for the same page group block migration. Generation validates complete mapped-scene coverage, same-page membership, deterministic order, catalog references, row types, field declarations and module size. No group membership or source facts are discovered by iterating the wiki catalog in Lua.
 
-A single call represents the declared group, so the publishing delta makes that exception explicit. The renderer displays existing per-scene summaries separately inside the one infobox when they differ. It does not average medians, combine them into a new computed median or split the article into multiple infoboxes. Azynthi's alternate scene, all three portal scenes and both Tomb sections remain represented. Scene labels must not claim connectivity between disconnected sections.
+A single call represents the declared group. The renderer displays existing per-scene summaries separately inside the one infobox when they differ. It does not average medians, compute a spawn-weighted median, or split the article into multiple infoboxes. Azynthi's alternate scene, all three portal scenes and both Tomb sections remain represented. Scene labels must not claim connectivity between disconnected sections.
 
 ### 3. Visitor-facing infobox and routes
 

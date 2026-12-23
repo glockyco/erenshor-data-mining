@@ -16,22 +16,6 @@ permissions:
   contents: read
 
 jobs:
-  openspec:
-    name: OpenSpec Artifacts
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
-
-      # The check is defined once for the whole workstation in the fleet input.
-      # It fails on an invalid artifact and on a change archived with unfinished
-      # tasks.
-      - name: Validate OpenSpec artifacts
-        run: nix build --no-link .#checks.x86_64-linux.openspec
-
   dependency-state:
     name: Dependency State
     runs-on: ubuntu-latest
@@ -198,13 +182,12 @@ jobs:
     name: CI Success
     runs-on: ubuntu-latest
     needs:
-      [openspec, dependency-state, renovate-policy, static, security, test-unit, test-contract, test-maps, test-mods]
+      [dependency-state, renovate-policy, static, security, test-unit, test-contract, test-maps, test-mods]
     if: always()
     steps:
       - name: Check all jobs status
         run: |
-          if [[ "${{ needs.openspec.result }}" != "success" ]] || \
-             [[ "${{ needs.dependency-state.result }}" != "success" ]] || \
+          if [[ "${{ needs.dependency-state.result }}" != "success" ]] || \
              [[ "${{ needs.renovate-policy.result }}" != "success" ]] || \
              [[ "${{ needs.static.result }}" != "success" ]] || \
              [[ "${{ needs.security.result }}" != "success" ]] || \

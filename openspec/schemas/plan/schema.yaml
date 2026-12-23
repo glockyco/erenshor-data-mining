@@ -1,0 +1,35 @@
+name: plan
+version: 1
+description: One short proposal and a task list for larger work
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Why the work is needed, what changes and what was decided
+    template: proposal.md
+    instruction: |
+      Write one or two pages. Say why the work is needed, what changes for the
+      reader, the pipeline or the mods, what stays out and which decisions were made,
+      each with its reason. Name what is still unknown and what would settle it.
+
+      Do not write requirements or scenarios. Behavior that must keep working
+      belongs in a test, and a reason that a maintainer needs belongs in a
+      comment beside the code.
+    requires: []
+  - id: tasks
+    generates: tasks.md
+    description: Checklist of the work, in order
+    template: tasks.md
+    instruction: |
+      List tasks as `- [ ] 1.1 Task`, in the order they have to happen. Each
+      task names the result and the test, command or page that shows it works.
+      Tests and documentation belong to the task whose behavior they cover.
+      Keep release notes and evidence out of this file.
+    requires:
+      - proposal
+apply:
+  requires:
+    - tasks
+  tracks: tasks.md
+  instruction: |
+    Read the proposal, work through the tasks in order and mark each one done
+    when its check passes. Change the proposal when the work shows it wrong.

@@ -7,7 +7,7 @@ Issue [#290](https://github.com/glockyco/erenshor-data-mining/issues/290) asks t
 ## What Changes
 
 - Capture an NPC's original prefab name, or scene object name plus scene and starting placement, in a companion-owned Harmony prefix on `NPC.Start`. Adapt Adventure Guide's existing technique without depending on its installation (`src/mods/AdventureGuide/src/Navigation/NpcOrigins.cs:30-78`, `src/mods/AdventureGuide/src/Patches/NpcStartPatch.cs:15-29`).
-- Add an optional, discriminated `characterOrigin` entity field and declare protocol `0.3.0`. Preserve the required fields and warn-and-continue negotiation; field presence, not a new capability, enables identity resolution (current contract: `src/mods/InteractiveMapCompanion/src/Entities/EntityData.cs:8-39`, `src/mods/InteractiveMapCompanion/src/Protocol/ProtocolVersion.cs:9`, `src/maps/src/lib/map/live/connection.ts:129-145`).
+- Add optional `characterOrigin` in the next shared protocol version. Keep existing entity and sharing fields and the warning-only version check. Resolve supported origins by their shape, without a new capability.
 - Prerender an export identity catalog alongside existing item sources. Resolve a unique exported character locally and use its own drops, producing plain percentages and no shared-name note. Never treat a guessed prefab key or a nearest ambiguous placement as exact (`src/maps/src/lib/map-world-data.server.ts:568-605`, `src/maps/src/lib/map/live/drop-variants.ts`, `src/maps/src/lib/components/map/popups/LiveNpcPopupContent.svelte:28-33,59-77`).
 - For absent, unknown, or ambiguous provenance, retain the scene-preferred name-based candidate aggregation and disclose that identity is unresolved. Correct its lookup to the game's `npc_name`, not curated `display_name` (current mismatch: `src/mods/InteractiveMapCompanion/src/Entities/EntityExtractor.cs:16`, `variants/main/unity/ExportedProject/Assets/Scripts/Assembly-CSharp/NPC.cs:518`, `src/maps/src/lib/database.base.ts:1455-1470`).
 - Extend protocol, fixture-backed resolution, popup/browser, and loader/lifecycle checks; document the optional identity field and both release channels. Correct stale name-only and serializer comments with the implementation (`src/maps/src/lib/map/character-details.ts:57-62`, `src/maps/src/lib/map/live/types.ts:1-6`, `src/mods/InteractiveMapCompanion/README.md:3-7`).
@@ -20,17 +20,7 @@ Non-goals: implementing this proposal now; changing game content, export key for
 
 ### Migration boundary
 
-The future implementation changes the shared companion runtime/protocol and the site's build-time catalog/local popup resolution together. No exported database schema migration is needed: `variants/main/erenshor-main.sqlite` already contains character `object_name`, `scene`, `x`, `y`, and `z`. Site-first deployment is additive; existing mods continue on the fallback. Keep `/db/erenshor.sqlite` published byte-for-byte by the existing server route (`src/maps/src/routes/db/erenshor.sqlite/+server.ts:4-13`). Publication requires separate owner authorization.
-
-## Capabilities
-
-### New Capabilities
-
-- `live-npc-identity`: companion provenance capture, additive identity payload, exact/unknown resolution, and lifecycle guarantees.
-
-### Modified Capabilities
-
-- `map-site-data`: replace unconditional same-name merging with exact-character-first resolution while preserving fallback, prerender-only popup data, hidden-item filtering, legacy interfaces, and database publication (`openspec/specs/map-site-data/spec.md:8-10,27-60,72-92`).
+The companion records origin and the site resolves it against its prerendered catalog. The selected clean database already has character `object_name`, `scene`, `x`, `y`, and `z`, so the export schema stays unchanged. Deploy the site first so existing mods continue on the fallback. Ask separately before deployment or release.
 
 ## Impact
 

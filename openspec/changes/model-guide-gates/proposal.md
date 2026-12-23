@@ -37,17 +37,6 @@ Non-goals, each recorded as an issue in the format of issue #282:
 - The Bellwain Isle puzzle, secret passages, and forced travel. The zone-wide spectre spawner keeps issue #282.
 - Weather as a condition. Evadne keeps a plain explanation of the rain requirement.
 
-## Capabilities
-
-### New Capabilities
-
-- `guide-gate-data`: how the export, code facts, reviewed facts, and the clean build record the conditions under which zone lines, placements, and sources are available, and how the guide compiler and `quest-guide.json` carry them.
-- `guide-gated-navigation`: how AdventureGuide evaluates those conditions, explains unmet gates, navigates to what satisfies them, and which reliability and performance budgets it meets.
-
-### Modified Capabilities
-
-None.
-
 ## Impact
 
 - Unity export: `QuestActivationListener`, a new scripted-activator listener, `ZoneLineListener`, `dynamic-spawn-catalog.toml`, `src/tools/ExportSurface/field-coverage.json`, and the records under `src/Assets/Editor/Database/`.

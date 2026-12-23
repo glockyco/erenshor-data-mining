@@ -36,13 +36,13 @@ Do not upload any new Lua module, template, or gadget to the live wiki without e
   - After section 5 the dry run plans to create the category page, `Data/PageKeys`, `Data/Progression`, `Module:Erenshor/Progression`, the template, and its stylesheet, and to edit `Module:Erenshor/Link` and `Erenshor Wiki:Game Data`. It leaves out both testcases pages. The render check of the 127 sampled users of `Link` is provisional, because the new `Link` reads `Data/PageKeys`, which the run writes first, and the deploy checks each again before the write of `Link`.
 - [ ] 3.2 Dry-run `wiki deploy-interface` for the two gadgets, ask for approval, deploy, and keep the manifest. Verify: a live page with the template draws the graph in a browser and answers the keyboard.
   - After section 5 the dry run plans to create the four pages of the two gadgets and to edit `Gadgets-definition` and `MediaWiki:Gadget-item-tooltips.js`, and it leaves the other five gadget pages unchanged. The definition gains the two progression gadgets and keeps the live `datatables` gadget, which the repository does not own. The tooltip change of `d23cc297c`, which scopes a tooltip to the item root with the link's stable key, is not live yet, and the command deploys every owned gadget.
-- [ ] 3.3 After the maintainer creates `Progression Graph` with the template, open it on live. Verify: its text holds the routes to the four raid planes, its map opens on the first of them and offers the others, search reaches every node, and it links to the walkthrough.
+- [ ] 3.3 After the maintainer creates `Progression Graph` with the template, open it on live. Verify the text holds the four raid routes without JavaScript and stays visible if the gadget fails. With the gadget on, the map opens on the first route and offers the others, hides steps unrelated to the selected goal, and lets the reader find any node by name and follow its page link. Verify the graph page links to the walkthrough.
 - [ ] 3.4 Link the Raid Unlocking Walkthrough to `Progression Graph` through the one-time edit procedure of the `wiki-templates` skill: agree the link's wording and place with the maintainer, dry-run `wiki apply-page-edits`, and apply the one edit after approval. Verify: the reviewed diff adds only the link, the live walkthrough shows it, and the run's manifest in `page-edit-deploys/` records the rollback text.
 
 ## 4. Integration
 
 - [ ] 4.1 Run `uv run erenshor test ci` and `uv run erenshor test wiki --warm`. Verify: both pass.
-- [ ] 4.2 Archive the change with `openspec archive publish-wiki-progression-graph --yes`. Verify: `openspec/specs/wiki-progression-graph/spec.md` exists and `openspec validate --specs` passes.
+- [ ] 4.2 Archive the change after strict plan validation and the live checks pass. Verify `openspec list` no longer lists the change.
 
 ## 5. Route-first redesign (before publication, design D2 to D7)
 

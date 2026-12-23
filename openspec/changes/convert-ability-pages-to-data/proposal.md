@@ -14,16 +14,6 @@ Spell and skill pages share the legacy Ability infobox, which copies data into a
 - Preserve exactly one keyed inline tooltip per converted entity and existing hover behavior. Add no right-click details interaction.
 - Switch converted types to new compact stubs and membership-only reconciliation, then remove only spell/skill full-article generation that no longer serves conversion or rollback.
 
-## Capabilities
-
-### New Capabilities
-
-- `data-backed-abilities`: Spell and skill article rendering, identity-specific hover compatibility, preserved editorial presentation and reversible conversion.
-
-### Modified Capabilities
-
-None. Legacy refresh and lifecycle requirements remain applicable to their existing roots and recorded dispositions.
-
 ## Impact
 
 Changes maintained spell/skill renderer entry points, a new AbilityData wrapper and styles, lifecycle data publication, entity page composition and local parser/browser coverage. The parent owns shared conversion primitives and native guarded deploy/rollback. No replacement source selectors, Lua queries, Cargo storage, new facts inferred from article names, or changes to item details interactions are included. Planning alone authorizes no live writes.

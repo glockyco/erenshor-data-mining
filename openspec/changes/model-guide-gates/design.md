@@ -114,11 +114,13 @@ ExportBundleIntegrator owns the additive native refresh, including the startup b
 
 Repeat the existing fixed-cohort protocol after slot, account and saved-return observations are integrated. Use twelve identical tracked quests, Alice's Necklace step 2 navigated, the same two scenes, warm-up, 600 actual tick calls, ten actual patch-plus-tick events, five scene-handler samples and separately sampled real repaint frames. GC.GetTotalMemory requires a positive allocation control and no gen-0 collection. This is not exact per-thread allocation or whole-scene timing. Keep baseline and prior measurements in tasks.md, scoped to the behavior measured. Existing relative budgets and zero avoidable hot growth still apply.
 
+In the main variant, the average tick may increase by at most 0.1 ms with no increase in steady-frame managed allocations. For quest completion and inventory changes, the average event may increase by at most 1 ms and the slowest by at most 2 ms. A keyring change costs no more than an inventory change. Guide work at scene load may increase by at most 20 ms.
+
 ### D11. Testing follows the layer that owns the logic
 
-- Export: the export run and SQL checks against the scenarios of the `guide-gate-data` spec. Unity listeners have no unit tests in this repository.
+- Export: run the export and check the recorded facts in SQL for the slices in D12. Unity listeners have no unit tests in this repository.
 - Clean build and compiler: unit tests for each atom source, the completeness failures of `barriers.toml`, the contradictory listener, the Shivering Step rule, and the cycle check. A contract test compares database conditions with `quest-guide.json`.
-- Mod: `GateConditions` and requirement selection are pure classes that take state through small interfaces, compiled into `AdventureGuide.Tests` like the existing policies. Their scenario tests load the real `quest-guide.json` and assert the spec scenarios.
+- Mod: `GateConditions` and requirement selection are pure classes that take state through small interfaces, compiled into `AdventureGuide.Tests` like the existing policies. Test the behavior with the real `quest-guide.json`.
 - Game: the verification plan below.
 
 ### D12. In-game verification uses a test character and the diagnostics
@@ -161,6 +163,6 @@ Every controller site comes from the export. The chessboard site is the `Chess` 
 4. Preserve the common `operation_outcome` vocabulary for account and item outcomes. Require refreshed activator/suppressor records, startup bool, resolved loot bindings and all common tables before production cutover. Never fabricate bindings or silently omit sources.
 5. Migrate Python/C# DTOs, validation, runtime consumers, real fixtures and generated embedded data atomically to schema 8. Remove independent source selectors and old wire paths. Serialize a common-producer fixture through the real Python writer and load that exact output in C# to prove the cross-language contract.
 6. Finish inactive/obstruction derivation and migrate all usability/destination readers. Run offline workflows only after edits are coherent. Parent-owned host verification follows explicit runtime permission and does not follow automatically from plan approval.
-7. Regenerate from the final coherent owned clean database. Only completed behavior with its required exported, integrated and host evidence permits spec sync and archive. No release, publication or push is included.
+7. Regenerate from the final coherent owned clean database. Archive only after implementation, refreshed export, integrated data and host evidence are complete. No release, publication or push is included.
 
 Rollback reverts the coherent task-owned unit and regenerates its artifact from matching owned data. Do not mix schema-8 consumers with old production data.

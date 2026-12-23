@@ -13,16 +13,6 @@ Item pages still copy game facts and repeated explanatory text into article para
 - Preserve quality tooltips, hover extraction, effect details and layout in the actual wiki host.
 - Convert all selected item roots with fetched-revision guards, full parse comparison, canaries and rollback manifests. Remove item-specific full-article generation only after coverage and rollback gates pass.
 
-## Capabilities
-
-### New Capabilities
-
-- `data-backed-items`: Compact identity-based item article calls with data-owned facts, additive editorial fields, complete rendered details and guarded conversion.
-
-### Modified Capabilities
-
-None. This change implements the item slice of the existing wiki-publishing target without weakening its publication or lifecycle requirements.
-
 ## Impact
 
 Item Lua generation and versioned shards, maintained item modules/templates, migration/reconciliation and validation, item article generation, field preservation rules, local wiki fixtures and browser tests, hover consumers, and the contributor data guide are affected. Legacy `Template:Item` remains parameter-only and compatible for hand-written uses. No Lua switch is added to it.

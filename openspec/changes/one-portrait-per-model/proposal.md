@@ -13,17 +13,6 @@ A character's image name currently selects a capture without proving that every 
 - Resolve all existing shared-name model collisions in one cutover. Preserve published file histories and old title resolution, and leave editor screenshots and editor-owned files alone.
 - Compare new player-visible title options through the `compare-options` skill and Plannotator before accepting titles. Require separate publication approval before any live wiki write.
 
-## Capabilities
-
-### New Capabilities
-
-None.
-
-### Modified Capabilities
-
-- `game-image-catalog`: validate character title-to-model membership before capture lookup, record reviewed same-look groups, and preserve each member's portrait through catalog and consumer selection.
-- `wiki-images`: capture each resolved character look independently, bind reviews and approvals to that look, and migrate split titles without losing published title resolution or editor screenshots.
-
 ## Impact
 
 The implementation changes `mapping.json` and its loader, character processing and clean portrait metadata, model-image manifests and approvals, catalog linking, generated character wiki output, and portrait-sensitive deduplication and map queries. Existing capture, review, approval, publication, and rollback workflows remain the entry points. No new rendering preset, item-image policy, gameplay data derivation, or game exporter fingerprint algorithm is introduced.

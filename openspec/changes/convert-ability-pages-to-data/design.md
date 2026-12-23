@@ -54,6 +54,8 @@ Keep every currently visible factual row, with native formatting corrected where
 
 Use shared existing spell/skill tooltip formatting for mechanics where it already covers the native fact, and add missing infobox rows rather than parsing tooltip HTML or manufacturing a combined effects string. Skill effectStableKey, stanceStableKey and castOnTargetStableKey remain distinct links with appropriate labels, even when destinations share a title. Only show a damage type where relevant. Label the native skillPower value Base Skill Power rather than treating it as guaranteed target damage. Keep effect/weapon scaling distinct and do not invent a derived final damage formula. The production diff must expose any old misleading row changed by this rule.
 
+Keep fractional native timing visible. For example, an 800-tick skill cooldown displays as 13.33 seconds.
+
 Emit Abilities and Spells for spell roots, Abilities and Skills for skill roots, article namespace only. A shared spell/skill page receives the union, not a winner based on page name. Stance categories remain the stance slice's responsibility. Publish any missing category pages before writes that use them.
 
 ### D3. Reuse complete immutable data

@@ -32,18 +32,6 @@ Non-goals: the Chessboard offering workflow beyond classifying its scripts, eval
 
 Migration boundary: each mechanism lands with its consumers unchanged. The requirement graph of `derive-progression-requirements` shows its effect, and the guide removes an override only after the clean database covers it.
 
-## Capabilities
-
-### New Capabilities
-
-- `progression-mechanics`: how the export, code facts, reviewed facts, and the clean build record what makes a zone, placement, source, or route available: hierarchy activity, barriers, travel, world state, and the coverage check that keeps them complete.
-
-### Modified Capabilities
-
-- `progression-requirements`: ways carry their rank and the clean facts that produced them.
-
-The requirements of `guide-gate-data` that describe shared clean-build data move into `progression-mechanics` when `model-guide-gates` archives (task 9.1).
-
 ## Impact
 
 - Export: the listeners and catalogs under `src/Assets/Editor/ExportSystem/`, the subject records under `src/Assets/Editor/Database/`, and `src/tools/ExportSurface/field-coverage.json`.

@@ -124,7 +124,7 @@ The guide session ended, and its consumer branch landed on main in `e8ff3731b`. 
 
 1. This change's work, the guide changes it needs, and the in-game checks run on main in one session.
 2. After each mechanism lands, a guide change deletes the override that it covers and regenerates `quest-guide.json`.
-3. When `model-guide-gates` archives, the shared requirements of `guide-gate-data` move into `progression-mechanics`, so the shared data has one spec.
+3. Keep shared gate derivation in the clean build. The guide consumes the resulting gates and owns their presentation.
 
 ### D9. In-game checks
 
@@ -187,6 +187,6 @@ A consumer that has to choose among ways whose needs are not yet met ranks them 
 1. Handoff (D8).
 2. Behaviour coverage (D1): classify the listed types and record the list of mechanisms that need work.
 3. Hierarchy activity and death triggers (D3), barriers (D4), travel and usability (D5), world state (D6), and faction standing (D11), each with its slice of D2 and D7, its in-game check, and a review of the raid chains.
-4. The guide removes its covered overrides, and the specs are reconciled.
+4. The guide removes its covered overrides.
 
 Rollback follows D10.

@@ -27,16 +27,6 @@ The generated data has three problems of its own. Views and item datasets are de
 
 Non-goals: pages that explain mechanics with worked examples (Item Quality, Haste, Resonance, the Shrine of Blessings examples), guides (Recommended Gear), interface pages (Server Admin Panel, Minimap), quest walkthroughs, character dialog tables, and entity infoboxes, which the `convert-*-pages-to-data` changes own.
 
-## Capabilities
-
-### New Capabilities
-
-- `wiki-game-lists`: how lists of game content reach wiki pages from declared generated data, what each list shows, and how editors place, filter and annotate them.
-
-### Modified Capabilities
-
-None. `wiki-data-views` exists only in the unarchived `publish-wiki-data-views`, whose design this change amends directly.
-
 ## Impact
 
 - Pipeline: `src/erenshor/application/wiki_lua/` (declarations, list builders, removal of `views.py` and `items.py`), `src/erenshor/application/wiki/generators/pages/` (removal of the overview generators), the export and code facts for the new fields, and their tests.

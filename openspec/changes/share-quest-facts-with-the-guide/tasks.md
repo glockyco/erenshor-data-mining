@@ -2,7 +2,7 @@
 
 ## 1. Preconditions
 
-- [ ] 1.1 Confirm that `model-guide-gates` and `show-what-comes-before-and-after` have archived and that their specs are under `openspec/specs/`. Rebuild the clean database and export the guide from `main`, and keep the export as the baseline of task 4.1. Verify: `openspec list` shows neither change, and `uv run erenshor -V main guide export-mod` runs clean.
+- [ ] 1.1 Confirm that `model-guide-gates` and `show-what-comes-before-and-after` have archived and that their outputs are available. Rebuild the clean database and keep the guide export from `main` as the baseline for task 4.1. Verify `openspec list` shows neither change and `uv run erenshor -V main guide export-mod` succeeds.
 - [ ] 1.2 Measure the baseline of design D10 on the mod built from `main`: every sample on BepInEx in Stowaway's Step and Shivering Step, and the tick and inventory-change samples on Lunaris in Stowaway's Step, as `in-game-performance-profiling` describes. Verify: the average, minimum and maximum of each sample, the test character's quest state and the commit are recorded under this task, and the game has exited.
 
 ## 2. refactor(quests): read routes once for the wiki and the guide
@@ -24,8 +24,8 @@
 ## 4. Review and host checks
 
 - [ ] 4.1 Export the guide and compare it with the baseline of task 1.1 for every quest: starts, completions, conditions, rewards, requirements, chain and the first navigation target. Verify: each changed quest is explained by a requirement of this change, and the review is recorded under this task.
-- [ ] 4.2 Run the in-game check on Lunaris and BepInEx for A Dying Wish, Part 3, Kio's Papers with and without the Deportation Papers, Aragath's Imprisonment, She Sees You, Awakening Azynthi, Lighting the Nighthollow Candle and Sivakayan Intel for Kilkay (3). Verify: each shows what the spec scenarios state, the results are recorded under this task, and the game has exited.
-- [ ] 4.3 Repeat every sample of design D10 on the release build: all of them on BepInEx in both scenes, and the tick and inventory-change samples on Lunaris in Stowaway's Step. Verify: every budget of the `guide-quest-details` spec holds against task 1.2, the results are recorded under this task, and the game has exited.
+- [ ] 4.2 Run both loaders in the game. Check that the tracker names the missing Part 2 for A Dying Wish, Part 3, and that carrying the Deportation Papers removes the giver marker for Kio's Papers and explains why in the panel. Check the ordered conversation for Aragath's Imprisonment, the Jaws action for She Sees You, no experience for Awakening Azynthi, the marked current quest and fork for Lighting the Nighthollow Candle, and the notice instead of steps for Sivakayan Intel for Kilkay (3). Record the results and verify the game exits.
+- [ ] 4.3 Repeat D10 on the release build: all samples on BepInEx in both scenes, and ticks and inventory changes on Lunaris in Stowaway's Step. Verify all D10 limits against task 1.2, record the results and verify the game exits.
 
 ## 5. chore(adventure-guide): release
 
@@ -33,4 +33,4 @@
 
 ## Workflow follow-up
 
-- Sync the specs and archive this change after the release.
+- Archive this plan after the release.

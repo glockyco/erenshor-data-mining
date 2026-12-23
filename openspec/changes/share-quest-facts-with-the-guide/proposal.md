@@ -24,22 +24,12 @@ Two derivations of one fact drift apart with every update. The mod should read t
 - The guide carries a quest's scripted event lines, and the quest panel quotes them.
 - The guide marks a quest that cannot be completed, and the quest panel says so.
 - The mod's quest panel, tracker and markers read these fields. The superseded guide derivations, their fields and their C# readers are removed.
-- The guide keeps its performance in the running game, measured against the build before this change: the per-frame, event and scene-load budgets of `guide-gated-navigation`, and new budgets for loading the guide data and for the quest panel. Each step of the mod work is measured in the game before the next one starts, because a cost that looks harmless in code, such as building a label in a draw call, can make the guide unusable.
+- Keep the frame, event and scene-load budgets from the guide-gates work and measure the guide data load and quest panel against the pre-change build. Measure each mod step in the game before starting the next one.
 - A guide release ships the result once the host checks pass.
 
 Non-goals: item sources and their selection (`model-guide-gates` task 9.5), gates of doors, barriers, placements and zone lines (`model-guide-gates`), level estimates (`model-guide-gates` task 10.10), the walkthrough prose of the wiki pages, and the six Reliquary portal quests that `mapping.json` excludes because no player can start or finish them.
 
-Migration boundary: work starts after `model-guide-gates` archives, because it is mid-cutover of the embedded schema and owns the guide's condition model, and after `show-what-comes-before-and-after` archives, because its progression requirements become the main spec that this change reads.
-
-## Capabilities
-
-### New Capabilities
-
-- `guide-quest-details`: what the Adventure Guide shows about one quest, from its starts and completions to what it requires and opens, the data that the guide export carries for it, and the performance the mod keeps while showing it.
-
-### Modified Capabilities
-
-- `quest-routes`: the Adventure Guide reads the canonical routes and their conditions, as the wiki quest panel does.
+Start after `model-guide-gates` and `show-what-comes-before-and-after` archive. The guide needs the shared condition model and the clean database's prerequisite and chain data.
 
 ## Impact
 
