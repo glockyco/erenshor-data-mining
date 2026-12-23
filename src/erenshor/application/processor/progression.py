@@ -889,6 +889,8 @@ class ProgressionBuilder:
                 base = [Need(relation, source, keywords=route["keywords"])]
                 if method in {"dialog", "talk"}:
                     base.extend(self.dialog_standing(source, route["keywords"]))
+            # The game completes a quest without checking that the player started it. Require
+            # the start, so that no route skips the quest's story.
             if phase == "completion" and quest in started:
                 base.append(Need("started", "quest_start:" + quest))
             if method == "item_turnin":

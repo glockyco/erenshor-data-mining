@@ -75,9 +75,8 @@ def build_matches_inputs(context: dict[str, Any]) -> PreconditionResult:
 def no_static_database_files(context: dict[str, Any]) -> PreconditionResult:
     """Check that no SQLite file or link remains among the static assets.
 
-    The site publishes the database from a prerendered route. A static copy,
-    such as the link that earlier versions created at static/db, would shadow
-    that route in the dev server and collide with it in the build.
+    The database is a build input. A copy or link among the static assets, such
+    as the link that earlier versions created at static/db, would publish it.
     """
     static_dir = Path(context["maps_source_dir"]) / "static"
     stale = sorted(static_dir.rglob("*.sqlite")) if static_dir.is_dir() else []

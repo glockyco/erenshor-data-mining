@@ -20,6 +20,7 @@ The plan for the wiki is the OpenSpec change `adopt-data-backed-wiki`. Read its 
 - Do not change the structure of a live data module in place. Publish the new structure under a new title, move the readers, then remove the old page.
 - Every live write needs approval after a dry run. Read the dry run's whole output before asking: `grep` drops the lines that Rich wraps and the warnings it was not written for. The bot cannot delete pages, and wiki.gg limits it to 8 moves a minute, so publishing images moves and deletes files with the administrator account. Delete other retired pages that no page transcludes with `uv run erenshor --dry-run wiki delete-pages --pages-file pages.txt --reason "..."`, then the same command without `--dry-run` after approval. It uses the administrator account, checks each page's revision and users again directly before its deletion, and writes a manifest under `page-deletions/` that `wiki restore-deleted-pages --manifest` undeletes.
 - Show a screenshot of the local wiki for review before deploying a visible change. Review the wiki's appearance, not code, a spec, or the game's UI.
+- Keep the note of the world drop table to the default loot rate, without eligibility or the replacement of owned items. Keep the gradient ring of item icons, which matches the framed icons that editors made before.
 
 ## Ordered publication review
 
@@ -158,7 +159,7 @@ Only a human may approve the reviewed digest for live apply or resume. Changed s
 
 ## Removed, renamed, and unused content
 
-`content-lifecycle.json` records what happened to content that a wiki page still names. `openspec/specs/wiki-content-lifecycle/spec.md` holds the rules.
+`content-lifecycle.json` records what happened to content that a wiki page still names.
 
 - `pages` gives a page the state `removed`, `unobtainable`, or `unused`, with its `source` evidence. Generation shows the notice of `Template:Historical Content` on that page. The notice of an unused page also says that simulated players can name it in chat when its knowledge entry has a zone. The file holds no chat flag: the retired-page commands read it from the clean database.
 - `renames` sends an old title to the current title of the same stable key. `apply-retired-pages` writes the redirect.

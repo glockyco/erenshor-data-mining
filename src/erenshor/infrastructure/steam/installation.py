@@ -4,6 +4,9 @@ The Steam client inside a CrossOver bottle installs and updates every variant.
 Each installed app has ``<library>/steamapps/appmanifest_<app_id>.acf`` and its
 files under ``<library>/steamapps/common/<installdir>``. The app id in the
 manifest name is the only key: no path is configured per machine.
+
+Do not add a separate downloader or a path override. A second copy of the game can
+hold a different build, so extraction and mod deployment would disagree.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 # Erenshor Data Mining Pipeline Configuration
 # This is the base configuration file with project defaults.
-# User-specific overrides should be placed in config.local.toml (gitignored).
+# User-specific overrides should be placed in .erenshor/config.local.toml (gitignored).
 
 version = "0.3"
 default_variant = "main"

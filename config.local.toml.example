@@ -1,12 +1,12 @@
 # config.local.toml.example
 #
 # This is an example local configuration file showing common customizations.
-# Copy this to `config.local.toml` and adjust values for your local environment.
+# Copy this to `.erenshor/config.local.toml` and adjust values for your local environment.
 #
 # IMPORTANT: `config.local.toml` is gitignored - never commit sensitive data!
 #
 # Configuration Priority (highest to lowest):
-# 1. config.local.toml (this file, when copied and renamed)
+# 1. .erenshor/config.local.toml (this file, when copied and renamed)
 # 2. config.toml (project defaults)
 #
 # Values in config.local.toml override the defaults in config.toml.
