@@ -8,8 +8,8 @@ const ASSETS_OUTSIDE_THE_FIXTURE = /^\/tiles\//;
 
 /**
  * Every test fails on an uncaught page error, a failed same-origin request, or
- * any page or service worker request for a database file. The site publishes
- * the database for other consumers but never downloads it itself.
+ * any page or service worker request for a database file, because the database
+ * is a build input that the site does not publish.
  */
 const test = base.extend<{ pageProblems: string[] }>({
     pageProblems: [

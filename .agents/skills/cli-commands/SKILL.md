@@ -33,6 +33,10 @@ The decorator runs every declared check, reports each failure, and aborts before
 `eval reset` and `eval watch` change remote state without local input dependencies.
 The `test` group uses its own task-graph preflight.
 
+Stop when a comparison, a hash or a required read fails. A failed comparison reported as unchanged skips a needed publish, and writing over a file that could not be read erases its content.
+
+In tests, pass a double of an external client through the command factory's override, so the rest of the factory still runs. Keep one maintained double per external system. When you extend it, run the same scenario against a real instance in a contract test. Assert the result, the written state or the outgoing request that would be missing if the command did nothing. Check values in console output without pinning line wraps.
+
 For coordinated publishing, use the `publish` command group instead of a shell
 chain. Its closed schema lives in `application/publish/models.py`. Preparation
 freezes exact selected payloads without live writes. Root dry run describes

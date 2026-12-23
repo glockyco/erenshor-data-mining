@@ -65,6 +65,8 @@ portrait leaves no image slot; the map never uses wiki pictures as a fallback.
 The smoke test covers `/`, `/map`, `/maps/Stowaway`, marker popups, and legacy `layers` query state.
 It fails on site-initiated `.sqlite` requests.
 Extend it when changing a companion-facing URL or data contract.
+When you keep an interface for a client that this repository no longer ships, say beside the code who
+still uses it, why it stays and what would allow removing it.
 Before a smoke test replaces an open page, use the font-settling navigation helper.
 Hydration can start fonts after the load event, and replacing the document cancels them.
 
