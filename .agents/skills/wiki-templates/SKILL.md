@@ -25,7 +25,7 @@ The plan for the wiki is the OpenSpec change `adopt-data-backed-wiki`. Read its 
 
 Use `publish prepare` with the fixed selection schema in `src/erenshor/application/publish/models.py`. Select exact repository, data, and article titles. Preparation captures live revisions and generates data and articles inside the new variant-local run directory without changing shared fetched pages or tracked editor text.
 
-Read the complete prepared payloads and diffs through `publish apply` with root dry run before approval. Include changed catalog pages and required data shards explicitly, because preparation never expands the live write set. A provisional render finding still requires the direct pre-write check.
+Read the complete prepared payloads and diffs through `publish apply` with root dry run before approval. Show the pages and the digest on one card and ask once, instead of asking about the pages first and the digest later. Include changed catalog pages and required data shards explicitly, because preparation never expands the live write set. A provisional render finding still requires the direct pre-write check.
 
 For prose changes, separately review the exact variant-local edit file and provide its SHA-256 declaration in the selection. The plan projects those replacements before article generation. Execution applies the frozen guarded edit, refetches its receipt revision, and regenerates. Any difference from the reviewed projection blocks the article write.
 
