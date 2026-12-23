@@ -12,7 +12,7 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// See .agent/skills/mod-development/SKILL.md for mod architecture patterns
+// See .agents/skills/mod-development/SKILL.md for mod architecture patterns
 
 namespace AdventureGuide;
 

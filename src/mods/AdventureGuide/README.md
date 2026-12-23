@@ -43,7 +43,7 @@ The guide restores shared strings, spawn references and public source place sets
 
 [src/Config/GuideConfig.cs](src/Config/GuideConfig.cs) defines settings. [src/Navigation](src/Navigation) handles routes and source selection. [src/State](src/State) reads live quest and tracking state.
 
-The [mod-development guide](../../../.agent/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agent/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [repository README](../../../README.md#working-on-it).
+The [mod-development guide](../../../.agents/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agents/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [repository README](../../../README.md#working-on-it).
 
 ## License
 

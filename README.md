@@ -48,7 +48,7 @@ Run everything through `erenshor`, not through `pnpm`, `wrangler`, or `dotnet` d
 
 `erenshor test ci` runs what CI runs. `uv run pytest` alone does not, and the map tests use a fixture database whose schema differs from the real one.
 
-After a game update, follow the [refreshing-game-data skill](.agent/skills/refreshing-game-data/SKILL.md). The other procedures are in [`.agent/skills`](.agent/skills/).
+After a game update, follow the [refreshing-game-data skill](.agents/skills/refreshing-game-data/SKILL.md). The other procedures are in [`.agents/skills`](.agents/skills/).
 
 After changing a dependency by hand, regenerate its lock file and run `erenshor test dependency-state`.
 

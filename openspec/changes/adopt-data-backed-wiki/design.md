@@ -193,7 +193,7 @@ The total size of the data is reported, not limited, because it follows from the
 - This change holds the plan: the target, the rules with their reasons, the roadmap, the wiki work that has not started (D11), and its progress in `tasks.md`.
 - OpenSpec is the only tracker for wiki work. Wiki work waits in this change until its own change exists. GitHub issues are not used for wiki work. Issues of other areas can stay on GitHub until their work starts.
 - `README.md` describes the wiki in a few lines and links this change, and its rules for changes require reading this design before any wiki change, so that every task sees the rule, not only OpenSpec workflows.
-- `.agent/skills/wiki-templates/SKILL.md` gives agents the binding rules and the procedures, and links this change. It holds no history.
+- `.agents/skills/wiki-templates/SKILL.md` gives agents the binding rules and the procedures, and links this change. It holds no history.
 - `openspec/config.yaml` describes the repository for OpenSpec workflows and names no plan.
 - No other plan document exists. When a decision changes, this change changes in the same commit as the code.
 - `Erenshor Wiki:Game Data` (D12) explains the data, the ownership rules, and the procedures to editors. It describes the current state and holds no plan.

@@ -15,7 +15,7 @@ ACTIVE_DOCUMENTS = (
     ".env.example",
     "config.toml",
     "config.local.toml.example",
-    ".agent/skills/**/*.md",
+    ".agents/skills/**/*.md",
     "openspec/specs/**/*.md",
 )
 

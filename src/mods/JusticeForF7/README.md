@@ -27,7 +27,7 @@ Use `--loader lunaris` instead for the Lunaris build. Deployment installs the se
 
 [src/JusticeRuntime.cs](src/JusticeRuntime.cs) holds the shared lifecycle. [src/WorldUIHider.cs](src/WorldUIHider.cs) handles world-space visibility, and [src/Patches](src/Patches) suppresses transient elements while the UI is hidden.
 
-The [mod-development guide](../../../.agent/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agent/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [repository README](../../../README.md#working-on-it).
+The [mod-development guide](../../../.agents/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agents/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [repository README](../../../README.md#working-on-it).
 
 ## License
 
