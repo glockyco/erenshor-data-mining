@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "wiki-dev/hubs/Quest areas.wiki"
+TEMPLATE = ROOT / "wiki/templates/Quest areas.wiki"
 MODULE = ROOT / "wiki/modules/Erenshor/QuestList.lua"
 
 

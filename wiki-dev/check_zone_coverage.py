@@ -69,7 +69,9 @@ def check_inhabitants(db: sqlite3.Connection, scene: str, article: str) -> list[
 def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, list[str]]:
     issues = []
     report = {}
-    lead_images = dict(re.findall(r"^\|(\w+)=([^\n]+)", (HUBS / "Zone photograph.wiki").read_text(), re.M))
+    lead_images = dict(
+        re.findall(r"^\|(\w+)=([^\n]+)", (ROOT / "wiki/templates/Zone photograph.wiki").read_text(), re.M)
+    )
     for scene, points in POINTS.items():
         page = db.execute("SELECT wiki_page_name FROM zones WHERE scene_name=?", (scene,)).fetchone()[0]
         article = (HUBS / (page + ".wiki")).read_text()

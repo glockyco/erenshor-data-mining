@@ -75,10 +75,15 @@ Each of these templates has its documentation on its own page.
 : [[Template:TreasureGuardianStats|TreasureGuardianStats]], [[Template:Vendor stock|Vendor stock]]
 ; Data-backed views
 : [[Template:Zone roster|Zone roster]], [[Template:Class abilities|Class abilities]], [[Template:Quest data|Quest data]], [[Template:Game board|Game board]], [[Template:Progression graph|Progression graph]], [[Template:Zone list|Zone list]], [[Template:Quest list|Quest list]]
+; Journal and zone assignments
+: [[Template:Quest areas|Quest areas]] controls quest order and shares zone objectives between the Journal, Explorer and zone articles.
+: [[Template:Zone photograph|Zone photograph]] selects the lead image for a scene so the Journal and the zone page use the same picture.
 ; Game lists
 : [[Template:Item list|Item list]]
 ; Quest pages
 : [[Template:Quest data/Infobox|Quest data/Infobox]], [[Template:Quest journal|Quest journal]], [[Template:Quest step|Quest step]], [[Template:Quest chain|Quest chain]], [[Template:Reward chest|Reward chest]]
+; Navigation
+: [[Template:Directory link|Directory link]] takes readers back to the relevant overview. [[Template:Interactive map link|Interactive map link]] opens a location or matching results on the map.
 ; Links
 : [[Template:ItemLink|ItemLink]], [[Template:CharacterLink|CharacterLink]], [[Template:AbilityLink|AbilityLink]], [[Template:QuestLink|QuestLink]], [[Template:ZoneLink|ZoneLink]], [[Template:FactionLink|FactionLink]], [[Template:ClassLink|ClassLink]]
 ; Other
