@@ -21,6 +21,7 @@ These tasks describe future implementation. This design-only assignment performs
 - [ ] 2.5 Extend Lua testcases, item module tests, canonical rendered-source coverage and browser hover/layout tests. Update the existing data guide and its owned-field contract test, template documentation and tracking-category instructions in place.
 - [ ] 2.6 Measure generated production-scale bytes and actual host Lua/parser limits on the heaviest source, effect, quality, multi-root and many-link corpus. Record cold/repeated parses and unavailable metrics honestly. Reshard until every enforcing limit has at least 25 percent headroom without dropping facts.
 - [ ] 2.7 Run narrow tests once after implementation, then `uv run erenshor test ci`. Import only approved local candidates through the established wiki workflow, inspect actual browser behavior and capture screenshots for review. Local service writes require their own dry-run/approval boundary.
+- [ ] 2.8 Show what a key item opens with `Module:Erenshor/Requirement`. Verify it on a key and on an ordinary item, which shows no empty section.
 
 ## 3. feat(wiki): Convert items through guarded identity edits
 

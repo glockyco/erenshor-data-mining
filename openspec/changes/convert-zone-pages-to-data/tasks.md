@@ -21,6 +21,7 @@ The design's open questions concern specific editorial content dispositions. The
 - [ ] 3.2 Preserve exact `image` and `imagecaption` inputs. Support only approved contextual `levelnote`, complete map presentation `maplink`, `mapnote` and supplemental `connectionnote`. Do not support canonical type, enemy-level, destination or gate overrides. Keep legacy Zone and MapLink parameter-only and unchanged.
 - [ ] 3.3 Render validated map selectors at the existing URL with safe whole-selector encoding. Render complete directed gate expressions and alternative entrances without synthesizing reverse links, restoring inaccessible lines or imposing another entrance's key. Preserve group-internal data without misleading links to the same article. Do not add roster/view tables.
 - [ ] 3.4 Add Scribunto/test-host behavior cases for grouped maps, nested editor image markup and captions, missing/wrong-kind keys, unsupported fact parameters, scaled/no-fixed-hostile states, parallel free/keyed routes and long gate expressions. Keep exact existing surrounding page content outside the renderer's scope.
+- [ ] 3.5 Show what an area requires and what it opens with `Module:Erenshor/Requirement`. Verify that a gated area names its requirement and an open area shows no empty section.
 
 ## 4. feat(wiki): adapt native guarded conversion for zone roots
 
