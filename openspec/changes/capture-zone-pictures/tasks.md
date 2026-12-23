@@ -26,13 +26,13 @@ A side-by-side local review covered all twelve openings. The older maps remain l
 
 ## 2. Publication controls
 
-- [ ] 2.1 Store approvals and rejections against exact takes. Test retakes and missing files.
-- [ ] 2.2 Generate a side-by-side comparison against each existing article image and record the editor decision.
-- [ ] 2.3 Check upload limits, dry-run the picture catalog and obtain explicit approval of the digest before publishing. Verify uploaded files.
+- [ ] 2.1 Store approvals and rejections against exact takes. Show every capture with its zone, title and reason in the contact sheet. Check that rejected viewpoints stay out of later selections until a new take with changed framing is approved. Test retakes and missing files.
+- [ ] 2.2 Generate a side-by-side comparison of each selected overview and the article's current image. Check that the comparison remains available after upload and record the editor's decision for each article.
+- [ ] 2.3 Check upload limits, dry-run the picture catalog and obtain explicit approval of the digest before publishing. Verify that only approved takes upload, under distinct titles, and that existing files and article image fields remain unchanged.
 
 ## 3. Optional quest integration
 
-- [ ] 3.1 Implement and document Quest step place keys with tests for approved and missing images.
+- [ ] 3.1 Implement and document Quest step place keys. Verify that a step shows the approved picture of its place and shows no picture when the key has no approved image.
 - [ ] 3.2 Review an actual Island Tomb entrance photograph before using that key in a walkthrough.
 
 ## Reader review on build 27322019

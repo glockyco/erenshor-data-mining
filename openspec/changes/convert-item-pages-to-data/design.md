@@ -50,6 +50,8 @@ Keep existing `Module:Erenshor/Data/Items` readers working. Publish the conversi
 
 The generator writes the public view's sources, uses, conditions, zone places, mechanism parameters and statuses without selecting or grouping again. Include the item database index and all fields required to replace item companions. Shared explanations and labels live once in `ItemData` modules/templates. They do not become 958 or any other number of copied article strings. Editors' modules read the same facts through `GameData`.
 
+Keep distinct source copies and variants with their own quantities, probability bases and ranges, conditions and locations. Keep real sources without mapped coordinates. Retain internal mechanic evidence for audit without treating an unverified transfer as a player source or as evidence that an item is unobtainable.
+
 Render for ordinary visitors using the existing concise vocabulary. Shared wording means one maintained label, not a longer disclaimer repeated everywhere. Keep "Any enemy" and a short annotation such as "At the default loot rate." when applicable. State actionable quest, furnishing, time and player-level requirements briefly. Preserve internal distinctions in data and tests without exposing source-stage enums, ownership-replacement explanations, independent-roll paragraphs or unresolved research notes as public UI.
 
 ### 3. Measure actual limits before fixing shard size
@@ -65,6 +67,8 @@ If a budget fails, lower the part budget or split detail from source loads and m
 The renderer resolves data once and supplies render-only arguments to reusable details functions. `ParameterizedTooltip` may be refactored into a render-from-record entry point with its existing public parameter entry point unchanged. A wiki module calling a formatter is acceptable. An article supplying copied data parameters is not.
 
 Preserve `.item-tooltip`, `.item-tooltip-quality-set`, `.item-tooltip-quality`, `data-erenshor-quality`, canonical quality names, effect/details adjacency, full file titles, existing semantic-link selectors and any stable identity metadata required to select a card on a multi-item page. Keep all item kinds, lore, teaching/click/worn effects, class restrictions, improved +1 through +5, Blessed and Ascended variants. Spell details already shown below an item remain the details surface. Do not add right-click-for-details behavior.
+
+Show a mold's recipe only in its card, with linked icons and one totaled line per ingredient and result. For a crafted item the infobox's Crafting recipe row names the mold and puts each totaled material on its own line. Keep infobox labels plain text and leave universal weapon, armor and charm quality uses to Item Quality rather than repeating them in each infobox.
 
 Compare visible text, categories, semantic links, images and structured tooltip fields between each live legacy page and its candidate conversion. Classify intended factual corrections from canonical provenance separately from rendering regressions. Do not normalize away missing source conditions or quantities. Browser-check representative equipment and non-equipment, no-image and historical items, multi-root identity selection, hover and keyboard/coarse-pointer behavior, effect details, centered labels, quality navigation and notice/infobox layout. Capture local rendered screenshots for approval.
 

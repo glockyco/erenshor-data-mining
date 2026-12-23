@@ -1,3 +1,4 @@
-schema: spec-driven
+schema: plan
+skip_specs: true
 created: 2026-10-17
 goal: Select item acquisition and use facts once for every output

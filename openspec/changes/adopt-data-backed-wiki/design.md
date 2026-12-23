@@ -40,7 +40,7 @@ flowchart LR
 
 Python computes every fact and relationship from the clean database, and bot-owned Lua data modules carry the results. Entity modules feed the renderers that draw infoboxes, tooltips, and links by stable key. A view module holds the rows of one list that spans entities, keyed by the page that shows it, and a repository-owned view template renders it: zone rosters, vendor stock, class abilities, quest panels, and overviews (`publish-wiki-data-views`). Editors place view templates on their pages, and dedicated editors write their own modules against the documented data modules. The wiki stores no Cargo data (decided on 2026-10-11).
 
-A game update then deploys data pages and creates stubs for new entities. It edits an article only when the list of entities on the page changes. The spec `wiki-publishing` states this as requirements.
+A game update deploys data pages and creates stubs for new entities. Converted articles use one stable-key call per entity, or one call for a declared scene group in `convert-zone-pages-to-data`. When membership changes, refresh changes only the affected calls. Each renderer names the game build and identifies unavailable export values in displayed fields instead of substituting defaults.
 
 Rules for data pages:
 
@@ -66,6 +66,8 @@ Alternatives considered:
 | article text, overrides of owned fields, hand-written pages, modules that editors write, the main page, the sidebar, and the `Erenshor Wiki:Community Portal` | people | editors |
 
 The repository is the source of each repository-owned page. When another account edits such a page, the deploy stops at the drift check (`refresh-wiki-articles` D6), and the edit goes into the repository source. The lock boundary of every write is the revision that the write was planned against. Until step 4 converts a type, its articles are shared: generated parameters and text that people write sit in one page, and the refresh merges them.
+
+Each converted type defines its editor-owned fields. Unsupported factual parameters leave the data unchanged. Flag the names of those parameters for review and put the page in a tracking category.
 
 The repository keeps no copy of a page that people own. Such a page changes on the wiki, by hand. Once steps 2 to 4 exist, a section of it can become template-maintained: a view template or a data-backed template call in the page. People place the call, or a reviewed one-time edit of step 3 does. After that, no script and no repository copy writes into the page.
 
@@ -272,7 +274,7 @@ A stance has no icon in the game. The skill book shows the icon of the skill tha
 
 On 2026-10-04 a check in the game found six defects: a bow label that also doubled the bow DPS, no `Range 1` on melee weapons, no `Must Equip to Cast`, no item value, no percent sign on haste, and a stance lifesteal multiplier shown as a percentage. Tasks 5.5 to 5.9 and 5.13 fix them.
 
-Hover tooltips open beside their link. On 2026-10-04 a comparison with Wowhead, warcraft.wiki.gg, the Path of Exile and Minecraft wikis, MediaWiki Page Previews, and the Afallon compendium showed three placements. A card below the link covers the next rows of a drop table, a card that follows the cursor covers its neighbours, and a card beside the link covers neither. The delay of 300 ms stays, because it lies in the usual range (Page Previews waits about 500 ms). None of the compared game wikis supports the keyboard or assistive technology, so the gadget keeps its own support and the spec states it.
+Hover tooltips open beside their link. On 2026-10-04 a comparison with Wowhead, warcraft.wiki.gg, the Path of Exile and Minecraft wikis, MediaWiki Page Previews, and the Afallon compendium showed three placements. A card below the link covers the next rows of a drop table, a card that follows the cursor covers its neighbours, and a card beside the link covers neither. The delay of 300 ms stays, because it lies in the usual range (Page Previews waits about 500 ms). The gadget keeps keyboard and assistive technology support.
 
 ### D15. Characters that the game shows under other names
 
@@ -388,7 +390,6 @@ Alternatives considered:
 - [The default selection misses an error that one unusual data entry triggers] → A full check is one option away. Each article deploy still parses every page before it writes it (`refresh-wiki-articles` D5). Scribunto testcases and the local stack cover the modules.
 - [Coupled changes give provisional dry-run results] → The real deploy checks each page again directly before its write, after the pages it depends on.
 - [Article Cargo goes without a replacement] → No live page stores or queries rows, so no data is lost.
-- [This change stays open for months, and its spec reaches `openspec/specs/` only at the end] → The skill, the README, and `openspec/config.yaml` link it, and `tasks.md` shows the progress.
 
 ## Migration Plan
 
@@ -401,4 +402,4 @@ Rollback: repository commits revert in git. Live writes roll back through their 
 
 ## Open Questions
 
-- The names of the new data-backed templates, and the name of the tracking category for parameters that cannot override data. The conversion change decides both. Neither changes the specs or the tasks of this change.
+- The conversion changes decide template names and tracking categories for unsupported parameters.

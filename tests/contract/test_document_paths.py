@@ -9,14 +9,13 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Documents a contributor or agent reads to learn how the project works today.
-# Plans and archived OpenSpec changes are dated records and are not checked.
+# Plans are dated records and are not checked.
 ACTIVE_DOCUMENTS = (
     "README.md",
     ".env.example",
     "config.toml",
     "config.local.toml.example",
     ".agents/skills/**/*.md",
-    "openspec/specs/**/*.md",
 )
 
 # Top-level directories whose paths a document can name.

@@ -58,13 +58,13 @@ Alternative: keep the guide's own prerequisite derivation and add the missing qu
 
 ### D6. Relation codes, worded by the mod
 
-The guide carries the relation codes of the progression data, such as `required item` and `started`, and the referenced key. The guide schema declares the closed set of codes. The export fails on a code outside the set, and the mod words each code. The contract test checks that every code in the set has a wording.
+The guide carries relation codes such as `required item` and `started` with the referenced key. The export fails and names the quest and fact when it encounters an unsupported route method, route condition, relation code or chain shape. The contract test checks that the mod words every supported relation code.
 
 Alternative: the export carries sentences. Rejected because the mod builds labels with its own names, colors and links, and a sentence would fix one wording for both.
 
 ### D7. Conversation paths and event lines
 
-A dialog start carries its steps in order: keyword, reply, and on the last step a reviewed hint with its source key. A quest carries its scripted event lines with their way, prefix and random flag in the game's order. The quest panel shows the path as "Say 'they', then 'Watchlights', then 'four'" with the replies in a tooltip, and quotes event lines under the step of the scripted route.
+A dialog start carries the keywords in order, the replies that reveal them and, when no reply reveals the final keyword, the reviewed hint with its source key. The panel names the action and zone for scripted completion and quotes the event lines in game order with their way, prefix and random flag.
 
 ### D8. One cutover
 
@@ -86,7 +86,7 @@ Alternative: cache requirement labels per frame or per quest lazily during drawi
 
 ### D10. Each mod step is measured in the game
 
-The baseline is the mod built from `main` before the cutover, measured with the protocol of the `guide-gated-navigation` budgets: the same test character with twelve tracked quests and one navigated quest, Stowaway's Step and Shivering Step, a warm-up, 600 ticks, ten inventory changes and ten quest completions through their patch handlers plus one tick each, five scene-handler samples, and sampled repaint frames. Both scenes hold a quest giver that a carried item closes: Corporal Slate for Kio's Papers and the Customs Guard for Stowaway Registration in Stowaway's Step, and The Hider for Warming the Isle in Shivering Step. The test character keeps one of these quests unstarted, so that the inventory changes reach a conditioned giver.
+Measure the same character with twelve tracked quests and one navigated quest on the pre-cutover build from `main`. In Stowaway's Step and Shivering Step, warm up, run 600 ticks, process ten inventory changes and ten quest completions through their patch handlers plus one tick each, sample five scene handlers, and sample real repaints. Keep a conditioned quest unstarted so an inventory change reaches its giver: Kio's Papers or Stowaway Registration in Stowaway's Step, or Warming the Isle in Shivering Step.
 
 This change adds three samples, each taken on both builds:
 
@@ -94,9 +94,9 @@ This change adds three samples, each taken on both builds:
 - opening Aragath's Imprisonment, A Dying Wish, Part 4, Lighting the Nighthollow Candle, Kio's Papers and Bellwain Isle in the quest panel, ten times each, which rebuilds the panel's cache
 - repaint frames with the panel open on each of these quests
 
-Each mod task measures the paths it changes before the next task starts, and the final check repeats every sample on the release build. Results go under the tasks with average, minimum and maximum. Managed memory comes from `GC.GetTotalMemory` with a positive control and states the limits of that method, as `guide-gated-navigation` requires.
+Measure each affected path before starting the next mod task. Repeat all samples on the release build and record the average, minimum and maximum under the tasks. Use `GC.GetTotalMemory` with a positive control and no generation-0 collection. It measures managed heap change, not exact per-thread allocation.
 
-The load budget is relative, because the load runs once at game start and its cost is unknown until the baseline is measured. Ten percent leaves room for the roughly 3 percent of new data and catches a reader whose cost grows faster than its data. The panel budgets reuse the event and per-frame budgets of `guide-gated-navigation`, because opening a quest is a player action like an inventory change and a repaint is a frame.
+Keep the frame, event and scene-load limits from `model-guide-gates` design D10 against this baseline. The data load may take at most 10% longer on average and leave at most 10% more managed memory. A panel opening may take at most 1 ms more on average and 2 ms more at worst. An open-panel repaint may take at most 0.1 ms more on average with no increase in steady-frame managed allocations.
 
 Alternative: measure once at the end. Rejected because a budget that fails after several steps leaves no step to blame, and the fix then means taking the cutover apart.
 
@@ -110,7 +110,7 @@ Alternative: measure once at the end. Rejected because a budget that fails after
 
 ## Migration Plan
 
-1. Start after `model-guide-gates` and `show-what-comes-before-and-after` have archived, so that the guide's condition model and the progression requirements are main specs. Measure the baseline of D10 on the mod built from `main` at that point.
+1. Start after `model-guide-gates` and `show-what-comes-before-and-after` have archived and their condition, prerequisite and chain data are available. Measure D10 on the mod built from `main` at that point.
 2. Land the shared reads (D1) with the wiki on them and the generated wiki data unchanged.
 3. Land the guide export and the mod readers in one cutover (D8), with the before-and-after diff reviewed and each mod step measured (D10).
 4. Check both loaders in the game and repeat every measurement on the release build, then release the mod on Thunderstore and the Erenshor Vault.

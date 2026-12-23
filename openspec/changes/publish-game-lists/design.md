@@ -150,6 +150,8 @@ A live view (`VendorStock`, `WorldDrops`, `Quests`, `Zones`, `Dialogs`, `Treasur
 
 Each list follows `publish-wiki-data-views` D5: announce, render through TemplateSandbox, compare rows with the hand or Python table, explain every difference, review with WoWMuch, and write one guarded edit per page with `wiki apply-page-edits`. Weapons and Armor are bot-written pages, so their first replacement is also a guarded edit, after which D9 stops their generation.
 
+Open each list page with an unheaded lead followed by the list. Start sections at heading level 2 and subsections at level 3. Keep categories at the end and omit horizontal rules.
+
 ### D12. Measured budgets
 
 Each list slice records the parse limit report of its heaviest page in the local stack with real data (`wiki-dev/preview_real_data.py`) and again live through TemplateSandbox. A slice that exceeds 75 percent of a limit lowers its part's row width or splits the list by a declared filter, such as armor by slot, before it deploys. The `Data/Links` load is shared by every page and is part of each measurement.

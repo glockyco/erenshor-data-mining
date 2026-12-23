@@ -32,16 +32,6 @@ This change writes the whole plan down in one place, removes everything that ser
 - Contributors get one entry point. `Erenshor Wiki:Community Portal`, owned by people, links getting started, rules, tasks, discussion, the administrators, and the data guide. `Erenshor Wiki:Game Data`, owned by the repository, explains how game data reaches the wiki, which build is live, who owns which pages, which fields keep an editor's value, and how to report wrong data. Checks keep the guide's field table equal to the generator's rules, and the build comes from a generated data module. Both land before the article canary of the refresh.
 - Every file under `wiki/` is a page source that a deploy command writes. A check fails on any other file.
 
-## Capabilities
-
-### New Capabilities
-
-- `wiki-publishing`: who owns each kind of wiki page and input, how generated data reaches the wiki, what the legacy templates may do, and the checks a repository-page deploy runs before it writes.
-
-### Modified Capabilities
-
-None. The `lua=1` requirement of `refresh-wiki-articles` is corrected inside that change, which is not archived yet.
-
 ## Impact
 
 - Code: `wiki/`, `src/erenshor/application/wiki_lua/`, `src/erenshor/application/wiki_deploy/`, `src/erenshor/application/wiki_inventory/`, `src/erenshor/cli/commands/wiki.py`, `src/erenshor/tools/wiki_cargo_probe/`, `src/tools/`, `wiki-dev/`, `config.toml`, and their tests.

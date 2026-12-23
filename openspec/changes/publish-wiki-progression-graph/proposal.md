@@ -17,16 +17,6 @@ Non-goals: a picture of every node at once (search and the step view reach every
 
 Migration boundary: nothing is published while the review of `derive-progression-requirements` lists a wrong step in a raid chain. The walkthrough stays the human-written guide and does not place the template. Its one edit adds a link to `Progression Graph`, which is a reviewed edit of a page that people own.
 
-## Capabilities
-
-### New Capabilities
-
-- `wiki-progression-graph`: how the wiki renders the requirement graph as text and as an explorer.
-
-### Modified Capabilities
-
-None.
-
 ## Impact
 
 - New: a builder in `src/erenshor/application/wiki_lua/` with unit tests, sentence wording in `src/erenshor/application/progression_wording.py` shared with `erenshor progression show`, `Module:Erenshor/Data/Progression` from `wiki generate-lua`, `wiki/modules/Erenshor/Progression.lua` with testcases, `wiki/templates/Progression graph.wiki`, a tracking category page, the gadget sources and their registration in `wiki/gadgets/`, node tests for the gadget, and a section of the Game Data guide.

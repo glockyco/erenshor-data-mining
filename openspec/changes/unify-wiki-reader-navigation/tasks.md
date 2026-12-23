@@ -24,7 +24,7 @@
 - [x] 3.2 Link the five downstream articles using guarded passages outside generated fields.
 - [x] 3.3 Add the Brake, Strand and cellar, including north-up maps, reviewed photographs, Journal links and community map access.
 - [x] 3.4 Restore inhabitants on the original six and check all twelve rosters against eligible spawns. Test expanded and script-free groups.
-- [ ] 3.5 Review the remaining 36 scenes in connected groups. Track shared articles and phase variants separately.
+- [ ] 3.5 Review the remaining 36 scenes in connected groups. Track shared articles and phase variants separately. Check that illustrated openings only jump to sections that exist and the map link works without scripts, including when there is no Gallery jump.
 - [x] 3.6 Add direct access to Explorer from each illustrated opening and review related item destinations and numbered drops across the twelve articles.
 - [x] 3.7 Extend the directory link to items and both quest layouts. Check direct arrivals, long titles, touch targets and the return to each directory before extending the convention.
 - [x] 3.8 Review the twelve illustrated articles against dialogue and quest records. Validate outgoing transitions before cropping. Cover both Port Azure roads and link the bank wagon and auction house to Services.

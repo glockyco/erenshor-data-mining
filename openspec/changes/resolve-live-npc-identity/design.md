@@ -4,7 +4,7 @@
 
 See `proposal.md` — Why. This is planning only. The audit below was performed on the current tree and `variants/main/erenshor-main.sqlite`; it is not an in-game observation. Implementation must attach runtime and browser evidence before claiming end-to-end correctness.
 
-### Specification source references
+### Code references
 
 Startup rename reference: `variants/main/unity/ExportedProject/Assets/Scripts/Assembly-CSharp/NPC.cs:462-467`. Capture precedents: `src/mods/AdventureGuide/src/Navigation/NpcOrigins.cs:30-78` and `src/mods/AdventureGuide/src/Patches/NpcStartPatch.cs:21-29`. These references motivate the proposed capture behavior rather than establish that it is implemented.
 
@@ -108,11 +108,11 @@ Proposed optional JSON field:
 {"characterOrigin":{"kind":"placed","objectName":"catnip (1)","scene":"ripperportal","position":[339.547,0.17,757.537]}}
 ```
 
-Examples derive from the `characters` table of `variants/main/erenshor-main.sqlite`; the field and shape are new design, not current wire output. `objectName` and placed `scene` are trimmed/invariant-lowercased once, matching `src/Assets/Editor/StableKeyGenerator.cs:434-436`; strip only the terminal `(Clone)` before normalization. Placed `position` is scene-local Unity `[x,y,z]` captured at Start, not the moving `EntityData.position` and not a promised editor-exact/home location.
+The examples come from `characters` in `variants/main/erenshor-main.sqlite`. Trim and lowercase `objectName` and placed `scene` using invariant casing, matching `src/Assets/Editor/StableKeyGenerator.cs:434-436`. Strip only a terminal `(Clone)` before normalization. Placed `position` is three finite scene-local Unity coordinates captured at NPC startup, separate from the moving `EntityData.position`.
 
 The site owns export resolution. The mod cannot truthfully send an exact `characterKey` when export suffixes or runtime/export drift prevent uniqueness. An origin descriptor accommodates both prefab and placed origins without redundant top-level key/home fields.
 
-Set both version constants to `0.3.0`. Keep message types, transport, required entity fields and `capabilities: ["entities"]` unchanged; extend Newtonsoft's current camelCase/null-omission model (`src/mods/InteractiveMapCompanion/src/Protocol/MessageSerializer.cs:12-20`). Correct the version comment's general expectation of breaking changes (`src/mods/InteractiveMapCompanion/src/Protocol/ProtocolVersion.cs:3-5`) to document that this change is additive. The site's current non-fatal mismatch warning remains (`src/maps/src/lib/map/live/connection.ts:129-145`). Neither versions nor capability flags gate whether a present supported origin can resolve; absent/unsupported/malformed origin falls back without rejecting an otherwise usable state update.
+Bump the shared version on both sides after `share-live-map`, which already uses `0.3.0`. Keep existing message types, transports, required entity fields, the `entities` capability and the dedicated sharing fields. Use the existing camelCase serialization and omit absent origins. Version mismatch still only warns. Missing, unsupported or malformed origin leaves that entity on the fallback and does not invalidate the snapshot.
 
 ### 3. Prerender a raw-character catalog, index locally, never collapse suffixes
 
@@ -126,7 +126,7 @@ Resolution returns explicit `exact` (one key) or `unresolved` (fallback candidat
 2. Supported placed origin: require its captured scene to match the live snapshot's zone after normalization. Match original object name and captured scene, then all exported placements with squared 3D distance **<= 4**. Exactly one row is exact. Zero/multiple rows are unresolved. Do not use current entity position or name to choose a winner. This uses AdventureGuide's 2 m tolerance (`src/mods/AdventureGuide/src/Navigation/DirectPlacementPolicy.cs:25-27`) but deliberately does **not** choose nearest among multiple matches as its registry does (`src/mods/AdventureGuide/src/Navigation/EntityRegistry.cs:308-337`); a loot popup must not assert a guessed character.
 3. Missing, malformed, unsupported, unmatched, or ambiguous origin: use the NPC-name index, prefer candidates whose known scenes include the live zone, otherwise keep every candidate. Preserve the current `placed.length > 0 ? placed : matches` behavior (`src/maps/src/lib/map/character-details.ts:64-71`). A single fallback candidate remains an inference, not an exact provenance match.
 
-All matching is local against prerendered data. No new endpoint, async popup query, SQLite fetch, or database route change. The existing `/db/erenshor.sqlite` remains published for external consumers (`src/maps/src/routes/db/erenshor.sqlite/+server.ts:4-13`).
+All matching is local against prerendered data. Popups make no content or database request. `unify-item-provenance` task 4.15 removed the public SQLite route.
 
 ### 4. Exact and fallback loot have different certainty
 
@@ -145,7 +145,7 @@ Keep `aggregateDropVariants` for fallback and existing ordering (`src/maps/src/l
 | Resolver and popup | `/map` local character-details and live popup | Consume page data/wire origin without requests; change only identity/loot certainty, not icons/portraits/renderer dependencies (`src/maps/src/lib/components/map/popups/LiveNpcPopupContent.svelte:9-24`). |
 | Behavioral fixtures/tests | Existing map and companion test suites | Synthetic fixture data stays under `src/maps/tests/fixtures` and test-only pure policy cases in companion tests; no mock claims about game execution (`src/mods/InteractiveMapCompanion/tests/InteractiveMapCompanion.Tests/InteractiveMapCompanion.Tests.csproj:23-36`). |
 | User/protocol documentation and release notes | Companion README, existing skill protocol guidance, channel changelogs | Describe current implemented behavior, not duplicate internal protocol documents. Channel ownership: `src/mods/InteractiveMapCompanion/README.md:3-34`. |
-| Published site/database | Existing map publishing pipeline/server route | Keep both hosts and `/db/erenshor.sqlite`; no symlink/static replacement (`openspec/specs/map-site-data/spec.md:8-60`, `src/maps/src/routes/db/erenshor.sqlite/+server.ts:4-13`). |
+| Published map site | Existing map publishing pipeline | Preserve both hosts, `/map` overlay URLs and `/maps/[mapName]` for retired mods. |
 
 ## Risks / Trade-offs
 
@@ -162,7 +162,7 @@ Implement as sequential verified atomic units: (1) catalog/resolver/fallback cor
 
 Deploy the verified site first on the existing canonical and legacy hosts; retained old mods continue resolving by name. Build and validate both mod targets, then prepare both channel artifacts and matching changelogs. Do not publish a Thunderstore upload, Vault upload, site deployment, or git push without separate owner authorization. Current commands/guards: `src/erenshor/cli/commands/mod.py:335-429`; release rechecks immutable input hashes (`src/erenshor/application/mods/release.py:612-614`).
 
-Rollback uses the prior complete site build and each channel's prior loader-correct artifact. New mods remain usable with the old site's name-only consumer because the payload additions do not change old fields; old mods remain usable with the new site. Restore the whole mod artifact, not an identity-only DLL fragment. Recheck the existing database URL and both hosts after either rollback (`openspec/specs/map-site-data/spec.md:8-40`).
+Rollback restores the prior complete site build and the prior loader-correct mod artifact for each channel. Both old and new consumers can use the existing entity fields. Recheck the overlay and legacy zone page on both hosts.
 
 ## Open Questions
 

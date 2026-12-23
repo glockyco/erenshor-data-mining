@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: plan
 
 context: |
   Erenshor is a solo-maintained, polyglot game-data and companion-tooling repository.
@@ -10,15 +10,10 @@ context: |
 
 rules:
   proposal:
-    - State the architectural problem, goals, non-goals, and migration boundary.
-  design:
-    - Name the owner of each changed artifact, page, or file kind, and the boundary that guards its writes.
-    - Explain failure handling and how updates are grouped and rolled back.
-  specs:
-    - Express observable repository and automation contracts with testable scenarios.
+    - Name the owner of each changed artifact, page or file kind, and the boundary that guards its writes.
+    - Explain what happens on failure and how a published update is rolled back.
   tasks:
     - Group work into atomic Conventional Commit units.
-    - Include migration, verification, documentation, and cleanup tasks.
 
 operations:
   apply:
@@ -27,4 +22,4 @@ operations:
       - Run the narrow changed-path checks, then `uv run erenshor test ci` before publication.
   archive:
     guidance:
-      - Archive only after implementation, CI, and repository settings match the specifications.
+      - Archive only after the implementation is merged and CI passes.

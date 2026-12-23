@@ -13,16 +13,6 @@ Item acquisition is selected independently by article generation, Lua data, map 
 - Add input accounting that fails on input rows the selector neither uses nor excludes, and identity coverage that fails when an output silently drops a public source or use.
 - Keep rendering, navigation ranking, and surface-specific grouping in their respective consumers.
 
-## Capabilities
-
-### New Capabilities
-
-- `item-provenance`: One complete acquisition and use contract shared by maintained outputs, with explicit dispositions for facts not rendered on a surface.
-
-### Modified Capabilities
-
-None. Existing publication and lifecycle contracts remain in force.
-
 ## Impact
 
 The processor, clean SQLite schema, database repositories, wiki article and Lua generators, vendor/world-drop views, map item sources and character loot, guide graph/compiler/JSON and the mod's data readers, obtainability queries, and Sheets source queries change together. The map stops publishing the clean database at `/db/erenshor.sqlite`, which no first-party code has read since September and no application requested in the last 30 days. Low-level relations remain only where they are producer inputs. Remove obsolete source-selection schema after the maintained cutover rather than preserve compatibility tables or views for unknown consumers.

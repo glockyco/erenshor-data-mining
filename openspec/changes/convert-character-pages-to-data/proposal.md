@@ -13,16 +13,6 @@ Character articles still copy generated facts into article parameters, and their
 - Reuse the item conversion's native guarded edits, comparison, limit reports, ownership checkpoints and rollback manifests. After complete acceptance, replace Character full-article generation with compact stubs and membership-only reconciliation.
 - Remove obsolete shared merge, Jinja and full-article refresh machinery only when every type cutover has passed its own acceptance and rollback gates. Legacy parameter templates and guarded publishing stay.
 
-## Capabilities
-
-### New Capabilities
-
-- `wiki-character-data`: Stable-key data-backed character rendering, bounded data loading, editorial ownership and evidence-bound identity reconciliation.
-
-### Modified Capabilities
-
-- `wiki-article-refresh`: Converted Character pages use compact stubs and identity reconciliation rather than copied-fact merging. Unconverted types retain existing refresh behavior until their own cutovers.
-
 ## Impact
 
 The implementation touches the Character repository projection and domain fields, the existing NPC level/stat and spawn projections, wiki Lua generation, new renderer/templates/styles, native conversion planning and corpus checks, and existing editor guidance. CanonicalSources supplies item relations and conditions. WikiOverviews supplies common spawn/combat eligibility and zone facts, not a second selector.
