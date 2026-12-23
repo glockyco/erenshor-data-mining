@@ -10,7 +10,7 @@ using UnityEditor;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-// See .agent/skills/unity-export-system/SKILL.md before modifying export listeners
+// See .agents/skills/unity-export-system/SKILL.md before modifying export listeners
 
 /// <summary>
 /// Batch mode entry point for Unity's asset export system.
