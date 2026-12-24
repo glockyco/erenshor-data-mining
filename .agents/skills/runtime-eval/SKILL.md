@@ -14,6 +14,8 @@ Use `in-game-performance-profiling` for timing methods. Use `combat-evaluation` 
 3. After the game starts, run `uv run erenshor eval ping`. If it fails, allow startup to finish before checking `BepInEx/LogOutput.log` for HotRepl errors.
 4. Exit the game when finished. If the tracked session remains, run `uv run erenshor mod launch --recover` to stop only the recorded matching process.
 
+Before a session that enters the world, copy the whole `Burgee Media/Erenshor` folder in the bottle's `AppData/LocalLow`, and restore that copy after the game has closed. `ESSaveData` holds the current saves, but every logout and quit also overwrites the oldest of `Data1` to `Data10`, the backups that `Load Backup` on the login screen offers, and files in `backups`.
+
 Use `-V playtest` or `-V demo` before both `mod` and `eval` for those variants. HotRepl has a BepInEx host and a Lunaris host; the installed host must match the active loader. `mod dev-setup` installs neither.
 
 Under Lunaris, quitting the game crashes inside Lunaris's own `Bridge.ClearCache()` after the save completes. End the crashed process only after `saving game...` appears in `Player.log`. When Steam is not connected, `ApplyOptions.ApplyGFX` throws "Steamworks is not initialized", leaves the camera far clip at 1 m (sky only) and blocks menu clicks; make sure no game on the same Steam account is running elsewhere.
