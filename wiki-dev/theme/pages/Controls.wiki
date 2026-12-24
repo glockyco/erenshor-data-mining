@@ -1,0 +1,134 @@
+{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Items|Mouse|Change the controls}}
+These are the keys the game starts with. To change them, press <code>O</code> and open the '''Keys''' tab. What you can type in the chat is on [[Commands]].
+
+== Move ==
+{| class="wikitable"
+! Key !! What it does
+|-
+| <code>W</code> <code>S</code> || Run forward, step back
+|-
+| <code>A</code> <code>D</code> || Turn. While you hold the right mouse button, step sideways.
+|-
+| <code>&#91;</code> <code>&#93;</code> || Step sideways
+|-
+| <code>Space</code> || Jump. In water, swim up.
+|-
+| <code>Num Lock</code> || Run without holding a key. W or S stops it.
+|-
+| <code>X</code> || Sit down or stand up
+|}
+
+== Target and fight ==
+{| class="wikitable"
+! Key !! What it does
+|-
+| <code>Tab</code> || Target the next enemy, starting with the nearest. Shift and Tab goes back.
+|-
+| <code>F1</code> || Target yourself
+|-
+| <code>F2</code> to <code>F5</code> || Target a party member. Press it again to target what they are fighting.
+|-
+| <code>C</code> || Consider your target: how strong it is and what it thinks of you
+|-
+| <code>Q</code> || Start or stop attacking
+|-
+| <code>1</code> to <code>0</code> || Use the first hotbar
+|-
+| <code>Alt</code> and <code>1</code> to <code>0</code> || Use the second hotbar
+|-
+| <code>Shift</code> and <code>1</code> to <code>8</code> || Give your party an order from Group Commands
+|-
+| <code>T</code> || Put your weapon away or draw it
+|-
+| <code>H</code> || Greet your target. Characters with something to say answer.
+|-
+| <code>E</code> || Loot the nearest body. Press it again to take everything.
+|}
+
+== Windows ==
+{| class="wikitable"
+! Key !! What it does
+|-
+| <code>Enter</code> or <code>/</code> || Open the chat
+|-
+| <code>R</code> || Answer the last whisper
+|-
+| <code>M</code> || Switch between the small and the large map
+|-
+| <code>O</code> || Open the options
+|-
+| <code>Esc</code> || Close the open windows. If none is open, drop your target, then open the menu.
+|-
+| <code>F7</code> || Hide everything but the game world, such as for a screenshot. Press it again to bring it back.
+|}
+
+== Buttons at the top ==
+{| class="wikitable"
+! Button !! What it does !! Key
+|-
+| [[File:Button Group Builder.png|32px|link=|alt=Handshake]] || Opens the Group Builder, where you [[Simulated Players#Invite them|invite SimPlayers]] ||
+|-
+| [[File:Button World map.png|32px|link=|alt=Globe]] || Opens the world map ||
+|-
+| [[File:Button Gamepad.png|32px|link=|alt=Triangle]] || Turns gamepad controls on or off ||
+|-
+| [[File:Button Help.png|32px|link=|alt=Question mark]] || Opens the help window ||
+|-
+| [[File:Button Quest log.png|32px|link=|alt=Scroll and quill]] || Opens the quest log || <code>J</code>
+|-
+| [[File:Button Spells.png|32px|link=|alt=Eye]] || Opens your spells and skills || <code>B</code>
+|-
+| [[File:Button Inventory.png|32px|link=|alt=Bag]] || Opens the inventory || <code>I</code>
+|-
+| [[File:Button Guild.png|32px|link=|alt=Tower]] || Opens the [[Guild|guild]] window || <code>G</code>
+|-
+| [[File:Button Window lock.png|32px|link=|alt=Padlock]] || Lets you move the windows. Click it again to lock them. ||
+|-
+| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Opens the chat settings ||
+|-
+| [[File:Button Menu.png|32px|link=|alt=Door]] || Opens the menu || <code>Esc</code>
+|}
+
+== Items ==
+{| class="wikitable"
+! Click !! What it does
+|-
+| Right-click || Use an item or read a book. In a loot window, take it.
+|-
+| <code>Ctrl</code> and click || Take one from a stack
+|-
+| <code>Shift</code> and click || Take ten from a stack
+|-
+| <code>Shift</code> and click with a window open || Move the item at once: into or out of the bank, into a trade or a [[forge]], or buy or sell it at a vendor
+|-
+| Hold <code>Shift</code> over gear || Compare it with what you wear
+|}
+
+== Mouse ==
+{| class="wikitable"
+! Button !! What it does
+|-
+| Left-click || Target
+|-
+| Right-click || Talk to a character, consider an enemy or loot a body
+|-
+| Hold right || Turn your character with the mouse
+|-
+| Hold left || Look around
+|-
+| Hold both || Run forward
+|-
+| Wheel || Zoom. All the way in, you see through your character's eyes.
+|-
+| Middle button || Run without holding a key
+|-
+| Mouse 4 || Target the next enemy
+|-
+| Mouse 5 || Start or stop attacking
+|}
+
+== Change the controls ==
+Press <code>O</code> for the options. Click a key in the '''Keys''' tab and press the new one. In the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
+
+The modern camera follows the mouse without holding a button, and A and D step sideways. The middle button frees the mouse pointer. Type <code>/control</code> to switch to it and back.
+<div class="er-next">'''See also:''' [[Commands]], [[Simulated Players]]</div>
