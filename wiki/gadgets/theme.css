@@ -369,7 +369,7 @@
 
 .er-tag {
   display: inline-block;
-  margin-right: 0.45em;
+  margin-right: 0.2em;
   padding: 0 0.45em;
   border: 1px solid var(--er-rule);
   border-radius: 3px;
@@ -546,7 +546,9 @@
   /* A floated contents box or picture leaves no room for the text beside it. */
   .mw-parser-output div:has(> #toc) {
     float: none !important;
+    max-width: none !important;
     margin: 0 !important;
+    padding: 0 !important;
   }
 
   .mw-parser-output figure.mw-halign-right,
@@ -557,5 +559,14 @@
 
   .mw-parser-output table.wikitable {
     overflow-x: auto;
+  }
+
+  .mw-parser-output table.wikitable > * > tr > th,
+  .mw-parser-output table.wikitable > * > tr > td {
+    padding: 0.4em 0.35em;
+  }
+
+  .mw-parser-output table.wikitable > * > tr > th.headerSort {
+    padding-right: 1.7em;
   }
 }
