@@ -161,7 +161,9 @@ def capture(plan: dict[str, Any], directory: Path) -> None:
     dest = directory / scene
     dest.mkdir(parents=True, exist_ok=False)
     (dest / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
-    shots = [dict(v, outputPath=wine_path(dest / f"{i:02}.png")) for i, v in enumerate(plan["views"])]
+    shots: list[dict[str, Any]] = [
+        dict(v, outputPath=wine_path(dest / f"{i:02}.png")) for i, v in enumerate(plan["views"])
+    ]
     with (
         connect(f"ws://127.0.0.1:{WS_PORT}", ping_timeout=None) as ws,
         (dest / "result.jsonl").open("x", encoding="utf-8") as log,
