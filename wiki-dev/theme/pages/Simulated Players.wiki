@@ -1,5 +1,5 @@
 {{Page links|Invite them|Give them gear|Choose who does what|Fight together|More about SimPlayers|back=Player Guide}}
-{{Lead|image=Party fighting Old Brackey.jpg|alt=A party of SimPlayers fights a huge crocodile on a white beach|text='''SimPlayers''' are the computer-controlled players in your world. Up to four of them can join your party.}}
+{{Lead|image=SimPlayers party.png|alt=The SimPlayers Dancer, Behox, Aria and Cyndara stand side by side on a beach|text='''SimPlayers''' are the computer-controlled players in your world. Up to four of them can join your party.}}
 == Invite them ==
 {{Step|image=SimPlayers invite.png|alt=The Group Builder with a list of Druids and the Invite button marked|text=
 # Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen.
