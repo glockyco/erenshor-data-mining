@@ -18,4 +18,4 @@ Players want the live map on a second PC or a phone while they play, and today t
 
 - `src/mods/InteractiveMapCompanion` (server, protocol, config, overlay URL, READMEs, packaging: DLL grows to about 5.6 MB with BouncyCastle).
 - `src/maps` (live transport, Live button and panel, phone view, /mod page).
-- Releases: a map deploy and a mod release, each after approval; then the reply to Coda314.
+- Releases: a map deploy and a mod release, each after approval.
