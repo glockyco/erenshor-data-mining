@@ -21,7 +21,7 @@ To add another mod, repeat steps 4 and 5. To play without Lunaris again, delete 
 |-
 | No mod loads on Linux or Steam Deck || Add this to the launch options of the game in Steam: <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
 |-
-| Your character lost progress || On the login screen, choose an older save from the list of backups. The game keeps one for each of the last 10 times you logged out.
+| Your character lost progress || On the login screen, choose an older save under '''Load Backup'''. The game keeps one for each of the last 10 times you logged out. Loading one overwrites your current characters.
 |}
 For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord] and attach the file <code>lunaris.log</code> from the game folder.
 
