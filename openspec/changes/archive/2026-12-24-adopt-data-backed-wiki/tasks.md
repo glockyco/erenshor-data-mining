@@ -144,7 +144,7 @@
   - Deployed on 2026-10-17 with approval: `Template:Item`, whose Auction House row renders its sentence from the flag `auctionhousesource=yes`, nine `Data/Items` shards, `Module:Erenshor/Data/Links`, 973 articles (`article-deploys/20261016T224826Z`), one-time edits of the editors' crafting sentences on Pristine Ceremonial Ring and Unusual Copper Sceptre (`page-edit-deploys/20261016T231701Z-7eb40fd5`), the items sheet tab, and the map to both Workers (site version `40118f1b`, legacy version `5d4abd0d`).
 - [x] 5.53 Correct gathering outcomes and loot eligibility from shipped code. Verify: native slots retain actual item identities, duplicate and null weights, fishing replacement is added once, empty night pools inherit day pools, empty mining tiers use the guarantee, and non-lootable hosts contribute no acquisition outcome.
   - Verified locally on 2026-10-17 with a real main export, 163 code facts, and a clean build. The 435 fishing rows resolve to real items. Brake's native Top Right map overlap is 7.1875% by day and 7.583333% by night. Clean loot has no rows on either early-return host flag. Native outcome regressions and the integrated unit, contract, and data suites pass. Downstream publication remains separately reviewed.
-- [ ] 5.54 Complete `unify-item-provenance` before item conversion. Verify: producer-to-contract and contract-to-output coverage preserves actual acquisition routes, identities, quantities, conditions, and chance semantics across the wiki, map, guide, and sheets, with no independent legacy selectors left.
+- Not done here: 5.54 Complete `unify-item-provenance` before item conversion. Verify: producer-to-contract and contract-to-output coverage preserves actual acquisition routes, identities, quantities, conditions, and chance semantics across the wiki, map, guide, and sheets, with no independent legacy selectors left.
 - [x] 5.55 Preserve meaningful case in semantic target identities. Verify: distinct page titles and section anchors do not replace editor entries or satisfy the wrong planned article, while initial-letter and underscore equivalents still match.
   - Two editor-preservation regressions failed before the repair. The corrected merge, audit and article-report tests plus 36 real Scribunto parity cases pass, 123 cases in total. The host probe now compares against MediaWiki's own title identity rather than a case-folded expected value.
 - Order of the remaining work, as of 2026-10-17:
@@ -173,22 +173,22 @@
 
 - [x] 7.1 Propose the change from design D3, step 3. Verify: `openspec validate --strict` passes.
   - Done on 2026-10-11: steps 2 and 3 share `publish-wiki-data-views` (task 6.3). Each of its slices publishes one view and replaces the tables that the view covers.
-- [ ] 7.2 Complete `publish-wiki-data-views`, including the deletion of the vendor script and its module and tests (design D3, step 3). Verify: every table that design D3 lists renders from a view template, no file refers to `vendor_inventory_tables`, and the change is archived.
+- Not done here: 7.2 Complete `publish-wiki-data-views`, including the deletion of the vendor script and its module and tests (design D3, step 3). Verify: every table that design D3 lists renders from a view template, no file refers to `vendor_inventory_tables`, and the change is archived.
 - [x] 7.3 Add the declared format, the shared splitting function, `Module:Erenshor/GameData` and the two checks of design D8 and D19 with the item datasets (`convert-item-pages-to-data` task 2.1). Stop generating `CharactersV2` until `convert-character-pages-to-data` adds its renderer. Verify: generation writes no dataset without a reader, the test of D8 passes, and the part budget is recorded with its measurements.
   - Done on 2026-12-04. For build 27063703 the item data is 17.9 MB in 528 parts (`ItemsV2` 7.5 MB, `ItemProvenanceV2` 10.0 MB, `Places` 0.5 MB) where the self-contained documents were 70 MB. The largest part is 170,559 bytes under a part budget of 262,144. In the local wiki with this data, reading the item with the most sources (169 sources over 168 place sets) takes 0.025 s and 4.3 MB of Lua memory, and reading the four heaviest items on one page takes 7.2 MB. The live wiki allows 15 s and 50 MB. The quest drafts render in 0.07 to 0.11 s and 9 to 14 MB. The character data generator and its repository queries are removed. Their last version is in commit 9f1395c65, for `convert-character-pages-to-data` to rebuild in this format with its renderer.
-- [ ] 7.4 Measure how many pages re-render when `Links` changes for one new entity, then decide whether `Links` splits into parts behind `GameData`. Verify: the measurement and the decision are recorded here.
+- Not done here: 7.4 Measure how many pages re-render when `Links` changes for one new entity, then decide whether `Links` splits into parts behind `GameData`. Verify: the measurement and the decision are recorded here.
 
 ## 8. Step 4: convert the articles
 
 - [x] 8.1 Propose the conversion from design D3, step 4, with the template names, the owned-field sets, the tracking category, and the known points of D3. Verify: `openspec validate --strict` passes.
   - The type changes are `convert-item-pages-to-data`, `convert-stance-pages-to-data`, `convert-ability-pages-to-data`, `convert-zone-pages-to-data` and `convert-character-pages-to-data`. All strictly validate. Shared provenance remains the correctness dependency for item sources and uses. The remaining changes reuse the native conversion boundary and retain their full comparison, preservation, actual-host and rollback gates.
   - Execute task 8.6 first, followed by 8.2 to 8.5. Task identifiers stay stable for existing references.
-- [ ] 8.2 Convert Stance. Verify: its pages pass the production parse check, and its legacy generator code is deleted.
-- [ ] 8.3 Convert spells and skills, with their categories. Same verification.
-- [ ] 8.4 Convert zones. Keep the illustrated reader articles in the separate editorial inventory in `convert-zone-pages-to-data`. Local previews do not count as migrated production roots. Same verification. Record the evidence from `convert-zone-pages-to-data` here before 10.1.
-- [ ] 8.5 Convert characters. Same verification.
-- [ ] 8.6 Complete `convert-item-pages-to-data`, including the item ID and canonical sources and uses, the runtime mechanics of task 5.43, and the Time Stone's unused-return zones. Versioned data supplies the catalog's icon, render, and screenshot titles. Verify every item page's rendered facts and editor fields, measure parser limits, exercise guarded canary rollback, and delete the superseded item generator only after conversion.
-- [ ] 8.7 Delete the merge engine, the Jinja article templates, and the full-article refresh. Verify: a game update in the local stack edits no article whose entities did not change.
+- Not done here: 8.2 Convert Stance. Verify: its pages pass the production parse check, and its legacy generator code is deleted.
+- Not done here: 8.3 Convert spells and skills, with their categories. Same verification.
+- Not done here: 8.4 Convert zones. Keep the illustrated reader articles in the separate editorial inventory in `convert-zone-pages-to-data`. Local previews do not count as migrated production roots. Same verification. Record the evidence from `convert-zone-pages-to-data` here before 10.1.
+- Not done here: 8.5 Convert characters. Same verification.
+- Not done here: 8.6 Complete `convert-item-pages-to-data`, including the item ID and canonical sources and uses, the runtime mechanics of task 5.43, and the Time Stone's unused-return zones. Versioned data supplies the catalog's icon, render, and screenshot titles. Verify every item page's rendered facts and editor fields, measure parser limits, exercise guarded canary rollback, and delete the superseded item generator only after conversion.
+- Not done here: 8.7 Delete the merge engine, the Jinja article templates, and the full-article refresh. Verify: a game update in the local stack edits no article whose entities did not change.
 
 ## 9. Live pages for an administrator to delete
 
@@ -208,7 +208,7 @@
   - Condition met on 2026-10-05: both tables are empty, and no live template or module calls `#cargo_store`, `#cargo_declare`, or `#cargo_query`.
   - Done on 2026-10-07: both tables had 0 rows and were deleted at Special:DeleteCargoTable through the browser relay, and Special:CargoTables lists no table. The note of 2026-10-05 missed one declaration: Roan's `Template:Consumable/CargoDeclare` (July 2025) still declares `Consumable`. Nothing uses it or Roan's `Template:Consumable`, and both stayed as editors' pages at the time.
   - Deleted on 2026-10-10 with WoWMuch's approval: an early Cargo pilot of Roan's, superseded before any page used it. Verified again first: `Template:Consumable` was transcluded only by itself and its own `/doc` subpage, `Template:Consumable/CargoDeclare` by nothing, and `action=cargotables` still listed no table named `Consumable`. Deleted with the administrator account, `Template:Consumable/CargoDeclare`, `Template:Consumable/doc`, and `Template:Consumable`; recorded in `variants/main/wiki/page-deletions/20261010-roan-consumable-pilot.json`.
-- [ ] 9.6 The six `SpellScroll*` files and `Kingsman_GP.png` (#97, #98), after the five pages that use `SpellScrollPurple.png` or `SpellScrollYellow.png` use the current images, and after a full scan finds no other `*_GP` file in use. Verify: `list=imageusage` is empty before each deletion.
+- Not done here: 9.6 The six `SpellScroll*` files and `Kingsman_GP.png` (#97, #98), after the five pages that use `SpellScrollPurple.png` or `SpellScrollYellow.png` use the current images, and after a full scan finds no other `*_GP` file in use. Verify: `list=imageusage` is empty before each deletion.
   - Checked on 2026-10-12: `Kingsman_GP.png` has no user. `SpellScrollPurple.png` is the infobox image of the removed Spell Scroll: Mana Call, Mana Flood, and Mana Burst pages and an `ItemLink` image on Molorai Militia Archmage, a page of no current character; `SpellScrollYellow.png` is an `ItemLink` image on Paladin. All five are editors' pages, so their images change with the editors' agreement.
 - [x] 9.7 `Category:Unknown Item Source`, after task 3.8 removes the main page's link to it. Nothing fills it. Verify: the category holds no page and no page links it.
   - Condition met on 2026-10-05: the category holds no page, and no page links it.
@@ -223,4 +223,8 @@
 
 ## 10. Close
 
-- [ ] 10.1 Archive this change with `openspec archive adopt-data-backed-wiki --yes` when groups 1 to 9 are done. Verify: the completed plan is in the archive and no longer appears in `openspec list`.
+- Not done here: 10.1 Archive this change with `openspec archive adopt-data-backed-wiki --yes` when groups 1 to 9 are done. Verify: the completed plan is in the archive and no longer appears in `openspec list`.
+
+## Closing note
+
+Closed on 2026-12-24. The conversions moved to `read-infoboxes-from-game-data` and the open view work to `publish-wiki-data-views`. The lasting rules are in the `wiki-templates` skill.

@@ -10,12 +10,16 @@ Keep standalone generated-article, repository-page, and interface-gadget command
 
 ## Rules
 
-The plan for the wiki is the OpenSpec change `adopt-data-backed-wiki`. Read its `design.md` before any wiki change. Older plans, issues, and notes do not count.
+The reader design and its next steps are in `wiki-dev/hubs/roadmap.md`. Open data work has its own OpenSpec changes.
 
-- Track wiki work only in OpenSpec. Do not open GitHub issues for wiki work.
+- Track wiki work in OpenSpec and the roadmap. Do not open GitHub issues for wiki work.
+- The bot owns `Module:Erenshor/Data/*`. The repository owns the modules, templates, content pages and gadgets under `wiki/` and the redesign's sources in `wiki-dev/hubs/`. People own article text, the main page, the sidebar and modules that editors write. Keep one source file per page, and own every template that a generated article calls.
+- The processor makes every selection and aggregate in the clean database. The generator only writes them down. A record holds its own values and the stable keys of other things, never copies of their names or places.
+- Declare each dataset in `wiki_lua/schema.py` and read it through `Module:Erenshor/GameData`, never with `mw.loadData`. A dataset's title carries its format version. Wording belongs to the module that renders it.
 - The legacy templates `Item`, `Character`, `Ability`, `Stance`, `Quest`, `Zone`, and `MapLink` render only their parameters. They call no module. Do not add a Lua branch or a `lua=1` switch. `stablekey` is an identity, never a switch.
-- Data-backed rendering comes with new templates in step 4 of the plan, not with changes to the legacy templates.
-- Generated data lives only on the bot-owned `Module:Erenshor/Data/*` pages. A list that spans entities, such as a vendor's stock, is a view: a generated data module keyed by the page's entity, a repository module, and a template (`publish-wiki-data-views`). The wiki stores no Cargo data, so no page under `wiki/` declares, stores, or queries it.
+- Infoboxes that read game data come with `read-infoboxes-from-game-data`, not with changes to the legacy templates.
+- Generation skips a page whose live text uses `Character profile`, `Item profile` or `Zone overview`, and names it in a warning. Those layouts read the data modules.
+- Generated data lives only on the bot-owned `Module:Erenshor/Data/*` pages. A list that spans entities, such as a vendor's stock, is a view: a generated data module keyed by the page's entity, a repository module, and a template. The wiki stores no Cargo data, so no page under `wiki/` declares, stores, or queries it.
 - A fact the export misses goes into code facts or the export. A correction of how the export is read goes into `mapping.json` with a reason. An editor's fact goes into the pipeline after a report on the talk page of `Erenshor Wiki:Game Data`. Article parameters only present fields that people own.
 - Do not change the structure of a live data module in place. Publish the new structure under a new title, move the readers, then remove the old page.
 - Every live write needs approval after a dry run. Read the dry run's whole output before asking: `grep` drops the lines that Rich wraps and the warnings it was not written for. The bot cannot delete pages, and wiki.gg limits it to 8 moves a minute, so publishing images moves and deletes files with the administrator account. Delete other retired pages that no page transcludes with `uv run erenshor --dry-run wiki delete-pages --pages-file pages.txt --reason "..."`, then the same command without `--dry-run` after approval. It uses the administrator account, checks each page's revision and users again directly before its deletion, and writes a manifest under `page-deletions/` that `wiki restore-deleted-pages --manifest` undeletes.

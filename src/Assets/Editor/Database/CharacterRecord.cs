@@ -140,7 +140,7 @@ public class CharacterRecord
     public bool HandSetResistances { get; set; }
 
     // The facts that decide the order in which Unity runs Start on the NPC,
-    // Stats, and TestDummy components (design D16 of adopt-data-backed-wiki):
+    // Stats, and TestDummy components:
     // their names in component list order, in local file ID order for a
     // scene character, and whether a scene character is active at load.
     public string? StartComponentsListed { get; set; }

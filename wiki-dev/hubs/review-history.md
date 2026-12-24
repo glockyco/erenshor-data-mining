@@ -17,7 +17,7 @@ Following Alice Hewer’s Necklace to Braided Belt exposed a malformed outer con
 ## Review checkpoint
 
 - Explorer now uses one type filter shared with the legend. Locate moves focus to the marker. Each marker opens its article. Keep off-map links below the artwork. In the reviewed export 41 positions and seven additional links account for 48 rows. Verify dark marker backgrounds after updating styles and scripts together.
-- Twelve articles have annotated maps. The local selection and PNG hashes are in [capture review](../../openspec/changes/capture-zone-pictures/tasks.md). Keep the original route and phase maps available.
+- Twelve articles have annotated maps. The local selection and PNG hashes are in [capture review](../../openspec/changes/archive/2026-12-24-capture-zone-pictures/tasks.md). Keep the original route and phase maps available.
 - The desktop and phone checks follow the island through Alice’s quest and character back to the island, then Plaxitheris to Eye of Plaxitheris. A separate path follows the Journal to Braided Belt and the Items search. Static navigation also passes. Keep contributor equipment guides outside this work.
 - The local signed-in section editors opened for Zones, Quests and Stowaway’s Step without saving. The parity sample covers seven pages and 24 targets. It cannot certify every skin state. The final preview plan contained no remaining edits.
 
@@ -36,7 +36,7 @@ Next, review disputed objectives in their walkthroughs. Add a location only when
 
 ## Earlier nine-zone checkpoint
 
-The [reader navigation change](../../openspec/changes/unify-wiki-reader-navigation/tasks.md) tracks the cross-page work. Local photographs are selected pending editorial approval. Compare existing images and record exact takes before expanding the six articles. The Bonepits now has three encounter photos, a north-up map and both exit links. Its Skeleton Captain has one eligible spawn at X 36, Z 435. The three other records have zero probability. Check this again after a patch. The front-facing Captain retake keeps the torch and both guards in frame. Check facing as well as subject visibility before selecting NPC shots. The Apparition retake shows the lit brazier, statue and surrounding floor. Compare both retakes with the originals before publication.
+The [reader navigation change](../../openspec/changes/archive/2026-12-24-unify-wiki-reader-navigation/tasks.md) tracks the cross-page work. Local photographs are selected pending editorial approval. Compare existing images and record exact takes before expanding the six articles. The Bonepits now has three encounter photos, a north-up map and both exit links. Its Skeleton Captain has one eligible spawn at X 36, Z 435. The three other records have zero probability. Check this again after a patch. The front-facing Captain retake keeps the torch and both guards in frame. Check facing as well as subject visibility before selecting NPC shots. The Apparition retake shows the lit brazier, statue and surrounding floor. Compare both retakes with the originals before publication.
 
 The six originals plus Vitheo’s Rest, Plane of the Willow and Shivering Step have 36 boss stops, eight places and 26 entrance markers. Check the same shapes and numbering in keys and captions. Keep the optional opening without a map for scenes lacking verified terrain.
 

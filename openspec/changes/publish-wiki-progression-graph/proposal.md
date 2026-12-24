@@ -21,5 +21,5 @@ Migration boundary: nothing is published while the review of `derive-progression
 
 - New: a builder in `src/erenshor/application/wiki_lua/` with unit tests, sentence wording in `src/erenshor/application/progression_wording.py` shared with `erenshor progression show`, `Module:Erenshor/Data/Progression` from `wiki generate-lua`, `wiki/modules/Erenshor/Progression.lua` with testcases, `wiki/templates/Progression graph.wiki`, a tracking category page, the gadget sources and their registration in `wiki/gadgets/`, node tests for the gadget, and a section of the Game Data guide.
 - Shared page inference: a compact `Module:Erenshor/Data/PageKeys` generated from the semantic-link catalog lets every page-inferring view resolve identities without loading the full `Data/Links` records.
-- Depends on: `derive-progression-requirements` for the data, and the slices of `model-progression-mechanics` that the raid chains need before publication.
+- Depends on: `derive-progression-requirements` for the data.
 - Live wiki: the data module, view module, and template deploy with `wiki deploy-repo-pages`, the gadget with `wiki deploy-interface` under the interface account, each after a dry run and approval, with their rollback manifests. The maintainer creates the `Progression Graph` page by hand, and the link on the walkthrough is a guarded one-time edit after approval.

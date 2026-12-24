@@ -27,6 +27,10 @@ The [first release](full-release.md#hosted-rollout) and [homepage follow-up](rol
 - [Connected articles](connected-review.md) need verified reverse links, alternate prerequisites, portal walkthroughs and the Verdant Energy keyword. Investigate The King before creating a page. Test long source lists, multi-use recipes, housing and sparse rewards.
 - Repeat the [batch checks](rollout-history.md#review-each-batch) and [character checks](rollout-history.md#character-rollout-checklist) against each new candidate. Record the build and scope with results.
 
+- Confirm disputed quest objectives and name changes with editors, and check the Journal, Explorer and an illustrated zone on physical phones.
+- Zone facts to settle before their pages move to the illustrated layout: six dungeon pages disagree with the game's dungeon flag, the Mysterious Portal page covers three scenes that each need a map link, and an entrance can require a key or quest that the other entrances do not.
+- Compare these portraits with the characters that players meet, and give a page its own picture through `image_name` in `mapping.json` only where they clearly differ: Guardian of Brax (fire and ice), A Lost Sea Giant (level 8 and 11), Priel Enforcer and Priel Naturalist, Pteriaped Matron and Elder, and the two Stoneman types.
+
 ## Release boundaries
 
 Leave Bellwain alone. Hold Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep for attributed review and explicit approval. Keep contributor guides outside bot management. Exclude local galleries and experiments. Start from fresh public revisions, retain redirects and media credits, verify permissions and rehearse recovery before requesting publication. Check each published batch logged out before continuing.

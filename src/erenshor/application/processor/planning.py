@@ -4,7 +4,7 @@ The player puts one item into each room slot of the planning table. Building
 the table turns on the room's child whose name is the item's
 EquipmentToActivate when the item is a furniture set, and turns off the other
 children. Every room has the same children, so a furnishing character can stand
-at its spot in any of the eight rooms (design D18 of adopt-data-backed-wiki).
+at its spot in any of the eight rooms.
 """
 
 from __future__ import annotations

@@ -142,7 +142,7 @@ class WikiFactionRepository(FactionDataRepository, Protocol):
 
 
 _DATA_SUBDIR = ("Erenshor", "Data")
-# The directories of the datasets that split into parts by size (design D19 of adopt-data-backed-wiki).
+# The directories of the datasets that split into parts by size.
 SPLIT_DATASETS = frozenset(dataset.title for dataset in DATASETS)
 
 # Top-level data modules generation always writes, in deploy/validation order.

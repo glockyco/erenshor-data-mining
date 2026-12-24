@@ -22,22 +22,26 @@ The current encounter manifest also selects new views of Mourning, Woe, the ritu
 
 Use the reviewed encounter manifest for the selected frames, including the gazebo on the pier. Preserve the subject’s facing, a recognizable backdrop and enough ambient light to read the room at thumbnail size. Use game data for identity and access, and dialogue for local context. An empty spawn point is not evidence of a sighting. Tinkles, Acceptor, Ecclesiarch and Wyland now have verified individual shots. The Mathers share a coastal house landmark. The church is a separate destination. The daylight forest road replaces the obstructed cottage view. Recheck Grizzlepaw, Bassalt, Goliath and the oven behind Failed Cremation against the reviewed capture manifest. Keep the duplicate beetles and rear statue view out of the map columns.
 
-A side-by-side local review covered all twelve openings. The older maps remain linked where available. The approved publication set is still empty. A changed original or capture log, mismatched lighting, missing PNG or invalid index fails the local tests. The local selection cannot authorize a production upload.
+A side-by-side local review covered all twelve openings. The older maps remain linked where available. The approved set was published on 2026-12-20. A changed original or capture log, mismatched lighting, missing PNG or invalid index fails the local tests. The local selection cannot authorize a production upload.
 
 ## 2. Publication controls
 
-- [ ] 2.1 Store approvals and rejections against exact takes. Show every capture with its zone, title and reason in the contact sheet. Check that rejected viewpoints stay out of later selections until a new take with changed framing is approved. Test retakes and missing files.
-- [ ] 2.2 Generate a side-by-side comparison of each selected overview and the article's current image. Check that the comparison remains available after upload and record the editor's decision for each article.
-- [ ] 2.3 Check upload limits, dry-run the picture catalog and obtain explicit approval of the digest before publishing. Verify that only approved takes upload, under distinct titles, and that existing files and article image fields remain unchanged.
+- Not done here: 2.1 Store approvals and rejections against exact takes. Show every capture with its zone, title and reason in the contact sheet. Check that rejected viewpoints stay out of later selections until a new take with changed framing is approved. Test retakes and missing files.
+- Not done here: 2.2 Generate a side-by-side comparison of each selected overview and the article's current image. Check that the comparison remains available after upload and record the editor's decision for each article.
+- Not done here: 2.3 Check upload limits, dry-run the picture catalog and obtain explicit approval of the digest before publishing. Verify that only approved takes upload, under distinct titles, and that existing files and article image fields remain unchanged.
 
 ## 3. Optional quest integration
 
-- [ ] 3.1 Implement and document Quest step place keys. Verify that a step shows the approved picture of its place and shows no picture when the key has no approved image.
-- [ ] 3.2 Review an actual Island Tomb entrance photograph before using that key in a walkthrough.
+- Not done here: 3.1 Implement and document Quest step place keys. Verify that a step shows the approved picture of its place and shows no picture when the key has no approved image.
+- Not done here: 3.2 Review an actual Island Tomb entrance photograph before using that key in a walkthrough.
 
 ## Reader review on build 27322019
 
 See the [reader plan](../../../wiki-dev/hubs/roadmap.md) and [scene queue](../../../wiki-dev/hubs/zone-inventory.md).
 
 - [x] Review six sets of approach and panorama frames. Group duplicate camera paths for shared spawns and retain candidate names.
-- [ ] Confirm dark thumbnails and alternate routes in play before selecting new covers. Check separate encounters at shared positions.
+- Not done here: Confirm dark thumbnails and alternate routes in play before selecting new covers. Check separate encounters at shared positions.
+
+## Closing note
+
+Closed on 2026-12-24. The pictures of the first 12 zones are live. `wiki-dev/hubs/roadmap.md` and `wiki-dev/hubs/zone-inventory.md` hold the queue for the other scenes. Pictures for quest steps by place are dropped.
