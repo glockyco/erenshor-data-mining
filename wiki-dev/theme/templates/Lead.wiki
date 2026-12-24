@@ -1,0 +1,3 @@
+<includeonly><div class="er-lead"><div class="er-photo">[[File:{{{image}}}|1000px|alt={{{alt|}}}]]</div><div class="er-lead-text">
+{{{text}}}
+</div></div></includeonly><noinclude>The first picture and words of a place or a guide. Takes <code>image</code>, <code>alt</code> and <code>text</code>.</noinclude>

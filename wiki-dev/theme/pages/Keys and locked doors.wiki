@@ -1,0 +1,55 @@
+{{Lead|image=Sample door AzynthiClear Intricate Key behind.jpg|alt=A red carpet leads past armchairs to a robed man between two bookshelves|text=
+There are 27 keys to find in Erenshor. This page shows the door each one opens, how to get the key and what is behind the door. The picture shows Eldoth's library, behind the bookcase in Azynthi's Garden.
+
+Click a door with its key in your bags to open it. The key moves to your '''keyring''', and you can open that door from then on. Type <code>/keyring</code> to list the keys on it.}}
+== Found a key? ==
+<div class="er-index">
+<div>[[#Braxonia|Ancient Braxonian Key]] <span class="er-sub">Braxonian Desert</span></div>
+<div>[[#Dockhouse|Dockhouse Key]] <span class="er-sub">Shivering Step</span></div>
+<div>[[#Ghostly|Ghostly Key]] <span class="er-sub">Island Tomb</span></div>
+<div>[[#Bookcase|Intricate Key]] <span class="er-sub">Azynthi's Garden</span></div>
+<div>[[#Halls|Key to Traitor's Halls]] <span class="er-sub">Vitheo's Rest</span></div>
+<div>[[#Tunnels|Key to Vitheo's Rest]] <span class="er-sub">Port Azure</span></div>
+<div>[[#Halls|Key to Vitheo's Tomb]] <span class="er-sub">Vitheo's Rest</span></div>
+<div>[[#Bunk|Krakengard Bunk Key]] <span class="er-sub">Old Krakengard</span></div>
+<div>[[#Tower|Krakengard Tower Key]] <span class="er-sub">Old Krakengard</span></div>
+<div>[[#Church|Old Church Key]] <span class="er-sub">Blacksalt Strand</span></div>
+<div>[[#Pier|Port Azure Lighthouse Key]] <span class="er-sub">Port Azure</span></div>
+<div>[[#Reliquary|Reliquary Key]] <span class="er-sub">Port Azure</span></div>
+<div>[[#Ripper|Ripper's Gate Key]] <span class="er-sub">Ripper's Keep</span></div>
+<div>[[#Rockshade|Rockshade Key]] <span class="er-sub">Rockshade Hold</span></div>
+<div>[[#Sableheart|Sableheart's Key]] <span class="er-sub">Jaws of Sivakaya</span></div>
+<div>[[#Shadowed|Shadowed Key]] <span class="er-sub">Shivering Tomb</span></div>
+<div>[[#Crypt|Shivering Key]] <span class="er-sub">Stowaway's Step</span></div>
+<div>[[#Dark_lighthouse|Shivering Step Lighthouse Key]] <span class="er-sub">Shivering Step</span></div>
+<div>[[#Halls|Shrines Key]] <span class="er-sub">Vitheo's Rest</span></div>
+<div>[[#Gate|Stowaway's Step Gate Key]] <span class="er-sub">Stowaway's Step</span></div>
+<div>[[#Lighthouse|Stowaway's Step Lighthouse Key]] <span class="er-sub">Stowaway's Step</span></div>
+<div>[[#Thistlewick|Thistlewick Key]] <span class="er-sub">Ripper's Keep</span></div>
+</div>
+== Stowaway's Step ==
+{{Entry|id=Gate|image=Sample door Stowaway Stowaway s Step Gate Key far.jpg|alt=Stone steps up to a double door under a pointed arch|name=The guard gate|map=zone%3AStowaway|text=The gate between the docks and the rest of the island. [[Corporal Slate]] guards it.|label1=Key|row1={{ItemLink|Stowaway's Step Gate Key}}|label2=Get it|row2=Tell Slate you're {{Keyword|registered}}, ask about the {{Keyword|problem}}, then tell [[Kio the Light Keeper]] he's on leave. He gives you the key.|label3=Behind it|row3=The road to [[Wickliff]] and the rest of the island}}
+{{Entry|id=Lighthouse|image=Sample door Stowaway Stowaway s Step Lighthouse Key near.jpg|alt=Kio beside the door of a pale stone lighthouse|name=Kio's lighthouse|map=zone%3AStowaway|text=Across the water from the docks. [[Kio the Light Keeper]] stands at the door.|label1=Key|row1={{ItemLink|Stowaway's Step Lighthouse Key}}|label2=Get it|row2=Ask [[Garrey Ambrose]], who fishes at the docks, about his {{Keyword|treasures}}.|label3=Behind it|row3=A hole in the floor with tentacles. Drop in to reach [[Occuphage, Eater of Eyes]] in the [[Island Tomb]].}}
+{{Entry|id=Crypt|image=Sample door Stowaway Shivering Key Halloween Event near.jpg|alt=A ghost before a small stone mausoleum among gravestones|name=The crypt|map=zone%3AStowaway|text=In the graveyard on the coast.|label1=Key|row1={{ItemLink|Shivering Key (Halloween Event)}}|label2=Get it|row2=Kill the [[Crypt Keeper]] (level 18), the ghost at the door. He always drops it.|label3=Behind it|row3=[[Shivering Step]], where most enemies are level 19 to 23. You're taken there as soon as you step in.}}
+== Port Azure ==
+{{Entry|id=Reliquary|image=Sample door Azure Reliquary Key far.jpg|alt=Black portcullis in a tall tower on a cobbled plaza|name=The Reliquary|map=zone%3AAzure|text=The gate in the round tower on the plaza, next to the [[Reliquary Guard]].|label1=Key|row1={{ItemLink|Reliquary Key}}|label2=Get it|row2=Ask the guard about the {{Keyword|Reliquary}}, then say {{Keyword|enter}}.|label3=Behind it|row3=A passage to [[Reliquary Hall]], a home you can claim and furnish}}
+{{Entry|id=Pier|image=Sample door Azure Port Azure Lighthouse Key far.jpg|alt=A stone tower beside a paved walk with green railings|name=The lighthouse|map=zone%3AAzure|text=The square tower on the pier.|label1=Key|row1={{ItemLink|Port Azure Lighthouse Key}}|label2=Get it|row2=Bring the [[Sivakayan Encrypted Plans]] and all four Sivakayan Codexes to [[Captain Kilkay]].|label3=Behind it|row3=A room with two bookcases. Walk through the wall behind them and drop down the hole to reach [[Darkwarden Ilyth]] (level 39) in [[Vitheo's Rest]].}}
+{{Entry|id=Tunnels|image=Sample door Azure Key to Vitheo s Rest near.jpg|alt=A dark gate in a grey arch lit by one torch|name=The tunnel gate|map=zone%3AAzure|text=At the end of the tunnels that start behind a false wall at the docks.|label1=Key|row1={{ItemLink|Key to Vitheo's Rest}}|label2=Get it|row2=Trade a {{ItemLink|Sivakrux}} to [[Vethalo Gala]] in the tunnels.|label3=Behind it|row3=The main entrance of [[Vitheo's Rest]]}}
+== Vitheo's Rest ==
+<div id="Halls"></div>
+Three double doors at the end of the entry hall.
+{| class="wikitable"
+! Door !! Key !! How to get it !! Behind it
+|-
+| Left || {{ItemLink|Shrines Key}} || Say {{Keyword|Balaste}} to the second [[A Dying Wish]] in [[Blooming Sepulcher]]. || [[Pamia the Coward]], [[Oarik the Failure]] and [[Balaste the Fallen]]
+|-
+| Right || {{ItemLink|Key to Traitor's Halls}} || Say {{Keyword|Elwio}} to the third [[A Dying Wish]]. || [[Elwio the Traitor]], [[Nazura the Traitor]] and two braziers
+|-
+| Middle || {{ItemLink|Key to Vitheo's Tomb}} || Light both braziers and kill [[The Abomination]]. || The [[Apparition of Vitheo]], level 39
+|}
+== Old Krakengard ==
+{{Entry|id=Bunk|image=Sample door Krakengard Krakengard Bunk Key far.jpg|alt=A guard in a torchlit hall before a barred door|name=The bunk door|map=zone%3AKrakengard|text=In the first large room.|label1=Key|row1={{ItemLink|Krakengard Bunk Key}}|label2=Get it|row2=Kill the [[Molorai Brewmistress]] in the basement. She always drops it.|label3=Behind it|row3=The dining hall and bunks, with [[Molorai Captain Sigrid|Captain Sigrid]]}}
+{{Entry|id=Tower|image=Sample door Krakengard Krakengard Tower Key near.jpg|alt=Two armoured guards beside a barred double door|name=The tower door|map=zone%3AKrakengard|text=At the top of the stairs, with two bodyguards in front.|label1=Key|row1={{ItemLink|Krakengard Tower Key}}|label2=Get it|row2=Kill Captain Sigrid. She always drops it.|label3=Behind it|row3=[[Overseer Orlok]] (level 15), who always drops {{ItemLink|A Note from Eldoth}}}}
+{{Note|tag=Quest|[[Valrae Cleary]] in Faerie's Brake wants both keys. Keys on your keyring don't count, so you need a second set.}}
+== Azynthi's Garden ==
+{{Entry|id=Bookcase|image=Sample door AzynthiClear Intricate Key near.jpg|alt=An empty bookcase against a stone wall|name=The bookcase|map=zone%3AAzynthiClear|text=On the top gallery of the central building. It slides up when you use the key.|label1=Key|row1={{ItemLink|Intricate Key}}|label2=Get it|row2=Kill the [[Molorai Eldermistress]] on the same floor. She's there about half the time and always drops it.|label3=Behind it|row3=[[Eldoth Molorai]] (level 43) in his library}}

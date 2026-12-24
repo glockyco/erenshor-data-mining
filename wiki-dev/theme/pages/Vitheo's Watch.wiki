@@ -1,0 +1,18 @@
+{{Directory link|zones}}
+{{Lead|image=Sample Vitheo coast.jpg|alt=A road through green cliffs down to a white beach|text=
+'''Vitheo's Watch''' is a coastal zone between [[Faerie's Brake]] and the dungeon [[Old Krakengard]]. Most enemies are level 4 to 9.
+
+{{Said|1=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!|2=[[Urland Garry]]}}
+<div class="er-rows"><div><b>Leads to</b><span>[[Faerie's Brake]], [[Old Krakengard]]</span></div><div><b>Respawn</b><span>[[Wishing Well]] at [[Saya Seawatcher]]'s cabin</span></div><div><b>Map</b><span>[https://erenshor.compendiums.org/map?sel=zone%3AVitheo Interactive map]</span></div></div>}}
+== Places ==
+{{Entry|image=Sample Vitheo road.jpg|alt=A cabin beside a cobbled road between pines|name=The road|map=zone%3AVitheo|text=[[Urland Garry]] stands near the entrance from Faerie's Brake. Farther in, [[Saya Seawatcher]] runs a shop beside the [[Wishing Well]]. A camp of level 8 skeletons is close to the shop.}}
+{{Entry|image=Sample Vitheo beach.jpg|alt=Crocodiles on a white beach|name=The beach|map=zone%3AVitheo|text=Level 8 and 9 crocs cover the sand, and [[Old Brackey]] roams the middle. [[Yarren Mathers]] camps here at night.|label1=Quest|row1=[[The Mathers' Demise]]}}
+{{Entry|image=Sample Vitheo ruins.jpg|alt=Blue ghostly giants among broken stone blocks|name=The ruins|map=zone%3AVitheo|text=Ghosts of sea giants, level 8 and 11, stand around [[The Lost Sea Giant King]]. They sometimes drop the {{ItemLink|Aetheria}} that Saya trades for.|label1=Quest|row1=[[Aetheria for Saya Seawatcher]]}}
+{{Entry|image=Sample Vitheo tents.jpg|alt=Two yellow and purple tents on paving stones|name=The Molorai camp|map=zone%3AVitheo|text=Molorai soldiers, level 9, hold the area around the entrance to [[Old Krakengard]]. [[Sagan Ilth]] is with them about one time in four.}}
+== Bosses ==
+<div class="er-tiles">
+{{Tile|figure=yes|image=Old Brackey render.png|name=[[Old Brackey]]|sub=Level 12, there 4 times in 5|text={{ItemLink|Eyestalk Wand}}}}
+{{Tile|figure=yes|image=The Lost Sea Giant King render.png|name=[[The Lost Sea Giant King]]|sub=Level 12, there 4 times in 5|text={{ItemLink|Ring of the Sea Giant King}}}}
+{{Tile|figure=yes|image=Sagan Ilth render.png|name=[[Sagan Ilth]]|sub=Level 11, there 1 time in 4|text={{ItemLink|Arcanist Cap}}}}
+</div>
+<div class="er-next">'''Next:''' [[Old Krakengard]], where most enemies are level 9 to 10, or other zones in [[Where to go next]].</div>

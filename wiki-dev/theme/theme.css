@@ -1,0 +1,393 @@
+/*
+ * The look of the Erenshor wiki.
+ *
+ * Every page loads this sheet. It styles the pieces that MediaWiki and older
+ * templates already use (tables, contents, infoboxes) and the components that
+ * articles place (entries, tiles, notes, quotes, tags). The quest page sets the
+ * look: navy title bars, slate behind artwork, gold rules, pictures on the left
+ * and actions on the right.
+ *
+ * Colours come from the wiki's theme variables. Add a value here only when no
+ * variable fits, and never write one into a page or a template.
+ */
+
+:root {
+  --er-navy: var(--wiki-content-background-color--secondary);
+  --er-navy-soft: rgba(var(--wiki-content-background-color--secondary--rgb), 0.28);
+  --er-rule: var(--wiki-content-border-color);
+  --er-rule-soft: rgba(214, 190, 120, 0.2);
+  --er-ground: #303f5f;
+  --er-soft: #cbc5b6;
+  --er-say: #16ec00;
+  --er-danger: #ff8a7a;
+  --er-serif: var(--wiki-heading-font-family);
+  --er-small: 0.88em;
+  --er-title: 1.2em;
+  --er-gap: 1.1em;
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+.mw-parser-output table.wikitable {
+  margin: 0.8em 0 1.4em;
+  border: 1px solid var(--er-rule);
+  border-collapse: collapse;
+  background: transparent;
+  line-height: 1.45;
+}
+
+.mw-parser-output table.wikitable > * > tr > th,
+.mw-parser-output table.wikitable > * > tr > td {
+  padding: 0.38em 0.6em;
+  border: 0;
+  border-bottom: 1px solid var(--er-rule-soft);
+  vertical-align: middle;
+}
+
+.mw-parser-output table.wikitable > * > tr > th {
+  border-bottom-color: var(--er-rule);
+  background-color: var(--er-navy);
+  text-align: left;
+}
+
+/* Leave room for the sort arrow. */
+.mw-parser-output table.wikitable > * > tr > th.headerSort {
+  padding-right: 1.7em;
+}
+
+/* Searchable catalogues are dense and have many columns. */
+.mw-parser-output table.wikitable.dataTable {
+  margin: 0;
+  font-size: 0.94em;
+}
+
+.mw-parser-output table.wikitable.dataTable > * > tr > th,
+.mw-parser-output table.wikitable.dataTable > * > tr > td {
+  padding: 0.3em 0.4em;
+}
+
+.mw-parser-output table.wikitable > * > tr > th[colspan] {
+  text-align: center;
+}
+
+.mw-parser-output table.wikitable > * > tr:last-child > td {
+  border-bottom: 0;
+}
+
+.mw-parser-output table.wikitable > tbody > tr:hover > td {
+  background: var(--er-navy-soft);
+}
+
+.mw-parser-output table.wikitable > caption {
+  padding: 0 0 0.35em;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Contents ---------------------------------------------------------------- */
+
+.mw-parser-output #toc {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.9em 0 1.2em;
+  padding: 0.55em 1em 0.7em;
+  border: 0;
+  border-left: 3px solid var(--er-rule);
+  background: var(--er-navy-soft);
+  box-shadow: none;
+}
+
+.mw-parser-output #toc .toctitle {
+  text-align: left;
+}
+
+.mw-parser-output #toc .toctitle h2 {
+  font-family: inherit;
+  font-size: 1em;
+}
+
+.mw-parser-output #toc > ul {
+  margin: 0.3em 0 0;
+  columns: 14em auto;
+  column-gap: 2.2em;
+}
+
+.mw-parser-output #toc li {
+  margin: 0;
+  break-inside: avoid;
+}
+
+.mw-parser-output #toc ul ul {
+  margin: 0 0 0 1em;
+  font-size: 0.94em;
+}
+
+.mw-parser-output #toc .tocnumber,
+.mw-parser-output #toc .toclevel-3 {
+  display: none;
+}
+
+/* Infoboxes --------------------------------------------------------------- */
+
+.mw-parser-output .portable-infobox {
+  box-shadow: none;
+}
+
+.mw-parser-output table.infobox {
+  border: 1px solid var(--er-rule);
+  background: var(--er-navy-soft);
+  color: inherit;
+}
+
+.mw-parser-output table.infobox .infobox-header,
+.mw-parser-output table.infobox .infobox-section {
+  background: var(--er-navy);
+  color: inherit;
+}
+
+.mw-parser-output table.infobox a {
+  color: var(--wiki-content-link-color);
+}
+
+/* Lead: the picture and first words of a place or a guide ------------------- */
+
+.er-lead {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr));
+  gap: var(--er-gap) 1.5em;
+  align-items: center;
+  margin: 0.4em 0 1.3em;
+}
+
+.er-lead p:first-child {
+  margin-top: 0;
+}
+
+.er-lead-text > p:first-of-type {
+  font-size: 1.07em;
+}
+
+/* Pictures fill their frame. The frame sets the shape. */
+
+.er-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--er-rule);
+  background: var(--er-ground);
+  line-height: 0;
+}
+
+.er-photo p {
+  margin: 0;
+}
+
+.er-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.er-photo > span,
+.er-photo > span > a,
+.er-photo > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Entries: one thing per row, such as a door, a place, a boss or a class ---- */
+
+.er-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+  gap: 0.7em 1.4em;
+  padding: 1.25em 0;
+  border-bottom: 1px solid var(--er-rule-soft);
+  scroll-margin-top: 4em;
+}
+
+.er-entry:last-child {
+  border-bottom: 0;
+}
+
+.er-entry--figure {
+  grid-template-columns: 5.5em minmax(0, 1fr);
+}
+
+.er-entry--figure .er-photo {
+  aspect-ratio: 3 / 4;
+  border: 0;
+  background: none;
+}
+
+.er-entry--figure .er-photo img {
+  object-fit: contain;
+}
+
+.er-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1em 0.7em;
+}
+
+.er-name {
+  font: bold var(--er-title) / 1.25 var(--er-serif);
+  color: var(--wiki-heading-color);
+}
+
+.er-sub {
+  color: var(--er-soft);
+  font-size: var(--er-small);
+}
+
+.er-action {
+  margin-left: auto;
+  font-size: var(--er-small);
+  white-space: nowrap;
+}
+
+.er-entry-body p {
+  margin: 0.35em 0 0;
+}
+
+.er-entry:target .er-photo {
+  outline: 2px solid var(--wiki-content-link-color);
+}
+
+/* Label and value rows inside an entry, in the infobox's manner. */
+
+.er-rows {
+  margin: 0.75em 0 0;
+}
+
+.er-rows > div {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr);
+  gap: 0.6em;
+  padding: 0.34em 0;
+  border-top: 1px solid var(--er-rule-soft);
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+
+.er-rows > div > b {
+  color: var(--er-soft);
+}
+
+/* Tiles: pick one of several -------------------------------------------------- */
+
+.er-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5em), 1fr));
+  gap: 1.1em;
+  margin: 0.9em 0 1.5em;
+}
+
+/* A figure stands whole on slate, as in an infobox. */
+.er-tile--figure .er-photo img {
+  object-fit: contain;
+}
+
+.er-tile .er-name {
+  margin-top: 0.4em;
+  font-size: 1.08em;
+}
+
+.er-tile p {
+  margin: 0.25em 0 0;
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+
+/* Notes, quotes and tags -------------------------------------------------------- */
+
+.er-note {
+  display: flow-root;
+  margin: 0.9em 0;
+  padding: 0.55em 0.9em;
+  border-left: 3px solid var(--er-rule);
+  background: var(--er-navy-soft);
+}
+
+.er-note--warning {
+  border-left-color: var(--er-danger);
+}
+
+.er-note p {
+  margin: 0.25em 0 0;
+}
+
+.er-tag {
+  display: inline-block;
+  margin-right: 0.45em;
+  padding: 0 0.45em;
+  border: 1px solid var(--er-rule);
+  border-radius: 3px;
+  color: var(--wiki-content-link-color);
+  font: normal var(--er-small) / 1.5 sans-serif;
+  white-space: nowrap;
+}
+
+.er-note--warning .er-tag {
+  border-color: var(--er-danger);
+  color: var(--er-danger);
+}
+
+.er-quote {
+  margin: 0.9em 0;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 3px solid var(--er-rule);
+  font-style: italic;
+}
+
+.er-quote p {
+  margin: 0;
+}
+
+.er-quote cite {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--er-soft);
+  font: normal var(--er-small) / 1.5 sans-serif;
+}
+
+/* A compact index with several short lines side by side. */
+
+.er-index {
+  margin: 0.8em 0 1.4em;
+  columns: 15em auto;
+  column-gap: 2em;
+}
+
+.er-index > div {
+  padding: 0.2em 0;
+  break-inside: avoid;
+}
+
+/* Where to go after this page. */
+
+.er-next {
+  clear: both;
+  margin: 1.8em 0 0.6em;
+  padding: 0.7em 0 0;
+  border-top: 1px solid var(--er-rule);
+}
+
+@media (max-width: 719px) {
+  .er-entry:not(.er-entry--figure) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mw-parser-output #toc {
+    width: auto;
+  }
+
+  .mw-parser-output table.wikitable {
+    overflow-x: auto;
+  }
+}

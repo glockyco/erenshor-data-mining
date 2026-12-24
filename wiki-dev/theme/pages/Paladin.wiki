@@ -1,0 +1,126 @@
+{{Classes
+|title1=Paladin
+|image=Paladin.png
+|type=Tank / DPS
+|primary_stats=[[Stats|Strength]], [[Stats|Endurance]], [[Stats|Agility]]
+|secondary_stats=[[Stats|Dexterity]]
+}}
+'''Paladins''' wear heavy armor and fight in melee. With a shield they tank for the party, and with a two-handed weapon they deal damage. Both builds have healing spells and stuns.
+== Builds ==
+{{Entry|figure=yes|image=Block icon.png|name=Tank|sub=Shield|text={{AbilityLink|Lunar Madness}} and its later versions draw enemies to you. {{AbilityLink|Block}} stops hits from enemies in front of you. {{AbilityLink|Shield Bash}} deals damage and can trigger your shield's effect.|label1=Stats|row1=Health, armor class, Endurance and resists|label2=Gear|row2=[[Recommended Gear#Tank Paladin|Recommended tank gear]]}}
+{{Entry|figure=yes|image=Cleave icon.png|name=Damage|sub=Two-handed weapon|text={{AbilityLink|Cleave}} hits several enemies. {{AbilityLink|Stunning Strike}} deals high damage to one and stuns it. With a two-handed weapon, weapon skills like these deal 70% more damage.|label1=Stats|row1=Strength, Dexterity and [[Resonance]]|label2=Gear|row2=[[Recommended Gear#DPS Paladin|Recommended damage gear]]}}
+{{Note|tag=Blocking|You can't block attacks from behind, so keep all enemies in front of you.}}
+== Starting gear ==
+{{ItemLink|Rusty Hatchet}}, {{ItemLink|Tattered Leather Leggings}}, {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Spell Scroll: Lunar Madness}} and {{ItemLink|Skill Book: Kick}}.
+== Spells and skills ==
+{{Class abilities|stablekey=class:paladin}}
+==Notable Vendors==
+Most Paladin skills/spells can be purchased from the following vendors:
+
+{| class="wikitable"
+!Vendor
+!Zone
+|-
+|[[Javo Follay]]
+|[[Stowaway's Step]]
+|-
+|[[Benson Gamble]]
+|[[Hidden Hills]]
+|-
+|[[Ophelia Luminee]]
+|[[Willowwatch Ridge]]
+|-
+|[[Leyor M'Chante]]
+|[[Port Azure]]
+|-
+|[[Akaran Black]]
+|[[Port Azure]]
+|-
+|[[Juctin Mysia]]
+|[[Loomingwood Forest]]
+|}
+
+==Ascension Skills==
+Upon reaching Level 35, Paladins begin accumulating Ascension Points that can be used to purchase their various [[Ascension Skills]].
+
+===General Ascension Skills===
+{| class="wikitable"
+|+
+!Skill
+!Ranks
+!Effect
+|-
+|Innate Hitpoints
+|3
+|Increase Max HP by 5% per level
+|-
+|Innate Mana
+|3
+|Increase MANA by 5% per level
+|-
+|Innate Defense
+|3
+|Increase AC by 5% per level
+|-
+|Magic Resist
+|3
+|Increase Magic Resist by 5% per level
+|-
+|Poison Resist
+|3
+|Increase Poison Resist by 5% per level
+|-
+|Elemental Resist
+|3
+|Increase Elemental Resist by 5% per level
+|-
+|Void Resist
+|3
+|Increase Void Resist by 5% per level
+|-
+|Innate Dodge
+|3
+|Increase Dodge Chance by 2% per level
+|}
+
+===Class-Specific Ascension Skills===
+{| class="wikitable"
+|+
+!Skill
+!Ranks
+!Effect
+|-
+|Adv. Innate HP
+|3
+|Increase Max HP by 10% per rank
+|-
+|Adv. Mitigation
+|3
+|Mitigate all incoming physical damage by 5% per rank
+|-
+|Adv. Resists
+|3
+|Increase all resist scores by 3% per rank
+|-
+|Innate Taunt
+|3
+|Generate 33% more aggro per rank with each melee hit
+|-
+|Triple Attack
+|3
+|10% chance to triple attack any time you [[Double Attack]]
+|-
+|Unused Slot
+|0
+|TBC
+|-
+|Unused Slot
+|0
+|TBC
+|-
+|Unused Slot
+|0
+|TBC
+|}
+
+[[Category:Classes]]

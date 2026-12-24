@@ -1,0 +1,1 @@
+<includeonly>{{Note|kind=warning|tag=Outdated|Parts of this page describe an older version of the game. You can help by [{{fullurl:{{FULLPAGENAME}}|action=edit}} updating it].}}</includeonly>

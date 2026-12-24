@@ -1,0 +1,11 @@
+<includeonly><div class="er-entry{{#if:{{{figure|}}}|&#32;er-entry--figure}}"{{#if:{{{id|}}}|&#32;id="{{{id}}}"}}><div class="er-photo">[[File:{{{image}}}|640px|alt={{{alt|}}}]]</div><div class="er-entry-body"><div class="er-entry-head"><span class="er-name">{{{name}}}</span>{{#if:{{{sub|}}}|<span class="er-sub">{{{sub}}}</span>}}{{#if:{{{map|}}}|<span class="er-action">&#91;[https://erenshor.compendiums.org/map?sel={{{map}}} Map]&#93;</span>}}</div>
+{{{text|}}}
+{{#if:{{{row1|}}}|<div class="er-rows">{{#if:{{{row1|}}}|<div><b>{{{label1}}}</b><span>{{{row1}}}</span></div>}}{{#if:{{{row2|}}}|<div><b>{{{label2}}}</b><span>{{{row2}}}</span></div>}}{{#if:{{{row3|}}}|<div><b>{{{label3}}}</b><span>{{{row3}}}</span></div>}}{{#if:{{{row4|}}}|<div><b>{{{label4}}}</b><span>{{{row4}}}</span></div>}}{{#if:{{{row5|}}}|<div><b>{{{label5}}}</b><span>{{{row5}}}</span></div>}}{{#if:{{{row6|}}}|<div><b>{{{label6}}}</b><span>{{{row6}}}</span></div>}}</div>}}</div></div></includeonly><noinclude>One place, door, person or class in a list: its picture on the left, what it is on the right.
+
+* <code>image</code>, <code>alt</code>: the picture. Set <code>figure=yes</code> for a character or an item on a plain ground.
+* <code>name</code>, <code>sub</code>: the name, usually a link, and a short fact beside it.
+* <code>map</code>: the map selection, such as <code>zone%3AAzure</code>.
+* <code>text</code>: one or two sentences.
+* <code>label1</code>, <code>row1</code> to <code>label6</code>, <code>row6</code>: facts that a reader looks up.
+* <code>id</code>: a name to link to.
+</noinclude>

@@ -1,0 +1,47 @@
+{{Character
+|name=Old Brackey
+|stablekey=character:old bracky
+|render=Old Brackey render.png
+|screenshot=Old Brackey screenshot.png
+|imagekind=
+|imagecaption=
+|type=Boss
+|faction={{FactionLink|stablekey=faction:evil}}
+|factionChange=
+|zones={{ZoneLink|stablekey=zone:vitheo}}
+|coordinates=443.5 x 5.9 x 279.9
+|location=
+|spawnchance=79%
+|spawntype=
+|respawn=2 minutes
+|guaranteeddrops=
+|droprates={{ItemLink|stablekey=item:gen - seaglass}} (92.4%)<br>{{ItemLink|stablekey=item:wrist - 11 - hollowed crustacean leg}} (69.9%)<br>{{ItemLink|stablekey=item:wand - 12 - eyestalk wand}} (39.9%)
+|level=12
+|levelmodmin=0
+|levelmodmax=0
+|levelvariancemin=-1
+|levelvariancemax=1
+|xpmultiplier=6.0
+|health=14788
+|mana=0
+|ac=180
+|strength=300
+|endurance=400
+|dexterity=455
+|agility=255
+|intelligence=255
+|wisdom=100
+|charisma=3
+|magic=6-14
+|poison=6-14
+|elemental=6-14
+|void=6-14
+|spells=
+}}
+'''Old Brackey''' is a level 12 boss on the beach of [[Vitheo's Watch]]. He looks like the other crocs there but is much larger, and you can see him from the top of the cliff. He attacks low-level players who come close.
+== Fighting him ==
+He has no spells or abilities, only physical attacks. Clear the crocs around him first so they don't join the fight.
+
+He appears in the middle of the beach about four times in five. Otherwise an ordinary croc stands there. Kill it and wait two minutes for the next spawn.
+<div class="er-next">'''Also in this zone:''' [[The Lost Sea Giant King]] and [[Sagan Ilth]].</div>
+[[Category:Enemies]][[Category:Bosses]]

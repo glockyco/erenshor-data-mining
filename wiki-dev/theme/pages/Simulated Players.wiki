@@ -1,0 +1,272 @@
+[[File:Group builder.png|thumb|right|230px|The group builder]]
+'''SimPlayers''' are the computer-controlled players who share the world with you. You invite them to your party, trade with them and recruit them for your guild. A party is you and up to four of them.
+__TOC__
+== Find and invite ==
+Open the group builder, filter by class or by friends, select a name and click '''Invite'''. You can also whisper someone and ask them to join. They travel to your zone and then wait for the invitation.
+
+SimPlayers of any lower level will come. Those more than 3 levels above you refuse. If one says they're in a group that isn't going well, invite them again right away.
+
+To remove someone from the party, click the X beside their name.
+== Keep them at your level ==
+Add the SimPlayers you like to your friends list: target them and type <code>/friend</code>, or use the button in the group builder. Friends catch up with the character you play. Being in your guild doesn't raise anyone's level.
+
+Since 0.8 they also gain levels while you play, and stop one level above you. This takes a while. For friends in other zones, a level takes about 50 minutes at level 10 and more than two and a half hours at level 30.
+
+{{Note|tag=In your party|A member 6 or more levels below the highest one earns less experience. At 10 levels below, it's half. Raids have no such penalty.}}
+== Give them gear ==
+Drop an item on a SimPlayer to trade it. They never give it back, and keep the piece it replaces in their own bags. To put an old piece back on, inspect them and click the slot.
+
+* '''Requests:''' They ask for items by item level, so some requests make no sense. You can ignore them.
+* '''Own finds:''' They find gear while they're away from you. To stop this, inspect them and tick the box at the bottom left.
+* '''Upgrades:''' Give them the item first, then upgrade it on them at the Flame Well or a forge. On a SimPlayer this needs no {{ItemLink|Offering Stone}}.
+* '''Builds:''' Since 0.8, the Loadouts tab sets what they look for: tank, physical damage, Intelligence damage or healing. It also saves sets of gear.
+== Set up the party ==
+A tank, a Druid, an Arcanist and two others work through most of the game. Paladins are the easier tanks while you level.
+{| class="wikitable"
+! Role !! What it does
+|-
+| Main tank || Holds the enemies' attention
+|-
+| Main assist || Everyone attacks this member's target
+|-
+| Puller || Brings enemies to the group
+|-
+| Healing || Heals the party
+|-
+| Crowd control || Stuns, roots and mesmerizes extra enemies
+|}
+{{Note|kind=warning|tag=Low damage|A Reaver set as main tank stops using his damage stances. Check this first when a Reaver does little damage.}}
+== Pulling ==
+Put the party on '''Guard''' where you want to fight, then use '''Pull Target''' or auto-pull.
+
+If the puller runs far away, lower the maximum distance. The default is 500, and one unit is about one meter. Many players use 150 to 200. The distance ignores walls, so an enemy in the next corridor counts as close.
+== Give orders ==
+Type <code>/p</code> and a message with one of these words. The rest of the sentence is up to you.
+{| class="wikitable"
+! Word !! Order
+|-
+| attack, kill, fight || Attack your target
+|-
+| pull, grab || Pull your target
+|-
+| stop pulling, no pulls || Stop auto-pull
+|-
+| guard, wait, stay || Stay here
+|-
+| follow, come || Follow you again
+|-
+| run, flee, escape || Run to a zone exit
+|-
+| mana || Report their mana
+|-
+| where, loc || Report where they are
+|}
+{{Note|tag=Changed|The command is <code>/party</code>, or <code>/p</code>. <code>/group</code> no longer exists, and typing <code>/g</code> talks to your guild.}}
+== Your guild and your other characters ==
+Before you ask someone to join your [[Guild|guild]], add them as a friend and give them one or two real upgrades. Then whisper them.
+
+All your characters share one world, and SimPlayers keep their level and gear when you switch. To bring another character into your guild, whisper any member and ask to join.
+== The twelve fixed SimPlayers ==
+Twelve SimPlayers are the same in every game.
+{| class="wikitable sortable"
+!Name
+!Class
+!Starting Level
+|-
+|[[Jethro]]
+|[[Arcanist]]
+|3
+|-
+|[[Phanty]]
+|[[Arcanist]]
+|2
+|-
+|[[Brock]]
+|[[Windblade]]
+|5
+|-
+|[[Dancer]]
+|[[Windblade]]
+|3
+|-
+|[[Baetil]]
+|[[Druid]]
+|7
+|-
+|[[Cyndara]]
+|[[Druid]]
+|3
+|-
+|[[Leliril]]
+|[[Druid]]
+|3
+|-
+|[[Behox]]
+|[[Paladin]]
+|6
+|-
+|[[Blademann]]
+|[[Paladin]]
+|3
+|-
+|[[Eron]]
+|[[Paladin]]
+|12
+|-
+|[[Scrubby]]
+|[[Paladin]]
+|2
+|-
+|[[Sparkles]]
+|[[Paladin]]
+|3
+|}
+== Other names ==
+<div class="mw-collapsible mw-collapsed">All other SimPlayers get a random class and personality in each game, with names from this list.
+<div class="mw-collapsible-content">
+{| class="wikitable"
+|-
+|Aethaya
+|Aiyamon
+|Amara
+|Aria
+|Ariadne
+|Aric
+|Arty
+|Astra
+|Astraea
+|Astrid
+|-
+|Athena
+|Axle
+|Bjorn
+|Blake
+|Blanche
+|Calista
+|Cedric
+|Celestia
+|Celestine
+|Cerys
+|-
+|Cillian
+|Cyrus
+|Dagler
+|Daie
+|Darian
+|Delrathi
+|Devlin
+|Dimitri
+|Drakkal
+|Draven
+|-
+|Eamon
+|Eiri
+|Eirlys
+|Elara
+|Elden
+|Elfwind
+|Elowen
+|Elysia
+|Elysiana
+|Ember
+|-
+|Embera
+|Eowyn
+|Erick
+|Evaleigh
+|Evelia
+|Fabio
+|Finley
+|Fiora
+|Fiorana
+|Freesia
+|-
+|Freya
+|Fugs
+|Furrow
+|Garret
+|Gordo
+|Harold
+|Iliad
+|Kael
+|Kiee
+|Killstreat
+|-
+|Kira
+|Kirana
+|Kitten
+|Landon
+|Larson
+|Leif
+|Livia
+|Lubber
+|Lumi
+|Lumina
+|-
+|Lunastra
+|Lyra
+|Lyrica
+|Maven
+|Mavena
+|Mirage
+|Mirana
+|Misora
+|Naida
+|Neiro
+|-
+|Nerys
+|Nolan
+|Nova
+|Novara
+|Nymeria
+|Nyxe
+|Odessa
+|Orla
+|Osric
+|Paco
+|-
+|Paula
+|Pleesosaur
+|Poppen
+|Preiam
+|Quince
+|Ravenna
+|Revian
+|Reynold
+|Rhys
+|Ronan
+|-
+|Ruluvian
+|Rylan
+|Selena
+|Selene
+|Seraphina
+|Seren
+|Serenity
+|Silas
+|Slane
+|Solara
+|-
+|Sylva
+|Thalia
+|Thane
+|Thora
+|Thordin
+|Tobias
+|Torin
+|Urchan
+|Vaelora
+|Valkyrie
+|-
+|Vallen
+|Vanya
+|Velus
+|Vesper
+|Vesta
+|Viktor
+|Vivio
+|Zara
+|Zarina
+|Zephyra
+|}
+</div></div>

@@ -1,0 +1,3 @@
+<includeonly><div class="er-tile{{#if:{{{figure|}}}|&#32;er-tile--figure}}"{{#if:{{{id|}}}|&#32;id="{{{id}}}"}}><div class="er-photo">[[File:{{{image}}}|480px|alt={{{alt|}}}]]</div><div class="er-name">{{{name}}}</div>{{#if:{{{sub|}}}|<div class="er-sub">{{{sub}}}</div>}}
+{{{text|}}}
+</div></includeonly><noinclude>A small picture with a name, for choosing between several. Put tiles inside <code><nowiki><div class="er-tiles"></nowiki></code>. Takes <code>image</code>, <code>alt</code>, <code>name</code>, <code>sub</code> and <code>text</code>. Set <code>figure=yes</code> for a character render.</noinclude>
