@@ -20,7 +20,7 @@ To stop them from changing gear by themselves, open the '''Loadouts''' tab at th
 == Choose who does what ==
 {{Step|image=SimPlayers roles.png|alt=The Assign Roles window with one row for each role and a diamond for each party member|text=Click '''Roles''' under Group Commands. In the row of a role, click the diamond under a name. The main tank keeps the enemies' attention, and the puller brings enemies to you.
 
-A good party has a Paladin or Reaver as the tank, a Druid to heal, an Arcanist to stun and hold extra enemies, and two others. You are one of the five.
+A good party has a Paladin or Reaver as the tank, a Druid to heal, an Arcanist for crowd control (CC), and two others. You are one of the five.
 |see=The game sets the roles again when someone joins, so check them then.}}
 == Fight together ==
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=
@@ -32,11 +32,12 @@ A good party has a Paladin or Reaver as the tank, a Druid to heal, an Arcanist t
 * White names are within 3 levels of you, and grey names are more than 3 levels below. Both come, even if they were in another group.
 * Red names are more than 3 levels above you.
 * Nobody can come to Bellwain Island or the Prison.
-* '''Peers''' are SimPlayers the game has assigned to your character. They gain levels while you play, as friends do.
 
-To remove someone, select them and click '''Kick''' under Group Commands. Don't kick a dead SimPlayer, because they like you less for it and don't answer you for a while.
+To remove someone, select them and click '''Kick''' under Group Commands.
+
+SimPlayers who die get up by themselves right after the fight, as long as someone in the party is alive and nearby. Avoid kicking them before that, because they like you a little less for it. It only matters if you want them in your guild, and giving them four pieces of better gear makes up for it.
 === Friends and levels ===
-Select a SimPlayer in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>. Friends gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30.
+Select a SimPlayer in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>. Friends, and the SimPlayers under '''Peers''', gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30.
 
 In your party, everyone shares the experience. With one SimPlayer, each of you gets 75% of it, with two 55%, with three 45% and with four 35%. A SimPlayer who is 6 or more levels below the highest party member gets less. At 10 levels below, they get half of it.
 === Roles ===
@@ -49,21 +50,21 @@ In your party, everyone shares the experience. With one SimPlayer, each of you g
 |-
 | Healing || Heals the party. The '''Healing''' tab sets at how much health they start healing.
 |-
-| Crowd Control || Stuns, roots and mesmerizes extra enemies
+| Crowd Control || Keeps extra enemies out of the fight by stunning, rooting or mesmerizing them
 |-
 | Puller || Brings enemies to you
 |}
-The main tank deals less damage. If you want a Reaver to deal damage, make someone else the main tank.
+A Reaver can tank or deal damage. As the main tank, they use a stance that draws enemies. In every other role, they use [[Stance: Aggressive]], which adds 40% physical damage. If you want your Reaver to deal damage, make someone else the main tank.
 === Blessing and ascending gear ===
-Give the SimPlayer a {{ItemLink|Sivakrux}} or {{ItemLink|Planar Stone}} and go to the place in the table together. There, right-click the SimPlayer, click the slot and then '''Upgrade Item'''.
-{| class="wikitable"
-! Upgrade !! Where !! Cost
-|-
-| Blessed || [[Braxonian Flame Well]] in Fallen Braxonia, or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]] || 1 Sivakrux (40% chance), 2 (80%) or 3 (100%)
-|-
-| Ascended || Any [[Forge|forge]] || 1 Planar Stone. The item has to be Blessed.
-|}
-If a blessing fails, you lose the Sivakruxes and keep the item. Auras can't be upgraded.
+SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear, as you can.
+
+# To bless an item, trade them one {{ItemLink|Sivakrux}} or more. To ascend a Blessed item, trade them a {{ItemLink|Planar Stone}}.
+# Bring the SimPlayer to the right place. To bless, that is the [[Braxonian Flame Well]] in [[Fallen Braxonia]] or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]]. To ascend, it is any [[forge]].
+# Right-click the SimPlayer, click the item's slot and then '''Upgrade Item'''.
+
+Blessing works 40% of the time with one Sivakrux, 80% with two and always with three. If it fails, the Sivakruxes are gone, but the item stays. Ascending always works. Auras can't be upgraded.
+
+SimPlayers above level 12 also find Sivakruxes and Planar Stones on their own while they're away from you, and you can use those too. This is slow: about one Sivakrux in 150 hours and one Planar Stone in 700.
 === Typed orders ===
 Type <code>/p</code>, which turns into <code>/party</code>, and a message with one of these words. For example, <code>/party guard here please</code> works.
 {| class="wikitable"
@@ -87,10 +88,14 @@ Type <code>/p</code>, which turns into <code>/party</code>, and a message with o
 |-
 | loc, where are you || Tell you where they are
 |}
-=== Your guild and your other characters ===
-If you lead a [[Guild|guild]], you can invite SimPlayers to it. They have to like you first. They like you more for every upgrade you give them and every enemy you kill together. Friends without a guild join first. SimPlayers in other guilds need more time.
+=== Your guild ===
+If you lead a [[Guild|guild]], you can invite SimPlayers to it. They join once they like you enough. Every enemy you kill together helps a little, and every gear upgrade you give them helps more. Friends and SimPlayers without a guild join sooner.
+=== Playing several characters ===
+Each of your characters has their own friends and can have their own party and guild. They all meet the same SimPlayers, who keep their level and gear.
 
-All your characters share the same SimPlayers. To get a second character into your guild, log in with that character, whisper a SimPlayer from the guild and ask to join.
+A SimPlayer can only be in one guild, and only be friends with one of your characters. If you add them as a friend with a second character, the first one loses them as a friend.
+
+Your characters can also be in the same guild. Log in with the second character, whisper a SimPlayer from the guild and ask to join.
 === Names ===
 <div class="mw-collapsible mw-collapsed">Twelve SimPlayers are the same in every game.
 <div class="mw-collapsible-content">

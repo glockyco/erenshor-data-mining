@@ -1,0 +1,38 @@
+{{Page links|Install a mod|If a mod doesn't work|back=Mods}}
+BepInEx loads mods into many games, including Erenshor. Most of its mods also run with [[Mods|Lunaris]], which is easier to set up. Use BepInEx for a mod that doesn't.
+
+If you have Lunaris, step 2 replaces its file <code>winhttp.dll</code>. The two don't work together.
+== Install a mod ==
+<div class="er-steps">
+{{Step|text=In Steam, right-click Erenshor and choose '''Manage''', then '''Browse local files'''.|see=This opens the game folder, with <code>Erenshor.exe</code> in it.}}
+{{Step|text=Download [https://thunderstore.io/c/erenshor/p/BepInEx/BepInExPack/ BepInExPack] with '''Manual Download''' and unpack it. Open the folder <code>BepInExPack</code> inside and move everything in it into the game folder.}}
+{{Step|text=In the game folder, open <code>BepInEx\config\BepInEx.cfg</code> with Notepad. Change <code>HideManagerGameObject <nowiki>=</nowiki> false</code> to <code>HideManagerGameObject <nowiki>=</nowiki> true</code> and save.|see=Without this, Erenshor stops many mods right after it starts.}}
+{{Step|text=Open the folder <code>BepInEx</code>, create a new folder in it called <code>plugins</code> and put the <code>.dll</code> file of the mod there.}}
+{{Step|text=Start the game from Steam.|see=A window with text opens beside the game and lists the mods that were loaded. Leave it open while you play.}}
+</div>
+The game folder should look like this:
+<pre>
+Erenshor
+  BepInEx
+    config
+      BepInEx.cfg
+    core
+    plugins
+      your mod.dll
+  doorstop_config.ini
+  Erenshor.exe
+  winhttp.dll
+  and the other files of the game
+</pre>
+== If a mod doesn't work ==
+{| class="wikitable"
+! Problem !! What to do
+|-
+| The mod does nothing || Check that HideManagerGameObject is set to true, as in step 3. Otherwise the mod is probably older than version 0.8 of the game, which came out on 1 December 2026.
+|-
+| The game doesn't start || Take all mods out of the <code>plugins</code> folder, then add them back one at a time.
+|-
+| No mod loads on Linux or Steam Deck || Add this to the launch options of the game in Steam: <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
+|}
+For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord] and attach the file <code>BepInEx\LogOutput.log</code> from the game folder.
+[[Category:Guides]]
