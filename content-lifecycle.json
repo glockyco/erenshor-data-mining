@@ -481,6 +481,9 @@
     "Claiming the Reliquary": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Combat": {
+      "source": "Guide written from the combat code of build 27574246. Editors own its text."
+    },
     "Commands": {
       "source": "Reference written from the chat code of build 27574246. Editors own its text."
     },
