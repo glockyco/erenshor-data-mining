@@ -59,6 +59,31 @@
   padding-right: 1.7em;
 }
 
+/* Keys and commands. Every table on such a page has the same columns. */
+.mw-parser-output table.wikitable.er-keys {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.mw-parser-output table.wikitable.er-keys > * > tr > th:first-child {
+  width: 34%;
+}
+
+.er-keys code {
+  white-space: nowrap;
+}
+
+/* A folder and what is in it. */
+.mw-parser-output pre.er-tree {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.7em 1.6em 0.7em 1em;
+  border: 0;
+  border-left: 3px solid var(--er-rule);
+  background: var(--er-head);
+}
+
 /* Searchable catalogues are dense and have many columns. */
 .mw-parser-output table.wikitable.dataTable {
   margin: 0;
@@ -491,8 +516,16 @@
   text-align: center;
 }
 
+.er-steps > .er-step:last-child {
+  padding-bottom: 0;
+}
+
 .er-step-text > :first-child {
   margin-top: 0;
+}
+
+.er-step-text > :last-child {
+  margin-bottom: 0;
 }
 
 .er-shot {
@@ -500,6 +533,7 @@
 }
 
 .er-shot img {
+  box-sizing: border-box;
   width: 100%;
   height: auto;
   border: 1px solid var(--er-rule-soft);

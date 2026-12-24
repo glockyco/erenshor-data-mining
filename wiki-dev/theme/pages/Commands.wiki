@@ -1,7 +1,7 @@
 {{Page links|Chat|Your party|Shouts|Whispers|SimPlayers|Your character|Settings|back=Player Guide}}
-Press Enter to open the chat, type a command and press Enter again. What you type without a command is said out loud, and characters near you can answer.
+Press <code>Enter</code> to open the chat, type a command and press <code>Enter</code> again. What you type without a command is said out loud, and characters near you can answer.
 == Chat ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Command !! What it does
 |-
 | <code>/party</code> or <code>/p</code> || Talk to your party
@@ -16,10 +16,10 @@ Press Enter to open the chat, type a command and press Enter again. What you typ
 |-
 | <code>/ignore Name</code> || Stop whispers from a SimPlayer. Type it again to allow them. <code>/ignore</code> alone shows your list.
 |}
-The short forms change to the long ones while you type. To answer the last whisper, press R.
+The short forms change to the long ones while you type. To answer the last whisper, press <code>R</code>.
 == Your party ==
-Write <code>/party</code> and a message with one of these words. For example, <code>/party guard here please</code> works. You can also click most orders under Group Commands, or hold Shift and press 1 to 8 for the first eight buttons.
-{| class="wikitable"
+Write <code>/party</code> and a message with one of these words. For example, <code>/party guard here please</code> works. You can also click most orders under Group Commands, or hold <code>Shift</code> and press <code>1</code> to <code>8</code> for the first eight buttons.
+{| class="wikitable er-keys"
 ! Word !! Order
 |-
 | attack, atk, assist, fight, kill, inc || Attack your target
@@ -43,8 +43,8 @@ Write <code>/party</code> and a message with one of these words. For example, <c
 | loc, wru, where are you || Tell you where they are
 |}
 == Shouts ==
-Write <code>/shout</code> and one of these.
-{| class="wikitable"
+SimPlayers in your zone react to some shouts. Write <code>/shout</code> and one of these.
+{| class="wikitable er-keys"
 ! Shout !! What happens
 |-
 | LFG || Looks for party members in your zone. About one in five free SimPlayers within 2 levels of you comes.
@@ -64,8 +64,8 @@ Write <code>/shout</code> and one of these.
 | hello, ding, goodnight || Some SimPlayers answer.
 |}
 == Whispers ==
-Write <code>/w Name</code> and one of these.
-{| class="wikitable"
+A SimPlayer answers these wherever they are. Write <code>/w Name</code> and one of them.
+{| class="wikitable er-keys"
 ! Whisper !! What happens
 |-
 | group, party, xp, help || Asks them to join your party. They come if they are at most 3 levels above you.
@@ -86,8 +86,8 @@ Write <code>/w Name</code> and one of these.
 |}
 If you insult a SimPlayer, they block your whispers for about two minutes.
 == SimPlayers ==
-Target a SimPlayer first.
-{| class="wikitable"
+The first four commands work on the SimPlayer you have targeted.
+{| class="wikitable er-keys"
 ! Command !! What it does
 |-
 | <code>/friend</code> || Adds them as a friend or removes them
@@ -97,25 +97,22 @@ Target a SimPlayer first.
 | <code>/ascview</code> || Lists their [[Ascension Skills]]
 |-
 | <code>/specs</code> || Lists their [[Proficiencies]]
-|}
-{| class="wikitable"
-! Command !! What it lists
 |-
-| <code>/players</code> || Everyone in your zone
+| <code>/players</code> || Lists everyone in your zone
 |-
-| <code>/all players</code> || Everyone in the game, with level, class, guild and zone
+| <code>/all players</code> || Lists everyone in the game, with level, class, guild and zone
 |}
 == Your character ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Command !! What it does
 |-
 | <code>/ifind item</code> || Names an enemy that drops the item, with its level and zone
 |-
-| <code>/loc</code> || Your coordinates. X and Z are the position on the map, and Y is the height.
+| <code>/loc</code> || Shows your coordinates. X and Z are the position on the map, and Y is the height.
 |-
-| <code>/time</code> || The time in the game
+| <code>/time</code> || Shows the time in the game
 |-
-| <code>/keyring</code> || The keys on your keyring
+| <code>/keyring</code> || Lists the keys on your keyring
 |-
 | <code>/explock</code> || Stops you from gaining experience until you type it again
 |-
@@ -126,7 +123,7 @@ Target a SimPlayer first.
 | <code>/beardme</code>, <code>/shaveme</code> || Grow a beard or shave it off
 |}
 == Settings ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Command !! What it does
 |-
 | <code>/help</code> or <code>/h</code> || Opens the help window

@@ -24,7 +24,7 @@ To add another mod, repeat steps 2, 3 and 6. To play without mods, start the gam
 |-
 | The game doesn't start || Turn off all mods, then turn them on again one at a time.
 |-
-| Your character lost progress || Load a backup from the main menu. The game makes them by itself.
+| Your character lost progress || On the login screen, choose an older save from the list of backups. The game keeps one for each of the last 10 times you logged out.
 |}
 For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord] and attach the file <code>LogOutput.log</code>. To find it, click '''Settings''' in r2modman, then '''Browse''' next to the profile folder, and open the folder <code>BepInEx</code>.
 [[Category:Guides]]

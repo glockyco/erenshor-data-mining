@@ -2,7 +2,7 @@
 These are the keys the game starts with. To change them, press <code>O</code> and open the '''Keys''' tab. What you can type in the chat is on [[Commands]].
 
 == Move ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Key !! What it does
 |-
 | <code>W</code> <code>S</code> || Run forward, step back
@@ -13,16 +13,16 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |-
 | <code>Space</code> || Jump. In water, swim up.
 |-
-| <code>Num Lock</code> || Run without holding a key. W or S stops it.
+| <code>Num Lock</code> || Run without holding a key. <code>W</code> or <code>S</code> stops it.
 |-
 | <code>X</code> || Sit down or stand up
 |}
 
 == Target and fight ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Key !! What it does
 |-
-| <code>Tab</code> || Target the next enemy, starting with the nearest. Shift and Tab goes back.
+| <code>Tab</code> || Target the next enemy, starting with the nearest. <code>Shift</code> and <code>Tab</code> goes back.
 |-
 | <code>F1</code> || Target yourself
 |-
@@ -46,7 +46,7 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |}
 
 == Windows ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Key !! What it does
 |-
 | <code>Enter</code> or <code>/</code> || Open the chat
@@ -63,34 +63,34 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |}
 
 == Buttons at the top ==
-{| class="wikitable"
-! Button !! What it does !! Key
+{| class="wikitable er-keys"
+! Button or key !! What it does
 |-
-| [[File:Button Group Builder.png|32px|link=|alt=Handshake]] || Opens the Group Builder, where you [[Simulated Players#Invite them|invite SimPlayers]] ||
+| [[File:Button Group Builder.png|32px|link=|alt=Handshake]] || Opens the Group Builder, where you [[Simulated Players#Invite them|invite SimPlayers]]
 |-
-| [[File:Button World map.png|32px|link=|alt=Globe]] || Opens the world map ||
+| [[File:Button World map.png|32px|link=|alt=Globe]] || Opens the world map
 |-
-| [[File:Button Gamepad.png|32px|link=|alt=Triangle]] || Turns gamepad controls on or off ||
+| [[File:Button Gamepad.png|32px|link=|alt=Triangle]] || Turns gamepad controls on or off
 |-
-| [[File:Button Help.png|32px|link=|alt=Question mark]] || Opens the help window ||
+| [[File:Button Help.png|32px|link=|alt=Question mark]] || Opens the help window
 |-
-| [[File:Button Quest log.png|32px|link=|alt=Scroll and quill]] || Opens the quest log || <code>J</code>
+| [[File:Button Quest log.png|32px|link=|alt=Scroll and quill]] or <code>J</code> || Opens the quest log
 |-
-| [[File:Button Spells.png|32px|link=|alt=Eye]] || Opens your spells and skills || <code>B</code>
+| [[File:Button Spells.png|32px|link=|alt=Eye]] or <code>B</code> || Opens your spells and skills
 |-
-| [[File:Button Inventory.png|32px|link=|alt=Bag]] || Opens the inventory || <code>I</code>
+| [[File:Button Inventory.png|32px|link=|alt=Bag]] or <code>I</code> || Opens the inventory
 |-
-| [[File:Button Guild.png|32px|link=|alt=Tower]] || Opens the [[Guild|guild]] window || <code>G</code>
+| [[File:Button Guild.png|32px|link=|alt=Tower]] or <code>G</code> || Opens the [[Guild|guild]] window
 |-
-| [[File:Button Window lock.png|32px|link=|alt=Padlock]] || Lets you move the windows. Click it again to lock them. ||
+| [[File:Button Window lock.png|32px|link=|alt=Padlock]] || Lets you move the windows. Click it again to lock them.
 |-
-| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Opens the chat settings ||
+| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Opens the chat settings
 |-
-| [[File:Button Menu.png|32px|link=|alt=Door]] || Opens the menu || <code>Esc</code>
+| [[File:Button Menu.png|32px|link=|alt=Door]] or <code>Esc</code> || Opens the menu
 |}
 
 == Items ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Click !! What it does
 |-
 | Right-click || Use an item or read a book. In a loot window, take it.
@@ -105,7 +105,7 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |}
 
 == Mouse ==
-{| class="wikitable"
+{| class="wikitable er-keys"
 ! Button !! What it does
 |-
 | Left-click || Target
@@ -130,5 +130,5 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 == Change the controls ==
 Press <code>O</code> for the options. Click a key in the '''Keys''' tab and press the new one. In the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
 
-The modern camera follows the mouse without holding a button, and A and D step sideways. The middle button frees the mouse pointer. Type <code>/control</code> to switch to it and back.
+The modern camera follows the mouse without holding a button, and <code>A</code> and <code>D</code> step sideways. The middle button frees the mouse pointer. Type <code>/control</code> to switch to it and back.
 <div class="er-next">'''See also:''' [[Commands]], [[Simulated Players]]</div>

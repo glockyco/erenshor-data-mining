@@ -11,7 +11,7 @@ If you have Lunaris, step 2 replaces its file <code>winhttp.dll</code>. The two 
 {{Step|text=Start the game from Steam.|see=A window with text opens beside the game and lists the mods that were loaded. Leave it open while you play.}}
 </div>
 The game folder should look like this:
-<pre>
+<pre class="er-tree">
 Erenshor
   BepInEx
     config
