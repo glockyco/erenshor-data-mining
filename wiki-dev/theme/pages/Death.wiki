@@ -1,3 +1,4 @@
+{{Page links|The XP penalty|Where you wake up|back=Player Guide}}
 {{Lead|image=Wishing Well.png|alt=A stone wishing well|text=
 When you die, you and your party wake up at the [[Wishing Well]] you last bound to, with full health and no buffs. You keep your items, gold and experience.
 

@@ -1,10 +1,10 @@
-[[File:Group builder.png|thumb|right|230px|The group builder]]
+{{Page links|Find and invite|Keep them at your level|Give them gear|Set up the party|Pulling|Give orders|back=Player Guide}}
+[[File:Sample group builder.jpg|thumb|right|230px|The group builder]]
 '''SimPlayers''' are the computer-controlled players who share the world with you. You invite them to your party, trade with them and recruit them for your guild. A party is you and up to four of them.
-__TOC__
 == Find and invite ==
 Open the group builder, filter by class or by friends, select a name and click '''Invite'''. You can also whisper someone and ask them to join. They travel to your zone and then wait for the invitation.
 
-SimPlayers of any lower level will come. Those more than 3 levels above you refuse. If one says they're in a group that isn't going well, invite them again right away.
+The color of a name shows its level next to yours. White is within 3 levels, grey is lower and red is higher. Grey and white names will come. Red ones refuse. If one says they're in a group that isn't going well, invite them again right away.
 
 To remove someone from the party, click the X beside their name.
 == Keep them at your level ==

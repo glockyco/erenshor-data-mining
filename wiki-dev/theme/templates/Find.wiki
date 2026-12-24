@@ -1,0 +1,1 @@
+<includeonly><div class="er-find"><span>[[File:{{{image}}}|34px|link={{{link}}}|alt=]]</span><span>[[{{{link}}}|{{{name}}}]]{{#if:{{{sub|}}}|<small>{{{sub}}}</small>}}</span></div></includeonly><noinclude>One entry of a finder: a small picture, a linked name and where it belongs. Put them inside <code><nowiki><div class="er-finder"></nowiki></code>.</noinclude>

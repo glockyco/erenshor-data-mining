@@ -1,3 +1,4 @@
+{{Page links|Builds|Starting gear|Spells and skills|Notable Vendors|Ascension Skills|back=Classes}}
 {{Classes
 |title1=Paladin
 |image=Paladin.png
@@ -5,7 +6,7 @@
 |primary_stats=[[Stats|Strength]], [[Stats|Endurance]], [[Stats|Agility]]
 |secondary_stats=[[Stats|Dexterity]]
 }}
-'''Paladins''' wear heavy armor and fight in melee. With a shield they tank for the party, and with a two-handed weapon they deal damage. Both builds have healing spells and stuns.
+'''Paladins''' wear heavy armor and fight in melee. With a shield they tank for the party, and with a two-handed weapon they deal damage. Both builds have healing spells and stuns. Paladins are the easiest class to tank with, and deal less damage than other fighters in return.
 == Builds ==
 {{Entry|figure=yes|image=Block icon.png|name=Tank|sub=Shield|text={{AbilityLink|Lunar Madness}} and its later versions draw enemies to you. {{AbilityLink|Block}} stops hits from enemies in front of you. {{AbilityLink|Shield Bash}} deals damage and can trigger your shield's effect.|label1=Stats|row1=Health, armor class, Endurance and resists|label2=Gear|row2=[[Recommended Gear#Tank Paladin|Recommended tank gear]]}}
 {{Entry|figure=yes|image=Cleave icon.png|name=Damage|sub=Two-handed weapon|text={{AbilityLink|Cleave}} hits several enemies. {{AbilityLink|Stunning Strike}} deals high damage to one and stuns it. With a two-handed weapon, weapon skills like these deal 70% more damage.|label1=Stats|row1=Strength, Dexterity and [[Resonance]]|label2=Gear|row2=[[Recommended Gear#DPS Paladin|Recommended damage gear]]}}

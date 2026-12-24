@@ -3,9 +3,10 @@
  *
  * Every page loads this sheet. It styles the pieces that MediaWiki and older
  * templates already use (tables, contents, infoboxes) and the components that
- * articles place (entries, tiles, notes, quotes, tags). The quest page sets the
- * look: navy title bars, slate behind artwork, gold rules, pictures on the left
- * and actions on the right.
+ * articles place (entries, tiles, notes, quotes, tags). The character
+ * profiles, the illustrated zone pages and the quest pages set the look: a link
+ * bar under the title, a navy fact panel, slate behind artwork, gold rules,
+ * pictures on the left and quiet tables.
  *
  * Colours come from the wiki's theme variables. Add a value here only when no
  * variable fits, and never write one into a page or a template.
@@ -15,7 +16,9 @@
   --er-navy: var(--wiki-content-background-color--secondary);
   --er-navy-soft: rgba(var(--wiki-content-background-color--secondary--rgb), 0.28);
   --er-rule: var(--wiki-content-border-color);
-  --er-rule-soft: rgba(214, 190, 120, 0.2);
+  --er-rule-soft: #494636;
+  --er-head: rgba(255, 255, 255, 0.043);
+  --er-voice: #f7e7c2;
   --er-ground: #303f5f;
   --er-soft: #cbc5b6;
   --er-say: #16ec00;
@@ -30,15 +33,16 @@
 
 .mw-parser-output table.wikitable {
   margin: 0.8em 0 1.4em;
-  border: 1px solid var(--er-rule);
+  border: 0;
   border-collapse: collapse;
   background: transparent;
+  color: inherit;
   line-height: 1.45;
 }
 
 .mw-parser-output table.wikitable > * > tr > th,
 .mw-parser-output table.wikitable > * > tr > td {
-  padding: 0.38em 0.6em;
+  padding: 0.5em 0.6em;
   border: 0;
   border-bottom: 1px solid var(--er-rule-soft);
   vertical-align: middle;
@@ -46,7 +50,7 @@
 
 .mw-parser-output table.wikitable > * > tr > th {
   border-bottom-color: var(--er-rule);
-  background-color: var(--er-navy);
+  background-color: var(--er-head);
   text-align: left;
 }
 
@@ -68,10 +72,6 @@
 
 .mw-parser-output table.wikitable > * > tr > th[colspan] {
   text-align: center;
-}
-
-.mw-parser-output table.wikitable > * > tr:last-child > td {
-  border-bottom: 0;
 }
 
 .mw-parser-output table.wikitable > tbody > tr:hover > td {
@@ -131,8 +131,39 @@
 
 /* Infoboxes --------------------------------------------------------------- */
 
+/* Older infoboxes take the look of the fact panel on character profiles. */
+
 .mw-parser-output .portable-infobox {
+  border: 1px solid #947633;
+  background: #172531;
   box-shadow: none;
+  font-size: 0.94em;
+  line-height: 1.42;
+}
+
+.mw-parser-output .portable-infobox .pi-title,
+.mw-parser-output .portable-infobox .pi-header {
+  border: 0;
+  background: #153958;
+  text-align: center;
+}
+
+.mw-parser-output .portable-infobox .pi-image,
+.mw-parser-output .portable-infobox .pi-image-collection {
+  margin: 0;
+  border: 0;
+  background: radial-gradient(ellipse at center, #445167, #252f40);
+}
+
+.mw-parser-output .portable-infobox .pi-item.pi-data {
+  border-top: 1px solid #35414b;
+  border-bottom: 0;
+}
+
+.mw-parser-output .portable-infobox .pi-data-label {
+  padding-right: 0.3em;
+  color: #e0e5eb;
+  font-size: 0.93em;
 }
 
 .mw-parser-output table.infobox {
@@ -199,6 +230,15 @@
   height: 100%;
 }
 
+/* Pictures beside the text. */
+
+.mw-parser-output figure.mw-halign-right,
+.mw-parser-output .tright {
+  float: right;
+  clear: right;
+  margin: 0.3em 0 1em 1.6em;
+}
+
 /* Entries: one thing per row, such as a door, a place, a boss or a class ---- */
 
 .er-entry {
@@ -243,6 +283,11 @@
 .er-sub {
   color: var(--er-soft);
   font-size: var(--er-small);
+}
+
+.er-entry-head > .er-sub {
+  order: 3;
+  flex-basis: 100%;
 }
 
 .er-action {
@@ -339,10 +384,11 @@
 }
 
 .er-quote {
-  margin: 0.9em 0;
-  padding: 0.1em 0 0.1em 0.9em;
-  border-left: 3px solid var(--er-rule);
-  font-style: italic;
+  margin: 0.85em 0;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--er-rule);
+  color: var(--er-voice);
+  font: italic 1.08em / 1.4 var(--er-serif);
 }
 
 .er-quote p {
@@ -351,22 +397,58 @@
 
 .er-quote cite {
   display: block;
-  margin-top: 0.2em;
+  margin-top: 0.15em;
   color: var(--er-soft);
-  font: normal var(--er-small) / 1.5 sans-serif;
+  font: normal 0.8em / 1.5 sans-serif;
 }
 
-/* A compact index with several short lines side by side. */
+/* The link bar under the title: back to the list, the sections, the map. */
 
-.er-index {
-  margin: 0.8em 0 1.4em;
-  columns: 15em auto;
-  column-gap: 2em;
+.er-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 1.25em;
+  margin: 0 0 1.15em;
+  padding: 0.35em 0 0.75em;
+  border-bottom: 1px solid var(--er-rule);
+  font-size: 0.94em;
+  font-weight: bold;
 }
 
-.er-index > div {
-  padding: 0.2em 0;
-  break-inside: avoid;
+.er-nav > .er-nav-end {
+  margin-left: auto;
+}
+
+/* A finder: a small picture, a linked name and where it belongs. */
+
+.er-finder {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr));
+  gap: 0.15em 1.2em;
+  margin: 0.7em 0 1.5em;
+}
+
+.er-find {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 0.65em;
+  align-items: center;
+  padding: 0.35em 0;
+  border-bottom: 1px solid var(--er-rule-soft);
+  line-height: 1.3;
+}
+
+.er-find img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.er-find small {
+  display: block;
+  color: var(--er-soft);
 }
 
 /* Where to go after this page. */
@@ -379,6 +461,14 @@
 }
 
 @media (max-width: 719px) {
+  .er-nav > .er-nav-end {
+    margin-left: 0;
+  }
+
+  .er-finder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .er-entry:not(.er-entry--figure) {
     grid-template-columns: minmax(0, 1fr);
   }

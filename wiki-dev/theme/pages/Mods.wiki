@@ -1,0 +1,46 @@
+{{Page links|Where to find mods|Loaders|If a mod doesn't work|Co-op|History|back=Player Guide}}
+'''Mods''' for Erenshor are made by players. They add things like quest directions, damage meters or automatic looting. The game has no mod support of its own, so every mod needs a '''loader''', a small program that starts together with the game.
+
+{{Note|tag=December 2026|A lot is changing. The Erenshor Vault, the main site for mods, closes on 30 December 2026, and the author of the Lunaris loader has stopped developing it. Guides and videos from earlier in 2026 may not match what you find now.}}
+== Where to find mods ==
+{| class="wikitable"
+! Place !! What to know
+|-
+| [https://thunderstore.io/c/erenshor/ Thunderstore] || Many of its mods haven't been updated since 2025. Check the date of the last update against the date of the latest game patch.
+|-
+| GitHub || Most mod authors keep their mods there. Download from the '''Releases''' page of a mod. The green Code button gives you the source code, which the game can't load.
+|-
+| [https://discord.gg/DxqZc5Dc9q Discord] || Authors announce new mods and updates in the mod channels of the official server.
+|-
+| Erenshor Vault || Closes on 30 December 2026. Download what you want to keep before then.
+|}
+== Loaders ==
+There are two loaders, and you can only use one at a time. The page of each mod says which one it needs.
+
+* '''BepInEx''' is used for many Unity games. Mods from Thunderstore usually need it, and a mod manager can install both for you.
+* '''[https://github.com/MizukiBelhi/Lunaris Lunaris]''' was made for Erenshor and also loads most BepInEx mods. Its window for browsing mods gets its list from the Vault, so expect that list to stop working. Mods you add by hand still load.
+== If a mod doesn't work ==
+# Check that the mod is newer than the last game patch. Patches often break mods.
+# Check that the mod is for your loader. In Lunaris, also check that it's switched on in the mod window.
+# Remove all mods and start the game. If the problem is gone, add them back one at a time.
+
+Take your mods out before you report a bug in the game. The developer can't fix problems that mods cause.
+== Co-op ==
+Erenshor is a single-player game and has no co-op mode. A fan-made co-op mod existed from 2025 until November 2026. Its author has stopped developing it, and the downloads are gone.
+== History ==
+{| class="wikitable"
+! When !! What happened
+|-
+| June 2024 || The first Erenshor mods appear on Thunderstore, including automatic looting.
+|-
+| 2025 || After the Early Access release in April, players add a minimap, damage meters, item comparison and co-op. The game has since added its own minimap and item comparison.
+|-
+| March 2026 || The Erenshor Vault opens as a mod site only for Erenshor.
+|-
+| June 2026 || The Lunaris loader is released.
+|-
+| November 2026 || The author of Lunaris and the co-op mod stops developing mods.
+|-
+| December 2026 || The Vault stops taking uploads and announces that it closes on 30 December. Players are working on a replacement.
+|}
+[[Category:Guides]]

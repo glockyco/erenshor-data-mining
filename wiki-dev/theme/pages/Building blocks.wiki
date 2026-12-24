@@ -28,3 +28,13 @@ For comparing. Every table on the wiki looks like this without extra code.
 |-
 | [[Old Krakengard]] || 9 to 10 || [[Vitheo's Watch]]
 |}
+== Page links ==
+The bar under the title of a guide, in place of a contents box. Character profiles and zone pages have the same bar.
+{{Page links|Lead|Entry|Note|back=Zones|map=world}}
+== Find ==
+For looking something up by name.
+<div class="er-finder">
+{{Find|image=Ghostly Key.png|link=Keys and locked doors#Ghostly|name=Ghostly Key|sub=Island Tomb}}{{Find|image=Reliquary Key.png|link=Keys and locked doors#Reliquary|name=Reliquary Key|sub=Port Azure}}
+</div>
+== Characters and zones ==
+A character uses <code>Character profile</code> and a zone uses <code>Zone overview</code>, <code>Zone landmarks</code> and <code>Zone encounter</code>. [[The Abomination]] and [[Faerie's Brake]] are the examples to follow.

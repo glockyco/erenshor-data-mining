@@ -24,6 +24,7 @@ BOUNDS = {
     "Tutorial": (-230, -105, 272, 205),
     "Hidden": (-372, -215, 192, 134),
     "Glowmere": (400, -620, 1980, 743),
+    "Vitheo": (8, 10, 500, 502),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -38,6 +39,7 @@ ALT = {
     "Tutorial": "Island Tomb chambers and exits to the island",
     "Hidden": "Hidden Hills settlement, camps and paths",
     "Glowmere": "Glowmere Grotto shoreline and exits",
+    "Vitheo": "The road, the beach and the ruins on the coast of Vitheo's Watch",
 }
 
 
@@ -77,6 +79,7 @@ BOSS_STOPS = {
     "Tutorial": {"#Failed_Cremation", "#Mourning", "#Woe", "#Wyland"},
     "Hidden": {"#Gort", "#Bovo", "#Lance"},
     "Glowmere": {"#Oracle", "#Shipwright", "#Bilgerat", "#Ghostly_Captain"},
+    "Vitheo": {"#Old_Brackey", "#Sea_Giant_King", "#Sagan_Ilth"},
 }
 
 POINTS = {
@@ -200,6 +203,16 @@ POINTS = {
         ("The Bonepits", "zoneline:hidden:bonepits:-92.50:1.72:-140.20", "The Bonepits", ""),
         ("The Duskenlight Coast", "zoneline:hidden:duskenlight:282.93:18.27:-158.88", "The Duskenlight Coast", "up"),
         ("Faerie's Brake", "zoneline:hidden:brake:-110.38:1.76:69.28", "Faerie's Brake", ""),
+    ],
+    "Vitheo": [
+        ("Urland Garry", "character:urland garry", "#Urland_Garry", ""),
+        ("Saya Seawatcher", "character:saya seawatcher", "#Saya_Seawatcher", ""),
+        ("Yarren Mathers", "character:yarren mathers", "#Yarren_Mathers", ""),
+        ("Old Brackey", "character:old bracky", "#Old_Brackey", ""),
+        ("The Lost Sea Giant King", "character:lost sea giant king", "#Sea_Giant_King", ""),
+        ("Sagan Ilth", "character:sagan ilth", "#Sagan_Ilth", ""),
+        ("Faerie's Brake", "zoneline:vitheo:brake:51.19:44.16:73.32", "Faerie's Brake", ""),
+        ("Old Krakengard", "zoneline:vitheo:krakengard:247.45:38.30:49.85", "Old Krakengard", ""),
     ],
     "Glowmere": [
         ("Ghostly Oracle", "character:ghostly oracle", "#Oracle", ""),

@@ -1,21 +1,16 @@
-{{Character
+__NOTOC__
+<div class="cp-profile">
+{{Character profile
 |name=Old Brackey
 |stablekey=character:old bracky
 |render=Old Brackey render.png
 |screenshot=Old Brackey screenshot.png
-|imagekind=
-|imagecaption=
 |type=Boss
 |faction={{FactionLink|stablekey=faction:evil}}
-|factionChange=
 |zones={{ZoneLink|stablekey=zone:vitheo}}
 |coordinates=443.5 x 5.9 x 279.9
-|location=
 |spawnchance=79%
-|spawntype=
 |respawn=2 minutes
-|guaranteeddrops=
-|droprates={{ItemLink|stablekey=item:gen - seaglass}} (92.4%)<br>{{ItemLink|stablekey=item:wrist - 11 - hollowed crustacean leg}} (69.9%)<br>{{ItemLink|stablekey=item:wand - 12 - eyestalk wand}} (39.9%)
 |level=12
 |levelmodmin=0
 |levelmodmax=0
@@ -36,12 +31,49 @@
 |poison=6-14
 |elemental=6-14
 |void=6-14
-|spells=
+|role=Boss
+|sections=Location;Combat;Drops
+|illustrated=yes
+|position=X 443, Z 280
+|encounterlevels=11–13
+|terrain=Erenshor Vitheo north-up terrain.jpg
+|x=53.4841
+|y=89.1985
+|zoneentry=Vitheo's Watch#Old_Brackey
 }}
-'''Old Brackey''' is a level 12 boss on the beach of [[Vitheo's Watch]]. He looks like the other crocs there but is much larger, and you can see him from the top of the cliff. He attacks low-level players who come close.
-== Fighting him ==
-He has no spells or abilities, only physical attacks. Clear the crocs around him first so they don't join the fight.
+<div class="cp-lead">
+'''Old Brackey''' is the largest crocodile on the beach of [[Vitheo's Watch]]. You can see him from the cliffs above.
+</div>
+<div class="cp-body">
+== Location ==
+Go down to the sand south of [[Saya Seawatcher]]'s shop. Old Brackey is among the [[A Brackish Croc|Brackish Crocs]] in the middle of the beach.
 
-He appears in the middle of the beach about four times in five. Otherwise an ordinary croc stands there. Kill it and wait two minutes for the next spawn.
-<div class="er-next">'''Also in this zone:''' [[The Lost Sea Giant King]] and [[Sagan Ilth]].</div>
-[[Category:Enemies]][[Category:Bosses]]
+<div class="cp-scene">[[File:Sample Vitheo Brackey.jpg|1600px|alt=Old Brackey with his jaws open on the white sand]]<small>[[Vitheo's Watch#Old_Brackey|The beach]]</small></div>
+
+He takes the spot about four times in five. If a Brackish Croc is there instead, kill it and wait for the next one.
+
+== Combat ==
+Old Brackey only bites and has no spells. The crocs around him are level 8 and 9 and join in, so clear them first and pull him back onto the empty sand.
+</div>
+<div class="cp-loot">
+== Drops ==
+Chance of at least one drop per kill.
+{| class="wikitable sortable cp-rates"
+! Item !! Chance
+|- data-group="92.4"
+| <div class="cp-item">{{ItemLink|stablekey=item:gen - seaglass}}</div>
+| data-sort-value="92.4" | 92.4%
+|- data-group="69.9"
+| <div class="cp-item">{{ItemLink|stablekey=item:wrist - 11 - hollowed crustacean leg}}</div>
+| data-sort-value="69.9" | 69.9%
+|- data-group="39.9"
+| <div class="cp-item">{{ItemLink|stablekey=item:wand - 12 - eyestalk wand}}</div>
+| data-sort-value="39.9" | 39.9%
+|}
+</div>
+
+<div class="cp-bottom">[[Enemies]] · [[Zones]] · [[Quests]]</div>
+</div>
+[[Category:Bosses]]
+[[Category:Enemies]]
+[[Category:Vitheo's Watch]]

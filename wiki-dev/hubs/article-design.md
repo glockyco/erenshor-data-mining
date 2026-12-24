@@ -9,8 +9,15 @@ Start with the questions a reader brings to the page. A letter should be comfort
 | Owner | What readers see | Rule |
 | --- | --- | --- |
 | Wiki skin | Title, section headings and rules, body type, links and category footer | Inherit the skin. Avoid inline font, background and link overrides. |
+| Theme | Tables, contents, older infoboxes, and the parts of guides: link bar, lead, entry, tile, quote, note and finder | Draft in [theme](../theme). It carries the look of character profiles and illustrated zone pages to every other page. Characters and zones use their own templates. |
 | Article | Parent link and local jumps, facts beside prose, sources and walkthroughs | Use one fact panel. Keep ordinary sections on the page background. Put the parent first, map last. Retain the native Directory link when the existing template supplies it. |
 | Game | Item and spell tooltips, dialogue keywords, rarity, encounter markers | Preserve recognizable cues. Pair colour with text, shape or a label. Keep an effect next to the item. Use left alignment for long letters. |
+
+## Sources
+
+Take levels, chances, formulas and rules from the current game code and data, because they change with patches. Use talk with the developer and players for what the code can't tell: why a rule exists, how a fight or a zone feels, what confuses people. State such a reason as fact only if the current game still works that way, and never name a private channel.
+
+Use the game's own words for commands and windows, such as Consider and Group Builder.
 
 ## Shared visual choices
 

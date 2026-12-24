@@ -1,18 +1,65 @@
-{{Directory link|zones}}
-{{Lead|image=Sample Vitheo coast.jpg|alt=A road through green cliffs down to a white beach|text=
-'''Vitheo's Watch''' is a coastal zone between [[Faerie's Brake]] and the dungeon [[Old Krakengard]]. Most enemies are level 4 to 9.
-
-{{Said|1=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!|2=[[Urland Garry]]}}
-<div class="er-rows"><div><b>Leads to</b><span>[[Faerie's Brake]], [[Old Krakengard]]</span></div><div><b>Respawn</b><span>[[Wishing Well]] at [[Saya Seawatcher]]'s cabin</span></div><div><b>Map</b><span>[https://erenshor.compendiums.org/map?sel=zone%3AVitheo Interactive map]</span></div></div>}}
-== Places ==
-{{Entry|image=Sample Vitheo road.jpg|alt=A cabin beside a cobbled road between pines|name=The road|map=zone%3AVitheo|text=[[Urland Garry]] stands near the entrance from Faerie's Brake. Farther in, [[Saya Seawatcher]] runs a shop beside the [[Wishing Well]]. A camp of level 8 skeletons is close to the shop.}}
-{{Entry|image=Sample Vitheo beach.jpg|alt=Crocodiles on a white beach|name=The beach|map=zone%3AVitheo|text=Level 8 and 9 crocs cover the sand, and [[Old Brackey]] roams the middle. [[Yarren Mathers]] camps here at night.|label1=Quest|row1=[[The Mathers' Demise]]}}
-{{Entry|image=Sample Vitheo ruins.jpg|alt=Blue ghostly giants among broken stone blocks|name=The ruins|map=zone%3AVitheo|text=Ghosts of sea giants, level 8 and 11, stand around [[The Lost Sea Giant King]]. They sometimes drop the {{ItemLink|Aetheria}} that Saya trades for.|label1=Quest|row1=[[Aetheria for Saya Seawatcher]]}}
-{{Entry|image=Sample Vitheo tents.jpg|alt=Two yellow and purple tents on paving stones|name=The Molorai camp|map=zone%3AVitheo|text=Molorai soldiers, level 9, hold the area around the entrance to [[Old Krakengard]]. [[Sagan Ilth]] is with them about one time in four.}}
-== Bosses ==
-<div class="er-tiles">
-{{Tile|figure=yes|image=Old Brackey render.png|name=[[Old Brackey]]|sub=Level 12, there 4 times in 5|text={{ItemLink|Eyestalk Wand}}}}
-{{Tile|figure=yes|image=The Lost Sea Giant King render.png|name=[[The Lost Sea Giant King]]|sub=Level 12, there 4 times in 5|text={{ItemLink|Ring of the Sea Giant King}}}}
-{{Tile|figure=yes|image=Sagan Ilth render.png|name=[[Sagan Ilth]]|sub=Level 11, there 1 time in 4|text={{ItemLink|Arcanist Cap}}}}
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Vitheo
+|alt=A road through green cliffs down to a white beach
+|summary='''Vitheo's Watch''' is the coast south of [[Faerie's Brake]]. The road runs from the cliffs down to a white beach full of crocodiles, past ruins where the ghosts of sea giants stand. In the west, tents surround the gate of [[Old Krakengard]].
+|context=[[Urland Garry]] lives by the road and wouldn't go any farther. [[Saya Seawatcher]] does, and sells food to the [[Molorai Militia Warrior|Molorai soldiers]] in the fort.
+|quote=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!
+|speaker=[[Urland Garry]]
+|map=Coast map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Vitheo}}
 </div>
-<div class="er-next">'''Next:''' [[Old Krakengard]], where most enemies are level 9 to 10, or other zones in [[Where to go next]].</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Urland_Garry">[[File:Sample Vitheo Urland.jpg|480px|alt=Urland in front of his log cabin]]<div>
+<div class="zg-name">'''[[Urland Garry]]'''<small>{{Coords|character:urland garry}}</small></div>
+<p>Urland's log cabin is the first house on the road from Faerie's Brake. Ask him what's out there before you go on.</p>
+</div></div>
+<div id="Saya_Seawatcher">[[File:Sample Vitheo Saya.jpg|480px|alt=Saya in front of a striped tent and a stone house]]<div>
+<div class="zg-name">'''[[Saya Seawatcher]]'''<small>{{Coords|character:saya seawatcher}}</small></div>
+<p>Saya sells her goods from a striped tent beside the [[Wishing Well]]. She trades for {{ItemLink|Aetheria}} from the giants' ghosts.</p>
+</div></div>
+<div id="Yarren_Mathers">[[File:Erenshor Vitheo - Yarren by the tent 5.jpg|480px|alt=Yarren beside a blue tent at dawn]]<div>
+<div class="zg-name">'''[[Yarren Mathers]]'''<small>{{Coords|character:yarren mathers}}</small></div>
+<p>Yarren camps on the beach from 11 PM and leaves at 7 AM. [[The Mathers' Demise]] ends at his tent.</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Vitheo|id=Old_Brackey|name=Old Brackey|key=character:old bracky|image=Sample Vitheo Brackey.jpg|alt=A huge crocodile on a white beach|text=The biggest crocodile on the beach. He can drop the {{ItemLink|Eyestalk Wand}}.}}
+{{Zone encounter|scene=Vitheo|id=Sea_Giant_King|name=The Lost Sea Giant King|key=character:lost sea giant king|image=Sample Vitheo King.jpg|alt=A blue ghostly giant among broken stones|text=The king stands among his ghosts in the ruins on the cape. He can drop the {{ItemLink|Ring of the Sea Giant King}}.}}
+{{Zone encounter|scene=Vitheo|id=Sagan_Ilth|name=Sagan Ilth|key=character:sagan ilth|image=Sample Vitheo Ilth.jpg|alt=Yellow and purple tents on paving stones|text=Sagan is with the soldiers outside Old Krakengard about one time in four. He can drop the {{ItemLink|Arcanist Cap}}.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>On the road</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Skeleton Soldier}}
+{{Zone inhabitant|A Skeleton Captain}}
+{{Zone inhabitant|A Young Wolf}}
+{{Zone inhabitant|A Grass Spider}}
+{{Zone inhabitant|A Mature Grass Spider}}
+</div>
+<h3>On the coast</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brackish Croc}}
+{{Zone inhabitant|A Lost Sea Giant}}
+{{Zone inhabitant|Molorai Militia Arcanist}}
+{{Zone inhabitant|Molorai Militia Druid}}
+{{Zone inhabitant|Molorai Militia Warrior}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[Aetheria for Saya Seawatcher]] starts at Saya's shop.
+* [[The Mathers' Demise]] brings you to Yarren's tent at night and returns there for parts two and three.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Vitheo}}
+[[Category:Vitheo's Watch]]
