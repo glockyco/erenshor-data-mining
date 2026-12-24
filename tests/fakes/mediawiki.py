@@ -102,6 +102,7 @@ class MediaWikiFake:
     linking_pages: dict[str, tuple[str, ...]] = field(default_factory=dict)
     wanted_pages: tuple[str, ...] = ()
     direct_media: dict[str, bytes] = field(default_factory=dict)
+    module_css: dict[str, str] = field(default_factory=dict)
     parse_overrides: dict[tuple[str, str | None], MediaWikiParse] = field(default_factory=dict)
     login_calls: int = 0
     closed: bool = False
@@ -330,6 +331,9 @@ class MediaWikiFake:
 
     def media_file_by_path(self, path: str) -> bytes | None:
         return self.direct_media.get(path)
+
+    def module_styles(self, module: str) -> str | None:
+        return self.module_css.get(module)
 
     # --- File listing ---
 

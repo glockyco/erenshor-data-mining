@@ -126,23 +126,26 @@ and `wiki-dev/images/`. It prints unified diffs for interface page changes
 against any existing local mirror before overwriting. It downloads fixed skin
 assets such as `Site-logo.png` plus image assets referenced by synced CSS so
 `/images/...` URLs resolve locally.
-The committed `wiki-dev/interface/theme-shim.css` and
-`wiki-dev/interface/theme-shim.js` files are authored local glue. The CSS
-provides fallback wiki.gg/platform custom properties and local compatibility
-for live platform ResourceLoader styles that are not installed in the dev
-container, including `ext.PortableInfobox.styles`. The JavaScript adds the
-same dark-theme and wiki.gg Vector classes that live pages use. Import prepends
+It also mirrors the stylesheets that wiki.gg itself supplies, such as its skin
+and infobox styles, under `wiki-dev/interface/platform/`. The local wiki loads
+each file in place of the ResourceLoader module of the same name, so local pages
+use the live styles in the live order. Run the command with `--dry-run` to see
+whether the mirror is out of date, and restart the MediaWiki container after a
+sync.
+The committed `wiki-dev/interface/theme-shim.css` holds only deliberate local
+differences. Fix a style difference by syncing, never by copying a live rule
+into it. `theme-shim.js` adds the same dark-theme and wiki.gg Vector classes
+that live pages use. Import prepends
 these shims to `MediaWiki:Common.css` and `MediaWiki:Common.js`; sync never
 overwrites them.
 
 Compose mounts `interface/skin-legacy.mustache` over the Vector 1.43 legacy
 template. It puts navigation before the article so the floated panel and
 flexible content row share the available width as they do on wiki.gg. Compare
-the template with upstream Vector when upgrading MediaWiki. The theme shim
-reserves empty banner and rail space for anonymous article previews without
-loading ads. The main page has banners only. Category pages and the Armory
-and Catalog category drafts use the full content column. The local account
-links, branding and empty ad slots approximate the hosted platform.
+the template with upstream Vector when upgrading MediaWiki. It keeps wiki.gg's
+empty ad slots, so articles have their live width. The live wiki shows the same
+dashed boxes until an ad loads. The main page has banners only. Category pages and the Armory
+and Catalog category drafts use the full content column.
 Run `tests/system/wiki/test_wiki_item_tooltip_layout.py` against wiki-dev
 to check the article edges at the mobile, sidebar and rail breakpoints.
 

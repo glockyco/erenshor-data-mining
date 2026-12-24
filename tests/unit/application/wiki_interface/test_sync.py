@@ -7,6 +7,7 @@ import pytest
 from tests.fakes.mediawiki import MediaWikiFake
 
 from erenshor.application.wiki_interface.sync import (
+    PLATFORM_STYLE_MODULES,
     MediaWikiInterfaceClient,
     MediaWikiInterfacePage,
     MissingInterfacePageError,
@@ -32,6 +33,13 @@ def fixed_interface_pages(extra: dict[str, str]) -> dict[str, str]:
     }
     pages.update(extra)
     return pages
+
+
+def live_wiki(extra: dict[str, str]) -> MediaWikiFake:
+    client = MediaWikiFake(module_css=dict.fromkeys(PLATFORM_STYLE_MODULES, "a { color: red; }\n"))
+    for title, text in fixed_interface_pages(extra).items():
+        client.put_page(title, text)
+    return client
 
 
 def test_interface_adapter_borrows_one_requestor_for_api_and_media() -> None:
@@ -72,8 +80,7 @@ def test_gadget_source_titles_reads_definition_sources() -> None:
 
 
 def test_sync_fetches_fixed_pages_and_referenced_gadget_sources(tmp_path: Path) -> None:
-    client = MediaWikiFake()
-    for title, text in fixed_interface_pages(
+    client = live_wiki(
         {
             "MediaWiki:Common.css": "body { color: white; }\n",
             "MediaWiki:Vector.css": "#mw-page-base { background: black; }\n",
@@ -84,8 +91,7 @@ def test_sync_fetches_fixed_pages_and_referenced_gadget_sources(tmp_path: Path) 
             "MediaWiki:Gadget-datatables.js": "window.datatables = true;\n",
             "MediaWiki:Gadget-datatables.css": ".datatable { width: 100%; }\n",
         }
-    ).items():
-        client.put_page(title, text)
+    )
 
     result = sync_interface_pages(client=client, output_root=tmp_path, dry_run=False)
 
@@ -109,14 +115,12 @@ def test_sync_fetches_fixed_pages_and_referenced_gadget_sources(tmp_path: Path) 
 
 
 def test_sync_mirrors_css_referenced_wiki_image_assets(tmp_path: Path) -> None:
-    client = MediaWikiFake()
-    for title, text in fixed_interface_pages(
+    client = live_wiki(
         {
             "MediaWiki:Common.css": ".box { background: url(/images/8/80/Site-background.jpg); }\n",
             "MediaWiki:Vector.css": ".border { border-image-source: url('images/d/d8/Tooltip_border_top.png'); }\n",
         }
-    ).items():
-        client.put_page(title, text)
+    )
     for title, data in {
         "File:Site-logo.png": b"site-logo",
         "File:Site-favicon.ico": b"site-favicon",
@@ -139,9 +143,7 @@ def test_sync_mirrors_css_referenced_wiki_image_assets(tmp_path: Path) -> None:
 
 
 def test_sync_mirrors_fixed_live_skin_assets(tmp_path: Path) -> None:
-    client = MediaWikiFake()
-    for title, text in fixed_interface_pages({}).items():
-        client.put_page(title, text)
+    client = live_wiki({})
     client.direct_media = {
         "/images/Site-logo.png": b"site-logo",
         "/images/Site-favicon.ico": b"site-favicon",
@@ -161,13 +163,11 @@ def test_sync_mirrors_fixed_live_skin_assets(tmp_path: Path) -> None:
 
 
 def test_sync_reports_unresolvable_live_css_assets_without_blocking(tmp_path: Path) -> None:
-    client = MediaWikiFake()
-    for title, text in fixed_interface_pages(
+    client = live_wiki(
         {
             "MediaWiki:Common.css": ".box { background: url(/images/e/e0/MP_banner.jpg); }\n",
         }
-    ).items():
-        client.put_page(title, text)
+    )
     for title, data in {
         "File:Site-logo.png": b"site-logo",
         "File:Site-favicon.ico": b"site-favicon",
@@ -186,9 +186,7 @@ def test_sync_reports_diff_before_overwriting_existing_snapshot(tmp_path: Path) 
     snapshot = tmp_path / "MediaWiki" / "Common.css"
     snapshot.parent.mkdir(parents=True)
     snapshot.write_text("body { color: red; }\n", encoding="utf-8")
-    client = MediaWikiFake()
-    for title, text in fixed_interface_pages({"MediaWiki:Common.css": "body { color: white; }\n"}).items():
-        client.put_page(title, text)
+    client = live_wiki({"MediaWiki:Common.css": "body { color: white; }\n"})
 
     result = sync_interface_pages(client=client, output_root=tmp_path, dry_run=False)
 
@@ -203,9 +201,7 @@ def test_sync_dry_run_does_not_overwrite_existing_snapshot(tmp_path: Path) -> No
     snapshot = tmp_path / "MediaWiki" / "Common.css"
     snapshot.parent.mkdir(parents=True)
     snapshot.write_text("body { color: red; }\n", encoding="utf-8")
-    client = MediaWikiFake()
-    for title, text in fixed_interface_pages({"MediaWiki:Common.css": "body { color: white; }\n"}).items():
-        client.put_page(title, text)
+    client = live_wiki({"MediaWiki:Common.css": "body { color: white; }\n"})
 
     result = sync_interface_pages(client=client, output_root=tmp_path, dry_run=True)
 
@@ -225,3 +221,47 @@ def test_sync_fails_loudly_on_missing_interface_page(tmp_path: Path) -> None:
 
     with pytest.raises(MissingInterfacePageError, match=r"MediaWiki:Vector\.css"):
         sync_interface_pages(client=client, output_root=tmp_path, dry_run=False)
+
+
+def test_sync_mirrors_platform_styles_with_local_image_paths(tmp_path: Path) -> None:
+    client = live_wiki({})
+    client.module_css["skins.vector.styles.legacy"] = (
+        "a { background: url(/mw-1.43/skins/Vector/a.svg?1); }\nb { background: url('/images/Site-logo.png'); }\n"
+    )
+
+    result = sync_interface_pages(client=client, output_root=tmp_path, dry_run=False)
+
+    assert {path.stem for path in (tmp_path / "platform").iterdir()} == set(PLATFORM_STYLE_MODULES)
+    assert (tmp_path / "platform" / "skins.vector.styles.legacy.css").read_text(encoding="utf-8") == (
+        "a { background: url(/skins/Vector/a.svg?1); }\nb { background: url('/images/Site-logo.png'); }\n"
+    )
+    assert len(result.changed_styles) == len(PLATFORM_STYLE_MODULES)
+    assert sync_interface_pages(client=client, output_root=tmp_path, dry_run=True).changed_styles == []
+
+
+def test_sync_fails_when_live_serves_no_styles_for_a_module(tmp_path: Path) -> None:
+    client = live_wiki({})
+    del client.module_css["ext.PortableInfobox.styles"]
+
+    with pytest.raises(MissingInterfacePageError, match=r"ext\.PortableInfobox\.styles"):
+        sync_interface_pages(client=client, output_root=tmp_path, dry_run=False)
+
+    assert not (tmp_path / "MediaWiki").exists()
+
+
+@pytest.mark.parametrize(
+    ("status", "content_type", "body", "expected"),
+    [
+        (200, "text/css; charset=utf-8", b"a { color: red; }", "a { color: red; }"),
+        (200, "text/css; charset=utf-8", b"/* Problematic modules */", None),
+        (403, "text/html", b"<p>{</p>", None),
+    ],
+)
+def test_module_styles_rejects_answers_without_a_stylesheet(
+    status: int, content_type: str, body: bytes, expected: str | None
+) -> None:
+    requestor = MagicMock(spec=MediaWikiRequestor)
+    requestor.api_url = "https://erenshor.wiki.gg/api.php"
+    requestor.download.return_value = MediaWikiDownload(status, content_type, body)
+
+    assert MediaWikiInterfaceClient(requestor).module_styles("some.module") == expected

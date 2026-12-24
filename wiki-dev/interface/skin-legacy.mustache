@@ -1,8 +1,22 @@
 {{! Based on MediaWiki Vector REL1_43 skin-legacy.mustache (GPL-2.0-or-later).
     Local wiki.gg layout only. Keep the original Vector menu and article partials. }}
 <header id="wgg-netbar" class="noprint">
-	<a href="https://wiki.gg/">wiki.gg</a>
-	<div class="wgg-netbar__user-links">{{#data-portlets}}{{>LegacyUserLinks}}{{/data-portlets}}</div>
+	<div class="wgg-netbar__left">
+		<div class="wgg-netbar__logo"><a href="/" aria-label="wiki.gg"><img height="25" alt="wiki.gg logo" src="https://commons.wiki.gg/images/Network_header_logo.svg"></a></div>
+		<a class="wgg-netbar__deals-link" href="https://www.indiedeals.gg" title="Indie game deals">
+			<img class="wgg-netbar__deals-link__icon" src="https://commons.wiki.gg/images/Network_indiedeals_logo.png" alt="">
+			<span class="wgg-netbar__deals-link__label">Indie game deals</span>
+		</a>
+	</div>
+	<nav class="wgg-netbar__user-links" aria-label="Personal tools">
+		{{#data-portlets}}{{#data-personal}}
+		<div id="p-personal" class="mw-portlet mw-portlet-personal"><ul>{{{html-items}}}</ul></div>
+		<div id="wgg-user-menu-overflow" class="wgg-netbar__dropdown wgg-netbar__mobile-only">
+			<input type="checkbox" id="wgg-user-menu-overflow-checkbox" role="button" aria-haspopup="true" aria-labelledby="wgg-user-menu-overflow-label">
+			<label id="wgg-user-menu-overflow-label" for="wgg-user-menu-overflow-checkbox" class="wgg-netbar__icon-button"><span class="wgg-netbar-icon wgg-netbar-icon--overflow"></span><span>Toggle personal tools menu</span></label>
+		</div>
+		{{/data-personal}}{{/data-portlets}}
+	</nav>
 </header>
 <div id="mw-page-base" class="noprint"></div>
 <div id="mw-head-base" class="noprint"></div>
@@ -18,7 +32,17 @@
 			<div id="right-navigation">
 				{{#data-views}}{{>LegacyMenu}}{{/data-views}}
 				{{#data-actions}}{{>LegacyMenu}}{{/data-actions}}
-				{{#data-search-box}}{{>LegacySearchBox}}{{/data-search-box}}
+				{{#data-search-box}}
+				<div id="p-search" role="search" class="vector-search-box-vue vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box"><div class="vector-typeahead-search-container"><div class="vector-typeahead-search-wrapper"><div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail">
+					<form action="{{form-action}}" id="searchform" class="vector-search-box-form cdx-typeahead-search__form">
+						<div id="simpleSearch" class="vector-search-box-inner cdx-search-input cdx-search-input--has-end-button cdx-typeahead-search__input" data-search-loc="header-navigation">
+							<div class="cdx-search-input__input-wrapper"><div class="cdx-text-input"><input class="vector-search-box-input cdx-text-input__input mw-searchInput" type="search" name="search" placeholder="Search Erenshor Wiki" aria-label="Search Erenshor Wiki" autocapitalize="sentences" spellcheck="false" accesskey="f" id="searchInput" autocomplete="off"></div></div>
+							<input type="hidden" name="title" value="{{page-title}}">
+							<button class="cdx-button cdx-search-input__end-button">Search</button>
+						</div>
+					</form>
+				</div></div></div></div>
+				{{/data-search-box}}
 			</div>
 			{{/data-portlets}}
 		</div>
@@ -48,7 +72,12 @@
 					{{{html-categories}}}
 				</div>
 			</main>
-			<aside id="wikigg-sl-rail" aria-hidden="true"></aside>
+			<aside id="wikigg-sl-rail" aria-hidden="true">
+				<div class="wikigg-showcase__unit wikigg-showcase__reserved--mhp"></div>
+				<div class="wikigg-showcase__unit wikigg-showcase__reserved--mrec"></div>
+				<div class="wikigg-showcase__unit wikigg-showcase__reserved--mrec"></div>
+				<div class="wikigg-showcase__unit wikigg-showcase__reserved--mrec"></div>
+			</aside>
 		</div>
 		<aside id="wikigg-sl-footer" aria-hidden="true"><div class="wikigg-showcase__unit wikigg-showcase__reserved--lb"></div></aside>
 	</div>

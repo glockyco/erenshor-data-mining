@@ -26,6 +26,8 @@ if [[ "${WIKI_RUNTIME_MOUNT_TYPE:-bind}" == "bind" ]]; then
   mkdir -p "${WIKI_RUNTIME_MOUNT_SOURCE:-./runtime}"
 fi
 
+mkdir -p ./interface/platform
+
 compose up -d --build
 
 if compose exec -T mediawiki test -f /workspace/wiki-dev-runtime/LocalSettings.php; then

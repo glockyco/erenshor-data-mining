@@ -373,28 +373,12 @@ def test_local_mediawiki_provisions_rel1_43_editor_extensions() -> None:
     assert "$wgVirtualRestConfig['modules']['parsoid']" not in settings
 
 
-def test_local_theme_shims_define_live_platform_variables() -> None:
-    theme_css = Path("wiki-dev/interface/theme-shim.css").read_text(encoding="utf-8")
+def test_local_wiki_loads_every_mirrored_platform_stylesheet() -> None:
+    settings = Path("wiki-dev/LocalSettings.extra.php").read_text(encoding="utf-8")
+    compose = Path("wiki-dev/compose.yml").read_text(encoding="utf-8")
     theme_js = Path("wiki-dev/interface/theme-shim.js").read_text(encoding="utf-8")
 
-    assert "--color-base: #ededed;" in theme_css
-    assert "--border-color-base: #866806;" in theme_css
-    assert "--background-color-interactive: #133759;" in theme_css
-    assert "--wiki-sidebar-heading-color: #ededed;" in theme_css
-    assert ".vector-menu-portal .vector-menu-heading-label" in theme_css
-    assert ".vector-menu-portal .vector-menu-content .mw-list-item a:visited" in theme_css
-    assert "color: var(--wiki-sidebar-link-color) !important;" in theme_css
-    assert "color: var(--wiki-sidebar-heading-color) !important;" in theme_css
-    assert ".portable-infobox .pi-data {" in theme_css
-    assert "display: flex;" in theme_css
-    assert ".portable-infobox .pi-title {" in theme_css
-    assert ".portable-infobox .pi-horizontal-group {" in theme_css
-    assert ".portable-infobox .pi-group {" in theme_css
-    assert "border-bottom-style: solid;" in theme_css
-    assert ".portable-infobox .pi-horizontal-group-item:not(:first-child)" in theme_css
-    assert "border-left-style: solid;" in theme_css
-    assert "background: none !important;" in theme_css
-    assert ":root.skin-theme-clientpref-night:not(.client-darkmode)" in theme_css
-    assert "--pi-background: rgba(11, 26, 44, 0.1);" in theme_css
+    assert "./interface/platform:/workspace/wiki-platform:ro" in compose
+    assert settings.count("glob( '/workspace/wiki-platform/*.css' )") == 2
     assert '"wgg-dom-version-1_43"' in theme_js
     assert '"skin--responsive"' in theme_js

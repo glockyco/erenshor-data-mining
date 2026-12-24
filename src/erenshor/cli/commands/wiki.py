@@ -1116,7 +1116,7 @@ def generate(
 @app.command("sync-interface")
 @require_preconditions(wiki_endpoint)
 def sync_interface(ctx: typer.Context) -> None:
-    """Sync live MediaWiki interface pages for local preview.
+    """Sync live MediaWiki interface pages and wiki.gg stylesheets for local preview.
 
     Writes the gitignored local mirror to wiki-dev/interface and CSS assets to wiki-dev/images.
     """
@@ -1155,7 +1155,8 @@ def sync_interface(ctx: typer.Context) -> None:
     changed_assets = [asset for asset in result.assets if asset.changed]
     console.print(
         f"Synced {len(result.pages)} MediaWiki interface pages to {output_root} "
-        f"({len(result.changed_pages)} changed) and {len(result.assets)} CSS assets to {image_root} "
+        f"({len(result.changed_pages)} changed), {len(result.styles)} platform stylesheets "
+        f"({len(result.changed_styles)} changed) and {len(result.assets)} CSS assets to {image_root} "
         f"({len(changed_assets)} changed)"
     )
 

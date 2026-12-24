@@ -85,6 +85,45 @@ $wgDefaultUserOptions['usecodemirror'] = 1;
 # column to ~198px at a 390px viewport and makes mobile preview meaningless.
 $wgVectorResponsive = true;
 
+# Use the live wiki's own platform stylesheets, mirrored by `erenshor wiki sync-interface`.
+# Each file replaces the module of the same name, or adds one that only wiki.gg has.
+$wgHooks['ResourceLoaderRegisterModules'][] = static function ( $resourceLoader ) {
+    foreach ( glob( '/workspace/wiki-platform/*.css' ) as $path ) {
+        $name = basename( $path, '.css' );
+        # The live toggle styles come with a script, which stays MediaWiki's own.
+        if ( $name === 'jquery.makeCollapsible' ) {
+            $name = 'erenshor.platform.makeCollapsible';
+        }
+        $resourceLoader->register( $name, [
+            'localBasePath' => '/workspace/wiki-platform',
+            'remoteBasePath' => '',
+            'styles' => [ basename( $path ) => [ 'media' => 'all' ] ],
+        ] );
+    }
+};
+$wgHooks['BeforePageDisplay'][] = static function ( $out ) {
+    foreach ( glob( '/workspace/wiki-platform/*.css' ) as $path ) {
+        $name = basename( $path, '.css' );
+        $out->addModuleStyles( $name === 'jquery.makeCollapsible' ? 'erenshor.platform.makeCollapsible' : $name );
+    }
+};
+
+# wiki.gg offers readers without an account a sign-up tab beside View source.
+$wgHooks['SkinTemplateNavigation::Universal'][] = static function ( $skin, &$links ) {
+    // The key is not "edit", because VisualEditor adds its own tab beside that one.
+    if ( !$skin->getTitle()->isMainPage() && $skin->getUser()->isAnon() && isset( $links['views']['viewsource'] ) ) {
+        $edit = [
+            'text' => 'Sign up to edit',
+            'href' => SpecialPage::getTitleFor( 'CreateAccount' )->getLocalURL(),
+            'class' => '',
+            'id' => 'ca-edit',
+        ];
+        $position = array_search( 'viewsource', array_keys( $links['views'] ) );
+        $links['views'] = array_slice( $links['views'], 0, $position, true ) + [ 'signup' => $edit ]
+            + array_slice( $links['views'], $position, null, true );
+    }
+};
+
 # Vector 1.43 registers the legacy skin separately from Vector 2022.
 # Set its native option after skin registration, before SkinFactory reads it.
 $wgHooks['SetupAfterCache'][] = static function () {

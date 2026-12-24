@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
+from urllib.parse import urlencode
 
 if TYPE_CHECKING:
     from erenshor.infrastructure.wiki.rate_limit import MediaWikiRequestor
@@ -30,6 +31,20 @@ FIXED_SKIN_ASSETS: tuple[str, ...] = (
     "/images/Site-favicon.ico",
 )
 
+# ResourceLoader modules whose styles wiki.gg supplies or changes. LocalSettings.extra.php
+# registers each mirrored file under the same name, so the cascade order equals live.
+PLATFORM_STYLE_MODULES: tuple[str, ...] = (
+    "ext.PortableInfobox.styles",
+    "ext.globalui.styles",
+    "ext.removeredlinks.styles",
+    "jquery.makeCollapsible",
+    "jquery.makeCollapsible.styles",
+    "skins.vector.styles.legacy",
+    "wgg.skins.vector.styles.search",
+)
+# The live wiki serves core and skin images below a versioned path that the local wiki lacks.
+PLATFORM_ASSET_PREFIX = re.compile(r"(?<=url\()(?P<quote>['\"]?)/mw-[0-9.]+/")
+
 GADGET_SOURCE_SUFFIXES = (".css", ".js", ".json", ".vue")
 CSS_IMAGE_URL_PATTERN = re.compile(r"url\((?P<quote>['\"]?)(?P<url>/?images/[^)'\"]+)(?P=quote)\)")
 
@@ -46,9 +61,12 @@ class InterfaceClient(Protocol):
     def media_file_by_path(self, path: str) -> bytes | None:
         """Return media file bytes by upload path, or None when the path is missing."""
 
+    def module_styles(self, module: str) -> str | None:
+        """Return the stylesheet of one ResourceLoader module, or None when it has none."""
+
 
 class MissingInterfacePageError(RuntimeError):
-    """Raised when a required live interface page is absent."""
+    """Raised when a required live interface page or stylesheet is absent."""
 
 
 @dataclass(frozen=True)
@@ -85,6 +103,7 @@ class InterfaceSyncResult:
     """Result of one interface sync pass."""
 
     pages: list[MediaWikiInterfacePage]
+    styles: list[MediaWikiInterfacePage]
     assets: list[MediaWikiInterfaceAsset]
     missing_assets: list[MissingInterfaceAsset]
 
@@ -92,6 +111,11 @@ class InterfaceSyncResult:
     def changed_pages(self) -> list[MediaWikiInterfacePage]:
         """Pages whose fetched content differs from the local mirror."""
         return [page for page in self.pages if page.changed]
+
+    @property
+    def changed_styles(self) -> list[MediaWikiInterfacePage]:
+        """Platform stylesheets whose fetched content differs from the local mirror."""
+        return [style for style in self.styles if style.changed]
 
 
 class MediaWikiInterfaceClient:
@@ -161,6 +185,16 @@ class MediaWikiInterfaceClient:
         """Return media file bytes by upload path, or None when the path is missing."""
         return self._download_image_url(f"{self._origin}/{path.removeprefix('/')}")
 
+    def module_styles(self, module: str) -> str | None:
+        """Return the stylesheet of one ResourceLoader module, or None when it has none."""
+        query = urlencode({"lang": "en", "modules": module, "only": "styles", "skin": "vector", "debug": "1"})
+        response = self._requestor.download(f"{self._origin}/load.php?{query}")
+        if response.status_code != 200 or not response.content_type.startswith("text/css"):
+            return None
+        css = response.content.decode("utf-8")
+        # ResourceLoader answers an unknown or failing module with a comment.
+        return css if "{" in css else None
+
     def _download_image_url(self, url: str) -> bytes | None:
         response = self._requestor.download(url)
         if response.status_code != 200:
@@ -214,18 +248,20 @@ def sync_interface_pages(
         if title == "MediaWiki:Gadgets-definition":
             titles.extend(gadget_source_titles(page.content))
 
+    styles = [_fetch_styles(client, output_root, module) for module in PLATFORM_STYLE_MODULES]
+
     asset_root = image_root if image_root is not None else output_root.parent / "images"
     assets, missing_assets = _fetch_assets(client, asset_root, pages)
 
     if not dry_run:
-        for page in pages:
+        for page in (*pages, *styles):
             page.path.parent.mkdir(parents=True, exist_ok=True)
             page.path.write_text(page.content, encoding="utf-8")
         for asset in assets:
             asset.path.parent.mkdir(parents=True, exist_ok=True)
             asset.path.write_bytes(asset.content)
 
-    return InterfaceSyncResult(pages=pages, assets=assets, missing_assets=missing_assets)
+    return InterfaceSyncResult(pages=pages, styles=styles, assets=assets, missing_assets=missing_assets)
 
 
 def _fetch_page(client: InterfaceClient, output_root: Path, title: str) -> MediaWikiInterfacePage:
@@ -240,6 +276,22 @@ def _fetch_page(client: InterfaceClient, output_root: Path, title: str) -> Media
         path=path,
         content=content,
         diff=diff,
+        changed=previous != content,
+    )
+
+
+def _fetch_styles(client: InterfaceClient, output_root: Path, module: str) -> MediaWikiInterfacePage:
+    css = client.module_styles(module)
+    if css is None:
+        raise MissingInterfacePageError(f"The live wiki serves no styles for {module}")
+    content = PLATFORM_ASSET_PREFIX.sub(r"\g<quote>/", css)
+    path = output_root / "platform" / f"{module}.css"
+    previous = path.read_text(encoding="utf-8") if path.exists() else ""
+    return MediaWikiInterfacePage(
+        title=module,
+        path=path,
+        content=content,
+        diff=_content_diff(output_root, path, previous, content),
         changed=previous != content,
     )
 
