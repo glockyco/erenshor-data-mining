@@ -1,7 +1,5 @@
 {{Quest data}}
-'''The Mathers' Demise''' begins with Brice Mathers, who saw cloaked figures on the beach after dark. He left {{ItemLink|The Mathers Note|text=a letter}} asking you to find his brother [[Yarren Mathers|Yarren]] in Goodsoil. By the time you find the letter, Goodsoil has burned.
-
-Already have the letter? [[#Find_Yarren|Find Yarren on the beach at night]]. You can skip the two conversations along the way.
+'''The Mathers' Demise''' is the first part of a quest chain about Eldoth and an old Sivakayan church in [[Blacksalt Strand]]. A note on Brice Mathers sends you to his brother Yarren.
 
 {{Quest journal}}
 
@@ -9,7 +7,7 @@ Already have the letter? [[#Find_Yarren|Find Yarren on the beach at night]]. You
 {{Quest step
 |subject=character:the corpse of brice mathers
 |title=1. Find the note on Brice Mathers
-|text=Head to the [[Blacksalt Strand#The_Corpse_of_Brice_Mathers|stone house on the Blacksalt Strand coast]]. Kill [[The Corpse of Brice Mathers]] inside and loot {{ItemLink|The Mathers Note}}. Hover over the note in your bags to read it and start the quest.
+|text=Head to the [[Blacksalt Strand#The_Corpse_of_Brice_Mathers|stone house]] on the coast of [[Blacksalt Strand]]. Kill [[The Corpse of Brice Mathers]] inside and loot {{ItemLink|The Mathers Note}}. Hover over the note in your bags to read it and start the quest.
 |dialogue=note
 }}
 {{Quest step
@@ -24,14 +22,14 @@ Already have the letter? [[#Find_Yarren|Find Yarren on the beach at night]]. You
 |subject=character:vaneyer dallo
 |title=3. Ask Vaneyer Dallo about Yarren
 |optional=yes
-|text=[[Vaneyer Dallo]] is in Restful Valley in [[Fernalla's Revival Plains]]. Ask him about {{Keyword|Yarren}}. He says Yarren spends his nights on the beach by [[Old Krakengard]], waiting for Eldoth.
+|text=[[Vaneyer Dallo]] is in Restful Valley in [[Fernalla's Revival Plains]]. Ask him about {{Keyword|Yarren}}. He says Yarren spends his nights on the beach by [[Old Krakengard]], waiting for Eldoth. This is the only hint the game gives about where Yarren is.
 |dialogue=talk
 |keywords=yarren
 }}
 {{Quest step
 |subject=character:yarren mathers
 |title=4. Find Yarren at night
-|text=<span id="Find_Yarren"></span>[[Yarren Mathers]] appears by his tent on the beach in [[Vitheo's Watch]] ({{Coords|character:yarren mathers}}) between 11 PM and 4 AM. He leaves at 7 AM. If you get there after 4 AM and he isn't around, come back the next night. To hear his story, ask what he's {{Keyword|looking}} for, then about {{Keyword|Eldoth}} and {{Keyword|Brice}}.
+|text=<span id="Find_Yarren"></span>Yarren camps by his tent on the beach of [[Vitheo's Watch]] ({{Coords|character:yarren mathers}}), but only at night: he spawns between 11 PM and 4 AM and leaves at 7 AM. If you get there after 4 AM and he isn't around, come back the next night. To hear his story, ask what he's {{Keyword|looking}} for, then about {{Keyword|Eldoth}} and {{Keyword|Brice}}.
 |dialogue=talk
 |greeting=yes
 |keywords=looking, Eldoth, brice

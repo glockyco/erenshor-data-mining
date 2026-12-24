@@ -1,5 +1,7 @@
+[[Category:Quests]]
+[[Category:Vitheo's Watch]]
 {{Quest data}}
-'''The Mathers' Demise, Part 2''' sends you to a church in the hills of [[Blacksalt Strand]]. Before his death, Brice entrusted its key to his brother [[Yarren Mathers|Yarren]], who wants the first four passages of the ''Chapters of Descent'' from inside. You can collect them in any order.
+'''The Mathers' Demise, Part 2''' is the second part of [[The Mathers' Demise]]. Yarren Mathers gives you the key to an old church that his brother found in the hills of [[Blacksalt Strand]].
 
 {{Quest journal}}
 
@@ -12,13 +14,13 @@
 {{Quest step
 |subject=item:gen - cod - pg 1
 |title=2. Passages 1 and 2
-|text=[[Acolyte|Acolytes]] and [[Prioress|Prioresses]] can drop {{ItemLink|Chapters of Descent, Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2}}.
+|text=Enemies in the church can drop {{ItemLink|Chapters of Descent, Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2}}.
 |sources=item:gen - cod - pg 1, item:gen - cod - pg 2
 }}
 {{Quest step
 |subject=character:acceptor
 |title=3. Passage 3
-|text=The winged statue in the church is thought to depict Sivakaya. [[Acceptor]] has a {{Spawn chance|character:acceptor}} chance to appear in front of it and always drops {{ItemLink|Chapters of Descent, Passage 3}} if you don't already have it. If an [[Acolyte]] or a [[Prioress]] stands there instead, kill it and wait {{Respawn time|character:acceptor}} for the next spawn. Keep killing the church's enemies for Passages 1 and 2 while you wait.
+|text=[[Acceptor]] spawns in front of the statue of Sivakaya only {{Spawn chance|character:acceptor}} of the time, but always drops {{ItemLink|Chapters of Descent, Passage 3}} if you don't already have it. If an Acolyte or a Prioress stands there instead, kill it and wait {{Respawn time|character:acceptor}} for the next spawn. Keep killing the church's enemies for Passages 1 and 2 while you wait.
 }}
 {{Quest step
 |subject=character:soldier of sivakaya
@@ -35,6 +37,3 @@
 
 ==Quest chain==
 {{Quest chain|summary quest:mathersdemise=Take Brice's note to his brother Yarren.|summary quest:mathersdemise2=Search the old church in Blacksalt Strand for Passages 1 to 4.|summary quest:mathersdemise3=Find Passages 5 to 8 in the Jaws of Sivakaya.}}
-
-[[Category:Quests]]
-[[Category:Vitheo's Watch]]
