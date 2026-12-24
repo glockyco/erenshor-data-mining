@@ -461,12 +461,24 @@
 }
 
 .er-step {
+  margin: 0.9em 0 1.6em;
+}
+
+.er-step--shot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(52%, 25.5em);
+  gap: 0 1.8em;
+  align-items: start;
+}
+
+.er-steps > .er-step {
   position: relative;
-  padding: 0 0 1.5em 2.9em;
+  margin: 0;
+  padding: 0 0 1.4em 2.9em;
   counter-increment: er-step;
 }
 
-.er-step::before {
+.er-steps > .er-step::before {
   content: counter(er-step);
   position: absolute;
   top: -0.1em;
@@ -481,39 +493,22 @@
   text-align: center;
 }
 
-.er-step-text p {
-  margin: 0;
-}
-
-.er-shot,
-.er-window {
-  line-height: 0;
+.er-step-text > :first-child {
+  margin-top: 0;
 }
 
 .er-shot {
-  margin: 0.7em 0 0;
+  line-height: 0;
 }
 
-.er-window {
-  margin: 0.8em 0 1.3em;
-}
-
-.er-shot img,
-.er-window img {
+.er-shot img {
   width: 100%;
   height: auto;
   border: 1px solid var(--er-rule-soft);
 }
 
-.er-window--side {
-  float: right;
-  clear: right;
-  width: min(46%, 21em);
-  margin: 0.3em 0 1em 1.6em;
-}
-
 .er-see {
-  margin: 0.45em 0 0;
+  margin: 0.6em 0 0;
   color: var(--er-soft);
   font-size: var(--er-small);
   line-height: 1.45;
@@ -539,19 +534,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .er-step {
-    padding-left: 0;
-  }
-
-  .er-step-text {
-    min-height: 1.9em;
-    padding-left: 2.6em;
-  }
-
-  .er-window--side {
-    float: none;
-    width: auto;
-    margin: 0.8em 0 1.2em;
+  .er-step--shot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8em;
   }
 
   .mw-parser-output #toc {

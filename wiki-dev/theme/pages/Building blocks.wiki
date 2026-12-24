@@ -37,15 +37,15 @@ For looking something up by name.
 {{Find|image=Ghostly Key.png|link=Keys and locked doors#Ghostly|name=Ghostly Key|sub=Island Tomb}}{{Find|image=Reliquary Key.png|link=Keys and locked doors#Reliquary|name=Reliquary Key|sub=Port Azure}}
 </div>
 == Step ==
-For instructions that are easier to follow with pictures. The button to press is marked in gold. Steps number themselves.
+What to do, with a picture of the window beside it. All pictures have the same size and show only the part of the window that matters, with the button to press marked in gold. Steps number themselves.
 <div class="er-steps">
-{{Step|text=Click '''Online''' to see all Erenshor mods on Thunderstore, and search for the one you want.|image=Mods r2modman online.png|alt=The mod list of r2modman with the Online button and the search box marked}}
-{{Step|text=Click '''Download with dependencies'''. After a moment, the mod is in the list under '''Installed'''.}}
+{{Step|image=Mods 3 download.png|alt=The description of a mod with the Download button marked|text=Click the mod, then '''Download'''. In the window that opens, click '''Download with dependencies'''.}}
+{{Step|text=Start the game.|see=A smaller note says what happens next.}}
 </div>
-== Screenshot ==
-A window of the game next to the text that explains it, over the full width or at the side.
-{{Screenshot|size=side|image=Group Builder window.png|alt=The Group Builder with a list of Druids|text=The number is the level.}}
-Click a class, then a name, then '''Invite'''.
-<br clear="all">
+Without the numbers, it explains one task under its own heading.
+{{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=
+# Go where you want to fight and click '''Guard'''.
+# Target an enemy and click '''Pull Targ.'''
+|see=The puller brings the enemy to your party.}}
 == Characters and zones ==
 A character uses <code>Character profile</code> and a zone uses <code>Zone overview</code>, <code>Zone landmarks</code> and <code>Zone encounter</code>. [[The Abomination]] and [[Faerie's Brake]] are the examples to follow.

@@ -1,0 +1,19 @@
+{{Page links|back=Mods}}
+{| class="wikitable"
+! When !! What happened
+|-
+| June 2024 || The first Erenshor mods appear on Thunderstore, including automatic looting.
+|-
+| 2025 || After the Early Access release in April, players add a minimap, damage meters, item comparison and co-op. The game has since added its own minimap and item comparison.
+|-
+| March 2026 || The Erenshor Vault opens as a mod site only for Erenshor.
+|-
+| June 2026 || The Lunaris loader is released.
+|-
+| November 2026 || The author of Lunaris and the co-op mod stops developing mods.
+|-
+| December 2026 || The Vault stops taking uploads and announces that it closes on 30 December. Players are working on a replacement.
+|}
+
+The co-op mod is no longer available for download. Erenshor itself is a single-player game.
+[[Category:Guides]]

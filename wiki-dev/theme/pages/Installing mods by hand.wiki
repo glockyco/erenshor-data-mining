@@ -1,0 +1,49 @@
+{{Page links|Which one you need|BepInEx|Lunaris|If a mod doesn't work|back=Mods}}
+Use this page for mods that you download as a file, such as from Discord or GitHub. For mods on Thunderstore, [[Mods|a mod manager]] is easier.
+== Which one you need ==
+BepInEx and Lunaris are programs that load mods into the game. The description of a mod says which one it needs. Use only one of them, because they don't work together.
+
+On GitHub, download the mod from '''Releases''', not from the green Code button.
+== BepInEx ==
+<div class="er-steps">
+{{Step|text=In Steam, right-click Erenshor and choose '''Manage''', then '''Browse local files'''.|see=This opens the game folder, with <code>Erenshor.exe</code> in it.}}
+{{Step|text=Download [https://thunderstore.io/c/erenshor/p/BepInEx/BepInExPack/ BepInExPack] with '''Manual Download''' and unpack it. Open the folder <code>BepInExPack</code> inside and move everything in it into the game folder.}}
+{{Step|text=In the game folder, open <code>BepInEx\config\BepInEx.cfg</code> with Notepad. Change <code>HideManagerGameObject <nowiki>=</nowiki> false</code> to <code>HideManagerGameObject <nowiki>=</nowiki> true</code> and save.|see=Without this, Erenshor stops many mods right after it starts.}}
+{{Step|text=Open the folder <code>BepInEx</code>, create a new folder in it called <code>plugins</code> and put the <code>.dll</code> file of the mod there.}}
+{{Step|text=Start the game from Steam.|see=A window with text opens beside the game and lists the mods that were loaded. Leave it open while you play.}}
+</div>
+The game folder should look like this:
+<pre>
+Erenshor
+  BepInEx
+    config
+      BepInEx.cfg
+    core
+    plugins
+      your mod.dll
+  doorstop_config.ini
+  Erenshor.exe
+  winhttp.dll
+  and the other files of the game
+</pre>
+== Lunaris ==
+Lunaris also loads many BepInEx mods, but not all of them. Its author stopped working on it in November 2026.
+<div class="er-steps">
+{{Step|text=In Steam, right-click Erenshor and choose '''Manage''', then '''Browse local files'''. Download <code>winhttp.dll</code> from the [https://github.com/MizukiBelhi/Lunaris/releases/tag/0.1.0 Lunaris page] and put it next to <code>Erenshor.exe</code>.}}
+{{Step|image=Mods Lunaris icon.png|alt=The main menu with the Lunaris sun marked at the left edge|text=Start the game. Lunaris downloads the rest by itself, and a sun appears on the left side of the main menu. Close the game again.}}
+{{Step|text=Put the <code>.dll</code> file of the mod into the new folder <code>plugins</code>, next to <code>Erenshor.exe</code>. Start the game.}}
+{{Step|image=Mods Lunaris switch.png|alt=A mod in the Lunaris window with its switch marked|text=Click the sun, then the mod, and turn on its switch.|see=In the game, type <code>/lunaris plugins</code> to open this window.}}
+</div>
+The list under '''Available''' comes from the [https://erenshorvault.app Erenshor Vault], which closes on 30 December 2026.
+== If a mod doesn't work ==
+{| class="wikitable"
+! Problem !! What to do
+|-
+| The mod does nothing || BepInEx: check HideManagerGameObject. Lunaris: turn on the switch of the mod. Otherwise the mod is probably too old.
+|-
+| The game doesn't start || Take out all mods, then add them back one at a time.
+|-
+| No mod loads on Linux or Steam Deck || Add this to the launch options of the game in Steam: <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
+|}
+For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord]. Attach <code>BepInEx\LogOutput.log</code> or, with Lunaris, <code>lunaris.log</code> from the game folder.
+[[Category:Guides]]

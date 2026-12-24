@@ -1,111 +1,34 @@
-{{Page links|Install with a mod manager|Install by hand|Install Lunaris|If a mod doesn't work|Where to find mods|History|back=Player Guide}}
-'''Mods''' are made by players. They add things like quest directions, damage meters or automatic looting. The game has its own [[minimap]] and compares items by itself, so you don't need mods for those.
+{{Page links|Install your first mod|If a mod doesn't work|Where to find mods|back=Player Guide}}
+'''Mods''' are made by players. They add things to the game, such as quest directions or automatic looting. A mod manager is a free program that downloads mods and starts the game with them.
+== Install your first mod ==
+<div class="er-steps">
+{{Step|image=Mods 1 choose the game.png|alt=r2modman with Erenshor in the search box and Select game marked|text=Download [https://github.com/ebkr/r2modmanPlus/releases/latest r2modman], the <code>.exe</code> file without "Setup" in its name, and start it.
 
-How you install a mod depends on where it comes from:
-{| class="wikitable"
-! Your mod !! What to do
-|-
-| It is on Thunderstore || [[#Install with a mod manager|Install it with a mod manager]]. This is the easiest way.
-|-
-| It is a file for BepInEx || [[#Install by hand|Install BepInEx by hand]]
-|-
-| It is made for Lunaris || [[#Install Lunaris|Install Lunaris]]
-|}
-BepInEx and Lunaris are programs that load mods into the game. Use only one of them.
-
-Copy your saves before you try mods. Press the Windows key and R, enter <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> and click OK. Then copy the folder <code>ESSaveData</code> to another place.
-== Install with a mod manager ==
-A mod manager is a program that downloads mods for you and starts the game with them. These steps use r2modman, which is free. The mod in the pictures is only an example.
-<div class="er-steps">
-{{Step|text=Download [https://github.com/ebkr/r2modmanPlus/releases/latest r2modman]. Take the <code>.exe</code> file without "Setup" in its name, which needs no installation, and start it. Search for Erenshor, move the mouse over the picture and click '''Select game'''.|image=Mods r2modman choose game.png|alt=r2modman with Erenshor typed into the search box}}
-{{Step|text=Click '''Select''' to use the profile "Default".|image=Mods r2modman profile.png|alt=The profile list with the Select button marked|see=A profile is a set of mods. You can make more of them later.}}
-{{Step|text=Click '''Online''' to see all Erenshor mods on Thunderstore, and search for the one you want.|image=Mods r2modman online.png|alt=The list of mods with the Online tab and the search box marked}}
-{{Step|text=Click a mod, then '''Download'''.|image=Mods r2modman download.png|alt=The page of a mod with the Download button marked|see=Look at "Last updated". Version 0.8 of the game came out on 1 December 2026, and older mods may not work with it.}}
-{{Step|text=Click '''Download with dependencies'''. This also installs BepInEx. After a moment, the mod is in the list under '''Installed'''.|image=Mods r2modman dependencies.png|alt=The download window with its button marked}}
-{{Step|text=Now change one setting, or Erenshor stops many mods right after it starts. You only do this and the next step once. Click '''Config editor''', then '''BepInEx\config\BepInEx.cfg''' and '''Edit config'''. The file is there as soon as a mod is installed, so you don't have to start the game first.|image=Mods r2modman config editor.png|alt=The config editor with Edit config marked}}
-{{Step|text=Scroll to HideManagerGameObject and choose '''true'''. Then click '''Save''' at the top. You can ignore the warning about older plugins.|image=Mods r2modman setting.png|alt=HideManagerGameObject set to true}}
-{{Step|text=Click '''Start modded'''. Always start the game here when you want to play with mods. If you start it from Steam, it runs without them.|image=Mods r2modman start.png|alt=The list of installed mods with Start modded marked|see=A window with text opens beside the game and lists the mods that were loaded. Leave it open while you play.}}
+Search for Erenshor, move the mouse over its picture and click '''Select game'''. On the next screen, click '''Select'''.}}
+{{Step|image=Mods 2 find a mod.png|alt=The mod list with Online and the search box marked|text=Click '''Online''' and search for a mod.|see=If your mod isn't in the list, see [[Installing mods by hand]].}}
+{{Step|image=Mods 3 download.png|alt=The description of a mod with the Download button marked|text=Click the mod, then '''Download'''. In the window that opens, click '''Download with dependencies'''.}}
+{{Step|image=Mods 4 config editor.png|alt=The config editor with Edit config marked|text=You only do steps 4 and 5 once. Click '''Config editor''', then '''BepInEx\config\BepInEx.cfg''', then '''Edit config'''.}}
+{{Step|image=Mods 5 setting.png|alt=HideManagerGameObject set to true|text=Scroll to '''HideManagerGameObject''' and choose '''true'''. Click '''Save''' at the top.|see=Without this setting, the game stops many mods right after it starts. You can ignore the warning above it.}}
+{{Step|image=Mods 6 start.png|alt=The installed mods with Start modded marked|text=Click '''Start modded'''.|see=A window with text opens beside the game. Leave it open.}}
 </div>
-== Install by hand ==
-<div class="er-steps">
-{{Step|text=In Steam, right-click Erenshor and choose '''Manage''', then '''Browse local files'''.|see=This opens the game folder, with <code>Erenshor.exe</code> in it.}}
-{{Step|text=Download [https://thunderstore.io/c/erenshor/p/BepInEx/BepInExPack/ BepInExPack] with '''Manual Download''' and unpack it. Open the folder <code>BepInExPack</code> inside and move everything in it into the game folder.}}
-{{Step|text=In the game folder, open <code>BepInEx\config\BepInEx.cfg</code> with Notepad. Change <code>HideManagerGameObject <nowiki>=</nowiki> false</code> to <code>HideManagerGameObject <nowiki>=</nowiki> true</code> and save.|see=Without this, Erenshor stops many mods right after it starts.}}
-{{Step|text=Open the folder <code>BepInEx</code>, create a new folder in it called <code>plugins</code> and put the <code>.dll</code> file of the mod there.}}
-{{Step|text=Start the game from Steam.|see=A window with text opens beside the game and lists the mods that were loaded. Leave it open while you play.}}
-</div>
-The game folder should look like this:
-<pre>
-Erenshor
-  BepInEx
-    config
-      BepInEx.cfg
-    core
-    plugins
-      your mod.dll
-  doorstop_config.ini
-  Erenshor.exe
-  winhttp.dll
-  and the other files of the game
-</pre>
-== Install Lunaris ==
-Lunaris was made for Erenshor. It also loads many BepInEx mods, but not all of them. Its author stopped working on it in November 2026.
-<div class="er-steps">
-{{Step|text=Download <code>winhttp.dll</code> from the [https://github.com/MizukiBelhi/Lunaris/releases/tag/0.1.0 Lunaris page] and put it into the game folder, next to <code>Erenshor.exe</code>. To open the game folder, right-click Erenshor in Steam and choose '''Manage''', then '''Browse local files'''.}}
-{{Step|text=Start the game. Lunaris downloads the rest by itself. You then see a sun on the left side of the main menu.|image=Mods Lunaris icon.png|alt=The main menu with the Lunaris sun marked at the left edge}}
-{{Step|text=Close the game. Put the <code>.dll</code> file of the mod into the new folder <code>plugins</code>, next to <code>Erenshor.exe</code>. Start the game again.}}
-{{Step|text=Click the sun, then the mod, and turn on its switch. New mods are off at first.|image=Mods Lunaris off.png|alt=A mod in the Lunaris window with its switch turned off}}
-{{Step|text=When the mod is on, it has a green check mark.|image=Mods Lunaris on.png|alt=The same mod with its switch turned on and a green check mark|see=In the game, type <code>/lunaris plugins</code> to open this window.}}
-</div>
-The list under '''Available''' comes from the Erenshor Vault, which closes on 30 December 2026.
+To add another mod, repeat steps 2, 3 and 6. To play without mods, start the game from Steam as usual.
 == If a mod doesn't work ==
 {| class="wikitable"
 ! Problem !! What to do
 |-
-| The mod is installed but does nothing || r2modman: start the game with '''Start modded''', check that the mod's switch is on under '''Installed''', and that HideManagerGameObject is set to true.<br>BepInEx by hand: check HideManagerGameObject.<br>Lunaris: turn on the switch of the mod.<br>If all of that is right, the mod is probably too old for the current game.
+| The mod does nothing || Start the game with '''Start modded'''. Check that the switch next to the mod under '''Installed''' is on and that you saved the setting from step 5. Otherwise the mod is probably older than version 0.8 of the game, which came out on 1 December 2026. Look for an update.
 |-
-| r2modman says "Unable to resolve steam install folder" || Click '''Settings''' in r2modman and set the Steam folder and the Erenshor folder.
+| "Unable to resolve steam install folder" || Click '''Settings''' in r2modman and set the Steam folder and the Erenshor folder.
 |-
-| It worked before the last game patch || Look for a newer version of the mod. If there is none, take the mod out.
+| The game doesn't start || Turn off all mods, then turn them on again one at a time.
 |-
-| The game doesn't start || Take out all mods, then add them back one at a time.
-|-
-| You play on Linux or Steam Deck and no mod loads || If you installed BepInEx or Lunaris by hand, add this to the launch options of the game in Steam: <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
+| Your character lost progress || Load a backup from the main menu. The game makes them by itself.
 |}
-If that doesn't help, ask on [https://discord.gg/erenshor Discord]. Most mods have a thread in '''#mod-showcase''', where the author answers. For everything else, ask in '''#modding-chat'''. Say how you installed the mod and attach the log file:
+For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord] and attach the file <code>LogOutput.log</code>. To find it, click '''Settings''' in r2modman, then '''Browse''' next to the profile folder, and open the folder <code>BepInEx</code>.
 
-* r2modman: click '''Settings''', then '''Browse''' next to the profile folder. The file is <code>LogOutput.log</code> in the folder <code>BepInEx</code>.
-* BepInEx by hand: <code>BepInEx\LogOutput.log</code> in the game folder
-* Lunaris: <code>lunaris.log</code> in the game folder
-
-Take your mods out before you report a bug in the game itself.
+Turn your mods off before you report a bug in the game itself.
 == Where to find mods ==
-{| class="wikitable"
-! Place !! Good to know
-|-
-| [https://thunderstore.io/c/erenshor/ Thunderstore] || Works with r2modman. Many of its mods are from 2025 and may be outdated.
-|-
-| [https://discord.gg/erenshor Discord] || '''#mod-showcase''' has a thread for each mod, with the download. Post ideas for new mods in '''#mod-requests'''.
-|-
-| GitHub || Some mods can only be downloaded there. Take the file from '''Releases''', not from the green Code button.
-|-
-| [https://erenshorvault.app Erenshor Vault] || Closes on 30 December 2026. Download what you want to keep before then.
-|}
-== History ==
-A fan-made co-op mod existed from 2025 until November 2026. Its author has stopped developing it, and the downloads are gone. Erenshor itself is a single-player game.
-{| class="wikitable"
-! When !! What happened
-|-
-| June 2024 || The first Erenshor mods appear on Thunderstore, including automatic looting.
-|-
-| 2025 || After the Early Access release in April, players add a minimap, damage meters, item comparison and co-op. The game has since added its own minimap and item comparison.
-|-
-| March 2026 || The Erenshor Vault opens as a mod site only for Erenshor.
-|-
-| June 2026 || The Lunaris loader is released.
-|-
-| November 2026 || The author of Lunaris and the co-op mod stops developing mods.
-|-
-| December 2026 || The Vault stops taking uploads and announces that it closes on 30 December. Players are working on a replacement.
-|}
+* [https://thunderstore.io/c/erenshor/ Thunderstore] has the mods you see in r2modman.
+* On [https://discord.gg/erenshor Discord], each mod in '''#mod-showcase''' has a thread with its download. Post ideas for new mods in '''#mod-requests'''.
+<div class="er-next">'''See also:''' [[Installing mods by hand]], [[History of mods]]</div>
 [[Category:Guides]]
