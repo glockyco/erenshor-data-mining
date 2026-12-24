@@ -1,0 +1,142 @@
+{{Page links|Chat|Your party|Shouts|Whispers|SimPlayers|Your character|Settings|back=Player Guide}}
+Press Enter to open the chat, type a command and press Enter again. What you type without a command is said out loud, and characters near you can answer.
+== Chat ==
+{| class="wikitable"
+! Command !! What it does
+|-
+| <code>/party</code> or <code>/p</code> || Talk to your party
+|-
+| <code>/guild</code> or <code>/g</code> || Talk to your guild
+|-
+| <code>/whisper Name</code> or <code>/w Name</code> || Talk to one SimPlayer, wherever they are
+|-
+| <code>/shout</code> || Talk to everyone in the zone
+|-
+| <code>/recruit</code> || Shout that your guild is looking for members. You can add your own words. See [[Guild#Inviting SimPlayers|Guild]].
+|-
+| <code>/ignore Name</code> || Stop whispers from a SimPlayer. Type it again to allow them. <code>/ignore</code> alone shows your list.
+|}
+The short forms change to the long ones while you type. To answer the last whisper, press R.
+== Your party ==
+Write <code>/party</code> and a message with one of these words. For example, <code>/party guard here please</code> works. You can also click most orders under Group Commands, or hold Shift and press 1 to 8 for the first eight buttons.
+{| class="wikitable"
+! Word !! Order
+|-
+| attack, atk, assist, fight, kill, inc || Attack your target
+|-
+| pull, go pull, go get || Pull your target
+|-
+| stop, hold pulls, no pulls, hold on, oom, afk || Stop pulling
+|-
+| guard, wait, stay, camp, here || Stay here
+|-
+| follow, come, go, move || Follow you
+|-
+| careful, cautious, no aggro, don't fight || Only fight what comes close
+|-
+| aggressive, grind || Fight as usual again
+|-
+| run, escape, zone out, gtfo || Run to the zone exit
+|-
+| mana || Tell you their mana
+|-
+| loc, wru, where are you || Tell you where they are
+|}
+== Shouts ==
+Write <code>/shout</code> and one of these.
+{| class="wikitable"
+! Shout !! What happens
+|-
+| LFG || Looks for party members in your zone. About one in five free SimPlayers within 2 levels of you comes.
+|-
+| LFG and a name || That SimPlayer comes if they are free and within 2 levels of you.
+|-
+| LFG healer || Every free Druid and Paladin within 2 levels of you comes.
+|-
+| LFG tank || Every free Paladin within 2 levels of you comes.
+|-
+| LFG dps || Every free Windblade and Arcanist within 2 levels of you comes.
+|-
+| where does ... drop, where is ... || Asks about an item, an enemy or a quest
+|-
+| need invis || An [[Arcanist]] of level 9 or higher close to you makes you invisible.
+|-
+| hello, ding, goodnight || Some SimPlayers answer.
+|}
+== Whispers ==
+Write <code>/w Name</code> and one of these.
+{| class="wikitable"
+! Whisper !! What happens
+|-
+| group, party, xp, help || Asks them to join your party. They come if they are at most 3 levels above you.
+|-
+| join my guild || Invites them to your guild
+|-
+| can I join your guild || Asks to join theirs
+|-
+| where are you, wru || They name their zone.
+|-
+| what level are you || They tell you their level.
+|-
+| what are you doing || They tell you what they are up to.
+|-
+| where did you get ... || They tell you where a piece of their gear is from.
+|-
+| sorry || Apologizes, for example after you asked them to come and didn't invite them
+|}
+If you insult a SimPlayer, they block your whispers for about two minutes.
+== SimPlayers ==
+Target a SimPlayer first.
+{| class="wikitable"
+! Command !! What it does
+|-
+| <code>/friend</code> || Adds them as a friend or removes them
+|-
+| <code>/setname Name</code> || Gives them a new name with up to 16 letters and numbers. The twelve fixed SimPlayers and the members of Friend's Club keep theirs.
+|-
+| <code>/ascview</code> || Lists their [[Ascension Skills]]
+|-
+| <code>/specs</code> || Lists their [[Proficiencies]]
+|}
+{| class="wikitable"
+! Command !! What it lists
+|-
+| <code>/players</code> || Everyone in your zone
+|-
+| <code>/all players</code> || Everyone in the game, with level, class, guild and zone
+|}
+== Your character ==
+{| class="wikitable"
+! Command !! What it does
+|-
+| <code>/ifind item</code> || Names an enemy that drops the item, with its level and zone
+|-
+| <code>/loc</code> || Your coordinates. X and Z are the position on the map, and Y is the height.
+|-
+| <code>/time</code> || The time in the game
+|-
+| <code>/keyring</code> || The keys on your keyring
+|-
+| <code>/explock</code> || Stops you from gaining experience until you type it again
+|-
+| <code>/bkquest</code> || Unlocks quest [[Achievements]] for quests you have already finished
+|-
+| <code>/sit</code>, <code>/dance</code> || Sit down or dance
+|-
+| <code>/beardme</code>, <code>/shaveme</code> || Grow a beard or shave it off
+|}
+== Settings ==
+{| class="wikitable"
+! Command !! What it does
+|-
+| <code>/help</code> or <code>/h</code> || Opens the help window
+|-
+| <code>/ruleset</code> || Shows the settings of the [[Server Admin Panel]], such as enemy health and experience
+|-
+| <code>/saveloc</code> || Shows the folder with your saves
+|-
+| <code>/control</code> || Switches between the modern and the standard camera
+|-
+| <code>/gamepad</code> || Turns on gamepad controls, which are experimental
+|}
+[[Category:Guides]]

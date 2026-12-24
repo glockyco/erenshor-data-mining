@@ -26,7 +26,7 @@ A good party has a Paladin or Reaver as the tank, a Druid to heal, an Arcanist f
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=
 # Go where you want to fight and click '''Guard'''.
 # Target an enemy and click '''Pull Targ.'''
-|see=The SimPlayer with the Puller role brings it to your party. '''Auto Pull''' brings one after another. If the puller runs too far, click '''Roles''', then the '''Pulling''' tab, and lower the maximum distance.}}
+|see=You can also [[Commands#Your party|type orders]] in the chat. The SimPlayer with the Puller role brings the enemy to your party. '''Auto Pull''' brings one after another. If the puller runs too far, click '''Roles''', then the '''Pulling''' tab, and lower the maximum distance.}}
 == More about SimPlayers ==
 === Who comes when you invite them ===
 * White names are within 3 levels of you, and grey names are more than 3 levels below. Both come, even if they were in another group.
@@ -55,6 +55,12 @@ In your party, everyone shares the experience. With one SimPlayer, each of you g
 | Puller || Brings enemies to you
 |}
 A Reaver can tank or deal damage. As the main tank, they use a stance that draws enemies. In every other role, they use [[Stance: Aggressive]], which adds 40% physical damage. If you want your Reaver to deal damage, make someone else the main tank.
+=== Pulling settings ===
+Click '''Roles''', then the '''Pulling''' tab. These settings decide what the puller takes with '''Auto Pull'''.
+
+* The level limits count from the puller's level, not from yours. The lower limit itself doesn't count: with -3, the puller takes enemies up to 2 levels below them.
+* The distance is measured in a straight line, so an enemy behind a wall counts as near. One unit is about one meter.
+* The puller waits until the party has the mana you set.
 === Blessing and ascending gear ===
 SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear, as you can.
 
@@ -65,29 +71,12 @@ SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear, as you can.
 Blessing works 40% of the time with one Sivakrux, 80% with two and always with three. If it fails, the Sivakruxes are gone, but the item stays. Ascending always works. Auras can't be upgraded.
 
 SimPlayers above level 12 also find Sivakruxes and Planar Stones on their own while they're away from you, and you can use those too. This is slow: about one Sivakrux in 150 hours and one Planar Stone in 700. These are real-world hours, and they also count while the game is closed.
-=== Typed orders ===
-Type <code>/p</code>, which turns into <code>/party</code>, and a message with one of these words. For example, <code>/party guard here please</code> works.
-{| class="wikitable"
-! Word !! Order
-|-
-| attack, assist, fight, kill, inc || Attack your target
-|-
-| pull, go get || Pull your target
-|-
-| stop, no pulls, hold pulls, oom, afk || Stop pulling
-|-
-| guard, wait, stay, camp, here || Stay here
-|-
-| follow, come, go, move || Follow you
-|-
-| careful, cautious, no aggro || Hold back from fights
-|-
-| run, escape, gtfo || Run to the nearest zone exit
-|-
-| mana || Tell you their mana
-|-
-| loc, where are you || Tell you where they are
-|}
+=== What they learn and use ===
+SimPlayers learn most spells and skills by themselves when they reach the level. Some they only learn from you. The scroll then says "SimPlayers DO NOT automatically learn this spell!" The skill books for level 35 work the same way. Trade them the scroll or book.
+
+They also use the effects of items they carry, even when they don't wear them. With an {{ItemLink|Infused Bracelet}} and a {{ItemLink|Seaslimed Bracelet}}, they give themselves the effects of food and water. An {{ItemLink|Amulet of Birdsong}} gives the party {{AbilityLink|Spirit of the Flock}}, and a {{ItemLink|Warhound Collar}} or {{ItemLink|Malaroth Tag}} calls a pet.
+=== Faster respawns ===
+Enemies come back sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
 === Your guild ===
 If you lead a [[Guild|guild]], you can invite SimPlayers to it. They join once they like you enough. Every enemy you kill together helps a little, and every gear upgrade you give them helps more. Friends and SimPlayers without a guild join sooner.
 === Playing several characters ===
