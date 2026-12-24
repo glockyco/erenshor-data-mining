@@ -37,7 +37,7 @@ To remove someone, select them and click '''Kick''' under Group Commands.
 
 SimPlayers who die get up by themselves right after the fight, as long as someone in the party is alive and nearby. Avoid kicking them before that, because they like you a little less for it. It only matters if you want them in your guild, and giving them four pieces of better gear makes up for it.
 === Friends and levels ===
-Select a SimPlayer in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>. Friends, and the SimPlayers under '''Peers''', gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30.
+Select a SimPlayer in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>. Friends, and the SimPlayers under '''Peers''', gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes of playing at level 10 and more than two and a half hours at level 30. Those below your level can also gain a few levels at once when you start the game.
 
 In your party, everyone shares the experience. With one SimPlayer, each of you gets 75% of it, with two 55%, with three 45% and with four 35%. A SimPlayer who is 6 or more levels below the highest party member gets less. At 10 levels below, they get half of it.
 === Roles ===
@@ -64,7 +64,7 @@ SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear, as you can.
 
 Blessing works 40% of the time with one Sivakrux, 80% with two and always with three. If it fails, the Sivakruxes are gone, but the item stays. Ascending always works. Auras can't be upgraded.
 
-SimPlayers above level 12 also find Sivakruxes and Planar Stones on their own while they're away from you, and you can use those too. This is slow: about one Sivakrux in 150 hours and one Planar Stone in 700.
+SimPlayers above level 12 also find Sivakruxes and Planar Stones on their own while they're away from you, and you can use those too. This is slow: about one Sivakrux in 150 hours and one Planar Stone in 700. These are real-world hours, and they also count while the game is closed.
 === Typed orders ===
 Type <code>/p</code>, which turns into <code>/party</code>, and a message with one of these words. For example, <code>/party guard here please</code> works.
 {| class="wikitable"

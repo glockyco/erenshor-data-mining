@@ -1,0 +1,45 @@
+These templates make up the articles on this wiki. They get their colors and sizes from one stylesheet, so a change there reaches every page. Open a template to see its fields.
+== Lead ==
+[[Template:Lead]] opens a place or a guide.
+{{Lead|image=Erenshor Brake - Sunlight on the forest road.jpg|alt=A road through a forest|text='''Faerie's Brake''' is the forest between Hidden Hills and Port Azure. Most enemies are level 1 to 9.}}
+== Entry ==
+[[Template:Entry]] shows one thing in a list, with a photograph for a place or a figure for a person or an item.
+{{Entry|image=Erenshor Brake - Bassalt by the fire.jpg|alt=A soldier stands beside a burning cart|name=[[Bassalt Vallano]]|sub=Level 9 to 11|map=zone%3ABrake|text=He stands by the burning cart on the western road.|label1=Drops|row1={{ItemLink|Note to Liam}}}}
+{{Entry|figure=yes|image=Saya Seawatcher render.png|name=[[Saya Seawatcher]]|sub=Shopkeeper|map=zone%3AVitheo|text=Runs the shop beside the wishing well.}}
+== Tile ==
+[[Template:Tile]] is for choosing between several things.
+<div class="er-tiles">
+{{Tile|image=Erenshor Hidden - The valley.jpg|alt=A green valley|name=[[Hidden Hills]]|sub=Most enemies 1 to 6}}{{Tile|image=Erenshor Brake - Sunlight on the forest road.jpg|alt=A road through a forest|name=[[Faerie's Brake]]|sub=Most enemies 1 to 9}}{{Tile|figure=yes|image=Old Brackey render.png|alt=A huge crocodile|name=[[Old Brackey]]|sub=Level 12}}
+</div>
+== Said ==
+[[Template:Said]] holds someone's exact words.
+{{Said|1=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!|2=[[Urland Garry]]}}
+== Note ==
+[[Template:Note]] is a remark beside the text. Use the red kind for something a reader can lose.
+{{Note|tag=Changed in 0.8|Physical crit chance is now capped at 90%.}}
+{{Note|kind=warning|tag=Careful|If you leave the chest during the fight, the treasure is gone.}}
+== Table ==
+Every table with <code>class="wikitable"</code> looks like this.
+{| class="wikitable"
+! Zone !! Most enemies !! Leads to
+|-
+| [[Hidden Hills]] || 1 to 6 || [[Faerie's Brake]], [[The Bonepits]]
+|-
+| [[Old Krakengard]] || 9 to 10 || [[Vitheo's Watch]]
+|}
+== Page links ==
+[[Template:Page links]] is the bar under the title of a guide. It replaces the contents box.
+{{Page links|Lead|Entry|Note|back=Zones|map=world}}
+== Find ==
+[[Template:Find]] is for looking something up by name.
+<div class="er-finder">
+{{Find|image=Ghostly Key icon.png|link=Ghostly Key|name=Ghostly Key|sub=Island Tomb}}{{Find|image=Reliquary Key icon.png|link=Reliquary Key|name=Reliquary Key|sub=Port Azure}}
+</div>
+== Step ==
+[[Template:Step]] says what to do, with a picture of the window beside it. All pictures have the same size and show only the part of the window that matters, with the button to press marked in gold.
+<div class="er-steps">
+{{Step|image=Mods Lunaris switch.png|alt=A mod in the Lunaris window with its switch marked|text=Click the mod and turn on its switch.}}
+{{Step|text=Start the game.|see=A smaller note says what happens next.}}
+</div>
+== Characters and zones ==
+Characters and zones have their own templates. [[The Abomination]] and [[Faerie's Brake]] are the examples to follow.

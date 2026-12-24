@@ -9,7 +9,7 @@ Start with the questions a reader brings to the page. A letter should be comfort
 | Owner | What readers see | Rule |
 | --- | --- | --- |
 | Wiki skin | Title, section headings and rules, body type, links and category footer | Inherit the skin. Avoid inline font, background and link overrides. |
-| Theme | Tables, contents, older infoboxes, and the parts of guides: link bar, lead, entry, tile, quote, note and finder | Draft in [theme](../theme). It carries the look of character profiles and illustrated zone pages to every other page. Characters and zones use their own templates. |
+| Theme | Tables, contents, older infoboxes, and the parts of guides: link bar, lead, entry, tile, quote, note and finder | [theme.css](../../wiki/gadgets/theme.css) and the templates that `Erenshor Wiki:Building blocks` shows. It carries the look of character profiles and illustrated zone pages to every other page. Characters and zones use their own templates. |
 | Article | Parent link and local jumps, facts beside prose, sources and walkthroughs | Use one fact panel. Keep ordinary sections on the page background. Put the parent first, map last. Retain the native Directory link when the existing template supplies it. |
 | Game | Item and spell tooltips, dialogue keywords, rarity, encounter markers | Preserve recognizable cues. Pair colour with text, shape or a label. Keep an effect next to the item. Use left alignment for long letters. |
 

@@ -451,8 +451,6 @@
   color: var(--er-soft);
 }
 
-/* Where to go after this page. */
-
 /* Steps: a guide that shows what each step looks like --------------------------- */
 
 .er-steps {
@@ -514,6 +512,8 @@
   line-height: 1.45;
 }
 
+/* Where to go after this page. */
+
 .er-next {
   clear: both;
   margin: 1.8em 0 0.6em;
@@ -541,6 +541,18 @@
 
   .mw-parser-output #toc {
     width: auto;
+  }
+
+  /* A floated contents box or picture leaves no room for the text beside it. */
+  .mw-parser-output div:has(> #toc) {
+    float: none !important;
+    margin: 0 !important;
+  }
+
+  .mw-parser-output figure.mw-halign-right,
+  .mw-parser-output .tright {
+    float: none;
+    margin: 0.8em 0;
   }
 
   .mw-parser-output table.wikitable {

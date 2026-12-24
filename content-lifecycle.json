@@ -526,6 +526,15 @@
     "Find The Watcher": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "History of mods": {
+      "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
+    },
+    "Installing mods with BepInEx": {
+      "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
+    },
+    "Installing mods with r2modman": {
+      "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
+    },
     "Journeyman: Shards to Stones": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
@@ -546,6 +555,9 @@
     },
     "Meet the Fisherman": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Mods": {
+      "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
     },
     "Molorai Axes for Finkle": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."

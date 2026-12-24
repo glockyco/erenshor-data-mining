@@ -1,1 +1,0 @@
-<includeonly>{{Note|tag={{{title}}}|{{{text}}}}}</includeonly>

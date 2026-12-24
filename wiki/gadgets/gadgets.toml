@@ -3,7 +3,7 @@ owned_names = ["reader-navigation", "hub-filters", "armory-search", "contributor
 [[gadgets]]
 name = "erenshor"
 options = ["ResourceLoader", "default", "hidden", "type=styles"]
-sources = ["erenshor.css"]
+sources = ["erenshor.css", "theme.css"]
 
 [[gadgets]]
 name = "erenshor-api"

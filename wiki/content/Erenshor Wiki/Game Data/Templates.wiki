@@ -82,6 +82,8 @@ Each of these templates has its documentation on its own page.
 : [[Template:Item list|Item list]]
 ; Quest pages
 : [[Template:Quest data/Infobox|Quest data/Infobox]], [[Template:Quest journal|Quest journal]], [[Template:Quest step|Quest step]], [[Template:Quest chain|Quest chain]], [[Template:Reward chest|Reward chest]]
+; Article layout
+:: [[Template:Lead|Lead]], [[Template:Entry|Entry]], [[Template:Tile|Tile]], [[Template:Step|Step]], [[Template:Find|Find]], [[Template:Page links|Page links]], [[Template:Said|Said]], [[Template:Quote|Quote]], [[Template:Note|Note]], [[Template:Spoiler|Spoiler]] and [[Template:Update|Update]]. [[Erenshor Wiki:Building blocks|Building blocks]] shows examples.
 ; Navigation
 : [[Template:Directory link|Directory link]] takes readers back to the relevant overview. [[Template:Interactive map link|Interactive map link]] opens a location or matching results on the map.
 ; Links
