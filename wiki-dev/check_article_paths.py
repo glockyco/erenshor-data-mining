@@ -105,7 +105,7 @@ def run(browser, width):
         assert not article.locator(
             ".new,.error,.mw-broken-media,.erenshor-link--unresolved,.erenshor-missing-data"
         ).count(), title
-        card = article.locator(".cp-card")
+        card = article.locator(".cp-card, .portable-infobox")
         assert card.count() == 1, title
         if article.locator(".cp-reading").count():
             assert article.locator(".cp-item-card .cp-name").inner_text() == title
@@ -124,11 +124,8 @@ def run(browser, width):
                 assert article.locator(".cp-sources .source-line").count() == 1
         else:
             assert article.locator(".erenshor-quest-step").count() == (2 if title == FINAL else 5)
-            assert article.locator(".cp-quest-card").count() == 1
             assert card.locator('[data-source="repeatable"]').is_visible()
             assert card.locator('[data-source="experience"]').is_visible()
-            if width <= 760:
-                card.locator(".cp-fold").press("Enter")
             assert card.locator('[data-source="bring"]').is_visible()
             assert card.locator('[data-source="opens"]').is_visible() == (title != FINAL)
         outside = article.evaluate("""root => {
@@ -148,7 +145,7 @@ def run(browser, width):
     ) as plain:
         for title, count in [("The Mathers' Demise", 1), ("The Mathers' Demise, Part 2", 4), (FINAL, 4)]:
             plain.goto("/index.php/" + quote(title.replace(" ", "_")))
-            card = plain.locator(".cp-quest-card")
+            card = plain.locator(".portable-infobox")
             assert card.locator('[data-source="bring"] .erenshor-link--item').count() == count
             for key in ["start", "bring", "turnin", "opens", "experience", "repeatable"]:
                 assert card.locator(f'[data-source="{key}"]').is_visible() == (title != FINAL or key != "opens"), (

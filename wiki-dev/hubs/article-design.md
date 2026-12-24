@@ -23,7 +23,7 @@ Start with the questions a reader brings to the page. A letter should be comfort
 | Scale | Body line height 1.55, compact rows about half an em of padding, a full em or more between groups. Let the skin define heading sizes. |
 | Layout | Desktop facts about one third of the column, capped at 21em. Stack at 760px and below. Verify narrow columns separately. |
 
-Change shared values at their source. Keep a single definition for a visual decision wherever the markup permits it. The saved and proposed quest cards come from Template:Quest profile and use QuestData.fields. The separate public Quest data template remains unchanged. Check the sanitized CSS in MediaWiki before adopting new syntax. Avoid global overrides of other contributors’ templates.
+Change shared values at their source. Keep a single definition for a visual decision wherever the markup permits it. Quest pages use Template:Quest data and the layout of the `quest-articles` skill. Template:Quest profile is retired and goes once no live page uses it. Check the sanitized CSS in MediaWiki before adopting new syntax. Avoid global overrides of other contributors’ templates.
 
 ## Decisions for editors
 
@@ -35,9 +35,8 @@ Change shared values at their source. Keep a single definition for a visual deci
 
 ## Next consolidation
 
-1. Test the quest profile with multi-reward quests, quests without a giver and incomplete quests. Compare all fields against the existing public template. Verify the no-script view and the phone disclosure before any wider rollout.
-2. Extend [Item sources](Item%20sources.lua) only after checking the next data shape. The item pilot covers vendors, named and common drops and item openings. It groups copies by source, rate and quantity, preserves location conditions and ranks before folding. Multiple conditional alternatives, variable named rates and alternative probability units need their own tests. Keep QuestData's nearby shortlist distinct from complete item provenance. Pass structured rows to the same presentation once its selection rules are settled.
-3. Audit directories and maps against the same colour roles, focus treatment and link behaviour. Keep distinct marker shapes. Avoid repainting the skin or shipping the draft stylesheet wholesale.
+1. Extend [Item sources](Item%20sources.lua) only after checking the next data shape. The item pilot covers vendors, named and common drops and item openings. It groups copies by source, rate and quantity, preserves location conditions and ranks before folding. Multiple conditional alternatives, variable named rates and alternative probability units need their own tests. Keep QuestData's nearby shortlist distinct from complete item provenance. Pass structured rows to the same presentation once its selection rules are settled.
+2. Audit directories and maps against the same colour roles, focus treatment and link behaviour. Keep distinct marker shapes. Avoid repainting the skin or shipping the draft stylesheet wholesale.
 
 ## Reader copy
 
