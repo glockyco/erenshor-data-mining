@@ -33,6 +33,11 @@
 
 /* Leave the first facts in view when the infobox stacks above the article. */
 @media screen and (max-width: 600px) {
+    /* The skin gives infoboxes a fixed width that is wider than a small phone. */
+    .pi-type-Quest {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
     .pi-type-Quest .pi-image-thumbnail {
         height: 190px;
         padding: 6px;
