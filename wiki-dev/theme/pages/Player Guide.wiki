@@ -2,25 +2,35 @@
 {{Lead|image=Erenshor Stowaway - Lighthouse at dusk.jpg|alt=The lighthouse and docks of Stowaway's Step at dusk|text='''Erenshor''' is a single-player game that plays like an online role-playing game. The other players in your world are simulated players, or [[Simulated Players|SimPlayers]], who are controlled by the computer. This guide takes you from your first character to the mainland.}}
 
 == Make a character ==
-Choose the class whose way of fighting you like best. [[Classes]] compares all seven.
-<div class="er-finder">
-{{Find|image=Class-icon-arcanist.png|link=Arcanist|name=Arcanist|sub=Ranged magic}}
-{{Find|image=Class-icon-bard.png|link=Bard|name=Bard|sub=Songs and melee}}
-{{Find|image=Class-icon-druid.png|link=Druid|name=Druid|sub=Healing and nature magic}}
-{{Find|image=Class-icon-paladin.png|link=Paladin|name=Paladin|sub=Heavy armor and healing}}
-{{Find|image=Class-icon-reaver.png|link=Reaver|name=Reaver|sub=Melee with stances}}
-{{Find|image=Class-icon-stormcaller.png|link=Stormcaller|name=Stormcaller|sub=Bows and lightning}}
-{{Find|image=Class-icon-windblade.png|link=Windblade|name=Windblade|sub=Melee that heals you}}
-</div>
+Choose the class that sounds like the most fun. SimPlayers can fill every role you don't take yourself, so no choice is wrong.
+{| class="wikitable"
+! Class !! What you do !! Difficulty
+|-
+| style="white-space:nowrap" | [[File:Class-icon-arcanist.png|30px|link=Arcanist|alt=]] [[Arcanist]] || Deals high damage with spells from a distance and puts enemies to sleep. Can take few hits. || 4 of 5
+|-
+| style="white-space:nowrap" | [[File:Class-icon-bard.png|30px|link=Bard|alt=]] [[Bard]] || Makes the whole party stronger with songs, and also heals and fights. || 5 of 5
+|-
+| style="white-space:nowrap" | [[File:Class-icon-druid.png|30px|link=Druid|alt=]] [[Druid]] || The best healer. Also has a pet and damaging spells. || 3 of 5
+|-
+| style="white-space:nowrap" | [[File:Class-icon-paladin.png|30px|link=Paladin|alt=]] [[Paladin]] || The safest tank: draws the enemies and takes their hits. Deals little damage. || 2 of 5
+|-
+| style="white-space:nowrap" | [[File:Class-icon-reaver.png|30px|link=Reaver|alt=]] [[Reaver]] || Tanks or deals damage, and switches between the two with stances. || 3 of 5
+|-
+| style="white-space:nowrap" | [[File:Class-icon-stormcaller.png|30px|link=Stormcaller|alt=]] [[Stormcaller]] || Deals high damage from a distance with a bow and lightning. || 4 of 5
+|-
+| style="white-space:nowrap" | [[File:Class-icon-windblade.png|30px|link=Windblade|alt=]] [[Windblade]] || Deals damage up close with two weapons and heals by it. || 1 of 5
+|}
+The difficulty is the game's own rating. Players often recommend the Windblade for a first character. [[Classes]] compares them in more detail.
+
 The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. The island introduces the game in two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
 
 == Leave the docks ==
 Your ship lands at the docks of Stowaway's Step, and a locked gate separates them from the rest of the island. Walk with <code>W</code> <code>A</code> <code>S</code> <code>D</code>, and hold the right mouse button to turn. To talk to someone, click them and press <code>H</code> to greet them.
 <div class="er-steps">
 {{Step|image=Guide conversation.png|alt=The Customs Guard's answer, with the word office in green|text=Greet the [[Customs Guard]] on the docks. His answer opens in a window, and he gives you a Dock Pass. When a word is green, you can click it to hear more. Many quests start this way, and <code>J</code> opens your quest log.}}
-{{Step|text=Hand the Dock Pass to [[Controller Wendyl]] in the large building ahead. Open your inventory with <code>I</code>, click the pass to pick it up, then click him. A small window opens, and you click '''Give Items'''.}}
-{{Step|text=Go up the hill to [[Corporal Slate]] at the gate and click him. Press <code>Enter</code>, type <code>registered</code> and press <code>Enter</code> again. Then type <code>problem</code> in the same way. He gives you the leave order for the light keeper.|see=Some characters only react to the right word. If it isn't green, it is usually in your quest log or in what others told you.}}
-{{Step|text=Hand the leave order to [[Kio the Light Keeper]] outside the lighthouse in the same way. He gives you the key to the gate. Click the gate to open it.}}
+{{Step|image=Guide Wendyl.png|alt=Controller Wendyl with the trade window|text=Hand the Dock Pass to [[Controller Wendyl]] in the large building ahead. Open your inventory with <code>I</code>, click the pass to pick it up, then click him. A small window opens, and you click '''Give Items'''.}}
+{{Step|image=Guide Slate.png|alt=Corporal Slate at the gate and his answer to the word registered|text=Go up the hill to [[Corporal Slate]] at the gate and click him. Press <code>Enter</code>, type <code>registered</code> and press <code>Enter</code> again. Click the green word ''problem'' in his answer, and he gives you the leave order for the light keeper.|see=Some characters only react to a word that isn't green. It is usually in your quest log or in what others told you.}}
+{{Step|image=Guide Kio.png|alt=Kio the Light Keeper outside the lighthouse|text=Hand the leave order to [[Kio the Light Keeper]] outside the lighthouse in the same way. He gives you the key to the gate. Click the gate to open it.}}
 </div>
 If you get stuck, [[Stowaway Registration]] and [[Kio's Papers]] show where everyone stands.
 
@@ -38,11 +48,11 @@ When you die, you keep your items and gold and wake up at the last [[Wishing Wel
 == Reach the mainland ==
 The captain on the docks refuses to take you. A group of cultists has rowboats, and they take you along if you find out what happened to their missing friend. Bring a party.
 <div class="er-steps">
-{{Step|text=Talk to [[Revan Gavault]] at the ritual on the hill near Wickliff. His friend Wyland is in the Island Tomb, behind a door that needs the [[Ghostly Key]].}}
-{{Step|text=Get the mold for the key from [[Plaxitheris]], a level 7 boss on the northern cliffs. In the tomb, the bosses [[Woe]] and [[Mourning]] have the two halves of the old key. The spirits there sometimes drop {{ItemLink|Aetheria}}, and the [[Failed Cremation]] always has {{ItemLink|Coal}}.}}
-{{Step|text=Buy a {{ItemLink|Basic Pick}} from [[Amethi Plazzo]] in Wickliff and mine a {{ItemLink|Chunk of Iron Ore}} from the rocks on the island. Then make the key at a [[forge]], with the coal as fuel.|see=[[Crafting#Smithing|Smithing]] shows how to use a forge.}}
-{{Step|text=Open the door in the tomb and defeat the [[Ghost of Wyland Sercher]]. Take the note he drops and hand it to [[Lucian Revald]], who stands next to Revan.}}
-{{Step|image=Erenshor Hidden - The settlement.jpg|alt=The settlement in Hidden Hills|text=Jump into the sea below the large statue of Vitheo and swim to the sandbar. Talk to [[Chance Barlow]] there, type <code>ready</code> and step onto a rowboat. It takes you to [[Hidden Hills]] on the mainland.}}
+{{Step|image=Guide Revan.png|alt=Revan Gavault among the cultists at the ritual|text=Talk to [[Revan Gavault]] at the ritual on the hill near Wickliff. His friend Wyland is in the Island Tomb, behind a door that needs the [[Ghostly Key]].}}
+{{Step|image=Erenshor Stowaway - Plaxitheris.jpg|alt=Plaxitheris on the northern cliffs|text=Get the mold for the key from [[Plaxitheris]], a level 7 boss on the northern cliffs. In the tomb, the bosses [[Woe]] and [[Mourning]] have the two halves of the old key. The spirits there sometimes drop {{ItemLink|Aetheria}}, and the [[Failed Cremation]] always has {{ItemLink|Coal}}.}}
+{{Step|image=Guide forge.png|alt=A forge in Wickliff|text=Buy a {{ItemLink|Basic Pick}} from [[Amethi Plazzo]] in Wickliff and mine a {{ItemLink|Chunk of Iron Ore}} from the rocks on the island. Then make the key at a [[forge]], with the coal as fuel.|see=[[Crafting#Smithing|Smithing]] shows how to use a forge.}}
+{{Step|image=Erenshor Tutorial - Wyland.jpg|alt=The Ghost of Wyland Sercher|text=Open the door in the tomb and defeat the [[Ghost of Wyland Sercher]]. Take the note he drops and hand it to [[Lucian Revald]], who stands next to Revan.}}
+{{Step|image=Guide Chance.png|alt=Chance Barlow and the rowboats at the sandbar|text=Jump into the sea below the large statue of Vitheo and swim to the sandbar. Talk to [[Chance Barlow]] there, type <code>ready</code> and step onto a rowboat. It takes you to [[Hidden Hills]] on the mainland.}}
 </div>
 [[Whispers of Wyland]] and [[A Way To Erenshor]] show where everyone stands. From Hidden Hills, the road leads through [[Faerie's Brake]] to [[Port Azure]], the first city. [[Zones]] lists every place with its levels, and the [https://erenshor.compendiums.org/map interactive map] shows what is where.
 

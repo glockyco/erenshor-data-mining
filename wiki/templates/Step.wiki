@@ -4,5 +4,5 @@
 
 * <code>text</code>: what to do, in sentences. Inside numbered steps, one or two are enough.
 * <code>see</code>: a smaller note under a numbered step, such as what happens next. Put anything a player must know into <code>text</code>.
-* <code>image</code>, <code>alt</code>: a picture 1040 pixels wide and 585 high. Cut it to the part of the window that matters, so that its text stays readable, and mark the button to press in gold.
+* <code>image</code>, <code>alt</code>: a picture 1040 pixels wide and 585 high. Show only what the step needs, such as the person to talk to and their answer. Hide other windows and everything from mods. Cut it so that text stays readable, and mark the button to press in gold.
 </noinclude>
