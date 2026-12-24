@@ -114,6 +114,19 @@ ROOT_COMPANIONS: Mapping[str, frozenset[str]] = MappingProxyType(
 )
 
 
+# Article layouts that read their facts from the data modules. Generation has
+# nothing to write on a page that uses one.
+DATA_LAYOUT_TEMPLATES = frozenset({"Character profile", "Item profile", "Zone overview"})
+
+
+def uses_data_layout(wikitext: str) -> bool:
+    """Return whether a page shows its facts through a data layout instead of generated templates."""
+    return any(
+        str(template.name).strip() in DATA_LAYOUT_TEMPLATES
+        for template in TemplateParser().parse(wikitext).filter_templates()
+    )
+
+
 @dataclass(frozen=True)
 class _RootBlock:
     """A top-level root template and the companions that follow it."""

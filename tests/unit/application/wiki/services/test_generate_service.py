@@ -209,3 +209,33 @@ def test_failed_article_run_does_not_replace_the_previous_coverage_manifest(
 
     assert result.failed == 1
     assert manifest_path.read_bytes() == before
+
+
+def test_redesigned_live_page_is_skipped_and_loses_its_earlier_generated_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    storage = WikiStorage(tmp_path)
+    live = "Intro.\n{{Character profile\n|stablekey=character:giant\n}}\n"
+    storage.save_fetched_by_title("Giant", ["key:Giant"], live, 10)
+    storage.save_generated_by_title("Giant", ["key:Giant"], "{{Character\n|name=Giant\n}}\n")
+    generator = MagicMock()
+    generator.generate_pages.return_value = [
+        _page("Giant", "{{Character\n|name=Giant\n}}\n"),
+        _page("Wolf", "{{Character\n|name=Wolf\n}}\n"),
+    ]
+    monkeypatch.setattr(
+        "erenshor.application.wiki.services.generate_service.get_generators_by_name",
+        lambda _context, _names: [generator],
+    )
+    service = WikiGenerateService(
+        context=SimpleNamespace(storage=storage), link_catalog=(), console=Console(file=StringIO())
+    )
+
+    result = service.generate_all()
+
+    assert (result.succeeded, result.skipped) == (1, 1)
+    assert "Giant" in result.warnings[-1]
+    after = WikiStorage(tmp_path)
+    assert after.list_generated_titles() == ("Wolf",)
+    assert after.read_generated_by_title("Giant") is None
+    assert after.read_fetched_by_title("Giant") == live

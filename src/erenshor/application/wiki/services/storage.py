@@ -349,6 +349,17 @@ class WikiStorage:
 
         return file_path.read_text(encoding="utf-8")
 
+    def remove_generated_by_titles(self, page_titles: Sequence[str]) -> None:
+        """Remove the generated files of pages that generation no longer owns, and keep their fetched text."""
+        metadata = self._load_metadata()
+        for title in page_titles:
+            (self._generated_dir / wiki_page_filename(title)).unlink(missing_ok=True)
+            if title in metadata:
+                metadata[title].generated_at = None
+                metadata[title].generated_hash = None
+                metadata[title].kept_roots = []
+        self._save_metadata(metadata)
+
     def generated_path(self, page_title: str) -> Path:
         """Return the file that holds the generated content of a page."""
         return self._generated_dir / wiki_page_filename(page_title)

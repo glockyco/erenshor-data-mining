@@ -27,6 +27,7 @@ from erenshor.application.wiki.generators.field_preservation import (
     ROOT_COMPANIONS,
     FieldPreservationConfig,
     FieldPreservationHandler,
+    uses_data_layout,
 )
 from erenshor.application.wiki.generators.page_normalizer import PageNormalizer
 from erenshor.application.wiki.generators.pages.entities import EntityPageGenerator
@@ -152,6 +153,10 @@ class WikiGenerateService:
             generated_pages = generated_pages[:limit]
             logger.info(f"Limited to {len(generated_pages)} pages")
 
+        generated_pages, data_layout_titles = self._split_data_layouts(generated_pages)
+        if data_layout_titles and not dry_run:
+            self._storage.remove_generated_by_titles(data_layout_titles)
+
         result = self._process_generated_pages(generated_pages, dry_run, validate)
         if (
             not dry_run
@@ -165,7 +170,25 @@ class WikiGenerateService:
                     "items": {key: value for key, value in item_manifests.items() if key in generated_keys},
                 }
             )
+        result.skipped += len(data_layout_titles)
+        if data_layout_titles:
+            result.warnings.append(
+                f"Skipped {len(data_layout_titles)} pages whose live layout reads the data modules: "
+                + ", ".join(data_layout_titles)
+            )
         return result
+
+    def _split_data_layouts(self, pages: list[GeneratedPage]) -> tuple[list[GeneratedPage], list[str]]:
+        """Separate the pages to generate from the titles whose live page uses a data layout."""
+        kept: list[GeneratedPage] = []
+        skipped: list[str] = []
+        for page in pages:
+            live = self._storage.read_fetched_by_title(page.title)
+            if live and uses_data_layout(live):
+                skipped.append(page.title)
+            else:
+                kept.append(page)
+        return kept, skipped
 
     def _process_generated_pages(
         self,
