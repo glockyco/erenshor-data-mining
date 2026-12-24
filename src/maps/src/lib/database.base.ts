@@ -1453,8 +1453,10 @@ export class RepositoryBase {
     }
 
     /**
-     * Every map-visible character by display name, with the scenes that any
-     * member of its deduplication group is placed in.
+     * Every map-visible character by the name the game reports, with the
+     * scenes that any member of its deduplication group is placed in. The
+     * display name can differ: it carries our corrections, such as
+     * "Vithean Chest (Round 1)", and drops trailing spaces.
      *
      * Names are not identities. 39 display names are worn by more than one
      * deduplicated character, and for 22 of those the characters drop different
@@ -1472,14 +1474,14 @@ export class RepositoryBase {
                 GROUP BY d.group_key
             )
             SELECT DISTINCT
-                c.display_name AS Name,
-                c.stable_key AS StableKey,
+                c.npc_name AS Name,
+                r.rep_stable_key AS StableKey,
                 s.scene AS Scene
             FROM reps r
-            JOIN characters c ON c.stable_key = r.rep_stable_key
-            LEFT JOIN character_deduplications m ON m.group_key = r.group_key
+            JOIN character_deduplications m ON m.group_key = r.group_key
+            JOIN characters c ON c.stable_key = m.member_stable_key
             LEFT JOIN map_character_spawns s ON s.character_stable_key = m.member_stable_key
-            ORDER BY c.display_name, c.stable_key, s.scene
+            ORDER BY c.npc_name, r.rep_stable_key, s.scene
         `);
 
         const byName = new Map<string, LiveCandidate[]>();

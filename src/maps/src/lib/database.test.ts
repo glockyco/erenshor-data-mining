@@ -132,7 +132,8 @@ describe('Repository', () => {
         ]);
         // An enemy that only a script spawns has no placement, but the live
         // overlay can still report it.
-        expect(byName.get('Runtime Enemy')).toEqual([
+        // The game's own name has a trailing space that its display name drops.
+        expect(byName.get('Runtime Enemy ')).toEqual([
             { stableKey: 'character:runtime enemy', scenes: [] }
         ]);
     });
