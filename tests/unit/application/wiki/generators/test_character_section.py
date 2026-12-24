@@ -173,8 +173,8 @@ def test_character_loot_renders_public_rates_without_inventing_pool_or_equipped_
     assert rates.index("Alpha Armor") < rates.index("Beta Blade") < rates.index("Common Coin")
     assert "equipped, it is guaranteed to drop" not in content
     assert (
-        "If the player is already holding {{ItemLink|Alpha Armor|image=Alpha Armor icon.png}} in their inventory, "
-        "another will not drop." in content
+        "An enemy that spawns while you carry {{ItemLink|Alpha Armor|image=Alpha Armor icon.png}} "
+        "won't have another one." in content
     )
     assert "|guaranteeddrops=\n" in content
     assert "|guaranteedrolls=" not in content

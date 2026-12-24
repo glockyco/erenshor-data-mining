@@ -364,10 +364,7 @@ class CharacterSectionGenerator(SectionGeneratorBase):
             item_link = group[0].item_link
             entry = f"{item_link} ({format_chance([drop.drop_probability for drop in group], decimals=1)})"
             if any(drop.item_unique for drop in group):
-                entry += (
-                    f"<ref>If the player is already holding {item_link} in their "
-                    f"inventory, another will not drop.</ref>"
-                )
+                entry += f"<ref>An enemy that spawns while you carry {item_link} won't have another one.</ref>"
             rates.append(entry)
 
         return WIKITEXT_LINE_SEPARATOR.join(rates)
