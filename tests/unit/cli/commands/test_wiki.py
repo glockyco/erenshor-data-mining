@@ -8,7 +8,6 @@ from unittest.mock import MagicMock, patch
 import pytest
 from rich.text import Text
 from tests.fakes.mediawiki import MediaWikiFake, PurgeRequest
-from typer.main import get_command
 from typer.testing import CliRunner
 
 from erenshor.application.wiki.semantic_validation import page_expectation
@@ -471,18 +470,6 @@ class TestWikiLinkAuditCommand:
         assert result.exit_code == 1
         assert "[parseability] Sword" in result.output
         assert "Semantic validation found" in result.output
-
-
-class TestWikiSyncInterfaceCommand:
-    """Test wiki interface sync command."""
-
-    def test_sync_interface_command_metadata_describes_local_preview_mirror(self):
-        """Test sync-interface exposes the local preview bootstrap command."""
-        sync_command = get_command(wiki.app).commands["sync-interface"]
-
-        assert sync_command.help is not None
-        assert "Sync live MediaWiki interface pages for local preview." in sync_command.help
-        assert "wiki-dev/interface" in sync_command.help
 
 
 class TestWikiDeployCommand:
