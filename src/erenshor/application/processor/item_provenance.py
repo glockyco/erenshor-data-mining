@@ -197,6 +197,9 @@ class ProvenanceBuilder:
         for row in self.rows("character_spawns"):
             if row["character_stable_key"] != copy:
                 continue
+            # SpawnPoint never picks an NPC with a 0% chance. A script can still place it.
+            if row["spawn_chance"] == 0 and not row["source_script"] and not row["is_directly_placed"]:
+                continue
             spawn_key = row["spawn_point_stable_key"]
             key = identity("placement", copy, spawn_key, row["is_directly_placed"])
             conditions = self.gate_conditions("character", copy, scope=key)

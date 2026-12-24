@@ -792,6 +792,23 @@ def test_unlocated_copy_is_an_explicit_location_not_missing_coverage(native_inpu
 
 
 @pytest.mark.parametrize(
+    ("chance", "script", "placed"), [(0, None, False), (0, "Event", True), (5, None, True), (None, None, True)]
+)
+def test_zero_chance_spawn_is_a_location_only_when_a_script_uses_it(
+    native_inputs: sqlite3.Connection, chance: float | None, script: str | None, placed: bool
+) -> None:
+    native_inputs.execute(
+        "UPDATE character_spawns SET spawn_chance=?, source_script=?, is_directly_placed=0 "
+        "WHERE character_stable_key='character:b'",
+        (chance, script),
+    )
+
+    locations = ProvenanceBuilder(native_inputs).character_locations("character:b")
+
+    assert ("unlocated" not in {location.relation for location in locations}) is placed
+
+
+@pytest.mark.parametrize(
     "kind",
     [
         "character_drop",
