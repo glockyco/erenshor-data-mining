@@ -1,0 +1,6 @@
+<includeonly><div class="er-step"><div class="er-step-text">{{{text}}}</div>{{#if:{{{image|}}}|<div class="er-shot">[[File:{{{image}}}|740px|alt={{{alt|}}}]]</div>}}{{#if:{{{see|}}}|<div class="er-see">{{{see}}}</div>}}</div></includeonly><noinclude>One step of a guide, with a picture of what the reader sees. Steps number themselves inside <code>&lt;div class="er-steps"&gt;</code>.
+
+* <code>text</code>: what to do, in one or two sentences.
+* <code>image</code>, <code>alt</code>: a screenshot with the button to press marked in gold.
+* <code>see</code>: what should happen, when the picture doesn't show it.
+</noinclude>

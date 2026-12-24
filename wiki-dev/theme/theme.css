@@ -453,6 +453,72 @@
 
 /* Where to go after this page. */
 
+/* Steps: a guide that shows what each step looks like --------------------------- */
+
+.er-steps {
+  counter-reset: er-step;
+  margin: 0.9em 0 1.6em;
+}
+
+.er-step {
+  position: relative;
+  padding: 0 0 1.5em 2.9em;
+  counter-increment: er-step;
+}
+
+.er-step::before {
+  content: counter(er-step);
+  position: absolute;
+  top: -0.1em;
+  left: 0;
+  width: 1.9em;
+  height: 1.9em;
+  border: 1px solid var(--er-rule);
+  border-radius: 50%;
+  background: var(--er-navy);
+  color: var(--wiki-heading-color);
+  font: bold 1em / 1.8 var(--er-serif);
+  text-align: center;
+}
+
+.er-step-text p {
+  margin: 0;
+}
+
+.er-shot,
+.er-window {
+  line-height: 0;
+}
+
+.er-shot {
+  margin: 0.7em 0 0;
+}
+
+.er-window {
+  margin: 0.8em 0 1.3em;
+}
+
+.er-shot img,
+.er-window img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--er-rule-soft);
+}
+
+.er-window--side {
+  float: right;
+  clear: right;
+  width: min(46%, 21em);
+  margin: 0.3em 0 1em 1.6em;
+}
+
+.er-see {
+  margin: 0.45em 0 0;
+  color: var(--er-soft);
+  font-size: var(--er-small);
+  line-height: 1.45;
+}
+
 .er-next {
   clear: both;
   margin: 1.8em 0 0.6em;
@@ -471,6 +537,21 @@
 
   .er-entry:not(.er-entry--figure) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .er-step {
+    padding-left: 0;
+  }
+
+  .er-step-text {
+    min-height: 1.9em;
+    padding-left: 2.6em;
+  }
+
+  .er-window--side {
+    float: none;
+    width: auto;
+    margin: 0.8em 0 1.2em;
   }
 
   .mw-parser-output #toc {

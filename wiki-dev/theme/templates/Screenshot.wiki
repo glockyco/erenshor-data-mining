@@ -1,0 +1,6 @@
+<includeonly><div class="er-window{{#if:{{{size|}}}|&#32;er-window--{{{size}}}}}">[[File:{{{image}}}|740px|alt={{{alt|}}}]]{{#if:{{{text|}}}|<div class="er-see">{{{text}}}</div>}}</div></includeonly><noinclude>A window of the game with a short caption, next to the text that explains it.
+
+* <code>image</code>, <code>alt</code>: the screenshot, cut to the window.
+* <code>text</code>: the caption.
+* <code>size</code>: <code>side</code> puts a narrow window to the right of the text.
+</noinclude>

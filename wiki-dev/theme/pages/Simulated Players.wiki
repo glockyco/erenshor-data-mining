@@ -1,54 +1,93 @@
 {{Page links|Find and invite|Keep them at your level|Give them gear|Set up the party|Pulling|Give orders|Your guild and your other characters|back=Player Guide}}
-[[File:Sample group builder.jpg|thumb|right|230px|The Group Builder]]
-'''SimPlayers''' are the computer-controlled players who share the world with you. You invite them to your party, trade with them and recruit them for your guild. A party is you and up to four of them.
+{{Lead|image=Party fighting Old Brackey.jpg|alt=A party of SimPlayers fights a huge crocodile on a white beach|text='''SimPlayers''' are the computer-controlled players in your world. Up to four of them can join your party. You can trade with them, change their gear and invite them to your guild.}}
 == Find and invite ==
-Open the Group Builder, select a name and click '''Invite'''. You can filter the list by class, by friends and by Peers, the SimPlayers tied to your character. The SimPlayer travels to your zone and joins your party when they reach you. If they're in another group, they leave it for you. When someone is standing nearby, you can also target them and invite them directly.
+Click the handshake button in the top bar to open the Group Builder.
+{{Screenshot|image=Group Builder button.png|alt=The buttons at the top of the screen, with the handshake marked}}
+{{Screenshot|size=side|image=Group Builder window.png|alt=The Group Builder with a list of Druids|text=The number is the level. Red names are too high for you.}}
+# Click a class, '''Friends''' or '''Peers'''. Peers are SimPlayers the game has assigned to your character. They also gain levels while you play.
+# Click a name, then '''Invite'''.
 
-The color of a name shows its level next to yours. White is within 3 levels, grey is lower and red is higher. White and grey names come. Red ones refuse.
+The SimPlayer travels to your zone and joins you, even if they were in another group. The color of the name shows whether they come:
 
-Nobody can come to Bellwain Island or the Prison, and you can't invite anyone while you're dead.
+* White: within 3 levels of you. They come.
+* Grey: more than 3 levels below you. They come.
+* Red: more than 3 levels above you. They refuse.
 
-To remove someone from the party, click the X beside their name. Don't remove someone who is dead. They like you less for it and won't answer you for a while.
+Nobody can come to Bellwain Island or the Prison.
+{{Screenshot|image=SimPlayers joining in chat.png|alt=Chat messages of four SimPlayers who join the group|text=What you see in chat after inviting Aria, Cyndara, Dancer and Behox.}}
+To remove someone, select them and click '''Kick''' under Group Commands. Don't kick a dead SimPlayer, because they like you less for it and don't answer you for a while.
 == Keep them at your level ==
-Add the SimPlayers you like to your friends list: target them and type <code>/friend</code>, or use the button in the Group Builder. Friends gain levels while you play, as long as they're in another zone and not in your party. They stop one level above you. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30. Only friends of the character you are playing do this.
+Add the SimPlayers you like as friends. Select them in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>.
 
-{{Note|tag=Experience in a party|Everyone in a full party, you included, gets 35% of the experience for an enemy. With one SimPlayer it's 75%. A SimPlayer 6 or more levels below the highest member gets less than that. At 10 levels below, it's half.}}
+Friends gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30.
+{| class="wikitable"
+! SimPlayers in your party !! Experience for each of you
+|-
+| None || 100%
+|-
+| 1 || 75%
+|-
+| 2 || 55%
+|-
+| 3 || 45%
+|-
+| 4 || 35%
+|}
+A SimPlayer who is 6 or more levels below the highest party member gets less than the table says. At 10 levels below, they get half of it.
 == Give them gear ==
-Drop an item on a SimPlayer to trade it. They don't give it back. The piece it replaces goes into their own bags. To see everything they wear and carry, stand next to them and right-click them. In that window, click a slot to put an older piece back on.
+{{Screenshot|size=side|image=Trade with a SimPlayer.png|alt=The trade window with a helmet for Behox|text=Trading a helmet to Behox.}}
+Drop an item on a SimPlayer and click '''Give Items'''. You don't get it back. They keep their old item in their bags.
+=== Change what they wear ===
+Stand next to them and right-click them to open their equipment.
 
-* '''Requests:''' They ask for items by item level, so some requests make no sense. You can ignore them.
-* '''Own finds:''' They find gear while they're away from you. To stop this, tick '''No auto-upgrades for gear''' in that window.
-* '''Build:''' '''Auto-Gearing Tendency''' sets what they look for when they find gear: tank, physical damage, Intelligence damage or healing. Bards always look for Charisma and Dexterity. You can also save sets of gear and switch between them.
-* '''Proficiencies:''' You can spend their [[Proficiencies|proficiency points]] in the same window. To take the points back, bring them to the [[Spirit of the Willow]] in Fernalla's Revival Plains or to a {{ItemLink|Wisp Garden}} in your Reliquary Hall.
+# Click the slot you want to change.
+# Click one of the items they carry.
+# Click '''Equip Item'''.
+{{Screenshot|image=SimPlayer item selection.png|alt=Behox's equipment with the weapon slot, Equip Item and Upgrade Item marked|text=Behox can swap his club for an axe.}}
+=== Stop them from changing gear ===
+SimPlayers find gear while they're away from you and put it on. Right-click them and open the '''Loadouts''' tab. There you can:
+
+* tick '''No auto-upgrades for gear''' so that they keep what they wear
+* choose with '''Auto-Gearing Tendency''' whether they look for tank, physical damage, Intelligence damage or healing gear
+* save a set of gear and load it later
+* switch to their best armor for one purpose, such as '''AC / HP''' or '''Magic Res.'''
+{{Screenshot|image=SimPlayer Loadouts tab.png|alt=Behox's equipment window with the Loadouts tab and the checkbox marked}}
 === Bless and ascend their gear ===
-You can upgrade a piece while they wear it. Trade them the {{ItemLink|Sivakrux}} or {{ItemLink|Planar Stone}} first. Then open their window and select the piece.
-
-* '''Blessed:''' Do this at the [[Braxonian Flame Well]] in [[Fallen Braxonia]], or at a {{ItemLink|Flame Well Seed}} in your Reliquary Hall. One Sivakrux works 40% of the time, two work 80% of the time and three always work. If it fails, the Sivakruxes are gone and the item stays as it was.
-* '''Ascended:''' Do this at a forge, with a piece that is already Blessed. It takes one Planar Stone and always works.
-
-Auras can't be upgraded.
+{{Screenshot|size=side|image=SimPlayer item upgrade.png|alt=Upgrading a weapon from Normal to Blessed with two Sivakruxes|text=Use the arrows to offer more Sivakruxes. Three always work.}}
+Trade them the {{ItemLink|Sivakrux}} or {{ItemLink|Planar Stone}} and take them to the place in the table. There, right-click them, click the slot and then '''Upgrade Item'''.
+{| class="wikitable"
+! Upgrade !! Where !! Cost
+|-
+| Blessed || [[Braxonian Flame Well]] in Fallen Braxonia, or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]] || 1 Sivakrux (40% chance), 2 (80%) or 3 (100%)
+|-
+| Ascended || Any [[Forge|forge]] || 1 Planar Stone. The item has to be Blessed.
+|}
+If a blessing fails, you lose the Sivakruxes and keep the item. Auras can't be upgraded.
 == Set up the party ==
-A tank, a Druid, an Arcanist and two others work through most of the game. The party window sets who does what.
+{{Screenshot|size=side|image=Party and Group Commands.png|alt=The party members and the Group Commands panel|text=Your party and the Group Commands.}}
+A good party of five, including you, is a tank, a Druid, an Arcanist and two others. Click '''Roles''' under Group Commands to choose who does what. In the row of a role, click the diamond under a name. When someone new joins, the game sets the roles again, so check them then.
+{{Screenshot|image=Assign Roles window.png|alt=The Assign Roles window with one row for each role}}
 {| class="wikitable"
 ! Role !! What it does
 |-
-| Main tank || Holds the enemies' attention
+| Main Tank || Keeps the enemies' attention
 |-
-| Main assist || Everyone attacks this member's target
+| Main Assist || Everyone attacks this member's target
 |-
-| Puller || Brings enemies to the group
+| Healing || Heals the party. The '''Healing''' tab sets at how much health they start healing.
 |-
-| Healing || Heals the party. You can set for each healer how low a member's health may drop first.
+| Crowd Control || Stuns, roots and mesmerizes extra enemies
 |-
-| Crowd control || Stuns, roots and mesmerizes extra enemies
+| Puller || Brings enemies to you
 |}
-A main tank uses Hateful Stance or Taunting Stance to hold attention, and does less damage for it. If a Reaver should deal damage, make someone else the main tank.
+The main tank deals less damage. If you want a Reaver to deal damage, make someone else the main tank.
 == Pulling ==
-Put the party on '''Guard''' where you want to fight. Then use '''Pull Target''' for one enemy or auto-pull to keep going.
+Click '''Guard''' where you want to fight. Then target an enemy and click '''Pull Targ.''', or click '''Auto Pull''' to pull one enemy after another.
 
-If the puller runs far away, lower the maximum distance. The default is 500, and one unit is about one meter. The distance ignores walls, so an enemy in the next corridor counts as close. You can also set the levels to pull and how much mana the party needs before the next pull.
+If the puller runs too far, open '''Roles''', go to the '''Pulling''' tab and lower the maximum distance.
+{{Screenshot|image=Autopull Settings window.png|alt=The Autopull Settings with sliders for level, mana and distance|text=The puller takes enemies up to 3 levels above or below their own level, waits until the party has 50% mana and goes up to 500 units away. One unit is about one meter.}}
 == Give orders ==
-Type <code>/p</code> and a message with one of these words. The rest of the sentence is up to you.
+You can also type orders. Type <code>/p</code>, which turns into <code>/party</code>, and a message with one of these words. For example, <code>/party guard here please</code> works.
 {| class="wikitable"
 ! Word !! Order
 |-
@@ -56,7 +95,7 @@ Type <code>/p</code> and a message with one of these words. The rest of the sent
 |-
 | pull, go get || Pull your target
 |-
-| stop, no pulls, hold pulls, oom, afk || Stop auto-pull
+| stop, no pulls, hold pulls, oom, afk || Stop pulling
 |-
 | guard, wait, stay, camp, here || Stay here
 |-
@@ -66,15 +105,14 @@ Type <code>/p</code> and a message with one of these words. The rest of the sent
 |-
 | run, escape, gtfo || Run to the nearest zone exit
 |-
-| mana || Report their mana
+| mana || Tell you their mana
 |-
-| loc, where are you || Report where they are
+| loc, where are you || Tell you where they are
 |}
-{{Note|tag=Changed|The command is <code>/party</code>, or <code>/p</code>. <code>/group</code> no longer exists, and typing <code>/g</code> talks to your guild.}}
 == Your guild and your other characters ==
-If you lead a [[Guild|guild]], you can invite SimPlayers to it. A friend without a guild joins as soon as they like you a little more than at the start. Friends in other guilds take a bit longer, and anyone else much longer. They like you more when you give them an upgrade and with every enemy you kill together.
+If you lead a [[Guild|guild]], you can invite SimPlayers to it. They have to like you first. They like you more for every upgrade you give them and every enemy you kill together. Friends without a guild join first. SimPlayers in other guilds need more time.
 
-All your characters share one world, and SimPlayers keep their level and gear when you switch. To bring another character into the guild you lead, whisper any member and ask to join.
+All your characters share the same SimPlayers. To get a second character into your guild, log in with that character, whisper a SimPlayer from the guild and ask to join.
 == SimPlayers who are the same in every game ==
 These twelve are in every world.
 {| class="wikitable sortable"
@@ -130,8 +168,8 @@ These twelve are in every world.
 |[[Paladin]]
 |3
 |}
-== The Friends' Club ==
-The members of the guild Friends' Club are also the same in every game. They start at level 21 to 27, never join your party and decline your friend requests.
+== Friend's Club ==
+The members of the guild Friend's Club are also the same in every game. They start at level 21 to 27, never join your party and decline your friend requests.
 == Other names ==
 <div class="mw-collapsible mw-collapsed">Everyone else gets a random class and personality in each game, and a name from this list.
 <div class="mw-collapsible-content">
