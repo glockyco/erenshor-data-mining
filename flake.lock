@@ -2,12 +2,12 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796799557,
-        "narHash": "sha256-rrW2cA6jM5VYd2NOOsqf+MhcY+SbEPWKqzGN5HQ7pIY=",
-        "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
-        "revCount": 1020098,
+        "lastModified": 1797892221,
+        "narHash": "sha256-prwHy0C0QfNuCFloU3kYw4FWSNToAoMHHJ2wrAoMJSw=",
+        "rev": "d2459b10f99a84d4807eb2be29a0bb2ff2330323",
+        "revCount": 1020510,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1020098%2Brev-1a679097240bd2402722c2ee3340320ee9b770c5/01a25e78-2bfe-79e1-a73c-cd9ee5f79345/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1020510%2Brev-d2459b10f99a84d4807eb2be29a0bb2ff2330323/01a29ed3-8d33-7ed3-a9db-9e9764172247/source.tar.gz"
       },
       "original": {
         "type": "tarball",
