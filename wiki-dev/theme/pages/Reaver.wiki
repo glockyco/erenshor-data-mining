@@ -1,0 +1,66 @@
+{{Page links|How it plays|Choose a stance|Deal damage|Tank|Gear|Spells and skills|Ascension skills|back=Classes}}
+{{Classes
+|title1=Reaver
+|image=Reaver.png
+|type=Melee DPS / Tank
+|primary_stats=[[Stats|Strength]], [[Stats|Dexterity]]
+|secondary_stats=[[Stats|Agility]]
+}}
+'''Reavers''' change how they fight with stances. In one they deal more damage, in another they protect the party. They use the magic of the void and pay for some of it with their own health. The game rates their difficulty 3 out of 5.
+
+== How it plays ==
+The first levels as a Reaver are slow. It gets better with {{AbilityLink|Double Attack}} at level 8, {{AbilityLink|Reckless Strike}} at level 10 and a good two-handed weapon. At level 35, {{AbilityLink|Stance: Expert}} makes all your damage 33% higher without a drawback, and Reavers become one of the strongest classes in a player's hands.
+
+You also bring things other fighters lack. {{AbilityLink|Instill Fear}} makes an enemy run away. {{AbilityLink|Sivakaya's Dismay}} lowers its armor and resistances. {{AbilityLink|Emit Vitae}} gives the party mana at the cost of your health.
+{{Clear}}
+== Choose a stance ==
+{{Step|image=Reaver stance.png|alt=A Reaver changes stance|text=
+You can use one stance at a time and switch during a fight. Every stance stops your natural health regeneration.
+
+To deal damage, use {{AbilityLink|Stance: Aggressive}}. You deal 40% more physical damage, but you also take 40% more damage. Replace it with {{AbilityLink|Stance: Expert}} at level 35.}}
+To protect the party, use {{AbilityLink|Stance: Taunting}} so that enemies attack you, or {{AbilityLink|Stance: Defensive}} to take 20% less damage. {{AbilityLink|Stance: Hateful}} does both from level 30. Until then, you have to choose.
+
+== Deal damage ==
+{{Step|image=Reaver two-handed.png|alt=A Reaver strikes with a two-handed weapon|text=
+Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and makes {{AbilityLink|Reckless Strike}} 70% stronger. Each {{AbilityLink|Reckless Strike}} costs you 15% of your health, so watch your own bar.
+
+{{AbilityLink|Theft of Life}}, and later {{AbilityLink|Soul Tap}} and {{AbilityLink|Devour}}, give the health back.}}
+{{AbilityLink|Dark Ritual}} turns health into mana. You may read that a Reaver should stay at low health, because {{AbilityLink|Affinity for Suffering}} then makes it attack faster. In raids that hardly works, because your attacks keep healing you.
+
+== Tank ==
+A Reaver can tank everything in the game, but a [[Paladin]] is safer with little gear. You hold a single enemy very well. Against a group it is harder, because you have no taunt that reaches all of them. {{AbilityLink|Cleave}} helps.
+
+Use a shield and a one-handed weapon. A two-handed weapon only works against enemies much weaker than you. {{AbilityLink|Void Bolt}} and {{AbilityLink|Void Surge}} draw a lot of [[Combat#Threat|threat]], so start the fight with them. If you deal damage while someone else tanks, leave them out.
+
+== Gear ==
+You start with a {{ItemLink|Rusty Greatsword}} and {{ItemLink|Tattered Leather Leggings}}.
+
+For damage, choose Strength, Dexterity and [[Haste]]. While you level, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often, and later into Physicality.
+
+As a tank, choose the item with the most armor and then Agility, and put your points into Defense, as a [[Paladin#Gear|Paladin]] does.
+
+A SimPlayer Reaver should only have the Tank role if it really tanks. Otherwise it uses its protective stances and deals little damage.
+
+[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+
+== Spells and skills ==
+You start with {{AbilityLink|Affinity for Suffering}}, {{AbilityLink|Void Bolt}} and {{AbilityLink|Stance: Aggressive}} and learn the rest from [[Ability Books|scrolls and books]]. [[Zane Theavale]] on [[Stowaway's Step]], [[Aillee Desten]] in [[Willowwatch Ridge]] and [[Xander Zaxtrough]] in [[Hidden Hills]] sell the early ones. [[Grant Haxoway]] and [[Shantee Swingblade]] in [[Port Azure]] sell those up to level 24. Later ones, such as {{AbilityLink|Stance: Hateful}}, drop from enemies.
+{{Class abilities|stablekey=class:reaver}}
+A Reaver among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Emit Vitae}}, {{AbilityLink|Stance: Expert}}, {{AbilityLink|Void Chaos}} and {{AbilityLink|Void Slice}} have to come from you, so hand over the book or scroll.
+
+== Ascension skills ==
+At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+{| class="wikitable"
+! Reaver skill !! For each of 3 ranks
+|-
+| Adv. Innate HP || 10% more health
+|-
+| Parry || 5% chance to block all melee damage and strike back
+|-
+| Soul Strike || Each melee attack gives you mana worth 1% of its damage
+|-
+| Triple Attack || 12% chance to attack a third time when you attack twice
+|-
+| Undying Rage || 10% chance to survive a deadly hit, heal fully and become much stronger for a short time
+|}
+[[Category:Classes]]

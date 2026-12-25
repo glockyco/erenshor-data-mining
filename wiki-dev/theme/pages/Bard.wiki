@@ -1,0 +1,101 @@
+{{Page links|How it plays|Play a song|Heal, support or deal damage|Gear|Spells and skills|Ascension skills|Song math|back=Classes}}
+{{Classes
+|title1=Bard
+|image=Bard.png
+|type=Support / Healer / DPS
+|primary_stats=[[Stats|Charisma]], [[Stats|Dexterity]]
+}}
+'''Bards''' make the whole party stronger with songs that you put together yourself. The same Bard can heal, put enemies to sleep or deal damage. It is the hardest class, which the game rates 5 out of 5.
+
+== How it plays ==
+You build each song from notes and chords. A chord reaches your party or all enemies around you, and a note affects a single target. While you play, you also fight with your weapon.
+
+Much of what a Bard adds is the damage that others deal with your help, so don't judge yours by your own numbers. {{AbilityLink|Chord: Enthusiasm}} makes the party attack faster, {{AbilityLink|Chord: Rapid Thoughts}} restores its mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
+
+In easier fights, a Bard can heal a party without a [[Druid]]. It is less safe, so bring a sturdy tank.
+{{Clear}}
+== Play a song ==
+{{Step|image=Bard song.png|alt=The song window with notes and chords|text=
+Press the key of {{AbilityLink|stablekey=skill:song - simple song}} to open the song. Add two notes or chords, then press the same key again to play it. Longer songs follow, up to five parts with {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35.
+
+{{ItemLink|stablekey=item:book - songwriting}} in your inventory explains it too.}}
+You can play the same part twice in one song, and identical parts next to each other play faster. {{AbilityLink|Hum}} repeats one note or chord without costing mana.
+
+When you run out of mana, {{AbilityLink|Caesura}} gives back half of it. All your abilities then need 4 seconds before you can use them.
+
+== Heal, support or deal damage ==
+{{Step|image=Bard play.png|alt=A Bard plays for the party during a fight|text=
+For damage, combine parts such as {{AbilityLink|Chord: Sonic Wave}} with a note that raises Dissonance, such as {{AbilityLink|Note: Dissonant Minor}}. For healing, combine {{AbilityLink|Chord: Healing Ionian}} with one that raises Harmony, such as {{AbilityLink|Note: Harmonic Minor}}.
+
+Put the Dissonance or Harmony note last.}}
+To control enemies, use {{AbilityLink|Note: Lullaby Fourth}} on a single one or {{AbilityLink|Chord: Restful}} on all around you. The chords only work up to a certain enemy level. Damage chords skip sleeping enemies, so you don't wake them.
+
+== Gear ==
+You start with a {{ItemLink|stablekey=item:music - 1 - basic lute}}, a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}. The instrument goes into your second hand.
+
+Choose Charisma and Dexterity for every role, healing too. Charisma makes your songs stronger. Dexterity makes them cheaper and lets you play faster. While you level, spread your [[Proficiencies|proficiency points]] evenly between Persuasion and Finesse, which belong to these two stats.
+
+[[Distributing Gear in the Planar March Raid]] covers raids.
+
+== Spells and skills ==
+You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}} and learn the rest from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell those up to level 20. [[Joan Jetty]] in [[Port Azure]] and [[Emjae Keenan]] in [[Loomingwood Forest]] sell later ones. A few for level 34 and 35 only drop from enemies.
+{{Class abilities|stablekey=class:bard}}
+A Bard among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Chord: Insisting Legato}}, {{AbilityLink|Chord: Inspiring Melody}}, {{AbilityLink|Chord: Refreshing Finale}} and {{AbilityLink|stablekey=skill:song - elrehonsong}} have to come from you, so hand over the book or scroll.
+
+== Ascension skills ==
+At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+{| class="wikitable"
+! Bard skill !! For each of 3 ranks
+|-
+| Frisson || Effects of your songs last 1 tick longer
+|-
+| Improved Entrainment || 10% higher chance for {{AbilityLink|Entrainment}} on a critical song
+|-
+| Resonance Power || 10% chance for an extra free note or chord after a song that resonates, up to 2
+|-
+| Shredding || 10% faster change between notes and chords
+|-
+| Volume Increase || 10% stronger healing and damage songs
+|}
+
+== Song math ==
+You don't need these numbers to play. They show how the game works out a song.
+
+=== Mana cost ===
+The game averages the mana costs of the parts you put in the song, then subtracts a discount based on your Dexterity and Finesse.
+
+: '''Dexterity discount''' = round(Dexterity × Finesse ÷ 100)
+: '''Mana cost''' = max(0, round(total mana cost of parts ÷ number of parts) − Dexterity discount)
+
+Each round is to the nearest whole number, with ties rounded to even. For example, Chord: Sonic Wave costs 15 mana and Note: Unsetting Sustain costs 20. Their average rounds from 17.5 to 18. With 40 Dexterity and 25 Finesse, the discount is 10 and the song costs 8 mana.
+
+=== Harmony and Dissonance ===
+Dissonance boosts song damage and Harmony boosts healing and scalable buffs. Each matching part adds your equipment bonus before applying its own multiplier, so placement matters.
+
+: '''New Dissonance''' = (current Dissonance + equipment Dissonance) × part's Dissonance multiplier
+: '''New Harmony''' = (current Harmony + equipment Harmony) × part's Harmony multiplier
+
+Start with 1 for each multiplier. Chant of Battle starts at 2 Dissonance, Interlude of Faith at 2 Harmony, and Comfort Song at 1.33 Harmony. Walk through the parts in order. A Dissonance part updates only Dissonance and an Inspiration part updates only Harmony.
+
+For example, with Madman's Lute (+0.07 Dissonance), play Chord: Sonic Wave (×1) and then Note: Dissonant Minor (×1.5) in Simple Song. The first chord gives (1 + 0.07) × 1 = 1.07. The note takes it to (1.07 + 0.07) × 1.5 = 1.71. Playing the note first gives about 1.68 instead.
+
+=== Charisma ===
+Persuasion sets how much of your Charisma counts toward the song bonus. The bonus grows more slowly once effective Charisma passes 500.
+
+: '''Effective Charisma''' (''x'') = Charisma × Persuasion ÷ 100
+: '''Charisma multiplier''' (''C'') = 1 + 1.5 × clamp(''x'' ÷ 500, 0, 1)<sup>1.1</sup>
+: When ''x'' exceeds 500, add 0.1 × ln(1 + (''x'' − 500) ÷ 200) to ''C''.
+
+Here, clamp limits a value to the given range and ln is the natural logarithm. At 100 Persuasion, 500 Charisma gives a multiplier of 2.5. At 700 Charisma, it rises to about 2.57.
+
+For direct damage and healing, the game applies ''C'' twice. It rounds each part after the first multiplication, adds the parts, then multiplies the total again. It keeps single-target and group effects separate.
+
+: '''Base amount''' = sum of round(part's damage or healing × ''C'' × Volume bonus) for each part
+: '''Volume bonus''' = 1 + 0.1 × Volume Increase rank
+: '''Direct damage before mitigation''' = round(base damage × ''C'' × Dissonance × critical multiplier)
+: '''Direct healing''' = round(base healing × ''C'' × Harmony × critical multiplier)
+
+The critical multiplier is 1.33 on a critical performance and 1 otherwise. With 500 effective Charisma and no Volume Increase ranks, Chord: Sonic Wave's 10 base damage contributes round(10 × 2.5) = 25. In the 1.71 Dissonance song above, that comes to round(25 × 2.5 × 1.71) = 107 damage before mitigation on a noncritical performance.
+
+For a damage-over-time effect, each tick deals the effect's own damage (at least 1) × ''C'' × Dissonance × critical multiplier before mitigation. For an applied buff, the song passes ''C'' × Harmony × critical multiplier as the strength modifier.
+[[Category:Classes]]

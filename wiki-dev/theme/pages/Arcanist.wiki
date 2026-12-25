@@ -1,0 +1,63 @@
+{{Page links|How it plays|Deal damage|Control enemies|Gear|Spells and skills|Ascension skills|back=Classes}}
+{{Classes
+|title1=Arcanist
+|image=Arcanist.png
+|type=Ranged DPS / Crowd control
+|primary_stats=[[Stats|Intelligence]]
+|secondary_stats=[[Stats|Charisma]]
+}}
+'''Arcanists''' deal the most damage early on and can put enemies to sleep. They cast from a distance, wear [[Armor|cloth armor]] and can take few hits. The game rates their difficulty 4 out of 5.
+
+== How it plays ==
+An Arcanist needs little gear to hit hard, so you kill enemies faster than most classes from the first levels. Your limits are mana and staying alive. An enemy that turns to you kills you quickly, and you draw more than half again as much [[Combat#Threat|threat]] as most classes for the same damage. Let the tank attack first.
+
+From level 12, {{AbilityLink|Meditative Trance}} restores 70% of your mana. {{AbilityLink|Arcane Recovery}}, also at level 12, returns the mana of a spell that resonates. {{AbilityLink|Hardened Skin}} and the shields that follow it absorb damage when an enemy reaches you.
+
+At level 35, {{AbilityLink|Brax's Wrath}} and {{AbilityLink|Ice Meteor}} become your strongest spells.
+{{Clear}}
+== Deal damage ==
+{{Step|image=Arcanist cast.png|alt=An Arcanist casts a fire spell at an enemy|text=
+Cast your strongest spell that is ready, and use a weaker one while the others recover. Fire spells such as {{AbilityLink|Brax's Rage}} and ice spells such as {{AbilityLink|Winter's Bite}} have separate cooldowns.
+
+Spells that burn over time, such as {{AbilityLink|Immolation}}, also slow the enemy down.}}
+{{AbilityLink|Chant Control}} lets you decide when a damage spell goes off. Press it while you cast, then press it again to release the spell. Hold it past the end of the cast bar, and the spell deals up to 73% more damage but takes longer to recover. Release it at half, and only a quarter of the damage is left. Use it to finish an enemy, not for every spell.
+
+== Control enemies ==
+{{Step|image=Arcanist sleep.png|alt=An enemy stands asleep while the party fights another one|text=
+When several enemies attack, put one to sleep and fight the others first. {{AbilityLink|Dazzle}} does this from level 1, {{AbilityLink|Sleep}} from level 17 and {{AbilityLink|Coma}} from level 33.
+
+Any damage wakes the enemy, so stop your own attacks on it too.}}
+You can also charm an enemy to fight for you, starting with {{AbilityLink|Invasive Thoughts}} at level 5. Each charm works only up to a certain enemy level, which its description names.
+
+A SimPlayer Arcanist puts enemies to sleep faster than you can react. If you'd rather only deal damage, invite one.
+
+== Gear ==
+You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Cloth Pants}}.
+
+Choose items with Intelligence first and Charisma second. Charisma makes enemies resist your spells less often. Wisdom isn't worth choosing, because it doesn't make damage spells stronger. Put your [[Proficiencies|proficiency points]] into Arcanism, then into Persuasion.
+
+{{ItemLink|Spark of Light}} and the auras after it give the whole party Intelligence and mana.
+
+[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+
+== Spells and skills ==
+You start with {{AbilityLink|Magic Bolt}}, {{AbilityLink|Dazzle}} and {{AbilityLink|Chant Control}} and learn the rest from [[Ability Books|scrolls and books]]. [[Nylith Valorro]] in [[Hidden Hills]] sells the early ones. [[Edwin Ansegg]] and [[Cerbantias Flameward]] in [[Port Azure]] and [[Juctin Mysia]] in [[Loomingwood Forest]] sell later ones. The strongest, such as {{AbilityLink|Tenebris}} and everything for level 35, drop from enemies.
+{{Class abilities|stablekey=class:arcanist}}
+An Arcanist among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Ice Meteor}}, {{AbilityLink|Brax's Wrath}}, {{AbilityLink|stablekey=skill:lingering inferno}} and {{AbilityLink|Multifocus}} have to come from you, so hand over the book or scroll.
+
+== Ascension skills ==
+At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+{| class="wikitable"
+! Arcanist skill !! For each of 3 ranks
+|-
+| Arcane Mastery || 5% more damage from spells
+|-
+| Cooldown Reduction || 10% shorter cooldowns for spells
+|-
+| Elusion || 5% less threat
+|-
+| Roaring Echoes || Each point of Resonance above 100 can add damage to a spell that resonates
+|-
+| Shred Resists || 10% higher chance to bypass resistances
+|}
+[[Category:Classes]]

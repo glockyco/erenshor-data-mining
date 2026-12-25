@@ -1,0 +1,57 @@
+{{Page links|How it plays|Fight from behind|Two weapons|Gear|Spells and skills|Ascension skills|back=Classes}}
+{{Classes
+|title1=Windblade
+|image=Windblade.png
+|type=Melee DPS
+|primary_stats=[[Stats|Strength]], [[Stats|Dexterity]]
+}}
+'''Windblades''' fight up close with a weapon in each hand and heal themselves by dealing damage. They are the easiest class, which the game rates 1 out of 5, and players often recommend them for a first character.
+
+== How it plays ==
+Most of a Windblade's damage comes from normal attacks, so you can play well without pressing many buttons. The first levels are slow. You get stronger with {{AbilityLink|Dual Wield}} and {{AbilityLink|Backstab}} at level 2, {{AbilityLink|Double Attack}} at level 13 and every good weapon you find.
+
+{{AbilityLink|Blood Feast}} heals you with each hit for a short time. {{AbilityLink|Victor's Pride}} heals you and makes you attack faster each time you kill an enemy.
+
+You also help the party. {{AbilityLink|Expose Weakness}} lowers an enemy's armor. {{AbilityLink|Ocean's Lull}} and the spells after it slow its attacks. Your [[Auras|auras]], from {{ItemLink|Scent of the Sea}} to {{ItemLink|Ripcurrent}}, make the whole party attack faster.
+{{Clear}}
+== Fight from behind ==
+{{Step|image=Windblade backstab.png|alt=A Windblade stands behind an enemy that fights the tank|text=
+Let the tank attack first. When the enemy faces the tank, walk behind it and press {{Key|Q}}. Then use {{AbilityLink|Backstab}} whenever it is ready. It only works from behind.
+
+{{AbilityLink|Kick}} and later {{AbilityLink|Priel Strike}} stop an enemy that is casting a spell.}}
+Keep {{AbilityLink|Vitheo's Sight}} active, because it lets your attacks ignore part of the enemy's armor. {{AbilityLink|Vithean Breeze}} stuns all enemies around you for a moment, which helps when too many reach the party.
+
+== Two weapons ==
+{{Step|image=Windblade weapons.png|alt=A Windblade with a weapon in each hand|text=
+Windblades are the only class that attacks with the weapon in the second hand. Buy {{ItemLink|Skill Book: Dual Wield}} from [[Ludo Luxo]] in [[Hidden Hills]] or [[Sven Feartines]] in [[Port Azure]]. The merchants on [[Stowaway's Step]] don't sell it.
+
+Put your strongest weapon in the main hand. The second one shouldn't be slower, because you then lose some of its attacks. Don't use a shield, which takes the place of the second weapon.}}
+
+== Gear ==
+You start with a {{ItemLink|Rusty Shortsword}} and {{ItemLink|Tattered Leather Leggings}}.
+
+Choose items with Strength and Dexterity, and [[Haste]] when you find it. While you level, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often. Later, put the rest into Physicality.
+
+[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+
+== Spells and skills ==
+You start with {{AbilityLink|Victor's Pride}} and {{AbilityLink|Vithean Breeze}} and learn the rest from [[Ability Books|scrolls and books]]. [[Ludo Luxo]] in [[Hidden Hills]] sells most of the early ones, and [[Javo Follay]] in [[Willowwatch Ridge]] a few. In [[Port Azure]], visit [[Sven Feartines]] and [[Pierson Windwash]]. {{AbilityLink|Expose Weakness}} and most of what you learn from level 33 drop from enemies.
+{{Class abilities|stablekey=class:duelist}}
+A Windblade among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Crippling Blow}}, {{AbilityLink|Expose Weakness II}}, {{AbilityLink|Tactical Opportunist}}, {{AbilityLink|Thalassic Paralysis}} and {{AbilityLink|Vitheo's Sight IV}} have to come from you, so hand over the book or scroll.
+
+== Ascension skills ==
+At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+{| class="wikitable"
+! Windblade skill !! For each of 3 ranks
+|-
+| Combat Proficiency || Attack roll raised by 1 of 20
+|-
+| Coup De Grace || 10% chance to end a round of attacks with a strong one
+|-
+| Critical Backstab || 12.5% chance for Backstab to hit critically
+|-
+| Double Backstab || 12.5% chance for Backstab to hit twice
+|-
+| Elusion || 5% less threat
+|}
+[[Category:Classes]]
