@@ -1,4 +1,4 @@
-{{Page links|Builds|Starting gear|Spells and skills|Notable Vendors|Ascension Skills|back=Classes}}
+{{Page links|How it plays|Tank|Deal damage|Gear|Spells and skills|Ascension skills|back=Classes}}
 {{Classes
 |title1=Paladin
 |image=Paladin.png
@@ -6,122 +6,56 @@
 |primary_stats=[[Stats|Strength]], [[Stats|Endurance]], [[Stats|Agility]]
 |secondary_stats=[[Stats|Dexterity]]
 }}
-'''Paladins''' wear heavy armor and fight in melee. With a shield they tank for the party, and with a two-handed weapon they deal damage. Both builds have healing spells and stuns. Paladins are the easiest class to tank with, and deal less damage than other fighters in return.
-== Builds ==
-{{Entry|figure=yes|image=Block icon.png|name=Tank|sub=Shield|text={{AbilityLink|Lunar Madness}} and its later versions draw enemies to you. {{AbilityLink|Block}} stops hits from enemies in front of you. {{AbilityLink|Shield Bash}} deals damage and can trigger your shield's effect.|label1=Stats|row1=Health, armor class, Endurance and resists|label2=Gear|row2=[[Recommended Gear#Tank Paladin|Recommended tank gear]]}}
-{{Entry|figure=yes|image=Cleave icon.png|name=Damage|sub=Two-handed weapon|text={{AbilityLink|Cleave}} hits several enemies. {{AbilityLink|Stunning Strike}} deals high damage to one and stuns it. With a two-handed weapon, weapon skills like these deal 70% more damage.|label1=Stats|row1=Strength, Dexterity and [[Resonance]]|label2=Gear|row2=[[Recommended Gear#DPS Paladin|Recommended damage gear]]}}
-{{Note|tag=Blocking|You can't block attacks from behind, so keep all enemies in front of you.}}
-== Starting gear ==
-{{ItemLink|Rusty Hatchet}}, {{ItemLink|Tattered Leather Leggings}}, {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Spell Scroll: Lunar Madness}} and {{ItemLink|Skill Book: Kick}}.
+'''Paladins''' are the safest tanks in Erenshor. They wear heavy armor, draw enemies to themselves and block with a shield, supported by the magic of [[The Solunarian Brotherhood]]. In return, they deal less damage than other fighters. The game rates their difficulty 2 out of 5.
+
+== How it plays ==
+A Paladin is steady from the start, but fights take a while. That is normal for the class, so bring a party that deals the damage. You learn [[Double Attack]] at level 6 and your first {{AbilityLink|Block}} at level 8. From level 13, {{AbilityLink|Celestial Pull}} draws all enemies around you at once. In raids, a Paladin is usually the main tank.
+
+You also help the party in ways that a damage number doesn't show. {{AbilityLink|Theft of Vigor}} makes an enemy attack more slowly and you faster. {{AbilityLink|Glare of Soluna}} makes its attacks weaker. {{AbilityLink|Spectrum}} and {{AbilityLink|Solar Winds}} lower its resistance to everyone's spells. {{AbilityLink|stablekey=spell:pal - sunburst}} stuns all enemies around you. Your [[Auras|auras]], from {{ItemLink|Dawn's Light}} to {{ItemLink|Nova}}, make the whole party tougher.
+
+Your healing spells help between fights. They can't replace a [[Druid]] in a party.
+
+== Tank ==
+{{Step|image=Paladin tank.png|alt=A Paladin with a shield holds an enemy|text=
+Start every fight with a taunt, a spell that makes the enemy attack you. {{AbilityLink|Lunar Madness}} is the first, and stronger ones follow at levels 15, 25 and 35. For several enemies, use {{AbilityLink|Celestial Pull}}. Everything else you do also draws more than twice as much [[Combat#Threat|threat]] as the same action by most classes.
+
+Always carry a shield. You need one to block, and it makes your armor count for 44% more. {{AbilityLink|Shield Bash}} can also trigger the effect of your shield.}}
+Target the enemy that hits you hardest, because you block your own target much more often than other enemies. With only the first rank of Block, you block nobody else. You can't block an enemy behind you, so back up until all of them are in front.
+
+== Deal damage ==
+{{Step|image=Paladin two-handed.png|alt=A Paladin strikes with a two-handed weapon|text=
+Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and {{AbilityLink|Celestial Smite}}, and your normal attacks gain more from Strength.
+
+{{AbilityLink|Celestial Smite}} has three ranks, at levels 9, 28 and 35. Each has its own cooldown, so keep all three on your hotbar. {{AbilityLink|Cleave}} hits every enemy close to you.}}
+Enemies turn to a Paladin quickly. If another tank holds the enemy, wait a moment before you attack and don't use taunts.
+
+== Gear ==
+You start with a {{ItemLink|Rusty Hatchet}} and {{ItemLink|Tattered Leather Leggings}}.
+
+As a tank, choose the item with the most armor. Agility comes next, because it adds armor too. Around level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s, and use the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has no Agility, so put your [[Proficiencies|proficiency points]] into Hardiness while you wear it. When armor from [[Fallen Braxonia]] replaces it, move them to Defense. [[Proficiencies#Respeccing|Moving points]] is free.
+
+For damage, look for Strength, Dexterity and [[Haste]], and put your points into Finesse and Physicality.
+
+[[Recommended Gear]] lists items for both, and [[Distributing Gear in the Planar March Raid]] covers raids.
+
 == Spells and skills ==
+You start with {{AbilityLink|Lunar Madness}} and {{AbilityLink|Kick}} and learn the rest from [[Ability Books|scrolls and books]]. [[Benson Gamble]] in [[Hidden Hills]] sells the early ones. In [[Port Azure]], [[Akaran Black]], [[Leyor M'Chante]] and [[Roreli Gilmare]] sell most of the others up to level 33. The ones for level 35 drop from enemies.
 {{Class abilities|stablekey=class:paladin}}
-==Notable Vendors==
-Most Paladin skills/spells can be purchased from the following vendors:
+A Paladin among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Celestial Smite III}}, {{AbilityLink|stablekey=skill:soluna's touch}}, {{AbilityLink|Solar Winds}} and {{AbilityLink|Air of Intimidation}} have to come from you, so hand over the book or scroll.
 
+== Ascension skills ==
+At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class. Tanks start with Innate Defense and then Innate Hitpoints.
 {| class="wikitable"
-!Vendor
-!Zone
+! Paladin skill !! For each of 3 ranks
 |-
-|[[Javo Follay]]
-|[[Stowaway's Step]]
+| Adv. Innate HP || 10% more health
 |-
-|[[Benson Gamble]]
-|[[Hidden Hills]]
+| Adv. Mitigation || 5% less physical damage taken
 |-
-|[[Ophelia Luminee]]
-|[[Willowwatch Ridge]]
+| Adv. Resists || 3% more of all resistances
 |-
-|[[Leyor M'Chante]]
-|[[Port Azure]]
+| Innate Taunt || 33% more threat from everything you do
 |-
-|[[Akaran Black]]
-|[[Port Azure]]
-|-
-|[[Juctin Mysia]]
-|[[Loomingwood Forest]]
+| Triple Attack || 10% chance to attack a third time when you attack twice
 |}
-
-==Ascension Skills==
-Upon reaching Level 35, Paladins begin accumulating Ascension Points that can be used to purchase their various [[Ascension Skills]].
-
-===General Ascension Skills===
-{| class="wikitable"
-|+
-!Skill
-!Ranks
-!Effect
-|-
-|Innate Hitpoints
-|3
-|Increase Max HP by 5% per level
-|-
-|Innate Mana
-|3
-|Increase MANA by 5% per level
-|-
-|Innate Defense
-|3
-|Increase AC by 5% per level
-|-
-|Magic Resist
-|3
-|Increase Magic Resist by 5% per level
-|-
-|Poison Resist
-|3
-|Increase Poison Resist by 5% per level
-|-
-|Elemental Resist
-|3
-|Increase Elemental Resist by 5% per level
-|-
-|Void Resist
-|3
-|Increase Void Resist by 5% per level
-|-
-|Innate Dodge
-|3
-|Increase Dodge Chance by 2% per level
-|}
-
-===Class-Specific Ascension Skills===
-{| class="wikitable"
-|+
-!Skill
-!Ranks
-!Effect
-|-
-|Adv. Innate HP
-|3
-|Increase Max HP by 10% per rank
-|-
-|Adv. Mitigation
-|3
-|Mitigate all incoming physical damage by 5% per rank
-|-
-|Adv. Resists
-|3
-|Increase all resist scores by 3% per rank
-|-
-|Innate Taunt
-|3
-|Generate 33% more aggro per rank with each melee hit
-|-
-|Triple Attack
-|3
-|10% chance to triple attack any time you [[Double Attack]]
-|-
-|Unused Slot
-|0
-|TBC
-|-
-|Unused Slot
-|0
-|TBC
-|-
-|Unused Slot
-|0
-|TBC
-|}
-
 [[Category:Classes]]

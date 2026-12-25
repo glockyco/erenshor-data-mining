@@ -10,7 +10,7 @@ Start with blue and white enemies, which are at your level or a little below it.
 To find out what an enemy thinks of you, press <code>C</code> and read the chat. [[Consider]] explains the messages and all colors.}}
 
 == Attack ==
-{{Step|image=Combat hotbar.png|alt=A party fights Old Brackey, with the hotbar at the bottom of the screen|text=
+{{Step|image=Combat hotbar.png|alt=The hotbar at the bottom of the screen, marked, and a skeleton as the target|text=
 Your spells and skills are on the hotbar, on the keys <code>1</code> to <code>0</code>. Most attack spells reach 30 meters, so you can cast them from a distance. Stand still while you cast, because moving or jumping stops the spell. Being hit doesn't.
 
 To use your weapon, walk up to the enemy and press <code>Q</code>. Your character then keeps swinging by itself until you press it again.}}

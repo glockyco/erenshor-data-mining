@@ -24,7 +24,7 @@ __NOTOC__
 <div>[[File:Class-icon-paladin.png|100px|link=Paladin|alt=Paladin]]</div>
 <div class="rd-role"><h2>[[Paladin]]</h2>Tank and melee fighter</div>
 <div class="rd-trait">Combine heavy armor and weapon attacks with Solunarian magic of the Day and Night.
-<div>[[Paladin#Abilities and Spells|Abilities]] · [[Paladin#Starting Gear|Starting gear]] · [[Paladin#Builds|Builds]]</div></div>
+<div>[[Paladin#Spells and skills|Abilities]] · [[Paladin#Gear|Starting gear]] · [[Paladin#Tank|Tank]] · [[Paladin#Deal damage|Damage]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-reaver.png|100px|link=Reaver|alt=Reaver]]</div>

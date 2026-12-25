@@ -55,7 +55,7 @@ Intelligence · Wisdom · Charisma
 
 Strength · Agility · Endurance
 
-[[Paladin#Abilities and Spells|Abilities]] · [[Paladin#Starting Gear|Starting gear]]
+[[Paladin#Spells and skills|Abilities]] · [[Paladin#Gear|Starting gear]]
 </div>
 </div>
 <div class="eh-row eh-class" data-class="Reaver">
