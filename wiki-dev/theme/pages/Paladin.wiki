@@ -32,7 +32,9 @@ Enemies turn to a Paladin quickly. If another tank holds the enemy, wait a momen
 == Gear ==
 You start with a {{ItemLink|Rusty Hatchet}} and {{ItemLink|Tattered Leather Leggings}}.
 
-As a tank, choose the item with the most armor. Agility comes next, because it adds armor too. Around level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s, and use the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has no Agility, so put your [[Proficiencies|proficiency points]] into Hardiness while you wear it. When armor from [[Fallen Braxonia]] replaces it, move them to Defense. [[Proficiencies#Respeccing|Moving points]] is free.
+As a tank, choose the item with the most armor. Among the other stats, Agility comes first, because it adds armor and helps you dodge. Put your [[Proficiencies|proficiency points]] into Defense, which raises the armor you get from Agility.
+
+Around level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s, and use the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has a lot of armor but no Agility, so Defense does little while you wear it. This is the one time when Hardiness, which gives you more health, can be the better choice. Go back to Defense when armor from [[Fallen Braxonia]] replaces the set. [[Proficiencies#Respeccing|Moving points]] is free.
 
 For damage, look for Strength, Dexterity and [[Haste]], and put your points into Finesse and Physicality.
 
