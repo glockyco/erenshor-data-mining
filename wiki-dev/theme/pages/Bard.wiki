@@ -1,4 +1,4 @@
-{{Page links|How it plays|Play a song|Heal, support or deal damage|Gear|Spells and skills|Ascension skills|Song math|back=Classes}}
+{{Page links|How it plays|Play a song|Heal, support or deal damage|Gear|Spells and skills|Ascension skills|Song mechanics|back=Classes}}
 {{Classes
 |title1=Bard
 |image=Bard.png
@@ -7,28 +7,30 @@
 }}
 '''Bards''' make the whole party stronger with songs that you put together yourself. The same Bard can heal, put enemies to sleep or deal damage. It is the hardest class, which the game rates 5 out of 5.
 
+The [[Player Guide]] shows how to fight, cast spells and find a party.
+
 == How it plays ==
-You build each song from notes and chords. A chord reaches your party or all enemies around you, and a note affects a single target. While you play, you also fight with your weapon.
+You build each song from notes and chords. A chord reaches your party or all enemies near you that are already fighting. Most notes affect a single target. While you play, you also fight with your weapon.
 
 Much of what a Bard adds is the damage that others deal with your help, so don't judge yours by your own numbers. {{AbilityLink|Chord: Enthusiasm}} makes the party attack faster, {{AbilityLink|Chord: Rapid Thoughts}} restores its mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
 
-In easier fights, a Bard can heal a party without a [[Druid]]. It is less safe, so bring a sturdy tank.
+In easier fights, a Bard can heal a party without a [[Druid]]. It is less safe, so give the party member who takes the hits good armor.
 {{Clear}}
 == Play a song ==
 {{Step|image=Bard song.png|alt=The song window with notes and chords|text=
-Press the key of {{AbilityLink|stablekey=skill:song - simple song}} to open the song. Add two notes or chords, then press the same key again to play it. Longer songs follow, up to five parts with {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35.
+Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, which you start with, then press the same key again to play it. The first damages all enemies in the fight, the second one of them for a while. Longer songs follow, up to five parts with {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35.
 
 {{ItemLink|stablekey=item:book - songwriting}} in your inventory explains it too.}}
-You can play the same part twice in one song, and identical parts next to each other play faster. {{AbilityLink|Hum}} repeats one note or chord without costing mana.
+You can play the same part twice in one song, and identical parts next to each other play faster. {{AbilityLink|Hum}} repeats one healing or supporting note or chord every 10 seconds without costing mana.
 
 When you run out of mana, {{AbilityLink|Caesura}} gives back half of it. All your abilities then need 4 seconds before you can use them.
 
 == Heal, support or deal damage ==
 {{Step|image=Bard play.png|alt=A Bard plays for the party during a fight|text=
-For damage, combine parts such as {{AbilityLink|Chord: Sonic Wave}} with a note that raises Dissonance, such as {{AbilityLink|Note: Dissonant Minor}}. For healing, combine {{AbilityLink|Chord: Healing Ionian}} with one that raises Harmony, such as {{AbilityLink|Note: Harmonic Minor}}.
+For damage, combine parts such as {{AbilityLink|Chord: Sonic Wave}} with a note that raises Dissonance, which makes damage stronger, such as {{AbilityLink|Note: Dissonant Minor}} from level 12. For healing, combine {{AbilityLink|Chord: Healing Ionian}} with one that raises Harmony, which makes healing and support stronger, such as {{AbilityLink|Note: Harmonic Minor}} from level 13.
 
 Put the Dissonance or Harmony note last.}}
-To control enemies, use {{AbilityLink|Note: Lullaby Fourth}} on a single one or {{AbilityLink|Chord: Restful}} on all around you. The chords only work up to a certain enemy level. Damage chords skip sleeping enemies, so you don't wake them.
+To control enemies, use {{AbilityLink|Note: Lullaby Fourth}} on a single one or {{AbilityLink|Chord: Restful}} on all around you. The chords only work up to a certain enemy level. Damage chords in a song skip sleeping enemies, but a damage note wakes the enemy you have selected.
 
 == Gear ==
 You start with a {{ItemLink|stablekey=item:music - 1 - basic lute}}, a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}. The instrument goes into your second hand.
@@ -38,7 +40,7 @@ Choose Charisma and Dexterity for every role, healing too. Charisma makes your s
 [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}} and learn the rest from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell those up to level 20. [[Joan Jetty]] in [[Port Azure]] and [[Emjae Keenan]] in [[Loomingwood Forest]] sell later ones. A few for level 34 and 35 only drop from enemies.
+You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}} and learn the rest from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell most of those up to level 9. [[Brandon Uree]] in [[Hidden Hills]] and [[Joan Jetty]] in [[Port Azure]] sell the next ones, and [[Emjae Keenan]] in [[Loomingwood Forest]] many from level 21. A few for level 34 and 35 only drop from enemies.
 {{Class abilities|stablekey=class:bard}}
 A Bard among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Chord: Insisting Legato}}, {{AbilityLink|Chord: Inspiring Melody}}, {{AbilityLink|Chord: Refreshing Finale}} and {{AbilityLink|stablekey=skill:song - elrehonsong}} have to come from you, so hand over the book or scroll.
 
@@ -58,7 +60,7 @@ At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the g
 | Volume Increase || 10% stronger healing and damage songs
 |}
 
-== Song math ==
+== Song mechanics ==
 You don't need these numbers to play. They show how the game works out a song.
 
 === Mana cost ===
@@ -97,5 +99,5 @@ For direct damage and healing, the game applies ''C'' twice. It rounds each part
 
 The critical multiplier is 1.33 on a critical performance and 1 otherwise. With 500 effective Charisma and no Volume Increase ranks, Chord: Sonic Wave's 10 base damage contributes round(10 × 2.5) = 25. In the 1.71 Dissonance song above, that comes to round(25 × 2.5 × 1.71) = 107 damage before mitigation on a noncritical performance.
 
-For a damage-over-time effect, each tick deals the effect's own damage (at least 1) × ''C'' × Dissonance × critical multiplier before mitigation. For an applied buff, the song passes ''C'' × Harmony × critical multiplier as the strength modifier.
+For a damage-over-time effect, each tick deals the effect's own damage (at least 1) × ''C'' × Dissonance × critical multiplier before mitigation. For an applied buff, the song passes ''C'' × Harmony × critical multiplier as the strength modifier. The buff is then 1 + modifier ÷ the chord's required level times as strong.
 [[Category:Classes]]

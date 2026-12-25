@@ -11,23 +11,23 @@ __NOTOC__
 <div class="eh-focus">
 '''Stat priorities'''
 
-Intelligence · Wisdom · Charisma
+Intelligence · Charisma
 
-[[Arcanist#Abilities and Spells|Abilities]] · [[Arcanist#Starting gear|Starting gear]]
+[[Arcanist#Spells and skills|Abilities]] · [[Arcanist#Gear|Starting gear]]
 </div>
 </div>
 <div class="eh-row eh-class" data-class="Bard">
 <div class="eh-portrait">[[File:Class-icon-bard.png|76px|link=Bard|alt=Bard]]</div>
 <div class="eh-style">
 <h2>[[Bard]]</h2>
-'''Songs and melee''' · Play an offhand instrument between melee attacks. Combine [[Bard#Songs|notes and chords]] to heal, support allies or deal damage.
+'''Songs and melee''' · Play an offhand instrument between melee attacks. Combine [[Bard#Play a song|notes and chords]] to heal, support allies or deal damage.
 </div>
 <div class="eh-focus">
 '''Stat priorities'''
 
 Charisma · Dexterity
 
-[[Bard#Abilities and Spells|Abilities]] · [[Bard#Starting gear|Starting gear]]
+[[Bard#Spells and skills|Abilities]] · [[Bard#Gear|Starting gear]]
 </div>
 </div>
 <div class="eh-row eh-class" data-class="Druid">
@@ -39,9 +39,9 @@ Charisma · Dexterity
 <div class="eh-focus">
 '''Stat priorities'''
 
-Intelligence · Wisdom · Charisma
+Wisdom · Intelligence
 
-[[Druid#Abilities and Spells|Abilities]] · [[Druid#Starting gear|Starting gear]]
+[[Druid#Spells and skills|Abilities]] · [[Druid#Gear|Starting gear]]
 </div>
 </div>
 <div class="eh-row eh-class" data-class="Paladin">
@@ -67,9 +67,9 @@ Strength · Agility · Endurance
 <div class="eh-focus">
 '''Stat priorities'''
 
-Strength · Intelligence · Agility
+Strength · Dexterity · Agility
 
-[[Reaver#Abilities and Spells|Abilities]] · [[Reaver#Starting gear|Starting gear]]
+[[Reaver#Spells and skills|Abilities]] · [[Reaver#Gear|Starting gear]]
 </div>
 </div>
 <div class="eh-row eh-class" data-class="Stormcaller">
@@ -83,7 +83,7 @@ Strength · Intelligence · Agility
 
 Intelligence · Strength · Dexterity
 
-[[Stormcaller#Abilities and Spells|Abilities]] · [[Stormcaller#Starting gear|Starting gear]]
+[[Stormcaller#Spells and skills|Abilities]] · [[Stormcaller#Gear|Starting gear]]
 </div>
 </div>
 <div class="eh-row eh-class" data-class="Windblade">
@@ -95,9 +95,9 @@ Intelligence · Strength · Dexterity
 <div class="eh-focus">
 '''Stat priorities'''
 
-Strength · Dexterity · Intelligence
+Strength · Dexterity
 
-[[Windblade#Abilities and Spells|Abilities]] · [[Windblade#Starting gear|Starting gear]]
+[[Windblade#Spells and skills|Abilities]] · [[Windblade#Gear|Starting gear]]
 </div>
 </div>
 <div id="Additional_Details">

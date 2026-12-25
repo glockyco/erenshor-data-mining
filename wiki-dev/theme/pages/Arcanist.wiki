@@ -8,19 +8,21 @@
 }}
 '''Arcanists''' deal the most damage early on and can put enemies to sleep. They cast from a distance, wear [[Armor|cloth armor]] and can take few hits. The game rates their difficulty 4 out of 5.
 
-== How it plays ==
-An Arcanist needs little gear to hit hard, so you kill enemies faster than most classes from the first levels. Your limits are mana and staying alive. An enemy that turns to you kills you quickly, and you draw more than half again as much [[Combat#Threat|threat]] as most classes for the same damage. Let the tank attack first.
+The [[Player Guide]] shows how to fight, cast spells and find a party.
 
-From level 12, {{AbilityLink|Meditative Trance}} restores 70% of your mana. {{AbilityLink|Arcane Recovery}}, also at level 12, returns the mana of a spell that resonates. {{AbilityLink|Hardened Skin}} and the shields that follow it absorb damage when an enemy reaches you.
+== How it plays ==
+An Arcanist needs little gear to hit hard, so you kill enemies faster than most classes from the first levels. Your limits are mana and staying alive. An enemy that turns to you kills you quickly, and your damage makes enemies angrier than the same damage from most classes. Let the tank, the party member who takes the hits, attack first.
+
+From level 12, {{AbilityLink|Meditative Trance}} restores 70% of your mana. {{AbilityLink|Arcane Recovery}}, also at level 12, gives back part of the mana when a spell resonates, which means that it casts a second time by itself. {{AbilityLink|Hardened Skin}} and the shields that follow it absorb damage when an enemy reaches you.
 
 At level 35, {{AbilityLink|Brax's Wrath}} and {{AbilityLink|Ice Meteor}} become your strongest spells.
 {{Clear}}
 == Deal damage ==
 {{Step|image=Arcanist cast.png|alt=An Arcanist casts a fire spell at an enemy|text=
-Cast your strongest spell that is ready, and use a weaker one while the others recover. Fire spells such as {{AbilityLink|Brax's Rage}} and ice spells such as {{AbilityLink|Winter's Bite}} have separate cooldowns.
+After you cast a spell, it needs a few seconds before you can use it again. Each spell recovers on its own, so cast {{AbilityLink|Brax's Rage}} and then {{AbilityLink|Winter's Bite}} instead of waiting for one of them. At first, {{AbilityLink|Magic Bolt}} is the one you use.
 
 Spells that burn over time, such as {{AbilityLink|Immolation}}, also slow the enemy down.}}
-{{AbilityLink|Chant Control}} lets you decide when a damage spell goes off. Press it while you cast, then press it again to release the spell. Hold it past the end of the cast bar, and the spell deals up to 73% more damage but takes longer to recover. Release it at half, and only a quarter of the damage is left. Use it to finish an enemy, not for every spell.
+{{AbilityLink|Chant Control}} lets you decide when a damage spell goes off. Press it while you cast, then press it again to release the spell. If you wait until after the cast bar is full, the spell deals up to about two thirds more damage but takes longer to recover. If you release it at half, less than a third of the damage is left. Use it to finish an enemy, not for every spell.
 
 == Control enemies ==
 {{Step|image=Arcanist sleep.png|alt=An Arcanist casts a sleep spell on one of two enemies|text=
@@ -29,12 +31,12 @@ When several enemies attack, put one to sleep and fight the others first. {{Abil
 Any damage wakes the enemy, so stop your own attacks on it too.}}
 You can also charm an enemy to fight for you, starting with {{AbilityLink|Invasive Thoughts}} at level 5. Each charm works only up to a certain enemy level, which its description names.
 
-A SimPlayer Arcanist puts enemies to sleep faster than you can react. If you'd rather only deal damage, invite one.
+If you'd rather only deal damage, [[Simulated Players#Invite them|invite]] a second Arcanist from the [[Simulated Players|SimPlayers]]. It puts enemies to sleep faster than you can react.
 
 == Gear ==
 You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Cloth Pants}}.
 
-Choose items with Intelligence first and Charisma second. Charisma makes enemies resist your spells less often. Wisdom isn't worth choosing, because it doesn't make damage spells stronger. Put your [[Proficiencies|proficiency points]] into Arcanism, then into Persuasion.
+Choose items with Intelligence first and Charisma second. Charisma makes enemies resist less of your spells, which helps most when you put them to sleep. Wisdom isn't worth choosing, because it doesn't make damage spells stronger. Put your [[Proficiencies|proficiency points]] into Arcanism, then into Persuasion.
 
 {{ItemLink|Spark of Light}} and the auras after it give the whole party Intelligence and mana.
 
@@ -50,14 +52,14 @@ At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the g
 {| class="wikitable"
 ! Arcanist skill !! For each of 3 ranks
 |-
-| Arcane Mastery || 5% more damage from spells
+| Arcane Mastery || 5% more damage from spells that hit at once
 |-
 | Cooldown Reduction || 10% shorter cooldowns for spells
 |-
 | Elusion || 5% less threat
 |-
-| Roaring Echoes || Each point of Resonance above 100 can add damage to a spell that resonates
+| Roaring Echoes || With more than 100 Resonance, 30% chance that a spell resonates at full strength
 |-
-| Shred Resists || 10% higher chance to bypass resistances
+| Shred Resists || Spells that hit at once ignore a little more of the enemy's resistance
 |}
 [[Category:Classes]]

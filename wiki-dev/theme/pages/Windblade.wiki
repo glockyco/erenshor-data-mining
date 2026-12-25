@@ -7,19 +7,21 @@
 }}
 '''Windblades''' fight up close with a weapon in each hand and heal themselves by dealing damage. They are the easiest class, which the game rates 1 out of 5, and players often recommend them for a first character.
 
-== How it plays ==
-Most of a Windblade's damage comes from normal attacks, so you can play well without pressing many buttons. The first levels are slow. You get stronger with {{AbilityLink|Dual Wield}} and {{AbilityLink|Backstab}} at level 2, {{AbilityLink|Double Attack}} at level 13 and every good weapon you find.
+The [[Player Guide]] shows how to fight, cast spells and find a party.
 
-{{AbilityLink|Blood Feast}} heals you with each hit for a short time. {{AbilityLink|Victor's Pride}} heals you and makes you attack faster each time you kill an enemy.
+== How it plays ==
+Most of a Windblade's damage comes from normal attacks, so you can play well without pressing many buttons. The first levels are slow. You get stronger with {{AbilityLink|Dual Wield}} and {{AbilityLink|Backstab}}, which you can learn from books at level 2, {{AbilityLink|Double Attack}} at level 13 and every good weapon you find.
+
+{{AbilityLink|Blood Feast}} heals you with each hit for a short time. {{AbilityLink|Victor's Pride}} heals you and makes you attack faster each time your party kills an enemy.
 
 You also help the party. {{AbilityLink|Expose Weakness}} lowers an enemy's armor. {{AbilityLink|Ocean's Lull}} and the spells after it slow its attacks. Your [[Auras|auras]], from {{ItemLink|Scent of the Sea}} to {{ItemLink|Ripcurrent}}, make the whole party attack faster.
 {{Clear}}
 == Fight from behind ==
 {{Step|image=Windblade backstab.png|alt=A Windblade strikes an enemy from behind|text=
-Let the tank attack first. When the enemy faces the tank, walk behind it and press {{Key|Q}}. Then use {{AbilityLink|Backstab}} whenever it is ready. It only works from behind.
+Let the tank, the party member who takes the hits, attack first. When the enemy faces the tank, walk behind it and press <code>Q</code> to attack. Then use {{AbilityLink|Backstab}} whenever it is ready. It only works from behind, so you can't use it on an enemy that is attacking you.
 
 {{AbilityLink|Kick}} and later {{AbilityLink|Priel Strike}} stop an enemy that is casting a spell.}}
-Keep {{AbilityLink|Vitheo's Sight}} active, because it lets your attacks ignore part of the enemy's armor. {{AbilityLink|Vithean Breeze}} stuns all enemies around you for a moment, which helps when too many reach the party.
+Keep {{AbilityLink|Vitheo's Sight}} active, because it lets your attacks ignore part of the enemy's armor. {{AbilityLink|Vithean Breeze}} stuns your target and the enemies around it for a moment.
 
 == Two weapons ==
 {{Step|image=Windblade weapons.png|alt=A Windblade with a weapon in each hand|text=
@@ -44,7 +46,7 @@ At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the g
 {| class="wikitable"
 ! Windblade skill !! For each of 3 ranks
 |-
-| Combat Proficiency || Attack roll raised by 1 of 20
+| Combat Proficiency || Your attacks hit harder and miss less often
 |-
 | Coup De Grace || 10% chance to end a round of attacks with a strong one
 |-

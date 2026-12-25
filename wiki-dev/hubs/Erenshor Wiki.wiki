@@ -61,7 +61,7 @@
 |date=1 December 2026
 |name=Verses of Adventure
 |art=Verses of Adventure.png
-|summary=The [[Bard]] weaves [[Bard#Songs|notes and chords]] between melee attacks. This update also rebuilt [[Ripper's Keep]], expanded [[Faerie's Brake]] and added [[Glowmere Grotto]], a coastal dungeon for levels 21–30.
+|summary=The [[Bard]] weaves [[Bard#Play a song|notes and chords]] between melee attacks. This update also rebuilt [[Ripper's Keep]], expanded [[Faerie's Brake]] and added [[Glowmere Grotto]], a coastal dungeon for levels 21–30.
 |notes=688647770090767425
 |announcement=688649404028029769
 }}

@@ -8,6 +8,8 @@
 }}
 '''Paladins''' are the safest tanks in Erenshor. They wear heavy armor, draw enemies to themselves and block with a shield, supported by the magic of [[The Solunarian Brotherhood]]. In return, they deal less damage than other fighters. The game rates their difficulty 2 out of 5.
 
+The [[Player Guide]] shows how to fight, cast spells and find a party.
+
 == How it plays ==
 A Paladin is steady from the start, but fights take a while. That is normal for the class, so bring a party that deals the damage. You learn [[Double Attack]] at level 6 and your first {{AbilityLink|Block}} at level 8. From level 13, {{AbilityLink|Celestial Pull}} draws all enemies around you at once. In raids, a Paladin is usually the main tank.
 
@@ -58,6 +60,6 @@ At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the g
 |-
 | Innate Taunt || 33% more threat from everything you do
 |-
-| Triple Attack || 10% chance to attack a third time when you attack twice
+| Triple Attack || 10% chance to attack three times in one round
 |}
 [[Category:Classes]]

@@ -6,19 +6,19 @@ __NOTOC__
 <div>[[File:Class-icon-arcanist.png|100px|link=Arcanist|alt=Arcanist]]</div>
 <div class="rd-role"><h2>[[Arcanist]]</h2>Ranged caster</div>
 <div class="rd-trait">Cast from a distance and use magic to keep enemies out of melee range.
-<div>[[Arcanist#Abilities and Spells|Abilities]] · [[Arcanist#Starting gear|Starting gear]]</div></div>
+<div>[[Arcanist#Spells and skills|Abilities]] · [[Arcanist#Gear|Starting gear]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-bard.png|100px|link=Bard|alt=Bard]]</div>
 <div class="rd-role"><h2>[[Bard]]</h2>Melee support</div>
 <div class="rd-trait">Combine notes and chords to heal allies, strengthen the party or deal damage.
-<div>[[Bard#Abilities and Spells|Abilities]] · [[Bard#Starting gear|Starting gear]] · [[Bard#Song mechanics|Song mechanics]]</div></div>
+<div>[[Bard#Spells and skills|Abilities]] · [[Bard#Gear|Starting gear]] · [[Bard#Song mechanics|Song mechanics]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-druid.png|100px|link=Druid|alt=Druid]]</div>
 <div class="rd-role"><h2>[[Druid]]</h2>Healer and caster</div>
 <div class="rd-trait">Draw on the forces of life and death to heal allies and harm enemies.
-<div>[[Druid#Abilities and Spells|Abilities]] · [[Druid#Starting gear|Starting gear]]</div></div>
+<div>[[Druid#Spells and skills|Abilities]] · [[Druid#Gear|Starting gear]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-paladin.png|100px|link=Paladin|alt=Paladin]]</div>
@@ -30,18 +30,18 @@ __NOTOC__
 <div>[[File:Class-icon-reaver.png|100px|link=Reaver|alt=Reaver]]</div>
 <div class="rd-role"><h2>[[Reaver]]</h2>Melee fighter and tank</div>
 <div class="rd-trait">Switch combat stances to absorb heavy hits or deal them.
-<div>[[Reaver#Abilities and Spells|Abilities]] · [[Reaver#Starting gear|Starting gear]]</div></div>
+<div>[[Reaver#Spells and skills|Abilities]] · [[Reaver#Gear|Starting gear]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-stormcaller.png|100px|link=Stormcaller|alt=Stormcaller]]</div>
 <div class="rd-role"><h2>[[Stormcaller]]</h2>Ranged fighter</div>
 <div class="rd-trait">Imbue arrows with lightning and use bow skills to inflict status effects.
-<div>[[Stormcaller#Abilities and Spells|Abilities]] · [[Stormcaller#Starting gear|Starting gear]] · [[Stormcaller#Playstyle|Playstyle]]</div></div>
+<div>[[Stormcaller#Spells and skills|Abilities]] · [[Stormcaller#Gear|Starting gear]] · [[Stormcaller#Shoot a spell|Playstyle]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-windblade.png|100px|link=Windblade|alt=Windblade]]</div>
 <div class="rd-role"><h2>[[Windblade]]</h2>Melee fighter</div>
 <div class="rd-trait">Recover health by dealing damage and disrupt enemy abilities in close combat.
-<div>[[Windblade#Abilities and Spells|Abilities]] · [[Windblade#Starting gear|Starting gear]]</div></div>
+<div>[[Windblade#Spells and skills|Abilities]] · [[Windblade#Gear|Starting gear]]</div></div>
 </div>
 </div>
