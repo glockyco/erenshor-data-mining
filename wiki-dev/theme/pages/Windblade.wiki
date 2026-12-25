@@ -15,7 +15,7 @@ Most of a Windblade's damage comes from normal attacks, so you can play well wit
 You also help the party. {{AbilityLink|Expose Weakness}} lowers an enemy's armor. {{AbilityLink|Ocean's Lull}} and the spells after it slow its attacks. Your [[Auras|auras]], from {{ItemLink|Scent of the Sea}} to {{ItemLink|Ripcurrent}}, make the whole party attack faster.
 {{Clear}}
 == Fight from behind ==
-{{Step|image=Windblade backstab.png|alt=A Windblade stands behind an enemy that fights the tank|text=
+{{Step|image=Windblade backstab.png|alt=A Windblade strikes an enemy from behind|text=
 Let the tank attack first. When the enemy faces the tank, walk behind it and press {{Key|Q}}. Then use {{AbilityLink|Backstab}} whenever it is ready. It only works from behind.
 
 {{AbilityLink|Kick}} and later {{AbilityLink|Priel Strike}} stop an enemy that is casting a spell.}}

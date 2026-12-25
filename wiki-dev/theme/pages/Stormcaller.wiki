@@ -16,7 +16,7 @@ You attack from a distance, so you can change to another enemy without walking. 
 Your [[Auras|auras]], from {{ItemLink|Rolling Clouds}} to {{ItemLink|Lightning Strike}}, give the party resistances and make it run faster.
 {{Clear}}
 == Shoot a spell ==
-{{Step|image=Stormcaller imbue.png|alt=A Stormcaller fires an arrow charged with lightning|text=
+{{Step|image=Stormcaller imbue.png|alt=A Stormcaller holds a bow and casts lightning|text=
 Start to cast a spell such as {{AbilityLink|Ball Lightning}}, then press {{AbilityLink|Imbued Arrow}} at once. The spell goes off immediately and flies with the arrow. In return, it takes three times as long to be ready again.
 
 Imbue your strongest spell and cast the others normally while it recovers.}}

@@ -23,7 +23,7 @@ Spells that burn over time, such as {{AbilityLink|Immolation}}, also slow the en
 {{AbilityLink|Chant Control}} lets you decide when a damage spell goes off. Press it while you cast, then press it again to release the spell. Hold it past the end of the cast bar, and the spell deals up to 73% more damage but takes longer to recover. Release it at half, and only a quarter of the damage is left. Use it to finish an enemy, not for every spell.
 
 == Control enemies ==
-{{Step|image=Arcanist sleep.png|alt=An enemy stands asleep while the party fights another one|text=
+{{Step|image=Arcanist sleep.png|alt=An Arcanist casts a sleep spell on one of two enemies|text=
 When several enemies attack, put one to sleep and fight the others first. {{AbilityLink|Dazzle}} does this from level 1, {{AbilityLink|Sleep}} from level 17 and {{AbilityLink|Coma}} from level 33.
 
 Any damage wakes the enemy, so stop your own attacks on it too.}}
