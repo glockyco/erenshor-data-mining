@@ -17,7 +17,7 @@ Much of what a Bard adds is the damage that others deal with your help, so don't
 In easier fights, a Bard can heal a party without a [[Druid]]. It is less safe, so give the party member who takes the hits good armor.
 {{Clear}}
 == Play a song ==
-{{Step|image=Bard song.png|alt=The song window with notes and chords|text=
+{{Step|image=Bard play.png|alt=A Bard plays a song at a skeleton|text=
 Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, which you start with, then press the same key again to play it. The first damages all enemies in the fight, the second one of them for a while. Longer songs follow, up to five parts with {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35.
 
 {{ItemLink|stablekey=item:book - songwriting}} in your inventory explains it too.}}
@@ -26,7 +26,7 @@ You can play the same part twice in one song, and identical parts next to each o
 When you run out of mana, {{AbilityLink|Caesura}} gives back half of it. All your abilities then need 4 seconds before you can use them.
 
 == Heal, support or deal damage ==
-{{Step|image=Bard play.png|alt=A Bard plays for the party during a fight|text=
+{{Step|image=Bard song.png|alt=A song for damage with Sonic Wave and then Dissonant Minor|text=
 For damage, combine parts such as {{AbilityLink|Chord: Sonic Wave}} with a note that raises Dissonance, which makes damage stronger, such as {{AbilityLink|Note: Dissonant Minor}} from level 12. For healing, combine {{AbilityLink|Chord: Healing Ionian}} with one that raises Harmony, which makes healing and support stronger, such as {{AbilityLink|Note: Harmonic Minor}} from level 13.
 
 Put the Dissonance or Harmony note last.}}
