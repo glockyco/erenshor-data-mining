@@ -14,7 +14,7 @@ A Paladin is steady from the start, but fights take a while. That is normal for 
 You also help the party in ways that a damage number doesn't show. {{AbilityLink|Theft of Vigor}} makes an enemy attack more slowly and you faster. {{AbilityLink|Glare of Soluna}} makes its attacks weaker. {{AbilityLink|Spectrum}} and {{AbilityLink|Solar Winds}} lower its resistance to everyone's spells. {{AbilityLink|stablekey=spell:pal - sunburst}} stuns all enemies around you. Your [[Auras|auras]], from {{ItemLink|Dawn's Light}} to {{ItemLink|Nova}}, make the whole party tougher.
 
 Your healing spells help between fights. They can't replace a [[Druid]] in a party.
-
+{{Clear}}
 == Tank ==
 {{Step|image=Paladin tank.png|alt=A Paladin with a shield holds an enemy|text=
 Start every fight with a taunt, a spell that makes the enemy attack you. {{AbilityLink|Lunar Madness}} is the first, and stronger ones follow at levels 15, 25 and 35. For several enemies, use {{AbilityLink|Celestial Pull}}. Everything else you do also draws more than twice as much [[Combat#Threat|threat]] as the same action by most classes.
