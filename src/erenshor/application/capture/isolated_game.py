@@ -50,6 +50,8 @@ HOTREPL_PORT = 18590
 CAPTURE_PORT = 18587
 # Smaller than any display in use, because macOS shrinks a window that does not fit.
 WINDOW = (1600, 900)
+# Some of the game's buttons use Arial, and a new bottle lacks it, so their labels would be blank.
+ARIAL = Path("/System/Library/Fonts/Supplemental/Arial.ttf")
 
 Runner = Callable[[Sequence[str]], None]
 
@@ -150,6 +152,9 @@ def set_up(
             )
             (bottle_dir / MARKER).write_text(json.dumps({"createdBy": "erenshor capture setup"}) + "\n")
         _remove_personal_links(bottle_dir)
+        fonts = bottle_dir / "drive_c" / "windows" / "Fonts"
+        fonts.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ARIAL, fonts / "arial.ttf")
         shutil.rmtree(staged, ignore_errors=True)
         staged.parent.mkdir(parents=True, exist_ok=True)
         # The development shell puts GNU cp first, which cannot make an APFS clone.

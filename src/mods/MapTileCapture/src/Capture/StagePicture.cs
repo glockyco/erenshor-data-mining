@@ -20,13 +20,25 @@ internal static class StagePicture
         using var state = new CleanupStack();
         float speed = Time.timeScale;
         state.Push(() => Time.timeScale = speed);
+        float size = GameData.UIScale;
+        state.Push(() => GameData.UIScale = size);
+        GameData.UIScale = step.InterfaceScale;
+        // The windows take their new size in the next frame, before they are placed.
+        yield return null;
+        yield return null;
         StageWindows.ShowOnly(step.Windows, state);
+        if (step.Alone)
+            HideOthers(step.Names, state);
         ShowNames(step.Names, state);
         if (step.Camera != null)
             Place(step.Camera, state);
         // Two frames let the layout and the camera settle before everything stops.
         yield return null;
         yield return null;
+        if (step.Pose != null)
+            StageFight.Pose(step.Pose, state);
+        if (step.Cast != null)
+            yield return StageFight.CastUntil(step.Cast);
         Time.timeScale = 0f;
         yield return new WaitForEndOfFrame();
         // The first screenshot of a larger scale makes Unity redraw its fonts at that size, and the
@@ -162,6 +174,23 @@ internal static class StagePicture
         var look = player.position + player.forward * view.LookForward + Vector3.up * view.LookUp;
         transform.SetPositionAndRotation(eye, Quaternion.LookRotation(look - eye));
         camera.fieldOfView = view.Fov;
+    }
+
+    private static void HideOthers(string[] names, CleanupStack state)
+    {
+        foreach (var npc in Object.FindObjectsOfType<NPC>())
+        {
+            if (
+                names.Contains(npc.transform.name)
+                || npc == GameData.PlayerControl.Myself.MyCharmedNPC
+            )
+                continue;
+            foreach (var part in npc.GetComponentsInChildren<Renderer>().Where(r => r.enabled))
+            {
+                part.enabled = false;
+                state.Push(() => part.enabled = true);
+            }
+        }
     }
 
     /// <summary>Show the name plates of these people only, and no ring or arrow around the target.</summary>

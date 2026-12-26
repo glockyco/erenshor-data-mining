@@ -51,10 +51,15 @@ _STEP_KEYS: dict[str, set[str]] = {
     "open": {"window"},
     "select": {"item"},
     "finish": {"quest"},
+    "hold": {"who"},
+    "level": {"level"},
+    "wear": {"items"},
+    "enemies": {"who", "count", "distance", "turned_away"},
+    "summon": {"spell", "forward", "side"},
     "close": set(),
     "light": {"hour", "sun_angle"},
     "wait": {"seconds"},
-    "picture": {"camera", "windows", "names"},
+    "picture": {"camera", "windows", "names", "alone", "interface_scale", "pose", "cast"},
 }
 # Keys of a picture step that stay on this side.
 _LOCAL_KEYS = {"file", "size", "crop", "marks", "expect"}
@@ -124,8 +129,8 @@ def load_recipe(path: Path) -> Recipe:
             picture = _picture(step, number, where, hashlib.sha256(made_by.encode()).hexdigest())
             pictures.append(picture)
             wire["locate"] = sorted({*picture.crop.get("around", ()), *picture.marks})
-            if "camera" in step:
-                wire["camera"] = {_camel(key): value for key, value in step["camera"].items()}
+            for part in {"camera", "pose", "cast"} & set(step):
+                wire[part] = {_camel(key): value for key, value in step[part].items()}
         steps.append(wire)
     if not pictures or not data.get("pages"):
         raise RecipeError(f"{path.stem}: a recipe names its pages and takes at least one picture")

@@ -33,6 +33,13 @@ def installed(tmp_path: Path) -> GameInstallation:
     return GameInstallation(game, manifest, "Steam")
 
 
+@pytest.fixture(autouse=True)
+def font(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    arial = tmp_path / "Arial.ttf"
+    arial.write_text("font")
+    monkeypatch.setattr(isolated_game, "ARIAL", arial)
+
+
 @pytest.fixture
 def mod(tmp_path: Path) -> Path:
     dll = tmp_path / "MapTileCapture.dll"
@@ -77,6 +84,7 @@ def test_setup_leaves_out_other_mods_and_personal_folders(
     assert (game.path / "winhttp.dll").read_text() == "winhttp.bepinex.dll"
     links = [p.name for p in (bottles / BOTTLE).rglob("*") if p.is_symlink()]
     assert links == ["z:"]
+    assert (bottles / BOTTLE / "drive_c/windows/Fonts/arial.ttf").read_text() == "font"
     assert (personal / "letter.txt").read_text() == "mine"
     assert ready(installed, "main", bottles_root=bottles) == game
 

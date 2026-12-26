@@ -114,6 +114,14 @@ internal static class StageActions
             throw new StageException($"Using {itemName} did nothing.");
     }
 
+    /// <summary>Keep a person where they are, without walking, casting or fighting.</summary>
+    public static void Hold(string name)
+    {
+        var person = Person(name);
+        person.MyNPC.enabled = false;
+        person.MySpells.InterruptCast();
+    }
+
     /// <summary>Complete a quest whose steps the pictures do not show, for the people who appear after it.</summary>
     public static void FinishQuest(string title)
     {

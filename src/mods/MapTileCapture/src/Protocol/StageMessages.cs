@@ -117,6 +117,23 @@ public sealed class StageWindow
     }
 }
 
+public sealed class StagePose
+{
+    public string Animation { get; set; } = "";
+
+    /// <summary>Seconds after the animation starts.</summary>
+    public float At { get; set; }
+}
+
+public sealed class StageCast
+{
+    public string Spell { get; set; } = "";
+    public bool OnSelf { get; set; }
+
+    /// <summary>Seconds after the cast starts.</summary>
+    public float At { get; set; }
+}
+
 public sealed class StageStep
 {
     /// <summary>What each kind of step needs.</summary>
@@ -137,6 +154,14 @@ public sealed class StageStep
                 ? null
                 : $"open does not know the window {s.Window}.",
         ["select"] = s => Named(s.Item, "select", "a spell"),
+        ["level"] = s => s.Level is >= 2 and <= 35 ? null : "level goes from 2 to 35.",
+        ["wear"] = s => s.Items.Length > 0 ? null : "wear names items.",
+        ["enemies"] = s =>
+            s.Count is < 0 or > 6 ? "enemies stand in groups of up to 6."
+            : s.Count > 0 ? Named(s.Who, "enemies", "a creature")
+            : null,
+        ["summon"] = s => Named(s.Spell, "summon", "a spell"),
+        ["hold"] = s => Named(s.Who, "hold", "a person"),
         ["finish"] = s => Named(s.Quest, "finish", "a quest"),
         ["close"] = _ => null,
         ["light"] = s => s.Hour is >= 0 and <= 23 ? null : "light needs an hour from 0 to 23.",
@@ -149,6 +174,22 @@ public sealed class StageStep
     public string Text { get; set; } = "";
     public string Item { get; set; } = "";
     public string Quest { get; set; } = "";
+    public string Spell { get; set; } = "";
+    public string[] Items { get; set; } = Array.Empty<string>();
+    public int Level { get; set; }
+    public int Count { get; set; }
+
+    /// <summary>enemies: whether they show the player their back.</summary>
+    public bool TurnedAway { get; set; }
+
+    /// <summary>summon: where the companion stands, in metres along the player's directions.</summary>
+    public float Forward { get; set; } = 1.3f;
+    public float Side { get; set; } = -1.2f;
+
+    /// <summary>picture: the moment that the picture holds, either of an animation or of a cast.</summary>
+    public StagePose? Pose { get; set; }
+    public StageCast? Cast { get; set; }
+
     public string Window { get; set; } = "";
     public string Scene { get; set; } = "";
     public float[]? At { get; set; }
@@ -170,6 +211,12 @@ public sealed class StageStep
     public string OutputPath { get; set; } = "";
     public StageCamera? Camera { get; set; }
     public StageWindow[] Windows { get; set; } = Array.Empty<StageWindow>();
+
+    /// <summary>picture: the size of the windows, as the slider in the game's options sets it.</summary>
+    public float InterfaceScale { get; set; } = 1f;
+
+    /// <summary>picture: hide everyone whose name plate doesn't show.</summary>
+    public bool Alone { get; set; }
 
     /// <summary>picture: the people whose name plates show.</summary>
     public string[] Names { get; set; } = Array.Empty<string>();
@@ -194,6 +241,15 @@ public sealed class StageStep
             return "the camera is out of range.";
         if (Windows.Select(w => w.Problem()).FirstOrDefault(p => p != null) is string window)
             return window;
+        if (InterfaceScale is not (>= 0.5f and <= 2f))
+            return "the interface scale is 0.5 to 2.";
+        if (Pose != null && Cast != null)
+            return "a picture holds either a pose or a cast.";
+        if (
+            (Pose?.At ?? Cast?.At ?? 0f) is < 0f or > 20f
+            || float.IsNaN(Pose?.At ?? Cast?.At ?? 0f)
+        )
+            return "a moment lies within 20 seconds.";
         foreach (string target in Locate)
         {
             string kind = target.Split(':')[0];

@@ -205,6 +205,25 @@ internal sealed class StageController(
                 StageActions.SelectSpell(step.Item);
                 yield return new WaitForSecondsRealtime(0.3f);
                 break;
+            case "level":
+                StageFight.RaiseLevel(step.Level);
+                break;
+            case "wear":
+                StageFight.Wear(step.Items);
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "enemies":
+                StageFight.PlaceEnemies(step.Who, step.Count, step.Distance, step.TurnedAway);
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "summon":
+                yield return StageFight.Summon(step.Spell, step.Forward, step.Side);
+                break;
+            case "hold":
+                StageActions.Hold(step.Who);
+                // The effects of an interrupted spell fade in the meantime.
+                yield return new WaitForSecondsRealtime(6f);
+                break;
             case "finish":
                 StageActions.FinishQuest(step.Quest);
                 break;

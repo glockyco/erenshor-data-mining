@@ -20,6 +20,7 @@ sun_angle = 25
 do = "stand"
 who = "Customs Guard"
 distance = 2.2
+turn = 25
 
 [[step]]
 do = "greet"
@@ -28,6 +29,8 @@ who = "Customs Guard"
 [[step]]
 do = "picture"
 file = "Guide conversation.png"
+alone = true
+interface_scale = 1.7
 camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
 windows = [{ name = "conversation", at = [0.03, 0.04] }]
 names = ["Customs Guard"]
@@ -40,6 +43,7 @@ window = "inventory"
 [[step]]
 do = "picture"
 file = "Guide inventory.png"
+alone = true
 windows = [{ name = "inventory" }]
 crop = { around = ["window:inventory"] }
 expect = { level = 1, gold = 100, items = ["Dock Pass", "Spell Scroll: Magic Bolt", "Bread", "Water"] }
@@ -63,6 +67,7 @@ do = "close"
 do = "stand"
 who = "Controller Wendyl"
 distance = 2.4
+turn = 25
 
 [[step]]
 do = "give"
@@ -72,6 +77,8 @@ item = "Dock Pass"
 [[step]]
 do = "picture"
 file = "Guide Wendyl.png"
+alone = true
+interface_scale = 1.6
 camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
 windows = [{ name = "trade", at = [0.03, 0.05] }]
 names = ["Controller Wendyl"]
@@ -85,6 +92,7 @@ do = "accept"
 do = "stand"
 who = "Corporal Slate"
 distance = 2.2
+turn = 25
 
 [[step]]
 do = "greet"
@@ -97,6 +105,8 @@ text = "registered"
 [[step]]
 do = "picture"
 file = "Guide Slate.png"
+alone = true
+interface_scale = 1.7
 camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
 windows = [{ name = "conversation", at = [0.03, 0.04] }]
 names = ["Corporal Slate"]
@@ -115,6 +125,7 @@ bearing = 45
 [[step]]
 do = "picture"
 file = "Guide Kio.png"
+alone = true
 camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
 names = ["Kio the Light Keeper"]
 expect = { level = 1, scene = "Stowaway" }
@@ -130,6 +141,7 @@ item = "Magic Bolt"
 [[step]]
 do = "picture"
 file = "Guide spellbook.png"
+alone = true
 camera = { forward = -4, side = 1.5, up = 2.5, look_forward = 2, look_up = 1.2 }
 windows = [{ name = "spells" }, { name = "hotbar" }]
 crop = { around = ["window:spells", "window:hotbar"] }
@@ -155,13 +167,13 @@ expect = { level = 1, scene = "Stowaway" }
 [[step]]
 do = "stand"
 at = [610.15, 72.15, 447.82]
-distance = 4
-bearing = 0
+distance = 3
+bearing = 290
 
 [[step]]
 do = "picture"
 file = "Guide forge.png"
-camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+camera = { forward = -3, side = 1.8, up = 2.0, look_forward = 2.0, look_up = 1.35 }
 expect = { level = 1, scene = "Stowaway" }
 
 # Chance waits at the sandbar once the player has returned the note.
@@ -185,9 +197,15 @@ who = "Chance Barlow"
 distance = 2.4
 bearing = 180
 
+# He keeps casting spells on himself.
+[[step]]
+do = "hold"
+who = "Chance Barlow"
+
 [[step]]
 do = "picture"
 file = "Guide Chance.png"
-camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+alone = true
+camera = { forward = -2.6, side = 1.1, up = 2.0, look_forward = 2.0, look_up = 1.35 }
 names = ["Chance Barlow"]
 expect = { level = 1, scene = "Stowaway" }
