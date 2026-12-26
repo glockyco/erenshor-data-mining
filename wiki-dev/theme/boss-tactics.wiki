@@ -1,0 +1,30 @@
+<!-- Drafts of the Strategy section for raid boss pages. Each goes below the infobox of its page.
+     Checked in the code and prefabs of build 27574246, except lines marked "players say". -->
+
+<!-- Page: Zenith and Nadir (the same section on both pages) -->
+== Strategy ==
+You fight Zenith and Nadir at the same time. Each has 5,850,000 health.
+* Put one party on each and deal about the same damage to both. When their health differs by more than 100,000, the lower one heals up to the other.
+* Set the third party to fight extra enemies. Every 30 to 37 seconds, two constellations appear. Kill them within 12 seconds, or they turn into strong animals that can't be put to sleep.
+* Everyone needs [[Stats|magic and void resistance]]. Every 4 seconds, Zenith deals 2,000 magic damage to everyone and Nadir 2,000 void damage. At 130% resistance, these do nothing. Both get stronger every 25 seconds, so don't let the fight drag on.
+* When new constellations are due and Nadir is below 12% health, [[Syzygy]] comes instead. Kill it first, because its damage grows every 2 seconds. If you're fast enough, it never appears.
+
+<!-- Page: Xjeris -->
+== Strategy ==
+Xjeris is one of the hardest bosses before the gods.
+* Kill every cluster of eggs at once. One appears each time Xjeris loses 15% of his health. If a cluster lives for 22 seconds, three Scorplings hatch, and each has half as much health as Xjeris.
+* Everyone needs poison resistance. His venom deals 4,000 poison damage to everyone every second. At 180% resistance, it does nothing.
+* His melee attacks get stronger every 15 seconds. If your raid is too slow, swap a tank or healer for a damage dealer.
+
+<!-- Page: Warder of Ice -->
+== Strategy ==
+The two Warders fight alike, and most players beat the Warder of Ice first.
+* Everyone needs elemental resistance. Every 10 seconds, his breath deals 8,000 elemental damage to everyone and stuns them. At 166% resistance, the damage is gone.
+* He summons a Large Ice Elemental every 27 seconds, however fast you damage him. Let an [[Arcanist]] put them to sleep and keep fighting the Warder.
+
+<!-- Page: Warder of Flame -->
+== Strategy ==
+The two Warders fight alike, but many players find the Warder of Flame harder, because you fight him on lava.
+* Everyone needs elemental resistance. Every 10 seconds, his breath deals 6,000 elemental damage to everyone. At 166% resistance, it does nothing.
+* He summons a Large Fire Elemental every 22 seconds, however fast you damage him. Let an [[Arcanist]] put them to sleep and keep fighting the Warder.
+* Bring enough healing for the lava.
