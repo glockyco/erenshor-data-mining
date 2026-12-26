@@ -174,3 +174,59 @@ Khorso has no extra enemies, so you only need magic resistance and damage.
 <!-- Page: Chunk of Amarion -->
 == Strategy ==
 The Chunk has no special attacks, but hits very hard. Bring your best tank and enough healing for them.
+
+<!-- The sections below replace text that is already on these pages. -->
+
+<!-- Page: Frost and Inferno (the same section on both pages) -->
+== Strategy ==
+You fight Frost and Inferno at the same time, one at each end of the bridge.
+* Put one party on each and deal about the same damage to both. When one has 25% more of its health left than the other, Frost hits harder. At a difference of 60%, the attacks of both hit everyone much harder and get past 45% of your armor. At 80%, they ignore all armor and kill the raid in seconds.
+* When one of them dies, the health that the other has left counts as the difference. Bring both below 25% before you kill the first.
+* Set the third party to fight extra enemies. After 20 seconds, and then every 40 seconds, a [[Planar Frost Energy]] or a [[Planar Flame Energy]] walks across the bridge. If it gets to the other side, it explodes for 15,000 elemental damage.
+* Everyone needs [[Stats|elemental resistance]]. Every 6 seconds, both deal 3,500 elemental damage to everyone around them. At 165% resistance, this does nothing.
+
+<!-- Page: Elementalist Mizuki -->
+== Strategy ==
+Mizuki teleports around the arena and leaves a [[Fiery Remnant]] or an [[Icy Remnant]] behind each time.
+* Set two parties to fight extra enemies. Kill the Icy Remnants first, because each one deals 1,500 elemental damage to everyone every second.
+* She teleports about every 9 seconds at first, every 6 seconds below half her health and every 2 seconds below 15%. Slowing your damage doesn't stop the Remnants.
+* Everyone needs [[Stats|elemental resistance]]. Each teleport deals 3,500 elemental damage to everyone around her. At 220% resistance, it does nothing. She also throws a dagger at a random raider, who loses a quarter of their health.
+* When the chat says that she "begins to concentrate on something", she is close to her last phase. At 1,000,000 health, she teleports to the center and stays there. No more Remnants appear, but she deals 9,000 elemental damage to everyone around her about every 4 seconds. Put everyone on her with '''Burn'''.
+
+<!-- Page: Brax, God of Elements (replaces the text of "Strategy", keeps the rest of the page) -->
+===Strategy===
+Brax is the hardest of the four gods. Beat the other three first, because their loot helps you here. [[Class Roles in the Planar March Raid]] and [[Distributing Gear in the Planar March Raid]] help you prepare your raid.
+
+'''Crystals.''' Four [[Elemental Crystal|Elemental Crystals]] appear when the fight starts, and Brax deals elemental damage to everyone every 3 seconds. After 30 seconds, and then every 10 seconds, the chat says that Brax "channels more power through his crystals", and the damage rises by a level.
+{| class="wikitable"
+! Level !! Damage !! Resistance that cancels it
+|-
+| Start || 1,500 || 250%
+|-
+| 5 || 2,500 || 290%
+|-
+| 10 || 3,500 || 330%
+|-
+| 15 || 4,500 || 370%
+|}
+* Destroying a crystal sets the damage back to the start. Wait as long as your healers can keep up. Most raids destroy one between level 5 and 13.
+* Your raiders leave the crystals alone until you send a party to one. Keep the other two on Brax.
+* Each of the first three crystals leaves an [[Ice Golem]] behind. The last one leaves nothing.
+* Below 15% of his health, the level rises every 3 seconds as long as a crystal stands.
+
+'''Corruptors.''' An [[Azynthian Corruptor]] appears when Brax falls below 70% and another below 30%. Its page explains how to beat it. Destroy the first crystal shortly before Brax reaches 70%, so that you don't fight an Ice Golem and a Corruptor at the same time.
+
+'''The end.''' When the last crystal is gone, Brax stops dealing this damage. Instead, [[Elemental Construct|Elemental Constructs]] appear, the first after 10 seconds and then faster and faster. Destroy the last crystal only when Brax is at about 10% of his health or less, and then put everyone on him with '''Burn'''. The Constructs die with him.
+
+<!-- Page: Azynthian Corruptor -->
+== Strategy ==
+Azynthian Corruptors appear in the fights against all four gods.
+* A [[Growing Void]] appears each time the Corruptor loses 28% of its health, so three in all. Let everyone attack the Void at once, then go back to the Corruptor.
+* Don't damage the Corruptor while a Void is alive, or you soon fight two Voids.
+* The Corruptor hits harder every 15 seconds. After 2 minutes and 13 seconds, it deals 20,000 magic damage to everyone.
+
+<!-- Page: Growing Void -->
+== Strategy ==
+Growing Voids come from an [[Azynthian Corruptor]]. Kill each one within 20 seconds.
+
+A Void deals 100 void damage to everyone every second. After 20 seconds, this rises to 4,100, and every 20 seconds it rises by another 4,000 and gets past more resistance.
