@@ -5,6 +5,7 @@ pages = ["Bard"]
 [character]
 name = "Bard"
 class = "Bard"
+hair = "Chr_Hair_29"
 hair_color = 3
 skin_color = 1
 
@@ -42,7 +43,7 @@ count = 0
 [[step]]
 do = "picture"
 file = "Bard.png"
-camera = { forward = 3, side = 0.9, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
+camera = { forward = 3, side = -1.1, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
 size = [600, 800]
 crop = { around = ["player"], margin = 0.02 }
 expect = { class = "Bard", level = 35 }
@@ -57,8 +58,8 @@ distance = 3.0
 do = "picture"
 file = "Bard play.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
-pose = { animation = "Strum", at = 0.7 }
-crop = { around = ["player", "target"], margin = 0.03 }
+cast = { spell = "Chord: Sonic Wave", at = 0.5 }
+crop = { around = ["player", "weapons", "target"], margin = 0.03 }
 expect = { class = "Bard", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
@@ -70,5 +71,5 @@ do = "picture"
 file = "Bard song.png"
 windows = [{ name = "song", at = [0.3, 0.2] }]
 interface_scale = 1.8
-crop = { around = ["window:song"], margin = 0.02 }
+crop = { around = ["window:song"], margin = 0.01, part = [0, 0, 1, 0.45] }
 expect = { class = "Bard" }

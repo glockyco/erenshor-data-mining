@@ -13,7 +13,8 @@ internal static class StageParty
     /// </summary>
     public static IEnumerator Invite(string className, float forward, float side)
     {
-        var sim = GameData
+        var player = GameData.PlayerControl.transform;
+        var candidates = GameData
             .SimMngr.Sims.Where(s =>
                 DisplayClass(s) == className
                 && !s.IsGMCharacter
@@ -22,26 +23,36 @@ internal static class StageParty
                 && !GameData.SimMngr.IsSimGrouped(s)
                 && s.Level <= GameData.PlayerStats.Level + 3
             )
-            .OrderBy(s => s.Level)
-            .FirstOrDefault()
-            ?? throw new StageException(
-                $"No free {className} is close enough to level {GameData.PlayerStats.Level}."
+            .OrderBy(s => Math.Abs(s.Level - GameData.PlayerStats.Level))
+            .Take(5)
+            .ToArray();
+        SimPlayerTracking? sim = null;
+        // Some join another party on their arrival, so ask the next one then.
+        foreach (var candidate in candidates)
+        {
+            if (candidate.MyAvatar == null)
+                GameData.SimMngr.SpawnMeInPlayerZone(
+                    candidate,
+                    SceneManager.GetActiveScene().name,
+                    player.position,
+                    _FromTut: false
+                );
+            yield return StageCharacter.Until(
+                () => candidate.MyAvatar != null,
+                30f,
+                candidate.SimName
             );
-        string name = sim.SimName;
-        var player = GameData.PlayerControl.transform;
-        if (sim.MyAvatar == null)
-            GameData.SimMngr.SpawnMeInPlayerZone(
-                sim,
-                SceneManager.GetActiveScene().name,
-                player.position,
-                _FromTut: false
-            );
-        yield return StageCharacter.Until(() => sim.MyAvatar != null, 30f, name);
-        yield return new WaitForSecondsRealtime(1f);
-        GameData.SimPlayerGrouping.InviteToGroup(sim.MyAvatar.GetComponent<Character>());
-        if (!GameData.GroupMembers.Contains(sim))
+            yield return new WaitForSecondsRealtime(1f);
+            GameData.SimPlayerGrouping.InviteToGroup(candidate.MyAvatar.GetComponent<Character>());
+            if (GameData.GroupMembers.Contains(candidate))
+            {
+                sim = candidate;
+                break;
+            }
+        }
+        if (sim == null)
             throw new StageException(
-                $"{name} did not join. They are level {sim.Level} and the player is level {GameData.PlayerStats.Level}."
+                $"No {className} near level {GameData.PlayerStats.Level} joined the party."
             );
         sim.MyAvatar.enabled = false;
         // They may have sat down to rest in the meantime. This also resets their place.

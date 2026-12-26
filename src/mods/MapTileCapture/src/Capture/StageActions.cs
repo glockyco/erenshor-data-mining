@@ -9,9 +9,11 @@ namespace MapTileCapture.Capture;
 /// <summary>What the character does. Each action uses the game function that a player's key or click reaches.</summary>
 internal static class StageActions
 {
-    /// <summary>The living person of that name nearest to the player.</summary>
+    /// <summary>The living person of that name nearest to the player, or "party:" and a class.</summary>
     public static Character Person(string name)
     {
+        if (name.StartsWith("party:", StringComparison.Ordinal))
+            return StageParty.Member(name.Substring(6)).GetComponent<Character>();
         var player = GameData.PlayerControl.transform.position;
         return Object
             .FindObjectsOfType<Character>()

@@ -1,10 +1,11 @@
-# The pictures of the Combat page: a new character with a party of SimPlayers near its level.
-# The skeleton is staged with enough health to survive the pictures.
+# The pictures of the Combat page: a new character's first fight, and later a party against Old
+# Brackey. Staged enemies have enough health to survive the pictures.
 pages = ["Combat", "Player Guide"]
 
 [character]
 name = "Newcomer"
 class = "Arcanist"
+hair = "Chr_Hair_29"
 hair_color = 3
 skin_color = 1
 
@@ -29,6 +30,82 @@ item = "Spell Scroll: Magic Bolt"
 
 [[step]]
 do = "close"
+
+# A spell that was just learned counts down once before its first cast.
+[[step]]
+do = "wait"
+seconds = 8
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 1
+distance = 4
+
+[[step]]
+do = "picture"
+file = "Combat hotbar.png"
+camera = { forward = -3, side = -1.6, up = 2, look_forward = 3, look_side = 0.6, look_up = 0.6 }
+windows = [{ name = "hotbar", at = [0.3, 0.76] }]
+interface_scale = 1.8
+ring = true
+alone = true
+names = ["A Brittle Skeleton"]
+marks = ["window:hotbar"]
+expect = { level = 1, target = "A Brittle Skeleton" }
+
+# A green ring needs an enemy that is at least 5 levels lower.
+[[step]]
+do = "level"
+level = 8
+
+[[step]]
+do = "enemies"
+who = "A Grass Spider"
+count = 1
+distance = 3
+
+[[step]]
+do = "picture"
+file = "Combat green ring.png"
+camera = { forward = 1, side = -3.5, up = 1.9, look_forward = 3, look_up = 0.3, fov = 35 }
+ring = true
+alone = true
+names = ["A Grass Spider"]
+crop = { around = ["target"], margin = 0.08 }
+expect = { level = 8, target = "A Grass Spider" }
+
+[[step]]
+do = "level"
+level = 12
+
+[[step]]
+do = "wear"
+items = [
+    "Eyestalk Wand",
+    "Sivakayan Tunic",
+    "Faerie Sleeves",
+    "Spritely Leggings",
+    "Wolfhide Boots",
+    "Channeling Gloves",
+    "Satin Cloak",
+]
+
+[[step]]
+do = "travel"
+scene = "Vitheo"
+at = [443, 7, 280]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [443, 6, 280]
+distance = 5
+bearing = 200
 
 [[step]]
 do = "invite"
@@ -56,21 +133,9 @@ side = 2.2
 
 [[step]]
 do = "enemies"
-who = "A Brittle Skeleton"
+who = "Old Brackey"
 count = 1
-distance = 4
-
-[[step]]
-do = "picture"
-file = "Combat hotbar.png"
-camera = { forward = -2.8, side = 1.6, up = 2, look_forward = 3, look_up = 0.8 }
-windows = [{ name = "hotbar", at = [0.27, 0.84] }]
-interface_scale = 1.3
-ring = true
-alone = true
-names = ["A Brittle Skeleton"]
-marks = ["window:hotbar"]
-expect = { level = 1, target = "A Brittle Skeleton" }
+distance = 6
 
 [[step]]
 do = "picture"
@@ -79,7 +144,7 @@ windows = [{ name = "group commands", at = [0.3, 0.2] }]
 interface_scale = 2
 crop = { around = ["window:group commands"], margin = 0.02 }
 marks = ["button:Flee!"]
-expect = { level = 1 }
+expect = { target = "Old Brackey" }
 
 [[step]]
 do = "fight"
@@ -95,29 +160,10 @@ windows = [{ name = "target", at = [0.3, 0.2] }]
 interface_scale = 2.2
 crop = { around = ["window:target"], margin = 0.02 }
 marks = ["window:target"]
-expect = { target = "A Brittle Skeleton" }
+expect = { target = "Old Brackey" }
 
 [[step]]
 do = "picture"
 file = "Combat party fight.png"
-camera = { forward = 1, side = 5.5, up = 2.4, look_forward = 0.3, look_up = 0.9 }
-expect = { target = "A Brittle Skeleton" }
-
-# A green ring needs an enemy that is at least 5 levels lower.
-[[step]]
-do = "level"
-level = 8
-
-[[step]]
-do = "enemies"
-who = "A Grass Spider"
-count = 1
-distance = 3
-
-[[step]]
-do = "picture"
-file = "Combat green ring.png"
-camera = { forward = 1, side = 4.5, up = 1.9, look_forward = 3, look_up = 0.3, fov = 35 }
-ring = true
-crop = { around = ["target"], margin = 0.08 }
-expect = { level = 8, target = "A Grass Spider" }
+camera = { forward = -3.5, side = -3.5, up = 2.6, look_forward = 3, look_up = 1 }
+expect = { target = "Old Brackey" }

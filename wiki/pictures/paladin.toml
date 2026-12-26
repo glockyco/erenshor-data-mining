@@ -5,6 +5,7 @@ pages = ["Paladin"]
 [character]
 name = "Paladin"
 class = "Paladin"
+hair = "Chr_Hair_29"
 hair_color = 3
 skin_color = 1
 
@@ -44,7 +45,7 @@ count = 0
 [[step]]
 do = "picture"
 file = "Paladin.png"
-camera = { forward = 3, side = 0.9, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
+camera = { forward = 3, side = -1.1, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
 size = [600, 800]
 crop = { around = ["player"], margin = 0.02 }
 expect = { class = "Paladin", level = 35 }
@@ -52,15 +53,15 @@ expect = { class = "Paladin", level = 35 }
 [[step]]
 do = "enemies"
 who = "A Brittle Skeleton"
-count = 3
+count = 2
 distance = 2.1
 
 [[step]]
 do = "picture"
 file = "Paladin tank.png"
-camera = { forward = -1.2, side = 3.4, up = 1.9, look_up = 1, fov = 45 }
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
 pose = { animation = "Bash", at = 0.35 }
-crop = { around = ["player", "target"], margin = 0.03 }
+crop = { around = ["player", "weapons", "target"], margin = 0.03 }
 expect = { class = "Paladin", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
@@ -85,7 +86,7 @@ distance = 2.1
 [[step]]
 do = "picture"
 file = "Paladin two-handed.png"
-camera = { forward = -1.2, side = 3.4, up = 1.9, look_up = 1, fov = 45 }
-pose = { animation = "StunStrike", at = 0.4 }
-crop = { around = ["player", "target"], margin = 0.03 }
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1.35, fov = 48 }
+pose = { animation = "Cleave", at = 0.35 }
+crop = { around = ["player", "weapons", "target"], margin = 0.03 }
 expect = { class = "Paladin", level = 35, target = "A Brittle Skeleton" }

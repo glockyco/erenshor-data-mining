@@ -30,7 +30,7 @@ internal static class StagePicture
         yield return null;
         yield return null;
         if (step.Pose != null)
-            StageFight.Pose(step.Pose, state);
+            yield return StageFight.PoseUntil(step.Pose);
         if (step.Cast != null)
             yield return StageFight.CastUntil(step.Cast);
         Time.timeScale = 0f;
@@ -96,39 +96,71 @@ internal static class StagePicture
             return StageWindows.ScreenRect(StageWindows.Find(name));
         if (target.StartsWith("button:", StringComparison.Ordinal))
             return StageWindows.ScreenRect(StageWindows.Button(name));
+        if (target == "weapons")
+            return Weapons();
         return OnScreen(
             target switch
             {
                 "player" => GameData.PlayerControl.gameObject,
-                _ when target.StartsWith("party:", StringComparison.Ordinal) => StageParty
-                    .Member(name)
-                    .gameObject,
                 "target" when GameData.PlayerControl.CurrentTarget == null =>
                     throw new StageException("Nothing is targeted."),
                 "target" => GameData.PlayerControl.CurrentTarget.gameObject,
-                _ => StageActions.Person(name).gameObject,
+                _ => StageActions
+                    .Person(target.StartsWith("party:", StringComparison.Ordinal) ? target : name)
+                    .gameObject,
             }
         );
     }
 
-    /// <summary>The rectangle that a body covers on the screen.</summary>
+    /// <summary>
+    /// The rectangle that a body covers on the screen in its present pose. The bounds of a skinned
+    /// mesh hold every pose, so they are larger and can still miss a raised arm.
+    /// </summary>
     private static float[] OnScreen(GameObject body)
     {
         var camera = MainCamera();
         var points = new List<Vector3>();
+        var pose = new Mesh();
         foreach (
-            var skin in body.GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.enabled)
+            var skin in body.GetComponentsInChildren<SkinnedMeshRenderer>()
+                .Where(r => r.enabled && r.sharedMesh != null)
+        )
+        {
+            skin.BakeMesh(pose, true);
+            foreach (var point in pose.vertices)
+                points.Add(camera.WorldToScreenPoint(skin.transform.TransformPoint(point)));
+        }
+        Object.Destroy(pose);
+        return Around(points, body.name);
+    }
+
+    /// <summary>The rectangle that everything in the player's hands covers on the screen.</summary>
+    private static float[] Weapons()
+    {
+        var camera = MainCamera();
+        var body = GameData.PlayerControl.Myself.GetMyAnim();
+        var points = new List<Vector3>();
+        foreach (var hand in new[] { HumanBodyBones.LeftHand, HumanBodyBones.RightHand })
+        foreach (
+            var part in body.GetBoneTransform(hand)
+                .GetComponentsInChildren<MeshFilter>()
+                .Where(m => m.sharedMesh != null && m.GetComponent<Renderer>() is { enabled: true })
         )
         foreach (int x in new[] { -1, 1 })
         foreach (int y in new[] { -1, 1 })
         foreach (int z in new[] { -1, 1 })
-            points.Add(
-                camera.WorldToScreenPoint(
-                    skin.bounds.center + Vector3.Scale(skin.bounds.extents, new Vector3(x, y, z))
-                )
-            );
+        {
+            var box = part.sharedMesh.bounds;
+            var corner = box.center + Vector3.Scale(box.extents, new Vector3(x, y, z));
+            points.Add(camera.WorldToScreenPoint(part.transform.TransformPoint(corner)));
+        }
+        return Around(points, "What the player holds");
+    }
+
+    private static float[] Around(List<Vector3> points, string what)
+    {
         if (points.Count == 0 || points.Any(p => p.z <= 0))
-            throw new StageException($"{body.name} is not in front of the camera.");
+            throw new StageException($"{what} is not in front of the camera.");
         float left = points.Min(p => p.x);
         float top = Screen.height - points.Max(p => p.y);
         return new[]

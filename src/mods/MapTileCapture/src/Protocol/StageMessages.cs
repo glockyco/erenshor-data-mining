@@ -269,7 +269,7 @@ public sealed class StageStep
         {
             string kind = target.Split(':')[0];
             if (
-                target is not ("player" or "target")
+                target is not ("player" or "weapons" or "target")
                 && (
                     kind is not ("window" or "button" or "person" or "party")
                     || target.Length <= kind.Length + 1

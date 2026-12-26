@@ -39,7 +39,7 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 
 ## Recipe reference
 
-`[character]` has `name`, `class`, `start`, `hair`, `hair_color` and `skin_color`. Colors are positions in the game's lists. Every recipe starts with a new level 1 character with 100 gold and the starting items of its class.
+`[character]` has `name`, `class`, `start`, `hair`, `hair_color` and `skin_color`. Colors are positions in the game's lists. Name a `hair` such as `Chr_Hair_29`, because the game otherwise rolls one at random. Every recipe starts with a new level 1 character with 100 gold and the starting items of its class.
 
 | Step | Keys | What it does |
 |---|---|---|
@@ -50,8 +50,8 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `open`, `click`, `select`, `close` | `window`, `text`, `item` | Opens a window, clicks a button by its label, selects a spell in the spellbook, closes all windows. |
 | `finish` | `quest` | Completes a quest that the pictures don't show, for people who appear after it. |
 | `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
-| `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. |
-| `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer to the party, opens a SimPlayer's equipment. |
+| `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. Everyone stands ready to fight, and relaxed again with `count = 0`. |
+| `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer of a class to the party, opens a SimPlayer's equipment. Other steps address them as `party:<class>`. |
 | `fight` | | Lets the party and the target fight each other. |
 | `song` | `items` | Adds notes and chords to the Bard's Simple Song. |
 | `hold`, `wait` | `who`, `seconds` | Keeps a person still, waits. |
@@ -62,8 +62,8 @@ A `picture` has `file` and `expect`, and can have:
 - `camera` with `forward`, `side` and `up` in meters from the player, `look_forward` and `look_up` for the point it looks at, and `fov`. Without it, the game's own camera behind the player is used.
 - `windows` to show, each with an optional place `at` as fractions of the screen, and `interface_scale`.
 - `names`, the people whose name plates show, `ring` for the ring of the target, and `alone`.
-- `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`.
-- `crop` with `around` and `margin`, and `marks`. Both take `window:<name>`, `button:<label>`, `person:<name>`, `player` or `target`.
+- `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`. To find the moment, capture the same picture under several file names in one trial recipe.
+- `crop` with `around`, `margin` and `part`, and `marks`. Both `around` and `marks` take `window:<name>`, `button:<label>`, `person:<name>`, `party:<class>`, `player`, `weapons` or `target`. `part` keeps a section of what `around` surrounds, as its left, top, right and bottom edge in fractions.
 - `size` in pixels. The default is 1040 x 585. Class portraits use 600 x 800.
 
 In `expect`, a list or a text list must be contained, other values must be equal, and a key with `no_` in front must be absent. The facts are `scene`, `class`, `level`, `gold`, `items`, `worn`, `quests`, `finished`, `target`, `conversation` and `version`.

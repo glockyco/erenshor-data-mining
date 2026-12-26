@@ -214,7 +214,12 @@ internal sealed class StageController(
                 yield return new WaitForSecondsRealtime(0.5f);
                 break;
             case "enemies":
-                StageFight.PlaceEnemies(step.Who, step.Count, step.Distance, step.TurnedAway);
+                yield return StageFight.PlaceEnemies(
+                    step.Who,
+                    step.Count,
+                    step.Distance,
+                    step.TurnedAway
+                );
                 yield return new WaitForSecondsRealtime(0.5f);
                 break;
             case "summon":

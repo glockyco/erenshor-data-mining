@@ -68,7 +68,7 @@ _STEP_KEYS: dict[str, set[str]] = {
 }
 # Keys of a picture step that stay on this side.
 _LOCAL_KEYS = {"file", "size", "crop", "marks", "expect"}
-_CROP_KEYS = {"around", "margin"}
+_CROP_KEYS = {"around", "margin", "part"}
 
 
 class RecipeError(ValueError):
@@ -185,6 +185,9 @@ def _picture(step: Mapping[str, Any], number: int, where: str, steps_sha256: str
         raise RecipeError(f"{where}: a picture names a .png file of the wiki")
     crop = step.get("crop", {})
     _known(crop, _CROP_KEYS, f"{where}, crop")
+    part = crop.get("part", (0, 0, 1, 1))
+    if len(part) != 4 or not (0 <= part[0] < part[2] <= 1 and 0 <= part[1] < part[3] <= 1):
+        raise RecipeError(f"{where}: a part is the left, top, right and bottom edge as fractions")
     size = tuple(step.get("size", PICTURE_SIZE))
     if len(size) != 2 or not all(isinstance(side, int) and 100 <= side <= 2000 for side in size):
         raise RecipeError(f"{where}: a size is a width and a height in pixels")
@@ -279,6 +282,11 @@ def _crop_box(
         top = max(min(box[1] for box in around) - margin, 0)
         right = min(max(box[2] for box in around) + margin, shot[0])
         bottom = min(max(box[3] for box in around) + margin, shot[1])
+        # A large window is easier to read when the picture shows only the part that the text is about.
+        part = picture.crop.get("part", (0, 0, 1, 1))
+        width, height = right - left, bottom - top
+        left, right = left + part[0] * width, left + part[2] * width
+        top, bottom = top + part[1] * height, top + part[3] * height
     else:
         left, top, right, bottom = 0, 0, shot[0], shot[1]
     if right <= left or bottom <= top:

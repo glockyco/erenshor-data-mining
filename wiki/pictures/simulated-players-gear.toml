@@ -1,0 +1,50 @@
+# A new character gives their first weapon to a SimPlayer of their party.
+pages = ["Simulated Players"]
+
+[character]
+name = "Newcomer"
+class = "Arcanist"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "invite"
+who = "Paladin"
+forward = 2.5
+side = 0
+
+[[step]]
+do = "stand"
+who = "party:Paladin"
+distance = 2.2
+bearing = 0
+
+[[step]]
+do = "give"
+who = "party:Paladin"
+item = "Rusty Dagger"
+
+[[step]]
+do = "picture"
+file = "SimPlayers gear.png"
+windows = [{ name = "trade", at = [0.03, 0.05] }]
+interface_scale = 1.6
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
+marks = ["button:Give Items"]
+expect = { level = 1 }

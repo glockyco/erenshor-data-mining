@@ -70,7 +70,7 @@ internal static class StageFight
     /// Stand living enemies of the zone in front of the player, side by side and without a will of
     /// their own, and hide every other creature nearby.
     /// </summary>
-    public static void PlaceEnemies(string name, int count, float distance, bool turnedAway)
+    public static IEnumerator PlaceEnemies(string name, int count, float distance, bool turnedAway)
     {
         var player = GameData.PlayerControl;
         var enemies = Resources
@@ -81,9 +81,14 @@ internal static class StageFight
                 && n.GetComponent<Character>() is { Alive: true }
             )
             .Take(count)
-            .ToArray();
-        if (enemies.Length < count)
-            throw new StageException($"The zone has {enemies.Length} living {name}, not {count}.");
+            .ToList();
+        // Not every creature of a zone is there at every visit, so the rest come from its spawn points.
+        while (enemies.Count < count)
+            enemies.Add(Spawn(name));
+        // A creature that was switched off far away prepares itself when it is switched on.
+        foreach (var enemy in enemies)
+            enemy.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(0.5f);
         foreach (var other in Object.FindObjectsOfType<NPC>())
             if (
                 !enemies.Contains(other)
@@ -105,7 +110,10 @@ internal static class StageFight
             stats.CurrentMaxHP = 9_000_000;
             stats.CurrentHP = 9_000_000;
             enemies[i].transform.rotation = Quaternion.LookRotation(turnedAway ? -facing : facing);
+            if (enemies[i].ArmedIdle != null)
+                Idle(stats.Myself.GetMyAnim(), enemies[i].ArmedIdle);
         }
+        DrawWeapon(count > 0);
         if (count > 0)
         {
             player.CurrentTarget?.UntargetMe();
@@ -114,6 +122,39 @@ internal static class StageFight
         }
         GameData.Autoattacking = false;
     }
+
+    private static NPC Spawn(string name)
+    {
+        var points = Object.FindObjectsOfType<SpawnPoint>(true);
+        var kind = points
+            .SelectMany(p => p.CommonSpawns.Concat(p.RareSpawns))
+            .FirstOrDefault(s => s != null && s.GetComponent<NPC>().NPCName == name)
+            ?? throw new StageException($"No {name} lives in this zone.");
+        var player = GameData.PlayerControl.transform;
+        return Object
+            .Instantiate(kind, player.position + player.forward * 3f, player.rotation)
+            .GetComponent<NPC>();
+    }
+
+    /// <summary>
+    /// Stand ready to fight, or relaxed. The game changes to the same clip when auto attacks start,
+    /// which would also swing the weapon.
+    /// </summary>
+    private static void DrawWeapon(bool ready)
+    {
+        var body = GameData.PlayerControl.Myself.GetMyAnim();
+        var clips = GameData.PlayerControl.GetComponent<PlayerCombat>();
+        Idle(
+            body,
+            !ready ? clips.RelaxedIdle
+                : body.GetBool("2HMelee") ? clips.TwoHandSwordIdle
+                : body.GetBool("2HStaff") ? clips.TwoHandStaffIdle
+                : clips.ArmedIdle
+        );
+    }
+
+    private static void Idle(Animator body, AnimationClip clip) =>
+        ((AnimatorOverrideController)body.runtimeAnimatorController)["Idle"] = clip;
 
     /// <summary>Cast the spell that calls the companion, wait for it and stand it beside the player.</summary>
     public static IEnumerator Summon(string spell, float forward, float side)
@@ -143,6 +184,9 @@ internal static class StageFight
         npc.enabled = true;
         if (npc.GetComponent<NavMeshAgent>() is { } agent && agent != null)
             agent.enabled = true;
+        // Starts the two routines that Hold stops.
+        if (npc.navDo != null && npc.behDo != null)
+            npc.Revive();
     }
 
     public static void Hold(NPC npc, Vector3 offset)
@@ -151,6 +195,12 @@ internal static class StageFight
         if (npc.GetComponent<NavMeshAgent>() is { } agent && agent != null)
             agent.enabled = false;
         npc.enabled = false;
+        // A creature thinks and walks in two routines that go on without the component. Despite its
+        // name, this only stops them.
+        npc.Die();
+        var body = npc.GetChar().GetMyAnim();
+        body.SetBool("Walking", false);
+        body.SetBool("Patrol", false);
         var place = GameData.PlayerControl.transform.position + offset;
         if (
             Physics.Raycast(
@@ -174,7 +224,13 @@ internal static class StageFight
             "the end of the last cast"
         );
         StartCast(cast.Spell, cast.OnSelf);
-        float end = Time.time + cast.At;
+        yield return PlayFor(cast.At);
+    }
+
+    /// <summary>Let the game run for this much game time, then stop its clock.</summary>
+    private static IEnumerator PlayFor(float seconds)
+    {
+        float end = Time.time + seconds;
         while (Time.time < end)
             yield return null;
         Time.timeScale = 0f;
@@ -224,18 +280,13 @@ internal static class StageFight
         GameData.SpellDatabase.SpellDatabase.FirstOrDefault(s => s.SpellName == name)
         ?? throw new StageException($"No spell is called {name}.");
 
-    /// <summary>Hold one moment of an animation.</summary>
-    public static void Pose(StagePose pose, CleanupStack state)
+    /// <summary>Start an animation and stop the clock at one moment of it, so that its effects show too.</summary>
+    public static IEnumerator PoseUntil(StagePose pose)
     {
         var body = GameData.PlayerControl.Myself.GetMyAnim();
         if (!body.parameters.Any(p => p.name == pose.Animation))
             throw new StageException($"The character has no animation {pose.Animation}.");
         body.SetTrigger(pose.Animation);
-        // One large step can skip over the change to the new animation.
-        for (float time = 0f; time < pose.At + 0.02f; time += 0.02f)
-            body.Update(0.02f);
-        float speed = body.speed;
-        state.Push(() => body.speed = speed);
-        body.speed = 0f;
+        yield return PlayFor(pose.At);
     }
 }

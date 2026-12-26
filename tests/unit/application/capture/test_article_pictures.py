@@ -61,6 +61,7 @@ def test_the_mod_receives_only_what_it_performs(tmp_path: Path) -> None:
         (HEAD + '[[step]]\ndo = "fly"\n' + SHOT, "unknown step fly"),
         (HEAD + SHOT.replace("expect = { level = 1 }", ""), "what must be true"),
         (HEAD, "at least one picture"),
+        (HEAD + SHOT + "crop = { part = [0, 1, 1, 0] }\n", "a part is"),
     ],
 )
 def test_a_mistake_in_a_recipe_is_named(tmp_path: Path, text: str, message: str) -> None:
@@ -97,6 +98,16 @@ def test_a_crop_surrounds_its_subjects_and_keeps_the_shape() -> None:
     # 400 of the box's 711 pixels are red, from its left edge.
     assert result.getpixel((560, 300)) == (255, 0, 0)
     assert result.getpixel((620, 300)) == (0, 0, 0)
+
+
+def test_a_part_shows_only_that_part_of_its_subjects() -> None:
+    shot = Image.new("RGB", (3200, 1800))
+    # The upper half of the window is red, the lower half blue.
+    shot.paste((255, 0, 0), (400, 0, 1440, 585))
+    shot.paste((0, 0, 255), (400, 585, 1440, 1170))
+    crop = {"around": ["window:song"], "margin": 0, "part": [0, 0, 1, 0.5]}
+    result = compose(shot, picture(crop=crop), (1600, 900), {"window:song": [200.0, 0.0, 520.0, 585.0]})
+    assert result.getpixel((5, 5)) == result.getpixel((1030, 575)) == (255, 0, 0)
 
 
 def test_a_mark_frames_its_button_and_must_be_on_the_screen() -> None:

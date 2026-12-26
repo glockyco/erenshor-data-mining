@@ -1,9 +1,11 @@
-# The pictures of the Simulated Players page: a new character forms a party of SimPlayers near its level.
+# The pictures of the Simulated Players page: the first invitation of a new character, and later a
+# whole party in the gear of its level.
 pages = ["Simulated Players", "Player Guide"]
 
 [character]
 name = "Newcomer"
 class = "Arcanist"
+hair = "Chr_Hair_29"
 hair_color = 3
 skin_color = 1
 
@@ -30,16 +32,38 @@ window = "group builder"
 do = "click"
 text = "Druid"
 
+# The first Druid of the list who is close enough in level.
+[[step]]
+do = "click"
+text = "3 Druid - Leliril"
+
 [[step]]
 do = "picture"
 file = "SimPlayers invite.png"
 windows = [{ name = "group builder", at = [0.2, 0.02] }]
-interface_scale = 1.9
+interface_scale = 2.2
+crop = { around = ["window:group builder"], margin = 0.01, part = [0, 0, 1, 0.55] }
 marks = ["button:Invite"]
 expect = { level = 1 }
 
 [[step]]
 do = "close"
+
+[[step]]
+do = "level"
+level = 12
+
+[[step]]
+do = "wear"
+items = [
+    "Eyestalk Wand",
+    "Sivakayan Tunic",
+    "Faerie Sleeves",
+    "Spritely Leggings",
+    "Wolfhide Boots",
+    "Channeling Gloves",
+    "Satin Cloak",
+]
 
 [[step]]
 do = "invite"
@@ -70,7 +94,7 @@ do = "picture"
 file = "SimPlayers party.png"
 camera = { forward = 6, side = 0.8, up = 1.7, look_forward = 0, look_up = 1, fov = 40 }
 crop = { around = ["player", "party:Paladin", "party:Windblade"], margin = 0.03 }
-expect = { level = 1 }
+expect = { level = 12 }
 
 [[step]]
 do = "picture"
@@ -79,7 +103,7 @@ windows = [{ name = "group commands", at = [0.3, 0.2] }]
 interface_scale = 2
 crop = { around = ["window:group commands"], margin = 0.02 }
 marks = ["button:Guard", "button:Pull Targ."]
-expect = { level = 1 }
+expect = { level = 12 }
 
 [[step]]
 do = "open"
@@ -88,22 +112,7 @@ window = "roles"
 [[step]]
 do = "picture"
 file = "SimPlayers roles.png"
-windows = [{ name = "roles", at = [0.3, 0.2] }]
-interface_scale = 1.2
-crop = { around = ["window:roles"], margin = 0.02 }
-expect = { level = 1 }
-
-[[step]]
-do = "close"
-
-[[step]]
-do = "inspect"
-who = "Paladin"
-
-[[step]]
-do = "picture"
-file = "SimPlayers gear.png"
-windows = [{ name = "inspect", at = [0.3, 0.2] }]
-interface_scale = 1.2
-crop = { around = ["window:inspect"], margin = 0.02 }
-expect = { level = 1 }
+windows = [{ name = "roles", at = [0.2, 0.1] }]
+interface_scale = 1.6
+crop = { around = ["window:roles"], margin = 0.01 }
+expect = { level = 12 }
