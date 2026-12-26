@@ -38,7 +38,7 @@ You start at the docks of Stowaway's Step. A locked gate separates them from the
 If you get stuck, [[Stowaway Registration]] and [[Kio's Papers]] show where everyone stands.
 
 == Explore the island ==
-{{Step|image=SimPlayers party.png|alt=Four SimPlayers stand side by side on a beach|text=Behind the gate, a road climbs to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
+{{Step|image=SimPlayers party.png|alt=A player and four SimPlayers stand side by side|text=Behind the gate, a road climbs to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
 
 The bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon, are easier with a party. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite up to four SimPlayers. [[Simulated Players]] shows how to equip and lead them.}}
 When you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. Click a well to use it. It costs one gold.

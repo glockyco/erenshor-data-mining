@@ -1,11 +1,11 @@
 {{Page links|Invite them|Give them gear|Give them roles|Fight together|More about SimPlayers|back=Player Guide}}
-{{Lead|image=SimPlayers party.png|alt=The SimPlayers Dancer, Behox, Aria and Cyndara stand side by side on a beach|text='''SimPlayers''' are the computer-controlled players in your world. Up to four of them can join your party.}}
+{{Lead|image=SimPlayers party.png|alt=A player and four SimPlayers stand side by side|text='''SimPlayers''' are the computer-controlled players in your world. Up to four of them can join your party.}}
 == Invite them ==
 {{Step|image=SimPlayers invite.png|alt=The Group Builder with a list of Druids and the Invite button marked|text=Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to open the Group Builder. Choose a class, click a name and then '''Invite'''. The SimPlayer travels to you and joins your party.
 
 The number next to each name is their level. SimPlayers with a red name are more than 3 levels above you and refuse.}}
 == Give them gear ==
-{{Step|image=SimPlayers gear.png|alt=Behox's equipment with his weapon slot, an axe and Equip Item marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you. In the window that opens, click '''Give Items'''. They put it on right away and keep it. Items they can't use come back to you.
+{{Step|image=SimPlayers gear.png|alt=The trade window with a dagger for a SimPlayer and Give Items marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you. In the window that opens, click '''Give Items'''. They put it on right away and keep it. Items they can't use come back to you.
 
 To change what they wear, right-click them and click a slot. Then choose one of their items and click '''Equip Item'''.
 

@@ -2,10 +2,10 @@
 {{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' starts when you attack an enemy or an enemy attacks you. You fight with auto attacks, spells and skills, and rest between fights to get your health and mana back.}}
 
 == Choose an enemy ==
-{{Step|image=Combat green ring.png|alt=A green ring around a beetle|text=
+{{Step|image=Combat green ring.png|alt=A green ring around a spider|text=
 Click an enemy to target it. The color of the ring at its feet compares its level with yours.
 
-Start with white enemies, which are your level, and blue ones, which are 1 or 2 levels below you. Mint enemies are easier still. Yellow enemies are 1 or 2 levels above you and hit harder. For orange, red and pink ones, you need a strong party. Green enemies, like this beetle, are at least 5 levels below you and give no experience.
+Start with white enemies, which are your level, and blue ones, which are 1 or 2 levels below you. Mint enemies are easier still. Yellow enemies are 1 or 2 levels above you and hit harder. For orange, red and pink ones, you need a strong party. Green enemies, like this spider, are at least 5 levels below you and give no experience.
 
 Press <code>C</code> to [[Consider|consider]] your target. The chat then tells you how strong it is and whether it is hostile.}}
 
@@ -16,7 +16,7 @@ Use the spells and skills on your hotbar with <code>1</code> to <code>0</code>. 
 Press <code>Q</code> to start auto attacks. With a melee weapon, you have to stand next to the enemy. Bows and wands also hit from a distance. You keep attacking until the enemy dies, you sit down or you press <code>Q</code> again.}}
 
 == Aggro ==
-{{Step|image=Combat target window.png|alt=The target window says that Old Brackey is targeting Behox|text=
+{{Step|image=Combat target window.png|alt=The target window says that Old Brackey is targeting the tank|text=
 An enemy attacks the party member who has generated the most [[#Threat|threat]], mostly through damage. That member has aggro. The target window at the top of the screen shows who has it, below the enemy's name.
 
 In a party, the tank should have aggro. The tank is a [[Paladin]] or [[Reaver]] with enough armor and health to take the hits. If an enemy turns to you, stop attacking until the tank has aggro again.

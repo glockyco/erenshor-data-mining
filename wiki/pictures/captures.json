@@ -1,5 +1,47 @@
 [
   {
+    "file": "Arcanist cast.png",
+    "recipe": "arcanist",
+    "steps_sha256": "90a86b0d836a0b42243ffea236560f982ba90c439cf50f3cabff86183e58679a",
+    "game_build": "27574246",
+    "sha256": "d2b03484d0c14f57054d9137b8ae955eecb4695d2803f3da2724a6b3f4b53561"
+  },
+  {
+    "file": "Arcanist sleep.png",
+    "recipe": "arcanist",
+    "steps_sha256": "1d4660656318ddee060436b3bf8d64aa627a67f57d412140e3cbfc7642e87687",
+    "game_build": "27574246",
+    "sha256": "200d1a28d9fd90454afbd99eea1601c6ad642b6e081aeae54115c053eecd2683"
+  },
+  {
+    "file": "Arcanist.png",
+    "recipe": "arcanist",
+    "steps_sha256": "52590aa710c4ea55c12e6f12993dada03d483ebd080d6bb41c99a12e935f5b89",
+    "game_build": "27574246",
+    "sha256": "95969be1dae3ff80a1ae30c453ef0c01f71f1926ce2f21120a7c04b0f1d9d7f4"
+  },
+  {
+    "file": "Bard play.png",
+    "recipe": "bard",
+    "steps_sha256": "75d2fb8a3c22a14c5f930975163e4b8857103191e63316488a630da2d3ef79af",
+    "game_build": "27574246",
+    "sha256": "9276afc4af312f68fb0b7b1707c611136f7be85c13123c674576059cc6a2aa41"
+  },
+  {
+    "file": "Bard song.png",
+    "recipe": "bard",
+    "steps_sha256": "c5e40b53fbaf93fb4e4889db2bd958ac5f3a48a13aae3eb03274afc7672da57b",
+    "game_build": "27574246",
+    "sha256": "5937595833ae1c5c64317d29d54f4fb515c9fb33fad2459d1986af331c32b706"
+  },
+  {
+    "file": "Bard.png",
+    "recipe": "bard",
+    "steps_sha256": "3eaa7a1a391817f9f47c16609377254d0bfd84a14563e599e3d5179f92cad461",
+    "game_build": "27574246",
+    "sha256": "260c4a98039569637ad6dd3e6375b57b035a044c7ca620842c802ae6b73ed6ad"
+  },
+  {
     "file": "Button Chat settings.png",
     "recipe": "buttons",
     "steps_sha256": "dffb7c3cf459b5d86fa88b62587aa332696184293e90a2494ae597fe662cb44f",
@@ -77,6 +119,62 @@
     "sha256": "663ea0e00ca203bcc3e219b4360bc016c1d2bf99b34f12093c68a3552600bc92"
   },
   {
+    "file": "Combat flee.png",
+    "recipe": "combat",
+    "steps_sha256": "d084c5b9136de1955f774d1602a55ea58ae95cf0d9d9b159b81ccfbce04faaba",
+    "game_build": "27574246",
+    "sha256": "42964ef78dde3a31c72da3333e9ed90c7dff2fc4ab18fe89cf630646da618367"
+  },
+  {
+    "file": "Combat green ring.png",
+    "recipe": "combat",
+    "steps_sha256": "19896920a9531f5c8295037883cffdd96fcffffdc26ea41591c6725968fb7afe",
+    "game_build": "27574246",
+    "sha256": "0da48a62cb04c78b67133f750c657b8a302da65753f30322006a5c0619052db2"
+  },
+  {
+    "file": "Combat hotbar.png",
+    "recipe": "combat",
+    "steps_sha256": "0a086c945b9fd2973d96a0d37de916ba3273bac5b17d86ff1cba8a03e9f30518",
+    "game_build": "27574246",
+    "sha256": "44a23664247e5fac877a38a6fe21078cc0b0b957dac4847fa9242549a2c6f394"
+  },
+  {
+    "file": "Combat party fight.png",
+    "recipe": "combat",
+    "steps_sha256": "132013147d784cadd31eb7c92f6fb6147a88928410fd57cdac72116392d36a0d",
+    "game_build": "27574246",
+    "sha256": "4670347f4dfdfe28da485206c68075062c7bdf8f63ca6f21688850a852dc2262"
+  },
+  {
+    "file": "Combat target window.png",
+    "recipe": "combat",
+    "steps_sha256": "c01b1cfc1b4269a6349b5a025e22259a52d7f4e350a800e193215fc04171871f",
+    "game_build": "27574246",
+    "sha256": "882a127111d519366aa681bb3f056ba8f91b0910711912de0115cf5a5317760e"
+  },
+  {
+    "file": "Druid heal.png",
+    "recipe": "druid",
+    "steps_sha256": "794d6826d2640ea4a3b80e2ac7477f65155f85b64c11d9ecb8c3cd1270930d12",
+    "game_build": "27574246",
+    "sha256": "f67a7bc0d60304e610a80e0428a1e04a634a8ac8af6f33ebeabb245bc7c0c9d0"
+  },
+  {
+    "file": "Druid pet.png",
+    "recipe": "druid",
+    "steps_sha256": "41fce856cb06b1fdf834852fe5b6b79813c2769cb4a4b31bd36169b2bdc1fb72",
+    "game_build": "27574246",
+    "sha256": "2bc5d06bc3e465fed77d74e93213c7798e2cc20de2109f62bdbf99c5b6e6452a"
+  },
+  {
+    "file": "Druid.png",
+    "recipe": "druid",
+    "steps_sha256": "bd4ac38be5891a75a48adf8eff158ebb1bfa4088b5a62bc4667816ab6588fb3d",
+    "game_build": "27574246",
+    "sha256": "ec1220647fada15611b1c2ddb678c0a4b9ed0b06d15959329c879643cba37385"
+  },
+  {
     "file": "Group Builder icon.png",
     "recipe": "buttons",
     "steps_sha256": "30921618c669261d138666c4b001204fd84e48286e4b987525a6150368e9f2ca",
@@ -145,5 +243,124 @@
     "steps_sha256": "75b87f19d6dab7f394abc404e4238d2727d3f034cb52310a47ab381f024f918e",
     "game_build": "27574246",
     "sha256": "dd52b6d64a52ad2bd09fc95253e621ae091428b4546294d97c7819fc80d8b0b3"
+  },
+  {
+    "file": "Paladin tank.png",
+    "recipe": "paladin",
+    "steps_sha256": "b326a1d38831c5eadaa868adcdc9d38119249b3cdacb72658fe1752b852f0e09",
+    "game_build": "27574246",
+    "sha256": "80c57f33af27388568b1468af5aa15e3b7b9764ceda995073bba02a0f4c14a4c"
+  },
+  {
+    "file": "Paladin two-handed.png",
+    "recipe": "paladin",
+    "steps_sha256": "195b96d33aeae58ab10e4342bc04a46b3dafa2aa54daea7849aa66d9a3b57790",
+    "game_build": "27574246",
+    "sha256": "cfab89bb3cb4c7086f26742d831260885f71e759feee12044ecee2f9c15b5028"
+  },
+  {
+    "file": "Paladin.png",
+    "recipe": "paladin",
+    "steps_sha256": "8a23eada68302ce052768947048b2436c031389bdf573afbdfd5bc15fb521fe3",
+    "game_build": "27574246",
+    "sha256": "5df915a364d092956f85cc7a504f81444a8a64d25fe37f1f80b950e6f948516b"
+  },
+  {
+    "file": "Reaver stance.png",
+    "recipe": "reaver",
+    "steps_sha256": "ddc8043c87bedb1ba62745c898ef9bdd94a4c3949de38b23b90a4d930f27cfef",
+    "game_build": "27574246",
+    "sha256": "dbd40b752261e45ec223b9f55848339bfc4083de01a8c092f0fd241413e481bf"
+  },
+  {
+    "file": "Reaver two-handed.png",
+    "recipe": "reaver",
+    "steps_sha256": "c6c3a875fee6fd3a4ffc62cdcdbef0c8b31be4420c1d8bfe354c2299980747e5",
+    "game_build": "27574246",
+    "sha256": "7470997ba24c29ea45b97a248e7ae48bd780244c0f69cf964b5392b522d596ea"
+  },
+  {
+    "file": "Reaver.png",
+    "recipe": "reaver",
+    "steps_sha256": "1bc7c6eaa3a1629208cca21cc1bb4cb5d64f6ca0335fd71690993bfc93121e7a",
+    "game_build": "27574246",
+    "sha256": "89c5b46b9c2c1093a6b91df69f09312f47f8577fc4878a3da1e0243ac08e389d"
+  },
+  {
+    "file": "SimPlayers gear.png",
+    "recipe": "simulated-players-gear",
+    "steps_sha256": "b1c204ecb35b1774fe08cba5cd6a7081539728e1ff18fe36776cb5afa1da167f",
+    "game_build": "27574246",
+    "sha256": "c9cf9bd942acbfd098413485883e71c41a775bf73bac26514e5e751fdb9b7266"
+  },
+  {
+    "file": "SimPlayers group commands.png",
+    "recipe": "simulated-players",
+    "steps_sha256": "ab762a41fc4ebbaea977e8cab05ff8d082658670bd5792fc6ed665c3f6a0077b",
+    "game_build": "27574246",
+    "sha256": "eb82a9be23fc2bfd4152dafa93faea89386aa1f08e65a9078106ba9702fa7ef2"
+  },
+  {
+    "file": "SimPlayers invite.png",
+    "recipe": "simulated-players",
+    "steps_sha256": "81f9c7a1391f9f2f61a1efad78b1cbaff874b47d3239e15e694ad4bee800c14d",
+    "game_build": "27574246",
+    "sha256": "e3254ed972bb00e5827a69425d36571321aba915d55dcbaa6690db59a892fc4b"
+  },
+  {
+    "file": "SimPlayers party.png",
+    "recipe": "simulated-players",
+    "steps_sha256": "07b21460b6da66d7aafa8a25d294415968f252150ca62671b738da8df1a52bb7",
+    "game_build": "27574246",
+    "sha256": "6ebb8010718542f53c6737d367439ac166676d1dc7876feb5c5055c49a3e2ea8"
+  },
+  {
+    "file": "SimPlayers roles.png",
+    "recipe": "simulated-players",
+    "steps_sha256": "4dda1d5aee711af8b0c7c70c56df968e1b58f937a57d91bd136e376d2939c3e3",
+    "game_build": "27574246",
+    "sha256": "2ddeca1575507ad9271c4d6559b715fbaa60e85bacc10191d64558e8dd0d0ed0"
+  },
+  {
+    "file": "Stormcaller bow.png",
+    "recipe": "stormcaller",
+    "steps_sha256": "ae7bc9e5a8512a04a3f809e82db203bf2efc26672001fb7bb3be1631ead33303",
+    "game_build": "27574246",
+    "sha256": "0c5106fc8c9d046dead268b5bc1e4efb63a7b3d7daf058bf53e57376f5d1f9dc"
+  },
+  {
+    "file": "Stormcaller imbue.png",
+    "recipe": "stormcaller",
+    "steps_sha256": "2c8316b999555112ca47921051ade6718b93448b31b46c9c7b91b57940c0a310",
+    "game_build": "27574246",
+    "sha256": "7699d6ee7f4392b2dadd230b2f7af83f4ab8903f09be3dccdc2e480a2839ffc6"
+  },
+  {
+    "file": "Stormcaller.png",
+    "recipe": "stormcaller",
+    "steps_sha256": "8f9469538216e86ece2fc87e0724725e6505c04e34edc7136f57c08357b1cf58",
+    "game_build": "27574246",
+    "sha256": "930c72f57e3cc0c074361da00d68615a3b78655e7ec0d99c7ba7d512d653881b"
+  },
+  {
+    "file": "Windblade backstab.png",
+    "recipe": "windblade",
+    "steps_sha256": "152e46e34237e7c384b12d51ca180314ff2604da247e841ab993192903e17927",
+    "game_build": "27574246",
+    "sha256": "79bfa56b48ed08323d5e8adbfa4b54820db768386c557a1a990c96a38e990304"
+  },
+  {
+    "file": "Windblade weapons.png",
+    "recipe": "windblade",
+    "steps_sha256": "5b0d0024a3802c8ba2baffc22697f8c8ef66e88f3756583f8b708a1a9cd004ca",
+    "game_build": "27574246",
+    "sha256": "b48058eba6aaaf53b11bf139efa3200311cabc92d8f10468fc6aef336055eede"
+  },
+  {
+    "file": "Windblade.png",
+    "recipe": "windblade",
+    "steps_sha256": "edc2bb2630d7da19e262c47dfdba2fed40bf5eefaf3c4e497bf3ac1e1a7d97d6",
+    "game_build": "27574246",
+    "sha256": "7431628f21fb1cda76455b5720b21988194ff18476b1149439229012d0f526f5"
   }
 ]

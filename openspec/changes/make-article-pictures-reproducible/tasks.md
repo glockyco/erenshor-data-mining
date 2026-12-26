@@ -17,8 +17,8 @@
 
 ## 3. The other pictures
 
-- [ ] 3.1 Add the steps equip, set level and spells, cast at a chosen moment, animate, summon and place an enemy. Write recipes for the 21 class pictures, including the Druid's wolf without the white specks.
-- [ ] 3.2 Add party steps and write recipes for the ten *Combat* and *Simulated Players* pictures.
+- [x] 3.1 Add the steps equip, set level and spells, cast at a chosen moment, animate, summon and place an enemy. Write recipes for the 21 class pictures, including the Druid's wolf without the white specks.
+- [x] 3.2 Add party steps and write recipes for the ten *Combat* and *Simulated Players* pictures.
 - [x] 3.3 Take the twelve button pictures of *Controls* from the textures of the game, which are sharper than screenshots.
 - [x] 3.4 List the eight pictures of other programs with instructions. The list of pictures without a source is empty, and the test forbids new ones.
 - [ ] 3.5 Publish the changed pictures after approval.
