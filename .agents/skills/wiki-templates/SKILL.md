@@ -190,6 +190,7 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Link a term to the page or section that explains it, such as `[[Resonance]]` or `[[Combat#Threat|threat]]`, instead of explaining it in the sentence. Explain only a term without a page, once, where it first appears.
 - Before you write that a group of spells, items or enemies does something, query every member of the group. Name the members when only some do it.
 - Leave out closing advice that repeats the sentence before it, such as "Use it to finish an enemy, not for every spell".
+- Before you name a button, menu or default key, check that the current scene shows it and that no start-up code overrides it. The scene still holds switched-off buttons, such as "Load Backup", and `ControlProfile` replaces the mouse defaults in `InputManager`.
 
 ## Interface gadgets and dependent pages
 
