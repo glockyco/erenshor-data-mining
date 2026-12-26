@@ -1,5 +1,5 @@
 <!-- Drafts of the Strategy section for raid boss pages. Each goes below the infobox of its page.
-     Checked in the code and prefabs of build 27574246, except lines marked "players say". -->
+     Checked in the code and prefabs of build 27574246. How hard a boss is, and which one to try first, comes from players on Discord. -->
 
 <!-- Page: Zenith and Nadir (the same section on both pages) -->
 == Strategy ==
@@ -28,3 +28,149 @@ The two Warders fight alike, but many players find the Warder of Flame harder, b
 * Everyone needs elemental resistance. Every 10 seconds, his breath deals 6,000 elemental damage to everyone. At 166% resistance, it does nothing.
 * He summons a Large Fire Elemental every 22 seconds, however fast you damage him. Let an [[Arcanist]] put them to sleep and keep fighting the Warder.
 * Bring enough healing for the lava.
+
+<!-- Page: Arbor -->
+== Strategy ==
+Arbor is a good first boss.
+* A Sapling appears when Arbor falls below 60% health and another below 30%. Both heal him, so kill each one at once.
+* Every 10 seconds, he hurls rocks that deal physical damage to everyone. No resistance helps, and they hit harder every 10 seconds. Put your damage into him as soon as the Saplings are dead.
+
+<!-- Page: Fernallan High Priest -->
+== Strategy ==
+The priest turns your own damage against you.
+* When the chat says that he "opens a void and prepares to share a moment of pain", drag the '''Raid DPS''' slider all the way to the left and stop attacking yourself. Four and a half seconds later, he measures for one second how much damage your raid deals. He then deals a seventh of it to each of you as void damage.
+* When the chat says that he "shares a moment of his pain", attack again. The next round starts about 18 seconds later.
+* Each round hits 1,000 harder and gets past more resistance. Void resistance of 200% cancels the first one.
+
+<!-- Page: Jinx -->
+== Strategy ==
+Jinx has to die fast, because he gets stronger with every kill.
+* Every 20 seconds, he kills one raider who isn't his target. Each time, he hits harder and gets past more armor for the rest of the fight. Use your battle rezzes on healers first.
+* He also drains 500 mana from everyone about every 3 seconds.
+* Bring a tank with all proficiency points in Defense, and keep [[Windblade|Windblades]] on him to slow his attacks.
+
+<!-- Page: Sprinkles -->
+== Strategy ==
+The fight changes between attacking Sprinkles and killing her wards.
+* Kill the enemies around her first.
+* When her wards appear, nothing can hurt her. Kill them within 70 seconds. If they last longer, her attacks become much stronger for the rest of the fight. Set two parties to fight extra enemies, and take the last ward yourself.
+* Five seconds after the wards, a [[Faerie Trickster]] joins her. Let a second tank hold it.
+* Everyone needs poison resistance. Every 5 seconds, her thorns deal 3,000 poison damage to everyone. At 190% resistance, they do nothing at first, but each round they get past more.
+
+<!-- Page: Fernalla, Goddess of Nature -->
+== Strategy ==
+Fernalla changes her form as she loses health. As an animal, she deals 5,000 damage to everyone around her every 3 seconds. Go by this table, because the chat names the wrong kind of damage for the bear and the wolf.
+{| class="wikitable"
+! Health !! What happens
+|-
+| 90% || Bear: magic damage
+|-
+| 85% || Goddess: Fawns appear one after another
+|-
+| 70% || Spider: poison damage, and six Deadly Spiderlings
+|-
+| 60% || Goddess, with Fawns
+|-
+| 56% || An [[Azynthian Corruptor]]
+|-
+| 50% || Wolf: void damage, and two Pack Mothers
+|-
+| 40% || Goddess, with Fawns more often
+|-
+| 30% || A second Azynthian Corruptor
+|-
+| 20%, 15%, 10% || Bear, spider and wolf again, each soon after the other
+|-
+| 5% || Goddess until she dies
+|}
+* As a goddess, she doesn't deal damage to everyone. Use this time to kill the extra enemies.
+* Everyone needs magic, poison and void resistance. At 230%, her attacks do nothing at first. The longer she stays in an animal form, the more she gets past, also when she returns to it later. So don't let these forms last.
+
+<!-- Page: Tojokom -->
+== Strategy ==
+Tojokom is the first raid boss that most players beat, and has the least health.
+* When he falls below half his health, [[Mutt]] joins him. Mutt gets past more armor every 6 seconds, so kill him first.
+
+<!-- Page: Opus -->
+== Strategy ==
+Opus tests your gear. He has no extra enemies.
+* Every 6 seconds, he stomps and deals physical damage to everyone. No resistance helps. The first stomp deals 3,000 damage, and each one deals 1,100 more.
+* He gets past 60% of your tank's armor.
+* Bring as much damage as you can, and give your raid more health and armor. If you lose, come back with better gear.
+
+<!-- Page: Honsus -->
+== Strategy ==
+* Every 8 to 13 seconds, Honsus runs away and returns with [[Vithean Executioner|Vithean Executioners]]: one at first, two below half his health and three below 10%.
+* An Executioner has little health but can kill a tank with one hit, and can't be put to sleep. Set two parties to fight extra enemies.
+* Below 10%, put everyone on Honsus with '''Burn'''.
+
+<!-- Page: The Skald -->
+== Strategy ==
+Four Accompanists fight beside The Skald and return as long as The Skald lives.
+{| class="wikitable"
+! Enemy !! What it does
+|-
+| The Skald || Deals 2,000 magic damage to everyone every 6 seconds. Every 15 seconds, this gets stronger.
+|-
+| [[Angry Accompanist]] || Deals 1,000 magic damage to everyone about every 2 seconds and gets stronger every 5 seconds
+|-
+| [[Melancholy Accompanist]] || Deals 1,250 magic damage to everyone every 5 seconds. Resistance hardly helps.
+|-
+| [[Hypnotic Accompanist]] || Dazzles your raid
+|-
+| [[Revitalizing Accompanist]] || Heals the others
+|}
+* Everyone needs magic resistance. 160% cancels The Skald's song at first, and 200% the Angry Accompanist's.
+* None of them can be put to sleep.
+* If you have beaten The Skald, please add in which order you killed them.
+
+<!-- Page: Vitheo the Tactician -->
+== Strategy ==
+Vitheo sends one group of soldiers after another. Kill each group before you damage him further, or the next one joins it.
+{| class="wikitable"
+! Health !! Who comes
+|-
+| 96% || An [[Azynthian Corruptor]]
+|-
+| 90% || Vithean Conscripts
+|-
+| 80% || Five Vithean Archers
+|-
+| 70% || Four [[Vithean Executioner|Vithean Executioners]]
+|-
+| 60% || A second Azynthian Corruptor
+|-
+| 50% || Five Vithean Myrmidons
+|-
+| 30% || Two Vithean Immortals
+|-
+| 17% || A third Azynthian Corruptor
+|-
+| 7% || A Myrmidon every 4.5 seconds until he dies
+|}
+* Set two parties to fight extra enemies, with many ranged attackers. Conscripts, Archers and Myrmidons can be put to sleep, so bring two [[Arcanist|Arcanists]].
+* An Executioner can kill a tank with one hit. Save a battle rez for them.
+* Below 7%, put everyone on Vitheo with '''Burn'''.
+* Everyone needs magic resistance. About every 8 seconds, he deals 3,000 magic damage to everyone, which 200% resistance cancels at first.
+
+<!-- Page: Animation of Grace -->
+== Strategy ==
+You have to beat her almost three times.
+* When she falls below a third of her health, she heals completely and two Echoes appear. This happens twice, and doesn't mean that the fight starts over.
+* Let a second tank hold the Echoes and kill them before you return to her.
+* Every 3 seconds, she deals 1,000 magic damage to everyone around her. At 150% magic resistance, this does nothing.
+
+<!-- Page: Animation of Faith -->
+== Strategy ==
+* Every 1 to 7 seconds, a [[Faith]] appears and walks to the boss. If it arrives, it heals the boss by 500,000 health and makes its attacks stronger for the rest of the fight.
+* Set two parties to fight extra enemies, with as many ranged attackers as you can, so that no Faith gets there.
+* Every 3 seconds, the boss deals 1,000 magic damage to everyone around it. At 150% magic resistance, this does nothing until the first Faith arrives.
+
+<!-- Page: Khorso, Soluna's Advisor -->
+== Strategy ==
+Khorso has no extra enemies, so you only need magic resistance and damage.
+* Every 4 seconds, he deals 2,000 magic damage to everyone around him. At 140% magic resistance, this does nothing at first. It gets stronger every 11 seconds, so beat him quickly.
+
+<!-- Page: Chunk of Amarion -->
+== Strategy ==
+The Chunk has no special attacks, but hits very hard. Bring your best tank and enough healing for them.
