@@ -88,5 +88,5 @@ do = "picture"
 file = "Paladin two-handed.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1.35, fov = 48 }
 pose = { animation = "Cleave", at = 0.35 }
-crop = { around = ["player", "weapons", "target"], margin = 0.03 }
+crop = { around = ["player", "target"], margin = 0.07 }
 expect = { class = "Paladin", level = 35, target = "A Brittle Skeleton" }

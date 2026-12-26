@@ -26,9 +26,8 @@ internal static class StagePicture
         ShowNames(step.Names, step.Ring, state);
         if (step.Camera != null)
             Place(step.Camera, state);
-        // Two frames let the layout and the camera settle before everything stops.
-        yield return null;
-        yield return null;
+        // Lets the layout, the camera and the fading colors of buttons settle before everything stops.
+        yield return new WaitForSecondsRealtime(0.3f);
         if (step.Pose != null)
             yield return StageFight.PoseUntil(step.Pose);
         if (step.Cast != null)

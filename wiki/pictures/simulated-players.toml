@@ -89,6 +89,11 @@ who = "Windblade"
 forward = 0.4
 side = 2.2
 
+# The effects of interrupted spells fade.
+[[step]]
+do = "wait"
+seconds = 5
+
 [[step]]
 do = "picture"
 file = "SimPlayers party.png"

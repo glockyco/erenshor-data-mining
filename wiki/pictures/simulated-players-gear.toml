@@ -45,6 +45,6 @@ do = "picture"
 file = "SimPlayers gear.png"
 windows = [{ name = "trade", at = [0.03, 0.05] }]
 interface_scale = 1.6
-camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
+camera = { forward = -2.6, side = 1.4, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.5 }
 marks = ["button:Give Items"]
 expect = { level = 1 }

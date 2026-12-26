@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using MapTileCapture.Protocol;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace MapTileCapture.Capture;
@@ -88,6 +89,21 @@ internal static class StageWindows
             else
                 SetShown(part, keep.Contains(part), state);
         SetActive(GameData.TextInput.Compass, false, state);
+        IgnoreMouse(state);
+    }
+
+    /// <summary>The mouse rests anywhere on the screen, and buttons below it change their color.</summary>
+    private static void IgnoreMouse(CleanupStack state)
+    {
+        var events = EventSystem.current;
+        if (events == null)
+            return;
+        var away = new PointerEventData(events);
+        foreach (var button in Interface().GetComponentsInChildren<Selectable>())
+            button.OnPointerExit(away);
+        events.SetSelectedGameObject(null);
+        events.enabled = false;
+        state.Push(() => events.enabled = true);
     }
 
     /// <summary>The window's or button's rectangle in screen pixels: left, top, width and height.</summary>

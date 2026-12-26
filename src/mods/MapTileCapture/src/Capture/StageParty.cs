@@ -55,6 +55,8 @@ internal static class StageParty
                 $"No {className} near level {GameData.PlayerStats.Level} joined the party."
             );
         sim.MyAvatar.enabled = false;
+        // They may have started a spell, whose light would stay in front of them.
+        sim.MyAvatar.GetComponent<Character>().MySpells.InterruptCast();
         // They may have sat down to rest in the meantime. This also resets their place.
         sim.MyAvatar.GetComponent<Animator>().Rebind();
         StageFight.Hold(
