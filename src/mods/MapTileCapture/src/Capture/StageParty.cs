@@ -43,13 +43,13 @@ internal static class StageParty
             throw new StageException(
                 $"{name} did not join. They are level {sim.Level} and the player is level {GameData.PlayerStats.Level}."
             );
+        sim.MyAvatar.enabled = false;
+        // They may have sat down to rest in the meantime. This also resets their place.
+        sim.MyAvatar.GetComponent<Animator>().Rebind();
         StageFight.Hold(
             sim.MyAvatar.GetComponent<NPC>(),
             player.forward * forward + player.right * side
         );
-        sim.MyAvatar.enabled = false;
-        // They may have sat down to rest in the meantime.
-        sim.MyAvatar.GetComponent<Animator>().Rebind();
         sim.MyAvatar.transform.rotation = player.rotation;
     }
 

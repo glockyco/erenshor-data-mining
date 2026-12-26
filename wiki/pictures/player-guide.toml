@@ -44,8 +44,8 @@ window = "inventory"
 do = "picture"
 file = "Guide inventory.png"
 alone = true
-windows = [{ name = "inventory" }]
-crop = { around = ["window:inventory"] }
+windows = [{ name = "inventory", at = [0.4, 0.015] }]
+interface_scale = 1.4
 expect = { level = 1, gold = 100, items = ["Dock Pass", "Spell Scroll: Magic Bolt", "Bread", "Water"] }
 
 [[step]]
@@ -143,8 +143,8 @@ do = "picture"
 file = "Guide spellbook.png"
 alone = true
 camera = { forward = -4, side = 1.5, up = 2.5, look_forward = 2, look_up = 1.2 }
-windows = [{ name = "spells" }, { name = "hotbar" }]
-crop = { around = ["window:spells", "window:hotbar"] }
+windows = [{ name = "spells", at = [0.03, 0.03] }, { name = "hotbar", at = [0.55, 0.42] }]
+interface_scale = 1.4
 marks = ["button:Make Hotkey", "window:hotbar"]
 expect = { level = 1, no_items = ["Spell Scroll: Magic Bolt"] }
 

@@ -10,9 +10,9 @@
 ## 2. The Player Guide with a new character
 
 - [x] 2.1 Add the recipe format with its loader and validation, and the test that every picture in an article source has a recipe or a listed source. The test names the pictures that still lack one, and that list may only shrink.
-- [ ] 2.2 Add character creation, appearance, light, weather, camera, visible windows, reported window positions, checks and the steps greet, say, give and open window to MapTileCapture. Its tests cover validation and cleanup. A recipe with a false check saves no picture.
-- [ ] 2.3 Write the nine recipes of the *Player Guide* and capture them twice from an empty save folder. A side-by-side sheet shows the same composition, and the inventory shows the starting items.
-- [ ] 2.4 Add `status`, `capture`, `review`, `approve` and `captures.json`, and add article pictures to the catalog of `images publish`. A dry run lists exactly nine updates.
+- [x] 2.2 Add character creation, appearance, light, weather, camera, visible windows, reported window positions, checks and the steps greet, say, give and open window to MapTileCapture. Its tests cover validation and cleanup. A recipe with a false check saves no picture.
+- [x] 2.3 Write the nine recipes of the *Player Guide* and capture them twice from an empty save folder. A side-by-side sheet shows the same composition, and the inventory shows the starting items.
+- [x] 2.4 Add `status`, `capture`, `review`, `approve` and `captures.json`, and add article pictures to the catalog of `images publish`. A dry run lists the nine guide pictures and the buttons, and nothing else.
 - [ ] 2.5 After approval, publish the nine pictures and check the live page on desktop and phone.
 
 ## 3. The other pictures

@@ -1,0 +1,149 @@
+[
+  {
+    "file": "Button Chat settings.png",
+    "recipe": "buttons",
+    "steps_sha256": "dffb7c3cf459b5d86fa88b62587aa332696184293e90a2494ae597fe662cb44f",
+    "game_build": "27574246",
+    "sha256": "bae2dfed6bdd765e7e34ad95970f212ea3572c8a4fab2e2dd0f17c16f9a53d01"
+  },
+  {
+    "file": "Button Gamepad.png",
+    "recipe": "buttons",
+    "steps_sha256": "c9a02adaf693019339b9b182e7bc1ec5a6b84e0718db4ea5216f10e29474cb11",
+    "game_build": "27574246",
+    "sha256": "59f0c38cee2b8c44d006c3e692ff5c70780be4d925a195c3559f012f0a92a183"
+  },
+  {
+    "file": "Button Group Builder.png",
+    "recipe": "buttons",
+    "steps_sha256": "30921618c669261d138666c4b001204fd84e48286e4b987525a6150368e9f2ca",
+    "game_build": "27574246",
+    "sha256": "a20469dda4738d2fe9864d83455171c154438cdbebfd1846e6b7a689bf249ca6"
+  },
+  {
+    "file": "Button Guild.png",
+    "recipe": "buttons",
+    "steps_sha256": "866bdaedc1e84fc361f342259def47b6d78e7a9f5681fa82a6409b4f80e8cbbc",
+    "game_build": "27574246",
+    "sha256": "ff3a3983db601ec153dc7dbbc9392fb5b7ef27fbb740f695b1e289d9ac9e22e1"
+  },
+  {
+    "file": "Button Help.png",
+    "recipe": "buttons",
+    "steps_sha256": "06e31466561df7faf63423de64cae20ae00aebb58684654d2f023797a7ee5a44",
+    "game_build": "27574246",
+    "sha256": "23b4fae800d1d49c89f0c25222844e00b9f53a05e6ff22f0b37f0c4d5fe7287d"
+  },
+  {
+    "file": "Button Inventory.png",
+    "recipe": "buttons",
+    "steps_sha256": "7bd769ec00f7832db6ff055da67a3a40b7db7fef817658eceb905def13f8a9e3",
+    "game_build": "27574246",
+    "sha256": "dedf4fc3f5abc6bf4299b199b6fb5e1ec7a9bb6afb4d65fd2a2d68f10cdcc723"
+  },
+  {
+    "file": "Button Menu.png",
+    "recipe": "buttons",
+    "steps_sha256": "8d42e0dc2bc391e4e70dd64706016bfb01c044e09a763059a0e355a3e29aee14",
+    "game_build": "27574246",
+    "sha256": "ed4234ff5c8e81c01d7b8bede3b0f3d57fed906e12d07cf1068097d80667a50c"
+  },
+  {
+    "file": "Button Quest log.png",
+    "recipe": "buttons",
+    "steps_sha256": "4f1a022f23874171f8cce9468445e838be90a35e91af8e2e1bea0d8abf7cf8f0",
+    "game_build": "27574246",
+    "sha256": "e47071f14ce23c448a5ad5b7829afd36a0bcfb1fa9b3b67ee9ac42fff6d85403"
+  },
+  {
+    "file": "Button Spells.png",
+    "recipe": "buttons",
+    "steps_sha256": "3fb4a19e145968a8ad445ec213f6900c8e5df62f8f24498da81c0346024b70f9",
+    "game_build": "27574246",
+    "sha256": "fe74d747f37393421903ba1b4d2773f4dac1d5a92ab4fb54c082b167ace0516c"
+  },
+  {
+    "file": "Button Window lock.png",
+    "recipe": "buttons",
+    "steps_sha256": "52f599c4d7445c395280b2eef03f96bf8552be649a16c16d01656a3000637b0e",
+    "game_build": "27574246",
+    "sha256": "d4d2b38402e2acb0f943a327e653e7b42a47d64d0eeb64be1a1c2e9e43459efa"
+  },
+  {
+    "file": "Button World map.png",
+    "recipe": "buttons",
+    "steps_sha256": "aaff7639612af21b896f32a19d90cf1df3728a6f586260afb73aa91a687aed6f",
+    "game_build": "27574246",
+    "sha256": "663ea0e00ca203bcc3e219b4360bc016c1d2bf99b34f12093c68a3552600bc92"
+  },
+  {
+    "file": "Group Builder icon.png",
+    "recipe": "buttons",
+    "steps_sha256": "30921618c669261d138666c4b001204fd84e48286e4b987525a6150368e9f2ca",
+    "game_build": "27574246",
+    "sha256": "a20469dda4738d2fe9864d83455171c154438cdbebfd1846e6b7a689bf249ca6"
+  },
+  {
+    "file": "Guide Chance.png",
+    "recipe": "player-guide",
+    "steps_sha256": "52f7dbe5e4e19db18327952f7a45ca6aa5fa592154de9cc26139c17bbec30af7",
+    "game_build": "27574246",
+    "sha256": "47815a042999d6642f11c20505fd79e28b340942700a1367ece91e1eacb8dbea"
+  },
+  {
+    "file": "Guide Kio.png",
+    "recipe": "player-guide",
+    "steps_sha256": "003181abee4faeae3b91e66439490cbde6a85f93951498d3b0c028a13baa90db",
+    "game_build": "27574246",
+    "sha256": "9365c238fb6c8829f0600cc8a17f11a2f44bd9b3b46d428e988b95a2d8360e68"
+  },
+  {
+    "file": "Guide Revan.png",
+    "recipe": "player-guide",
+    "steps_sha256": "142ef0e3e4dc3575e42270d55e4f0dfd1a26eccaa13643e7096b3630aa749e74",
+    "game_build": "27574246",
+    "sha256": "8d97487c3b1118f64019fcf56b4acc2ce21b49e3ea3c571e7abb29080443aca8"
+  },
+  {
+    "file": "Guide Slate.png",
+    "recipe": "player-guide",
+    "steps_sha256": "51896a6244e9197a6b117c974e7b8dee618b7c7aa76e18c84a4b74c9fccb8123",
+    "game_build": "27574246",
+    "sha256": "c255a4815364234fff3c7863c517af3f048508e2145e029800297a6d08aaa558"
+  },
+  {
+    "file": "Guide Wendyl.png",
+    "recipe": "player-guide",
+    "steps_sha256": "6bd6bd75ff1fbe717f7ae0f1045606458883ab2c4c8a2a6d0e87f134e04f0e0b",
+    "game_build": "27574246",
+    "sha256": "4cb4d863bec0628d53009aeddd7ba15774759d43e1971143b7c3df8a2ea617e2"
+  },
+  {
+    "file": "Guide conversation.png",
+    "recipe": "player-guide",
+    "steps_sha256": "70f50da98e7f0b551bc6ff9f718199743a79ae86b5f4631918a9572641679f60",
+    "game_build": "27574246",
+    "sha256": "199dd5b2b6c174d7133df4c866c65d3c5bdd4e47388430683d423c7de459ca79"
+  },
+  {
+    "file": "Guide forge.png",
+    "recipe": "player-guide",
+    "steps_sha256": "d7b97035e60e3ebc9df2910916c470b2c28b01cdae1b21ff4062c2fcffc2e026",
+    "game_build": "27574246",
+    "sha256": "f373d23213630a56a189f469b8b1306e597d6e42e83893ceb2b27cdc83ec617f"
+  },
+  {
+    "file": "Guide inventory.png",
+    "recipe": "player-guide",
+    "steps_sha256": "d6fc9fe871d982c598a1abcf4f0489e9c8a3962922d58b4e57b96ba6067f98cb",
+    "game_build": "27574246",
+    "sha256": "ecd6ab7a150473f6016f43b808409af0e57228cc7727f2d2c47b86a9d8a3e7a8"
+  },
+  {
+    "file": "Guide spellbook.png",
+    "recipe": "player-guide",
+    "steps_sha256": "75b87f19d6dab7f394abc404e4238d2727d3f034cb52310a47ab381f024f918e",
+    "game_build": "27574246",
+    "sha256": "dd52b6d64a52ad2bd09fc95253e621ae091428b4546294d97c7819fc80d8b0b3"
+  }
+]
