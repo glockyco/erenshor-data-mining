@@ -34,6 +34,22 @@ internal static class StageParty
         sim.MyAvatar.transform.rotation = player.rotation;
     }
 
+    /// <summary>Let the party and the target fight, as a click on Attack does.</summary>
+    public static void Fight()
+    {
+        var target = GameData.PlayerControl.CurrentTarget
+            ?? throw new StageException("The party needs a target.");
+        foreach (var member in GameData.GroupMembers)
+            if (member?.MyAvatar != null)
+            {
+                // Level 1 members would not survive the wait.
+                member.MyAvatar.MyStats.Myself.Invulnerable = true;
+                StageFight.Release(member.MyAvatar.GetComponent<NPC>());
+            }
+        StageFight.Release(target.MyNPC);
+        GameData.SimPlayerGrouping.GroupAttack();
+    }
+
     public static SimPlayer Member(string name) =>
         GameData.GroupMembers.FirstOrDefault(m => m != null && m.SimName == name)?.MyAvatar
         ?? throw new StageException($"{name} is not in the party.");

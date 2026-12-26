@@ -59,11 +59,13 @@ do = "picture"
 file = "Stormcaller bow.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
 pose = { animation = "FireBow", at = 0.4 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Stormcaller", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
 do = "picture"
 file = "Stormcaller imbue.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
-cast = { spell = "Ball Lightning", at = 1.5 }
+cast = { spell = "Ball Lightning", at = 2.0 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Stormcaller", level = 35, target = "A Brittle Skeleton" }

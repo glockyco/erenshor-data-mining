@@ -1,0 +1,122 @@
+# The pictures of the Combat page: a new character with a party of level 1 SimPlayers.
+# The skeleton is staged with enough health to survive the pictures.
+pages = ["Combat", "Player Guide"]
+
+[character]
+name = "Newcomer"
+class = "Arcanist"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "use"
+item = "Spell Scroll: Magic Bolt"
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "invite"
+who = "Fabio"
+forward = 0.4
+side = -2.2
+
+[[step]]
+do = "invite"
+who = "Mildew"
+forward = 0.2
+side = -1.1
+
+[[step]]
+do = "invite"
+who = "Fiora"
+forward = 0.2
+side = 1.1
+
+[[step]]
+do = "invite"
+who = "Paula"
+forward = 0.4
+side = 2.2
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 1
+distance = 4
+
+[[step]]
+do = "picture"
+file = "Combat hotbar.png"
+windows = [{ name = "hotbar" }]
+interface_scale = 1.4
+ring = true
+alone = true
+names = ["A Brittle Skeleton"]
+marks = ["window:hotbar"]
+expect = { level = 1, target = "A Brittle Skeleton" }
+
+[[step]]
+do = "picture"
+file = "Combat flee.png"
+windows = [{ name = "group commands", at = [0.3, 0.2] }]
+interface_scale = 2
+crop = { around = ["window:group commands"], margin = 0.02 }
+marks = ["button:Flee!"]
+expect = { level = 1 }
+
+[[step]]
+do = "fight"
+
+[[step]]
+do = "wait"
+seconds = 6
+
+[[step]]
+do = "picture"
+file = "Combat target window.png"
+windows = [{ name = "target", at = [0.3, 0.2] }]
+interface_scale = 2.2
+crop = { around = ["window:target"], margin = 0.02 }
+marks = ["window:target"]
+expect = { target = "A Brittle Skeleton" }
+
+[[step]]
+do = "picture"
+file = "Combat party fight.png"
+camera = { forward = -3.5, side = 1.2, up = 2.6, look_forward = 3, look_up = 0.9, fov = 50 }
+expect = { target = "A Brittle Skeleton" }
+
+# A green ring needs an enemy that is at least 5 levels lower.
+[[step]]
+do = "level"
+level = 8
+
+[[step]]
+do = "enemies"
+who = "A Grass Spider"
+count = 1
+distance = 3
+
+[[step]]
+do = "picture"
+file = "Combat green ring.png"
+camera = { forward = -1.5, side = 2, up = 2.2, look_forward = 3, look_up = 0.3, fov = 40 }
+ring = true
+crop = { around = ["target"], margin = 0.08 }
+expect = { level = 8, target = "A Grass Spider" }

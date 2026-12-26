@@ -20,16 +20,10 @@ internal static class StagePicture
         using var state = new CleanupStack();
         float speed = Time.timeScale;
         state.Push(() => Time.timeScale = speed);
-        float size = GameData.UIScale;
-        state.Push(() => GameData.UIScale = size);
-        GameData.UIScale = step.InterfaceScale;
-        // The windows take their new size in the next frame, before they are placed.
-        yield return null;
-        yield return null;
-        StageWindows.ShowOnly(step.Windows, state);
+        StageWindows.ShowOnly(step.Windows, step.InterfaceScale, state);
         if (step.Alone)
             HideOthers(step.Names, state);
-        ShowNames(step.Names, state);
+        ShowNames(step.Names, step.Ring, state);
         if (step.Camera != null)
             Place(step.Camera, state);
         // Two frames let the layout and the camera settle before everything stops.
@@ -103,9 +97,14 @@ internal static class StagePicture
         if (target.StartsWith("button:", StringComparison.Ordinal))
             return StageWindows.ScreenRect(StageWindows.Button(name));
         return OnScreen(
-            target == "player"
-                ? GameData.PlayerControl.gameObject
-                : StageActions.Person(name).gameObject
+            target switch
+            {
+                "player" => GameData.PlayerControl.gameObject,
+                "target" when GameData.PlayerControl.CurrentTarget == null =>
+                    throw new StageException("Nothing is targeted."),
+                "target" => GameData.PlayerControl.CurrentTarget.gameObject,
+                _ => StageActions.Person(name).gameObject,
+            }
         );
     }
 
@@ -176,6 +175,17 @@ internal static class StagePicture
         camera.fieldOfView = view.Fov;
     }
 
+    /// <summary>Hide until the picture is taken. The game may remove the object in between.</summary>
+    private static void Hide(Renderer part, CleanupStack state)
+    {
+        part.enabled = false;
+        state.Push(() =>
+        {
+            if (part != null)
+                part.enabled = true;
+        });
+    }
+
     private static void HideOthers(string[] names, CleanupStack state)
     {
         foreach (var npc in Object.FindObjectsOfType<NPC>())
@@ -187,14 +197,13 @@ internal static class StagePicture
                 continue;
             foreach (var part in npc.GetComponentsInChildren<Renderer>().Where(r => r.enabled))
             {
-                part.enabled = false;
-                state.Push(() => part.enabled = true);
+                Hide(part, state);
             }
         }
     }
 
-    /// <summary>Show the name plates of these people only, and no ring or arrow around the target.</summary>
-    private static void ShowNames(string[] names, CleanupStack state)
+    /// <summary>Show the name plates of these people only, and the ring around the target only on request.</summary>
+    private static void ShowNames(string[] names, bool showRing, CleanupStack state)
     {
         foreach (var plate in Object.FindObjectsOfType<NamePlate>())
         {
@@ -203,12 +212,11 @@ internal static class StagePicture
                 continue;
             foreach (var part in plate.GetComponentsInChildren<Renderer>().Where(r => r.enabled))
             {
-                part.enabled = false;
-                state.Push(() => part.enabled = true);
+                Hide(part, state);
             }
         }
         var ring = GameData.PlayerControl.CurrentTarget?.TargetRing;
-        if (ring != null && ring.activeSelf)
+        if (!showRing && ring != null && ring.activeSelf)
         {
             ring.SetActive(false);
             state.Push(() => ring.SetActive(true));

@@ -58,7 +58,8 @@ distance = 4.5
 do = "picture"
 file = "Arcanist cast.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
-cast = { spell = "Brax's Rage", at = 3.0 }
+cast = { spell = "Brax's Rage", at = 2.3 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Arcanist", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
@@ -75,5 +76,6 @@ distance = 3.0
 do = "picture"
 file = "Arcanist sleep.png"
 camera = { forward = -1.8, side = -4.4, up = 1.9, look_up = 1, fov = 46 }
-cast = { spell = "Sleep", at = 3.0 }
+cast = { spell = "Sleep", at = 1.8 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Arcanist", level = 35, target = "A Brittle Skeleton" }

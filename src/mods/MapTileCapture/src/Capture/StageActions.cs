@@ -118,8 +118,10 @@ internal static class StageActions
     public static void Hold(string name)
     {
         var person = Person(name);
-        person.MyNPC.enabled = false;
+        // The game keeps casting from this list even when the person is switched off.
+        person.MyNPC.MyBuffSpells.Clear();
         person.MySpells.InterruptCast();
+        person.MyNPC.enabled = false;
     }
 
     /// <summary>Complete a quest whose steps the pictures do not show, for the people who appear after it.</summary>

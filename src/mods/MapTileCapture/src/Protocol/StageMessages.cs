@@ -169,6 +169,9 @@ public sealed class StageStep
         ["invite"] = s => Named(s.Who, "invite", "a SimPlayer"),
         ["inspect"] = s => Named(s.Who, "inspect", "a SimPlayer"),
         ["click"] = s => Named(s.Text, "click", "the label of a button"),
+        ["song"] = s =>
+            s.Items.Length is > 0 and <= 5 ? null : "song names 1 to 5 notes or chords.",
+        ["fight"] = _ => null,
         ["hold"] = s => Named(s.Who, "hold", "a person"),
         ["finish"] = s => Named(s.Quest, "finish", "a quest"),
         ["close"] = _ => null,
@@ -220,8 +223,11 @@ public sealed class StageStep
     public StageCamera? Camera { get; set; }
     public StageWindow[] Windows { get; set; } = Array.Empty<StageWindow>();
 
-    /// <summary>picture: the size of the windows, as the slider in the game's options sets it.</summary>
+    /// <summary>picture: how much larger than normal the windows are, so that readers can read them.</summary>
     public float InterfaceScale { get; set; } = 1f;
+
+    /// <summary>picture: whether the ring at the feet of the target shows.</summary>
+    public bool Ring { get; set; }
 
     /// <summary>picture: hide everyone whose name plate doesn't show.</summary>
     public bool Alone { get; set; }
@@ -231,7 +237,7 @@ public sealed class StageStep
 
     /// <summary>
     /// picture: things whose place on the screen the client needs, such as "window:trade",
-    /// "button:Give Items", "person:Customs Guard" or "player".
+    /// "button:Give Items", "person:Customs Guard" or "player" and "target".
     /// </summary>
     public string[] Locate { get; set; } = Array.Empty<string>();
 
@@ -249,8 +255,8 @@ public sealed class StageStep
             return "the camera is out of range.";
         if (Windows.Select(w => w.Problem()).FirstOrDefault(p => p != null) is string window)
             return window;
-        if (InterfaceScale is not (>= 0.5f and <= 2f))
-            return "the interface scale is 0.5 to 2.";
+        if (InterfaceScale is not (>= 0.5f and <= 3f))
+            return "the interface scale is 0.5 to 3.";
         if (Pose != null && Cast != null)
             return "a picture holds either a pose or a cast.";
         if (
@@ -262,7 +268,7 @@ public sealed class StageStep
         {
             string kind = target.Split(':')[0];
             if (
-                target != "player"
+                target is not ("player" or "target")
                 && (
                     kind is not ("window" or "button" or "person")
                     || target.Length <= kind.Length + 1

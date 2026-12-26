@@ -24,6 +24,11 @@ internal static class StageFight
                 throw new StageException($"The game stops at level {before}.");
         }
         GameData.PlayerStats.CurrentHP = GameData.PlayerStats.CurrentMaxHP;
+        // The congratulation would stay on the screen for 20 seconds.
+        var banner = GameData.Misc.Fanfaire;
+        banner.str.gameObject.SetActive(false);
+        foreach (var letter in banner.LevelUp)
+            letter.gameObject.SetActive(false);
     }
 
     /// <summary>Wear exactly these items.</summary>
@@ -92,6 +97,10 @@ internal static class StageFight
             Hold(enemies[i], Quaternion.Euler(0, angle, 0) * player.transform.forward * distance);
             var facing = player.transform.position - enemies[i].transform.position;
             facing.y = 0;
+            // Enough health to survive the pictures.
+            var stats = enemies[i].GetComponent<Character>().MyStats;
+            stats.CurrentMaxHP = 9_000_000;
+            stats.CurrentHP = 9_000_000;
             enemies[i].transform.rotation = Quaternion.LookRotation(turnedAway ? -facing : facing);
         }
         if (count > 0)
@@ -107,8 +116,13 @@ internal static class StageFight
     /// <summary>Cast the spell that calls the companion, wait for it and stand it beside the player.</summary>
     public static IEnumerator Summon(string spell, float forward, float side)
     {
-        StartCast(spell, true);
         var me = GameData.PlayerControl.Myself;
+        yield return StageCharacter.Until(
+            () => !me.MySpells.isCasting(),
+            15f,
+            "the end of the last cast"
+        );
+        StartCast(spell, true);
         yield return StageCharacter.Until(
             () => me.MyCharmedNPC != null,
             30f,
@@ -119,6 +133,14 @@ internal static class StageFight
         var player = GameData.PlayerControl.transform;
         Hold(me.MyCharmedNPC, player.forward * forward + player.right * side);
         me.MyCharmedNPC.transform.rotation = player.rotation;
+    }
+
+    /// <summary>Give a held creature its own will back.</summary>
+    public static void Release(NPC npc)
+    {
+        npc.enabled = true;
+        if (npc.GetComponent<NavMeshAgent>() is { } agent && agent != null)
+            agent.enabled = true;
     }
 
     public static void Hold(NPC npc, Vector3 offset)
@@ -144,6 +166,11 @@ internal static class StageFight
     /// <summary>Start a cast and stop the clock when it has run for the given game time.</summary>
     public static IEnumerator CastUntil(StageCast cast)
     {
+        yield return StageCharacter.Until(
+            () => !GameData.PlayerControl.Myself.MySpells.isCasting(),
+            15f,
+            "the end of the last cast"
+        );
         StartCast(cast.Spell, cast.OnSelf);
         float end = Time.time + cast.At;
         while (Time.time < end)
@@ -153,8 +180,7 @@ internal static class StageFight
 
     private static void StartCast(string name, bool onSelf)
     {
-        var spell = GameData.SpellDatabase.SpellDatabase.FirstOrDefault(s => s.SpellName == name)
-            ?? throw new StageException($"No spell is called {name}.");
+        var spell = FindSpell(name);
         var player = GameData.PlayerControl;
         if (!onSelf && player.CurrentTarget == null)
             throw new StageException($"{name} needs a target.");
@@ -168,6 +194,26 @@ internal static class StageFight
         )
             throw new StageException($"The game did not start {name}.");
     }
+
+    /// <summary>Start the Bard's Simple Song and add these notes and chords to it.</summary>
+    public static IEnumerator Song(string[] notes)
+    {
+        var skills = GameData.PlayerControl.Myself.MySkills;
+        var window = Object.FindObjectOfType<SongMngr>();
+        skills.CurrentBardSong = skills.SimpleSong;
+        yield return StageCharacter.Until(
+            () => window.SongWindow.activeSelf,
+            5f,
+            "the song window"
+        );
+        for (int i = 0; i < notes.Length; i++)
+            window.AddChordToWindow(i, FindSpell(notes[i]));
+        yield return new WaitForSecondsRealtime(0.5f);
+    }
+
+    private static Spell FindSpell(string name) =>
+        GameData.SpellDatabase.SpellDatabase.FirstOrDefault(s => s.SpellName == name)
+        ?? throw new StageException($"No spell is called {name}.");
 
     /// <summary>Hold one moment of an animation.</summary>
     public static void Pose(StagePose pose, CleanupStack state)

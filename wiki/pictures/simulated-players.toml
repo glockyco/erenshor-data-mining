@@ -1,0 +1,110 @@
+# The pictures of the Simulated Players page: a new character forms a party of level 1 SimPlayers.
+pages = ["Simulated Players", "Player Guide"]
+
+[character]
+name = "Newcomer"
+class = "Arcanist"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "open"
+window = "group builder"
+
+[[step]]
+do = "click"
+text = "Druid"
+
+[[step]]
+do = "picture"
+file = "SimPlayers invite.png"
+windows = [{ name = "group builder", at = [0.3, 0.2] }]
+interface_scale = 1.2
+crop = { around = ["window:group builder"], margin = 0.02 }
+marks = ["button:Invite"]
+expect = { level = 1 }
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "invite"
+who = "Fabio"
+forward = 0.4
+side = -2.2
+
+[[step]]
+do = "invite"
+who = "Mildew"
+forward = 0.2
+side = -1.1
+
+[[step]]
+do = "invite"
+who = "Fiora"
+forward = 0.2
+side = 1.1
+
+[[step]]
+do = "invite"
+who = "Paula"
+forward = 0.4
+side = 2.2
+
+[[step]]
+do = "picture"
+file = "SimPlayers party.png"
+camera = { forward = 6, side = 0.8, up = 1.7, look_forward = 0, look_up = 1, fov = 40 }
+crop = { around = ["player", "person:Fabio", "person:Paula"], margin = 0.03 }
+expect = { level = 1 }
+
+[[step]]
+do = "picture"
+file = "SimPlayers group commands.png"
+windows = [{ name = "group commands", at = [0.3, 0.2] }]
+interface_scale = 2
+crop = { around = ["window:group commands"], margin = 0.02 }
+marks = ["button:Guard", "button:Pull Targ."]
+expect = { level = 1 }
+
+[[step]]
+do = "open"
+window = "roles"
+
+[[step]]
+do = "picture"
+file = "SimPlayers roles.png"
+windows = [{ name = "roles", at = [0.3, 0.2] }]
+interface_scale = 1.2
+crop = { around = ["window:roles"], margin = 0.02 }
+expect = { level = 1 }
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "inspect"
+who = "Fabio"
+
+[[step]]
+do = "picture"
+file = "SimPlayers gear.png"
+windows = [{ name = "inspect", at = [0.3, 0.2] }]
+interface_scale = 1.2
+crop = { around = ["window:inspect"], margin = 0.02 }
+expect = { level = 1 }

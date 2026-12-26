@@ -10,7 +10,7 @@ import typer
 from rich.console import Console
 
 from erenshor.cli.preconditions import require_preconditions
-from erenshor.cli.preconditions.checks.capture import capture_copy, capture_ports_free
+from erenshor.cli.preconditions.checks.capture import capture_copy
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -169,7 +169,7 @@ def approve(
 
 
 @app.command("capture")
-@require_preconditions(capture_copy, capture_ports_free)
+@require_preconditions(capture_copy)
 def capture(
     ctx: typer.Context,
     recipes: Annotated[list[str] | None, _RECIPES] = None,
@@ -187,8 +187,8 @@ def capture(
         erenshor --dry-run images articles capture
         erenshor images articles capture player-guide
     """
-    from erenshor.application.capture.article_pictures import PictureError, capture_recipe
-    from erenshor.application.capture.isolated_game import CaptureGameError
+    from erenshor.application.capture.article_pictures import PictureError, capture_recipe, copy_textures
+    from erenshor.application.capture.isolated_game import CaptureGameError, busy_ports
     from erenshor.cli.commands.capture import running_game
 
     console = Console()
@@ -206,13 +206,25 @@ def capture(
 
     build = _build(cli_ctx)
     staging = article_capture_dir(cli_ctx) / "staging"
+    variant_config = cli_ctx.config.variants[cli_ctx.variant]
     for recipe in chosen:
         attempt = staging / f"{recipe.name}.new"
         if attempt.exists():
             shutil.rmtree(attempt)
         try:
-            with running_game(cli_ctx):
-                records = capture_recipe(recipe, attempt, lambda file: console.print(f"  {file}"))
+            if recipe.textures:
+                textures = (
+                    variant_config.resolved_unity_project(cli_ctx.repo_root)
+                    / "ExportedProject"
+                    / "Assets"
+                    / "Texture2D"
+                )
+                records = copy_textures(recipe, textures, attempt)
+            else:
+                if busy_ports():
+                    raise CaptureGameError("Another game runs with the capture ports. Close it first.")
+                with running_game(cli_ctx):
+                    records = capture_recipe(recipe, attempt, lambda file: console.print(f"  {file}"))
         except (PictureError, CaptureGameError, OSError) as error:
             console.print(f"[red]{error}[/red]\nThe pictures so far are in {attempt}")
             raise typer.Exit(1) from error

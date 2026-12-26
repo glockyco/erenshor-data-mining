@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using MapTileCapture.Protocol;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,7 +21,7 @@ internal static class StageWindows
                 ? Under(Interface(), "TargCanv")
                 : throw new StageException("Nothing is targeted, so there is no target window."),
             "group builder" => GameData.Misc.GroupBuilder,
-            "group commands" => GameData.SimPlayerGrouping.GroupQuickCommands,
+            "group commands" => Under(Interface(), "GroupCommandPar"),
             "roles" => GameData.SimPlayerGrouping.TaskWindow,
             "inspect" => GameData.InspectSim.InspectWindow,
             "song" => UnityEngine.Object.FindObjectOfType<SongMngr>().SongWindow,
@@ -64,7 +65,7 @@ internal static class StageWindows
     }
 
     /// <summary>Hide every part of the interface except the named windows, and move those that have a place.</summary>
-    public static void ShowOnly(StageWindow[] windows, CleanupStack state)
+    public static void ShowOnly(StageWindow[] windows, float scale, CleanupStack state)
     {
         var root = Interface();
         var keep = new HashSet<Transform>();
@@ -73,6 +74,7 @@ internal static class StageWindows
             var part = Find(window.Name).transform;
             if (!part.gameObject.activeInHierarchy)
                 throw new StageException($"The window {window.Name} is not open.");
+            Enlarge(part, scale, state);
             if (window.At != null)
                 Move((RectTransform)part, window.At, state);
             while (part.parent != root && part.parent.name != "LogCanvas")
@@ -130,11 +132,21 @@ internal static class StageWindows
                 .Concat(
                     button.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Select(t => t.text)
                 );
-            if (texts.Any(t => string.Equals(t.Trim(), label, StringComparison.OrdinalIgnoreCase)))
+            if (texts.Any(t => Plain(t) == Plain(label)))
                 return button.gameObject;
         }
         throw new StageException($"No visible button is called {label}.");
     }
+
+    /// <summary>A label without its colors and line breaks.</summary>
+    private static string Plain(string text) =>
+        string.Join(
+                " ",
+                Regex
+                    .Replace(text, "<[^>]*>", "")
+                    .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+            )
+            .ToLowerInvariant();
 
     private static Transform Interface()
     {
@@ -155,6 +167,28 @@ internal static class StageWindows
             if (t.parent != null && t.parent.name == "LogCanvas")
                 return t.gameObject;
         return part;
+    }
+
+    /// <summary>
+    /// The scale slider in the game's options covers only some windows and resets those each frame,
+    /// so set both the slider and the window.
+    /// </summary>
+    private static void Enlarge(Transform window, float scale, CleanupStack state)
+    {
+        float slider = GameData.UIScale;
+        var before = window.localScale;
+        state.Push(() =>
+        {
+            GameData.UIScale = slider;
+            window.localScale = before;
+        });
+        if (window.GetComponentInParent<UIScaleGlobal>() is { } scaled && scaled != null)
+        {
+            GameData.UIScale = scale;
+            scaled.transform.localScale = Vector3.one * scale;
+        }
+        else
+            window.localScale = before * scale;
     }
 
     private static void Move(RectTransform window, float[] at, CleanupStack state)

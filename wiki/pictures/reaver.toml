@@ -58,6 +58,7 @@ do = "picture"
 file = "Reaver stance.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
 pose = { animation = "StanceChange", at = 0.45 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Reaver", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
@@ -71,4 +72,5 @@ do = "picture"
 file = "Reaver two-handed.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
 pose = { animation = "RecklessStrike", at = 0.4 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Reaver", level = 35, target = "A Brittle Skeleton" }

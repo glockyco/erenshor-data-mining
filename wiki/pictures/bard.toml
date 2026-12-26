@@ -58,4 +58,17 @@ do = "picture"
 file = "Bard play.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
 pose = { animation = "Strum", at = 0.7 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Bard", level = 35, target = "A Brittle Skeleton" }
+
+[[step]]
+do = "song"
+items = ["Chord: Sonic Wave", "Note: Dissonant Minor"]
+
+[[step]]
+do = "picture"
+file = "Bard song.png"
+windows = [{ name = "song", at = [0.3, 0.2] }]
+interface_scale = 1.8
+crop = { around = ["window:song"], margin = 0.02 }
+expect = { class = "Bard" }

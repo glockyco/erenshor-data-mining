@@ -51,6 +51,8 @@ _STEP_KEYS: dict[str, set[str]] = {
     "open": {"window"},
     "select": {"item"},
     "finish": {"quest"},
+    "song": {"items"},
+    "fight": set(),
     "hold": {"who"},
     "invite": {"who", "forward", "side"},
     "inspect": {"who"},
@@ -62,7 +64,7 @@ _STEP_KEYS: dict[str, set[str]] = {
     "close": set(),
     "light": {"hour", "sun_angle"},
     "wait": {"seconds"},
-    "picture": {"camera", "windows", "names", "alone", "interface_scale", "pose", "cast"},
+    "picture": {"camera", "windows", "names", "ring", "alone", "interface_scale", "pose", "cast"},
 }
 # Keys of a picture step that stay on this side.
 _LOCAL_KEYS = {"file", "size", "crop", "marks", "expect"}
@@ -99,6 +101,8 @@ class Recipe:
     pages: tuple[str, ...]
     request: Mapping[str, Any]
     pictures: tuple[Picture, ...]
+    # For pictures that the game holds as files: the texture of each picture, by wiki file.
+    textures: Mapping[str, str]
 
 
 def load_recipes(directory: Path) -> list[Recipe]:
@@ -115,7 +119,9 @@ def load_recipes(directory: Path) -> list[Recipe]:
 
 def load_recipe(path: Path) -> Recipe:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
-    _known(data, {"pages", "character", "step"}, path.stem)
+    _known(data, {"pages", "character", "step", "textures"}, path.stem)
+    if "textures" in data:
+        return _texture_recipe(path.stem, data)
     character = data.get("character", {})
     _known(character, _CHARACTER_KEYS, f"{path.stem}, character")
     steps: list[dict[str, Any]] = []
@@ -142,7 +148,35 @@ def load_recipe(path: Path) -> Recipe:
         pages=tuple(data["pages"]),
         request={"character": {_camel(key): value for key, value in character.items()}, "steps": steps},
         pictures=tuple(pictures),
+        textures={},
     )
+
+
+def _texture_recipe(name: str, data: Mapping[str, Any]) -> Recipe:
+    if "step" in data or "character" in data or not data.get("pages"):
+        raise RecipeError(f"{name}: a recipe has either textures or steps, and names its pages")
+    pictures = tuple(
+        Picture(file, 0, hashlib.sha256(texture.encode()).hexdigest(), PICTURE_SIZE, {}, (), {})
+        for file, texture in data["textures"].items()
+    )
+    return Recipe(name, tuple(data["pages"]), {}, pictures, data["textures"])
+
+
+def copy_textures(recipe: Recipe, texture_dir: Path, directory: Path) -> list[dict[str, Any]]:
+    """Copy the recipe's textures from the export to an empty directory."""
+    directory.mkdir(parents=True, exist_ok=False)
+    records = []
+    for picture in recipe.pictures:
+        path = directory / picture.file
+        shutil.copyfile(texture_dir / recipe.textures[picture.file], path)
+        records.append(
+            {
+                "file": picture.file,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "steps_sha256": picture.steps_sha256,
+            }
+        )
+    return records
 
 
 def _picture(step: Mapping[str, Any], number: int, where: str, steps_sha256: str) -> Picture:

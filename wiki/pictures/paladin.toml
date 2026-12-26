@@ -60,6 +60,7 @@ do = "picture"
 file = "Paladin tank.png"
 camera = { forward = -1.2, side = 3.4, up = 1.9, look_up = 1, fov = 45 }
 pose = { animation = "Bash", at = 0.35 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Paladin", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
@@ -86,4 +87,5 @@ do = "picture"
 file = "Paladin two-handed.png"
 camera = { forward = -1.2, side = 3.4, up = 1.9, look_up = 1, fov = 45 }
 pose = { animation = "StunStrike", at = 0.4 }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Paladin", level = 35, target = "A Brittle Skeleton" }

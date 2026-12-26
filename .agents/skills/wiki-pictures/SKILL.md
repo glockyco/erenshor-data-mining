@@ -52,6 +52,8 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
 | `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. |
 | `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer to the party, opens a SimPlayer's equipment. |
+| `fight` | | Lets the party and the target fight each other. |
+| `song` | `items` | Adds notes and chords to the Bard's Simple Song. |
 | `hold`, `wait` | `who`, `seconds` | Keeps a person still, waits. |
 | `picture` | see below | Takes a picture. |
 
@@ -59,14 +61,16 @@ A `picture` has `file` and `expect`, and can have:
 
 - `camera` with `forward`, `side` and `up` in meters from the player, `look_forward` and `look_up` for the point it looks at, and `fov`. Without it, the game's own camera behind the player is used.
 - `windows` to show, each with an optional place `at` as fractions of the screen, and `interface_scale`.
-- `names`, the people whose name plates show, and `alone`.
+- `names`, the people whose name plates show, `ring` for the ring of the target, and `alone`.
 - `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`.
-- `crop` with `around` and `margin`, and `marks`. Both take `window:<name>`, `button:<label>`, `person:<name>` or `player`.
+- `crop` with `around` and `margin`, and `marks`. Both take `window:<name>`, `button:<label>`, `person:<name>`, `player` or `target`.
 - `size` in pixels. The default is 1040 x 585. Class portraits use 600 x 800.
 
 In `expect`, a list or a text list must be contained, other values must be equal, and a key with `no_` in front must be absent. The facts are `scene`, `class`, `level`, `gold`, `items`, `worn`, `quests`, `finished`, `target`, `conversation` and `version`.
 
 A new kind of step belongs in `StageMessages.cs` for its checks, in the switch of `StageController.cs`, and in `_STEP_KEYS` of `article_pictures.py`. Call the game function that the player's click or key reaches.
+
+A recipe with `[textures]` instead of steps copies pictures that the game holds as files, such as the round buttons. It names the texture of the export for each wiki file and needs no game.
 
 ## When a capture fails
 

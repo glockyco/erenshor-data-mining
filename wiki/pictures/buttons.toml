@@ -1,0 +1,16 @@
+# The round buttons at the top of the screen, from the textures of the game.
+pages = ["Controls", "Player Guide", "Simulated Players"]
+
+[textures]
+"Button Chat settings.png" = "DIALOGWHITE.png"
+"Button Gamepad.png" = "PLAYWHITE.png"
+"Button Group Builder.png" = "HandshakeWHITE.png"
+"Button Guild.png" = "CASTLEWHITE.png"
+"Button Help.png" = "QUESTWHITE.png"
+"Button Inventory.png" = "BAGWHITE.png"
+"Button Menu.png" = "DOORWHITE.png"
+"Button Quest log.png" = "WRITEWHITE.png"
+"Button Spells.png" = "EYEWHITE.png"
+"Button Window lock.png" = "LOCKWHITE.png"
+"Button World map.png" = "GLOBEWHITE.png"
+"Group Builder icon.png" = "HandshakeWHITE.png"

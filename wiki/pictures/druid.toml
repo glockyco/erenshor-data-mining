@@ -58,7 +58,8 @@ distance = 3.0
 do = "picture"
 file = "Druid heal.png"
 camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
-cast = { spell = "Major Healing", at = 2.6, on_self = true }
+cast = { spell = "Major Healing", at = 1.4, on_self = true }
+crop = { around = ["player", "target"], margin = 0.03 }
 expect = { class = "Druid", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
@@ -75,4 +76,5 @@ side = -1.2
 do = "picture"
 file = "Druid pet.png"
 camera = { forward = -2.4, side = -3.4, up = 2, look_up = 0.9, fov = 50 }
+crop = { around = ["player", "person:Summoned Dire Wolf"], margin = 0.03 }
 expect = { class = "Druid", level = 35 }

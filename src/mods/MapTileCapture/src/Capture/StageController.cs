@@ -231,6 +231,12 @@ internal sealed class StageController(
                 StageWindows.Button(step.Text).GetComponent<Button>().onClick.Invoke();
                 yield return new WaitForSecondsRealtime(0.5f);
                 break;
+            case "song":
+                yield return StageFight.Song(step.Items);
+                break;
+            case "fight":
+                StageParty.Fight();
+                break;
             case "hold":
                 StageActions.Hold(step.Who);
                 // The effects of an interrupted spell fade in the meantime.
