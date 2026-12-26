@@ -182,6 +182,13 @@ Generation never rewrites prose or templates outside the generated roots. When s
 2. Run `uv run erenshor --dry-run wiki apply-page-edits <file>`. Each `old` text must occur exactly once on the live page. The dry run prints a diff for each page and parses the new text: a script error, a missing template, or a new category without a page blocks the run. An article whose new text keeps a level 1 heading or a section heading that repeats the page title fails before the diff, because sections start at `==` under the page title.
 3. Apply it only after approval: `uv run erenshor wiki apply-page-edits <file>`. Each edit is guarded by the revision that the run read, and each creation fails if the page appeared after the run read it. The run keeps a rollback manifest in `page-edit-deploys/` in the variant's wiki directory. Restore it with `wiki rollback-repo-pages --manifest`, which lists created pages for deletion instead of deleting them.
 
+## Prose on guide and class pages
+
+- Use the terms players use in chat, such as threat, aggro, cooldown, crowd control, damage over time, main hand and off hand. A paraphrase such as "makes enemies angrier" is harder to understand than the term.
+- Link a term to the page or section that explains it, such as `[[Resonance]]` or `[[Combat#Threat|threat]]`, instead of explaining it in the sentence. Explain only a term without a page, once, where it first appears.
+- Before you write that a group of spells, items or enemies does something, query every member of the group. Name the members when only some do it.
+- Leave out closing advice that repeats the sentence before it, such as "Use it to finish an enemy, not for every spell".
+
 ## Interface gadgets and dependent pages
 
 1. Sync live `MediaWiki:` pages into the local preview before importing: `uv run erenshor wiki sync-interface`.
