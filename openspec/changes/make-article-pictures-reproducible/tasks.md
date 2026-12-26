@@ -5,7 +5,7 @@
 - [x] 1.1 Add `erenshor capture setup` and `capture teardown`. Setup creates the bottle, removes its links to personal folders, clones the installed game and installs BepInEx, HotRepl and MapTileCapture. Unit tests cover the plan, an interrupted setup and a build that no longer matches the installed game. A real run ends with `eval ping` answering from the bottle.
 - [ ] 1.2 Make the game complete its graphics setup without Steam, and fix the picture size. Two captures on the built-in and on an external display have the same size.
 - [x] 1.3 Start and stop the capture game with `capture launch` and `capture stop`, wait until its port is free and refuse a second game. A test covers the refusal. Checksums of the real save folder match before and after a session.
-- [ ] 1.4 Move tile, zone and render captures to the bottle, and remove the backup steps from the `runtime-eval` and `tile-capture` skills. One zone picture and one render match their published versions.
+- [x] 1.4 Move tile, zone and render captures to the bottle, and remove the backup steps from the `runtime-eval` and `tile-capture` skills. One zone picture and one render match their published versions.
 
 ## 2. The Player Guide with a new character
 
@@ -26,4 +26,4 @@
 ## 4. Handover
 
 - [x] 4.1 Write the skill `wiki-pictures`, link it from `wiki-templates` and `refreshing-game-data`, and delete the old capture scripts.
-- [ ] 4.2 Give a fresh agent session only the repository and two requests: retake one guide picture, and add one new picture. It finishes both without asking how. Fix the skill or the commands where it hesitates.
+- [x] 4.2 Give a fresh agent session only the repository and two requests: retake one guide picture, and add one new picture. It finishes both without asking how. Fix the skill or the commands where it hesitates.
