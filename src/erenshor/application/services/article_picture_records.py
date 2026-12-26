@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
     from erenshor.application.capture.article_pictures import Recipe
 
-Status = Literal["new", "recipe changed", "older build", "file missing", "approved"]
+Status = Literal["new", "recipe changed", "older build", "file missing", "captured", "approved"]
 
 RECORD_FILE = "captures.json"
 _SHOWN_FILE = re.compile(r"(?:File:|(?:^|\|)\s*image\d?\s*=\s*)([^|\]\n{}]+?\.(?:png|jpg|jpeg|gif))", re.IGNORECASE)
@@ -93,6 +93,13 @@ def staged_pictures(recipe: Recipe, staging: Path) -> dict[str, PictureRecord]:
             raise ValueError(f"{file} changed after its capture. Capture {recipe.name} again.")
         result[file] = PictureRecord(file, recipe.name, entry["steps_sha256"], captured["game_build"], entry["sha256"])
     return result
+
+
+def waiting_for_review(
+    staged: Mapping[str, PictureRecord], records: Mapping[str, PictureRecord]
+) -> dict[str, PictureRecord]:
+    """The captures that nobody has approved yet."""
+    return {file: record for file, record in staged.items() if records.get(file) != record}
 
 
 def approve(

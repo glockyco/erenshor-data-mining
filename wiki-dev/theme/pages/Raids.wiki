@@ -1,5 +1,5 @@
 {{Page links|Unlock the planes|Get 15 raiders|Choose the classes|Your first raid|Boss order|The raid window|More about raids}}
-'''Raids''' are fights for 15 players: you and 14 [[Simulated Players|SimPlayers]] in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.
+{{Lead|image=Raids Reliquary Hall.png|alt=A player stands in the Reliquary Hall in front of two portals to the planes|text='''Raids''' are fights for 15 players: you and 14 [[Simulated Players|SimPlayers]] in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.}}
 
 == Unlock the planes ==
 Each plane has its own rune, which opens its portal in the Reliquary Hall. The [[Raid Unlocking Walkthrough]] lists every step to all four runes.

@@ -19,6 +19,7 @@ from erenshor.application.services.article_picture_records import (
     shown_files,
     staged_pictures,
     statuses,
+    waiting_for_review,
     with_article_pictures,
 )
 from erenshor.application.services.image_publication import Catalog
@@ -26,7 +27,7 @@ from erenshor.application.services.image_publication import Catalog
 REPO = Path(__file__).parents[4]
 RECIPES = REPO / "wiki" / "pictures"
 PAGES = REPO / "wiki-dev" / "theme" / "pages"
-# The published guide and class pages. Drafts of other pages lie beside them.
+# The guide and class pages with recipes. Drafts of other pages lie beside them.
 ARTICLES = (
     "Arcanist",
     "Bard",
@@ -40,6 +41,7 @@ ARTICLES = (
     "Mods",
     "Paladin",
     "Player Guide",
+    "Raids",
     "Reaver",
     "Simulated Players",
     "Stormcaller",
@@ -87,8 +89,11 @@ def test_an_approved_picture_is_recorded_and_joins_the_publication(tmp_path: Pat
     staging, approved, record = capture(tmp_path), tmp_path / "approved", tmp_path / RECORD_FILE
     recipe = load_recipe(tmp_path / "guide.toml")
     assert statuses([recipe], {}, "7", approved) == {"A.png": "new"}
-    approve(staged_pictures(recipe, staging), ["A.png"], staging, approved, record)
+    staged = staged_pictures(recipe, staging)
+    assert waiting_for_review(staged, {}) == staged
+    approve(staged, ["A.png"], staging, approved, record)
     records = load_records(record)
+    assert waiting_for_review(staged, records) == {}
     assert statuses([recipe], records, "7", approved) == {"A.png": "approved"}
     assert statuses([recipe], records, "8", approved) == {"A.png": "older build"}
 

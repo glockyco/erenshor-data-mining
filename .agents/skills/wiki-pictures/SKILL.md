@@ -12,7 +12,7 @@ Zone pictures follow `src/mods/MapTileCapture/Landscapes.md`, and character and 
 ## Retake pictures
 
 1. After a game update or a change to the capture mod, run `uv run erenshor capture setup`.
-2. Run `uv run erenshor images articles status`. It lists each picture and what it needs.
+2. Run `uv run erenshor images articles status`. It lists each picture and what it needs. `captured` means that a new capture waits for your review.
 3. Run `uv run erenshor images articles capture <recipe>`. It starts the game, runs the recipe and closes the game. A recipe takes 1 to 3 minutes and up to 7 GB of memory. The game needs a visible window, so nobody can play Erenshor with mods meanwhile. Before each start, check that no other game is open and that `memory_pressure -Q` reports at least 50 % free. Stop the game with `uv run erenshor capture stop` when less than 25 % is free. The copy has its own saves and never touches the ones of the installed game.
 4. Run `uv run erenshor images articles review` and look at every sheet. Check that the picture shows what the page's text says at that place, that windows are readable at 500 pixels width, and that nothing covers the subject.
 5. Ask for approval with `skill://question-cards`. Put the old and the new picture side by side.
@@ -21,7 +21,7 @@ Zone pictures follow `src/mods/MapTileCapture/Landscapes.md`, and character and 
 
 ## Add a picture
 
-1. Add the picture to the page source in `wiki-dev/theme/pages/`. The test `test_every_picture_of_an_article_has_one_source` now names it as missing.
+1. Add the picture to the page source in `wiki-dev/theme/pages/`. If the page has no recipe yet, add its name to `ARTICLES` in `tests/unit/application/services/test_article_picture_records.py` and create `wiki/pictures/<article>.toml`. The test `test_every_picture_of_an_article_has_one_source` now names it as missing.
 2. Add a `picture` step to the article's recipe, after the steps that lead to it. Copy the closest existing step.
 3. State in `expect` what must be true for the text to be right, such as the level, the gold, an item or the target. The capture fails when it is not.
 4. Capture, look at the result, and adjust the distance, bearing and camera until it is clear.
@@ -49,6 +49,7 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `greet`, `say`, `give`, `accept`, `use` | `who`, `text`, `item` | Talks, types in the chat, opens the trade window with an item, clicks Give Items, right-clicks an item. |
 | `open`, `click`, `select`, `close` | `window`, `text`, `item` | Opens a window, clicks a button by its label, selects a spell in the spellbook, closes all windows. |
 | `finish` | `quest` | Completes a quest that the pictures don't show, for people who appear after it. |
+| `portals` | `items` | Puts runes of the planes on the planning table of the Reliquary Hall, so that their portals open. Use it after `finish` with `Claiming the Reliquary` and `travel` to `Reliquary`. |
 | `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
 | `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. Everyone stands ready to fight, and relaxed again with `count = 0`. |
 | `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer of a class to the party, opens a SimPlayer's equipment. Other steps address them as `party:<class>`. |
@@ -62,7 +63,7 @@ A `picture` has `file` and `expect`, and can have:
 - `camera` with `forward`, `side` and `up` in meters from the player, `look_forward` and `look_up` for the point it looks at, and `fov`. Without it, the game's own camera behind the player is used.
 - `windows` to show, each with an optional place `at` as fractions of the screen, and `interface_scale`.
 - `names`, the people whose name plates show, `ring` for the ring of the target, and `alone`.
-- `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`. To find the moment, capture the same picture under several file names in one trial recipe.
+- `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`. To find the moment, capture the same picture under several file names. Add those steps to the recipe itself and remove them before the final capture.
 - `crop` with `around`, `margin` and `part`, and `marks`. Both `around` and `marks` take `window:<name>`, `button:<label>`, `person:<name>`, `party:<class>`, `player`, `weapons` or `target`. `part` keeps a section of what `around` surrounds, as its left, top, right and bottom edge in fractions.
 - `size` in pixels. The default is 1040 x 585. Class portraits use 600 x 800.
 

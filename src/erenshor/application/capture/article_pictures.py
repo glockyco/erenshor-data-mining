@@ -51,6 +51,7 @@ _STEP_KEYS: dict[str, set[str]] = {
     "open": {"window"},
     "select": {"item"},
     "finish": {"quest"},
+    "portals": {"items"},
     "song": {"items"},
     "fight": set(),
     "hold": {"who"},

@@ -247,6 +247,9 @@ internal sealed class StageController(
                 // The effects of an interrupted spell fade in the meantime.
                 yield return new WaitForSecondsRealtime(6f);
                 break;
+            case "portals":
+                yield return StageActions.OpenPortals(step.Items);
+                break;
             case "finish":
                 StageActions.FinishQuest(step.Quest);
                 break;

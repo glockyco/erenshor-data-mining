@@ -55,15 +55,25 @@ def _build(cli_ctx: CLIContext) -> str:
 
 
 def _staged(cli_ctx: CLIContext, console: Console) -> dict[str, PictureRecord]:
-    from erenshor.application.services.article_picture_records import staged_pictures
+    """The captures that wait for review. A capture that its recipe has outdated does not."""
+    from erenshor.application.services.article_picture_records import (
+        RECORD_FILE,
+        load_records,
+        staged_pictures,
+        waiting_for_review,
+    )
 
-    staged: dict[str, PictureRecord] = {}
-    try:
-        for recipe in _recipes(cli_ctx, console).values():
-            staged |= staged_pictures(recipe, article_capture_dir(cli_ctx) / "staging")
-    except (OSError, ValueError) as error:
-        console.print(f"[red]{error}[/red]")
-        raise typer.Exit(1) from error
+    captures: dict[str, PictureRecord] = {}
+    for recipe in _recipes(cli_ctx, console).values():
+        try:
+            captures |= staged_pictures(recipe, article_capture_dir(cli_ctx) / "staging")
+        except (OSError, ValueError) as error:
+            console.print(f"[yellow]{error}[/yellow]")
+    return waiting_for_review(captures, load_records(_recipe_dir(cli_ctx) / RECORD_FILE))
+
+
+def _require_staged(cli_ctx: CLIContext, console: Console) -> dict[str, PictureRecord]:
+    staged = _staged(cli_ctx, console)
     if not staged:
         console.print("[red]No capture waits for review. Run 'erenshor images articles capture' first.[/red]")
         raise typer.Exit(1)
@@ -73,7 +83,7 @@ def _staged(cli_ctx: CLIContext, console: Console) -> dict[str, PictureRecord]:
 @app.command("status")
 @require_preconditions(capture_copy)
 def status(ctx: typer.Context) -> None:
-    """List what each article picture needs: a capture, a recapture or nothing.
+    """List what each article picture needs: a capture, a recapture, a review or nothing.
 
     Compares each recipe in wiki/pictures/ with the record in
     wiki/pictures/captures.json and with the game build of the capture copy.
@@ -93,6 +103,7 @@ def status(ctx: typer.Context) -> None:
         _build(cli_ctx),
         article_capture_dir(cli_ctx) / "approved",
     )
+    result |= dict.fromkeys(_staged(cli_ctx, console), "captured")
     for recipe in recipes.values():
         console.print(f"[bold]{recipe.name}[/bold]")
         for picture in recipe.pictures:
@@ -101,7 +112,7 @@ def status(ctx: typer.Context) -> None:
 
 @app.command("review")
 def review(ctx: typer.Context) -> None:
-    """Draw each captured picture beside the one that the wiki shows now.
+    """Draw each capture that waits for review beside the picture that the wiki shows now.
 
     Writes the sheets to images/article-captures/staging/review/ of the
     variant. Reads the wiki only.
@@ -116,7 +127,7 @@ def review(ctx: typer.Context) -> None:
 
     console = Console()
     cli_ctx: CLIContext = ctx.obj
-    staged = _staged(cli_ctx, console)
+    staged = _require_staged(cli_ctx, console)
     staging = article_capture_dir(cli_ctx) / "staging"
     with closing(create_readonly_mediawiki_client(cli_ctx)) as reader:
         files = {file.title: file for file in reader.list_files()}
@@ -153,7 +164,7 @@ def approve(
     if every == bool(files):
         console.print("[red]Name pictures as arguments, or approve all of them with --all.[/red]")
         raise typer.Exit(1)
-    staged = _staged(cli_ctx, console)
+    staged = _require_staged(cli_ctx, console)
     selected = list(files or staged)
     if cli_ctx.dry_run:
         console.print(f"[yellow]Dry run: would approve {', '.join(selected)}.[/yellow]")

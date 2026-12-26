@@ -1,0 +1,61 @@
+# The picture of the Raids page: a raider in the Reliquary Hall in front of the portals to the planes.
+pages = ["Raids"]
+
+[character]
+name = "Raider"
+class = "Paladin"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Diamondine Mace",
+    "Diamondine Shield",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+# The planning table with the runes stands in the hall only after this quest.
+[[step]]
+do = "finish"
+quest = "Claiming the Reliquary"
+
+[[step]]
+do = "travel"
+scene = "Reliquary"
+at = [274.9, 1, 340]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+# A new character has none of the runes, so all four portals are closed until this step.
+[[step]]
+do = "portals"
+items = ["Rune of the Celestial", "Rune of Honor", "Rune of The Willow", "Rune of Elements"]
+
+# Two of the four portals are at this end of the hall: Elements on the left, Honor on the right.
+[[step]]
+do = "stand"
+at = [274.9, 1, 300]
+distance = 18
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Raids Reliquary Hall.png"
+alone = true
+camera = { forward = -4.5, side = 0.8, up = 3.4, look_forward = 10, look_up = 1, fov = 62 }
+expect = { scene = "Reliquary", class = "Paladin", level = 35 }

@@ -134,6 +134,37 @@ internal static class StageActions
         GameData.FinishQuest(quest.DBName);
     }
 
+    /// <summary>
+    /// Put the runes of the planes into their places on the planning table of the Reliquary Hall and
+    /// build the plan, as its button does.
+    /// </summary>
+    public static IEnumerator OpenPortals(string[] runes)
+    {
+        var plan = GameData.PlanningUI;
+        if (plan.LiveTable == null)
+            throw new StageException(
+                "There is no planning table. Finish Claiming the Reliquary, then travel to the hall."
+            );
+        foreach (string name in runes)
+        {
+            var rune = GameData.ItemDB.ItemDB.FirstOrDefault(i => i != null && i.ItemName == name)
+                ?? throw new StageException($"No item is called {name}.");
+            // The places in which the planning table looks for each of these items.
+            var slot = rune.Id switch
+            {
+                "134379" => plan.PlanarFern,
+                "12094245" => plan.PlanarBrax,
+                "96186750" => plan.PlanarVith,
+                "25900083" => plan.PlanarSol,
+                _ => throw new StageException($"{name} opens no plane."),
+            };
+            slot.MyItem = rune;
+        }
+        plan.BuildPlan();
+        // The table builds one room or portal per frame.
+        yield return new WaitForSecondsRealtime(2f);
+    }
+
     /// <summary>Click a spell in the open spellbook.</summary>
     public static void SelectSpell(string name)
     {

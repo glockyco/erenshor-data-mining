@@ -174,6 +174,8 @@ public sealed class StageStep
             s.Items.Length is > 0 and <= 5 ? null : "song names 1 to 5 notes or chords.",
         ["fight"] = _ => null,
         ["hold"] = s => Named(s.Who, "hold", "a person"),
+        ["portals"] = s =>
+            s.Items.Length is > 0 and <= 4 ? null : "portals names 1 to 4 runes of the planes.",
         ["finish"] = s => Named(s.Quest, "finish", "a quest"),
         ["close"] = _ => null,
         ["light"] = s => s.Hour is >= 0 and <= 23 ? null : "light needs an hour from 0 to 23.",
