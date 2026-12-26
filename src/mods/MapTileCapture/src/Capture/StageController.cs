@@ -9,8 +9,7 @@ using UnityEngine.SceneManagement;
 namespace MapTileCapture.Capture;
 
 /// <summary>
-/// Creates a new character and performs a recipe's steps with it. It runs only in the capture
-/// copy, because it writes saves and changes quests. A step that fails ends the stage, since the
+/// Creates a new character and performs a recipe's steps with it. A step that fails ends the stage, since the
 /// later steps build on it.
 /// </summary>
 internal sealed class StageController(
@@ -59,11 +58,7 @@ internal sealed class StageController(
             Error(ex.Message);
             return;
         }
-        if (!CaptureCopy.Active)
-            Error(
-                "This is not the capture copy of the game. Start it with `erenshor capture launch`."
-            );
-        else if (request == null)
+        if (request == null)
             Error("Empty request");
         else if (request.Problem() is string problem)
             Error(problem);
@@ -115,7 +110,7 @@ internal sealed class StageController(
     }
 
     /// <summary>Run a coroutine and report its first exception, which Unity would only log.</summary>
-    private static IEnumerator Guarded(IEnumerator inner, Action<string> fail)
+    internal static IEnumerator Guarded(IEnumerator inner, Action<string> fail)
     {
         while (true)
         {

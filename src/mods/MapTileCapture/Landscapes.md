@@ -1,8 +1,6 @@
 # Landscape captures
 
-Use an isolated game copy and a disposable save. The mod enters slot 0 from the menu, loads real scenes, and requests a return to the original location after each batch. Quests, deaths and autosaves can persist. Do not use a normal play session. Check the game version against the export.
-
-Build MapTileCapture for the active loader. Enable it in the Lunaris UI if using Lunaris. Confirm the capture server is listening on localhost port 18587. Use a single client and leave the game rendering. The client uses CrossOver’s Z drive for output.
+Run `erenshor capture setup` once and after each game update, then `erenshor capture launch` in a separate terminal. That starts a copy of the game with empty saves. The mod creates a character, loads real scenes, and returns to the original location after each batch. Use a single client and leave the game rendering. The client uses CrossOver’s Z drive for output.
 
     erenshor images zones manifest scout.json Stowaway Azure Hidden Glowmere Bonepits PlaneOfFernalla
     erenshor images zones capture scout.json scout

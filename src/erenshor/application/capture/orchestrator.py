@@ -66,7 +66,7 @@ class CaptureOrchestrator:
             logger.info(f"Connected to MapTileCapture mod at {self.ws_url}")
         except (ConnectionRefusedError, OSError) as exc:
             raise ConnectionError(
-                f"Cannot connect to MapTileCapture mod at {self.ws_url}. Is the game running with the mod loaded?"
+                f"Cannot connect to MapTileCapture mod at {self.ws_url}. Start it with 'erenshor capture launch'."
             ) from exc
 
     async def close(self) -> None:

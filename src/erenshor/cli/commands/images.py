@@ -241,7 +241,7 @@ def capture(
 ) -> None:
     """Capture the manifest's character models in the running game for review.
 
-    Needs the game running with the MapTileCapture mod. Sends each manifest
+    Needs the game that 'erenshor capture launch' starts. Sends each manifest
     entry to the mod, reviews each portrait, and writes the PNGs and
     captures.json to images/model-captures/staging/ of the variant, replacing
     the previous staging set. With --subject, recaptures only those subjects and
@@ -266,8 +266,7 @@ def item_capture(
 ) -> None:
     """Capture the manifest's item models in the running game for review.
 
-    Needs the game running with the MapTileCapture mod and a character in the
-    world. A weapon, worn item, or mask comes from a copy of the player's
+    Needs the game that 'erenshor capture launch' starts. A weapon, worn item, or mask comes from a copy of the player's
     body, so the player's own equipment stays as it was; a furnishing comes
     from the Reliquary, which the mod loads. Writes the PNGs and captures.json
     to images/item-captures/staging/ of the variant, as 'erenshor images
@@ -367,7 +366,7 @@ def _capture(
             connection = await websockets.connect(f"ws://localhost:{WS_PORT}", max_size=None)
         except OSError as error:
             raise ConnectionError(
-                f"Cannot connect to the MapTileCapture mod on port {WS_PORT}. Is the game running with the mod?"
+                f"Cannot connect to the MapTileCapture mod on port {WS_PORT}. Start it with 'erenshor capture launch'."
             ) from error
         async with connection:
             return await capture_portraits(connection, requests, png_dir, run, record, presets_by_key=presets_by_key)

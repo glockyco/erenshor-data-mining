@@ -31,6 +31,14 @@ internal sealed class MapTileCaptureRuntime
     {
         if (_started)
             return;
+        // Captures create characters and move them around, which must never reach real saves.
+        if (!Capture.CaptureCopy.Active)
+        {
+            _logger.LogError(
+                "Captures run only in the game that `erenshor capture launch` starts."
+            );
+            return;
+        }
 
         _started = true;
         Capture.CaptureCopy.Prepare();

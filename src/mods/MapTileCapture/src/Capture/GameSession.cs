@@ -1,4 +1,5 @@
 using System.Collections;
+using MapTileCapture.Protocol;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,108 +17,26 @@ internal static class GameSession
     /// </summary>
     public static bool InWorld => GameObject.Find("MainCam") != null;
 
+    private static readonly CharacterSpec Photographer = new()
+    {
+        Name = "Photographer",
+        Class = "Arcanist",
+    };
+
     /// <summary>
-    /// Drives the game through its login flow so captures can proceed without
-    /// requiring the player to manually navigate the menus.
-    ///
-    /// Handles two starting states:
-    ///   "Menu"      — loads the character select screen
-    ///   "LoadScene" — selects character slot 0, waits for sim data, enters world
-    ///
-    /// On completion (success or timeout) the caller checks <see cref="InWorld"/>
-    /// to determine whether the login succeeded.
+    /// Creates a character when the game is still on its menu. The caller checks
+    /// <see cref="InWorld"/> to learn whether that succeeded.
     /// </summary>
     public static IEnumerator EnsureInWorld(IModLogger logger)
     {
-        string scene = SceneManager.GetActiveScene().name;
-        logger.LogInfo($"EnsureInWorld: current scene = '{scene}'");
-
-        // From the main menu: load the character select screen.
-        // The Login button calls SceneManager.LoadScene("LoadScene") — replicate
-        // that directly rather than simulating a UI click.
-        if (scene == "Menu")
-        {
-            logger.LogInfo("On Menu — loading character select screen.");
-            SceneManager.LoadScene("LoadScene");
-
-            float t = 0f;
-            while (SceneManager.GetActiveScene().name != "LoadScene")
-            {
-                t += Time.unscaledDeltaTime;
-                if (t > 30f)
-                {
-                    logger.LogError("Timed out waiting for LoadScene.");
-                    yield break;
-                }
-                yield return null;
-            }
-
-            // Give MonoBehaviours two frames to run their Start() callbacks.
-            yield return null;
-            yield return null;
-        }
-
-        // On the character select screen: pick slot 0 and enter the world.
-        if (SceneManager.GetActiveScene().name == "LoadScene")
-        {
-            var charSelect = UnityEngine.Object.FindObjectOfType<CharSelectManager>();
-            if (charSelect == null)
-            {
-                logger.LogError("CharSelectManager not found on LoadScene.");
-                yield break;
-            }
-
-            logger.LogInfo("Selecting character slot 0.");
-            charSelect.SelectSlot(0);
-
-            // CharSelectManager.Update() enables EnterWorld only once
-            // LoadedSimplayers == true and the selected slot has a character name.
-            logger.LogInfo("Waiting for character data to load...");
-            float t = 0f;
-            while (
-                !(
-                    GameData.SimMngr?.LoadedSimplayers == true
-                    && GameData.CurrentCharacterSlot?.CharName?.Length > 0
-                )
-            )
-            {
-                t += Time.unscaledDeltaTime;
-                if (t > 60f)
-                {
-                    logger.LogError("Timed out waiting for character data.");
-                    yield break;
-                }
-                yield return null;
-            }
-
-            if (GameData.CurrentCharacterSlot!.CharName.Length == 0)
-            {
-                logger.LogError("Character slot 0 is empty — cannot enter world.");
-                yield break;
-            }
-
-            logger.LogInfo($"Entering world as '{GameData.CurrentCharacterSlot.CharName}'.");
-            charSelect.EnterWorld.onClick.Invoke();
-        }
-
-        // Wait for the player to land in a game zone. MainCam appears in
-        // DontDestroyOnLoad while the character select scene is still active,
-        // so the zone counts only once it is the active scene.
-        logger.LogInfo("Waiting for MainCam...");
-        float inWorldTimeout = 60f;
-        float inWorldElapsed = 0f;
-        while (!InWorld || SceneManager.GetActiveScene().name is "Menu" or "LoadScene")
-        {
-            inWorldElapsed += Time.unscaledDeltaTime;
-            if (inWorldElapsed > inWorldTimeout)
-            {
-                logger.LogError("Timed out waiting for MainCam after login.");
-                yield break;
-            }
-            yield return null;
-        }
-
-        logger.LogInfo("Player is in-world.");
+        if (InWorld)
+            yield break;
+        string? failure = null;
+        var create = StageController.Guarded(StageCharacter.Create(Photographer), e => failure = e);
+        while (failure == null && create.MoveNext())
+            yield return create.Current;
+        if (failure != null)
+            logger.LogError($"Could not enter the world: {failure}");
     }
 }
 

@@ -167,7 +167,7 @@ def run(
 
     Connects to the game via WebSocket, captures screenshots for each
     zone/variant, stitches master PNGs, and generates tile pyramids.
-    Requires the MapTileCapture mod to be running in-game.
+    Needs the game that 'erenshor capture launch' starts.
     """
     import asyncio
 

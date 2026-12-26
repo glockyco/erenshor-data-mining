@@ -24,8 +24,6 @@ internal static class CaptureCopy
     /// </summary>
     public static void Prepare()
     {
-        if (!Active)
-            return;
         // Settings live in the bottle's registry, which outlasts the saves. Start from the game's
         // defaults, in the window that the launch command asked for instead of full screen.
         PlayerPrefs.DeleteAll();
