@@ -7,7 +7,7 @@ pages = ["Player Guide"]
 name = "Newcomer"
 class = "Arcanist"
 start = "Stowaway's Step"
-hair = ""
+hair = "Chr_Hair_29"
 hair_color = 3
 skin_color = 1
 
