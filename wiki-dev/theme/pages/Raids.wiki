@@ -14,11 +14,12 @@ Each plane has its own rune, which opens its portal in the Reliquary Hall. The [
 |-
 | [[Brax's Plane of Elements]] || {{ItemLink|Rune of Elements}} || [[Brax, God of Elements]] || [[Arcanist]]
 |}
-[[Sivakaya's Plane of Destruction]] isn't in the game yet, but you can already prepare its rune with the quests {{QuestLink|Repairing the Sivakayan Rune}} and {{QuestLink|Stop Sivakaya!}}.
+Sivakaya's Plane of Destruction isn't in the game yet, but you can already prepare its rune with the quests {{QuestLink|Repairing the Sivakayan Rune}} and {{QuestLink|Stop Sivakaya!}}.
 
 == Get 15 raiders ==
 # Found or join a [[Guild|guild]]. Members of Erenshor's Young can't raid.
 # Take SimPlayers into your party and give them gear, so that they like you. Then invite them to the guild. <code>/recruit</code> in a busy zone also finds members.
+# Bring your raiders to level 35. At the start, level 30 to 34 is enough for the second and third party, because the regular enemies in the planes give a lot of experience.
 # Tick '''A Team''' for your 14 raiders in the guild window.
 # Go to the Reliquary Hall and leave your party.
 # Click '''Call Raid''' in the guild window. Your guild comes to you, and the A Team fills the raid.
@@ -40,7 +41,7 @@ Most players raid with 2 tanks, 3 healers and 10 damage dealers.
 Auras only work in their own party, and the same aura doesn't work twice there. [[Class Roles in the Planar March Raid]] explains each class and build.
 
 == Your first raid ==
-Start in [[Soluna's Celestial Plane]], because its regular enemies drop gear for your tanks. You don't need a raid full of finished gear. One strong party can carry the others through the first fights.
+Start in [[Soluna's Celestial Plane]], because its regular enemies drop gear for your tanks. One party with good [[Recommended Gear|gear from before the raids]] can carry the others through the first fights.
 
 * Put all [[Proficiencies|proficiency]] points of your tanks into Defense, and bring them to about 2,500 armor.
 * Pull one enemy at a time. When your raid can hold three, try the first boss.
