@@ -4,12 +4,15 @@ This module provides commands for capturing map tiles from the game:
 - Running the full capture pipeline (game + tiling)
 - Re-tiling from existing master PNGs
 - Showing capture status per zone/variant
-- Showing capture status per zone/variant
 - Estimating tile counts for budget planning
 """
 
 from __future__ import annotations
 
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
 from typing import TYPE_CHECKING, cast
 
 import typer
@@ -27,6 +30,8 @@ from erenshor.cli.preconditions.checks.inputs import game_installation, program_
 from erenshor.cli.preconditions.checks.mod import mod_references
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
+
     from ..context import CLIContext
 
 app = typer.Typer(
@@ -123,24 +128,52 @@ def launch(
 @app.command()
 def stop(ctx: typer.Context) -> None:
     """Stop the recorded game session and wait until its ports are free."""
-    import time
-
-    from erenshor.application.capture import isolated_game
-    from erenshor.application.mods import local_workflow
-
-    cli_ctx: CLIContext = ctx.obj
     try:
-        stopped = local_workflow.recover_game_session(cli_ctx)
+        stopped = _stop_game(ctx.obj)
     except (OSError, RuntimeError, ValueError) as error:
         console.print(f"[red]Error: {error}[/red]")
         raise typer.Exit(1) from error
-    deadline = time.monotonic() + 20
-    while stopped and isolated_game.busy_ports() and time.monotonic() < deadline:
-        time.sleep(0.5)
-    if stopped and isolated_game.busy_ports():
-        console.print("[red]The game stopped, but its ports are still in use.[/red]")
-        raise typer.Exit(1)
     console.print("Stopped the game." if stopped else "No recorded game session is running.")
+
+
+def _stop_game(cli_ctx: CLIContext) -> bool:
+    from erenshor.application.capture.isolated_game import CaptureGameError, busy_ports
+    from erenshor.application.mods import local_workflow
+
+    stopped = local_workflow.recover_game_session(cli_ctx)
+    if stopped and not _wait_until(lambda: not busy_ports(), 20):
+        raise CaptureGameError("The game stopped, but its ports are still in use.")
+    return stopped
+
+
+def _wait_until(ready: Callable[[], bool], seconds: float) -> bool:
+    deadline = time.monotonic() + seconds
+    while not (done := ready()) and time.monotonic() < deadline:
+        time.sleep(0.5)
+    return done
+
+
+@contextmanager
+def running_game(cli_ctx: CLIContext) -> Iterator[None]:
+    """Run a fresh capture game for the block, in a second process of 'erenshor capture launch'."""
+    from erenshor.application.capture.isolated_game import CAPTURE_PORT, CaptureGameError, busy_ports
+
+    launcher = subprocess.Popen(
+        [sys.executable, sys.argv[0], "--variant", cli_ctx.variant, "capture", "launch"],
+        cwd=cli_ctx.repo_root,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        started = _wait_until(lambda: launcher.poll() is not None or CAPTURE_PORT in busy_ports(), 90)
+        if launcher.poll() is not None or not started:
+            raise CaptureGameError("The game did not start. Run 'erenshor capture launch' to see why.")
+        yield
+    finally:
+        _stop_game(cli_ctx)
+        launcher.wait(timeout=30)
+        # Wine refuses a new game while the last one's server is still closing.
+        time.sleep(5)
 
 
 @app.command()

@@ -19,6 +19,11 @@ internal static class StageWindows
             "target" => GameData.PlayerControl.CurrentTarget != null
                 ? Under(Interface(), "TargCanv")
                 : throw new StageException("Nothing is targeted, so there is no target window."),
+            "group builder" => GameData.Misc.GroupBuilder,
+            "group commands" => GameData.SimPlayerGrouping.GroupQuickCommands,
+            "roles" => GameData.SimPlayerGrouping.TaskWindow,
+            "inspect" => GameData.InspectSim.InspectWindow,
+            "song" => UnityEngine.Object.FindObjectOfType<SongMngr>().SongWindow,
             _ => throw new StageException($"Unknown window {name}."),
         };
 
@@ -28,6 +33,12 @@ internal static class StageWindows
         {
             case "inventory":
                 GameData.PlayerInv.ForceOpenInv();
+                break;
+            case "group builder" when !GameData.Misc.GroupBuilder.activeSelf:
+                GameData.Misc.ToggleGroupBuilder();
+                break;
+            case "roles" when !GameData.SimPlayerGrouping.TaskWindow.activeSelf:
+                GameData.SimPlayerGrouping.OpenTaskWindow();
                 break;
             case "spells" when !GameData.PlayerSpellBook.Spellbook.activeSelf:
                 GameData.PlayerSpellBook.OpenCloseSpellbook();
@@ -43,6 +54,12 @@ internal static class StageWindows
             GameData.TradeWindow.CancelTrade();
         if (GameData.PlayerSpellBook.Spellbook.activeSelf)
             GameData.PlayerSpellBook.OpenCloseSpellbook();
+        if (GameData.Misc.GroupBuilder.activeSelf)
+            GameData.Misc.ToggleGroupBuilder();
+        if (GameData.SimPlayerGrouping.TaskWindow.activeSelf)
+            GameData.SimPlayerGrouping.OpenTaskWindow();
+        if (GameData.InspectSim.InspectWindow.activeSelf)
+            GameData.InspectSim.CloseWindow();
         GameData.PlayerInv.InvWindow.SetActive(false);
     }
 

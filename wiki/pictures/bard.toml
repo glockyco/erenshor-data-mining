@@ -1,0 +1,61 @@
+# The pictures of the Bard page: the class in gear of its last levels, and staged fights that
+# show how it plays. The enemies stand still.
+pages = ["Bard"]
+
+[character]
+name = "Bard"
+class = "Bard"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Skallywag's Hanger",
+    "Azynthian Lute",
+    "Captain's Dinner Jacket",
+    "Feathery Vambraces",
+    "Starched Wool Leggings",
+    "Deckworn Shoes",
+    "Shadow Gloves",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Bard.png"
+camera = { forward = 3, side = 0.9, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
+size = [600, 800]
+crop = { around = ["player"], margin = 0.02 }
+expect = { class = "Bard", level = 35 }
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 1
+distance = 3.0
+
+[[step]]
+do = "picture"
+file = "Bard play.png"
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
+pose = { animation = "Strum", at = 0.7 }
+expect = { class = "Bard", level = 35, target = "A Brittle Skeleton" }

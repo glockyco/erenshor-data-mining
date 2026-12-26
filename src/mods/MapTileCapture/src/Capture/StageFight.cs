@@ -121,7 +121,7 @@ internal static class StageFight
         me.MyCharmedNPC.transform.rotation = player.rotation;
     }
 
-    private static void Hold(NPC npc, Vector3 offset)
+    public static void Hold(NPC npc, Vector3 offset)
     {
         npc.gameObject.SetActive(true);
         if (npc.GetComponent<NavMeshAgent>() is { } agent && agent != null)

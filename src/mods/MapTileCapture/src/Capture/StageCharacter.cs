@@ -15,6 +15,9 @@ internal static class StageCharacter
             throw new StageException(
                 "A character is already in the world. Restart the capture copy."
             );
+        // The menu may still be loading when the first request arrives.
+        yield return Until(() => SceneManager.GetActiveScene().name == "Menu", 60f, "the menu");
+        yield return new WaitForSecondsRealtime(3f);
         SceneManager.LoadScene("LoadScene");
         yield return Until(
             () => SceneManager.GetActiveScene().name == "LoadScene",

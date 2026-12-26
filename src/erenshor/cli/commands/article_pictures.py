@@ -10,7 +10,7 @@ import typer
 from rich.console import Console
 
 from erenshor.cli.preconditions import require_preconditions
-from erenshor.cli.preconditions.checks.capture import capture_copy
+from erenshor.cli.preconditions.checks.capture import capture_copy, capture_ports_free
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -169,15 +169,15 @@ def approve(
 
 
 @app.command("capture")
-@require_preconditions(capture_copy)
+@require_preconditions(capture_copy, capture_ports_free)
 def capture(
     ctx: typer.Context,
     recipes: Annotated[list[str] | None, _RECIPES] = None,
 ) -> None:
     """Perform recipes in the capture copy of the game and keep their pictures for review.
 
-    Needs the game that 'erenshor capture launch' starts. Each recipe creates
-    its own new character. Checks what each picture shows against its recipe
+    Starts a fresh game with a new character for each recipe and closes it
+    afterwards. 'erenshor capture setup' must have prepared the copy. Checks what each picture shows against its recipe
     and stops at the first difference. Writes the pictures to
     images/article-captures/staging/<recipe>/ of the variant and replaces that
     recipe's earlier pictures there once all its new ones pass. With the root
@@ -188,6 +188,8 @@ def capture(
         erenshor images articles capture player-guide
     """
     from erenshor.application.capture.article_pictures import PictureError, capture_recipe
+    from erenshor.application.capture.isolated_game import CaptureGameError
+    from erenshor.cli.commands.capture import running_game
 
     console = Console()
     cli_ctx: CLIContext = ctx.obj
@@ -209,8 +211,9 @@ def capture(
         if attempt.exists():
             shutil.rmtree(attempt)
         try:
-            records = capture_recipe(recipe, attempt, lambda file: console.print(f"  {file}"))
-        except (PictureError, OSError, TimeoutError) as error:
+            with running_game(cli_ctx):
+                records = capture_recipe(recipe, attempt, lambda file: console.print(f"  {file}"))
+        except (PictureError, CaptureGameError, OSError) as error:
             console.print(f"[red]{error}[/red]\nThe pictures so far are in {attempt}")
             raise typer.Exit(1) from error
         result = {"recipe": recipe.name, "game_build": build, "pictures": records}

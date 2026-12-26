@@ -5,6 +5,7 @@ using MapTileCapture.Server;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace MapTileCapture.Capture;
 
@@ -218,6 +219,17 @@ internal sealed class StageController(
                 break;
             case "summon":
                 yield return StageFight.Summon(step.Spell, step.Forward, step.Side);
+                break;
+            case "invite":
+                yield return StageParty.Invite(step.Who, step.Forward, step.Side);
+                break;
+            case "inspect":
+                GameData.InspectSim.InspectSim(StageParty.Member(step.Who));
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "click":
+                StageWindows.Button(step.Text).GetComponent<Button>().onClick.Invoke();
+                yield return new WaitForSecondsRealtime(0.5f);
                 break;
             case "hold":
                 StageActions.Hold(step.Who);

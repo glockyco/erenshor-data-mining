@@ -1,0 +1,79 @@
+# The pictures of the Arcanist page: the class in gear of its last levels, and staged fights that
+# show how it plays. The enemies stand still.
+pages = ["Arcanist"]
+
+[character]
+name = "Arcanist"
+class = "Arcanist"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Stirrer of Sleep",
+    "Braxonian Royal Tunic",
+    "Braxonian Royal Armband",
+    "Braxonian Linens",
+    "Braxonian Royal Shoes",
+    "Braxonian Gloves",
+    "Ardant's Crown",
+    "Braxonian Cape",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Arcanist.png"
+camera = { forward = 3, side = 0.9, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
+size = [600, 800]
+crop = { around = ["player"], margin = 0.02 }
+expect = { class = "Arcanist", level = 35 }
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 1
+distance = 4.5
+
+[[step]]
+do = "picture"
+file = "Arcanist cast.png"
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
+cast = { spell = "Brax's Rage", at = 3.0 }
+expect = { class = "Arcanist", level = 35, target = "A Brittle Skeleton" }
+
+[[step]]
+do = "wait"
+seconds = 6
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 2
+distance = 3.0
+
+[[step]]
+do = "picture"
+file = "Arcanist sleep.png"
+camera = { forward = -1.8, side = -4.4, up = 1.9, look_up = 1, fov = 46 }
+cast = { spell = "Sleep", at = 3.0 }
+expect = { class = "Arcanist", level = 35, target = "A Brittle Skeleton" }

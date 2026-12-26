@@ -1,0 +1,78 @@
+# The pictures of the Druid page: the class in gear of its last levels, and staged fights that
+# show how it plays. The enemies stand still.
+pages = ["Druid"]
+
+[character]
+name = "Druid"
+class = "Druid"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Petrified Wood Cane",
+    "Braxonian Leather Tunic",
+    "Braxonian Leather Sleeves",
+    "Braxonian Breeches",
+    "Braxonian Leather Boots",
+    "Braxonian Mitts",
+    "Wisdom of the Forest",
+    "Arboreal Cape",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Druid.png"
+camera = { forward = 3, side = 0.9, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
+size = [600, 800]
+crop = { around = ["player"], margin = 0.02 }
+expect = { class = "Druid", level = 35 }
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 1
+distance = 3.0
+
+[[step]]
+do = "picture"
+file = "Druid heal.png"
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
+cast = { spell = "Major Healing", at = 2.6, on_self = true }
+expect = { class = "Druid", level = 35, target = "A Brittle Skeleton" }
+
+[[step]]
+do = "wait"
+seconds = 6
+
+[[step]]
+do = "summon"
+spell = "Summon Dire Wolf"
+forward = 1.3
+side = -1.2
+
+[[step]]
+do = "picture"
+file = "Druid pet.png"
+camera = { forward = -2.4, side = -3.4, up = 2, look_up = 0.9, fov = 50 }
+expect = { class = "Druid", level = 35 }

@@ -1,0 +1,69 @@
+# The pictures of the Stormcaller page: the class in gear of its last levels, and staged fights that
+# show how it plays. The enemies stand still.
+pages = ["Stormcaller"]
+
+[character]
+name = "Stormcaller"
+class = "Stormcaller"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Siva Bow",
+    "Plumage",
+    "Feathery Vambraces",
+    "Braxonian Breeches",
+    "Braxonian Leather Boots",
+    "Braxonian Mitts",
+    "Jackal Hood",
+    "Feathered Cape",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Stormcaller.png"
+camera = { forward = 3, side = 0.9, up = 1.3, look_forward = 0, look_up = 0.95, fov = 38 }
+size = [600, 800]
+crop = { around = ["player"], margin = 0.02 }
+expect = { class = "Stormcaller", level = 35 }
+
+[[step]]
+do = "enemies"
+who = "A Brittle Skeleton"
+count = 1
+distance = 4.5
+
+[[step]]
+do = "picture"
+file = "Stormcaller bow.png"
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
+pose = { animation = "FireBow", at = 0.4 }
+expect = { class = "Stormcaller", level = 35, target = "A Brittle Skeleton" }
+
+[[step]]
+do = "picture"
+file = "Stormcaller imbue.png"
+camera = { forward = -1, side = -3.4, up = 1.6, look_up = 1, fov = 42 }
+cast = { spell = "Ball Lightning", at = 1.5 }
+expect = { class = "Stormcaller", level = 35, target = "A Brittle Skeleton" }

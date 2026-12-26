@@ -97,6 +97,11 @@ public sealed class StageWindow
         "spells",
         "hotbar",
         "target",
+        "group builder",
+        "group commands",
+        "roles",
+        "inspect",
+        "song",
     };
 
     public string Name { get; set; } = "";
@@ -150,7 +155,7 @@ public sealed class StageStep
         ["accept"] = _ => null,
         ["use"] = s => Named(s.Item, "use", "an item"),
         ["open"] = s =>
-            s.Window is "inventory" or "spells"
+            s.Window is "inventory" or "spells" or "group builder" or "roles"
                 ? null
                 : $"open does not know the window {s.Window}.",
         ["select"] = s => Named(s.Item, "select", "a spell"),
@@ -161,6 +166,9 @@ public sealed class StageStep
             : s.Count > 0 ? Named(s.Who, "enemies", "a creature")
             : null,
         ["summon"] = s => Named(s.Spell, "summon", "a spell"),
+        ["invite"] = s => Named(s.Who, "invite", "a SimPlayer"),
+        ["inspect"] = s => Named(s.Who, "inspect", "a SimPlayer"),
+        ["click"] = s => Named(s.Text, "click", "the label of a button"),
         ["hold"] = s => Named(s.Who, "hold", "a person"),
         ["finish"] = s => Named(s.Quest, "finish", "a quest"),
         ["close"] = _ => null,

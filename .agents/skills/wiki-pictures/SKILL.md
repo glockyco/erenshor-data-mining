@@ -1,0 +1,73 @@
+---
+name: wiki-pictures
+description: Add, retake, review or publish the pictures of guide, class and help pages on the Erenshor wiki. Use when an article needs a new picture, a picture is outdated after a game update, or a page source fails the picture source test.
+---
+
+# Pictures on guide and class pages
+
+A recipe in `wiki/pictures/<article>.toml` makes every picture of an article. It creates a new character in a separate copy of the game, performs steps as a player would, and takes the pictures. Change the recipe to change a picture. Never edit or crop a picture by hand.
+
+Zone pictures follow `src/mods/MapTileCapture/Landscapes.md`, and character and item renders follow the `images` commands in `wiki-templates`.
+
+## Retake pictures
+
+1. After a game update or a change to the capture mod, run `uv run erenshor capture setup`.
+2. Run `uv run erenshor images articles status`. It lists each picture and what it needs.
+3. Run `uv run erenshor images articles capture <recipe>`. It starts the game, runs the recipe and closes the game. A recipe takes 1 to 3 minutes and up to 7 GB of memory. The game needs a visible window, so nobody can play Erenshor with mods meanwhile.
+4. Run `uv run erenshor images articles review` and look at every sheet. Check that the picture shows what the page's text says at that place, that windows are readable at 500 pixels width, and that nothing covers the subject.
+5. Ask for approval with `skill://question-cards`. Put the old and the new picture side by side.
+6. Run `uv run erenshor images articles approve --all`, commit `wiki/pictures/captures.json`, then run `uv run erenshor --dry-run images publish`. Its plan must list only the approved pictures. Publish with the same command without `--dry-run`.
+7. Open the live page on desktop and phone width. The wiki can serve the old thumbnail for some minutes.
+
+## Add a picture
+
+1. Add the picture to the page source in `wiki-dev/theme/pages/`. The test `test_every_picture_of_an_article_has_one_source` now names it as missing.
+2. Add a `picture` step to the article's recipe, after the steps that lead to it. Copy the closest existing step.
+3. State in `expect` what must be true for the text to be right, such as the level, the gold, an item or the target. The capture fails when it is not.
+4. Capture, look at the result, and adjust the distance, bearing and camera until it is clear.
+
+If a picture can't come from the game, list the file in `wiki/pictures/other-sources.toml` with its source.
+
+## What a picture shows
+
+- Show only the person or window that the text names. `alone = true` hides everyone without a name plate in `names`.
+- Match the reader's situation. A page for new players shows a new character. Class pages show gear of the last levels.
+- Show the player from behind or the side, never in first person.
+- Use the same light on a page: hour 11 and sun angle 25.
+- Mark the one button that the text tells the reader to press with `marks`.
+- Raise `interface_scale` until the window fills about half of the picture.
+
+## Recipe reference
+
+`[character]` has `name`, `class`, `start`, `hair`, `hair_color` and `skin_color`. Colors are positions in the game's lists. Every recipe starts with a new level 1 character with 100 gold and the starting items of its class.
+
+| Step | Keys | What it does |
+|---|---|---|
+| `light` | `hour`, `sun_angle` | Stops the clock and clears the weather. Repeat it after `travel`. |
+| `travel` | `scene`, `at`, `sun` | Loads a zone. |
+| `stand` | `who` or `at`, `distance`, `bearing`, `turn` | Stands facing a person or place. The bearing goes around the person from where they look, or around a place from north. |
+| `greet`, `say`, `give`, `accept`, `use` | `who`, `text`, `item` | Talks, types in the chat, opens the trade window with an item, clicks Give Items, right-clicks an item. |
+| `open`, `click`, `select`, `close` | `window`, `text`, `item` | Opens a window, clicks a button by its label, selects a spell in the spellbook, closes all windows. |
+| `finish` | `quest` | Completes a quest that the pictures don't show, for people who appear after it. |
+| `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
+| `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. |
+| `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer to the party, opens a SimPlayer's equipment. |
+| `hold`, `wait` | `who`, `seconds` | Keeps a person still, waits. |
+| `picture` | see below | Takes a picture. |
+
+A `picture` has `file` and `expect`, and can have:
+
+- `camera` with `forward`, `side` and `up` in meters from the player, `look_forward` and `look_up` for the point it looks at, and `fov`. Without it, the game's own camera behind the player is used.
+- `windows` to show, each with an optional place `at` as fractions of the screen, and `interface_scale`.
+- `names`, the people whose name plates show, and `alone`.
+- `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`.
+- `crop` with `around` and `margin`, and `marks`. Both take `window:<name>`, `button:<label>`, `person:<name>` or `player`.
+- `size` in pixels. The default is 1040 x 585. Class portraits use 600 x 800.
+
+In `expect`, a list or a text list must be contained, other values must be equal, and a key with `no_` in front must be absent. The facts are `scene`, `class`, `level`, `gold`, `items`, `worn`, `quests`, `finished`, `target`, `conversation` and `version`.
+
+A new kind of step belongs in `StageMessages.cs` for its checks, in the switch of `StageController.cs`, and in `_STEP_KEYS` of `article_pictures.py`. Call the game function that the player's click or key reaches.
+
+## When a capture fails
+
+The message names the recipe, the step and the reason. The pictures so far are in `variants/main/images/article-captures/staging/<recipe>.new/`, with the uncropped screenshots in `raw/`. The game's log is `BepInEx/LogOutput.log` in the capture copy. To look around in the copy, start it with `uv run erenshor capture launch` and use `runtime-eval`.
