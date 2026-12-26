@@ -30,7 +30,7 @@ who = "Customs Guard"
 do = "picture"
 file = "Guide conversation.png"
 alone = true
-interface_scale = 1.7
+interface_scale = 1.45
 camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
 windows = [{ name = "conversation", at = [0.03, 0.04] }]
 names = ["Customs Guard"]
@@ -106,7 +106,7 @@ text = "registered"
 do = "picture"
 file = "Guide Slate.png"
 alone = true
-interface_scale = 1.7
+interface_scale = 1.45
 camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
 windows = [{ name = "conversation", at = [0.03, 0.04] }]
 names = ["Corporal Slate"]

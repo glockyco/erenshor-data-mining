@@ -48,6 +48,8 @@ internal static class StageParty
             player.forward * forward + player.right * side
         );
         sim.MyAvatar.enabled = false;
+        // They may have sat down to rest in the meantime.
+        sim.MyAvatar.GetComponent<Animator>().Rebind();
         sim.MyAvatar.transform.rotation = player.rotation;
     }
 

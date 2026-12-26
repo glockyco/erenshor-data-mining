@@ -100,7 +100,7 @@ expect = { target = "A Brittle Skeleton" }
 [[step]]
 do = "picture"
 file = "Combat party fight.png"
-camera = { forward = -3.5, side = 3.5, up = 2.4, look_forward = 2, look_up = 0.9, fov = 50 }
+camera = { forward = 3, side = 5, up = 2.2, look_forward = 2.5, look_up = 0.9 }
 expect = { target = "A Brittle Skeleton" }
 
 # A green ring needs an enemy that is at least 5 levels lower.
@@ -117,7 +117,7 @@ distance = 3
 [[step]]
 do = "picture"
 file = "Combat green ring.png"
-camera = { forward = 0.8, side = 2, up = 1.5, look_forward = 3, look_up = 0.3 }
+camera = { forward = 1, side = 4.5, up = 1.9, look_forward = 3, look_up = 0.3, fov = 35 }
 ring = true
 crop = { around = ["target"], margin = 0.08 }
 expect = { level = 8, target = "A Grass Spider" }
