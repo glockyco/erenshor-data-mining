@@ -25,5 +25,5 @@
 
 ## 4. Handover
 
-- [ ] 4.1 Write the skill `wiki-pictures`, link it from `wiki-templates` and `refreshing-game-data`, and delete the old capture scripts.
+- [x] 4.1 Write the skill `wiki-pictures`, link it from `wiki-templates` and `refreshing-game-data`, and delete the old capture scripts.
 - [ ] 4.2 Give a fresh agent session only the repository and two requests: retake one guide picture, and add one new picture. It finishes both without asking how. Fix the skill or the commands where it hesitates.
