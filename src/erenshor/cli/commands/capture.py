@@ -17,18 +17,130 @@ from rich.console import Console
 from rich.table import Table
 
 from erenshor.cli.preconditions import require_preconditions
-from erenshor.cli.preconditions.checks.capture import capture_config, captured_masters
+from erenshor.cli.preconditions.checks.capture import (
+    capture_config,
+    capture_copy,
+    capture_ports_free,
+    captured_masters,
+)
+from erenshor.cli.preconditions.checks.inputs import game_installation, program_available
+from erenshor.cli.preconditions.checks.mod import mod_references
 
 if TYPE_CHECKING:
     from ..context import CLIContext
 
 app = typer.Typer(
     name="capture",
-    help="Map tile capture and tiling pipeline",
+    help="Set up and run the capture copy of the game, and capture map tiles",
     no_args_is_help=True,
 )
 
 console = Console()
+
+
+@app.command()
+@require_preconditions(game_installation, program_available("dotnet"), mod_references, capture_ports_free)
+def setup(ctx: typer.Context) -> None:
+    """Create or refresh the separate copy of the game that captures run in.
+
+    Clones the installed game into the CrossOver bottle "Erenshor Capture" with only
+    HotRepl and a fresh build of the capture mod. The bottle has no Steam, no other
+    mods and no saves of yours. Run this again after a game update or a change to the
+    mod. It replaces the previous copy only when the new one is complete.
+    """
+    from erenshor.application.capture import isolated_game
+    from erenshor.application.mods import local_workflow
+
+    cli_ctx: CLIContext = ctx.obj
+    installation = local_workflow.get_game_installation(cli_ctx)
+    if cli_ctx.dry_run:
+        console.print(f"Would clone {installation.path} into the bottle {isolated_game.BOTTLE!r}.")
+        return
+    built = local_workflow.build_mods(cli_ctx, "map-tile-capture", loader="bepinex")
+    if built.failed or built.artifact_issues:
+        console.print("[red]The capture mod did not build, so the copy is unchanged.[/red]")
+        raise typer.Exit(1)
+    dll = local_workflow.mod_output_dir(cli_ctx, "map-tile-capture", "bepinex") / "MapTileCapture.dll"
+    try:
+        game = isolated_game.set_up(installation, cli_ctx.variant, dll)
+    except (OSError, ValueError) as error:
+        console.print(f"[red]Error: {error}[/red]")
+        raise typer.Exit(1) from error
+    console.print(f"[green]Capture copy of build {game.build} is ready:[/green] {game.path}")
+
+
+@app.command()
+def teardown(ctx: typer.Context) -> None:
+    """Delete the capture bottle with its copy of the game and its disposable saves."""
+    from erenshor.application.capture import isolated_game
+
+    cli_ctx: CLIContext = ctx.obj
+    if cli_ctx.dry_run:
+        console.print(f"Would delete the bottle {isolated_game.BOTTLE!r}.")
+        return
+    try:
+        removed = isolated_game.remove()
+    except (OSError, ValueError) as error:
+        console.print(f"[red]Error: {error}[/red]")
+        raise typer.Exit(1) from error
+    console.print("Deleted the capture bottle." if removed else "There is no capture bottle.")
+
+
+@app.command()
+@require_preconditions(capture_copy, capture_ports_free)
+def launch(
+    ctx: typer.Context,
+    keep_saves: bool = typer.Option(False, "--keep-saves", help="Keep the characters of the last capture session"),
+) -> None:
+    """Start the capture copy in a fixed-size window and wait until it exits.
+
+    Each session starts without any saves, as on a new computer, unless you pass
+    --keep-saves. Stop it with 'erenshor capture stop' or Ctrl-C.
+    """
+    import shutil
+
+    from erenshor.application.capture import isolated_game
+    from erenshor.application.mods import local_workflow
+    from erenshor.application.process_session import ProcessSession
+
+    cli_ctx: CLIContext = ctx.obj
+    game = isolated_game.ready(local_workflow.get_game_installation(cli_ctx), cli_ctx.variant)
+    if cli_ctx.dry_run:
+        console.print(" ".join(isolated_game.launch_command(game)), markup=False)
+        return
+    if not keep_saves and game.saves.exists():
+        shutil.rmtree(game.saves)
+    session = ProcessSession(cli_ctx.repo_root / ".agent/state/game-session.json")
+    try:
+        code = session.run(list(isolated_game.launch_command(game)), cwd=game.path)
+    except (OSError, RuntimeError) as error:
+        console.print(f"[red]Error: {error}[/red]")
+        raise typer.Exit(1) from error
+    if code != 0:
+        raise typer.Exit(code)
+
+
+@app.command()
+def stop(ctx: typer.Context) -> None:
+    """Stop the recorded game session and wait until its ports are free."""
+    import time
+
+    from erenshor.application.capture import isolated_game
+    from erenshor.application.mods import local_workflow
+
+    cli_ctx: CLIContext = ctx.obj
+    try:
+        stopped = local_workflow.recover_game_session(cli_ctx)
+    except (OSError, RuntimeError, ValueError) as error:
+        console.print(f"[red]Error: {error}[/red]")
+        raise typer.Exit(1) from error
+    deadline = time.monotonic() + 20
+    while stopped and isolated_game.busy_ports() and time.monotonic() < deadline:
+        time.sleep(0.5)
+    if stopped and isolated_game.busy_ports():
+        console.print("[red]The game stopped, but its ports are still in use.[/red]")
+        raise typer.Exit(1)
+    console.print("Stopped the game." if stopped else "No recorded game session is running.")
 
 
 @app.command()

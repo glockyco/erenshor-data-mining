@@ -1,0 +1,230 @@
+"""The separate copy of the game that every capture runs in.
+
+A capture session creates characters, changes quests and stops the clock. In the
+Steam bottle that would touch the player's saves, settings and Steam Cloud, and
+other mods would draw into the pictures. ``set_up`` therefore builds a CrossOver
+bottle of its own: a clone of the installed game with only the capture mods, no
+Steam client and no links to personal folders. Its saves are disposable.
+
+The clone shares unchanged blocks with the installed game (APFS), so it takes
+little space. It is stale once Steam updates the installed game, so ``ready``
+compares the builds and a capture refuses a stale copy.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import socket
+import subprocess
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+from erenshor.application.mods.local_workflow import CROSSOVER_START, activate_loader, bepinex_plugins_dir
+from erenshor.infrastructure.steam.installation import (
+    CROSSOVER_BOTTLES_ROOT,
+    GameInstallation,
+    read_manifest_fields,
+)
+
+__all__ = [
+    "BOTTLE",
+    "MARKER",
+    "CaptureGame",
+    "CaptureGameError",
+    "busy_ports",
+    "launch_command",
+    "ready",
+    "remove",
+    "set_up",
+]
+
+BOTTLE = "Erenshor Capture"
+# Written into the bottle before anything else and into the game folder at the end.
+# The first proves that this module made the bottle, so remove() may delete it. The
+# second tells the capture mod that it may create characters and change the world.
+MARKER = "erenshor-capture.json"
+SAVE_FOLDER = Path("drive_c/users/crossover/AppData/LocalLow/Burgee Media/Erenshor")
+HOTREPL_PORT = 18590
+CAPTURE_PORT = 18587
+# Smaller than any display in use, because macOS shrinks a window that does not fit.
+WINDOW = (1600, 900)
+
+Runner = Callable[[Sequence[str]], None]
+
+
+class CaptureGameError(ValueError):
+    """The capture copy is absent, stale, or not ours to change."""
+
+
+@dataclass(frozen=True, slots=True)
+class CaptureGame:
+    """A usable capture copy of one variant."""
+
+    bottle_dir: Path
+    path: Path
+    build: str
+
+    @property
+    def saves(self) -> Path:
+        return self.bottle_dir / SAVE_FOLDER
+
+
+def _run(command: Sequence[str]) -> None:
+    result = subprocess.run(list(command), check=False, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise CaptureGameError(f"{Path(command[0]).name} failed: {result.stderr.strip() or result.stdout.strip()}")
+
+
+def _installed_build(installation: GameInstallation) -> str:
+    build = read_manifest_fields(installation.manifest, {"buildid"}).get("buildid")
+    if not build:
+        raise CaptureGameError(f"Steam app manifest has no buildid: {installation.manifest}")
+    return build
+
+
+def _game_dir(bottle_dir: Path, variant: str) -> Path:
+    return bottle_dir / "drive_c" / "Games" / variant / "Erenshor"
+
+
+def _require_ours(bottle_dir: Path) -> None:
+    if not (bottle_dir / MARKER).is_file():
+        raise CaptureGameError(
+            f"{bottle_dir} was not created by `erenshor capture setup`. "
+            "Rename or delete that bottle in CrossOver first."
+        )
+
+
+def _remove_personal_links(bottle_dir: Path) -> None:
+    """Replace the links that CrossOver makes to the Mac's personal folders with empty folders.
+
+    The Z: drive stays, because the game writes its pictures through it.
+    """
+    for user in (bottle_dir / "drive_c" / "users").iterdir():
+        for folder in (*user.iterdir(), *(user / "Desktop").glob("*")):
+            if folder.is_symlink():
+                folder.unlink()
+                folder.mkdir()
+    (bottle_dir / "dosdevices" / "y:").unlink(missing_ok=True)
+
+
+def set_up(
+    installation: GameInstallation,
+    variant: str,
+    capture_mod: Path,
+    *,
+    bottles_root: Path = CROSSOVER_BOTTLES_ROOT,
+    run: Runner = _run,
+) -> CaptureGame:
+    """Create or refresh the capture copy of ``variant``.
+
+    The new clone replaces the previous one only when it is complete, and an
+    unfinished bottle is deleted, so an interruption never leaves a copy that
+    ``ready`` accepts.
+    """
+    build = _installed_build(installation)
+    hotrepl = bepinex_plugins_dir(installation.path) / "HotRepl"
+    for required, name in ((capture_mod, "MapTileCapture build"), (hotrepl, "HotRepl plugin")):
+        if not required.exists():
+            raise CaptureGameError(f"{name} not found: {required}")
+
+    bottle_dir = bottles_root / BOTTLE
+    created = not bottle_dir.exists()
+    if not created:
+        _require_ours(bottle_dir)
+    staged = _game_dir(bottle_dir, variant).with_name("Erenshor.new")
+    try:
+        if created:
+            run(
+                (
+                    str(CROSSOVER_START.with_name("cxbottle")),
+                    "--bottle",
+                    BOTTLE,
+                    "--create",
+                    "--template",
+                    "win10_64",
+                    "--description",
+                    "Erenshor for wiki captures. Disposable: erenshor capture setup rebuilds it.",
+                )
+            )
+            (bottle_dir / MARKER).write_text(json.dumps({"createdBy": "erenshor capture setup"}) + "\n")
+        _remove_personal_links(bottle_dir)
+        shutil.rmtree(staged, ignore_errors=True)
+        staged.parent.mkdir(parents=True, exist_ok=True)
+        # The development shell puts GNU cp first, which cannot make an APFS clone.
+        run(("/bin/cp", "-cRp", str(installation.path), str(staged)))
+        shutil.rmtree(staged / "plugins", ignore_errors=True)
+        plugins = bepinex_plugins_dir(staged)
+        shutil.rmtree(plugins, ignore_errors=True)
+        plugins.mkdir(parents=True)
+        shutil.copytree(hotrepl, plugins / "HotRepl")
+        shutil.copy2(capture_mod, plugins / capture_mod.name)
+        activate_loader(staged, "bepinex")
+        (staged / MARKER).write_text(json.dumps({"variant": variant, "build": build}) + "\n")
+    except BaseException:
+        shutil.rmtree(bottle_dir if created else staged, ignore_errors=True)
+        raise
+    game = _game_dir(bottle_dir, variant)
+    shutil.rmtree(game, ignore_errors=True)
+    staged.rename(game)
+    return CaptureGame(bottle_dir, game, build)
+
+
+def ready(installation: GameInstallation, variant: str, *, bottles_root: Path = CROSSOVER_BOTTLES_ROOT) -> CaptureGame:
+    """Return the capture copy, or raise when it is missing or older than the installed game."""
+    bottle_dir = bottles_root / BOTTLE
+    game = _game_dir(bottle_dir, variant)
+    marker = game / MARKER
+    if not marker.is_file():
+        raise CaptureGameError(f"No capture copy of {variant}. Run `erenshor capture setup`.")
+    build = str(json.loads(marker.read_text())["build"])
+    installed = _installed_build(installation)
+    if build != installed:
+        raise CaptureGameError(
+            f"The capture copy has build {build}, and Steam installed build {installed}. Run `erenshor capture setup`."
+        )
+    return CaptureGame(bottle_dir, game, build)
+
+
+def remove(*, bottles_root: Path = CROSSOVER_BOTTLES_ROOT) -> bool:
+    """Delete the capture bottle. Returns False when there is none."""
+    bottle_dir = bottles_root / BOTTLE
+    if not bottle_dir.exists():
+        return False
+    _require_ours(bottle_dir)
+    shutil.rmtree(bottle_dir)
+    return True
+
+
+def busy_ports(ports: Sequence[int] = (HOTREPL_PORT, CAPTURE_PORT)) -> list[int]:
+    """Return the capture ports that a program holds, such as a modded game that someone is playing."""
+    busy = []
+    for port in ports:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            probe.settimeout(1)
+            if probe.connect_ex(("127.0.0.1", port)) == 0:
+                busy.append(port)
+    return busy
+
+
+def launch_command(game: CaptureGame) -> tuple[str, ...]:
+    """Start the copy in a window of a fixed size and without sound."""
+    width, height = WINDOW
+    return (
+        str(CROSSOVER_START),
+        "--bottle",
+        BOTTLE,
+        "--dll",
+        "winhttp=n,b;winecoreaudio.drv=d",
+        "--wait-children",
+        "--workdir",
+        str(game.path),
+        str(game.path / "Erenshor.exe"),
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        str(width),
+        "-screen-height",
+        str(height),
+    )

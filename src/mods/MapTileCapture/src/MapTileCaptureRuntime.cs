@@ -32,6 +32,7 @@ internal sealed class MapTileCaptureRuntime
             return;
 
         _started = true;
+        Capture.CaptureCopy.Prepare();
         _server = new Server.CaptureWebSocketServer(_logger);
         _zones = new Capture.CaptureController(_server, _coroutineHost, _logger);
         _portraits = new Capture.PortraitController(_server, _coroutineHost, _logger);
@@ -61,6 +62,7 @@ internal sealed class MapTileCaptureRuntime
             return;
 
         _started = false;
+        Capture.CaptureCopy.Release();
         _views?.Dispose();
         _views = null;
         _zones?.Dispose();
