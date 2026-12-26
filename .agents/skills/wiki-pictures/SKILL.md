@@ -13,7 +13,7 @@ Zone pictures follow `src/mods/MapTileCapture/Landscapes.md`, and character and 
 
 1. After a game update or a change to the capture mod, run `uv run erenshor capture setup`.
 2. Run `uv run erenshor images articles status`. It lists each picture and what it needs.
-3. Run `uv run erenshor images articles capture <recipe>`. It starts the game, runs the recipe and closes the game. A recipe takes 1 to 3 minutes and up to 7 GB of memory. The game needs a visible window, so nobody can play Erenshor with mods meanwhile.
+3. Run `uv run erenshor images articles capture <recipe>`. It starts the game, runs the recipe and closes the game. A recipe takes 1 to 3 minutes and up to 7 GB of memory. The game needs a visible window, so nobody can play Erenshor with mods meanwhile. Before each start, check that no other game is open and that `memory_pressure -Q` reports at least 50 % free. Stop the game with `uv run erenshor capture stop` when less than 25 % is free. The copy has its own saves and never touches the ones of the installed game.
 4. Run `uv run erenshor images articles review` and look at every sheet. Check that the picture shows what the page's text says at that place, that windows are readable at 500 pixels width, and that nothing covers the subject.
 5. Ask for approval with `skill://question-cards`. Put the old and the new picture side by side.
 6. Run `uv run erenshor images articles approve --all`, commit `wiki/pictures/captures.json`, then run `uv run erenshor --dry-run images publish`. Its plan must list only the approved pictures. Publish with the same command without `--dry-run`.
