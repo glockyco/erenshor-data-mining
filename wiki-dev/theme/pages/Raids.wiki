@@ -1,0 +1,94 @@
+{{Page links|Unlock the planes|Get 15 raiders|Choose the classes|Your first raid|Boss order|The raid window|More about raids}}
+'''Raids''' are fights for 15 players: you and 14 [[Simulated Players|SimPlayers]] in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.
+
+== Unlock the planes ==
+Each plane has its own rune, which opens its portal in the Reliquary Hall. The [[Raid Unlocking Walkthrough]] lists every step to all four runes.
+{| class="wikitable"
+! Plane !! Rune !! God !! Regular enemies drop gear for
+|-
+| [[Soluna's Celestial Plane]] || {{ItemLink|Rune of the Celestial}} || [[Soluna]] || [[Paladin]], [[Reaver]]
+|-
+| [[Vitheo's Plane of Valor]] || {{ItemLink|Rune of Honor}} || [[Vitheo the Tactician]] || [[Stormcaller]], [[Windblade]]
+|-
+| [[Plane of the Willow]] || {{ItemLink|Rune of The Willow}} || [[Fernalla, Goddess of Nature]] || [[Bard]], [[Druid]]
+|-
+| [[Brax's Plane of Elements]] || {{ItemLink|Rune of Elements}} || [[Brax, God of Elements]] || [[Arcanist]]
+|}
+[[Sivakaya's Plane of Destruction]] isn't in the game yet, but you can already prepare its rune with the quests {{QuestLink|Repairing the Sivakayan Rune}} and {{QuestLink|Stop Sivakaya!}}.
+
+== Get 15 raiders ==
+# Found or join a [[Guild|guild]]. Members of Erenshor's Young can't raid.
+# Take SimPlayers into your party and give them gear, so that they like you. Then invite them to the guild. <code>/recruit</code> in a busy zone also finds members.
+# Tick '''A Team''' for your 14 raiders in the guild window.
+# Go to the Reliquary Hall and leave your party.
+# Click '''Call Raid''' in the guild window. Your guild comes to you, and the A Team fills the raid.
+To take a SimPlayer from another guild, invite them to come to the hall, target them and add them to an empty place.
+
+Your raid ends when you leave the planes and the hall. To raid in every zone, turn on '''Raid any zone''' in the [[Server Admin Panel]]. The game warns that some fights may not work correctly then. In a raid, enemies below level 40 give no experience.
+
+== Choose the classes ==
+Most players raid with 2 tanks, 3 healers and 10 damage dealers.
+{| class="wikitable"
+! Role !! How many !! Why
+|-
+| Tank || 2 [[Paladin|Paladins]] or [[Reaver|Reavers]] || One holds the boss, the other the extra enemies. A third helps at the start.
+|-
+| Healer || 3 [[Druid|Druids]], one in each party || Group heals only reach the healer's own party. A fourth helps at the start.
+|-
+| Damage || 10 of different classes || Two [[Windblade|Windblades]] slow the boss's attacks. One or two [[Arcanist|Arcanists]] put extra enemies to sleep. [[Bard|Bards]], [[Stormcaller|Stormcallers]] and others add auras and debuffs.
+|}
+Auras only work in their own party, and the same aura doesn't work twice there. [[Class Roles in the Planar March Raid]] explains each class and build.
+
+== Your first raid ==
+Start in [[Soluna's Celestial Plane]], because its regular enemies drop gear for your tanks. You don't need a raid full of finished gear. One strong party can carry the others through the first fights.
+
+* Put all [[Proficiencies|proficiency]] points of your tanks into Defense, and bring them to about 2,500 armor.
+* Pull one enemy at a time. When your raid can hold three, try the first boss.
+* When a boss is too hard, go to another plane. No plane has to be finished in one go.
+* Raise everyone's lowest resistance as you go on. [[Distributing Gear in the Planar March Raid#Resists|The gear guide]] says how much each stage needs and who gets which item.
+
+== Boss order ==
+Players fight the bosses roughly in this order and move between the planes. Within a row, start wherever you like.
+{| class="wikitable"
+! Stage !! Bosses
+|-
+| First || [[Tojokom]], [[Arbor]], [[Fernallan High Priest]]
+|-
+| Early || [[Animation of Grace]], [[Animation of Faith]], [[Khorso, Soluna's Advisor|Khorso]], [[Frost]] and [[Inferno]]
+|-
+| Middle || [[Warder of Ice]], [[Zenith]] and [[Nadir]], [[Warder of Flame]]
+|-
+| Late || [[Jinx]], [[Opus]], [[Chunk of Amarion]], [[Honsus]], [[Sprinkles]]
+|-
+| Before the gods || [[Elementalist Mizuki]], [[Xjeris]]
+|-
+| Gods || [[Soluna]], then [[Vitheo the Tactician|Vitheo]] or [[Fernalla, Goddess of Nature|Fernalla]], then [[Brax, God of Elements|Brax]]
+|}
+[[The Skald]] was added in patch 0.8. If you know where this boss fits, please add it.
+
+== The raid window ==
+The raid window replaces the party window. These controls decide most fights:
+{| class="wikitable"
+! Control !! What it does
+|-
+| '''Main tank''' || Each party has one. The others attack its target, and Paladins and Reavers taunt with it.
+|-
+| '''Party task''' || A party attacks its own target, helps another party or fights all extra enemies. At least one party has to stay on its own target.
+|-
+| '''Burn''' || Everyone switches to your target, except tanks who hold their party's own target. Click it again to stop.
+|-
+| '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells.
+|-
+| '''Battle rez''' || Your raid earns one for every 9,000 raid experience and holds up to three. When a raider dies, click the plus sign beside their name. At least one raider has to be alive.
+|-
+| '''Heal matrix''' || Sets for each healer at how much health they heal which raider.
+|-
+| '''Raid Loot Dist.''' || Gives an item to a raider who can use it.
+|-
+| '''Save / Load Raid''' || Keeps places, roles and heal settings. Loading doesn't call anyone to you.
+|}
+Bosses announce their strongest attacks in the chat. Open a second chat window that only shows '''Game and Battle Events''', so that you don't miss them. Raid chat is off at first, and you turn it on in the chat settings.
+
+== More about raids ==
+[[Raid Unlocking Walkthrough]] leads to the portals. [[Class Roles in the Planar March Raid]] explains classes and builds, and [[Distributing Gear in the Planar March Raid]] explains gear. Raid bosses drop {{ItemLink|Sivakrux|text=Sivakruxes}} and {{ItemLink|Planar Stone|text=Planar Stones}}, which improve the [[Item Quality|quality]] of your gear.
+[[Category:Guides]]
