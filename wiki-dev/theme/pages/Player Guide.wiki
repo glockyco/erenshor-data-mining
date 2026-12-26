@@ -2,49 +2,49 @@
 {{Lead|image=Erenshor Stowaway - Lighthouse at dusk.jpg|alt=The lighthouse and docks of Stowaway's Step at dusk|text='''Erenshor''' is a single-player game that plays like an online role-playing game. The other players in your world are simulated players, or [[Simulated Players|SimPlayers]], who are controlled by the computer. This guide takes you from your first character to the mainland.}}
 
 == Make a character ==
-Choose the class that sounds like the most fun. SimPlayers can fill every role you don't take yourself, so no choice is wrong.
+Choose the class that sounds like the most fun. SimPlayers can fill the other roles in your party.
 {| class="wikitable"
-! Class !! What you do !! Difficulty
+! Class !! Role !! Difficulty
 |-
-| style="white-space:nowrap" | [[File:Class-icon-arcanist.png|30px|link=Arcanist|alt=]] [[Arcanist]] || Deals high damage with spells from a distance and puts enemies to sleep. Can take few hits. || 4 of 5
+| style="white-space:nowrap" | [[File:Class-icon-arcanist.png|30px|link=Arcanist|alt=]] [[Arcanist]] || High spell damage from a distance, and crowd control. Dies quickly. || 4 of 5
 |-
-| style="white-space:nowrap" | [[File:Class-icon-bard.png|30px|link=Bard|alt=]] [[Bard]] || Makes the whole party stronger with songs, and also heals and fights. || 5 of 5
+| style="white-space:nowrap" | [[File:Class-icon-bard.png|30px|link=Bard|alt=]] [[Bard]] || Supports the party with songs. Can also heal or deal damage. || 5 of 5
 |-
-| style="white-space:nowrap" | [[File:Class-icon-druid.png|30px|link=Druid|alt=]] [[Druid]] || The best healer. Also has a pet and damaging spells. || 3 of 5
+| style="white-space:nowrap" | [[File:Class-icon-druid.png|30px|link=Druid|alt=]] [[Druid]] || The best healer. Also deals damage over time and has a pet. || 3 of 5
 |-
-| style="white-space:nowrap" | [[File:Class-icon-paladin.png|30px|link=Paladin|alt=]] [[Paladin]] || The safest tank: draws the enemies and takes their hits. Deals little damage. || 2 of 5
+| style="white-space:nowrap" | [[File:Class-icon-paladin.png|30px|link=Paladin|alt=]] [[Paladin]] || The safest [[Combat#Aggro|tank]]: holds aggro and survives the hits. Low damage. || 2 of 5
 |-
-| style="white-space:nowrap" | [[File:Class-icon-reaver.png|30px|link=Reaver|alt=]] [[Reaver]] || Tanks or deals damage, and switches between the two with stances. || 3 of 5
+| style="white-space:nowrap" | [[File:Class-icon-reaver.png|30px|link=Reaver|alt=]] [[Reaver]] || Melee damage or tank, depending on the stance. || 3 of 5
 |-
-| style="white-space:nowrap" | [[File:Class-icon-stormcaller.png|30px|link=Stormcaller|alt=]] [[Stormcaller]] || Deals high damage from a distance with a bow and lightning. || 4 of 5
+| style="white-space:nowrap" | [[File:Class-icon-stormcaller.png|30px|link=Stormcaller|alt=]] [[Stormcaller]] || High damage from a distance with a bow and lightning spells. || 4 of 5
 |-
-| style="white-space:nowrap" | [[File:Class-icon-windblade.png|30px|link=Windblade|alt=]] [[Windblade]] || Deals damage up close with two weapons and heals by it. || 1 of 5
+| style="white-space:nowrap" | [[File:Class-icon-windblade.png|30px|link=Windblade|alt=]] [[Windblade]] || Melee damage with two weapons. Its attacks can heal it. || 1 of 5
 |}
-The difficulty is the game's own rating. Players often recommend the Windblade for a first character. [[Classes]] compares them in more detail.
+The difficulty is the game's own rating. Players often recommend the Windblade for a first character. [[Classes]] has more details.
 
-The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. The island introduces the game in two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
+The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. It is an island with a tutorial of two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
 
 == Leave the docks ==
-Your ship lands at the docks of Stowaway's Step, and a locked gate separates them from the rest of the island. Walk with <code>W</code> <code>A</code> <code>S</code> <code>D</code>, and hold the right mouse button to turn. To talk to someone, click them and press <code>H</code> to greet them.
+You start at the docks of Stowaway's Step. A locked gate separates them from the rest of the island. Walk with <code>W</code> <code>A</code> <code>S</code> <code>D</code>, and hold the right mouse button to turn. To talk to someone, click them and press <code>H</code> to greet them.
 <div class="er-steps">
 {{Step|image=Guide conversation.png|alt=The Customs Guard's answer, with the word office in green|text=Greet the [[Customs Guard]] on the docks. His answer opens in a window, and he gives you a Dock Pass. When a word is green, you can click it to hear more. Many quests start this way, and <code>J</code> opens your quest log.}}
-{{Step|image=Guide inventory.png|alt=The inventory, with worn gear in the upper half and carried items in the lower half|text=Press <code>I</code> to open your inventory. Your first weapon, clothes and spells are in it. To wear something, click it to pick it up and then click its slot in the upper half. To eat, drink or read something, right-click it. Reading a spell scroll or skill book teaches you what is in it.}}
+{{Step|image=Guide inventory.png|alt=The inventory, with worn gear in the upper half and carried items in the lower half|text=Press <code>I</code> to open your inventory. It holds your first weapon and leggings, food and water, and the scrolls and books for your first spells and skills. Right-click an item to equip, eat, drink or read it. Reading a scroll or book teaches you the spell or skill. If the game says you aren't experienced enough, keep it until you reach its level.}}
 {{Step|image=Guide Wendyl.png|alt=Controller Wendyl with the trade window|text=Hand the Dock Pass to [[Controller Wendyl]] in the large building ahead. Click the pass in your inventory to pick it up, then click him. A small window opens, and you click '''Give Items'''.}}
-{{Step|image=Guide Slate.png|alt=Corporal Slate at the gate and his answer to the word registered|text=Go up the hill to [[Corporal Slate]] at the gate and click him. Press <code>Enter</code>, type <code>registered</code> and press <code>Enter</code> again. Click the green word ''problem'' in his answer, and he gives you the leave order for the light keeper.|see=Some characters only react to a word that isn't green. It is usually in your quest log or in what others told you.}}
-{{Step|image=Guide spellbook.png|alt=The Make Hotkey button in the spellbook and the hotbar below it, both marked|text=Before you walk to the lighthouse, put your spells on the hotbar, the row of slots at the bottom of the screen. Press <code>B</code> to open your spells and skills. Click a spell and then '''Make Hotkey'''. The spell now follows the mouse pointer. Click a slot to put it there. The number below the slot is its key.}}
-{{Step|image=A Brackish Croc Whelp screenshot.png|alt=A Brackish Croc Whelp on the path|text=On the way, practice on [[A Brackish Croc Whelp|a Brackish Croc Whelp]], which is level 1. Click it and press <code>Q</code> to attack, or press the key of a spell. After the fight, press <code>E</code> next to the body to take what it carried.|see=[[Combat]] shows which enemies to choose and how to rest.}}
-{{Step|image=Guide Kio.png|alt=Kio the Light Keeper outside the lighthouse|text=Hand the leave order to [[Kio the Light Keeper]] outside the lighthouse in the same way. He gives you the key to the gate. Click the gate to open it.}}
+{{Step|image=Guide Slate.png|alt=Corporal Slate at the gate and his answer to the word registered|text=Go up the hill to [[Corporal Slate]] at the gate and click him. Press <code>Enter</code>, type <code>registered</code> and press <code>Enter</code> again. Click the green word ''problem'' in his answer, and he gives you the leave order for the light keeper.|see=Sometimes you have to type a word that isn't shown in green. You usually find it in your quest log, or someone else mentions it.}}
+{{Step|image=Guide spellbook.png|alt=The Make Hotkey button in the spellbook and the hotbar below it, both marked|text=When you learn a spell or an active skill, it goes into a free slot on the hotbar, the row at the bottom of the screen. The number below the slot is its key. To add it to another slot, press <code>B</code>, click the spell or skill, then '''Make Hotkey''', then the slot.}}
+{{Step|image=A Brackish Croc Whelp screenshot.png|alt=A Brackish Croc Whelp on the path|text=On the way to the lighthouse, fight [[A Brackish Croc Whelp|a Brackish Croc Whelp]], a level 1 enemy. Click it, press <code>Q</code> to attack and use your spells and skills. When it is dead, press <code>E</code> next to the body to loot it.|see=[[Combat]] shows which enemies to choose and how to rest.}}
+{{Step|image=Guide Kio.png|alt=Kio the Light Keeper outside the lighthouse|text=Give the leave order to [[Kio the Light Keeper]] outside the lighthouse, as you did with the Dock Pass. He gives you the key to the gate. Click the gate to open it.}}
 </div>
 If you get stuck, [[Stowaway Registration]] and [[Kio's Papers]] show where everyone stands.
 
 == Explore the island ==
 {{Step|image=SimPlayers party.png|alt=Four SimPlayers stand side by side on a beach|text=Behind the gate, a road climbs to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
 
-The bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon, are easier with company. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite up to four SimPlayers. [[Simulated Players]] shows what to do with them.}}
-When you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. Click a well to make it yours. It costs one gold.
+The bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon, are easier with a party. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite up to four SimPlayers. [[Simulated Players]] shows how to equip and lead them.}}
+When you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. Click a well to use it. It costs one gold.
 
 == Reach the mainland ==
-The captain on the docks refuses to take you. A group of cultists has rowboats, and they take you along if you find out what happened to their missing friend. Bring a party.
+The captain at the docks won't take you to the mainland. A group of cultists has rowboats and will take you if you find out what happened to their missing friend. Bring a party.
 <div class="er-steps">
 {{Step|image=Guide Revan.png|alt=Revan Gavault among the cultists at the ritual|text=Talk to [[Revan Gavault]] at the ritual on the hill near Wickliff. His friend Wyland is in the Island Tomb, behind a door that needs the [[Ghostly Key]].}}
 {{Step|image=Erenshor Stowaway - Plaxitheris.jpg|alt=Plaxitheris on the northern cliffs|text=Get the mold for the key from [[Plaxitheris]], a level 7 boss on the northern cliffs. In the tomb, the bosses [[Woe]] and [[Mourning]] have the two halves of the old key. The spirits there sometimes drop {{ItemLink|Aetheria}}, and the [[Failed Cremation]] always has {{ItemLink|Coal}}.}}
@@ -55,15 +55,15 @@ The captain on the docks refuses to take you. A group of cultists has rowboats, 
 [[Whispers of Wyland]] and [[A Way To Erenshor]] show where everyone stands. From Hidden Hills, the road leads through [[Faerie's Brake]] to [[Port Azure]], the first city. [[Zones]] lists every place with its levels, and the [https://erenshor.compendiums.org/map interactive map] shows what is where.
 
 == Save and restore ==
-The game saves while you play. To stop, open the menu with <code>Esc</code> and choose '''Save & Disconnect'''.
+The game saves when you enter a zone and when you quit. To quit, press <code>Esc</code> and choose '''Save & Disconnect'''. If the game crashes, you lose what you did since you entered the zone.
 
-If you lose progress, choose an older save under '''Load Backup''' on the login screen. The game keeps one for each of the last 10 times you logged out. Loading one overwrites your current characters.
+The game keeps a save from each of the last 10 times you quit. If you lose progress, you can go back to one of them. On the login screen, open the list that says '''Load Most Recent Data''', choose a slot by its date, click '''Login''' and confirm. This replaces everything with the older save: all your characters, the SimPlayers, the guilds and the bank.
 
 == Read next ==
 <div class="er-tiles">
-{{Tile|image=Combat party fight.png|alt=A party fights a crocodile|name=[[Combat]]|text=Choose enemies, watch whom they attack, rest and run away.}}
+{{Tile|image=Combat party fight.png|alt=A party fights a crocodile|name=[[Combat]]|text=Choose enemies, handle aggro, rest and run away.}}
 {{Tile|image=SimPlayers invite.png|alt=The Group Builder|name=[[Simulated Players]]|text=Invite a party, give them gear and set their roles.}}
 {{Tile|image=ErenshorMap.jpg|alt=The map of Erenshor|name=[[Zones]]|text=Find the next place for your level.}}
 </div>
-[[Controls]] lists all keys, and [[Commands]] lists what you can type in the chat. [[Leveling]] shows how much experience each level takes, and [[Item Quality]] explains the sparkles on some items. With [[Crafting]], you make items at a [[forge]]. The [[Server Admin Panel]] on the login screen makes the game easier or harder, and [[Mods]] shows how to add mods.
+[[Controls]] lists all keys, and [[Commands]] lists what you can type in the chat. [[Leveling]] shows how much experience each level takes, and [[Item Quality]] explains the sparkles on some items. [[Crafting]] shows how to make items at a forge. In the [[Server Admin Panel]] on the login screen, you can make the game easier or harder and turn on a minimap. [[Mods]] shows how to add mods.
 [[Category:Guides]]

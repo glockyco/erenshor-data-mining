@@ -1,9 +1,9 @@
 {{Page links|Install your first mod|If a mod doesn't work|Where to find mods|Other ways to install mods|back=Player Guide}}
-'''Mods''' are made by players. They add things to the game, such as quest directions or automatic looting. '''Lunaris''' is a free mod loader made for Erenshor. It starts together with the game, and you turn mods on and off in its window.
+'''Mods''' are made by players and add features to the game, such as quest directions or automatic looting. To use them, you need a mod loader, such as '''Lunaris''', which is free and made for Erenshor. It starts when you start the game, and you turn mods on and off in its window.
 == Install your first mod ==
 <div class="er-steps">
 {{Step|text=In Steam, right-click Erenshor and choose '''Manage''', then '''Browse local files'''.|see=This opens the game folder, with <code>Erenshor.exe</code> in it.}}
-{{Step|text=Download <code>winhttp.dll</code> from the [https://github.com/MizukiBelhi/Lunaris/releases/tag/0.1.0 Lunaris page] and put it into the game folder, next to <code>Erenshor.exe</code>.|see=The file is under '''Assets'''. Your browser or antivirus program may warn you, because a mod loader changes how the game runs.}}
+{{Step|text=Download <code>winhttp.dll</code> from the [https://github.com/MizukiBelhi/Lunaris/releases/tag/0.1.0 Lunaris page] and put it into the game folder, next to <code>Erenshor.exe</code>.|see=The file is under '''Assets'''. Your browser or antivirus program may warn you about it, because a mod loader changes how the game runs.}}
 {{Step|image=Mods Lunaris icon.png|alt=The main menu with the Lunaris sun marked at the left edge|text=Start the game. Lunaris downloads the rest by itself, and a sun appears on the left side of the main menu. Close the game again.}}
 {{Step|text=Download a [[#Where to find mods|mod]]. Put its <code>.dll</code> file into the folder <code>plugins</code>, which Lunaris has created in the game folder. Then start the game.|see=If the mod is a <code>.zip</code> file, unpack it and put everything in it into <code>plugins</code>.}}
 {{Step|image=Mods Lunaris switch.png|alt=A mod in the Lunaris window with its switch marked|text=Click the sun, then the mod, and turn on its switch.|see=While you play, type <code>/lunaris plugins</code> to open this window.}}
@@ -21,7 +21,7 @@ To add another mod, repeat steps 4 and 5. To play without Lunaris again, delete 
 |-
 | No mod loads on Linux or Steam Deck || Add this to the launch options of the game in Steam: <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
 |-
-| Your character lost progress || On the login screen, choose an older save under '''Load Backup'''. The game keeps one for each of the last 10 times you logged out. Loading one overwrites your current characters.
+| Your character lost progress || Load an older save. [[Player Guide#Save and restore|Save and restore]] shows how.
 |}
 For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord] and attach the file <code>lunaris.log</code> from the game folder.
 
@@ -31,8 +31,8 @@ Most new mods are on [https://discord.gg/erenshor Discord], where each one has a
 
 The list under '''Available''' in the Lunaris window comes from the [https://erenshorvault.app Erenshor Vault], which closes on 30 December 2026.
 == Other ways to install mods ==
-Most mods run with Lunaris, including many that were made for BepInEx, an older mod loader. The author of Lunaris stopped working on it in November 2026, but it runs with version 0.8 of the game.
+Most mods run with Lunaris, including many that were made for BepInEx, an older mod loader. Lunaris has not been updated since November 2026, but it runs with version 0.8 of the game.
 
-If a mod doesn't work with Lunaris, [[Installing mods with BepInEx|install it with BepInEx]]. If you prefer a mod manager, a separate program that downloads mods and starts the game with them, use [[Installing mods with r2modman|r2modman]]. It also uses BepInEx. Lunaris and BepInEx don't work together, so choose one.
+If a mod doesn't work with Lunaris, [[Installing mods with BepInEx|install it with BepInEx]]. If you prefer a mod manager, a program that downloads mods and starts the game with them, use [[Installing mods with r2modman|r2modman]]. It also uses BepInEx. You can't use Lunaris and BepInEx at the same time.
 <div class="er-next">'''See also:''' [[History of mods]]</div>
 [[Category:Guides]]

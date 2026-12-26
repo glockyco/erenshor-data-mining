@@ -1,5 +1,5 @@
 {{Page links|Chat|Your party|Shouts|Whispers|SimPlayers|Your character|Settings|back=Player Guide}}
-Press <code>Enter</code> to open the chat, type a command and press <code>Enter</code> again. What you type without a command is said out loud, and characters near you can answer.
+Press <code>Enter</code> to open the chat, type a command and press <code>Enter</code> again. Text without a command is said out loud, and characters near you can answer.
 == Chat ==
 {| class="wikitable er-keys"
 ! Command !! What it does
@@ -16,34 +16,36 @@ Press <code>Enter</code> to open the chat, type a command and press <code>Enter<
 |-
 | <code>/ignore Name</code> || Stop whispers from a SimPlayer. Type it again to allow them. <code>/ignore</code> alone shows your list.
 |}
-The short forms change to the long ones while you type. To answer the last whisper, press <code>R</code>.
+To answer the last whisper, press <code>R</code>.
 == Your party ==
-Write <code>/party</code> and a message with one of these words. For example, <code>/party guard here please</code> works. You can also click most orders under Group Commands, or hold <code>Shift</code> and press <code>1</code> to <code>8</code> for the first eight buttons.
+Write <code>/party</code> and a message with one of these words, for example <code>/party guard here please</code>. Attack, pull, guard and follow are also buttons under Group Commands, and '''Flee!''' is the button for run. Hold <code>Shift</code> and press <code>1</code> to <code>8</code> for the first eight buttons.
 {| class="wikitable er-keys"
 ! Word !! Order
 |-
 | attack, atk, assist, fight, kill, inc || Attack your target
 |-
-| pull, go pull, go get || Pull your target
+| pull || Pull your target
 |-
-| stop, hold pulls, no pulls, hold on, oom, afk || Stop pulling
+| stop, hold pulls, no pulls, oom, afk || Stop pulling
 |-
-| guard, wait, stay, camp, here || Stay here
+| guard, camp, here || Stay here
+|-
+| wait, stay || Stay here and stop pulling
 |-
 | follow, come, go, move || Follow you
 |-
-| careful, cautious, no aggro, don't fight || Only fight what comes close
+| careful, cautious, no aggro || Only fight enemies that come close
 |-
 | aggressive, grind || Fight as usual again
 |-
 | run, escape, zone out, gtfo || Run to the zone exit
 |-
-| mana || Tell you their mana
+| mana || Say how much mana they have
 |-
-| loc, wru, where are you || Tell you where they are
+| loc, wru, where are you || Say their coordinates, if they are more than 10 meters away
 |}
 == Shouts ==
-SimPlayers in your zone react to some shouts. Write <code>/shout</code> and one of these.
+SimPlayers in your zone react to some shouts. Write <code>/shout</code> and one of these. LFG means "looking for group".
 {| class="wikitable er-keys"
 ! Shout !! What happens
 |-
@@ -63,12 +65,13 @@ SimPlayers in your zone react to some shouts. Write <code>/shout</code> and one 
 |-
 | hello, ding, goodnight || Some SimPlayers answer.
 |}
+SimPlayers who come wait next to you for about 20 seconds, so invite them quickly. If one says yes but doesn't come, they are in another party. You can still [[Simulated Players#Invite them|invite them yourself]].
 == Whispers ==
-A SimPlayer answers these wherever they are. Write <code>/w Name</code> and one of them.
+SimPlayers answer whispers from any zone. Write <code>/w Name</code> and one of these.
 {| class="wikitable er-keys"
 ! Whisper !! What happens
 |-
-| group, party, xp, help || Asks them to join your party. They come if they are at most 3 levels above you.
+| group, party, xp, help || Asks them to join your party. They come if they are at most 3 levels above you, even if they have to leave another party.
 |-
 | join my guild || Invites them to your guild
 |-
@@ -78,13 +81,13 @@ A SimPlayer answers these wherever they are. Write <code>/w Name</code> and one 
 |-
 | what level are you || They tell you their level.
 |-
-| what are you doing || They tell you what they are up to.
+| what are you doing || They tell you whether they are in a party.
 |-
-| where did you get ... || They tell you where a piece of their gear is from.
+| where did you get your helm || They tell you where that piece of gear is from. They have to be in your zone.
 |-
 | sorry || Apologizes, for example after you asked them to come and didn't invite them
 |}
-If you insult a SimPlayer, they block your whispers for about two minutes.
+If you swear at SimPlayers, they like you much less and block your whispers for about two minutes. You also get a warning from GM-Burgee. After three warnings, you go to jail without your party. You can turn off jail in the [[Server Admin Panel]].
 == SimPlayers ==
 The first four commands work on the SimPlayer you have targeted.
 {| class="wikitable er-keys"
@@ -114,7 +117,7 @@ The first four commands work on the SimPlayer you have targeted.
 |-
 | <code>/keyring</code> || Lists the keys on your keyring
 |-
-| <code>/explock</code> || Stops you from gaining experience until you type it again
+| <code>/explock</code> || Stops you and your party from gaining experience until you type it again
 |-
 | <code>/bkquest</code> || Unlocks quest [[Achievements]] for quests you have already finished
 |-
@@ -132,8 +135,6 @@ The first four commands work on the SimPlayer you have targeted.
 |-
 | <code>/saveloc</code> || Shows the folder with your saves
 |-
-| <code>/control</code> || Switches between the modern and the standard camera
-|-
-| <code>/gamepad</code> || Turns on gamepad controls, which are experimental
+| <code>/control</code> || Switches between the modern and the standard [[Controls#Change the controls|camera]] until you quit
 |}
 [[Category:Guides]]

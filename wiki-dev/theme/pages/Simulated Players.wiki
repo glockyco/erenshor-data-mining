@@ -1,75 +1,93 @@
-{{Page links|Invite them|Give them gear|Choose who does what|Fight together|More about SimPlayers|back=Player Guide}}
+{{Page links|Invite them|Give them gear|Give them roles|Fight together|More about SimPlayers|back=Player Guide}}
 {{Lead|image=SimPlayers party.png|alt=The SimPlayers Dancer, Behox, Aria and Cyndara stand side by side on a beach|text='''SimPlayers''' are the computer-controlled players in your world. Up to four of them can join your party.}}
 == Invite them ==
 {{Step|image=SimPlayers invite.png|alt=The Group Builder with a list of Druids and the Invite button marked|text=Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to open the Group Builder. Choose a class, click a name and then '''Invite'''. The SimPlayer travels to you and joins your party.
 
-The number next to each name is the level. SimPlayers with a red name are more than 3 levels above you and refuse.}}
+The number next to each name is their level. SimPlayers with a red name are more than 3 levels above you and refuse.}}
 == Give them gear ==
-{{Step|image=SimPlayers gear.png|alt=Behox's equipment with his weapon slot, an axe and Equip Item marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you and '''Give Items'''. You don't get the item back.
+{{Step|image=SimPlayers gear.png|alt=Behox's equipment with his weapon slot, an axe and Equip Item marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you. In the window that opens, click '''Give Items'''. They put it on right away and keep it. Items they can't use come back to you.
 
-They choose what to wear by themselves. To change it, right-click them and click a slot. Then click the item you want in it and '''Equip Item'''. If they should keep it on, open the '''Loadouts''' tab at the top of the window and tick '''No auto-upgrades for gear'''.
+To change what they wear, right-click them and click a slot. Then choose one of their items and click '''Equip Item'''.
 
-You can also [[#Blessing and ascending gear|bless their gear]].}}
-== Choose who does what ==
-{{Step|image=SimPlayers roles.png|alt=The Assign Roles window with one row for each role and a diamond for each party member|text=A good party has a Paladin or Reaver as the tank, a Druid to heal, an Arcanist for crowd control (CC), and two others. You are one of the five.
+SimPlayers also find gear while they're away from you, and may wear it instead of yours. To stop that, open the '''Loadouts''' tab at the top of the window and tick '''No auto-upgrades for gear'''.}}
+== Give them roles ==
+{{Step|image=SimPlayers roles.png|alt=The Assign Roles window with one row for each role and a diamond for each party member|text=A good party has a [[Combat#Aggro|tank]] (Paladin or Reaver), a healer (Druid), an Arcanist for crowd control (CC) and two damage dealers. You are one of the five.
 
-To give out the [[#Roles|roles]], click '''Roles''' under Group Commands, a window that appears when you have a party. In the row of a role, click the diamond under a name. The game sets the roles again when someone joins, so check them then.}}
+When you have a party, the Group Commands window appears. Click '''Roles''' there to set the [[#Roles|roles]]. In the row of a role, click the diamond under a name. The game sets the roles again when someone joins or leaves, so check them then.}}
 == Fight together ==
-{{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The SimPlayer with the Puller role brings it to you. '''Auto Pull''' brings one enemy after another.
+{{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The member with the Puller role brings it to the party. '''Auto Pull''' brings one enemy after another until you click it again.
 
-If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also [[Commands#Your party|type orders]] in the chat.}}
+If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also give [[Commands#Your party|orders in the chat]].}}
 == More about SimPlayers ==
 === Who comes when you invite them ===
-White names are within 3 levels of you, and grey names are more than 3 levels below. Both come, even if they were in another group. Nobody can come to Bellwain Island or the Prison.
+White names are within 3 levels of you, and grey names are more than 3 levels below. Both accept, even if they are in another party. Nobody can join you on Bellwain Island or in the Prison.
 
-To remove someone, select them and click '''Kick''' under Group Commands. SimPlayers who die get up by themselves right after the fight, as long as someone in the party is alive and nearby. Avoid kicking them before that, because they like you a little less for it. It only matters if you want them in your guild, and giving them four pieces of better gear makes up for it.
+In [[Port Azure]], your party spreads out and won't attack or pull until you click '''Follow''' or '''Guard'''.
+
+To remove someone, select them and click '''Kick''' under Group Commands. SimPlayers who die get up by themselves right after the fight, as long as someone in the party is alive and next to them. If you kick them while they're dead, they like you less and ignore your invites for about half a minute.
 === Friends and levels ===
-Select a SimPlayer in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>. Friends, and the SimPlayers under '''Peers''', gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes of playing at level 10 and more than two and a half hours at level 30. Those below your level can also gain a few levels at once when you start the game.
+Add SimPlayers as friends if you want them to keep up with your level. Select them in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>.
 
-In your party, everyone shares the experience. With one SimPlayer, each of you gets 75% of it, with two 55%, with three 45% and with four 35%. A SimPlayer who is 6 or more levels below the highest party member gets less. At 10 levels below, they get half of it.
+Your friends and the SimPlayers in the Group Builder's '''Peers''' list gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30. They only start to gain levels once you have left Stowaway's Step. Those below your level can also gain up to three levels each time you start the game.
+=== Shared experience ===
+Everyone in the party gets the same share of the experience for a kill. Quest experience isn't split.
+{| class="wikitable"
+! Party size, including you !! Experience per kill for each member
+|-
+| 1 || 100%
+|-
+| 2 || 75%
+|-
+| 3 || 55%
+|-
+| 4 || 45%
+|-
+| 5 || 35%
+|}
+A SimPlayer who is 6 or more levels below the highest party member gets less, also from quests. At 10 levels below, they get half.
 === Roles ===
 {| class="wikitable"
 ! Role !! What it does
 |-
-| Main Tank || Keeps the enemies' attention
+| Main Tank || Holds [[Combat#Aggro|aggro]]
 |-
 | Main Assist || Everyone attacks this member's target
 |-
-| Healing || Heals the party. The '''Healing''' tab sets at how much health they start healing.
+| Healing || Heals the party. The '''Healing''' tab sets at how much health each healer starts.
 |-
-| Crowd Control || Keeps extra enemies out of the fight by stunning, rooting or mesmerizing them
+| Crowd Control || Stuns extra enemies or puts them to sleep. While anyone has this role, SimPlayers don't use area attacks.
 |-
-| Puller || Brings enemies to you
+| Puller || Brings enemies to the main tank. If the puller is also the main tank, they bring them to you.
 |}
-A Reaver can tank or deal damage. As the main tank, they use a stance that draws enemies. In every other role, they use [[Stance: Aggressive]], which adds 40% physical damage. If you want your Reaver to deal damage, make someone else the main tank.
+The game makes a Paladin the main tank by itself, but a Reaver only if their Agility [[Proficiencies|proficiency]] is higher than their Strength. Otherwise, set the role yourself if you want a Reaver to tank. As the main tank, Reavers use {{AbilityLink|Stance: Taunting}} and, from level 30, {{AbilityLink|Stance: Hateful}}. If another member is the main tank, they use {{AbilityLink|Stance: Aggressive}} and deal much more damage. At level 35, give them the book for {{AbilityLink|Stance: Expert}}, and they use that instead.
 === Pulling settings ===
-Click '''Roles''', then the '''Pulling''' tab, to decide which enemies the puller takes with '''Auto Pull'''. The puller waits until the party has the mana you set.
+Click '''Roles''', then the '''Pulling''' tab, to set which enemies the puller takes with '''Auto Pull'''. If you have an enemy targeted, the puller takes that one, even if it is outside the level and distance limits. Before each pull, the puller waits until everyone with the Healing role has the mana you set.
 
-The level limits count from the puller's level, not from yours. The lower limit itself doesn't count, so with -3 the puller takes enemies up to 2 levels below them.
+The level limits count from the puller's level, not from yours. The lower limit itself isn't included: with -3, the puller takes enemies at most 2 levels below them.
 
-The distance is measured in a straight line, so an enemy behind a wall counts as near. One unit is about one meter.
+The distance is in meters and measured in a straight line. Of the enemies within it, the puller takes the one with the shortest path first.
 === Blessing and ascending gear ===
-SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear, as you can.
+SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear too.
 
-To bless an item, trade the SimPlayer a {{ItemLink|Sivakrux}} and go together to the [[Braxonian Flame Well]] in [[Fallen Braxonia]] or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]]. Right-click the SimPlayer there, click the item's slot and then '''Upgrade Item'''. It works 40% of the time with one Sivakrux, 80% with two and always with three. If it fails, the Sivakruxes are gone, but the item stays.
+To bless an item, trade the SimPlayer a {{ItemLink|Sivakrux}} and go together to the [[Braxonian Flame Well]] in [[Fallen Braxonia]] or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]]. Right-click the SimPlayer there, click the item's slot and then '''Upgrade Item'''. The chance is 40% with one Sivakrux, 80% with two and 100% with three. If it fails, you lose the Sivakruxes but not the item.
 
 To ascend a Blessed item, trade them a {{ItemLink|Planar Stone}} and do the same at any [[forge]]. This always works. Auras can't be upgraded.
 
-SimPlayers above level 12 also find Sivakruxes and Planar Stones on their own while they're away from you, and you can use those too. This is slow: about one Sivakrux in 150 hours and one Planar Stone in 700. These are real-world hours, and they also count while the game is closed.
+SimPlayers above level 12 also find Sivakruxes and Planar Stones while they're away from you. You can use those to upgrade their gear, but you can't take them. They find about one Sivakrux in 150 hours and one Planar Stone in 700. These are real-world hours, and they also count while the game is closed.
 === What they learn and use ===
-SimPlayers learn most spells and skills by themselves when they reach the level. Some they only learn from you. The scroll then says "SimPlayers DO NOT automatically learn this spell!" The skill books for level 35 work the same way. Trade them the scroll or book.
+SimPlayers learn almost all spells and skills by themselves when they reach the level. For most level 35 ones, they need the scroll or book from you. It then says that SimPlayers "DO NOT automatically learn" it. Trade it to them once they are level 35. If they can't learn it, they hand it back.
 
-They also use the effects of items they carry, even when they don't wear them. With an {{ItemLink|Infused Bracelet}} and a {{ItemLink|Seaslimed Bracelet}}, they give themselves the effects of food and water. An {{ItemLink|Amulet of Birdsong}} gives the party {{AbilityLink|Spirit of the Flock}}, and a {{ItemLink|Warhound Collar}} or {{ItemLink|Malaroth Tag}} calls a pet.
+They also use some items without wearing them. With an {{ItemLink|Infused Bracelet}} and a {{ItemLink|Seaslimed Bracelet}}, they get the effects of food and water. An {{ItemLink|Amulet of Birdsong}} gives the party {{AbilityLink|Spirit of the Flock}}, and a {{ItemLink|Malaroth Tag}} summons a pet.
 === Faster respawns ===
-Enemies come back sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
+Enemies [[Enemy mechanics#Respawn timers|respawn]] sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
 === Your guild ===
-If you lead a [[Guild|guild]], you can invite SimPlayers to it. They join once they like you enough. Every enemy you kill together helps a little, and every gear upgrade you give them helps more. Friends and SimPlayers without a guild join sooner.
+If you lead a [[Guild|guild]], you can invite SimPlayers once they like you enough. Every enemy you kill together helps a little. A gear upgrade you give them counts as much as about 33 kills. Friends and Peers join sooner, and so do SimPlayers without a guild.
 === Playing several characters ===
-Each of your characters has their own friends and can have their own party and guild. They all meet the same SimPlayers, who keep their level and gear.
+All your characters meet the same SimPlayers, who keep their level and gear. Each character has their own friends and can have their own guild. Your party breaks up when you log out.
 
-A SimPlayer can only be in one guild, and only be friends with one of your characters. If you add them as a friend with a second character, the first one loses them as a friend.
+A SimPlayer can only be friends with one of your characters. If you add them as a friend with a second character, the first one loses them as a friend.
 
-Your characters can also be in the same guild. Log in with the second character, whisper a SimPlayer from the guild and ask to join.
+To bring a second character into your guild, log in with them, whisper a SimPlayer from the guild and ask to join.
 === Names ===
 <div class="mw-collapsible mw-collapsed">Twelve SimPlayers are the same in every game.
 <div class="mw-collapsible-content">
@@ -129,151 +147,7 @@ Your characters can also be in the same guild. Log in with the second character,
 </div></div>
 The members of the guild Friend's Club are also the same in every game. They start at level 21 to 27, never join your party and decline your friend requests.
 
-<div class="mw-collapsible mw-collapsed">Everyone else gets a random class and personality in each game, and a name from this list.
+<div class="mw-collapsible mw-collapsed">Everyone else gets a random class and personality in each game, and one of these 250 names.
 <div class="mw-collapsible-content">
-{| class="wikitable"
-|-
-|Aethaya
-|Aiyamon
-|Amara
-|Aria
-|Ariadne
-|Aric
-|Arty
-|Astra
-|Astraea
-|Astrid
-|-
-|Athena
-|Axle
-|Bjorn
-|Blake
-|Blanche
-|Calista
-|Cedric
-|Celestia
-|Celestine
-|Cerys
-|-
-|Cillian
-|Cyrus
-|Dagler
-|Daie
-|Darian
-|Delrathi
-|Devlin
-|Dimitri
-|Drakkal
-|Draven
-|-
-|Eamon
-|Eiri
-|Eirlys
-|Elara
-|Elden
-|Elfwind
-|Elowen
-|Elysia
-|Elysiana
-|Ember
-|-
-|Embera
-|Eowyn
-|Erick
-|Evaleigh
-|Evelia
-|Fabio
-|Finley
-|Fiora
-|Fiorana
-|Freesia
-|-
-|Freya
-|Fugs
-|Furrow
-|Garret
-|Gordo
-|Harold
-|Iliad
-|Kael
-|Kiee
-|Killstreat
-|-
-|Kira
-|Kirana
-|Kitten
-|Landon
-|Larson
-|Leif
-|Livia
-|Lubber
-|Lumi
-|Lumina
-|-
-|Lunastra
-|Lyra
-|Lyrica
-|Maven
-|Mavena
-|Mirage
-|Mirana
-|Misora
-|Naida
-|Neiro
-|-
-|Nerys
-|Nolan
-|Nova
-|Novara
-|Nymeria
-|Nyxe
-|Odessa
-|Orla
-|Osric
-|Paco
-|-
-|Paula
-|Pleesosaur
-|Poppen
-|Preiam
-|Quince
-|Ravenna
-|Revian
-|Reynold
-|Rhys
-|Ronan
-|-
-|Ruluvian
-|Rylan
-|Selena
-|Selene
-|Seraphina
-|Seren
-|Serenity
-|Silas
-|Slane
-|Solara
-|-
-|Sylva
-|Thalia
-|Thane
-|Thora
-|Thordin
-|Tobias
-|Torin
-|Urchan
-|Vaelora
-|Valkyrie
-|-
-|Vallen
-|Vanya
-|Velus
-|Vesper
-|Vesta
-|Viktor
-|Vivio
-|Zara
-|Zarina
-|Zephyra
-|}
+Aethaya, Aiyamon, Aldric, Amara, Archavio, Aria, Ariadne, Aric, Arty, Astra, Astraea, Astrid, Athena, Avelinee, Axle, Balk, Beerbones, Benth, Birdie, Bjorn, Blake, Blanche, Boiii, Brasken, Brindleya, Brixa, Brogg, Buckleup, Bumknee, Bunionette, Burlap, Calista, Cedric, Celestia, Celestine, Cerys, Cillian, Cinderel, Clodd, Coffee, Coralcolors, Crissa, Crumb, Crumpetta, Cyrus, Dagler, Daie, Darian, Delrathi, Dervishgirl, Devlin, Dimitri, Dizzyprincess, Doddle, Doggymom, Dornic, Dovet, Drakkal, Draven, Dreggick, Dullin, Dumplina, Eamon, Eiri, Eirlys, Elara, Elden, Elfwind, Elowen, Elysia, Elysiana, Ember, Embera, Emilian, Eowyn, Erick, Erinsure, Evaleigh, Evelia, Fabio, Farrowick, Finley, Fiora, Fiorana, Flechard, Freesia, Freya, Freyja, Froglog, Fugs, Furrow, Furytail, Garret, Goldengurl, Gordo, Grimm, Grubwick, Gruella, Gubbin, Hahlala, Hallowyn, Harold, Haskel, Hobbler, Holl, Hoopdunk, Hurn, Idris, Iliad, Infernus, Kael, Kessa, Kett, Kiee, Killstreat, Kira, Kirana, Kitten, Kittypaws, Krel, Landon, Larpenstina, Larson, Lazaro, Lazydays, Leario, Leif, Livia, Lollerskater, Lubber, Lucien, Lumi, Lumina, Lunastra, Lyra, Lyrica, Malabetha, Manners, Maven, Mavena, Maximus, Mildew, Mirage, Mirana, Misora, Mopsy, Mossenna, Muck, Mudrick, Naida, Neiro, Nerys, Nettles, Nolan, Norl, Nova, Novara, Nymeria, Nyxe, Odessa, Oreeoh, Orel, Orla, Osric, Paula, Pella, Percival, Pibbs, Picky, Pitchcatch, Pleesosaur, Plow, Polynio, Popcorntoots, Poppen, Porr, Preiam, Puddlejump, Quern, Quince, Quincesoft, Rasklo, Ravenna, Revian, Reynold, Rhys, Riddlemaker, Rilla, Rindle, Ronan, Rosegarden, Ruluvian, Rylan, Scrag, Sedge, Selena, Selene, Seraphima, Seraphina, Seren, Serenity, Silas, Skippern, Slane, Slopford, Smudgey, Snerl, Solara, Solaria, Soot, Sowme, Spatch, Spaxea, Sylva, Tallow, Teecup, Tetcher, Thadd, Thalia, Thane, Thora, Thordin, Tobias, Tolliver, Torin, Urchan, Vaelora, Valkyrie, Vallen, Vanya, Varr, Vaska, Velus, Vesper, Vesta, Viktor, Virai, Vivio, Vorn, Vortexius, Wern, Wheezy, Wimbert, Wrenna, Wrix, Yarri, Zara, Zarina, Zephyra, Zephyrion
 </div></div>

@@ -1,7 +1,7 @@
 {{Page links|Install a mod|If a mod doesn't work|back=Mods}}
 r2modman is a mod manager, a free program that downloads mods from [https://thunderstore.io/c/erenshor/ Thunderstore] and starts the game with them. Many mods there are outdated. Newer ones are often only on Discord and run with [[Mods|Lunaris]].
 
-r2modman uses BepInEx to load the mods. Use either BepInEx or Lunaris, because they don't work together.
+r2modman uses the mod loader BepInEx, which doesn't work together with Lunaris.
 == Install a mod ==
 <div class="er-steps">
 {{Step|image=Mods 1 choose the game.png|alt=r2modman with Erenshor in the search box and Select game marked|text=Download [https://github.com/ebkr/r2modmanPlus/releases/latest r2modman], the <code>.exe</code> file without "Setup" in its name, and start it.
@@ -9,7 +9,7 @@ r2modman uses BepInEx to load the mods. Use either BepInEx or Lunaris, because t
 Search for Erenshor, move the mouse over its picture and click '''Select game'''. On the next screen, click '''Select'''.}}
 {{Step|image=Mods 2 find a mod.png|alt=The mod list with Online and the search box marked|text=Click '''Online''' and search for a mod.|see=If your mod isn't in the list, see [[Mods]].}}
 {{Step|image=Mods 3 download.png|alt=The description of a mod with the Download button marked|text=Click the mod, then '''Download'''. In the window that opens, click '''Download with dependencies'''.}}
-{{Step|image=Mods 4 config editor.png|alt=The config editor with Edit config marked|text=You only do steps 4 and 5 once. Click '''Config editor''', then '''BepInEx\config\BepInEx.cfg''', then '''Edit config'''.}}
+{{Step|image=Mods 4 config editor.png|alt=The config editor with Edit config marked|text=Do steps 4 and 5 only once. Click '''Config editor''', then '''BepInEx\config\BepInEx.cfg''', then '''Edit config'''.}}
 {{Step|image=Mods 5 setting.png|alt=HideManagerGameObject set to true|text=Scroll to '''HideManagerGameObject''' and choose '''true'''. Click '''Save''' at the top.|see=Without this setting, the game stops many mods right after it starts. You can ignore the warning above it.}}
 {{Step|image=Mods 6 start.png|alt=The installed mods with Start modded marked|text=Click '''Start modded'''.|see=A window with text opens beside the game. Leave it open.}}
 </div>
@@ -24,7 +24,7 @@ To add another mod, repeat steps 2, 3 and 6. To play without mods, start the gam
 |-
 | The game doesn't start || Turn off all mods, then turn them on again one at a time.
 |-
-| Your character lost progress || On the login screen, choose an older save under '''Load Backup'''. The game keeps one for each of the last 10 times you logged out. Loading one overwrites your current characters.
+| Your character lost progress || Load an older save. [[Player Guide#Save and restore|Save and restore]] shows how.
 |}
 For help, ask in '''#modding-chat''' on [https://discord.gg/erenshor Discord] and attach the file <code>LogOutput.log</code>. To find it, click '''Settings''' in r2modman, then '''Browse''' next to the profile folder, and open the folder <code>BepInEx</code>.
 [[Category:Guides]]

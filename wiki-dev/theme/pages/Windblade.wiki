@@ -19,7 +19,7 @@ You can also support the party. {{AbilityLink|Expose Weakness}} lowers an enemy'
 
 == Fight from behind ==
 {{Step|image=Windblade backstab.png|alt=A Windblade strikes an enemy from behind|text=
-{{AbilityLink|Backstab}} only works from behind. Let the [[Combat#Watch who it attacks|tank]] get [[Combat#Threat|aggro]], walk behind the enemy and press <code>Q</code> to attack. Then use Backstab whenever it is ready.
+{{AbilityLink|Backstab}} only works from behind. Let the [[Combat#Aggro|tank]] get [[Combat#Threat|aggro]], walk behind the enemy and press <code>Q</code> to attack. Then use Backstab whenever it is ready.
 
 {{AbilityLink|Kick}} and {{AbilityLink|Priel Strike}} [[Combat#Interrupted spells|interrupt]] spells.}}
 Keep {{AbilityLink|Vitheo's Sight}} active. It lets your attacks ignore part of the enemy's armor. {{AbilityLink|Vithean Breeze}} stuns your target and the enemies around it for a moment.

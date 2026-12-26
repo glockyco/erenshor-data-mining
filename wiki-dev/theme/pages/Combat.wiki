@@ -1,55 +1,61 @@
-{{Page links|back=Player Guide|Choose an enemy|Attack|Watch who it attacks|Rest|Run away|More about combat}}
-{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' starts when you attack an enemy or one notices you. You swing your weapon, use spells and skills, and rest afterwards to get your health and mana back.}}
+{{Page links|back=Player Guide|Choose an enemy|Attack|Aggro|Rest|Run away|More about combat}}
+{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' starts when you attack an enemy or an enemy attacks you. You fight with auto attacks, spells and skills, and rest between fights to get your health and mana back.}}
 
 == Choose an enemy ==
 {{Step|image=Combat green ring.png|alt=A green ring around a beetle|text=
-Click an enemy to target it. The color of the ring around it compares its level with yours.
+Click an enemy to target it. The color of the ring at its feet compares its level with yours.
 
-Start with blue and white enemies, which are at your level or a little below it. A yellow enemy is 1 or 2 levels higher and makes a hard fight. Leave orange, red and pink ones to a strong party. Green ones, like the beetle in the picture, are easy but give no experience.
+Start with white enemies, which are your level, and blue ones, which are 1 or 2 levels below you. Mint enemies are easier still. Yellow enemies are 1 or 2 levels above you and hit harder. For orange, red and pink ones, you need a strong party. Green enemies, like this beetle, are at least 5 levels below you and give no experience.
 
-To find out what an enemy thinks of you, press <code>C</code> and read the chat. [[Consider]] explains the messages and all colors.}}
+Press <code>C</code> to [[Consider|consider]] your target. The chat then tells you how strong it is and whether it is hostile.}}
 
 == Attack ==
 {{Step|image=Combat hotbar.png|alt=The hotbar at the bottom of the screen, marked, and a skeleton as the target|text=
-Your spells and skills are on the hotbar, on the keys <code>1</code> to <code>0</code>. Most attack spells reach 30 meters, so you can cast them from a distance. Stand still while you cast, because moving or jumping stops the spell. Being hit doesn't.
+Use the spells and skills on your hotbar with <code>1</code> to <code>0</code>. Damage spells have a range of 30 meters. Stand still while you cast, because moving or jumping [[#Interrupted spells|interrupts]] the spell. Taking damage doesn't.
 
-To use your weapon, walk up to the enemy and press <code>Q</code>. Your character then keeps swinging by itself until you press it again.}}
+Press <code>Q</code> to start auto attacks. With a melee weapon, you have to stand next to the enemy. Bows and wands also hit from a distance. You keep attacking until the enemy dies, you sit down or you press <code>Q</code> again.}}
 
-== Watch who it attacks ==
+== Aggro ==
 {{Step|image=Combat target window.png|alt=The target window says that Old Brackey is targeting Behox|text=
-The window at the top shows your target's health and, below its name, whom it attacks. A list of all enemies in the fight is further right.
+An enemy attacks the party member who has generated the most [[#Threat|threat]], mostly through damage. That member has aggro. The target window at the top of the screen shows who has it, below the enemy's name.
 
-An enemy attacks whoever draws the most [[#Threat|threat]], mostly by hurting it. In a party, that should be the tank, a Paladin or Reaver who can take the hits. If the enemy turns to you, stop attacking until the tank has it back.
+In a party, the tank should have aggro. The tank is a [[Paladin]] or [[Reaver]] with enough armor and health to take the hits. If an enemy turns to you, stop attacking until the tank has aggro again.
 
-If you fight alone, you take every hit. Choose an enemy that stands alone, or [[Simulated Players#Invite them|invite SimPlayers]] to help you.}}
+If you fight alone, choose enemies that stand apart from others, or [[Simulated Players#Invite them|invite SimPlayers]].}}
 
 == Rest ==
-After a fight, stop attacking and casting. 8 seconds later, the chat says "You settle into a meditative state", and your health and mana come back quickly, 50 times as fast as in a fight. You don't have to sit down for it.
+Stop attacking and casting after a fight. After 8 seconds, the chat says "You settle into a meditative state", and your health and mana regenerate 50 times as fast as during a fight. You don't have to sit down.
 
-You can also rest during a fight if the tank has the enemy. Sit down with <code>X</code>, and your health and mana come back about half as fast as after a fight. You stop attacking while you sit.
+This also works while your party is still fighting, as long as nothing attacks you. If you can't wait 8 seconds, sit down with <code>X</code>. You then regenerate at about half that speed right away. Sitting down stops your auto attacks.
+
+Reavers don't regenerate health in a [[Reaver#Choose a stance|stance]], so leave the stance before you rest.
 
 == Run away ==
 {{Step|image=Combat flee.png|alt=The Group Commands with Flee! marked|text=
-Run early, because most enemies follow you through the whole zone. They don't follow you into the next one, so head for the nearest zone exit. The [https://erenshor.compendiums.org/map interactive map] shows where the exits are. If you have a party, click '''Flee!''' under Group Commands, and they run too.
+Most enemies chase you through the whole zone, but not into the next one. Run to the nearest zone exit before your health gets low. The [https://erenshor.compendiums.org/map interactive map] shows all exits. If you have a party, click '''Flee!''' under Group Commands, and your SimPlayers run to the exit too. When you're safe, click '''Follow''' to gather them.
 
-If you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used.}}
+If you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. You only lose experience if you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]].}}
 
 == More about combat ==
 [[Stats]] explains damage, critical hits, armor and resistance. [[Enemy mechanics]] explains why enemies above your level hit so hard.
 
 === Interrupted spells ===
-Spells that take a second or less to cast can't be interrupted. A longer one stops when you move, jump or get stunned.
+Moving, jumping and stuns interrupt your spells. Turning doesn't. You can move while you play Bard songs and while you cast the Paladin's taunts, such as {{AbilityLink|Lunar Madness}}, or the Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}.
+
+You can interrupt enemies too, with stuns or with skills such as {{AbilityLink|Kick}}.
 
 === When enemies attack first ===
-An enemy that dislikes you attacks when you come close and it can see you. It leaves you alone if you are more than 5 levels above it, or if you are invisible. A few enemies ignore these rules.
+A hostile enemy attacks when you come close and it can see you. Most ignore you if you are more than 5 levels above them.
 
-Its friends nearby join the fight if they can see it. Look for an enemy that stands alone.
+Most bosses and at least one in five other enemies can see you while you are invisible. Consider an enemy to check. If it can't see you, the chat says that it is "UNAWARE of your presence".
+
+When you fight an enemy, its allies nearby join in if they can see it. They are usually enemies of the same kind.
 
 === Enemies that flee ===
-An enemy without friends nearby runs away when it has less than 12% health. Bosses and undead keep fighting. You can turn this off before you load your character, in the [[Server Admin Panel]].
+Enemies without allies nearby run away when they have less than 12% health. Undead and most bosses never do. You can turn fleeing off in the [[Server Admin Panel]] on the login screen.
 
 === Threat ===
-Threat decides whom an enemy attacks. Every hit and every harmful spell adds some, and more damage adds more. The same damage counts differently for each class, so an Arcanist draws an enemy sooner than a Windblade. Healing draws no threat.
+Damage and harmful spells generate threat. Healing generates none. The same damage generates more threat from some classes than from others.
 {| class="wikitable"
 ! Class !! Threat
 |-
@@ -61,5 +67,5 @@ Threat decides whom an enemy attacks. Every hit and every harmful spell adds som
 |-
 | [[Stormcaller]], [[Windblade]] || 80%
 |}
-A Reaver in {{AbilityLink|Stance: Hateful}} draws 15 times as much.
+Reavers generate 15 times as much in {{AbilityLink|Stance: Taunting}} and {{AbilityLink|Stance: Hateful}}.
 <div class="er-next">'''See also:''' [[Controls]], [[Commands]], [[Simulated Players]], [[Haste]], [[Resonance]]</div>

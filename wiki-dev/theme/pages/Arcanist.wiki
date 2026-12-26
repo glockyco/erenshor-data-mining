@@ -11,7 +11,7 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Arcanists deal high damage from the first levels, even without good gear. Their damage also generates 60% more [[Combat#Threat|threat]] than the same damage from a [[Druid]] or [[Bard]], so let the [[Combat#Watch who it attacks|tank]] get aggro before you attack.
+Arcanists deal high damage from the first levels, even without good gear. Their damage also generates 60% more [[Combat#Threat|threat]] than the same damage from a [[Druid]] or [[Bard]], so let the [[Combat#Aggro|tank]] get aggro before you attack.
 
 At level 12, you learn {{AbilityLink|Meditative Trance}}, which restores 70% of your mana, and {{AbilityLink|Arcane Recovery}}, which returns part of a spell's mana cost when it [[Resonance|resonates]]. {{AbilityLink|Hardened Skin}} and later shield spells absorb damage if you get aggro.
 
