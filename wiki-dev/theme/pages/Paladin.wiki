@@ -6,49 +6,50 @@
 |primary_stats=[[Stats|Strength]], [[Stats|Endurance]], [[Stats|Agility]]
 |secondary_stats=[[Stats|Dexterity]]
 }}
-'''Paladins''' are the safest tanks in Erenshor. They wear heavy armor, draw enemies to themselves and block with a shield, supported by the magic of [[The Solunarian Brotherhood]]. In return, they deal less damage than other fighters. The game rates their difficulty 2 out of 5.
+'''Paladins''' are the safest tanks in Erenshor. They wear heavy armor, block with a shield and taunt enemies, but deal less damage than other melee classes. Their magic comes from [[The Solunarian Brotherhood]]. The game rates their difficulty 2 out of 5.
 
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-A Paladin is steady from the start, but fights take a while. That is normal for the class, so bring a party that deals the damage. You learn [[Double Attack]] at level 6 and your first {{AbilityLink|Block}} at level 8. From level 13, {{AbilityLink|Celestial Pull}} draws all enemies around you at once. In raids, a Paladin is usually the main tank.
+Paladins survive well from the first levels, but their fights take longer, so bring damage dealers in your party. You learn [[Double Attack]] at level 6, {{AbilityLink|Block}} at level 8 and {{AbilityLink|Celestial Pull}}, which taunts all enemies around you, at level 13. In [[Raids|raids]], a Paladin is usually the main tank.
 
-You also help the party in ways that a damage number doesn't show. {{AbilityLink|Theft of Vigor}} makes an enemy attack more slowly and you faster. {{AbilityLink|Glare of Soluna}} makes its attacks weaker. {{AbilityLink|Spectrum}} and {{AbilityLink|Solar Winds}} lower its resistance to everyone's spells. {{AbilityLink|stablekey=spell:pal - sunburst}} stuns all enemies around you. Your [[Auras|auras]], from {{ItemLink|Dawn's Light}} to {{ItemLink|Nova}}, make the whole party tougher.
+Your [[Status Effects|debuffs]] help the whole party. {{AbilityLink|Theft of Vigor}} slows an enemy's attacks and speeds up yours. {{AbilityLink|Glare of Soluna}} weakens its attacks. {{AbilityLink|Spectrum}} and {{AbilityLink|Solar Winds}} lower all its resistances. {{AbilityLink|stablekey=spell:pal - sunburst}} stuns all enemies around you. Paladin [[Auras|auras]], from {{ItemLink|Dawn's Light}} to {{ItemLink|Nova}}, raise the party's health, Strength, Endurance and resistances.
 
-Your healing spells help between fights. They can't replace a [[Druid]] in a party.
+Your healing spells help between fights, but they can't replace a [[Druid]] in a party.
 {{Clear}}
+
 == Tank ==
 {{Step|image=Paladin tank.png|alt=A Paladin with a shield holds an enemy|text=
-Start every fight with a taunt, a spell that makes the enemy attack you. {{AbilityLink|Lunar Madness}} is the first, and stronger ones follow at levels 15, 25 and 35. For several enemies, use {{AbilityLink|Celestial Pull}}. Everything else you do also draws more than twice as much [[Combat#Threat|threat]] as the same action by most classes.
+Start every fight with a taunt, a spell that generates a lot of [[Combat#Threat|threat]]. The first is {{AbilityLink|Lunar Madness}}, and you get stronger ones at levels 15, 25 and 35. Use {{AbilityLink|Celestial Pull}} for groups. Your attacks and spells also generate more than twice the normal threat.
 
-Always carry a shield. You need one to block, and it makes your armor count for 44% more. {{AbilityLink|Shield Bash}} can also trigger the effect of your shield.}}
-Target the enemy that hits you hardest, because you block your own target much more often than other enemies. With only the first rank of Block, you block nobody else. You can't block an enemy behind you, so back up until all of them are in front.
+Always use a shield. It raises your chance to block and increases your armor by 44%. Some shields have a special effect, which {{AbilityLink|Shield Bash}} and [[Block|blocking]] can trigger.}}
+Target the enemy that hits hardest. You block your target much more often than other enemies, and with only the first rank of Block, you block nobody else. You can't block enemies behind you, so keep all of them in front.
 
 == Deal damage ==
 {{Step|image=Paladin two-handed.png|alt=A Paladin strikes with a two-handed weapon|text=
-Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and {{AbilityLink|Celestial Smite}}, and your normal attacks gain more from Strength.
+Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and {{AbilityLink|Celestial Smite}}, and your auto attacks gain more from Strength.
 
-{{AbilityLink|Celestial Smite}} has three ranks, at levels 9, 28 and 35. Each has its own cooldown, so keep all three on your hotbar. {{AbilityLink|Cleave}} hits every enemy close to you.}}
-Enemies turn to a Paladin quickly. If another tank holds the enemy, wait a moment before you attack and don't use taunts.
+Celestial Smite has three ranks, at levels 9, 28 and 35. Each has its own cooldown, so keep all three on your hotbar. {{AbilityLink|Cleave}} hits all enemies close to you.}}
+Because of your high threat, you can easily pull aggro from another tank. Wait a moment before you attack, and don't use taunts.
 
 == Gear ==
 You start with a {{ItemLink|Rusty Hatchet}} and {{ItemLink|Tattered Leather Leggings}}.
 
-As a tank, choose the item with the most armor. Among the other stats, Agility comes first, because it adds armor and helps you dodge. Put your [[Proficiencies|proficiency points]] into Defense, which raises the armor you get from Agility.
+For tanking, armor is the most important stat, followed by Agility, which adds armor and helps you dodge. Put your [[Proficiencies|proficiency points]] into Defense, which raises the armor you get from Agility.
 
-Around level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s, and use the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has a lot of armor but no Agility, so Defense does little while you wear it. This is the one time when Hardiness, which gives you more health, can be the better choice. Go back to Defense when armor from [[Fallen Braxonia]] replaces the set. [[Proficiencies#Respeccing|Moving points]] is free.
+At level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s, and use the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has a lot of armor but no Agility, so Hardiness, which gives you more health, can be better than Defense while you wear it. Go back to Defense when you replace it with armor from [[Fallen Braxonia]]. [[Proficiencies#Respeccing|Moving points]] is free.
 
 For damage, look for Strength, Dexterity and [[Haste]], and put your points into Finesse and Physicality.
 
 [[Recommended Gear]] lists items for both, and [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Lunar Madness}} and {{AbilityLink|Kick}} and learn the rest from [[Ability Books|scrolls and books]]. [[Benson Gamble]] in [[Hidden Hills]] sells the early ones. In [[Port Azure]], [[Akaran Black]], [[Leyor M'Chante]] and [[Roreli Gilmare]] sell most of the others up to level 33. The ones for level 35 drop from enemies.
+You start with {{AbilityLink|Lunar Madness}} and {{AbilityLink|Kick}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Benson Gamble]] in [[Hidden Hills]] sells the early ones. [[Akaran Black]], [[Leyor M'Chante]] and [[Roreli Gilmare]] in [[Port Azure]] sell most of the others up to level 33. The ones for level 35 drop from enemies.
 {{Class abilities|stablekey=class:paladin}}
-A Paladin among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Celestial Smite III}}, {{AbilityLink|stablekey=skill:soluna's touch}}, {{AbilityLink|Solar Winds}} and {{AbilityLink|Air of Intimidation}} have to come from you, so hand over the book or scroll.
+[[Simulated Players|SimPlayer]] Paladins learn most spells and skills on their own. For {{AbilityLink|Celestial Smite III}}, {{AbilityLink|stablekey=skill:soluna's touch}}, {{AbilityLink|Solar Winds}} and {{AbilityLink|Air of Intimidation}}, you have to give them the scroll or book.
 
 == Ascension skills ==
-At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class. Tanks start with Innate Defense and then Innate Hitpoints.
+From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills. As a tank, start with Innate Defense and then Innate Hitpoints.
 {| class="wikitable"
 ! Paladin skill !! For each of 3 ranks
 |-

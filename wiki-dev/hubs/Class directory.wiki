@@ -36,7 +36,7 @@ __NOTOC__
 <div>[[File:Class-icon-stormcaller.png|100px|link=Stormcaller|alt=Stormcaller]]</div>
 <div class="rd-role"><h2>[[Stormcaller]]</h2>Ranged fighter</div>
 <div class="rd-trait">Imbue arrows with lightning and use bow skills to inflict status effects.
-<div>[[Stormcaller#Spells and skills|Abilities]] · [[Stormcaller#Gear|Starting gear]] · [[Stormcaller#Shoot a spell|Playstyle]]</div></div>
+<div>[[Stormcaller#Spells and skills|Abilities]] · [[Stormcaller#Gear|Starting gear]] · [[Stormcaller#Imbue a spell|Playstyle]]</div></div>
 </div>
 <div class="rd-class">
 <div>[[File:Class-icon-windblade.png|100px|link=Windblade|alt=Windblade]]</div>

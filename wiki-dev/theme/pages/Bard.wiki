@@ -5,47 +5,50 @@
 |type=Support / Healer / DPS
 |primary_stats=[[Stats|Charisma]], [[Stats|Dexterity]]
 }}
-'''Bards''' make the whole party stronger with songs that you put together yourself. The same Bard can heal, put enemies to sleep or deal damage. It is the hardest class, which the game rates 5 out of 5.
+'''Bards''' support the party with songs that they build from notes and chords. Songs can heal, [[Status Effects|buff]] the party, damage enemies or put them to sleep. The game rates their difficulty 5 out of 5, the highest of all classes.
 
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-You build each song from notes and chords. A chord reaches your party or all enemies near you that are already fighting. Most notes affect a single target. While you play, you also fight with your weapon.
+Chords affect the whole party or all nearby enemies in the fight. Most notes affect a single target. You keep attacking with your weapon while you play.
 
-Much of what a Bard adds is the damage that others deal with your help, so don't judge yours by your own numbers. {{AbilityLink|Chord: Enthusiasm}} makes the party attack faster, {{AbilityLink|Chord: Rapid Thoughts}} restores its mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
+A large part of a Bard's value comes from buffs. {{AbilityLink|Chord: Enthusiasm}} raises the party's attack speed, {{AbilityLink|Chord: Rapid Thoughts}} restores mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
 
-In easier fights, a Bard can heal a party without a [[Druid]]. It is less safe, so give the party member who takes the hits good armor.
+In easier fights, a Bard can replace a [[Druid]] as the healer if the tank has good armor.
 {{Clear}}
+
 == Play a song ==
 {{Step|image=Bard play.png|alt=A Bard plays a song at a skeleton|text=
-Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, which you start with, then press the same key again to play it. The first damages all enemies in the fight, the second one of them for a while. Longer songs follow, up to five parts with {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35.
+Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, then press the key again to play. The scrolls for both are in your inventory from the start. Sonic Wave damages all enemies in the fight, and Unsetting Sustain deals damage over time to your target.
 
-{{ItemLink|stablekey=item:book - songwriting}} in your inventory explains it too.}}
-You can play the same part twice in one song, and identical parts next to each other play faster. {{AbilityLink|Hum}} repeats one healing or supporting note or chord every 10 seconds without costing mana.
+Later songs hold more notes and chords, up to five in {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35. {{ItemLink|stablekey=item:book - songwriting}} in your inventory also explains songs.}}
+You can use the same note or chord twice in a song. Identical ones next to each other play faster.
 
-When you run out of mana, {{AbilityLink|Caesura}} gives back half of it. All your abilities then need 4 seconds before you can use them.
+{{AbilityLink|Hum}} repeats one healing or support note or chord every 10 seconds and costs no mana. {{AbilityLink|Caesura}} restores 50% of your mana, but puts all your abilities on a 4-second cooldown.
 
 == Heal, support or deal damage ==
 {{Step|image=Bard song.png|alt=A song for damage with Sonic Wave and then Dissonant Minor|text=
-For damage, combine parts such as {{AbilityLink|Chord: Sonic Wave}} with a note that raises Dissonance, which makes damage stronger, such as {{AbilityLink|Note: Dissonant Minor}} from level 12. For healing, combine {{AbilityLink|Chord: Healing Ionian}} with one that raises Harmony, which makes healing and support stronger, such as {{AbilityLink|Note: Harmonic Minor}} from level 13.
+Dissonance makes damage stronger. For a damage song, combine {{AbilityLink|Chord: Sonic Wave}} with {{AbilityLink|Note: Dissonant Minor}} (level 12).
 
-Put the Dissonance or Harmony note last.}}
-To control enemies, use {{AbilityLink|Note: Lullaby Fourth}} on a single one or {{AbilityLink|Chord: Restful}} on all around you. The chords only work up to a certain enemy level. Damage chords in a song skip sleeping enemies, but a damage note wakes the enemy you have selected.
+Harmony makes healing and buffs stronger. For a healing song, combine {{AbilityLink|Chord: Healing Ionian}} with {{AbilityLink|Note: Harmonic Minor}} (level 13).
+
+The Dissonance or Harmony note works best at the end of the song.}}
+{{AbilityLink|Note: Lullaby Fourth}} puts one enemy to sleep, and {{AbilityLink|Chord: Restful}} puts all nearby enemies in the fight to sleep. Sleep chords only work up to a certain enemy level. Damage chords skip sleeping enemies, but a damage note wakes your target.
 
 == Gear ==
-You start with a {{ItemLink|stablekey=item:music - 1 - basic lute}}, a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}. The instrument goes into your second hand.
+You start with a {{ItemLink|stablekey=item:music - 1 - basic lute}}, a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}. Instruments go into the off hand.
 
-Choose Charisma and Dexterity for every role, healing too. Charisma makes your songs stronger. Dexterity makes them cheaper and lets you play faster. While you level, spread your [[Proficiencies|proficiency points]] evenly between Persuasion and Finesse, which belong to these two stats.
+Charisma and Dexterity are the best stats for every role, including healing. Charisma makes your songs stronger. Dexterity lowers their mana cost and lets you play faster. While leveling, split your [[Proficiencies|proficiency points]] evenly between Persuasion and Finesse.
 
 [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}} and learn the rest from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell most of those up to level 9. [[Brandon Uree]] in [[Hidden Hills]] and [[Joan Jetty]] in [[Port Azure]] sell the next ones, and [[Emjae Keenan]] in [[Loomingwood Forest]] many from level 21. A few for level 34 and 35 only drop from enemies.
+You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell most of them up to level 9. [[Brandon Uree]] in [[Hidden Hills]] and [[Joan Jetty]] in [[Port Azure]] sell the next ones, and [[Emjae Keenan]] in [[Loomingwood Forest]] sells many from level 21. No merchant sells {{AbilityLink|Chord: Healing Aeolian}} or four of the level 35 abilities. They drop from enemies.
 {{Class abilities|stablekey=class:bard}}
-A Bard among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Chord: Insisting Legato}}, {{AbilityLink|Chord: Inspiring Melody}}, {{AbilityLink|Chord: Refreshing Finale}} and {{AbilityLink|stablekey=skill:song - elrehonsong}} have to come from you, so hand over the book or scroll.
+[[Simulated Players|SimPlayer]] Bards learn most spells and skills on their own. For {{AbilityLink|Chord: Insisting Legato}}, {{AbilityLink|Chord: Inspiring Melody}}, {{AbilityLink|Chord: Refreshing Finale}} and {{AbilityLink|stablekey=skill:song - elrehonsong}}, you have to give them the scroll or book.
 
 == Ascension skills ==
-At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
 {| class="wikitable"
 ! Bard skill !! For each of 3 ranks
 |-
@@ -61,7 +64,7 @@ At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the g
 |}
 
 == Song mechanics ==
-You don't need these numbers to play. They show how the game works out a song.
+These formulas determine the mana cost, damage, healing and buff strength of a song.
 
 === Mana cost ===
 The game averages the mana costs of the parts you put in the song, then subtracts a discount based on your Dexterity and Finesse.

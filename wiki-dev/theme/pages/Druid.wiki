@@ -6,49 +6,50 @@
 |primary_stats=[[Stats|Wisdom]]
 |secondary_stats=[[Stats|Intelligence]]
 }}
-'''Druids''' keep the party alive. They are the best healers in Erenshor, and they also poison enemies and summon a companion that fights for them. The game rates their difficulty 3 out of 5.
+'''Druids''' are the best healers in Erenshor. They also deal damage over time and summon a companion. The game rates their difficulty 3 out of 5.
 
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-At first, you fight with {{AbilityLink|Weak Poison}}, {{AbilityLink|Magic Bolt}} and your dagger. Later, you watch the health of your party and heal before it gets low. You get {{AbilityLink|Minor Healing}} at level 3, and {{AbilityLink|Group Heal}} at level 11 heals everyone at once. Between heals, you add damage with poison and lightning.
+In a party, your main job is to keep the [[Combat#Watch who it attacks|tank]] alive. {{AbilityLink|Minor Healing}} (level 3) heals one party member and {{AbilityLink|Group Heal}} (level 11) heals the whole party. When nobody needs healing, deal damage with your damage over time spells and lightning. At the first levels, you mostly fight with {{AbilityLink|Weak Poison}} and {{AbilityLink|Magic Bolt}}.
 
-Until level 35, mana decides how long you last. If your party needs you, save it for healing. {{AbilityLink|Meditative Trance}} restores 70% of your mana from level 12, but you can't do anything else while you cast it.
+Until you learn {{AbilityLink|Reap and Renew}} at level 35, save most of your mana for healing in hard fights. {{AbilityLink|Meditative Trance}} (level 12) restores 70% of your mana, but you can't heal while you cast it.
 
-Your [[Auras|auras]], from {{ItemLink|Sprout}} to {{ItemLink|Rebirth}}, give the whole party health and resistances and let its members heal themselves with their attacks.
+Druid [[Auras|auras]], from {{ItemLink|Sprout}} to {{ItemLink|Rebirth}}, give the party health, resistances and lifesteal.
 {{Clear}}
+
 == Heal ==
 {{Step|image=Druid heal.png|alt=A Druid heals the tank during a fight|text=
-Click a party member, or press <code>F2</code> to <code>F5</code> to select one. Then cast a heal. Watch the one the enemy is attacking most of all.
+Click a party member or press <code>F2</code> to <code>F5</code> to select one, then cast a heal.
 
-Use a small heal for a small wound, because the big ones cost much more mana.}}
-{{AbilityLink|stablekey=spell:dru - regrowth (cast)}} heals a little at a time, so cast it early in the fight on the tank, the party member who takes the hits. It does almost nothing for a [[Reaver]] in a stance.
+Use a small heal when the target is missing little health, because the big ones cost much more mana.}}
+{{AbilityLink|stablekey=spell:dru - regrowth (cast)}} heals over time, so cast it on the tank early in the fight. It does almost nothing for a [[Reaver]] in a stance, because stances block healing over time.
 
-If you have a SimPlayer Druid as well, it waits until someone is hurt before it casts a big heal. You can start one before the hit lands.
+[[Simulated Players|SimPlayer]] Druids only cast their big heals after someone is hurt. If you heal alongside one, start your big heal before a heavy hit lands.
 
 == Deal damage ==
 {{Step|image=Druid pet.png|alt=A Druid and a summoned companion fight an enemy|text=
-Summon a companion, starting with {{AbilityLink|Summon Decayed Fawn}} at level 4. You can have one at a time.
+Summon a companion before the fight. The first is {{AbilityLink|Summon Decayed Fawn}} at level 4. You can only have one at a time.
 
-Begin a fight with a spell that deals damage over time, such as {{AbilityLink|Toxicity}}, and add direct ones such as {{AbilityLink|The Wild's Fang}} when you have mana to spare.}}
-{{AbilityLink|Tangle}} holds an enemy in place from level 8, which gives you time to run away.
+Start with damage over time, such as {{AbilityLink|Toxicity}}. If you have mana to spare, add direct damage such as {{AbilityLink|The Wild's Fang}}.}}
+{{AbilityLink|Tangle}} (level 8) roots an enemy, so you can get away from it.
 
-At level 35, {{AbilityLink|Reap and Renew}} changes how you play. Your damage over time then also heals whoever the enemy is attacking, for half the damage. {{AbilityLink|Annihilate}}, and later {{AbilityLink|Necrotizing Bloom}} in its place, keep the tank alive this way.
+With {{AbilityLink|Reap and Renew}} (level 35), your damage over time also heals the enemy's target for half the damage. Keep {{AbilityLink|Annihilate}} or the stronger {{AbilityLink|Necrotizing Bloom}} on the enemy to heal the tank.
 
 == Gear ==
 You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}.
 
-Choose Wisdom for stronger heals and more mana regeneration, and Intelligence for damage. Neither makes you cast faster. While you level, put your [[Proficiencies|proficiency points]] into Restoration if your tank dies, and into Arcanism if healing is easy. Once you know {{AbilityLink|Reap and Renew}}, move them to Arcanism, because your damage then heals. [[Proficiencies#Respeccing|Moving points]] is free.
+Wisdom gives you stronger heals and more mana regeneration. Intelligence raises your damage. While leveling, put your [[Proficiencies|proficiency points]] into Restoration if your tank dies often, otherwise into Arcanism. Once you have {{AbilityLink|Reap and Renew}}, Arcanism also raises your healing. [[Proficiencies#Respeccing|Moving points]] is free.
 
 [[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Weak Poison}} and learn the rest from [[Ability Books|scrolls and books]]. In [[Hidden Hills]], [[Benson Gamble]] sells {{AbilityLink|Minor Healing}} and [[Alyssia Fearnon]] other early ones. [[Tiver Banes]] in [[Port Azure]] sells those that follow. Later ones come from [[Alexander Farland]] in [[Fernalla's Revival Plains]], [[Aspen Dechaffe]] in the [[Braxonian Desert]] and [[Juctin Mysia]] in [[Loomingwood Forest]]. Many of the strongest, such as {{AbilityLink|Major Group Heal}}, drop from enemies.
+You start with {{AbilityLink|Weak Poison}}. You learn everything else from [[Ability Books|scrolls and books]]. In [[Hidden Hills]], [[Benson Gamble]] sells {{AbilityLink|Minor Healing}} and [[Alyssia Fearnon]] sells other early ones. [[Tiver Banes]] in [[Port Azure]] sells the next ones. [[Alexander Farland]] in [[Fernalla's Revival Plains]], [[Aspen Dechaffe]] in the [[Braxonian Desert]] and [[Juctin Mysia]] in [[Loomingwood Forest]] sell later ones. No merchant sells {{AbilityLink|Major Group Heal}} and many of the other strong ones. They drop from enemies.
 {{Class abilities|stablekey=class:druid}}
-A Druid among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|stablekey=spell:dru - group regrowth (cast)}}, {{AbilityLink|Necrotizing Bloom}}, {{AbilityLink|Planar Healing}}, {{AbilityLink|Reap and Renew}}, {{AbilityLink|Summon Treant}} and {{AbilityLink|stablekey=spell:dru - vibrant regrowth (cast)}} have to come from you, so hand over the book or scroll.
+[[Simulated Players|SimPlayer]] Druids learn most spells and skills on their own. For {{AbilityLink|stablekey=spell:dru - group regrowth (cast)}}, {{AbilityLink|Necrotizing Bloom}}, {{AbilityLink|Planar Healing}}, {{AbilityLink|Reap and Renew}}, {{AbilityLink|Summon Treant}} and {{AbilityLink|stablekey=spell:dru - vibrant regrowth (cast)}}, you have to give them the scroll or book.
 
 == Ascension skills ==
-At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
 {| class="wikitable"
 ! Druid skill !! For each of 3 ranks
 |-

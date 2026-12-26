@@ -1,48 +1,49 @@
-{{Page links|How it plays|Fight from behind|Two weapons|Gear|Spells and skills|Ascension skills|back=Classes}}
+{{Page links|How it plays|Fight from behind|Dual wield|Gear|Spells and skills|Ascension skills|back=Classes}}
 {{Classes
 |title1=Windblade
 |image=Windblade.png
 |type=Melee DPS
 |primary_stats=[[Stats|Strength]], [[Stats|Dexterity]]
 }}
-'''Windblades''' fight up close with a weapon in each hand and heal themselves by dealing damage. They are the easiest class, which the game rates 1 out of 5, and players often recommend them for a first character.
+'''Windblades''' are melee damage dealers who fight with a weapon in each hand and heal themselves as they attack. The game rates their difficulty 1 out of 5, the lowest of all classes, and players often recommend them for a first character.
 
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Most of a Windblade's damage comes from normal attacks, so you can play well without pressing many buttons. The first levels are slow. You get stronger with {{AbilityLink|Dual Wield}} and {{AbilityLink|Backstab}}, which you can learn from books at level 2, {{AbilityLink|Double Attack}} at level 13 and every good weapon you find.
+Most of your damage comes from auto attacks, so Windblades don't need many abilities to do well. Damage is low at first and improves with {{AbilityLink|Dual Wield}} and {{AbilityLink|Backstab}} (level 2), {{AbilityLink|Double Attack}} (level 13) and better weapons.
 
-{{AbilityLink|Blood Feast}} heals you with each hit for a short time. {{AbilityLink|Victor's Pride}} heals you and makes you attack faster each time your party kills an enemy.
+{{AbilityLink|Blood Feast}} heals you with each hit for a short time. {{AbilityLink|Victor's Pride}} heals you and raises your attack speed when your party kills an enemy.
 
-You also help the party. {{AbilityLink|Expose Weakness}} lowers an enemy's armor. {{AbilityLink|Ocean's Lull}} and the spells after it slow its attacks. Your [[Auras|auras]], from {{ItemLink|Scent of the Sea}} to {{ItemLink|Ripcurrent}}, make the whole party attack faster.
+You can also support the party. {{AbilityLink|Expose Weakness}} lowers an enemy's armor. {{AbilityLink|Ocean's Lull}} and its stronger versions slow its attacks. Windblade [[Auras|auras]], from {{ItemLink|Scent of the Sea}} to {{ItemLink|Ripcurrent}}, raise the party's attack speed.
 {{Clear}}
+
 == Fight from behind ==
 {{Step|image=Windblade backstab.png|alt=A Windblade strikes an enemy from behind|text=
-Let the tank, the party member who takes the hits, attack first. When the enemy faces the tank, walk behind it and press <code>Q</code> to attack. Then use {{AbilityLink|Backstab}} whenever it is ready. It only works from behind, so you can't use it on an enemy that is attacking you.
+{{AbilityLink|Backstab}} only works from behind. Let the [[Combat#Watch who it attacks|tank]] get [[Combat#Threat|aggro]], walk behind the enemy and press <code>Q</code> to attack. Then use Backstab whenever it is ready.
 
-{{AbilityLink|Kick}} and later {{AbilityLink|Priel Strike}} stop an enemy that is casting a spell.}}
-Keep {{AbilityLink|Vitheo's Sight}} active, because it lets your attacks ignore part of the enemy's armor. {{AbilityLink|Vithean Breeze}} stuns your target and the enemies around it for a moment.
+{{AbilityLink|Kick}} and {{AbilityLink|Priel Strike}} [[Combat#Interrupted spells|interrupt]] spells.}}
+Keep {{AbilityLink|Vitheo's Sight}} active. It lets your attacks ignore part of the enemy's armor. {{AbilityLink|Vithean Breeze}} stuns your target and the enemies around it for a moment.
 
-== Two weapons ==
+== Dual wield ==
 {{Step|image=Windblade weapons.png|alt=A Windblade with a weapon in each hand|text=
-Windblades are the only class that attacks with the weapon in the second hand. Buy {{ItemLink|Skill Book: Dual Wield}} from [[Ludo Luxo]] in [[Hidden Hills]] or [[Sven Feartines]] in [[Port Azure]]. The merchants on [[Stowaway's Step]] don't sell it.
+Windblades are the only class that can attack with an off-hand weapon. You need {{ItemLink|Skill Book: Dual Wield}}, which [[Ludo Luxo]] in [[Hidden Hills]] and [[Sven Feartines]] in [[Port Azure]] sell. No merchant on [[Stowaway's Step]] has it.
 
-Put your strongest weapon in the main hand. The second one shouldn't be slower, because you then lose some of its attacks. Don't use a shield, which takes the place of the second weapon.}}
+Put your strongest weapon in the main hand. The off-hand weapon should be as fast or faster, because a slower one loses some of its attacks.}}
 
 == Gear ==
 You start with a {{ItemLink|Rusty Shortsword}} and {{ItemLink|Tattered Leather Leggings}}.
 
-Choose items with Strength and Dexterity, and [[Haste]] when you find it. While you level, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often. Later, put the rest into Physicality.
+Look for Strength, Dexterity and [[Haste]]. While leveling, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often, and then into Physicality.
 
 [[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Victor's Pride}} and {{AbilityLink|Vithean Breeze}} and learn the rest from [[Ability Books|scrolls and books]]. [[Ludo Luxo]] in [[Hidden Hills]] sells most of the early ones, and [[Javo Follay]] in [[Willowwatch Ridge]] a few. In [[Port Azure]], visit [[Sven Feartines]] and [[Pierson Windwash]]. {{AbilityLink|Expose Weakness}} and most of what you learn from level 33 drop from enemies.
+You start with {{AbilityLink|Victor's Pride}} and {{AbilityLink|Vithean Breeze}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Ludo Luxo]] in [[Hidden Hills]] sells most of the early ones and [[Javo Follay]] in [[Willowwatch Ridge]] sells a few. [[Sven Feartines]] and [[Pierson Windwash]] in [[Port Azure]] sell later ones. {{AbilityLink|Expose Weakness}} and most of the ones from level 33 drop from enemies.
 {{Class abilities|stablekey=class:duelist}}
-A Windblade among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Crippling Blow}}, {{AbilityLink|Expose Weakness II}}, {{AbilityLink|Tactical Opportunist}}, {{AbilityLink|Thalassic Paralysis}} and {{AbilityLink|Vitheo's Sight IV}} have to come from you, so hand over the book or scroll.
+[[Simulated Players|SimPlayer]] Windblades learn most spells and skills on their own. For {{AbilityLink|Crippling Blow}}, {{AbilityLink|Expose Weakness II}}, {{AbilityLink|Tactical Opportunist}}, {{AbilityLink|Thalassic Paralysis}} and {{AbilityLink|Vitheo's Sight IV}}, you have to give them the scroll or book.
 
 == Ascension skills ==
-At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
 {| class="wikitable"
 ! Windblade skill !! For each of 3 ranks
 |-

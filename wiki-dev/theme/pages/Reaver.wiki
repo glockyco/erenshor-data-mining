@@ -6,52 +6,53 @@
 |primary_stats=[[Stats|Strength]], [[Stats|Dexterity]]
 |secondary_stats=[[Stats|Agility]]
 }}
-'''Reavers''' change how they fight with stances. In one they deal more damage, in another they protect the party. They use the magic of the void and pay for some of it with their own health. The game rates their difficulty 3 out of 5.
+'''Reavers''' are melee fighters who can deal damage or tank, depending on their stance. Some of their abilities cost health instead of mana. The game rates their difficulty 3 out of 5.
 
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-The first levels as a Reaver are slow. It gets better with {{AbilityLink|Double Attack}} at level 8, {{AbilityLink|Reckless Strike}} at level 10 and a good two-handed weapon. At level 35, {{AbilityLink|Stance: Expert}} makes your weapon damage 33% higher without making you take more, and Reavers become one of the strongest classes in a player's hands.
+Reavers are weak at the first levels and get much stronger with {{AbilityLink|Double Attack}} (level 8), {{AbilityLink|Reckless Strike}} (level 10) and a good two-handed weapon. At level 35, {{AbilityLink|Stance: Expert}} raises your weapon damage by 33% with no extra damage taken.
 
-You also bring things other fighters lack. {{AbilityLink|Instill Fear}} makes an enemy run away. {{AbilityLink|Sivakaya's Dismay}} lowers its armor and resistances. {{AbilityLink|Emit Vitae}} gives the party mana at the cost of your health.
+You can also support the party. {{AbilityLink|Sivakaya's Dismay}} lowers an enemy's armor and resistances, and {{AbilityLink|Emit Vitae}} costs you 25% of your health to restore mana to the party. {{AbilityLink|Instill Fear}} and its stronger versions make an enemy run away, but each has a maximum enemy level and bosses are immune.
 {{Clear}}
+
 == Choose a stance ==
 {{Step|image=Reaver stance.png|alt=A Reaver changes stance|text=
-You can use one stance at a time and switch during a fight. Your health doesn't come back by itself while you are in one, so leave the stance after the fight by using it again.
+Use {{AbilityLink|Stance: Aggressive}} for damage. You deal 40% more physical damage and take 40% more damage. At level 35, {{AbilityLink|Stance: Expert}} replaces it.
 
-To deal damage, use {{AbilityLink|Stance: Aggressive}}. You deal 40% more physical damage, but you also take 40% more damage. Replace it with {{AbilityLink|Stance: Expert}} at level 35.}}
-To protect the party, use {{AbilityLink|Stance: Taunting}} so that enemies attack you, or {{AbilityLink|Stance: Defensive}} to take 20% less damage. {{AbilityLink|Stance: Hateful}} does both from level 30. Until then, you have to choose.
+Use {{AbilityLink|Stance: Taunting}} to hold [[Combat#Threat|aggro]] or {{AbilityLink|Stance: Defensive}} to take 20% less damage. {{AbilityLink|Stance: Hateful}} (level 30) does both.}}
+You can only use one stance at a time, but you can switch during a fight. Stances stop your health regeneration, so leave the stance after the fight by using it again.
 
 == Deal damage ==
 {{Step|image=Reaver two-handed.png|alt=A Reaver strikes with a two-handed weapon|text=
-Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and makes {{AbilityLink|Reckless Strike}} 70% stronger. Each {{AbilityLink|Reckless Strike}} costs you 15% of your full health, so watch your own bar.
+Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and raises that of {{AbilityLink|Reckless Strike}} by 70%.
 
-{{AbilityLink|Theft of Life}}, and later {{AbilityLink|Soul Tap}} and {{AbilityLink|Devour}}, give the health back.}}
-{{AbilityLink|Dark Ritual}} turns health into mana. {{AbilityLink|Affinity for Suffering}} makes you attack faster the more health you are missing, but don't stay hurt on purpose. You gain only 2% for every 10% of health, or 4% with {{AbilityLink|Quest for Suffering}}.
+Reckless Strike costs 15% of your maximum health. {{AbilityLink|Theft of Life}}, {{AbilityLink|Soul Tap}} and {{AbilityLink|Devour}} heal you.}}
+{{AbilityLink|Dark Ritual}} turns health into mana. {{AbilityLink|Affinity for Suffering}} raises your attack speed by 2% for every 10% of health you are missing, or 4% with {{AbilityLink|Quest for Suffering}}. The bonus is too small to be worth staying at low health.
 
 == Tank ==
-A Reaver can tank everything in the game, but a [[Paladin]] is safer with little gear. You hold a single enemy very well. Against a group it is harder, because no spell of yours makes all of them attack you. {{AbilityLink|Cleave}} helps.
+Reavers can tank all content, but with weak gear a [[Paladin]] survives more easily. They hold a single enemy well. Groups are harder, because Reavers have no taunt for several enemies. Use {{AbilityLink|Cleave}} to hit all enemies close to you.
 
-Use a shield and a one-handed weapon. Keep the two-handed weapon for dealing damage, because a shield blocks hits and makes your armor count for more. {{AbilityLink|Void Bolt}} and {{AbilityLink|Void Surge}} draw a lot of [[Combat#Threat|threat]], so start the fight with them. If you deal damage while someone else tanks, leave them out.
+Use a one-handed weapon and a shield. The shield raises your chance to [[Block|block]] and increases your armor. Start the fight with {{AbilityLink|Void Bolt}} and {{AbilityLink|Void Surge}}, which generate a lot of [[Combat#Threat|threat]]. Don't use them when someone else is tanking.
 
 == Gear ==
 You start with a {{ItemLink|Rusty Greatsword}} and {{ItemLink|Tattered Leather Leggings}}.
 
-For damage, choose Strength, Dexterity and [[Haste]]. While you level, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often, and later into Physicality.
+For damage, look for Strength, Dexterity and [[Haste]]. While leveling, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often, and then into Physicality.
 
-As a tank, choose the item with the most armor and then Agility, and put your points into Defense, as a [[Paladin#Gear|Paladin]] does.
+For tanking, look for armor first and Agility second, and put your points into Defense. The [[Paladin#Gear|Paladin]] page has more about tank gear.
 
-A SimPlayer Reaver should only have the Tank role if it really tanks. Otherwise it uses its protective stances and deals little damage.
+Only give a [[Simulated Players|SimPlayer]] Reaver the [[Simulated Players#Roles|Main Tank]] role if it should tank. In that role, it uses {{AbilityLink|Stance: Taunting}} or {{AbilityLink|Stance: Hateful}} and deals less damage.
 
 [[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Affinity for Suffering}} and {{AbilityLink|Stance: Aggressive}}, and with the scroll for {{AbilityLink|Void Bolt}}, which you can read at level 2. You learn the rest from [[Ability Books|scrolls and books]]. [[Zane Theavale]] on [[Stowaway's Step]], [[Aillee Desten]] in [[Willowwatch Ridge]] and [[Xander Zaxtrough]] in [[Hidden Hills]] sell the early ones. [[Grant Haxoway]] and [[Shantee Swingblade]] in [[Port Azure]] sell those up to level 24. Later ones, such as {{AbilityLink|Stance: Hateful}}, drop from enemies.
+You start with {{AbilityLink|Affinity for Suffering}}, {{AbilityLink|Stance: Aggressive}} and the scroll for {{AbilityLink|Void Bolt}}, which you can read at level 2. You learn everything else from [[Ability Books|scrolls and books]]. [[Zane Theavale]] on [[Stowaway's Step]], [[Aillee Desten]] in [[Willowwatch Ridge]] and [[Xander Zaxtrough]] in [[Hidden Hills]] sell the early ones. [[Grant Haxoway]] and [[Shantee Swingblade]] in [[Port Azure]] sell the next ones up to level 24. Later ones, such as {{AbilityLink|Stance: Hateful}}, drop from enemies.
 {{Class abilities|stablekey=class:reaver}}
-A Reaver among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Emit Vitae}}, {{AbilityLink|Stance: Expert}}, {{AbilityLink|Void Chaos}} and {{AbilityLink|Void Slice}} have to come from you, so hand over the book or scroll.
+[[Simulated Players|SimPlayer]] Reavers learn most spells and skills on their own. For {{AbilityLink|Emit Vitae}}, {{AbilityLink|Stance: Expert}}, {{AbilityLink|Void Chaos}} and {{AbilityLink|Void Slice}}, you have to give them the scroll or book.
 
 == Ascension skills ==
-At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
 {| class="wikitable"
 ! Reaver skill !! For each of 3 ranks
 |-

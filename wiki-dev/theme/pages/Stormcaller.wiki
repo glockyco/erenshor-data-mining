@@ -1,4 +1,4 @@
-{{Page links|How it plays|Shoot a spell|Bow skills|Gear|Spells and skills|Ascension skills|back=Classes}}
+{{Page links|How it plays|Imbue a spell|Bow skills|Gear|Spells and skills|Ascension skills|back=Classes}}
 {{Classes
 |title1=Stormcaller
 |image=Stormcaller.png
@@ -6,47 +6,48 @@
 |primary_stats=[[Stats|Intelligence]]
 |secondary_stats=[[Stats|Strength]], [[Stats|Dexterity]]
 }}
-'''Stormcallers''' shoot a bow and cast lightning, and can fire a spell with an arrow. In a player's hands they deal some of the highest damage in the game, but you are always busy. The game rates their difficulty 4 out of 5.
+'''Stormcallers''' are ranged damage dealers who combine bow skills with lightning spells. Played well, they deal some of the highest damage in the game. The game rates their difficulty 4 out of 5.
 
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-At first, your arrows feel weak and your spells do most of the work. {{AbilityLink|Precision}} at level 12 changes that. From then on, all your abilities are ready again when you land the killing blow, with an arrow or a spell. At level 35, {{AbilityLink|Trick Shot}} sometimes makes a target appear in a fight, and shooting it does the same.
+At the first levels, most of your damage comes from spells. {{AbilityLink|Precision}} (level 12) resets all your cooldowns when you land the killing blow. At level 35, {{AbilityLink|Trick Shot}} sometimes spawns an extra target to shoot during a fight. Destroying it also resets your cooldowns.
 
-You attack from a distance, so you can change to another enemy without walking. You draw little [[Combat#Threat|threat]], but you can take few hits.
+You fight at range and generate less [[Combat#Threat|threat]] than most classes, but you can't take many hits.
 
-Your [[Auras|auras]], from {{ItemLink|Rolling Clouds}} to {{ItemLink|Lightning Strike}}, give the party resistances. All but the first also make it run faster.
+Stormcaller [[Auras|auras]], from {{ItemLink|Rolling Clouds}} to {{ItemLink|Lightning Strike}}, give the party resistances. All except Rolling Clouds also raise its movement speed.
 {{Clear}}
-== Shoot a spell ==
-{{Step|image=Stormcaller imbue.png|alt=A Stormcaller holds a bow and casts lightning|text=
-Start to cast a spell such as {{AbilityLink|Ball Lightning}}, then press {{AbilityLink|Imbued Arrow}} at once. The spell hits immediately, and hits again when the arrow lands. In return, it takes three times as long to be ready again.
 
-Imbue your strongest spell and cast the others normally while it recovers.}}
-Use {{AbilityLink|Execute}} on an enemy below 10% health. It then deals about seven times the damage, and if it kills, {{AbilityLink|Precision}} makes everything ready again.
+== Imbue a spell ==
+{{Step|image=Stormcaller imbue.png|alt=A Stormcaller holds a bow and casts lightning|text=
+Start casting a spell such as {{AbilityLink|Ball Lightning}}, then press {{AbilityLink|Imbued Arrow}}. The spell finishes instantly and hits a second time when the arrow lands, but its cooldown is three times as long.
+
+Use Imbued Arrow with your strongest spell and cast the others normally.}}
+{{AbilityLink|Execute}} deals about seven times its normal damage to enemies below 10% health. A killing blow with it triggers {{AbilityLink|Precision}}.
 
 == Bow skills ==
 {{Step|image=Stormcaller bow.png|alt=A Stormcaller aims a bow at an enemy|text=
-{{AbilityLink|Blunted Arrow}} stuns an enemy and stops its spell. {{AbilityLink|Flaming Arrow}} adds damage at low levels. {{AbilityLink|stablekey=skill:archery - envenomed arrow}}, from level 28, poisons the enemy and weakens its attacks.
+{{AbilityLink|Blunted Arrow}} stuns an enemy and [[Combat#Interrupted spells|interrupts]] its spell. {{AbilityLink|Flaming Arrow}} explodes for extra damage, which helps most at low levels. {{AbilityLink|stablekey=skill:archery - envenomed arrow}} (level 28) poisons an enemy and weakens its attacks.
 
-{{AbilityLink|Arterial Razor}} deals damage based on the enemy's current health. Use it early in the fight on strong enemies. On weak ones it isn't worth it.}}
-{{AbilityLink|stablekey=skill:archery - skycaller arrow}} puts your target and the enemies around it to sleep until something damages them, but it also makes them angry at you. Keep it for emergencies. {{AbilityLink|stablekey=spell:dru - major lightning}} hits several enemies, so it wakes those that an Arcanist has put to sleep.
+{{AbilityLink|Arterial Razor}} deals damage over time based on the enemy's current health. Use it early in fights against bosses and other strong enemies.}}
+{{AbilityLink|stablekey=skill:archery - skycaller arrow}} puts your target and the enemies around it to sleep. It also pulls nearby enemies that weren't in the fight, so save it for emergencies. {{AbilityLink|stablekey=spell:dru - major lightning}} hits several enemies and wakes any that are asleep.
 
 == Gear ==
 You start with a {{ItemLink|Traveler's Bow}} and {{ItemLink|Tattered Leather Leggings}}.
 
-While you level, choose Intelligence and put your [[Proficiencies|proficiency points]] into Arcanism, because spells deal most of your damage. From level 28, you can switch to Strength and Dexterity if you have a good bow. Don't mix Strength with Intelligence, because players find that both get too weak.
+While leveling, choose Intelligence and put your [[Proficiencies|proficiency points]] into Arcanism. From level 28, you can switch to Strength and Dexterity if you have a good bow. Players advise against mixing Intelligence and Strength.
 
-At level 35, it depends on your bow. A bow that casts a spell with almost every arrow, such as the {{ItemLink|Icy Bow}}, suits Intelligence. Without one, choose Strength and Dexterity, with your points in Finesse and Physicality. [[Proficiencies#Respeccing|Moving points]] is free.
+At level 35, the best stats depend on your bow. Intelligence suits bows that cast a spell with almost every arrow, such as the {{ItemLink|Icy Bow}}. With other bows, choose Strength and Dexterity and put your points into Finesse and Physicality. [[Proficiencies#Respeccing|Moving points]] is free.
 
 [[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Imbued Arrow}} and {{AbilityLink|Storm Bolt}} and learn the rest from [[Ability Books|scrolls and books]]. [[Aldoa Manday]] on [[Stowaway's Step]] and [[Windlae Oldseer]] in [[Hidden Hills]] sell the early ones, and [[Elizabeth DeWitt]] in [[Port Azure]] most of those that follow. [[Torado Zortia]] in [[Loomingwood Forest]] sells {{AbilityLink|Arterial Razor}} and {{AbilityLink|stablekey=skill:archery - envenomed arrow}}. {{AbilityLink|stablekey=spell:dru - major lightning}}, {{AbilityLink|Blessed Quiver}} and those for level 35 drop from enemies.
+You start with {{AbilityLink|Imbued Arrow}} and {{AbilityLink|Storm Bolt}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Aldoa Manday]] on [[Stowaway's Step]] and [[Windlae Oldseer]] in [[Hidden Hills]] sell the early ones. [[Elizabeth DeWitt]] in [[Port Azure]] sells most of the next ones. [[Torado Zortia]] in [[Loomingwood Forest]] sells {{AbilityLink|Arterial Razor}} and {{AbilityLink|stablekey=skill:archery - envenomed arrow}}. {{AbilityLink|stablekey=spell:dru - major lightning}}, {{AbilityLink|Blessed Quiver}} and all level 35 spells and skills drop from enemies.
 {{Class abilities|stablekey=class:stormcaller}}
-A Stormcaller among your [[Simulated Players|SimPlayers]] learns almost everything alone. Only {{AbilityLink|Obscura}}, {{AbilityLink|Synchrotron Burst}}, {{AbilityLink|Tempest}} and {{AbilityLink|Trick Shot}} have to come from you, so hand over the book or scroll.
+[[Simulated Players|SimPlayer]] Stormcallers learn most spells and skills on their own. For {{AbilityLink|Obscura}}, {{AbilityLink|Synchrotron Burst}}, {{AbilityLink|Tempest}} and {{AbilityLink|Trick Shot}}, you have to give them the scroll or book.
 
 == Ascension skills ==
-At level 35, you begin to earn points for [[Ascension Skills]]. Spend 8 on the general ones first, which opens the skills of your class.
+From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
 {| class="wikitable"
 ! Stormcaller skill !! For each of 3 ranks
 |-
