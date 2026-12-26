@@ -21,7 +21,7 @@
 - [x] 3.2 Add party steps and write recipes for the ten *Combat* and *Simulated Players* pictures.
 - [x] 3.3 Take the twelve button pictures of *Controls* from the textures of the game, which are sharper than screenshots.
 - [x] 3.4 List the eight pictures of other programs with instructions. The list of pictures without a source is empty, and the test forbids new ones.
-- [ ] 3.5 Publish the changed pictures after approval.
+- [x] 3.5 Publish the changed pictures after approval.
 
 ## 4. Handover
 
