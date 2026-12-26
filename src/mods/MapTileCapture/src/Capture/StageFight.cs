@@ -88,6 +88,9 @@ internal static class StageFight
             if (
                 !enemies.Contains(other)
                 && other != player.Myself.MyCharmedNPC
+                && !GameData.GroupMembers.Any(m =>
+                    m?.MyAvatar != null && m.MyAvatar.gameObject == other.gameObject
+                )
                 && Vector3.Distance(other.transform.position, player.transform.position) < 45f
             )
                 other.gameObject.SetActive(false);
@@ -109,7 +112,6 @@ internal static class StageFight
             player.CurrentTarget = enemies[0].GetComponent<Character>();
             player.CurrentTarget.TargetMe();
         }
-        player.Myself.Invulnerable = true;
         GameData.Autoattacking = false;
     }
 
@@ -206,9 +208,16 @@ internal static class StageFight
             5f,
             "the song window"
         );
+        // The song book registers itself with the song window when it opens for the first time.
+        var book = Resources
+            .FindObjectsOfTypeAll<Songbook>()
+            .First(b => b.gameObject.scene.IsValid());
+        book.gameObject.SetActive(true);
+        book.OpenSongbook(0);
         for (int i = 0; i < notes.Length; i++)
             window.AddChordToWindow(i, FindSpell(notes[i]));
         yield return new WaitForSecondsRealtime(0.5f);
+        book.SongbookWindow.SetActive(false);
     }
 
     private static Spell FindSpell(string name) =>
@@ -222,9 +231,9 @@ internal static class StageFight
         if (!body.parameters.Any(p => p.name == pose.Animation))
             throw new StageException($"The character has no animation {pose.Animation}.");
         body.SetTrigger(pose.Animation);
-        // The first update starts the animation, the second moves it to the moment.
-        body.Update(0.02f);
-        body.Update(pose.At);
+        // One large step can skip over the change to the new animation.
+        for (float time = 0f; time < pose.At + 0.02f; time += 0.02f)
+            body.Update(0.02f);
         float speed = body.speed;
         state.Push(() => body.speed = speed);
         body.speed = 0f;

@@ -31,7 +31,7 @@ do = "picture"
 file = "Guide conversation.png"
 alone = true
 interface_scale = 1.7
-camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
 windows = [{ name = "conversation", at = [0.03, 0.04] }]
 names = ["Customs Guard"]
 expect = { level = 1, class = "Arcanist", items = ["Dock Pass"], conversation = ["Customs Guard says"] }
@@ -79,7 +79,7 @@ do = "picture"
 file = "Guide Wendyl.png"
 alone = true
 interface_scale = 1.6
-camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
 windows = [{ name = "trade", at = [0.03, 0.05] }]
 names = ["Controller Wendyl"]
 marks = ["button:Give Items"]
@@ -107,7 +107,7 @@ do = "picture"
 file = "Guide Slate.png"
 alone = true
 interface_scale = 1.7
-camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35, look_side = -1.4 }
 windows = [{ name = "conversation", at = [0.03, 0.04] }]
 names = ["Corporal Slate"]
 expect = { level = 1, target = "Corporal Slate", conversation = ["You say: registered", "problem"] }

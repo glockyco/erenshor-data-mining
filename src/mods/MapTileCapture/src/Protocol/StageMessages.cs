@@ -78,10 +78,11 @@ public sealed class StageCamera
     /// <summary>How far in front of the player and how high the camera looks.</summary>
     public float LookForward { get; set; } = 1f;
     public float LookUp { get; set; } = 1f;
+    public float LookSide { get; set; }
     public float Fov { get; set; } = 45f;
 
     public bool Valid() =>
-        new[] { Forward, Side, Up, LookForward, LookUp }.All(v =>
+        new[] { Forward, Side, Up, LookForward, LookUp, LookSide }.All(v =>
             float.IsFinite(v) && Math.Abs(v) <= 100
         ) && Fov is >= 15 and <= 95;
 }
@@ -166,8 +167,8 @@ public sealed class StageStep
             : s.Count > 0 ? Named(s.Who, "enemies", "a creature")
             : null,
         ["summon"] = s => Named(s.Spell, "summon", "a spell"),
-        ["invite"] = s => Named(s.Who, "invite", "a SimPlayer"),
-        ["inspect"] = s => Named(s.Who, "inspect", "a SimPlayer"),
+        ["invite"] = s => Named(s.Who, "invite", "a class"),
+        ["inspect"] = s => Named(s.Who, "inspect", "a class"),
         ["click"] = s => Named(s.Text, "click", "the label of a button"),
         ["song"] = s =>
             s.Items.Length is > 0 and <= 5 ? null : "song names 1 to 5 notes or chords.",
@@ -270,7 +271,7 @@ public sealed class StageStep
             if (
                 target is not ("player" or "target")
                 && (
-                    kind is not ("window" or "button" or "person")
+                    kind is not ("window" or "button" or "person" or "party")
                     || target.Length <= kind.Length + 1
                 )
             )

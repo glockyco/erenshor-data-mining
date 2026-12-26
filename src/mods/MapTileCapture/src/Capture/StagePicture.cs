@@ -100,6 +100,9 @@ internal static class StagePicture
             target switch
             {
                 "player" => GameData.PlayerControl.gameObject,
+                _ when target.StartsWith("party:", StringComparison.Ordinal) => StageParty
+                    .Member(name)
+                    .gameObject,
                 "target" when GameData.PlayerControl.CurrentTarget == null =>
                     throw new StageException("Nothing is targeted."),
                 "target" => GameData.PlayerControl.CurrentTarget.gameObject,
@@ -170,7 +173,11 @@ internal static class StagePicture
             + player.forward * view.Forward
             + player.right * view.Side
             + Vector3.up * view.Up;
-        var look = player.position + player.forward * view.LookForward + Vector3.up * view.LookUp;
+        var look =
+            player.position
+            + player.forward * view.LookForward
+            + player.right * view.LookSide
+            + Vector3.up * view.LookUp;
         transform.SetPositionAndRotation(eye, Quaternion.LookRotation(look - eye));
         camera.fieldOfView = view.Fov;
     }

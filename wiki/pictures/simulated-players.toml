@@ -1,4 +1,4 @@
-# The pictures of the Simulated Players page: a new character forms a party of level 1 SimPlayers.
+# The pictures of the Simulated Players page: a new character forms a party of SimPlayers near its level.
 pages = ["Simulated Players", "Player Guide"]
 
 [character]
@@ -33,9 +33,8 @@ text = "Druid"
 [[step]]
 do = "picture"
 file = "SimPlayers invite.png"
-windows = [{ name = "group builder", at = [0.3, 0.2] }]
-interface_scale = 1.2
-crop = { around = ["window:group builder"], margin = 0.02 }
+windows = [{ name = "group builder", at = [0.2, 0.02] }]
+interface_scale = 1.9
 marks = ["button:Invite"]
 expect = { level = 1 }
 
@@ -44,25 +43,25 @@ do = "close"
 
 [[step]]
 do = "invite"
-who = "Fabio"
+who = "Paladin"
 forward = 0.4
 side = -2.2
 
 [[step]]
 do = "invite"
-who = "Mildew"
+who = "Druid"
 forward = 0.2
 side = -1.1
 
 [[step]]
 do = "invite"
-who = "Fiora"
+who = "Arcanist"
 forward = 0.2
 side = 1.1
 
 [[step]]
 do = "invite"
-who = "Paula"
+who = "Windblade"
 forward = 0.4
 side = 2.2
 
@@ -70,7 +69,7 @@ side = 2.2
 do = "picture"
 file = "SimPlayers party.png"
 camera = { forward = 6, side = 0.8, up = 1.7, look_forward = 0, look_up = 1, fov = 40 }
-crop = { around = ["player", "person:Fabio", "person:Paula"], margin = 0.03 }
+crop = { around = ["player", "party:Paladin", "party:Windblade"], margin = 0.03 }
 expect = { level = 1 }
 
 [[step]]
@@ -99,7 +98,7 @@ do = "close"
 
 [[step]]
 do = "inspect"
-who = "Fabio"
+who = "Paladin"
 
 [[step]]
 do = "picture"

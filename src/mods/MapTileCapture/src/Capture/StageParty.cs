@@ -7,11 +7,27 @@ namespace MapTileCapture.Capture;
 /// <summary>SimPlayers in the player's party.</summary>
 internal static class StageParty
 {
-    /// <summary>Bring a SimPlayer to the player, as an accepted invitation does, and add them to the party.</summary>
-    public static IEnumerator Invite(string name, float forward, float side)
+    /// <summary>
+    /// Bring a SimPlayer of a class to the player, as an accepted invitation does, and add them to
+    /// the party. Every new save has other SimPlayers, so a recipe cannot name one.
+    /// </summary>
+    public static IEnumerator Invite(string className, float forward, float side)
     {
-        var sim = GameData.SimMngr.Sims.FirstOrDefault(s => s.SimName == name)
-            ?? throw new StageException($"No SimPlayer is called {name}.");
+        var sim = GameData
+            .SimMngr.Sims.Where(s =>
+                DisplayClass(s) == className
+                && !s.IsGMCharacter
+                && !s.Rival
+                && !s.Grouped
+                && !GameData.SimMngr.IsSimGrouped(s)
+                && s.Level <= GameData.PlayerStats.Level + 3
+            )
+            .OrderBy(s => s.Level)
+            .FirstOrDefault()
+            ?? throw new StageException(
+                $"No free {className} is close enough to level {GameData.PlayerStats.Level}."
+            );
+        string name = sim.SimName;
         var player = GameData.PlayerControl.transform;
         if (sim.MyAvatar == null)
             GameData.SimMngr.SpawnMeInPlayerZone(
@@ -23,7 +39,7 @@ internal static class StageParty
         yield return StageCharacter.Until(() => sim.MyAvatar != null, 30f, name);
         yield return new WaitForSecondsRealtime(1f);
         GameData.SimPlayerGrouping.InviteToGroup(sim.MyAvatar.GetComponent<Character>());
-        if (!sim.Grouped)
+        if (!GameData.GroupMembers.Contains(sim))
             throw new StageException(
                 $"{name} did not join. They are level {sim.Level} and the player is level {GameData.PlayerStats.Level}."
             );
@@ -31,6 +47,7 @@ internal static class StageParty
             sim.MyAvatar.GetComponent<NPC>(),
             player.forward * forward + player.right * side
         );
+        sim.MyAvatar.enabled = false;
         sim.MyAvatar.transform.rotation = player.rotation;
     }
 
@@ -39,18 +56,32 @@ internal static class StageParty
     {
         var target = GameData.PlayerControl.CurrentTarget
             ?? throw new StageException("The party needs a target.");
+        // Everyone survives, however long the pictures take.
+        GameData.PlayerControl.Myself.Invulnerable = true;
         foreach (var member in GameData.GroupMembers)
             if (member?.MyAvatar != null)
             {
-                // Level 1 members would not survive the wait.
+                member.MyAvatar.enabled = true;
                 member.MyAvatar.MyStats.Myself.Invulnerable = true;
                 StageFight.Release(member.MyAvatar.GetComponent<NPC>());
             }
         StageFight.Release(target.MyNPC);
         GameData.SimPlayerGrouping.GroupAttack();
+        // The state of a fight that goes well: the tank has aggro, and the enemy has lost health.
+        var tank = GameData.SimPlayerGrouping.MainTank?.MyAvatar;
+        if (tank == null)
+            throw new StageException("The party has no main tank.");
+        target.MyNPC.ForceAggroOn(tank.GetComponent<Character>());
+        target.MyStats.CurrentHP = target.MyStats.CurrentMaxHP / 3 * 2;
     }
 
-    public static SimPlayer Member(string name) =>
-        GameData.GroupMembers.FirstOrDefault(m => m != null && m.SimName == name)?.MyAvatar
-        ?? throw new StageException($"{name} is not in the party.");
+    /// <summary>The party member of a class.</summary>
+    public static SimPlayer Member(string className) =>
+        GameData
+            .GroupMembers.FirstOrDefault(m => m != null && DisplayClass(m) == className)
+            ?.MyAvatar
+        ?? throw new StageException($"The party has no {className}.");
+
+    private static string DisplayClass(SimPlayerTracking sim) =>
+        sim.ClassName == "Duelist" ? "Windblade" : sim.ClassName;
 }
