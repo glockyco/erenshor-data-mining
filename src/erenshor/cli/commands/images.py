@@ -29,6 +29,7 @@ from erenshor.application.services.model_image_manifest import (
     load_scene_landings,
 )
 from erenshor.cli.commands.article_pictures import app as articles_app
+from erenshor.cli.commands.article_pictures import article_capture_dir
 from erenshor.cli.mediawiki import FILE_RIGHTS, administrator_client, create_readonly_mediawiki_client
 from erenshor.cli.preconditions import require_preconditions
 from erenshor.cli.preconditions.checks.database import database_exists, database_valid
@@ -656,7 +657,7 @@ def publish(
         typer.Option("--title", help="With --revert, undo only the writes of this file title; repeat for more"),
     ] = None,
 ) -> None:
-    """Publish the picture catalog to the wiki, one file per picture.
+    """Publish the picture catalog and the approved article pictures to the wiki, one file per picture.
 
     Lists the wiki's files once and gives every file title that a page names a
     verdict: create, update, unchanged, move, redirect, retire, describe, or
@@ -685,6 +686,7 @@ def publish(
     """
     from datetime import UTC, datetime
 
+    from erenshor.application.services.article_picture_records import RECORD_FILE, load_records, with_article_pictures
     from erenshor.application.services.image_publication import (
         LivePictureCache,
         LiveWiki,
@@ -737,7 +739,15 @@ def publish(
         _print_record(console, record)
         return
 
-    catalog = load_catalog(variant_config.resolved_database(cli_ctx.repo_root), publish_dir.parent)
+    try:
+        catalog = with_article_pictures(
+            load_catalog(variant_config.resolved_database(cli_ctx.repo_root), publish_dir.parent),
+            load_records(cli_ctx.repo_root / "wiki" / "pictures" / RECORD_FILE),
+            article_capture_dir(cli_ctx) / "approved",
+        )
+    except (FileNotFoundError, ValueError) as error:
+        console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1) from error
     with closing(create_readonly_mediawiki_client(cli_ctx)) as reader:
         files = reader.list_files()
         file_pages = reader.list_file_pages()

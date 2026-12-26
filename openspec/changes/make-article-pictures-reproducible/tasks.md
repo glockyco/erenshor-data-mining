@@ -9,7 +9,7 @@
 
 ## 2. The Player Guide with a new character
 
-- [ ] 2.1 Add the recipe format with its loader and validation, and the test that every picture in an article source has a recipe or a listed source. The test names the pictures that still lack one, and that list may only shrink.
+- [x] 2.1 Add the recipe format with its loader and validation, and the test that every picture in an article source has a recipe or a listed source. The test names the pictures that still lack one, and that list may only shrink.
 - [ ] 2.2 Add character creation, appearance, light, weather, camera, visible windows, reported window positions, checks and the steps greet, say, give and open window to MapTileCapture. Its tests cover validation and cleanup. A recipe with a false check saves no picture.
 - [ ] 2.3 Write the nine recipes of the *Player Guide* and capture them twice from an empty save folder. A side-by-side sheet shows the same composition, and the inventory shows the starting items.
 - [ ] 2.4 Add `status`, `capture`, `review`, `approve` and `captures.json`, and add article pictures to the catalog of `images publish`. A dry run lists exactly nine updates.

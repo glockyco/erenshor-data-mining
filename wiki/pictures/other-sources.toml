@@ -1,0 +1,71 @@
+# Pictures on article pages that no recipe makes, and where they come from.
+# Every other picture on an article needs a recipe in this directory.
+
+# Taken before recipes existed. Write a recipe and remove the line. Add nothing here.
+without_recipe = [
+    "Arcanist cast.png",
+    "Arcanist sleep.png",
+    "Arcanist.png",
+    "Bard play.png",
+    "Bard song.png",
+    "Bard.png",
+    "Button Chat settings.png",
+    "Button Gamepad.png",
+    "Button Group Builder.png",
+    "Button Guild.png",
+    "Button Help.png",
+    "Button Inventory.png",
+    "Button Menu.png",
+    "Button Quest log.png",
+    "Button Spells.png",
+    "Button Window lock.png",
+    "Button World map.png",
+    "Combat flee.png",
+    "Combat green ring.png",
+    "Combat hotbar.png",
+    "Combat party fight.png",
+    "Combat target window.png",
+    "Druid heal.png",
+    "Druid pet.png",
+    "Druid.png",
+    "Group Builder icon.png",
+    "Paladin tank.png",
+    "Paladin two-handed.png",
+    "Paladin.png",
+    "Reaver stance.png",
+    "Reaver two-handed.png",
+    "Reaver.png",
+    "SimPlayers gear.png",
+    "SimPlayers group commands.png",
+    "SimPlayers invite.png",
+    "SimPlayers party.png",
+    "SimPlayers roles.png",
+    "Stormcaller bow.png",
+    "Stormcaller imbue.png",
+    "Stormcaller.png",
+    "Windblade backstab.png",
+    "Windblade weapons.png",
+    "Windblade.png",
+    "Mods 1 choose the game.png",
+    "Mods 2 find a mod.png",
+    "Mods 3 download.png",
+    "Mods 4 config editor.png",
+    "Mods 5 setting.png",
+    "Mods 6 start.png",
+    "Mods Lunaris icon.png",
+    "Mods Lunaris switch.png",
+]
+
+[sources]
+"A Brackish Croc Whelp screenshot.png" = "Uploaded by the wiki editor Biridian."
+"ErenshorMap.jpg" = "The world map, uploaded by the wiki editor Snedn."
+"Erenshor Stowaway - Lighthouse at dusk.jpg" = "A zone picture. See Landscapes.md."
+"Erenshor Stowaway - Plaxitheris.jpg" = "A zone picture. See Landscapes.md."
+"Erenshor Tutorial - Wyland.jpg" = "A zone picture. See Landscapes.md."
+"Class-icon-arcanist.png" = "The colored class icon of the wiki's theme."
+"Class-icon-bard.png" = "The colored class icon of the wiki's theme."
+"Class-icon-druid.png" = "The colored class icon of the wiki's theme."
+"Class-icon-paladin.png" = "The colored class icon of the wiki's theme."
+"Class-icon-reaver.png" = "The colored class icon of the wiki's theme."
+"Class-icon-stormcaller.png" = "The colored class icon of the wiki's theme."
+"Class-icon-windblade.png" = "The colored class icon of the wiki's theme."

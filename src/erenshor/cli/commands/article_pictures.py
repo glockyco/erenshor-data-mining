@@ -15,9 +15,11 @@ from erenshor.cli.preconditions.checks.capture import capture_copy
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from erenshor.application.capture.article_pictures import Recipe
+    from erenshor.application.services.article_picture_records import PictureRecord
     from erenshor.cli.context import CLIContext
 
-__all__ = ["app"]
+__all__ = ["app", "article_capture_dir"]
 
 app = typer.Typer(help="Capture the pictures of guide and class pages from their recipes in wiki/pictures/")
 
@@ -25,9 +27,145 @@ ARTICLE_CAPTURES_DIRECTORY = "article-captures"
 _RECIPES = typer.Argument(help="Recipe names, such as player-guide; every recipe by default")
 
 
-def _capture_dir(cli_ctx: CLIContext) -> Path:
+def article_capture_dir(cli_ctx: CLIContext) -> Path:
+    """The untracked directory of captured and approved article pictures."""
     variant_config = cli_ctx.config.variants[cli_ctx.variant]
     return variant_config.resolved_images_output(cli_ctx.repo_root) / ARTICLE_CAPTURES_DIRECTORY
+
+
+def _recipes(cli_ctx: CLIContext, console: Console) -> dict[str, Recipe]:
+    from erenshor.application.capture.article_pictures import RecipeError, load_recipes
+
+    try:
+        return {recipe.name: recipe for recipe in load_recipes(_recipe_dir(cli_ctx))}
+    except RecipeError as error:
+        console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1) from error
+
+
+def _recipe_dir(cli_ctx: CLIContext) -> Path:
+    return cli_ctx.repo_root / "wiki" / "pictures"
+
+
+def _build(cli_ctx: CLIContext) -> str:
+    from erenshor.application.capture.isolated_game import ready
+    from erenshor.application.mods.local_workflow import get_game_installation
+
+    return ready(get_game_installation(cli_ctx), cli_ctx.variant).build
+
+
+def _staged(cli_ctx: CLIContext, console: Console) -> dict[str, PictureRecord]:
+    from erenshor.application.services.article_picture_records import staged_pictures
+
+    staged: dict[str, PictureRecord] = {}
+    try:
+        for recipe in _recipes(cli_ctx, console).values():
+            staged |= staged_pictures(recipe, article_capture_dir(cli_ctx) / "staging")
+    except (OSError, ValueError) as error:
+        console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1) from error
+    if not staged:
+        console.print("[red]No capture waits for review. Run 'erenshor images articles capture' first.[/red]")
+        raise typer.Exit(1)
+    return staged
+
+
+@app.command("status")
+@require_preconditions(capture_copy)
+def status(ctx: typer.Context) -> None:
+    """List what each article picture needs: a capture, a recapture or nothing.
+
+    Compares each recipe in wiki/pictures/ with the record in
+    wiki/pictures/captures.json and with the game build of the capture copy.
+    Reads local files only.
+
+    Examples:
+        erenshor images articles status
+    """
+    from erenshor.application.services.article_picture_records import RECORD_FILE, load_records, statuses
+
+    console = Console()
+    cli_ctx: CLIContext = ctx.obj
+    recipes = _recipes(cli_ctx, console)
+    result = statuses(
+        recipes.values(),
+        load_records(_recipe_dir(cli_ctx) / RECORD_FILE),
+        _build(cli_ctx),
+        article_capture_dir(cli_ctx) / "approved",
+    )
+    for recipe in recipes.values():
+        console.print(f"[bold]{recipe.name}[/bold]")
+        for picture in recipe.pictures:
+            console.print(f"  {result[picture.file]:15} {picture.file}")
+
+
+@app.command("review")
+def review(ctx: typer.Context) -> None:
+    """Draw each captured picture beside the one that the wiki shows now.
+
+    Writes the sheets to images/article-captures/staging/review/ of the
+    variant. Reads the wiki only.
+
+    Examples:
+        erenshor images articles review
+    """
+    from contextlib import closing
+
+    from erenshor.application.capture.article_pictures import write_review
+    from erenshor.cli.mediawiki import create_readonly_mediawiki_client
+
+    console = Console()
+    cli_ctx: CLIContext = ctx.obj
+    staged = _staged(cli_ctx, console)
+    staging = article_capture_dir(cli_ctx) / "staging"
+    with closing(create_readonly_mediawiki_client(cli_ctx)) as reader:
+        files = {file.title: file for file in reader.list_files()}
+        live = {
+            name: reader.download(files[title].url) if (title := f"File:{name}") in files else None for name in staged
+        }
+    sheets = write_review(
+        {name: (staging / record.recipe / name, live[name]) for name, record in staged.items()}, staging / "review"
+    )
+    console.print(f"[green]✓[/green] {len(staged)} pictures in {len(sheets)} sheets in {staging / 'review'}")
+
+
+@app.command("approve")
+def approve(
+    ctx: typer.Context,
+    files: Annotated[list[str] | None, typer.Argument(help="Wiki file names, such as 'Guide Kio.png'")] = None,
+    every: Annotated[bool, typer.Option("--all", help="Approve every capture that waits for review")] = False,
+) -> None:
+    """Record reviewed captures as approved, so that 'erenshor images publish' uploads them.
+
+    Copies the pictures to images/article-captures/approved/ of the variant
+    and records their steps, game build and SHA-256 in
+    wiki/pictures/captures.json. With the root --dry-run option, lists the
+    pictures and writes nothing.
+
+    Examples:
+        erenshor images articles approve --all
+        erenshor images articles approve "Guide Kio.png"
+    """
+    from erenshor.application.services import article_picture_records
+
+    console = Console()
+    cli_ctx: CLIContext = ctx.obj
+    if every == bool(files):
+        console.print("[red]Name pictures as arguments, or approve all of them with --all.[/red]")
+        raise typer.Exit(1)
+    staged = _staged(cli_ctx, console)
+    selected = list(files or staged)
+    if cli_ctx.dry_run:
+        console.print(f"[yellow]Dry run: would approve {', '.join(selected)}.[/yellow]")
+        return
+    capture_dir = article_capture_dir(cli_ctx)
+    record = _recipe_dir(cli_ctx) / article_picture_records.RECORD_FILE
+    try:
+        article_picture_records.approve(staged, selected, capture_dir / "staging", capture_dir / "approved", record)
+    except ValueError as error:
+        console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1) from error
+    console.print(f"[green]✓[/green] {len(selected)} pictures recorded in {record}")
 
 
 @app.command("capture")
@@ -49,22 +187,11 @@ def capture(
         erenshor --dry-run images articles capture
         erenshor images articles capture player-guide
     """
-    from erenshor.application.capture.article_pictures import (
-        PictureError,
-        RecipeError,
-        capture_recipe,
-        load_recipes,
-    )
-    from erenshor.application.capture.isolated_game import ready
-    from erenshor.application.mods.local_workflow import get_game_installation
+    from erenshor.application.capture.article_pictures import PictureError, capture_recipe
 
     console = Console()
     cli_ctx: CLIContext = ctx.obj
-    try:
-        known = {recipe.name: recipe for recipe in load_recipes(cli_ctx.repo_root / "wiki" / "pictures")}
-    except RecipeError as error:
-        console.print(f"[red]{error}[/red]")
-        raise typer.Exit(1) from error
+    known = _recipes(cli_ctx, console)
     if unknown := sorted(set(recipes or ()) - set(known)):
         console.print(f"[red]No recipe is called {', '.join(unknown)}. Known: {', '.join(known)}[/red]")
         raise typer.Exit(1)
@@ -75,8 +202,8 @@ def capture(
         console.print("[yellow]Dry run: nothing was captured or written.[/yellow]")
         return
 
-    build = ready(get_game_installation(cli_ctx), cli_ctx.variant).build
-    staging = _capture_dir(cli_ctx) / "staging"
+    build = _build(cli_ctx)
+    staging = article_capture_dir(cli_ctx) / "staging"
     for recipe in chosen:
         attempt = staging / f"{recipe.name}.new"
         if attempt.exists():
@@ -86,7 +213,7 @@ def capture(
         except (PictureError, OSError, TimeoutError) as error:
             console.print(f"[red]{error}[/red]\nThe pictures so far are in {attempt}")
             raise typer.Exit(1) from error
-        result = {"recipe": recipe.name, "recipe_sha256": recipe.sha256, "game_build": build, "pictures": records}
+        result = {"recipe": recipe.name, "game_build": build, "pictures": records}
         (attempt / "captures.json").write_text(
             json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )

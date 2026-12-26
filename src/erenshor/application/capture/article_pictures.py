@@ -11,7 +11,9 @@ so a picture that doesn't match its recipe never reaches a review.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
+import shutil
 import tomllib
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
@@ -32,6 +34,10 @@ STEP_TIMEOUT_SECS = 180.0
 PICTURE_SIZE = (1040, 585)
 MARK_COLOR = (255, 183, 51)
 MARK_WIDTH = 5
+REVIEW_ROWS = 3
+# Lists the article pictures that no recipe makes.
+OTHER_SOURCES = "other-sources.toml"
+REVIEW_WIDTH = 780
 
 _CHARACTER_KEYS = {"name", "class", "start", "hair", "hair_color", "skin_color"}
 _STEP_KEYS: dict[str, set[str]] = {
@@ -69,6 +75,8 @@ class Picture:
 
     file: str
     step: int
+    # The character and every step up to the picture, so that a later step doesn't outdate it.
+    steps_sha256: str
     size: tuple[int, int]
     crop: Mapping[str, Any]
     marks: tuple[str, ...]
@@ -83,12 +91,11 @@ class Recipe:
     pages: tuple[str, ...]
     request: Mapping[str, Any]
     pictures: tuple[Picture, ...]
-    sha256: str
 
 
 def load_recipes(directory: Path) -> list[Recipe]:
     """Every recipe of the directory. Each wiki file comes from exactly one of them."""
-    recipes = [load_recipe(path) for path in sorted(directory.glob("*.toml"))]
+    recipes = [load_recipe(path) for path in sorted(directory.glob("*.toml")) if path.name != OTHER_SOURCES]
     seen: dict[str, str] = {}
     for recipe in recipes:
         for picture in recipe.pictures:
@@ -99,8 +106,7 @@ def load_recipes(directory: Path) -> list[Recipe]:
 
 
 def load_recipe(path: Path) -> Recipe:
-    source = path.read_bytes()
-    data = tomllib.loads(source.decode("utf-8"))
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
     _known(data, {"pages", "character", "step"}, path.stem)
     character = data.get("character", {})
     _known(character, _CHARACTER_KEYS, f"{path.stem}, character")
@@ -114,7 +120,8 @@ def load_recipe(path: Path) -> Recipe:
         _known(step, {"do"} | _STEP_KEYS[kind] | (_LOCAL_KEYS if kind == "picture" else set()), where)
         wire = {_camel(key): value for key, value in step.items() if key not in _LOCAL_KEYS}
         if kind == "picture":
-            picture = _picture(step, number, where)
+            made_by = json.dumps([character, data["step"][:number]], sort_keys=True)
+            picture = _picture(step, number, where, hashlib.sha256(made_by.encode()).hexdigest())
             pictures.append(picture)
             wire["locate"] = sorted({*picture.crop.get("around", ()), *picture.marks})
             if "camera" in step:
@@ -127,11 +134,10 @@ def load_recipe(path: Path) -> Recipe:
         pages=tuple(data["pages"]),
         request={"character": {_camel(key): value for key, value in character.items()}, "steps": steps},
         pictures=tuple(pictures),
-        sha256=hashlib.sha256(source).hexdigest(),
     )
 
 
-def _picture(step: Mapping[str, Any], number: int, where: str) -> Picture:
+def _picture(step: Mapping[str, Any], number: int, where: str, steps_sha256: str) -> Picture:
     file = step.get("file", "")
     if not file.endswith(".png") or "/" in file:
         raise RecipeError(f"{where}: a picture names a .png file of the wiki")
@@ -145,6 +151,7 @@ def _picture(step: Mapping[str, Any], number: int, where: str) -> Picture:
     return Picture(
         file=file,
         step=number,
+        steps_sha256=steps_sha256,
         size=(size[0], size[1]),
         crop=crop,
         marks=tuple(step.get("marks", ())),
@@ -283,5 +290,33 @@ def _accept(picture: Picture, result: Mapping[str, Any], directory: Path) -> dic
     return {
         "file": picture.file,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "steps_sha256": picture.steps_sha256,
         "facts": dict(result["facts"]),
     }
+
+
+def write_review(pictures: Mapping[str, tuple[Path, bytes | None]], directory: Path) -> list[Path]:
+    """Draw each new picture on the right and the one on the wiki on the left, three to a sheet."""
+    shutil.rmtree(directory, ignore_errors=True)
+    directory.mkdir(parents=True)
+    sheets = []
+    names = sorted(pictures)
+    for start in range(0, len(names), REVIEW_ROWS):
+        rows = names[start : start + REVIEW_ROWS]
+        height = REVIEW_WIDTH * PICTURE_SIZE[1] // PICTURE_SIZE[0]
+        sheet = Image.new("RGB", (2 * REVIEW_WIDTH + 30, len(rows) * (height + 34) + 10), (32, 32, 32))
+        draw = ImageDraw.Draw(sheet)
+        for row, name in enumerate(rows):
+            y = 10 + row * (height + 34)
+            new, live = pictures[name]
+            draw.text((10, y), f"{name}: on the wiki now", fill="white", font_size=16)
+            draw.text((REVIEW_WIDTH + 20, y), "new", fill="white", font_size=16)
+            for x, source in ((10, None if live is None else io.BytesIO(live)), (REVIEW_WIDTH + 20, new)):
+                if source is not None:
+                    with Image.open(source) as image:
+                        shown = image.convert("RGB")
+                    shown.thumbnail((REVIEW_WIDTH, height))
+                    sheet.paste(shown, (x, y + 24))
+        sheets.append(directory / f"review-{start // REVIEW_ROWS + 1:02}.png")
+        sheet.save(sheets[-1])
+    return sheets

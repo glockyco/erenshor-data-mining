@@ -166,6 +166,11 @@ def description(picture: Picture, game_build: str, entity_key: str, title: str) 
             f"{picture.capture_preset}) and approved after review. An in-game screenshot belongs under the "
             "screenshot title that the infobox names, and shows beside this render."
         )
+    elif picture.kind == "article":
+        made = (
+            f"An in-game picture of game build {picture.approved_build}. The recipe {picture.source} in the project's "
+            "repository makes it again."
+        )
     else:
         made = f"The game's icon, from the texture {picture.source} of game build {game_build}, unchanged."
     return f"== Summary ==\n{made}\n\n== Licensing ==\n{{{{License|Game}}}}\n"

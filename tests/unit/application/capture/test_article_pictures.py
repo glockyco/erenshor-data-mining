@@ -30,7 +30,15 @@ def write(tmp_path: Path, text: str, name: str = "a.toml") -> Path:
 
 
 def picture(**changes: object) -> Picture:
-    values: dict[str, object] = {"file": "A.png", "step": 1, "size": (1040, 585), "crop": {}, "marks": (), "expect": {}}
+    values: dict[str, object] = {
+        "file": "A.png",
+        "step": 1,
+        "steps_sha256": "x",
+        "size": (1040, 585),
+        "crop": {},
+        "marks": (),
+        "expect": {},
+    }
     return Picture(**(values | changes))  # type: ignore[arg-type]
 
 
