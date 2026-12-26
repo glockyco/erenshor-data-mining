@@ -22,6 +22,7 @@
     <!-- The sources that run without Unity. -->
     <ItemGroup>
         <Compile Include="../../src/Protocol/Messages.cs" Link="Protocol/Messages.cs" />
+        <Compile Include="../../src/Protocol/StageMessages.cs" Link="Protocol/StageMessages.cs" />
         <Compile Include="../../src/Protocol/PortraitPreset.cs" Link="Protocol/PortraitPreset.cs" />
         <Compile Include="../../src/Capture/PortraitImage.cs" Link="Capture/PortraitImage.cs" />
         <Compile Include="../../src/Capture/CleanupStack.cs" Link="Capture/CleanupStack.cs" />

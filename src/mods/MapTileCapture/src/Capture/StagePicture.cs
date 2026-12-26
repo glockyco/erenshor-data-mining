@@ -1,0 +1,188 @@
+using System.Collections;
+using MapTileCapture.Protocol;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace MapTileCapture.Capture;
+
+/// <summary>
+/// Takes one picture of the staged moment. Everything it changes for the picture, from the
+/// camera to the stopped clock, is undone afterwards, so the next step continues normally.
+/// </summary>
+internal static class StagePicture
+{
+    /// <summary>Twice the window's size, so that text stays sharp after the crop.</summary>
+    private const int Scale = 2;
+
+    public static IEnumerator Take(StageStep step, Action<object> done)
+    {
+        using var state = new CleanupStack();
+        float speed = Time.timeScale;
+        state.Push(() => Time.timeScale = speed);
+        StageWindows.ShowOnly(step.Windows, state);
+        ShowNames(step.Names, state);
+        if (step.Camera != null)
+            Place(step.Camera, state);
+        // Two frames let the layout and the camera settle before everything stops.
+        yield return null;
+        yield return null;
+        Time.timeScale = 0f;
+        yield return new WaitForEndOfFrame();
+        // The first screenshot of a larger scale makes Unity redraw its fonts at that size, and the
+        // button labels are blank in it.
+        Object.Destroy(ScreenCapture.CaptureScreenshotAsTexture(Scale));
+        yield return null;
+        yield return new WaitForEndOfFrame();
+
+        var places = step.Locate.ToDictionary(target => target, Locate);
+        var picture = ScreenCapture.CaptureScreenshotAsTexture(Scale);
+        state.Push(() => Object.Destroy(picture));
+        using (var file = new FileStream(step.OutputPath, FileMode.CreateNew, FileAccess.Write))
+        {
+            byte[] png = picture.EncodeToPNG();
+            file.Write(png, 0, png.Length);
+        }
+        done(
+            new
+            {
+                screen = new[] { Screen.width, Screen.height },
+                size = new[] { picture.width, picture.height },
+                places,
+                facts = Facts(),
+            }
+        );
+    }
+
+    /// <summary>What is true at this moment, for the recipe's checks.</summary>
+    private static Dictionary<string, object> Facts()
+    {
+        var bag = GameData.PlayerInv;
+        return new Dictionary<string, object>
+        {
+            ["scene"] = SceneManager.GetActiveScene().name,
+            ["class"] = GameData.PlayerStats.CharacterClass.DisplayName,
+            ["level"] = GameData.PlayerStats.Level,
+            ["gold"] = bag.Gold,
+            ["items"] = bag
+                .StoredSlots.Where(s => s.MyItem != null && s.MyItem != bag.Empty)
+                .Select(s => s.MyItem.ItemName)
+                .ToArray(),
+            ["worn"] = bag
+                .EquipmentSlots.Where(s => s.MyItem != null && s.MyItem != bag.Empty)
+                .Select(s => s.MyItem.ItemName)
+                .ToArray(),
+            ["quests"] = GameData.HasQuest.ToArray(),
+            ["finished"] = GameData.CompletedQuests.ToArray(),
+            ["target"] =
+                GameData.PlayerControl.CurrentTarget == null
+                    ? ""
+                    : GameData.PlayerControl.CurrentTarget.transform.name,
+            ["conversation"] = GameData.LocalLog.myText.text,
+            ["version"] = Application.version,
+        };
+    }
+
+    private static float[] Locate(string target)
+    {
+        string name = target.Substring(target.IndexOf(':') + 1);
+        if (target.StartsWith("window:", StringComparison.Ordinal))
+            return StageWindows.ScreenRect(StageWindows.Find(name));
+        if (target.StartsWith("button:", StringComparison.Ordinal))
+            return StageWindows.ScreenRect(StageWindows.Button(name));
+        return OnScreen(
+            target == "player"
+                ? GameData.PlayerControl.gameObject
+                : StageActions.Person(name).gameObject
+        );
+    }
+
+    /// <summary>The rectangle that a body covers on the screen.</summary>
+    private static float[] OnScreen(GameObject body)
+    {
+        var camera = MainCamera();
+        var points = new List<Vector3>();
+        foreach (
+            var skin in body.GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.enabled)
+        )
+        foreach (int x in new[] { -1, 1 })
+        foreach (int y in new[] { -1, 1 })
+        foreach (int z in new[] { -1, 1 })
+            points.Add(
+                camera.WorldToScreenPoint(
+                    skin.bounds.center + Vector3.Scale(skin.bounds.extents, new Vector3(x, y, z))
+                )
+            );
+        if (points.Count == 0 || points.Any(p => p.z <= 0))
+            throw new StageException($"{body.name} is not in front of the camera.");
+        float left = points.Min(p => p.x);
+        float top = Screen.height - points.Max(p => p.y);
+        return new[]
+        {
+            left,
+            top,
+            points.Max(p => p.x) - left,
+            Screen.height - points.Min(p => p.y) - top,
+        };
+    }
+
+    private static Camera MainCamera() => GameObject.Find("MainCam").GetComponent<Camera>();
+
+    private static void Place(StageCamera view, CleanupStack state)
+    {
+        foreach (var control in Object.FindObjectsOfType<CameraController>().Where(c => c.enabled))
+        {
+            control.enabled = false;
+            state.Push(() => control.enabled = true);
+        }
+        var camera = MainCamera();
+        foreach (var part in camera.GetComponents<MonoBehaviour>())
+            if (part.enabled && part.GetType().Name == "CinemachineBrain")
+            {
+                part.enabled = false;
+                state.Push(() => part.enabled = true);
+            }
+        var transform = camera.transform;
+        var (position, rotation, fov) = (
+            transform.position,
+            transform.rotation,
+            camera.fieldOfView
+        );
+        state.Push(() =>
+        {
+            transform.SetPositionAndRotation(position, rotation);
+            camera.fieldOfView = fov;
+        });
+        var player = GameData.PlayerControl.transform;
+        var eye =
+            player.position
+            + player.forward * view.Forward
+            + player.right * view.Side
+            + Vector3.up * view.Up;
+        var look = player.position + player.forward * view.LookForward + Vector3.up * view.LookUp;
+        transform.SetPositionAndRotation(eye, Quaternion.LookRotation(look - eye));
+        camera.fieldOfView = view.Fov;
+    }
+
+    /// <summary>Show the name plates of these people only, and no ring or arrow around the target.</summary>
+    private static void ShowNames(string[] names, CleanupStack state)
+    {
+        foreach (var plate in Object.FindObjectsOfType<NamePlate>())
+        {
+            var owner = plate.GetComponentInParent<Character>();
+            if (owner != null && names.Contains(owner.transform.name))
+                continue;
+            foreach (var part in plate.GetComponentsInChildren<Renderer>().Where(r => r.enabled))
+            {
+                part.enabled = false;
+                state.Push(() => part.enabled = true);
+            }
+        }
+        var ring = GameData.PlayerControl.CurrentTarget?.TargetRing;
+        if (ring != null && ring.activeSelf)
+        {
+            ring.SetActive(false);
+            state.Push(() => ring.SetActive(true));
+        }
+    }
+}

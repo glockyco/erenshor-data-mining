@@ -30,6 +30,7 @@ _REQUIRED_DLLS = (
     "UnityEngine.AnimationModule.dll",
     "UnityEngine.AudioModule.dll",
     "UnityEngine.ImageConversionModule.dll",
+    "UnityEngine.ScreenCaptureModule.dll",
     "UnityEngine.ParticleSystemModule.dll",
     "UnityEngine.TerrainModule.dll",
     "Unity.TextMeshPro.dll",

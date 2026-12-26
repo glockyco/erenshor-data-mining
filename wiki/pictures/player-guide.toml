@@ -1,0 +1,193 @@
+# The pictures of the Player Guide, in the order in which a new player reaches them.
+# The character is the one that the game's creation screen makes, and it gets every
+# item from the people in the pictures.
+pages = ["Player Guide"]
+
+[character]
+name = "Newcomer"
+class = "Arcanist"
+start = "Stowaway's Step"
+hair = ""
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+who = "Customs Guard"
+distance = 2.2
+
+[[step]]
+do = "greet"
+who = "Customs Guard"
+
+[[step]]
+do = "picture"
+file = "Guide conversation.png"
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+windows = [{ name = "conversation", at = [0.03, 0.04] }]
+names = ["Customs Guard"]
+expect = { level = 1, class = "Arcanist", items = ["Dock Pass"], conversation = ["Customs Guard says"] }
+
+[[step]]
+do = "open"
+window = "inventory"
+
+[[step]]
+do = "picture"
+file = "Guide inventory.png"
+windows = [{ name = "inventory" }]
+crop = { around = ["window:inventory"] }
+expect = { level = 1, gold = 100, items = ["Dock Pass", "Spell Scroll: Magic Bolt", "Bread", "Water"] }
+
+[[step]]
+do = "use"
+item = "Spell Scroll: Magic Bolt"
+
+[[step]]
+do = "use"
+item = "Cloth Pants"
+
+[[step]]
+do = "use"
+item = "Rusty Dagger"
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "stand"
+who = "Controller Wendyl"
+distance = 2.4
+
+[[step]]
+do = "give"
+who = "Controller Wendyl"
+item = "Dock Pass"
+
+[[step]]
+do = "picture"
+file = "Guide Wendyl.png"
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+windows = [{ name = "trade", at = [0.03, 0.05] }]
+names = ["Controller Wendyl"]
+marks = ["button:Give Items"]
+expect = { level = 1, target = "Controller Wendyl", no_items = ["Dock Pass"] }
+
+[[step]]
+do = "accept"
+
+[[step]]
+do = "stand"
+who = "Corporal Slate"
+distance = 2.2
+
+[[step]]
+do = "greet"
+who = "Corporal Slate"
+
+[[step]]
+do = "say"
+text = "registered"
+
+[[step]]
+do = "picture"
+file = "Guide Slate.png"
+camera = { forward = -2.6, side = 0.5, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+windows = [{ name = "conversation", at = [0.03, 0.04] }]
+names = ["Corporal Slate"]
+expect = { level = 1, target = "Corporal Slate", conversation = ["You say: registered", "problem"] }
+
+[[step]]
+do = "say"
+text = "problem"
+
+[[step]]
+do = "stand"
+who = "Kio the Light Keeper"
+distance = 2.4
+bearing = 45
+
+[[step]]
+do = "picture"
+file = "Guide Kio.png"
+camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+names = ["Kio the Light Keeper"]
+expect = { level = 1, scene = "Stowaway" }
+
+[[step]]
+do = "open"
+window = "spells"
+
+[[step]]
+do = "select"
+item = "Magic Bolt"
+
+[[step]]
+do = "picture"
+file = "Guide spellbook.png"
+camera = { forward = -4, side = 1.5, up = 2.5, look_forward = 2, look_up = 1.2 }
+windows = [{ name = "spells" }, { name = "hotbar" }]
+crop = { around = ["window:spells", "window:hotbar"] }
+marks = ["button:Make Hotkey", "window:hotbar"]
+expect = { level = 1, no_items = ["Spell Scroll: Magic Bolt"] }
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "stand"
+who = "Revan Gavault"
+distance = 2.4
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Guide Revan.png"
+camera = { forward = -2.6, side = -0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+names = ["Revan Gavault", "Lucian Revald"]
+expect = { level = 1, scene = "Stowaway" }
+
+[[step]]
+do = "stand"
+at = [610.15, 72.15, 447.82]
+distance = 4
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Guide forge.png"
+camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+expect = { level = 1, scene = "Stowaway" }
+
+# Chance waits at the sandbar once the player has returned the note.
+[[step]]
+do = "finish"
+quest = "Wyland's Note"
+
+[[step]]
+do = "travel"
+scene = "Stowaway"
+at = [432.9, 9.6, 806.0]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+who = "Chance Barlow"
+distance = 2.4
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Guide Chance.png"
+camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+names = ["Chance Barlow"]
+expect = { level = 1, scene = "Stowaway" }

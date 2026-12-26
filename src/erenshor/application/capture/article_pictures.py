@@ -1,0 +1,287 @@
+"""Recipes for the pictures of guide and class pages, and their capture.
+
+A recipe in ``wiki/pictures/`` describes one new character and the steps it
+performs in the capture copy of the game. Its ``picture`` steps name the wiki
+file, what the picture shows and which facts must be true at that moment. The
+mod performs the steps and reports the facts and where things are on the
+screen. This module checks the facts, crops the picture and draws the marks,
+so a picture that doesn't match its recipe never reaches a review.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import tomllib
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
+
+from PIL import Image, ImageDraw
+from websockets.sync.client import connect
+
+from .constants import WS_PORT
+from .wine import wine_path
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
+    from pathlib import Path
+
+# Loading a zone for the first time takes the longest.
+STEP_TIMEOUT_SECS = 180.0
+# The size at which Template:Step shows a picture on a desktop, doubled for sharp displays.
+PICTURE_SIZE = (1040, 585)
+MARK_COLOR = (255, 183, 51)
+MARK_WIDTH = 5
+
+_CHARACTER_KEYS = {"name", "class", "start", "hair", "hair_color", "skin_color"}
+_STEP_KEYS: dict[str, set[str]] = {
+    "travel": {"scene", "at", "sun"},
+    "stand": {"who", "at", "distance", "bearing", "turn"},
+    "greet": {"who"},
+    "say": {"text"},
+    "give": {"who", "item"},
+    "accept": set(),
+    "use": {"item"},
+    "open": {"window"},
+    "select": {"item"},
+    "finish": {"quest"},
+    "close": set(),
+    "light": {"hour", "sun_angle"},
+    "wait": {"seconds"},
+    "picture": {"camera", "windows", "names"},
+}
+# Keys of a picture step that stay on this side.
+_LOCAL_KEYS = {"file", "size", "crop", "marks", "expect"}
+_CROP_KEYS = {"around", "margin"}
+
+
+class RecipeError(ValueError):
+    """A recipe that cannot be captured as it is written."""
+
+
+class PictureError(RuntimeError):
+    """A picture that the game took but that does not show what its recipe says."""
+
+
+@dataclass(frozen=True, slots=True)
+class Picture:
+    """One wiki file and what must be true of it."""
+
+    file: str
+    step: int
+    size: tuple[int, int]
+    crop: Mapping[str, Any]
+    marks: tuple[str, ...]
+    expect: Mapping[str, Any]
+
+
+@dataclass(frozen=True, slots=True)
+class Recipe:
+    """One session of the game."""
+
+    name: str
+    pages: tuple[str, ...]
+    request: Mapping[str, Any]
+    pictures: tuple[Picture, ...]
+    sha256: str
+
+
+def load_recipes(directory: Path) -> list[Recipe]:
+    """Every recipe of the directory. Each wiki file comes from exactly one of them."""
+    recipes = [load_recipe(path) for path in sorted(directory.glob("*.toml"))]
+    seen: dict[str, str] = {}
+    for recipe in recipes:
+        for picture in recipe.pictures:
+            if picture.file in seen:
+                raise RecipeError(f"{picture.file} is in both {seen[picture.file]} and {recipe.name}")
+            seen[picture.file] = recipe.name
+    return recipes
+
+
+def load_recipe(path: Path) -> Recipe:
+    source = path.read_bytes()
+    data = tomllib.loads(source.decode("utf-8"))
+    _known(data, {"pages", "character", "step"}, path.stem)
+    character = data.get("character", {})
+    _known(character, _CHARACTER_KEYS, f"{path.stem}, character")
+    steps: list[dict[str, Any]] = []
+    pictures: list[Picture] = []
+    for number, step in enumerate(data.get("step", []), start=1):
+        where = f"{path.stem}, step {number}"
+        kind = step.get("do")
+        if kind not in _STEP_KEYS:
+            raise RecipeError(f"{where}: unknown step {kind}")
+        _known(step, {"do"} | _STEP_KEYS[kind] | (_LOCAL_KEYS if kind == "picture" else set()), where)
+        wire = {_camel(key): value for key, value in step.items() if key not in _LOCAL_KEYS}
+        if kind == "picture":
+            picture = _picture(step, number, where)
+            pictures.append(picture)
+            wire["locate"] = sorted({*picture.crop.get("around", ()), *picture.marks})
+            if "camera" in step:
+                wire["camera"] = {_camel(key): value for key, value in step["camera"].items()}
+        steps.append(wire)
+    if not pictures or not data.get("pages"):
+        raise RecipeError(f"{path.stem}: a recipe names its pages and takes at least one picture")
+    return Recipe(
+        name=path.stem,
+        pages=tuple(data["pages"]),
+        request={"character": {_camel(key): value for key, value in character.items()}, "steps": steps},
+        pictures=tuple(pictures),
+        sha256=hashlib.sha256(source).hexdigest(),
+    )
+
+
+def _picture(step: Mapping[str, Any], number: int, where: str) -> Picture:
+    file = step.get("file", "")
+    if not file.endswith(".png") or "/" in file:
+        raise RecipeError(f"{where}: a picture names a .png file of the wiki")
+    crop = step.get("crop", {})
+    _known(crop, _CROP_KEYS, f"{where}, crop")
+    size = tuple(step.get("size", PICTURE_SIZE))
+    if len(size) != 2 or not all(isinstance(side, int) and 100 <= side <= 2000 for side in size):
+        raise RecipeError(f"{where}: a size is a width and a height in pixels")
+    if not step.get("expect"):
+        raise RecipeError(f"{where}: a picture says what must be true when it is taken")
+    return Picture(
+        file=file,
+        step=number,
+        size=(size[0], size[1]),
+        crop=crop,
+        marks=tuple(step.get("marks", ())),
+        expect=step["expect"],
+    )
+
+
+def _known(data: Mapping[str, Any], keys: set[str], where: str) -> None:
+    if unknown := sorted(set(data) - keys):
+        raise RecipeError(f"{where}: unknown {', '.join(unknown)}")
+
+
+def _camel(key: str) -> str:
+    first, *rest = key.split("_")
+    return first + "".join(part.capitalize() for part in rest)
+
+
+def unmet(expect: Mapping[str, Any], facts: Mapping[str, Any]) -> list[str]:
+    """Which expected facts were not true.
+
+    A list expects each of its entries among the reported ones, a text
+    expects itself within a reported conversation, and anything else expects
+    an equal value. A key that starts with ``no_`` expects the absence of its
+    entries.
+    """
+    problems = []
+    for key, wanted in expect.items():
+        absent = key.startswith("no_")
+        name = key.removeprefix("no_")
+        if name not in facts:
+            raise RecipeError(f"The game does not report {name}")
+        actual = facts[name]
+        if isinstance(wanted, list):
+            wrong = [entry for entry in wanted if (entry in actual) == absent]
+            if wrong:
+                problems.append(f"{name} {'has' if absent else 'lacks'} {', '.join(map(str, wrong))}: {actual}")
+        elif actual != wanted:
+            problems.append(f"{name} is {actual}, not {wanted}")
+    return problems
+
+
+def compose(
+    shot: Image.Image, picture: Picture, screen: tuple[int, int], places: Mapping[str, list[float]]
+) -> Image.Image:
+    """Crop the screenshot around the recipe's subjects, scale it and draw the marks."""
+    scale = shot.width / screen[0]
+    boxes = {
+        target: (left * scale, top * scale, (left + width) * scale, (top + height) * scale)
+        for target, (left, top, width, height) in places.items()
+    }
+    for target in picture.marks:
+        left, top, right, bottom = boxes[target]
+        if left < 0 or top < 0 or right > shot.width or bottom > shot.height:
+            raise PictureError(f"{picture.file}: {target} is partly outside the screen")
+    crop = _crop_box(shot.size, picture, [boxes[target] for target in picture.crop.get("around", ())])
+    result = shot.convert("RGB").crop(crop).resize(picture.size, Image.Resampling.LANCZOS)
+    factor = picture.size[0] / (crop[2] - crop[0])
+    draw = ImageDraw.Draw(result)
+    for target in picture.marks:
+        left, top, right, bottom = boxes[target]
+        draw.rounded_rectangle(
+            (
+                (left - crop[0]) * factor - MARK_WIDTH,
+                (top - crop[1]) * factor - MARK_WIDTH,
+                (right - crop[0]) * factor + MARK_WIDTH,
+                (bottom - crop[1]) * factor + MARK_WIDTH,
+            ),
+            radius=9,
+            outline=MARK_COLOR,
+            width=MARK_WIDTH,
+        )
+    return result
+
+
+def _crop_box(
+    shot: tuple[int, int], picture: Picture, around: list[tuple[float, float, float, float]]
+) -> tuple[int, int, int, int]:
+    """The smallest box of the picture's shape around the subjects, moved to lie within the screenshot."""
+    aspect = picture.size[0] / picture.size[1]
+    if around:
+        margin = float(picture.crop.get("margin", 0.03)) * shot[0]
+        left = max(min(box[0] for box in around) - margin, 0)
+        top = max(min(box[1] for box in around) - margin, 0)
+        right = min(max(box[2] for box in around) + margin, shot[0])
+        bottom = min(max(box[3] for box in around) + margin, shot[1])
+    else:
+        left, top, right, bottom = 0, 0, shot[0], shot[1]
+    if right <= left or bottom <= top:
+        raise PictureError(f"{picture.file}: its subjects are outside the screen")
+    # Without subjects the picture is the largest box of its shape, with subjects the smallest around them.
+    grow = max if around else min
+    width = min(grow(right - left, (bottom - top) * aspect), shot[0], shot[1] * aspect)
+    height = width / aspect
+    x = min(max((left + right - width) / 2, 0), shot[0] - width)
+    y = min(max((top + bottom - height) / 2, 0), shot[1] - height)
+    return round(x), round(y), round(x + width), round(y + height)
+
+
+def capture_recipe(recipe: Recipe, directory: Path, report: Callable[[str], None]) -> list[dict[str, Any]]:
+    """Perform the recipe in the running capture copy and write its checked pictures to an empty directory."""
+    directory.mkdir(parents=True, exist_ok=False)
+    raw = directory / "raw"
+    raw.mkdir()
+    pictures = {picture.step: picture for picture in recipe.pictures}
+    steps = [
+        dict(step, outputPath=wine_path(raw / pictures[number].file)) if number in pictures else step
+        for number, step in enumerate(recipe.request["steps"], start=1)
+    ]
+    records = []
+    with connect(f"ws://127.0.0.1:{WS_PORT}", ping_timeout=None) as ws:
+        ws.send(json.dumps({"type": "capture_stage", **recipe.request, "steps": steps}))
+        try:
+            while (message := json.loads(ws.recv(timeout=STEP_TIMEOUT_SECS)))["type"] != "stage_complete":
+                if message["type"] == "stage_error":
+                    raise PictureError(f"{recipe.name}, step {message['step']}: {message['error']}")
+                if message["type"] == "stage_picture":
+                    records.append(_accept(pictures[message["step"]], message["result"], directory))
+                    report(f"{records[-1]['file']}")
+        except (KeyboardInterrupt, Exception):
+            ws.send(json.dumps({"type": "cancel_capture"}))
+            raise
+    if len(records) != len(pictures):
+        raise PictureError(f"{recipe.name}: the game took {len(records)} of {len(pictures)} pictures")
+    return records
+
+
+def _accept(picture: Picture, result: Mapping[str, Any], directory: Path) -> dict[str, Any]:
+    if problems := unmet(picture.expect, result["facts"]):
+        raise PictureError(f"{picture.file}: " + "; ".join(problems))
+    with Image.open(directory / "raw" / picture.file) as shot:
+        if list(shot.size) != result["size"]:
+            raise PictureError(f"{picture.file}: the screenshot has another size than the game reported")
+        image = compose(shot, picture, (result["screen"][0], result["screen"][1]), result["places"])
+    path = directory / picture.file
+    image.save(path, optimize=True)
+    return {
+        "file": picture.file,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "facts": dict(result["facts"]),
+    }

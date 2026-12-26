@@ -28,6 +28,7 @@ from erenshor.application.services.model_image_manifest import (
     load_game_build,
     load_scene_landings,
 )
+from erenshor.cli.commands.article_pictures import app as articles_app
 from erenshor.cli.mediawiki import FILE_RIGHTS, administrator_client, create_readonly_mediawiki_client
 from erenshor.cli.preconditions import require_preconditions
 from erenshor.cli.preconditions.checks.database import database_exists, database_valid
@@ -49,6 +50,7 @@ __all__ = ["app"]
 app = typer.Typer(help="Capture character and item models and publish the game's pictures to the wiki")
 items_app = typer.Typer(help="Capture item models: the same workflow as for characters, in images/item-captures/")
 app.add_typer(items_app, name="items")
+app.add_typer(articles_app, name="articles")
 
 
 def _images_dir(cli_ctx: CLIContext) -> Path:

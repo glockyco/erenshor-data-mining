@@ -100,6 +100,11 @@
             <HintPath>lib/UnityEngine.ImageConversionModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <!-- UnityEngine.ScreenCaptureModule: staged pictures include the interface -->
+        <Reference Include="UnityEngine.ScreenCaptureModule">
+            <HintPath>lib/UnityEngine.ScreenCaptureModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <!-- UnityEngine.TerrainModule — needed for Terrain bounds detection -->
         <Reference Include="UnityEngine.TerrainModule">
             <HintPath>lib/UnityEngine.TerrainModule.dll</HintPath>

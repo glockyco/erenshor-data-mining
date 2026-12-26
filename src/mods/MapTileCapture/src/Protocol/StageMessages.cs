@@ -1,0 +1,217 @@
+namespace MapTileCapture.Protocol;
+
+/// <summary>
+/// One new character and the steps it performs, in order. A step either acts, as a player
+/// would, or takes a picture. The client crops the pictures and compares the facts.
+/// </summary>
+public sealed class CaptureStageRequest
+{
+    public CharacterSpec? Character { get; set; }
+    public StageStep[] Steps { get; set; } = Array.Empty<StageStep>();
+
+    /// <summary>Why the mod cannot run the request, or null when it can.</summary>
+    public string? Problem()
+    {
+        if (Character == null)
+            return "A stage needs a character.";
+        if (Character.Problem() is string character)
+            return character;
+        if (Steps is not { Length: > 0 and <= 200 })
+            return "Supply 1 to 200 steps.";
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < Steps.Length; i++)
+        {
+            if (Steps[i]?.Problem() is string problem)
+                return $"Step {i + 1}: {problem}";
+            if (Steps[i].Do == "picture" && !paths.Add(Steps[i].OutputPath))
+                return $"Step {i + 1}: two pictures share the path {Steps[i].OutputPath}.";
+        }
+        return null;
+    }
+}
+
+/// <summary>
+/// The character that the game's own creation screen makes. The game rolls hair and skin at
+/// random, so both are given here, as positions in the game's lists of colors.
+/// </summary>
+public sealed class CharacterSpec
+{
+    public static readonly string[] Classes =
+    {
+        "Arcanist",
+        "Bard",
+        "Druid",
+        "Paladin",
+        "Reaver",
+        "Stormcaller",
+        "Windblade",
+    };
+
+    public string Name { get; set; } = "";
+    public string Class { get; set; } = "";
+    public string Start { get; set; } = "Stowaway's Step";
+    public string Hair { get; set; } = "";
+    public int HairColor { get; set; }
+    public int SkinColor { get; set; }
+
+    public string? Problem()
+    {
+        if (Name.Length is 0 or > 16 || !Name.All(char.IsLetterOrDigit))
+            return "A character name has 1 to 16 letters or digits.";
+        if (!Classes.Contains(Class))
+            return $"Unknown class {Class}.";
+        if (Start is not ("Stowaway's Step" or "Willowwatch Ridge"))
+            return $"A character starts in Stowaway's Step or Willowwatch Ridge, not {Start}.";
+        if (HairColor < 0 || SkinColor < 0)
+            return "Hair and skin colors are positions in the game's lists, starting at 0.";
+        return null;
+    }
+}
+
+/// <summary>A camera beside the player, in metres along the player's own directions.</summary>
+public sealed class StageCamera
+{
+    public float Forward { get; set; }
+    public float Side { get; set; }
+    public float Up { get; set; } = 1.8f;
+
+    /// <summary>How far in front of the player and how high the camera looks.</summary>
+    public float LookForward { get; set; } = 1f;
+    public float LookUp { get; set; } = 1f;
+    public float Fov { get; set; } = 45f;
+
+    public bool Valid() =>
+        new[] { Forward, Side, Up, LookForward, LookUp }.All(v =>
+            float.IsFinite(v) && Math.Abs(v) <= 100
+        ) && Fov is >= 15 and <= 95;
+}
+
+/// <summary>A window that a picture shows, optionally dragged to a place as a player can.</summary>
+public sealed class StageWindow
+{
+    public static readonly string[] Names =
+    {
+        "conversation",
+        "inventory",
+        "trade",
+        "spells",
+        "hotbar",
+        "target",
+    };
+
+    public string Name { get; set; } = "";
+
+    /// <summary>The window's top left corner as fractions of the screen's width and height.</summary>
+    public float[]? At { get; set; }
+
+    public string? Problem()
+    {
+        if (!Names.Contains(Name))
+            return $"Unknown window {Name}.";
+        if (
+            At != null
+            && (At.Length != 2 || !At.All(v => float.IsFinite(v) && v is >= -0.5f and <= 1.5f))
+        )
+            return $"The place of the window {Name} is two fractions of the screen.";
+        return null;
+    }
+}
+
+public sealed class StageStep
+{
+    /// <summary>What each kind of step needs.</summary>
+    private static readonly Dictionary<string, Func<StageStep, string?>> Kinds = new()
+    {
+        ["travel"] = s => s.Scene.Length == 0 ? "travel names a scene." : Point(s.At, "travel"),
+        ["stand"] = s =>
+            s.Who.Length == 0 ? Point(s.At, "stand")
+            : s.At != null ? "stand names either a person or a place."
+            : null,
+        ["greet"] = s => Named(s.Who, "greet", "a person"),
+        ["say"] = s => Named(s.Text, "say", "a text"),
+        ["give"] = s => Named(s.Who, "give", "a person") ?? Named(s.Item, "give", "an item"),
+        ["accept"] = _ => null,
+        ["use"] = s => Named(s.Item, "use", "an item"),
+        ["open"] = s =>
+            s.Window is "inventory" or "spells"
+                ? null
+                : $"open does not know the window {s.Window}.",
+        ["select"] = s => Named(s.Item, "select", "a spell"),
+        ["finish"] = s => Named(s.Quest, "finish", "a quest"),
+        ["close"] = _ => null,
+        ["light"] = s => s.Hour is >= 0 and <= 23 ? null : "light needs an hour from 0 to 23.",
+        ["wait"] = s => s.Seconds is > 0 and <= 60 ? null : "wait takes up to 60 seconds.",
+        ["picture"] = s => s.PictureProblem(),
+    };
+
+    public string Do { get; set; } = "";
+    public string Who { get; set; } = "";
+    public string Text { get; set; } = "";
+    public string Item { get; set; } = "";
+    public string Quest { get; set; } = "";
+    public string Window { get; set; } = "";
+    public string Scene { get; set; } = "";
+    public float[]? At { get; set; }
+    public bool Sun { get; set; } = true;
+
+    /// <summary>stand: metres from the person or place, on the side that the bearing gives.</summary>
+    public float Distance { get; set; } = 2.2f;
+
+    /// <summary>stand: degrees around a person from where they face, or around a place from north.</summary>
+    public float Bearing { get; set; }
+
+    /// <summary>stand: degrees that the player turns away from the person or place.</summary>
+    public float Turn { get; set; }
+
+    public int Hour { get; set; } = 11;
+    public float SunAngle { get; set; } = 25f;
+    public float Seconds { get; set; } = 1f;
+
+    public string OutputPath { get; set; } = "";
+    public StageCamera? Camera { get; set; }
+    public StageWindow[] Windows { get; set; } = Array.Empty<StageWindow>();
+
+    /// <summary>picture: the people whose name plates show.</summary>
+    public string[] Names { get; set; } = Array.Empty<string>();
+
+    /// <summary>
+    /// picture: things whose place on the screen the client needs, such as "window:trade",
+    /// "button:Give Items", "person:Customs Guard" or "player".
+    /// </summary>
+    public string[] Locate { get; set; } = Array.Empty<string>();
+
+    public string? Problem() =>
+        !Kinds.TryGetValue(Do, out var check) ? $"unknown step {Do}."
+        : !float.IsFinite(Distance + Bearing + Turn) || Distance is < 0 or > 50
+            ? "a distance is 0 to 50 metres."
+        : check(this);
+
+    private string? PictureProblem()
+    {
+        if (!OutputPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+            return "a picture needs a .png path.";
+        if (Camera != null && !Camera.Valid())
+            return "the camera is out of range.";
+        if (Windows.Select(w => w.Problem()).FirstOrDefault(p => p != null) is string window)
+            return window;
+        foreach (string target in Locate)
+        {
+            string kind = target.Split(':')[0];
+            if (
+                target != "player"
+                && (
+                    kind is not ("window" or "button" or "person")
+                    || target.Length <= kind.Length + 1
+                )
+            )
+                return $"cannot locate {target}.";
+        }
+        return null;
+    }
+
+    private static string? Named(string value, string step, string what) =>
+        string.IsNullOrWhiteSpace(value) ? $"{step} names {what}." : null;
+
+    private static string? Point(float[]? p, string step) =>
+        p is { Length: 3 } && p.All(float.IsFinite) ? null : $"{step} needs three coordinates.";
+}
