@@ -1,19 +1,18 @@
 # Pictures on article pages that no recipe makes, and where they come from.
 # Every other picture on an article needs a recipe in this directory.
 
-# Taken before recipes existed. Write a recipe and remove the line. Add nothing here.
-without_recipe = [
-    "Mods 1 choose the game.png",
-    "Mods 2 find a mod.png",
-    "Mods 3 download.png",
-    "Mods 4 config editor.png",
-    "Mods 5 setting.png",
-    "Mods 6 start.png",
-    "Mods Lunaris icon.png",
-    "Mods Lunaris switch.png",
-]
-
 [sources]
+# Windows of other programs, taken by hand at 1040 x 585. Use a new r2modman profile, or the game with
+# only winhttp.dll of Lunaris added. Draw marks 5 pixels wide in the color #ffb733.
+"Mods 1 choose the game.png" = "r2modman: the game selection with Erenshor in the search box. Mark Select game."
+"Mods 2 find a mod.png" = "r2modman: Online, with the mod list. Mark Online and the search box."
+"Mods 3 download.png" = "r2modman: a mod in the Online list, opened by a click. Mark Download."
+"Mods 4 config editor.png" = "r2modman: Config editor with BepInEx\\config\\BepInEx.cfg open. Mark Edit config."
+"Mods 5 setting.png" = "r2modman: the same file in edit mode, scrolled to HideManagerGameObject, set to true. Mark the setting."
+"Mods 6 start.png" = "r2modman: Installed, with one mod. Mark Start modded."
+"Mods Lunaris icon.png" = "Lunaris: the main menu of the game after its first start. Mark the sun at the left edge."
+"Mods Lunaris switch.png" = "Lunaris: its window, opened with the sun, with one mod selected. Mark the mod's switch."
+
 "A Brackish Croc Whelp screenshot.png" = "Uploaded by the wiki editor Biridian."
 "ErenshorMap.jpg" = "The world map, uploaded by the wiki editor Snedn."
 "Erenshor Stowaway - Lighthouse at dusk.jpg" = "A zone picture. See Landscapes.md."

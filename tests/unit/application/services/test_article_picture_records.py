@@ -51,10 +51,10 @@ def test_every_picture_of_an_article_has_one_source() -> None:
     shown = shown_files([PAGES / f"{name}.wiki" for name in ARTICLES])
     recipes = {picture.file for recipe in load_recipes(RECIPES) for picture in recipe.pictures}
     listed = tomllib.loads((RECIPES / OTHER_SOURCES).read_text(encoding="utf-8"))
-    without, others = set(listed["without_recipe"]), set(listed["sources"])
-    assert set(shown) - recipes - without - others == set(), "Write a recipe for each of these in wiki/pictures/"
-    assert (without | others) - set(shown) == set(), f"No article shows these, so remove them from {OTHER_SOURCES}"
-    assert recipes & (without | others) == set(), f"These have a recipe, so remove them from {OTHER_SOURCES}"
+    others = set(listed["sources"])
+    assert set(shown) - recipes - others == set(), "Write a recipe for each of these in wiki/pictures/"
+    assert (recipes | others) - set(shown) == set(), "No article shows these, so remove their recipe or source"
+    assert recipes & others == set(), f"These have a recipe, so remove them from {OTHER_SOURCES}"
 
 
 def recipe_file(directory: Path, wait: int = 1, after: str = "") -> Path:
