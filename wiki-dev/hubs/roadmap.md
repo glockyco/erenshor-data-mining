@@ -1,48 +1,110 @@
-# Reader experience roadmap
+# Roadmap
 
-## Published baseline
+This is the one list of what the wiki, the interactive map, the Google Sheet and the Adventure Guide still need. Work through it from the top. Remove an entry when it is live, and add what you find on the way. Specified work links to its OpenSpec change, which holds the details.
 
-The [first release](full-release.md#hosted-rollout) and [homepage follow-up](rollout-history.md#homepage-major-updates-published-21-december-2026) are live. The Journal was checked on build 27450925. Earlier article reviews used 27322019. The directories cover far more entries than the illustrated articles. Keep the [rehearsals](rollout-history.md) for evidence and use [release operations](release-operations.md) for new changes.
+The order follows the questions that players ask on Discord. When a page is finished, check it against [How a page earns its place](#how-a-page-earns-its-place).
 
-## Wiki-dev review on 21 December 2026
+## 1. Current data everywhere
 
-- Build 27574246 matches the public branch, Steam installation, Unity project, clean database and Lua. Compared all 147 database tables against 27450925. The Brake treasure site moved from X 836, Z 367 to X 1076, Z 602. Check the external map separately. Character GUID changes did not change reviewed fields. Only the Build module changed among 599 generated modules. Applied, rolled back, replanned, reapplied and read back with zero differences on 8088. The public build remains unchanged.
-- The eight passages and Yarren are saved locally. The Mathers quests use the shared quest layout, and Part 3 keeps its live text. All 15 profiles passed the two-build check. Rebuilt Yarren's two new images and verified their bytes and credit sources. Browser checks cover 28 section targets, return journeys and the three quest pages without scripts.
-- [Aquilimar Guild](http://localhost:8088/index.php/Aquilimar_Guild) uses the exported faction name. Keep the different spelling on Aquilamar character links. Check the two quests and the seven NPC death entries. Run `preview_hubs.py` with `--factions` for the scoped plan, apply and rollback. Test the infobox at 320px. New articles and removals invalidate incoming article links.
-- 65 unit tests passed. The reader audit covered 133 pages, 176 transclusions and 1689 image references. Four optional screenshots use fallbacks. Only The King remains unresolved on two citizen pages. No matching identity was found. Preserve the contributor attribution while looking for supporting lore.
-- The read-only comparison found 16 text changes and two new images. Reconcile 237 local media differences against retained hosted originals before staging. Review the separate preview differences on Enemy mechanics, Blacksalt Strand, ZoneDirectory, Atlas, Character, Item and MapLink individually. Keep these out of the faction update. Use a new inventory, lock, attribution review and full rehearsal before any publication.
+- Publish the pending wiki corrections, the build number, the phone rule for wide pictures and the redirects from words that players search for.
+- Deploy the map and the Google Sheet from the current build.
+- Adventure Guide: [share-quest-facts-with-the-guide](../../openspec/changes/share-quest-facts-with-the-guide/proposal.md) corrects the rewards of 28 quests. It needs a mod release.
 
-## Next work in wiki-dev
+## 2. Mechanics pages
 
-1. Before previewing, run `uv run erenshor wiki sync-interface` and compare the local articles with `python wiki-dev/mirror_audit.py`. Refresh every article that has no draft here, because old previews stay behind. Pictures can differ in checksum only, since wiki.gg recompresses downloads. Repeat the coverage check after each release. Check feedback and broken paths from the homepage first.
-2. Repeat the [build checks](README.md#refresh-a-populated-local-mirror) on every patch. Rehearse a substantive field change alongside independent and conflicting contributor edits when the next export changes reader facts. Check media separately. Preserve human writing and report changed facts for review.
-3. Maintain the writing and capture guide and refresh the component reference from saved articles. Exercise sparse and dense examples on phones and desktop with and without scripts. Keep the native game tooltips. Check keyboard navigation, delayed thumbnails and old anchors.
-4. Follow the Mathers route from the stone house on Blacksalt Strand to Yarren in Vitheo's Watch, back to the hidden church and on to the Jaws of Sivakaya. Check the note, night meeting, key, passages, alternate sources and return trips in both directions. Keep the Mathers room distinct from the hidden church.
-5. Expand by connected routes. Take Fernalla's Revival Plains and Silkengrass together for the Sylvan Giant and Nighthollow route. Then compare Elderstone and Blacksalt, Willowwatch, Loomingwood and Malaroth, then the west and raids. Keep scenes sharing an article together. Include relevant quests, items, people and maps in each review. Reassess order from player feedback and missing links after each batch.
+Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-## Evidence still needed
+1. *Haste* and *Status Effects*. Haste has a wrong slow limit and a wrong value for Possession, and lacks Galeforce and the Bard chord that raises the limit. Status Effects lists 7 effects and doesn't explain stacking or crowd control.
+2. *Item Quality*: which upgrade to make, before the formulas.
+3. *Loot*, a new page from *Global drops*, *Rarity* and *Relic*: when loot is decided, how likely each kind is, and what the server settings change.
+4. *Crafting*, with *Forge* and *Mineral Deposit*. A pickaxe in the bags is enough. Ore has 102 places in 5 zones.
+5. *Auction House*: what sells and at which price, before the description of the window.
+6. *Factions*: how to repair your standing. Then the 19 faction pages, whose text is often one sentence with "allegedly".
+7. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
+8. *Fishing*: three missing zones, and no Duelist.
+9. *Teleportation*: every way to travel with its destination and source.
+10. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+11. A page about Steam Deck and controllers, once the facts are checked.
 
-- [Zones](zone-inventory.md) need reachable entrances, phase and spawn identity checks. Walk both Island Tomb approaches and the underground Brake trigger. Check Fearantula and Ilyth on a physical screen. Photograph actual rare occupants.
-- [Characters](character-articles.md) need Pocket Vendor photography, Soluna timing in a real raid, the Ghost and Kio phase changes, Azure Guard identities, patrols, elevation, conditional stock and loot. Separate player tactics from scripted behavior.
-- [Connected articles](connected-review.md) need verified reverse links, alternate prerequisites, portal walkthroughs and the Verdant Energy keyword. Investigate The King before creating a page. Test long source lists, multi-use recipes, housing and sparse rewards.
-- Repeat the [batch checks](rollout-history.md#review-each-batch) and [character checks](rollout-history.md#character-rollout-checklist) against each new candidate. Record the build and scope with results.
+## 3. Enemies, characters and items
 
-- Confirm disputed quest objectives and name changes with editors, and check the Journal, Explorer and an illustrated zone on physical phones.
-- Zone facts to settle before their pages move to the illustrated layout: six dungeon pages disagree with the game's dungeon flag, the Mysterious Portal page covers three scenes that each need a map link, and an entrance can require a key or quest that the other entrances do not.
-- Compare these portraits with the characters that players meet, and give a page its own picture through `image_name` in `mapping.json` only where they clearly differ: Guardian of Brax (fire and ice), A Lost Sea Giant (level 8 and 11), Priel Enforcer and Priel Naturalist, Pteriaped Matron and Elder, and the two Stoneman types.
+[read-infoboxes-from-game-data](../../openspec/changes/read-infoboxes-from-game-data/proposal.md) gives every page an infobox that reads the game data. Start with the characters, because 14 of 942 have the new profile and it answers the most questions: where they are, what they drop, what they say. On phones, the first sentence comes before the infobox.
 
-## Release boundaries
+Then write how to fight the bosses whose pages have almost no text, about 99 of 200. Start with the ones before the raids: Aeiros, Vessel Siraethe, Azynthian Keeper, the four Shadows, Pamia the Coward and the Reliquary Fiend.
 
-Leave Bellwain alone. Hold Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep for attributed review and explicit approval. Keep contributor guides outside bot management. Exclude local galleries and experiments. Start from fresh public revisions, retain redirects and media credits, verify permissions and rehearse recovery before requesting publication. Check each published batch logged out before continuing.
+On item pages, say what an item is for when the infobox doesn't, such as Sivakrux and Planar Stone. Design a table of item sources for the page body, with the source, zone, chance and conditions.
 
-## Repeat the coverage check
+## 4. Gear
 
-Run `python wiki-dev/mirror_audit.py --release AUDIT.json` then `python wiki-dev/article_coverage.py AUDIT.json RELEASE.json FOLLOWUP.json --output COVERAGE.json` with completed private journals in publication order. Keep these files outside Git. A review entry and a matching public revision establish released coverage. Other pages can contain substantial contributor work. Local differences alone never authorize replacement. Review unassigned identities, redirects and shared titles separately.
+Players ask which gear to look for at their level. Rankings would need testing that nobody has done, and Martin's raid guide already covers raid gear. So the wiki helps them find gear and leaves the choice to them:
 
-The 27450925 comparison matched all 361 public revisions across both journals. Reviewed articles covered 12 of 44 zone titles, 14 of 914 character titles, 2 of 199 quest titles and 2 of 1640 item titles. The six missing quest titles are the portals of Hidden Hills, Ripper's Keep, Sands, Silkengrass, Soluna and Windwashed. Blaze Fiend (Game Piece) redirects to Blaze Fiend. Check the target's identity before changing that redirect.
+- A new page *Gear* shows the pieces that a class can wear around a chosen level, slot by slot, with their stats and where they come from. It reads the game data, so it stays current. It doesn't rank pieces.
+- A short text above the list says which stats matter for each role and links to the class page.
+- Class pages, *Where to go next* and zone pages link to it with the class or the level already chosen.
+- *Recommended Gear* stays until *Gear* is live. Then decide with its editors which hand-made lists remain. LettersWords may still have an unfinished update.
 
-## Local review after release
+Write an OpenSpec change for the page before building it. Show the layout first.
 
-Yarren's [character page](http://localhost:8088/index.php/Yarren_Mathers) brings the local set to 15. The shore photograph shows his tent at dawn. The night spawn window and the time he leaves are separate checks. Test Yarren's return links from the Watch and the finale. Preserve the existing community map on the Watch and the unsealing instructions in the Jaws when reviewing those zones.
+## 5. Zones
 
-The [saved component reference and editorial checklist](article-design.md#compare-saved-components) cover three widths. The local Mathers route now includes Part 3 and all eight book pages. Test with `python wiki-dev/check_article_paths.py` and `python wiki-dev/check_hub_dependencies.py --port 8088 --report NEW_FILE.json`. The two bosses supplement the four regular enemies in the quest preview. The item pages show all six sources. Keep access for deeper spawns separate. Review the zone walkthroughs in play before expanding the illustrated zone set. The wiki-dev work does not change the public baseline above.
+32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones, with their quests, items and characters. The [scene queue](zone-inventory.md) holds the notes for each scene.
+
+- Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
+- Start with Vitheo's Watch, which has a finished design, then Willowwatch Ridge, Old Krakengard, Rottenfoot and The Duskenlight Coast.
+- Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
+- Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
+- Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.
+
+## 6. Finish what is started
+
+- [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
+- [make-article-pictures-reproducible](../../openspec/changes/make-article-pictures-reproducible/tasks.md): the check on an external display.
+- Yarren Mathers, his eight book pages and *Aquilimar Guild* are written and wait for a review.
+- *The King* on two faction pages has no known identity.
+- Replace *Wiki rules*, which is Fandom's template from 2023.
+
+## Waiting
+
+- Mod install pages: the Erenshor Vault closes on 30 December, and Mizuki may be working on a replacement. Change nothing until that is known. If there is none, Thunderstore with BepInEx comes first, and each release also puts the Lunaris files on GitHub.
+- *Class Roles*, *Stats*, *Proficiencies*, *Charms* and the raid gear guide belong to Martin. Leave them to him.
+
+## How a page earns its place
+
+A page answers a question that someone arrives with. Before you write or keep one, name that question and where the reader goes next.
+
+| Someone wants to know | They start at | Then they need |
+| --- | --- | --- |
+| Where do I get this item? | the item | the enemy, vendor or quest, then its place on the map |
+| How do I beat this enemy? | the enemy | the zone, crowd control and resistances, its drops |
+| Where do I go now? | *Where to go next* | the zone, its quests, gear for that level |
+| What should I wear? | the class page, *Gear* | the item's source, *Item Quality* |
+| How does this work? | a mechanics page | the page for the next decision, such as *Resonance* from *Stats* |
+| What am I supposed to do? | the quest | the next quest in the chain, the zone |
+
+- Merge two pages when a reader of one needs the other to finish. A page with one fact becomes a section.
+- Turn a merged title into a redirect, so links and search keep working.
+- Every page ends with links to the likely next pages, not to everything related.
+- A new page needs a place in the menu, on the main page or on a page that readers already visit.
+
+## Page plan
+
+What happens to the pages that explain something. Items, enemies, quests and zones follow the sections above. Pages that aren't listed stay as they are.
+
+| Page | Plan |
+| --- | --- |
+| *Recommended Gear List By Level* | Redirect to *Recommended Gear*, later to *Gear*. It was never finished. |
+| *Rarity*, *Relic*, *Global drops* | Merge into *Loot*. |
+| *Forge*, *Mineral Deposit* | Merge into *Crafting*. |
+| *Masks* | Merge into *Cosmetic Items*. |
+| *World Map*, *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
+| *Docks*, *Wickliff* | Merge into *Stowaway's Step*. |
+| *Arc Quests* | Redirect to the quest chains on *Quests*, once those cover every chain. |
+| *Erenshor*, *Amarion*, *Merosavilla*, *The Deities* | Merge into a page *Lore* that leads to *History of Erenshor* and *Lore Items*. |
+| *Erenshor (Continent)*, *Solunarian Brotherhood*, *Classes/Directory*, *Corrupt Fungal Bear*, *Skill Book:Blunted Arrow* | Redirect to the page of the same thing. |
+| *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
+| *Template testing* | Delete. |
+| *Loot*, *Gear*, *Lore*, Steam Deck and controllers | Create. |
+
+## Keep it current
+
+After every game update, follow the [refresh workflow](../../.agents/skills/refreshing-game-data/SKILL.md) and publish to the wiki, the map, the sheet and the guide together. Repeat the comparison of all pages with the game data once a section above is finished.
