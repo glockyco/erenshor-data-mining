@@ -12,17 +12,16 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Haste* and *Status Effects*. Haste has a wrong slow limit and a wrong value for Possession, and lacks Galeforce and the Bard chord that raises the limit. Status Effects lists 7 effects and doesn't explain stacking or crowd control.
-2. *Item Quality*: which upgrade to make, before the formulas.
-3. *Loot*, a new page from *Global drops*, *Rarity* and *Relic*: when loot is decided, how likely each kind is, and what the server settings change.
-4. *Crafting*, with *Forge* and *Mineral Deposit*. A pickaxe in the bags is enough. Ore has 102 places in 5 zones.
-5. *Auction House*: what sells and at which price, before the description of the window.
-6. *Factions*: how to repair your standing. Then the 19 faction pages, whose text is often one sentence with "allegedly".
-7. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
-8. *Fishing*: three missing zones, and no Duelist.
-9. *Teleportation*: every way to travel with its destination and source.
-10. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-11. A page about Steam Deck and controllers, once the facts are checked.
+1. *Item Quality*: which upgrade to make, before the formulas.
+2. *Loot*, a new page from *Global drops*, *Rarity* and *Relic*: when loot is decided, how likely each kind is, and what the server settings change.
+3. *Crafting*, with *Forge* and *Mineral Deposit*. A pickaxe in the bags is enough. Ore has 102 places in 5 zones.
+4. *Auction House*: what sells and at which price, before the description of the window.
+5. *Factions*: how to repair your standing. Then the 19 faction pages, whose text is often one sentence with "allegedly".
+6. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
+7. *Fishing*: three missing zones, and no Duelist.
+8. *Teleportation*: every way to travel with its destination and source.
+9. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+10. A page about Steam Deck and controllers, once the facts are checked.
 
 ## 3. Zones
 
@@ -104,5 +103,7 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *Loot*, *Gear*, *Lore*, Steam Deck and controllers | Create. |
 
 ## Keep it current
+
+The item, spell and enemy level lists on *Haste* and *Status Effects* are written by hand. Check them after a game update until [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md) can generate them.
 
 After every game update, follow the [refresh workflow](../../.agents/skills/refreshing-game-data/SKILL.md) and publish to the wiki, the map, the sheet and the guide together. Repeat the comparison of all pages with the game data once a section above is finished.
