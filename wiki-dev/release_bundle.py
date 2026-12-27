@@ -21,7 +21,6 @@ DIRECTORIES = {
     "Vendors",
     "Factions",
     "Consider",
-    "Global drops",
     "Enemy mechanics",
 }
 

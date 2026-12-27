@@ -45,7 +45,6 @@ REDIRECTS = {
 FILES = {
     "Module:Erenshor/Standing": HUBS / "Standing.lua",
     "Template:Faction standing": HUBS / "Faction standing.wiki",
-    "Global drops": HUBS / "Global drops.wiki",
     "Factions": HUBS / "Factions.wiki",
     "NPCs": HUBS / "NPCs.wiki",
     "Enemies": HUBS / "Enemies.wiki",

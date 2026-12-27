@@ -7,9 +7,9 @@ __NOTOC__
 <div><span id="Enemy_Strength_&_Aggression"></span><strong>[[Consider|Reading a target]]</strong>
 Press '''C''' to compare levels. Even a green target can be hostile. [[Enemy mechanics#Strength and aggression|Will it attack?]]</div></div>
 <div id="Global_Drops">
-[[File:Blueenemyglow.png|180px|link=Global drops|alt=Blue light rising from a fallen enemy]]
-<div><strong>[[Global drops]]</strong>
-A blue glow can mean extra loot. See the [[Global drops|drop table]] and [[Global drops#Drop rates|what affects the odds]].</div></div>
+[[File:Blueenemyglow.png|180px|link=Loot|alt=Blue light rising from a fallen enemy]]
+<div><strong>[[Loot]]</strong>
+A blue glow can mean extra loot. See the [[Loot#Global drops|global drops]] and [[Loot#Get better loot|what affects the odds]].</div></div>
 </div>
 <div class="rd-nav"><span id="Named_Enemies"></span>[[#Bosses|Bosses]] · [[#Elites|Elites]] · <span id="Level_Variation"></span>[[Enemy mechanics#Level variation|Level variation]] · <span id="Respawn_Timers"></span>[[Enemy mechanics#Respawn timers|Respawn timers]]</div>
 <span id="List_of_Enemies"></span><span id="List_of_Named_Enemies"></span><span id="Bosses"></span><span id="Elites"></span>

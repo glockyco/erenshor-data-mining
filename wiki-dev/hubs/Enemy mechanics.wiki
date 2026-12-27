@@ -42,4 +42,4 @@ At a shared spawn point, several creatures take turns occupying the same spot. E
 [[Tinkles]] has a 33% chance to replace one particular [[Faerie Drone]]. The drones wander, so finding one next to the mushrooms doesn't tell you where it spawned.</div></div>
 </div>
 
-[[Enemies|Browse enemies]] · [[Global drops]] · [[Zones]]
+[[Enemies|Browse enemies]] · [[Loot]] · [[Zones]]
