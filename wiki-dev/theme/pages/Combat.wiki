@@ -34,7 +34,7 @@ Reavers don't regenerate health in a [[Reaver#Choose a stance|stance]], so leave
 {{Step|image=Combat flee.png|alt=The Group Commands with Flee! marked|text=
 Most enemies chase you through the whole zone, but not into the next one. Run to the nearest zone exit before your health gets low. The [https://erenshor.compendiums.org/map interactive map] shows all exits. If you have a party, click '''Flee!''' under Group Commands, and your SimPlayers run to the exit too. When you're safe, click '''Follow''' to gather them.
 
-If you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. You only lose experience if you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]].}}
+If you [[Death|die]], you keep your items and gold and wake up at the last [[Wishing Well]] you used. You only lose experience if you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]].}}
 
 == More about combat ==
 [[Stats]] explains damage, critical hits, armor and resistance. [[Enemy mechanics]] explains why enemies above your level hit so hard.

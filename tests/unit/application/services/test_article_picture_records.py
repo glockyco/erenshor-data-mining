@@ -40,6 +40,7 @@ ARTICLES = (
     "Installing mods with BepInEx",
     "Installing mods with r2modman",
     "Keys and locked doors",
+    "Leveling",
     "Mods",
     "Paladin",
     "Player Guide",

@@ -6,6 +6,9 @@
 
 * Getting started
 ** Player Guide|Player guide
+** Where to go next|Where to go next
+** Combat|Combat
+** Controls|Controls
 ** Classes|Classes
 ** Simulated Players|Simulated players
 ** Leveling|Leveling
@@ -28,6 +31,7 @@
 
 * World
 ** Zones|Zones
+** Keys and locked doors|Keys and locked doors
 ** Raids|Raids
 ** NPCs|NPCs
 ** Enemies|Enemies

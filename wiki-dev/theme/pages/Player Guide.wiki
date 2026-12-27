@@ -63,7 +63,7 @@ The game keeps a save from each of the last 10 times you quit. If you lose progr
 <div class="er-tiles">
 {{Tile|image=Combat party fight.png|alt=A party fights a crocodile|name=[[Combat]]|text=Choose enemies, handle aggro, rest and run away.}}
 {{Tile|image=SimPlayers invite.png|alt=The Group Builder|name=[[Simulated Players]]|text=Invite a party, give them gear and set their roles.}}
-{{Tile|image=ErenshorMap.jpg|alt=The map of Erenshor|name=[[Zones]]|text=Find the next place for your level.}}
+{{Tile|image=ErenshorMap.jpg|alt=The map of Erenshor|name=[[Where to go next]]|text=Find the next place for your level.}}
 </div>
 [[Controls]] lists all keys, and [[Commands]] lists what you can type in the chat. [[Leveling]] shows how much experience each level takes, and [[Item Quality]] explains the sparkles on some items. [[Crafting]] shows how to make items at a forge. In the [[Server Admin Panel]] on the login screen, you can make the game easier or harder and turn on a minimap. [[Mods]] shows how to add mods.
 [[Category:Guides]]

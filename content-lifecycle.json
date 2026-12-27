@@ -532,6 +532,9 @@
     "Crafting: Stone Vendor": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Death": {
+      "source": "Guide written from the respawn code of build 27574246. Editors own its text."
+    },
     "Find The Watcher": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
@@ -546,6 +549,9 @@
     },
     "Journeyman: Shards to Stones": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Keys and locked doors": {
+      "source": "Guide written from the item data, the dialogues and the doors of build 27574246. Editors own its text."
     },
     "Kilkay's Questline": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
@@ -666,6 +672,9 @@
     },
     "Vitheo's Arena VIII": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Where to go next": {
+      "source": "Guide written from the spawn data and the dialogues of build 27574246. Editors own its text."
     },
     "Wishlan's Hope Pt. 2": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."

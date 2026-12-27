@@ -1,0 +1,43 @@
+{{Page links|Gain experience|Experience for each level|After level 35|back=Player Guide}}
+You start at level 1, and the highest level is 35. [[Where to go next]] lists the zones for each level.
+
+== Gain experience ==
+You get experience for killing [[Enemies|enemies]] and for finishing [[Quests|quests]].
+* Enemies above your level give more. Enemies 5 or more levels below you give nothing. Their name is green when you [[Consider|consider]] them.
+* In a party, everyone gets a [[Simulated Players#Shared experience|smaller share]] of each kill, but the whole experience of a quest.
+* When you gain a level, you start again at zero. Experience that you had left over is lost.
+* <code>/explock</code> stops you and your party from gaining experience, until you type it again.
+* The [[Server Admin Panel]] can raise or lower the experience from kills.
+
+== Experience for each level ==
+This is how much you need to gain the next level. From level 1 to 35, that is 462,430 in all.
+{| class="wikitable"
+! Level !! Experience !! Level !! Experience !! Level !! Experience
+|-
+| 1 || 20 || 13 || 4,394 || 25 || 20,000
+|-
+| 2 || 80 || 14 || 5,096 || 26 || 21,632
+|-
+| 3 || 180 || 15 || 5,850 || 27 || 23,328
+|-
+| 4 || 320 || 16 || 6,656 || 28 || 25,088
+|-
+| 5 || 500 || 17 || 7,514 || 29 || 26,912
+|-
+| 6 || 720 || 18 || 8,424 || 30 || 36,000
+|-
+| 7 || 980 || 19 || 9,386 || 31 || 38,440
+|-
+| 8 || 1,280 || 20 || 12,800 || 32 || 40,960
+|-
+| 9 || 1,620 || 21 || 14,112 || 33 || 43,560
+|-
+| 10 || 2,600 || 22 || 15,488 || 34 || 46,240
+|-
+| 11 || 3,146 || 23 || 16,928 || ||
+|-
+| 12 || 3,744 || 24 || 18,432 || ||
+|}
+
+== After level 35 ==
+You now earn ascension experience. Every 38,000 give you one point for [[Ascension Skills]]. SimPlayers earn points too and spend them on their own. Target one and type <code>/ascview</code> to see their choices.
