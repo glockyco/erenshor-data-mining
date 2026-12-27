@@ -12,14 +12,12 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Crafting*, with *Forge* and *Mineral Deposit*. A pickaxe in the bags is enough. Ore has 102 places in 5 zones.
-2. *Auction House*: what sells and at which price, before the description of the window.
-3. *Factions*: how to repair your standing. Then the 19 faction pages, whose text is often one sentence with "allegedly".
-4. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
-5. *Fishing*: three missing zones, and no Duelist.
-6. *Teleportation*: every way to travel with its destination and source.
-7. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-8. A page about Steam Deck and controllers, once the facts are checked.
+1. *Factions*: how to repair your standing. Then the 19 faction pages, whose text is often one sentence with "allegedly".
+2. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
+3. *Fishing*: three missing zones, and no Duelist.
+4. *Teleportation*: every way to travel with its destination and source.
+5. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+6. A page about Steam Deck and controllers, once the facts are checked.
 
 ## 3. Zones
 
