@@ -141,7 +141,7 @@ def _stop_game(cli_ctx: CLIContext) -> bool:
     from erenshor.application.mods import local_workflow
 
     stopped = local_workflow.recover_game_session(cli_ctx)
-    if stopped and not _wait_until(lambda: not busy_ports(), 20):
+    if stopped and not _wait_until(lambda: not busy_ports(), 60):
         raise CaptureGameError("The game stopped, but its ports are still in use.")
     return stopped
 
