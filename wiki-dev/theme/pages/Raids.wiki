@@ -1,5 +1,5 @@
 {{Page links|Unlock the planes|Get 15 raiders|Choose the classes|Your first raid|Boss order|The raid window|More about raids}}
-{{Lead|image=Raids Reliquary Hall.png|alt=A player stands in the Reliquary Hall in front of a glowing portal|text='''Raids''' are fights for 15 players: you and 14 [[Simulated Players|SimPlayers]] in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.}}
+{{Lead|image=Raids Reliquary Hall.png|alt=A player stands in the Reliquary Hall in front of a glowing portal|text='''Raids''' are fights for you and 14 [[Simulated Players|SimPlayers]], in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.}}
 
 == Unlock the planes ==
 Each plane has its own rune, which opens its portal in the Reliquary Hall. The [[Raid Unlocking Walkthrough]] lists every step to all four runes.
@@ -68,13 +68,13 @@ Players fight the bosses roughly in this order and move between the planes. With
 [[The Skald]] was added in patch 0.8. If you know where this boss fits, please add it.
 
 == The raid window ==
-The raid window replaces the party window. These controls decide most fights:
+The raid window replaces the party window. These are its main controls:
 {| class="wikitable"
 ! Control !! What it does
 |-
 | '''Main tank''' || Each party has one. The others attack its target, and Paladins and Reavers taunt with it.
 |-
-| '''Party task''' || A party attacks its own target, helps another party or fights all extra enemies. At least one party has to stay on its own target.
+| '''Party task''' || With '''Assigned Target''', a party attacks its own target. '''Assist Group''' helps another party, and '''Get Adds''' fights all extra enemies (adds). At least one party has to stay on '''Assigned Target'''.
 |-
 | '''Burn''' || Everyone switches to your target, except tanks who hold their party's own target. Click it again to stop.
 |-
