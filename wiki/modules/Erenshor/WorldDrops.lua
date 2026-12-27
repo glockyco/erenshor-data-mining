@@ -44,7 +44,7 @@ end
 local function dropTable(rolls)
 	local out = {
 		'{| class="wikitable sortable"',
-		"|+ World drops",
+		"|+ Global drops",
 		"! Item !! Drop chance !! Lowest enemy level",
 	}
 	for _, roll in ipairs(rolls) do
