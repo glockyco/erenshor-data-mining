@@ -12,7 +12,7 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Factions*: how to repair your standing. Then the 19 faction pages, whose text is often one sentence with "allegedly".
+1. *Lore*, *Azynthi* and the corrections on *History of Erenshor*, as the [page plan](#page-plan) says. The faction pages already have their stories.
 2. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
 3. *Fishing*: three missing zones, and no Duelist.
 4. *Teleportation*: every way to travel with its destination and source.
@@ -97,7 +97,7 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *Azynthi* | Create. |
 | *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
 | *Template testing* | Delete. |
-| *Gear*, *Lore*, Steam Deck and controllers | Create. |
+| *Gear*, Steam Deck and controllers | Create. |
 
 ## Keep it current
 
