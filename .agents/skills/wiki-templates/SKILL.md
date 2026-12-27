@@ -195,6 +195,14 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Leave out closing advice that repeats the sentence before it, such as "Use it to finish an enemy, not for every spell".
 - Before you name a button, menu or default key, check that the current scene shows it and that no start-up code overrides it. The scene still holds switched-off buttons, such as "Load Backup", and `ControlProfile` replaces the mouse defaults in `InputManager`.
 
+## Lore
+
+- Put lore in a section `Story` on the page of the faction, zone, god or character it is about, after what players need for playing and before long lists. The page *Lore* leads to it. Separate lore pages would hide it from players who look something up, and Erenshor is one game, so its pages have room for both.
+- Take lore from books, item texts, dialogue and scenes in the current game data. Read every text that names the subject before you write.
+- Link who says something or where it is written, in the sentence that uses it. When texts disagree, tell both sides. Leave out theories.
+- Fold endings of quests and raids.
+- Keep the full text of a book or letter on its item page, and don't copy long passages elsewhere.
+
 ## Interface gadgets and dependent pages
 
 1. Sync live `MediaWiki:` pages into the local preview before importing: `uv run erenshor wiki sync-interface`.

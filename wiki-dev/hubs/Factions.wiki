@@ -6,7 +6,7 @@ Most NPCs and enemies belong to a '''faction'''. If your '''standing''' with a f
 
 Kills and some quests change your standing. A high standing doesn't give you better prices or rewards.}}
 == All factions ==
-Each page lists the quests and kills that change your standing.
+Each page tells you who they are and lists the quests and kills that change your standing.
 === Friendly to a new character ===
 <div class="er-finder">
 {{Find|figure=yes|image=Thella Steepleton render.png|link=The Citizens of Port Azure|name=Citizens of Port Azure|sub=Merchants, workers and miners}}

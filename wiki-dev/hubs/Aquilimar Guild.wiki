@@ -1,4 +1,4 @@
-{{Page links|Where you meet them|Standing|back=Factions}}
+{{Page links|Where you meet them|Story|Standing|back=Factions}}
 {{Lead|image=Erenshor Azure - The tunnel gate.jpg|alt=A dark gate in a grey arch lit by one torch|text=
 The '''Aquilimar Guild''' found a tomb beneath [[Port Azure]]. [[Aareth Graveblade]] thinks that the sword of Vitheo is inside, but spirits guard it.
 
@@ -9,6 +9,9 @@ To find them, free [[Cirreus Alxanth]] in [[Old Krakengard]]. He sends you to th
 {{Tile|figure=yes|image=Vethalo Gala render.png|alt=Vethalo Gala|name=[[Vethalo Gala]]|sub=Port Azure, under the docks|text=Trades a [[A Key to Vitheo's Rest|key to the tomb]] for a {{ItemLink|Sivakrux}}.}}
 {{Tile|figure=yes|image=Aareth Graveblade render.png|alt=Aareth Graveblade|name=[[Aareth Graveblade]]|sub=Port Azure, under the docks|text=Tells you about the tomb.}}
 </div>
+== Story ==
+[[Vethalo Gala]] believes that Vitheo's mortal body lies in the tomb and that the things buried with him are worth the danger. The guild's own expeditions have failed, so it sends scouts across Erenshor to find strong fighters. The Molorai caught [[Cirreus Alxanth]] and locked him up in [[Old Krakengard]].
+{{Said|1=They present no resemblance to their former glory, but they're as deadly as they ever were.|2=[[Aareth Graveblade]] about the spirits in the tomb}}
 == Standing ==
 {{Faction standing}}
 [[Category:Factions]]

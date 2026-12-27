@@ -92,7 +92,9 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *World Map*, *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
 | *Docks*, *Wickliff* | Merge into *Stowaway's Step*. |
 | *Arc Quests* | Redirect to the quest chains on *Quests*, once those cover every chain. |
-| *Erenshor*, *Amarion*, *Merosavilla*, *The Deities* | Merge into a page *Lore* that leads to *History of Erenshor* and *Lore Items*. |
+| *Erenshor*, *Amarion*, *Merosavilla*, *The Deities*, *Lore Items* | Merge into a page *Lore* with a short history, the gods, the factions and a complete list of books and letters with the places where you find them. It leads to *History of Erenshor*. |
+| *History of Erenshor* | Keep as the long version. Add *Wardens of the North*, and correct the Nighthollow Candle: Brax gave it to the Wisp. |
+| *Azynthi* | Create. |
 | *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
 | *Template testing* | Delete. |
 | *Gear*, *Lore*, Steam Deck and controllers | Create. |
