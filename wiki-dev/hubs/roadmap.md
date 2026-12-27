@@ -6,8 +6,6 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 ## 1. Current data everywhere
 
-- Publish the pending wiki corrections, the build number, the phone rule for wide pictures and the redirects from words that players search for.
-- Deploy the map and the Google Sheet from the current build.
 - Adventure Guide: [share-quest-facts-with-the-guide](../../openspec/changes/share-quest-facts-with-the-guide/proposal.md) corrects the rewards of 28 quests. It needs a mod release.
 
 ## 2. Mechanics pages
@@ -57,6 +55,7 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 
 ## 6. Finish what is started
 
+- `wiki deploy` in a full dry run reports 13 pages that people write but `content-lifecycle.json` doesn't list, such as *Enemy mechanics* and *Glowmere Grotto*. Record them, so that the dry run fails only for a real finding.
 - [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
 - [make-article-pictures-reproducible](../../openspec/changes/make-article-pictures-reproducible/tasks.md): the check on an external display.
 - Yarren Mathers, his eight book pages and *Aquilimar Guild* are written and wait for a review.
@@ -92,7 +91,7 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 
 | Page | Plan |
 | --- | --- |
-| *Recommended Gear List By Level* | Redirect to *Recommended Gear*, later to *Gear*. It was never finished. |
+| *Recommended Gear List By Level* | It redirects to *Recommended Gear*. Point it to *Gear* once that is live. |
 | *Rarity*, *Relic*, *Global drops* | Merge into *Loot*. |
 | *Forge*, *Mineral Deposit* | Merge into *Crafting*. |
 | *Masks* | Merge into *Cosmetic Items*. |
@@ -100,7 +99,6 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *Docks*, *Wickliff* | Merge into *Stowaway's Step*. |
 | *Arc Quests* | Redirect to the quest chains on *Quests*, once those cover every chain. |
 | *Erenshor*, *Amarion*, *Merosavilla*, *The Deities* | Merge into a page *Lore* that leads to *History of Erenshor* and *Lore Items*. |
-| *Erenshor (Continent)*, *Solunarian Brotherhood*, *Classes/Directory*, *Corrupt Fungal Bear*, *Skill Book:Blunted Arrow* | Redirect to the page of the same thing. |
 | *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
 | *Template testing* | Delete. |
 | *Loot*, *Gear*, *Lore*, Steam Deck and controllers | Create. |
