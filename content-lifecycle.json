@@ -451,6 +451,12 @@
     "A Vithean Rune": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "AH": {
+      "source": "Redirect from a word that players search for to Auction House."
+    },
+    "Aggro": {
+      "source": "Redirect from a word that players search for to Combat."
+    },
     "An Arena Token": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
@@ -460,11 +466,29 @@
     "Apprentice: Shards to Stones": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Attack speed": {
+      "source": "Redirect from a word that players search for to Haste."
+    },
+    "Backup": {
+      "source": "Redirect from a word that players search for to Player Guide."
+    },
     "Bard": {
       "source": "Class article written from the reviewed Bard draft for 0.8. Editors own its text."
     },
     "Bellwain Isle": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Best in slot": {
+      "source": "Redirect from a word that players search for to Recommended Gear."
+    },
+    "Bind": {
+      "source": "Redirect from a word that players search for to Death."
+    },
+    "Blue items": {
+      "source": "Redirect from a word that players search for to Item Quality."
+    },
+    "Buffs": {
+      "source": "Redirect from a word that players search for to Status Effects."
     },
     "Capture Leah's Soul": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
@@ -535,11 +559,35 @@
     "Death": {
       "source": "Guide written from the respawn code of build 27574246. Editors own its text."
     },
+    "Debuffs": {
+      "source": "Redirect from a word that players search for to Status Effects."
+    },
+    "Difficulty": {
+      "source": "Redirect from a word that players search for to Server Admin Panel."
+    },
+    "Experience": {
+      "source": "Redirect from a word that players search for to Leveling."
+    },
     "Find The Watcher": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Gear": {
+      "source": "Redirect from a word that players search for to Recommended Gear."
+    },
+    "Group": {
+      "source": "Redirect from a word that players search for to Simulated Players."
+    },
+    "Guild hall": {
+      "source": "Redirect from a word that players search for to Reliquary Hall."
+    },
+    "Haste cap": {
+      "source": "Redirect from a word that players search for to Haste."
+    },
     "History of mods": {
       "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
+    },
+    "Hotkeys": {
+      "source": "Redirect from a word that players search for to Controls."
     },
     "Installing mods with BepInEx": {
       "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
@@ -550,11 +598,23 @@
     "Journeyman: Shards to Stones": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Keybinds": {
+      "source": "Redirect from a word that players search for to Controls."
+    },
     "Keys and locked doors": {
       "source": "Guide written from the item data, the dialogues and the doors of build 27574246. Editors own its text."
     },
     "Kilkay's Questline": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Level cap": {
+      "source": "Redirect from a word that players search for to Leveling."
+    },
+    "Loot": {
+      "source": "Redirect from a word that players search for to Global drops."
+    },
+    "Loot slider": {
+      "source": "Redirect from a word that players search for to Server Admin Panel."
     },
     "Lost Faith (Quest)": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
@@ -580,14 +640,38 @@
     "Old Bonepits Songbook": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Party": {
+      "source": "Redirect from a word that players search for to Simulated Players."
+    },
     "Passage off the Island": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
     "Picnic Lunch": {
       "source": "The game's name for the Bellwain Island oven turn-in. The wiki keeps that quest on The Mystery of Bellwain Island, and this title redirects there."
     },
+    "Portals": {
+      "source": "Redirect from a word that players search for to Teleportation."
+    },
     "Priel Rings for Finkle": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Purple items": {
+      "source": "Redirect from a word that players search for to Item Quality."
+    },
+    "Raid": {
+      "source": "Redirect from a word that players search for to Raids."
+    },
+    "Rare drops": {
+      "source": "Redirect from a word that players search for to Global drops."
+    },
+    "Reputation": {
+      "source": "Redirect from a word that players search for to Factions."
+    },
+    "Respawn timer": {
+      "source": "Redirect from a word that players search for to Enemy mechanics."
+    },
+    "Respec": {
+      "source": "Redirect from a word that players search for to Proficiencies."
     },
     "Ripper's Questline": {
       "source": "Disambiguation page for the two quests that the game names Ripper's Questline. Editors own its text."
@@ -597,6 +681,18 @@
     },
     "Ripper's Questline (2)": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
+    },
+    "Runes": {
+      "source": "Redirect from a word that players search for to Teleportation."
+    },
+    "Saves": {
+      "source": "Redirect from a word that players search for to Player Guide."
+    },
+    "Shops": {
+      "source": "Redirect from a word that players search for to Vendors."
+    },
+    "Sims": {
+      "source": "Redirect from a word that players search for to Simulated Players."
     },
     "Sivakayan Intel for Kilkay": {
       "source": "Disambiguation page for the three quests that the game names Sivakayan Intel for Kilkay. Editors own its text."
@@ -610,11 +706,17 @@
     "Sivakayan Intel for Kilkay (3)": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
     },
+    "Smithing": {
+      "source": "Redirect from a word that players search for to Crafting."
+    },
     "Soluna's Celestial Blade - Part 2": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
     },
     "Soluna's Celestial Blade - Part 3": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
+    },
+    "Songs": {
+      "source": "Redirect from a word that players search for to Bard."
     },
     "Stand, Angel!": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
@@ -649,6 +751,18 @@
     "The Lost Soul Pt. 3": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
     },
+    "Threat": {
+      "source": "Redirect from a word that players search for to Combat."
+    },
+    "Tmap": {
+      "source": "Redirect from a word that players search for to Treasure Hunting."
+    },
+    "Upgrades": {
+      "source": "Redirect from a word that players search for to Item Quality."
+    },
+    "Upgrading items": {
+      "source": "Redirect from a word that players search for to Item Quality."
+    },
     "Vitheo's Arena I": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
@@ -681,6 +795,9 @@
     },
     "Wyland's Note": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
+    },
+    "XP": {
+      "source": "Redirect from a word that players search for to Leveling."
     }
   }
 }
