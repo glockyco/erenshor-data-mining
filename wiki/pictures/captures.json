@@ -175,6 +175,391 @@
     "sha256": "ec1220647fada15611b1c2ddb678c0a4b9ed0b06d15959329c879643cba37385"
   },
   {
+    "file": "Erenshor Abyssal - The lake.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "2341e7b7e3ac307c34dc610e81786fe04292ce70e6547e26277fd035c498a264",
+    "game_build": "27574246",
+    "sha256": "46a7ad7681d03f2be685ad3c3aeded97aab2022d203ff01ea9fb38a59e457664"
+  },
+  {
+    "file": "Erenshor Azure - Over the rooftops.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "f82bbf3f28134a5f59d4df00bdae83a38377f7c8a54510002be346edfe0f3b4d",
+    "game_build": "27574246",
+    "sha256": "ee82bcf1b5a9f21e41adca350c2dcc5431d5bcd6474155a2c1f488ab72704f1c"
+  },
+  {
+    "file": "Erenshor Azure - The Reliquary.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "6b5871ee9cc1680935c2fa700e1c95365dc0ed65becb3536483a8de0dd2aa403",
+    "game_build": "27574246",
+    "sha256": "d0c1147ed984281b6004c274b72b33e37dd20148a1bfc56c9e7e0ca4d1990419"
+  },
+  {
+    "file": "Erenshor Azure - The lighthouse.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "d8f019d4ecd55ceb6baf8a8604ed934e11d336ccedecc927072eef4080aaa672",
+    "game_build": "27574246",
+    "sha256": "55d088753b2df1e4a2cac9048b3d2f319e4d74304fa247d8f2a1d9424ad29e19"
+  },
+  {
+    "file": "Erenshor Azure - The tunnel gate.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "af195a07f2bd69a93fa859c5143c004848364306822f950f2efbde1fe9c3a3d3",
+    "game_build": "27574246",
+    "sha256": "7bfe0c49229205dbcd7e1c7a39282d6c38fea45708caf18ddda28248a1c9f9d0"
+  },
+  {
+    "file": "Erenshor AzynthiClear - Eldoth's library.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "627db30c25de0038286531a0502be6fc9ef4947d815610a1043deb8ea51c2406",
+    "game_build": "27574246",
+    "sha256": "fc69667e5f60cc320786761b923ecc45991aa39efa50c09de26742ff849cc93a"
+  },
+  {
+    "file": "Erenshor AzynthiClear - The bookcase.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "1ebde4313e85d73c7703749a781c16156ea1926e7e4445329a339a92f96c125f",
+    "game_build": "27574246",
+    "sha256": "b68d84d29e367bf652cdfeb6968515051edb280ad5318a0c2d050ab1848dacc1"
+  },
+  {
+    "file": "Erenshor AzynthiClear - The hedge maze.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "b11ce003d0e2fba41551606c88c9d5de72a7b0feac392c8edfa2cec777e6993d",
+    "game_build": "27574246",
+    "sha256": "5876a6a64abe9a9cf950b0c43008cb9e1ccb15539e099b5bf54fdbf4e033b266"
+  },
+  {
+    "file": "Erenshor Blight - Stoneman between the pillars.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "a41cc28c65fc3fbc93c3a1f47a04b17d497b878565d1518b452233c592456446",
+    "game_build": "27574246",
+    "sha256": "437c30fb84ac0ce888d1b82f8faad0b79f8180c242f117b21c5ae1caec82bdc4"
+  },
+  {
+    "file": "Erenshor BloomingSepulcher - Under the willow.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "8f7d95b64bea9ee56bc80eab20073a4a23f141b43da2950f6fc7f6e059f4a3f5",
+    "game_build": "27574246",
+    "sha256": "31fb7b8ee1668293b5e95ed937b76bb2da2f10928aea248c08f7c974ca68c840"
+  },
+  {
+    "file": "Erenshor Brake - Forest cottage.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "b1521fef3d302534dcd85734cd35880cce6d9d43e8d588059f68edfb7e770cfd",
+    "game_build": "27574246",
+    "sha256": "f2977e76f41eff5958f57638c7bf9fc184210459bbb7829421520fe0e1460350"
+  },
+  {
+    "file": "Erenshor Braxonia - The hall.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "6c1282afab8a3239ea0e9f2851deac75513314eb6f2595cce8016b2bd0eaee48",
+    "game_build": "27574246",
+    "sha256": "43582772634ad218b4046de4d9f351c3b3d1da98e7e396239ee2ac9fb0348f99"
+  },
+  {
+    "file": "Erenshor Braxonian - The black spire.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "2242a575f547a6c148e95aa472a460845436a9b36c88360975f0cb452d6cb533",
+    "game_build": "27574246",
+    "sha256": "be2f3c12ae8d421f1f506b53ef3cef151bd7fdc5b03433357defcdd35b70d9cd"
+  },
+  {
+    "file": "Erenshor Braxonian - The gate of Braxonia.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "8856b5f1049bf281e92981fa52c726c00f19e05ba9eb512a03f647eba1e18e5d",
+    "game_build": "27574246",
+    "sha256": "b9a62b8e3de24c832b6eed0b692b76e5dda78c7f3cac4a9d829e805d0929a61b"
+  },
+  {
+    "file": "Erenshor DuskenPortal - Portal light.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "3758c92452908736da826cb76f7136007ed8103247f958e4ce428b1891574e68",
+    "game_build": "27574246",
+    "sha256": "72237cbe7bf36924b7146fa759b9a5772f494bd45ce65099df61c0eb32facadb"
+  },
+  {
+    "file": "Erenshor Duskenlight - Coast with the Molorai camp.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "038c3c688437122a15b54c9cca69dbb50080a8491e43e7c1279a1ef296c898d6",
+    "game_build": "27574246",
+    "sha256": "c6fa852a9233d5bc0fffc4313b43fec6ecbb5014405aabd9801e51fb17a8f8ae"
+  },
+  {
+    "file": "Erenshor Duskenlight - The skull.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "3f38a428e7984cbb5981dc335a3bcf74ba8b9581fda5a69c89d73147f87a88b7",
+    "game_build": "27574246",
+    "sha256": "aa0d07361afa93a67942365af410fa93a291a2de0176ce8c6332272852d99391"
+  },
+  {
+    "file": "Erenshor Elderstone - Mushroom cavern.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "7b4aaf5f40e321e2211741a81fa6fde4d8ad1ec60ca7afaace6c8b2b137220d7",
+    "game_build": "27574246",
+    "sha256": "8a4535ee283498f4b476bfd4882bc4559910b761f80612cd50315974eccb8984"
+  },
+  {
+    "file": "Erenshor FernallaField - Smoke over Goodsoil.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "d2cc55700e5d793c4a26c0c5348a8ee29614cffa9cef2a9620a37a59700f4670",
+    "game_build": "27574246",
+    "sha256": "18b3fe415178616239f9ce51f4da5fb22228a7f9a6befd76e146cfbd1f9b96c0"
+  },
+  {
+    "file": "Erenshor FernallaPortal - Portal light.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "3a59acde8c98db4b0ea116c9f1b7f6fbddc903ebba18f6bce9537ef4b0c8b9dd",
+    "game_build": "27574246",
+    "sha256": "811769d0c1a969c73eebbc64659d4d8f40c59f64c4779fc887fd1d4061f2a054"
+  },
+  {
+    "file": "Erenshor Jaws - Sableheart's hall.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "78e1271ad7bc35f674741c4f62e0dabf7bee4a45c79643ce80a58393f32a811e",
+    "game_build": "27574246",
+    "sha256": "9fef6b6b00405380dd6bea80dd3c246f2ab32664c44d5c12e597fcc8da3b54a4"
+  },
+  {
+    "file": "Erenshor Krakengard - The bunk door.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "4a16ea83a8cf12eb20a97c67dd9c4c367a933f9d77d7a542718c014040a7d9df",
+    "game_build": "27574246",
+    "sha256": "ea5b64c6d57f84af8497d152b036ab69335b4dd6287b4d33f68fd60a962d5ed9"
+  },
+  {
+    "file": "Erenshor Krakengard - The tower door.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "3112ebe421ca771276ff65381382bae7854f298b098825e8c9c146e1491a883d",
+    "game_build": "27574246",
+    "sha256": "f666d4c388fc3437d312045284a008275b9d95e32e8373db9bc7dde80b96dfa5"
+  },
+  {
+    "file": "Erenshor Loomingwood - Wardhaven.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "cf566780d876b9f57fe9ce51e80980620e702b79232c9cd9b0f87740f610c42f",
+    "game_build": "27574246",
+    "sha256": "8955f4956bde8bd5a39506a73d86051916e06056ed9a033f897ce7a8fe4a3f77"
+  },
+  {
+    "file": "Erenshor Malaroth - The nesting grounds.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "736940b402a9148dfd9deec37f8abc8890aae987b4af6ea2b2e8fb88489b28f4",
+    "game_build": "27574246",
+    "sha256": "b632788bd4b59580669aed3c2bdf8da43f5eb720514faaae64b00b83697c1c35"
+  },
+  {
+    "file": "Erenshor PlaneOfBrax - Guard by the ice wall.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "b16641acf27f4ff19e14d6217b4722fa47ab59934124c25626c1bbeefd49b4e0",
+    "game_build": "27574246",
+    "sha256": "5a0d04404913db0cea33964d55eabfa6bd91b7b799093f9d06504cb35bf392b5"
+  },
+  {
+    "file": "Erenshor PlaneOfSoluna - The palace.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "bb583950c71f7777f41d6b4aaa388b74c7920537c9b57a48ba1f20a7861350a1",
+    "game_build": "27574246",
+    "sha256": "da41e179f842964d34de8a63016b1118a55aafb1c7a68d51fac71de1508d926f"
+  },
+  {
+    "file": "Erenshor PlaneOfVitheo - The arena.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "07578c694fee40848420d103ea41d17c85b68824d154c4c1574dd7b38418b6e1",
+    "game_build": "27574246",
+    "sha256": "f5a2436edd6d7a559eaa23895a8f855bac2dfa22c13d0da8c478e6beea6039ad"
+  },
+  {
+    "file": "Erenshor PrielPlateau - The terraces.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "a4c6041574963fe8f0aab52979685eccc225deb0dd41b92c7496717ec034a39c",
+    "game_build": "27574246",
+    "sha256": "4a80fab7c819c7e038008eb81b4db0b99a84aee40f0074cef2e4f05cbb9e0552"
+  },
+  {
+    "file": "Erenshor Ripper - Phoebe's back room.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "92c3c76fd1adffccd8afbc882687c99e81d0e40d0d19831b539b7018dd9b9163",
+    "game_build": "27574246",
+    "sha256": "6d99656199993071aad2c2c5bcd6109e0531f2decc453551232598a80f125376"
+  },
+  {
+    "file": "Erenshor Ripper - The keep.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "d729fdaf0001095e5f55fdea1ddb53cff8491e97d1ab5ab19482d8dfcc545f70",
+    "game_build": "27574246",
+    "sha256": "2b6e705bf9f25227c945737e0dcacd9ace0fd204664f61d2a039bf3fdeea3522"
+  },
+  {
+    "file": "Erenshor Ripper - The main gate.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "652518ab2f34987842efb7631b9a85827e03191aba4dc17e4a289e1a43a05db3",
+    "game_build": "27574246",
+    "sha256": "29c5e4f18672dacefe88812271297f16a976b96097be96ccff7292feea4bbb1c"
+  },
+  {
+    "file": "Erenshor RipperPortal - Lit cottage.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "d0cfe8b521ed4c68e061f346e8cc07b301e83e2d1fb9ae0daa4470e6875710fb",
+    "game_build": "27574246",
+    "sha256": "c17a81a4b7561a0e12e8e3ee3bb48d8efaab19e96ec335fa69157e3c0e1e047a"
+  },
+  {
+    "file": "Erenshor Rockshade - The hold.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "68a2782e82e33c10f247c7614059ccc4e9ce24ccb4a59b12b79152f1f099f9b9",
+    "game_build": "27574246",
+    "sha256": "2ec683a40795b1d3ec05915e98f62883fdc6873690643d367d880849ea91241b"
+  },
+  {
+    "file": "Erenshor Rockshade - The north gate.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "4461d7a4208a4d53c951172dd57c5bd1da4a687b19e70fe96be42206aa8e40de",
+    "game_build": "27574246",
+    "sha256": "b5ac693b87088915d79acf26cde61bb188d0cd6d06e9a925969c943cc371a888"
+  },
+  {
+    "file": "Erenshor Rottenfoot - Goblins in the swamp.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "f9a94490ea0920d128ee9d254a0c8292e42ce72d749731312444a5cfb6011862",
+    "game_build": "27574246",
+    "sha256": "5d9b9a4bceee284549959fa2b626c28833f1ab6895b7aa3774c8b2f90ba39d9c"
+  },
+  {
+    "file": "Erenshor SaltedStrand - The old church door.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "0977608d01c6529160096ace141ceb8f28445aff0116a314e405c665635d2754",
+    "game_build": "27574246",
+    "sha256": "9e12168ccb7e5cbf1ea20e94350dce31a7cc2eee917f0c1b7d30ebc45ddcd0bb"
+  },
+  {
+    "file": "Erenshor ShiveringStep - The dark lighthouse.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "e149108c00e4209f29527c7a6ddf9d5230d41314a651e5787cbd56dcccab62b2",
+    "game_build": "27574246",
+    "sha256": "13bf101fa390b746c4a2f8ddb1050c3344f73aab68377bd9cf66d4c499f1c324"
+  },
+  {
+    "file": "Erenshor ShiveringStep - The dockhouse.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "93fb1dc3f1b55a0e62037014e1520fe1bd8716bbd4271be6e8a483c713323e9a",
+    "game_build": "27574246",
+    "sha256": "d4726a434fcdc3d7ecab4a34d0a28b0c22792446feb82adfffb97f507221569d"
+  },
+  {
+    "file": "Erenshor ShiveringTomb2 - The spider room.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "25cf0912d2282395b2c999df1b6ebfd8279ff90a9012b8687fb32aaf2ebecd84",
+    "game_build": "27574246",
+    "sha256": "f8aaabdcdf22aad863e50da2960e7ee38e683702a12114bc5bed3f53792f0634"
+  },
+  {
+    "file": "Erenshor Silkengrass - Tent in the meadow.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "2662e326cf6cf4bfc31c08a147246deb9a162db1940ffb217add91a8d17344d0",
+    "game_build": "27574246",
+    "sha256": "75d5c93ff3f7e3f9ef35841109f1d4a85c755f471f1b0ecc6258aa8ca67249fb"
+  },
+  {
+    "file": "Erenshor Soluna - The crater.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "47b535ecc1048a1e189c1c7d3125427d253d0dc53059e785de4f386ef76a3437",
+    "game_build": "27574246",
+    "sha256": "12edc7ae42c89377261a12f6352fb8ec3cc4de3eeac3773abc05c68e90c4a381"
+  },
+  {
+    "file": "Erenshor Stowaway - Kio's lighthouse.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "0ddb2a5373632f26627530a0e039d2637b738514083ec93eb4a029bb8fddbbe5",
+    "game_build": "27574246",
+    "sha256": "833fa0fd2caf41912ee3402489e62e04e6183bc9a65b89dbda2b57d53ddcdcd2"
+  },
+  {
+    "file": "Erenshor Stowaway - The crypt.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "a41a294668e13c06f4d0fcff0a54f44c6b688a79e6a904a8b0ccb73d315148b9",
+    "game_build": "27574246",
+    "sha256": "b0fe22b154674ae42b1d7d95a6d255a82c64fb2fe4b3c8e0cad42ac4039f884b"
+  },
+  {
+    "file": "Erenshor Stowaway - The guard gate.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "3735e104be6d72cca5786b66795d8712165de8751fcff2ba2b93b6ceb52d80ef",
+    "game_build": "27574246",
+    "sha256": "cc43caa3767a48a8566d49acf11b1674e36f9bdd92bac597845db89281ac2567"
+  },
+  {
+    "file": "Erenshor StowawayPortal - The portal.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "799e0ee625369a168bf2adc79d3daf08521f3f42cf1cf0c8ab47b67288a272da",
+    "game_build": "27574246",
+    "sha256": "3acc8ce850516d0271b6691a1a6afd055badb336720604c208bd3e854356fad5"
+  },
+  {
+    "file": "Erenshor Tutorial - The cell.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "094beac46f569ced59048e92f9ee183ef82051ff95c8200d927d2726e8f753b4",
+    "game_build": "27574246",
+    "sha256": "355df6ea37efe8da4d2f7d2d46b7b392bc4a7b2d88cdef7a722bf9f3511e43c2"
+  },
+  {
+    "file": "Erenshor Underspine - Ogres in the hollow.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "d7497b3256ea60540525c14f50c146e44f2ae3424b964189a2175262f8578d52",
+    "game_build": "27574246",
+    "sha256": "b4ad3ad9e9141a735b95f2f6f4dc2c585da668c07295ca1177881537b76bd26c"
+  },
+  {
+    "file": "Erenshor Vitheo - Croc on the beach.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "bdb7c85c38eb4caf7afb5de90211503a3f10e5a4afac6081c6e903bf12ad89a8",
+    "game_build": "27574246",
+    "sha256": "51fdd5245a4bfc71a71c31371d52bb2e1b171df15ae07ef909b4a414bd303bdd"
+  },
+  {
+    "file": "Erenshor VitheosEnd - Hall of pillars.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "a7c33698408839a39353c03b1d4bd446dfbd4985003e5519122293a11ba0c0c6",
+    "game_build": "27574246",
+    "sha256": "d981c1aa635a0baf7655a13c7151b9177a338fc2434c35c36148ce489a5d2303"
+  },
+  {
+    "file": "Erenshor VitheosEnd - The Shrines door.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "db3c8047ed641b21b922c3a12fa7994eed2790a30dfbedae883a3eead079076f",
+    "game_build": "27574246",
+    "sha256": "0a94c8f649eeeaf51e748b105189fb5e9b5adc605771cd963329478f04cb6a63"
+  },
+  {
+    "file": "Erenshor VitheosEnd - The Traitor's Halls door.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "81914543288c0241b40625dfac339d62a4c8984b7a6930da62aec6126015c3b8",
+    "game_build": "27574246",
+    "sha256": "ef2244d0163212eeb6c7f7c374c6e42875d22da43144366997b97e513b4083b8"
+  },
+  {
+    "file": "Erenshor VitheosEnd - Vitheo's tomb.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "f0f05602ecf41756f73b982846c6f5a83992c257b2baea59d34770a040bdb967",
+    "game_build": "27574246",
+    "sha256": "505dc325a82fe741f2654b54d5bad69fb7d8bb3690e8878f24f0515cba46607d"
+  },
+  {
+    "file": "Erenshor Willowwatch - Pools and cliffs.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "a8755354b232feeb38e56b5b66db58d3d445fa389f0437db7a45ccc20813eb8c",
+    "game_build": "27574246",
+    "sha256": "6e4ebd3a2c032d3996b69691cb028778c27a8b38f4d0a629713a11a4896bcbdf"
+  },
+  {
+    "file": "Erenshor Windwashed - The shore.jpg",
+    "recipe": "zone-guides",
+    "steps_sha256": "e1e43d83fc302ff06657c2a4c4d9c91e06e84c0e332342d4ca7c18e3b49a2c5b",
+    "game_build": "27574246",
+    "sha256": "9f698510087a0ceeb1dffeaa80a662090cbd13b2c90661db93de5189499542eb"
+  },
+  {
     "file": "Group Builder icon.png",
     "recipe": "buttons",
     "steps_sha256": "30921618c669261d138666c4b001204fd84e48286e4b987525a6150368e9f2ca",
