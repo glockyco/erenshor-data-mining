@@ -21,6 +21,27 @@
     "sha256": "95969be1dae3ff80a1ae30c453ef0c01f71f1926ce2f21120a7c04b0f1d9d7f4"
   },
   {
+    "file": "Auction House Thella.png",
+    "recipe": "auction-house",
+    "steps_sha256": "0c51369cb3ae19762094caa9012ead569032f4cc876f38baa6293af7c88dac16",
+    "game_build": "27574246",
+    "sha256": "83a75a1a71c8dfaf3ee50baf955d04b750c4ad56a37ab963f742f1b8faf8f5b2"
+  },
+  {
+    "file": "Auction House listing.png",
+    "recipe": "auction-house",
+    "steps_sha256": "77a89971ed1b528d0ef1f4e563d7c725a191e20c2b8dc25617420379fd62c5dc",
+    "game_build": "27574246",
+    "sha256": "821a7cf0c1bd6d789fc86d4ffe4f0b6c424cd5aa3f5422f3019576223c6b9c5b"
+  },
+  {
+    "file": "Auction House window.png",
+    "recipe": "auction-house",
+    "steps_sha256": "23682c2ae2526d02a2efe12d0c09171dbed723771338a147d49d381dc3643573",
+    "game_build": "27574246",
+    "sha256": "a04a3c97a9075c8fcd25aa174edd8b903bb615aa31ee11d5b7824664e29e543f"
+  },
+  {
     "file": "Bard play.png",
     "recipe": "bard",
     "steps_sha256": "75d2fb8a3c22a14c5f930975163e4b8857103191e63316488a630da2d3ef79af",
@@ -152,6 +173,27 @@
     "steps_sha256": "c01b1cfc1b4269a6349b5a025e22259a52d7f4e350a800e193215fc04171871f",
     "game_build": "27574246",
     "sha256": "882a127111d519366aa681bb3f056ba8f91b0910711912de0115cf5a5317760e"
+  },
+  {
+    "file": "Crafting forge.png",
+    "recipe": "crafting",
+    "steps_sha256": "d56f7ff5050ab1b24eb26f885a0b2465e32f94024e143f55b7bff8fae97ba1c3",
+    "game_build": "27574246",
+    "sha256": "94e744fb51760fe1a74ad3f2e504acf84d6c255290237dd274ec56df5ea6e4b3"
+  },
+  {
+    "file": "Crafting mining.png",
+    "recipe": "crafting",
+    "steps_sha256": "c7dfb46f4054f57777ba0e1b77e6575b97488f998cb6442a6ec5b69834576a5c",
+    "game_build": "27574246",
+    "sha256": "3e424b04e0ca9844210813d09d93ee6053d44a6809d7f4439b6cc01e5afabc91"
+  },
+  {
+    "file": "Crafting smithing window.png",
+    "recipe": "crafting",
+    "steps_sha256": "caa800cc69fa22484a576c501e1b8979b93dbd7dce9b2ed03e4351c2c94dcd92",
+    "game_build": "27574246",
+    "sha256": "dea58a26fa82a8ec45f47b7b4e35594672db7a2481c884c314616217c107f6e6"
   },
   {
     "file": "Druid heal.png",
