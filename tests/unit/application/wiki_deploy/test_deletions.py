@@ -49,6 +49,19 @@ def test_a_page_with_users_or_none_at_all_is_blocked() -> None:
         apply_deletions(plan, wiki, reason="Unused", run_dir=Path("unused"))
 
 
+def test_only_other_pages_count_as_users() -> None:
+    own = ("Template:A", "Template:A/doc")
+    wiki = FakeWiki(
+        {"Template:A": (5, "a"), "Template:B": (6, "b")},
+        users={"Template:A": own, "Template:B": ("Template:B", "Template:A")},
+    )
+
+    plan = plan_deletions(["Template:A", "Template:B"], wiki)
+
+    assert plan[0].problem is None
+    assert plan[1].problem == "1 pages still transclude it: Template:A"
+
+
 def test_deletes_unused_pages_and_keeps_their_text(tmp_path: Path) -> None:
     wiki = FakeWiki({"Module:A": (5, "return { a = 1 }"), "Module:B": (7, "return {}")})
     plan = plan_deletions(["Module:A", "Module:B"], wiki)

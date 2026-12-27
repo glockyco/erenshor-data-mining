@@ -3,7 +3,7 @@
 Retired generated pages, such as data modules that no module reads any more, are deleted with the
 administrator account, because the bot account cannot delete. A deletion is planned from the live wiki,
 reviewed in a dry run, and checked again directly before each page is deleted: the page must still be at
-the planned revision and still have no page that transcludes it. The manifest records each page's text
+the planned revision and still have no other page that transcludes it. The manifest records each page's text
 and revision before the request, so a lost response or a wrong deletion can be reconciled and restored.
 """
 
@@ -85,10 +85,16 @@ def plan_deletions(titles: Sequence[str], reader: DeletionReader) -> list[Planne
             title=title,
             revision=revisions.get(title),
             content=texts.get(title),
-            users=reader.get_embeddedin_pages(title, namespaces=()),
+            users=_users(title, reader),
         )
         for title in titles
     ]
+
+
+def _users(title: str, reader: DeletionReader) -> tuple[str, ...]:
+    """The other pages that transclude a page. Its own examples and documentation go unused with it."""
+    own = {title, f"{title}/doc"}
+    return tuple(page for page in reader.get_embeddedin_pages(title, namespaces=()) if page not in own)
 
 
 def apply_deletions(
@@ -114,7 +120,7 @@ def apply_deletions(
     _write(run_dir, manifest)
     for entry in manifest.entries:
         live = client.get_page_revision_ids([entry.title]).get(entry.title)
-        users = client.get_embeddedin_pages(entry.title, namespaces=())
+        users = _users(entry.title, client)
         if live != entry.revision:
             entry.state, entry.reason = "skipped", f"revision {live} differs from the reviewed {entry.revision}"
         elif users:
