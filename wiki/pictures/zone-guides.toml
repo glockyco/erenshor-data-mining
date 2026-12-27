@@ -1,0 +1,568 @@
+# Every place that these two guides show. The player stands at the landing, because lights only burn near the player.
+# A brighten below 1 lifts a place that is nearly black in the game. Set the crop of the beach again after a new
+# capture, because the croc walks around.
+pages = ["Where to go next", "Keys and locked doors"]
+
+[[view]]
+file = "Erenshor Willowwatch - Pools and cliffs.jpg"
+scene = "Willowwatch"
+landing = [179.0, 51.099998474121094, 770.0]
+sun = true
+origin = [746.5, 50.0, 297.0]
+target = [514.0155347864678, 56.21844800989678, 587.2776950268035]
+height = 72
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Vitheo - Croc on the beach.jpg"
+scene = "Vitheo"
+landing = [71.0, 40.0, 84.0]
+sun = true
+origin = [71.0, 40.0, 84.0]
+target = [443.4761962890625, 5.8779144287109375, 279.8554382324219]
+height = 5.76
+approach = 18
+fov = 55
+hour = 12
+crop = [744, 60, 3144, 1410]
+
+[[view]]
+file = "Erenshor Krakengard - The bunk door.jpg"
+scene = "Krakengard"
+landing = [420.7, 0.49, 162.88]
+sun = true
+origin = [402.7, 0.14, 162.88]
+target = [428.7, 4.05, 162.88]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Krakengard - The tower door.jpg"
+scene = "Krakengard"
+landing = [420.7, 0.49, 162.88]
+sun = true
+origin = [443.75, 9.75, 271.65]
+target = [443.75, 13.8, 279.65]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Underspine - Ogres in the hollow.jpg"
+scene = "Underspine"
+landing = [189.10000610351562, 85.30000305175781, 15.0]
+sun = true
+origin = [189.10000610351562, 85.30000305175781, 15.0]
+target = [131.68641662597656, 85.80000305175781, 276.3382263183594]
+height = 5.76
+approach = 18
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor FernallaField - Smoke over Goodsoil.jpg"
+scene = "FernallaField"
+landing = [424.9200134277344, 41.09137725830078, 411.70001220703125]
+sun = true
+origin = [226.3525848388672, 42.80558395385742, 730.8827514648438]
+target = [226.3525848388672, 41.80558395385742, 744.8827514648438]
+fov = 60
+hour = 12
+
+[[view]]
+file = "Erenshor Duskenlight - Coast with the Molorai camp.jpg"
+scene = "Duskenlight"
+landing = [244.0, 50.0, 133.5]
+sun = true
+origin = [1595.0, 66.0, 821.0]
+target = [784.8822888917123, 74.99206344016285, 420.4306675571433]
+height = 72
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Duskenlight - The skull.jpg"
+scene = "Duskenlight"
+landing = [244.0, 50.0, 133.5]
+sun = true
+origin = [989.4000244140625, 198.66893005371094, 253.9000015258789]
+target = [989.4000244140625, 163.66893005371094, 53.900001525878906]
+fov = 60
+hour = 12
+
+[[view]]
+file = "Erenshor DuskenPortal - Portal light.jpg"
+scene = "DuskenPortal"
+landing = [73.0, 6.699999809265137, 200.0]
+origin = [73.0, 6.699999809265137, 200.0]
+target = [209.9723469127308, 5.003984695131129, 234.5856468894265]
+height = 1.65
+fov = 55
+brighten = 0.68
+
+[[view]]
+file = "Erenshor Rottenfoot - Goblins in the swamp.jpg"
+scene = "Rottenfoot"
+landing = [38.45000076293945, 25.0, 421.0]
+origin = [38.45000076293945, 25.0, 421.0]
+target = [580.2083129882812, 65.349365234375, 456.4969177246094]
+height = 4
+approach = 18
+fov = 55
+
+[[view]]
+file = "Erenshor Elderstone - Mushroom cavern.jpg"
+scene = "Elderstone"
+landing = [-572.0, -134.0, 1211.0]
+origin = [-572.0, -134.0, 1211.0]
+target = [-210.16000366210938, -143.8699951171875, 967.9500122070312]
+height = 4
+approach = 55
+fov = 55
+
+[[view]]
+file = "Erenshor Windwashed - The shore.jpg"
+scene = "Windwashed"
+landing = [362.6000061035156, 50.0, 77.0]
+sun = true
+origin = [882.0, 91.30000305175781, 212.0]
+target = [673.00114159318, 58.08386525984997, 415.2970186159846]
+height = 1.65
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Malaroth - The nesting grounds.jpg"
+scene = "Malaroth"
+landing = [155.0, 30.0, 493.0]
+sun = true
+origin = [1022.6433476958839, 36.07291581485811, 563.4522198840399]
+target = [660.0896415921206, 36.07291581485811, 563.4522198840399]
+height = 85
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Silkengrass - Tent in the meadow.jpg"
+scene = "Silkengrass"
+landing = [188.5, 63.52000045776367, 712.9000244140625]
+sun = true
+origin = [464.6, 92.4, 929.6]
+target = [464.6, 95.9, 959.6]
+height = 3
+fov = 60
+hour = 11
+
+[[view]]
+file = "Erenshor Braxonian - The black spire.jpg"
+scene = "Braxonian"
+landing = [34.0, 16.600000381469727, 523.0]
+sun = true
+origin = [703.0, 34.0, 94.69999694824219]
+target = [504.9426348320792, 32.213279724121094, 754.9430399386682]
+height = 72
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor FernallaPortal - Portal light.jpg"
+scene = "FernallaPortal"
+landing = [346.45001220703125, 1.0215692520141602, 408.94000244140625]
+origin = [363.45001220703125, 5.02156925201416, 405.94000244140625]
+target = [343.45001220703125, 2.1215692520141602, 405.94000244140625]
+fov = 55
+brighten = 0.8
+
+[[view]]
+file = "Erenshor Loomingwood - Wardhaven.jpg"
+scene = "Loomingwood"
+landing = [162.0, 26.5, 344.0]
+origin = [329.8, 29.2, 435.2]
+target = [329.8, 32.7, 465.2]
+height = 3
+fov = 60
+
+[[view]]
+file = "Erenshor BloomingSepulcher - Under the willow.jpg"
+scene = "BloomingSepulcher"
+landing = [123.0, 375.5, 856.0]
+origin = [674.8155059778315, 264.7460021972656, 884.2621307409185]
+target = [688.9576416015625, 261.7460021972656, 870.1199951171875]
+fov = 60
+brighten = 0.8
+
+[[view]]
+file = "Erenshor Rockshade - The hold.jpg"
+scene = "Rockshade"
+landing = [980.0, 100.0, 668.0]
+sun = true
+origin = [980.0, 100.0, 668.0]
+target = [781.6412600097656, 95.72090844726563, 495.9482914835612]
+height = 72
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Soluna - The crater.jpg"
+scene = "Soluna"
+landing = [225.0, 77.0, 249.0]
+sun = true
+origin = [435.4983282980327, 105.63708384587214, 177.87904469396318]
+target = [594.1774282015286, 105.63708384587214, 452.71930782611554]
+height = 85
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Blight - Stoneman between the pillars.jpg"
+scene = "Blight"
+landing = [128.0, 31.5, 457.0]
+origin = [438.2, 43.3, 196.2]
+target = [408.2, 46.8, 196.2]
+height = 3
+fov = 60
+
+[[view]]
+file = "Erenshor Ripper - The keep.jpg"
+scene = "Ripper"
+landing = [134.0, 62.0, 299.0]
+sun = true
+origin = [526.0, 35.5, 64.5]
+target = [479.86058605418486, 60.75681093627331, 486.7055186851352]
+height = 72
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor Abyssal - The lake.jpg"
+scene = "Abyssal"
+landing = [51.0, 90.0, 21.0]
+origin = [352.097003534161, 63.24238945752146, 219.55054787910078]
+target = [252.09700353416102, 63.24238945752146, 219.55054787910078]
+height = 42.0
+fov = 55
+
+[[view]]
+file = "Erenshor Braxonia - The hall.jpg"
+scene = "Braxonia"
+landing = [560.0, 73.4000015258789, 567.0]
+origin = [560.0, 73.4000015258789, 567.0]
+target = [353.8500061035156, 59.47459411621094, 748.7777099609375]
+height = 4
+approach = 55
+fov = 55
+
+[[view]]
+file = "Erenshor PrielPlateau - The terraces.jpg"
+scene = "PrielPlateau"
+landing = [109.0, 1.899999976158142, 227.0]
+sun = true
+origin = [109.0, 1.899999976158142, 227.0]
+target = [237.70493511375523, 16.198178302870758, 275.1053888488514]
+height = 72
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor AzynthiClear - The hedge maze.jpg"
+scene = "AzynthiClear"
+landing = [320.0, 15.0, 746.0]
+sun = true
+origin = [367.40573051662614, 83.06287540971869, 523.0685104090425]
+target = [566.2294491769826, 83.06287540971869, 523.0685104090425]
+height = 83.5059618373497
+fov = 55
+hour = 12
+
+[[view]]
+file = "Erenshor RipperPortal - Lit cottage.jpg"
+scene = "RipperPortal"
+landing = [328.572998046875, 1.8329999446868896, 742.4000244140625]
+origin = [315.572998046875, 5.83299994468689, 722.0795163383738]
+target = [325.572998046875, 2.9329999446868897, 739.4000244140625]
+fov = 55
+brighten = 0.71
+
+[[view]]
+file = "Erenshor StowawayPortal - The portal.jpg"
+scene = "StowawayPortal"
+landing = [-77.0, 0.6000000238418579, 27.0]
+origin = [-77.0, 0.6000000238418579, 27.0]
+target = [-77.0, 4.100000023841858, 57.0]
+height = 3
+fov = 60
+
+[[view]]
+file = "Erenshor PlaneOfVitheo - The arena.jpg"
+scene = "PlaneOfVitheo"
+landing = [282.0, 14.0, 405.0]
+origin = [282.0, 14.0, 405.0]
+target = [503.9809466422872, 20.49309792417161, 497.4149069278798]
+height = 1.65
+fov = 55
+
+[[view]]
+file = "Erenshor PlaneOfSoluna - The palace.jpg"
+scene = "PlaneOfSoluna"
+landing = [601.0, 318.0, 998.0]
+origin = [601.0, 318.0, 998.0]
+target = [241.7451784515381, 360.2557778930664, 1000.5471856689453]
+height = 1.65
+fov = 55
+
+[[view]]
+file = "Erenshor PlaneOfBrax - Guard by the ice wall.jpg"
+scene = "PlaneOfBrax"
+landing = [73.0, 0.0, 480.0]
+origin = [73.0, 0.0, 480.0]
+target = [1249.88525390625, 35.16410827636719, 578.557373046875]
+height = 4
+approach = 55
+fov = 55
+
+[[view]]
+file = "Erenshor Stowaway - The guard gate.jpg"
+scene = "Stowaway"
+landing = [592.34, 40.16, 663.24]
+sun = true
+origin = [695.82, 24.78, 444.33]
+target = [677.43, 33.81, 425.95]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Stowaway - Kio's lighthouse.jpg"
+scene = "Stowaway"
+landing = [592.34, 40.16, 663.24]
+sun = true
+origin = [794.16, 20.75, 582.33]
+target = [799.94, 21.48, 587.86]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Stowaway - The crypt.jpg"
+scene = "Stowaway"
+landing = [592.34, 40.16, 663.24]
+sun = true
+origin = [592.34, 39.86, 663.24]
+target = [592.34, 41.0, 671.24]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Tutorial - The cell.jpg"
+scene = "Tutorial"
+landing = [114.41, -2.62, 5.52]
+origin = [114.41, -2.92, 2.7199999999999998]
+target = [114.41, -2.38, -2.48]
+height = 1.8
+fov = 62
+
+[[view]]
+file = "Erenshor ShiveringStep - The dark lighthouse.jpg"
+scene = "ShiveringStep"
+landing = [727.29, 21.580000000000002, 506.51]
+origin = [794.09, 20.77, 582.26]
+target = [799.86, 21.62, 587.79]
+height = 1.65
+fov = 62
+
+[[view]]
+file = "Erenshor ShiveringStep - The dockhouse.jpg"
+scene = "ShiveringStep"
+landing = [727.29, 21.580000000000002, 506.51]
+origin = [727.29, 21.28, 506.51]
+target = [719.29, 23.41, 506.51]
+height = 1.65
+fov = 62
+
+[[view]]
+file = "Erenshor ShiveringTomb2 - The spider room.jpg"
+scene = "ShiveringTomb2"
+landing = [-76.91, -64.86, 144.32]
+origin = [-76.91, -65.16, 141.92]
+target = [-76.91, -61.88, 152.32]
+height = 1.8
+fov = 62
+brighten = 0.6
+
+[[view]]
+file = "Erenshor Azure - The Reliquary.jpg"
+scene = "Azure"
+landing = [275.31, 26.55, 150.97]
+sun = true
+origin = [264.52, 26.25, 144.13]
+target = [283.31, 30.45, 150.97]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Azure - The lighthouse.jpg"
+scene = "Azure"
+landing = [275.31, 26.55, 150.97]
+sun = true
+origin = [58.15, 27.32, 327.77]
+target = [40.22, 31.09, 326.2]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Azure - The tunnel gate.jpg"
+scene = "Azure"
+landing = [275.31, 26.55, 150.97]
+sun = true
+origin = [185.37, 11.74, 335.5]
+target = [193.37, 14.34, 335.5]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor VitheosEnd - The Shrines door.jpg"
+scene = "VitheosEnd"
+landing = [284.99, 0.8200000000000001, 322.94]
+origin = [287.09, 0.52, 332.54]
+target = [287.09, 3.4599999999999995, 342.94]
+height = 1.8
+fov = 62
+
+[[view]]
+file = "Erenshor VitheosEnd - The Traitor's Halls door.jpg"
+scene = "VitheosEnd"
+landing = [284.99, 0.8200000000000001, 322.94]
+origin = [287.09, 0.52, 313.34]
+target = [287.09, 3.4599999999999995, 302.94]
+height = 1.8
+fov = 62
+
+[[view]]
+file = "Erenshor VitheosEnd - Vitheo's tomb.jpg"
+scene = "VitheosEnd"
+landing = [284.99, 0.8200000000000001, 322.94]
+origin = [282.59000000000003, 0.52, 322.94]
+target = [292.99, 3.4599999999999995, 322.94]
+height = 1.8
+fov = 62
+
+[[view]]
+file = "Erenshor SaltedStrand - The old church door.jpg"
+scene = "SaltedStrand"
+landing = [654.64, 25.62, 337.65]
+sun = true
+origin = [654.64, 25.32, 337.65]
+target = [662.64, 27.49, 337.65]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Jaws - Sableheart's hall.jpg"
+scene = "Jaws"
+landing = [1633.85, -39.77, -0.65]
+origin = [1633.85, -40.07, -0.65]
+target = [1641.85, -36.190000000000005, -0.65]
+height = 1.8
+fov = 62
+brighten = 0.64
+
+[[view]]
+file = "Erenshor AzynthiClear - Eldoth's library.jpg"
+scene = "AzynthiClear"
+landing = [606.2, 109.56, 490.73]
+sun = true
+origin = [611.7754455507571, 109.26, 494.08306515639936]
+target = [622.4874918070662, 110.66000000000001, 500.5252747930608]
+height = 1.65
+fov = 80
+hour = 12
+
+[[view]]
+file = "Erenshor AzynthiClear - The bookcase.jpg"
+scene = "AzynthiClear"
+landing = [606.2, 109.56, 490.73]
+sun = true
+origin = [606.2, 109.26, 490.73]
+target = [610.49, 110.71, 493.31]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Rockshade - The north gate.jpg"
+scene = "Rockshade"
+landing = [945.46, 100.3, 642.57]
+sun = true
+origin = [945.46, 100.0, 660.57]
+target = [945.46, 105.79, 634.57]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Braxonian - The gate of Braxonia.jpg"
+scene = "Braxonian"
+landing = [1050.78, 80.57, 577.62]
+sun = true
+origin = [1033.39, 80.68, 582.28]
+target = [1058.51, 89.37, 575.55]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Ripper - The main gate.jpg"
+scene = "Ripper"
+landing = [459.95, 58.779999999999994, 329.75]
+sun = true
+origin = [542.11, 51.06, 265.4]
+target = [542.11, 62.57, 291.4]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Ripper - Phoebe's back room.jpg"
+scene = "Ripper"
+landing = [459.95, 58.779999999999994, 329.75]
+sun = true
+origin = [463.95, 58.48, 329.75]
+target = [451.95, 60.27, 329.75]
+height = 1.65
+fov = 62
+hour = 12
+
+[[view]]
+file = "Erenshor Azure - Over the rooftops.jpg"
+scene = "Azure"
+landing = [38.25, 13.37, 250.3]
+sun = true
+origin = [50, 96, 267]
+target = [224, 79, 304]
+fov = 57
+hour = 12
+
+[[view]]
+file = "Erenshor Brake - Forest cottage.jpg"
+scene = "Brake"
+landing = [238.0, 25.0, 540.0]
+origin = [663.355, 44, 583.355]
+target = [628, 32, 548]
+fov = 52
+fill_light = 0.6
+
+[[view]]
+file = "Erenshor VitheosEnd - Hall of pillars.jpg"
+scene = "VitheosEnd"
+landing = [261.0, 10.6, 322.0]
+origin = [168.0, 11.0, 322.0]
+target = [346.83, -6.78, 329.86]
+height = 1.65
+fov = 55

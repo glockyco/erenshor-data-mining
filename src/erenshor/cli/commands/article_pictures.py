@@ -200,6 +200,7 @@ def capture(
     """
     from erenshor.application.capture.article_pictures import PictureError, capture_recipe, copy_textures
     from erenshor.application.capture.isolated_game import CaptureGameError, busy_ports
+    from erenshor.application.capture.zone_views import capture_views
     from erenshor.cli.commands.capture import running_game
 
     console = Console()
@@ -220,7 +221,8 @@ def capture(
     variant_config = cli_ctx.config.variants[cli_ctx.variant]
     for recipe in chosen:
         attempt = staging / f"{recipe.name}.new"
-        if attempt.exists():
+        # An interrupted capture of views goes on where it stopped.
+        if attempt.exists() and not recipe.views:
             shutil.rmtree(attempt)
         try:
             if recipe.textures:
@@ -231,12 +233,19 @@ def capture(
                     / "Texture2D"
                 )
                 records = copy_textures(recipe, textures, attempt)
+            elif recipe.views:
+                digests = capture_views(
+                    recipe.views, attempt, lambda: running_game(cli_ctx), lambda scene: console.print(f"  {scene}")
+                )
+                records = [
+                    {"file": p.file, "sha256": digests[p.file], "steps_sha256": p.steps_sha256} for p in recipe.pictures
+                ]
             else:
                 if busy_ports():
                     raise CaptureGameError("Another game runs with the capture ports. Close it first.")
                 with running_game(cli_ctx):
                     records = capture_recipe(recipe, attempt, lambda file: console.print(f"  {file}"))
-        except (PictureError, CaptureGameError, OSError) as error:
+        except (PictureError, CaptureGameError, OSError, RuntimeError, ValueError) as error:
             console.print(f"[red]{error}[/red]\nThe pictures so far are in {attempt}")
             raise typer.Exit(1) from error
         result = {"recipe": recipe.name, "game_build": build, "pictures": records}

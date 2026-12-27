@@ -7,7 +7,7 @@ description: Add, retake, review or publish the pictures of guide, class and hel
 
 A recipe in `wiki/pictures/<article>.toml` makes every picture of an article. It creates a new character in a separate copy of the game, performs steps as a player would, and takes the pictures. Change the recipe to change a picture. Never edit or crop a picture by hand.
 
-Zone pictures follow `src/mods/MapTileCapture/Landscapes.md`, and character and item renders follow the `images` commands in `wiki-templates`.
+The other zone pictures follow `src/mods/MapTileCapture/Landscapes.md`, and character and item renders follow the `images` commands in `wiki-templates`.
 
 ## Retake pictures
 
@@ -72,6 +72,8 @@ In `expect`, a list or a text list must be contained, other values must be equal
 A new kind of step belongs in `StageMessages.cs` for its checks, in the switch of `StageController.cs`, and in `_STEP_KEYS` of `article_pictures.py`. Call the game function that the player's click or key reaches.
 
 A recipe with `[textures]` instead of steps copies pictures that the game holds as files, such as the round buttons. It names the texture of the export for each wiki file and needs no game.
+
+A recipe with `[[view]]` entries takes pictures of places, such as `zone-guides.toml`. Each view has `file` (a .jpg), `scene`, `landing` (where the player stands), `origin`, `target` and `fov`, and can have `sun`, `height`, `approach`, `hour`, `fill_light`, `brighten` and `crop` (left, top, right and bottom edge of the 3840 x 2160 screenshot). Find a camera as `src/mods/MapTileCapture/Landscapes.md` describes. The capture starts the game again after every 15 zones and needs up to 10 GB. After an interruption, the same command takes only the zones that are missing.
 
 ## When a capture fails
 

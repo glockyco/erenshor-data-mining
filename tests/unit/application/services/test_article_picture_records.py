@@ -34,10 +34,12 @@ ARTICLES = (
     "Combat",
     "Commands",
     "Controls",
+    "Death",
     "Druid",
     "History of mods",
     "Installing mods with BepInEx",
     "Installing mods with r2modman",
+    "Keys and locked doors",
     "Mods",
     "Paladin",
     "Player Guide",
@@ -45,6 +47,7 @@ ARTICLES = (
     "Reaver",
     "Simulated Players",
     "Stormcaller",
+    "Where to go next",
     "Windblade",
 )
 

@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, Any
 from PIL import Image, ImageDraw
 from websockets.sync.client import connect
 
+from . import zone_views
 from .constants import WS_PORT
 from .wine import wine_path
 
@@ -104,6 +105,8 @@ class Recipe:
     pictures: tuple[Picture, ...]
     # For pictures that the game holds as files: the texture of each picture, by wiki file.
     textures: Mapping[str, str]
+    # For pictures of places: the camera of each picture. See zone_views.
+    views: tuple[Mapping[str, Any], ...] = ()
 
 
 def load_recipes(directory: Path) -> list[Recipe]:
@@ -120,9 +123,13 @@ def load_recipes(directory: Path) -> list[Recipe]:
 
 def load_recipe(path: Path) -> Recipe:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
-    _known(data, {"pages", "character", "step", "textures"}, path.stem)
+    _known(data, {"pages", "character", "step", "textures", "view"}, path.stem)
+    if len({"textures", "view", "step"} & set(data)) > 1:
+        raise RecipeError(f"{path.stem}: a recipe has either steps, textures or views")
     if "textures" in data:
         return _texture_recipe(path.stem, data)
+    if "view" in data:
+        return _view_recipe(path.stem, data)
     character = data.get("character", {})
     _known(character, _CHARACTER_KEYS, f"{path.stem}, character")
     steps: list[dict[str, Any]] = []
@@ -154,13 +161,34 @@ def load_recipe(path: Path) -> Recipe:
 
 
 def _texture_recipe(name: str, data: Mapping[str, Any]) -> Recipe:
-    if "step" in data or "character" in data or not data.get("pages"):
-        raise RecipeError(f"{name}: a recipe has either textures or steps, and names its pages")
+    if "character" in data or not data.get("pages"):
+        raise RecipeError(f"{name}: a recipe with textures has no character, and names its pages")
     pictures = tuple(
         Picture(file, 0, hashlib.sha256(texture.encode()).hexdigest(), PICTURE_SIZE, {}, (), {})
         for file, texture in data["textures"].items()
     )
     return Recipe(name, tuple(data["pages"]), {}, pictures, data["textures"])
+
+
+def _view_recipe(name: str, data: Mapping[str, Any]) -> Recipe:
+    if "character" in data or not data.get("pages"):
+        raise RecipeError(f"{name}: a recipe with views has no character, and names its pages")
+    views, pictures = [], []
+    for number, view in enumerate(data["view"], start=1):
+        where = f"{name}, view {number}"
+        _known(view, zone_views.REQUIRED | set(zone_views.OPTIONAL), where)
+        if missing := sorted(zone_views.REQUIRED - set(view)):
+            raise RecipeError(f"{where}: lacks {', '.join(missing)}")
+        if not view["file"].endswith(".jpg") or "/" in view["file"]:
+            raise RecipeError(f"{where}: a view names a .jpg file of the wiki")
+        views.append({**zone_views.OPTIONAL, **view})
+        made_by = json.dumps(views[-1], sort_keys=True)
+        pictures.append(
+            Picture(view["file"], number, hashlib.sha256(made_by.encode()).hexdigest(), PICTURE_SIZE, {}, (), {})
+        )
+    if len({view["file"] for view in views}) != len(views):
+        raise RecipeError(f"{name}: two views make the same file")
+    return Recipe(name, tuple(data["pages"]), {}, tuple(pictures), {}, tuple(views))
 
 
 def copy_textures(recipe: Recipe, texture_dir: Path, directory: Path) -> list[dict[str, Any]]:
