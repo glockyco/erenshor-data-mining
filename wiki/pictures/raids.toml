@@ -1,4 +1,4 @@
-# The picture of the Raids page: a raider in the Reliquary Hall in front of the portals to the planes.
+# The picture of the Raids page: a raider in the Reliquary Hall in front of an open portal.
 pages = ["Raids"]
 
 [character]
@@ -46,16 +46,16 @@ sun_angle = 25
 do = "portals"
 items = ["Rune of the Celestial", "Rune of Honor", "Rune of The Willow", "Rune of Elements"]
 
-# Two of the four portals are at this end of the hall: Elements on the left, Honor on the right.
+# In front of the portal to Vitheo's Plane of Valor.
 [[step]]
 do = "stand"
-at = [274.9, 1, 300]
-distance = 18
-bearing = 0
+at = [260.4, 1, 302]
+distance = 6
+bearing = 25
 
 [[step]]
 do = "picture"
 file = "Raids Reliquary Hall.png"
 alone = true
-camera = { forward = -4.5, side = 0.8, up = 3.4, look_forward = 10, look_up = 1, fov = 62 }
+camera = { forward = -4, side = 1.6, up = 2.6, look_forward = 6, look_up = 0.45, fov = 42 }
 expect = { scene = "Reliquary", class = "Paladin", level = 35 }
