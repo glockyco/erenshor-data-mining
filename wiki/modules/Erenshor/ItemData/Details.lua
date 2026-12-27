@@ -243,7 +243,8 @@ end
 
 -- Recipe entries as "2x Item" lines. The game lists one entry per mold slot, so an item in two slots
 -- becomes one line with the quantities added.
-function p.recipeLinks(rows)
+-- The items of a recipe, one line each. A list of recipes leaves out the number of a single item.
+function p.recipeLinks(rows, hideSingle)
 	local order, quantities, links = {}, {}, {}
 	for _, row in ipairs(rows or {}) do
 		local key = row.link.stablekey
@@ -256,7 +257,9 @@ function p.recipeLinks(rows)
 	end
 	local out = {}
 	for _, key in ipairs(order) do
-		out[#out + 1] = tostring(quantities[key]) .. "x " .. Link.render(links[key])
+		local count = quantities[key]
+		local prefix = (hideSingle and count == 1) and "" or tostring(count) .. "x "
+		out[#out + 1] = prefix .. Link.render(links[key])
 	end
 	return table.concat(out, "<br />")
 end

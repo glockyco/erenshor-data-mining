@@ -217,7 +217,7 @@ local TEMPLATE_USES = {
 		rewards = function()
 			return "The same item, "
 				.. QUALITY
-				.. "Standard]]<br>1x "
+				.. "Standard]]<br>"
 				.. itemLink("item:ore - planar shard")
 		end,
 	},
@@ -239,8 +239,21 @@ local function quantities(field)
 		if use ~= nil then
 			return use[field]()
 		end
-		return ItemDetails.recipeLinks(row[field])
+		return ItemDetails.recipeLinks(row[field], true)
 	end
+end
+
+-- What a mold makes, by the slot of its result. The molds that change an item's quality have no recipe.
+function p.moldLabel(row)
+	if row.smithing ~= nil then
+		return "Upgrade"
+	end
+	local reward = row.rewards and row.rewards[1]
+	local item = reward and GameData.item(reward.link.stablekey)
+	if item == nil or item.slot == nil or item.slot == "General" then
+		return "Other"
+	end
+	return item.slot == "Charm" and "Charm" or "Gear"
 end
 
 -- A cell of links to the keys of one field.
@@ -367,6 +380,7 @@ local LISTS = {
 			{ header = "Materials", format = quantities("ingredients") },
 			{ header = "Result", format = quantities("rewards") },
 		},
+		filters = { "makes" },
 	},
 	blueprints = {
 		noun = "blueprint",
@@ -471,6 +485,9 @@ local FILTERS = {
 	end),
 	type = labelFilter("type", function(row)
 		return { p.typeLabel(row) }
+	end),
+	makes = labelFilter("kind of mold", function(row)
+		return { p.moldLabel(row) }
 	end),
 	effect = labelFilter("effect", function(row)
 		if row.cosmeticEffect then
