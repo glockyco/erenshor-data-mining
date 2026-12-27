@@ -35,6 +35,10 @@ RETAKES = (
     "wings-and-event",
 )
 
+# The pictures of "Where to go next" and "Keys and locked doors". Six views need the player at a
+# second place in a zone, because lights only burn near the player.
+GUIDES = ("zone-guides", "zone-guides-second-visit")
+
 LANDMARKS = {
     "Azure": ["Dig site", "Captain Kilkay", "Market stall", "Lighthouse walk"],
     "Stowaway": ["Village", "Coastal ruins", "Plaxitheris", "Vevillo Polter"],
@@ -53,10 +57,10 @@ FIELD = {
 }
 
 
-def retakes(directory: Path, temp: Path) -> dict[str, Path]:
+def manifest_photos(directory: Path, temp: Path, batches: tuple[str, ...]) -> dict[str, Path]:
     """Each lighting setup needs its own player landing, even in the same scene."""
     sources = {}
-    for batch in RETAKES:
+    for batch in batches:
         manifest = Path(__file__).parent / "hubs" / f"{batch}-capture.json"
         root = directory / batch
         for plan in json.loads(manifest.read_text())["zones"]:
@@ -69,6 +73,11 @@ def retakes(directory: Path, temp: Path) -> dict[str, Path]:
             if len(files) != len(labels) or sources.keys() & files.keys():
                 raise ValueError(f"Duplicate retake filenames in {batch}")
             sources.update(files)
+    return sources
+
+
+def retakes(directory: Path, temp: Path) -> dict[str, Path]:
+    sources = manifest_photos(directory, temp, RETAKES)
     selected = encounter_photos(directory / "encounters", temp)
     if sources.keys() & selected.keys():
         raise ValueError("Duplicate encounter filename")
@@ -132,8 +141,12 @@ def selected_photos(directory: Path, temp: Path, batches: dict[str, list[tuple[i
                 raise ValueError(f"Changed original {original}")
             name = f"Erenshor {scene} - {label}.jpg"
             path = temp / name
+            gamma = plan["views"][i].get("brighten", 1)
             with Image.open(original) as image:
-                image.convert("RGB").save(path, quality=94, subsampling=0)
+                photo = image.convert("RGB")
+            if gamma != 1:
+                photo = photo.point([round(255 * (value / 255) ** gamma) for value in range(256)] * 3)
+            photo.save(path, quality=94, subsampling=0)
             sources[name] = path
     return sources
 
@@ -145,6 +158,7 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--profiles", action="store_true", help="Review-approved character environments")
     group.add_argument("--retakes", action="store_true", help="Use the local-lighting retakes")
+    group.add_argument("--guides", action="store_true", help="Use the views of the two zone guides")
     group.add_argument("--bosses", action="store_true", help="Use the Bonepits encounter batch")
     group.add_argument("--field", action="store_true", help="Use the Tomb, Hills and Grotto batch")
     group.add_argument("--landmarks", action="store_true", help="Use the eight zone article views")
@@ -158,6 +172,9 @@ if __name__ == "__main__":
                 args.port,
                 encounter_photos(args.directory, Path(temp), Path(__file__).parent / "hubs/profile-takes.json"),
             )
+    elif args.guides:
+        with TemporaryDirectory() as temp:
+            upload(args.port, manifest_photos(args.directory, Path(temp), GUIDES))
     elif args.retakes:
         with TemporaryDirectory() as temp:
             upload(args.port, retakes(args.directory, Path(temp)))
