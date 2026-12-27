@@ -144,6 +144,8 @@ def selected_photos(directory: Path, temp: Path, batches: dict[str, list[tuple[i
             gamma = plan["views"][i].get("brighten", 1)
             with Image.open(original) as image:
                 photo = image.convert("RGB")
+            if crop := plan["views"][i].get("crop"):
+                photo = photo.crop(crop)
             if gamma != 1:
                 photo = photo.point([round(255 * (value / 255) ** gamma) for value in range(256)] * 3)
             photo.save(path, quality=94, subsampling=0)
