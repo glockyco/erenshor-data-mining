@@ -187,6 +187,7 @@ The bot cannot edit pages with administrator protection, such as the main page `
 
 ## Prose on guide and class pages
 
+- When you edit part of a page, read the whole page and rewrite its old sentences by these rules too. Readers can't tell which sentence is new, so a stiff one beside your text counts as yours. Look for semicolons between clauses, "see the sidebar", "can be found", "Note that" and sentences that only say how hard or important something is.
 - Use the terms players use in chat, such as threat, aggro, cooldown, crowd control, damage over time, main hand and off hand. A paraphrase such as "makes enemies angrier" is harder to understand than the term.
 - Link a term to the page or section that explains it, such as `[[Resonance]]` or `[[Combat#Threat|threat]]`, instead of explaining it in the sentence. Explain only a term without a page, once, where it first appears.
 - Before you write that a group of spells, items or enemies does something, query every member of the group. Name the members when only some do it.
