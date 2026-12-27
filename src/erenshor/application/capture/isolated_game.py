@@ -14,6 +14,7 @@ compares the builds and a capture refuses a stale copy.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import socket
 import subprocess
@@ -22,6 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from erenshor.application.mods.local_workflow import CROSSOVER_START, activate_loader, bepinex_plugins_dir
+from erenshor.application.process_session import ProcessIdentity, read_process_identity, terminate_processes
 from erenshor.infrastructure.steam.installation import (
     CROSSOVER_BOTTLES_ROOT,
     GameInstallation,
@@ -34,6 +36,7 @@ __all__ = [
     "CaptureGame",
     "CaptureGameError",
     "busy_ports",
+    "end_background_processes",
     "launch_command",
     "ready",
     "remove",
@@ -52,6 +55,8 @@ CAPTURE_PORT = 18587
 WINDOW = (1600, 900)
 # Some of the game's buttons use Arial, and a new bottle lacks it, so their labels would be blank.
 ARIAL = Path("/System/Library/Fonts/Supplemental/Arial.ttf")
+# How ps shows a program that runs in Wine.
+WINDOWS_COMMAND = re.compile(r"[A-Za-z]:\\")
 
 Runner = Callable[[Sequence[str]], None]
 
@@ -200,6 +205,45 @@ def remove(*, bottles_root: Path = CROSSOVER_BOTTLES_ROOT) -> bool:
     _require_ours(bottle_dir)
     shutil.rmtree(bottle_dir)
     return True
+
+
+def _bottle_processes(bottle_dir: Path) -> list[ProcessIdentity]:
+    """Return the Windows processes whose current folder is in the bottle.
+
+    macOS hides the environment of Wine processes, so WINEPREFIX cannot identify them.
+    """
+    listing = subprocess.run(
+        ["/usr/sbin/lsof", "-w", "-d", "cwd", "-F", "pn"], check=False, capture_output=True, text=True
+    )
+    pid = 0
+    found = []
+    for line in listing.stdout.splitlines():
+        if line.startswith("p"):
+            pid = int(line[1:])
+        elif line.startswith("n") and Path(line[1:]).is_relative_to(bottle_dir):
+            identity = read_process_identity(pid)
+            if identity is not None and WINDOWS_COMMAND.match(identity.command):
+                found.append(identity)
+    return found
+
+
+def end_background_processes(
+    *,
+    bottles_root: Path = CROSSOVER_BOTTLES_ROOT,
+    processes: Callable[[Path], list[ProcessIdentity]] = _bottle_processes,
+    terminate: Callable[[list[ProcessIdentity]], None] = terminate_processes,
+) -> int:
+    """End the Wine services that a stopped game leaves in the capture bottle, and return their number.
+
+    Wine starts them in process groups of their own, so stopping the game's group
+    ends their server and leaves them running. While a program still runs in the
+    bottle, they are in use and stay.
+    """
+    running = processes(bottles_root / BOTTLE)
+    if not running or any(not process.command.lower().startswith("c:\\windows\\") for process in running):
+        return 0
+    terminate(running)
+    return len(running)
 
 
 def busy_ports(ports: Sequence[int] = (HOTREPL_PORT, CAPTURE_PORT)) -> list[int]:

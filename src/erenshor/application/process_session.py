@@ -84,13 +84,13 @@ def _live(members: Iterable[ProcessIdentity], identity_reader: IdentityReader) -
     return [member for member in members if identity_matches(member, identity_reader(member.pid))]
 
 
-def _terminate(
+def terminate_processes(
     members: Iterable[ProcessIdentity],
     *,
-    identity_reader: IdentityReader,
-    signal_process: ProcessSignaller,
-    grace_seconds: float,
-    poll_seconds: float,
+    identity_reader: IdentityReader = read_process_identity,
+    signal_process: ProcessSignaller = os.kill,
+    grace_seconds: float = 8.0,
+    poll_seconds: float = 0.1,
 ) -> None:
     """Stop every still-matching member: SIGTERM, then SIGKILL after the grace period.
 
@@ -226,7 +226,7 @@ class ProcessSession:
     def shutdown(self) -> None:
         """Stop every owned process that is still running."""
         self._adopt_members()
-        _terminate(
+        terminate_processes(
             list(self._members.values()),
             identity_reader=self._identity_reader,
             signal_process=self._signal_process,
@@ -276,7 +276,7 @@ def recover_recorded_session(
     if not live:
         record_path.unlink()
         return False
-    _terminate(
+    terminate_processes(
         live,
         identity_reader=identity_reader,
         signal_process=signal_process,

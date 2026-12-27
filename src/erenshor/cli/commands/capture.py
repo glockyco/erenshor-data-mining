@@ -117,7 +117,10 @@ def launch(
         shutil.rmtree(game.saves)
     session = ProcessSession(cli_ctx.repo_root / ".agent/state/game-session.json")
     try:
-        code = session.run(list(isolated_game.launch_command(game)), cwd=game.path)
+        try:
+            code = session.run(list(isolated_game.launch_command(game)), cwd=game.path)
+        finally:
+            isolated_game.end_background_processes()
     except (OSError, RuntimeError) as error:
         console.print(f"[red]Error: {error}[/red]")
         raise typer.Exit(1) from error
@@ -137,12 +140,13 @@ def stop(ctx: typer.Context) -> None:
 
 
 def _stop_game(cli_ctx: CLIContext) -> bool:
-    from erenshor.application.capture.isolated_game import CaptureGameError, busy_ports
+    from erenshor.application.capture.isolated_game import CaptureGameError, busy_ports, end_background_processes
     from erenshor.application.mods import local_workflow
 
     stopped = local_workflow.recover_game_session(cli_ctx)
     if stopped and not _wait_until(lambda: not busy_ports(), 60):
         raise CaptureGameError("The game stopped, but its ports are still in use.")
+    end_background_processes()
     return stopped
 
 

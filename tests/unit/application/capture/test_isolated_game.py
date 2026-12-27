@@ -11,6 +11,7 @@ import pytest
 
 from erenshor.application.capture import isolated_game
 from erenshor.application.capture.isolated_game import BOTTLE, CaptureGameError, busy_ports, ready, remove, set_up
+from erenshor.application.process_session import ProcessIdentity
 from erenshor.infrastructure.steam.installation import GameInstallation
 
 
@@ -138,3 +139,23 @@ def test_the_window_has_a_fixed_size(tmp_path: Path) -> None:
     command = isolated_game.launch_command(game)
     assert command[command.index("--bottle") + 1] == BOTTLE
     assert command[-4:] == ("-screen-width", "1600", "-screen-height", "900")
+
+
+@pytest.mark.parametrize(
+    ("commands", "ended"),
+    [
+        (["C:\\windows\\system32\\services.exe", "C:\\windows\\system32\\rpcss.exe"], 2),
+        (["C:\\windows\\system32\\services.exe", "C:\\Games\\main\\Erenshor\\Erenshor.exe"], 0),
+        ([], 0),
+    ],
+)
+def test_wine_services_end_only_after_the_game(tmp_path: Path, commands: list[str], ended: int) -> None:
+    running = [ProcessIdentity(pid, pid, "start", command) for pid, command in enumerate(commands, 1)]
+    terminated: list[ProcessIdentity] = []
+
+    count = isolated_game.end_background_processes(
+        bottles_root=tmp_path, processes=lambda _bottle: running, terminate=terminated.extend
+    )
+
+    assert count == ended
+    assert terminated == running[:ended]
