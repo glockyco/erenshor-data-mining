@@ -491,7 +491,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(52%, 25.5em);
   gap: 0 1.8em;
-  align-items: start;
+  align-items: center;
+}
+
+.er-step--shot > .er-shot {
+  order: 2;
 }
 
 .er-steps > .er-step {
@@ -518,6 +522,71 @@
 
 .er-steps > .er-step:last-child {
   padding-bottom: 0;
+}
+
+/* The steps after a picture continue beside it, so a short step leaves no empty space. */
+.er-steps > .er-step--shot {
+  display: block;
+  clear: right;
+}
+
+.er-steps > .er-step--shot > .er-shot {
+  float: right;
+  width: min(52%, 25.5em);
+  margin: 0.2em 0 1em 1.8em;
+}
+
+.er-steps ~ :is(h2, h3, .er-steps, .er-step, .er-tiles) {
+  clear: both;
+}
+
+/* When every step has a picture, two stand side by side with their text below. */
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.7em 1.8em;
+}
+
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8em 0.9em;
+  align-items: start;
+  align-content: start;
+  padding: 0;
+}
+
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step::before {
+  position: static;
+  order: 1;
+}
+
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step > .er-shot {
+  float: none;
+  grid-column: 1 / -1;
+  order: 0;
+  width: auto;
+  margin: 0;
+}
+
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step > .er-step-text {
+  order: 2;
+}
+
+/* An odd last step takes the whole row, with its text beside the picture. */
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step:last-child:nth-child(odd) {
+  grid-template-columns: calc(50% - 0.9em) auto minmax(0, 1fr);
+  grid-column: 1 / -1;
+  column-gap: 0.9em;
+  align-items: center;
+}
+
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step:last-child:nth-child(odd) > .er-shot {
+  grid-column: 1;
+}
+
+.er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step:last-child:nth-child(odd)::before {
+  margin-left: 0.9em;
 }
 
 .er-step-text > :first-child {
@@ -571,6 +640,35 @@
   .er-step--shot {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.8em;
+  }
+
+  .er-steps > .er-step--shot {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .er-steps > .er-step--shot > .er-shot {
+    float: none;
+    width: auto;
+    margin: 0;
+  }
+
+  .er-steps:not(:has(> .er-step:not(.er-step--shot))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step:last-child:nth-child(odd) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-column: auto;
+    align-items: start;
+  }
+
+  .er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step:last-child:nth-child(odd) > .er-shot {
+    grid-column: 1 / -1;
+  }
+
+  .er-steps:not(:has(> .er-step:not(.er-step--shot))) > .er-step:last-child:nth-child(odd)::before {
+    margin-left: 0;
   }
 
   .mw-parser-output #toc {

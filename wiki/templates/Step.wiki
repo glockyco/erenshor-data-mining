@@ -1,6 +1,6 @@
-<includeonly><div class="er-step{{#if:{{{image|}}}|&#32;er-step--shot}}"><div class="er-step-text">
+<includeonly><div class="er-step{{#if:{{{image|}}}|&#32;er-step--shot}}">{{#if:{{{image|}}}|<div class="er-shot">[[File:{{{image}}}|820px|alt={{{alt|}}}]]</div>}}<div class="er-step-text">
 {{{text}}}
-{{#if:{{{see|}}}|<div class="er-see">{{{see}}}</div>}}</div>{{#if:{{{image|}}}|<div class="er-shot">[[File:{{{image}}}|820px|alt={{{alt|}}}]]</div>}}</div></includeonly><noinclude>What to do, with a picture of the window beside it. Steps number themselves inside <code>&lt;div class="er-steps"&gt;</code>.
+{{#if:{{{see|}}}|<div class="er-see">{{{see}}}</div>}}</div></div></includeonly><noinclude>What to do, with a picture of the window beside it. Steps number themselves inside <code>&lt;div class="er-steps"&gt;</code>. There, steps without a picture continue beside the picture above them. When every step has a picture, two stand side by side.
 
 * <code>text</code>: what to do, in sentences. Inside numbered steps, one or two are enough.
 * <code>see</code>: a smaller note under a numbered step, such as what happens next. Put anything a player must know into <code>text</code>.
