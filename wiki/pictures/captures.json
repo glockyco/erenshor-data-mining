@@ -184,65 +184,65 @@
   {
     "file": "Guide Chance.png",
     "recipe": "player-guide",
-    "steps_sha256": "52f7dbe5e4e19db18327952f7a45ca6aa5fa592154de9cc26139c17bbec30af7",
+    "steps_sha256": "e14da58ac8964a2b3c9dee8a0a0db73e534e088431992ffa049f73c599031db9",
     "game_build": "27574246",
-    "sha256": "47815a042999d6642f11c20505fd79e28b340942700a1367ece91e1eacb8dbea"
+    "sha256": "c436318cb45a1a7c377a93b936069f5dd4033bfa84bd1f88e91227b4ef0193c8"
   },
   {
     "file": "Guide Kio.png",
     "recipe": "player-guide",
-    "steps_sha256": "003181abee4faeae3b91e66439490cbde6a85f93951498d3b0c028a13baa90db",
+    "steps_sha256": "d5ced6700bc688d31ae8d1a6530272a86f6815ba022f44d7d73afc1d4b63dbf9",
     "game_build": "27574246",
-    "sha256": "9365c238fb6c8829f0600cc8a17f11a2f44bd9b3b46d428e988b95a2d8360e68"
+    "sha256": "cc88b46383f0b5926593de383edde842755380c2d5ca9a3bb13cf8a331433d22"
   },
   {
     "file": "Guide Revan.png",
     "recipe": "player-guide",
-    "steps_sha256": "142ef0e3e4dc3575e42270d55e4f0dfd1a26eccaa13643e7096b3630aa749e74",
+    "steps_sha256": "a96d45dc79d6008b7cade223faff6d3922f56cce9e02af6bf4e36a60b4fa37dc",
     "game_build": "27574246",
-    "sha256": "8d97487c3b1118f64019fcf56b4acc2ce21b49e3ea3c571e7abb29080443aca8"
+    "sha256": "341e4750a86896cfa72bdefce07d9569e14e120df262c464bb6ead868fd99b9b"
   },
   {
     "file": "Guide Slate.png",
     "recipe": "player-guide",
-    "steps_sha256": "51896a6244e9197a6b117c974e7b8dee618b7c7aa76e18c84a4b74c9fccb8123",
+    "steps_sha256": "e5fda1d2abdd0ed8199c49f5b2e6ea5d089177081304a4ed19ff2a552b7601ee",
     "game_build": "27574246",
-    "sha256": "c255a4815364234fff3c7863c517af3f048508e2145e029800297a6d08aaa558"
+    "sha256": "30d565d3de5c2f7d86b5dde68c00c5871deb4aaea6af1a5782b5242e5f4e7269"
   },
   {
     "file": "Guide Wendyl.png",
     "recipe": "player-guide",
-    "steps_sha256": "6bd6bd75ff1fbe717f7ae0f1045606458883ab2c4c8a2a6d0e87f134e04f0e0b",
+    "steps_sha256": "2beddd90c3d3619315a8e1c4eb904b1c8821a7dd02b840ec22ab36d708afea11",
     "game_build": "27574246",
-    "sha256": "4cb4d863bec0628d53009aeddd7ba15774759d43e1971143b7c3df8a2ea617e2"
+    "sha256": "da8c3bcb7028c154570b3dd6cc5f8e669c636c69c7b296505ac131dc5ce5f503"
   },
   {
     "file": "Guide conversation.png",
     "recipe": "player-guide",
-    "steps_sha256": "70f50da98e7f0b551bc6ff9f718199743a79ae86b5f4631918a9572641679f60",
+    "steps_sha256": "43331dd11e7590206abc4aac8eb4fe8ef6241db693edc9ae2f9949dae86d2183",
     "game_build": "27574246",
-    "sha256": "199dd5b2b6c174d7133df4c866c65d3c5bdd4e47388430683d423c7de459ca79"
+    "sha256": "7257267b0ae21a0914c8f4afaac0af13974db329c4f23719589664e2908ec522"
   },
   {
     "file": "Guide forge.png",
     "recipe": "player-guide",
-    "steps_sha256": "d7b97035e60e3ebc9df2910916c470b2c28b01cdae1b21ff4062c2fcffc2e026",
+    "steps_sha256": "954e04b950efe51848b1dace20b0e8ae1e6f199b77d57a17f3c14af97fff3e94",
     "game_build": "27574246",
-    "sha256": "f373d23213630a56a189f469b8b1306e597d6e42e83893ceb2b27cdc83ec617f"
+    "sha256": "0290ef58d20ecf100ec47739acf21c04e292c88a59865f2942e66768f957a668"
   },
   {
     "file": "Guide inventory.png",
     "recipe": "player-guide",
-    "steps_sha256": "d6fc9fe871d982c598a1abcf4f0489e9c8a3962922d58b4e57b96ba6067f98cb",
+    "steps_sha256": "4a4f5b035a11e8d72dcd9c794cf95593c058e945f8ca54fe81c6363a670bf0ff",
     "game_build": "27574246",
-    "sha256": "ecd6ab7a150473f6016f43b808409af0e57228cc7727f2d2c47b86a9d8a3e7a8"
+    "sha256": "05c066fade0beb65249dc13cf2b318edfddd52bc095e36108e218f737ed3fa8e"
   },
   {
     "file": "Guide spellbook.png",
     "recipe": "player-guide",
-    "steps_sha256": "75b87f19d6dab7f394abc404e4238d2727d3f034cb52310a47ab381f024f918e",
+    "steps_sha256": "058bf0c44467aceb0b85d94edc0cd980598ec42d1ed9ff25a06365b4d5e28060",
     "game_build": "27574246",
-    "sha256": "dd52b6d64a52ad2bd09fc95253e621ae091428b4546294d97c7819fc80d8b0b3"
+    "sha256": "440cf74126004db44cb0362ba3f095103e4fcf8fa674e36e91b6f035a9eff2c4"
   },
   {
     "file": "Paladin tank.png",
@@ -264,6 +264,13 @@
     "steps_sha256": "8a23eada68302ce052768947048b2436c031389bdf573afbdfd5bc15fb521fe3",
     "game_build": "27574246",
     "sha256": "5df915a364d092956f85cc7a504f81444a8a64d25fe37f1f80b950e6f948516b"
+  },
+  {
+    "file": "Raids Reliquary Hall.png",
+    "recipe": "raids",
+    "steps_sha256": "85a2663726f0bef0867bacd24d615ae23c9d8aff72b982fb4fb62463e53d1f1c",
+    "game_build": "27574246",
+    "sha256": "3fdbbf1a252e81b25e26a4d8a815f99451c94f5a51609e8dea1cafb365ca1d05"
   },
   {
     "file": "Reaver stance.png",
