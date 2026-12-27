@@ -3,9 +3,9 @@ local p = {}
 local function signed(n)
 	return (n > 0 and "+" or "−") .. mw.getContentLanguage():formatNum(math.abs(n))
 end
--- A link that leaves out what only tells pages apart, such as "(Character)".
+-- A link without the kind of page in its text. Other endings, such as "(To Lucian)", tell quests apart.
 local function link(page)
-	local text = page:gsub(" %(%a[^)]*%)$", "")
+	local text = page:gsub(" %(Character%)$", ""):gsub(" %(Faction%)$", ""):gsub(" %(Quest%)$", "")
 	return text == page and "[[" .. page .. "]]" or "[[" .. page .. "|" .. text .. "]]"
 end
 local HEADINGS = { Quests = "Quests", Kills = "Enemies", ["NPC deaths"] = "NPCs" }
