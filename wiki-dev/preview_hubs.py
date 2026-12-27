@@ -43,7 +43,7 @@ REDIRECTS = {
     )
 }
 FILES = {
-    "Module:Erenshor/Standing": HUBS / "Standing.lua",
+    "Module:Erenshor/Standing": WIKI / "modules" / "Erenshor" / "Standing.lua",
     "Template:Faction standing": HUBS / "Faction standing.wiki",
     "Factions": HUBS / "Factions.wiki",
     "NPCs": HUBS / "NPCs.wiki",

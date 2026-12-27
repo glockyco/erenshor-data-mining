@@ -53,8 +53,8 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 - `wiki deploy` in a full dry run reports 13 pages that people write but `content-lifecycle.json` doesn't list, such as *Enemy mechanics* and *Glowmere Grotto*. Record them, so that the dry run fails only for a real finding.
 - [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
 - [make-article-pictures-reproducible](../../openspec/changes/make-article-pictures-reproducible/tasks.md): the check on an external display.
-- Yarren Mathers, his eight book pages and *Aquilimar Guild* are written and wait for a review.
-- *The King* on two faction pages has no known identity.
+- Yarren Mathers and his eight book pages are written and wait for a review.
+- `Module:Erenshor/Data/Standing` comes from `wiki-dev/standing.py`, not from `wiki generate-lua`, so a game update does not refresh it. Move the generator into `src/erenshor/application/wiki_lua`.
 - Replace *Wiki rules*, which is Fandom's template from 2023.
 
 ## Waiting
