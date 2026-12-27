@@ -190,9 +190,12 @@ internal sealed class StageController(
                 yield return new WaitForSecondsRealtime(1f);
                 break;
             case "accept":
-                if (!GameData.TradeWindow.WindowParent.activeSelf)
+                if (GameData.AHUI.ListWindow.activeInHierarchy)
+                    GameData.AHUI.CommitItem();
+                else if (GameData.TradeWindow.WindowParent.activeSelf)
+                    GameData.TradeWindow.CompleteTrade();
+                else
                     throw new StageException("No trade window is open.");
-                GameData.TradeWindow.CompleteTrade();
                 yield return new WaitForSecondsRealtime(1f);
                 break;
             case "use":
@@ -208,6 +211,23 @@ internal sealed class StageController(
                 break;
             case "level":
                 StageFight.RaiseLevel(step.Level);
+                break;
+            case "carry":
+                StageActions.Carry(step.Items, step.Count);
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "smith":
+                StageActions.Smith(step.Items);
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "search":
+                GameData.AHUI.Searchbox.text = step.Text;
+                GameData.AHUI.UpdateSearch();
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "price":
+                StageActions.Price(step.Item, step.Count);
+                yield return new WaitForSecondsRealtime(0.5f);
                 break;
             case "wear":
                 StageFight.Wear(step.Items);

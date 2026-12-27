@@ -147,8 +147,7 @@ internal static class StageActions
             );
         foreach (string name in runes)
         {
-            var rune = GameData.ItemDB.ItemDB.FirstOrDefault(i => i != null && i.ItemName == name)
-                ?? throw new StageException($"No item is called {name}.");
+            var rune = Named(name);
             // The places in which the planning table looks for each of these items.
             var slot = rune.Id switch
             {
@@ -178,6 +177,73 @@ internal static class StageActions
         slot.OnPointerDown(click);
         slot.OnPointerUp(click);
     }
+
+    /// <summary>Put items and an amount of gold into the bags.</summary>
+    public static void Carry(string[] names, int gold)
+    {
+        foreach (string name in names)
+            if (!GameData.PlayerInv.AddItemToInv(Named(name)))
+                throw new StageException($"The bags have no room for {name}.");
+        GameData.PlayerInv.Gold += gold;
+    }
+
+    /// <summary>
+    /// Open the smithing window as a click on a forge does, and move a mold, a fuel and the materials
+    /// from the bags into their places. A material that is named twice takes one place.
+    /// </summary>
+    public static void Smith(string[] names)
+    {
+        var forge = GameData.Smithing;
+        var player = GameData.PlayerControl.transform.position;
+        if (
+            !GameObject
+                .FindGameObjectsWithTag("Forge")
+                .Any(f => Vector3.Distance(f.transform.position, player) < 5f)
+        )
+            throw new StageException("No forge is within reach.");
+        forge.OpenWindow(player);
+        Move(names[0], 1, forge.Template);
+        Move(names[1], 1, forge.FuelSource);
+        var materials = names.Skip(2).GroupBy(name => name).ToArray();
+        if (materials.Length > forge.Components.Count)
+            throw new StageException("The smithing window has too few places.");
+        for (int i = 0; i < materials.Length; i++)
+            Move(materials[i].Key, materials[i].Count(), forge.Components[i]);
+    }
+
+    private static void Move(string name, int count, ItemIcon place)
+    {
+        var item = Named(name);
+        for (int i = 0; i < count; i++)
+        {
+            var slot = BagSlot(name);
+            if (slot.Quantity > 1)
+            {
+                slot.Quantity--;
+                slot.UpdateSlotImage();
+            }
+            else
+                GameData.PlayerInv.RemoveItemFromInv(slot);
+        }
+        place.MyItem = item;
+        place.Quantity = count;
+        place.UpdateSlotImage();
+    }
+
+    /// <summary>Click an item in the bags while the auction house shows the player's listings, and type a price.</summary>
+    public static void Price(string itemName, int gold)
+    {
+        if (!GameData.AHUI.PlayerListings.activeSelf)
+            throw new StageException("The player's listings are not open.");
+        GameData.ActivateSlotForAuction(BagSlot(itemName));
+        if (!GameData.AHUI.ListWindow.activeSelf)
+            throw new StageException($"The auction house asks no price for {itemName}.");
+        GameData.AHUI.ListPrice.text = gold.ToString();
+    }
+
+    private static Item Named(string name) =>
+        GameData.ItemDB.ItemDB.FirstOrDefault(i => i != null && i.ItemName == name)
+        ?? throw new StageException($"No item is called {name}.");
 
     private static ItemIcon BagSlot(string itemName) =>
         GameData.PlayerInv.StoredSlots.FirstOrDefault(s =>

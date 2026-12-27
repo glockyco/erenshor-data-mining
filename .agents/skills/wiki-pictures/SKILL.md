@@ -51,6 +51,10 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `finish` | `quest` | Completes a quest that the pictures don't show, for people who appear after it. |
 | `portals` | `items` | Puts runes of the planes on the planning table of the Reliquary Hall, so that their portals open. Use it after `finish` with `Claiming the Reliquary` and `travel` to `Reliquary`. |
 | `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
+| `carry` | `items`, `count` | Puts items and an amount of gold into the bags. |
+| `smith` | `items` | Opens the smithing window at a forge within reach and fills in a mold, a fuel and the materials from the bags, in this order. |
+| `price` | `item`, `count` | Clicks an item in the bags while the auction house shows the player's listings, and types a price. `greet` an auction broker first and `click` **Your Listings**. `accept` then lists the item. |
+| `search` | `text` | Searches the open auction house for a word. |
 | `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. Everyone stands ready to fight, and relaxed again with `count = 0`. |
 | `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer of a class to the party, opens a SimPlayer's equipment. Other steps address them as `party:<class>`. |
 | `fight` | | Lets the party and the target fight each other. |

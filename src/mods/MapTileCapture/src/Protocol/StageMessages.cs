@@ -103,6 +103,10 @@ public sealed class StageWindow
         "roles",
         "inspect",
         "song",
+        "smithing",
+        "auction",
+        "listings",
+        "price",
     };
 
     public string Name { get; set; } = "";
@@ -154,6 +158,7 @@ public sealed class StageStep
         ["say"] = s => Named(s.Text, "say", "a text"),
         ["give"] = s => Named(s.Who, "give", "a person") ?? Named(s.Item, "give", "an item"),
         ["accept"] = _ => null,
+        ["search"] = s => Named(s.Text, "search", "a word"),
         ["use"] = s => Named(s.Item, "use", "an item"),
         ["open"] = s =>
             s.Window is "inventory" or "spells" or "group builder" or "roles"
@@ -161,6 +166,18 @@ public sealed class StageStep
                 : $"open does not know the window {s.Window}.",
         ["select"] = s => Named(s.Item, "select", "a spell"),
         ["level"] = s => s.Level is >= 2 and <= 35 ? null : "level goes from 2 to 35.",
+        ["carry"] = s =>
+            s.Items.Length > 0 && s.Count is >= 0 and <= 100_000_000
+                ? null
+                : "carry names items, and its count is an amount of gold.",
+        ["smith"] = s =>
+            s.Items.Length is >= 3 and <= 10
+                ? null
+                : "smith names a mold, a fuel and up to 8 materials.",
+        ["price"] = s =>
+            s.Count > 0
+                ? Named(s.Item, "price", "an item")
+                : "price needs an amount of gold as its count.",
         ["wear"] = s => s.Items.Length > 0 ? null : "wear names items.",
         ["enemies"] = s =>
             s.Count is < 0 or > 6 ? "enemies stand in groups of up to 6."

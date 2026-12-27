@@ -26,6 +26,10 @@ internal static class StageWindows
             "roles" => GameData.SimPlayerGrouping.TaskWindow,
             "inspect" => GameData.InspectSim.InspectWindow,
             "song" => UnityEngine.Object.FindObjectOfType<SongMngr>().SongWindow,
+            "smithing" => GameData.Smithing.SmithingWindow,
+            "auction" => GameData.AHUI.AHWindow,
+            "listings" => GameData.AHUI.PlayerListings,
+            "price" => GameData.AHUI.ListWindow,
             _ => throw new StageException($"Unknown window {name}."),
         };
 
@@ -54,6 +58,14 @@ internal static class StageWindows
     {
         if (GameData.TradeWindow.WindowParent.activeSelf)
             GameData.TradeWindow.CancelTrade();
+        if (GameData.Smithing.SmithingWindow.activeSelf)
+            GameData.Smithing.CloseWindow();
+        if (GameData.AHUI.AHWindow.activeSelf)
+        {
+            GameData.AHUI.CloseListItem();
+            GameData.AHUI.ClosePlayerListings();
+            GameData.AHUI.CloseWindow();
+        }
         if (GameData.PlayerSpellBook.Spellbook.activeSelf)
             GameData.PlayerSpellBook.OpenCloseSpellbook();
         if (GameData.Misc.GroupBuilder.activeSelf)
