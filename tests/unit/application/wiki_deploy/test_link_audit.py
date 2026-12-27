@@ -5,11 +5,10 @@ from __future__ import annotations
 from erenshor.application.wiki_deploy.link_audit import (
     LinkTargets,
     audit_links,
-    catalog_sha256,
     generated_content_sha256,
     parse_link_occurrences,
 )
-from erenshor.application.wiki_lua.link_catalog import LinkCatalogEntry
+from erenshor.application.wiki_lua.link_catalog import LinkCatalogEntry, build_links_data
 from erenshor.infrastructure.wiki.client import MediaWikiTitleStatus
 
 
@@ -290,12 +289,18 @@ def test_excluded_plain_text_has_no_occurrence() -> None:
     assert parse_link_occurrences("Source", "Excluded item", ()) == ()
 
 
-def test_local_catalog_digest_matches_live_digest_without_warning() -> None:
-    catalog = (entry("item:a", "A", "A"),)
-    report = audit_links(
-        generated_pages={},
-        catalog_entries=catalog,
-        planned_titles=set(),
-        live_catalog_sha256=catalog_sha256(catalog),
+def test_published_catalog_digest_is_not_stale() -> None:
+    catalog = (
+        LinkCatalogEntry("item:a", "item", "Item", "A", "A", "A icon.png", "item:item:a"),
+        entry("item:b", "B", "B"),
     )
-    assert "live_link_catalog_stale" not in {finding.code for finding in report.findings}
+    published = build_links_data(catalog)["catalogSha256"]
+    assert isinstance(published, str)
+    for entries in (catalog, [item.primitive() for item in catalog]):
+        report = audit_links(
+            generated_pages={},
+            catalog_entries=entries,
+            planned_titles=set(),
+            live_catalog_sha256=published,
+        )
+        assert "live_link_catalog_stale" not in {finding.code for finding in report.findings}

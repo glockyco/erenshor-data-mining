@@ -209,6 +209,7 @@ def _catalog_entry(value: LinkCatalogEntry | Mapping[str, object]) -> LinkCatalo
             name=_nonblank(value.name, "name"),
             page=_nonblank(value.page, "page"),
             image=value.image,
+            map_selection=value.map_selection,
         )
     if not isinstance(value, Mapping):
         raise ValueError(f"Invalid link catalog entry: {value!r}")
@@ -222,6 +223,9 @@ def _catalog_entry(value: LinkCatalogEntry | Mapping[str, object]) -> LinkCatalo
     subtype = value["subtype"]
     if subtype is not None and not isinstance(subtype, str):
         raise ValueError(f"Invalid link catalog subtype: {subtype!r}")
+    map_selection = value.get("mapSelection")
+    if map_selection is not None and not isinstance(map_selection, str):
+        raise ValueError(f"Invalid link catalog map selection: {map_selection!r}")
     return LinkCatalogEntry(
         key=_nonblank(value["key"], "key"),
         kind=_nonblank(value["kind"], "kind"),
@@ -229,6 +233,7 @@ def _catalog_entry(value: LinkCatalogEntry | Mapping[str, object]) -> LinkCatalo
         name=_nonblank(value["name"], "name"),
         page=_nonblank(value["page"], "page"),
         image=image,
+        map_selection=map_selection,
     )
 
 
