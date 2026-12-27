@@ -27,8 +27,7 @@ function p.render()
 			last = row.kind
 			root:tag("h3"):wikitext(HEADINGS[last])
 			if last == "Quests" then
-				root:tag("p")
-					:wikitext("A quest counts only the first time, even if you can repeat it.")
+				root:tag("p"):wikitext("A quest only counts the first time.")
 			elseif not kills then
 				kills = true
 				root:tag("p"):wikitext("A kill counts if you took part in the fight.")

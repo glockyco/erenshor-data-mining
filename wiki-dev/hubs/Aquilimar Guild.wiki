@@ -1,9 +1,10 @@
 {{Page links|Where you meet them|Standing|back=Factions}}
-The '''Aquilimar Guild''' has found a tomb beneath [[Port Azure]]. [[Aareth Graveblade]] thinks that Vitheo's own sword is in it, but his men can't get past the spirits that guard it.
+{{Lead|image=Erenshor Azure - The tunnel gate.jpg|alt=A dark gate in a grey arch lit by one torch|text=
+The '''Aquilimar Guild''' found a tomb beneath [[Port Azure]]. [[Aareth Graveblade]] thinks that the sword of Vitheo is inside, but spirits guard it.
 
-The members attack strangers. {{QuestLink|A Hidden Cause}} gives you 400 standing, and then they stop attacking you and talk to you.
+The members attack you until you finish {{QuestLink|A Hidden Cause}}, which gives you 400 standing.}}
 == Where you meet them ==
-Free [[Cirreus Alxanth]] in [[Old Krakengard]]. He tells you where to find his friends and gives you their password.
+To find them, free [[Cirreus Alxanth]] in [[Old Krakengard]]. He sends you to the docks of [[Port Azure]] and gives you the password.
 <div class="er-tiles">
 {{Tile|figure=yes|image=Vethalo Gala render.png|alt=Vethalo Gala|name=[[Vethalo Gala]]|sub=Port Azure, under the docks|text=Trades a [[A Key to Vitheo's Rest|key to the tomb]] for a {{ItemLink|Sivakrux}}.}}
 {{Tile|figure=yes|image=Aareth Graveblade render.png|alt=Aareth Graveblade|name=[[Aareth Graveblade]]|sub=Port Azure, under the docks|text=Tells you about the tomb.}}

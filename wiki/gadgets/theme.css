@@ -471,6 +471,25 @@
   object-fit: contain;
 }
 
+/* A character shows the face on slate. */
+.er-find--figure {
+  grid-template-columns: 52px minmax(0, 1fr);
+}
+
+.er-find--figure img {
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--er-rule-soft);
+  background: var(--er-ground);
+  object-fit: cover;
+  object-position: center 4%;
+}
+
+.er-find--figure small {
+  display: block;
+}
+
 .er-find small {
   display: block;
   color: var(--er-soft);
@@ -634,6 +653,12 @@
 
   .er-finder {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two small tiles in a row, so that a set fits on one or two screens. */
+  .er-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1em 0.8em;
   }
 
   .er-entry:not(.er-entry--figure) {

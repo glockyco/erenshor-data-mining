@@ -1,67 +1,63 @@
 <templatestyles src="Reader navigation/styles.css" />
 __NOTOC__
-{{Page links|Friendly factions|Hostile factions|See your standing|What changes it|When they attack you|back=NPCs}}
-{{Lead|image=Erenshor Underspine - Ogres in the hollow.jpg|alt=Three ogres on a path in Underspine Hollow|text=
-Nearly every NPC and enemy belongs to a '''faction'''. Each faction has its own opinion of you, your '''standing'''. Kills and quests change it.
+{{Page links|All factions|Raise your standing|When they attack you|See your standing|Kills and quests|back=NPCs}}
+{{Lead|image=Erenshor Azure - Market stall.jpg|alt=A merchant under a blue awning at the market of Port Azure|text=
+Most NPCs and enemies belong to a '''faction'''. If your '''standing''' with a faction is 0 or lower, its members attack you.
 
-Above 0, its members leave you alone. At 0 or below, they attack you. That's all it does: a higher standing gives you no better prices or rewards.}}
-== Friendly factions ==
-To raise your standing, kill the enemies in the last column. The number in front is what one kill gives you. ''Start'' is the standing of a new character.
-{| class="wikitable"
-! !! Faction !! How to raise it
-|-
-| style="text-align: center;" | [[File:Sergeant D'Vinn render.png|56x68px|link=The Citizens of Stowaway's Step|alt=]] || '''[[The Citizens of Stowaway's Step]]'''<br>People of the island where you start<br><small>Start: 300</small> || '''+2''' [[Islander Bandit]]s on [[Stowaway's Step]], level 2<br>'''+2''' Spirits in [[Island Tomb]], level 3 to 4
-|-
-| style="text-align: center;" | [[File:Orion Mycon render.png|56x68px|link=Fernalla's Children|alt=]] || '''[[Fernalla's Children]]'''<br>[[Druid]]s in many zones<br><small>Start: 250</small> || '''+2''' Blighted creatures in [[The Blight]], level 25 to 33
-|-
-| style="text-align: center;" | [[File:Sven Feartines render.png|56x68px|link=The Blades of Vitheo|alt=]] || '''[[The Blades of Vitheo]]'''<br>[[Windblade]]s<br><small>Start: 250</small> || '''+1''' Goblins in [[Rottenfoot]], level 15 to 16<br>'''+2''' Vitheans in [[Vitheo's Rest]], level 21 to 26
-|-
-| style="text-align: center;" | [[File:Samuel Thatcher render.png|56x68px|link=The Citizens of Erenshor|alt=]] || '''[[The Citizens of Erenshor]]'''<br>Settlers outside Port Azure<br><small>Start: 250</small> || '''+3''' Ogres in [[Underspine Hollow]], level 8 to 15
-|-
-| style="text-align: center;" | [[File:Cerbantias Flameward render.png|56x68px|link=The Torchbearers of Brax|alt=]] || '''[[The Torchbearers of Brax]]'''<br>[[Arcanist]]s<br><small>Start: 250</small> || '''+2''' Blighted creatures in [[The Blight]], level 25 to 33
-|-
-| style="text-align: center;" | [[File:Leyor M'Chante render.png|56x68px|link=The Solunarian Brotherhood|alt=]] || '''[[The Solunarian Brotherhood]]'''<br>[[Paladin]]s<br><small>Start: 200</small> || '''+2''' Molorai in [[Old Krakengard]], level 9 to 15
-|-
-| style="text-align: center;" | [[File:Captain Kilkay render.png|56x68px|link=The Azure Guard|alt=]] || '''[[The Azure Guard]]'''<br>Guards of [[Port Azure]]<br><small>Start: 100</small> || '''+2''' Molorai in [[Old Krakengard]], level 9 to 15<br>'''+3''' [[A Highwayman Raider|Highwaymen]] in [[Fernalla's Revival Plains]], level 13 to 15
-|-
-| style="text-align: center;" | [[File:Thella Steepleton render.png|56x68px|link=The Citizens of Port Azure|alt=]] || '''[[The Citizens of Port Azure]]'''<br>Merchants, workers and miners<br><small>Start: 100</small> || '''+3''' Ogres in [[Underspine Hollow]], level 8 to 15
-|-
-| style="text-align: center;" | [[File:Ripper DeMerth render.png|56x68px|link=Ripper DeMerth|alt=]] || '''[[Ripper DeMerth]]'''<br>Soldiers of [[Ripper's Keep]]<br><small>Start: 40</small> || '''+10''' [[Azure Guard]]s in [[Port Azure]], level 32. Each one costs you 50 with the guard.
-|-
-| style="text-align: center;" | [[File:Larviso Poltir render.png|56x68px|link=The Agents of The Wisp|alt=]] || '''[[The Agents of The Wisp]]'''<br>Rebels in [[Loomingwood Forest]]<br><small>Start: 25</small> || '''+2''' Sivakayans in [[Ripper's Keep]] and [[Rottenfoot]], level 26
-|-
-| style="text-align: center;" | [[File:Gasper Bulksh render.png|56x68px|link=The Huntsmen|alt=]] || '''[[The Huntsmen]]'''<br>Two men in [[Silkengrass Meadowlands]]<br><small>Start: 15</small> || Only [[Daggerhart Ancestral Coin (Quest)|Daggerhart Ancestral Coin]] gives you 5, once
-|-
-| style="text-align: center;" | [[File:Stalzo render.png|56x68px|link=The Necromancers of the Island Tomb|alt=]] || '''[[The Necromancers of the Island Tomb]]'''<br>Four people in [[Island Tomb]]<br><small>Start: 1</small> || Nothing
-|-
-| style="text-align: center;" | [[File:Elizabeth DeWitt render.png|56x68px|link=The Followers of Good|alt=]] || '''[[The Followers of Good]]'''<br>NPCs who belong to no other faction<br><small>Start: 400</small> || Always 400
-|}
-== Hostile factions ==
-These attack you from the start.
-{| class="wikitable"
-! !! Faction !! Whose standing a kill raises
-|-
-| style="text-align: center;" | [[File:Ancient Educator render.png|56x68px|link=|alt=]] || '''The Ancients'''<br>Ghosts on [[The Duskenlight Coast]] at night<br><small>Start: −10</small> || None. They leave you alone while you wear the {{ItemLink|Pupil's Pin}}.
-|-
-| style="text-align: center;" | [[File:Tinkles render.png|56x68px|link=The Skyfolk|alt=]] || '''[[The Skyfolk]]'''<br>Faeries<br><small>Start: −10</small> || None
-|-
-| style="text-align: center;" | [[File:A Nagalok render.png|56x68px|link=The Brackish Coast Nagaloks|alt=]] || '''[[The Brackish Coast Nagaloks]]'''<br>Sea creatures<br><small>Start: −20</small> || '''+1''' Port Azure, Erenshor and Blades of Vitheo
-|-
-| style="text-align: center;" | [[File:Vethalo Gala render.png|56x68px|link=Aquilimar Guild|alt=]] || '''[[Aquilimar Guild]]'''<br>Rogues below [[Port Azure]]<br><small>Start: −200</small> || None. {{QuestLink|A Hidden Cause}} makes them friendly.
-|-
-| style="text-align: center;" | [[File:Savannah Priel (Character) render.png|56x68px|link=Savannah Priel|alt=]] || '''[[Savannah Priel]]'''<br>Bandits and highwaymen<br><small>Start: −200</small> || '''+1''' to '''+3''' Port Azure, Erenshor and Solunarians. Highwaymen also '''+3''' Azure Guard.
-|-
-| style="text-align: center;" | [[File:Nightmarian Knight render.png|56x68px|link=The Nightmare Collective|alt=]] || '''[[The Nightmare Collective]]'''<br>Nightmarians behind the [[Mysterious Portal]]<br><small>Start: −200</small> || None
-|-
-| style="text-align: center;" | [[File:Sivakayan Templar render.png|56x68px|link=The Children of Sivakaya|alt=]] || '''[[The Children of Sivakaya]]'''<br>Sivakayans<br><small>Start: −250</small> || Up to '''+5''' Port Azure, Erenshor, Solunarians and Azure Guard. Many also '''+2''' Wisp.
-|-
-| style="text-align: center;" | [[File:Eldoth Molorai render.png|56x68px|link=Eldoth Molorai (Faction)|alt=]] || '''[[Eldoth Molorai (Faction)|Eldoth Molorai]]'''<br>Molorai<br><small>Start: −300</small> || '''+2''' Port Azure, Erenshor and Solunarians. The militia also '''+2''' Azure Guard.
-|-
-| style="text-align: center;" | [[File:A Brittle Skeleton render.png|56x68px|link=The Followers of Evil|alt=]] || '''[[The Followers of Evil]]'''<br>Creatures that belong to no other faction<br><small>Start: −300</small> || Depends on the creature
-|}
+Kills and some quests change your standing. A high standing doesn't give you better prices or rewards.}}
+== All factions ==
+Each page lists the quests and kills that change your standing.
+=== Friendly to a new character ===
+<div class="er-finder">
+{{Find|figure=yes|image=Thella Steepleton render.png|link=The Citizens of Port Azure|name=Citizens of Port Azure|sub=Merchants, workers and miners}}
+{{Find|figure=yes|image=Captain Kilkay render.png|link=The Azure Guard|name=Azure Guard|sub=Guards of Port Azure}}
+{{Find|figure=yes|image=Ripper DeMerth render.png|link=Ripper DeMerth|name=Ripper's army|sub=Soldiers of Ripper's Keep}}
+{{Find|figure=yes|image=Sergeant D'Vinn render.png|link=The Citizens of Stowaway's Step|name=Citizens of Stowaway's Step|sub=The island where you start}}
+{{Find|figure=yes|image=Samuel Thatcher render.png|link=The Citizens of Erenshor|name=Citizens of Erenshor|sub=Settlers outside the city}}
+{{Find|figure=yes|image=Larviso Poltir render.png|link=The Agents of The Wisp|name=Agents of The Wisp|sub=Rebels in Loomingwood Forest}}
+{{Find|figure=yes|image=Leyor M'Chante render.png|link=The Solunarian Brotherhood|name=Solunarian Brotherhood|sub=Paladins of Soluna}}
+{{Find|figure=yes|image=Orion Mycon render.png|link=Fernalla's Children|name=Fernalla's Children|sub=Druids of Fernalla}}
+{{Find|figure=yes|image=Sven Feartines render.png|link=The Blades of Vitheo|name=Blades of Vitheo|sub=Windblades of Vitheo}}
+{{Find|figure=yes|image=Cerbantias Flameward render.png|link=The Torchbearers of Brax|name=Torchbearers of Brax|sub=Arcanists of Brax}}
+{{Find|figure=yes|image=Gasper Bulksh render.png|link=The Huntsmen|name=Huntsmen|sub=Two men in Silkengrass Meadowlands}}
+{{Find|figure=yes|image=Stalzo render.png|link=The Necromancers of the Island Tomb|name=Necromancers|sub=Four people in Island Tomb}}
+{{Find|figure=yes|image=Elizabeth DeWitt render.png|link=The Followers of Good|name=Followers of Good|sub=Other friendly NPCs}}
+</div>
+=== Hostile from the start ===
+<div class="er-finder">
+{{Find|figure=yes|image=Sivakayan Templar render.png|link=The Children of Sivakaya|name=Children of Sivakaya|sub=The Sivakayan army}}
+{{Find|figure=yes|image=Eldoth Molorai render.png|link=Eldoth Molorai (Faction)|name=Eldoth Molorai|sub=The Molorai}}
+{{Find|figure=yes|image=Savannah Priel (Character) render.png|link=Savannah Priel|name=Savannah Priel|sub=Bandits and highwaymen}}
+{{Find|figure=yes|image=Vethalo Gala render.png|link=Aquilimar Guild|name=Aquilimar Guild|sub=Rogues under Port Azure}}
+{{Find|figure=yes|image=Tinkles render.png|link=The Skyfolk|name=Skyfolk|sub=Faeries}}
+{{Find|figure=yes|image=A Nagalok render.png|link=The Brackish Coast Nagaloks|name=Brackish Coast Nagaloks|sub=Sea creatures}}
+{{Find|figure=yes|image=Nightmarian Knight render.png|link=The Nightmare Collective|name=Nightmare Collective|sub=Nightmarians}}
+{{Find|figure=yes|image=Ancient Educator render.png|link=The Duskenlight Coast|name=The Ancients|sub=Ghosts on The Duskenlight Coast}}
+{{Find|figure=yes|image=A Brittle Skeleton render.png|link=The Followers of Evil|name=Followers of Evil|sub=Other hostile creatures}}
+</div>
+{{QuestLink|A Hidden Cause}} makes the Aquilimar Guild friendly. The Ancients don't attack you while you wear the {{ItemLink|Pupil's Pin}}.
+== Raise your standing ==
+These enemies raise your standing when you kill them. The number is for one kill, and your level doesn't change it.
+<div class="er-tiles">
+{{Tile|image=Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg|alt=A figure in the dark Island Tomb|name=[[Island Tomb]]|sub=Spirits, level 3 to 4|text='''+2''' with the [[The Citizens of Stowaway's Step|citizens of Stowaway's Step]]}}
+{{Tile|image=Erenshor Underspine - Ogres in the hollow.jpg|alt=Three ogres on a path|name=[[Underspine Hollow]]|sub=Ogres, level 8 to 15|text='''+3''' with the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
+{{Tile|image=Erenshor Krakengard - The tower door.jpg|alt=Two armored guards beside a barred door|name=[[Old Krakengard]]|sub=Molorai, level 9 to 15|text='''+2''' with the [[The Azure Guard|Azure Guard]], the [[The Solunarian Brotherhood|Solunarians]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
+{{Tile|image=Erenshor FernallaField - Smoke over Goodsoil.jpg|alt=Smoke over a burned village|name=[[Fernalla's Revival Plains]]|sub=Highwaymen, level 13 to 15|text='''+3''' with the [[The Azure Guard|Azure Guard]], the [[The Solunarian Brotherhood|Solunarians]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
+{{Tile|image=Erenshor Rottenfoot - Goblins in the swamp.jpg|alt=Goblins between giant mushrooms|name=[[Rottenfoot]]|sub=Goblins, level 15 to 16|text='''+1''' with the [[The Blades of Vitheo|Blades of Vitheo]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
+{{Tile|image=Erenshor VitheosEnd - Hall of pillars.jpg|alt=A dark hall with pillars|name=[[Vitheo's Rest]]|sub=Vitheans, level 21 to 26|text='''+2''' with the [[The Blades of Vitheo|Blades of Vitheo]]}}
+{{Tile|image=Erenshor Blight - Stoneman between the pillars.jpg|alt=A stone creature between pillars|name=[[The Blight]]|sub=Blighted creatures, level 25 to 33|text='''+2''' with [[Fernalla's Children]] and the [[The Torchbearers of Brax|Torchbearers of Brax]]}}
+{{Tile|image=Erenshor Ripper - The keep.jpg|alt=Ripper's Keep behind its wall|name=[[Ripper's Keep]]|sub=Sivakayan Raiders and Reavers, level 26|text='''+2''' with [[The Agents of The Wisp|the Wisp]], the [[The Azure Guard|Azure Guard]], the [[The Solunarian Brotherhood|Solunarians]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
+{{Tile|image=Erenshor Azure - Captain Kilkay.jpg|alt=A guard on a street in Port Azure|name=[[Port Azure]]|sub=Azure Guards, level 32|text='''+10''' with [[Ripper DeMerth|Ripper's army]], but '''−50''' with the [[The Azure Guard|Azure Guard]]}}
+</div>
+If you kill one of [[The Huntsmen]] or [[The Necromancers of the Island Tomb|the necromancers]], they stay hostile.
+== When they attack you ==
+* You can still hand in quest items. Pick up the item and click the NPC with it.
+* You can still buy and sell. Go up to the merchant, target them and press <code>H</code>. The [[Auction House]] works the same way.
+* You can't talk to them. They only answer "...".
+* Go alone. If your group fights back and kills someone, you can lose more standing.
 <span id="Standing"></span>
 == See your standing ==
-The game has no window for your standing. Target someone and press <code>C</code> to [[Consider]] them. The first words in the chat show your standing:
+Target a member of the faction and press <code>C</code> to [[Consider]] them. The message in the chat starts with one of these phrases:
 {| class="wikitable"
 ! Message !! Standing !!
 |-
@@ -79,20 +75,14 @@ The game has no window for your standing. Target someone and press <code>C</code
 |-
 | Scowls and braces to attack || −400 or less
 |}
-The exact numbers are in your save file. Type <code>/saveloc</code> to see its folder, open <code>charSlot</code> with your character's number in a text editor and search for "FactionData".
+The exact number is in your save file. Type <code>/saveloc</code> to see the folder, open <code>charSlot</code> with your character's number in a text editor and search for "FactionData".
 
-== What changes it ==
-* A kill counts if you hit the enemy or if it was after you. You don't need the last hit. What your group kills without you doesn't count.
-* Each kill counts the same, whatever your level is. There is no highest or lowest standing, and nothing resets it.
-* A fight costs you nothing until someone dies. One dead merchant usually costs 10 to 30 points, so an accident doesn't turn a town against you. With the four friendly factions that start at 40 or less, a single death can be enough.
-* A quest counts only the first time, even if you can repeat it.
-* The bounties on [[Captain Kilkay]] and [[Ripper DeMerth (Character)|Ripper DeMerth]] turn one side against you. [[The Azure Guard#Kilkay or Ripper|Kilkay or Ripper]] shows what each one costs.
-
-== When they attack you ==
-* To make peace, kill the enemies listed for the faction above until your standing is over 0.
-* You can still hand in quest items. Pick up the item and click the NPC with it.
-* You can still buy and sell. Target the merchant from up close and press <code>H</code>, even during the fight. This also works for the [[Auction House]].
-* When you hail them, they only answer "...". You can't start or finish quests that need a conversation until you make peace.
-* Leave your group behind. It fights back, and each NPC that dies can cost you more standing.
+== Kills and quests ==
+* A kill counts if you hit the enemy or it attacked you. You don't need the last hit. Kills that your group makes without you don't count.
+* You only lose standing when an NPC dies. Most merchants cost 10 to 30 standing.
+* Ripper's army, the Wisp, the Huntsmen and the necromancers start with 40 standing or less, so one kill can make them hostile.
+* A quest only counts the first time.
+* The bounties on [[Captain Kilkay]] and [[Ripper DeMerth (Character)|Ripper DeMerth]] cost more than 1,000 standing with one side. See [[The Azure Guard#Kilkay or Ripper|Kilkay or Ripper]].
+* There is no maximum or minimum.
 <div class="er-next">'''See also:''' [[Consider]], [[Where to go next]], [[Quests]]</div>
 [[Category:Factions]]
