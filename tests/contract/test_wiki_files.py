@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from erenshor.application.capture.article_pictures import OTHER_SOURCES, load_recipes
+from erenshor.application.services.article_picture_records import RECORD_FILE
 from erenshor.application.wiki_deploy.manifest import build_repo_page_manifest
 from erenshor.application.wiki_interface.gadgets import gadget_source_pages, load_gadget_spec
 
@@ -35,7 +37,11 @@ def test_wiki_files_have_deploy_paths() -> None:
     gadget_sources = {
         page.source_path.as_posix() for page in gadget_source_pages(load_gadget_spec(REPO_ROOT), REPO_ROOT)
     }
-    deployable = page_sources | gadget_sources | {"wiki/gadgets/gadgets.toml"}
+    # "erenshor images articles" makes the recipes' pictures, and "erenshor images publish" uploads the recorded ones.
+    pictures = REPO_ROOT / "wiki/pictures"
+    picture_sources = {f"wiki/pictures/{recipe.name}.toml" for recipe in load_recipes(pictures)}
+    picture_sources |= {f"wiki/pictures/{name}" for name in (RECORD_FILE, OTHER_SOURCES)}
+    deployable = page_sources | gadget_sources | picture_sources | {"wiki/gadgets/gadgets.toml"}
 
     unsupported = sorted(
         path
