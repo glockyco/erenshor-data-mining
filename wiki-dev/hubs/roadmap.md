@@ -26,7 +26,17 @@ Verify every number in the code or the clean database, put the answer to the com
 10. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
 11. A page about Steam Deck and controllers, once the facts are checked.
 
-## 3. Enemies, characters and items
+## 3. Zones
+
+32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene.
+
+- Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
+- Start with Vitheo's Watch, which has a finished design, then Willowwatch Ridge, Old Krakengard, Rottenfoot and The Duskenlight Coast.
+- Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
+- Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
+- Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.
+
+## 4. Enemies, characters and items
 
 [read-infoboxes-from-game-data](../../openspec/changes/read-infoboxes-from-game-data/proposal.md) gives every page an infobox that reads the game data. Start with the characters, because 14 of 942 have the new profile and it answers the most questions: where they are, what they drop, what they say. On phones, the first sentence comes before the infobox.
 
@@ -34,7 +44,7 @@ Then write how to fight the bosses whose pages have almost no text, about 99 of 
 
 On item pages, say what an item is for when the infobox doesn't, such as Sivakrux and Planar Stone. Design a table of item sources for the page body, with the source, zone, chance and conditions.
 
-## 4. Gear
+## 5. Gear
 
 Players ask which gear to look for at their level. Rankings would need testing that nobody has done, and Martin's raid guide already covers raid gear. So the wiki helps them find gear and leaves the choice to them:
 
@@ -44,16 +54,6 @@ Players ask which gear to look for at their level. Rankings would need testing t
 - *Recommended Gear* stays until *Gear* is live. Then decide with its editors which hand-made lists remain. LettersWords may still have an unfinished update.
 
 Write an OpenSpec change for the page before building it. Show the layout first.
-
-## 5. Zones
-
-32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones, with their quests, items and characters. The [scene queue](zone-inventory.md) holds the notes for each scene.
-
-- Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- Start with Vitheo's Watch, which has a finished design, then Willowwatch Ridge, Old Krakengard, Rottenfoot and The Duskenlight Coast.
-- Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
-- Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
-- Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.
 
 ## 6. Finish what is started
 
