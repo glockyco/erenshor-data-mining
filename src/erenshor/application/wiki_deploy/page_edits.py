@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Protocol, cast
 
 from erenshor.application.wiki_deploy.articles import parse_problems
 from erenshor.application.wiki_deploy.guarded_edits import GuardedPageEdit
+from erenshor.application.wiki_deploy.manifest import is_interface_title
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Mapping, Sequence
@@ -127,6 +128,8 @@ def plan_page_edits(requests: Sequence[PageEditRequest], client: PageEditClient)
 
     A page to create must not exist. Its creation is guarded from the time of this snapshot.
     """
+    if interface := [request.title for request in requests if is_interface_title(request.title)]:
+        raise PageEditError(f"Only an interface administrator edits {', '.join(interface)}")
     snapshots = client.get_page_snapshots([request.title for request in requests])
     edits: list[GuardedPageEdit] = []
     for request in requests:

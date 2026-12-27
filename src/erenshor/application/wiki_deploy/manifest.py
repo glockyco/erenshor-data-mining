@@ -79,7 +79,7 @@ class RepoWikiPageManifest:
             endpoint = urlsplit(self.api_url)
             if endpoint.username is not None or endpoint.password is not None:
                 raise ValueError("Manifest API URL must not contain credentials")
-        interface_titles = [entry.title for entry in self.entries if _is_mediawiki_interface_title(entry.title)]
+        interface_titles = [entry.title for entry in self.entries if is_interface_title(entry.title)]
         if interface_titles:
             raise ValueError(
                 "Ordinary repo-page manifests cannot contain MediaWiki interface pages: " + ", ".join(interface_titles)
@@ -103,7 +103,7 @@ class RepoWikiPageManifest:
             )
 
 
-def _is_mediawiki_interface_title(title: str) -> bool:
+def is_interface_title(title: str) -> bool:
     """Return whether MediaWiki normalizes ``title`` into its interface namespace.
 
     Namespace names are case-insensitive, and MediaWiki ignores surrounding

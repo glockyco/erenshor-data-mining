@@ -52,6 +52,14 @@ def test_a_missing_page_fails() -> None:
         plan_page_edits([_request(("{{Enemy}}", ""))], MediaWikiFake())
 
 
+def test_an_interface_page_fails_in_the_plan() -> None:
+    wiki = MediaWikiFake()
+    wiki.put_page("MediaWiki:Sidebar", "* World")
+    request = PageEditRequest("MediaWiki:Sidebar", "Link", (TextReplacement("World", "Zones"),))
+    with pytest.raises(PageEditError, match="interface administrator edits MediaWiki:Sidebar"):
+        plan_page_edits([request], wiki)
+
+
 def test_only_a_problem_that_the_live_page_does_not_have_blocks() -> None:
     wiki = MediaWikiFake()
     wiki.put_page("Ancient Horror", "{{Enemy}}[[Category:Missing]]")
