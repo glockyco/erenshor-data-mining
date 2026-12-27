@@ -394,7 +394,6 @@ Master template for displaying complete armor tooltips. Combines header, stats, 
 * [[Template:Item/Stats]] - Stat modifiers
 * [[Template:Item/Vitals]] - Health, mana, armor
 * [[Template:Item/Resists]] - Resist modifiers
-* [[Template:Item/Description]] - Flavor text
 * [[Template:Item/ClassRestrictions]] - Class usability
 * [[Template:Item/SpellDetails]] - Proc spell effects
 * [[Template:Item/Categories]] - Auto-categorization

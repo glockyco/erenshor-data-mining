@@ -259,7 +259,6 @@ Plus stat modifiers (hp, ac, mana, str, dex, end, agi, wis, int, cha, mr, er, pr
 
 === See Also ===
 
-* [[Template:Item/Proc]] - Proc effect display
 * [[Template:Item/Aura]] - Aura item tooltip
 * [[Template:Item/Consumable]] - Consumable item tooltip
 
