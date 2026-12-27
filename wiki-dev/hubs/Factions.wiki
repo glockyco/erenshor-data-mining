@@ -1,12 +1,12 @@
 <templatestyles src="Reader navigation/styles.css" />
 __NOTOC__
-{{Page links|All factions|Raise your standing|When they attack you|See your standing|Kills and quests|back=NPCs}}
+{{Page links|All factions|When they attack you|See your standing|Kills and quests|back=NPCs}}
 {{Lead|image=Erenshor Azure - Market stall.jpg|alt=A merchant under a blue awning at the market of Port Azure|text=
 Most NPCs and enemies belong to a '''faction'''. If your '''standing''' with a faction is 0 or lower, its members attack you.
 
 Kills and some quests change your standing. A high standing doesn't give you better prices or rewards.}}
 == All factions ==
-Each page tells you who they are and lists the quests and kills that change your standing.
+Each page tells you who they are, how to raise your standing and which quests and kills change it.
 === Friendly to a new character ===
 <div class="er-finder">
 {{Find|figure=yes|image=Thella Steepleton render.png|link=The Citizens of Port Azure|name=Citizens of Port Azure|sub=Merchants, workers and miners}}
@@ -36,21 +36,8 @@ Each page tells you who they are and lists the quests and kills that change your
 {{Find|figure=yes|image=A Brittle Skeleton render.png|link=The Followers of Evil|name=Followers of Evil|sub=Other hostile creatures}}
 </div>
 {{QuestLink|A Hidden Cause}} makes the Aquilimar Guild friendly. The Ancients don't attack you while you wear the {{ItemLink|Pupil's Pin}}.
-== Raise your standing ==
-These enemies raise your standing when you kill them. The number is for one kill, and your level doesn't change it.
-<div class="er-tiles">
-{{Tile|image=Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg|alt=A figure in the dark Island Tomb|name=[[Island Tomb]]|sub=Spirits, level 3 to 4|text='''+2''' with the [[The Citizens of Stowaway's Step|citizens of Stowaway's Step]]}}
-{{Tile|image=Erenshor Underspine - Ogres in the hollow.jpg|alt=Three ogres on a path|name=[[Underspine Hollow]]|sub=Ogres, level 8 to 15|text='''+3''' with the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
-{{Tile|image=Erenshor Krakengard - The tower door.jpg|alt=Two armored guards beside a barred door|name=[[Old Krakengard]]|sub=Molorai, level 9 to 15|text='''+2''' with the [[The Azure Guard|Azure Guard]], the [[The Solunarian Brotherhood|Solunarians]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
-{{Tile|image=Erenshor FernallaField - Smoke over Goodsoil.jpg|alt=Smoke over a burned village|name=[[Fernalla's Revival Plains]]|sub=Highwaymen, level 13 to 15|text='''+3''' with the [[The Azure Guard|Azure Guard]], the [[The Solunarian Brotherhood|Solunarians]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
-{{Tile|image=Erenshor Rottenfoot - Goblins in the swamp.jpg|alt=Goblins between giant mushrooms|name=[[Rottenfoot]]|sub=Goblins, level 15 to 16|text='''+1''' with the [[The Blades of Vitheo|Blades of Vitheo]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
-{{Tile|image=Erenshor VitheosEnd - Hall of pillars.jpg|alt=A dark hall with pillars|name=[[Vitheo's Rest]]|sub=Vitheans, level 21 to 26|text='''+2''' with the [[The Blades of Vitheo|Blades of Vitheo]]}}
-{{Tile|image=Erenshor Blight - Stoneman between the pillars.jpg|alt=A stone creature between pillars|name=[[The Blight]]|sub=Blighted creatures, level 25 to 33|text='''+2''' with [[Fernalla's Children]] and the [[The Torchbearers of Brax|Torchbearers of Brax]]}}
-{{Tile|image=Erenshor Ripper - The keep.jpg|alt=Ripper's Keep behind its wall|name=[[Ripper's Keep]]|sub=Sivakayan Raiders and Reavers, level 26|text='''+2''' with [[The Agents of The Wisp|the Wisp]], the [[The Azure Guard|Azure Guard]], the [[The Solunarian Brotherhood|Solunarians]] and the [[The Citizens of Port Azure|citizens of Port Azure]] and [[The Citizens of Erenshor|Erenshor]]}}
-{{Tile|image=Erenshor Azure - Captain Kilkay.jpg|alt=A guard on a street in Port Azure|name=[[Port Azure]]|sub=Azure Guards, level 32|text='''+10''' with [[Ripper DeMerth|Ripper's army]], but '''−50''' with the [[The Azure Guard|Azure Guard]]}}
-</div>
-If you kill one of [[The Huntsmen]] or [[The Necromancers of the Island Tomb|the necromancers]], they stay hostile.
 == When they attack you ==
+* To make them friendly again, raise your standing above 0. The page of the faction says what to kill. If you killed one of [[The Huntsmen]] or [[The Necromancers of the Island Tomb|the necromancers]], they stay hostile.
 * You can still hand in quest items. Pick up the item and click the NPC with it.
 * You can still buy and sell. Go up to the merchant, target them and press <code>H</code>. The [[Auction House]] works the same way.
 * You can't talk to them. They only answer "...".
@@ -83,6 +70,6 @@ The exact number is in your save file. Type <code>/saveloc</code> to see the fol
 * Ripper's army, the Wisp, the Huntsmen and the necromancers start with 40 standing or less, so one kill can make them hostile.
 * A quest only counts the first time.
 * The bounties on [[Captain Kilkay]] and [[Ripper DeMerth (Character)|Ripper DeMerth]] cost more than 1,000 standing with one side. See [[The Azure Guard#Kilkay or Ripper|Kilkay or Ripper]].
-* There is no maximum or minimum.
+* Your level doesn't change what a kill gives you, and standing has no maximum or minimum.
 <div class="er-next">'''See also:''' [[Consider]], [[Where to go next]], [[Quests]]</div>
 [[Category:Factions]]
