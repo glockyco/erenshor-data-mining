@@ -1,0 +1,49 @@
+{{Page links|Sell your items|Nothing sells?|Buy items|Exact prices|back=Player Guide}}
+{{Lead|image=Auction House Thella.png|alt=Thella Steepleton behind her counter in Port Azure|text=
+At the '''auction house''', you sell gear to [[Simulated Players|SimPlayers]] and buy what they have found. They pay several times more than a vendor.
+
+Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Ripper's Keep]]. You can also place a {{ItemLink|Wood Auction Set}} or {{ItemLink|Stone Auction Set}} in your [[Reliquary Hall]].}}
+== Sell your items ==
+<div class="er-steps">
+{{Step|text=Click '''Your Listings''', then an item in your bags. You can sell weapons, armor, charms and auras. SimPlayers don't buy anything else.|image=Auction House listing.png|alt=The listings window with a price for a Copper Sword}}
+{{Step|text=Type a price and press the enter button beside it. You can list 18 items at once.}}
+{{Step|text=Keep playing. When something has sold, the chat tells you as you enter a zone. Open the auction house again to get your gold.}}
+</div>
+
+== Nothing sells? ==
+* Lower the price. SimPlayers never buy an item that is too expensive, and it makes your other listings sell more slowly.
+* Start with cheap items on a new save. SimPlayers have little gold then, and earn more as you play.
+* Give it time. Items sell one by one, even while you're away from the game.
+
+== Buy items ==
+<div class="er-steps">
+{{Step|text=Search for a word or choose a slot and a class. Every SimPlayer sets their own prices, so compare them.|image=Auction House window.png|alt=The auction house lists Copper Swords at different prices}}
+{{Step|text=Select an item, click '''Buy Item''' and confirm. Keep a free place in your bags, or the item lands in the trash slot.}}
+</div>
+[[Item Quality|Improved, Blessed and Ascended]] items cost more, and rare items cost far more.
+
+If you can't find something:
+* Type whole words. "Sword" finds the Copper Sword, "Swo" finds nothing.
+* Tick one class at a time. With two, you only see items that both can use.
+* Tick '''Include General Items''' to see scrolls, potions and materials.
+
+== Exact prices ==
+{{Note|tag=Spoilers|Finding out the best price is part of the fun for many players.}}
+<div class="mw-collapsible mw-collapsed">What SimPlayers pay, and what they ask
+<div class="mw-collapsible-content">
+'''Your items''' sell for anything below 6 times the value in their tooltip. An item with a value of 1,000 sells for up to 5,999 gold. Improved, Blessed and Ascended items don't sell for more.
+
+'''SimPlayers''' usually ask for 4.6 to 7.3 times the value, and a few for up to 10 times. Some items cost more than that:
+{| class="wikitable"
+! Item !! Price
+|-
+| Improved || 1.5 times as much
+|-
+| Blessed || Twice as much
+|-
+| Ascended || 3 times as much
+|-
+| Rare item || 20 times as much
+|}
+</div></div>
+<div class="er-next">'''See also:''' [[Vendors]], [[Item Quality]], [[Loot]], [[Simulated Players]]</div>

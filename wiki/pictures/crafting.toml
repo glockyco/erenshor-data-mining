@@ -1,0 +1,83 @@
+# The pictures of Crafting: a forge, the smithing window with a full recipe, and mineral deposits.
+pages = ["Crafting"]
+
+[character]
+name = "Newcomer"
+class = "Paladin"
+start = "Stowaway's Step"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "wear"
+items = ["Light Plate Breastplate", "Light Plate Greaves"]
+
+[[step]]
+do = "carry"
+items = ["Mold: Copper Sword", "Coal", "Chunk of Copper Ore", "Chunk of Copper Ore", "Chunk of Iron Ore", "Chunk of Iron Ore", "Basic Pick"]
+
+[[step]]
+do = "stand"
+at = [639.9, 62.9, 517.6]
+distance = 3
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Crafting mining.png"
+alone = true
+names = ["Mineral Deposit"]
+camera = { forward = -3, side = 1.8, up = 2.2, look_forward = 2.5, look_up = 0.7 }
+expect = { scene = "Stowaway", items = ["Basic Pick"] }
+
+[[step]]
+do = "stand"
+at = [610.15, 72.15, 447.82]
+distance = 3
+bearing = 290
+
+[[step]]
+do = "smith"
+items = ["Mold: Copper Sword", "Coal", "Chunk of Copper Ore", "Chunk of Copper Ore", "Chunk of Iron Ore", "Chunk of Iron Ore"]
+
+[[step]]
+do = "picture"
+file = "Crafting smithing window.png"
+alone = true
+camera = { forward = -3, side = 1.8, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+windows = [{ name = "smithing", at = [0.46, 0.06] }]
+interface_scale = 1.9
+marks = ["button:Combine"]
+expect = { scene = "Stowaway" }
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "travel"
+scene = "Azure"
+at = [268.6, 26.5, 181.0]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [268.59, 26.0, 184.92]
+distance = 3
+bearing = 315
+
+[[step]]
+do = "picture"
+file = "Crafting forge.png"
+alone = true
+camera = { forward = -3, side = 1.8, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+expect = { scene = "Azure" }

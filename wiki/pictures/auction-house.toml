@@ -1,0 +1,96 @@
+# The pictures of Auction House: what SimPlayers offer, and how to list an item.
+pages = ["Auction House"]
+
+[character]
+name = "Newcomer"
+class = "Paladin"
+start = "Stowaway's Step"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "travel"
+scene = "Azure"
+at = [243, 27, 312]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "wear"
+items = ["Light Plate Breastplate", "Light Plate Greaves"]
+
+[[step]]
+do = "carry"
+items = ["Light Plate Greaves", "Bear Bone Club", "Copper Sword"]
+
+[[step]]
+do = "stand"
+who = "Thella Steepleton"
+distance = 2.6
+
+[[step]]
+do = "picture"
+file = "Auction House Thella.png"
+alone = true
+names = ["Thella Steepleton"]
+camera = { forward = -2.6, side = 0.7, up = 2.0, look_forward = 2.0, look_up = 1.35 }
+expect = { scene = "Azure" }
+
+[[step]]
+do = "greet"
+who = "Thella Steepleton"
+
+[[step]]
+do = "search"
+text = "Sword"
+
+[[step]]
+do = "picture"
+file = "Auction House window.png"
+alone = true
+windows = [{ name = "auction", at = [0.03, 0.05] }]
+interface_scale = 1.5
+expect = { scene = "Azure" }
+
+[[step]]
+do = "click"
+text = "Your Listings"
+
+[[step]]
+do = "open"
+window = "inventory"
+
+[[step]]
+do = "price"
+item = "Light Plate Greaves"
+count = 150
+
+[[step]]
+do = "accept"
+
+[[step]]
+do = "price"
+item = "Bear Bone Club"
+count = 300
+
+[[step]]
+do = "accept"
+
+[[step]]
+do = "price"
+item = "Copper Sword"
+count = 200
+
+[[step]]
+do = "picture"
+file = "Auction House listing.png"
+alone = true
+windows = [{ name = "auction", at = [0.03, 0.05] }]
+interface_scale = 1.5
+marks = ["window:price"]
+crop = { around = ["window:listings"], margin = 0.02, part = [0.34, 0, 1, 1] }
+expect = { scene = "Azure" }

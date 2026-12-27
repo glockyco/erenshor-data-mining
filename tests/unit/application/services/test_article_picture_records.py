@@ -30,10 +30,12 @@ PAGES = REPO / "wiki-dev" / "theme" / "pages"
 # The guide and class pages with recipes. Drafts of other pages lie beside them.
 ARTICLES = (
     "Arcanist",
+    "Auction House",
     "Bard",
     "Combat",
     "Commands",
     "Controls",
+    "Crafting",
     "Death",
     "Druid",
     "History of mods",

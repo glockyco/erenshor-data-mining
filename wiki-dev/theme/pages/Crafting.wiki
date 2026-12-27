@@ -1,0 +1,69 @@
+{{Page links|Make an item|Mine ore|Forges|Molds|back=Player Guide}}
+{{Lead|image=Crafting forge.png|alt=A forge with a stone chimney beside a market stall|text=
+At a '''forge''', you make rings, charms, keys and a few weapons. You need a mold, which works like a recipe, and the materials it lists. Some of them you mine yourself.}}
+<span id="Smithing"></span>
+== Make an item ==
+<div class="er-steps">
+{{Step|text=Get the mold and check its description for the materials. The [[#Molds|tables below]] show where each mold comes from.}}
+{{Step|text=Click a [[#Forges|forge]]. Put the mold under '''Template''', one {{ItemLink|Coal}} under '''Fuel Source''' and the exact materials under '''Components'''.|image=Crafting smithing window.png|alt=The smithing window with a mold, coal, copper ore and iron ore, and the Combine button}}
+{{Step|text=Click '''Combine''' and take your item out of the window. The mold is used up too.}}
+</div>
+{{Note|tag=Ancient Coal|Use {{ItemLink|Ancient Coal}} instead of Coal to make a Copper Sword, Copper Sceptre, Ceremonial Ring or Angler's Ring [[Item Quality|Blessed]]. For everything else, it does the same as Coal.}}
+
+<span id="Mining"></span>
+== Mine ore ==
+{{Lead|image=Crafting mining.png|alt=Mineral deposits, grey rocks with a name above them|text=
+Carry any pickaxe in your bags and attack a '''mineral deposit'''. It gives you one item and is back after a minute. {{ItemLink|Basic Pick}} costs 100 gold, and the better pickaxes don't find more.}}
+{| class="wikitable"
+! What you get !! [[Stowaway's Step]] !! [[Hidden Hills]], [[Port Azure]], [[Vitheo's Watch]] !! [[Braxonian Desert]]
+|-
+| {{ItemLink|Rock}} || 61% || 57% || 57%
+|-
+| {{ItemLink|Chunk of Iron Ore}} || 24% || 21% || -
+|-
+| {{ItemLink|Chunk of Citrine Sandsilver}} || - || - || 21%
+|-
+| {{ItemLink|Coal}} || 11% || 18% || 18%
+|-
+| {{ItemLink|Chunk of Copper Ore}} || 3% || 3% || 3%
+|-
+| {{ItemLink|Ancient Coal}} || 1% || 1% || 1%
+|}
+Stowaway's Step and the Braxonian Desert have the most deposits, about 30 each. The [https://erenshor.compendiums.org/map interactive map] shows them all.
+
+== Forges ==
+{| class="wikitable"
+! Zone !! Where
+|-
+| [[Stowaway's Step]] || Behind [[Amethi Plazzo]]'s house, and next to [[Zane Theavale]] in Wickliff
+|-
+| [[Willowwatch Ridge]] || Near [[Javo Follay]]
+|-
+| [[Port Azure]] || Behind [[Parmalee Gemlyn]]'s stall, and next to [[Braxon Lolo]] by the lighthouse
+|-
+| [[Ripper's Keep]] || At X 584, Z 364
+|-
+| [[Reliquary Hall]] || Your own, once you place a {{ItemLink|Smithy}} or an {{ItemLink|Enchanted Smithy}}
+|}
+
+== Molds ==
+=== Weapons and rings ===
+{{Item list|molds|makes=Gear
+|Mold: A Ceremonial Ring=Fished in [[Fernalla's Revival Plains]]
+|Mold: Angler's Ring=From [[Liani Bosh]] in [[Port Azure]]
+|Mold: Copper Sceptre=Sold by [[Amethi Plazzo]] and [[Javo Follay]]
+|Mold: Copper Sword=Sold by [[Brian Meshley]] in [[Port Azure]]}}
+=== Keys, quest items and stones ===
+{{Item list|molds|makes=Other
+|Mold: A Ghostly Key=Dropped by [[Plaxitheris]]
+|Mold: A Strange Figurine=From [[Chazz Pillot]]
+|Mold: Nighthollow Wax=Dropped by [[Candlekeeper]]
+|Resolving Fluid=Sold by [[Braxon Lolo]] in [[Port Azure]]}}
+=== Charms ===
+Charm molds are [[Loot#Global drops|global drops]], so any enemy can have one.
+{{Item list|molds|makes=Charm}}
+=== Upgrades ===
+These change the quality of an item you already have. [[Item Quality]] explains which upgrade to make first.
+{{Item list|molds|makes=Upgrade}}
+<div class="er-next">'''See also:''' [[Item Quality]], [[Charms]], [[Auction House]]</div>
+[[Category:Crafting]]
