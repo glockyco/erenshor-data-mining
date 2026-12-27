@@ -125,6 +125,13 @@ def test_only_an_earlier_step_outdates_a_picture(tmp_path: Path) -> None:
         staged_pictures(earlier, staging)
 
 
+def test_a_picture_that_the_recipe_dropped_does_not_wait_for_review(tmp_path: Path) -> None:
+    staging = capture(tmp_path)
+    path = recipe_file(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace("A.png", "B.png"), encoding="utf-8")
+    assert staged_pictures(load_recipe(path), staging) == {}
+
+
 def test_an_approved_picture_that_changed_is_not_published(tmp_path: Path) -> None:
     Image.new("RGB", (4, 4), "red").save(tmp_path / "A.png")
     records = {"A.png": PictureRecord("A.png", "guide", "x", "7", "another hash")}

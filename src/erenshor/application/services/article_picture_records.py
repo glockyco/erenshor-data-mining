@@ -87,7 +87,10 @@ def staged_pictures(recipe: Recipe, staging: Path) -> dict[str, PictureRecord]:
     result = {}
     for entry in captured["pictures"]:
         file = entry["file"]
-        if steps.get(file) != entry["steps_sha256"]:
+        # A trial picture that the recipe no longer names is not up for review.
+        if file not in steps:
+            continue
+        if steps[file] != entry["steps_sha256"]:
             raise ValueError(f"The recipe of {file} changed after its capture. Capture {recipe.name} again.")
         if hashlib.sha256((source.parent / file).read_bytes()).hexdigest() != entry["sha256"]:
             raise ValueError(f"{file} changed after its capture. Capture {recipe.name} again.")
