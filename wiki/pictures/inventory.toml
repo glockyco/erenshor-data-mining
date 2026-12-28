@@ -77,6 +77,11 @@ windows = [{ name = "inventory", at = [0.4, 0.015] }]
 interface_scale = 1.4
 expect = { level = 30 }
 
+# The bank opens beside the tab that was open last.
+[[step]]
+do = "click"
+text = "Equipment"
+
 [[step]]
 do = "close"
 
@@ -89,6 +94,6 @@ do = "picture"
 file = "Inventory bank.png"
 alone = true
 names = ["Prestigio Valusha"]
-windows = [{ name = "bank", at = [0.03, 0.05] }, { name = "inventory", at = [0.55, 0.05] }]
+windows = [{ name = "bank", at = [0.01, 0.03] }, { name = "inventory", at = [0.62, 0.03] }]
 interface_scale = 1.1
 expect = { scene = "Azure" }

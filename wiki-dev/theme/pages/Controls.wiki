@@ -1,4 +1,4 @@
-{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls}}
+{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
 These are the keys the game starts with. To change them, press <code>O</code> and open the '''Keys''' tab. What you can type in the chat is on [[Commands]].
 
 == Move ==
@@ -196,4 +196,24 @@ Hold a shoulder button or trigger for more:
 Press <code>O</code> for the options. Click a key in the '''Keys''' tab and press the new one. In the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
 
 With the modern camera, you turn with the mouse without holding a button, and <code>A</code> and <code>D</code> step sideways. Press the middle button to free the mouse pointer. It also starts autorun, unless you give it another function in the '''Mouse''' tab. To change the camera, choose it in the options. You can also type <code>/control</code>, but then the change only lasts until you quit.
+
+== Clean up the screen ==
+Press <code>O</code> for the options. These settings make the screen calmer:
+{| class="wikitable"
+! What you want !! Tab !! Setting
+|-
+| Hide names above heads || Game || Show NPC Names, Show SimPlayer Names, Show Player's Name Tag, Hide Corpse Name Tags
+|-
+| Hide damage numbers || Game || Show my damage popups, Show other's damage popups
+|-
+| Make damage numbers smaller || Game || Damage Popup Scaler
+|-
+| Stop the screen from shaking || Game || Screen Shake
+|-
+| Fewer lines in the chat || UI || One switch for each kind of message, such as Other Atk for the attacks of others
+|-
+| Less light from spells || GFX || Spell FX (Player), Spell FX (Others)
+|-
+| Smaller or larger windows || UI || UI Scaling, Chatbox Font Size
+|}
 <div class="er-next">'''See also:''' [[Commands]], [[Simulated Players]]</div>

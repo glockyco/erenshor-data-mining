@@ -64,6 +64,20 @@ Moving, jumping and stuns interrupt your spells. Turning doesn't. You can move w
 
 You can interrupt enemies too, with stuns or with skills such as {{AbilityLink|Kick}}.
 
+=== Effects on your gear ===
+Many items have an effect with a chance, such as "6% chance on ATTACK". Players call this a proc. The word in capitals tells you what sets it off:
+{| class="wikitable"
+! Text on the item !! When it can happen
+|-
+| Chance on ATTACK || Each time you hit with this weapon. In melee, Dexterity raises the chance
+|-
+| Chance on BASH || When you use {{AbilityLink|Shield Bash}} with this shield, and sometimes when you block
+|-
+| Chance on CAST || Each time you finish a spell that has a cast time. Only bracers have this
+|-
+| Worn Effect || Always, as long as you wear the item
+|}
+
 === When enemies attack first ===
 A hostile enemy attacks when you come close and it can see you. Most ignore you if you are more than 5 levels above them.
 
