@@ -107,6 +107,7 @@ public sealed class StageWindow
         "auction",
         "listings",
         "price",
+        "treasure",
     };
 
     public string Name { get; set; } = "";
@@ -194,6 +195,10 @@ public sealed class StageStep
         ["portals"] = s =>
             s.Items.Length is > 0 and <= 4 ? null : "portals names 1 to 4 runes of the planes.",
         ["finish"] = s => Named(s.Quest, "finish", "a quest"),
+        ["treasure"] = s => Point(s.At, "treasure"),
+        ["dig"] = _ => null,
+        ["guardians"] = s =>
+            s.Distance is >= 1 and <= 10 ? null : "guardians stand 1 to 10 metres from the chest.",
         ["close"] = _ => null,
         ["light"] = s => s.Hour is >= 0 and <= 23 ? null : "light needs an hour from 0 to 23.",
         ["wait"] = s => s.Seconds is > 0 and <= 60 ? null : "wait takes up to 60 seconds.",

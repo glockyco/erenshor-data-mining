@@ -30,6 +30,7 @@ internal static class StageWindows
             "auction" => GameData.AHUI.AHWindow,
             "listings" => GameData.AHUI.PlayerListings,
             "price" => GameData.AHUI.ListWindow,
+            "treasure" => StageTreasure.Hunt.TreasureGuide.gameObject,
             _ => throw new StageException($"Unknown window {name}."),
         };
 
@@ -100,7 +101,9 @@ internal static class StageWindows
                     SetShown(log, keep.Contains(log), state);
             else
                 SetShown(part, keep.Contains(part), state);
-        SetActive(GameData.TextInput.Compass, false, state);
+        // The coordinates of a treasure stand beside the compass and share its canvas.
+        if (!windows.Any(w => w.Name == "treasure"))
+            SetActive(GameData.TextInput.Compass, false, state);
         IgnoreMouse(state);
     }
 
@@ -124,7 +127,10 @@ internal static class StageWindows
         // A window's own rectangle can be smaller than what it draws, so take its visible images.
         var images = part.GetComponentsInChildren<Image>()
             .Where(i => i.enabled && i.color.a > 0.05f)
-            .ToArray();
+            .ToArray<Graphic>();
+        // Some parts of the interface are only text.
+        if (images.Length == 0)
+            images = part.GetComponentsInChildren<Graphic>().Where(g => g.enabled).ToArray();
         var corners = new Vector3[4 * images.Length];
         var own = new Vector3[4];
         for (int i = 0; i < images.Length; i++)

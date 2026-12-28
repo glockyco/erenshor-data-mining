@@ -273,6 +273,18 @@ internal sealed class StageController(
             case "finish":
                 StageActions.FinishQuest(step.Quest);
                 break;
+            case "treasure":
+                StageTreasure.Reveal(Landscape.Point(step.At!));
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "dig":
+                StageTreasure.Dig();
+                // The dirt that flies up settles in the meantime.
+                yield return new WaitForSecondsRealtime(4f);
+                break;
+            case "guardians":
+                yield return StageTreasure.CallGuardians(step.Distance);
+                break;
             case "close":
                 StageWindows.CloseAll();
                 yield return new WaitForSecondsRealtime(0.3f);

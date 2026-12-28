@@ -58,6 +58,7 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `enemies` | `who`, `count`, `distance`, `turned_away` | Stands enemies of the zone in front of the player and hides other creatures. Everyone stands ready to fight, and relaxed again with `count = 0`. |
 | `summon`, `invite`, `inspect` | `spell`, `who`, `forward`, `side` | Calls a companion, adds a SimPlayer of a class to the party, opens a SimPlayer's equipment. Other steps address them as `party:<class>`. |
 | `fight` | | Lets the party and the target fight each other. |
+| `treasure`, `dig`, `guardians` | `at`, `distance` | Reveals the treasure spot at a place of the zone, digs up the chest within 5 meters, strikes the chest and stands its guardians at a distance behind it. The window `treasure` shows the coordinates beside the compass. |
 | `song` | `items` | Adds notes and chords to the Bard's Simple Song. |
 | `hold`, `wait` | `who`, `seconds` | Keeps a person still, waits. |
 | `picture` | see below | Takes a picture. |
