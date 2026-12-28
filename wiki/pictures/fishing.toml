@@ -1,0 +1,97 @@
+# The pictures of Fishing: the pole from Amethi Plazzo, a cast from the beach beside the pier of
+# Stowaway's Step, and the pond on Bellwain Island.
+pages = ["Fishing"]
+
+[character]
+name = "Angler"
+class = "Paladin"
+start = "Stowaway's Step"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 30
+
+[[step]]
+do = "wear"
+items = [
+    "Fishing Pole",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+# Amethi stands on the porch of her shop, above the player.
+[[step]]
+do = "stand"
+who = "Amethi Plazzo"
+distance = 3.4
+
+[[step]]
+do = "picture"
+file = "Fishing pole.png"
+camera = { forward = -1.6, side = 1.7, up = 3.2, look_forward = 3.4, look_up = 2.5, fov = 55 }
+alone = true
+names = ["Amethi Plazzo"]
+expect = { scene = "Stowaway" }
+
+[[step]]
+do = "fish"
+at = [805, 8, 455]
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Fishing cast.png"
+camera = { forward = -3.2, side = 2.2, up = 2.1, look_forward = 5, look_up = 0.9 }
+alone = true
+expect = { scene = "Stowaway", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "SummerEvent"
+at = [80, -4, 10]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "fish"
+at = [106.4, -2, 140.3]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing pond.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "SummerEvent", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "fish"
+at = [106.4, -2, 140.3]
+bearing = 0
+
+[[step]]
+do = "wait"
+seconds = 2
+
+[[step]]
+do = "picture"
+file = "Fishing bobber.png"
+camera = { forward = 7.6, side = 1, up = 0.8, look_forward = 0, look_up = 0.8, fov = 40 }
+alone = true
+expect = { scene = "SummerEvent", worn = ["Fishing Pole"] }

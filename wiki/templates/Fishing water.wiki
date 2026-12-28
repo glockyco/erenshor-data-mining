@@ -1,0 +1,6 @@
+<includeonly><div class="er-water"><div class="er-entry-head"><span class="er-name">[[{{{zone}}}]]</span>&#32;{{#if:{{{part|}}}|<span class="er-sub">{{{part}}}</span>&#32;}}<span class="er-action">&#91;[https://erenshor.compendiums.org/map?sel={{{map}}} Map]&#93;</span></div><table><tr><th>Catch</th><th>Day</th><th>Night</th></tr>{{{catches}}}</table></div></includeonly><noinclude>What you can catch in one water, on [[Fishing]]. Put them inside <code><nowiki><div class="er-waters"></nowiki></code>.
+
+* <code>zone</code>, <code>part</code>: the zone, and which of its waters when there are several.
+* <code>map</code>: the map selection, such as <code>zone%3AAzure</code>.
+* <code>catches</code>: one {{tl|Catch}} per line.
+</noinclude>

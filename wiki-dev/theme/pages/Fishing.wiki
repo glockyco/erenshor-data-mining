@@ -1,0 +1,181 @@
+{{Page links|How to fish|Worth fishing for|Where to catch each fish|Fish by zone|back=Player Guide|map=world}}
+{{Lead|image=Fishing pond.png|alt=A Paladin fishes in the pond on Bellwain Island|text=
+Buy a {{ItemLink|Fishing Pole}} for 5 gold, cast your line into the water and wait. You keep casting by yourself while you do something else.
+
+Players fish for {{ItemLink|Sivakrux}}, pieces of a {{ItemLink|Treasure Map}} and a few quest items.}}
+== How to fish ==
+<div class="er-steps">
+{{Step|image=Fishing pole.png|alt=Amethi Plazzo on the porch of her shop|text=Buy a {{ItemLink|Fishing Pole}} from [[Amethi Plazzo]] in [[Stowaway's Step]] or [[Isaac Salaman]] in [[Port Azure]], and equip it.|see=[[Javo Follay]] in [[Willowwatch Ridge]] and [[Oscar VanEllis]] in [[Ripper's Keep]] sell it too.}}
+{{Step|image=Fishing cast.png|alt=A Paladin with a fishing pole on the beach beside the pier of Stowaway's Step|text=Stand on the shore, face the water and right-click the pole in your equipment.|see=You can also drag the pole to your hotbar. You can't fish while you swim.}}
+{{Step|image=Fishing bobber.png|alt=The bobber floats in the pond in front of the Paladin|text=Wait about eight seconds. You cast again by yourself until you '''move''' or your '''bags are full'''.|see=You don't need to click when you feel a nibble. The chat tells you what you caught. Many casts catch nothing. To start again, right-click the pole.}}
+</div>
+{{Note|tag=No fish|You never catch anything in [[Hidden Hills]], [[Soluna's Landing]], [[Azynthi's Garden]] and the east of the [[Plane of the Willow]]. There, the chat says "Not even a nibble..." after each cast.}}
+== Worth fishing for ==
+The chance is per catch.
+<div class="er-finder er-finder--texts">
+{{Find|image=Sivakrux icon.png|link=Sivakrux|name=Sivakrux|sub=1.9% in the '''pond''' on [[Bellwain Island]], not in the sea}}{{Find|image=Torn Treasure Map (Top Right) icon.png|link=Treasure Map|name=Pieces of a Treasure Map|sub=1.25% for each of the four, in any water with fish}}{{Find|image=Torn Treasure Map (Top Right) icon.png|link=Torn Treasure Map (Top Right)|name=Top right map piece|sub=7% by day and 8% at night in [[Faerie's Brake]]}}{{Find|image=Guide to Sight icon.png|link=Guide to Sight|name=Guide to Sight|sub=8% in [[Shivering Step]]<br>For [[Seeing the Truth]]}}{{Find|image=A Strange Artifact icon.png|link=A Strange Artifact|name=Strange Artifact|sub=5 to 6% in the west of the [[Plane of the Willow]]<br>[[The Lost Soul Pt. 3]] needs one from each plane}}{{Find|image=A Strange Artifact (Vitheo) icon.png|link=A Strange Artifact|name=Strange Artifact|sub=8 to 9% in [[Vitheo's Plane of Valor]]<br>[[The Lost Soul Pt. 3]] needs one from each plane}}{{Find|image=Vithean Arena Fee (2) icon.png|link=Vithean Arena Fee (2)|name=Vithean Arena Fee (2) to (5)|sub=4% for each in [[Vitheo's Plane of Valor]]}}{{Find|image=A Planar Pumpkin icon.png|link=A Planar Pumpkin|name=Planar Pumpkin|sub=5% in the southwest of the [[Plane of the Willow]] and 4% in [[Vitheo's Plane of Valor]], only by day<br>Sells for 32,500 gold}}{{Find|image=Mold A Ceremonial Ring icon.png|link=Mold: A Ceremonial Ring|name=Mold: A Ceremonial Ring|sub=6% in [[Fernalla's Revival Plains]]}}{{Find|image=Sea Glass icon.png|link=Sea Glass|name=Sea Glass|sub=32% in [[Silkengrass Meadowlands]], only by day<br>For [[Mold: Angler's Ring]] and [[Mold: Charm of Vanity]]}}
+</div>
+To sail to Bellwain Island, do three short quests for the [[Shady Fisherman]] in [[Port Azure]]: [[The Lunchbag]], [[The Lunchbag Pt. 2]] and [[Octorunners]]. The island has no enemies. The [https://erenshor.compendiums.org/map?sel=marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28 pond] is in the garden.
+== Where to catch each fish ==
+The best water for each fish. They sell for 6 to 49 gold.
+<div class="er-finder er-finder--texts">
+{{Find|image=A Beaktooth icon.png|link=A Beaktooth|name=Beaktooth|sub=24% in [[Ripper's Keep]] at night}}{{Find|image=A Burgundy Skipper icon.png|link=A Burgundy Skipper|name=Burgundy Skipper|sub=38% in [[Ripper's Keep]] by day}}{{Find|image=A Fanged Caveskimmer icon.png|link=A Fanged Caveskimmer|name=Fanged Caveskimmer|sub=63% in [[Elderstone Mines]] by day}}{{Find|image=A Fingerbiter icon.png|link=A Fingerbiter|name=Fingerbiter|sub=48% in [[Malaroth's Nesting Grounds]] at night}}{{Find|image=A Frowny Clowny icon.png|link=A Frowny Clowny|name=Frowny Clowny|sub=48% in the oasis of the [[Braxonian Desert]]<br>For [[Malaroth Food]]}}{{Find|image=A Husselfish icon.png|link=A Husselfish|name=Husselfish|sub=32% in [[Stowaway's Step]] at night}}{{Find|image=Island Fin icon.png|link=Island Fin|name=Island Fin|sub=40% in the pond on [[Bellwain Island]]<br>For [[The Mystery of Bellwain Island]]}}{{Find|image=A Moongill icon.png|link=A Moongill|name=Moongill|sub=48% in [[Malaroth's Nesting Grounds]] at night<br>For [[Wally's Moongill]] and [[Malaroth Food]]}}{{Find|image=An Octorunner icon.png|link=An Octorunner|name=Octorunner|sub=48% in the sea of the [[Braxonian Desert]] at night<br>For [[Octorunners]] and [[Malaroth Food]]}}{{Find|image=A Sleepyhead icon.png|link=A Sleepyhead|name=Sleepyhead|sub=32% in [[Blooming Sepulcher]]}}{{Find|image=A Stonemouth Bass icon.png|link=A Stonemouth Bass|name=Stonemouth Bass|sub=48% in the oasis of the [[Braxonian Desert]]}}{{Find|image=A Worm Eel icon.png|link=A Worm Eel|name=Worm Eel|sub=95% in [[Rottenfoot]]}}
+</div>
+== Fish by zone ==
+Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. In all of these waters, you can also catch the four map pieces.
+<div class="er-waters">
+{{Fishing water|zone=Bellwain Island|part=Pond|map=marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28|catches=
+{{Catch|{{ItemLink|Island Fin}}|40%|40%}}
+{{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|27%|27%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|19%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|6%|6%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|2%|2%}}
+{{Catch|{{ItemLink|Sivakrux}}|2%|2%}}}}
+{{Fishing water|zone=Bellwain Island|part=Sea|map=zone%3ASummerEvent|catches=
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|24%|19%}}
+{{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|24%|19%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|24%|19%}}
+{{Catch|{{ItemLink|Island Fin}}|24%|19%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||19%}}}}
+{{Fishing water|zone=Blacksalt Strand|part=|map=zone%3ASaltedStrand|catches=
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|24%|48%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||32%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|24%|}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|24%|}}
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|24%|}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||16%}}}}
+{{Fishing water|zone=Blooming Sepulcher|part=|map=zone%3ABloomingSepulcher|catches=
+{{Catch|{{ItemLink|A Fanged Caveskimmer|text=Fanged Caveskimmer}}|32%|32%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|32%|32%}}
+{{Catch|{{ItemLink|A Sleepyhead|text=Sleepyhead}}|32%|32%}}}}
+{{Fishing water|zone=Braxonian Desert|part=Oasis|map=marker%3Awater%3Abraxonian%3A423.25%3A44.20%3A950.76|catches=
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|48%|48%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|48%|48%}}}}
+{{Fishing water|zone=Braxonian Desert|part=Sea|map=zone%3ABraxonian|catches=
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|32%|48%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|32%|}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|32%|}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||24%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||24%}}}}
+{{Fishing water|zone=The Duskenlight Coast|part=|map=zone%3ADuskenlight|catches=
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|32%|19%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|32%|19%}}
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|32%|19%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||19%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||19%}}}}
+{{Fishing water|zone=Elderstone Mines|part=|map=zone%3AElderstone|catches=
+{{Catch|{{ItemLink|A Fanged Caveskimmer|text=Fanged Caveskimmer}}|63%|32%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|32%|63%}}}}
+{{Fishing water|zone=Faerie's Brake|part=|map=zone%3ABrake|catches=
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|36%|25%}}
+{{Catch|{{ItemLink|Seaweed}}|18%|32%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|6%|19%}}
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|18%|6%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|12%|6%}}
+{{Catch|{{ItemLink|Torn Treasure Map (Top Right)|text=Top right map piece}}|7%|8%}}}}
+{{Fishing water|zone=Fernalla's Revival Plains|part=|map=zone%3AFernallaField|catches=
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|89%|78%}}
+{{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}||11%}}
+{{Catch|{{ItemLink|Mold: A Ceremonial Ring}}|6%|6%}}}}
+{{Fishing water|zone=Glowmere Grotto|part=|map=zone%3AGlowmere|catches=
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|29%|32%}}
+{{Catch|{{ItemLink|Seaweed}}|29%|24%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|8%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|19%|8%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}||8%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||8%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||8%}}}}
+{{Fishing water|zone=Malaroth's Nesting Grounds|part=|map=zone%3AMalaroth|catches=
+{{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|32%|48%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||48%}}
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|32%|}}
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|32%|}}}}
+{{Fishing water|zone=Plane of the Willow|part=Northwest|map=zone%3APlaneOfFernalla|catches=
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|17%|17%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|17%|17%}}
+{{Catch|{{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=Strange Artifact}}|6%|6%}}
+{{Catch|Every other fish, each|6%|6%}}}}
+{{Fishing water|zone=Plane of the Willow|part=Southwest|map=zone%3APlaneOfFernalla|catches=
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|16%|17%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|16%|17%}}
+{{Catch|{{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=Strange Artifact}}|5%|6%}}
+{{Catch|{{ItemLink|A Planar Pumpkin|text=Planar Pumpkin}}|5%|}}
+{{Catch|Every other fish, each|5%|6%}}}}
+{{Fishing water|zone=Port Azure|part=|map=zone%3AAzure|catches=
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|39%|37%}}
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|17%|16%}}
+{{Catch|{{ItemLink|Seaweed}}|17%|16%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|11%|11%}}
+{{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}|6%|5%}}
+{{Catch|{{ItemLink|Cloth Shoes}}|6%|5%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||5%}}}}
+{{Fishing water|zone=Ripper's Keep|part=|map=zone%3ARipper|catches=
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|38%|}}
+{{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|19%|24%}}
+{{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}||24%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||24%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||24%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|19%|}}}}
+{{Fishing water|zone=Rottenfoot|part=|map=zone%3ARottenfoot|catches=
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|95%|95%}}}}
+{{Fishing water|zone=Shivering Step|part=|map=zone%3AShiveringStep|catches=
+{{Catch|{{ItemLink|Seaweed}}|32%|22%}}
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|24%|29%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|16%|7%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|16%|7%}}
+{{Catch|{{ItemLink|Guide to Sight}}|8%|7%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}||7%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||7%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||7%}}}}
+{{Fishing water|zone=Silkengrass Meadowlands|part=|map=zone%3ASilkengrass|catches=
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|32%|48%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}||48%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|32%|}}
+{{Catch|{{ItemLink|Sea Glass}}|32%|}}}}
+{{Fishing water|zone=Stowaway's Step|part=|map=zone%3AStowaway|catches=
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|29%|32%}}
+{{Catch|{{ItemLink|Seaweed}}|29%|24%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|8%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|19%|8%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}||8%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||8%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||8%}}}}
+{{Fishing water|zone=Vitheo's Plane of Valor|part=|map=zone%3APlaneOfVitheo|catches=
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|16%|13%}}
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|12%|13%}}
+{{Catch|{{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (vith)|text=Strange Artifact}}|8%|9%}}
+{{Catch|{{ItemLink|Vithean Arena Fee (2)}}|4%|4%}}
+{{Catch|{{ItemLink|Vithean Arena Fee (3)}}|4%|4%}}
+{{Catch|{{ItemLink|Vithean Arena Fee (4)}}|4%|4%}}
+{{Catch|{{ItemLink|Vithean Arena Fee (5)}}|4%|4%}}
+{{Catch|{{ItemLink|A Planar Pumpkin|text=Planar Pumpkin}}|4%|}}
+{{Catch|Every other fish, each|4%|4%}}}}
+{{Fishing water|zone=Vitheo's Watch|part=|map=zone%3AVitheo|catches=
+{{Catch|{{ItemLink|Seaweed}}|24%|14%}}
+{{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}|16%|}}
+{{Catch|{{ItemLink|Seafruit}}|16%|14%}}
+{{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|8%|14%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|8%|14%}}
+{{Catch|{{ItemLink|Tattered Leather Boots}}|8%|14%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||14%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||14%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|8%|}}
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|8%|}}}}
+{{Fishing water|zone=Willowwatch Ridge|part=|map=zone%3AWillowwatch|catches=
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|24%|24%}}
+{{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|24%|24%}}
+{{Catch|{{ItemLink|A Sleepyhead|text=Sleepyhead}}|24%|24%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|24%|24%}}}}
+{{Fishing water|zone=Windwashed Pass|part=|map=zone%3AWindwashed|catches=
+{{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|19%|14%}}
+{{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|14%}}
+{{Catch|{{ItemLink|A Sleepyhead|text=Sleepyhead}}|19%|14%}}
+{{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|19%|14%}}
+{{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|19%|14%}}
+{{Catch|{{ItemLink|A Moongill|text=Moongill}}||14%}}
+{{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||14%}}}}
+</div>
+<div class="er-next">'''See also:''' [[Treasure Hunting]], [[Crafting]], [[Sivakrux]]</div>
+[[Category:Guides]]
+[[Category:Fishing]]

@@ -547,6 +547,45 @@
   color: var(--er-soft);
 }
 
+/* Waters: what bites in each, as small tables beside each other. ------------- */
+
+.er-waters {
+  columns: 19em;
+  column-gap: 1.8em;
+  margin: 0.9em 0 1.5em;
+}
+
+.er-water {
+  break-inside: avoid;
+  padding-bottom: 1.5em;
+}
+
+.er-water table {
+  width: 100%;
+  margin: 0.3em 0 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.er-water th {
+  color: var(--er-soft);
+  font-size: 0.9em;
+  font-weight: normal;
+  text-align: left;
+}
+
+.er-water :is(th, td) {
+  padding: 0.25em 0;
+  border-bottom: 1px solid var(--er-rule-soft);
+}
+
+.er-water :is(th, td):not(:first-child) {
+  width: 3.4em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The menu of a search bar looks like the fields beside it, in every browser. */
 .rd-tools select {
   appearance: none;

@@ -1,0 +1,1 @@
+<includeonly><tr><td>{{{1}}}</td><td>{{{2|}}}</td><td>{{{3|}}}</td></tr></includeonly><noinclude>One line of a {{tl|Fishing water}}: the catch, its chance by day and its chance at night. Leave a chance empty when it can't be caught then.</noinclude>

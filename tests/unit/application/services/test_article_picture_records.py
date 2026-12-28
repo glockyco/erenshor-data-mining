@@ -38,6 +38,7 @@ ARTICLES = (
     "Crafting",
     "Death",
     "Druid",
+    "Fishing",
     "History of mods",
     "Installing mods with BepInEx",
     "Installing mods with r2modman",
