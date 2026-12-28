@@ -1,0 +1,43 @@
+<templatestyles src="Reader navigation/styles.css" />
+__NOTOC__
+{{Page links|Where you find his traces|Story|His followers|back=Lore}}
+{{Lead|image=Erenshor Azynthi - The great hall.jpg|alt=The great hall on the dark side of Azynthi's Garden|text=
+'''Azynthi''' was the best pupil of [[Sivakaya]] and stole her power. His full name, Azynthi Lysenthir, is written on {{ItemLink|Awxa's Commission}}.
+
+So far, you can't meet him. You only meet those who serve him and those he has harmed.}}
+== Where you find his traces ==
+<div class="er-tiles">
+{{Tile|figure=yes|image=A Strange Hermit render.png|alt=A Strange Hermit|name=[[A Strange Hermit]]|sub=Azynthi's Garden, light side|text=Shout Azynthi's name in the garden to start {{QuestLink|Awakening Azynthi}}.}}
+{{Tile|figure=yes|image=Apostalo Ostagla render.png|alt=Apostalo Ostagla|name=[[Apostalo Ostagla]]|sub=Azynthi's Garden, dark side|text=Came to stop him and is now his prisoner. {{QuestLink|Soluna's Celestial Blade}} leads to him.}}
+{{Tile|figure=yes|image=Azynthian Corruptor render.png|alt=An Azynthian Corruptor|name=[[Azynthian Corruptor]]|sub=The four planes|text=Appears in the raid fights against the gods.}}
+</div>
+[[Azynthi's Garden]] is the island where he lived alone after his return from the north. {{QuestLink|Passage to Azynthi's Garden}} takes you there.
+
+== Story ==
+=== The pupil ===
+Sivakaya saw his talent as soon as he came to her school on [[The Duskenlight Coast]]. When he had learned everything there, he went north to look for more. {{ItemLink|Godless Amarion}} says that little is known about this journey, only that he came back quiet and changed and moved to an island east of Braxonia.
+
+The [[Reaver|Reavers]] of the north seem to have met him. In {{ItemLink|Wardens of the North}}, one of them writes about a sorcerer who came with Sivakaya's blessing. The Void gave its power too slowly for him, so he took it. The book doesn't name him.
+{{Said|1=His body remained on Erenshor, but its insides were twisted and wrong.|2=[[Wardens of the North]]}}
+=== The ritual ===
+Sivakaya had a vision of great pain coming to Erenshor and asked him for advice. He told her about a horror in the north that even a goddess couldn't stop alone, and offered to share his new power. Brax warned her. She promised to refuse, and then broke her word.
+
+They held the ritual in secret outside Braxonia. Azynthi took her power and left the darkness in her. The black monolith that rose there spread a blight, and Brax buried his own city under the [[Braxonian Desert]] to stop it.
+
+Sivakaya's priests tell it differently. {{ItemLink|Chapters of Descent, Passage 3}} calls the change a gift, "no descent from grace but an ascension".
+
+=== After the war ===
+The stonemen of [[Rockshade Hold]] hoped that he could lift their curse. [[Wishlan the Savior]] says that he and others went to the spire to find him and got no answer. {{ItemLink|The Fall of Rockshade Hold}} tells of only one who was sent.
+
+[[Ripper DeMerth]] and [[Jeremie Galyard]] noticed that the writings of the Sivakayans in [[Ripper's Keep]] don't mention Sivakaya, only Azynthi. [[Celeso the Historian]] suspects that he steers her like a puppet to command her followers.
+
+[[Eldoth Molorai]] signs orders in Azynthi's name, but also works against him. In [[Azynthi's Garden]], he shouts that he has blocked the power of that name.
+<div class="mw-collapsible mw-collapsed"><strong>What he did to the gods · Raid spoilers</strong><div class="mw-collapsible-content">
+A shard of Sivakaya in the [[Mysterious Portal]] of [[Stowaway's Step]] says that his corruption has reached Fernalla, Vitheo, Brax and Soluna too. After you free Brax in [[Brax's Plane of Elements]], he explains how it began: by hiding the darkness under Amarion, he and Sivakaya let it grow until Azynthi could use it. He hopes that Sivakaya can lead you to Azynthi if you free her.
+</div></div>
+
+== His followers ==
+* [[Faceless Necromancer|Faceless Necromancers]] and [[Vos Ashlyn]] on the dark side of the garden attack with the words "For Azynthi!"
+* The hermit turns into the [[Acolyte of Azynthi]]. When the fight starts, Azynthi's own voice calls: "Rise, my Children!!"
+* "Umbran" is their battle cry. {{ItemLink|Azynthian Scripture 1}} tells how it began, and the [[Azynthian Corruptor|Azynthian Corruptors]] still shout it.
+<div class="er-next">'''See also:''' [[Lore]], [[Sivakaya]], [[Azynthi's Garden]], [[Eldoth Molorai]]</div>

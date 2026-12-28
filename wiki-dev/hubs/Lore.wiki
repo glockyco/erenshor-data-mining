@@ -1,0 +1,172 @@
+<templatestyles src="Reader navigation/styles.css" />
+__NOTOC__
+{{Page links|The story in short|Gods and powers|The known world|Factions|Books and letters}}
+{{Lead|image=Siva-Brax School.png|alt=Statues of Sivakaya and Brax above the ruins of their school|text=
+The goddess [[Sivakaya]] and the god [[Brax, God of Elements|Brax]] made the world of '''Amarion''' together. Then [[Azynthi]], the best pupil of their school, took her power and left a darkness in its place.
+
+Brax buried his own city to stop the blight that followed. Sivakaya's soldiers now gather against [[Port Azure]].}}
+== The story in short ==
+* Sivakaya and Brax bury a darkness deep in the ground so that people can live in peace above it. They teach magic at a school on [[The Duskenlight Coast]].
+* Azynthi travels to the far north, where the Void is close, and comes back changed. Sivakaya has a vision of great pain, and he offers her the power to prevent it.
+* In a secret ritual near Braxonia, he takes her power for himself. The blight spreads from there and drives people and animals mad.
+* Brax buries Braxonia under the [[Braxonian Desert]]. Some of Sivakaya's followers leave her and found [[The Agents of The Wisp|the Wisp]] to heal her.
+* War breaks out. Brax drives Sivakaya north, but their children [[Vitheo the Tactician|Vitheo]] and [[Fernalla, Goddess of Nature|Fernalla]] die in it and become gods. Brax turns away from the world.
+* Centuries later, [[Soluna]] lands in the north. The stones thrown up by her landing destroy [[Rockshade Hold]]. She makes the first [[Paladin|Paladins]] and leaves when [[Astra, Rogue of the Stars|Astra]] comes after her.
+* Settlers from Merosavilla build Port Azure between 1552 and 1700.
+Most of this is told in {{ItemLink|Godless Amarion}} and {{ItemLink|Wardens of the North}}. For the long version, see [[History of Erenshor]].
+
+== Gods and powers ==
+<div class="er-finder">
+{{Find|figure=yes|image=An Apparition of Sivakaya render.png|link=Sivakaya|name=Sivakaya|sub=Creator of Amarion, corrupted by Azynthi}}
+{{Find|figure=yes|image=Brax, God of Elements render.png|link=Brax, God of Elements|name=Brax|sub=Creator of Amarion, god of the elements}}
+{{Find|figure=yes|image=Fernalla, Goddess of Nature render.png|link=Fernalla, Goddess of Nature|name=Fernalla|sub=Goddess of nature}}
+{{Find|figure=yes|image=Vitheo the Tactician render.png|link=Vitheo the Tactician|name=Vitheo|sub=Lord of air and sea}}
+{{Find|figure=yes|image=Soluna render.png|link=Soluna|name=Soluna|sub=Goddess of the Paladins, from the stars}}
+{{Find|figure=yes|image=Astra, Rogue of the Stars render.png|link=Astra, Rogue of the Stars|name=Astra|sub=The beast that hunts Soluna}}
+{{Find|figure=yes|image=Acolyte of Azynthi render.png|link=Azynthi|name=Azynthi|sub=The pupil who stole a goddess's power}}
+{{Find|figure=yes|image=Eldoth Molorai render.png|link=Eldoth Molorai|name=Eldoth Molorai|sub=Leader of the Molorai}}
+</div>
+== The known world ==
+<span id="Erenshor"></span>'''Erenshor''' is the continent where you play. The Paladins declared it a holy land when they found [[Soluna's Landing]]. In the far north, beyond the Twin Soldiers, only the [[Reaver|Reavers]] lived, who guarded the Void. For its places, see [[Zones]].
+
+<span id="Merosavilla"></span>'''Merosavilla''' lies across the sea. Its government paid for much of Port Azure and rules the city through [[The Azure Guard]]. [[Captain Genevieve Voldance]] comes from there.
+{{Said|1=Nice place - lots of mountains. You should visit it someday.|2=[[Captain Genevieve Voldance]] about Merosavilla}}
+[[Stowaway's Step]] is the island between the two. The ports of Erenshor are closed, so travelers are stuck there, and so are you when the game begins.
+
+== Factions ==
+* [[The Children of Sivakaya]] still fight for her.
+* [[The Agents of The Wisp]] want to give her back her former self.
+* [[Eldoth Molorai (Faction)|The Molorai]] follow Eldoth and look for old secrets in the ground.
+* [[The Torchbearers of Brax]], [[Fernalla's Children]], [[The Blades of Vitheo]] and [[The Solunarian Brotherhood]] each serve one of the other gods.
+* [[Ripper DeMerth]]'s army left Port Azure to protect the villages.
+For all of them, see [[Factions]].
+
+== Books and letters ==
+Right-click a book to read it. For a letter or a note, hold the mouse over it.
+=== Gods, Azynthi and the Wisp ===
+{| class="wikitable" style="width:100%"
+! style="width:42%" | Text !! Where to find it
+|-
+| {{ItemLink|Godless Amarion}} || [[Historian of Braxonia]] in [[Fallen Braxonia]]
+|-
+| {{ItemLink|Wardens of the North}} || [[Ancient Corpse]] and other undead in [[Soluna's Landing]]
+|-
+| {{ItemLink|Siva-Braxon Teachings (1)}}, [[Siva-Braxon Teachings (2)|2]] and [[Siva-Braxon Teachings (3)|3]] || [[Arcane Pupil]] and [[Ancient Educator]] on [[The Duskenlight Coast]]
+|-
+| {{ItemLink|Recovered Text}} || [[Molorai Archaeologist]] on [[The Duskenlight Coast]]
+|-
+| {{ItemLink|Chapters of Descent, Passage 1}} and [[Chapters of Descent, Passage 2|2]] || [[Acolyte]] and [[Prioress]] in [[Blacksalt Strand]]
+|-
+| {{ItemLink|Chapters of Descent, Passage 3}} || [[Acceptor]] in [[Blacksalt Strand]]
+|-
+| {{ItemLink|Chapters of Descent, Passage 4}} || [[Lazalith, Soldier of Sivakaya]] in [[Blacksalt Strand]]
+|-
+| {{ItemLink|Chapters of Descent, Passage 5}}, [[Chapters of Descent, Passage 6|6]], [[Chapters of Descent, Passage 7|7]] and [[Chapters of Descent, Passage 8|8]] || [[Astorim]], [[Karsith]] and other bosses in [[Jaws of Sivakaya]]
+|-
+| {{ItemLink|Azynthian Scripture 1}}, [[Azynthian Scripture 2|2]] and [[Azynthian Scripture 3|3]] || Molorai on the light side of [[Azynthi's Garden]]
+|-
+| {{ItemLink|A Lost Poem}}, three poems || [[Braxon Fanatic]] in the [[Braxonian Desert]] and [[The Blight]]
+|-
+| {{ItemLink|Braxonian Scripture}}, two parts || [[Historian of Braxonia]], [[Prince Ardant]] and [[Prince Oslind]] in [[Fallen Braxonia]]
+|-
+| {{ItemLink|Scribbles of a Mad Priest}}, two notes || [[Upha, Priest of Brax]] in the [[Braxonian Desert]] and [[Fenton the Blighted]] in [[The Blight]]
+|-
+| {{ItemLink|Custodian of the Flame}} || [[Candlekeeper]] in the [[Braxonian Desert]]
+|-
+| {{ItemLink|Aged Interrogation Note}} || [[Tortured Prisoner]] in the [[Lost Cellar]]
+|-
+| {{ItemLink|Guide of Offering}} || {{QuestLink|link=Wishlan's Hope (Quest){{!}}Wishlan's Hope}} in [[The Blight]]
+|}
+=== Sivakayans and Molorai ===
+{| class="wikitable" style="width:100%"
+! style="width:42%" | Text !! Where to find it
+|-
+| {{ItemLink|Molorai Manifesto, Pg. 1}}, [[Molorai Manifesto, Pg. 2|2]], [[Molorai Manifesto, Pg. 3|3]], [[Molorai Manifesto, Pg. 4|4]] and [[Molorai Manifesto, Pg. 5|5]] || [[Overseer Orlok]] and other Molorai in [[Old Krakengard]]
+|-
+| {{ItemLink|A Note from Eldoth}} || [[Overseer Orlok]] in [[Old Krakengard]]
+|-
+| {{ItemLink|Eldoth Writings: The Braxonian}}<br>{{ItemLink|Eldoth Writings: The Braxonian Pt 2}} || [[Molorai Archaeologist]] in the [[Braxonian Desert]]
+|-
+| {{ItemLink|Eldoth Writings: The Wisp}} || [[Overseer Refleigh]] in the [[Braxonian Desert]]
+|-
+| {{ItemLink|Eldoth Writings: The Jaws}} || [[Overseer Laseal]] on [[The Duskenlight Coast]]
+|-
+| {{ItemLink|Note from Eldoth}} || [[Darkwarden Ilyth]] in [[Vitheo's Rest]]
+|-
+| {{ItemLink|Eldoth's Journal Entry}} || [[Eldoth Molorai]] in [[Azynthi's Garden]]
+|-
+| {{ItemLink|Old Work Order}} || [[Molorai Mason]] in [[Azynthi's Garden]]
+|-
+| {{ItemLink|Sivakayan Diplomacy}} || [[Sivakayan Emissary]] in [[Azynthi's Garden]]
+|-
+| {{ItemLink|Marching Orders}} || [[Gherist Morthario]] in [[Rottenfoot]]
+|-
+| {{ItemLink|Sivakayan Intel}} || [[Sivakayan Spymaster]] in [[Ripper's Keep]]
+|-
+| {{ItemLink|Ealdred's Journal}} || [[Darkwarden Ealdred]] at [[Abyssal Lake]]
+|-
+| {{ItemLink|Awxa's Commission}} || [[Darkwarden Awxa]] at [[Abyssal Lake]]
+|-
+| {{ItemLink|Sivakayan Boat Pass}} || [[Sivakayan Devoted]] and [[Sivakayan Faithbound]] at [[Abyssal Lake]]
+|}
+=== Vitheo's tomb ===
+{| class="wikitable" style="width:100%"
+! style="width:42%" | Text !! Where to find it
+|-
+| {{ItemLink|Memory of a Guardian}} || [[The Crypt Guardian]] in [[Vitheo's Rest]]
+|-
+| {{ItemLink|Memory of Balaste}}<br>{{ItemLink|The Traitor's Hall}} || [[Balaste the Fallen]] in [[Vitheo's Rest]]
+|-
+| {{ItemLink|Memory of Elwio}}<br>{{ItemLink|Rekindling The Flame}} || [[Elwio the Traitor]] in [[Vitheo's Rest]]
+|-
+| {{ItemLink|The Recipe for Flame}} || [[Nazura the Traitor]] in [[Vitheo's Rest]]
+|-
+| {{ItemLink|Memory of Vitheo}} || [[Apparition of Vitheo]] in [[Vitheo's Rest]]
+|}
+=== Rockshade Hold and Soluna's Landing ===
+{| class="wikitable" style="width:100%"
+! style="width:42%" | Text !! Where to find it
+|-
+| {{ItemLink|The Fall of Rockshade Hold}} || Sold by [[Rory Gilmare]] in [[Port Azure]]
+|-
+| {{ItemLink|Old Journal Pg. 1}}, [[Old Journal Pg. 2|2]], [[Old Journal Pg. 3|3]] and [[Old Journal Pg. 4|4]] || [[Stoneman Obsidian]] and other stonemen in [[Rockshade Hold]]
+|-
+| {{ItemLink|Wishlan's Hope}} || [[Cinder]] in [[Rockshade Hold]]
+|-
+| {{ItemLink|Faded Journal Entry}} || [[Raval, The First Paladin]] in [[Soluna's Landing]]
+|}
+=== Settlers, bandits and adventurers ===
+{| class="wikitable" style="width:100%"
+! style="width:42%" | Text !! Where to find it
+|-
+| {{ItemLink|The Birth of Port Azure}}<br>{{ItemLink|Strange Beasts of Erenshor}} || Sold by [[Rory Gilmare]] in [[Port Azure]]
+|-
+| {{ItemLink|Kio's Leave Order}} || [[Corporal Slate]] in [[Stowaway's Step]]
+|-
+| {{ItemLink|Torn Note}} || [[Ghost of Wyland Sercher]] in [[Island Tomb]]
+|-
+| {{ItemLink|Samuel's Note (Item)|text=Samuel's Note}} || [[Samuel Thatcher]] in [[Hidden Hills]]
+|-
+| {{ItemLink|Mavik Easton's Note}} || [[Mavik Estonia]] in [[Silkengrass Meadowlands]]
+|-
+| {{ItemLink|Notes of a Hermit}} || {{QuestLink|A Hermit's Request}} in [[Fernalla's Revival Plains]]
+|-
+| {{ItemLink|The Mathers Note}} || [[The Corpse of Brice Mathers]] in [[Blacksalt Strand]]
+|-
+| {{ItemLink|Note to Liam}} || [[Bassalt Vallano]] in [[Faerie's Brake]]
+|-
+| {{ItemLink|Autmis' Note}} || [[Autmis the Lost]] in [[Willowwatch Ridge]]
+|-
+| {{ItemLink|Priel Note}}, two letters || [[Chazza Priel]] in [[Windwashed Pass]] and [[Tiallia Priel]] in [[Malaroth's Nesting Grounds]]
+|-
+| {{ItemLink|Savannah's Musings}} || [[Savannah Priel (Character)|Savannah Priel]] in [[Prielian Cascade]]
+|-
+| {{ItemLink|The Malaroth Process}} || [[Priel Malarist]] in [[Prielian Cascade]]
+|-
+| Pages 1 to 7 of a treasure hunter's journal<br>{{ItemLink|A Treasure Hunter's Journal}} || {{QuestLink|The Lost Soul}}
+|-
+| {{ItemLink|Pirate Musings}} || [[Ghostly Captain]] in [[Glowmere Grotto]]
+|-
+| Bellwain's letters and notes || {{QuestLink|The Mystery of Bellwain Island}}
+|}
+<div class="er-next">'''See also:''' [[History of Erenshor]], [[Factions]], [[Quests]], [[Zones]]</div>

@@ -53,7 +53,7 @@
 <div><div class="ew-symbol">[[File:Small Engraved Compass icon.png|100px|link=|alt=]]</div><div><h3>Travel</h3>[[Teleportation]] · [[Wishing Well]] · [[Shivering Step Walkthrough|Shivering Step walkthrough]]</div></div>
 <div><div class="ew-symbol">[[File:Rune of Elements icon.png|100px|link=|alt=]]</div><div><h3>Mechanics</h3>[[Haste]] · [[Resonance]] · [[Shrine of Blessings]]</div></div>
 <div><div class="ew-symbol">[[File:Watcher's Lens icon.png|100px|link=|alt=]]</div><div><h3>Secrets</h3>[[Watcher's Lens]] · [[The Mystery of Bellwain Island]]</div></div>
-<div><div class="ew-symbol">[[File:A Guide To Songwriting icon.png|100px|link=|alt=]]</div><div><h3>Reference</h3>[[Lore|History of Erenshor]] · [[Achievements]] · [[Server Admin Panel|Server admin panel]]</div></div>
+<div><div class="ew-symbol">[[File:A Guide To Songwriting icon.png|100px|link=|alt=]]</div><div><h3>Reference</h3>[[Lore]] · [[Achievements]] · [[Server Admin Panel|Server admin panel]]</div></div>
 </div>
 <div class="ew-head"><h2>Major updates</h2>[https://store.steampowered.com/news/app/2382520 All updates]</div>
 {{Major update
