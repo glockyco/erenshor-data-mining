@@ -114,7 +114,9 @@ internal static class StageActions
         slot.OnPointerUp(click);
         slot.OnPointerExit(click);
         yield return new WaitForSecondsRealtime(0.5f);
-        if (slot.MyItem != null && slot.MyItem.ItemName == itemName)
+        // An item that a player can use again stays in the bags, so its cast shows that it worked.
+        bool casting = GameData.PlayerControl.Myself.MySpells.isCasting();
+        if (slot.MyItem != null && slot.MyItem.ItemName == itemName && !casting)
             throw new StageException($"Using {itemName} did nothing.");
     }
 
@@ -137,8 +139,8 @@ internal static class StageActions
     }
 
     /// <summary>
-    /// Put the runes of the planes into their places on the planning table of the Reliquary Hall and
-    /// build the plan, as its button does.
+    /// Put runes into their places on the planning table of the Reliquary Hall and build the plan, as
+    /// its button does. Each plane has its own place. The other runes fill the six shared ones.
     /// </summary>
     public static IEnumerator OpenPortals(string[] runes)
     {
@@ -147,6 +149,9 @@ internal static class StageActions
             throw new StageException(
                 "There is no planning table. Finish Claiming the Reliquary, then travel to the hall."
             );
+        var shared = new Queue<ItemIcon>(
+            new[] { plan.Rune1, plan.Rune2, plan.Rune3, plan.Rune4, plan.Rune5, plan.Rune6 }
+        );
         foreach (string name in runes)
         {
             var rune = Named(name);
@@ -157,7 +162,8 @@ internal static class StageActions
                 "12094245" => plan.PlanarBrax,
                 "96186750" => plan.PlanarVith,
                 "25900083" => plan.PlanarSol,
-                _ => throw new StageException($"{name} opens no plane."),
+                _ when plan.LiveTable.GetPortalObj(rune.Id) != null => shared.Dequeue(),
+                _ => throw new StageException($"{name} opens no portal."),
             };
             slot.MyItem = rune;
         }

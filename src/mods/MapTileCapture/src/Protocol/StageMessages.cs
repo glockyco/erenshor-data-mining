@@ -192,8 +192,7 @@ public sealed class StageStep
             s.Items.Length is > 0 and <= 5 ? null : "song names 1 to 5 notes or chords.",
         ["fight"] = _ => null,
         ["hold"] = s => Named(s.Who, "hold", "a person"),
-        ["portals"] = s =>
-            s.Items.Length is > 0 and <= 4 ? null : "portals names 1 to 4 runes of the planes.",
+        ["portals"] = s => s.Items.Length is > 0 and <= 10 ? null : "portals names 1 to 10 runes.",
         ["finish"] = s => Named(s.Quest, "finish", "a quest"),
         ["treasure"] = s => Point(s.At, "treasure"),
         ["dig"] = _ => null,

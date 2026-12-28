@@ -49,7 +49,7 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `greet`, `say`, `give`, `accept`, `use` | `who`, `text`, `item` | Talks, types in the chat, opens the trade window with an item, clicks Give Items, right-clicks an item. |
 | `open`, `click`, `select`, `close` | `window`, `text`, `item` | Opens a window, clicks a button by its label, selects a spell in the spellbook, closes all windows. |
 | `finish` | `quest` | Completes a quest that the pictures don't show, for people who appear after it. |
-| `portals` | `items` | Puts runes of the planes on the planning table of the Reliquary Hall, so that their portals open. Use it after `finish` with `Claiming the Reliquary` and `travel` to `Reliquary`. |
+| `portals` | `items` | Puts runes, of the planes or of a zone, on the planning table of the Reliquary Hall, so that their portals open. Use it after `finish` with `Claiming the Reliquary` and `travel` to `Reliquary`. |
 | `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
 | `carry` | `items`, `count` | Puts items and an amount of gold into the bags. |
 | `smith` | `items` | Opens the smithing window at a forge within reach and fills in a mold, a fuel and the materials from the bags, in this order. |
