@@ -49,7 +49,8 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 
 ## 6. Finish what is started
 
-- `wiki deploy` in a full dry run reports 13 pages that people write but `content-lifecycle.json` doesn't list, such as *Enemy mechanics* and *Glowmere Grotto*. Record them, so that the dry run fails only for a real finding.
+- `wiki deploy` in a full dry run reported 13 pages that people write but `content-lifecycle.json` didn't list. Seven are recorded now. Record the rest, so that the dry run fails only for a real finding.
+- About 140 old uploads are on no page. Ask their uploaders before deleting them.
 - [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
 - [make-article-pictures-reproducible](../../openspec/changes/make-article-pictures-reproducible/tasks.md): the check on an external display.
 - Yarren Mathers and his eight book pages are written and wait for a review.
@@ -91,10 +92,6 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *Masks* | Merge into *Cosmetic Items*. |
 | *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
 | *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
-| *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
-| *A Rottenfoot Tribalist*, *Shivering Crypt Key*, *Pyre of the Cleansed*, *Pocket Rift*, *Summoned: Pocket Rift* | Their names are not in the game files either. Find out whether they were renamed or removed, then redirect them or mark them as removed. |
-| *Felthir Jumbers*, *Nightmarian Rake*, *Joan Jetty*, *Bronzed Solunian Bracer*, *Bronzed Solunian Greaves*, *Bronzed Solunian Plate*, *Solunian Armguard*, *Shivering Belt Lantern* | They are in the game files, but not in the clean database. Find out whether players can meet or get them. The last one is called Shivering Belt Lamp in the game. |
-| The six receptacle pages, *Bazxzoth*, *Fernalla's Guardian Golem* | No page links to them and players never see them. Delete them with their records in `content-lifecycle.json`, if generation allows it. |
 | *Category:Lore Items* | It holds only some of the texts that *Lore* lists. Fill it from game data or remove it. |
 | *Gear*, Steam Deck and controllers | Create. |
 

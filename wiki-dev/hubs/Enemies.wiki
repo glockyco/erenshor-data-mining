@@ -16,4 +16,4 @@ A blue glow can mean extra loot. See the [[Loot#Global drops|global drops]] and 
 <span id="Levels_1–5"></span><span id="Levels_6–10"></span><span id="Levels_11–15"></span><span id="Levels_16–20"></span><span id="Levels_21–25"></span><span id="Levels_26–30"></span><span id="Levels_31–35"></span><span id="Levels_36–37"></span><span id="Levels_1–5_2"></span><span id="Levels_6–10_2"></span><span id="Levels_11-15"></span><span id="Levels_16–20_2"></span><span id="Levels_21-25"></span><span id="Levels_26–30_2"></span><span id="Levels_31–35_2"></span><span id="Levels_36–40"></span><span id="Levels_40–45"></span>
 {{#invoke:Erenshor/People|render|enemy}}
 </div>
-The [[Ancient Demon]], [[Ancient Horror]] and [[Ancient Skeleton]] have no confirmed spawn location. Older records also include [[A Rottenfoot Tribalist]] and [[Molorai Militia Archmage]].
+The [[Ancient Demon]], [[Ancient Horror]] and [[Ancient Skeleton]] guard [[Treasure Hunting|lost treasures]].

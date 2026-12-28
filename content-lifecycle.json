@@ -252,24 +252,6 @@
       "patch_notes_url": null,
       "source": "No scene, prefab, asset, or spawn table refers to the prefab, and a scan of the live game found no reference to it. The game places Sentinel in The Blight instead, which differs only in name, health, and attack damage. Simulated-player chat says that ancient sentinel is in The Blight and names it as the source of Blight Crystals and Ancient Pottery Shard."
     },
-    "Bazxzoth": {
-      "stable_key": "character:baxzxoth",
-      "state": "unused",
-      "thing": "character",
-      "update": null,
-      "date": null,
-      "patch_notes_url": null,
-      "source": "No scene, prefab, asset, or spawn table refers to the prefab, and a scan of the live game found no reference to it. Its knowledge-base entry has no zone and no loot, so chat names it only when a player asks for it."
-    },
-    "Fernalla's Guardian Golem": {
-      "stable_key": "character:fernallagolem",
-      "state": "unused",
-      "thing": "character",
-      "update": null,
-      "date": null,
-      "patch_notes_url": null,
-      "source": "No scene, prefab, asset, or spawn table refers to the prefab, and a scan of the live game found no reference to it. Its knowledge-base entry has no zone and no loot, so chat names it only when a player asks for it."
-    },
     "Holy Corpse": {
       "stable_key": "character:holy corpse",
       "state": "unused",
@@ -297,59 +279,32 @@
       "patch_notes_url": null,
       "source": "No scene, prefab, asset, or spawn table refers to the prefab, and a scan of the live game found no reference to it. No spell summons it. Simulated-player chat says that summoned elder dryad is in Duskenlight."
     },
-    "Hidden Hills Receptacle": {
-      "stable_key": "character:receptacle-hidden:reliquary:291.14:1.06:328.61",
-      "state": "unused",
+    "Captured Malaroth": {
+      "stable_key": null,
+      "state": "removed",
       "thing": "character",
       "update": null,
       "date": null,
       "patch_notes_url": null,
-      "source": "The Reliquary scene places it inactive, and no component of the scene and no game script turns it on. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, it stayed inactive."
+      "source": "An editor's screenshot shows it in a pen in the game in 2024. The name is in no asset, scene or knowledge entry of build 27574246."
     },
-    "Ripparian Receptacle": {
-      "stable_key": "character:receptacle-ripper:reliquary:258.39:1.06:328.61",
-      "state": "unused",
+    "Lesser Aetherialist": {
+      "stable_key": null,
+      "state": "removed",
       "thing": "character",
       "update": null,
       "date": null,
       "patch_notes_url": null,
-      "source": "The Reliquary scene places it inactive, and no component of the scene and no game script turns it on. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, it stayed inactive."
+      "source": "An editor's screenshot shows it in Silkengrass Meadowlands in January 2024. The name is in no asset, scene or knowledge entry of build 27574246."
     },
-    "Braxonian Receptacle": {
-      "stable_key": "character:receptacle-sand:reliquary:291.14:1.06:367.86",
-      "state": "unused",
+    "A Rottenfoot Tribalist": {
+      "stable_key": null,
+      "state": "removed",
       "thing": "character",
       "update": null,
       "date": null,
       "patch_notes_url": null,
-      "source": "The Reliquary scene places it inactive, and no component of the scene and no game script turns it on. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, it stayed inactive."
-    },
-    "Silkengrass Receptacle": {
-      "stable_key": "character:receptacle-silken:reliquary:291.14:1.06:348.36",
-      "state": "unused",
-      "thing": "character",
-      "update": null,
-      "date": null,
-      "patch_notes_url": null,
-      "source": "The Reliquary scene places it inactive, and no component of the scene and no game script turns it on. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, it stayed inactive."
-    },
-    "Solunarian Receptacle": {
-      "stable_key": "character:receptacle-soluna:reliquary:258.39:1.06:367.86",
-      "state": "unused",
-      "thing": "character",
-      "update": null,
-      "date": null,
-      "patch_notes_url": null,
-      "source": "The Reliquary scene places it inactive, and no component of the scene and no game script turns it on. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, it stayed inactive."
-    },
-    "Windwashed Receptacle": {
-      "stable_key": "character:receptacle-wind:reliquary:258.39:1.06:348.36",
-      "state": "unused",
-      "thing": "character",
-      "update": null,
-      "date": null,
-      "patch_notes_url": null,
-      "source": "The Reliquary scene places it inactive, and no component of the scene and no game script turns it on. In game on 2026-10-06, with all six runes in the planning table and the planning desk built, it stayed inactive."
+      "source": "An editor's screenshot shows it in Fernalla's Revival Plains in 2023. The name is in no asset, scene or knowledge entry of build 27574246, and the Rottenfoot Warrior and Witchdoctor have its level and drops now."
     }
   },
   "renames": {
@@ -358,30 +313,10 @@
       "current_title": "Faerie Drone",
       "source": "Erenshor 0.8 renames the character to Faerie Drone. The article moved there with its history, and the old title redirects."
     },
-    "Lifeflame Brazier": {
-      "stable_key": "character:sm_prop_brazier_01:vitheosend:246.80:0.52:101.17",
-      "current_title": "Life Flame Brazier",
-      "source": "Erenshor 0.8 renames the character to Life Flame Brazier. The article moved there with its history, and the old title redirects."
-    },
-    "Creeping Waistband": {
-      "stable_key": "item:belt - 44 - creeping waistband",
-      "current_title": "Observer's Waistband",
-      "source": "Erenshor 0.8 renames the item to Observer's Waistband and moves its resource key from level 42 to 44 with the same item ID. The article moved there with its history, and the old title redirects."
-    },
-    "Skill Book: Reckless Stance": {
-      "stable_key": "item:skillbook - stance - reckless",
-      "current_title": "Skill Book: Reckless Strike",
-      "source": "Current clean DB maps the same stable item key to Skill Book: Reckless Strike. The old wiki page remains at Skill Book: Reckless Stance."
-    },
-    "Aura: Falling Shadow": {
-      "stable_key": "spell:aura - reaver 1",
-      "current_title": "Aura: Rising Shadows I",
-      "source": "Current clean DB maps the same spell key to Aura: Rising Shadows I."
-    },
-    "Aura: Looming Void": {
-      "stable_key": "spell:aura - reaver 2",
-      "current_title": "Aura: Rising Shadows II",
-      "source": "Current clean DB maps the same spell key to Aura: Rising Shadows II."
+    "An Angry Spirit": {
+      "stable_key": "character:ghostly figure:shiveringstep:701.36:24.78:439.97",
+      "current_title": "Enterprising Spirit",
+      "source": "A player's page of 2024-10-12, with a screenshot, documented An Angry Spirit <Treasure Merchant> as a vendor in Shivering Step. NPC.cs builds that subtitle from the vendor description Treasure. The same Shivering Step vendor is now Enterprising Spirit. The prefab Character_Ghost_01 (1), a hostile ghost with the old name, has no reference in any asset and no spawn path."
     },
     "Aura: End of Life": {
       "stable_key": "spell:aura - reaver 3",
@@ -393,25 +328,110 @@
       "current_title": "Aura: Rising Shadows IV",
       "source": "Current clean DB maps the same spell key to Aura: Rising Shadows IV."
     },
-    "Rune of Brax": {
-      "stable_key": "item:gen - raid rune of brax",
-      "current_title": "Rune of Elements",
-      "source": "Current clean DB maps the same item key to Rune of Elements."
+    "Aura: Falling Shadow": {
+      "stable_key": "spell:aura - reaver 1",
+      "current_title": "Aura: Rising Shadows I",
+      "source": "Current clean DB maps the same spell key to Aura: Rising Shadows I."
     },
-    "An Angry Spirit": {
-      "stable_key": "character:ghostly figure:shiveringstep:701.36:24.78:439.97",
-      "current_title": "Enterprising Spirit",
-      "source": "A player's page of 2024-10-12, with a screenshot, documented An Angry Spirit <Treasure Merchant> as a vendor in Shivering Step. NPC.cs builds that subtitle from the vendor description Treasure. The same Shivering Step vendor is now Enterprising Spirit. The prefab Character_Ghost_01 (1), a hostile ghost with the old name, has no reference in any asset and no spawn path."
+    "Aura: Looming Void": {
+      "stable_key": "spell:aura - reaver 2",
+      "current_title": "Aura: Rising Shadows II",
+      "source": "Current clean DB maps the same spell key to Aura: Rising Shadows II."
+    },
+    "Bronzed Solunian Bracer": {
+      "stable_key": "item:wrist - 8 - bronzed solunian bracer",
+      "current_title": "Bronzed Solunarian Bracer",
+      "source": "The item asset WRIST - 8 - Bronzed Solunian Bracer now has the name Bronzed Solunarian Bracer."
+    },
+    "Bronzed Solunian Greaves": {
+      "stable_key": "item:leg - 8 - bronzed solunian greaves",
+      "current_title": "Bronzed Solunarian Greaves",
+      "source": "The item asset LEG - 8 - Bronzed Solunian Greaves now has the name Bronzed Solunarian Greaves."
+    },
+    "Bronzed Solunian Plate": {
+      "stable_key": "item:chest - 10 - bronzed solunian plate",
+      "current_title": "Bronzed Solunarian Plate",
+      "source": "The item asset CHEST - 10 - Bronzed Solunian Plate now has the name Bronzed Solunarian Plate."
+    },
+    "Cecil Threbb": {
+      "stable_key": "character:cecil threbb",
+      "current_title": "Torin Much",
+      "source": "The July 23, 2026 patch renamed the map turn-in NPC Cecil Threbb to Torin Much (https://steamcommunity.com/games/2382520/announcements/detail/686386184730968750). The prefab Cecil Threbb now carries the NPC name Torin Much. The live page Cecil Threbb already redirects to Torin Much. Simulated-player chat still says that cecil threbb is in Stowaway's Step, from its entry for the prefab Wally Waldorf, which kept the old name."
+    },
+    "Creeping Waistband": {
+      "stable_key": "item:belt - 44 - creeping waistband",
+      "current_title": "Observer's Waistband",
+      "source": "Erenshor 0.8 renames the item to Observer's Waistband and moves its resource key from level 42 to 44 with the same item ID. The article moved there with its history, and the old title redirects."
     },
     "Dream Invader": {
       "stable_key": "character:dream invader:fernallaportal:343.45:0.52:405.94",
       "current_title": "Invader of Dreams",
       "source": "The level-8 prefab Dream Invader has no reference in any asset and no spawn path. Its scene copy in Fernalla's Portal keeps the object name Dream Invader, is named Invader of Dreams at level 24, and has the same loot. Simulated-player chat uses the name dream invader for The Fernallan Portal and for seven of those drops."
     },
-    "Cecil Threbb": {
-      "stable_key": "character:cecil threbb",
-      "current_title": "Torin Much",
-      "source": "The July 23, 2026 patch renamed the map turn-in NPC Cecil Threbb to Torin Much (https://steamcommunity.com/games/2382520/announcements/detail/686386184730968750). The prefab Cecil Threbb now carries the NPC name Torin Much. The live page Cecil Threbb already redirects to Torin Much. Simulated-player chat still says that cecil threbb is in Stowaway's Step, from its entry for the prefab Wally Waldorf, which kept the old name."
+    "Felthir Jumbers": {
+      "stable_key": "character:felthir jumbers:saltedstrand:310.72:93.30:332.15",
+      "current_title": "Felthir Bumbers",
+      "source": "The object Felthir Jumbers in Blacksalt Strand now has the name Felthir Bumbers at the same position."
+    },
+    "Lifeflame Brazier": {
+      "stable_key": "character:sm_prop_brazier_01:vitheosend:246.80:0.52:101.17",
+      "current_title": "Life Flame Brazier",
+      "source": "Erenshor 0.8 renames the character to Life Flame Brazier. The article moved there with its history, and the old title redirects."
+    },
+    "Molorai Militia Archmage": {
+      "stable_key": "character:molorai archmage",
+      "current_title": "Molorai Archmage",
+      "source": "Same level, zone and drops. Only Molorai Archmage is in the current game."
+    },
+    "Nightmarian Rake": {
+      "stable_key": "character:aquilamar rake",
+      "current_title": "Aquilamar Rake",
+      "source": "The Nightmarian Rake prefab now shows the name Aquilamar Rake."
+    },
+    "Pocket Rift": {
+      "stable_key": "spell:none - summon butler",
+      "current_title": "Access Bank",
+      "source": "The old article gave spell ID 31392792, which has the name Access Bank in the current game."
+    },
+    "Pyre of the Cleansed": {
+      "stable_key": "item:aura - brax 5",
+      "current_title": "Cleansing Incineration",
+      "source": "Both items give Aura: Presence of Brax V, and only Cleansing Incineration is in the current game."
+    },
+    "Rune of Brax": {
+      "stable_key": "item:gen - raid rune of brax",
+      "current_title": "Rune of Elements",
+      "source": "Current clean DB maps the same item key to Rune of Elements."
+    },
+    "Shivering Belt Lantern": {
+      "stable_key": "item:gen - shivering belt lamp",
+      "current_title": "Shivering Belt Lamp",
+      "source": "The old article gives item ID 21863322, which is the Shivering Belt Lamp."
+    },
+    "Shivering Crypt Key": {
+      "stable_key": "item:key - crypt key",
+      "current_title": "Shivering Key (Halloween Event)",
+      "source": "The Crypt Keeper drops this key. Its item asset is still named KEY - Crypt Key."
+    },
+    "Skill Book: Reckless Stance": {
+      "stable_key": "item:skillbook - stance - reckless",
+      "current_title": "Skill Book: Reckless Strike",
+      "source": "Current clean DB maps the same stable item key to Skill Book: Reckless Strike. The old wiki page remains at Skill Book: Reckless Stance."
+    },
+    "Solunian Armguard": {
+      "stable_key": "item:arm - 10 - solunian armguard",
+      "current_title": "Solunarian Armguard",
+      "source": "The item asset ARM - 10 - Solunian Armguard now has the name Solunarian Armguard."
+    },
+    "Summoned: Pocket Rift": {
+      "stable_key": "character:a rift (1):reliquary:280.41:1.44:363.26",
+      "current_title": "Summoned: Pocket Bank",
+      "source": "The Pocket Rift spell, now Access Bank, summoned this rift. Summoned: Pocket Bank replaces it."
+    },
+    "Venom Soaked Cuff": {
+      "stable_key": "item:wrist - 11 - salt soaked cuff",
+      "current_title": "Salt Soaked Cuff",
+      "source": "The old article gives item ID 15022290, which is the Salt Soaked Cuff in the current game."
     }
   },
   "splits": {
@@ -493,6 +513,9 @@
     "Blue items": {
       "source": "Redirect from a word that players search for to Item Quality."
     },
+    "Breena Carpenter": {
+      "source": "Character page in the profile layout. Editors own its text, and its templates show the game facts."
+    },
     "Buffs": {
       "source": "Redirect from a word that players search for to Status Effects."
     },
@@ -571,6 +594,9 @@
     "Difficulty": {
       "source": "Redirect from a word that players search for to Server Admin Panel."
     },
+    "Enemy mechanics": {
+      "source": "Guide article written from the game code. Editors own its text."
+    },
     "Experience": {
       "source": "Redirect from a word that players search for to Leveling."
     },
@@ -579,6 +605,12 @@
     },
     "Gear": {
       "source": "Redirect from a word that players search for to Recommended Gear."
+    },
+    "Global drops": {
+      "source": "Redirect from a word that players search for to Loot."
+    },
+    "Glowmere Grotto": {
+      "source": "Zone article. Editors own its text, and its templates show the game facts."
     },
     "Group": {
       "source": "Redirect from a word that players search for to Simulated Players."
@@ -600,6 +632,9 @@
     },
     "Installing mods with r2modman": {
       "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
+    },
+    "Joan Jetty": {
+      "source": "Character page in the profile layout. Editors own its text, and its templates show the game facts."
     },
     "Journeyman: Shards to Stones": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
@@ -654,6 +689,9 @@
     },
     "Picnic Lunch": {
       "source": "The game's name for the Bellwain Island oven turn-in. The wiki keeps that quest on The Mystery of Bellwain Island, and this title redirects there."
+    },
+    "Plane of the Willow": {
+      "source": "Zone article. Editors own its text, and its templates show the game facts."
     },
     "Portals": {
       "source": "Redirect from a word that players search for to Teleportation."
@@ -726,6 +764,9 @@
     },
     "Stand, Angel!": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Summoned: Pocket Vendor": {
+      "source": "Character page in the profile layout. Editors own its text, and its templates show the game facts."
     },
     "Ta'Dah's Shadows": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
