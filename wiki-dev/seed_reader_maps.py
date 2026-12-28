@@ -19,9 +19,8 @@ def map_files() -> dict[str, Path]:
     maps = json.loads((ROOT / "hubs/maps.json").read_text())
     textures = ROOT.parent / "variants/main/unity/ExportedProject/Assets/Texture2D"
     sources = {f"Erenshor {key} map.png": textures / (source + ".png") for key, source in maps.items()}
-    gallery = ROOT.parent / "src/maps/static/maps"
-    for path in sorted(gallery.glob("*.jpg")):
-        sources[f"Erenshor {path.stem} overview.jpg"] = path
+    # Zone photograph shows the overhead view of Detention, which has no photograph.
+    sources["Erenshor Detention overview.jpg"] = ROOT.parent / "src/maps/static/maps/Detention.jpg"
     return sources
 
 

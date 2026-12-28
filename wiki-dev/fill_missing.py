@@ -10,7 +10,7 @@ from pathlib import Path
 
 from mirror_audit import LOCAL
 from mirror_live import CONTAINER, LIVE_API, _get, _json_get, repo_managed_titles
-from preview_hubs import FILES, PASSAGES, REDIRECTS, ROOT
+from preview_hubs import FILES, PASSAGES, ROOT
 
 
 def missing(names):
@@ -20,7 +20,7 @@ def missing(names):
 
 
 def import_missing(report):
-    protected = repo_managed_titles(ROOT) | FILES.keys() | PASSAGES.keys() | REDIRECTS.keys()
+    protected = repo_managed_titles(ROOT) | FILES.keys() | PASSAGES.keys()
     titles = sorted(
         t
         for t, row in report.items()

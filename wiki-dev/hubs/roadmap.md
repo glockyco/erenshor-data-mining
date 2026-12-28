@@ -91,9 +91,11 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *Masks* | Merge into *Cosmetic Items*. |
 | *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
 | *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
-| *Docks*, *Wickliff* | Merge into *Stowaway's Step*. |
 | *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
-| *Template testing* | Delete. |
+| *A Rottenfoot Tribalist*, *Shivering Crypt Key*, *Pyre of the Cleansed*, *Pocket Rift*, *Summoned: Pocket Rift* | Their names are not in the game files either. Find out whether they were renamed or removed, then redirect them or mark them as removed. |
+| *Felthir Jumbers*, *Nightmarian Rake*, *Joan Jetty*, *Bronzed Solunian Bracer*, *Bronzed Solunian Greaves*, *Bronzed Solunian Plate*, *Solunian Armguard*, *Shivering Belt Lantern* | They are in the game files, but not in the clean database. Find out whether players can meet or get them. The last one is called Shivering Belt Lamp in the game. |
+| The six receptacle pages, *Bazxzoth*, *Fernalla's Guardian Golem* | No page links to them and players never see them. Delete them with their records in `content-lifecycle.json`, if generation allows it. |
+| *Category:Lore Items* | It holds only some of the texts that *Lore* lists. Fill it from game data or remove it. |
 | *Gear*, Steam Deck and controllers | Create. |
 
 ## Keep it current

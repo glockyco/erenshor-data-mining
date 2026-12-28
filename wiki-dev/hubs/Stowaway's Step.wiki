@@ -5,7 +5,7 @@ __NOTOC__
 |community={{Community map|file=Stowaways Step.jpg|title=Community island map|detail=Follow the roads from the pier through the village to the cliffs.}}
 |scene=Stowaway
 |alt=The lighthouse and docks at dusk
-|summary='''Stowaway's Step''' is the island where new players arrive aboard a cargo ship. Above the [[Docks|docks]], a road climbs past the gate to '''[[Wickliff]]''', a village full of people who meant to be somewhere else.
+|summary='''Stowaway's Step''' is the island where new players arrive aboard a cargo ship. Above the docks, a road climbs past the gate to '''Wickliff''', a village full of people who meant to be somewhere else.
 |context=In the office beside the pier, [[Controller Wendyl]] registers new arrivals and refuses them passage to the mainland. As he sees it, Erenshor has enough trouble without adventurers waking whatever sleeps in its dungeons.
 |quote=Stowaway's Step is home now. Like it or not.
 |speaker=[[Timothy Allorn]]
@@ -21,7 +21,7 @@ __NOTOC__
 <div class="zone-shots zg-island">
 <div id="Village">[[File:Erenshor Stowaway - Village.jpg|480px|alt=The village paths around the garden plots and well.]]<div>
 <div class="zg-name">'''Wickliff'''<small>{{Coords|character:timothy allorn:stowaway:545.20:72.09:442.80}}</small></div>
-<p>Pink smoke above [[Wickliff]] tells [[Jan Yarrow]] that the ritual has begun again. Figures emerge from the forest and set the stones alight. They say nothing, even when the guards confront them. [[Timothy Allorn]] has seen them on the path to the [[Island Tomb]].</p>
+<p>Pink smoke above Wickliff tells [[Jan Yarrow]] that the ritual has begun again. Figures emerge from the forest and set the stones alight. They say nothing, even when the guards confront them. [[Timothy Allorn]] has seen them on the path to the [[Island Tomb]].</p>
 </div></div>
 <div id="Coastal_ruins">[[File:Erenshor Stowaway - Coastal ruins.jpg|480px|alt=Open stone arches on a ledge overlooking the sea.]]<div>
 <div class="zg-name">'''Coastal ruins'''<small>{{Coords|character:aragath swellsteer}}</small></div>

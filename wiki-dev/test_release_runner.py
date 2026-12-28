@@ -81,7 +81,6 @@ class RolloutTests(unittest.TestCase):
     def test_components_precede_live_consumers(self):
         edges = [
             ("Module:Erenshor/Icon", "Module:Erenshor/Link"),
-            ("Module:Erenshor/Link", "Module:Erenshor/Atlas"),
             ("Module:Erenshor/QuestList", "Template:Quest areas"),
             ("Template:Zone photograph", "Template:Quest areas"),
             ("Template:Quest areas", "Template:Zone overview"),

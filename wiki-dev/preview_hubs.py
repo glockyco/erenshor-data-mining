@@ -31,17 +31,6 @@ EXPLORER = "Module:Erenshor/Data/ExplorerIndex"
 # Only replace reviewed prose on articles with generated infoboxes and dialogue.
 # A changed passage needs a fresh editorial review, even before snapshotting.
 PASSAGES = json.loads((HUBS / "passages.json").read_text())
-REDIRECTS = {
-    title: title.split("/")[0]
-    for title in (
-        "NPCs/Directory",
-        "Enemies/Directory",
-        "Zones/Atlas",
-        "Zones/Reference",
-        "Zones/Explorer",
-        "Quests/Journal",
-    )
-}
 FILES = {
     "Module:Erenshor/Standing": WIKI / "modules" / "Erenshor" / "Standing.lua",
     "Template:Faction standing": HUBS / "Faction standing.wiki",
@@ -112,7 +101,6 @@ FILES = {
     "Quests": HUBS / "Quests.wiki",
     "Classes": HUBS / "Classes.wiki",
     "MediaWiki:Gadget-hub-filters.js": WIKI / "gadgets/hub-filters.js",
-    "Module:Erenshor/Atlas": WIKI / "modules/Erenshor/Atlas.lua",
     "Template:Player hubs/styles.css": HUBS / "Player hubs.css",
     "Zones": HUBS / "Zones.wiki",
     "Module:Erenshor/Armory": WIKI / "modules/Erenshor/Armory.lua",
@@ -251,7 +239,7 @@ def run(
     pilot: dict[str, Path] | None = None,
     previous: list[Path] | None = None,
 ) -> None:
-    titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, *REDIRECTS, DEFINITION]
+    titles = [EXPLORER, LANDMARKS, standing.DATA, *FILES, *sorted(standing.ARTICLES), *PASSAGES, DEFINITION]
     if factions:
         if characters or pilot is not None:
             raise ValueError("Choose one preview scope")
@@ -335,8 +323,6 @@ def run(
                 if not old or len(matches) != 1 or old.count(matches[0]) != 1 or after in old:
                     raise ValueError(f"Review the current passage on {title} before preparing a preview")
                 new = old.replace(matches[0], after)
-            elif title in REDIRECTS:
-                new = f"#REDIRECT [[{REDIRECTS[title]}]]"
             elif title == EXPLORER:
                 with DatabaseConnection(ROOT / "variants/main/erenshor-main.sqlite", read_only=True) as db:
                     new = explorer_data(ZoneRepository(db))
