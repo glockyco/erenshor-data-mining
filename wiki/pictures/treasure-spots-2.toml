@@ -1,0 +1,663 @@
+# The places of the treasure spots, part 2 of 2. The bearings show what a player can recognize there.
+pages = ["Treasure Hunting"]
+
+[character]
+name = "Hunter"
+class = "Paladin"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Diamondine Mace",
+    "Diamondine Shield",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+[[step]]
+do = "travel"
+scene = "Soluna"
+at = [342.0, 106.4, 567.6]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "wait"
+seconds = 8
+
+[[step]]
+do = "treasure"
+at = [342.04, 104.41, 563.59]
+
+[[step]]
+do = "stand"
+at = [342.04, 104.41, 563.59]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Soluna - Treasure spot 1.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Soluna" }
+
+[[step]]
+do = "treasure"
+at = [364.74, 100.47, 289.50]
+
+[[step]]
+do = "stand"
+at = [364.74, 100.47, 289.50]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Soluna - Treasure spot 2.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Soluna" }
+
+[[step]]
+do = "treasure"
+at = [446.53, 131.34, 878.17]
+
+[[step]]
+do = "stand"
+at = [446.53, 131.34, 878.17]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Soluna - Treasure spot 3.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Soluna" }
+
+[[step]]
+do = "treasure"
+at = [619.98, 112.42, 645.43]
+
+[[step]]
+do = "stand"
+at = [619.98, 112.42, 645.43]
+distance = 9
+bearing = 90
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Soluna - Treasure spot 4.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Soluna" }
+
+[[step]]
+do = "treasure"
+at = [715.91, 100.13, 406.83]
+
+[[step]]
+do = "stand"
+at = [715.91, 100.13, 406.83]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Soluna - Treasure spot 5.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Soluna" }
+
+[[step]]
+do = "travel"
+scene = "Loomingwood"
+at = [196.3, 57.2, 490.2]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "wait"
+seconds = 8
+
+[[step]]
+do = "treasure"
+at = [196.27, 55.16, 486.22]
+
+[[step]]
+do = "stand"
+at = [196.27, 55.16, 486.22]
+distance = 9
+bearing = 270
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 1.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "treasure"
+at = [473.93, 47.42, 722.46]
+
+[[step]]
+do = "stand"
+at = [473.93, 47.42, 722.46]
+distance = 9
+bearing = 270
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 2.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "treasure"
+at = [492.62, 35.17, 484.19]
+
+[[step]]
+do = "stand"
+at = [492.62, 35.17, 484.19]
+distance = 9
+bearing = 90
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 3.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "treasure"
+at = [659.55, 26.19, 269.77]
+
+[[step]]
+do = "stand"
+at = [659.55, 26.19, 269.77]
+distance = 9
+bearing = 90
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 4.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "treasure"
+at = [688.99, 46.21, 478.68]
+
+[[step]]
+do = "stand"
+at = [688.99, 46.21, 478.68]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 5.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "treasure"
+at = [690.54, 59.06, 647.38]
+
+[[step]]
+do = "stand"
+at = [690.54, 59.06, 647.38]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 6.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "treasure"
+at = [862.65, 26.15, 366.72]
+
+[[step]]
+do = "stand"
+at = [862.65, 26.15, 366.72]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Loomingwood - Treasure spot 7.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.65
+expect = { scene = "Loomingwood" }
+
+[[step]]
+do = "travel"
+scene = "Braxonian"
+at = [246.6, 49.2, 1065.5]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "wait"
+seconds = 8
+
+[[step]]
+do = "treasure"
+at = [246.62, 47.18, 1061.50]
+
+[[step]]
+do = "stand"
+at = [246.62, 47.18, 1061.50]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 1.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "treasure"
+at = [339.92, 25.58, 432.71]
+
+[[step]]
+do = "stand"
+at = [339.92, 25.58, 432.71]
+distance = 9
+bearing = 270
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 2.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "treasure"
+at = [446.82, 29.44, 348.43]
+
+[[step]]
+do = "stand"
+at = [446.82, 29.44, 348.43]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 3.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "treasure"
+at = [470.21, 27.30, 746.14]
+
+[[step]]
+do = "stand"
+at = [470.21, 27.30, 746.14]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 4.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "treasure"
+at = [505.21, 45.63, 1012.55]
+
+[[step]]
+do = "stand"
+at = [505.21, 45.63, 1012.55]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 5.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "treasure"
+at = [543.81, 47.20, 972.07]
+
+[[step]]
+do = "stand"
+at = [543.81, 47.20, 972.07]
+distance = 9
+bearing = 90
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 6.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "treasure"
+at = [668.09, 21.76, 493.85]
+
+[[step]]
+do = "stand"
+at = [668.09, 21.76, 493.85]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Braxonian - Treasure spot 7.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "travel"
+scene = "Blight"
+at = [248.1, 59.5, 895.2]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "wait"
+seconds = 8
+
+[[step]]
+do = "treasure"
+at = [248.11, 57.46, 891.15]
+
+[[step]]
+do = "stand"
+at = [248.11, 57.46, 891.15]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 1.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
+
+[[step]]
+do = "treasure"
+at = [430.01, 36.77, 635.91]
+
+[[step]]
+do = "stand"
+at = [430.01, 36.77, 635.91]
+distance = 9
+bearing = 270
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 2.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
+
+[[step]]
+do = "treasure"
+at = [477.56, 42.30, 343.43]
+
+[[step]]
+do = "stand"
+at = [477.56, 42.30, 343.43]
+distance = 9
+bearing = 90
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 3.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
+
+[[step]]
+do = "treasure"
+at = [532.60, 35.34, 779.64]
+
+[[step]]
+do = "stand"
+at = [532.60, 35.34, 779.64]
+distance = 9
+bearing = 0
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 4.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
+
+[[step]]
+do = "treasure"
+at = [629.14, 52.19, 344.38]
+
+[[step]]
+do = "stand"
+at = [629.14, 52.19, 344.38]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 5.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
+
+[[step]]
+do = "treasure"
+at = [684.80, 44.05, 577.46]
+
+[[step]]
+do = "stand"
+at = [684.80, 44.05, 577.46]
+distance = 9
+bearing = 180
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 6.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
+
+[[step]]
+do = "treasure"
+at = [858.04, 53.06, 481.33]
+
+[[step]]
+do = "stand"
+at = [858.04, 53.06, 481.33]
+distance = 9
+bearing = 90
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "picture"
+file = "Erenshor Blight - Treasure spot 7.png"
+camera = { forward = -5, side = 2, up = 3.6, look_forward = 9, look_up = 1.4, fov = 58 }
+alone = true
+brighten = 0.5
+expect = { scene = "Blight" }
