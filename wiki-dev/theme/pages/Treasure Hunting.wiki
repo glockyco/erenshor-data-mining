@@ -19,17 +19,18 @@ The chance for a piece is 2.5% per kill and 5% per catch. When you use a {{ItemL
 {{Note|kind=warning|tag=You can lose the treasure|If you log out or right-click another map, the treasure is gone, and so is the map you used. Once you've dug up the chest, you also lose it if you leave the zone or respawn.}}
 If you leave the zone or respawn ''before'' you dig, you can come back. The treasure is then at a new random spot in the same zone.
 == Win the fight ==
-The guardians don't attack until someone comes near them, so you don't have to fight all of them at once:
-* Walk away from the chest with your party until the first or the last number of your position has changed by about 40. Click '''Guard''' in the [[Simulated Players#Fight together|Group Commands]], so that they stay there.
-* Go back alone, hit the chest and run to your party. You have five seconds, which is enough.
-* [[Ancient Demon|Ancient Demons]] notice you first, from a distance of about 25. Lure them to your party.
-* Then pull the [[Ancient Skeleton|Ancient Skeletons]] and [[Ancient Horror|Ancient Horrors]]. They wait at the chest until you are close. Horrors often come together.
-* Do the same for every wave.
-If it's still too much, bring one or two [[Arcanist|Arcanists]] to put some of them to sleep. Don't charm a guardian, because you can't open the chest while it lives.
+The guardians stay at the chest until someone comes close, so you can pull them to your party in small groups. Kill each group before you pull the next one.
+<div class="er-steps">
+{{Step|image=Treasure Hunting guard.png|alt=A party of five in a meadow, and the Group Commands with Guard marked|text=Run away from the chest with your party for about five seconds and click '''Guard'''. Go back alone, hit the chest and return to your party.|see=The guardians appear after five seconds. You find Guard in the [[Simulated Players#Fight together|Group Commands]].}}
+{{Step|image=Treasure Hunting demons.png|alt=Three Ancient Demons side by side|text=Walk toward the chest until the '''[[Ancient Demon|Ancient Demons]]''' notice you, and run back to your party.|see=They see you from far away, and all demons come together.}}
+{{Step|image=Treasure Hunting skeleton.png|alt=An Ancient Skeleton|text=Hit an '''[[Ancient Skeleton]]''' from a distance, with a spell, a wand or a bow.|see=Only skeletons close to it come along. Don't walk up to it, or the horrors attack you.}}
+{{Step|image=Treasure Hunting horrors.png|alt=Three Ancient Horrors, black spiders|text=Hit an '''[[Ancient Horror]]''' last.|see=The horrors and skeletons near it come along, so kill the skeletons first.}}
+</div>
+Do this for every wave. A wave doesn't always have all three kinds.
 
-If you die, don't respawn right away. If someone in your party survives the fight, you get back up and the chest is still there.
-
-In [[The Blight]], the [[Blight Wyrm]] (level 40) patrols the zone. Check where it is before you hit the chest, or bring {{ItemLink|Wyrm's Bane}}, which kills it instantly. [[Elysia Thistlewick]] in [[Port Azure]] and [[Phoebe Thistlewick]] in [[Ripper's Keep]] sell it.
+If it's still too much, bring one or two [[Arcanist|Arcanists]] to put some of them to sleep. Don't charm a guardian. You can't open the chest while any guardian is alive.
+{{Note|tag=If you die|Don't respawn right away. If someone in your party survives the fight, you get back up and the chest is still there.}}
+{{Note|kind=warning|tag=The Blight|The [[Blight Wyrm]] (level 40) patrols the zone. Check where it is before you hit the chest, or bring {{ItemLink|Wyrm's Bane}}, which kills it instantly. [[Elysia Thistlewick]] in [[Port Azure]] and [[Phoebe Thistlewick]] in [[Ripper's Keep]] sell it.}}
 == Treasure spots ==
 The zone is random. The higher your level when you read the map, the more zones are possible:
 * Every level: [[#Hidden_Hills|Hidden Hills]], [[#Faerie's_Brake|Faerie's Brake]], [[#Fernalla's_Revival_Plains|Fernalla's Revival Plains]]

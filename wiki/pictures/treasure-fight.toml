@@ -1,0 +1,132 @@
+# The fight section of Treasure Hunting: the party stays behind on Guard, then each kind of guardian
+# at the chest. The recipe treasure-hunting has the pictures of the hunt itself.
+pages = ["Treasure Hunting"]
+
+[character]
+name = "Hunter"
+class = "Paladin"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 30
+
+[[step]]
+do = "wear"
+items = [
+    "Diamondine Mace",
+    "Diamondine Shield",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+[[step]]
+do = "travel"
+scene = "Duskenlight"
+at = [619, 61, 603]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "invite"
+who = "Reaver"
+forward = 0.4
+side = -2.2
+
+[[step]]
+do = "invite"
+who = "Druid"
+forward = 0.2
+side = -1.1
+
+[[step]]
+do = "invite"
+who = "Arcanist"
+forward = 0.2
+side = 1.1
+
+[[step]]
+do = "invite"
+who = "Windblade"
+forward = 0.4
+side = 2.2
+
+# The effects of interrupted spells fade.
+[[step]]
+do = "wait"
+seconds = 5
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting guard.png"
+camera = { forward = 6, side = -0.6, up = 1.7, look_forward = 0, look_up = 1.75, fov = 46 }
+windows = [{ name = "group commands", at = [0.03, 0.04] }]
+interface_scale = 3
+marks = ["button:Guard"]
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "treasure"
+at = [617.94, 60.16, 609.23]
+
+[[step]]
+do = "stand"
+at = [617.94, 60.16, 609.23]
+distance = 3.6
+bearing = 0
+
+[[step]]
+do = "dig"
+
+[[step]]
+do = "guardians"
+items = ["Ancient Demon", "Ancient Demon", "Ancient Demon"]
+distance = 5
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting demons.png"
+camera = { forward = 0.6, side = 0, up = 2.3, look_forward = 8.6, look_up = 2.1, fov = 56 }
+alone = true
+names = ["Ancient Demon"]
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "guardians"
+items = ["Ancient Skeleton"]
+distance = 4
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting skeleton.png"
+camera = { forward = 0.6, side = 1.5, up = 2.2, look_forward = 7.6, look_up = 2.6, fov = 56 }
+alone = true
+names = ["Ancient Skeleton"]
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "guardians"
+items = ["Ancient Horror", "Ancient Horror", "Ancient Horror"]
+distance = 5
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting horrors.png"
+camera = { forward = 0.6, side = 0, up = 2.5, look_forward = 8.6, look_up = 1.0, fov = 54 }
+alone = true
+names = ["Ancient Horror"]
+expect = { scene = "Duskenlight", level = 30 }
