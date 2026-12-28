@@ -280,6 +280,55 @@
     "sha256": "437c30fb84ac0ce888d1b82f8faad0b79f8180c242f117b21c5ae1caec82bdc4"
   },
   {
+    "file": "Erenshor Blight - Treasure spot 1.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "d760bcc56612cb10107d324c2efeba64f0aec99f5692fd3fc66bc824d8771fc3",
+    "game_build": "27574246",
+    "sha256": "bcec57bdb8434f6e43b3bca2a1c2f8513d0bb78b5c3ece30bfad8f7c6d4f2d8a"
+  },
+  {
+    "file": "Erenshor Blight - Treasure spot 2.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "1165f19988059e73353c6fb57ed90f9fe2f376f668d80c314decd153097217f1",
+    "game_build": "27574246",
+    "sha256": "b9505e0126cf3043b707114b735c941a3601e5b8ab46dfc257b6285c18d6a609"
+  },
+  {
+    "file": "Erenshor Blight - Treasure spot 3.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "8e2e30075f035cbed0c056fbb7f18b6234018046ff1408da2bfe6dee6918ae68",
+    "game_build": "27574246",
+    "sha256": "b657d8ed3690718aea0b836d786a6e748c66e890f4f8e15d867b7bbd182259bb"
+  },
+  {
+    "file": "Erenshor Blight - Treasure spot 4.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "43aef69911ba338dc4e581971eca4efce8185d7807c5b7d3df4f0acaf4ee6ee8",
+    "game_build": "27574246",
+    "sha256": "b0cfca3d5f9b6f33574e62c8db11701f85f0c8ad12501f8379a5379fcc5426fd"
+  },
+  {
+    "file": "Erenshor Blight - Treasure spot 5.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "56a813a3633aab6d2afb63cb868212d1dfde0267aa9856ed7200b75d72523dd6",
+    "game_build": "27574246",
+    "sha256": "0fd6297e3c0290371071b2b1c2b238384d57b384802c7eddc9d814d4e08636f4"
+  },
+  {
+    "file": "Erenshor Blight - Treasure spot 6.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "71edcd17d367169b1e3d86aa7f5e32c51e5cf4ea94518a296cd32378b7c92bf8",
+    "game_build": "27574246",
+    "sha256": "f572848d36681d4a257a0678ec56b504b7d2eced449716d8ed88a1f025019bb3"
+  },
+  {
+    "file": "Erenshor Blight - Treasure spot 7.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "fe5d26e9da21d2a84c896def613818ed416c56706a02bad3fe2ad075580f86d4",
+    "game_build": "27574246",
+    "sha256": "69ca738ea0f32386a7ea7f429d74f5015a2e3f5805534c62aadbe7d8826492d8"
+  },
+  {
     "file": "Erenshor BloomingSepulcher - Under the willow.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "8f7d95b64bea9ee56bc80eab20073a4a23f141b43da2950f6fc7f6e059f4a3f5",
@@ -292,6 +341,48 @@
     "steps_sha256": "b1521fef3d302534dcd85734cd35880cce6d9d43e8d588059f68edfb7e770cfd",
     "game_build": "27574246",
     "sha256": "f2977e76f41eff5958f57638c7bf9fc184210459bbb7829421520fe0e1460350"
+  },
+  {
+    "file": "Erenshor Brake - Treasure spot 1.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "4fc7ca4f12a2e2c235dbe324ce280a1b916d74c0af839956d73396a1ff0f629a",
+    "game_build": "27574246",
+    "sha256": "bba6301e515f1dcb5e79b5bb875f3e159528a931c7f33cd38ae6913d525fd4e0"
+  },
+  {
+    "file": "Erenshor Brake - Treasure spot 2.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "6fb4536e210130e1ca78d42c4877166160c4cafe5296e89d891228af9078c32a",
+    "game_build": "27574246",
+    "sha256": "1bd162dbe1104490519ec067238f3eb25efd22323df3c02f85f518c74130fcd9"
+  },
+  {
+    "file": "Erenshor Brake - Treasure spot 3.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "0ab29f0002429406c3b89d19f88e0740ba59c3928f699e04a841af972551c4f7",
+    "game_build": "27574246",
+    "sha256": "d4fff0892efe23b4c86eaeb43750e68a6697e8663905ad637ec397bcd3abfd99"
+  },
+  {
+    "file": "Erenshor Brake - Treasure spot 4.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "203b94ec2ccfd474ca9dbc2823c8f0659b19b96f33b29fbc29138df1806ea95b",
+    "game_build": "27574246",
+    "sha256": "d5bb56b3280b0a12bbbf073043f0938edaf83603bf5e06a9304b1f6ace6de285"
+  },
+  {
+    "file": "Erenshor Brake - Treasure spot 5.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "fea323b8f8e241b0d7d08844d7135fcc9cdd2e7a5b79a3b2adf279bd0854ffc5",
+    "game_build": "27574246",
+    "sha256": "8c7938cf4a46f750904168ea75ca7e9ec536d842b130eca587a1f6cfbfe256a6"
+  },
+  {
+    "file": "Erenshor Brake - Treasure spot 6.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "ca125d0e80b9f71d1c0319359c6b366604896ffd03d09f9848c6fc1c8dc73679",
+    "game_build": "27574246",
+    "sha256": "71cb843c0164b05ce1b9771e8f2f5d49c3bfeaa4c7f72e623b91642f07939151"
   },
   {
     "file": "Erenshor Braxonia - The hall.jpg",
@@ -315,6 +406,55 @@
     "sha256": "b9a62b8e3de24c832b6eed0b692b76e5dda78c7f3cac4a9d829e805d0929a61b"
   },
   {
+    "file": "Erenshor Braxonian - Treasure spot 1.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "0fbbe007d2e53ee8c487f5b1445f059ec87e8589d67764933fff6124f3523be5",
+    "game_build": "27574246",
+    "sha256": "366618de1589e4d871197b5bb212b646e6f3f00eb6e3bf73126aacba33e25a0a"
+  },
+  {
+    "file": "Erenshor Braxonian - Treasure spot 2.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "d94fa972f136448da046e13788b2a7ec95cc1cc65d7a8bc0071cd4ac8a305c36",
+    "game_build": "27574246",
+    "sha256": "d698e2a21f709059cd18eab19f7d9c0ffd184ffb69689eae2ef35334d1c617b7"
+  },
+  {
+    "file": "Erenshor Braxonian - Treasure spot 3.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "6e933273c97982169ffd5b7b5daa6876bbc3d8bd437738181223c3c76f1ed56f",
+    "game_build": "27574246",
+    "sha256": "49e46e19851978287358e011f4d1e6003ef8cb577fde3eb84ee07e085e7e2bbb"
+  },
+  {
+    "file": "Erenshor Braxonian - Treasure spot 4.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "72e54c8dd588de000471dbd45863b00d20e79dcc94d500f1415051a6bae90a80",
+    "game_build": "27574246",
+    "sha256": "6299886f7328319b9c00b6847eba7e3fbfac9cd509b4ffff9ee50208ea6bb3e8"
+  },
+  {
+    "file": "Erenshor Braxonian - Treasure spot 5.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "2a8f67c6619081084550d656c00c300770b61dc3dfe0f22149ece5f06963c681",
+    "game_build": "27574246",
+    "sha256": "b800368e8eddc6b09c87777b4e4a0b7fec3d4336a50b058098ec7c414d63a3d7"
+  },
+  {
+    "file": "Erenshor Braxonian - Treasure spot 6.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "8f700a3203d02227c261485d03a90f8e875002d45888ee1747e5b039f6c97284",
+    "game_build": "27574246",
+    "sha256": "af2b087c02cd37faef7831feb3718bc78119092e2e09252eb2ed59e0b28e2951"
+  },
+  {
+    "file": "Erenshor Braxonian - Treasure spot 7.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "857b093710d180a18bc7ed0218316d0ad24839ece930d5163e0b4a53ef9a1630",
+    "game_build": "27574246",
+    "sha256": "907ca2a80f73ef81bf69d35e0397c42c1857bbc5fbbb0511d04c5e456563fd71"
+  },
+  {
     "file": "Erenshor DuskenPortal - Portal light.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "3758c92452908736da826cb76f7136007ed8103247f958e4ce428b1891574e68",
@@ -336,6 +476,48 @@
     "sha256": "aa0d07361afa93a67942365af410fa93a291a2de0176ce8c6332272852d99391"
   },
   {
+    "file": "Erenshor Duskenlight - Treasure spot 1.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "72d92314e52cd73a3a36bdea437175b24cea67dcaf211d2dabf2fc65757dc649",
+    "game_build": "27574246",
+    "sha256": "ff0379131962b11037d31f7e6cc1ebae75cc3a0777e1f6310c1b45080e152181"
+  },
+  {
+    "file": "Erenshor Duskenlight - Treasure spot 2.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "2c7130c773ae5b9d17b66816f25f89db2308fc786f913a0b41e75a3460e93916",
+    "game_build": "27574246",
+    "sha256": "e912b4fc40414ac5a694be555a999fad300c08a8d419f25e3be89f6f85aa8882"
+  },
+  {
+    "file": "Erenshor Duskenlight - Treasure spot 3.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "164df3043b4a86837bc8a5a7c9160f62e31554c689fc4905016349e8a750ab2b",
+    "game_build": "27574246",
+    "sha256": "ea395933fc071e7ca4f30b6de8c89cad9ed243c73623ae041b347fed0c9f9a35"
+  },
+  {
+    "file": "Erenshor Duskenlight - Treasure spot 4.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "482cb97a9af0da7ffca5d42f47f39ef6f6bb4a87d4b481bc40b44e4f4ccb4a79",
+    "game_build": "27574246",
+    "sha256": "f0b05f0a66f73c09fa2e8782c108aa41537487332e5941166dfb1e1ef64d68d1"
+  },
+  {
+    "file": "Erenshor Duskenlight - Treasure spot 5.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "787959e11970b92d109d3180f91ab777f6a45364cea0237dde59d7638d43969e",
+    "game_build": "27574246",
+    "sha256": "86934b725187901412a8c64f704b648d9967c271c4d2eb863b24949cd4daa9cd"
+  },
+  {
+    "file": "Erenshor Duskenlight - Treasure spot 6.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "9fe7972453e25d847e2d1f384040748100d4999bc69c7963c6ca1687d72eb646",
+    "game_build": "27574246",
+    "sha256": "b888d507bb7cc9611239cacfc714499e851d61dceb45204e2682ea697bb49385"
+  },
+  {
     "file": "Erenshor Elderstone - Mushroom cavern.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "7b4aaf5f40e321e2211741a81fa6fde4d8ad1ec60ca7afaace6c8b2b137220d7",
@@ -350,11 +532,95 @@
     "sha256": "18b3fe415178616239f9ce51f4da5fb22228a7f9a6befd76e146cfbd1f9b96c0"
   },
   {
+    "file": "Erenshor FernallaField - Treasure spot 1.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "f1d19cbabd03664370dec5fb6b033c378850417fd8cd1b3b3af5d12a4c66f522",
+    "game_build": "27574246",
+    "sha256": "8f2f07c5ec16d3ba6b8d7fb04714aeeb90d0345dc96b15cee9efc7a998300187"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 2.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "5a2a2b112b51c71b175a0b5bec94d19103970fdcdf6b025d33043da6d4ccba9a",
+    "game_build": "27574246",
+    "sha256": "49a958f9d7be25190944c27b878642b062e8370eb2d19da43db932a280f9e110"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 3.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "0d8604ef224230b8b83694ceedb46b2140f889581c42c2c748625ea53b147f84",
+    "game_build": "27574246",
+    "sha256": "ccc530c38d3f623f2ef2c0f7ceab2a14de6087f11c742102765a5f9a55468dfd"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 4.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "03852054a6519cfa4494859e579e5b5121e8d0eac1eb8011861165a03ad07f06",
+    "game_build": "27574246",
+    "sha256": "74dae817e8ea814044f810efa2a6e39c1ad9a5229197b4a88b88fcced14bdecb"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 5.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "6f382b730936cd576cc797d4b74bb552a0306da7ca764df5888b986a008a4744",
+    "game_build": "27574246",
+    "sha256": "d18285dad2cdf66287a982970970c32a692f0666871826c32af46b6b0dd1b97b"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 6.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "83662014d79522b911757ba8a213ec1799f49d1dd0c3a0250df5ea3b33cc57e6",
+    "game_build": "27574246",
+    "sha256": "6a00f59e1e4dae72cb2209061cdddcd80f349465b711efa8d9af6221aa2fb4c2"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 7.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "5291de5b0e255cd9d4986cc9371a00e73e7ca1ede55ea033e07ef54730fee174",
+    "game_build": "27574246",
+    "sha256": "baf48eb20f9b78c2d6e2ee35d08f97cfdbe82443991ca345ee7d555dea68b8c8"
+  },
+  {
+    "file": "Erenshor FernallaField - Treasure spot 8.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "5275078e01824153eccfdbf96f5fb49e4a6488309a7b1acab80643db1ebb2abd",
+    "game_build": "27574246",
+    "sha256": "e9e511814c0996720ce997f86166df145f22dad29db1d207801bc1d37132c70c"
+  },
+  {
     "file": "Erenshor FernallaPortal - Portal light.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "3a59acde8c98db4b0ea116c9f1b7f6fbddc903ebba18f6bce9537ef4b0c8b9dd",
     "game_build": "27574246",
     "sha256": "811769d0c1a969c73eebbc64659d4d8f40c59f64c4779fc887fd1d4061f2a054"
+  },
+  {
+    "file": "Erenshor Hidden - Treasure spot 1.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "1d4b302b1418bc51ec8410d9ba9b1fd3b4c0c72c1d93574218e8a751633ade15",
+    "game_build": "27574246",
+    "sha256": "733f03bb550ed2f06c2ca21198c36b48e7da83c9a21ab165713dceb732f3d918"
+  },
+  {
+    "file": "Erenshor Hidden - Treasure spot 2.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "5f89c0dbd2edc4da104d3bfb454689e2ff8885812a1468d7438a74cadbd27723",
+    "game_build": "27574246",
+    "sha256": "bdf024d178379a5123fe3dacdd1d3b43b509b689a1032547baa8bf6be7fffef3"
+  },
+  {
+    "file": "Erenshor Hidden - Treasure spot 3.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "bdc44bba5e6a7fdb760896ba48755f9df87406f0fa7274fd73a0734829cee796",
+    "game_build": "27574246",
+    "sha256": "d8aa88e3c03bf38c4c61feac77bfd79fbc3c3771030971aff70b324b48caf7c2"
+  },
+  {
+    "file": "Erenshor Hidden - Treasure spot 4.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "aea62498504541dbd8d32908ec64bcbb93b1aaab61c883f65e4a38cf38dddb3b",
+    "game_build": "27574246",
+    "sha256": "b565d34fd9592db0f325718cadbe7b016b9fe7a6356c5abf773da7420d0a3d04"
   },
   {
     "file": "Erenshor Jaws - Sableheart's hall.jpg",
@@ -376,6 +642,55 @@
     "steps_sha256": "3112ebe421ca771276ff65381382bae7854f298b098825e8c9c146e1491a883d",
     "game_build": "27574246",
     "sha256": "f666d4c388fc3437d312045284a008275b9d95e32e8373db9bc7dde80b96dfa5"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 1.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "f7924e5fb002599ad131f373c1cfdfb8a742365d531365f2e5f2a7194eb9cd91",
+    "game_build": "27574246",
+    "sha256": "1be9a7311cead7000416fe316e6fc25da5a5f3f84c44f6387f81b1281d1fd263"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 2.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "c5127704b86053f6cdcff60f17e63f4ebefbe0e80965613637ec02b2232e9f25",
+    "game_build": "27574246",
+    "sha256": "c117bdcb9d667518f79661fcd2fc6868e0875f7e62908b6d2e38162b4120c475"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 3.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "2a182daa8e39c6c4c4ccd4586dbe21b911ce78da6158f6edb88cdc25688e388e",
+    "game_build": "27574246",
+    "sha256": "ed2c0682550a81a6c76edbb095e27e37b975cfdaac8071e4b864ccc85d6fb1f9"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 4.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "17d4fbbfeba7bd7fcd288c2856dc202d2ed22de600a501eed85a99632fcc52ee",
+    "game_build": "27574246",
+    "sha256": "bd0d192c35e10123fca3af7054fa89ba2f0cd898522228b577bbd67fdbc16fa7"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 5.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "172c07047c286e4901ba5034172aa312ae0aa15f7ed0e04e8523d43b5e564c88",
+    "game_build": "27574246",
+    "sha256": "a2509d29808c55bea6e67bc7f4e399651c2d9814cf1d4d1282aaeac598b6576d"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 6.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "97c6fe2af061418d8188b27ea2cd19c5026e906572132f8d456cbd09990afda0",
+    "game_build": "27574246",
+    "sha256": "b46f28727e555ec594bcbe78dad0cf5dea16b5aa32d9a3a230335c44ebbb4a08"
+  },
+  {
+    "file": "Erenshor Loomingwood - Treasure spot 7.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "f9f9dbeb2e8fa2f9b2424be686469540696e7834ca3b8e761d9c2de812a4f1fd",
+    "game_build": "27574246",
+    "sha256": "7c7c2ad984855a34a28a09275e505ee6a1220fa905e141c8771947cc15d99c36"
   },
   {
     "file": "Erenshor Loomingwood - Wardhaven.jpg",
@@ -504,11 +819,88 @@
     "sha256": "75d5c93ff3f7e3f9ef35841109f1d4a85c755f471f1b0ecc6258aa8ca67249fb"
   },
   {
+    "file": "Erenshor Silkengrass - Treasure spot 1.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "0a4652fc635a5b929bc33b87bb38ae0c8d2b97b6398fc5883ae313c1f2c380e9",
+    "game_build": "27574246",
+    "sha256": "653c140b54c796e3ef3bb4a6da60beeed5f2211ecbaff81a27e1793316fa31bb"
+  },
+  {
+    "file": "Erenshor Silkengrass - Treasure spot 2.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "22a70c6513ee02873293e5c9d3b20d3bd17484db1d9212e425376d11b36c1973",
+    "game_build": "27574246",
+    "sha256": "d95f7a15561b2fcf843439a6bdd7082f5939c2aef81b33e08c910d3f857bad62"
+  },
+  {
+    "file": "Erenshor Silkengrass - Treasure spot 3.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "823d6f2140e47e488b4545d0b5b537753fc2f36b3aa43aa91a321a4d85d39feb",
+    "game_build": "27574246",
+    "sha256": "d738a1cebb12214c5dbbb731dfa82d3bf3fd11f982c0787a54ae450b6c838810"
+  },
+  {
+    "file": "Erenshor Silkengrass - Treasure spot 4.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "f092e7f473ee07a81d80f6a379021cf04421a1b548a86fbb7b50521a7a0b9355",
+    "game_build": "27574246",
+    "sha256": "0e64c09a507e4e97ec90357146e01711b60507cfa2df10e63a9a656ec86ac3d2"
+  },
+  {
+    "file": "Erenshor Silkengrass - Treasure spot 5.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "95daf71037b9ba18283f4a1a68352123215c3e0be2fb3f8e05487a435d1a9a79",
+    "game_build": "27574246",
+    "sha256": "a6d1442c278eb50e8fb7ce3a7783a2955517103ae18f292322061c63cce6fc17"
+  },
+  {
+    "file": "Erenshor Silkengrass - Treasure spot 6.png",
+    "recipe": "treasure-spots-1",
+    "steps_sha256": "0c4e6d20fb85c030036f661cf4c225008b74129b7162fab9d75b4a0ced5e6c69",
+    "game_build": "27574246",
+    "sha256": "15d40f940e60f2c67047555d478f2df988434b8f58621f0ce32da4438126516c"
+  },
+  {
     "file": "Erenshor Soluna - The crater.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "47b535ecc1048a1e189c1c7d3125427d253d0dc53059e785de4f386ef76a3437",
     "game_build": "27574246",
     "sha256": "12edc7ae42c89377261a12f6352fb8ec3cc4de3eeac3773abc05c68e90c4a381"
+  },
+  {
+    "file": "Erenshor Soluna - Treasure spot 1.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "fdc405fc7821d3a64af0c9a963743df38a05be0e5e2fb1aed23b2fdde0d73d92",
+    "game_build": "27574246",
+    "sha256": "84e4ed7ab5299f63de2e169b8eeb3a842e9c7f8f89ac6d53fbcc2c8c8e8ebdf4"
+  },
+  {
+    "file": "Erenshor Soluna - Treasure spot 2.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "9b33f654388356e13261a75bd08aba5407af0a8d413fa70501e9b927ba94d708",
+    "game_build": "27574246",
+    "sha256": "8c40e8ab7a5f35902ad39c6c6855f5802089e50ced28bba3cbb8f7329e5ddd8e"
+  },
+  {
+    "file": "Erenshor Soluna - Treasure spot 3.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "82e2d61a66256f422202315f852ca2fb1a216c00aa2e82ec4e9af11824854563",
+    "game_build": "27574246",
+    "sha256": "7615045c1b97c24db165b401b5232e4efa092633a95d57857de8e219e9be4dd6"
+  },
+  {
+    "file": "Erenshor Soluna - Treasure spot 4.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "598cda45eaa08e50780d0e7eb2d5c8bcc24c50ad8c2004d84baaeb6bff30cc08",
+    "game_build": "27574246",
+    "sha256": "016b5c6b53c2b41f91d28f0951144df78649a10a27125b971e5b83a161315b07"
+  },
+  {
+    "file": "Erenshor Soluna - Treasure spot 5.png",
+    "recipe": "treasure-spots-2",
+    "steps_sha256": "d9a7bd4080a58cd02185f26b10b2cfc9aa56aa5f3c404dd56813ed2fb5768933",
+    "game_build": "27574246",
+    "sha256": "9d16eec9e4745f541c7dee581e0a4181a2d8a98acc5c18b5e320f288b7509d78"
   },
   {
     "file": "Erenshor Stowaway - Kio's lighthouse.jpg",
@@ -775,6 +1167,76 @@
     "steps_sha256": "8f9469538216e86ece2fc87e0724725e6505c04e34edc7136f57c08357b1cf58",
     "game_build": "27574246",
     "sha256": "930c72f57e3cc0c074361da00d68615a3b78655e7ec0d99c7ba7d512d653881b"
+  },
+  {
+    "file": "Treasure Hunting Torin.png",
+    "recipe": "treasure-hunting",
+    "steps_sha256": "481eb857f73b5c12b8b31c57944fd2f7d8affeb451b4884c45404d73e3646591",
+    "game_build": "27574246",
+    "sha256": "96cc83959038e4cdcb67c52e5f462ea07e5d01ab0cd8ad0cf7734059a2e122e4"
+  },
+  {
+    "file": "Treasure Hunting ambush.png",
+    "recipe": "treasure-hunting",
+    "steps_sha256": "b996530ccedcea95417262b3a27b3e356f6786efc0e4c997c3bccd717b87481b",
+    "game_build": "27574246",
+    "sha256": "25c6d6dee64b0beae7c0d9b42e4750535d56e0efd5fa8d5a012d410e07014811"
+  },
+  {
+    "file": "Treasure Hunting chest.png",
+    "recipe": "treasure-hunting",
+    "steps_sha256": "744afdf7143dceed1f8e0160e79c397c198e4819158160f240e06972fbad9cc1",
+    "game_build": "27574246",
+    "sha256": "047ae536ceaa27789f5b3b83181b0636315be88f8ebffddecdc1c4e87ae7bb6f"
+  },
+  {
+    "file": "Treasure Hunting coordinates.png",
+    "recipe": "treasure-hunting",
+    "steps_sha256": "c19d747513ebca23130fd4568a0dcfca9950545eaf5ab48a837cdd67fb6265ed",
+    "game_build": "27574246",
+    "sha256": "1ef78c44aa5523fa992967991aa7d5074913b1251cdfb8c17deb41844505276a"
+  },
+  {
+    "file": "Treasure Hunting demons.png",
+    "recipe": "treasure-fight",
+    "steps_sha256": "ac585b2a7a974a07d07dfd5f6fb87b6045c5d696244917099b0ad01f34f5cf7e",
+    "game_build": "27574246",
+    "sha256": "11104ad898f77b441acabe4102f28f6c5341f7f3d653c8aa0107f880df4b711c"
+  },
+  {
+    "file": "Treasure Hunting guard.png",
+    "recipe": "treasure-fight",
+    "steps_sha256": "4e3bf050fb06bb5f1abb41346037d8a97939da6e4e7b3076f9511931b2dd0aca",
+    "game_build": "27574246",
+    "sha256": "cd385ffd9b666b9c4af0617597811f07346de02eeb085f3c0f790a6df9e8084f"
+  },
+  {
+    "file": "Treasure Hunting guardians.png",
+    "recipe": "treasure-hunting",
+    "steps_sha256": "ed58405dfca3e7aa828316ff6984c19b52d8f93557abe59a073c2d3be8daa331",
+    "game_build": "27574246",
+    "sha256": "1164ad6fdac72d37764cdfd12798afd10abb9faa9ba51a95cc77cfe8734b1f4a"
+  },
+  {
+    "file": "Treasure Hunting horrors.png",
+    "recipe": "treasure-fight",
+    "steps_sha256": "c6ee92a2d046125dddd491db4d8db57f0ea8621e4a7d9461b7d4cb7f7201fd0b",
+    "game_build": "27574246",
+    "sha256": "e47f4f711217490a9e14bfb3ba325708ab26ce49385b1318dc62e87b6fe4f4d2"
+  },
+  {
+    "file": "Treasure Hunting skeleton.png",
+    "recipe": "treasure-fight",
+    "steps_sha256": "976f032847337de9f724c7e91b333af43c90db026e1540c3f4a21b849818410f",
+    "game_build": "27574246",
+    "sha256": "84cd38fd3ed4c0510041379c8f0eaa0d1d46c760962757405c37fcb2b2973870"
+  },
+  {
+    "file": "Treasure Hunting spot.png",
+    "recipe": "treasure-hunting",
+    "steps_sha256": "b509935edf632271c63125dfedd7e5a52c35bc5ca59b55da18548b32d6b44ca8",
+    "game_build": "27574246",
+    "sha256": "f6bdced15a6a3f4d747e642723e85dc4368bb37be690f9f6df29489bd29ca9e3"
   },
   {
     "file": "Windblade backstab.png",
