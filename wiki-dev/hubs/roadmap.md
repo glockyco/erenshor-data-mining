@@ -12,13 +12,12 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Teleportation*: every way to travel with its destination and source.
-2. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-3. A page about Steam Deck and controllers, once the facts are checked.
+1. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+2. A page about Steam Deck and controllers, once the facts are checked.
 
 ### Answers that players still ask for on Discord
 
-Compared with all pages on 28 December 2026. Check each fact in the code before you write it. Frequent questions come first.
+Compared with all pages on 28 December 2026. Check each fact in the code before you write it. Before you write a page, search Discord again for the questions players ask, such as "how do I get back to Azure", not only for item names, and read the answers and what the developer said. Frequent questions come first.
 
 - *Combat*: what "on attack" and "on cast" effects are and what triggers them, that the combat log names the damage type, and that fleeing or feared enemies come back with others.
 - *Simulated Players*: the Loadouts tab with gear sets, heal thresholds, and how to call the party off.
@@ -36,7 +35,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ### Statements to correct
 
-- *Teleportation* and *Cosmetic Items* describe older versions. *Recommended Gear* still does in several places, so ask its editors first.
+- *Cosmetic Items* describes an older version. *Recommended Gear* still does in several places, so ask its editors first.
 
 ## 3. Zones
 

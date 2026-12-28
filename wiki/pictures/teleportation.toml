@@ -1,0 +1,271 @@
+# The landing pad of every rune, and the three items that take a player home.
+pages = ["Teleportation"]
+
+[character]
+name = "Traveler"
+class = "Paladin"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Diamondine Mace",
+    "Diamondine Shield",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+# The planning table and the podium stand in the Reliquary Hall only after this quest.
+[[step]]
+do = "finish"
+quest = "Claiming the Reliquary"
+
+[[step]]
+do = "travel"
+scene = "Hidden"
+at = [9.34, 1, -114.33]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [9.34, 1, -114.33]
+distance = 2
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Teleportation Hidden Hills.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Hidden" }
+
+[[step]]
+do = "travel"
+scene = "Silkengrass"
+at = [188.5, 63.52, 712.92]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [188.5, 63.52, 712.92]
+distance = 2
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Teleportation Silkengrass Meadowlands.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Silkengrass" }
+
+[[step]]
+do = "travel"
+scene = "Soluna"
+at = [225, 77, 249]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [225, 77, 249]
+distance = 2
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Teleportation Soluna's Landing.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Soluna" }
+
+[[step]]
+do = "travel"
+scene = "Ripper"
+at = [561.04, 55, 407]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [561.04, 55, 407]
+distance = 2
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Teleportation Ripper's Keep.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Ripper" }
+
+[[step]]
+do = "travel"
+scene = "Azure"
+at = [226, 26, 195]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [218.92, 26, 188.28]
+distance = 3
+bearing = 240
+
+[[step]]
+do = "picture"
+file = "Teleportation Mooring Coin.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Azure" }
+
+[[step]]
+do = "travel"
+scene = "Windwashed"
+at = [755.27, 66, 474.4]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [755.27, 66, 474.4]
+distance = 2
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Teleportation Windwashed Pass.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Windwashed" }
+
+# The light of the lantern, away from the places where enemies appear.
+[[step]]
+do = "carry"
+items = ["Keeper's Lantern", "Box of Portals"]
+
+[[step]]
+do = "stand"
+at = [772, 66, 488]
+distance = 2
+bearing = 0
+
+[[step]]
+do = "use"
+item = "Keeper's Lantern"
+
+[[step]]
+do = "wait"
+seconds = 2.6
+
+[[step]]
+do = "picture"
+file = "Teleportation Keeper's Lantern.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 4, look_up = 0.8 }
+alone = true
+expect = { scene = "Windwashed" }
+
+[[step]]
+do = "travel"
+scene = "Braxonian"
+at = [382.6, 49.3, 878]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [382.6, 49.3, 878]
+distance = 2
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Teleportation Braxonian Desert.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Braxonian" }
+
+# The box opens the way back to the desert.
+[[step]]
+do = "use"
+item = "Box of Portals"
+
+[[step]]
+do = "wait"
+seconds = 15
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [275, 5, 295.5]
+distance = 7
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Teleportation Box of Portals.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+brighten = 0.7
+expect = { scene = "Reliquary" }
+
+[[step]]
+do = "portals"
+items = ["Rune of Ripper's Keep", "Rune of Winds", "Rune of Soluna's Landing", "Rune of The Hills", "Rune of Silkengrass", "Rune of Sands"]
+
+[[step]]
+do = "stand"
+at = [274.9, 1, 345]
+distance = 14
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Teleportation Reliquary Hall.png"
+camera = { forward = -6, side = 2, up = 3.2, look_forward = 5, look_up = 0.6 }
+alone = true
+expect = { scene = "Reliquary" }

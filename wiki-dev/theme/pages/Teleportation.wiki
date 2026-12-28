@@ -1,0 +1,37 @@
+{{Page links|Get back to town|Travel to a zone|Portals in your Reliquary Hall|Combat and raids|back=Player Guide|map=world}}
+{{Lead|image=Teleportation Reliquary Hall.png|alt=A Paladin stands in the Reliquary Hall between glowing portals|text=
+To '''teleport''', right-click a travel item in your bags and stand still for 2.5 seconds. Your party comes with you, and you keep the item.
+
+You can get the {{ItemLink|Rune of The Hills}} and the {{ItemLink|Mooring Coin}} in your first ten levels, and the {{ItemLink|Box of Portals}} around level 16.}}
+== Get back to town ==
+{{Entry|image=Teleportation Box of Portals.png|alt=A Paladin in front of a blue portal with the label The Braxonian Desert|name={{ItemLink|Box of Portals}}|sub=Port Azure and back|map=zone%3AReliquary|text=Use the box to get to your [[Reliquary Hall]], then walk out of the door into [[Port Azure]]. To go back, take the blue portal at the other end of the hall. You come out exactly where you used the box.
+
+Players use it to sell loot in the middle of a dungeon and to get out of a fight they're losing.|label1=Get it|row1=Do the quest [[Claiming the Reliquary]] in Port Azure and kill the [[Reliquary Fiend]] (level 16). Then take the box from the podium in the hall. Your other characters can take one too.}}
+{{Entry|image=Teleportation Mooring Coin.png|alt=A Paladin beside the wishing well of Port Azure|name={{ItemLink|Mooring Coin}}|sub=Your respawn point|text=Use the coin to get back to the [[Wishing Well]] you last used.|label1=Get it|row1=Do [[The Lunchbag]], [[The Lunchbag Pt. 2]] and [[Octorunners]] for the [[Shady Fisherman]] in Port Azure, and he sails you to [[Bellwain Island]]. Solve [[The Mystery of Bellwain Island]] and take the coin from the master bedroom. There are no enemies on the island.}}
+{{Entry|image=Teleportation Keeper's Lantern.png|alt=A Paladin sets a respawn point with the lantern|name={{ItemLink|Keeper's Lantern}}|sub=A respawn point where you stand|text=Use the lantern to set your respawn point where you're standing, for 1 gold. If you camp a rare spawn far away from a well, you can get back there with the Mooring Coin. The lantern doesn't work in dungeons, in [[Azynthi's Garden]] or too close to a spawn point.|label1=Get it|row1=Kill the [[Warded Shadow]] (level 26) in the [[Shivering Tomb]] for the quest [[Delivering the Light]]}}
+=== Shorten the run back to a boss ===
+You need the Box of Portals for this.
+<div class="er-steps">
+{{Step|text=Set your respawn point at the [[Wishing Well]] in Port Azure, or with the Keeper's Lantern right outside the door of the Reliquary Hall.}}
+{{Step|text=Fight your way to the boss. In front of its room, use the Box of Portals and come straight back through the blue portal.}}
+{{Step|text=When you die, run from your respawn point to the Reliquary Hall and take the blue portal.|see=The portal goes to the last place where you used the box. If you use it in the middle of the boss fight, you come back right next to the boss.}}
+</div>
+== Travel to a zone ==
+Each rune takes you to the '''landing pad''' of one zone, a glowing blue platform. Nothing happens when you step on it. There is no rune for Port Azure, so use the Box of Portals.
+{{Entry|image=Teleportation Hidden Hills.png|alt=A Paladin on the landing pad of Hidden Hills|name=[[Hidden Hills]]|sub={{ItemLink|Rune of The Hills}}|map=marker%3Ateleport%3Ahidden%3A9.34%3A1.00%3A-114.33|text=From here, you can walk to Port Azure through [[Faerie's Brake]].|label1=Get it|row1=Kill the [[Sylvan Giant Runt]] (level 7) for the quest [[Willow Soil (Quest)|Willow Soil]]. You get it from [[Cagnus Marlsen]] in [[Willowwatch Ridge]].}}
+{{Entry|image=Teleportation Braxonian Desert.png|alt=A Paladin on the landing pad of the Braxonian Desert|name=[[Braxonian Desert]]|sub={{ItemLink|Rune of Sands}}|map=marker%3Ateleport%3Abraxonian%3A382.60%3A49.30%3A878.00|text=You arrive beside the oasis.|label1=Get it|row1=Kill [[Sand Mummy|Sand Mummies]] (level 16) or [[Scorched Skeleton|Scorched Skeletons]] (level 18) in the desert. Both have a 4.6% chance to drop it.}}
+{{Entry|image=Teleportation Silkengrass Meadowlands.png|alt=A Paladin on the landing pad of Silkengrass Meadowlands|name=[[Silkengrass Meadowlands]]|sub={{ItemLink|Rune of Silkengrass}}|map=marker%3Ateleport%3Asilkengrass%3A188.50%3A63.52%3A712.92|text=You arrive in a stone building in the west of the zone.|label1=Get it|row1=Kill the [[Shadow Man]] (level 19), a rare spawn around the landing pad. He has a 5.9% chance to drop it. [[Aetherfiend|Aetherfiends]] (level 27) in [[Loomingwood Forest]] have a 5.1% chance.}}
+{{Entry|image=Teleportation Windwashed Pass.png|alt=A Paladin on the landing pad of Windwashed Pass|name=[[Windwashed Pass]]|sub={{ItemLink|Rune of Winds}}|map=marker%3Ateleport%3Awindwashed%3A755.27%3A66.00%3A474.40|text=You arrive on the gravel road through the pass.|label1=Get it|row1=Kill [[Evadne the Corrupted]] (level 25) for the quest [[The Scent of Brashell]]. You get it from [[Braxon Elden]] in the Braxonian Desert.}}
+{{Entry|image=Teleportation Soluna's Landing.png|alt=A Paladin on the landing pad of Soluna's Landing|name=[[Soluna's Landing]]|sub={{ItemLink|Rune of Soluna's Landing}}|map=marker%3Ateleport%3Asoluna%3A225.00%3A77.00%3A249.00|text=You arrive beside a house by the sea.|label1=Get it|row1=Kill [[Raval, The First Paladin]] (level 32) in the same zone and bring his journal entry to [[Valao the Holy]] for the quest [[Note to Soluna]]}}
+{{Entry|image=Teleportation Ripper's Keep.png|alt=A Paladin on the landing pad of Ripper's Keep|name=[[Ripper's Keep]]|sub={{ItemLink|Rune of Ripper's Keep}}|map=marker%3Ateleport%3Aripper%3A561.04%3A55.00%3A407.00|text=You arrive inside the walls, close to a wishing well. The auction broker [[Goldie Retalio]] is in the keep too.|label1=Get it|row1=Buy 3 {{ItemLink|Azure Mead}} in Port Azure and 1 {{ItemLink|Seaspice}} in Ripper's Keep, and give them to [[Jeremie Galyard]] for the quest [[A Trade in Ripper's Keep]]}}
+== Portals in your Reliquary Hall ==
+Put your runes into the table in the hall and press '''Build'''. You get a portal for each rune, and all your characters can use it. After that, you only need the Box of Portals in your bags.
+
+The runes of the four raid planes go into the table too, but you can't use them from your bags. To get them, follow the [[Raid Unlocking Walkthrough]].
+== Combat and raids ==
+You can teleport in the middle of a fight. If you move or get stunned, the cast stops and you have to start again.
+
+Your [[Raids|raid]] comes with you to the Reliquary Hall and back to the raid plane. When you walk out into Port Azure or go to any other zone, the raid ends. To keep it together, turn on '''Raid any zone''' in the [[Server Admin Panel]].
+
+'''See also:''' [[Zones]], [[Reliquary Hall]], [[Wishing Well]]
+[[Category:Teleportation]]

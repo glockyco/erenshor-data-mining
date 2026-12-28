@@ -51,6 +51,7 @@ ARTICLES = (
     "Reaver",
     "Simulated Players",
     "Stormcaller",
+    "Teleportation",
     "Treasure Hunting",
     "Where to go next",
     "Windblade",
