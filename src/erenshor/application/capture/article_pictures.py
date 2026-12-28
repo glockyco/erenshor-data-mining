@@ -30,7 +30,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 # Loading a zone for the first time takes the longest.
-STEP_TIMEOUT_SECS = 180.0
+# Longer than the mod waits for the SimPlayers to load, so that its own error arrives first.
+STEP_TIMEOUT_SECS = 300.0
 # The size at which Template:Step shows a picture on a desktop, doubled for sharp displays.
 PICTURE_SIZE = (1040, 585)
 MARK_COLOR = (255, 183, 51)

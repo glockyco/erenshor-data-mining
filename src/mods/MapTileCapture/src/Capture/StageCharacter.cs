@@ -29,7 +29,11 @@ internal static class StageCharacter
         var screen = UnityEngine.Object.FindObjectOfType<CharSelectManager>();
         int slot = FreeSlot();
         screen.SelectSlot(slot);
-        yield return Until(() => GameData.SimMngr?.LoadedSimplayers == true, 90f, "the SimPlayers");
+        yield return Until(
+            () => GameData.SimMngr?.LoadedSimplayers == true,
+            240f,
+            "the SimPlayers"
+        );
 
         PickClass(screen, spec.Class);
         screen.Name.text = spec.Name;
