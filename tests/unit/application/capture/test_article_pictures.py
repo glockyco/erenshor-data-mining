@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -44,6 +45,17 @@ def picture(**changes: object) -> Picture:
 
 def test_the_recipes_of_the_wiki_load() -> None:
     assert load_recipes(REPO / "wiki" / "pictures")
+
+
+def test_the_mod_knows_every_step_and_window_of_the_recipes() -> None:
+    """The mod checks both lists only after the game has started."""
+    protocol = (REPO / "src/mods/MapTileCapture/src/Protocol/StageMessages.cs").read_text(encoding="utf-8")
+    kinds = protocol.split("> Kinds = new()", 1)[1].split("\n    };", 1)[0]
+    names = protocol.split("class StageWindow\n", 1)[1].split("\n    };", 1)[0]
+    steps = [step for recipe in load_recipes(REPO / "wiki" / "pictures") for step in recipe.request.get("steps", [])]
+    windows = {window["name"] for step in steps for window in step.get("windows", [])}
+    assert {step["do"] for step in steps} - set(re.findall(r'\["([a-z]+)"\] =', kinds)) == set()
+    assert windows - set(re.findall(r'"([a-z ]+)"', names)) == set()
 
 
 def test_the_mod_receives_only_what_it_performs(tmp_path: Path) -> None:

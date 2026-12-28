@@ -186,6 +186,21 @@ internal static class StageActions
         slot.OnPointerUp(click);
     }
 
+    /// <summary>
+    /// Show the worn aura and its effect, as holding the right mouse button on the item does. The game
+    /// closes the effect in the next frame without the button, so its window pauses until it closes.
+    /// </summary>
+    public static void ShowDetails(string name)
+    {
+        var slot = GameData.PlayerInv.AuraSlot;
+        if (slot.MyItem == null || slot.MyItem.ItemName != name)
+            throw new StageException($"The character does not wear the aura {name}.");
+        var window = GameData.ItemInfoWindow;
+        slot.ShowInfoWindow();
+        window.enabled = false;
+        window.LoadSpellDetails(slot.MyItem.Aura, true);
+    }
+
     /// <summary>Put items and an amount of gold into the bags.</summary>
     public static void Carry(string[] names, int gold)
     {

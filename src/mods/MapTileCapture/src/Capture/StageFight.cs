@@ -35,7 +35,9 @@ internal static class StageFight
     public static void Wear(string[] names)
     {
         var bag = GameData.PlayerInv;
-        foreach (var slot in bag.EquipmentSlots)
+        // The game keeps the aura beside its list of equipment slots.
+        var slots = bag.EquipmentSlots.Append(bag.AuraSlot).ToList();
+        foreach (var slot in slots)
         {
             slot.MyItem = bag.Empty;
             slot.Quantity = 1;
@@ -51,12 +53,13 @@ internal static class StageFight
                 throw new StageException(
                     $"A {GameData.PlayerStats.CharacterClass.DisplayName} cannot wear {name}."
                 );
-            var slot = bag.EquipmentSlots.FirstOrDefault(s =>
+            var slot = slots.FirstOrDefault(s =>
                 s.MyItem == bag.Empty && Fits(item, s.ThisSlotType)
             ) ?? throw new StageException($"No slot is free for {name}.");
             slot.MyItem = item;
         }
         bag.UpdatePlayerInventory();
+        GameData.PlayerStats.CurrentMana = GameData.PlayerStats.GetCurrentMaxMana();
     }
 
     private static bool Fits(Item item, Item.SlotType slot) =>

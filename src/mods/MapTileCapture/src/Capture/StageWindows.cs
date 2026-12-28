@@ -30,6 +30,8 @@ internal static class StageWindows
             "auction" => GameData.AHUI.AHWindow,
             "listings" => GameData.AHUI.PlayerListings,
             "price" => GameData.AHUI.ListWindow,
+            // The effect of the item is part of this window.
+            "item" => GameData.ItemInfoWindow.ParentWindow,
             "treasure" => StageTreasure.Hunt.TreasureGuide.gameObject,
             _ => throw new StageException($"Unknown window {name}."),
         };
@@ -75,6 +77,8 @@ internal static class StageWindows
             GameData.SimPlayerGrouping.OpenTaskWindow();
         if (GameData.InspectSim.InspectWindow.activeSelf)
             GameData.InspectSim.CloseWindow();
+        GameData.ItemInfoWindow.CloseItemWindow();
+        GameData.ItemInfoWindow.enabled = true;
         GameData.PlayerInv.InvWindow.SetActive(false);
     }
 
@@ -91,6 +95,9 @@ internal static class StageWindows
             Enlarge(part, scale, state);
             if (window.At != null)
                 Move((RectTransform)part, window.At, state);
+            // The item window stands beside the rest of the interface, which hides without it.
+            if (part.parent == root.parent)
+                continue;
             while (part.parent != root && part.parent.name != "LogCanvas")
                 part = part.parent;
             keep.Add(part);

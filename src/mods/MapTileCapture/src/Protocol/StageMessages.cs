@@ -102,6 +102,7 @@ public sealed class StageWindow
         "group commands",
         "roles",
         "inspect",
+        "item",
         "song",
         "smithing",
         "auction",
@@ -166,6 +167,7 @@ public sealed class StageStep
                 ? null
                 : $"open does not know the window {s.Window}.",
         ["select"] = s => Named(s.Item, "select", "a spell"),
+        ["details"] = s => Named(s.Item, "details", "a worn aura"),
         ["level"] = s => s.Level is >= 2 and <= 35 ? null : "level goes from 2 to 35.",
         ["carry"] = s =>
             s.Items.Length > 0 && s.Count is >= 0 and <= 100_000_000

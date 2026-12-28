@@ -74,7 +74,8 @@ internal static class StagePicture
                 .Select(s => s.MyItem.ItemName)
                 .ToArray(),
             ["worn"] = bag
-                .EquipmentSlots.Where(s => s.MyItem != null && s.MyItem != bag.Empty)
+                .EquipmentSlots.Append(bag.AuraSlot)
+                .Where(s => s.MyItem != null && s.MyItem != bag.Empty)
                 .Select(s => s.MyItem.ItemName)
                 .ToArray(),
             ["quests"] = GameData.HasQuest.ToArray(),

@@ -209,6 +209,10 @@ internal sealed class StageController(
                 StageActions.SelectSpell(step.Item);
                 yield return new WaitForSecondsRealtime(0.3f);
                 break;
+            case "details":
+                StageActions.ShowDetails(step.Item);
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
             case "level":
                 StageFight.RaiseLevel(step.Level);
                 break;

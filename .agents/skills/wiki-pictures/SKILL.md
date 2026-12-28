@@ -48,6 +48,7 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `stand` | `who` or `at`, `distance`, `bearing`, `turn` | Stands facing a person or place. The bearing goes around the person from where they look, or around a place from north. |
 | `greet`, `say`, `give`, `accept`, `use` | `who`, `text`, `item` | Talks, types in the chat, opens the trade window with an item, clicks Give Items, right-clicks an item. |
 | `open`, `click`, `select`, `close` | `window`, `text`, `item` | Opens a window, clicks a button by its label, selects a spell in the spellbook, closes all windows. |
+| `details` | `item` | Shows a worn aura and its effect in the window `item`, as holding the right mouse button does. |
 | `finish` | `quest` | Completes a quest that the pictures don't show, for people who appear after it. |
 | `portals` | `items` | Puts runes, of the planes or of a zone, on the planning table of the Reliquary Hall, so that their portals open. Use it after `finish` with `Claiming the Reliquary` and `travel` to `Reliquary`. |
 | `level`, `wear` | `level`, `items` | Raises the level, puts on exactly these items. |
