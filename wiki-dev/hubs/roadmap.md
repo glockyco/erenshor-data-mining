@@ -12,12 +12,11 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Lore*, *Azynthi* and the corrections on *History of Erenshor*, as the [page plan](#page-plan) says. The faction pages already have their stories.
-2. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
-3. *Fishing*: three missing zones, and no Duelist.
-4. *Teleportation*: every way to travel with its destination and source.
-5. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-6. A page about Steam Deck and controllers, once the facts are checked.
+1. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
+2. *Fishing*: three missing zones, and no Duelist.
+3. *Teleportation*: every way to travel with its destination and source.
+4. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+5. A page about Steam Deck and controllers, once the facts are checked.
 
 ## 3. Zones
 
@@ -93,9 +92,6 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
 | *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
 | *Docks*, *Wickliff* | Merge into *Stowaway's Step*. |
-| *Erenshor*, *Amarion*, *Merosavilla*, *The Deities*, *Lore Items* | Merge into a page *Lore* with a short history, the gods, the factions and a complete list of books and letters with the places where you find them. It leads to *History of Erenshor*. |
-| *History of Erenshor* | Keep as the long version. Add *Wardens of the North*, and correct the Nighthollow Candle: Brax gave it to the Wisp. |
-| *Azynthi* | Create. |
 | *Venom Soaked Cuff*, *Captured Malaroth*, *Molorai Militia Archmage*, *Lesser Aetherialist* | Not in the current game data. Check whether they were removed, then mark or delete them. |
 | *Template testing* | Delete. |
 | *Gear*, Steam Deck and controllers | Create. |
