@@ -24,60 +24,71 @@ The best water for each fish. They sell for 6 to 49 gold.
 == Fish by zone ==
 Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. In all of these waters, you can also catch the four map pieces.
 <div class="er-waters">
-{{Fishing water|zone=Bellwain Island|part=Pond|map=marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28|catches=
+{{Fishing water|zone=Bellwain Island|part=Pond|image=Fishing Bellwain Island pond.png|alt=The pond in the garden of Bellwain Island
+|map=marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28|catches=
 {{Catch|{{ItemLink|Island Fin}}|40%|40%}}
 {{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|27%|27%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|19%}}
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|6%|6%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|2%|2%}}
 {{Catch|{{ItemLink|Sivakrux}}|2%|2%}}}}
-{{Fishing water|zone=Bellwain Island|part=Sea|map=zone%3ASummerEvent|catches=
+{{Fishing water|zone=Bellwain Island|part=Sea|image=Fishing Bellwain Island sea.png|alt=The jetty on Bellwain Island
+|map=zone%3ASummerEvent|catches=
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|24%|19%}}
 {{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|24%|19%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|24%|19%}}
 {{Catch|{{ItemLink|Island Fin}}|24%|19%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||19%}}}}
-{{Fishing water|zone=Blacksalt Strand|part=|map=zone%3ASaltedStrand|catches=
+{{Fishing water|zone=Blacksalt Strand|part=|image=Fishing Blacksalt Strand.png|alt=The sea at Blacksalt Strand
+|map=zone%3ASaltedStrand|catches=
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|24%|48%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||32%}}
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|24%|}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|24%|}}
 {{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|24%|}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||16%}}}}
-{{Fishing water|zone=Blooming Sepulcher|part=|map=zone%3ABloomingSepulcher|catches=
+{{Fishing water|zone=Blooming Sepulcher|part=|image=Fishing Blooming Sepulcher.png|alt=The pond between the red trees of Blooming Sepulcher
+|map=zone%3ABloomingSepulcher|catches=
 {{Catch|{{ItemLink|A Fanged Caveskimmer|text=Fanged Caveskimmer}}|32%|32%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|32%|32%}}
 {{Catch|{{ItemLink|A Sleepyhead|text=Sleepyhead}}|32%|32%}}}}
-{{Fishing water|zone=Braxonian Desert|part=Oasis|map=marker%3Awater%3Abraxonian%3A423.25%3A44.20%3A950.76|catches=
+{{Fishing water|zone=Braxonian Desert|part=Oasis|image=Fishing Braxonian Desert oasis.png|alt=The oasis with its palm trees
+|map=marker%3Awater%3Abraxonian%3A423.25%3A44.20%3A950.76|catches=
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|48%|48%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|48%|48%}}}}
-{{Fishing water|zone=Braxonian Desert|part=Sea|map=zone%3ABraxonian|catches=
+{{Fishing water|zone=Braxonian Desert|part=Sea|image=Fishing Braxonian Desert sea.png|alt=The sea beside the cliffs of the Braxonian Desert
+|map=zone%3ABraxonian|catches=
 {{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|32%|48%}}
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|32%|}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|32%|}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||24%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||24%}}}}
-{{Fishing water|zone=The Duskenlight Coast|part=|map=zone%3ADuskenlight|catches=
+{{Fishing water|zone=The Duskenlight Coast|part=|image=Fishing The Duskenlight Coast.png|alt=The beach of The Duskenlight Coast
+|map=zone%3ADuskenlight|catches=
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|32%|19%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|32%|19%}}
 {{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|32%|19%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||19%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||19%}}}}
-{{Fishing water|zone=Elderstone Mines|part=|map=zone%3AElderstone|catches=
+{{Fishing water|zone=Elderstone Mines|part=|image=Fishing Elderstone Mines.png|alt=The blue lake in Elderstone Mines
+|map=zone%3AElderstone|catches=
 {{Catch|{{ItemLink|A Fanged Caveskimmer|text=Fanged Caveskimmer}}|63%|32%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|32%|63%}}}}
-{{Fishing water|zone=Faerie's Brake|part=|map=zone%3ABrake|catches=
+{{Fishing water|zone=Faerie's Brake|part=|image=Fishing Faerie's Brake.png|alt=The lake in the forest of Faerie's Brake
+|map=zone%3ABrake|catches=
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|36%|25%}}
 {{Catch|{{ItemLink|Seaweed}}|18%|32%}}
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|6%|19%}}
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|18%|6%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|12%|6%}}
 {{Catch|{{ItemLink|Torn Treasure Map (Top Right)|text=Top right map piece}}|7%|8%}}}}
-{{Fishing water|zone=Fernalla's Revival Plains|part=|map=zone%3AFernallaField|catches=
+{{Fishing water|zone=Fernalla's Revival Plains|part=|image=Fishing Fernalla's Revival Plains.png|alt=The orange water in the swamp of Fernalla's Revival Plains
+|map=zone%3AFernallaField|catches=
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|89%|78%}}
 {{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}||11%}}
 {{Catch|{{ItemLink|Mold: A Ceremonial Ring}}|6%|6%}}}}
-{{Fishing water|zone=Glowmere Grotto|part=|map=zone%3AGlowmere|catches=
+{{Fishing water|zone=Glowmere Grotto|part=|image=Fishing Glowmere Grotto.png|alt=The grassy shore in Glowmere Grotto
+|map=zone%3AGlowmere|catches=
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|29%|32%}}
 {{Catch|{{ItemLink|Seaweed}}|29%|24%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|8%}}
@@ -85,23 +96,27 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}||8%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||8%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||8%}}}}
-{{Fishing water|zone=Malaroth's Nesting Grounds|part=|map=zone%3AMalaroth|catches=
+{{Fishing water|zone=Malaroth's Nesting Grounds|part=|image=Fishing Malaroth's Nesting Grounds.png|alt=The beach of Malaroth's Nesting Grounds
+|map=zone%3AMalaroth|catches=
 {{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|32%|48%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||48%}}
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|32%|}}
 {{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|32%|}}}}
-{{Fishing water|zone=Plane of the Willow|part=Northwest|map=zone%3APlaneOfFernalla|catches=
+{{Fishing water|zone=Plane of the Willow|part=Northwest|image=Fishing Plane of the Willow northwest.png|alt=The lake with the stone wall in the northwest
+|map=zone%3APlaneOfFernalla|catches=
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|17%|17%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|17%|17%}}
 {{Catch|{{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=Strange Artifact}}|6%|6%}}
 {{Catch|Every other fish, each|6%|6%}}}}
-{{Fishing water|zone=Plane of the Willow|part=Southwest|map=zone%3APlaneOfFernalla|catches=
+{{Fishing water|zone=Plane of the Willow|part=Southwest|image=Fishing Plane of the Willow southwest.png|alt=The river in the southwest, with red flowers behind it
+|map=zone%3APlaneOfFernalla|catches=
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|16%|17%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|16%|17%}}
 {{Catch|{{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=Strange Artifact}}|5%|6%}}
 {{Catch|{{ItemLink|A Planar Pumpkin|text=Planar Pumpkin}}|5%|}}
 {{Catch|Every other fish, each|5%|6%}}}}
-{{Fishing water|zone=Port Azure|part=|map=zone%3AAzure|catches=
+{{Fishing water|zone=Port Azure|part=|image=Fishing Port Azure.png|alt=The harbor of Port Azure with a ship
+|map=zone%3AAzure|catches=
 {{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|39%|37%}}
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|17%|16%}}
 {{Catch|{{ItemLink|Seaweed}}|17%|16%}}
@@ -109,7 +124,8 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}|6%|5%}}
 {{Catch|{{ItemLink|Cloth Shoes}}|6%|5%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||5%}}}}
-{{Fishing water|zone=Ripper's Keep|part=|map=zone%3ARipper|catches=
+{{Fishing water|zone=Ripper's Keep|part=|image=Fishing Ripper's Keep.png|alt=The round lake in Ripper's Keep
+|map=zone%3ARipper|catches=
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}|38%|}}
 {{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|19%|24%}}
 {{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}||24%}}
@@ -117,9 +133,11 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||24%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|19%|}}}}
-{{Fishing water|zone=Rottenfoot|part=|map=zone%3ARottenfoot|catches=
+{{Fishing water|zone=Rottenfoot|part=|image=Fishing Rottenfoot.png|alt=The dark swamp of Rottenfoot
+|map=zone%3ARottenfoot|catches=
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|95%|95%}}}}
-{{Fishing water|zone=Shivering Step|part=|map=zone%3AShiveringStep|catches=
+{{Fishing water|zone=Shivering Step|part=|image=Fishing Shivering Step.png|alt=The red sea of Shivering Step
+|map=zone%3AShiveringStep|catches=
 {{Catch|{{ItemLink|Seaweed}}|32%|22%}}
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|24%|29%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|16%|7%}}
@@ -128,12 +146,14 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}||7%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||7%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||7%}}}}
-{{Fishing water|zone=Silkengrass Meadowlands|part=|map=zone%3ASilkengrass|catches=
+{{Fishing water|zone=Silkengrass Meadowlands|part=|image=Fishing Silkengrass Meadowlands.png|alt=The river in Silkengrass Meadowlands
+|map=zone%3ASilkengrass|catches=
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}|32%|48%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}||48%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|32%|}}
 {{Catch|{{ItemLink|Sea Glass}}|32%|}}}}
-{{Fishing water|zone=Stowaway's Step|part=|map=zone%3AStowaway|catches=
+{{Fishing water|zone=Stowaway's Step|part=|image=Fishing Stowaway's Step.png|alt=The cove beside the pier of Stowaway's Step
+|map=zone%3AStowaway|catches=
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|29%|32%}}
 {{Catch|{{ItemLink|Seaweed}}|29%|24%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|8%}}
@@ -141,7 +161,8 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|A Burgundy Skipper|text=Burgundy Skipper}}||8%}}
 {{Catch|{{ItemLink|A Moongill|text=Moongill}}||8%}}
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||8%}}}}
-{{Fishing water|zone=Vitheo's Plane of Valor|part=|map=zone%3APlaneOfVitheo|catches=
+{{Fishing water|zone=Vitheo's Plane of Valor|part=|image=Fishing Vitheo's Plane of Valor.png|alt=The white shore of Vitheo's Plane of Valor
+|map=zone%3APlaneOfVitheo|catches=
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|16%|13%}}
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|12%|13%}}
 {{Catch|{{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (vith)|text=Strange Artifact}}|8%|9%}}
@@ -151,7 +172,8 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|Vithean Arena Fee (5)}}|4%|4%}}
 {{Catch|{{ItemLink|A Planar Pumpkin|text=Planar Pumpkin}}|4%|}}
 {{Catch|Every other fish, each|4%|4%}}}}
-{{Fishing water|zone=Vitheo's Watch|part=|map=zone%3AVitheo|catches=
+{{Fishing water|zone=Vitheo's Watch|part=|image=Fishing Vitheo's Watch.png|alt=The beach of Vitheo's Watch with a green island behind it
+|map=zone%3AVitheo|catches=
 {{Catch|{{ItemLink|Seaweed}}|24%|14%}}
 {{Catch|{{ItemLink|A Beaktooth|text=Beaktooth}}|16%|}}
 {{Catch|{{ItemLink|Seafruit}}|16%|14%}}
@@ -162,12 +184,14 @@ Day is from 6:00 to 22:00 in the game. Type <code>/time</code> to see the time. 
 {{Catch|{{ItemLink|A Worm Eel|text=Worm Eel}}||14%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|8%|}}
 {{Catch|{{ItemLink|An Octorunner|text=Octorunner}}|8%|}}}}
-{{Fishing water|zone=Willowwatch Ridge|part=|map=zone%3AWillowwatch|catches=
+{{Fishing water|zone=Willowwatch Ridge|part=|image=Fishing Willowwatch Ridge.png|alt=The lake between the rocks of Willowwatch Ridge
+|map=zone%3AWillowwatch|catches=
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|24%|24%}}
 {{Catch|{{ItemLink|A Husselfish|text=Husselfish}}|24%|24%}}
 {{Catch|{{ItemLink|A Sleepyhead|text=Sleepyhead}}|24%|24%}}
 {{Catch|{{ItemLink|A Stonemouth Bass|text=Stonemouth Bass}}|24%|24%}}}}
-{{Fishing water|zone=Windwashed Pass|part=|map=zone%3AWindwashed|catches=
+{{Fishing water|zone=Windwashed Pass|part=|image=Fishing Windwashed Pass.png|alt=The sea at the edge of Windwashed Pass
+|map=zone%3AWindwashed|catches=
 {{Catch|{{ItemLink|A Fingerbiter|text=Fingerbiter}}|19%|14%}}
 {{Catch|{{ItemLink|A Frowny Clowny|text=Frowny Clowny}}|19%|14%}}
 {{Catch|{{ItemLink|A Sleepyhead|text=Sleepyhead}}|19%|14%}}

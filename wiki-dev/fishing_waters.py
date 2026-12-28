@@ -13,33 +13,81 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "wiki-dev/theme/pages/Fishing.wiki"
 START, END = '<div class="er-waters">\n', "\n</div>\n"
 
-# The zone, which of its waters, the selection on the interactive map, and the start of the
-# water's key. The key ends in coordinates, which tell the waters of one zone apart.
+# The zone, which of its waters, the selection on the interactive map, the start of the
+# water's key, and what its picture shows. The key ends in coordinates, which tell the waters of one zone apart.
 WATERS = [
-    ("Bellwain Island", "Pond", "marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28", "summerevent:106"),
-    ("Bellwain Island", "Sea", "zone%3ASummerEvent", "summerevent:98"),
-    ("Blacksalt Strand", "", "zone%3ASaltedStrand", "saltedstrand"),
-    ("Blooming Sepulcher", "", "zone%3ABloomingSepulcher", "bloomingsepulcher"),
-    ("Braxonian Desert", "Oasis", "marker%3Awater%3Abraxonian%3A423.25%3A44.20%3A950.76", "braxonian:423"),
-    ("Braxonian Desert", "Sea", "zone%3ABraxonian", "braxonian:211"),
-    ("The Duskenlight Coast", "", "zone%3ADuskenlight", "duskenlight"),
-    ("Elderstone Mines", "", "zone%3AElderstone", "elderstone"),
-    ("Faerie's Brake", "", "zone%3ABrake", "brake"),
-    ("Fernalla's Revival Plains", "", "zone%3AFernallaField", "fernallafield"),
-    ("Glowmere Grotto", "", "zone%3AGlowmere", "glowmere"),
-    ("Malaroth's Nesting Grounds", "", "zone%3AMalaroth", "malaroth"),
-    ("Plane of the Willow", "Northwest", "zone%3APlaneOfFernalla", "planeoffernalla:446.00:-5.90:1588"),
-    ("Plane of the Willow", "Southwest", "zone%3APlaneOfFernalla", "planeoffernalla:446.00:-5.90:211"),
-    ("Port Azure", "", "zone%3AAzure", "azure"),
-    ("Ripper's Keep", "", "zone%3ARipper", "ripper"),
-    ("Rottenfoot", "", "zone%3ARottenfoot", "rottenfoot"),
-    ("Shivering Step", "", "zone%3AShiveringStep", "shiveringstep"),
-    ("Silkengrass Meadowlands", "", "zone%3ASilkengrass", "silkengrass"),
-    ("Stowaway's Step", "", "zone%3AStowaway", "stowaway"),
-    ("Vitheo's Plane of Valor", "", "zone%3APlaneOfVitheo", "planeofvitheo"),
-    ("Vitheo's Watch", "", "zone%3AVitheo", "vitheo"),
-    ("Willowwatch Ridge", "", "zone%3AWillowwatch", "willowwatch"),
-    ("Windwashed Pass", "", "zone%3AWindwashed", "windwashed"),
+    (
+        "Bellwain Island",
+        "Pond",
+        "marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28",
+        "summerevent:106",
+        "The pond in the garden of Bellwain Island",
+    ),
+    ("Bellwain Island", "Sea", "zone%3ASummerEvent", "summerevent:98", "The jetty on Bellwain Island"),
+    ("Blacksalt Strand", "", "zone%3ASaltedStrand", "saltedstrand", "The sea at Blacksalt Strand"),
+    (
+        "Blooming Sepulcher",
+        "",
+        "zone%3ABloomingSepulcher",
+        "bloomingsepulcher",
+        "The pond between the red trees of Blooming Sepulcher",
+    ),
+    (
+        "Braxonian Desert",
+        "Oasis",
+        "marker%3Awater%3Abraxonian%3A423.25%3A44.20%3A950.76",
+        "braxonian:423",
+        "The oasis with its palm trees",
+    ),
+    (
+        "Braxonian Desert",
+        "Sea",
+        "zone%3ABraxonian",
+        "braxonian:211",
+        "The sea beside the cliffs of the Braxonian Desert",
+    ),
+    ("The Duskenlight Coast", "", "zone%3ADuskenlight", "duskenlight", "The beach of The Duskenlight Coast"),
+    ("Elderstone Mines", "", "zone%3AElderstone", "elderstone", "The blue lake in Elderstone Mines"),
+    ("Faerie's Brake", "", "zone%3ABrake", "brake", "The lake in the forest of Faerie's Brake"),
+    (
+        "Fernalla's Revival Plains",
+        "",
+        "zone%3AFernallaField",
+        "fernallafield",
+        "The orange water in the swamp of Fernalla's Revival Plains",
+    ),
+    ("Glowmere Grotto", "", "zone%3AGlowmere", "glowmere", "The grassy shore in Glowmere Grotto"),
+    ("Malaroth's Nesting Grounds", "", "zone%3AMalaroth", "malaroth", "The beach of Malaroth's Nesting Grounds"),
+    (
+        "Plane of the Willow",
+        "Northwest",
+        "zone%3APlaneOfFernalla",
+        "planeoffernalla:446.00:-5.90:1588",
+        "The lake with the stone wall in the northwest",
+    ),
+    (
+        "Plane of the Willow",
+        "Southwest",
+        "zone%3APlaneOfFernalla",
+        "planeoffernalla:446.00:-5.90:211",
+        "The river in the southwest, with red flowers behind it",
+    ),
+    ("Port Azure", "", "zone%3AAzure", "azure", "The harbor of Port Azure with a ship"),
+    ("Ripper's Keep", "", "zone%3ARipper", "ripper", "The round lake in Ripper's Keep"),
+    ("Rottenfoot", "", "zone%3ARottenfoot", "rottenfoot", "The dark swamp of Rottenfoot"),
+    ("Shivering Step", "", "zone%3AShiveringStep", "shiveringstep", "The red sea of Shivering Step"),
+    ("Silkengrass Meadowlands", "", "zone%3ASilkengrass", "silkengrass", "The river in Silkengrass Meadowlands"),
+    ("Stowaway's Step", "", "zone%3AStowaway", "stowaway", "The cove beside the pier of Stowaway's Step"),
+    (
+        "Vitheo's Plane of Valor",
+        "",
+        "zone%3APlaneOfVitheo",
+        "planeofvitheo",
+        "The white shore of Vitheo's Plane of Valor",
+    ),
+    ("Vitheo's Watch", "", "zone%3AVitheo", "vitheo", "The beach of Vitheo's Watch with a green island behind it"),
+    ("Willowwatch Ridge", "", "zone%3AWillowwatch", "willowwatch", "The lake between the rocks of Willowwatch Ridge"),
+    ("Windwashed Pass", "", "zone%3AWindwashed", "windwashed", "The sea at the edge of Windwashed Pass"),
 ]
 MAP_PIECE = "item:gen - torn map"
 # Every catch can be a map piece at this chance. The page says so once, above the cards.
@@ -82,8 +130,8 @@ def percent(chance: float | None) -> str:
     return f"{int(chance + 0.5)}%" if chance else ""
 
 
-def card(db: sqlite3.Connection, fish: set[str], water: tuple[str, str, str, str]) -> str:
-    zone, part, selection, key = water
+def card(db: sqlite3.Connection, fish: set[str], water: tuple[str, str, str, str, str]) -> str:
+    zone, part, selection, key, alt = water
     day, night = catches(db, key, "DayFishable"), catches(db, key, "NightFishable")
     links = {item: link(item, name(db, item)) for item in {*day, *night}}
     items = sorted(
@@ -104,7 +152,15 @@ def card(db: sqlite3.Connection, fish: set[str], water: tuple[str, str, str, str
     ]
     if rest:
         lines.append(f"{{{{Catch|Every other fish, each|{percent(day[rest[0]])}|{percent(night[rest[0]])}}}}}")
-    return f"{{{{Fishing water|zone={zone}|part={part}|map={selection}|catches=\n" + "\n".join(lines) + "}}"
+    place = f"{zone} {part.lower()}".strip()
+    lines[-1] += "}}"
+    return "\n".join(
+        [
+            f"{{{{Fishing water|zone={zone}|part={part}|image=Fishing {place}.png|alt={alt}",
+            f"|map={selection}|catches=",
+            *lines,
+        ]
+    )
 
 
 def main() -> None:
@@ -114,7 +170,7 @@ def main() -> None:
         for (key,) in db.execute("SELECT stable_key FROM items WHERE stable_key LIKE 'item:fish - %'")
         if not key.endswith("pumpkin")
     }
-    listed = tuple(f"water:{key}" for *_, key in WATERS)
+    listed = tuple(f"water:{key}" for *_, key, _ in WATERS)
     missing = [
         key
         for (key,) in db.execute("SELECT DISTINCT water_stable_key FROM water_fishables")

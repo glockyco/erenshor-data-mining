@@ -1,0 +1,653 @@
+# Every water of Fishing, seen from a shore where the zone is easy to recognize.
+pages = ["Fishing"]
+
+[character]
+name = "Angler"
+class = "Paladin"
+start = "Stowaway's Step"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Fishing Pole",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [800, 8.27, 540]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Stowaway's Step.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Stowaway", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "SaltedStrand"
+at = [300, 13.5, 60]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [300, 9.5, 60]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Blacksalt Strand.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "SaltedStrand", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "BloomingSepulcher"
+at = [740, 257.2, 500]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [740, 253.2, 500]
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Fishing Blooming Sepulcher.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "BloomingSepulcher", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Braxonian"
+at = [330, 48.7, 950]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [330, 44.7, 950]
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Fishing Braxonian Desert oasis.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Braxonian", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [330, 14.4, 240]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Braxonian Desert sea.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Braxonian", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Duskenlight"
+at = [850, 49.5, 790]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [850, 45.5, 790]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing The Duskenlight Coast.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Duskenlight", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Elderstone"
+at = [0, -119.6, -150]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [0, -123.6, -150]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing Elderstone Mines.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Elderstone", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Brake"
+at = [650, 28.2, 650]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [650, 24.2, 650]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing Faerie's Brake.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+brighten = 0.6
+expect = { scene = "Brake", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "FernallaField"
+at = [1200, 3.0, 1050]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [1200, -1, 1050]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing Fernalla's Revival Plains.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "FernallaField", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Glowmere"
+at = [640, 71.0, 740]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [640, 67, 740]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Glowmere Grotto.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Glowmere", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Malaroth"
+at = [1090, 10.4, 600]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [1090, 6.4, 600]
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Fishing Malaroth's Nesting Grounds.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Malaroth", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "PlaneOfFernalla"
+at = [250, 25.6, 1190]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [250, 21.6, 1190]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing Plane of the Willow northwest.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "PlaneOfFernalla", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [280, 21.6, 700]
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Fishing Plane of the Willow southwest.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "PlaneOfFernalla", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Azure"
+at = [100, 15.2, 200]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [100, 11.2, 200]
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Fishing Port Azure.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Azure", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Ripper"
+at = [237, 53.8, 335]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [237, 49.8, 335]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing Ripper's Keep.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Ripper", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Rottenfoot"
+at = [250, 26.7, 500]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [250, 22.7, 500]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Rottenfoot.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+brighten = 0.5
+expect = { scene = "Rottenfoot", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "ShiveringStep"
+at = [805, 12.3, 455]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [805, 8.27, 455]
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Fishing Shivering Step.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "ShiveringStep", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Silkengrass"
+at = [500, 29.7, 340]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [500, 25.7, 340]
+bearing = 180
+
+[[step]]
+do = "picture"
+file = "Fishing Silkengrass Meadowlands.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Silkengrass", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "PlaneOfVitheo"
+at = [290, 11.2, 400]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [290, 7.2, 400]
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Fishing Vitheo's Plane of Valor.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "PlaneOfVitheo", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Vitheo"
+at = [415, 7.0, 300]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [415, 3, 300]
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Fishing Vitheo's Watch.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Vitheo", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Willowwatch"
+at = [170, 51.9, 400]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [170, 47.9, 400]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Willowwatch Ridge.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Willowwatch", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "Windwashed"
+at = [300, 21.5, 200]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [300, 17.5, 200]
+bearing = 90
+
+[[step]]
+do = "picture"
+file = "Fishing Windwashed Pass.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "Windwashed", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "travel"
+scene = "SummerEvent"
+at = [75, -7.5, 10]
+sun = true
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [75, -11.5, 10]
+bearing = 0
+
+[[step]]
+do = "picture"
+file = "Fishing Bellwain Island sea.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "SummerEvent", worn = ["Fishing Pole"] }
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "fish"
+at = [106, -2, 140]
+bearing = 270
+
+[[step]]
+do = "picture"
+file = "Fishing Bellwain Island pond.png"
+camera = { forward = -3.5, side = 2.3, up = 2.2, look_forward = 5, look_up = 0.8 }
+alone = true
+expect = { scene = "SummerEvent", worn = ["Fishing Pole"] }
