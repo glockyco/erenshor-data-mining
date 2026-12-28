@@ -6,7 +6,6 @@ Most NPCs and enemies belong to a '''faction'''. If your '''standing''' with a f
 
 Kills and some quests change your standing. A high standing doesn't give you better prices or rewards.}}
 == All factions ==
-Each page tells you who they are, how to raise your standing and which quests and kills change it.
 === Friendly to a new character ===
 <div class="er-finder">
 {{Find|figure=yes|image=Thella Steepleton render.png|link=The Citizens of Port Azure|name=Citizens of Port Azure|sub=Merchants, workers and miners}}
@@ -37,7 +36,7 @@ Each page tells you who they are, how to raise your standing and which quests an
 </div>
 {{QuestLink|A Hidden Cause}} makes the Aquilimar Guild friendly. The Ancients don't attack you while you wear the {{ItemLink|Pupil's Pin}}.
 == When they attack you ==
-* To make them friendly again, raise your standing above 0. The page of the faction says what to kill. If you killed one of [[The Huntsmen]] or [[The Necromancers of the Island Tomb|the necromancers]], they stay hostile.
+* To make them friendly again, kill the enemies named on the faction's page until your standing is above 0. If you killed one of [[The Huntsmen]] or [[The Necromancers of the Island Tomb|the necromancers]], they stay hostile.
 * You can still hand in quest items. Pick up the item and click the NPC with it.
 * You can still buy and sell. Go up to the merchant, target them and press <code>H</code>. The [[Auction House]] works the same way.
 * You can't talk to them. They only answer "...".
