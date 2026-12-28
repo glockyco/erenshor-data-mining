@@ -1,0 +1,94 @@
+# The pictures of Inventory: the bags, the trash slot, the Cosmetic tab and the bank in Port Azure.
+pages = ["Inventory"]
+
+[character]
+name = "Collector"
+class = "Paladin"
+start = "Stowaway's Step"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 30
+
+[[step]]
+do = "wear"
+items = [
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+[[step]]
+do = "carry"
+items = ["Bread", "Water", "Coal", "Rock", "Chunk of Iron Ore", "Copper Sword", "Bear Bone Club", "Light Plate Greaves"]
+
+[[step]]
+do = "travel"
+scene = "Azure"
+at = [243, 27, 312]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+who = "Prestigio Valusha"
+distance = 2.6
+
+[[step]]
+do = "open"
+window = "inventory"
+
+[[step]]
+do = "picture"
+file = "Inventory bags.png"
+alone = true
+windows = [{ name = "inventory", at = [0.4, 0.015] }]
+interface_scale = 1.4
+expect = { level = 30, scene = "Azure", items = ["Coal", "Copper Sword"] }
+
+[[step]]
+do = "picture"
+file = "Inventory trash slot.png"
+alone = true
+windows = [{ name = "inventory", at = [0.4, 0.015] }]
+interface_scale = 1.4
+crop = { around = ["window:inventory"], margin = 0.01, part = [0, 0.58, 1, 1] }
+expect = { items = ["Coal", "Copper Sword"] }
+
+[[step]]
+do = "click"
+text = "Cosmetic"
+
+[[step]]
+do = "picture"
+file = "Inventory cosmetic tab.png"
+alone = true
+windows = [{ name = "inventory", at = [0.4, 0.015] }]
+interface_scale = 1.4
+expect = { level = 30 }
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "open"
+window = "bank"
+
+[[step]]
+do = "picture"
+file = "Inventory bank.png"
+alone = true
+names = ["Prestigio Valusha"]
+windows = [{ name = "bank", at = [0.03, 0.05] }, { name = "inventory", at = [0.55, 0.05] }]
+interface_scale = 1.1
+expect = { scene = "Azure" }

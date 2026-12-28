@@ -106,6 +106,7 @@ public sealed class StageWindow
         "song",
         "smithing",
         "auction",
+        "bank",
         "listings",
         "price",
         "treasure",
@@ -163,7 +164,7 @@ public sealed class StageStep
         ["search"] = s => Named(s.Text, "search", "a word"),
         ["use"] = s => Named(s.Item, "use", "an item"),
         ["open"] = s =>
-            s.Window is "inventory" or "spells" or "group builder" or "roles"
+            s.Window is "inventory" or "spells" or "group builder" or "roles" or "bank"
                 ? null
                 : $"open does not know the window {s.Window}.",
         ["select"] = s => Named(s.Item, "select", "a spell"),

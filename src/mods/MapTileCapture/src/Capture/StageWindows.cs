@@ -30,6 +30,7 @@ internal static class StageWindows
             "auction" => GameData.AHUI.AHWindow,
             "listings" => GameData.AHUI.PlayerListings,
             "price" => GameData.AHUI.ListWindow,
+            "bank" => GameData.BankUI.BankWindow,
             // The effect of the item is part of this window.
             "item" => GameData.ItemInfoWindow.ParentWindow,
             "treasure" => StageTreasure.Hunt.TreasureGuide.gameObject,
@@ -42,6 +43,10 @@ internal static class StageWindows
         {
             case "inventory":
                 GameData.PlayerInv.ForceOpenInv();
+                break;
+            // A click on a banker does this. The bank closes when the player walks away.
+            case "bank":
+                GameData.BankUI.OpenBank(GameData.PlayerControl.transform.position);
                 break;
             case "group builder" when !GameData.Misc.GroupBuilder.activeSelf:
                 GameData.Misc.ToggleGroupBuilder();
@@ -69,6 +74,7 @@ internal static class StageWindows
             GameData.AHUI.ClosePlayerListings();
             GameData.AHUI.CloseWindow();
         }
+        GameData.BankUI.CloseBank();
         if (GameData.PlayerSpellBook.Spellbook.activeSelf)
             GameData.PlayerSpellBook.OpenCloseSpellbook();
         if (GameData.Misc.GroupBuilder.activeSelf)

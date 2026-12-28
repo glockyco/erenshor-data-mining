@@ -1,0 +1,86 @@
+{{Page links|Options|Presets|More SimPlayers|Start over|back=Player Guide}}
+{{Lead|image=Server Admin Panel.png|alt=The Server Admin Panel with its options and presets|text=
+The '''Server Admin Panel''' is the settings window for how hard the game is. Click '''View Server Admin Panel''' at the bottom of the login screen.
+
+You can come back and change everything whenever you want. The settings apply to all your characters.}}
+== Options ==
+{| class="wikitable"
+! Option !! What it does
+|-
+| Enable Minimap || Shows a small round [[Minimap|map]] with the terrain and creatures near you
+|-
+| Enable Quest Markers || Shows a marker above people who have a quest for you, and above vendors
+|-
+| Show Target Level || Shows the exact level of your target beside its name
+|-
+| <span id="XP Penalty On Death"></span>XP Penalty on Death || When you [[Death|die]], you lose experience worth a third of a full level. You never lose a level or an [[Ascension Skills|ascension point]]
+|-
+| GMs will Jail Player || You can go to [[Prison|jail]] if you keep insulting SimPlayers or keep attacking enemies from places where they can't reach you
+|-
+| Weak MOBs Run Away || Enemies without allies nearby run away when they have less than 12% health. Undead and most bosses never do
+|-
+| Raid any zone || You can form a [[Raids|raid]] anywhere and take it to every zone. Some fights may not work correctly
+|}
+Sliders change these numbers. At 1, the game plays as it was designed:
+{| class="wikitable"
+! Slider !! From !! To !! What it changes
+|-
+| XP Modifier || 0.25 || 5 || Experience for kills, for you and the SimPlayers in your party
+|-
+| Global Run Speed Modifier || 0.5 || 2 || How fast you, SimPlayers and enemies run
+|-
+| NPC HP Modifier || 0.25 || 5 || Health of enemies
+|-
+| NPC DMG Modifier || 0.25 || 5 || Damage from enemies
+|-
+| Rare Drop Rate Modifier || 0.25 || 5 || How often enemies drop rare items. From 2 on, enemies with guaranteed drops give at least one more of them
+|-
+| Respawn Time Length || 0.25 || 20 || Time until enemies come back. At 0.5, they need half as long
+|-
+| Server Population || 1 || 249 || Number of [[#More SimPlayers|SimPlayers]] in your world. It starts at 150
+|}
+
+== Presets ==
+The four buttons at the top of the panel set everything at once, except the population. '''Recommended''' brings back the settings of a new game. Enemies hit hardest with '''Challenge''' and have the most health with '''Extended''':
+{| class="wikitable"
+! Option !! Recom&shy;mended !! Casual !! Chal&shy;lenge !! Ex&shy;tended
+|-
+| Minimap || Off || On || Off || On
+|-
+| Quest markers || Off || On || Off || Off
+|-
+| Target level || Off || On || Off || On
+|-
+| XP penalty on death || Off || Off || On || On
+|-
+| Jail || On || Off || On || On
+|-
+| Enemies run away || On || Off || On || On
+|-
+| Raid any zone || Off || On || Off || Off
+|-
+| Experience || 1 || 1.5 || 1 || 0.5
+|-
+| Run speed || 1 || 1.1 || 1 || 0.8
+|-
+| Enemy health || 1 || 1 || 2 || 2.5
+|-
+| Enemy damage || 1 || 1 || 1.5 || 1
+|-
+| Rare drops || 1 || 1.5 || 1 || 0.8
+|-
+| Respawn time || 1 || 2 || 0.8 || 1
+|}
+If you level much faster than normal, you soon meet enemies that your gear isn't ready for. To see your settings in the game, type <code>/ruleset</code>.
+
+== More SimPlayers ==
+If you never meet a Bard or another class, raise '''Server Population''' a little. The game then adds new SimPlayers. If you started playing before Bards were in the game, your first ones arrive this way. The panel warns that many more SimPlayers can crowd cities and early zones and slow the game down.
+
+If you lower the number, some SimPlayers go offline.
+
+== Start over ==
+Click '''Reset''' on the login screen. Do it right after you start the game, before you log in. There are three ways, and none of them asks you again:
+* '''Reset Selected''' removes one SimPlayer to make room for a new one. The list has only Paladins, Druids, Arcanists and Windblades.
+* '''Reset All''' gives you new SimPlayers and keeps your characters.
+* '''Reset Server''' deletes everything, including your characters.
+<div class="er-next">'''See also:''' [[Player Guide]], [[Death]], [[Simulated Players]], [[Commands]]</div>

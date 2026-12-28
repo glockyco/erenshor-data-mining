@@ -2,8 +2,8 @@
 {{Lead|image=Ascension skills.png|alt=The Ascension tab of the inventory with the general skills|text=
 At level 35, you stop gaining levels and earn '''ascension points''' instead. Every 38,000 experience gives you one point. Spend it on the '''Ascension''' tab of your inventory.
 
-You can't take a point back, but you don't have to choose for good: 39 points buy every skill your class can have.}}
-Each skill has 3 ranks, and each rank costs one point. If you [[Death|die]], you lose experience toward the next point, but never a point you already have.
+You can't take a point back. If you spend one badly, just keep playing: 39 points buy every skill your class can have.}}
+Each skill has 3 ranks, and each rank costs one point. You never lose a point you have earned. If you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]], dying costs you up to 12,540 of the experience toward the next one.
 
 == General skills ==
 Every class has these skills.
@@ -26,10 +26,10 @@ Every class has these skills.
 |-
 | Innate Dodge || 2% chance to dodge a melee attack from the front
 |}
-The bonus counts from what you already have, including your gear. With 50% poison resistance, two ranks of Poison Resist give you 55%, not 60%.
+The percentages apply to what you have with your gear. If you have 50% poison resistance, two ranks of Poison Resist raise it by a tenth, to 55%.
 
 == Class skills ==
-Spend 8 points on general skills first. After that, you can also buy the skills of your class.
+The skills of your class unlock once you have spent 8 points on general skills.
 === Arcanist ===
 {| class="wikitable"
 ! Skill !! For each of 3 ranks
@@ -131,31 +131,27 @@ Spend 8 points on general skills first. After that, you can also buy the skills 
 == What SimPlayers choose ==
 [[Simulated Players|SimPlayers]] earn points too and spend them on their own. You can't change their choice. Target a SimPlayer and type <code>/ascview</code> to see it.
 
-They first buy 8 general ranks, then every skill of their class and then the rest of the general skills. Each name stands for one more rank.
-=== First 8 points ===
-* Paladins and Reavers: Innate Hitpoints, Innate Defense, Innate Hitpoints, Innate Defense, Innate Hitpoints, Innate Defense, Magic Resist, Poison Resist
-* All other classes: Innate Hitpoints, Innate Hitpoints, Innate Hitpoints, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Magic Resist
-=== Next 15 points ===
+* Paladins and Reavers start with Innate Hitpoints and Innate Defense, in turn, until both have 3 ranks. Then they buy one rank of Magic Resist and one of Poison Resist.
+* All other classes start with 3 ranks of Innate Hitpoints. Then they buy one rank of every resistance and a second rank of Magic Resist.
+After these 8 points, they buy all skills of their class. The number behind a skill is its new rank:
 {| class="wikitable"
 ! Class !! What they buy, in order
 |-
-| Arcanist || Arcane Mastery, Elusion, Arcane Mastery, Elusion, Shred Resists, Roaring Echoes, Arcane Mastery, Elusion, Shred Resists, Roaring Echoes, Cooldown Reduction, Shred Resists, Roaring Echoes, Cooldown Reduction, Cooldown Reduction
+| Arcanist || Arcane Mastery 1, Elusion 1, Arcane Mastery 2, Elusion 2, Shred Resists 1, Roaring Echoes 1, Arcane Mastery 3, Elusion 3, Shred Resists 2, Roaring Echoes 2, Cooldown Reduction 1, Shred Resists 3, Roaring Echoes 3, Cooldown Reduction 2, Cooldown Reduction 3
 |-
-| Bard || One rank each of Volume Increase, Improved Entrainment, Frisson, Resonance Power and Shredding, three times over
+| Bard || One rank of Volume Increase, Improved Entrainment, Frisson, Resonance Power and Shredding, then a second and a third rank in the same order
 |-
-| Druid || Healing Proficiency, Vengeful Healing, Critical Healing, Healing Proficiency, Vengeful Healing, Critical DOTs, Critical Healing, Healing Proficiency, Vengeful Healing, Critical DOTs, Critical Healing, Summoning Power, Critical DOTs, Summoning Power, Summoning Power
+| Druid || Healing Proficiency 1, Vengeful Healing 1, Critical Healing 1, Healing Proficiency 2, Vengeful Healing 2, Critical DOTs 1, Critical Healing 2, Healing Proficiency 3, Vengeful Healing 3, Critical DOTs 2, Critical Healing 3, Summoning Power 1, Critical DOTs 3, Summoning Power 2, Summoning Power 3
 |-
-| Paladin || Adv. Innate HP, Adv. Mitigation, Adv. Innate HP, Adv. Mitigation, Adv. Resists, Innate Taunt, Triple Attack, Adv. Innate HP, Adv. Mitigation, Adv. Resists, Innate Taunt, Triple Attack, Adv. Resists, Innate Taunt, Triple Attack
+| Paladin || Adv. Innate HP 1, Adv. Mitigation 1, Adv. Innate HP 2, Adv. Mitigation 2, Adv. Resists 1, Innate Taunt 1, Triple Attack 1, Adv. Innate HP 3, Adv. Mitigation 3, Adv. Resists 2, Innate Taunt 2, Triple Attack 2, Adv. Resists 3, Innate Taunt 3, Triple Attack 3
 |-
-| Reaver || Adv. Innate HP, Triple Attack, Undying Rage, Adv. Innate HP, Parry, Soul Strike, Triple Attack, Undying Rage, Adv. Innate HP, Parry, Soul Strike, Triple Attack, Undying Rage, Parry, Soul Strike
+| Reaver || Adv. Innate HP 1, Triple Attack 1, Undying Rage 1, Adv. Innate HP 2, Parry 1, Soul Strike 1, Triple Attack 2, Undying Rage 2, Adv. Innate HP 3, Parry 2, Soul Strike 2, Triple Attack 3, Undying Rage 3, Parry 3, Soul Strike 3
 |-
-| Stormcaller || One rank each of Finale, Imbue Mastery, Lightning Rod, Quick Reload and Silent String, three times over
+| Stormcaller || One rank of Finale, Imbue Mastery, Lightning Rod, Quick Reload and Silent String, then a second and a third rank in the same order
 |-
-| Windblade || One rank each of Combat Proficiency, Coup De Grace, Critical Backstab, Double Backstab and Elusion, three times over
+| Windblade || One rank of Combat Proficiency, Coup De Grace, Critical Backstab, Double Backstab and Elusion, then a second and a third rank in the same order
 |}
-=== Last 16 points ===
-* Paladins and Reavers: Elemental Resist, Void Resist, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Innate Mana, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Innate Mana, Innate Dodge, Innate Mana, Innate Dodge, Innate Dodge
-* All other classes: Poison Resist, Elemental Resist, Void Resist, Innate Mana, Innate Defense, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Innate Mana, Innate Defense, Innate Dodge, Innate Mana, Innate Defense, Innate Dodge, Innate Dodge
+At the end, they buy the rest of the general skills. Innate Dodge comes last.
 
 <div class="er-next">'''See also:''' [[Leveling]], [[Death]], [[Classes]], [[Stats]]</div>
 [[Category:Skills]]

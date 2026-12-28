@@ -56,6 +56,8 @@ def test_the_mod_knows_every_step_and_window_of_the_recipes() -> None:
     windows = {window["name"] for step in steps for window in step.get("windows", [])}
     assert {step["do"] for step in steps} - set(re.findall(r'\["([a-z]+)"\] =', kinds)) == set()
     assert windows - set(re.findall(r'"([a-z ]+)"', names)) == set()
+    opens = protocol.split('["open"] =', 1)[1].split("?", 1)[0]
+    assert {step["window"] for step in steps if step["do"] == "open"} - set(re.findall(r'"([a-z ]+)"', opens)) == set()
 
 
 def test_the_mod_receives_only_what_it_performs(tmp_path: Path) -> None:
