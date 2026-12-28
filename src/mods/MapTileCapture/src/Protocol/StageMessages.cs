@@ -16,8 +16,8 @@ public sealed class CaptureStageRequest
             return "A stage needs a character.";
         if (Character.Problem() is string character)
             return character;
-        if (Steps is not { Length: > 0 and <= 200 })
-            return "Supply 1 to 200 steps.";
+        if (Steps is not { Length: > 0 and <= 400 })
+            return "Supply 1 to 400 steps.";
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < Steps.Length; i++)
         {

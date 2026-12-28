@@ -21,6 +21,9 @@ internal static class StageTreasure
             ?? throw new StageException("This zone has no treasure spots.");
         if (Vector3.Distance(spot.transform.position, near) > 5f)
             throw new StageException($"The nearest treasure spot is at {spot.transform.position}.");
+        // Only one spot at a time is open in the game.
+        foreach (var other in all)
+            other.SetActive(false);
         hunt.TreasureLoc = Vector3.zero;
         hunt.PossibleLocs = new List<GameObject> { spot };
         try

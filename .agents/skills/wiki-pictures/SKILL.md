@@ -70,6 +70,7 @@ A `picture` has `file` and `expect`, and can have:
 - `names`, the people whose name plates show, `ring` for the ring of the target, and `alone`.
 - `pose` with an `animation` and the moment `at` in seconds, or `cast` with a `spell`, `at` and `on_self`. To find the moment, capture the same picture under several file names. Add those steps to the recipe itself and remove them before the final capture.
 - `crop` with `around`, `margin` and `part`, and `marks`. Both `around` and `marks` take `window:<name>`, `button:<label>`, `person:<name>`, `party:<class>`, `player`, `weapons` or `target`. `part` keeps a section of what `around` surrounds, as its left, top, right and bottom edge in fractions.
+- `brighten` below 1 for a place that is nearly black in the game, such as 0.5 for The Blight.
 - `size` in pixels. The default is 1040 x 585. Class portraits use 600 x 800.
 
 In `expect`, a list or a text list must be contained, other values must be equal, and a key with `no_` in front must be absent. The facts are `scene`, `class`, `level`, `gold`, `items`, `worn`, `quests`, `finished`, `target`, `conversation` and `version`.

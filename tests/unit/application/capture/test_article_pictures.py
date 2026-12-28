@@ -118,3 +118,10 @@ def test_a_mark_frames_its_button_and_must_be_on_the_screen() -> None:
     assert result.getpixel((570, 305)) == (0, 0, 0)
     with pytest.raises(PictureError, match="outside the screen"):
         compose(shot, marked, (1600, 900), {"button:Give Items": [1500.0, 450.0, 160.0, 45.0]})
+
+
+def test_a_dark_place_is_brightened_as_its_recipe_says(tmp_path: Path) -> None:
+    recipe = load_recipe(write(tmp_path, HEAD + SHOT + "brighten = 0.5\n"))
+    shot = Image.new("RGB", (1040, 585), (64, 64, 64))
+    assert compose(shot, recipe.pictures[0], (1040, 585), {}).getpixel((5, 5)) == (128, 128, 128)
+    assert "brighten" not in recipe.request["steps"][0]

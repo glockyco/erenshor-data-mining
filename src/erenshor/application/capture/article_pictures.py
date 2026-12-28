@@ -76,7 +76,7 @@ _STEP_KEYS: dict[str, set[str]] = {
     "picture": {"camera", "windows", "names", "ring", "alone", "interface_scale", "pose", "cast"},
 }
 # Keys of a picture step that stay on this side.
-_LOCAL_KEYS = {"file", "size", "crop", "marks", "expect"}
+_LOCAL_KEYS = {"file", "size", "crop", "marks", "expect", "brighten"}
 _CROP_KEYS = {"around", "margin", "part"}
 
 
@@ -100,6 +100,8 @@ class Picture:
     crop: Mapping[str, Any]
     marks: tuple[str, ...]
     expect: Mapping[str, Any]
+    # Below 1 for a place that is nearly black in the game, as in zone_views.
+    brighten: float = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -237,6 +239,7 @@ def _picture(step: Mapping[str, Any], number: int, where: str, steps_sha256: str
         crop=crop,
         marks=tuple(step.get("marks", ())),
         expect=step["expect"],
+        brighten=step.get("brighten", 1),
     )
 
 
@@ -289,6 +292,8 @@ def compose(
             raise PictureError(f"{picture.file}: {target} is partly outside the screen")
     crop = _crop_box(shot.size, picture, [boxes[target] for target in picture.crop.get("around", ())])
     result = shot.convert("RGB").crop(crop).resize(picture.size, Image.Resampling.LANCZOS)
+    if picture.brighten != 1:
+        result = result.point([round(255 * (value / 255) ** picture.brighten) for value in range(256)] * 3)
     factor = picture.size[0] / (crop[2] - crop[0])
     draw = ImageDraw.Draw(result)
     for target in picture.marks:
