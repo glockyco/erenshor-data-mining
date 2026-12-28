@@ -187,6 +187,7 @@ The bot cannot edit pages with administrator protection, such as the main page `
 
 ## Prose on guide and class pages
 
+- Build a page from the blocks in `Erenshor Wiki:Building blocks` (`Page links`, `Lead`, `Entry`, `Tile`, `Step`, `Said`, `Note`) before you touch a style. For a picture beside text inside a section, use a second `Lead`, as on *Crafting* and *History of Erenshor*. Don't use `thumb` frames: their double border touches the text, and on phones the caption slides under the picture. If a page you only wanted to reword still uses old markup, move it to the blocks too. `wiki-dev/hubs/article-design.md` says when a new block is justified.
 - When you edit part of a page, read the whole page and rewrite its old sentences by these rules too. Readers can't tell which sentence is new, so a stiff one beside your text counts as yours. Look for semicolons between clauses, "see the sidebar", "can be found", "Note that" and sentences that only say how hard or important something is.
 - Use the terms players use in chat, such as threat, aggro, cooldown, crowd control, damage over time, main hand and off hand. A paraphrase such as "makes enemies angrier" is harder to understand than the term.
 - Link a term to the page or section that explains it, such as `[[Resonance]]` or `[[Combat#Threat|threat]]`, instead of explaining it in the sentence. Explain only a term without a page, once, where it first appears.
