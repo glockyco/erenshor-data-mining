@@ -53,6 +53,7 @@ ARTICLES = (
     "Player Guide",
     "Raids",
     "Reaver",
+    "Server Admin Panel",
     "Simulated Players",
     "Stormcaller",
     "Teleportation",

@@ -95,5 +95,5 @@ file = "Inventory bank.png"
 alone = true
 names = ["Prestigio Valusha"]
 windows = [{ name = "bank", at = [0.01, 0.03] }, { name = "inventory", at = [0.62, 0.03] }]
-interface_scale = 1.1
+interface_scale = 1.0
 expect = { scene = "Azure" }

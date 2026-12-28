@@ -31,7 +31,8 @@ The percentages apply to what you have with your gear. If you have 50% poison re
 == Class skills ==
 The skills of your class unlock once you have spent 8 points on general skills.
 === Arcanist ===
-<section begin="Arcanist" />{| class="wikitable"
+<section begin="Arcanist" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Arcane Mastery || 5% more damage from direct damage spells
@@ -43,9 +44,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Roaring Echoes || With more than 100 Resonance, 30% chance that a spell resonates at full strength
 |-
 | Shred Resists || Direct damage spells ignore slightly more of the enemy's resistance
-|}<section end="Arcanist" />
+|}
+<section end="Arcanist" />
 === Bard ===
-<section begin="Bard" />{| class="wikitable"
+<section begin="Bard" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Frisson || Effects of your songs last 1 tick longer
@@ -57,9 +60,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Shredding || 10% faster change between notes and chords
 |-
 | Volume Increase || 10% stronger healing and damage songs
-|}<section end="Bard" />
+|}
+<section end="Bard" />
 === Druid ===
-<section begin="Druid" />{| class="wikitable"
+<section begin="Druid" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Critical DOTs || 33% chance for each tick of damage over time to hit critically
@@ -71,9 +76,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Summoning Power || Your companion is 1 level higher
 |-
 | Vengeful Healing || 7% chance for a heal on one target to damage that target's enemy by the same amount
-|}<section end="Druid" />
+|}
+<section end="Druid" />
 === Paladin ===
-<section begin="Paladin" />{| class="wikitable"
+<section begin="Paladin" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Adv. Innate HP || 10% more health
@@ -85,9 +92,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Innate Taunt || 33% more threat from everything you do
 |-
 | Triple Attack || 10% chance to attack three times in one round
-|}<section end="Paladin" />
+|}
+<section end="Paladin" />
 === Reaver ===
-<section begin="Reaver" />{| class="wikitable"
+<section begin="Reaver" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Adv. Innate HP || 10% more health
@@ -99,9 +108,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Triple Attack || 12% chance to attack three times in one round
 |-
 | Undying Rage || 10% chance to survive a deadly hit, heal fully and become much stronger for a short time
-|}<section end="Reaver" />
+|}
+<section end="Reaver" />
 === Stormcaller ===
-<section begin="Stormcaller" />{| class="wikitable"
+<section begin="Stormcaller" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Finale || 3% chance to instantly kill an enemy below 15% health, except unique ones
@@ -113,9 +124,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Quick Reload || Should give a 10% chance to attack again much sooner, but currently does nothing
 |-
 | Silent String || 5% less threat
-|}<section end="Stormcaller" />
+|}
+<section end="Stormcaller" />
 === Windblade ===
-<section begin="Windblade" />{| class="wikitable"
+<section begin="Windblade" />
+{| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
 | Combat Proficiency || Your attacks hit harder and miss less often
@@ -127,7 +140,8 @@ The skills of your class unlock once you have spent 8 points on general skills.
 | Double Backstab || 12.5% chance for Backstab to hit twice
 |-
 | Elusion || 5% less threat
-|}<section end="Windblade" />
+|}
+<section end="Windblade" />
 == What SimPlayers choose ==
 [[Simulated Players|SimPlayers]] earn points too and spend them on their own. You can't change their choice. Target a SimPlayer and type <code>/ascview</code> to see it.
 

@@ -13,6 +13,10 @@
 "Mods Lunaris icon.png" = "Lunaris: the main menu of the game after its first start. Mark the sun at the left edge."
 "Mods Lunaris switch.png" = "Lunaris: its window, opened with the sun, with one mod selected. Mark the mod's switch."
 
+# The login screen, which a recipe can't reach because it starts with a character. Start the capture copy,
+# confirm the welcome screen, click Server Admin and photograph the part from the panel to the login buttons.
+"Server Admin options.png" = "The game: the login screen with the Server Admin Panel open and untouched settings."
+
 "A Brackish Croc Whelp screenshot.png" = "Uploaded by the wiki editor Biridian."
 "ErenshorMap.jpg" = "The world map, uploaded by the wiki editor Snedn."
 "Erenshor Stowaway - Lighthouse at dusk.jpg" = "A zone picture. See Landscapes.md."
