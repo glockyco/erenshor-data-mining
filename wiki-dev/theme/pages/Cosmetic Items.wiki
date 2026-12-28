@@ -1,0 +1,18 @@
+{{Page links|The Cosmetic tab|Masks|Lamps|All cosmetic items|back=Inventory}}
+{{Lead|image=Inventory cosmetic tab.png|alt=The Cosmetic tab with slots for the head, chest, arms, hands, legs, feet, back and wrist|text=
+Put gear on the '''Cosmetic''' tab of your inventory to look as if you wore it. You keep the stats of the gear you really wear.}}
+== The Cosmetic tab ==
+* The slots for the head, chest, arms, hands, legs, feet, back and wrist take gear of any class.
+* To hide your helmet, take the item from '''Hide Slot''' and put it into the Head slot. It works the same for the other slots.
+* The five '''Misc''' slots are for masks and lamps. They also hold any other item that doesn't stack.
+
+== Masks ==
+Any enemy can drop a mask, but only one in 1,000 does. There are 16 of them. Fifteen are equally rare, and {{ItemLink|Mask: Eldoth}} is the rarest. Only one in 50 masks is this one. SimPlayers can't wear masks.
+
+== Lamps ==
+You can buy the {{ItemLink|Belt Lamp}}, which gives you light in dark places, from vendors in the first zones. You get the {{ItemLink|Shivering Belt Lamp}} from [[Kio the Light Keeper]] in the [[Shivering Step]]. The {{ItemLink|Keeper's Lantern}} also [[Teleportation#Get back to town|sets your respawn point]].
+
+== All cosmetic items ==
+{{Item list|cosmetics}}
+<div class="er-next">'''See also:''' [[Inventory]], [[Loot]], [[Armor]]</div>
+[[Category:Cosmetic Items|right]]

@@ -48,17 +48,5 @@ You start with {{AbilityLink|Imbued Arrow}} and {{AbilityLink|Storm Bolt}}. You 
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
-{| class="wikitable"
-! Stormcaller skill !! For each of 3 ranks
-|-
-| Finale || 3% chance to instantly kill an enemy below 15% health, except unique ones
-|-
-| Imbue Mastery || 15% chance that an imbued spell keeps its normal cooldown
-|-
-| Lightning Rod || 10% chance for an arrow to call lightning, which deals extra damage
-|-
-| Quick Reload || Should give a 10% chance to attack again much sooner, but currently does nothing
-|-
-| Silent String || 5% less threat
-|}
+{{#lst:Ascension Skills|Stormcaller}}
 [[Category:Classes]]

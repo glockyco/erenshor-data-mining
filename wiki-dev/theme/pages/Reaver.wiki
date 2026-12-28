@@ -53,17 +53,5 @@ You start with {{AbilityLink|Affinity for Suffering}}, {{AbilityLink|Stance: Agg
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
-{| class="wikitable"
-! Reaver skill !! For each of 3 ranks
-|-
-| Adv. Innate HP || 10% more health
-|-
-| Parry || 5% chance to block all melee damage and strike back
-|-
-| Soul Strike || Each melee attack gives you mana worth 1% of its damage
-|-
-| Triple Attack || 12% chance to attack three times in one round
-|-
-| Undying Rage || 10% chance to survive a deadly hit, heal fully and become much stronger for a short time
-|}
+{{#lst:Ascension Skills|Reaver}}
 [[Category:Classes]]

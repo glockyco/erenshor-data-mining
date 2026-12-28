@@ -50,17 +50,5 @@ You start with {{AbilityLink|Magic Bolt}}, {{AbilityLink|Dazzle}} and {{AbilityL
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
-{| class="wikitable"
-! Arcanist skill !! For each of 3 ranks
-|-
-| Arcane Mastery || 5% more damage from direct damage spells
-|-
-| Cooldown Reduction || 10% shorter cooldowns for spells
-|-
-| Elusion || 5% less threat
-|-
-| Roaring Echoes || With more than 100 Resonance, 30% chance that a spell resonates at full strength
-|-
-| Shred Resists || Direct damage spells ignore slightly more of the enemy's resistance
-|}
+{{#lst:Ascension Skills|Arcanist}}
 [[Category:Classes]]

@@ -1,0 +1,43 @@
+{{Page links|Respawn times|Rare enemies|Night|back=Enemies}}
+{{Lead|image=Erenshor Bonepits - Skeleton guards.jpg|alt=Skeletons guard a path in the Bone Pits|text=
+Enemies come back some time after you kill them, usually at the same place. Some appear only now and then, and a few only at night.}}
+== <span id="Respawn timers"></span>Respawn times ==
+Most enemies are back 6 to 9 minutes after you kill them, and some bosses need an hour. You find the time on the page of each enemy.
+
+They come back faster if you have a party:
+{| class="wikitable"
+! Your party !! Instead of 9 minutes
+|-
+| 2 or 3 people || 8 minutes
+|-
+| 4 people || 6 minutes
+|-
+| 5 people || 5 minutes
+|}
+The time also passes while you are in another zone, but your party doesn't speed it up there. To change it for all enemies, use '''Respawn Time Length''' in the [[Server Admin Panel]].
+
+<span id="Level variation"></span>An enemy can come back one level lower or higher than before. A level 10 enemy is level 9 in 20% of cases and level 11 in 16%.
+
+== <span id="Shared spawns"></span>Rare enemies ==
+A rare enemy shares its place with common ones. Each time an enemy comes back there, the game picks one at random. Kill whatever stands there and wait for the next one.
+
+A 20% chance doesn't mean that the rare one is there on the fifth try. After 5 tries, two out of three players have met it, and after 10 tries nine out of ten.
+{{Entry|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on the steps by the statue|name=[[Acceptor]]|sub=[[Blacksalt Strand]]|text=Acceptor has a 20% chance to appear on the church steps by the statue. If an [[Acolyte]] or a [[Prioress]] stands there, kill them and wait.}}
+{{Entry|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles among giant mushrooms|name=[[Tinkles]]|sub=[[Faerie's Brake]]|text=Tinkles has a 33% chance to replace one particular [[Faerie Drone]]. The drones wander around, so kill all of them near the giant mushrooms.}}
+
+== Night ==
+Some enemies and people appear only between 11 PM and 4 AM. They leave at 7 AM. A minute in the game takes one second, so a whole day takes 24 minutes. Type <code>/time</code> to see the time.
+{| class="wikitable"
+! Zone !! Only at night
+|-
+| [[Stowaway's Step]] || [[Aragath Swellsteer]]
+|-
+| [[Port Azure]] || [[Arbant Sparrow]], [[Lexant Crowsilk]], [[Malthor Sageleaf]]
+|-
+| [[Vitheo's Watch]] || [[Yarren Mathers]]
+|-
+| [[The Duskenlight Coast]] || [[Ancient Educator]], [[Arcane Headmaster]], [[Arcane Pupil]]
+|-
+| [[Malaroth's Nesting Grounds]] || [[Lost Soul]]
+|}
+<div class="er-next">'''See also:''' [[Combat]], [[Loot]], [[Teleportation]], [[Enemies]]</div>

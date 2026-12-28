@@ -5,9 +5,29 @@
 {{Step|image=Combat green ring.png|alt=A green ring around a spider|text=
 Click an enemy to target it. The color of the ring at its feet compares its level with yours.
 
-Start with white enemies, which are your level, and blue ones, which are 1 or 2 levels below you. Mint enemies are easier still. Yellow enemies are 1 or 2 levels above you and hit harder. For orange, red and pink ones, you need a strong party. Green enemies, like this spider, are at least 5 levels below you and give no experience.
+Start with white and blue enemies. Yellow ones hit harder, and for orange, red and pink ones you need a strong party. Green enemies, like this spider, give no experience.
 
-Press <code>C</code> to [[Consider|consider]] your target. The chat then tells you how strong it is and whether it is hostile.}}
+Press <code>C</code> to '''consider''' your target. The chat then tells you how strong it is and whether it is hostile.}}
+{| class="wikitable"
+! Ring !! Level of the enemy
+|-
+| Green || 5 or more below you
+|-
+| Mint || 3 or 4 below you
+|-
+| Blue || 1 or 2 below you
+|-
+| White || Same as yours
+|-
+| Yellow || 1 or 2 above you
+|-
+| Orange || 3 or 4 above you
+|-
+| Red || 5 or 6 above you
+|-
+| Pink || 7 or more above you
+|}
+The ring says nothing about whether the creature is friendly. For that, read the message in the chat. "Looks upon you kindly" comes from a friend, "scowls and braces to attack" from an enemy. [[Factions#Standing|Factions]] lists all messages. If the chat calls an enemy "unique", it may have special abilities.
 
 == Attack ==
 {{Step|image=Combat hotbar.png|alt=The hotbar at the bottom of the screen, marked, and a skeleton as the target|text=
@@ -37,7 +57,7 @@ Most enemies chase you through the whole zone, but not into the next one. Run to
 If you [[Death|die]], you keep your items and gold and wake up at the last [[Wishing Well]] you used. You only lose experience if you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]].}}
 
 == More about combat ==
-For damage, critical hits, armor and resistance, see [[Stats]]. For enemies above your level, see [[Enemy mechanics]].
+For damage, critical hits, armor and resistance, see [[Stats]]. For the time until an enemy comes back, see [[Respawns]].
 
 === Interrupted spells ===
 Moving, jumping and stuns interrupt your spells. Turning doesn't. You can move while you play Bard songs and while you cast the Paladin's taunts, such as {{AbilityLink|Lunar Madness}}, or the Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}.
@@ -50,6 +70,23 @@ A hostile enemy attacks when you come close and it can see you. Most ignore you 
 Most bosses and at least one in five other enemies can see you while you are invisible. Consider an enemy to check. If it can't see you, the chat says that it is "UNAWARE of your presence".
 
 When you fight an enemy, its allies nearby join in if they can see it. They are usually enemies of the same kind.
+
+=== Enemies above your level ===
+An enemy above your level hits harder in melee, and more so for each level between you. If it is only 1 or 2 levels above you, the bonus is half as large.
+{| class="wikitable"
+! Enemy level !! Extra damage per level !! 3 levels above you
+|-
+| 20 || 8% || 24%
+|-
+| 30 || 16% || 48%
+|-
+| 35 || 20% || 60%
+|-
+| 40 || 24% || 72%
+|}
+
+=== Enemies that turn back ===
+Some bosses go back to their place when you lead them too far away. Any enemy turns around if it can't reach you. It heals quickly on the way back, so you have to start the fight again.
 
 === Enemies that flee ===
 Enemies without allies nearby run away when they have less than 12% health. Undead and most bosses never do. You can turn fleeing off in the [[Server Admin Panel]] on the login screen.
@@ -68,4 +105,4 @@ Damage and harmful spells generate threat. Healing generates none. The same dama
 | [[Stormcaller]], [[Windblade]] || 80%
 |}
 Reavers generate 15 times as much in {{AbilityLink|Stance: Taunting}} and {{AbilityLink|Stance: Hateful}}.
-<div class="er-next">'''See also:''' [[Controls]], [[Commands]], [[Simulated Players]], [[Haste]], [[Resonance]]</div>
+<div class="er-next">'''See also:''' [[Respawns]], [[Loot]], [[Simulated Players]], [[Haste]], [[Resonance]]</div>

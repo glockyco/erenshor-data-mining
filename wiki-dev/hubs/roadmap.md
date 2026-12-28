@@ -12,10 +12,9 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. Reword the pages that still sound stiff, by the rules under "Prose on guide and class pages" in the `wiki-templates` skill: first *Where to go next* and *Keys and locked doors*, then *History of Erenshor*, then single sentences on *Raids*, *Simulated Players*, *Player Guide*, *Bard*, *Azynthi*, *Factions* and the rest.
-2. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-3. A page about Steam Deck and controllers, once the facts are checked.
-4. Replace the old `thumb` picture frames on about 50 pages, mostly zones, willow seeds and spell scrolls. Zones get rid of them with their new layout. On phones, the captions slide under the pictures.
+1. Publish the drafts in `wiki-dev/theme/pages/`: *Auras*, *Ascension Skills*, *Server Admin Panel* and the merged pages in the page plan, together with their redirects. *Ascension Skills* goes first, because the class pages show its tables with `#lst`.
+2. A page about Steam Deck and controllers, once the facts are checked.
+3. Replace the old `thumb` picture frames on about 50 pages, mostly zones, willow seeds and spell scrolls. Zones get rid of them with their new layout. On phones, the captions slide under the pictures.
 
 ### Answers that players still ask for on Discord
 
@@ -111,7 +110,13 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | --- | --- |
 | *Recommended Gear List By Level* | It redirects to *Recommended Gear*. Point it to *Gear* once that is live. |
 | *Forge*, *Mineral Deposit* | Merge into *Crafting*. |
-| *Masks* | Merge into *Cosmetic Items*. |
+| *Masks* | Merge into *Cosmetic Items*, which also explains the Cosmetic tab. |
+| *Bank* | Merge into *Inventory*. A player with full bags needs both. |
+| *Consider* | Merge into *Combat*, which compares the levels of enemies with yours. |
+| *Enemy mechanics* | Split it. Respawns, rare enemies and night go to *Respawns*, the rest to *Combat*. Redirect to *Respawns*. |
+| *Wishing Well* | Merge into *Death*. Link each well to the map instead of listing coordinates. |
+| *Minimap* | Merge into *Controls*. |
+| *Ascension Skills* | Keep. It holds the only copy of the class tables. |
 | *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
 | *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
 | *Category:Lore Items* | It holds only some of the texts that *Lore* lists. Fill it from game data or remove it. |

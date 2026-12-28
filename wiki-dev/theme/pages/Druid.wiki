@@ -50,17 +50,5 @@ You start with {{AbilityLink|Weak Poison}}. You learn everything else from [[Abi
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
-{| class="wikitable"
-! Druid skill !! For each of 3 ranks
-|-
-| Critical DOTs || 33% chance for each tick of damage over time to hit critically
-|-
-| Critical Healing || 20% chance for a direct heal to be critical
-|-
-| Healing Proficiency || 5% stronger direct heals
-|-
-| Summoning Power || Your companion is 1 level higher
-|-
-| Vengeful Healing || 7% chance for a heal on one target to damage that target's enemy by the same amount
-|}
+{{#lst:Ascension Skills|Druid}}
 [[Category:Classes]]

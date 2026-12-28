@@ -1,5 +1,5 @@
 # The pictures of Inventory: the bags, the trash slot, the Cosmetic tab and the bank in Port Azure.
-pages = ["Inventory"]
+pages = ["Inventory", "Cosmetic Items"]
 
 [character]
 name = "Collector"

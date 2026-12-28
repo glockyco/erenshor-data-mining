@@ -50,17 +50,5 @@ You start with {{AbilityLink|Lunar Madness}} and {{AbilityLink|Kick}}. You learn
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills. As a tank, start with Innate Defense and then Innate Hitpoints.
-{| class="wikitable"
-! Paladin skill !! For each of 3 ranks
-|-
-| Adv. Innate HP || 10% more health
-|-
-| Adv. Mitigation || 5% less physical damage taken
-|-
-| Adv. Resists || 3% more of all resistances
-|-
-| Innate Taunt || 33% more threat from everything you do
-|-
-| Triple Attack || 10% chance to attack three times in one round
-|}
+{{#lst:Ascension Skills|Paladin}}
 [[Category:Classes]]

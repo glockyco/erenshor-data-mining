@@ -1,6 +1,6 @@
-{{Page links|When your bags are full|Make room|Move items quickly|Look at an item|Change your look|back=Player Guide}}
+{{Page links|When your bags are full|Make room|Bank|back=Player Guide}}
 {{Lead|image=Inventory bags.png|alt=The inventory with worn gear in the upper half and carried items in the lower half|text=
-Press <code>I</code> to open your '''inventory'''. The upper half shows what you wear, the lower half what you carry. Right-click an item to wear or use it.
+Press <code>I</code> to open your '''inventory'''. The upper half shows what you wear, the lower half what you carry. Right-click an item to wear or use it. [[Controls#Items|Controls]] lists all other clicks.
 
 You have 30 slots for items. Food, ore, potions and other items that stack need only one slot, no matter how many you carry.}}
 == When your bags are full ==
@@ -11,38 +11,27 @@ Free a slot and move the item there right away. The next item that lands in the 
 To throw something away, drop it on the Trash Slot. You can still take it back until you drop the next item there. The game doesn't let you destroy some important items.
 
 == Make room ==
+* A [[Vendors|vendor]] buys almost everything. Hold <code>Shift</code> and click to sell an item at once. Weapons, armor, charms and auras sell for more at the [[Auction House]].
+* Put things into the [[#Bank|bank]] that you want to keep.
+* The five Misc slots on the [[Cosmetic Items|Cosmetic]] tab hold any item that doesn't stack.
+* The {{ItemLink|Box of Portals}} takes you to [[Port Azure]] and [[Teleportation#Get back to town|back to the same place]], even from the middle of a dungeon.
+
+== Bank ==
 {{Lead|image=Inventory bank.png|alt=The bank window beside the inventory|text=
-Your [[Bank]] has 98 tabs with 32 slots each, and all your characters share it. Click a banker to open it.
+The '''bank''' has 98 tabs with 32 slots each. All your characters share it, so you can also use it to pass on gear. Click a banker to open it.
 
-Click '''Auto Stack''' to store your stacks of every item that the open tab already has, such as more of the same ore.}}
-* A [[Vendors|vendor]] buys almost everything. Weapons, armor, charms and auras sell for more at the [[Auction House]].
-* The five Misc slots on the '''Cosmetic''' tab hold any item that doesn't stack.
-* With {{ItemLink|A Magical Bag}} for 950,000 gold, you can open the bank anywhere. An {{ItemLink|Ethereal Vault}} opens it once.
-
-== Move items quickly ==
+Hold <code>Shift</code> and click to move an item into or out of the bank, stacks 10 at a time. Click '''Auto Stack''' to store your stacks of every item that the open tab already has, such as more of the same ore.}}
 {| class="wikitable"
-! Press !! What happens
+! Zone !! Banker
 |-
-| Right-click || You wear or use the item, or take it from a body
+| [[Stowaway's Step]] || [[Validus Greencent]]
 |-
-| <code>Ctrl</code> and click || You pick up 1 item of a stack
+| [[Willowwatch Ridge]] || [[Wealthen Giallara]]
 |-
-| <code>Shift</code> and click || You pick up 10 items of a stack
+| [[Port Azure]] || [[Prestigio Valusha]]
 |-
-| <code>Shift</code> and click while the bank is open || The item moves into or out of the bank. Stacks move 10 items at a time
-|-
-| <code>Shift</code> and click at a vendor, in a trade or at a [[forge]] || You sell or buy the item, or put it into the window
+| [[Ripper's Keep]] || [[Comstock Retalio]]
 |}
+With {{ItemLink|A Magical Bag}} for 950,000 gold, you can open the bank anywhere. An {{ItemLink|Ethereal Vault}} opens it once. The bank closes when you walk away. You can also place a {{ItemLink|Wood Bank Set}} or {{ItemLink|Stone Bank Set}} in your [[Reliquary Hall]].
 
-== Look at an item ==
-Point at an item to see its details. Hold the right mouse button to read what its spell or effect does. Hold <code>Shift</code> to compare a piece of gear with the one you wear.
-
-The color of the name shows the [[Item Quality|quality]].
-
-== Change your look ==
-{{Lead|image=Inventory cosmetic tab.png|alt=The Cosmetic tab with slots for the head, chest, arms, hands, legs, feet, back and wrist|text=
-Put gear on the '''Cosmetic''' tab to look as if you wore it. You keep the stats of your real gear. Gear of other classes works here too.
-
-To hide your helmet, take the item from '''Hide Slot''' on this tab and put it into the Head slot. It works the same for the other slots.}}
-Masks and lamps go into the Misc slots. See [[Cosmetic Items]] for all of them.
-<div class="er-next">'''See also:''' [[Bank]], [[Loot]], [[Vendors]], [[Item Quality]], [[Controls]]</div>
+<div class="er-next">'''See also:''' [[Cosmetic Items]], [[Loot]], [[Vendors]], [[Controls]]</div>

@@ -37,6 +37,7 @@ ARTICLES = (
     "Combat",
     "Commands",
     "Controls",
+    "Cosmetic Items",
     "Crafting",
     "Death",
     "Druid",

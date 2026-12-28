@@ -1,8 +1,50 @@
-{{Page links|The XP penalty|Where you wake up|back=Player Guide}}
+{{Page links|Where you wake up|Wishing wells|The XP penalty|back=Player Guide}}
 {{Lead|image=Wishing Well.png|alt=A stone wishing well|text=
-When you die, you and your party wake up at the [[Wishing Well]] you last bound to, with full health and no buffs. You keep your items, gold and experience.
+When you die, you and your party wake up at the last [[#Wishing wells|wishing well]] you used, with full health and no buffs. You keep your items, gold and experience.
 
 If you turn on '''XP Penalty On Death''' in the [[Server Admin Panel]], you lose a third of the experience you need for your current level. The setting is off by default.}}
+== Where you wake up ==
+New characters are bound to [[Stowaway's Step]] or [[Willowwatch Ridge]] until they use another one.
+
+If you die in one of the four raid planes, you wake up in [[Reliquary Hall]] instead.
+== Wishing wells ==
+Click a wishing well to make it your respawn point. It costs nothing, although the message says that you throw in gold. A pillar of light above the well shows you where it is.
+
+If you reach a new zone, look for its well first. You can also set your respawn point with the {{ItemLink|Keeper's Lantern}} almost anywhere, and travel back to it with the {{ItemLink|Mooring Coin}}. See [[Teleportation]].
+{| class="wikitable"
+! Zone !! Place !! Map
+|-
+| [[Stowaway's Step]] || Wickliff || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Astowaway%3A555.58%3A72.53%3A433.12 Map]
+|-
+| [[Willowwatch Ridge]] || The settlement || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Awillowwatch%3A523.19%3A52.13%3A445.00 Map]
+|-
+| [[Hidden Hills]] || The settlement || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Ahidden%3A1.22%3A-2.60%3A-24.66 Map]
+|-
+| [[Port Azure]] || The bazaar || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Aazure%3A218.92%3A25.95%3A188.28 Map]
+|-
+| [[Vitheo's Watch]] || The cabin of [[Saya Seawatcher]] || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Avitheo%3A236.64%3A36.27%3A312.12 Map]
+|-
+| [[Fernalla's Revival Plains]] || Restful Valley || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Afernallafield%3A1244.06%3A-12.40%3A574.98 Map]
+|-
+| [[The Duskenlight Coast]] || In the south || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Aduskenlight%3A354.79%3A65.34%3A345.11 Map]
+|-
+| [[Blacksalt Strand]] || The windmill || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Asaltedstrand%3A286.62%3A57.65%3A183.53 Map]
+|-
+| [[Silkengrass Meadowlands]] || The settlement || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Asilkengrass%3A666.65%3A37.97%3A185.26 Map]
+|-
+| [[Silkengrass Meadowlands]] || The cabin of [[Jason Garlorn]] || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Asilkengrass%3A285.73%3A32.58%3A472.67 Map]
+|-
+| [[Loomingwood Forest]] || Wardhaven || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Aloomingwood%3A363.55%3A26.99%3A399.79 Map]
+|-
+| [[Ripper's Keep]] || Inside the walls || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Aripper%3A577.97%3A52.12%3A400.10 Map]
+|-
+| [[Soluna's Landing]] || The lighthouse || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Asoluna%3A253.77%3A100.01%3A420.21 Map]
+|-
+| [[Azynthi's Garden]] || The hermit's shack || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Aazynthiclear%3A800.63%3A44.94%3A622.42 Map]
+|-
+| [[Bellwain Island]] || The docks || [https://erenshor.compendiums.org/map?sel=marker%3Awell%3Asummerevent%3A84.21%3A-1.67%3A165.54 Map]
+|}
+
 == The XP penalty ==
 You can't lose a level. If you have less than a third of the level's experience, you drop to zero. Every member of your party loses a third of their own level's experience too.
 {| class="wikitable"
@@ -19,8 +61,4 @@ You can't lose a level. If you have less than a third of the level's experience,
 | 35 || 38,000 per [[Ascension Skills|ascension]] point || 12,540
 |}
 At level 35, you lose progress toward your next ascension point. You keep the points you already have.
-== Where you wake up ==
-You wake up at the last well you used. New characters are bound to [[Stowaway's Step]] or [[Willowwatch Ridge]] until they use another one.
-
-If you die in one of the four raid planes, you wake up in [[Reliquary Hall]] instead.
-<div class="er-next">'''See also:''' [[Consider]], [[Where to go next]]</div>
+<div class="er-next">'''See also:''' [[Combat]], [[Teleportation]], [[Where to go next]]</div>

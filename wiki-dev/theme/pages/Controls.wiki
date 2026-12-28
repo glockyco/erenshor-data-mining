@@ -1,4 +1,4 @@
-{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Items|Mouse|Change the controls}}
+{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Change the controls}}
 These are the keys the game starts with. To change them, press <code>O</code> and open the '''Keys''' tab. What you can type in the chat is on [[Commands]].
 
 == Move ==
@@ -53,7 +53,7 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |-
 | <code>R</code> || Answer the last whisper
 |-
-| <code>M</code> || Open or close the world map. If you turned on the minimap in the [[Server Admin Panel]], switch between the small and the large map.
+| <code>M</code> || Open or close the world map. If you turned on the [[#Minimap|minimap]], switch between the small and the large map.
 |-
 | <code>O</code> || Open the options
 |-
@@ -88,6 +88,21 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |-
 | [[File:Button Menu.png|32px|link=|alt=Door]] or <code>Esc</code> || Opens the menu
 |}
+
+== Minimap ==
+The minimap is off in a new game. Turn it on in the [[Server Admin Panel]] on the login screen. In each new zone it starts black, and you uncover it as you walk.
+{| class="wikitable er-keys"
+! Button !! What it does
+|-
+| <code>+</code> <code>-</code> || Zoom in and out
+|-
+| <code>V</code> || Draw the zone as it looks right now. This can slow the game down.
+|-
+| <code>M</code> || Open the world map
+|-
+| <code>^</code> || Keep north at the top. Otherwise the map turns with you.
+|}
+Enemies who attack you on sight are red, other creatures are white, and SimPlayers are light blue. With quest markers on, people with quests are yellow and vendors are green. Your [[Treasure Hunting|treasure]] is an orange X.
 
 == Items ==
 {| class="wikitable er-keys"

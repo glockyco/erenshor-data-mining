@@ -44,17 +44,5 @@ You start with {{AbilityLink|Victor's Pride}} and {{AbilityLink|Vithean Breeze}}
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
-{| class="wikitable"
-! Windblade skill !! For each of 3 ranks
-|-
-| Combat Proficiency || Your attacks hit harder and miss less often
-|-
-| Coup De Grace || 10% chance to end a round of attacks with a strong one
-|-
-| Critical Backstab || 12.5% chance for Backstab to hit critically
-|-
-| Double Backstab || 12.5% chance for Backstab to hit twice
-|-
-| Elusion || 5% less threat
-|}
+{{#lst:Ascension Skills|Windblade}}
 [[Category:Classes]]

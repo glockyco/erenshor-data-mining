@@ -49,19 +49,7 @@ You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting 
 
 == Ascension skills ==
 From level 35, you earn points for [[Ascension Skills]]. The class skills unlock once you have spent 8 points on general skills.
-{| class="wikitable"
-! Bard skill !! For each of 3 ranks
-|-
-| Frisson || Effects of your songs last 1 tick longer
-|-
-| Improved Entrainment || 10% higher chance for {{AbilityLink|Entrainment}} on a critical song
-|-
-| Resonance Power || 10% chance for an extra free note or chord after a song that resonates, up to 2
-|-
-| Shredding || 10% faster change between notes and chords
-|-
-| Volume Increase || 10% stronger healing and damage songs
-|}
+{{#lst:Ascension Skills|Bard}}
 
 == Song mechanics ==
 These formulas determine the mana cost, damage, healing and buff strength of a song.

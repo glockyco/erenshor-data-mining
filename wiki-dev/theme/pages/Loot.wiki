@@ -1,0 +1,52 @@
+<templatestyles src="Reader navigation/styles.css" />
+{{Page links|When loot is decided|Chances|Global drops|Get better loot|Relics and unique items|back=Enemies}}
+<div class="rd-illustration">[[File:Blueenemyglow.png|220px|alt=Blue light rising from a fallen enemy]]
+
+Blue light marks a body with special loot.</div>
+To see what an enemy drops and how often, open its page. To see who drops an item, open the item's page.
+
+== When loot is decided ==
+An enemy gets its loot when it spawns, not when you kill it. Nothing that you do during the fight changes it. The body disappears after 4 minutes. If you leave the zone before you have taken everything, look for a '''Loot Chest''' in the same place when you come back.
+
+Blue light means that the body has a [[Item Quality|Blessed]] item or a special [[#Global drops|global drop]], such as a {{ItemLink|Sivakrux}}, a charm mold or a piece of a [[Treasure Hunting|treasure map]].
+
+== Chances ==
+Most enemies roll several times for loot. Each roll gives an item of one rarity, or nothing:
+{| class="wikitable"
+! Rarity !! Chance per roll !! With the [[Shrine of Blessings]]
+|-
+| Ultra rare || 0.33% || 0.66%
+|-
+| Legendary || 1.97% || 3.94%
+|-
+| Rare || 4.7% || 9.4%
+|-
+| Uncommon || 8% || 16%
+|-
+| Common || 55% || 70%
+|-
+| Nothing || 30% || 0%
+|}
+If an enemy has no items of a rarity, the roll gives the next lower one. The number of items above common is limited for each enemy. Bosses often have items on top of these rolls that they always drop.
+
+Weapons and armor then have a chance for a better [[Item Quality#Quality tiers|quality]].
+
+== Global drops ==
+'''Global drops''' are items that any enemy can drop, if its level is high enough:
+<div class="rd-loot">
+{{World drops}}
+</div>
+One in ten common drops is {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Brackfruit Juice}}, {{ItemLink|Luminstone}}, {{ItemLink|Citrine Stone}} or {{ItemLink|Star Stone}} instead of the enemy's own item.
+
+== Get better loot ==
+* The [[Shrine of Blessings]] doubles the chance of everything better than common and of global drops. Bosses that always drop one item from a list drop two. The blessing works for enemies that spawn while you have the blessing. Those that are already there keep their loot.
+* The [[Server Admin Panel#Other Options|Rare Drop Rate Modifier]] on the login screen multiplies the chances.
+* If your guild is first in the [[Guild#Guild_Rank|guild rankings]], each enemy rolls once more, and global drops are 50% more likely.
+
+None of these changes the chance for [[Masks]] or for a better quality.
+
+== Relics and unique items ==
+You can wear only one copy of a '''Relic'''. For most rings, that means that you need two different ones. The tooltip shows "Relic" next to the slot.
+
+Some items are '''unique'''. An enemy that spawns while you carry one won't have another. You get a common supply such as Bread instead.
+<div class="er-next">'''See also:''' [[Item Quality]], [[Enemies]], [[Treasure Hunting]], [[Vendors]]</div>
