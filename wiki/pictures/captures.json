@@ -994,6 +994,174 @@
     "sha256": "9f698510087a0ceeb1dffeaa80a662090cbd13b2c90661db93de5189499542eb"
   },
   {
+    "file": "Fishing Bellwain Island pond.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "97bdc3388cd122e8bd8f1dc523d20f8987ac17c11caa85992f61b0395ead2021",
+    "game_build": "27574246",
+    "sha256": "24ae2410923dd13686db780bee715c52c7a5bf6970ec48af82fb9bd73dcd70b8"
+  },
+  {
+    "file": "Fishing Bellwain Island sea.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "63e6a768af4ce3557490462f13208ff6ba4e0f0a300630a975cc737bf2a81c6b",
+    "game_build": "27574246",
+    "sha256": "c394f5930c3d51d9f06dcd34493dd958adadacdc9acf2667a5ef26ae2799e46c"
+  },
+  {
+    "file": "Fishing Blacksalt Strand.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "063e82936d9032fbd94019a1e78c5da4b7c92b52e0e7b15ebcafbd95c2c0fcec",
+    "game_build": "27574246",
+    "sha256": "668a892e3484cf0b625a39e65e50066ac09ca546eefe9d7d29e1618ee49e876d"
+  },
+  {
+    "file": "Fishing Blooming Sepulcher.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "87b70135a14cf8a1027e27be36e54eafd435a7bfd2fab4a18ca7e3773efb9327",
+    "game_build": "27574246",
+    "sha256": "ad19ea4b5a0eda26ffc345d3713fec77f2c7ed226956c6d54b70bac3586fa503"
+  },
+  {
+    "file": "Fishing Braxonian Desert oasis.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "68c1c1b5a1bc16df7b9788839a42f5559cd0e0822c4818e8414baf4797f8deda",
+    "game_build": "27574246",
+    "sha256": "7f5f085da960dc83c30566a8256c40997bbfac7e36024bb4cb86fdc4062e70f7"
+  },
+  {
+    "file": "Fishing Braxonian Desert sea.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "f7ec3b18f20c71cb5170a43dbb8e9b4fe427d1b577786cd53e5f829df5089cd7",
+    "game_build": "27574246",
+    "sha256": "c5457be49872a00fb210fad5a933c4cae46282e18a5ac279060fa3823f9aad3a"
+  },
+  {
+    "file": "Fishing Elderstone Mines.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "16349718356143b654a884e0382ab046774144b05222be03fa8f24b71a6b10c1",
+    "game_build": "27574246",
+    "sha256": "e6e0238a987ed1e40c642bbaf8dc0c853a6719881ca4aaf27d07e056f051d912"
+  },
+  {
+    "file": "Fishing Faerie's Brake.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "97121186ed7dd237341c9a21236dbe3886652de16086054a123f8245dd79780a",
+    "game_build": "27574246",
+    "sha256": "8351e62fbf8f8873416ca0fed8db3e145c88f222e16b99bc143342234b72a83e"
+  },
+  {
+    "file": "Fishing Fernalla's Revival Plains.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "5124f682b821ad9d0f9f361732099a80d0a3df2c359a4e33c4f2d335661f7dee",
+    "game_build": "27574246",
+    "sha256": "0fb8e1731cb093cb9c3424442b62a3cc6c704f582dd59d916fc531272b46f6ef"
+  },
+  {
+    "file": "Fishing Glowmere Grotto.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "96e8fae8c9d2fc81df62648a8cae2c27c27fc7a561303559f8b4993470215118",
+    "game_build": "27574246",
+    "sha256": "926fd24244c6ea00198c44fa33a9097fa24fa6356e542997b2fee84097d6a20a"
+  },
+  {
+    "file": "Fishing Malaroth's Nesting Grounds.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "545c5aedc7cc560a0afbc34252814b065ae17db63715b122a4fd2e1f2384f6e0",
+    "game_build": "27574246",
+    "sha256": "89fb2e6bb986c5c9b4b895c815a17843697178f2c5b736ad7620532fc976edc7"
+  },
+  {
+    "file": "Fishing Plane of the Willow northwest.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "2a9b42b9c3934744c1cd07983dfed73ffb30d8707066b95f34ba87a187fd77f1",
+    "game_build": "27574246",
+    "sha256": "6a8802b1d6c6da0a62187910a505960784d64b39a3cf7fb875163b540768f638"
+  },
+  {
+    "file": "Fishing Plane of the Willow southwest.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "8eba32bdff8a78d383f37ad7c2ccd995aaca20014411db1800abada9a3d359fb",
+    "game_build": "27574246",
+    "sha256": "bd5f8fee6064f4beb58f70ca7d8b9df89856ce44a1d0d19c515a3f46fd690076"
+  },
+  {
+    "file": "Fishing Port Azure.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "882e4a9eb1293c8ad27539b561a90f6bb051b7d3563a8a7d4d4a744365d27cdb",
+    "game_build": "27574246",
+    "sha256": "1a4877e24c26934a14862621f443b67026de9c86ec26824c78464e2757499bb5"
+  },
+  {
+    "file": "Fishing Ripper's Keep.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "0aa5046184e97203340862459c49a35b9723ba4dac4bef772194c1627b466374",
+    "game_build": "27574246",
+    "sha256": "3dc8b313e7c21cdda0cae2746b8a80a6c620c22cd595bb885fc379497c59d6e1"
+  },
+  {
+    "file": "Fishing Rottenfoot.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "cd5ded0f849e129704ae5f680810faee9db0100a1496d7faae0df24446e8e2e1",
+    "game_build": "27574246",
+    "sha256": "5e3bed4d276391aa8e24468cb5f652a1682357f884fa26f33cc30fe1d26bc443"
+  },
+  {
+    "file": "Fishing Shivering Step.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "44134710cbfd466164a1aa7f8145e59ad998fe6f9777efe93731516639e058f5",
+    "game_build": "27574246",
+    "sha256": "d80abd77d261eef45929d4810eef1d97e82d34d871a7bf6adead3ad821a6c859"
+  },
+  {
+    "file": "Fishing Silkengrass Meadowlands.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "39362b22adbe6e80e9127b6d5f22ed94b8fff09d7c74f799ae2fd6610321dbdf",
+    "game_build": "27574246",
+    "sha256": "811afae0fd19710689f1a7286e23084c14beef83d3c249969d7228011f487dd7"
+  },
+  {
+    "file": "Fishing Stowaway's Step.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "782de71c4595632c4eac6a759f75ee6ea090122ec9f4e77d5150b2c1a127fc36",
+    "game_build": "27574246",
+    "sha256": "95e99c9f97d6ad8651bde15349fc2876c736e60bc2d895774283e64c48dae4e5"
+  },
+  {
+    "file": "Fishing The Duskenlight Coast.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "d4fe5500f92c2f9f5f9bf16c0516b7522d658e37eb339839774b2a5b3cb937ca",
+    "game_build": "27574246",
+    "sha256": "ca570aab49960f44ed70d292a6b61057b8130a93f83bd6010ba2807109bf25d0"
+  },
+  {
+    "file": "Fishing Vitheo's Plane of Valor.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "3be6e2e0866edad672bbb3eaef557f23c82e28ae6891a5895a1a12244c794119",
+    "game_build": "27574246",
+    "sha256": "fd7cb6a40f10b3859e6ac9470b613fdfc1a381340ee1f0af8cd0b7420418a9ac"
+  },
+  {
+    "file": "Fishing Vitheo's Watch.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "ebc960f5d91b64815beb4b27e5ada6920a310f77a40dd174dd2201ee96f66089",
+    "game_build": "27574246",
+    "sha256": "2a80ec39cb1c02047186dec45d0f1d8e2818e8f00c6b6229efeb6c2e1c5ac3a7"
+  },
+  {
+    "file": "Fishing Willowwatch Ridge.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "29d98c3e6f36a81ff26853df3d3bfa8bbafb1a116c12f5f7d7153ac6dc257179",
+    "game_build": "27574246",
+    "sha256": "57b8e4a3c8d18db5c0b562798fffb1683a658be10418ce988165c9e8419a9b62"
+  },
+  {
+    "file": "Fishing Windwashed Pass.png",
+    "recipe": "fishing-waters",
+    "steps_sha256": "272117018a6810ff6b618f2052153ba81a953d59a7198b21227956d38ffcf330",
+    "game_build": "27574246",
+    "sha256": "7cd60e7735d887f182f96f79f0f726d8c646e2b1ee0f81dc8cd4f11d20b1d33b"
+  },
+  {
     "file": "Fishing bobber.png",
     "recipe": "fishing",
     "steps_sha256": "e4b6702168f316afee057605d111e3fde4136ef73028250edc341c48fef44671",
