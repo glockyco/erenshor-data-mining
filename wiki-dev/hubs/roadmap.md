@@ -17,6 +17,32 @@ Verify every number in the code or the clean database, put the answer to the com
 3. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
 4. A page about Steam Deck and controllers, once the facts are checked.
 
+### Answers that players still ask for on Discord
+
+Compared with all pages on 28 December 2026. Check each fact in the code before you write it. Frequent questions come first.
+
+- *Combat*: what "on attack" and "on cast" effects are and what triggers them, that the combat log names the damage type, and that fleeing or feared enemies come back with others.
+- *Simulated Players*: the Loadouts tab with gear sets, heal thresholds, and how to call the party off.
+- *Server Admin Panel*: Server Population as the answer to "why are there no Bards?", raids in any zone, and resetting SimPlayers.
+- *Player Guide*: why your damage is low, what to do about lost saves and two computers, and when more character slots open.
+- *Auction House*: what decides which items are for sale.
+- *Status Effects*: how to read your buffs, and why effects end early on enemies above your level.
+- *Controls*: how to hide nameplates, damage numbers and screen shake, and how to set up chat tabs and colors.
+- *Item Quality*, *Planar Stone* and *Planar Stone Shards*: the two characters who turn 10 or 12 shards into a stone. *Sivakrux* and *Planar Stone*: where to get many.
+- *Loot*: when more than one guaranteed drop falls, and what happens to bodies you leave behind.
+- *Guild* and *Reliquary Hall*: that players call the Reliquary their guild hall.
+- *Bard*: song range, and the highest enemy level for each sleep song.
+- Pre-raid bosses: resistances and kill order for Siraethe, the Azynthian Keeper, the Shadows and Pamia.
+- Items: *Bag of Offering Stones* never runs out, *Mold: Ethereal Vault* can't be obtained, and *Tempestalia* is needed until Evadne is dead.
+
+### Statements to correct
+
+- *Haste*: the game adds 1.5 seconds to every weapon delay before haste applies, so the formula and all examples are too fast.
+- *Shrine of Blessings*: item level 42 or higher, not exactly 42.
+- *Astra, Rogue of the Stars*: Cosmic Breath is magic damage only.
+- *A Skeleton Soldier*, *Acceptor*, *Ancient Sentinel*, *Captain Kilkay* and *The Abomination*: a unique drop is decided when the enemy appears, not when you kill it.
+- *Armor*, *Teleportation* and *Cosmetic Items* describe older versions. *Recommended Gear* still does in several places, so ask its editors first.
+
 ## 3. Zones
 
 32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene.
