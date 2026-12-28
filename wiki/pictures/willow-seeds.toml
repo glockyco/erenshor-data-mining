@@ -1,0 +1,162 @@
+# The places of the five willow seeds, with enough around it to recognize the spot.
+pages = ["Willow Seeds"]
+
+[character]
+name = "Gardener"
+class = "Druid"
+start = "Willowwatch Ridge"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 30
+
+[[step]]
+do = "wear"
+items = [
+    "Braxonian Leather Tunic",
+    "Braxonian Leather Sleeves",
+    "Braxonian Breeches",
+    "Braxonian Leather Boots",
+    "Braxonian Mitts",
+    "Arboreal Cape",
+]
+
+
+
+[[step]]
+do = "travel"
+scene = "Azure"
+at = [275.44, 40.51, 234.64]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [273.44, 39.51, 232.64]
+distance = 3
+bearing = 45
+
+[[step]]
+do = "wait"
+seconds = 3
+
+[[step]]
+do = "picture"
+file = "Willow seed Azure.png"
+alone = true
+camera = { forward = -9, side = 3, up = 6, look_forward = 4, look_up = 0.5 }
+expect = { scene = "Azure" }
+
+[[step]]
+do = "travel"
+scene = "Braxonian"
+at = [326.23, 8.27, 1289.95]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [324.23, 7.27, 1287.95]
+distance = 3
+bearing = 45
+
+[[step]]
+do = "wait"
+seconds = 3
+
+[[step]]
+do = "picture"
+file = "Willow seed Braxonian.png"
+alone = true
+camera = { forward = -4, side = 2, up = 3, look_forward = 4, look_up = 0.5 }
+expect = { scene = "Braxonian" }
+
+[[step]]
+do = "travel"
+scene = "FernallaField"
+at = [575.0, 46.36, 435.75]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [573.0, 45.36, 433.75]
+distance = 7
+bearing = 45
+
+[[step]]
+do = "wait"
+seconds = 3
+
+[[step]]
+do = "picture"
+file = "Willow seed Fernallan.png"
+alone = true
+camera = { forward = -9, side = 3, up = 9, look_forward = 7, look_up = 2.5 }
+expect = { scene = "FernallaField" }
+
+[[step]]
+do = "travel"
+scene = "Duskenlight"
+at = [1153.8, 64.4, 776.12]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [1151.8, 63.4, 774.12]
+distance = 3
+bearing = 225
+
+[[step]]
+do = "wait"
+seconds = 3
+
+[[step]]
+do = "picture"
+file = "Willow seed Duskenlight.png"
+alone = true
+camera = { forward = -4, side = 2, up = 3, look_forward = 4, look_up = 0.5 }
+expect = { scene = "Duskenlight" }
+
+[[step]]
+do = "travel"
+scene = "Ripper"
+at = [340.23, 44.11, 394.04]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [338.23, 43.11, 392.04]
+distance = 3
+bearing = 225
+
+[[step]]
+do = "wait"
+seconds = 3
+
+[[step]]
+do = "picture"
+file = "Willow seed Ripparian.png"
+alone = true
+camera = { forward = -6, side = 2, up = 8, look_forward = 3, look_up = 0 }
+expect = { scene = "Ripper" }

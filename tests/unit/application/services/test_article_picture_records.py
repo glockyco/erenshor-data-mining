@@ -59,6 +59,7 @@ ARTICLES = (
     "Teleportation",
     "Treasure Hunting",
     "Where to go next",
+    "Willow Seeds",
     "Windblade",
 )
 

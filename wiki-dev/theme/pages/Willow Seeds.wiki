@@ -1,0 +1,55 @@
+[[Category:Quests]]
+[[Category:Willowwatch Ridge]]
+{{Quest data}}
+'''Willow Seeds''' is a quest in [[Willowwatch Ridge]]. The Watcher who keeps vigil over a willow yearns for the seeds of all the willows of Erenshor.
+
+{{Quest journal}}
+
+==Walkthrough==
+{{Quest step
+|subject=item:gen - willow seed azure
+|title=1. Find the Azure Willow Seed
+|text=In [[Port Azure]], the seed lies on the blue roof of a building at the bazaar. Climb onto the roofs to reach it. [https://erenshor.compendiums.org/map?sel=marker%3Aitembag%3Aazure%3A273.44%3A39.51%3A232.64 Show it on the map]
+
+[[File:Willow seed Azure.png|520px|alt=The place of the Azure Willow Seed]]
+}}
+{{Quest step
+|subject=item:gen - willow seed braxonia
+|title=2. Find the Braxonian Willow Seed
+|text=In the [[Braxonian Desert]], look behind the trunk of a large tree near the stone walls. [https://erenshor.compendiums.org/map?sel=marker%3Aitembag%3Abraxonian%3A324.23%3A7.27%3A1287.95 Show it on the map]
+
+[[File:Willow seed Braxonian.png|520px|alt=The place of the Braxonian Willow Seed]]
+}}
+{{Quest step
+|subject=item:gen - willow seed fernalla
+|title=3. Find the Fernallan Willow Seed
+|text=In [[Fernalla's Revival Plains]], the seed lies on the yellow base of a stone pillar near the [[Risen Druid]]s. You can reach it from the ground. [https://erenshor.compendiums.org/map?sel=marker%3Aitembag%3Afernallafield%3A573.00%3A45.36%3A433.75 Show it on the map]
+
+[[File:Willow seed Fernallan.png|520px|alt=The place of the Fernallan Willow Seed]]
+}}
+{{Quest step
+|subject=item:gen - willow seed dusken
+|title=4. Find the Duskenlight Willow Seed
+|text=This is the hardest seed to find. On [[The Duskenlight Coast]], follow the road north past the giant willow and go left around the hill. Climb the small green hill and follow it around behind the larger one. The seed lies on a ledge above the sea. [https://erenshor.compendiums.org/map?sel=marker%3Aitembag%3Aduskenlight%3A1151.80%3A63.40%3A774.12 Show it on the map]
+
+[[File:Willow seed Duskenlight.png|520px|alt=The place of the Duskenlight Willow Seed]]
+}}
+{{Quest step
+|subject=item:gen - willow seed ripper
+|title=5. Find the Ripparian Willow Seed
+|text=In [[Ripper's Keep]], dive to the bottom of the lake west of the walls. [https://erenshor.compendiums.org/map?sel=marker%3Aitembag%3Aripper%3A338.23%3A43.11%3A392.04 Show it on the map]
+
+[[File:Willow seed Ripparian.png|520px|alt=The place of the Ripparian Willow Seed]]
+}}
+{{Quest step
+|subject=character:watcher
+|title=6. Give the seeds to the Watcher
+|text=The [[Watcher]] keeps vigil on the crest of the central hill of [[Willowwatch Ridge]] ({{Coords|character:watcher}}). Give her all five seeds. She gives you the {{ItemLink|Watcher's Lens}}: wear it in a cosmetic slot, and Sivakayan Spectres can appear when you enter a zone, as {{QuestLink|Sivakayans in Port Azure}} describes.
+|dialogue=turnin
+}}
+
+==Quest chain==
+{{Quest chain}}
+
+==Notes==
+* The quest is not in your quest log before the hand-in.
