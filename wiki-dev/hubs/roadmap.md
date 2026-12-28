@@ -37,11 +37,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ### Statements to correct
 
-- *Haste*: the game adds 1.5 seconds to every weapon delay before haste applies, so the formula and all examples are too fast.
-- *Shrine of Blessings*: item level 42 or higher, not exactly 42.
-- *Astra, Rogue of the Stars*: Cosmic Breath is magic damage only.
-- *A Skeleton Soldier*, *Acceptor*, *Ancient Sentinel*, *Captain Kilkay* and *The Abomination*: a unique drop is decided when the enemy appears, not when you kill it.
-- *Armor*, *Teleportation* and *Cosmetic Items* describe older versions. *Recommended Gear* still does in several places, so ask its editors first.
+- *Teleportation* and *Cosmetic Items* describe older versions. *Recommended Gear* still does in several places, so ask its editors first.
 
 ## 3. Zones
 
@@ -74,6 +70,7 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 
 ## 6. Finish what is started
 
+- A full `images publish` run would upload the render of Bazxzoth, whose page is deleted, and delete seven files that no page shows. Keep pictures of characters without a page out of the catalog, then check the seven files and publish. Until then, publish with `--title`.
 - `wiki deploy` in a full dry run reported 13 pages that people write but `content-lifecycle.json` didn't list. Seven are recorded now. Record the rest, so that the dry run fails only for a real finding.
 - About 140 old uploads are on no page. Ask their uploaders before deleting them.
 - [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
