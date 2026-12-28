@@ -122,6 +122,7 @@ def test_launch_plan_and_runner_are_injected(tmp_path: Path, monkeypatch: pytest
     ctx = _ctx(tmp_path)
     game = tmp_path / "game"
     game.mkdir(parents=True)
+    (game / "Erenshor.exe").touch()
     crossover_start = tmp_path / "cxstart"
     crossover_start.touch()
     monkeypatch.setattr(local_workflow, "CROSSOVER_START", crossover_start)
@@ -142,6 +143,16 @@ def test_launch_plan_and_runner_are_injected(tmp_path: Path, monkeypatch: pytest
 
     plan = local_workflow.launch_game(ctx, session_factory=FakeSession)
 
-    command = [str(crossover_start), "--bottle", "Steam", "--wait-children", "steam://rungameid/2382520"]
+    command = [
+        str(crossover_start),
+        "--bottle",
+        "Steam",
+        "--dll",
+        "winhttp=n,b;winecoreaudio.drv=d",
+        "--wait-children",
+        "--workdir",
+        str(game),
+        str(game / "Erenshor.exe"),
+    ]
     assert plan.command == tuple(command)
     assert calls == [(tmp_path / ".agent/state/game-session.json", command, game)]

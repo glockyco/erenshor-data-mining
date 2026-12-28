@@ -1293,41 +1293,6 @@ def test_ensure_lunaris_libs_cached_extracts_and_reuses_dlls(tmp_path: Path) -> 
     assert (cache_dir / "ImGui.NET.dll").read_bytes() == b"cached"
 
 
-def test_launch_uses_crossover_steam_protocol(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    game = tmp_path / "game"
-    game.mkdir()
-    crossover_start = tmp_path / "cxstart"
-    crossover_start.touch()
-    ctx = _ctx(tmp_path)
-    _installed(monkeypatch, game)
-    calls: list[tuple[list[str], bool]] = []
-
-    monkeypatch.setattr(local_workflow, "CROSSOVER_START", crossover_start)
-    monkeypatch.setattr(
-        local_workflow,
-        "launch_game",
-        lambda cli_ctx: (
-            calls.append((list(local_workflow.plan_launch(cli_ctx).command), False))
-            or local_workflow.plan_launch(cli_ctx)
-        ),
-    )
-
-    mod_command.launch(ctx)
-
-    assert calls == [
-        (
-            [
-                str(crossover_start),
-                "--bottle",
-                "Steam",
-                "--wait-children",
-                "steam://rungameid/2382520",
-            ],
-            False,
-        )
-    ]
-
-
 def test_launch_recovery_does_not_start_another_game(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ctx = _ctx(tmp_path)
     recovered: list[object] = []
@@ -1367,15 +1332,17 @@ def test_launch_inspects_unowned_pid_without_signaling(
     assert "No signal was sent" in output
 
 
-def test_launch_loads_the_native_proxy_and_mutes_the_game_for_active_loader(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize("loader_active", [True, False])
+def test_launch_mutes_the_game_with_and_without_a_loader(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, loader_active: bool
 ) -> None:
     game = tmp_path / "game"
     game.mkdir()
     executable = game / "Erenshor.exe"
     executable.write_bytes(b"game")
-    (game / "winhttp.dll").write_bytes(b"bepinex proxy")
-    (game / "winhttp.bepinex.dll").write_bytes(b"bepinex proxy")
+    if loader_active:
+        (game / "winhttp.dll").write_bytes(b"bepinex proxy")
+        (game / "winhttp.bepinex.dll").write_bytes(b"bepinex proxy")
     crossover_start = tmp_path / "cxstart"
     crossover_start.touch()
     ctx = _ctx(tmp_path)

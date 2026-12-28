@@ -602,31 +602,25 @@ def plan_launch(cli_ctx: CLIContext) -> LaunchPlan:
     bottle = installation.bottle
     if not CROSSOVER_START.exists():
         raise ValueError(f"CrossOver launcher not found: {CROSSOVER_START}")
-    active_loader = detect_active_loader(game_path, loader_proxy_sources(game_path))
-    if active_loader in {"bepinex", "lunaris"}:
-        executable = game_path / "Erenshor.exe"
-        if not executable.exists():
-            raise ValueError(f"Game executable not found: {executable}")
-        return LaunchPlan(
-            (
-                str(CROSSOVER_START),
-                "--bottle",
-                bottle,
-                "--dll",
-                # The loader proxy must load natively. Without its audio driver the game has no
-                # device to play on, whatever volume its settings or restored saves hold.
-                "winhttp=n,b;winecoreaudio.drv=d",
-                "--wait-children",
-                "--workdir",
-                str(game_path),
-                str(executable),
-            ),
-            game_path,
-            bottle,
-        )
-    app_id = cli_ctx.config.variants[cli_ctx.variant].app_id
+    executable = game_path / "Erenshor.exe"
+    if not executable.exists():
+        raise ValueError(f"Game executable not found: {executable}")
+    # Starting through steam:// would drop the DLL overrides, so the executable starts directly
+    # with or without a loader.
     return LaunchPlan(
-        (str(CROSSOVER_START), "--bottle", bottle, "--wait-children", f"steam://rungameid/{app_id}"),
+        (
+            str(CROSSOVER_START),
+            "--bottle",
+            bottle,
+            "--dll",
+            # The loader proxy must load natively. Without its audio driver the game has no
+            # device to play on, whatever volume its settings or restored saves hold.
+            "winhttp=n,b;winecoreaudio.drv=d",
+            "--wait-children",
+            "--workdir",
+            str(game_path),
+            str(executable),
+        ),
         game_path,
         bottle,
     )
