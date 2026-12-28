@@ -41,7 +41,7 @@ You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggi
 
 Wisdom gives you stronger heals and more mana regeneration. Intelligence raises your damage. While leveling, put your [[Proficiencies|proficiency points]] into Restoration if your tank dies often, otherwise into Arcanism. Once you have {{AbilityLink|Reap and Renew}}, Arcanism also raises your healing. [[Proficiencies#Respeccing|Moving points]] is free.
 
-[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
 You start with {{AbilityLink|Weak Poison}}. You learn everything else from [[Ability Books|scrolls and books]]. In [[Hidden Hills]], [[Benson Gamble]] sells {{AbilityLink|Minor Healing}} and [[Alyssia Fearnon]] sells other early ones. [[Tiver Banes]] in [[Port Azure]] sells the next ones. [[Alexander Farland]] in [[Fernalla's Revival Plains]], [[Aspen Dechaffe]] in the [[Braxonian Desert]] and [[Juctin Mysia]] in [[Loomingwood Forest]] sell later ones. No merchant sells {{AbilityLink|Major Group Heal}} and many of the other strong ones. They drop from enemies.

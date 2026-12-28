@@ -23,4 +23,4 @@ At level 35 the loss comes from your progress to the next ascension point. Point
 You wake up at the last well you used. New characters are bound to [[Stowaway's Step]] or [[Willowwatch Ridge]] until they use another one.
 
 If you die in one of the four raid planes, you wake up in [[Reliquary Hall]] instead.
-<div class="er-next">'''See also:''' [[Consider]] shows how strong a target is. [[Where to go next]] lists zones by level.</div>
+<div class="er-next">'''See also:''' [[Consider]], [[Where to go next]]</div>

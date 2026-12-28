@@ -37,7 +37,7 @@ Most enemies chase you through the whole zone, but not into the next one. Run to
 If you [[Death|die]], you keep your items and gold and wake up at the last [[Wishing Well]] you used. You only lose experience if you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]].}}
 
 == More about combat ==
-[[Stats]] explains damage, critical hits, armor and resistance. [[Enemy mechanics]] explains why enemies above your level hit so hard.
+For damage, critical hits, armor and resistance, see [[Stats]]. For enemies above your level, see [[Enemy mechanics]].
 
 === Interrupted spells ===
 Moving, jumping and stuns interrupt your spells. Turning doesn't. You can move while you play Bard songs and while you cast the Paladin's taunts, such as {{AbilityLink|Lunar Madness}}, or the Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}.

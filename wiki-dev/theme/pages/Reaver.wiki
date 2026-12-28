@@ -44,7 +44,7 @@ For tanking, look for armor first and Agility second, and put your points into D
 
 Only give a [[Simulated Players|SimPlayer]] Reaver the [[Simulated Players#Roles|Main Tank]] role if it should tank. In that role, it uses {{AbilityLink|Stance: Taunting}} or {{AbilityLink|Stance: Hateful}} and deals less damage.
 
-[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
 You start with {{AbilityLink|Affinity for Suffering}}, {{AbilityLink|Stance: Aggressive}} and the scroll for {{AbilityLink|Void Bolt}}, which you can read at level 2. You learn everything else from [[Ability Books|scrolls and books]]. [[Zane Theavale]] on [[Stowaway's Step]], [[Aillee Desten]] in [[Willowwatch Ridge]] and [[Xander Zaxtrough]] in [[Hidden Hills]] sell the early ones. [[Grant Haxoway]] and [[Shantee Swingblade]] in [[Port Azure]] sell the next ones up to level 24. Later ones, such as {{AbilityLink|Stance: Hateful}}, drop from enemies.

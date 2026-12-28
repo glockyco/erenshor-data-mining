@@ -41,7 +41,7 @@ At level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|
 
 For damage, look for Strength, Dexterity and [[Haste]], and put your points into Finesse and Physicality.
 
-[[Recommended Gear]] lists items for both, and [[Distributing Gear in the Planar March Raid]] covers raids.
+For gear for both roles, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
 You start with {{AbilityLink|Lunar Madness}} and {{AbilityLink|Kick}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Benson Gamble]] in [[Hidden Hills]] sells the early ones. [[Akaran Black]], [[Leyor M'Chante]] and [[Roreli Gilmare]] in [[Port Azure]] sell most of the others up to level 33. The ones for level 35 drop from enemies.

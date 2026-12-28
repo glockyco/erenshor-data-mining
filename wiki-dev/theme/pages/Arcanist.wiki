@@ -41,7 +41,7 @@ Intelligence is your main stat because it raises your damage. Charisma comes sec
 
 Arcanist [[Auras|auras]], such as {{ItemLink|Spark of Light}}, raise the party's Intelligence, Wisdom and Charisma. All except the last one also restore mana over time.
 
-[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
 You start with {{AbilityLink|Magic Bolt}}, {{AbilityLink|Dazzle}} and {{AbilityLink|Chant Control}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Nylith Valorro]] in [[Hidden Hills]] sells the early ones. [[Edwin Ansegg]] and [[Cerbantias Flameward]] in [[Port Azure]] and [[Juctin Mysia]] in [[Loomingwood Forest]] sell later ones. No merchant sells {{AbilityLink|Magical Skin}}, {{AbilityLink|Tenebris}}, {{AbilityLink|Infernis}}, the charm spells after {{AbilityLink|Invasive Thoughts}} or anything for level 35. They drop from enemies, and some also appear in the [[Auction House]].

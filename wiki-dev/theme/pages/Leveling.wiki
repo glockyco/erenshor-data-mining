@@ -1,5 +1,5 @@
 {{Page links|Gain experience|Experience for each level|After level 35|back=Player Guide}}
-You start at level 1, and the highest level is 35. [[Where to go next]] lists the zones for each level.
+You start at level 1, and the highest level is 35. For zones at your level, see [[Where to go next]].
 
 == Gain experience ==
 You get experience for killing [[Enemies|enemies]] and for finishing [[Quests|quests]].

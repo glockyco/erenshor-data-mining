@@ -35,7 +35,7 @@ You start with a {{ItemLink|Rusty Shortsword}} and {{ItemLink|Tattered Leather L
 
 Look for Strength, Dexterity and [[Haste]]. While leveling, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often, and then into Physicality.
 
-[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
 You start with {{AbilityLink|Victor's Pride}} and {{AbilityLink|Vithean Breeze}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Ludo Luxo]] in [[Hidden Hills]] sells most of the early ones and [[Javo Follay]] in [[Willowwatch Ridge]] sells a few. [[Sven Feartines]] and [[Pierson Windwash]] in [[Port Azure]] sell later ones. {{AbilityLink|Expose Weakness}} and most of the ones from level 33 drop from enemies.

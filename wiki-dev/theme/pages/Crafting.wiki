@@ -63,7 +63,7 @@ Stowaway's Step and the Braxonian Desert have the most deposits, about 30 each. 
 Charm molds are [[Loot#Global drops|global drops]], so any enemy can have one.
 {{Item list|molds|makes=Charm}}
 === Upgrades ===
-These change the quality of an item you already have. [[Item Quality]] explains which upgrade to make first.
+These change the quality of an item you already have. For which upgrade to make first, see [[Item Quality]].
 {{Item list|molds|makes=Upgrade}}
 <div class="er-next">'''See also:''' [[Item Quality]], [[Charms]], [[Auction House]]</div>
 [[Category:Crafting]]

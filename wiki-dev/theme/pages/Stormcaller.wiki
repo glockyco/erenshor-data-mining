@@ -39,7 +39,7 @@ While leveling, choose Intelligence and put your [[Proficiencies|proficiency poi
 
 At level 35, the best stats depend on your bow. Intelligence suits bows that cast a spell with almost every arrow, such as the {{ItemLink|Icy Bow}}. With other bows, choose Strength and Dexterity and put your points into Finesse and Physicality. [[Proficiencies#Respeccing|Moving points]] is free.
 
-[[Recommended Gear]] lists items for level 35, and [[Distributing Gear in the Planar March Raid]] covers raids.
+For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
 You start with {{AbilityLink|Imbued Arrow}} and {{AbilityLink|Storm Bolt}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Aldoa Manday]] on [[Stowaway's Step]] and [[Windlae Oldseer]] in [[Hidden Hills]] sell the early ones. [[Elizabeth DeWitt]] in [[Port Azure]] sells most of the next ones. [[Torado Zortia]] in [[Loomingwood Forest]] sells {{AbilityLink|Arterial Razor}} and {{AbilityLink|stablekey=skill:archery - envenomed arrow}}. {{AbilityLink|stablekey=spell:dru - major lightning}}, {{AbilityLink|Blessed Quiver}} and all level 35 spells and skills drop from enemies.
