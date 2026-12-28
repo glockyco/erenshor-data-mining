@@ -39,7 +39,7 @@ You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Cloth Pants}}.
 
 Intelligence is your main stat because it raises your damage. Charisma comes second. With more of it, enemies resist your spells less, which helps most with sleep and charm. Wisdom doesn't raise your damage. Put your [[Proficiencies|proficiency points]] into Arcanism first and Persuasion second.
 
-Arcanist [[Auras|auras]], from {{ItemLink|Spark of Light}} to {{ItemLink|Cleansing Incineration}}, raise the party's Intelligence, Wisdom and Charisma. All except Cleansing Incineration also restore mana over time.
+Arcanist [[Auras|auras]], from {{ItemLink|Spark of Light}} to {{ItemLink|Cleansing Incineration}}, raise the party's Intelligence, Wisdom and Charisma and restore mana over time.
 
 For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
