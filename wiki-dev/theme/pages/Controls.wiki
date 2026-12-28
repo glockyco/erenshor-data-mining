@@ -28,7 +28,7 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |-
 | <code>F2</code> to <code>F5</code> || Target a party member. Press it again to target what they are fighting.
 |-
-| <code>C</code> || [[Consider]] your target. The chat tells you how strong it is and whether it is hostile.
+| <code>C</code> || [[Combat#Choose an enemy|Consider]] your target. The chat tells you how strong it is and whether it is hostile.
 |-
 | <code>Q</code> || Start or stop auto attacks
 |-
@@ -125,7 +125,7 @@ Enemies who attack you on sight are red, other creatures are white, and SimPlaye
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
-| Left-click || Target a character. Open a door, or use a [[forge]] or [[Wishing Well]]. After you pick up an item, click a character to give it to them.
+| Left-click || Target a character. Open a door, or use a [[forge]] or [[Death#Wishing wells|wishing well]]. After you pick up an item, click a character to give it to them.
 |-
 | Right-click || Talk to a character, open a SimPlayer's gear, consider an enemy or loot a body. Next to an enemy that is already fighting, you also start to attack.
 |-

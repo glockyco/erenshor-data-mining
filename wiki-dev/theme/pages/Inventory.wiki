@@ -5,7 +5,7 @@ Press <code>I</code> to open your '''inventory'''. The upper half shows what you
 You have 30 slots for items. Food, ore, potions and other items that stack need only one slot, no matter how many you carry.}}
 == When your bags are full ==
 {{Lead|image=Inventory trash slot.png|alt=The lower half of the inventory with the Trash Slot on the right|text=
-Loot that doesn't fit stays in the body for up to 4 minutes. If you catch a fish, buy something or finish a quest, the new item lands in the '''Trash Slot''' instead. A red message in the chat warns you.
+[[Loot]] that doesn't fit stays in the body for up to 4 minutes. If you catch a fish, buy something or finish a quest, the new item lands in the '''Trash Slot''' instead. A red message in the chat warns you.
 
 Free a slot and move the item there right away. The next item that lands in the Trash Slot destroys it.}}
 To throw something away, drop it on the Trash Slot. You can still take it back until you drop the next item there. The game doesn't let you destroy some important items.
@@ -14,7 +14,7 @@ To throw something away, drop it on the Trash Slot. You can still take it back u
 * A [[Vendors|vendor]] buys almost everything. Hold <code>Shift</code> and click to sell an item at once. Weapons, armor, charms and auras sell for more at the [[Auction House]].
 * Put things into the [[#Bank|bank]] that you want to keep.
 * The five Misc slots on the [[Cosmetic Items|Cosmetic]] tab hold any item that doesn't stack.
-* The {{ItemLink|Box of Portals}} takes you to [[Port Azure]] and [[Teleportation#Get back to town|back to the same place]], even from the middle of a dungeon.
+* The {{ItemLink|Box of Portals}} takes you to [[Port Azure]] and [[Teleportation#Get back to town|back to the same place]], even from the middle of a dungeon. You get it around level 16.
 
 == Bank ==
 {{Lead|image=Inventory bank.png|alt=The bank window beside the inventory|text=
@@ -34,4 +34,4 @@ Hold <code>Shift</code> and click to move an item into or out of the bank, stack
 |}
 With {{ItemLink|A Magical Bag}} for 950,000 gold, you can open the bank anywhere. An {{ItemLink|Ethereal Vault}} opens it once. The bank closes when you walk away. You can also place a {{ItemLink|Wood Bank Set}} or {{ItemLink|Stone Bank Set}} in your [[Reliquary Hall]].
 
-<div class="er-next">'''See also:''' [[Cosmetic Items]], [[Loot]], [[Vendors]], [[Controls]]</div>
+<div class="er-next">'''See also:''' [[Cosmetic Items]], [[Vendors]], [[Controls]]</div>

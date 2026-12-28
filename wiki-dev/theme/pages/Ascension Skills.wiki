@@ -1,6 +1,6 @@
 {{Page links|General skills|Class skills|What SimPlayers choose|back=Leveling}}
 {{Lead|image=Ascension skills.png|alt=The Ascension tab of the inventory with the general skills|text=
-At level 35, you stop gaining levels and earn '''ascension points''' instead. Every 38,000 experience gives you one point. Spend it on the '''Ascension''' tab of your inventory.
+At level 35, you stop gaining levels and earn '''ascension points''' instead. Every 38,000 experience gives you one point. Spend it on the '''Ascension''' tab of your [[Inventory|inventory]].
 
 You can't take a point back. If you spend one badly, just keep playing: 39 points buy every skill your class can have.}}
 Each skill has 3 ranks, and each rank costs one point. You never lose a point you have earned. If you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]], dying costs you up to 12,540 of the experience toward the next one.

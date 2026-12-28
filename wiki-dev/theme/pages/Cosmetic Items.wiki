@@ -3,7 +3,7 @@
 Put gear on the '''Cosmetic''' tab of your inventory to look as if you wore it. You keep the stats of the gear you really wear.}}
 == The Cosmetic tab ==
 * The slots for the head, chest, arms, hands, legs, feet, back and wrist take gear of any class.
-* To hide your helmet, take the item from '''Hide Slot''' and put it into the Head slot. It works the same for the other slots.
+* To hide your helmet, take the item from '''Hide Slot''' on this tab and put it into the Head slot. It works the same for the other slots.
 * The five '''Misc''' slots are for masks and lamps. They also hold any other item that doesn't stack.
 
 == Masks ==

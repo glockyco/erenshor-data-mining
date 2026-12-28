@@ -7,7 +7,7 @@ You can come back and change everything whenever you want. The settings apply to
 {| class="wikitable"
 ! Option !! What it does
 |-
-| Enable Minimap || Shows a small round [[Minimap|map]] with the terrain and creatures near you
+| Enable Minimap || Shows a small round [[Controls#Minimap|map]] with the terrain and creatures near you
 |-
 | Enable Quest Markers || Shows a marker above people who have a quest for you, and above vendors
 |-
@@ -35,7 +35,7 @@ Sliders change these numbers. At 1, the game plays as it was designed:
 |-
 | Rare Drop Rate Modifier || 0.25 || 5 || How often enemies drop rare items. From 2 on, enemies with guaranteed drops give at least one more of them
 |-
-| Respawn Time Length || 0.25 || 20 || Time until enemies come back. At 0.5, they need half as long
+| Respawn Time Length || 0.25 || 20 || Time until enemies [[Respawns|come back]]. At 0.5, they need half as long
 |-
 | Server Population || 1 || 249 || Number of [[#More SimPlayers|SimPlayers]] in your world. It starts at 150
 |}

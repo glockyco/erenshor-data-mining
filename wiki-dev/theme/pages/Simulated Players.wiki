@@ -79,11 +79,11 @@ SimPlayers learn almost all spells and skills by themselves when they reach the 
 
 They also use some items without wearing them. With an {{ItemLink|Infused Bracelet}} and a {{ItemLink|Seaslimed Bracelet}}, they get the effects of food and water. An {{ItemLink|Amulet of Birdsong}} gives the party {{AbilityLink|Spirit of the Flock}}, and a {{ItemLink|Malaroth Tag}} summons a pet.
 === Faster respawns ===
-Enemies [[Enemy mechanics#Respawn timers|respawn]] sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
+Enemies [[Respawns|respawn]] sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
 === Your guild ===
 If you lead a [[Guild|guild]], you can invite SimPlayers once they like you enough. Every enemy you kill together helps a little. If you give them a gear upgrade, it counts as much as about 33 kills. Friends and Peers join sooner, and so do SimPlayers without a guild.
 === Playing several characters ===
-All your characters meet the same SimPlayers, who keep their level and gear. Each character has their own friends and can have their own guild. Your party breaks up when you log out.
+All your characters meet the same SimPlayers, who keep their level and gear. Each character has their own friends and can have their own guild. They share one [[Inventory#Bank|bank]], so you can pass on gear. Your party breaks up when you log out.
 
 A SimPlayer can only be friends with one of your characters. If you add them as a friend on a second character, they are no longer friends with the first one.
 

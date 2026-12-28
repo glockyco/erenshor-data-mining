@@ -43,7 +43,7 @@ One in ten common drops is {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Br
 * The [[Server Admin Panel#Other Options|Rare Drop Rate Modifier]] on the login screen multiplies the chances.
 * If your guild is first in the [[Guild#Guild_Rank|guild rankings]], each enemy rolls once more, and global drops are 50% more likely.
 
-None of these changes the chance for [[Masks]] or for a better quality.
+None of these changes the chance for [[Cosmetic Items#Masks|masks]] or for a better quality.
 
 == Relics and unique items ==
 You can wear only one copy of a '''Relic'''. For most rings, that means that you need two different ones. The tooltip shows "Relic" next to the slot.
