@@ -1365,6 +1365,76 @@
     "sha256": "930c72f57e3cc0c074361da00d68615a3b78655e7ec0d99c7ba7d512d653881b"
   },
   {
+    "file": "Teleportation Box of Portals.png",
+    "recipe": "teleportation",
+    "steps_sha256": "8e518cbd238b1bd75ce9989fa15bff014fcae0ca1b8f9bf51bbcfbbe6278c7c9",
+    "game_build": "27574246",
+    "sha256": "d4948568bcf559ba4864ee2eb3032b7dc3f054e3cf1343fc9bba071704d2b13b"
+  },
+  {
+    "file": "Teleportation Braxonian Desert.png",
+    "recipe": "teleportation",
+    "steps_sha256": "ab5cf40b9e0d5e1acf6ba64479508b0fd9782f9f4d90ae8fd36fbfd459fb18e9",
+    "game_build": "27574246",
+    "sha256": "fc8246c086be94be472a7efffc6cf5142e6dbb33db5b829023c08b42395354d8"
+  },
+  {
+    "file": "Teleportation Hidden Hills.png",
+    "recipe": "teleportation",
+    "steps_sha256": "f72ec7090abefe93bd4703ee7f71b5cbb2070b5e424526d4cf872c4ef18e0882",
+    "game_build": "27574246",
+    "sha256": "a3905e1b788a4d1669ba04641e0208e684a1fe9206b43044c87e907666f397b3"
+  },
+  {
+    "file": "Teleportation Keeper's Lantern.png",
+    "recipe": "teleportation",
+    "steps_sha256": "e65a2dcc3e76d90e90776d071b3102afb62cf09e10f091c18c91abd39f5d3a6d",
+    "game_build": "27574246",
+    "sha256": "6995abfd209d21b292cbebf8ae680b35df61643bbd775be9f630ea5a562a2090"
+  },
+  {
+    "file": "Teleportation Mooring Coin.png",
+    "recipe": "teleportation",
+    "steps_sha256": "b35836705bc79fa4b490a6bff7f51f9f81d1088ef89198a51341ded136bac448",
+    "game_build": "27574246",
+    "sha256": "094887fb733dd10ecc1464e5145f1bf58ad78a9242ba142e9b24c4f7bae25ed2"
+  },
+  {
+    "file": "Teleportation Reliquary Hall.png",
+    "recipe": "teleportation",
+    "steps_sha256": "d801dced3231c2cf8a44c8547ce992d776939f2bff1de249c025a26dac58626a",
+    "game_build": "27574246",
+    "sha256": "f4c27cb0beb94b33b97e5ef5276c170d09eacd945ec5476eb223399146254eb1"
+  },
+  {
+    "file": "Teleportation Ripper's Keep.png",
+    "recipe": "teleportation",
+    "steps_sha256": "2d163d79f6452a28f7f71462c34aed0878a28c8ff8577e172305fee79be06012",
+    "game_build": "27574246",
+    "sha256": "7172e5d868b712744581ec60ff26953600f404f546c70405d957e1952de06d98"
+  },
+  {
+    "file": "Teleportation Silkengrass Meadowlands.png",
+    "recipe": "teleportation",
+    "steps_sha256": "eb27df15ac92ef9010955e89322a755435233de4d0564df1bcc162bc645ec4c4",
+    "game_build": "27574246",
+    "sha256": "0144faf6d6980b478425be5f1e04a53db2303cb774cd68c5165b63db548351e6"
+  },
+  {
+    "file": "Teleportation Soluna's Landing.png",
+    "recipe": "teleportation",
+    "steps_sha256": "382f9b713ab9a94f22d8416537dca6859afb0df3c083d297094b7220d0561e67",
+    "game_build": "27574246",
+    "sha256": "7081dd40a49e233dc250fa953695088eba62e16ea2e3527030dc31182c38c416"
+  },
+  {
+    "file": "Teleportation Windwashed Pass.png",
+    "recipe": "teleportation",
+    "steps_sha256": "3ead105d8465c471a78c80f7148d78fc4ce9d54551dd764eb300c910c8379792",
+    "game_build": "27574246",
+    "sha256": "5f47f3387703507ffec68880bff6c446e7423af6ee9cdc444414ae6c5309c80a"
+  },
+  {
     "file": "Treasure Hunting Torin.png",
     "recipe": "treasure-hunting",
     "steps_sha256": "481eb857f73b5c12b8b31c57944fd2f7d8affeb451b4884c45404d73e3646591",
