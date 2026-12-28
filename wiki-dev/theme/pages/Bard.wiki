@@ -21,7 +21,7 @@ In easier fights, a Bard can replace a [[Druid]] as the healer if the tank has g
 {{Step|image=Bard play.png|alt=A Bard plays a song at a skeleton|text=
 Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, then press the key again to play. The scrolls for both are in your inventory from the start. Sonic Wave damages all enemies in the fight, and Unsetting Sustain deals damage over time to your target.
 
-Later songs hold more notes and chords, up to five in {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35. {{ItemLink|stablekey=item:book - songwriting}} in your inventory also explains songs.}}
+Later songs have room for more notes and chords, up to five in {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35. {{ItemLink|stablekey=item:book - songwriting}} in your inventory also explains songs.}}
 You can use the same note or chord twice in a song. Identical ones next to each other play faster.
 
 {{AbilityLink|Hum}} repeats one healing or support note or chord every 10 seconds and costs no mana. {{AbilityLink|Caesura}} restores 50% of your mana, but puts all your abilities on a 4-second cooldown.

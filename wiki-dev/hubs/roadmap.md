@@ -12,11 +12,10 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Treasure Hunting*: all 56 places, and a warning that logging out loses the treasure.
-2. *Fishing*: three missing zones, and no Duelist.
-3. *Teleportation*: every way to travel with its destination and source.
-4. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-5. A page about Steam Deck and controllers, once the facts are checked.
+1. *Fishing*: three missing zones, and no Duelist.
+2. *Teleportation*: every way to travel with its destination and source.
+3. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+4. A page about Steam Deck and controllers, once the facts are checked.
 
 ## 3. Zones
 
@@ -97,6 +96,6 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 
 ## Keep it current
 
-The item, spell and enemy level lists on *Haste* and *Status Effects* are written by hand, and so are the levels in *Where to go next* and `Template:Zone directory`. Check them after a game update until [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md) can generate them.
+The item, spell and enemy level lists on *Haste* and *Status Effects* are written by hand, and so are the levels in *Where to go next* and `Template:Zone directory`, and the spots, chances and loot on *Treasure Hunting*. Check them after a game update until [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md) can generate them.
 
 After every game update, follow the [refresh workflow](../../.agents/skills/refreshing-game-data/SKILL.md) and publish to the wiki, the map, the sheet and the guide together. Repeat the comparison of all pages with the game data once a section above is finished.

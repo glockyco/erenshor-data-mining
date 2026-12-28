@@ -1,0 +1,4 @@
+<includeonly><div class="er-spot"><b>{{{1}}}</b>&#32;<span><span class="er-spot-place">{{{2}}}</span>&#32;&#91;[https://erenshor.compendiums.org/map?sel={{{3}}} Map]&#93;<br>{{{4}}}</span></div></includeonly><noinclude>One spot in the list beside the map of a zone on [[Treasure Hunting]]. Takes its number on the map, its coordinates as the game shows them, its selection on the interactive map and where it is.
+
+Use <code><nowiki>{{Treasure spot|1|-77.24 x -0.97 x -58.20|marker%3Atreasure%3A...|Beside the path}}</nowiki></code> inside <code><nowiki><div class="er-spots"></nowiki></code>.
+</noinclude>

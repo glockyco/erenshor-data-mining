@@ -1,0 +1,153 @@
+# The pictures of Treasure Hunting: the pieces go to Torin Much, then one hunt on the Duskenlight
+# Coast at the spot beside the old school, from the coordinates to the guardians of the chest.
+pages = ["Treasure Hunting"]
+
+[character]
+name = "Hunter"
+class = "Paladin"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 30
+
+[[step]]
+do = "wear"
+items = [
+    "Diamondine Mace",
+    "Diamondine Shield",
+    "Ancient Guardian Sleeve",
+    "Ancient Guardian Plate",
+    "Ancient Guardian Boots",
+    "Ancient Guardian Gloves",
+    "Ancient Guardian Helm",
+    "Ancient Guardian Legplates",
+    "Ancient Guardian Bracer",
+]
+
+[[step]]
+do = "carry"
+items = ["Torn Treasure Map (Top Left)", "Torn Treasure Map (Top Right)", "Torn Treasure Map (Bottom Left)", "Torn Treasure Map (Bottom Right)"]
+count = 0
+
+[[step]]
+do = "travel"
+scene = "Brake"
+at = [653.6, 33, 560]
+sun = false
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+who = "Torin Much"
+distance = 2.4
+
+[[step]]
+do = "greet"
+who = "Torin Much"
+
+# The light of the arrival fades first.
+[[step]]
+do = "wait"
+seconds = 20
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting Torin.png"
+camera = { forward = -2.6, side = 1.5, up = 2, look_forward = 2.4, look_up = 1.2 }
+alone = true
+names = ["Torin Much"]
+expect = { scene = "Brake", items = ["Torn Treasure Map (Top Left)", "Torn Treasure Map (Top Right)", "Torn Treasure Map (Bottom Left)", "Torn Treasure Map (Bottom Right)"] }
+
+[[step]]
+do = "travel"
+scene = "Duskenlight"
+at = [619, 61, 603]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "treasure"
+at = [617.94, 60.16, 609.23]
+
+[[step]]
+do = "stand"
+at = [617.94, 60.16, 609.23]
+distance = 14
+bearing = 60
+
+[[step]]
+do = "wait"
+seconds = 15
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting coordinates.png"
+camera = { forward = -3.5, side = 1.8, up = 2.4, look_forward = 9, look_up = 2.6 }
+alone = true
+windows = [{ name = "treasure", at = [0.3, 0.06] }]
+interface_scale = 3.0
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "stand"
+at = [617.94, 60.16, 609.23]
+distance = 4
+bearing = 60
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting spot.png"
+camera = { forward = -3.2, side = 1.8, up = 2.2, look_forward = 3.5, look_up = 1.2 }
+alone = true
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "stand"
+at = [617.94, 60.16, 609.23]
+distance = 3.6
+bearing = 0
+
+[[step]]
+do = "dig"
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting chest.png"
+camera = { forward = -1.6, side = 1.5, up = 2, look_forward = 3, look_up = 0.6 }
+alone = true
+names = ["Lost Treasure"]
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "guardians"
+distance = 4
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting guardians.png"
+camera = { forward = -6, side = 2.5, up = 2.6, look_forward = 5, look_up = 2.6, fov = 55 }
+alone = true
+names = ["Lost Treasure", "Ancient Demon", "Ancient Horror", "Ancient Skeleton"]
+expect = { scene = "Duskenlight", level = 30 }
+
+[[step]]
+do = "picture"
+file = "Treasure Hunting ambush.png"
+camera = { forward = -4, side = -4.5, up = 1.6, look_forward = 5, look_up = 3, fov = 62 }
+alone = true
+names = ["Lost Treasure", "Ancient Demon", "Ancient Horror", "Ancient Skeleton"]
+expect = { scene = "Duskenlight", level = 30 }

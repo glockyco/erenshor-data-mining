@@ -50,6 +50,7 @@ ARTICLES = (
     "Reaver",
     "Simulated Players",
     "Stormcaller",
+    "Treasure Hunting",
     "Where to go next",
     "Windblade",
 )

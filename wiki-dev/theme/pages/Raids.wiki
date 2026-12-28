@@ -2,7 +2,7 @@
 {{Lead|image=Raids Reliquary Hall.png|alt=A player stands in the Reliquary Hall in front of a glowing portal|text='''Raids''' are fights for you and 14 [[Simulated Players|SimPlayers]], in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.}}
 
 == Unlock the planes ==
-Each plane has its own rune, which opens its portal in the Reliquary Hall. The [[Raid Unlocking Walkthrough]] lists every step to all four runes.
+Each plane has its own rune, which opens its portal in the Reliquary Hall. To get all four, follow the [[Raid Unlocking Walkthrough]].
 {| class="wikitable"
 ! Plane !! Rune !! God !! Regular enemies drop gear for
 |-
@@ -38,7 +38,7 @@ Most players raid with 2 tanks, 3 healers and 10 damage dealers.
 |-
 | Damage || 10 of different classes || Two [[Windblade|Windblades]] slow the boss's attacks. One or two [[Arcanist|Arcanists]] put extra enemies to sleep. [[Bard|Bards]], [[Stormcaller|Stormcallers]] and others add auras and debuffs.
 |}
-Auras only work in their own party, and the same aura doesn't work twice there. [[Class Roles in the Planar March Raid]] explains each class and build.
+Auras only work in their own party, and the same aura doesn't work twice there. For each class and build, see [[Class Roles in the Planar March Raid]].
 
 == Your first raid ==
 Start in [[Soluna's Celestial Plane]], because its regular enemies drop gear for your tanks. One party with good [[Recommended Gear|gear from before the raids]] can carry the others through the first fights.
@@ -80,7 +80,7 @@ The raid window replaces the party window. These are its main controls:
 |-
 | '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells.
 |-
-| '''Battle rez''' || Your raid earns one for every 9,000 raid experience and holds up to three. When a raider dies, click the plus sign beside their name. At least one raider has to be alive.
+| '''Battle rez''' || Your raid earns one for every 9,000 raid experience and can save up to three. When a raider dies, click the plus sign beside their name. At least one raider has to be alive.
 |-
 | '''Heal matrix''' || Sets for each healer at how much health they heal which raider.
 |-
@@ -91,5 +91,5 @@ The raid window replaces the party window. These are its main controls:
 Bosses announce their strongest attacks in the chat. Open a second chat window that only shows '''Game and Battle Events''', so that you don't miss them. Raid chat is off at first, and you turn it on in the chat settings.
 
 == More about raids ==
-[[Raid Unlocking Walkthrough]] leads to the portals. [[Class Roles in the Planar March Raid]] explains classes and builds, and [[Distributing Gear in the Planar March Raid]] explains gear. Raid bosses drop {{ItemLink|Sivakrux|text=Sivakruxes}} and {{ItemLink|Planar Stone|text=Planar Stones}}, which improve the [[Item Quality|quality]] of your gear.
+For who should get which gear, see [[Distributing Gear in the Planar March Raid]]. Raid bosses drop {{ItemLink|Sivakrux|text=Sivakruxes}} and {{ItemLink|Planar Stone|text=Planar Stones}}, which improve the [[Item Quality|quality]] of your gear.
 [[Category:Guides]]

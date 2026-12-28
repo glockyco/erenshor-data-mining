@@ -293,6 +293,42 @@
   object-fit: contain;
 }
 
+/* A map keeps its shape, and the list of its numbers starts level with it. */
+.er-entry--square .er-photo {
+  align-self: start;
+  aspect-ratio: 1;
+}
+
+.er-spots {
+  margin: 0.5em 0 0;
+}
+
+.er-spot {
+  display: grid;
+  grid-template-columns: 1.7em minmax(0, 1fr);
+  gap: 0.6em;
+  align-items: start;
+  padding: 0.3em 0;
+  border-top: 1px solid var(--er-rule-soft);
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+/* The same gold circle as on the map. */
+.er-spot > b {
+  width: 1.55em;
+  border-radius: 50%;
+  background: var(--wiki-content-link-color);
+  color: #17130a;
+  line-height: 1.55em;
+  text-align: center;
+}
+
+.er-spot-place {
+  color: var(--wiki-heading-color);
+  font-weight: bold;
+}
+
 .er-entry-head {
   display: flex;
   flex-wrap: wrap;
