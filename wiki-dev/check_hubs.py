@@ -15,7 +15,7 @@ ZONES = {
     "Blacksalt_Strand": ("The_valley", 5, 4, 4, "Blacksalt_Strand"),
     "Lost_Cellar": ("The_guard", 4, 1, 1, "Lost_Cellar"),
     "Plane_of_the_Willow": ("The_great_willow", 6, 0, 0, "Plane_of_the_Willow"),
-    "Vitheo's_Rest": ("Vitheos_Rest.png", 9, 3, 2, "Vitheo's_Rest"),
+    "Vitheo's_Rest": ("VitheosEnd_-_Hall_of_pillars.jpg", 9, 3, 2, "Vitheo's_Rest"),
     "Shivering_Step": ("Autumn_hills", 5, 3, 2, "Shivering_Step"),
     "The_Bonepits": ("Skeleton_guards", 3, 2, 2, "The_Bonepits"),
     "Port_Azure": ("The_outer_wall", 4, 7, 6, "Port_Azure"),
@@ -361,7 +361,7 @@ def journal(page: Page) -> None:
     images = page.locator(".jr-row img")
     assert images.count() > 0
     assert images.evaluate_all("imgs => imgs.every(img => img.loading === 'lazy')")
-    page.locator(".jr-area a").first.click()
+    page.locator(".jr-areas a").last.click()
     expect(panels).to_have_count(1)
     portrait = panels.locator(".jr-face img").first
     portrait.scroll_into_view_if_needed()
@@ -455,11 +455,11 @@ def journal(page: Page) -> None:
     expect(rows.first).to_be_visible()
     expect(page.locator(".jr-row:visible:not([data-gear])")).to_have_count(0)
     page.locator(".jr-tools button").click()
-    page.locator(".jr .rd-nav a").first.click()
+    page.locator(".jr .er-nav").get_by_text("Quests by zone", exact=True).click()
     expect(panels).to_have_count(0)
     expect(region).to_be_hidden()
     all_rows = page.locator(".jr-row").count()
-    page.locator(".rd-nav").get_by_text("All quests", exact=True).click()
+    page.locator(".er-nav").get_by_text("All quests", exact=True).click()
     expect(rows).to_have_count(all_rows)
     keys = rows.evaluate_all("rs => rs.map(r => r.dataset.quest)")
     assert len(set(keys)) == len(keys) == 201
@@ -494,7 +494,7 @@ def journal(page: Page) -> None:
     expect(rows.first).to_contain_text("Alice Hewer")
     page.locator(".jr-tools button").click()
     expect(rows).to_have_count(all_rows)
-    page.locator(".rd-nav").get_by_text("By zone", exact=True).click()
+    page.locator(".er-nav").get_by_text("Quests by zone", exact=True).click()
     expect(panels).to_have_count(0)
     expect(page.locator(".jr-areas")).to_be_visible()
     print("PASS journal", all_rows, "listings")
@@ -504,10 +504,8 @@ def journeys(page: Page, width: int) -> None:
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/index.php/Erenshor_Wiki")
     page.locator(".ew-zones h2 a").click()
-    expect(page.locator(".ex-tools")).to_be_visible()
-    page.locator(".rd-nav a").filter(has_text="Dungeons").click()
-    expect(page.locator("#Dungeons")).to_be_in_viewport()
-    page.locator('tr[data-scene="Stowaway"] .rd-label a').first.click()
+    expect(page.locator(".jr-tools")).to_be_visible()
+    page.locator('.er-tile .er-name a[title="Stowaway\'s Step"]').click()
     article = page.locator("#mw-content-text")
     article.get_by_role("link", name="her necklace", exact=True).click()
     for title in ("Alice Hewer", "Stowaway's Step"):
@@ -586,137 +584,62 @@ def journeys(page: Page, width: int) -> None:
 
 def explorer(page: Page) -> None:
     page.goto("/index.php/Zones")
-    root = page.locator(".rd-explorer")
-    bar = root.locator(".ex-tools")
+    root = page.locator(".rd")
+    bar = root.locator(".jr-tools")
     expect(bar).to_be_visible()
-    rows = root.locator("tr[data-scene]")
-    expect(rows).to_have_count(48)
-    expect(rows.locator(".rd-thumb img")).to_have_count(48)
+    tiles = root.locator(".er-tile")
+    shown = root.locator(".er-tile:visible")
+    expect(tiles).to_have_count(47)
+    expect(tiles.locator(".er-photo img")).to_have_count(47)
     expect(root.locator("a.new")).to_have_count(0)
-    expect(root.locator(".ex-world")).to_be_hidden()
-    counts = rows.locator(".ex-quests a").evaluate_all(
-        "links=>links.map(a=>[decodeURIComponent(a.hash.slice(1)),Number(a.textContent)])"
-    )
+
+    def tile(name: str):
+        return tiles.filter(has=page.locator(".er-name").get_by_text(name, exact=True))
+
     query = bar.locator("input[type=search]")
-    level = bar.locator("input[type=number]")
-    for term, scene in (
-        ("Rippers Keep", "Ripper"),
-        ("Armorer Nell", "Ripper"),
-        ("Corrupted Fungal Bear", "BloomingSepulcher"),
-        ("Kio's Papers", "Stowaway"),
-        ("Eye of Plaxitheris", "Stowaway"),
-        ("Sivakayan Axe", "Abyssal"),
+    for term, name in (
+        ("Rippers Keep", "Ripper's Keep"),
+        ("Armorer Nell", "Ripper's Keep"),
+        ("Corrupted Fungal Bear", "Blooming Sepulcher"),
+        ("Kio's Papers", "Stowaway's Step"),
+        ("Eye of Plaxitheris", "Stowaway's Step"),
+        ("Sivakayan Axe", "Abyssal Lake"),
     ):
         query.fill(term)
-        expect(root.locator(f'tr[data-scene="{scene}"]')).to_be_visible()
+        expect(tile(name)).to_be_visible()
+        expect(shown.first).to_be_in_viewport()
         if term in {"Armorer Nell", "Corrupted Fungal Bear", "Sivakayan Axe"}:
             expect(bar.locator(".jr-suggestions img.ex-portrait").first).to_be_visible()
     expect(bar.locator(".jr-suggestions")).to_contain_text("from Darkwarden Awxa")
+    expect(root.locator(".er-map")).to_be_hidden()
     query.fill("Rippers Keep")
     query.press("ArrowDown")
     expect(bar.locator("[aria-selected=true]")).to_contain_text("Ripper's Keep")
     query.press("Escape")
-    query.fill("")
-    brake = root.locator('tr[data-scene="Brake"]')
-    graph = brake.get_by_role("slider")
-    graph.focus()
-    graph.press("Home")
-    for _ in range(8):
-        graph.press("ArrowRight")
-    expect(graph).to_have_attribute("aria-valuetext", "Level 9, 8 enemy types")
-    expect(root.locator(".rd-encounters")).to_contain_text("Level 9")
-    graph.press("Escape")
-    expect(root.locator(".rd-encounters")).to_be_hidden()
-    header = root.locator(".rd-zones th.headerSort").nth(2)
-    header.click()
-    sorted_counts = (
-        root.locator(".rd-zones")
-        .first.locator(".ex-quests")
-        .evaluate_all("cells=>cells.map(c=>Number(c.dataset.sortValue))")
-    )
-    assert sorted_counts == sorted(sorted_counts), sorted_counts
-    level.fill("16")
-    expect(brake).to_be_hidden()
-    level.fill("9")
-    expect(brake.locator("td").nth(1)).to_contain_text("8 enemy types")
-    bar.locator("summary").click()
-    bar.get_by_label("Quests", exact=True).check()
-    expect(root.locator('tr[data-scene]:visible .ex-quests[data-sort-value="0"]')).to_have_count(0)
-    expect(brake).to_be_visible()
     bar.get_by_text("Reset", exact=True).click()
-    expect(root.locator("tr[data-scene]:visible")).to_have_count(48)
-    azure = root.locator('tr[data-scene="Azure"]')
-    azure.locator(".ex-locate").click()
-    expect(root.locator('.rd-pin[data-scene="Azure"] a')).to_be_focused()
-    expect(root.locator(".rd-pin:visible")).to_have_count(41)
-    expect(root.locator(".ex-place:visible")).to_have_count(7)
-    strand = root.locator('.rd-pin[data-scene="SaltedStrand"] a')
-    # A marker without its backing disappears against detailed terrain.
-    expect(strand).to_have_css("background-color", "rgba(23, 19, 17, 0.94)")
-    strand.hover()
-    tip = root.locator(".ex-tip")
-    expect(tip).to_be_visible()
-    expect(tip).to_contain_text("Blacksalt Strand")
-    expect(tip).to_contain_text("Enemy levels 4\u201322")
-    expect(tip).not_to_contain_text("Bosses")
-    expect(strand).to_have_attribute("href", re.compile("/Blacksalt_Strand$"))
-    for scene, note in (("SummerEvent", "Bellwain Island"), ("Detention", "Prison")):
-        expect(root.locator(f'.rd-pin[data-scene="{scene}"] a')).to_have_accessible_name(re.compile(note))
-    expect(root.locator(".ex-inset a")).to_have_count(7)
-    assert root.locator(".ex-inset").evaluate(
-        "el => el.getBoundingClientRect().top >= el.previousElementSibling.getBoundingClientRect().bottom"
-    )
-    expect(root.locator('.rd-pin[data-scene="Soluna"] a')).to_have_attribute("data-key", "Outdoors")
-    root.locator('.ex-legend [data-key="Settlements"]').click()
-    expect(root.locator("tr[data-scene]:visible")).to_have_count(2)
-    expect(bar.get_by_label("Zone type")).to_have_value("Settlements")
-    expect(azure).to_be_visible()
-    expect(root.locator('tr[data-scene="Ripper"]')).to_be_visible()
-    for category, size in (("Raids", 4), ("Events", 4), ("Portals", 4), ("All", 48)):
-        root.locator(f'.ex-legend [data-key="{category if category != "All" else ""}"]').click()
-        expect(root.locator("tr[data-scene]:visible")).to_have_count(size)
-    root.locator(".ex-zoom button").nth(1).click()
-    root.locator(".ex-zoom button").last.click()
-    expect(root.locator('.rd-pin[data-scene="Glowmere"] a')).to_have_attribute("href", re.compile("/Glowmere_Grotto$"))
-    query.fill("Port Azure")
-    # Sivakayans in Port Azure Pt. 2 sends players into Vitheo's Rest.
-    # Ripper can also assign Secure Port Azure.
-    expect(root.locator(".rd-pin:visible")).to_have_count(3)
-    for scene in ("Azure", "VitheosEnd", "Ripper"):
-        expect(root.locator(f'.rd-pin[data-scene="{scene}"]')).to_be_visible()
-    query.press("Escape")
-    bar.get_by_text("Hide map", exact=True).click()
-    world = root.locator(".ex-world")
-    toggle = bar.locator('[aria-controls="World_atlas"]')
-    page.reload()
-    expect(toggle).to_have_attribute("aria-expanded", "false")
-    toggle.click()
-    page.reload()
-    expect(toggle).to_have_attribute("aria-expanded", "true")
-    bar.get_by_text("Reset", exact=True).click()
-    expect(world).to_be_visible()
-    toggle.click()
-    azure.locator(".ex-locate").click()
-    expect(world).to_be_visible()
-    page.reload()
-    expect(toggle).to_have_attribute("aria-expanded", "false")
-    page.goto("/index.php/Zones#World_atlas")
-    expect(world).to_be_visible()
-    page.reload()
-    expect(toggle).to_have_attribute("aria-expanded", "true")
-    toggle.click()
-    page.reload()
-    expect(toggle).to_have_attribute("aria-expanded", "false")
-    azure.locator(".ex-quests a").click()
-    expect(page.locator(".jr-panel:visible")).to_have_count(1)
-    expect(page.locator(".jr-row:visible")).to_have_count(dict(counts)["Port_Azure"])
+    expect(shown).to_have_count(47)
+    expect(root.locator(".er-map")).to_be_visible()
+    kind = bar.get_by_label("Kind of zone")
+    for value, size in (("Dungeon", 18), ("Raid", 4), ("Event", 4), ("Outdoor", 21), ("", 47)):
+        kind.select_option(value=value)
+        expect(shown).to_have_count(size)
+    # The main page links to the dungeons.
+    page.goto("/index.php/Zones#Dungeons")
+    expect(kind).to_have_value("Dungeon")
+    root.locator(".er-nav").get_by_text("Levels 1 to 5", exact=True).click()
+    page.goto("/index.php/Quests")
     region = page.locator(".jr-tools select")
+    areas = page.locator(".jr-areas .er-find")
+    counts = areas.evaluate_all(
+        "nodes => nodes.map(n => [decodeURIComponent(n.querySelector('a').hash.slice(1)),"
+        " parseInt(n.querySelector('small').textContent)])"
+    )
+    areas.first.locator("a").last.click()
     for slug, count in counts:
         region.select_option(value=slug)
         expect(page.locator(".jr-panel:visible h2 .mw-headline, .jr-panel:visible h2[id]").first).to_have_id(slug)
         expect(page.locator(".jr-row:visible")).to_have_count(count)
-    assert len(counts) == 46
-    print("PASS zone explorer", len(counts), "journal links")
+    print("PASS zones", len(counts), "quest areas")
 
 
 def main(port: int) -> None:
@@ -759,7 +682,7 @@ def main(port: int) -> None:
             raise AssertionError(errors)
         plain = browser.new_page(base_url=origin, java_script_enabled=False)
         for title, selector in (
-            ("Zones", ".ex-quests a"),
+            ("Zones", ".er-tile .er-name a"),
             ("Classes", ".eh-class"),
             ("Quests", ".jr-row"),
             ("Category:Items", ".ix-tile"),

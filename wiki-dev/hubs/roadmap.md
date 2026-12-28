@@ -60,6 +60,7 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 ## Waiting
 
 - Mod install pages: the Erenshor Vault closes on 30 December, and Mizuki may be working on a replacement. Change nothing until that is known. If there is none, Thunderstore with BepInEx comes first, and each release also puts the Lunaris files on GitHub.
+- The travel map with routes and levels on *Zones* and *World Map* belongs to DiavoJinx, who enjoys working on it. Show it unchanged and don't make another one.
 - *Class Roles*, *Stats*, *Proficiencies*, *Charms* and the raid gear guide belong to Martin. Leave them to him.
 
 ## How a page earns its place
@@ -89,9 +90,9 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *Recommended Gear List By Level* | It redirects to *Recommended Gear*. Point it to *Gear* once that is live. |
 | *Forge*, *Mineral Deposit* | Merge into *Crafting*. |
 | *Masks* | Merge into *Cosmetic Items*. |
-| *World Map*, *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
+| *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
+| *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
 | *Docks*, *Wickliff* | Merge into *Stowaway's Step*. |
-| *Arc Quests* | Redirect to the quest chains on *Quests*, once those cover every chain. |
 | *Erenshor*, *Amarion*, *Merosavilla*, *The Deities*, *Lore Items* | Merge into a page *Lore* with a short history, the gods, the factions and a complete list of books and letters with the places where you find them. It leads to *History of Erenshor*. |
 | *History of Erenshor* | Keep as the long version. Add *Wardens of the North*, and correct the Nighthollow Candle: Brax gave it to the Wisp. |
 | *Azynthi* | Create. |
@@ -101,6 +102,6 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 
 ## Keep it current
 
-The item, spell and enemy level lists on *Haste* and *Status Effects* are written by hand. Check them after a game update until [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md) can generate them.
+The item, spell and enemy level lists on *Haste* and *Status Effects* are written by hand, and so are the levels in *Where to go next* and `Template:Zone directory`. Check them after a game update until [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md) can generate them.
 
 After every game update, follow the [refresh workflow](../../.agents/skills/refreshing-game-data/SKILL.md) and publish to the wiki, the map, the sheet and the guide together. Repeat the comparison of all pages with the game data once a section above is finished.

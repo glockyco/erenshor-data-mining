@@ -293,7 +293,7 @@
    }
    bar.oninput = update;
    bar.onreset = () => setTimeout( update, 0 );
-   if ( !preserveFilters ) root.querySelectorAll( '.rd-nav a' ).forEach( a => {
+   if ( !preserveFilters ) root.querySelectorAll( '.rd-nav a, .er-nav a' ).forEach( a => {
     if ( a.hash && a.pathname === location.pathname ) a.addEventListener( 'click', () => {
      bar.reset();
      update();
@@ -455,7 +455,8 @@
  function journal( root ) {
   const areas = root.querySelector( '.jr-areas' );
   if ( !areas || !root.querySelector( '.jr-info' ) ) return;
-  const ui = tools( root, areas, 'Quest, character, item or reward' );
+  const intro = root.querySelectorAll( '.jr-intro' );
+  const ui = tools( root, root.querySelector( '.rd-search' ), 'Quest, character, item or reward' );
   ui.bar.classList.add( 'jr-tools' );
   if ( window.IntersectionObserver ) {
    const icons = root.querySelectorAll( '.erenshor-icon--deferred .erenshor-icon-art[data-image]' );
@@ -662,8 +663,9 @@
    const target = document.getElementById( id );
    const selected = target && root.contains( target ) && target.closest( '.jr-panel' );
    const category = id === 'Event_Quests' || id === 'Raid_Quests';
-   const all = id === 'List_of_Quests';
+   const all = id === 'List_of_Quests' || id === 'All_quests';
    areas.hidden = Boolean( filter || selected || category || all );
+   intro.forEach( part => { part.hidden = areas.hidden; } );
    region.hidden = !areas.hidden;
    region.value = category ? id : 'List_of_Quests';
    let total = 0;
@@ -711,21 +713,22 @@
    if ( pinned ) root.scrollIntoView( { block: 'start' } );
    suggest( hits );
    broaden.hidden = !filter || !( selected || category );
-   ui.count.textContent = areas.hidden ?
-    ( total ? total + ( total === 1 ? ' listing' : ' listings' ) : 'No matches' ) : groups.length + ' areas';
+   ui.count.textContent = filter ?
+    ( total ? total + ( total === 1 ? ' quest' : ' quests' ) : 'No matches' ) : '';
   }
   ui.bind( update, true );
   function navigate() {
    update();
    let anchor;
    try { anchor = document.getElementById( decodeURIComponent( location.hash.slice( 1 ) ) ); } catch ( error ) { anchor = null; }
-   if ( !anchor || !root.contains( anchor ) || !anchor.classList.contains( 'jr-anchor' ) ) anchor = null;
-   ( anchor || root ).scrollIntoView( { block: 'start' } );
+   // A list starts at the top of the page, a quest or a section of the overview at its own place.
+   if ( !anchor || !anchor.closest( '.jr-anchor, .jr-intro' ) ) anchor = root;
+   anchor.scrollIntoView( { block: 'start' } );
   }
   window.addEventListener( 'hashchange', navigate );
   root.addEventListener( 'click', e => {
    const a = e.target.closest( 'a' );
-   if ( a && a.closest( '.rd-nav' ) && ( a.hash === '#By_zone' || a.hash === '#List_of_Quests' ) ) {
+   if ( a && a.closest( '.er-nav' ) && a.hash ) {
     ui.bar.reset();
    }
    if ( a && a.hash && a.pathname === location.pathname && a.hash === location.hash ) {
@@ -735,316 +738,27 @@
   } );
   if ( location.hash ) navigate();
  }
- function explorerMap( root, ui, entries, type ) {
-  const world = root.querySelector( '.ex-world' );
-  const toggle = document.createElement( 'button' );
-  toggle.type = 'button';
-  toggle.setAttribute( 'aria-controls', world.id );
-  ui.bar.append( toggle );
-  const pins = new Map( Array.from( world.querySelectorAll( '.rd-pin' ), pin => [ pin.dataset.scene, pin ] ) );
-  const tip = document.createElement( 'div' );
-  tip.className = 'ex-tip';
-  tip.hidden = true;
-  world.querySelector( '.rd-map' ).append( tip );
-  function open( state ) {
-   world.hidden = !state;
-   tip.hidden = true;
-   toggle.textContent = state ? 'Hide map' : 'World map';
-   toggle.setAttribute( 'aria-expanded', String( state ) );
-  }
-  const mapKey = 'erenshor-zones-map-visible';
-  const mapHash = '#' + world.id;
-  open( location.hash === mapHash || mw.storage.get( mapKey ) === '1' );
-  window.addEventListener( 'hashchange', () => {
-   if ( location.hash === mapHash && world.hidden ) {
-    open( true );
-    world.scrollIntoView();
-   }
-  } );
-  world.addEventListener( 'keydown', e => {
-   if ( e.key === 'Escape' ) tip.hidden = true;
-  } );
-  function icon( path ) {
-   const ns = 'http://www.w3.org/2000/svg';
-   const svg = document.createElementNS( ns, 'svg' );
-   svg.setAttribute( 'viewBox', '0 0 24 24' );
-   svg.setAttribute( 'aria-hidden', 'true' );
-   const shape = document.createElementNS( ns, 'path' );
-   shape.setAttribute( 'fill', 'none' );
-   shape.setAttribute( 'stroke', 'currentColor' );
-   shape.setAttribute( 'stroke-width', '1.8' );
-   shape.setAttribute( 'stroke-linejoin', 'round' );
-   shape.setAttribute( 'd', path );
-   svg.append( shape );
-   return svg;
-  }
-  const chart = world.querySelector( '.rd-map' );
-  const scroll = world.querySelector( '.rd-scroll' );
-  const legend = document.createElement( 'div' );
-  legend.className = 'ex-legend';
-  const zoom = document.createElement( 'div' );
-  zoom.className = 'ex-zoom';
-  const inset = document.createElement( 'div' );
-  inset.className = 'ex-inset';
-  const layout = document.createElement( 'div' );
-  layout.className = 'ex-layout';
-  world.prepend( legend, layout );
-  layout.append( scroll, inset );
-  scroll.tabIndex = 0;
-  scroll.setAttribute( 'aria-label', 'World map. Pan with arrow keys or touch.' );
-  // Regional markers represent entrances, not surveyed positions of interiors.
-  const entrances = {
-   Tutorial: [ 20, 91, "Stowaway's Step" ], StowawayPortal: [ 10, 87, "Stowaway's Step" ],
-   DuskenPortal: [ 5, 56, 'The Duskenlight Coast' ], FernallaPortal: [ 38, 60, "Fernalla's Revival Plains" ],
-   RipperPortal: [ 33, 14, "Ripper's Keep" ], Glowmere: [ 4.5, 28, "Malaroth's Nesting Grounds or Soluna's Landing" ],
-   Detention: [ 62.22, 63.6, '' ],
-   Undercity: [ 57, 68, 'Port Azure' ], VitheosEnd: [ 55, 62, 'Port Azure or Blooming Sepulcher' ],
-   Reliquary: [ 67, 68, 'Port Azure' ], Azynthi: [ 93, 55, '' ]
-  };
-  const symbols = {
-   Outdoors: 'M1 20L9 4l5 10 3-6 6 12z M6 11l3 2 2-4',
-   Settlements: 'M3 21V4h3v4h4V4h4v4h4V4h3v17h-6v-5a3 3 0 0 0-6 0v5z M3 11h18',
-   Dungeons: 'M2 21V11a10 10 0 0 1 20 0v10h-6V11a4 4 0 0 0-8 0v10z M2 13h6m8 0h6M12 1v6M5 5l4 4m6 0 4-4',
-   Portals: 'M19 19a10 10 0 1 1 2-11c3 9-9 13-13 8a6 6 0 1 1 9-7c2 5-6 7-6 2',
-   Raids: 'M6 16C-3 12 2 2 12 2s15 10 6 14v5H6z M6 9l4 2-3 2z M18 9l-4 2 3 2z M10 17v4m4-4v4',
-   Events: 'M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M8 3l4 4 4-4M8 21l4-4 4 4M3 11l5-1-2-5m12 0-2 5 5 1M3 13l5 1-2 5m12 0-2-5 5-1'
-  };
-  function category( entry ) {
-   if ( [ 'Azure', 'Ripper' ].includes( entry.data.scene ) ) return 'Settlements';
-   if ( entry.data.scene.endsWith( 'Portal' ) ) return 'Portals';
-   if ( entry.kind === 'Event zones' ) return 'Events';
-   return entry.kind === 'Outdoor zones' ? 'Outdoors' : entry.kind;
-  }
-  function button( parent, text, action ) {
-   const el = document.createElement( 'button' );
-   el.type = 'button';
-   el.textContent = text;
-   el.onclick = action;
-   parent.append( el );
-   return el;
-  }
-  for ( const name of Object.keys( symbols ) ) type.add( new Option( name, name ) );
-  const keys = [ '', ...Object.keys( symbols ) ].map( name => {
-   const key = button( legend, name || 'All', () => {
-    type.value = type.value === name ? '' : name;
-    ui.bar.dispatchEvent( new Event( 'input' ) );
-   } );
-   key.dataset.key = name;
-   if ( name ) key.prepend( icon( symbols[ name ] ) );
-   return key;
-  } );
-  legend.append( zoom );
-  function magnify( factor ) {
-   if ( scroll.hidden ) return;
-   const x = ( scroll.scrollLeft + scroll.clientWidth / 2 ) / chart.offsetWidth;
-   const y = ( scroll.scrollTop + scroll.clientHeight / 2 ) / chart.offsetHeight;
-   const width = Math.min( 2400, Math.max( scroll.clientWidth, chart.offsetWidth * factor ) );
-   chart.style.minWidth = width + 'px';
-   chart.classList.toggle( 'ex-fit', width < 600 );
-   scroll.scrollLeft = chart.offsetWidth * x - scroll.clientWidth / 2;
-   scroll.scrollTop = chart.offsetHeight * y - scroll.clientHeight / 2;
-   tip.hidden = true;
-  }
-  button( zoom, '−', () => magnify( .8 ) ).setAttribute( 'aria-label', 'Zoom out' );
-  button( zoom, '+', () => magnify( 1.25 ) ).setAttribute( 'aria-label', 'Zoom in' );
-  button( zoom, 'Fit', () => magnify( 0 ) );
-  toggle.onclick = () => {
-   open( world.hidden );
-   mw.storage.set( mapKey, world.hidden ? '0' : '1' );
-   if ( world.hidden && location.hash === mapHash ) {
-    history.replaceState( history.state, '', location.pathname + location.search );
-   }
-   root.scrollIntoView( { block: 'start' } );
-  };
-  // Prefer empty map space, especially around the Port Azure cluster.
-  const sections = new Map();
-  for ( const entry of entries ) {
-   const { row, data, name } = entry;
-   const scene = data.scene;
-   const external = row.cells[ 5 ].querySelector( 'a' );
-   external.title = 'Open ' + name + ' on the interactive map';
-   external.replaceChildren( icon( 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17' ) );
-   external.setAttribute( 'aria-label', external.title );
-   const key = category( entry );
-   entry.category = key;
-   const position = entrances[ scene ];
-   let pin = pins.get( scene );
-   if ( !pin ) {
-    pin = document.createElement( 'span' );
-    pin.dataset.scene = scene;
-    if ( position ) {
-     pin.className = 'rd-pin';
-     pin.style.left = position[ 0 ] + '%';
-     pin.style.top = position[ 1 ] + '%';
-     chart.append( pin );
-    } else {
-     const group = [ 'Events', 'Raids' ].includes( key ) ? key : 'Other';
-     if ( !sections.has( group ) ) {
-      const section = document.createElement( 'div' );
-      const heading = document.createElement( 'strong' );
-      heading.textContent = group;
-      section.append( heading, document.createElement( 'div' ) );
-      sections.set( group, section );
-      inset.append( section );
-     }
-     pin.className = 'ex-place';
-     sections.get( group ).lastElementChild.append( pin );
-    }
-    pins.set( scene, pin );
-   }
-   const onChart = pin.parentElement === chart || chart.contains( pin );
-   const marker = document.createElement( 'a' );
-   marker.href = entry.link.href;
-   marker.textContent = onChart ? '' : name;
-   marker.className = 'ex-marker';
-   pin.replaceChildren( marker );
-   marker.dataset.key = key;
-   marker.prepend( icon( symbols[ key ] ) );
-   const range = row.cells[ 1 ].textContent.trim();
-   const levels = data.min ? 'Enemy levels ' + range : data.scales === 'yes' ? 'Scaling enemies' : '';
-   marker.setAttribute( 'aria-label', [ name, levels ].filter( Boolean ).join( '. ' ) );
-   function show() {
-    if ( !onChart ) return;
-    const title = document.createElement( 'strong' );
-    title.textContent = name;
-    tip.replaceChildren( title );
-    if ( levels ) tip.append( levels );
-    if ( position && position[ 2 ] ) {
-    if ( levels ) tip.append( document.createElement( 'br' ) );
-    tip.append( 'Via ' + position[ 2 ] );
-   }
-    tip.hidden = false;
-    placeTip( pin, tip, chart, scroll, '.rd-pin:not([hidden])' );
-   }
-   marker.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
-   marker.onfocus = show;
-   marker.onblur = marker.onpointerleave = () => { tip.hidden = true; };
-   if ( !onChart ) continue;
-   const locate = button( row.cells[ 5 ], '', () => {
-    open( true );
-    root.scrollIntoView( { block: 'start' } );
-    marker.focus( { preventScroll: true } );
-    scroll.scrollLeft = pin.offsetLeft - scroll.clientWidth / 2;
-    scroll.scrollTop = pin.offsetTop - scroll.clientHeight / 2;
-    show();
-   } );
-   locate.className = 'ex-locate';
-   locate.title = 'Locate ' + name + ' on the world map';
-   locate.setAttribute( 'aria-label', locate.title );
-   locate.append( icon( 'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0' ) );
-   external.before( locate );
-  }
-  scroll.addEventListener( 'scroll', () => { tip.hidden = true; }, { passive: true } );
-  return () => {
-    tip.hidden = true;
-    keys.forEach( key => key.setAttribute( 'aria-pressed', String( key.dataset.key === type.value ) ) );
-    for ( const { row, data } of entries ) pins.get( data.scene ).hidden = row.hidden;
-    for ( const section of sections.values() ) section.hidden = !section.querySelector( '.ex-place:not([hidden])' );
-    inset.hidden = !inset.querySelector( '.ex-place:not([hidden])' );
-    scroll.hidden = !chart.querySelector( '.rd-pin:not([hidden])' );
-    zoom.hidden = scroll.hidden;
-  };
- }
- // Each column spans one fixed enemy level in this zone, including gaps.
- function distribution( entry, describe, hide, leave ) {
-  const values = Object.keys( entry.levels ).map( key => Number( key.slice( 1 ) ) );
-  if ( !values.length ) return;
-  const low = Math.min( ...values );
-  const high = Math.max( ...values );
-  const size = high - low + 1;
-  const peak = Math.max( ...Object.values( entry.levels ) );
-  const graph = document.createElement( 'span' );
-  graph.className = 'ex-bars';
-  graph.tabIndex = 0;
-  graph.setAttribute( 'role', 'slider' );
-  graph.setAttribute( 'aria-label', entry.name + ' · Enemy types by level' );
-  graph.setAttribute( 'aria-valuemin', low );
-  graph.setAttribute( 'aria-valuemax', high );
-  for ( let i = low; i <= high; i++ ) {
-   const bar = document.createElement( 'span' );
-   bar.style.height = ( ( entry.levels[ 'L' + i ] || 0 ) / peak * 100 ) + '%';
-   graph.append( bar );
-  }
-  let current = low;
-  function show( value, visible ) {
-   graph.children[ current - low ].classList.remove( 'ex-current' );
-   current = Math.max( low, Math.min( high, value ) );
-   const n = entry.levels[ 'L' + current ] || 0;
-   const text = n + ( n === 1 ? ' enemy type' : ' enemy types' );
-   graph.setAttribute( 'aria-valuenow', current );
-   graph.setAttribute( 'aria-valuetext', 'Level ' + current + ', ' + text );
-   if ( visible ) {
-    graph.children[ current - low ].classList.add( 'ex-current' );
-    describe( graph, entry.name + ' · Level ' + current, text + ' (fixed levels only)' );
-   }
-  }
-  function point( e ) {
-   const rect = graph.getBoundingClientRect();
-   show( low + Math.floor( size * ( e.clientX - rect.left ) / rect.width ), true );
-  }
-  graph.onpointermove = e => { if ( e.pointerType === 'mouse' ) point( e ); };
-  graph.onclick = point;
-  graph.onfocus = () => show( current, true );
-  graph.onblur = hide;
-  graph.onpointerleave = e => { if ( e.pointerType === 'mouse' ) leave(); };
-  graph.onkeydown = e => {
-   const next = { ArrowRight: current + 1, ArrowUp: current + 1, ArrowLeft: current - 1, ArrowDown: current - 1, Home: low, End: high };
-   if ( Object.prototype.hasOwnProperty.call( next, e.key ) ) {
-    e.preventDefault();
-    show( next[ e.key ], true );
-   }
-  };
-  show( low, false );
-  entry.count.before( graph );
- }
- function explorer( root, groups, describe, hide, leave ) {
-  const world = root.querySelector( '.ex-world' );
-  const ui = tools( root, world, 'Zone, character, quest or boss loot' );
-  ui.bar.classList.add( 'ex-tools' );
+ // The zones page: one search over names, people, quests and loot, and a choice of the kind of zone.
+ function zones( root ) {
+  const place = root.querySelector( '.rd-search' );
+  const tiles = Array.from( root.querySelectorAll( '.er-tile[data-kind]' ) );
+  if ( !place || !tiles.length ) return;
+  const ui = tools( root, place, 'Zone, character, quest or boss loot' );
+  ui.bar.classList.add( 'jr-tools' );
   pinTools( ui );
   const suggest = suggestions( ui.query, 'Matching zones' );
-  const level = ui.input( 'number', 'Enemy level' );
-  level.min = '1';
-  level.step = '1';
-  level.title = 'Fixed enemy levels only. Scaling encounters are excluded.';
-  const filters = document.createElement( 'details' );
-  filters.className = 'jr-filters';
-  const summary = document.createElement( 'summary' );
-  const choices = document.createElement( 'div' );
-  filters.append( summary, choices );
-  ui.bar.append( filters );
-  const type = document.createElement( 'select' );
-  type.setAttribute( 'aria-label', 'Zone type' );
-  type.add( new Option( 'All zone types', '' ) );
-  choices.append( type );
-  const required = [ [ 'boss', 'Bosses' ], [ 'elite', 'Elites' ], [ 'vendors', 'Vendors' ], [ 'quests', 'Quests' ] ].map( ( [ key, text ] ) => {
-   const input = ui.input( 'checkbox', text );
-   const label = document.createElement( 'label' );
-   label.append( input, ' ' + text );
-   choices.append( label );
-   return { key, input };
-  } );
-  document.addEventListener( 'pointerdown', e => {
-   if ( !filters.contains( e.target ) ) filters.open = false;
-  } );
-  filters.onkeydown = e => {
-   if ( e.key === 'Escape' ) {
-    filters.open = false;
-    summary.focus();
-   }
-  };
-  filters.onfocusout = e => {
-   if ( e.relatedTarget && !filters.contains( e.relatedTarget ) ) filters.open = false;
-  };
+  const kinds = { Outdoor: [ 'Outdoor zones', 'Outdoor_Zones' ], Dungeon: [ 'Dungeons', 'Dungeons' ], Raid: [ 'Raids', 'Raids' ], Event: [ 'Event zones', 'Event_Zones' ] };
+  const kind = document.createElement( 'select' );
+  kind.setAttribute( 'aria-label', 'Kind of zone' );
+  kind.add( new Option( 'All zones', '' ) );
+  for ( const [ value, [ label ] ] of Object.entries( kinds ) ) kind.add( new Option( label, value ) );
+  ui.bar.append( kind );
   const labels = { boss: 'Boss', elite: 'Elite', vendors: 'Vendor', npc: 'NPC', quests: 'Quest', enemy: 'Enemy' };
-  const entries = Array.from( root.querySelectorAll( 'tr[data-scene]' ), row => {
-   const data = row.dataset;
-   const link = row.querySelector( '.rd-label a' );
-   const name = link.textContent;
-   const info = row.querySelector( '.rd-label small' );
-   const fields = [ { label: '', text: name } ];
-   if ( info ) fields.push( { label: 'Location', text: info.textContent.trim() } );
+  const entries = tiles.map( tile => {
+   const data = tile.dataset;
+   const link = tile.querySelector( '.er-name a' );
    const portraits = JSON.parse( data.portraits );
+   const fields = [ { label: '', text: link.textContent } ];
    for ( const key of Object.keys( labels ) ) {
     if ( data[ key ] ) data[ key ].split( ' · ' ).forEach( text => fields.push( { label: labels[ key ], text, image: key === 'quests' ? null : portraits[ text ] } ) );
    }
@@ -1052,15 +766,14 @@
     fields.push( { label: 'Drop', text: item.name, image: item.image, source: item.sources.join( ', ' ) } );
    }
    for ( const field of fields ) field.value = normalize( field.text );
-   const hint = document.createElement( 'small' );
-   hint.className = 'ex-match';
-   link.parentElement.append( hint );
-   const count = document.createElement( 'small' );
-   row.cells[ 1 ].append( count );
-   const group = row.closest( '.rd-section' );
-   const art = row.querySelector( '.rd-thumb' );
-   const kind = group.querySelector( 'h2' ).textContent;
-   return { row, link, name, art, data, fields, hint, count, kind, levels: JSON.parse( data.levels ) };
+   const hint = document.createElement( 'div' );
+   hint.className = 'jr-match';
+   tile.append( hint );
+   const art = document.createElement( 'span' );
+   art.className = 'jr-art jr-photo';
+   const photo = tile.querySelector( '.er-photo img' );
+   if ( photo ) art.append( photo.cloneNode() );
+   return { tile, link, art, name: link.textContent, fields, hint };
   } );
   function match( entry, phrase ) {
    if ( !phrase ) return { entry, score: 0, reason: '' };
@@ -1073,101 +786,39 @@
    }
    return best;
   }
-  entries.forEach( entry => distribution( entry, describe, hide, leave ) );
-  const syncMap = explorerMap( root, ui, entries, type );
+  const intro = root.querySelectorAll( '.jr-intro' );
+  const groups = root.querySelectorAll( '.rd-section' );
   ui.bind( () => {
-   const pinned = ui.bar.getBoundingClientRect().top > root.getBoundingClientRect().top + 140;
+   const pinned = root.getBoundingClientRect().top < 0;
    const phrase = normalize( ui.query.value );
    const hits = [];
-   const enabled = required.filter( filter => filter.input.checked );
-   const active = enabled.length + ( type.value ? 1 : 0 );
-   summary.textContent = active ? 'Filters (' + active + ')' : 'Filters';
    for ( const entry of entries ) {
-    const { row, data, count, levels, hint } = entry;
-    const n = levels[ 'L' + level.valueAsNumber ];
-    const pass = ( !level.value || n ) && ( !type.value || type.value === entry.category ) &&
-     enabled.every( filter => data[ filter.key ] );
-    const hit = pass && match( entry, phrase );
-    row.hidden = !hit;
-    hint.textContent = hit ? hit.reason : '';
-    count.textContent = level.value && n ? n + ( n === 1 ? ' enemy type' : ' enemy types' ) : '';
+    const hit = ( !kind.value || entry.tile.dataset.kind === kind.value ) && match( entry, phrase );
+    entry.tile.hidden = !hit;
+    entry.hint.textContent = hit ? hit.reason : '';
     if ( hit ) hits.push( hit );
    }
-   groups.forEach( group => { group.hidden = !group.querySelector( 'tr[data-scene]:not([hidden])' ); } );
+   const filtered = Boolean( phrase || kind.value );
+   intro.forEach( part => { part.hidden = filtered; } );
+   groups.forEach( group => { group.hidden = !group.querySelector( '.er-tile:not([hidden])' ); } );
    hits.sort( ( a, b ) => a.score - b.score );
-   ui.count.textContent = hits.length ? hits.length + ( hits.length === 1 ? ' zone' : ' zones' ) : 'No matches';
-   if ( pinned ) root.scrollIntoView( { block: 'start' } );
-   syncMap();
+   ui.count.textContent = !filtered ? '' : hits.length ? hits.length + ( hits.length === 1 ? ' zone' : ' zones' ) : 'No matches';
+   // Without the map the page is shorter, so the results would end up above the screen.
+   if ( pinned && filtered ) root.scrollIntoView( { block: 'start' } );
    suggest( hits );
   }, true );
- }
- function zones( root ) {
-  const groups = root.querySelectorAll( '.rd-section' );
-  if ( !groups.length ) return;
-  const tip = document.createElement( 'div' );
-  tip.className = 'rd-encounters';
-  tip.setAttribute( 'role', 'tooltip' );
-  tip.id = 'rd-encounters-' + Array.from( document.querySelectorAll( '.rd' ) ).indexOf( root );
-  tip.hidden = true;
-  root.append( tip );
-  let owner, timer;
-  function hide() {
-   clearTimeout( timer );
-   if ( owner ) {
-    owner.removeAttribute( 'aria-describedby' );
-    const bar = owner.querySelector( '.ex-current' );
-    if ( bar ) bar.classList.remove( 'ex-current' );
-   }
-   owner = null;
-   tip.hidden = true;
+  // Links such as Zones#Dungeons choose the kind.
+  function navigate() {
+   const id = location.hash.slice( 1 );
+   const found = Object.keys( kinds ).find( key => kinds[ key ][ 1 ] === id );
+   if ( !found ) return;
+   ui.query.value = '';
+   kind.value = found;
+   ui.bar.oninput();
+   ui.bar.scrollIntoView( { block: 'start' } );
   }
-  function leave() {
-   clearTimeout( timer );
-   timer = setTimeout( hide, 140 );
-  }
-  tip.onpointerenter = () => clearTimeout( timer );
-  tip.onpointerleave = leave;
-  document.addEventListener( 'pointerdown', e => {
-   if ( owner && !owner.contains( e.target ) && !tip.contains( e.target ) ) hide();
-  } );
-  document.addEventListener( 'keydown', e => {
-   if ( e.key === 'Escape' ) hide();
-  } );
-  window.addEventListener( 'scroll', hide, { passive: true } );
-  window.addEventListener( 'resize', hide );
-  function describe( btn, title, detail ) {
-   if ( owner !== btn ) hide();
-   clearTimeout( timer );
-   owner = btn;
-   const heading = document.createElement( 'strong' );
-   heading.textContent = title;
-   tip.replaceChildren( heading, document.createTextNode( detail ) );
-   tip.hidden = false;
-   tip.scrollTop = 0;
-   btn.setAttribute( 'aria-describedby', tip.id );
-   const rect = btn.getBoundingClientRect();
-   const above = rect.top - tip.offsetHeight - 4;
-   const top = above >= 8 ? above : rect.bottom + 4;
-   tip.style.top = Math.max( 8, Math.min( top, innerHeight - tip.offsetHeight - 8 ) ) + 'px';
-   tip.style.left = Math.max( 8, Math.min( rect.left, document.documentElement.clientWidth - tip.offsetWidth - 8 ) ) + 'px';
-  }
-  root.querySelectorAll( '.rd-zones abbr' ).forEach( abbr => {
-   const cell = abbr.parentElement;
-   const tr = cell.parentElement;
-   const btn = document.createElement( 'button' );
-   btn.type = 'button';
-   btn.textContent = abbr.textContent;
-   const title = tr.cells[ 0 ].querySelector( 'a' ).textContent + ' · ' + ( cell.dataset.tier === 'boss' ? 'Bosses' : 'Elites' );
-   btn.setAttribute( 'aria-label', title + ' (' + btn.textContent + ')' );
-   const show = () => describe( btn, title, abbr.title );
-   btn.onpointerenter = e => { if ( e.pointerType === 'mouse' ) show(); };
-   btn.onpointerleave = e => { if ( e.pointerType === 'mouse' ) leave(); };
-   btn.onfocus = show;
-   btn.onblur = hide;
-   btn.onclick = show;
-   abbr.replaceWith( btn );
-  } );
-  explorer( root, groups, describe, hide, leave );
+  window.addEventListener( 'hashchange', navigate );
+  navigate();
  }
  // Character stats stack before the article on phones. Skip empty or metadata-only pages.
  mw.hook( 'wikipage.content' ).add( $content => {

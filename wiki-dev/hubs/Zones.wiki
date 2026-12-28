@@ -1,20 +1,21 @@
-__NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
-<div class="rd rd-explorer">
-<div class="rd-nav">[[#Outdoor Zones|Outdoors]] · [[#Dungeons|Dungeons]] · [[#Event Zones|Events]] · [[#Raids|Raids]] <span>[[#World_Map|Travel routes]] · [https://erenshor.compendiums.org/map Interactive map]</span></div>
-<div class="ex-world" id="World_atlas">
-{{Zone world map}}
+<div class="rd">
+{{Page links|Levels 1 to 5|Levels 4 to 9|Levels 8 to 16|Levels 14 to 23|Levels 23 to 30|Levels 28 to 35|Level 35|Travel map|map=world}}
+<div class="jr-intro">
+{{Lead|image=Erenshor Stowaway - Coastal ruins.jpg|alt=Overgrown stone arches on a cliff above the sea|text=
+The levels are for most enemies in a zone. Bosses are often stronger.
+
+For what to do in each zone, see [[Where to go next]]. For the way there, see the [[#Travel map|travel map]].}}
 </div>
+<div class="rd-search"></div>
+<span id="Outdoor_Zones"></span><span id="Dungeons"></span><span id="Event_Zones"></span><span id="Raids"></span>
 {{Quest areas|directory=yes}}
-<small>Enemy levels show the full range of fixed levels, including conditional spawns. Quest counts link to the [[Quests|Quest Journal]].</small>
+<div class="jr-intro">
+<span id="World_Map"></span><span id="World_map"></span><span id="World_atlas"></span>
+== Travel map ==
+The routes between the zones, with a good player level for each one.
 
-[[Teleportation]] · [[Wishing Well]] · [[Raids]]
-<div class="rd-routes" id="World_Map">
-<span id="World_map"></span><h2>Travel routes</h2>
-After [[Stowaway's Step]] and [[Island Tomb]], the two zones in the demo, the road to [[Port Azure]] leads through [[Hidden Hills]] and [[Faerie's Brake]]. The entrance to [[The Bonepits]] is in Hidden Hills. In Port Azure you'll find the bank, the [[Auction House]] and [[Vendors|class vendors]].
-
-The map suggests player levels for each zone. The tables above show enemy levels.
-
-[[File:MapRoutesv03-iii.png|1200px|alt=Travel routes between zones. Open the full image to zoom in.]]
+[[File:MapRoutesv03-iii.png|1072px|class=er-map|alt=Travel routes between the zones, with a level range for each. Open the picture to zoom in.]]
+<div class="er-next">'''See also:''' [[Keys and locked doors]], [[Teleportation]], [[Raids]]</div>
 </div>
 </div>

@@ -61,7 +61,7 @@ def exercise(client: httpx.Client) -> None:
     broken = template.replace(objective, "quest:removed > zone:bonepits")
     broken = broken.replace("Clearing the Bonepits\n", "Retired title\n")
     broken = broken.replace("Kio's Papers\n", "Kio's Papers\nKio's Papers\n")
-    broken = broken.replace("|other;Quests.png", "|zone:missing;Quests.png")
+    broken = broken.replace("\n|other\n", "\n|zone:missing\n")
     try:
         validate(client, broken, module)
     except ValueError as exc:
@@ -74,7 +74,7 @@ def exercise(client: httpx.Client) -> None:
     actual = re.findall(r'class="jr-row" data-quest="([^"]+)"', journal)
     if set(actual) != keys or len(actual) != len(keys):
         raise AssertionError("Bad editorial data lost or duplicated quest records")
-    for title, expected in (("Zones", 'data-scene="Bonepits"'), ("The Bonepits", "Quests#The_Bonepits")):
+    for title, expected in (("Zones", "The Bonepits"), ("The Bonepits", "Quests#The_Bonepits")):
         text = render(client, broken, module, title)
         if expected not in text or "jr-maintenance" in text or 'class="error' in text:
             raise AssertionError(f"Invalid quest data disrupted {title}")

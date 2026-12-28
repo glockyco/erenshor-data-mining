@@ -490,9 +490,34 @@
   display: block;
 }
 
+/* A place shows a small landscape. */
+.er-find--photo {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+
+.er-find--photo img {
+  width: 84px;
+  height: 48px;
+  object-fit: cover;
+}
+
 .er-find small {
   display: block;
   color: var(--er-soft);
+}
+
+/* The menu of a search bar looks like the fields beside it, in every browser. */
+.rd-tools select {
+  appearance: none;
+  border-radius: 0;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-position:
+    right 1.05em center,
+    right 0.75em center;
+  background-size: 0.32em 0.32em;
+  background-repeat: no-repeat;
 }
 
 /* Steps: a guide that shows what each step looks like --------------------------- */
@@ -653,6 +678,16 @@
 
   .er-finder {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .er-find--photo {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 0.55em;
+    overflow-wrap: break-word;
+  }
+
+  .er-find--photo img {
+    width: 50px;
   }
 
   /* Two small tiles in a row, so that a set fits on one or two screens. */

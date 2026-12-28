@@ -29,7 +29,7 @@ def main():
                 if title == "Quests":
                     expect(page.locator(".jr-tools")).to_be_visible()
                     expect(page.locator(".jr-panel:visible")).to_have_count(0)
-                    page.wait_for_function("""() => [...document.querySelectorAll('.jr-area img')].every(img => {
+                    page.wait_for_function("""() => [...document.querySelectorAll('.jr-areas img')].every(img => {
                         const rect = img.getBoundingClientRect();
                         return rect.top >= innerHeight || rect.bottom < 0 || img.naturalWidth;
                     })""")

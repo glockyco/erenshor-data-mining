@@ -571,7 +571,7 @@ local function indexPlaces(groups, byArea, data, objectives, zones, warn)
 				table.insert(starts, Link.resolve("zone", { stablekey = id }).text)
 			end
 			if not byArea[id] then
-				local group = { id = id, pic = "Quests.png", entries = {}, members = {} }
+				local group = { id = id, entries = {}, members = {} }
 				byArea[id] = group
 				table.insert(groups, group)
 			end
@@ -614,12 +614,7 @@ local function journalRow(parent, entry, data, following)
 		local visit = parent:tag("div"):addClass("jr-visit"):attr("data-quest", key)
 		visit:wikitext(Link.render({ kind = "quest", stablekey = key }))
 		visit:tag("div"):addClass("jr-context"):wikitext(Format.escape(entry.context))
-		for _, variant in ipairs(data[key]) do
-			if variant.type == "variant" and variant.repeatable then
-				return true
-			end
-		end
-		return false
+		return
 	end
 	local row = parent:tag("div"):addClass("jr-row"):attr("data-quest", key)
 	for _, anchor in ipairs(entry.anchors or {}) do
@@ -803,7 +798,6 @@ local function journalRow(parent, entry, data, following)
 				:wikitext("Vendor unlock · " .. table.concat(unlocks, " or "))
 		end
 	end
-	return repeats
 end
 
 -- An article may cover several scenes. Keep each destination distinct,
@@ -917,16 +911,12 @@ function p.journal(frame)
 			local line = mw.text.trim(raw)
 			if line ~= "" then
 				if not group then
-					local id, pic = line:match("^([^;]+);(.*)$")
-					if
-						not id
-						or byArea[id]
-						or (id ~= "raid" and id ~= "other" and not zones[id])
-					then
+					local id = line
+					if byArea[id] or (id ~= "raid" and id ~= "other" and not zones[id]) then
 						warn("Invalid journal area: " .. line)
 						break
 					end
-					group = { id = id, pic = pic, entries = {} }
+					group = { id = id, entries = {} }
 					table.insert(groups, group)
 					byArea[id] = group
 				elseif line:sub(1, 1) == "@" then
@@ -956,7 +946,7 @@ function p.journal(frame)
 	end
 	if not byArea.other then
 		warn("Restore the fallback area named other.")
-		byArea.other = { id = "other", pic = "Quests.png", entries = {} }
+		byArea.other = { id = "other", entries = {} }
 		table.insert(groups, byArea.other)
 	end
 	local rest = {}
@@ -991,21 +981,18 @@ function p.journal(frame)
 		return frame:expandTemplate({ title = "Zone directory", args = params })
 	end
 	local root = mw.html.create("div")
-	local nav = root:tag("div"):addClass("jr-areas")
+	local nav = root:tag("div"):addClass("jr-areas er-finder")
 	local types = { raid = "Raid quests", other = "Other quests" }
-	local sections = {}
-	for _, section in ipairs({
-		{ "Outdoor", "Outdoor zones" },
-		{ "Dungeon", "Dungeons" },
-		{ "Raid", "Raids" },
-		{ "Event", "Events" },
-		{ "Other", "More quests" },
-	}) do
-		local block = nav:tag("div"):addClass("jr-section")
-		block:tag("h2"):wikitext(section[2])
-		sections[section[1]] = block:tag("div"):addClass("jr-grid")
+	-- The same picture as on Zones and on the page of the zone.
+	local function picture(id)
+		if types[id] then
+			return "Quests.png"
+		end
+		return frame:expandTemplate({ title = "Zone photograph", args = { id:sub(6) } })
 	end
+	-- Many quest pages link to the older name.
 	root:tag("div"):attr("id", "List_of_Quests")
+	root:tag("div"):attr("id", "All_quests")
 	for _, group in ipairs(groups) do
 		if #group.entries > 0 then
 			local id = group.id
@@ -1018,11 +1005,20 @@ function p.journal(frame)
 					kind = summary.zoneType
 				end
 			end
-			local card = sections[kind]:tag("div"):addClass("jr-area")
-			if group.pic ~= "" then
-				card:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
-			end
-			card:tag("span"):wikitext("[[#" .. slug .. "|" .. name .. "]]")
+			local pic = picture(id)
+			local n = #group.entries
+			local card = nav:tag("div"):addClass("er-find er-find--photo")
+			card:tag("span"):wikitext("[[File:" .. pic .. "|180px|link=#" .. slug .. "|alt=]]")
+			card:tag("span"):wikitext(
+				"[[#"
+					.. slug
+					.. "|"
+					.. name
+					.. "]] <small>"
+					.. n
+					.. (n == 1 and " quest" or " quests")
+					.. "</small>"
+			)
 
 			local panel = root:tag("div"):addClass("jr-panel"):attr("data-area", name)
 			local heading = panel:tag("h2")
@@ -1038,30 +1034,18 @@ function p.journal(frame)
 				heading:tag("span"):attr("id", "Raid_Quests")
 			end
 			heading:wikitext(zone and "[[" .. zone.page .. "|" .. name .. "]]" or name)
-			if group.pic ~= "" then
+			if zone then
 				heading
 					:tag("span")
 					:addClass("jr-scene")
-					:wikitext("[[File:" .. group.pic .. "|360px|link=|alt=]]")
+					:wikitext("[[File:" .. pic .. "|640px|link=|alt=]]")
 			end
 			local columns = panel:tag("div"):addClass("jr-columns")
 			for _, label in ipairs({ "Quest", "Quest steps", "Rewards" }) do
 				columns:tag("strong"):wikitext(label)
 			end
-			local count = 0
 			for _, entry in ipairs(group.entries) do
-				if journalRow(panel, entry, data, following[entry.key]) then
-					count = count + 1
-				end
-			end
-			local n = #group.entries
-			local summary = card:tag("small"):wikitext(n .. (n == 1 and " quest" or " quests"))
-			if count > 0 then
-				summary
-					:tag("span")
-					:attr("title", "Repeatable quests")
-					:attr("aria-label", count .. " repeatable")
-					:wikitext(" · ↻ " .. count)
+				journalRow(panel, entry, data, following[entry.key])
 			end
 		end
 	end

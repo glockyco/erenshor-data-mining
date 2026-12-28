@@ -14,7 +14,7 @@ def inventory(page):
         const rows = [...root.querySelectorAll('.jr-row')].map(n=>[
             n.dataset.quest, ...[...n.querySelectorAll('.jr-name,.jr-action,.jr-reward')].map(text)
         ]);
-        return {rows,areas:[...root.querySelectorAll('.jr-area')].map(text),
+        return {rows,areas:[...root.querySelectorAll('.jr-areas .er-find')].map(text),
             names:[...root.querySelectorAll('.jr-name a')].map(text),
             titles:[...root.querySelectorAll('.jr-name [data-erenshor-page]')].map(n=>n.dataset.erenshorPage),
             ids:[...root.querySelectorAll('[id]')].map(n=>n.id)};
@@ -115,7 +115,7 @@ def main():
                 media[width]["all_quests"] = check_media(stage)
                 stage.locator('.rd-nav a[href$="#By_zone"]').first.click()
             if js:
-                area = stage.locator(".jr-area a").filter(has_text="Stowaway").first
+                area = stage.locator(".jr-areas .er-find a").filter(has_text="Stowaway").first
                 expect(area).to_be_in_viewport()
                 if width < 500:
                     area.tap()

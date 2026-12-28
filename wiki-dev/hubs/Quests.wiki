@@ -1,9 +1,38 @@
-__NOTOC__
 <templatestyles src="Reader navigation/styles.css" />
-<div class="rd jr" id="By_zone">
-<div class="rd-nav" id="Arc_Quests">[[#By_zone|By zone]] · [[#List_of_Quests|All quests]] · [[Arc Quests|Quest chains]] · [[Quest Items|Quest items]] · [[Zones]]</div>
+<div class="rd jr">
+{{Page links|Questlines|Quests by zone|All quests}}
+<div class="jr-intro">
+{{Lead|image=Guide conversation.png|alt=The Customs Guard answers a new player, with the word office in green|text=
+Hail people with <code>H</code> and click the green words in their answers. Many quests start this way, and some start with a note or an item from an enemy.
+
+Press <code>J</code> for your quest log, where you can pick a quest to track on your screen. To see a question mark above everyone who has a quest, turn on quest markers in the [[Server Admin Panel]].}}
+</div>
+<div class="rd-search"></div>
+<div class="jr-intro">
+<span id="Arc_Quests"></span>
+== Questlines ==
+<div class="er-tiles">
+{{Tile|figure=yes|image=Revan Gavault render.png|alt=Revan Gavault|name=[[Whispers of Wyland]]|sub=Stowaway's Step|text=Find Wyland for the cultists on the hill, and they pay for your [[A Way To Erenshor|trip to the mainland]].}}
+{{Tile|figure=yes|image=Aragath Swellsteer render.png|alt=Aragath Swellsteer|name=[[Aragath's Imprisonment]]|sub=Stowaway's Step|text=Free Aragath from the four warlocks in the [[Island Tomb]], or [[Destroying Aragath|help the warlocks]]. You can only do one.}}
+{{Tile|figure=yes|image=Xander Zaxtrough render.png|alt=Xander Zaxtrough|name=[[A Missing Person]]|sub=Hidden Hills|text=Free a prisoner in [[Old Krakengard]]. His guild trades you the [[A Key to Vitheo's Rest|key to Vitheo's Rest]].}}
+{{Tile|figure=yes|image=Shady Fisherman render.png|alt=Shady Fisherman|name=[[The Lunchbag]]|sub=Port Azure|text=Bring the Shady Fisherman his lunch, and he takes you to [[The Mystery of Bellwain Island|Bellwain Island]].}}
+{{Tile|figure=yes|image=Captain Kilkay render.png|alt=Captain Kilkay|name=[[Sivakayans in Port Azure]]|sub=Port Azure|text=Find the Sivakayans in the city for Captain Kilkay. He and Ripper also [[The Azure Guard#Kilkay or Ripper|offer a bounty on each other]].}}
+{{Tile|figure=yes|image=Liam Kilfa render.png|alt=Liam Kilfa|name=[[Liam's Note]]|sub=Faerie's Brake|text=Bring a dead man's note to Liam Kilfa and open the three [[Mysterious Portal|Mysterious Portals]].}}
+{{Tile|figure=yes|image=Yarren Mathers render.png|alt=Yarren Mathers|name=[[The Mathers' Demise]]|sub=Blacksalt Strand|text=Collect eight passages of a Sivakayan book for Yarren Mathers, in an old church and the [[Jaws of Sivakaya]].}}
+{{Tile|figure=yes|image=Lost Soul render.png|alt=Lost Soul|name=[[The Lost Soul]]|sub=Malaroth's Nesting Grounds|text=Collect the seven pages of a ghost's journal in seven dungeons.}}
+{{Tile|figure=yes|image=Orion Mycon render.png|alt=Orion Mycon|name=[[Orion Mycon's Lost Ring]]|sub=Braxonian Desert|text=Repair Orion's ring. You need it to get into [[Fallen Braxonia]].}}
+{{Tile|figure=yes|image=A Dying Wish render.png|alt=A Dying Wish|name=[[A Dying Wish, Part 1]]|sub=Blooming Sepulcher|text=Find the tomb of Fernalla's brother and get the keys for the inner doors of [[Vitheo's Rest]].}}
+{{Tile|figure=yes|image=Larviso Poltir render.png|alt=Larviso Poltir|name=[[Recovering the Nighthollow Candle]]|sub=Loomingwood Forest|text=Find the three parts of the candle and [[Lighting the Nighthollow Candle|light it]]. You need it for the [[Jaws of Sivakaya]].}}
+{{Tile|figure=yes|image=Lucian Revald render.png|alt=Lucian Revald|name=[[Completing the Ritual]]|sub=Stowaway's Step|text=Bring Lucian Revald four artifacts to open the [[Secluded Sanctuary]]. You need this to [[Raid Unlocking Walkthrough|unlock the raids]].}}
+</div>
+<span id="By_zone"></span>
+== Quests by zone ==
+↻ marks repeatable quests.
+</div>
 {{Quest areas}}
-<small>↻ marks repeatable turn-ins. A quest can appear under several zones. The full list shows each quest once.</small>
+<div class="jr-intro">
+<div class="er-next">'''See also:''' [[Quest Items]], [[Where to go next]], [[Factions]]</div>
+</div>
 </div>
 [[Category:Quests]]
 [[Category:Guides]]

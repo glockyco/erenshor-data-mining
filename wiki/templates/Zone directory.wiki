@@ -1,58 +1,64 @@
 <includeonly>{{#invoke:Erenshor/ZoneDirectory|render
-|Azure=Port Azure.png;
-|Reliquary=reliquary menu.png;
-|Stowaway=Stowaway's Step.jpg;Demo
-|Willowwatch=Willowwatch Ridge.png;
-|Hidden=Hidden Hills.png;
-|Brake=Faerie's Brake.jpg;
-|Vitheo=Vitheo's Watch.jpg;
-|FernallaField=Fernalla's Revival Plains.png;
-|Duskenlight=Duskenlight Coast.png;
-|SaltedStrand=Blacksalt Strand.png;
-|Rottenfoot=Rottenfoot.png;
-|Braxonian=Braxonian Desert.png;
-|Silkengrass=Silkengrass Meadowlands.png;
-|Windwashed=Windwashed Pass.png;
-|Malaroth=Nesting Grounds.png;
-|Loomingwood=Loomingwood.png;
-|Blight=The Blight.png;
-|Soluna=Solunas Landing.png;
-|Ripper=Ripper's Keep.png;
-|AzynthiClear=Azynthis Garden.png;
-|Tutorial=Crypt.png;Demo
-|Bonepits=The Bone Pits.png;
-|Krakengard=Old Krakengard.png;
-|Underspine=Erenshor Underspine map.png;
-|DuskenPortal=MysteriousPortal.png;The Duskenlight Coast
-|Undercity=Lost Cellar.png;
-|Elderstone=Elderstone Mines.png;
-|FernallaPortal=MysteriousPortal.png;Fernalla's Revival Plains
-|Rockshade=Rockshade.png;
-|BloomingSepulcher=Blooming Sepulcher.png;
-|VitheosEnd=Vitheos Rest.png;
-|Glowmere=Erenshor Glowmere map.png;
-|Abyssal=Abyssal Lake.png;
-|Braxonia=Fallen Braxonia.png;
-|PrielPlateau=Erenshor PrielPlateau map.png;
-|RipperPortal=MysteriousPortal.png;Ripper's Keep
-|Jaws=Jaws of Sivakaya.png;
-|StowawayPortal=;
-|Detention=;
-|SummerEvent=Erenshor SummerEvent map.png;
-|ShiveringStep=Shivering Steps.png;
-|ShiveringTomb=;
-|ShiveringTomb2=Erenshor ShiveringTomb2 map.png;
-|PlaneOfVitheo=Vitheos Plane.png;
-|PlaneOfSoluna=Solunas Plane.png;
-|PlaneOfFernalla=Fernallas Plane.png;
-|PlaneOfBrax=Braxs Plane.png;
-|Azynthi=Erenshor Azynthi map.png;
+|zones=
+== Levels 1 to 5
+Stowaway > 1 to 4
+Tutorial > 3 to 5 > exits
+Willowwatch > 1 to 5
+== Levels 4 to 9
+Hidden > 1 to 6
+Bonepits > 4 to 8
+Brake > 1 to 9
+Azure > City
+Vitheo > 4 to 9
+== Levels 8 to 16
+Krakengard > 9 to 11
+Underspine > 8 to 13
+FernallaField > 3 to 32
+SaltedStrand > 4 to 16
+Undercity > 11 to 17 > exits
+Duskenlight > 7 to 22
+DuskenPortal > 13 to 15 > exits
+== Levels 14 to 23
+Rottenfoot > 14 to 17
+Elderstone > 17 to 18
+Windwashed > 16 to 20
+Malaroth > 17 to 22
+Silkengrass > 15 to 25
+Braxonian > 16 to 21
+ShiveringStep > 19 to 22 > exits
+ShiveringTomb > 21 to 23 > exits
+ShiveringTomb2 > 20 to 27 > exits
+FernallaPortal > 20 to 22 > exits
+== Levels 23 to 30
+Loomingwood > 19 to 26
+BloomingSepulcher > 19 to 34
+VitheosEnd > 21 to 32 > exits
+Rockshade > 23 to 28
+Glowmere > 23 to 26 > exits
+Soluna > 24 to 26
+Blight > 25 to 29
+Ripper > 26 to 33
+Abyssal > 27 to 28
+== Levels 28 to 35
+Braxonia > 29 to 30
+PrielPlateau > 28 to 33
+AzynthiClear > 30 to 33
+Azynthi > 34 to 35 > the light side, with [[The Riftstone]]
+Jaws > 34 to 36
+RipperPortal > 29 to 32 > exits
+== Level 35
+StowawayPortal > 37 to 41 > exits
+PlaneOfFernalla > 40 to 43 > exits
+PlaneOfVitheo > 41 to 43 > exits
+PlaneOfSoluna > 40 to 43 > exits
+PlaneOfBrax > 42 to 43 > exits
+== No enemies
+Reliquary > Your home > exits
+SummerEvent > Event island > exits
 }}</includeonly><noinclude>
-Use <code><nowiki>{{Zone directory}}</nowiki></code> with [[Template:Reader navigation/styles.css]]. On [[Zones]], use [[Template:Quest areas]] with directory=yes to include quest counts.
+The zones in the order in which players reach them, for [[Zones]] and for the links between zones.
 
-Use <code><nowiki>{{Zone directory|connections=Stowaway}}</nowiki></code> at the end of a zone article with the same stylesheet. Use the scene key from the list above. Each destination article appears once, including places that require a key or quest. The directory links open Explorer.
+A line that starts with == opens a group. The other lines hold the scene key of the interactive map and the levels of most enemies there. For a place that the travel map on [[Zones]] doesn't show, add <code>exits</code> to list the zones you come from, or write your own text after "From". The levels are the same as in [[Where to go next]], so change both.
 
-To update an illustration, edit the corresponding line here. In <code>Azure=Port Azure.png;</code>, the left side is the case-sensitive map ID. The right side contains the file name without the File prefix, a required semicolon and an optional short note. Leave the semicolon in place even when there is no note.
-
-Enemy levels come from the zone summary. Boss and elite counts come from the roster. The travel map shows recommended player levels separately.
+Use <code><nowiki>{{Zone directory|connections=Stowaway}}</nowiki></code> at the end of a zone page for the zones next to it. The pictures come from [[Template:Zone photograph]].
 </noinclude>
