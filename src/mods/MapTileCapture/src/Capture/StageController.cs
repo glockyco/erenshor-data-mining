@@ -287,7 +287,7 @@ internal sealed class StageController(
                 break;
             case "fish":
                 StageFishing.StandAtShore(Landscape.Point(step.At!), step.Bearing);
-                yield return new WaitForSecondsRealtime(1f);
+                yield return StageFight.PlaceEnemies("", 0, 0, false);
                 yield return StageFishing.Cast();
                 break;
             case "close":
@@ -314,6 +314,8 @@ internal sealed class StageController(
         }
         if (SceneManager.GetActiveScene().name is "Menu" or "LoadScene")
             throw new StageException("The character is no longer in the world.");
+        if (!GameData.PlayerControl.Myself.Alive)
+            throw new StageException("The character died.");
     }
 }
 
