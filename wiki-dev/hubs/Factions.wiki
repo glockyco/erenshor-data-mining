@@ -65,10 +65,10 @@ The exact number is in your save file. Type <code>/saveloc</code> to see the fol
 
 == Kills and quests ==
 * A kill counts if you hit the enemy or it attacked you. You don't need the last hit. Kills that your group makes without you don't count.
-* You only lose standing when an NPC dies. Most merchants cost 10 to 30 standing.
+* You only lose standing when an NPC dies. If you kill a merchant, you usually lose 10 to 30 standing.
 * Ripper's army, the Wisp, the Huntsmen and the necromancers start with 40 standing or less, so one kill can make them hostile.
-* A quest only counts the first time.
-* The bounties on [[Captain Kilkay]] and [[Ripper DeMerth (Character)|Ripper DeMerth]] cost more than 1,000 standing with one side. See [[The Azure Guard#Kilkay or Ripper|Kilkay or Ripper]].
-* Your level doesn't change what a kill gives you, and standing has no maximum or minimum.
+* A quest only changes your standing the first time you do it.
+* If you do the bounty on [[Captain Kilkay]] or [[Ripper DeMerth (Character)|Ripper DeMerth]], you lose more than 1,000 standing with one side. See [[The Azure Guard#Kilkay or Ripper|Kilkay or Ripper]].
+* A kill changes your standing by the same amount, whatever your level is. Your standing has no maximum or minimum.
 <div class="er-next">'''See also:''' [[Consider]], [[Where to go next]], [[Quests]]</div>
 [[Category:Factions]]

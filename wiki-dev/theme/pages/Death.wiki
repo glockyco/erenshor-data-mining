@@ -2,7 +2,7 @@
 {{Lead|image=Wishing Well.png|alt=A stone wishing well|text=
 When you die, you and your party wake up at the [[Wishing Well]] you last bound to, with full health and no buffs. You keep your items, gold and experience.
 
-With '''XP Penalty On Death''' turned on in the [[Server Admin Panel]], you also lose a third of the experience your current level needs. The setting is off by default.}}
+If you turn on '''XP Penalty On Death''' in the [[Server Admin Panel]], you lose a third of the experience you need for your current level. The setting is off by default.}}
 == The XP penalty ==
 You can't lose a level. If you have less than a third of the level's experience, you drop to zero. Every member of your party loses a third of their own level's experience too.
 {| class="wikitable"
@@ -18,7 +18,7 @@ You can't lose a level. If you have less than a third of the level's experience,
 |-
 | 35 || 38,000 per [[Ascension Skills|ascension]] point || 12,540
 |}
-At level 35 the loss comes from your progress to the next ascension point. Points you have earned stay.
+At level 35, you lose progress toward your next ascension point. You keep the points you already have.
 == Where you wake up ==
 You wake up at the last well you used. New characters are bound to [[Stowaway's Step]] or [[Willowwatch Ridge]] until they use another one.
 

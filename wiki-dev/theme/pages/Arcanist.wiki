@@ -11,7 +11,7 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Arcanists deal high damage from the first levels, even without good gear. Their damage also generates 60% more [[Combat#Threat|threat]] than the same damage from a [[Druid]] or [[Bard]], so let the [[Combat#Aggro|tank]] get aggro before you attack.
+Arcanists deal high damage from the first levels, even without good gear. You also generate 60% more [[Combat#Threat|threat]] than a [[Druid]] or [[Bard]] who deals the same damage, so let the [[Combat#Aggro|tank]] get aggro before you attack.
 
 At level 12, you learn {{AbilityLink|Meditative Trance}}, which restores 70% of your mana, and {{AbilityLink|Arcane Recovery}}, which returns part of a spell's mana cost when it [[Resonance|resonates]]. {{AbilityLink|Hardened Skin}} and later shield spells absorb damage if you get aggro.
 
@@ -23,7 +23,7 @@ At level 12, you learn {{AbilityLink|Meditative Trance}}, which restores 70% of 
 Every spell has its own cooldown, so rotate through several direct damage spells. At level 14, for example, you can cast {{AbilityLink|Winter's Bite}} and then {{AbilityLink|Brax's Rage}}.
 
 {{AbilityLink|Burning Chains}}, {{AbilityLink|Immolation}}, {{AbilityLink|Funeral Pyre}} and {{AbilityLink|Infernis}} deal damage over time and slow the enemy's movement and attacks.}}
-With {{AbilityLink|Chant Control}}, you choose when a damage spell goes off. Press it while casting, then press it again to release the spell. An early release lowers both the damage and the cooldown, which is useful when an enemy is almost dead. If you hold the spell after the cast bar is full, damage and cooldown both increase.
+With {{AbilityLink|Chant Control}}, you choose when a damage spell goes off. Press it while casting, then press it again to release the spell. If you release the spell early, it deals less damage but has a shorter cooldown, which is useful when an enemy is almost dead. If you keep holding it after the cast bar is full, it deals more damage but has a longer cooldown.
 
 == Control enemies ==
 {{Step|image=Arcanist sleep.png|alt=An Arcanist casts a sleep spell on one of two enemies|text=
@@ -37,9 +37,9 @@ If you prefer to focus on damage, [[Simulated Players#Invite them|invite]] a sec
 == Gear ==
 You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Cloth Pants}}.
 
-Intelligence is your main stat because it raises your damage. Charisma comes second. It makes enemies resist your spells less, which matters most for sleep and charm. Wisdom doesn't raise your damage. Put your [[Proficiencies|proficiency points]] into Arcanism first and Persuasion second.
+Intelligence is your main stat because it raises your damage. Charisma comes second. With more of it, enemies resist your spells less, which helps most with sleep and charm. Wisdom doesn't raise your damage. Put your [[Proficiencies|proficiency points]] into Arcanism first and Persuasion second.
 
-Arcanist [[Auras|auras]], such as {{ItemLink|Spark of Light}}, raise the party's Intelligence, Wisdom and Charisma. All except the last one also restore mana over time.
+Arcanist [[Auras|auras]], from {{ItemLink|Spark of Light}} to {{ItemLink|Cleansing Incineration}}, raise the party's Intelligence, Wisdom and Charisma. All except Cleansing Incineration also restore mana over time.
 
 For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 

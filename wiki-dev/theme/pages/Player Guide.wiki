@@ -25,7 +25,7 @@ The difficulty is the game's own rating. Players often recommend the Windblade f
 The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. It is an island with a tutorial of two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
 
 == Leave the docks ==
-You start at the docks of Stowaway's Step. A locked gate separates them from the rest of the island. Walk with <code>W</code> <code>A</code> <code>S</code> <code>D</code>, and hold the right mouse button to turn. To talk to someone, click them and press <code>H</code> to greet them.
+You start at the docks of Stowaway's Step. To get to the rest of the island, you have to open a locked gate. Walk with <code>W</code> <code>A</code> <code>S</code> <code>D</code>, and hold the right mouse button to turn. To talk to someone, click them and press <code>H</code> to greet them.
 <div class="er-steps">
 {{Step|image=Guide conversation.png|alt=The Customs Guard's answer, with the word office in green|text=Greet the [[Customs Guard]] on the docks. His answer opens in a window, and he gives you a Dock Pass. When a word is green, you can click it to hear more. Many quests start this way, and <code>J</code> opens your quest log.}}
 {{Step|image=Guide inventory.png|alt=The inventory, with worn gear in the upper half and carried items in the lower half|text=Press <code>I</code> to open your inventory. You start with your first weapon and leggings, food and water, and the scrolls and books for your first spells and skills. Right-click an item to equip, eat, drink or read it. Reading a scroll or book teaches you the spell or skill. If the game says you aren't experienced enough, keep it until you reach its level.}}
@@ -38,13 +38,13 @@ You start at the docks of Stowaway's Step. A locked gate separates them from the
 If you get stuck, [[Stowaway Registration]] and [[Kio's Papers]] show where everyone stands.
 
 == Explore the island ==
-{{Step|image=SimPlayers party.png|alt=A player and four SimPlayers stand side by side|text=Behind the gate, a road climbs to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
+{{Step|image=SimPlayers party.png|alt=A player and four SimPlayers stand side by side|text=Go through the gate and follow the road uphill to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
 
 The bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon, are easier with a party. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite up to four SimPlayers. [[Simulated Players]] shows how to equip and lead them.}}
 When you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. Click a well to use it. It costs one gold.
 
 == Reach the mainland ==
-The captain at the docks won't take you to the mainland. A group of cultists has rowboats and will take you if you find out what happened to their missing friend. Bring a party.
+The captain at the docks won't take you to the mainland. Look for the cultists with the rowboats instead. They take you across once you find out what happened to their missing friend. Bring a party.
 <div class="er-steps">
 {{Step|image=Guide Revan.png|alt=Revan Gavault among the cultists at the ritual|text=Talk to [[Revan Gavault]] at the ritual on the hill near Wickliff. His friend Wyland is in the Island Tomb, behind a door that needs the [[Ghostly Key]].}}
 {{Step|image=Erenshor Stowaway - Plaxitheris.jpg|alt=Plaxitheris on the northern cliffs|text=Get the mold for the key from [[Plaxitheris]], a level 7 boss on the northern cliffs. In the tomb, the bosses [[Woe]] and [[Mourning]] have the two halves of the old key. The spirits there sometimes drop {{ItemLink|Aetheria}}, and the [[Failed Cremation]] always has {{ItemLink|Coal}}.}}
@@ -52,7 +52,7 @@ The captain at the docks won't take you to the mainland. A group of cultists has
 {{Step|image=Erenshor Tutorial - Wyland.jpg|alt=The Ghost of Wyland Sercher|text=Open the door in the tomb and defeat the [[Ghost of Wyland Sercher]]. Take the note he drops and hand it to [[Lucian Revald]], who stands next to Revan.}}
 {{Step|image=Guide Chance.png|alt=Chance Barlow and the rowboats at the sandbar|text=Jump into the sea below the large statue of Vitheo and swim to the sandbar. Talk to [[Chance Barlow]] there, type <code>ready</code> and step onto a rowboat. It takes you to [[Hidden Hills]] on the mainland.}}
 </div>
-[[Whispers of Wyland]] and [[A Way To Erenshor]] show where everyone stands. From Hidden Hills, the road leads through [[Faerie's Brake]] to [[Port Azure]], the first city. For the levels of all zones, see [[Zones]]. To find a person or an enemy, use the [https://erenshor.compendiums.org/map interactive map].
+[[Whispers of Wyland]] and [[A Way To Erenshor]] show where everyone stands. From Hidden Hills, follow the road through [[Faerie's Brake]] to [[Port Azure]], the first city. For the levels of all zones, see [[Zones]]. To find a person or an enemy, use the [https://erenshor.compendiums.org/map interactive map].
 
 == Save and restore ==
 The game saves when you enter a zone and when you quit. To quit, press <code>Esc</code> and choose '''Save & Disconnect'''. If the game crashes, you lose what you did since you entered the zone.

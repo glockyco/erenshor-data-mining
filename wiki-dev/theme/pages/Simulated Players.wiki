@@ -3,7 +3,7 @@
 == Invite them ==
 {{Step|image=SimPlayers invite.png|alt=The Group Builder with a list of Druids and the Invite button marked|text=Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to open the Group Builder. Choose a class, click a name and then '''Invite'''. The SimPlayer travels to you and joins your party.
 
-The number next to each name is their level. SimPlayers with a red name are more than 3 levels above you and refuse.}}
+The number next to each name is their level. SimPlayers with a red name are more than 3 levels above you and won't join.}}
 == Give them gear ==
 {{Step|image=SimPlayers gear.png|alt=The trade window with a dagger for a SimPlayer and Give Items marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you. In the window that opens, click '''Give Items'''. They put it on right away and keep it. Items they can't use come back to you.
 
@@ -13,7 +13,7 @@ SimPlayers also find gear while they're away from you, and may wear it instead o
 == Give them roles ==
 {{Step|image=SimPlayers roles.png|alt=The Assign Roles window with one row for each role and a diamond for each party member|text=A good party has a [[Combat#Aggro|tank]] (Paladin or Reaver), a healer (Druid), an Arcanist for crowd control (CC) and two damage dealers. You are one of the five.
 
-When you have a party, the Group Commands window appears. Click '''Roles''' there to set the [[#Roles|roles]]. In the row of a role, click the diamond under a name. The game sets the roles again when someone joins or leaves, so check them then.}}
+When you have a party, the Group Commands window appears. Click '''Roles''' there. To give someone a [[#Roles|role]], click the diamond under their name in the row of that role. The game sets the roles again when someone joins or leaves, so check them then.}}
 == Fight together ==
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The member with the Puller role brings it to the party. '''Auto Pull''' brings one enemy after another until you click it again.
 
@@ -53,7 +53,7 @@ A SimPlayer who is 6 or more levels below the highest party member gets less, al
 |-
 | Main Assist || Everyone attacks this member's target
 |-
-| Healing || Heals the party. The '''Healing''' tab sets at how much health each healer starts.
+| Healing || Heals the party. In the '''Healing''' tab, you set how low someone's health has to be before each healer starts.
 |-
 | Crowd Control || Stuns extra enemies or puts them to sleep. While anyone has this role, SimPlayers don't use area attacks.
 |-
@@ -63,9 +63,9 @@ The game makes a Paladin the main tank by itself, but a Reaver only if their Agi
 === Pulling settings ===
 Click '''Roles''', then the '''Pulling''' tab, to set which enemies the puller takes with '''Auto Pull'''. If you have an enemy targeted, the puller takes that one, even if it is outside the level and distance limits. Before each pull, the puller waits until everyone with the Healing role has the mana you set.
 
-The level limits count from the puller's level, not from yours. The lower limit itself isn't included: with -3, the puller takes enemies at most 2 levels below them.
+The level limits count from the puller's level, not from yours. The lower limit itself doesn't count. At -3, the puller takes enemies up to 2 levels below their own level.
 
-The distance is in meters and measured in a straight line. Of the enemies within it, the puller takes the one with the shortest path first.
+The distance is in meters and measured in a straight line. Among the enemies in range, the puller starts with the one that has the shortest way to walk.
 === Blessing and ascending gear ===
 SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear too.
 
@@ -75,17 +75,17 @@ To ascend a Blessed item, trade them a {{ItemLink|Planar Stone}} and do the same
 
 SimPlayers above level 12 also find Sivakruxes and Planar Stones while they're away from you. You can use those to upgrade their gear, but you can't take them. They find about one Sivakrux in 150 hours and one Planar Stone in 700. These are real-world hours, and they also count while the game is closed.
 === What they learn and use ===
-SimPlayers learn almost all spells and skills by themselves when they reach the level. For most level 35 ones, they need the scroll or book from you. It then says that SimPlayers "DO NOT automatically learn" it. Trade it to them once they are level 35. If they can't learn it, they hand it back.
+SimPlayers learn almost all spells and skills by themselves when they reach the level. For most level 35 ones, you have to give them the scroll or book. Its description then says that SimPlayers "DO NOT automatically learn" it. Trade it to them once they are level 35. If they can't learn it, they hand it back.
 
 They also use some items without wearing them. With an {{ItemLink|Infused Bracelet}} and a {{ItemLink|Seaslimed Bracelet}}, they get the effects of food and water. An {{ItemLink|Amulet of Birdsong}} gives the party {{AbilityLink|Spirit of the Flock}}, and a {{ItemLink|Malaroth Tag}} summons a pet.
 === Faster respawns ===
 Enemies [[Enemy mechanics#Respawn timers|respawn]] sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
 === Your guild ===
-If you lead a [[Guild|guild]], you can invite SimPlayers once they like you enough. Every enemy you kill together helps a little. A gear upgrade you give them counts as much as about 33 kills. Friends and Peers join sooner, and so do SimPlayers without a guild.
+If you lead a [[Guild|guild]], you can invite SimPlayers once they like you enough. Every enemy you kill together helps a little. If you give them a gear upgrade, it counts as much as about 33 kills. Friends and Peers join sooner, and so do SimPlayers without a guild.
 === Playing several characters ===
 All your characters meet the same SimPlayers, who keep their level and gear. Each character has their own friends and can have their own guild. Your party breaks up when you log out.
 
-A SimPlayer can only be friends with one of your characters. If you add them as a friend with a second character, the first one loses them as a friend.
+A SimPlayer can only be friends with one of your characters. If you add them as a friend on a second character, they are no longer friends with the first one.
 
 To bring a second character into your guild, log in with them, whisper a SimPlayer from the guild and ask to join.
 === Names ===

@@ -65,7 +65,7 @@ SimPlayers in your zone react to some shouts. Write <code>/shout</code> and one 
 |-
 | hello, ding, goodnight || Some SimPlayers answer.
 |}
-SimPlayers who come wait next to you for about 20 seconds, so invite them quickly. If one says yes but doesn't come, they are in another party. You can still [[Simulated Players#Invite them|invite them yourself]].
+When SimPlayers come to you, they only wait for about 20 seconds, so invite them quickly. If one says yes but doesn't come, they are in another party. You can still [[Simulated Players#Invite them|invite them yourself]].
 == Whispers ==
 SimPlayers answer whispers from any zone. Write <code>/w Name</code> and one of these.
 {| class="wikitable er-keys"

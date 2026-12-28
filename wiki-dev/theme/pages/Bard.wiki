@@ -12,7 +12,7 @@ The [[Player Guide]] shows how to fight, cast spells and find a party.
 == How it plays ==
 Chords affect the whole party or all nearby enemies in the fight. Most notes affect a single target. You keep attacking with your weapon while you play.
 
-A large part of a Bard's value comes from buffs. {{AbilityLink|Chord: Enthusiasm}} raises the party's attack speed, {{AbilityLink|Chord: Rapid Thoughts}} restores mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
+Buffs are a big part of what you do for the party. {{AbilityLink|Chord: Enthusiasm}} raises the party's attack speed, {{AbilityLink|Chord: Rapid Thoughts}} restores mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
 
 In easier fights, a Bard can replace a [[Druid]] as the healer if the tank has good armor.
 {{Clear}}
@@ -21,8 +21,8 @@ In easier fights, a Bard can replace a [[Druid]] as the healer if the tank has g
 {{Step|image=Bard play.png|alt=A Bard plays a song at a skeleton|text=
 Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, then press the key again to play. The scrolls for both are in your inventory from the start. Sonic Wave damages all enemies in the fight, and Unsetting Sustain deals damage over time to your target.
 
-Later songs have room for more notes and chords, up to five in {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35. {{ItemLink|stablekey=item:book - songwriting}} in your inventory also explains songs.}}
-You can use the same note or chord twice in a song. Identical ones next to each other play faster.
+You can put more notes and chords into later songs, up to five in {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35. {{ItemLink|stablekey=item:book - songwriting}} in your inventory also tells you how songs work.}}
+You can use the same note or chord twice in a song. If you put the same ones next to each other, they play faster.
 
 {{AbilityLink|Hum}} repeats one healing or support note or chord every 10 seconds and costs no mana. {{AbilityLink|Caesura}} restores 50% of your mana, but puts all your abilities on a 4-second cooldown.
 
@@ -32,7 +32,7 @@ Dissonance makes damage stronger. For a damage song, combine {{AbilityLink|Chord
 
 Harmony makes healing and buffs stronger. For a healing song, combine {{AbilityLink|Chord: Healing Ionian}} with {{AbilityLink|Note: Harmonic Minor}} (level 13).
 
-The Dissonance or Harmony note works best at the end of the song.}}
+Put the Dissonance or Harmony note at the end of the song, where it works best.}}
 {{AbilityLink|Note: Lullaby Fourth}} puts one enemy to sleep, and {{AbilityLink|Chord: Restful}} puts all nearby enemies in the fight to sleep. Sleep chords only work up to a certain enemy level. Damage chords skip sleeping enemies, but a damage note wakes your target.
 
 == Gear ==
@@ -43,7 +43,7 @@ Charisma and Dexterity are the best stats for every role, including healing. Cha
 [[Distributing Gear in the Planar March Raid]] covers raids.
 
 == Spells and skills ==
-You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell most of them up to level 9. [[Brandon Uree]] in [[Hidden Hills]] and [[Joan Jetty]] in [[Port Azure]] sell the next ones, and [[Emjae Keenan]] in [[Loomingwood Forest]] sells many from level 21. No merchant sells {{AbilityLink|Chord: Healing Aeolian}} or four of the level 35 abilities. They drop from enemies.
+You start with {{AbilityLink|Chord: Sonic Wave}}, {{AbilityLink|Note: Unsetting Sustain}} and {{AbilityLink|stablekey=skill:song - simple song}}. You learn everything else from [[Ability Books|scrolls and books]]. [[Davidson Malarky]] on [[Stowaway's Step]] and [[Spiro Calsatto]] in [[Willowwatch Ridge]] sell most of them up to level 9. [[Brandon Uree]] in [[Hidden Hills]] and [[Joan Jetty]] in [[Port Azure]] sell the next ones, and [[Emjae Keenan]] in [[Loomingwood Forest]] sells many from level 21. No merchant sells {{AbilityLink|Chord: Healing Aeolian}}, {{AbilityLink|Chord: Insisting Legato}}, {{AbilityLink|Chord: Inspiring Melody}}, {{AbilityLink|Chord: Refreshing Finale}} or {{AbilityLink|stablekey=skill:song - elrehonsong}}. They drop from enemies.
 {{Class abilities|stablekey=class:bard}}
 [[Simulated Players|SimPlayer]] Bards learn most spells and skills on their own. For {{AbilityLink|Chord: Insisting Legato}}, {{AbilityLink|Chord: Inspiring Melody}}, {{AbilityLink|Chord: Refreshing Finale}} and {{AbilityLink|stablekey=skill:song - elrehonsong}}, you have to give them the scroll or book.
 
@@ -75,12 +75,12 @@ The game averages the mana costs of the parts you put in the song, then subtract
 Each round is to the nearest whole number, with ties rounded to even. For example, Chord: Sonic Wave costs 15 mana and Note: Unsetting Sustain costs 20. Their average rounds from 17.5 to 18. With 40 Dexterity and 25 Finesse, the discount is 10 and the song costs 8 mana.
 
 === Harmony and Dissonance ===
-Dissonance boosts song damage and Harmony boosts healing and scalable buffs. Each matching part adds your equipment bonus before applying its own multiplier, so placement matters.
+Dissonance boosts song damage and Harmony boosts healing and scalable buffs. The game goes through the song from the first part to the last. At each matching part, it adds your equipment bonus and then multiplies the result, so the order of the parts matters.
 
 : '''New Dissonance''' = (current Dissonance + equipment Dissonance) × part's Dissonance multiplier
 : '''New Harmony''' = (current Harmony + equipment Harmony) × part's Harmony multiplier
 
-Start with 1 for each multiplier. Chant of Battle starts at 2 Dissonance, Interlude of Faith at 2 Harmony, and Comfort Song at 1.33 Harmony. Walk through the parts in order. A Dissonance part updates only Dissonance and an Inspiration part updates only Harmony.
+Start with 1 for each multiplier. Chant of Battle starts at 2 Dissonance, Interlude of Faith at 2 Harmony, and Comfort Song at 1.33 Harmony. Then go through the song. A Dissonance part changes only Dissonance, and a Harmony part changes only Harmony.
 
 For example, with Madman's Lute (+0.07 Dissonance), play Chord: Sonic Wave (×1) and then Note: Dissonant Minor (×1.5) in Simple Song. The first chord gives (1 + 0.07) × 1 = 1.07. The note takes it to (1.07 + 0.07) × 1.5 = 1.71. Playing the note first gives about 1.68 instead.
 

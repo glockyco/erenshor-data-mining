@@ -11,11 +11,11 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-At the first levels, most of your damage comes from spells. {{AbilityLink|Precision}} (level 12) resets all your cooldowns when you land the killing blow. At level 35, {{AbilityLink|Trick Shot}} sometimes spawns an extra target to shoot during a fight. Destroying it also resets your cooldowns.
+At the first levels, most of your damage comes from spells. {{AbilityLink|Precision}} (level 12) resets all your cooldowns when you land the killing blow. At level 35, {{AbilityLink|Trick Shot}} sometimes spawns an extra target during a fight. Shoot it to reset your cooldowns too.
 
 You fight at range and generate less [[Combat#Threat|threat]] than most classes, but you can't take many hits.
 
-Stormcaller [[Auras|auras]], from {{ItemLink|Rolling Clouds}} to {{ItemLink|Lightning Strike}}, give the party resistances. All except Rolling Clouds also raise its movement speed.
+Stormcaller [[Auras|auras]], from {{ItemLink|Rolling Clouds}} to {{ItemLink|Lightning Strike}}, give the party resistances. All except Rolling Clouds also raise the party's movement speed.
 {{Clear}}
 
 == Imbue a spell ==
@@ -23,7 +23,7 @@ Stormcaller [[Auras|auras]], from {{ItemLink|Rolling Clouds}} to {{ItemLink|Ligh
 Start casting a spell such as {{AbilityLink|Ball Lightning}}, then press {{AbilityLink|Imbued Arrow}}. The spell finishes instantly and hits a second time when the arrow lands, but its cooldown is three times as long.
 
 Use Imbued Arrow with your strongest spell and cast the others normally.}}
-{{AbilityLink|Execute}} deals about seven times its normal damage to enemies below 10% health. A killing blow with it triggers {{AbilityLink|Precision}}.
+{{AbilityLink|Execute}} deals about seven times its normal damage to enemies below 10% health. If you kill an enemy with it, you also trigger {{AbilityLink|Precision}}.
 
 == Bow skills ==
 {{Step|image=Stormcaller bow.png|alt=A Stormcaller aims a bow at an enemy|text=
@@ -35,9 +35,9 @@ Use Imbued Arrow with your strongest spell and cast the others normally.}}
 == Gear ==
 You start with a {{ItemLink|Traveler's Bow}} and {{ItemLink|Tattered Leather Leggings}}.
 
-While leveling, choose Intelligence and put your [[Proficiencies|proficiency points]] into Arcanism. From level 28, you can switch to Strength and Dexterity if you have a good bow. Players advise against mixing Intelligence and Strength.
+While leveling, choose Intelligence and put your [[Proficiencies|proficiency points]] into Arcanism. From level 28, you can switch to Strength and Dexterity if you have a good bow. Players say that you shouldn't mix Intelligence and Strength.
 
-At level 35, the best stats depend on your bow. Intelligence suits bows that cast a spell with almost every arrow, such as the {{ItemLink|Icy Bow}}. With other bows, choose Strength and Dexterity and put your points into Finesse and Physicality. [[Proficiencies#Respeccing|Moving points]] is free.
+At level 35, the best stats depend on your bow. Choose Intelligence if your bow casts a spell with almost every arrow, like the {{ItemLink|Icy Bow}}. With other bows, choose Strength and Dexterity and put your points into Finesse and Physicality. [[Proficiencies#Respeccing|You can move your points]] for free.
 
 For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
@@ -51,7 +51,7 @@ From level 35, you earn points for [[Ascension Skills]]. The class skills unlock
 {| class="wikitable"
 ! Stormcaller skill !! For each of 3 ranks
 |-
-| Finale || 3% chance to kill an enemy below 15% health at once, except unique ones
+| Finale || 3% chance to instantly kill an enemy below 15% health, except unique ones
 |-
 | Imbue Mastery || 15% chance that an imbued spell keeps its normal cooldown
 |-

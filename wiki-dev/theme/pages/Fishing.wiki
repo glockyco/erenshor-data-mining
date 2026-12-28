@@ -1,13 +1,13 @@
 {{Page links|How to fish|Worth fishing for|Where to catch each fish|Fish by zone|back=Player Guide|map=world}}
 {{Lead|image=Fishing pond.png|alt=A Paladin fishes in the pond on Bellwain Island|text=
-Buy a {{ItemLink|Fishing Pole}} for 5 gold, cast your line into the water and wait. You keep casting by yourself while you do something else.
+Buy a {{ItemLink|Fishing Pole}} for 5 gold, cast your line into the water and wait. You keep casting automatically, so you can do something else in the meantime.
 
 Players fish for {{ItemLink|Sivakrux}}, pieces of a {{ItemLink|Treasure Map}} and a few quest items.}}
 == How to fish ==
 <div class="er-steps">
 {{Step|image=Fishing pole.png|alt=Amethi Plazzo on the porch of her shop|text=Buy a {{ItemLink|Fishing Pole}} from [[Amethi Plazzo]] in [[Stowaway's Step]] or [[Isaac Salaman]] in [[Port Azure]], and equip it.|see=[[Javo Follay]] in [[Willowwatch Ridge]] and [[Oscar VanEllis]] in [[Ripper's Keep]] sell it too.}}
 {{Step|image=Fishing cast.png|alt=A Paladin with a fishing pole on the beach beside the pier of Stowaway's Step|text=Stand on the shore, face the water and right-click the pole in your equipment.|see=You can also drag the pole to your hotbar. You can't fish while you swim.}}
-{{Step|image=Fishing bobber.png|alt=The bobber floats in the pond in front of the Paladin|text=Wait about eight seconds. You cast again by yourself until you '''move''' or your '''bags are full'''.|see=You don't need to click when you feel a nibble. The chat tells you what you caught. Many casts catch nothing. To start again, right-click the pole.}}
+{{Step|image=Fishing bobber.png|alt=The bobber floats in the pond in front of the Paladin|text=Wait about eight seconds. You cast again automatically until you '''move''' or your '''bags are full'''.|see=You don't need to click when you feel a nibble. The chat tells you what you caught. Many casts catch nothing. To start again, right-click the pole.}}
 </div>
 {{Note|tag=No fish|You never catch anything in [[Hidden Hills]], [[Soluna's Landing]], [[Azynthi's Garden]] and the east of the [[Plane of the Willow]]. There, the chat says "Not even a nibble..." after each cast.}}
 == Worth fishing for ==
@@ -17,7 +17,7 @@ The chance is per catch.
 </div>
 To sail to Bellwain Island, do three short quests for the [[Shady Fisherman]] in [[Port Azure]]: [[The Lunchbag]], [[The Lunchbag Pt. 2]] and [[Octorunners]]. The island has no enemies. The [https://erenshor.compendiums.org/map?sel=marker%3Awater%3Asummerevent%3A106.43%3A-4.00%3A140.28 pond] is in the garden.
 == Where to catch each fish ==
-The best water for each fish. They sell for 6 to 49 gold.
+These are the best places for each fish. Fish sell for 6 to 49 gold.
 <div class="er-finder er-finder--texts">
 {{Find|image=A Beaktooth icon.png|link=A Beaktooth|name=Beaktooth|sub=24% in [[Ripper's Keep]] at night}}{{Find|image=A Burgundy Skipper icon.png|link=A Burgundy Skipper|name=Burgundy Skipper|sub=38% in [[Ripper's Keep]] by day}}{{Find|image=A Fanged Caveskimmer icon.png|link=A Fanged Caveskimmer|name=Fanged Caveskimmer|sub=63% in [[Elderstone Mines]] by day}}{{Find|image=A Fingerbiter icon.png|link=A Fingerbiter|name=Fingerbiter|sub=48% in [[Malaroth's Nesting Grounds]] at night}}{{Find|image=A Frowny Clowny icon.png|link=A Frowny Clowny|name=Frowny Clowny|sub=48% in the oasis of the [[Braxonian Desert]]<br>For [[Malaroth Food]]}}{{Find|image=A Husselfish icon.png|link=A Husselfish|name=Husselfish|sub=32% in [[Stowaway's Step]] at night}}{{Find|image=Island Fin icon.png|link=Island Fin|name=Island Fin|sub=40% in the pond on [[Bellwain Island]]<br>For [[The Mystery of Bellwain Island]]}}{{Find|image=A Moongill icon.png|link=A Moongill|name=Moongill|sub=48% in [[Malaroth's Nesting Grounds]] at night<br>For [[Wally's Moongill]] and [[Malaroth Food]]}}{{Find|image=An Octorunner icon.png|link=An Octorunner|name=Octorunner|sub=48% in the sea of the [[Braxonian Desert]] at night<br>For [[Octorunners]] and [[Malaroth Food]]}}{{Find|image=A Sleepyhead icon.png|link=A Sleepyhead|name=Sleepyhead|sub=32% in [[Blooming Sepulcher]]}}{{Find|image=A Stonemouth Bass icon.png|link=A Stonemouth Bass|name=Stonemouth Bass|sub=48% in the oasis of the [[Braxonian Desert]]}}{{Find|image=A Worm Eel icon.png|link=A Worm Eel|name=Worm Eel|sub=95% in [[Rottenfoot]]}}
 </div>

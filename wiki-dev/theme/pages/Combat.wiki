@@ -28,7 +28,7 @@ Stop attacking and casting after a fight. After 8 seconds, the chat says "You se
 
 This also works while your party is still fighting, as long as nothing attacks you. If you can't wait 8 seconds, sit down with <code>X</code>. You then regenerate at about half that speed right away. Sitting down stops your auto attacks.
 
-Reavers don't regenerate health in a [[Reaver#Choose a stance|stance]], so leave the stance before you rest.
+If you play a Reaver, leave your [[Reaver#Choose a stance|stance]] before you rest, because you don't regenerate health in it.
 
 == Run away ==
 {{Step|image=Combat flee.png|alt=The Group Commands with Flee! marked|text=

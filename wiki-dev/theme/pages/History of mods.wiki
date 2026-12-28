@@ -2,11 +2,11 @@
 {| class="wikitable"
 ! When !! What happened
 |-
-| June 2024 || The first Erenshor mods appear on Thunderstore, including automatic looting.
+| June 2024 || Players upload the first Erenshor mods to Thunderstore, including automatic looting.
 |-
-| 2025 || After the Early Access release in April, players add a minimap, damage meters, item comparison and co-op. The game has since added its own minimap and item comparison.
+| 2025 || After the Early Access release in April, players make mods for a minimap, damage meters, item comparison and co-op. The game has since added its own minimap and item comparison.
 |-
-| March 2026 || The Erenshor Vault opens as a mod site only for Erenshor.
+| March 2026 || The Erenshor Vault opens. It is a mod site just for Erenshor.
 |-
 | June 2026 || The Lunaris loader is released.
 |-

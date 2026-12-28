@@ -7,18 +7,18 @@ Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Rippe
 <div class="er-steps">
 {{Step|text=Click '''Your Listings''', then an item in your bags. You can sell weapons, armor, charms and auras. SimPlayers don't buy anything else.|image=Auction House listing.png|alt=The listings window with a price for a Copper Sword}}
 {{Step|text=Type a price and press the enter button beside it. You can list 18 items at once.}}
-{{Step|text=Keep playing. When something has sold, the chat tells you as you enter a zone. Open the auction house again to get your gold.}}
+{{Step|text=Keep playing. When something has sold, you see it in the chat the next time you enter a zone. Open the auction house again to get your gold.}}
 </div>
 
 == Nothing sells? ==
-* Lower the price. SimPlayers never buy an item that is too expensive, and it makes your other listings sell more slowly.
+* Lower the price. SimPlayers never buy an item that is too expensive, and as long as it's listed, your other items sell more slowly too.
 * Start with cheap items on a new save. SimPlayers have little gold then, and earn more as you play.
 * Give it time. Items sell one by one, even while you're away from the game.
 
 == Buy items ==
 <div class="er-steps">
 {{Step|text=Search for a word or choose a slot and a class. Every SimPlayer sets their own prices, so compare them.|image=Auction House window.png|alt=The auction house lists Copper Swords at different prices}}
-{{Step|text=Select an item, click '''Buy Item''' and confirm. Keep a free place in your bags, or the item lands in the trash slot.}}
+{{Step|text=Select an item, click '''Buy Item''' and confirm. Keep a free slot in your bags, or the item goes into the trash slot.}}
 </div>
 [[Item Quality|Improved, Blessed and Ascended]] items cost more, and rare items cost far more.
 

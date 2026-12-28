@@ -9,11 +9,10 @@ Find [[#Vendors|who sells an item]], the nearest [[#Bankers|banker]] or an [[#Br
 <div>
 [[File:Erenshor Azure - Captain Kilkay.jpg|320px|link=Factions|alt=Captain Kilkay of the Azure Guard]]
 <div><strong>[[Factions|Faction standing]]</strong>
-[[The Azure Guard]] and [[The Citizens of Port Azure|the townspeople]] track your reputation separately. [[Consider|Check your standing]].</div></div>
+[[The Azure Guard]] and [[The Citizens of Port Azure|the townspeople]] each have their own standing with you. [[Consider|Check your standing]].</div></div>
 </div>
 <div class="rd-nav">[[Quests|Quest journal]] · [[Zones]] · [[Simulated Players]] · [[Enemies]]</div>
 <span id="Vendors"></span><span id="Bankers"></span><span id="Brokers"></span>
 {{#invoke:Erenshor/People|render|npc}}
 </div>
-The older [[Nightmarian Rake]] article describes a character in Port Azure. Its current whereabouts are unconfirmed.
 [[Category:Characters]]

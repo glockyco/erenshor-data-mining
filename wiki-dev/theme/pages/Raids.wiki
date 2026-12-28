@@ -1,8 +1,8 @@
 {{Page links|Unlock the planes|Get 15 raiders|Choose the classes|Your first raid|Boss order|The raid window|More about raids}}
-{{Lead|image=Raids Reliquary Hall.png|alt=A player stands in the Reliquary Hall in front of a glowing portal|text='''Raids''' are fights for you and 14 [[Simulated Players|SimPlayers]], in three parties of five. They take place in four planes behind the portals of the [[Reliquary Hall]]. The regular enemies there are level 40 to 42, most bosses are level 42 and the four gods are level 43.}}
+{{Lead|image=Raids Reliquary Hall.png|alt=A player stands in the Reliquary Hall in front of a glowing portal|text=You '''raid''' with 14 [[Simulated Players|SimPlayers]] in three parties of five. There are four planes to raid, and you go there through the portals in the [[Reliquary Hall]]. The regular enemies are level 40 to 42, most bosses are level 42 and the four gods are level 43.}}
 
 == Unlock the planes ==
-Each plane has its own rune, which opens its portal in the Reliquary Hall. To get all four, follow the [[Raid Unlocking Walkthrough]].
+Each plane needs its own rune for its portal in the Reliquary Hall. To get all four, follow the [[Raid Unlocking Walkthrough]].
 {| class="wikitable"
 ! Plane !! Rune !! God !! Regular enemies drop gear for
 |-
@@ -32,7 +32,7 @@ Most players raid with 2 tanks, 3 healers and 10 damage dealers.
 {| class="wikitable"
 ! Role !! How many !! Why
 |-
-| Tank || 2 [[Paladin|Paladins]] or [[Reaver|Reavers]] || One holds the boss, the other the extra enemies. A third helps at the start.
+| Tank || 2 [[Paladin|Paladins]] or [[Reaver|Reavers]] || One tanks the boss and the other tanks the extra enemies. A third helps at the start.
 |-
 | Healer || 3 [[Druid|Druids]], one in each party || Group heals only reach the healer's own party. A fourth helps at the start.
 |-
@@ -44,8 +44,8 @@ Auras only work in their own party, and the same aura doesn't work twice there. 
 Start in [[Soluna's Celestial Plane]], because its regular enemies drop gear for your tanks. One party with good [[Recommended Gear|gear from before the raids]] can carry the others through the first fights.
 
 * Put all [[Proficiencies|proficiency]] points of your tanks into Defense, and bring them to about 2,500 armor.
-* Pull one enemy at a time. When your raid can hold three, try the first boss.
-* When a boss is too hard, go to another plane. No plane has to be finished in one go.
+* Pull one enemy at a time. Once your raid can handle three at once, try the first boss.
+* If a boss is too hard, go to another plane and come back later.
 * Raise everyone's lowest resistance as you go on. [[Distributing Gear in the Planar March Raid#Resists|The gear guide]] says how much each stage needs and who gets which item.
 
 == Boss order ==
@@ -72,24 +72,24 @@ The raid window replaces the party window. These are its main controls:
 {| class="wikitable"
 ! Control !! What it does
 |-
-| '''Main tank''' || Each party has one. The others attack its target, and Paladins and Reavers taunt with it.
+| '''Main tank''' || Each party has one. The others attack the main tank's target. Paladins and Reavers use their taunts when they are the main tank.
 |-
-| '''Party task''' || With '''Assigned Target''', a party attacks its own target. '''Assist Group''' helps another party, and '''Get Adds''' fights all extra enemies (adds). At least one party has to stay on '''Assigned Target'''.
+| '''Party task''' || Choose '''Assigned Target''' if the party should attack its own target, '''Assist Group''' if it should help another party and '''Get Adds''' if it should fight all extra enemies (adds). At least one party has to stay on '''Assigned Target'''.
 |-
-| '''Burn''' || Everyone switches to your target, except tanks who hold their party's own target. Click it again to stop.
+| '''Burn''' || Everyone switches to your target, except tanks who are tanking their party's own target. Click it again to stop.
 |-
 | '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells.
 |-
 | '''Battle rez''' || Your raid earns one for every 9,000 raid experience and can save up to three. When a raider dies, click the plus sign beside their name. At least one raider has to be alive.
 |-
-| '''Heal matrix''' || Sets for each healer at how much health they heal which raider.
+| '''Heal matrix''' || For every healer and raider, you set the health at which the healer starts to heal that raider.
 |-
-| '''Raid Loot Dist.''' || Gives an item to a raider who can use it.
+| '''Raid Loot Dist.''' || You give an item to a raider who can use it.
 |-
-| '''Save / Load Raid''' || Keeps places, roles and heal settings. Loading doesn't call anyone to you.
+| '''Save / Load Raid''' || You save places, roles and heal settings. When you load them, nobody comes to you, so you still have to call your raiders.
 |}
 Bosses announce their strongest attacks in the chat. Open a second chat window that only shows '''Game and Battle Events''', so that you don't miss them. Raid chat is off at first, and you turn it on in the chat settings.
 
 == More about raids ==
-For who should get which gear, see [[Distributing Gear in the Planar March Raid]]. Raid bosses drop {{ItemLink|Sivakrux|text=Sivakruxes}} and {{ItemLink|Planar Stone|text=Planar Stones}}, which improve the [[Item Quality|quality]] of your gear.
+For who should get which gear, see [[Distributing Gear in the Planar March Raid]]. Raid bosses drop {{ItemLink|Sivakrux|text=Sivakruxes}} and {{ItemLink|Planar Stone|text=Planar Stones}}, which you use to upgrade the [[Item Quality|quality]] of your gear.
 [[Category:Guides]]

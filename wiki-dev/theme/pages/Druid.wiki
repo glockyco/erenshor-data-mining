@@ -22,7 +22,7 @@ Druid [[Auras|auras]], from {{ItemLink|Sprout}} to {{ItemLink|Rebirth}}, give th
 {{Step|image=Druid heal.png|alt=A Druid heals the tank during a fight|text=
 Click a party member or press <code>F2</code> to <code>F5</code> to select one, then cast a heal.
 
-Use a small heal when the target is missing little health, because the big ones cost much more mana.}}
+If someone has only lost a little health, use a small heal, because the big ones cost much more mana.}}
 {{AbilityLink|stablekey=spell:dru - regrowth (cast)}} heals over time, so cast it on the tank early in the fight. It does almost nothing for a [[Reaver]] in a stance, because stances block healing over time.
 
 [[Simulated Players|SimPlayer]] Druids only cast their big heals after someone is hurt. If you heal alongside one, start your big heal before a heavy hit lands.
@@ -39,12 +39,12 @@ With {{AbilityLink|Reap and Renew}} (level 35), your damage over time also heals
 == Gear ==
 You start with a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}.
 
-Wisdom gives you stronger heals and more mana regeneration. Intelligence raises your damage. While leveling, put your [[Proficiencies|proficiency points]] into Restoration if your tank dies often, otherwise into Arcanism. Once you have {{AbilityLink|Reap and Renew}}, Arcanism also raises your healing. [[Proficiencies#Respeccing|Moving points]] is free.
+Wisdom gives you stronger heals and more mana regeneration. Intelligence raises your damage. While leveling, put your [[Proficiencies|proficiency points]] into Restoration if your tank dies often, otherwise into Arcanism. Once you have {{AbilityLink|Reap and Renew}}, Arcanism also raises your healing. [[Proficiencies#Respeccing|You can move your points]] for free.
 
 For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 
 == Spells and skills ==
-You start with {{AbilityLink|Weak Poison}}. You learn everything else from [[Ability Books|scrolls and books]]. In [[Hidden Hills]], [[Benson Gamble]] sells {{AbilityLink|Minor Healing}} and [[Alyssia Fearnon]] sells other early ones. [[Tiver Banes]] in [[Port Azure]] sells the next ones. [[Alexander Farland]] in [[Fernalla's Revival Plains]], [[Aspen Dechaffe]] in the [[Braxonian Desert]] and [[Juctin Mysia]] in [[Loomingwood Forest]] sell later ones. No merchant sells {{AbilityLink|Major Group Heal}} and many of the other strong ones. They drop from enemies.
+You start with {{AbilityLink|Weak Poison}}. You learn everything else from [[Ability Books|scrolls and books]]. In [[Hidden Hills]], [[Benson Gamble]] sells {{AbilityLink|Minor Healing}} and [[Alyssia Fearnon]] sells other early ones. [[Tiver Banes]] in [[Port Azure]] sells the next ones. [[Alexander Farland]] in [[Fernalla's Revival Plains]], [[Aspen Dechaffe]] in the [[Braxonian Desert]] and [[Juctin Mysia]] in [[Loomingwood Forest]] sell later ones. No merchant sells {{AbilityLink|Major Group Heal}} or many of the other strong ones. They drop from enemies.
 {{Class abilities|stablekey=class:druid}}
 [[Simulated Players|SimPlayer]] Druids learn most spells and skills on their own. For {{AbilityLink|stablekey=spell:dru - group regrowth (cast)}}, {{AbilityLink|Necrotizing Bloom}}, {{AbilityLink|Planar Healing}}, {{AbilityLink|Reap and Renew}}, {{AbilityLink|Summon Treant}} and {{AbilityLink|stablekey=spell:dru - vibrant regrowth (cast)}}, you have to give them the scroll or book.
 

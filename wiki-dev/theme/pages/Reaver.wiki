@@ -11,7 +11,7 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Reavers are weak at the first levels and get much stronger with {{AbilityLink|Double Attack}} (level 8), {{AbilityLink|Reckless Strike}} (level 10) and a good two-handed weapon. At level 35, {{AbilityLink|Stance: Expert}} raises your weapon damage by 33% with no extra damage taken.
+Reavers are weak at the first levels and get much stronger with {{AbilityLink|Double Attack}} (level 8), {{AbilityLink|Reckless Strike}} (level 10) and a good two-handed weapon. At level 35, {{AbilityLink|Stance: Expert}} raises your weapon damage by 33% without making you take more damage.
 
 You can also support the party. {{AbilityLink|Sivakaya's Dismay}} lowers an enemy's armor and resistances, and {{AbilityLink|Emit Vitae}} costs you 25% of your health to restore mana to the party. {{AbilityLink|Instill Fear}} and its stronger versions make an enemy run away, but each has a maximum enemy level and bosses are immune.
 {{Clear}}
@@ -28,10 +28,10 @@ You can only use one stance at a time, but you can switch during a fight. Stance
 Use a two-handed weapon. It doubles the damage of {{AbilityLink|Stunning Strike}} and raises that of {{AbilityLink|Reckless Strike}} by 70%.
 
 Reckless Strike costs 15% of your maximum health. {{AbilityLink|Theft of Life}}, {{AbilityLink|Soul Tap}} and {{AbilityLink|Devour}} heal you.}}
-{{AbilityLink|Dark Ritual}} turns health into mana. {{AbilityLink|Affinity for Suffering}} raises your attack speed by 2% for every 10% of health you are missing, or 4% with {{AbilityLink|Quest for Suffering}}. The bonus is too small to be worth staying at low health.
+{{AbilityLink|Dark Ritual}} turns health into mana. {{AbilityLink|Affinity for Suffering}} raises your attack speed by 2% for every 10% of health you are missing, or 4% with {{AbilityLink|Quest for Suffering}}. Don't stay at low health for this bonus, because it is too small.
 
 == Tank ==
-Reavers can tank all content, but with weak gear a [[Paladin]] survives more easily. They hold a single enemy well. Groups are harder, because Reavers have no taunt for several enemies. Use {{AbilityLink|Cleave}} to hit all enemies close to you.
+Reavers can tank all content, but with weak gear a [[Paladin]] survives more easily. Reavers are good at keeping a single enemy on them. Groups are harder, because you don't have a taunt for several enemies. Use {{AbilityLink|Cleave}} to hit all enemies close to you.
 
 Use a one-handed weapon and a shield. The shield raises your chance to [[Block|block]] and increases your armor. Start the fight with {{AbilityLink|Void Bolt}} and {{AbilityLink|Void Surge}}, which generate a lot of [[Combat#Threat|threat]]. Don't use them when someone else is tanking.
 
@@ -40,9 +40,9 @@ You start with a {{ItemLink|Rusty Greatsword}} and {{ItemLink|Tattered Leather L
 
 For damage, look for Strength, Dexterity and [[Haste]]. While leveling, put your [[Proficiencies|proficiency points]] into Finesse first, because you miss less often, and then into Physicality.
 
-For tanking, look for armor first and Agility second, and put your points into Defense. The [[Paladin#Gear|Paladin]] page has more about tank gear.
+For tanking, look for armor first and Agility second, and put your points into Defense. For more about tank gear, see [[Paladin#Gear|Paladin]].
 
-Only give a [[Simulated Players|SimPlayer]] Reaver the [[Simulated Players#Roles|Main Tank]] role if it should tank. In that role, it uses {{AbilityLink|Stance: Taunting}} or {{AbilityLink|Stance: Hateful}} and deals less damage.
+Don't give a [[Simulated Players|SimPlayer]] Reaver the [[Simulated Players#Roles|Main Tank]] role if you want it to deal damage. In that role, it uses {{AbilityLink|Stance: Taunting}} or {{AbilityLink|Stance: Hateful}} and deals less damage.
 
 For gear at level 35, see [[Recommended Gear]]. For raids, see [[Distributing Gear in the Planar March Raid]].
 

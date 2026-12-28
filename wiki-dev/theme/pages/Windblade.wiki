@@ -26,7 +26,7 @@ Keep {{AbilityLink|Vitheo's Sight}} active. It lets your attacks ignore part of 
 
 == Dual wield ==
 {{Step|image=Windblade weapons.png|alt=A Windblade with a weapon in each hand|text=
-Windblades are the only class that can attack with an off-hand weapon. You need {{ItemLink|Skill Book: Dual Wield}}, which [[Ludo Luxo]] in [[Hidden Hills]] and [[Sven Feartines]] in [[Port Azure]] sell. No merchant on [[Stowaway's Step]] has it.
+Windblades are the only class that can attack with an off-hand weapon. You need {{ItemLink|Skill Book: Dual Wield}}. You can buy it from [[Ludo Luxo]] in [[Hidden Hills]] or [[Sven Feartines]] in [[Port Azure]], but not on [[Stowaway's Step]].
 
 Put your strongest weapon in the main hand. The off-hand weapon should be as fast or faster, because a slower one loses some of its attacks.}}
 

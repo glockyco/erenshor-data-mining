@@ -1,6 +1,6 @@
 {{Page links|Make an item|Mine ore|Forges|Molds|back=Player Guide}}
 {{Lead|image=Crafting forge.png|alt=A forge with a stone chimney beside a market stall|text=
-At a '''forge''', you make rings, charms, keys and a few weapons. You need a mold, which works like a recipe, and the materials it lists. Some of them you mine yourself.}}
+At a '''forge''', you make rings, charms, keys and a few weapons. You need a mold, which works like a recipe, and the materials it lists. You can mine some of them yourself.}}
 <span id="Smithing"></span>
 == Make an item ==
 <div class="er-steps">
@@ -8,12 +8,12 @@ At a '''forge''', you make rings, charms, keys and a few weapons. You need a mol
 {{Step|text=Click a [[#Forges|forge]]. Put the mold under '''Template''', one {{ItemLink|Coal}} under '''Fuel Source''' and the exact materials under '''Components'''.|image=Crafting smithing window.png|alt=The smithing window with a mold, coal, copper ore and iron ore, and the Combine button}}
 {{Step|text=Click '''Combine''' and take your item out of the window. The mold is used up too.}}
 </div>
-{{Note|tag=Ancient Coal|Use {{ItemLink|Ancient Coal}} instead of Coal to make a Copper Sword, Copper Sceptre, Ceremonial Ring or Angler's Ring [[Item Quality|Blessed]]. For everything else, it does the same as Coal.}}
+{{Note|tag=Ancient Coal|Use {{ItemLink|Ancient Coal}} instead of Coal to make a Copper Sword, Copper Sceptre, Ceremonial Ring or Angler's Ring [[Item Quality|Blessed]]. For everything else, it works just like Coal.}}
 
 <span id="Mining"></span>
 == Mine ore ==
 {{Lead|image=Crafting mining.png|alt=Mineral deposits, grey rocks with a name above them|text=
-Carry any pickaxe in your bags and attack a '''mineral deposit'''. It gives you one item and is back after a minute. {{ItemLink|Basic Pick}} costs 100 gold, and the better pickaxes don't find more.}}
+Carry any pickaxe in your bags and attack a '''mineral deposit'''. You get one item, and the deposit respawns after a minute. A {{ItemLink|Basic Pick}} for 100 gold is all you need. You don't get more with a better pickaxe.}}
 {| class="wikitable"
 ! What you get !! [[Stowaway's Step]] !! [[Hidden Hills]], [[Port Azure]], [[Vitheo's Watch]] !! [[Braxonian Desert]]
 |-
@@ -60,7 +60,7 @@ Stowaway's Step and the Braxonian Desert have the most deposits, about 30 each. 
 |Mold: Nighthollow Wax=Dropped by [[Candlekeeper]]
 |Resolving Fluid=Sold by [[Braxon Lolo]] in [[Port Azure]]}}
 === Charms ===
-Charm molds are [[Loot#Global drops|global drops]], so any enemy can have one.
+Charm molds are [[Loot#Global drops|global drops]], so any enemy can drop one.
 {{Item list|molds|makes=Charm}}
 === Upgrades ===
 These change the quality of an item you already have. For which upgrade to make first, see [[Item Quality]].

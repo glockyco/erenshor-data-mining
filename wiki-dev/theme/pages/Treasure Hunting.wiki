@@ -2,7 +2,7 @@
 {{Lead|image=Treasure Hunting ambush.png|alt=A demon and three giant skeletons stand around a chest and a Paladin|text=
 Use a {{ItemLink|Treasure Map}} to find a buried chest. When you hit the chest, '''ancient guardians''' attack you. They are about your level.
 
-You can get gear for your level, {{ItemLink|Sivakrux}} and other upgrade materials. The guardians give three times the usual experience.}}
+You can get gear for your level, {{ItemLink|Sivakrux}} and other upgrade materials. You get three times the usual experience for killing the guardians.}}
 == Get a treasure map ==
 <div class="er-steps">
 {{Step|image=Treasure Hunting Torin.png|alt=Torin Much stands in front of his cabin|text=Collect the four different '''torn pieces''' of a map: top left, top right, bottom left and bottom right. Any enemy can drop a piece, and you also get them from [[Fishing]].}}
@@ -11,7 +11,7 @@ You can get gear for your level, {{ItemLink|Sivakrux}} and other upgrade materia
 The chance for a piece is 2.5% per kill and 5% per catch. When you use a {{ItemLink|Braxonian Fossil}}, you have a 10.5% chance to get a whole map.
 == Follow the map ==
 <div class="er-steps">
-{{Step|image=Treasure Hunting coordinates.png|alt=The coordinates of the treasure at the top of the screen, and a golden light in the distance|text=Right-click the map to see which '''zone''' the treasure is in. When you get there, its coordinates appear at the top of the screen.|see=Look them up under [[#Treasure spots|Treasure spots]]. Your own position is in small numbers above the compass. The middle number is the height.}}
+{{Step|image=Treasure Hunting coordinates.png|alt=The coordinates of the treasure at the top of the screen, and a golden light in the distance|text=Right-click the map to see which '''zone''' the treasure is in. When you get there, the coordinates of the treasure appear at the top of the screen.|see=Look them up under [[#Treasure spots|Treasure spots]]. Your own position is in small numbers above the compass. The middle number is the height.}}
 {{Step|image=Treasure Hunting spot.png|alt=Golden light rises from a pile of dirt|text=Click the pile of dirt with the '''golden light''' to dig up the chest.}}
 {{Step|image=Treasure Hunting chest.png|alt=A Paladin in front of a white chest with blue bands|text='''Hit the chest''' with your weapon, a wand or a bow. Spells don't work on it.|see=After five seconds, 3 or 4 guardians appear.}}
 {{Step|image=Treasure Hunting guardians.png|alt=Ancient guardians attack a Paladin beside the chest|text='''Kill all guardians''', then hit the chest again. Either it breaks open and you can loot it, or the next wave comes.|see=You always fight at least 3 waves. The chance that your next hit opens the chest is 30% after wave 3, 60% after wave 4, 90% after wave 5 and 100% after wave 6.}}

@@ -11,7 +11,7 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Paladins survive well from the first levels, but their fights take longer, so bring damage dealers in your party. You learn [[Double Attack]] at level 6, {{AbilityLink|Block}} at level 8 and {{AbilityLink|Celestial Pull}}, which taunts all enemies around you, at level 13. In [[Raids|raids]], a Paladin is usually the main tank.
+Paladins are hard to kill from the first levels, but they kill slowly, so bring damage dealers. You learn [[Double Attack]] at level 6, {{AbilityLink|Block}} at level 8 and {{AbilityLink|Celestial Pull}} at level 13. Celestial Pull taunts all enemies around you. In [[Raids|raids]], a Paladin is usually the main tank.
 
 Your [[Status Effects|debuffs]] help the whole party. {{AbilityLink|Theft of Vigor}} slows an enemy's attacks and speeds up yours. {{AbilityLink|Glare of Soluna}} weakens its attacks. {{AbilityLink|Spectrum}} and {{AbilityLink|Solar Winds}} lower all its resistances. {{AbilityLink|stablekey=spell:pal - sunburst}} stuns all enemies around you. Paladin [[Auras|auras]], from {{ItemLink|Dawn's Light}} to {{ItemLink|Nova}}, raise the party's health, Strength, Endurance and resistances.
 
@@ -22,8 +22,8 @@ Your healing spells help between fights, but they can't replace a [[Druid]] in a
 {{Step|image=Paladin tank.png|alt=A Paladin with a shield holds an enemy|text=
 Start every fight with a taunt, a spell that generates a lot of [[Combat#Threat|threat]]. The first is {{AbilityLink|Lunar Madness}}, and you get stronger ones at levels 15, 25 and 35. Use {{AbilityLink|Celestial Pull}} for groups. Your attacks and spells also generate more than twice the normal threat.
 
-Always use a shield. It raises your chance to block and increases your armor by 44%. Some shields have a special effect, which {{AbilityLink|Shield Bash}} and [[Block|blocking]] can trigger.}}
-Target the enemy that hits hardest. You block your target much more often than other enemies, and with only the first rank of Block, you block nobody else. You can't block enemies behind you, so keep all of them in front.
+Always use a shield. It raises your chance to block and increases your armor by 44%. Some shields have a special effect that can trigger when you [[Block|block]] or use {{AbilityLink|Shield Bash}}.}}
+Target the enemy that hits hardest. You block your target much more often than other enemies. With only the first rank of Block, you can't block other enemies at all. You can't block enemies behind you, so keep all of them in front.
 
 == Deal damage ==
 {{Step|image=Paladin two-handed.png|alt=A Paladin strikes with a two-handed weapon|text=
@@ -37,7 +37,7 @@ You start with a {{ItemLink|Rusty Hatchet}} and {{ItemLink|Tattered Leather Legg
 
 For tanking, armor is the most important stat, followed by Agility, which adds armor and helps you dodge. Put your [[Proficiencies|proficiency points]] into Defense, which raises the armor you get from Agility.
 
-At level 16 to 20, players collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s, and use the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has a lot of armor but no Agility, so Hardiness, which gives you more health, can be better than Defense while you wear it. Go back to Defense when you replace it with armor from [[Fallen Braxonia]]. [[Proficiencies#Respeccing|Moving points]] is free.
+At level 16 to 20, collect the Ancient Guardian set, such as {{ItemLink|Ancient Guardian Plate}}, from [[Worn Ancient Guardian]]s. Use it with the {{ItemLink|Diamondine Mace}} and {{ItemLink|Diamondine Shield}} from [[Stoneman Diamondine]]. The set has a lot of armor but no Agility. While you wear it, Hardiness can be better than Defense, because it gives you more health. Move your points back to Defense when you replace the set with armor from [[Fallen Braxonia]]. [[Proficiencies#Respeccing|You can move your points]] for free.
 
 For damage, look for Strength, Dexterity and [[Haste]], and put your points into Finesse and Physicality.
 
