@@ -1,4 +1,4 @@
-{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Change the controls}}
+{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls}}
 These are the keys the game starts with. To change them, press <code>O</code> and open the '''Keys''' tab. What you can type in the chat is on [[Commands]].
 
 == Move ==
@@ -70,7 +70,7 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |-
 | [[File:Button World map.png|32px|link=|alt=Globe]] || Opens the world map
 |-
-| [[File:Button Gamepad.png|32px|link=|alt=Triangle]] || Turns gamepad controls on or off
+| [[File:Button Gamepad.png|32px|link=|alt=Triangle]] || Turns the [[#Controller and Steam Deck|controller]] on or off
 |-
 | [[File:Button Help.png|32px|link=|alt=Question mark]] || Opens the help window
 |-
@@ -142,6 +142,54 @@ Enemies who attack you on sight are red, other creatures are white, and SimPlaye
 | Mouse 4 || The same as a right-click
 |-
 | Mouse 5 || Loot the nearest body
+|}
+
+== Controller and Steam Deck ==
+Press any button on your controller, and the game switches to it. On a Steam Deck, it is always on. The buttons here have the names of an Xbox controller. You can't change them in the game, but you can in Steam.
+{| class="wikitable er-keys"
+! Button !! What it does
+|-
+| Left stick || Move and turn
+|-
+| Right stick || Turn the camera
+|-
+| Hold <code>LT</code> || Move the mouse pointer with the left stick. Zoom with the right stick.
+|-
+| <code>A</code> || Click what the pointer is on: target or talk to someone, loot a body, or pick up an item
+|-
+| <code>B</code> || Greet your target. Hold it while you press <code>A</code> on a stack to take one item.
+|-
+| <code>X</code> || Jump. With the pointer on an item, use or wear it. In a loot window, take everything.
+|-
+| <code>Y</code> || Open the inventory
+|-
+| Press the left stick || Target the next enemy
+|-
+| Press the right stick || Start or stop auto attacks
+|-
+| <code>Back</code> || Open the chat with a keyboard on the screen
+|-
+| <code>Start</code> || The same as <code>Esc</code>
+|-
+| D-pad down || With the details of an item open, read what its effect does
+|}
+Hold a shoulder button or trigger for more:
+{| class="wikitable er-keys"
+! Hold !! Then press !! What it does
+|-
+| rowspan="4" | <code>RT</code> || <code>X</code> <code>A</code> <code>B</code> <code>Y</code> || Hotbar slots 1 to 4
+|-
+| D-pad left, down, right, up || Hotbar slots 5 to 8
+|-
+| Right stick, left stick || Hotbar slots 9 and 10
+|-
+| <code>LT</code> as well || The same slots on the second hotbar
+|-
+| rowspan="2" | <code>LB</code> || <code>X</code> <code>Y</code> <code>B</code> || Target the first, second or third member of your party
+|-
+| D-pad up, down, right, left || Tell your party to attack, guard, follow or pull
+|-
+| <code>RB</code> || D-pad up, right, left || Tell your companion to attack or back off, or send it away
 |}
 
 == Change the controls ==

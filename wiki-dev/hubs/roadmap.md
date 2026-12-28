@@ -13,8 +13,7 @@ The order follows the questions that players ask on Discord. When a page is fini
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
 1. Publish the drafts in `wiki-dev/theme/pages/`: *Auras*, *Ascension Skills*, *Server Admin Panel* and the merged pages in the page plan, together with their redirects. *Ascension Skills* goes first, because the class pages show its tables with `#lst`.
-2. A page about Steam Deck and controllers, once the facts are checked.
-3. Replace the old `thumb` picture frames on about 50 pages, mostly zones, willow seeds and spell scrolls. Zones get rid of them with their new layout. On phones, the captions slide under the pictures.
+2. Replace the old `thumb` picture frames on about 50 pages, mostly zones, willow seeds and spell scrolls. Zones get rid of them with their new layout. On phones, the captions slide under the pictures.
 
 ### Answers that players still ask for on Discord
 
@@ -120,7 +119,8 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
 | *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
 | *Category:Lore Items* | It holds only some of the texts that *Lore* lists. Fill it from game data or remove it. |
-| *Gear*, Steam Deck and controllers | Create. |
+| *Controller*, *Steam Deck* | Redirect to the section on *Controls*. The game itself explains no button. |
+| *Gear* | Create. |
 
 ## Keep it current
 
