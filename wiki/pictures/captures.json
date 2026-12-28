@@ -994,6 +994,34 @@
     "sha256": "9f698510087a0ceeb1dffeaa80a662090cbd13b2c90661db93de5189499542eb"
   },
   {
+    "file": "Fishing bobber.png",
+    "recipe": "fishing",
+    "steps_sha256": "e4b6702168f316afee057605d111e3fde4136ef73028250edc341c48fef44671",
+    "game_build": "27574246",
+    "sha256": "21bd2d7a8f41e854496d9d54c62ec5059859b072b70de6c1493927189852b4cf"
+  },
+  {
+    "file": "Fishing cast.png",
+    "recipe": "fishing",
+    "steps_sha256": "7b61670a27ad3d8afd70289de7cb57712a074a2f7330a5a0874c2800d027642c",
+    "game_build": "27574246",
+    "sha256": "b76723c7632267dd4ee49f615960d785dc2d76515b38d2a0b6ea2469e6d1e5dd"
+  },
+  {
+    "file": "Fishing pole.png",
+    "recipe": "fishing",
+    "steps_sha256": "5b3afe186004d12d992423d21d0d660dd438a8d24dc9171bb74fa7f8648f889d",
+    "game_build": "27574246",
+    "sha256": "b0c9567132226f757e954ce1d3f0424cac2ba2d5b5d9cd644c9218b716d54c37"
+  },
+  {
+    "file": "Fishing pond.png",
+    "recipe": "fishing",
+    "steps_sha256": "1c05b9d21b2139fbd2d0b7e8a78ba595d127c84b3c55f45607bb9c4252b8c84c",
+    "game_build": "27574246",
+    "sha256": "af472019625ce8c908c0e7b1e4fabc67be7745f8a2da249c66f8264a51eae0ca"
+  },
+  {
     "file": "Group Builder icon.png",
     "recipe": "buttons",
     "steps_sha256": "30921618c669261d138666c4b001204fd84e48286e4b987525a6150368e9f2ca",
