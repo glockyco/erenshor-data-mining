@@ -15,6 +15,7 @@ Verify every number in the code or the clean database, put the answer to the com
 1. Reword the pages that still sound stiff, by the rules under "Prose on guide and class pages" in the `wiki-templates` skill: first *Where to go next* and *Keys and locked doors*, then *History of Erenshor*, then single sentences on *Raids*, *Simulated Players*, *Player Guide*, *Bard*, *Azynthi*, *Factions* and the rest.
 2. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
 3. A page about Steam Deck and controllers, once the facts are checked.
+4. Replace the old `thumb` picture frames on about 50 pages, mostly zones, willow seeds and spell scrolls. Zones get rid of them with their new layout. On phones, the captions slide under the pictures.
 
 ### Answers that players still ask for on Discord
 
