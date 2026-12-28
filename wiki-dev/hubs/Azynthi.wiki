@@ -2,16 +2,16 @@
 __NOTOC__
 {{Page links|In the game|Story|Azynthi today|His followers|back=Lore}}
 {{Lead|image=Erenshor Azynthi - The great hall.jpg|alt=The great hall on the dark side of Azynthi's Garden|text=
-'''Azynthi''' was the star pupil of the goddess [[Sivakaya]]. Azynthi stole Sivakaya's power, and the darkness he left in its place turned Sivakaya into a demon.
+'''Azynthi''' was the star pupil of the goddess [[Sivakaya]]. He stole her power and left a darkness in her that turned her into a demon.
 
 So far, you can't meet Azynthi himself. In [[Azynthi's Garden]], you meet his followers and one of his prisoners.}}
 == In the game ==
 <div class="er-tiles">
 {{Tile|figure=yes|image=A Strange Hermit render.png|alt=A Strange Hermit|name=[[A Strange Hermit]]|sub=Azynthi's Garden, light side|text=An old man who feels Azynthi's power. Kill the vampire [[Eldoth Molorai]] in the same garden, then shout "Azynthi". The hermit answers, and you complete the quest {{QuestLink|Awakening Azynthi}}.}}
 {{Tile|figure=yes|image=Apostalo Ostagla render.png|alt=Apostalo Ostagla|name=[[Apostalo Ostagla]]|sub=Azynthi's Garden, dark side|text=One of the first Paladins. Apostalo escaped Astra and came to stop Azynthi, but Azynthi locked him in here. You can help him in the quest {{QuestLink|Soluna's Celestial Blade - Part 2}}.}}
-{{Tile|figure=yes|image=Azynthian Corruptor render.png|alt=An Azynthian Corruptor|name=[[Azynthian Corruptor]]|sub=[[Raids|Raid zones]] of the four gods|text=Fights you in the planes of Fernalla, Vitheo, Brax and Soluna.}}
+{{Tile|figure=yes|image=Azynthian Corruptor render.png|alt=An Azynthian Corruptor|name=[[Azynthian Corruptor]]|sub=[[Raids|Raid zones]] of the four gods|text=You fight Corruptors in the planes of Fernalla, Vitheo, Brax and Soluna.}}
 </div>
-You reach the garden by boat from [[The Blight]]. The quest {{QuestLink|Passage to Azynthi's Garden}} gets you on board.
+To get to the garden, take the boat from [[The Blight]]. Do the quest {{QuestLink|Passage to Azynthi's Garden}} first, or the boatman won't take you.
 
 == Story ==
 === The pupil ===
@@ -20,27 +20,27 @@ Sivakaya and the god [[Brax, God of Elements|Brax]] taught magic at a school on 
 The book {{ItemLink|Godless Amarion}} doesn't say what happened there. Azynthi came back quiet and changed, and moved to a small island east of Braxonia, the city of Brax.
 
 === A sorcerer in the north ===
-The [[Reaver|Reavers]] lived in the far north and guarded the Void, a source of dark power. In the book {{ItemLink|Wardens of the North}}, a Reaver tells of a sorcerer who claimed to have Sivakaya's blessing. The sorcerer learned to use the Void, but he wanted more power than the Void gave him and took that power by force. The Reaver doesn't name the sorcerer, but the story fits Azynthi's journey.
+The [[Reaver|Reavers]] lived in the far north and guarded the Void, a source of dark power. In the book {{ItemLink|Wardens of the North}}, a Reaver tells of a sorcerer who claimed to have Sivakaya's blessing. The sorcerer learned to use the Void, but he wanted more power than it gave him, so he took it by force. The Reaver doesn't name the sorcerer, but the story fits Azynthi's journey.
 {{Said|1=His body remained on Erenshor, but its insides were twisted and wrong.|2=A Reaver in [[Wardens of the North]]}}
 === The ritual ===
-Sivakaya had a vision of great pain coming to Erenshor and asked Azynthi for advice. Azynthi warned her of a horror in the north that even a goddess couldn't stop alone. He offered to share his new power with her.
+When Sivakaya had a vision of great pain coming to Erenshor, she asked Azynthi for advice. Azynthi warned her of a horror in the north that even a goddess couldn't stop alone. He offered to share his new power with her.
 
-Brax saw a darkness in Azynthi and warned Sivakaya. She promised Brax to refuse the offer, but she broke her promise.
+Brax saw a darkness in Azynthi and warned Sivakaya. She promised Brax that she would refuse the offer, but she broke her word.
 
-Azynthi and Sivakaya held the ritual in secret, just outside Braxonia. Azynthi took Sivakaya's power for himself and left the darkness in her. A black spire rose on the spot and spread the blight, a disease that drove people and animals mad. Decades later, Brax buried the land around it, and his own city, under the [[Braxonian Desert]] to stop the blight.
+Azynthi and Sivakaya held the ritual in secret, just outside Braxonia. Azynthi took Sivakaya's power for himself and left the darkness in her. A black spire rose on the spot and spread the blight, a disease that drove people and animals mad. Decades later, Brax burned the land around it into the [[Braxonian Desert]] to stop the blight, and buried his own city under the sand.
 
 Sivakaya's priests see the ritual as a gift from Azynthi. {{ItemLink|Chapters of Descent, Passage 3}} calls it "no descent from grace but an ascension".
 
 == Azynthi today ==
 Apostalo Ostagla says that Azynthi is still growing stronger and feeds on everyone in the garden.
 
-In [[Ripper's Keep]], the Sivakayans left writings that don't mention Sivakaya at all, only Azynthi. [[Celeso the Historian]], whom you meet there, suspects that Azynthi uses Sivakaya like a puppet to command the Sivakayans.
+The Sivakayans left writings in [[Ripper's Keep]] that only mention Azynthi, never Sivakaya. [[Celeso the Historian]], whom you meet there, suspects that Azynthi uses Sivakaya like a puppet to command the Sivakayans.
 
-Eldoth Molorai, the leader of [[Eldoth Molorai (Faction)|the Molorai]], works for himself. He signs orders in Azynthi's name, but wants to take over the power that Azynthi stole and become a god, as the letter {{ItemLink|Sivakayan Diplomacy}} shows. Eldoth has blocked the power of Azynthi's name in the garden, so the hermit only answers your shout once Eldoth is dead.
+Eldoth Molorai, the leader of [[Eldoth Molorai (Faction)|the Molorai]], signs orders in Azynthi's name, but he wants the stolen power for himself so that he can become a god. You can read about this in the letter {{ItemLink|Sivakayan Diplomacy}}. Eldoth has blocked the power of Azynthi's name in the garden, so you have to kill Eldoth before the hermit answers your shout.
 <div class="mw-collapsible mw-collapsed"><strong>Azynthi and the other gods · Raid spoilers</strong><div class="mw-collapsible-content">
-Azynthi's darkness has reached Fernalla, Vitheo, Brax and Soluna too, so you fight these four gods in the raids. After you win, each god is free again and tells you about it.
+Azynthi's darkness has reached Fernalla, Vitheo, Brax and Soluna too, so you fight these four gods in the raids. After you win, each god is free again and talks to you.
 
-Brax says how he thinks it began. Sivakaya and Brax had hidden the darkness of the world underground, where it grew. Azynthi found this darkness and used it. Brax hopes that Sivakaya can still be saved, and that she can lead you to Azynthi.
+Brax tells you how he thinks it started. Sivakaya and Brax had hidden the darkness of the world underground, where it grew. Azynthi found this darkness and used it. Brax hopes that Sivakaya can still be saved, and that she can lead you to Azynthi.
 </div></div>
 
 == His followers ==

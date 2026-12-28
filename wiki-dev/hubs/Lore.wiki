@@ -12,8 +12,8 @@ Two gods, the lovers [[Sivakaya]] and [[Brax, God of Elements|Brax]], created th
 # The ritual takes place near Braxonia, the city of Brax. Azynthi steals Sivakaya's power and leaves a darkness in her. A black spire rises there and spreads the '''blight''', a disease that drives people and animals mad. Sivakaya disappears with many of her followers.
 # Decades later, Sivakaya and her followers return as twisted, demonic figures. To stop the blight, Brax burns the land around the spire into the [[Braxonian Desert]]. [[Fallen Braxonia|Braxonia]] and its people are buried under the sand.
 # Some of Sivakaya's followers leave her and form [[The Agents of The Wisp|the Wisp]]. They look for a way to undo her corruption.
-# Brax's followers go to war against the Sivakayans. Vitheo and Fernalla fight on Brax's side. They fall in the war and rise again as gods, as fallen heroes in Amarion sometimes do. Brax wins the war, but he can't bear what is left of the world and leaves it.
-# Centuries later, the goddess [[Soluna]] comes down from the stars. Her landing throws rock and magic into the sky. Both rain down on [[Rockshade Hold]], a home of scholars, and turn the survivors to stone.
+# Brax's followers go to war against the Sivakayans, with Vitheo and Fernalla on their side. Both are killed and become gods, which sometimes happens to heroes in Amarion. Brax wins, but he can't bear what is left of the world and leaves it.
+# Centuries later, the goddess [[Soluna]] comes down from the stars. When she lands, rock and magic fly into the sky and come down on [[Rockshade Hold]], where scholars live. The survivors turn to stone.
 # Soluna makes the first [[Paladin|Paladins]]. Then [[Astra, Rogue of the Stars|Astra]], a beast from the stars, attacks, and Soluna leaves.
 # Later, Paladins find the place where Soluna landed and declare Erenshor a holy land. They bring in settlers, most of them from Merosavilla across the sea, who build Port Azure between 1552 and 1700.
 The books {{ItemLink|Godless Amarion}} and {{ItemLink|Wardens of the North}} tell most of this story. For more detail, see [[History of Erenshor]].
@@ -30,11 +30,11 @@ The books {{ItemLink|Godless Amarion}} and {{ItemLink|Wardens of the North}} tel
 {{Find|figure=yes|image=Eldoth Molorai render.png|link=Eldoth Molorai|name=Eldoth Molorai|sub=Vampire who wants Azynthi's power}}
 </div>
 == The world ==
-<span id="Erenshor"></span>'''Erenshor''' is the continent where you play. For its places, see [[Zones]]. In the far north, the world comes close to the '''Void''', a source of dark power. The [[Reaver|Reavers]] once stood guard there.
+<span id="Erenshor"></span>'''Erenshor''' is the continent where you play. For its places, see [[Zones]]. In the far north, there is only a thin border between the world and the '''Void''', a source of dark power. The [[Reaver|Reavers]] once stood guard there.
 
 <span id="Merosavilla"></span>'''Merosavilla''' is a land across the sea. Its government rules Port Azure, and [[The Azure Guard]] enforces the law there. [[Captain Genevieve Voldance]] calls Merosavilla her home.
 {{Said|1=Nice place - lots of mountains. You should visit it someday.|2=[[Captain Genevieve Voldance]] about Merosavilla}}
-'''[[Stowaway's Step]]''' is an island off Erenshor. The ports of Erenshor are closed, so ships leave their travelers on this island. Your own journey starts there too.
+'''[[Stowaway's Step]]''' is an island off Erenshor. The ports of Erenshor are closed, so ships drop their passengers off on this island. You can start your game there.
 
 == Factions ==
 * [[The Children of Sivakaya]], or Sivakayans, are Sivakaya's corrupted followers. They attack settlements in her name.

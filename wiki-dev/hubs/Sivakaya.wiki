@@ -7,25 +7,25 @@ __NOTOC__
 Her corrupted followers, the [[The Children of Sivakaya|Sivakayans]], fight in her name. [[The Agents of The Wisp|The Wisp]] want to restore her.}}
 == In the game ==
 <div class="er-tiles">
-{{Tile|figure=yes|image=An Apparition of Sivakaya render.png|alt=An Apparition of Sivakaya|name=[[An Apparition of Sivakaya]]|sub=[[The Bonepits]]|text=A red demon that necromancers guard at an altar.}}
+{{Tile|figure=yes|image=An Apparition of Sivakaya render.png|alt=An Apparition of Sivakaya|name=[[An Apparition of Sivakaya]]|sub=[[The Bonepits]]|text=You find this red demon at an altar, guarded by necromancers.}}
 {{Tile|figure=yes|image=Vessel Siraethe render.png|alt=Vessel Siraethe|name=[[Vessel Siraethe]]|sub=[[Jaws of Sivakaya]]|text=Her priests believe that Sivakaya lives on in Siraethe.}}
-{{Tile|figure=yes|image=Edgar Taether render.png|alt=Edgar Taether|name=[[Edgar Taether]]|sub=[[Silkengrass Meadowlands]]|text=Guards the last shrine that shows Sivakaya as she was before her fall.}}
+{{Tile|figure=yes|image=Edgar Taether render.png|alt=Edgar Taether|name=[[Edgar Taether]]|sub=[[Silkengrass Meadowlands]]|text=He guards the last shrine that shows Sivakaya as she was before her fall.}}
 </div>
 == Story ==
 === The creator ===
 Sivakaya and Brax were lovers. They buried a darkness deep under the surface of Amarion so that people could live in peace above it. Sivakaya created the warrior [[Vitheo the Tactician|Vitheo]] to protect the world, and Brax created [[Fernalla, Goddess of Nature|Fernalla]] in her image. The two gods also taught magic at a school on [[The Duskenlight Coast]].
 
 === The fall ===
-Sivakaya had a vision of great pain coming to her people. Azynthi, her star pupil, promised to share a new power with her so that she could protect them. Brax warned Sivakaya, but she agreed. In a secret ritual, Azynthi took her power and left a darkness in her. [[Azynthi#The ritual|The ritual]] also brought the blight into the world.
+Sivakaya had a vision of great pain coming to her people. Azynthi, her star pupil, promised to share a new power with her so that she could protect them. She agreed, although Brax had warned her. In a secret ritual, Azynthi took her power and left a darkness in her. [[Azynthi#The ritual|The ritual]] also brought the blight into the world.
 
-Sivakaya disappeared for decades. When she returned with her followers, they were twisted and demonic. Brax and their children went to war against her. Vitheo and Fernalla died in this war, and Sivakaya was driven to the north.
+Sivakaya disappeared for decades. When she returned with her followers, they were twisted and demonic. Brax went to war against her, together with their children Vitheo and Fernalla. Both children died in this war, and Sivakaya was driven to the north.
 
 === Sivakaya today ===
-Sivakaya hasn't been seen for ages. The Wisp search the land for traces of her power. [[Celeso the Historian]] suspects that Azynthi uses her like a puppet to command the Sivakayans.
+Nobody has seen Sivakaya herself for a long time. The Wisp search the land for traces of her power. [[Celeso the Historian]] suspects that Azynthi uses her like a puppet to command the Sivakayans.
 <div class="mw-collapsible mw-collapsed"><strong>Where she is now · Raid spoilers</strong><div class="mw-collapsible-content">
-A shard of Sivakaya hides in the [[Secluded Sanctuary]]. The shard asks you to free her and the other gods, because the corruption has reached all of them.
+You meet a shard of Sivakaya in the [[Secluded Sanctuary]]. It asks you to free her and the other gods, because all of them are corrupted.
 
-After you free Fernalla in the [[Plane of the Willow]], she says that Azynthi holds Sivakaya captive in a plane of her own. You can't reach this plane yet.
+After you free Fernalla in the [[Plane of the Willow]], she tells you that Azynthi keeps Sivakaya locked up in Sivakaya's own plane. You can't get there yet.
 </div></div>
 
 == What her followers believe ==
