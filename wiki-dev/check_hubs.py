@@ -610,6 +610,10 @@ def explorer(page: Page) -> None:
         expect(shown.first).to_be_in_viewport()
         if term in {"Armorer Nell", "Corrupted Fungal Bear", "Sivakayan Axe"}:
             expect(bar.locator(".jr-suggestions img.ex-portrait").first).to_be_visible()
+        for art in bar.locator(".jr-suggestions .jr-art:has(img)").all():
+            frame, picture = art.bounding_box(), art.locator("img").bounding_box()
+            assert frame and picture and picture["width"] <= frame["width"] + 1, (term, frame, picture)
+            assert picture["height"] <= frame["height"] + 1, (term, frame, picture)
     expect(bar.locator(".jr-suggestions")).to_contain_text("from Darkwarden Awxa")
     expect(root.locator(".er-map")).to_be_hidden()
     query.fill("Rippers Keep")

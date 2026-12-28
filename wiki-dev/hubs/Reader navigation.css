@@ -78,6 +78,8 @@
 .rd .jr-suggestions a {display:flex;align-items:center;gap:.65em;padding:.5em .7em;border-bottom:1px solid #45413a;}
 .rd .jr-suggestions a:hover,.rd .jr-suggestions a[aria-selected="true"] {background:#433927;text-decoration:none;}
 .rd .jr-suggestions .jr-art {flex:none;width:2.55em;height:2.55em;}
+.rd .jr-suggestions .jr-art img {display:block;width:100%;height:100%;}
+.rd .jr-suggestions .ex-portrait {object-fit:cover;object-position:center 4%;}
 .rd .jr-suggestions small {display:block;color:#ede5d6;}
 .rd .jr-tools {position:sticky;top:0;z-index:10;background:#202021;margin:0;padding:.6em 0;gap:.45em;}
 .rd .jr-filters {position:relative;}
