@@ -1,0 +1,161 @@
+{{Page links|General skills|Class skills|What SimPlayers choose|back=Leveling}}
+{{Lead|image=Ascension skills.png|alt=The Ascension tab of the inventory with the general skills|text=
+At level 35, you stop gaining levels and earn '''ascension points''' instead. Every 38,000 experience gives you one point. Spend it on the '''Ascension''' tab of your inventory.
+
+You can't take a point back, but you don't have to choose for good: 39 points buy every skill your class can have.}}
+Each skill has 3 ranks, and each rank costs one point. If you [[Death|die]], you lose experience toward the next point, but never a point you already have.
+
+== General skills ==
+Every class has these skills.
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Innate Hitpoints || 5% more health
+|-
+| Innate Mana || 5% more mana
+|-
+| Innate Defense || 5% more armor
+|-
+| Magic Resist || 5% more magic resistance
+|-
+| Poison Resist || 5% more poison resistance
+|-
+| Elemental Resist || 5% more elemental resistance
+|-
+| Void Resist || 5% more void resistance
+|-
+| Innate Dodge || 2% chance to dodge a melee attack from the front
+|}
+The bonus counts from what you already have, including your gear. With 50% poison resistance, two ranks of Poison Resist give you 55%, not 60%.
+
+== Class skills ==
+Spend 8 points on general skills first. After that, you can also buy the skills of your class.
+=== Arcanist ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Arcane Mastery || 5% more damage from direct damage spells
+|-
+| Cooldown Reduction || 10% shorter cooldowns for spells
+|-
+| Elusion || 5% less threat
+|-
+| Roaring Echoes || With more than 100 Resonance, 30% chance that a spell resonates at full strength
+|-
+| Shred Resists || Direct damage spells ignore slightly more of the enemy's resistance
+|}
+=== Bard ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Frisson || Effects of your songs last 1 tick longer
+|-
+| Improved Entrainment || 10% higher chance for {{AbilityLink|Entrainment}} on a critical song
+|-
+| Resonance Power || 10% chance for an extra free note or chord after a song that resonates, up to 2
+|-
+| Shredding || 10% faster change between notes and chords
+|-
+| Volume Increase || 10% stronger healing and damage songs
+|}
+=== Druid ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Critical DOTs || 33% chance for each tick of damage over time to hit critically
+|-
+| Critical Healing || 20% chance for a direct heal to be critical
+|-
+| Healing Proficiency || 5% stronger direct heals
+|-
+| Summoning Power || Your companion is 1 level higher
+|-
+| Vengeful Healing || 7% chance for a heal on one target to damage that target's enemy by the same amount
+|}
+=== Paladin ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Adv. Innate HP || 10% more health
+|-
+| Adv. Mitigation || 5% less physical damage taken
+|-
+| Adv. Resists || 3% more of all resistances
+|-
+| Innate Taunt || 33% more threat from everything you do
+|-
+| Triple Attack || 10% chance to attack three times in one round
+|}
+=== Reaver ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Adv. Innate HP || 10% more health
+|-
+| Parry || 5% chance to block all melee damage and strike back
+|-
+| Soul Strike || Each melee attack gives you mana worth 1% of its damage
+|-
+| Triple Attack || 12% chance to attack three times in one round
+|-
+| Undying Rage || 10% chance to survive a deadly hit, heal fully and become much stronger for a short time
+|}
+=== Stormcaller ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Finale || 3% chance to instantly kill an enemy below 15% health, except unique ones
+|-
+| Imbue Mastery || 15% chance that an imbued spell keeps its normal cooldown
+|-
+| Lightning Rod || 10% chance for an arrow to call lightning, which deals extra damage
+|-
+| Quick Reload || Should give a 10% chance to attack again much sooner, but currently does nothing
+|-
+| Silent String || 5% less threat
+|}
+=== Windblade ===
+{| class="wikitable"
+! Skill !! For each of 3 ranks
+|-
+| Combat Proficiency || Your attacks hit harder and miss less often
+|-
+| Coup De Grace || 10% chance to end a round of attacks with a strong one
+|-
+| Critical Backstab || 12.5% chance for Backstab to hit critically
+|-
+| Double Backstab || 12.5% chance for Backstab to hit twice
+|-
+| Elusion || 5% less threat
+|}
+== What SimPlayers choose ==
+[[Simulated Players|SimPlayers]] earn points too and spend them on their own. You can't change their choice. Target a SimPlayer and type <code>/ascview</code> to see it.
+
+They first buy 8 general ranks, then every skill of their class and then the rest of the general skills. Each name stands for one more rank.
+=== First 8 points ===
+* Paladins and Reavers: Innate Hitpoints, Innate Defense, Innate Hitpoints, Innate Defense, Innate Hitpoints, Innate Defense, Magic Resist, Poison Resist
+* All other classes: Innate Hitpoints, Innate Hitpoints, Innate Hitpoints, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Magic Resist
+=== Next 15 points ===
+{| class="wikitable"
+! Class !! What they buy, in order
+|-
+| Arcanist || Arcane Mastery, Elusion, Arcane Mastery, Elusion, Shred Resists, Roaring Echoes, Arcane Mastery, Elusion, Shred Resists, Roaring Echoes, Cooldown Reduction, Shred Resists, Roaring Echoes, Cooldown Reduction, Cooldown Reduction
+|-
+| Bard || One rank each of Volume Increase, Improved Entrainment, Frisson, Resonance Power and Shredding, three times over
+|-
+| Druid || Healing Proficiency, Vengeful Healing, Critical Healing, Healing Proficiency, Vengeful Healing, Critical DOTs, Critical Healing, Healing Proficiency, Vengeful Healing, Critical DOTs, Critical Healing, Summoning Power, Critical DOTs, Summoning Power, Summoning Power
+|-
+| Paladin || Adv. Innate HP, Adv. Mitigation, Adv. Innate HP, Adv. Mitigation, Adv. Resists, Innate Taunt, Triple Attack, Adv. Innate HP, Adv. Mitigation, Adv. Resists, Innate Taunt, Triple Attack, Adv. Resists, Innate Taunt, Triple Attack
+|-
+| Reaver || Adv. Innate HP, Triple Attack, Undying Rage, Adv. Innate HP, Parry, Soul Strike, Triple Attack, Undying Rage, Adv. Innate HP, Parry, Soul Strike, Triple Attack, Undying Rage, Parry, Soul Strike
+|-
+| Stormcaller || One rank each of Finale, Imbue Mastery, Lightning Rod, Quick Reload and Silent String, three times over
+|-
+| Windblade || One rank each of Combat Proficiency, Coup De Grace, Critical Backstab, Double Backstab and Elusion, three times over
+|}
+=== Last 16 points ===
+* Paladins and Reavers: Elemental Resist, Void Resist, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Innate Mana, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Innate Mana, Innate Dodge, Innate Mana, Innate Dodge, Innate Dodge
+* All other classes: Poison Resist, Elemental Resist, Void Resist, Innate Mana, Innate Defense, Magic Resist, Poison Resist, Elemental Resist, Void Resist, Innate Mana, Innate Defense, Innate Dodge, Innate Mana, Innate Defense, Innate Dodge, Innate Dodge
+
+<div class="er-next">'''See also:''' [[Leveling]], [[Death]], [[Classes]], [[Stats]]</div>
+[[Category:Skills]]

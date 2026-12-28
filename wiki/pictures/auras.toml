@@ -1,0 +1,83 @@
+# The pictures of Auras and Ascension Skills: a worn aura in the inventory, its effect, which names
+# the spell line, and the Ascension tab of the inventory.
+pages = ["Auras", "Ascension Skills"]
+
+[character]
+name = "Aurora"
+class = "Arcanist"
+start = "Stowaway's Step"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "level"
+level = 35
+
+[[step]]
+do = "wear"
+items = [
+    "Stirrer of Sleep",
+    "Braxonian Royal Tunic",
+    "Braxonian Royal Armband",
+    "Braxonian Linens",
+    "Braxonian Royal Shoes",
+    "Braxonian Gloves",
+    "Ardant's Crown",
+    "Braxonian Cape",
+    "Flame of the Redemption",
+]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+# The character lands after the zone has loaded.
+[[step]]
+do = "wait"
+seconds = 4
+
+[[step]]
+do = "open"
+window = "inventory"
+
+[[step]]
+do = "details"
+item = "Flame of the Redemption"
+
+[[step]]
+do = "picture"
+file = "Aura inventory.png"
+alone = true
+windows = [{ name = "inventory", at = [0.01, 0.015] }, { name = "item", at = [0.55, 0.04] }]
+interface_scale = 1.1
+expect = { level = 35, worn = ["Flame of the Redemption"] }
+
+[[step]]
+do = "picture"
+file = "Aura spell line.png"
+alone = true
+windows = [{ name = "item", at = [0.36, 0.04] }]
+interface_scale = 1.5
+crop = { around = ["window:item"], margin = 0.01, part = [0, 0, 1, 0.72] }
+expect = { level = 35, worn = ["Flame of the Redemption"] }
+
+[[step]]
+do = "close"
+
+[[step]]
+do = "open"
+window = "inventory"
+
+[[step]]
+do = "click"
+text = "Ascension"
+
+[[step]]
+do = "picture"
+file = "Ascension skills.png"
+alone = true
+windows = [{ name = "inventory", at = [0.4, 0.015] }]
+interface_scale = 1.4
+expect = { level = 35 }

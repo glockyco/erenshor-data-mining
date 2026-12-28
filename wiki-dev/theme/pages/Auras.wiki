@@ -1,0 +1,165 @@
+{{Page links|How auras stack|Class auras|Auras for every class|back=:Category:Items|backtext=Items}}
+{{Lead|image=Aura inventory.png|alt=The inventory of an Arcanist with an aura in its slot, and the details of the aura|text=
+An '''aura''' is an item for the aura slot. Everyone in your party gets its effect, so with five different auras you can have five effects at once.
+
+[[Simulated Players|SimPlayers]] wear auras too, so [[Simulated Players#Give them gear|trade them good ones]]. In a [[Raids|raid]], an aura only reaches the wearer's own party of five.}}
+== How auras stack ==
+{{Lead|image=Aura spell line.png|alt=The details of an Arcanist aura with Spell Level 16 and the Spell Line Aura_Arcanist|text=
+Hold the right mouse button on an aura to see its '''Spell Line''' and '''Spell Level'''. Auras with different Spell Lines stack.
+
+If they have the same Spell Line, you only get the one with the higher Spell Level. A second Druid with a weaker Druid aura adds nothing.
+
+Two copies of the same aura never stack.}}
+These auras for every class don't stack:
+* {{ItemLink|Hallows Eve}} replaces {{ItemLink|Wisp's Presence}}.
+* {{ItemLink|Ethereal Shell}} replaces {{ItemLink|Aged Prism}}.
+You get both auras of these pairs, because their Spell Level is the same:
+* {{ItemLink|Primal Ice Shard}} and {{ItemLink|Sage's Trinket}}
+* {{ItemLink|Nova}} and {{ItemLink|Eclipse}}
+* {{ItemLink|Flame of the Redemption}} and {{ItemLink|Glow of Eternity}}
+* Any two different Stormcaller auras
+* Any two different Reaver auras, or a Reaver aura and {{ItemLink|End Times}}
+
+For which auras to use in a raid, see [[Distributing Gear in the Planar March Raid#Auras|Distributing Gear in the Planar March Raid]].
+
+== Class auras ==
+Only the class in the heading can wear these auras, unless a note says otherwise. You can wear them at any level, whatever their Spell Level is.
+
+<span id="First auras"></span>Buy the first aura of your class from [[Amanda Rostley]] in [[Stowaway's Step]] or [[Alexandria Fadden]] in [[Willowwatch Ridge]]. The merchants for your class in [[Port Azure]] and [[Ripper's Keep]] sell the second one.
+
+<span id="Rare drops"></span>The third one is a rare drop from [[Goliath]] (2.8%) in [[Blacksalt Strand]], [[Gruhglor]] (2.6%) in [[Fernalla's Revival Plains]] and [[Gloopa]] (2.1%) in [[The Elderstone Mines]].
+=== Arcanist ===
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Spark of Light}} || +4 Intelligence, Wisdom and Charisma, +5 mana regeneration || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Essence of Flame}} || +8 Intelligence, Wisdom and Charisma, +8 mana regeneration || Sold by [[Edwin Ansegg]] in [[Port Azure]] or [[Lasterio Frostwave]] in [[Ripper's Keep]]
+|-
+| {{ItemLink|Glow of Eternity}} || +15 Intelligence, +12 Wisdom and Charisma, +4 elemental resistance, +12 mana regeneration || [[#Rare drops|Goliath, Gruhglor or Gloopa]]
+|-
+| {{ItemLink|Flame of the Redemption}} || +22 Intelligence, +16 Wisdom and Charisma, +5 elemental resistance, +16 mana regeneration || [[Evadne the Corrupted]] (29%), [[Blazefiend]] (25%) in [[Braxonian Desert]]
+|-
+| {{ItemLink|Cleansing Incineration}} || +40 Intelligence, Wisdom and Charisma, +58 mana regeneration at level 35 || [[Brax, God of Elements|Brax]] (38.4%) in [[Brax's Plane of Elements]]
+|}
+=== Bard ===
+The Bard who wears the aura doesn't get the bonus.
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Inspiring Presence}} || 3% of the Bard's Charisma to every attribute, at least +5 || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Charismatic Presence}} || 5% of the Bard's Charisma to every attribute, at least +10 || Sold by [[Joan Jetty]] in [[Port Azure]] or [[Halzee Frange]] in [[Ripper's Keep]]
+|-
+| {{ItemLink|Magnificent Presence}} || 7% of the Bard's Charisma to every attribute, at least +20 || [[#Rare drops|Goliath, Gruhglor or Gloopa]]
+|-
+| {{ItemLink|Radiant Presence}} || 9% of the Bard's Charisma to every attribute, at least +30 || [[Sivakayan Emissary]] (38.6%) in [[Azynthi's Garden]]
+|-
+| {{ItemLink|Transcendent Presence}} || 11% of the Bard's Charisma to every attribute, at least +50 || [[Fernalla, Goddess of Nature|Fernalla]] (28.6%) in [[Plane of the Willow]]
+|}
+=== Druid ===
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Sprout}} || 2% lifesteal, +15 health, +3 to all resistances || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Bloom}} || 4% lifesteal, +20 health, +5 to all resistances || Sold by [[Tiver Banes]] in [[Port Azure]] or [[Vermic Vineweaver]] in [[Ripper's Keep]]<br>[[Beady]] (25%) in [[Rottenfoot]]
+|-
+| {{ItemLink|Wilt}} || 6% lifesteal, +50 health, +6 to all resistances || [[#Rare drops|Goliath, Gruhglor or Gloopa]]
+|-
+| {{ItemLink|Decay}} || 8% lifesteal, +155 health, +10 to all resistances || [[The Gardener of Loomingwood]] (25%) in [[Loomingwood Forest]]
+|-
+| {{ItemLink|Rebirth}} || 10% lifesteal, +500 health, +15 to all resistances || [[Fernalla, Goddess of Nature|Fernalla]] (31.4%) in [[Plane of the Willow]]
+|}
+=== Paladin ===
+Paladins and Reavers can both use these auras.
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Dawn's Light}} || +2 Strength and Endurance, +5 health, +2 to all resistances || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Morning Glow}} || +8 Strength and Endurance, +25 health, +20 armor, +3 to all resistances || Sold by [[Akaran Black]] in [[Port Azure]] or [[Gravlo Posser]] in [[Ripper's Keep]]<br>[[Beady]] (25%) in [[Rottenfoot]]
+|-
+| {{ItemLink|Rising Moon}} || +15 Strength and Endurance, +50 health, +30 armor, +5 to all resistances || [[#Rare drops|Goliath, Gruhglor or Gloopa]]
+|-
+| {{ItemLink|Eclipse}} || +25 Endurance, +20 Strength and Dexterity, +150 health, +75 armor, +7 to all resistances || [[Raval, The First Paladin|Raval]] (20%) in [[Soluna's Landing]]
+|-
+| {{ItemLink|Nova}} || +40 Strength, Endurance and Dexterity, +500 health, +125 armor, +12 to all resistances, 5% chance per hit to cast {{AbilityLink|stablekey=spell:none - soluna's smite ii}} || [[Soluna]] (36%) in [[Soluna's Celestial Plane]]
+|}
+=== Reaver ===
+Reavers can also use the [[#Paladin|Paladin auras]].
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Falling Shadow}} || 3% chance per hit to cast {{AbilityLink|Void Bolt}} || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Looming Void}} || 3% chance per hit to cast {{AbilityLink|Theft of Life}} || Sold by [[Shantee Swingblade]] in [[Port Azure]] or [[Rasterle Raris]] in [[Ripper's Keep]]
+|-
+| {{ItemLink|End of Life}} || 3% chance per hit to cast {{AbilityLink|Void Surge}} || [[#Rare drops|Goliath, Gruhglor or Gloopa]]
+|-
+| {{ItemLink|Evacuate Soul}} || 3% chance per hit to cast {{AbilityLink|Soul Tap}} || [[Eldoth Molorai]] (94%) in [[Azynthi's Garden]]
+|}
+=== Stormcaller ===
+Stormcallers can also use {{ItemLink|Ripcurrent}}, the strongest [[#Windblade|Windblade aura]].
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Rolling Clouds}} || +2 Agility, +2 magic, elemental and poison resistance || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Falling Rain}} || +8 Agility, +4 magic, elemental and poison resistance, +1 movement speed || Sold by [[Elizabeth DeWitt]] in [[Port Azure]] or [[Cara L'roft]] in [[Ripper's Keep]]
+|-
+| {{ItemLink|Distant Thunder}} || +16 Agility, +6 magic, elemental and poison resistance, +1 movement speed || [[#Rare drops|Goliath, Gruhglor or Gloopa]]<br>[[Cinder]] (20%) in [[Rockshade Hold]]
+|-
+| {{ItemLink|Lightning Strike}} || +22 Agility, +8 Strength and Intelligence, +10 magic, elemental and poison resistance, +2 movement speed || [[Apparition of Vitheo]] (20.5%) in [[Vitheo's Rest]]
+|}
+=== Windblade ===
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Scent of the Sea}} || +2 Dexterity and Agility, 3% haste || [[#First auras|Amanda Rostley or Alexandria Fadden]]
+|-
+| {{ItemLink|Force of the Sea}} || +6 Dexterity and Agility, 6% haste || Sold by [[Pierson Windwash]] in [[Port Azure]] or [[Alexandra Jules]] in [[Ripper's Keep]]
+|-
+| {{ItemLink|Freedom of the Sky}} || +12 Dexterity and Agility, 9% haste, +4 magic resistance || [[#Rare drops|Goliath, Gruhglor or Gloopa]]
+|-
+| {{ItemLink|Whispers of Wind}} || +20 Dexterity and Agility, 12% haste, +8 magic resistance || [[Ripples]] (50%) in [[Abyssal Lake]]
+|-
+| {{ItemLink|Ripcurrent}} || +40 Dexterity and Agility, 16% haste, +15 magic resistance, +7 elemental, poison and void resistance || [[Vithean Chest]] after round 8 (36.4%) in [[Vitheo's Plane of Valor]]
+|}
+== Auras for every class ==
+Every class can use these, except that {{ItemLink|Gift of Azynthi}} is not for Paladins and Reavers.
+{| class="wikitable"
+! Aura !! Everyone in the party gets !! Where to get it
+|-
+| {{ItemLink|Amber's Gift}} || 3% lifesteal || [[Beady]] (25%), [[Nipper Lashfist]] (4.4%), [[Nipper Manatooth]] (4.4%) in [[Rottenfoot]]
+|-
+| {{ItemLink|Spirit of the Steed}} || +5 Strength, +50 health, +3 movement speed || [[Blazefiend]] (25%) in [[Braxonian Desert]]
+|-
+| {{ItemLink|Corruption of Sivakaya}} || A shield for 20 damage that keeps coming back || Quest {{QuestLink|Sivakayan Ore for Tipp}} in [[Port Azure]]
+|-
+| {{ItemLink|Aged Prism}} || +8 to all resistances || [[Plunkey]] (33.3%) in [[Rottenfoot]]
+|-
+| {{ItemLink|Chunk of Living Stone}} || +8 Endurance, +100 health, +100 armor, +10 elemental resistance || [[Cinder]] (20%) in [[Rockshade Hold]]
+|-
+| {{ItemLink|Wisp's Presence}} || 5% haste, 2% lifesteal, +1 to attack rolls || Quest {{QuestLink|Ritual Components}} in [[Loomingwood Forest]]
+|-
+| {{ItemLink|Hallows Eve}} || 8% haste, +4 [[Resonance]], +1 movement speed || [[Mephallo]] (33.3%) in [[Shivering Step]]
+|-
+| {{ItemLink|Gem of Echoes}} || +5 [[Resonance]] || [[Granitus]] (20%) in [[Windwashed Pass]]
+|-
+| {{ItemLink|Sage's Trinket}} || +100 mana regeneration || [[Volcanic Giant]] (25%) in [[Rockshade Hold]]
+|-
+| {{ItemLink|Ancient Presence}} || +10 to every attribute, +500 health, 40 damage to enemies that hit you || [[Treasure Hunting]] at level 30 or higher
+|-
+| {{ItemLink|Gift of Azynthi}} || +20 Wisdom and Charisma, 4% lifesteal || [[Oracle Tretha]] (33.3%) in [[Azynthi's Garden]]
+|-
+| {{ItemLink|Ethereal Shell}} || +50 armor, +15 to all resistances || [[Xjeris]] (68.9%) in [[Plane of the Willow]]
+|-
+| {{ItemLink|Planetary Shard}} || +1 to attack rolls, +2 [[Resonance]], 10% chance to survive a deadly hit || [[Khorso, Soluna's Advisor|Khorso]] (70%) in [[Soluna's Celestial Plane]]
+|-
+| {{ItemLink|Primal Ice Shard}} || +45 Intelligence, +3 [[Resonance]], +150 mana regeneration || [[Warder of Ice]] (69.7%) in [[Brax's Plane of Elements]]
+|-
+| {{ItemLink|End Times}} || 3% chance per hit to cast {{AbilityLink|Tenebris}} || [[Solunarian Chest]] (40.4%) in [[Soluna's Celestial Plane]]
+|}
+<div class="er-next">'''See also:''' [[Status Effects]], [[Haste]], [[Charms]], [[Simulated Players]]</div>
+[[Category:Auras]]
