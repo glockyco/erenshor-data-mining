@@ -286,6 +286,13 @@ class PublishPlan:
     def counts(self) -> dict[str, int]:
         return {verdict: sum(item.verdict == verdict for item in self.titles) for verdict in VERDICTS}
 
+    def only(self, titles: Collection[str]) -> PublishPlan:
+        """The same plan limited to these file titles, which deletes no orphans."""
+        unknown = set(titles) - {item.title for item in self.titles}
+        if unknown:
+            raise ValueError(f"The catalog has no {', '.join(sorted(unknown))}.")
+        return PublishPlan(tuple(item for item in self.titles if item.title in titles), (), self.unused)
+
     @property
     def needs_administrator(self) -> bool:
         """Whether a run of the plan moves or deletes files, which the administrator account does."""

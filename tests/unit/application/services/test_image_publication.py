@@ -409,6 +409,22 @@ def test_the_bots_orphans_go_with_their_redirects_and_the_operators_unused_files
     assert {"File:Charms.png", "File:Raids.png", "File:An Editors Screenshot.png"} <= set(wiki.files)
 
 
+def test_a_run_limited_to_a_title_writes_nothing_else_and_deletes_no_orphans(setup: Any) -> None:
+    pictures, wiki, cache, tmp_path = setup
+    pictures.add(SCROLL, "File:Wanted.png")
+    pictures.add(_png((1, 2, 3, 255)), "File:Not approved.png")
+    wiki.put_file("File:Old map.png", OLD, user=BOT)
+    catalog = pictures.build()
+    whole = _plan(catalog, wiki, cache)
+    assert [orphan.title for orphan in whole.orphans] == ["File:Old map.png"]
+
+    execute(whole.only({"File:Wanted.png"}), catalog, wiki, wiki, RunRecord(tmp_path / "run"), summary="Publish")
+
+    assert set(wiki.listing().files) == {"File:Old map.png", "File:Wanted.png"}
+    with pytest.raises(ValueError, match="Misspelled"):
+        whole.only({"File:Misspelled.png"})
+
+
 def test_an_orphan_that_a_page_starts_to_show_before_the_run_stays(setup: Any) -> None:
     pictures, wiki, cache, tmp_path = setup
     pictures.add(_png((1, 1, 1, 255)), "File:Spell Scroll Aetherstorm.png")

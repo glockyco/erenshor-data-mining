@@ -651,9 +651,9 @@ def publish(
         str | None,
         typer.Option("--revert", help="Undo the publish run with this stamp"),
     ] = None,
-    revert_titles: Annotated[
+    titles: Annotated[
         list[str] | None,
-        typer.Option("--title", help="With --revert, undo only the writes of this file title; repeat for more"),
+        typer.Option("--title", help="Publish, or undo with --revert, only this file title; repeat for more"),
     ] = None,
 ) -> None:
     """Publish the picture catalog and the approved article pictures to the wiki, one file per picture.
@@ -675,11 +675,13 @@ def publish(
     and refuses recovery when endpoint, account, parent, source or model proof
     is missing. Resume an interrupted revert with the original publication
     stamp. Keep its recovery records so completed page restorations can be
-    attributed without replaying them.
+    attributed without replaying them. With --title, a run writes only the
+    named titles and deletes no orphans.
 
     Examples:
         erenshor --dry-run images publish
         erenshor images publish
+        erenshor images publish --title "File:Treasure Hunting chest.png"
         erenshor images publish --revert 20261006T200000Z
         erenshor images publish --revert 20261012T170701Z --title "File:Shrine of Blessings screenshot.png"
     """
@@ -704,12 +706,12 @@ def publish(
 
     if revert_stamp is not None:
         reverted = RunRecord.load(publish_dir / revert_stamp)
-        if revert_titles:
-            unknown = set(revert_titles) - {str(entry["title"]) for entry in reverted.entries}
+        if titles:
+            unknown = set(titles) - {str(entry["title"]) for entry in reverted.entries}
             if unknown:
                 console.print(f"[red]The run {revert_stamp} wrote no {', '.join(sorted(unknown))}.[/red]")
                 raise typer.Exit(1)
-        selected = [entry for entry in reverted.entries if not revert_titles or entry["title"] in revert_titles]
+        selected = [entry for entry in reverted.entries if not titles or entry["title"] in titles]
         done = [entry for entry in selected if entry.get("done")]
         pending = [entry for entry in reverted.entries if entry.get("pending_mutation")]
         if not done and not pending:
@@ -733,7 +735,7 @@ def publish(
                 record,
                 owners,
                 summary=f"Revert the picture publication of {revert_stamp}",
-                titles=revert_titles or None,
+                titles=titles or None,
             )
         _print_record(console, record)
         return
@@ -753,6 +755,12 @@ def publish(
         live = LiveWiki({file.title: file for file in files}, file_pages.redirects, file_pages.pages, file_pages.empty)
         pictures = LivePictureCache(reader.download, publish_dir / "live")
         plan = plan_publication(catalog, live, bot, owners, pictures, is_used=reader.is_file_used)
+        if titles:
+            try:
+                plan = plan.only(titles)
+            except ValueError as error:
+                console.print(f"[red]{error}[/red]")
+                raise typer.Exit(1) from error
         sheets = write_contact_sheets(plan, catalog, live, pictures, run_dir)
         pictures.save()
     (run_dir / "plan.json").write_text(json.dumps(plan.to_json(), indent=2, ensure_ascii=False) + "\n")
