@@ -59,18 +59,24 @@ internal static class StageTreasure
         pile.SetActive(false);
     }
 
-    /// <summary>Strike the chest once, and stand the guardians that appear in an arc behind it.</summary>
-    public static IEnumerator CallGuardians(float distance)
+    /// <summary>
+    /// Strike the chest once, and stand the guardians that appear in an arc behind it. The game picks
+    /// them at random. Names replace its choice, also while a wave already stands there.
+    /// </summary>
+    public static IEnumerator CallGuardians(string[] names, float distance)
     {
         var chest = Object.FindObjectOfType<TreasureChestEvent>()
             ?? throw new StageException("No chest is here.");
         var player = GameData.PlayerControl;
-        chest.SpawnGuardians(GameData.PlayerStats.Level);
+        if (chest.LiveGuardians.Count == 0)
+            chest.SpawnGuardians(GameData.PlayerStats.Level);
         yield return StageCharacter.Until(
             () => chest.LiveGuardians.Count > 0,
             15f,
             "the guardians of the chest"
         );
+        if (names.Length > 0)
+            Replace(chest, names);
         // Each creature prepares itself in its first frames.
         yield return null;
         yield return null;
@@ -91,5 +97,22 @@ internal static class StageTreasure
         }
         GameData.Autoattacking = false;
         yield return new WaitForSecondsRealtime(1f);
+    }
+
+    private static void Replace(TreasureChestEvent chest, string[] names)
+    {
+        var kinds = names
+            .Select(name =>
+                chest.Guardians.FirstOrDefault(g => g.GetComponent<NPC>().NPCName == name)
+                ?? throw new StageException($"The chest has no guardian called {name}.")
+            )
+            .ToList();
+        foreach (var guardian in chest.LiveGuardians.Where(g => g != null))
+            Object.Destroy(guardian);
+        chest.LiveGuardians = kinds
+            .Select(kind =>
+                Object.Instantiate(kind, chest.transform.position, chest.transform.rotation)
+            )
+            .ToList();
     }
 }

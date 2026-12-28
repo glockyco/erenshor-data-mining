@@ -69,7 +69,7 @@ _STEP_KEYS: dict[str, set[str]] = {
     "summon": {"spell", "forward", "side"},
     "treasure": {"at"},
     "dig": set(),
-    "guardians": {"distance"},
+    "guardians": {"items", "distance"},
     "close": set(),
     "light": {"hour", "sun_angle"},
     "wait": {"seconds"},

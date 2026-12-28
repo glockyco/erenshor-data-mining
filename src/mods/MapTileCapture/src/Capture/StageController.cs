@@ -283,7 +283,7 @@ internal sealed class StageController(
                 yield return new WaitForSecondsRealtime(4f);
                 break;
             case "guardians":
-                yield return StageTreasure.CallGuardians(step.Distance);
+                yield return StageTreasure.CallGuardians(step.Items, step.Distance);
                 break;
             case "close":
                 StageWindows.CloseAll();
