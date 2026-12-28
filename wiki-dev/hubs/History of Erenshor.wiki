@@ -1,126 +1,132 @@
 {{spoiler}}
 {{tocright}}
-'''{{PAGENAME}}''' is a compilation of the game's lore in chronological order, based on the books and dialogue in the game. The main sources are {{ItemLink|Godless Amarion}}, {{ItemLink|Wardens of the North}}, {{ItemLink|The Fall of Rockshade Hold}} and {{ItemLink|The Birth of Port Azure}}. For all books and letters, see [[Lore]].
+'''{{PAGENAME}}''' tells the game's lore in chronological order, based on the books and dialogue in the game. The main sources are {{ItemLink|Godless Amarion}}, {{ItemLink|Wardens of the North}}, {{ItemLink|The Fall of Rockshade Hold}} and {{ItemLink|The Birth of Port Azure}}. For a short version and all other books and letters, see [[Lore]].
 
 ==Birth of Erenshor==
 [[File:StatueofVitheo.png|thumb|left|200px|The statue of Vitheo as seen on [[Stowaway's Step]]]]
 <div style="margin-left:220px;">
-In the beginning, the lovers [[Sivakaya|Siva]] and [[Brax]] gave birth to the world of [[Amarion]], upon which they created many lands including [[Merosavilla]] and [[Erenshor (Continent)|Erenshor]] - all of which they personally designed together.
+In the beginning, two gods, the lovers [[Sivakaya]] and [[Brax]], created the world of Amarion with its many lands, including [[Merosavilla]] and [[Erenshor (Continent)|Erenshor]]. Old texts also call Sivakaya by the short name Siva.
 
 
-As they created the world, they banished a great darkness beneath the surface of the world - allowing the peoples they invited to settle upon the land and flourish.
+As they created the world, they buried a great darkness beneath its surface, so that the peoples they invited could settle upon the land and flourish.
 
 
-In order to protect their new world, Siva created [[Vitheo]], a demigod warrior imbued with the power of Water and Air. An oath was sworn to Siva upon his creation, to forever protect the land in her name.
+In order to protect the new world, Sivakaya created [[Vitheo]], a warrior with the power of water and the speed of air. Vitheo swore an oath to Sivakaya on the altar on which she had made him.
 
 
-Brax was more concerned with the sustenance and well-being of the land and created [[Fernalla]], a demigoddess in the image of Siva. Her abundance of life and fertility allowed the world to prosper.
+Brax gave the world food and life. He created [[Fernalla]], a demigoddess in the image of Sivakaya, whose fertility made the land prosper. Vitheo and Fernalla are known as the children of Sivakaya and Brax.
 </div>
 
 <br clear="all" />
+==The Wardens of the North==
+The lands far to the north were thought to be empty. {{ItemLink|Wardens of the North}}, written by a [[Reaver]], tells a different story. In the north, the border between the world and the Void is thin, and darkness comes through. Sivakaya secretly led a group of people there and asked them to stand guard.
+
+
+Over generations, these people learned to live beside the Void and to draw strength from it. They took only what the Void offered and never asked for more. They became the Reavers, the guardians of the darkness.
+
 ==Siva-Braxon School of Magic==
 [[File:Siva-Brax School.png|thumb|right|200px|The ruins of the Siva-Braxon school as they are seen today, with the statues of Sivakaya and Brax still towering over it]]
-Later, Siva and Brax eventually set on Erenshor and opened a school of magic to share their knowledge and power with the peoples of the world by training the first [[Arcanist|Arcanists]].
+Sivakaya and Brax opened a school on [[The Duskenlight Coast]], where they gave magic freely to the world. In her lessons, Sivakaya warned her students to stay away from the north.
 
 
-After a time, a magical prodigy called [[Azynthi]] began to learn at the school. Siva herself recognized his incredible raw power and talent and was drawn to it. He quickly became her star pupil and the two became close friends.
+One of the students was [[Azynthi]]. Sivakaya saw his extraordinary talent from the first moment, and he became her star pupil.
 
 ==Azynthi's Journey==
 
-Upon completing his training, Azynthi sought even more knowledge of the world and set off to explore Northern Erenshor, beyond the Twin Soldiers. Whilst Siva and Brax were concerned as this land had been relatively untouched since they had bound the darkness beneath the surface there, they believed he would be capable to handle any dangers he encountered during his studies.
+Upon completing his training, Azynthi wanted to learn more and set off to explore northern Erenshor, beyond the Twin Soldiers. Sivakaya and Brax knew that this land was dangerous, but they let Azynthi go.
 
 
-However... upon his return from these lands, he had completely changed. The spark of magic no longer glowed in his eyes, and he began to secude himself from society - retreating to an island east of Braxonia which would later be known as [[Azynthi's Garden]].
-
-==The Reavers of the North==
-The Reavers tell of this journey in {{ItemLink|Wardens of the North}}. Long before, Sivakaya had led some of their ancestors to the far north, where the border to the Void was thin, and asked them to guard it. Over generations, they learned to live with the darkness and to take only what it offered.
+Little is written about this journey. When Azynthi returned, he had completely changed. He was quiet and pensive, and the spark of magic no longer glowed in his eyes. He withdrew from society to an island east of Braxonia, which is now known as [[Azynthi's Garden]].
 
 
-Then a sorcerer came who claimed to have Sivakaya's blessing and asked them to teach him. The Void gave its power too slowly for him, so he took it. He stepped through a door that never opened again, and what remained of him was "twisted and wrong". The Reavers failed to stop him, and he left. The text doesn't name him, but his story matches Azynthi's.
+The Reaver in {{ItemLink|Wardens of the North}} tells of a sorcerer from the southern schools who came to the Reavers and claimed to have Sivakaya's blessing. The Reavers taught him. The Void gave its power too slowly for this sorcerer, so he took it by force. One night, he "stepped through a door that would never open again", and his insides became "twisted and wrong". The Reavers knew that they had to destroy the sorcerer, but he was too strong for them and left. The book doesn't name him, but the story fits Azynthi's journey.
 
-==The Corruption of Siva==
+==The Corruption of Sivakaya==
 [[File:BraxonianMonolith.png|thumb|left|200px|The blighted monolith as it appears today]]
 <div style="margin-left:220px;">
-Siva began to experience painful visions of darkness and death spreading throughout Erenshor. She decided to reach out to Azynthi to seek his counsel on the matter. She was shocked to find a shell of the man she once knew. Speaking only in whispers, he began sharing knowledge with her that was unknown even to the gods themselves.
+Sivakaya had a vision of great pain descending upon Erenshor and asked Azynthi for advice. In hushed tones, Azynthi told Sivakaya secrets that even she, a goddess, had not known.
 
 
-He revealed to her that he had met something on his journey that had granted him an immense power - one which he could share with her, promising that this would give her the means to defeat any threats that might come for the people of Erenshor.
+Azynthi said that he had met something in the north that would never show itself to Sivakaya. It had given him a new power, which he could share with her, so that she could protect her people.
 
 
-He warned her of a dark entity: a creeping horror, composed of secret sorrows, despair and suffering, and a dark horde of devil-like creatures that followed it. He used this threat to convince the goddess that even she could not stand against this threat without the power he was offering.
+Azynthi also warned Sivakaya of a creeping horror in the north, a blight of sorrow and despair with hordes of devil-like creatures. He claimed that even a goddess could not stand against this horror alone.
 
 
-Brax tried to guide Siva away from this path, attempting to make her see that Azynthi was no longer the person she used to know and was being controlled by dark forces. She thanked him for his advice, but secretly began preparing for a forbidden ritual of power with Azynthi anyway.
+Brax saw a darkness in Azynthi and tried to stop Sivakaya from accepting the offer. Sivakaya promised Brax that she would refuse, but in the end, she broke her word.
 
 
-This dark ritual was carried out by the pair in the outskirts of [[Fallen Braxonia|Braxonia]]. Siva was filled with darkness and her compassionate soul was crushed under the weight of the evil inside her until it was barely a flicker. Azynthi left this darkness within her and took her essence and power for himself, leaving her a creeping husk, stripped of her once radiant glow. Following this, [[Sivakaya]] disappeared for decades with few knowing of her sad fate save her most devout followers.
+Azynthi and Sivakaya held the ritual in secret on the outskirts of [[Fallen Braxonia|Braxonia]], the city of Brax. Azynthi took Sivakaya's essence and power for himself and left the darkness in her. Sivakaya was now a creeping husk, stripped of her once radiant glow. She vanished for decades with many of her followers.
 </div>
 
 
-The sheer energy of this ritual brought into being a shadowy monolith - a physical manifestation of the corruption that had been wrought this day. It emanated evil and began to spread a blight of darkness upon the lands, causing all creatures touched by it to lose all control and become incoherent and violent. Citizens either fled or were overtaken by the incurable urge to destroy everything around them.
+The energy of the ritual raised a black monolith, also called the spire. The monolith leaked a blight over the land that made animals and people mad and violent. Many citizens of Braxonia fled. Those who stayed lost their minds and wanted only to destroy.
 
 ==The Sacrifice of Braxonia==
 [[File:SivaCorrupt.png|thumb|right|200px|A statue of Sivakaya in her corrupted form]]
 
-When Sivakaya and her followers returned from hiding, they were no longer recognizable. They had become twisted and demonic. Sivakaya had become an unholy winged agent of death, and no semblance of her original form remained. Several factions emerged - those embracing their warped forms - and began to create places of worship for their dark goddess. Others armed themselves and began to prepare for war, believing that this was all part of her plan. Despite their corruption, they perceived themselves as heroes returning to face the darkness she had foreseen, and began to wander the lands destroying everything in their path to cleanse it of this perceived threat.
+When Sivakaya and her followers returned, they were twisted and demonic. Some of the followers worshipped Sivakaya in dark churches. Others put on black armor and roamed the land. They searched for threats to destroy, because they still wanted to prepare for the horror that Sivakaya had foreseen.
 
 
-Brax was distraught at all that had happened, and despaired at his lover's new form and identity. In order to stop the blighted monolith from spreading any further corruption, he tore down the very mountains and buried all of Braxonia in the ashes - forming a vast [[Braxonian Desert|Desert]] - and saving all of Erenshor in the process.
+Brax despaired at the sight of Sivakaya and was enraged at Azynthi. To stop the blight from spreading, Brax burned the land around the monolith into a vast [[Braxonian Desert|desert]]. This buried Braxonia and its people beneath the sands, but it saved the rest of Erenshor.
 
 ==The Founding of the Wisp==
-Not all of Sivakaya's followers were present for the fall of their goddess, and those who had remained loyal to her original teachings were shocked by her new form and total lack of empathy.
+Some of Sivakaya's followers saw her new form as a tragedy. Led by Eldrin Shadowmire, they left Sivakaya and retreated into the [[Loomingwood Forest]]. They called themselves [[The Agents of The Wisp|The Wisp]] and began to search for a way to restore Sivakaya to her former self.
 
 
-Led by Eldrin Shadowmire, these followers retreated from her and formed a group called [[The Agents of The Wisp|The Wisp]] and dedicated themselves to finding ways to restore Sivakaya to her former self.
-
-
-Brax gave Eldrin a magical artifact - the [[Nighthollow Candle]] - lit by his own flame. He told the Wisp that its light would show them past memories of Sivakaya, and urged them to find a way to reverse her corruption.
+Brax gave Eldrin the [[Nighthollow Candle]], lit by Brax's own flame. Brax told the Wisp that the candle would show them past memories of Sivakaya, and urged them to find a way to reverse her corruption.
 <br clear="all" />
 ==The War of the Gods==
 
-A great war began between the followers of Brax and the corrupted followers of Sivakaya. Vitheo and Fernalla rushed to their father's side and joined the efforts to subdue their bloodthirsty mother before she brought death upon the entire land.
+A war began between the followers of Brax and the corrupted Sivakayans. Vitheo and Fernalla turned against their mother and fought beside Brax.
 
 
-After many years, the Braxonian forces were victorious and repelled Sivakaya back to the north, beyond the Twin Soldiers. But the price was high for Brax: both his children fell through treachery or battle and, whilst this granted them true godhood, he mourned for their loss. He would never again be able to embrace his children for the rest of eternity.
+After years of war, Brax's side won and drove Sivakaya to the north. But the price was high for Brax. Fernalla and Vitheo both fell, "through battle or treachery", as {{ItemLink|Godless Amarion}} puts it. Both rose to become gods, as heroes who die sometimes do.
+
+
+The memories you find in [[Vitheo's Rest]] tell how Vitheo died. Sivakaya's darkness had taken hold of the dying Fernalla, and Fernalla wanted to spare her brother this fate. She asked [[Elwio the Traitor|Elwio]], who fought for Vitheo, to kill Vitheo if he was about to fall to Sivakaya, and to tell nobody why. Elwio did what she asked and has been hated as a traitor ever since.
 
 ==Godless Amarion==
 
-Brax was irreparably scarred by the loss of all of his loved ones. The world of Amarion had taken everything from him. All the light of the land was so dulled he could barely perceive it. Sivakaya and her followers were husks of their former selves, and all of his people lay buried beneath the sands.
-
-
-He couldn't take it any more - so he turned away, abandoning the now godless land to its fate.
+Brax mourned his children. Sivakaya had become darkness itself, her followers were ruined by her curse, and the people of Braxonia lay buried beneath the sands. Brax could not bear to watch the world crumble any longer. He turned away and left Amarion to its fate.
 
 ==The Arrival of Soluna and the Fall of Rockshade Hold==
 [[File:StatueofSoluna.png|thumb|left|200px|The statue of Soluna, as it appears in Soluna's Landing]]
 <div style="margin-left:220px;">
-Nearly five centuries after the sorcerer had left the Reavers, the goddess [[Soluna]] arrived upon Erenshor in [[Soluna's Landing]]. The Reavers went to see what had happened. According to {{ItemLink|Wardens of the North}}, she tore the Void out of them and bound them to her own power, and those she claimed became the first [[Paladin|Paladins]]. [[Raval, The First Paladin|Raval]] says the same: he was not a Paladin before, and she "forged" him into one of her children.
+Nearly five centuries after the sorcerer's visit to the Reavers, the goddess [[Soluna]] came down from the stars. She landed in the north, at the place now called [[Soluna's Landing]].
 
 
-She left when [[Astra]] came after her. The two fought until Soluna withdrew, and Astra scattered herself into stardust along the edge of the crater. The Reavers who had refused Soluna stayed trapped there.
+The Reavers went to see what had happened and met Soluna. According to {{ItemLink|Wardens of the North}}, Soluna tore the Void out of the Reavers and bound them to her own power against their will. Many fled into the mountains. Those who followed Soluna's call became the first [[Paladin|Paladins]]. One of them, [[Raval, The First Paladin|Raval]], says that Soluna "forged" him into one of her children.
 
 
-The arrival of Soluna had another unintended consequence - an immense storm of magical debris was flung into the skies which fell upon [[Rockshade Hold]].
+Soluna tells it differently after you defeat her in [[Soluna's Celestial Plane]]. She sensed the corruption of the Void in the Reavers and wanted to cleanse them of it, but they saw her gift as a threat.
 
 
-This place, once a home to scholars dedicated to the study of the gods, was thrown into complete disarray. The inhabitants were instantly pelted with deadly amounts of concentrated magic. The lucky ones died instantly, but those that did not were cursed.
+Then [[Astra, Rogue of the Stars|Astra]], a beast from the stars that was hunting Soluna, arrived. The two fought until Soluna fled. Astra was broken too, and scattered herself into stardust along the edge of the crater that Soluna's landing had left. Everyone who tried to leave the place was consumed by Astra, so the Reavers and first Paladins there were trapped. [[Apostalo Ostagla]], one of the first Paladins, says that he escaped.
 
 
-Not only did they start turning into unaging abominations of living stone, the endless pain and rage of their situation began to eat at their intelligence and morality. A great flame elemental, [[Pyroclast]], came into being from the magical onslaught and enslaved them.
+Soluna's landing had also thrown a storm of rock and magic into the sky, which fell upon [[Rockshade Hold]].
 
 
-Upon their new master's orders, these cursed souls began to jealously attack all living creatures on sight, spreading the unending rage and pain that they felt. Only small hints of remorse flowed through them after these acts which in turn granted them a brief respite and return them to sanity, only to lose all hope once more.
+Rockshade Hold was the home of scholars who recorded the history of Erenshor and of the bond between Brax and Sivakaya. Some of the scholars died in fiery chasms. The others slowly turned to living stone and could no longer die.
 
 
-[[Wishlan the Savior]] and a few others escaped. They traveled east to seek the aid of Azynthi, only to be met with silence, much like the gods that had seemingly abandoned them. In {{ItemLink|The Fall of Rockshade Hold}}, only one of them was sent.
+The magic also created a giant of flame, [[Pyroclast]], who made the stonemen his servants. Pyroclast demanded flesh as fuel, so the stonemen began to hunt the living. In {{ItemLink|Old Journal Pg. 4}}, a stoneman writes that only killing still eases his rage.
+
+
+The stonemen's last hope was Azynthi. [[Wishlan the Savior]], who had been turned to stone as well, went east to ask for Azynthi's help. Wishlan says that he and others called for Azynthi at the spire and got no answer. In {{ItemLink|The Fall of Rockshade Hold}}, only one stoneman was sent.
 </div>
 <br clear="all" />
 
 ==The Birth of Port Azure==
 [[File:PortAzure.png|thumb|right|250px|The castle of Port Azure]]
-The Solunarian [[Paladin|Paladins]] arrived in Erenshor, found Soluna's Landing and declared the continent a holy land. They brought in Fernallan, Braxonian and Vithean settlers, mostly from Merosavilla, many of whom believed that the gods themselves had once touched this land. Construction of Port Azure began in the year 1552 and was completed in 1700.
+Later, Solunarian [[Paladin|Paladins]] came to Erenshor, and its scattered settlements began to work toward a common capital. When the Paladins discovered Soluna's Landing, they declared Erenshor a holy land. They brought in Fernallan, Braxonian and Vithean settlers, mostly from Merosavilla. Many of the settlers believed that the gods themselves had once touched this land. Construction of Port Azure began in the year 1552 and was completed in 1700.
 
 
 During construction, a section of the castle collapsed. Rumors say that Sivakayan agents had been imprisoned there, though {{ItemLink|The Birth of Port Azure}} finds no evidence for it. The remains can be found in the [[Lost Cellar]].
 
 
-The government of Merosavilla currently controls the city and have instructed [[The Azure Guard]] to enforce their laws with an iron fist. Pirates, brigands and others they consider a threat are expelled or sentenced to death. With the return of [[The Children of Sivakaya|the Sivakayans]], the city has closed its ports.
+The government of Merosavilla paid for much of the city and now controls it. It set up [[The Azure Guard]], which enforces the law strictly. Pirates, brigands and others whom the guard considers a threat are expelled or sentenced to death.
+
+
+Today, [[The Children of Sivakaya|the Sivakayans]] are back. The village of Goodsoil was burned down, and many blame the Sivakayans. Port Azure has pulled its soldiers back behind its walls, and the ports of Erenshor are closed.

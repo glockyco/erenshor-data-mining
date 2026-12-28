@@ -202,6 +202,7 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Take lore from books, item texts, dialogue and scenes in the current game data. Read every text that names the subject before you write.
 - Link who says something or where it is written, in the sentence that uses it. When texts disagree, tell both sides. Leave out theories.
 - Fold endings of quests and raids.
+- Use names instead of "he", "she" or "it" when a paragraph has more than one person, and say who someone is where the name first appears. Readers lose track of the story otherwise. Test a new story text with `skill://persona-trials` before the review.
 - Keep the full text of a book or letter on its item page, and don't copy long passages elsewhere.
 
 ## Interface gadgets and dependent pages
