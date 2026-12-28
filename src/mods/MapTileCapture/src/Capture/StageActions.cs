@@ -73,14 +73,16 @@ internal static class StageActions
             place = ground.point + Vector3.up * 0.1f;
         else
             throw new StageException("There is no ground to stand on there.");
+        Place(place, Quaternion.LookRotation(-out_) * Quaternion.Euler(0, step.Turn, 0));
+    }
+
+    public static void Place(Vector3 position, Quaternion rotation)
+    {
         var player = GameData.PlayerControl;
         // The character controller undoes a move of an enabled player.
         var body = player.GetComponent<CharacterController>();
         body.enabled = false;
-        player.transform.SetPositionAndRotation(
-            place,
-            Quaternion.LookRotation(-out_) * Quaternion.Euler(0, step.Turn, 0)
-        );
+        player.transform.SetPositionAndRotation(position, rotation);
         body.enabled = true;
     }
 

@@ -37,6 +37,7 @@ public sealed class CaptureStageTests
     [InlineData("""{"do":"give","who":"Controller Wendyl"}""", "Step 1: give names an item.")]
     [InlineData("""{"do":"portals"}""", "Step 1: portals names 1 to 4 runes of the planes.")]
     [InlineData("""{"do":"stand"}""", "Step 1: stand needs three coordinates.")]
+    [InlineData("""{"do":"fish"}""", "Step 1: fish needs three coordinates.")]
     [InlineData(
         """{"do":"picture","outputPath":"a.jpg"}""",
         "Step 1: a picture needs a .png path."

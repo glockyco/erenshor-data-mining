@@ -285,6 +285,11 @@ internal sealed class StageController(
             case "guardians":
                 yield return StageTreasure.CallGuardians(step.Items, step.Distance);
                 break;
+            case "fish":
+                StageFishing.StandAtShore(Landscape.Point(step.At!), step.Bearing);
+                yield return new WaitForSecondsRealtime(1f);
+                yield return StageFishing.Cast();
+                break;
             case "close":
                 StageWindows.CloseAll();
                 yield return new WaitForSecondsRealtime(0.3f);

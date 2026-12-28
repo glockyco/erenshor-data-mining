@@ -199,6 +199,7 @@ public sealed class StageStep
         ["dig"] = _ => null,
         ["guardians"] = s =>
             s.Distance is >= 1 and <= 10 ? null : "guardians stand 1 to 10 metres from the chest.",
+        ["fish"] = s => Point(s.At, "fish"),
         ["close"] = _ => null,
         ["light"] = s => s.Hour is >= 0 and <= 23 ? null : "light needs an hour from 0 to 23.",
         ["wait"] = s => s.Seconds is > 0 and <= 60 ? null : "wait takes up to 60 seconds.",
