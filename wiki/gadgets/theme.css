@@ -24,7 +24,6 @@
   --er-say: #16ec00;
   --er-danger: #ff8a7a;
   --er-serif: var(--wiki-heading-font-family);
-  --er-small: 0.88em;
   --er-title: 1.2em;
   --er-gap: 1.1em;
 }
@@ -310,7 +309,6 @@
   align-items: start;
   padding: 0.3em 0;
   border-top: 1px solid var(--er-rule-soft);
-  font-size: 0.92em;
   line-height: 1.4;
 }
 
@@ -348,7 +346,6 @@
 
 .er-sub {
   color: var(--er-soft);
-  font-size: var(--er-small);
 }
 
 .er-entry-head > .er-sub {
@@ -358,7 +355,6 @@
 
 .er-action {
   margin-left: auto;
-  font-size: var(--er-small);
   white-space: nowrap;
 }
 
@@ -382,7 +378,6 @@
   gap: 0.6em;
   padding: 0.34em 0;
   border-top: 1px solid var(--er-rule-soft);
-  font-size: 0.95em;
   line-height: 1.45;
 }
 
@@ -411,7 +406,6 @@
 
 .er-tile p {
   margin: 0.25em 0 0;
-  font-size: 0.95em;
   line-height: 1.45;
 }
 
@@ -440,7 +434,7 @@
   border: 1px solid var(--er-rule);
   border-radius: 3px;
   color: var(--wiki-content-link-color);
-  font: normal var(--er-small) / 1.5 sans-serif;
+  font: normal 1em / 1.5 sans-serif;
   white-space: nowrap;
 }
 
@@ -465,7 +459,8 @@
   display: block;
   margin-top: 0.15em;
   color: var(--er-soft);
-  font: normal 0.8em / 1.5 sans-serif;
+  /* The size of the page, inside a quote that is a little larger. */
+  font: normal calc(1em / 1.08) / 1.5 sans-serif;
 }
 
 /* The link bar under the title: back to the list, the sections, the map. */
@@ -478,7 +473,6 @@
   margin: 0 0 1.15em;
   padding: 0.35em 0 0.75em;
   border-bottom: 1px solid var(--er-rule);
-  font-size: 0.94em;
   font-weight: bold;
 }
 
@@ -493,6 +487,12 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr));
   gap: 0.15em 1.2em;
   margin: 0.7em 0 1.5em;
+}
+
+/* Two or three lines beside each picture need more room than a name. */
+.er-finder--texts {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21em), 1fr));
+  gap: 0.15em 2em;
 }
 
 .er-find {
@@ -544,44 +544,44 @@
 
 .er-find small {
   display: block;
+  font-size: 1em;
   color: var(--er-soft);
 }
 
-/* Waters: what bites in each, as small tables beside each other. ------------- */
+/* Waters: a picture of the shore, and below it what bites there. -------------- */
 
+/* At most three beside each other, so that the chances stay easy to read. */
 .er-waters {
-  columns: 19em;
-  column-gap: 1.8em;
-  margin: 0.9em 0 1.5em;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(21em, 30%)), 1fr));
+  gap: 2.4em 2.2em;
+  margin: 1.2em 0 2em;
 }
 
-.er-water {
-  break-inside: avoid;
-  padding-bottom: 1.5em;
+.er-water .er-entry-head {
+  margin-top: 0.6em;
 }
 
 .er-water table {
   width: 100%;
   margin: 0.3em 0 0;
   border-collapse: collapse;
-  font-size: 0.95em;
   line-height: 1.4;
 }
 
 .er-water th {
   color: var(--er-soft);
-  font-size: 0.9em;
   font-weight: normal;
   text-align: left;
 }
 
 .er-water :is(th, td) {
-  padding: 0.25em 0;
+  padding: 0.35em 0;
   border-bottom: 1px solid var(--er-rule-soft);
 }
 
 .er-water :is(th, td):not(:first-child) {
-  width: 3.4em;
+  width: 3.6em;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -738,7 +738,6 @@
 .er-see {
   margin: 0.6em 0 0;
   color: var(--er-soft);
-  font-size: var(--er-small);
   line-height: 1.45;
 }
 

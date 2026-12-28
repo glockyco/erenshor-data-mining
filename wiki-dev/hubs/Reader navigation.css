@@ -8,7 +8,7 @@
 .rd .rd-tools input::placeholder {color:inherit;opacity:.8;}
 .rd .rd-tools input[type="search"] {flex:1 1 11em;}
 .rd .rd-tools input[type="number"] {width:5.7em;}
-.rd .rd-tools output,.rd small {font-size:.89em;opacity:.86;}
+.rd .rd-tools output,.rd small {font-size:1em;opacity:.86;}
 .rd :focus {outline:2px solid currentColor;outline-offset:2px;}
 .rd h2 {margin-top:.7em;font-size:1.55em;}
 .rd [hidden] {display:none;}
@@ -49,7 +49,7 @@
 .jr .jr-face img {object-fit:cover;object-position:center 4%;}
 .jr .jr-name {font-size:1.06em;font-weight:bold;line-height:1.35;}
 .jr .jr-needs,.jr .jr-finish,.jr .jr-next,.jr .jr-unlock {margin-top:.22em;}
-.jr .jr-next,.jr .jr-unlock,.jr .jr-pay {font-size:.92em;color:#d2cec5;}
+.jr .jr-next,.jr .jr-unlock,.jr .jr-pay {color:#d2cec5;}
 .jr .jr-pay {display:block;margin-top:.14em;}
 .jr .jr-label {display:none;}
 .jr .jr-component {display:block;margin-top:.18em;}
@@ -91,7 +91,6 @@
 .rd .jr-anchor,.rd .jr-panel h2,.rd .jr-intro h2,.rd .rd-section h2 {scroll-margin-top:5em;}
 .rd .jr-photo {width:4.3em;}
 .rd .jr-photo img {position:static;object-fit:cover;}
-.rd .er-tile .jr-match {font-size:.9em;}
 /* One size for every control of the search bar */
 .rd .rd-tools > input,.rd .rd-tools > button,.rd .rd-tools > select,.rd .jr-search input,.rd .jr-filters summary {box-sizing:border-box;height:2.6em;margin:0;padding:0 .8em;border:1px solid #a68b51;border-radius:0;background-color:#1c1b1b;color:#ffdb80;font:inherit;line-height:2.4em;}
 .rd .rd-tools > select {width:auto;max-width:13em;padding-right:2em;}
@@ -240,7 +239,7 @@
 .zone-photos .zg-aside p {margin:0;}
 
 
-.jr .jr-context {color:#abdcca;font-size:.94em;margin:.2em 0;}
+.jr .jr-context {color:#abdcca;margin:.2em 0;}
 .jr .jr-context:empty {display:none;}
 .jr .jr-visit {padding:.6em 0;border-bottom:1px solid rgba(160,144,115,.32);}
 .zone-photos .zg-related {margin-top:.8em;}
@@ -305,7 +304,6 @@
 .rd-people .people-card small {display:block;color:#dbd3c3;}
 .rd-people .people-card > span {width:3.5em;height:4.3em;flex:none;}
 .rd-people .people-card img {width:100%;height:100%;object-fit:contain;}
-.rd-people .people-zones {font-size:.92em;}
 .rd-people .people-zones a {color:#ebdfbe;}
 
 @media screen and (max-width:600px) {
@@ -369,7 +367,6 @@
 
 @media (max-width:480px) {
  .rd-strength td,.rd-strength th {padding:.4em .3em;}
- .rd-strength {font-size:.92em;}
 }
 .service-jumps {line-height:1.9;margin-bottom:1em;scroll-margin-top:4em;}
 .service-jumps a {display:inline-block;}

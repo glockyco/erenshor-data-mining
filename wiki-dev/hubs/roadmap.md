@@ -40,7 +40,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ## 3. Zones
 
-32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene.
+32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
 - Start with Vitheo's Watch, which has a finished design, then Willowwatch Ridge, Old Krakengard, Rottenfoot and The Duskenlight Coast.
