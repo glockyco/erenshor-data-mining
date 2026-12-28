@@ -12,8 +12,9 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
-2. A page about Steam Deck and controllers, once the facts are checked.
+1. Reword the pages that still sound stiff, by the rules under "Prose on guide and class pages" in the `wiki-templates` skill: first *Where to go next* and *Keys and locked doors*, then *History of Erenshor*, then single sentences on *Raids*, *Simulated Players*, *Player Guide*, *Bard*, *Azynthi*, *Factions* and the rest.
+2. *Auras*, *Ascension Skills* (remove the "Unused Slot" rows), *Inventory* (from 2023), *Server Admin Panel* (one table instead of five), *Enemy mechanics* (fleeing, bodies, night).
+3. A page about Steam Deck and controllers, once the facts are checked.
 
 ### Answers that players still ask for on Discord
 
