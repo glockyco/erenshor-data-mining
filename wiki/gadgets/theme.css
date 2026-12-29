@@ -838,7 +838,8 @@
 
   /* A map or picture that an editor placed at a fixed width. */
   .mw-parser-output > :is(p, center) > a.image > img,
-  .mw-parser-output > .center a.image > img {
+  .mw-parser-output > .center a.image > img,
+  .erenshor-quest-step-content a.image > img {
     max-width: 100%;
     height: auto;
   }
