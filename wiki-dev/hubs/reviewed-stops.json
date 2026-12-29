@@ -385,6 +385,115 @@
       }
     }
   },
+  "Krakengard": {
+    "cover": "Erenshor Krakengard - The bunk door.jpg",
+    "pictures": [
+      "Erenshor Krakengard - Cirreus in his cell.jpg",
+      "Erenshor Krakengard - The Brewmistress.jpg",
+      "Erenshor Krakengard - Captain Sigrid.jpg",
+      "Erenshor Krakengard - Overseer Orlok.jpg",
+      "Erenshor Krakengard - The Archivist.jpg",
+      "Erenshor Krakengard - The Spiritist.jpg",
+      "Erenshor Krakengard - The Chef.jpg",
+      "Erenshor Krakengard - The Jailor.jpg"
+    ],
+    "stops": {
+      "character:cirreus alxanth:krakengard:280.64:-9.61:91.17": {
+        "placements": [
+          {
+            "height": -9.608320236206055
+          }
+        ],
+        "position": [
+          280.64,
+          91.17
+        ]
+      },
+      "character:molorai archivist": {
+        "placements": [
+          {
+            "height": 10.050610542297363
+          }
+        ],
+        "position": [
+          545.95,
+          185.32
+        ]
+      },
+      "character:molorai brewmistress": {
+        "placements": [
+          {
+            "height": -9.558320045471191
+          }
+        ],
+        "position": [
+          337.6,
+          -27.61
+        ]
+      },
+      "character:molorai captain sigrid": {
+        "placements": [
+          {
+            "height": 10.050610542297363
+          }
+        ],
+        "position": [
+          570.19,
+          252.08
+        ]
+      },
+      "character:molorai chef": {
+        "placements": [
+          {
+            "height": -9.558320045471191
+          }
+        ],
+        "position": [
+          364.68,
+          125.96
+        ]
+      },
+      "character:molorai jailer": {
+        "placements": [
+          {
+            "height": -9.558320045471191
+          }
+        ],
+        "position": [
+          279.85,
+          62.55
+        ]
+      },
+      "character:molorai spiritist": {
+        "placements": [
+          {
+            "height": 0.19167833030223846
+          }
+        ],
+        "position": [
+          287.63,
+          223.93
+        ]
+      },
+      "character:overseer orlok": {
+        "placements": [
+          {
+            "height": 9.800610542297363
+          }
+        ],
+        "position": [
+          352.23,
+          304.0
+        ]
+      },
+      "zoneline:krakengard:vitheo:373.24:5.32:111.05": {
+        "position": [
+          373.24,
+          111.05
+        ]
+      }
+    }
+  },
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
     "pictures": [

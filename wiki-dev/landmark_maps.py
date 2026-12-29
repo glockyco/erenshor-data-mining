@@ -26,6 +26,7 @@ BOUNDS = {
     "Glowmere": (400, -620, 1980, 743),
     "Vitheo": (8, 10, 500, 502),
     "Willowwatch": (-1145, -205, -325, 665),
+    "Krakengard": (-683, -72, -225, 354),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -42,6 +43,7 @@ ALT = {
     "Glowmere": "Glowmere Grotto shoreline and exits",
     "Vitheo": "The road, the beach and the ruins on the coast of Vitheo's Watch",
     "Willowwatch": "The village, the hills and the caves of Willowwatch Ridge",
+    "Krakengard": "The halls, the basement and the tower of Old Krakengard",
 }
 
 
@@ -83,6 +85,7 @@ BOSS_STOPS = {
     "Glowmere": {"#Oracle", "#Shipwright", "#Bilgerat", "#Ghostly_Captain"},
     "Vitheo": {"#Old_Brackey", "#Sea_Giant_King", "#Sagan_Ilth"},
     "Willowwatch": {"#Runt", "#Battlefist", "#Laflin", "#Blunga", "#Wiggleribs", "#Autmis"},
+    "Krakengard": {"#Brewmistress", "#Sigrid", "#Orlok", "#Archivist", "#Spiritist", "#Chef", "#Jailor"},
 }
 
 POINTS = {
@@ -235,6 +238,17 @@ POINTS = {
         ),
         ("The Bonepits", "zoneline:willowwatch:bonepits:164.25:63.99:788.52", "The Bonepits", "right"),
         ("Underspine Hollow", "zoneline:willowwatch:underspine:893.01:32.49:569.82", "Underspine Hollow", "up"),
+    ],
+    "Krakengard": [
+        ("Cirreus Alxanth", "character:cirreus alxanth:krakengard:280.64:-9.61:91.17", "#Cirreus", "down"),
+        ("Molorai Brewmistress", "character:molorai brewmistress", "#Brewmistress", ""),
+        ("Molorai Captain Sigrid", "character:molorai captain sigrid", "#Sigrid", ""),
+        ("Overseer Orlok", "character:overseer orlok", "#Orlok", ""),
+        ("Molorai Archivist", "character:molorai archivist", "#Archivist", ""),
+        ("Molorai Spiritist", "character:molorai spiritist", "#Spiritist", ""),
+        ("Molorai Chef", "character:molorai chef", "#Chef", "down"),
+        ("Molorai Jailor", "character:molorai jailer", "#Jailor", "up"),
+        ("Vitheo's Watch", "zoneline:krakengard:vitheo:373.24:5.32:111.05", "Vitheo's Watch", "up"),
     ],
     "Glowmere": [
         ("Ghostly Oracle", "character:ghostly oracle", "#Oracle", ""),

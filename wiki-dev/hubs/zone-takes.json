@@ -1,4 +1,236 @@
 {
+  "Erenshor Krakengard - Captain Sigrid.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      531.2088623046875,
+      10.550610542297363,
+      256.3995361328125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Sigrid 4",
+      "origin": [
+        564.6907348632812,
+        12.350610542297364,
+        252.0821075439453
+      ],
+      "target": [
+        570.1907348632812,
+        11.250610542297363,
+        252.0821075439453
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "71cac5850898b1bc7bca7d58d11829aeab647d1ee8bef15ffbe47be25365f23a"
+  },
+  "Erenshor Krakengard - Cirreus in his cell.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      282.2945556640625,
+      -9.058320045471191,
+      67.32694244384766
+    ],
+    "sun": true,
+    "view": {
+      "label": "Cirreus 6",
+      "origin": [
+        280.6410217285156,
+        -7.308320236206055,
+        85.66722869873047
+      ],
+      "target": [
+        280.6410217285156,
+        -8.408320236206055,
+        91.16722869873047
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "7462a1d3f759dc56a2dbfd9c982e4022535cc53abff560583ec58007f222e5bf"
+  },
+  "Erenshor Krakengard - Overseer Orlok.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      358.2409973144531,
+      10.300610542297363,
+      309.70001220703125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Orlok 0",
+      "origin": [
+        357.73345947265625,
+        12.100610542297364,
+        304.0048522949219
+      ],
+      "target": [
+        352.23345947265625,
+        11.000610542297363,
+        304.0048522949219
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "72047823c68894ff7ba4ab442f1ff8a72c2e8183264023e2131513ff7cfa41b9"
+  },
+  "Erenshor Krakengard - The Archivist.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      544.6963500976562,
+      10.55061149597168,
+      162.11341857910156
+    ],
+    "sun": true,
+    "view": {
+      "label": "Archivist 0",
+      "origin": [
+        551.4525756835938,
+        12.350610542297364,
+        185.31781005859375
+      ],
+      "target": [
+        545.9525756835938,
+        11.250610542297363,
+        185.31781005859375
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "4af08e8572fe95a2f7414fd9b1f123bc4273b75dd531d1293c19dd1eb1002552"
+  },
+  "Erenshor Krakengard - The Brewmistress.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      337.35284423828125,
+      -9.058320999145508,
+      -20.5963134765625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Brewmistress 2",
+      "origin": [
+        337.6042785644531,
+        -7.258320045471192,
+        -22.111042022705078
+      ],
+      "target": [
+        337.6042785644531,
+        -8.358320045471192,
+        -27.611042022705078
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "f2c396cf9133333e0c9c9b9e6de3d744f59ed9141212945c1310007002279410"
+  },
+  "Erenshor Krakengard - The Chef.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      359.9088134765625,
+      -9.058320045471191,
+      129.6710662841797
+    ],
+    "sun": true,
+    "view": {
+      "label": "Chef 5",
+      "origin": [
+        360.786693953474,
+        -7.258320045471192,
+        122.07584800620836
+      ],
+      "target": [
+        364.67578125,
+        -8.358320045471192,
+        125.96493530273438
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "28d3824955ab2f19359f80f5af37adab2d157156d2984937bdd87eb57b8173ea"
+  },
+  "Erenshor Krakengard - The Jailor.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      282.2945556640625,
+      -9.058320045471191,
+      67.32694244384766
+    ],
+    "sun": true,
+    "view": {
+      "label": "Jailor 0",
+      "origin": [
+        285.34722900390625,
+        -7.258320045471192,
+        62.554588317871094
+      ],
+      "target": [
+        279.84722900390625,
+        -8.358320045471192,
+        62.554588317871094
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "866dc87af9e8172c9d8b0929cff7ac78fe857eb089e47b75038a238f724d4889"
+  },
+  "Erenshor Krakengard - The Spiritist.jpg": {
+    "scene": "Krakengard",
+    "landing": [
+      293.17828369140625,
+      0.6916778534650803,
+      223.91644287109375
+    ],
+    "sun": true,
+    "view": {
+      "label": "Spiritist 3",
+      "origin": [
+        283.74049034019276,
+        2.4916783303022383,
+        227.82103309730726
+      ],
+      "target": [
+        287.62957763671875,
+        1.3916783303022384,
+        223.93194580078125
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 54,
+      "hour": -1,
+      "fillLight": 0.7
+    },
+    "sha256": "7feb55e36b510e7aac8437c7ccb9108c6f7ce130b698de6c582c2fed35bed6f7"
+  },
   "Erenshor Vitheo - Old Brackey.jpg": {
     "scene": "Vitheo",
     "landing": [
