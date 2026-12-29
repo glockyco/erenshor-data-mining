@@ -15,6 +15,7 @@ from erenshor.infrastructure.database.connection import DatabaseConnection
 from erenshor.infrastructure.database.repositories.characters import CharacterRepository
 
 HUBS = ROOT / "wiki-dev/hubs"
+PAGES = ROOT / "wiki-dev/theme/pages"
 DATABASE = ROOT / "variants/main/erenshor-main.sqlite"
 SNAPSHOT = HUBS / "reviewed-stops.json"
 
@@ -74,7 +75,8 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
     )
     for scene, points in POINTS.items():
         page = db.execute("SELECT wiki_page_name FROM zones WHERE scene_name=?", (scene,)).fetchone()[0]
-        article = (HUBS / (page + ".wiki")).read_text()
+        source = PAGES / (page + ".wiki")
+        article = (source if source.is_file() else HUBS / source.name).read_text()
         if "{{Zone landmarks|" + scene + "}}" not in article:
             issues.append(f"{scene}: article does not use this map")
         issues.extend(check_item_links(db, scene, article))
@@ -119,7 +121,7 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         report[scene] = {
             "stops": stops,
             **({"unverified": sorted(unverified)} if unverified else {}),
-            "cover": lead_images[scene],
+            "cover": lead_images[scene.lower()],
             "pictures": re.findall(r"(?:\[\[File:|\|image=)([^|}]+)", article),
         }
         print(f"{scene}: {len(actors)} bosses, {len(points) - len(exits) - len(actors)} places, {len(exits)} entrances")

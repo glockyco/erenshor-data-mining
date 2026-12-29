@@ -37,10 +37,10 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ## 3. Zones
 
-32 of 44 zone pages have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
+30 of 44 zone pages have the old layout. *Vitheo's Watch* and *Willowwatch Ridge* are drafted and wait for approval. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- Start with Vitheo's Watch, which has a finished design, then Willowwatch Ridge, Old Krakengard, Rottenfoot and The Duskenlight Coast.
+- Old Krakengard comes next, then Rottenfoot and The Duskenlight Coast. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
 - Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
 - Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.
@@ -66,8 +66,7 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 
 ## 6. Finish what is started
 
-- A full `images publish` run would upload the render of Bazxzoth, whose page is deleted, and delete seven files that no page shows. Keep pictures of characters without a page out of the catalog, then check the seven files and publish. Until then, publish with `--title`.
-- `wiki deploy` in a full dry run reported 13 pages that people write but `content-lifecycle.json` didn't list. Seven are recorded now. Record the rest, so that the dry run fails only for a real finding.
+- A full `images publish` run deletes seven old files that no page shows: five maps of single zones and the icons *Pocket Rift* and *Pyre of the Cleansed*. It needs approval. Until the next data build, it would also upload a render of Bazxzoth, whose page is deleted, so publish with `--title` until then.
 - About 140 old uploads are on no page. Ask their uploaders before deleting them.
 - [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
 - [make-article-pictures-reproducible](../../openspec/changes/make-article-pictures-reproducible/tasks.md): the check on an external display.
