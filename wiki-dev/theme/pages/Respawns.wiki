@@ -2,17 +2,9 @@
 {{Lead|image=Erenshor Vitheo - Croc on the beach.jpg|alt=A crocodile on the beach of Vitheo's Watch|text=
 Most enemies respawn a few minutes after you kill them, usually in the same spot. Rare ones only appear with a certain chance, and a few only at night.}}
 == <span id="Respawn timers"></span>Respawn times ==
-Normal enemies need 6 to 9 minutes, and some bosses take an hour. The exact time is on each enemy's page. A party speeds this up. These are the times for an enemy with a 9-minute timer:
-{| class="wikitable"
-! Your party !! Respawn time
-|-
-| 2 or 3 people || About 8 minutes
-|-
-| 4 people || 6 minutes
-|-
-| 5 people || 5 minutes
-|}
-The timer keeps running while you're in another zone, but without the party bonus. '''Respawn Time Length''' in the [[Server Admin Panel]] changes the timers of all enemies.
+With a full party, most enemies respawn after 3 to 5 minutes. Some bosses take more than half an hour. The exact time is on each enemy's page.
+
+Enemies respawn more slowly if you have fewer than four [[Simulated Players|SimPlayers]] with you. An enemy that takes 5 minutes with a full party takes 6 minutes with three SimPlayers, and about 8 with one or two. The timer keeps running while you're in another zone, but without the party bonus. '''Respawn Time Length''' in the [[Server Admin Panel]] changes the timers of all enemies.
 
 <span id="Level variation"></span>An enemy can also spawn one level lower or higher than usual. At level 10, the chance is 20% for level 9 and 16% for level 11.
 

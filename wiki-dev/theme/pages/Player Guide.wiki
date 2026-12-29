@@ -40,11 +40,11 @@ If you get stuck, [[Stowaway Registration]] and [[Kio's Papers]] show where ever
 == Explore the island ==
 {{Step|image=SimPlayers party.png|alt=A player and four SimPlayers stand side by side|text=Go through the gate and follow the road uphill to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
 
-The bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon, are easier with a party. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite up to four SimPlayers. [[Simulated Players]] shows how to equip and lead them.}}
+From here on, always play with a full party. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite four SimPlayers. Good places to start are the bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon. [[Simulated Players]] shows how to equip and lead them.}}
 When you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. Click a well to use it. It costs one gold.
 
 == Reach the mainland ==
-The captain at the docks won't take you to the mainland. Look for the cultists with the rowboats instead. They take you across once you find out what happened to their missing friend. Bring a party.
+The captain at the docks won't take you to the mainland. Look for the cultists with the rowboats instead. They take you across once you find out what happened to their missing friend.
 <div class="er-steps">
 {{Step|image=Guide Revan.png|alt=Revan Gavault among the cultists at the ritual|text=Talk to [[Revan Gavault]] at the ritual on the hill near Wickliff. His friend Wyland is in the Island Tomb, behind a door that needs the [[Ghostly Key]].}}
 {{Step|image=Erenshor Stowaway - Plaxitheris.jpg|alt=Plaxitheris on the northern cliffs|text=Get the mold for the key from [[Plaxitheris]], a level 7 boss on the northern cliffs. In the tomb, the bosses [[Woe]] and [[Mourning]] have the two halves of the old key. The spirits there sometimes drop {{ItemLink|Aetheria}}, and the [[Failed Cremation]] always has {{ItemLink|Coal}}.}}

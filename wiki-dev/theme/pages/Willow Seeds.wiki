@@ -1,7 +1,7 @@
 [[Category:Quests]]
 [[Category:Willowwatch Ridge]]
 {{Quest data}}
-'''Willow Seeds''' is a quest in [[Willowwatch Ridge]]. The Watcher who keeps vigil over a willow yearns for the seeds of all the willows of Erenshor.
+'''Willow Seeds''' is a quest in [[Willowwatch Ridge]]. The Watcher wants the seeds of five of Erenshor's great willows.
 
 {{Quest journal}}
 

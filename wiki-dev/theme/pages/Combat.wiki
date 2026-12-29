@@ -1,5 +1,5 @@
 {{Page links|back=Player Guide|Choose an enemy|Attack|Aggro|Rest|Run away|More about combat}}
-{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' in Erenshor works much like in EverQuest. The tank keeps the enemy busy, the healer keeps the tank alive and everyone else deals damage. Between fights, the party rests to get its mana back.}}
+{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' in Erenshor works much like in EverQuest. The game is made for a full party, which is you and four [[Simulated Players|SimPlayers]]. The tank keeps the enemy busy, the healer keeps the tank alive and everyone else deals damage. Between fights, the party rests to get its mana back.}}
 
 == Choose an enemy ==
 {{Step|image=Combat green ring.png|alt=A green ring around a spider|text=
@@ -36,7 +36,7 @@ Damage spells have a range of 30 meters. Most spells are [[#Interrupted spells|i
 {{Step|image=Combat target window.png|alt=The target window says that Old Brackey is targeting the tank|text=
 Enemies attack whoever has the most [[#Threat|threat]], and that player has aggro. You build threat mostly by dealing damage. The target window at the top of the screen shows who the enemy is attacking.
 
-In a party, the tank should have aggro. This is usually a [[Paladin]] or [[Reaver]] with a lot of armor and health. If you pull aggro off the tank, stop attacking for a moment until the tank has it back. When you play solo, pick enemies that stand alone, or [[Simulated Players#Invite them|invite some SimPlayers]] to your party.}}
+The tank should have aggro. This is usually a [[Paladin]] or [[Reaver]] with a lot of armor and health. If you pull aggro off the tank, stop attacking for a moment until the tank has it back.}}
 
 == Rest ==
 To get health and mana back, turn off auto attack and stop casting. After 8 seconds, the chat says "You settle into a meditative state", and you regenerate 50 times as fast as in combat. This also works while your party is still fighting, as long as nothing attacks you.
