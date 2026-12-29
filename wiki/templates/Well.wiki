@@ -1,0 +1,6 @@
+<includeonly><div class="er-well"><div class="er-name">[[{{{zone}}}]]</div><div class="er-sub">{{{sub}}}</div><div class="er-pair"><div class="er-photo">[[File:{{{image}}}|480px|alt={{{alt|}}}]]</div><div class="er-photo">[[File:{{{image2}}}|480px|link=https://erenshor.compendiums.org/map?sel={{{map}}}|alt=Map of {{{zone}}} with the well marked]]</div></div></div></includeonly><noinclude>A wishing well: its name above a picture of it and a map of its zone. Put wells inside <code><nowiki><div class="er-wells"></nowiki></code>.
+* <code>zone</code>, <code>sub</code>: the zone, and where in it the well is.
+* <code>image</code>, <code>alt</code>: the picture.
+* <code>image2</code>: the map of the zone with the well marked.
+* <code>map</code>: the map selection, such as <code>marker%3Awell%3Aazure%3A218.92%3A25.95%3A188.28</code>.
+</noinclude>

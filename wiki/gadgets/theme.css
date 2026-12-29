@@ -409,6 +409,31 @@
   line-height: 1.45;
 }
 
+/* Wells: the name above its two pictures, so that it can't seem to belong to the row below. */
+
+.er-wells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.9em 1.8em;
+  margin: 1.3em 0 2em;
+}
+
+.er-well .er-name {
+  font-size: 1.08em;
+}
+
+/* A wide picture and a square map of the same height. */
+.er-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+  gap: 4px;
+  margin-top: 0.45em;
+}
+
+.er-pair > .er-photo + .er-photo {
+  aspect-ratio: 1;
+}
+
 /* Notes, quotes and tags -------------------------------------------------------- */
 
 .er-note {
@@ -778,6 +803,10 @@
   .er-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1em 0.8em;
+  }
+
+  .er-wells {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .er-entry:not(.er-entry--figure) {
