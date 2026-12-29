@@ -3304,5 +3304,40 @@
       "fillLight": 0
     },
     "sha256": "0975a529ef67ecdcdef01da075eeb63e5da566bcad8d504445e14716beb7ce6f"
+  },
+  "Erenshor Blight - The wasteland.jpg": {
+    "scene": "Blight",
+    "landing": [
+      595.4010620117188,
+      52.0410041809082,
+      370.2541809082031
+    ],
+    "sun": true,
+    "view": {
+      "label": "p1 d95 5",
+      "origin": [
+        408.82485578727795,
+        72,
+        266.824855787278
+      ],
+      "target": [
+        476,
+        52.5,
+        334
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "06426eac5c0ebedbe30ca77117e0050012f930678d14d705c2dc3fbd1e1050ae",
+    "crop": [
+      0,
+      0,
+      1536,
+      864
+    ]
   }
 }

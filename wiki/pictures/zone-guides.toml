@@ -216,15 +216,6 @@ fov = 55
 hour = 12
 
 [[view]]
-file = "Erenshor Blight - Stoneman between the pillars.jpg"
-scene = "Blight"
-landing = [128.0, 31.5, 457.0]
-origin = [438.2, 43.3, 196.2]
-target = [408.2, 46.8, 196.2]
-height = 3
-fov = 60
-
-[[view]]
 file = "Erenshor Ripper - The keep.jpg"
 scene = "Ripper"
 landing = [134.0, 62.0, 299.0]

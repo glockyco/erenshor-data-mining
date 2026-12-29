@@ -294,13 +294,6 @@
     "sha256": "5876a6a64abe9a9cf950b0c43008cb9e1ccb15539e099b5bf54fdbf4e033b266"
   },
   {
-    "file": "Erenshor Blight - Stoneman between the pillars.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "a41cc28c65fc3fbc93c3a1f47a04b17d497b878565d1518b452233c592456446",
-    "game_build": "27574246",
-    "sha256": "437c30fb84ac0ce888d1b82f8faad0b79f8180c242f117b21c5ae1caec82bdc4"
-  },
-  {
     "file": "Erenshor Blight - Treasure spot 1.png",
     "recipe": "treasure-spots-2",
     "steps_sha256": "d760bcc56612cb10107d324c2efeba64f0aec99f5692fd3fc66bc824d8771fc3",

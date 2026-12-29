@@ -213,6 +213,7 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Write a zone page as a walk through its places, in the order players reach them. Each place gets a large picture (`Lead`), its part of the story and a quote (`Said`) from someone there, a book or the SimPlayers' guild chat. The maintainer rejected lists of places and bosses with their drops, because those only repeat other pages.
 - Players come to a zone page to get in, find their way, see whether the zone suits their level and learn who is there. Put levels, dangers, the nearest wishing well and the way in under "Before you go" beside the map.
 - Name a boss where it belongs in the walk and link it. Its drops, chances and attacks belong on its own page. Mention an attack or a condition only when it kills players who don't expect it.
+- The cover is a wide view that shows what makes the zone different from others, such as the burning machines and dead trees of The Blight. A wall, a pillar or one enemy fits any zone. Judge it at the size on the page, beside the covers of the neighbouring zones.
 - Give every boss a marker on the map that leads to its place in the walk. `check_zone_coverage.py` checks this.
 
 ## Lore

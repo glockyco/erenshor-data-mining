@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=Blight
-|alt=The grey wasteland of the Blight
+|alt=A burning machine, ruins and a dead tree on the grey plain of the Blight
 |summary='''The Blight''' is a grey wasteland behind the [[Braxonian Desert]], covered in thick haze.
 |context=When [[Azynthi]] took the power of [[Sivakaya]], a disease spread over the land and drove animals and people mad. [[Brax]] burned the land into a desert to stop it. The Blight is behind that desert.
 |quote=What lies beyond this point are horrors who answer to no god. Their souls are blighted and their bodies are no longer their own.
