@@ -17,6 +17,8 @@ When you have a party, the Group Commands window appears. Click '''Roles''' ther
 == Fight together ==
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The member with the Puller role brings it to the party. '''Auto Pull''' brings one enemy after another until you click it again.
 
+To call everyone back from a fight, click '''Follow'''. They drop their target and come to you, and Auto Pull stops.
+
 If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also give [[Commands#Your party|orders in the chat]].}}
 == More about SimPlayers ==
 === Who comes when you invite them ===
@@ -67,10 +69,11 @@ The level limits count from the puller's level, not from yours. The lower limit 
 
 The distance is in meters and measured in a straight line. Among the enemies in range, the puller starts with the one that has the shortest way to walk.
 === Several sets of gear ===
-SimPlayers keep the gear that you replace, so the same Reaver can have one set as a tank and another for damage. Right-click them and open the '''Loadouts''' tab:
-* To save what they wear, click '''Save Current Gear Set''' and type a name.
-* To put it on again, choose the name under '''Load Saved Loadout''' and click '''Load'''.
-* The buttons under '''Quick Change Gear''' put on the best pieces they own for one purpose, such as '''AC / HP''' for a tank or '''Magic Res.''' before a fight with a caster. They don't change the weapons.
+{{Step|image=SimPlayers loadouts.png|alt=The gear of a SimPlayer with the Loadouts tab open beside it|text=SimPlayers keep the gear that you replace, so the same Reaver can have one set as a tank and another for damage. Right-click them and click '''Loadouts''' at the top.
+
+To save what they wear, click '''Save Current Gear Set''' and type a name. To put it on again, choose the name under '''Load Saved Loadout''' and click '''Load'''.}}
+The buttons under '''Quick Change Gear''' put on the best pieces they own for one purpose, such as '''AC / HP''' for a tank or '''Magic Res.''' before a fight with a caster. They don't change the weapons.
+
 If you bless or ascend a piece, save the set again. Otherwise that slot stays empty when you load it.
 === Blessing and ascending gear ===
 SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear too.

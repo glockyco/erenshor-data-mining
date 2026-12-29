@@ -1,0 +1,49 @@
+# The Loadouts tab beside the gear of a SimPlayer.
+pages = ["Simulated Players"]
+
+[character]
+name = "Newcomer"
+class = "Arcanist"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "stand"
+at = [753, 21, 573]
+distance = 4
+bearing = 200
+
+[[step]]
+do = "enemies"
+count = 0
+
+[[step]]
+do = "level"
+level = 12
+
+[[step]]
+do = "invite"
+who = "Paladin"
+forward = 2.5
+side = 0
+
+[[step]]
+do = "inspect"
+who = "Paladin"
+
+[[step]]
+do = "click"
+text = "Loadouts"
+
+[[step]]
+do = "picture"
+file = "SimPlayers loadouts.png"
+windows = [{ name = "inspect", at = [0.02, 0.15] }]
+interface_scale = 1.6
+expect = { level = 12 }
