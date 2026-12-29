@@ -4,9 +4,9 @@ __NOTOC__
 {{Zone overview
 |scene=Windwashed
 |alt=The shore of Windwashed Pass
-|summary='''Windwashed Pass''' is north of [[The Duskenlight Coast]]. Most enemies here are level 15 to 20. The Seafiends live between the rocks by the shore, and the [[Stoneman|stonemen]] on the hills in the east, below [[Rockshade Hold]].
-|context=Stay away from the hill in the northeast until you're about level 25. The Sivakayans there are level 26.
-|quote=They are fascinating, aren't they?
+|summary='''Windwashed Pass''' is north of [[The Duskenlight Coast]]. It connects the coast with the settlements in the north that [[Port Azure]] gave up.
+|context=The [[Stoneman|stonemen]] of [[Rockshade Hold]] have come down into the hills. [[Braxon Verono]] studies them, because he sees them as proof that the gods once walked here.
+|quote=They are a thing of legend - so imagine actually finding them here on Erenshor!
 |speaker=[[Braxon Verono]]
 |map=Pass map
 |inhabitants=yes
@@ -16,25 +16,37 @@ __NOTOC__
 {{Zone landmarks|Windwashed}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-wide-shots">
-<div id="Fishers">[[File:Erenshor Windwashed - The fishers.jpg|480px|alt=Fishers and their tents near the sea]]<div>
-<div class="zg-name">'''The fishers'''<small>{{Coords|character:clinton vars:windwashed:346.77:32.35:258.76}}</small></div>
-<p>[[Bommer Olvaro|Bommer]] and [[Liam Olvaro]] and [[Clinton Vars]] camp by the shore. You can [[Fishing|fish]] here too.</p>
-</div></div>
-<div id="Braxon">[[File:Erenshor Windwashed - Braxon Verono.jpg|480px|alt=A man under a blue canopy]]<div>
-<div class="zg-name">'''[[Braxon Verono]]'''<small>{{Coords|character:braxon verono}}</small></div>
-<p>Braxon studies the stonemen. Ask him about {{Keyword|immortality}} to start [[The Legend of Wishlan]].</p>
-</div></div>
-</div>
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Windwashed|id=Algaeth|name=Algaeth Bilgeback|key=character:algaeth bilgeflow 1|image=Erenshor Windwashed - Algaeth Bilgeback.jpg|alt=A black goblin-like Seafiend|text=Algaeth is among the Seafiends and is up 75% of the time. You get the {{ItemLink|Seastone Prism}} (86%) or the {{ItemLink|Pearlescent Kelp Totem}} (14%).}}
-{{Zone encounter|scene=Windwashed|id=Chazza|name=Chazza Priel|key=character:chazza priel|image=Erenshor Windwashed - Chazza Priel.jpg|alt=Chazza Priel in her tent|text=Chazza is in the camp at the entrance to [[Prielian Cascade]], 66% of the time. You get either the {{ItemLink|Dueling Armguards}} or the {{ItemLink|Strategist's Ring}}.}}
-{{Zone encounter|scene=Windwashed|id=Granitus|name=Granitus|key=character:granitus|image=Erenshor Windwashed - Granitus.jpg|alt=A giant stone man with moss on his shoulders|text=Granitus walks around the field and leaves you alone unless you attack him. Every 6 seconds, he hits very hard if his target is within reach. You get a warning in the chat 5 seconds before. He always drops one of these: {{ItemLink|Gem of Echoes}}, {{ItemLink|Resonating Crystal}}, {{ItemLink|Stone Sword}}, {{ItemLink|Granite Belt}} or {{ItemLink|Cratermakers}}.}}
-{{Zone encounter|scene=Windwashed|id=Diamondine|name=Stoneman Diamondine|key=character:stoneman diamondine|image=Erenshor Windwashed - Stoneman Diamondine.jpg|alt=A blue stone man between two large tusks|text=Look between the two tusks in front of Rockshade Hold. A third of the time, you find Diamondine there instead of a normal stoneman. You get the {{ItemLink|Diamondine Shield}} (67%) or the {{ItemLink|Mirror Polished Plate}} (33%).}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>Most enemies are level 15 to 20. Stay away from the hill in the northeast until you're about level 25, because the Sivakayans there are level 26. [[Granitus]], the level 30 boss in the field, is always up. The other bosses have a [[Respawns#Rare enemies|placeholder]].</p>
+<p>There is no [[Death#Wishing wells|wishing well]] here. The closest ones are on the Duskenlight Coast and in [[Silkengrass Meadowlands]].</p>
+{{Said|1=Seafiends in Windwashed would be great|2=[[Simulated Players|SimPlayers]] about levels 14 to 17}}
 </div>
 </div>
+<h2 id="Fishers">The fishers</h2>
+{{Lead|image=Erenshor Windwashed - The fishers.jpg|alt=Fishers and their tents near the sea|text=
+[[Bommer Olvaro|Bommer]] and [[Liam Olvaro]] and [[Clinton Vars]] camp by the shore. Port Azure tells people not to come out this far, but the [[Fishing|fishing]] is good.
+{{Said|1=Peaceful out here. The wildlife doesn't come to the shoreline. Gets me away from the politics of Port Azure.|2=[[Clinton Vars]]}}}}
+<h2 id="Seafiends">The Seafiends</h2>
+{{Lead|image=Erenshor Windwashed - Algaeth Bilgeback.jpg|alt=A black goblin-like Seafiend|text=
+Farther up the shore, you get to the [[A Seafiend Worker|Seafiends]] between the rocks and their boss [[Algaeth Bilgeback]].
+{{Said|1=They're worth farming through a few times for sure.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Priels">The camp of the Priels</h2>
+{{Lead|image=Erenshor Windwashed - Chazza Priel.jpg|alt=Chazza Priel in her tent|text=
+The Priels are bandits led by Savannah Priel. She has sent her sister [[Chazza Priel|Chazza]] to find a safe way through the pass. Chazza's camp is in front of the dungeon [[Prielian Cascade]], where you can fight Savannah.
+{{Said|1='Common thieves' is a term that will no longer apply to us if we can achieve our goal.|2={{ItemLink|Priel Note|text=Priel Note (1)}}}}}}
+<h2 id="Stonemen">The stonemen</h2>
+{{Lead|image=Erenshor Windwashed - Braxon Verono.jpg|alt=A man under a blue canopy|text=
+[[Braxon Verono]] camps on the hills in the east, below Rockshade Hold. He has read about a stoneman called Wishlan, who left to find help and may still be alive. Ask Verono about {{Keyword|immortality}} to start [[The Legend of Wishlan]].
+In front of Rockshade Hold, [[Stoneman Diamondine]] spawns between the two tusks.
+{{Said|1=They can be destroyed - no question about that - but they will not die on their own.|2=[[Braxon Verono]]}}}}
+<h2 id="Granitus">Granitus</h2>
+{{Lead|image=Erenshor Windwashed - Granitus.jpg|alt=A giant stone man with moss on his shoulders|text=
+[[Granitus]] walks around the field below the hills. He isn't aggressive, so you can walk past him until you're strong enough.
+{{Said|1=He's just a big old named monster, nice loot though.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Quests">Quests</h2>
+* [[The Legend of Wishlan]]: Braxon Verono wants a journal from [[Cinder]] in Rockshade Hold.
+* Portal of Windwashed: Put the {{ItemLink|Rune of Winds}} into its slot in the [[Reliquary Hall]] to open a [[Teleportation|portal]] to this zone.
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">
 {{Zone inhabitant|A Seafiend Worker|Level 15}}
@@ -49,12 +61,11 @@ __NOTOC__
 {{Zone inhabitant|Sivakayan Raider|Level 26}}
 {{Zone inhabitant|Sivakayan Reaver|Level 26}}
 {{Zone inhabitant|Sivakayan Cleric|Level 26}}
+{{Zone inhabitant|Braxon Verono|Quest}}
+{{Zone inhabitant|Bommer Olvaro}}
+{{Zone inhabitant|Liam Olvaro}}
+{{Zone inhabitant|Clinton Vars}}
 </div>
-<h2 id="Quests">Quests</h2>
-* [[The Legend of Wishlan]]: Braxon Verono wants a journal from [[Cinder]] in Rockshade Hold.
-* Portal of Windwashed: Put the {{ItemLink|Rune of Winds}} into its slot in the [[Reliquary Hall]] to open a [[Teleportation|portal]] to this zone.
-
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Windwashed}}
 [[Category:Windwashed Pass]]

@@ -453,15 +453,13 @@
     ]
   },
   "Braxonian": {
-    "cover": "Erenshor Braxonian - The black spire.jpg",
+    "cover": "Erenshor Braxonian - The whole spire.jpg",
     "pictures": [
       "Erenshor Braxonian - The dig site.jpg",
       "Erenshor Braxonian - The willow.jpg",
-      "Erenshor Braxonian - Rose Crystalshade.jpg",
       "Erenshor Braxonian - The game board.jpg",
+      "Erenshor Braxonian - Rose Crystalshade.jpg",
       "Erenshor Braxonian - Upha, Priest of Brax.jpg",
-      "Erenshor Braxonian - Apha, Priest of Brax.jpg",
-      "Erenshor Braxonian - Overseer Refleigh.jpg",
       "Erenshor Braxonian - Evadne the Corrupted.jpg"
     ],
     "stops": {
@@ -1199,8 +1197,6 @@
     "pictures": [
       "Erenshor Loomingwood - Wardhaven from the wall.jpg",
       "Erenshor Loomingwood - Boneweaver.jpg",
-      "Erenshor Loomingwood - Diva.jpg",
-      "Erenshor Loomingwood - Thorn.jpg",
       "Erenshor Loomingwood - The Gardener of Loomingwood.jpg",
       "Erenshor Loomingwood - Aviak.jpg",
       "Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg",
@@ -1325,12 +1321,10 @@
     "cover": "Erenshor Malaroth - The nesting grounds.jpg",
     "pictures": [
       "Erenshor Malaroth - The pilgrims.jpg",
-      "Erenshor Malaroth - The beach.jpg",
       "Erenshor Malaroth - Tiallia Priel.jpg",
-      "Erenshor Malaroth - Vizijivi.jpg",
-      "Erenshor Malaroth - Xasxi.jpg",
       "Erenshor Malaroth - Shivunax.jpg",
-      "Erenshor Malaroth - Demented Malaroth.jpg"
+      "Erenshor Malaroth - Vizijivi.jpg",
+      "Erenshor Malaroth - The beach.jpg"
     ],
     "stops": {
       "character:colton calavia:malaroth:460.47:25.21:271.67": {
@@ -1920,9 +1914,9 @@
     "pictures": [
       "Erenshor Silkengrass - The last houses.jpg",
       "Erenshor Silkengrass - Jason Garlorn.jpg",
+      "Erenshor Silkengrass - Morian the Ascended.jpg",
       "Erenshor Silkengrass - Mavik Estonia.jpg",
-      "Erenshor Silkengrass - The shrine of Sivakaya.jpg",
-      "Erenshor Silkengrass - Morian the Ascended.jpg"
+      "Erenshor Silkengrass - The shrine of Sivakaya.jpg"
     ],
     "stops": {
       "character:albixt munger:silkengrass:649.35:40.43:225.03": {
@@ -2757,11 +2751,10 @@
     "cover": "Erenshor Windwashed - The shore.jpg",
     "pictures": [
       "Erenshor Windwashed - The fishers.jpg",
-      "Erenshor Windwashed - Braxon Verono.jpg",
       "Erenshor Windwashed - Algaeth Bilgeback.jpg",
       "Erenshor Windwashed - Chazza Priel.jpg",
-      "Erenshor Windwashed - Granitus.jpg",
-      "Erenshor Windwashed - Stoneman Diamondine.jpg"
+      "Erenshor Windwashed - Braxon Verono.jpg",
+      "Erenshor Windwashed - Granitus.jpg"
     ],
     "stops": {
       "character:algaeth bilgeflow 1": {

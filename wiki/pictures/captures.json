@@ -406,13 +406,6 @@
     "sha256": "43582772634ad218b4046de4d9f351c3b3d1da98e7e396239ee2ac9fb0348f99"
   },
   {
-    "file": "Erenshor Braxonian - The black spire.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "2242a575f547a6c148e95aa472a460845436a9b36c88360975f0cb452d6cb533",
-    "game_build": "27574246",
-    "sha256": "be2f3c12ae8d421f1f506b53ef3cef151bd7fdc5b03433357defcdd35b70d9cd"
-  },
-  {
     "file": "Erenshor Braxonian - The gate of Braxonia.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "8856b5f1049bf281e92981fa52c726c00f19e05ba9eb512a03f647eba1e18e5d",

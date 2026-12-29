@@ -3433,5 +3433,40 @@
       1760,
       990
     ]
+  },
+  "Erenshor Braxonian - The whole spire.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      34.0,
+      16.6,
+      523.0
+    ],
+    "sun": true,
+    "view": {
+      "label": "d-20 h75 s25",
+      "origin": [
+        684.8009234204201,
+        109,
+        68.36017042106482
+      ],
+      "target": [
+        656.067829968539,
+        103,
+        164.14295150088924
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 62,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "b6ecc2a5fde1a62214aff7c47d6377d0ccd42a354fd05131da62cffacf384636",
+    "crop": [
+      130,
+      50,
+      1480,
+      809
+    ]
   }
 }

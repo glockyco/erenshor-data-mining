@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Malaroth
 |alt=A Malaroth in the nesting grounds
-|summary='''Malaroth's Nesting Grounds''' are north of [[Windwashed Pass]]. The [[Mature Malaroth|Malaroths]] are level 19 to 22 and all over the valley. The Priels of level 17 to 21 have their camp in the northwest.
-|context=Watch out for the minotaurs at the entrance to Loomingwood Forest. They are level 23 to 26.
+|summary='''Malaroth's Nesting Grounds''' are a valley north of [[Windwashed Pass]] where the [[Mature Malaroth|Malaroths]] raise their young.
+|context=[[Paladin|Paladins]] come through here on their pilgrimage to [[Soluna's Landing]]. The Priels, a group of bandits, are here to catch and tame the Malaroths.
 |quote=Ah, another Child of Soluna making The Pilgrimage! A fantastic journey it has been, has it not?
 |speaker=[[Colton Calavia]]
 |map=Valley map
@@ -16,35 +16,37 @@ __NOTOC__
 {{Zone landmarks|Malaroth}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-wide-shots">
-<div id="Pilgrims">[[File:Erenshor Malaroth - The pilgrims.jpg|480px|alt=Purple tents around a campfire]]<div>
-<div class="zg-name">'''The pilgrims'''<small>{{Coords|character:colton calavia:malaroth:460.47:25.21:271.67}}</small></div>
-<p>[[Colton Calavia]] and [[Olden Lennova]] rest on their way to [[Soluna's Landing]]. Ask Colton about the {{Keyword|Pilgrimage}}.</p>
-</div></div>
-<div id="Lost_Soul">[[File:Erenshor Malaroth - The beach.jpg|480px|alt=The beach of the nesting grounds]]<div>
-<div class="zg-name">'''The [[Lost Soul]]'''<small>{{Coords|character:lost soul}}</small></div>
-<p>You only find the Lost Soul here at night. It collects the pages for [[The Lost Soul]].</p>
-</div></div>
-</div>
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Malaroth|id=Tiallia|name=Tiallia Priel|key=character:tiallia priel|image=Erenshor Malaroth - Tiallia Priel.jpg|alt=Tiallia Priel in the Priel camp|text=Tiallia is in the Priel camp, 75% of the time. You get the {{ItemLink|Nightstalker Fur Leggings}} (75%) or {{ItemLink|End's Bane}} (25%).}}
-{{Zone encounter|scene=Malaroth|id=Vizijivi|name=Vizijivi|key=character:vizijivi|image=Erenshor Malaroth - Vizijivi.jpg|alt=A large Malaroth in a canyon|text=Follow the canyon in the southeast to its end. Vizijivi is there two thirds of the time. You get either the {{ItemLink|Digested Gloves}} or the {{ItemLink|Malaroth Hide Hood}}.}}
-{{Zone encounter|scene=Malaroth|id=Xasxi|name=Xasxi|key=character:xasxi|image=Erenshor Malaroth - Xasxi.jpg|alt=A large Malaroth between rocks|text=Xasxi is in the south, a third of the time. Every 9 seconds, it hits very hard if its target is within reach. You get a warning in the chat 5 seconds before. Drops the {{ItemLink|Xasxi Bone Bracer}} (67%) or the {{ItemLink|Wild Colossus Ring}} (33%).}}
-{{Zone encounter|scene=Malaroth|id=Shivunax|name=Shivunax|key=character:shivunax|image=Erenshor Malaroth - Shivunax.jpg|alt=Shivunax in the valley|text=Get {{ItemLink|Malaroth Feed}} from one of the rare [[Priel Tamer|Priel Tamers]] in the camp and walk up to the feeding bowl. The feed is used up, and Shivunax attacks you. You get the {{ItemLink|Malaroth Sinew Cord}} (67%) or the {{ItemLink|Hardened Scale Jacket}} (33%).}}
-{{Zone encounter|scene=Malaroth|id=Demented|name=Demented Malaroth|key=character:demented malaroth|image=Erenshor Malaroth - Demented Malaroth.jpg|alt=The Demented Malaroth in the valley|text=If you bring {{ItemLink|Odd Malaroth Feed}} to the bowl, this one comes instead. It's level 40. You make the feed in the quest [[Malaroth Food]]. The {{ItemLink|Demented Brain}} always drops, for [[Completing the Ritual]], and so does either the {{ItemLink|Cursed Hide Shield}} or the {{ItemLink|Molten Axe}}.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>The Malaroths all over the valley are level 19 to 22, and the Priels are level 17 to 21. Watch out for the minotaurs at the entrance to [[Loomingwood Forest]], who are level 23 to 26. The bosses are level 21 to 26, except for the level 40 Demented Malaroth. Three of them, Tiallia, Vizijivi and Xasxi, have a [[Respawns#Rare enemies|placeholder]].</p>
+<p>There is no [[Death#Wishing wells|wishing well]] here. The closest ones are in Wardhaven in Loomingwood Forest and in the village at Soluna's Landing.</p>
+{{Said|1=I started messing around in Malaroth Nesting Grounds around 20.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
+<h2 id="Pilgrims">The pilgrims</h2>
+{{Lead|image=Erenshor Malaroth - The pilgrims.jpg|alt=Purple tents around a campfire|text=
+[[Colton Calavia]] and [[Olden Lennova]] rest at a campfire before they go up the hill to Soluna's Landing. Ask Colton about the {{Keyword|Pilgrimage}}.
+{{Said|1=The journey along the coast was breathtaking... but tiresome.|2=[[Olden Lennova]]}}}}
+<h2 id="Priels">The camp of the Priels</h2>
+{{Lead|image=Erenshor Malaroth - Tiallia Priel.jpg|alt=Tiallia Priel in the Priel camp|text=
+[[Tiallia Priel]] leads the camp in the northwest. Savannah Priel, the leader of the bandits, has told her to capture and study the Malaroths, and dreams of riding them. They have already caught one.
+{{Said|1=Imagine riding into the settle lands upon one of those beasts and the power that would warrant us.|2={{ItemLink|Priel Note|text=Priel Note (2)}}}}}}
+<h2 id="Bowl">The feeding bowl</h2>
+{{Lead|image=Erenshor Malaroth - Shivunax.jpg|alt=Shivunax in the valley|text=
+The tamers put out food to attract the strongest Malaroths. A [[Priel Tamer]] is a rare spawn in the camp and usually drops {{ItemLink|Malaroth Feed}}. Take it to the bowl in the open field to spawn [[Shivunax]].
+{{ItemLink|Odd Malaroth Feed}} from the quest [[Malaroth Food]] spawns the level 40 [[Demented Malaroth]] instead.
+{{Said|1=You'll see it, it's on a little platform.|2=[[Simulated Players|SimPlayers]] about the bowl}}}}
+<h2 id="Canyons">The canyons in the south</h2>
+{{Lead|image=Erenshor Malaroth - Vizijivi.jpg|alt=A large Malaroth in a canyon|text=
+[[Vizijivi]] is at the end of the canyon in the southeast. [[Xasxi]] is between the rocks in the south. It has a power attack, and you get a warning in the chat 5 seconds before.}}
+<h2 id="Lost_Soul">The beach at night</h2>
+{{Lead|image=Erenshor Malaroth - The beach.jpg|alt=The beach of the nesting grounds|text=
+The [[Lost Soul]] only spawns on the beach at night. Bring it the seven pages of a treasure hunter's journal for the quest [[The Lost Soul]]. The [[Drowned Corpse|drowned corpses]] and pirates on the beach are level 18 to 23.
+{{Said|1=I cannot recall my purpose nor how I came to be here, but I am drawn to this place. I think I shall stay.|2=[[Lost Soul]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[The Lost Soul]]: The pages drop from seven different bosses.
+* [[Completing the Ritual]]: You need the brain of the Demented Malaroth.
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
-<h3>People</h3>
-<div class="zg-residents">
-{{Zone inhabitant|Colton Calavia}}
-{{Zone inhabitant|Olden Lennova}}
-{{Zone inhabitant|Lost Soul|Only at night}}
-{{Zone inhabitant|Solunarian Protector|By Soluna's Landing}}
-</div>
-<h3>Enemies</h3>
 <div class="zg-residents">
 {{Zone inhabitant|A Mature Grass Spider|Level 4}}
 {{Zone inhabitant|Vithean Elemental|Level 8, on the beach}}
@@ -52,18 +54,17 @@ __NOTOC__
 {{Zone inhabitant|Priel Deceiver|Level 17}}
 {{Zone inhabitant|Priel Tamer|Level 21, rare}}
 {{Zone inhabitant|Drowned Corpse|Level 18, on the beach}}
-{{Zone inhabitant|Skeletal Pirate|Level 23, on the beach}}
 {{Zone inhabitant|Malaroth Cub|Level 19}}
 {{Zone inhabitant|Mature Malaroth|Level 22}}
+{{Zone inhabitant|Skeletal Pirate|Level 23, on the beach}}
 {{Zone inhabitant|Loomingwood Minotaur Soldier|Level 23}}
 {{Zone inhabitant|Loomingwood Minotaur|Level 25}}
 {{Zone inhabitant|Loomingwood Minotaur Legionnaire|Level 26}}
+{{Zone inhabitant|Colton Calavia}}
+{{Zone inhabitant|Olden Lennova}}
+{{Zone inhabitant|Lost Soul|Quest, only at night}}
+{{Zone inhabitant|Solunarian Protector|By Soluna's Landing}}
 </div>
-<h2 id="Quests">Quests</h2>
-* [[The Lost Soul]]: Bring seven pages to the Lost Soul on the beach.
-* [[Completing the Ritual]]: You need the brain of the Demented Malaroth.
-
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Malaroth}}
 [[Category:Malaroth's Nesting Grounds]]

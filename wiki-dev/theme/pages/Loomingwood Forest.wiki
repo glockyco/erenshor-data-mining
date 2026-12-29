@@ -4,10 +4,10 @@ __NOTOC__
 {{Zone overview
 |scene=Loomingwood
 |alt=The lights of Wardhaven in Loomingwood Forest
-|summary='''Loomingwood Forest''' is dark, but the lit path takes you from [[Silkengrass Meadowlands]] through the village of Wardhaven to [[Soluna's Landing]]. Most enemies away from the path are level 19 to 26.
-|context=Stay out of the southwest until you're about level 35. The [[Wardwarped Gorilla|gorillas]] there are level 34, and their Alpha is level 37.
-|quote=Welcome to Wardhaven. These woods are safe from Sivakayans.
-|speaker=[[Nashen Glazier]]
+|summary='''Loomingwood Forest''' is a dark forest and the home of the Wisp, a group that wants to restore the goddess [[Sivakaya]]. A lit path takes you from [[Silkengrass Meadowlands]] through the village of Wardhaven to [[Soluna's Landing]].
+|context=The gates along the path are wards that keep the Sivakayans out. Stay on the path if you only want to pass through.
+|quote=Beyond the road, things which are attracted to our magic wander beneath the canopy, but they do not venture close.
+|speaker=[[Wardkeeper Rossi]]
 |map=Forest map
 |inhabitants=yes
 }}
@@ -16,37 +16,38 @@ __NOTOC__
 {{Zone landmarks|Loomingwood}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-wide-shots">
-<div id="Wardhaven">[[File:Erenshor Loomingwood - Wardhaven from the wall.jpg|480px|alt=The blue roofs of Wardhaven behind its wall]]<div>
-<div class="zg-name">'''Wardhaven'''<small>{{Coords|character:torado  zortia}}</small></div>
-<p>In the village of the Wisp, [[Torado Zortia]] sells skills and the {{ItemLink|Executioner's Bow}}, [[Juctin Mysia]] sells spells and [[Emjae Keenan]] sells songs for Bards. There's also a [[Death#Wishing wells|wishing well]].</p>
-</div></div>
-</div>
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Loomingwood|id=Boneweaver|name=Boneweaver|key=character:boneweaver|image=Erenshor Loomingwood - Boneweaver.jpg|alt=A blue spider with red legs|text=Boneweaver is among the Loomingwidows in the west, two thirds of the time. You get the {{ItemLink|Spectral Silk Belt}} (67%) or {{ItemLink|Boneweaver's Leg}} (33%).}}
-{{Zone encounter|scene=Loomingwood|id=Diva|name=Diva|key=character:diva|image=Erenshor Loomingwood - Diva.jpg|alt=A tall closed plant with red leaves|text=Diva and Thorn are next to each other, so you have to fight both. Diva drops either the {{ItemLink|Red Leaf Cape}} or the {{ItemLink|Wisdom of the Forest}}.}}
-{{Zone encounter|scene=Loomingwood|id=Thorn|name=Thorn (Enemy){{!}}Thorn|key=character:snappy|image=Erenshor Loomingwood - Thorn.jpg|alt=A tall closed plant with blue leaves|text=Thorn drops either the {{ItemLink|Blue Leaf Cape}} or the {{ItemLink|Thorned Knuckle Gloves}}.}}
-{{Zone encounter|scene=Loomingwood|id=Gardener|name=The Gardener of Loomingwood|key=character:gardener|image=Erenshor Loomingwood - The Gardener of Loomingwood.jpg|alt=A woman in green on a stone in the forest|text=Kill the [[Devoratrix]] around the Gardener first, because the ones near her join the fight. You get the {{ItemLink|Rootwoven Wraps}} (50%), {{ItemLink|Decay}} (25%) or the {{ItemLink|Looming Reaper}} (25%).}}
-{{Zone encounter|scene=Loomingwood|id=Aviak|name=Aviak|key=character:aviak|image=Erenshor Loomingwood - Aviak.jpg|alt=A blue winged beast in the forest|text=Aviak is up in the nest behind the Pteriapeds. You get either the {{ItemLink|Feathery Vambraces}} or the {{ItemLink|Plumage}}.}}
-{{Zone encounter|scene=Loomingwood|id=Hero|name=Loomingwood Minotaur Hero|key=character:forest minotaur hero|image=Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg|alt=A green minotaur between two blue ones|text=The hero is at the end of the minotaurs' canyon by the entrance to Malaroth's Nesting Grounds. You can get the {{ItemLink|Minoaxe}} (50%), the {{ItemLink|Hero Bracer}} (35%) and the {{ItemLink|Stonelined Plate}} (25%).}}
-{{Zone encounter|scene=Loomingwood|id=Alpha|name=Wardwarped Alpha|key=character:wardwarped alpha|image=Erenshor Loomingwood - Wardwarped Alpha.jpg|alt=A huge gorilla|text=Every 8 seconds, the Alpha hits extremely hard if its target is within reach. You get a warning in the chat 5 seconds before. Always drops one of these: {{ItemLink|Wardwarped Cape}}, {{ItemLink|Fury Helm}} or {{ItemLink|Warded Brace}}.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>Most enemies off the path are level 19 to 26, and the bosses up to level 30. The [[Aetherfiend|Aetherfiends]] are level 27. Stay out of the southwest until you're about level 35, because the [[Wardwarped Gorilla|gorillas]] there are level 34 and their Alpha is level 37.</p>
+<p>The [[Death#Wishing wells|wishing well]] is in Wardhaven.</p>
+{{Said|1=They make loomingwood terrifying|2=[[Simulated Players|SimPlayers]] about the Aetherfiends}}
 </div>
 </div>
+<h2 id="Wardhaven">Wardhaven</h2>
+{{Lead|image=Erenshor Loomingwood - Wardhaven from the wall.jpg|alt=Houses and lights behind the wall of Wardhaven|text=
+The Wisp wants Sivakaya back as she was before [[Azynthi]] corrupted her. The members search the land for traces of her power, and some don't return. [[Larviso Poltir]] is an expert on her history and is looking for [[Recovering the Nighthollow Candle|an old candle]] that was stolen from the Wisp.
+[[Torado Zortia]] sells skills, [[Juctin Mysia]] spells and [[Emjae Keenan]] songs for Bards.
+{{Said|1=I fear we may have to fell her current form to restore her former one.|2=[[Katia Marado]]}}}}
+<h2 id="Boneweaver">The spiders in the west</h2>
+{{Lead|image=Erenshor Loomingwood - Boneweaver.jpg|alt=A blue spider with red legs|text=
+[[Boneweaver]] is among the [[Loomingwidow|Loomingwidows]] in the west. If it isn't up, kill its [[Respawns#Rare enemies|placeholder]].}}
+<h2 id="Gardener">The garden</h2>
+{{Lead|image=Erenshor Loomingwood - The Gardener of Loomingwood.jpg|alt=A woman in green on a stone in the forest|text=
+[[The Gardener of Loomingwood]] is surrounded by [[Devoratrix]], which are aggressive plants. Clear the ones near her before you pull her, because they add. The plant bosses [[Diva]] and [[Thorn (Enemy)|Thorn]] are so close together that you have to fight both.}}
+<h2 id="Aviak">The nest</h2>
+{{Lead|image=Erenshor Loomingwood - Aviak.jpg|alt=A blue winged beast in the forest|text=
+[[Aviak]] is in the nest behind the [[Pteriaped Matron|Pteriapeds]]. Torado in Wardhaven wants one of their pink feathers for [[Ritual Components]].}}
+<h2 id="Hero">The canyon of the minotaurs</h2>
+{{Lead|image=Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg|alt=A green minotaur between two blue ones|text=
+The minotaurs have their camp by the entrance to [[Malaroth's Nesting Grounds]]. The [[Loomingwood Minotaur Hero]] is at the end of the canyon.
+{{Said|1=That's an amazing camp|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Alpha">The gorillas in the southwest</h2>
+{{Lead|image=Erenshor Loomingwood - Wardwarped Alpha.jpg|alt=A huge gorilla|text=
+The [[Wardwarped Alpha]] is the boss of the gorillas. It has a power attack that hits extremely hard, and you get a warning in the chat 5 seconds before.}}
+<h2 id="Quests">Quests</h2>
+* [[Ritual Components]]: Torado wants a Pteriaped feather, a Devoratrix thorn and a faerie wing for the aura {{ItemLink|Wisp's Presence}}.
+* [[Recovering the Nighthollow Candle]]: Larviso is looking for three parts of the candle.
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
-<h3>People</h3>
-<div class="zg-residents">
-{{Zone inhabitant|Torado Zortia|Quest, skills}}
-{{Zone inhabitant|Juctin Mysia|Spells}}
-{{Zone inhabitant|Emjae Keenan|Bard songs}}
-{{Zone inhabitant|Larviso Poltir|Quest}}
-{{Zone inhabitant|Katia Marado}}
-{{Zone inhabitant|Neia Tarmath}}
-{{Zone inhabitant|Nashen Glazier}}
-{{Zone inhabitant|Wardkeeper Rossi|By the entrance}}
-</div>
-<h3>Enemies</h3>
 <div class="zg-residents">
 {{Zone inhabitant|Loomingwidow|Level 19}}
 {{Zone inhabitant|Devoratrix|Level 22}}
@@ -57,12 +58,15 @@ __NOTOC__
 {{Zone inhabitant|Loomingwood Minotaur Legionnaire|Level 26}}
 {{Zone inhabitant|Aetherfiend|Level 27}}
 {{Zone inhabitant|Wardwarped Gorilla|Level 34}}
+{{Zone inhabitant|Torado Zortia|Quest, skills}}
+{{Zone inhabitant|Juctin Mysia|Spells}}
+{{Zone inhabitant|Emjae Keenan|Bard songs}}
+{{Zone inhabitant|Larviso Poltir|Quest}}
+{{Zone inhabitant|Katia Marado}}
+{{Zone inhabitant|Neia Tarmath}}
+{{Zone inhabitant|Nashen Glazier}}
+{{Zone inhabitant|Wardkeeper Rossi|By the entrance}}
 </div>
-<h2 id="Quests">Quests</h2>
-* [[Ritual Components]]: Torado wants a Pteriaped feather, a Devoratrix thorn and a faerie wing for the aura {{ItemLink|Wisp's Presence}}.
-* [[Recovering the Nighthollow Candle]]: Larviso is looking for three parts of an old candle.
-
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Loomingwood}}
 [[Category:Loomingwood Forest]]

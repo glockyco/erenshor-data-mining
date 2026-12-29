@@ -133,17 +133,6 @@ fov = 60
 hour = 11
 
 [[view]]
-file = "Erenshor Braxonian - The black spire.jpg"
-scene = "Braxonian"
-landing = [34.0, 16.600000381469727, 523.0]
-sun = true
-origin = [703.0, 34.0, 94.69999694824219]
-target = [504.9426348320792, 32.213279724121094, 754.9430399386682]
-height = 72
-fov = 55
-hour = 12
-
-[[view]]
 file = "Erenshor FernallaPortal - Portal light.jpg"
 scene = "FernallaPortal"
 landing = [346.45001220703125, 1.0215692520141602, 408.94000244140625]
