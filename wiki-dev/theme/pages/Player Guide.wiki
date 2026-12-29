@@ -20,7 +20,7 @@ Choose the class that sounds like the most fun. SimPlayers can fill the other ro
 |-
 | style="white-space:nowrap" | [[File:Class-icon-windblade.png|30px|link=Windblade|alt=]] [[Windblade]] || Melee damage with two weapons. Its attacks can heal it. || 1 of 5
 |}
-The difficulty is the game's own rating. Players often recommend the Windblade for a first character. [[Classes]] has more details.
+The difficulty is the game's own rating. Players often recommend the Windblade for a first character. [[Classes]] has more details. You can have five characters at first, and up to 12 once one of them is level 10.
 
 The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. It is an island with a tutorial of two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
 
@@ -58,6 +58,10 @@ The captain at the docks won't take you to the mainland. Look for the cultists w
 The game saves when you enter a zone and when you quit. To quit, press <code>Esc</code> and choose '''Save & Disconnect'''. If the game crashes, you lose what you did since you entered the zone.
 
 The game keeps a save from each of the last 10 times you quit. If you lose progress, you can go back to one of them. On the login screen, open the list that says '''Load Most Recent Data''', choose a slot by its date, click '''Login''' and confirm. This replaces everything with the older save: all your characters, the SimPlayers, the guilds and the bank.
+
+To play on two computers, turn on Steam Cloud for the game on both. Quit the game on the first one and wait until Steam has finished uploading before you start it on the second.
+
+To copy your saves yourself, close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code>. Paste this path into the address bar of the Windows Explorer, because the folder is hidden.
 
 == Read next ==
 <div class="er-tiles">
