@@ -145,7 +145,7 @@ Enemies who attack you on sight are red, other creatures are white, and SimPlaye
 |}
 
 == Controller and Steam Deck ==
-Press any button on your controller, and the game switches to it. On a Steam Deck, it is always on. The buttons here have the names of an Xbox controller. You can't change them in the game, but you can in Steam.
+Press any button on your controller, and the game switches to it. On a Steam Deck, it is always on. The buttons here have the names of an Xbox controller. On a Steam Deck, <code>LB</code> and <code>RB</code> are L1 and R1, and <code>LT</code> and <code>RT</code> are L2 and R2. You can't change the buttons in the game, but you can in Steam.
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
@@ -177,9 +177,9 @@ Hold a shoulder button or trigger for more:
 {| class="wikitable er-keys"
 ! Hold !! Then press !! What it does
 |-
-| rowspan="4" | <code>RT</code> || <code>X</code> <code>A</code> <code>B</code> <code>Y</code> || Hotbar slots 1 to 4
+| rowspan="4" | <code>RT</code> || <code>X</code> <code>A</code> <code>B</code> <code>Y</code> || Hotbar slots 1, 2, 3 and 4
 |-
-| D-pad left, down, right, up || Hotbar slots 5 to 8
+| D-pad || Hotbar slots 5 (left), 6 (down), 7 (right) and 8 (up)
 |-
 | Right stick, left stick || Hotbar slots 9 and 10
 |-
@@ -187,9 +187,9 @@ Hold a shoulder button or trigger for more:
 |-
 | rowspan="2" | <code>LB</code> || <code>X</code> <code>Y</code> <code>B</code> || Target the first, second or third member of your party
 |-
-| D-pad up, down, right, left || Tell your party to attack, guard, follow or pull
+| D-pad || Tell your party to attack (up), guard (down), follow (right) or pull (left)
 |-
-| <code>RB</code> || D-pad up, right, left || Tell your companion to attack or back off, or send it away
+| <code>RB</code> || D-pad || Tell your companion to attack (up) or back off (right), or send it away (left)
 |}
 
 == Change the controls ==
@@ -198,13 +198,13 @@ Press <code>O</code> for the options. Click a key in the '''Keys''' tab and pres
 With the modern camera, you turn with the mouse without holding a button, and <code>A</code> and <code>D</code> step sideways. Press the middle button to free the mouse pointer. It also starts autorun, unless you give it another function in the '''Mouse''' tab. To change the camera, choose it in the options. You can also type <code>/control</code>, but then the change only lasts until you quit.
 
 == Clean up the screen ==
-Press <code>O</code> for the options. These settings make the screen calmer:
+Press <code>O</code>, or press <code>Esc</code> and click '''Options'''. These settings make the screen calmer:
 {| class="wikitable"
 ! What you want !! Tab !! Setting
 |-
-| Hide names above heads || Game || Show NPC Names, Show SimPlayer Names, Show Player's Name Tag, Hide Corpse Name Tags
+| Hide names above heads || Game || Turn off Show NPC Names, Show SimPlayer Names and Show Player's Name Tag. Turn on Hide Corpse Name Tags.
 |-
-| Hide damage numbers || Game || Show my damage popups, Show other's damage popups
+| Hide damage numbers || Game || Turn off Show my damage popups and Show other's damage popups.
 |-
 | Make damage numbers smaller || Game || Damage Popup Scaler
 |-

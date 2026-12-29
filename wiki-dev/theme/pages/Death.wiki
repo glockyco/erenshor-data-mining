@@ -4,7 +4,7 @@ When you die, you and your party wake up at the last [[#Wishing wells|wishing we
 
 If you turn on '''XP Penalty On Death''' in the [[Server Admin Panel]], you lose a third of the experience you need for your current level. The setting is off by default.}}
 == Where you wake up ==
-New characters are bound to [[Stowaway's Step]] or [[Willowwatch Ridge]] until they use another one.
+Until you use your first well, you wake up in [[Stowaway's Step]] or [[Willowwatch Ridge]], where your character started.
 
 If you die in one of the four raid planes, you wake up in [[Reliquary Hall]] instead.
 == Wishing wells ==

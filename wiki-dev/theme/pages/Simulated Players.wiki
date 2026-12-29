@@ -74,7 +74,7 @@ The distance is in meters and measured in a straight line. Among the enemies in 
 To save what they wear, click '''Save Current Gear Set''' and type a name. To put it on again, choose the name under '''Load Saved Loadout''' and click '''Load'''.}}
 The buttons under '''Quick Change Gear''' put on the best pieces they own for one purpose, such as '''AC / HP''' for a tank or '''Magic Res.''' before a fight with a caster. They don't change the weapons.
 
-If you bless or ascend a piece, save the set again. Otherwise that slot stays empty when you load it.
+If you bless or ascend a piece, its slot stays empty when you load an old set. Put the piece on, delete the old set and save it again.
 === Blessing and ascending gear ===
 SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear too.
 
@@ -87,8 +87,6 @@ SimPlayers above level 12 also find Sivakruxes and Planar Stones while they're a
 SimPlayers learn almost all spells and skills by themselves when they reach the level. For most level 35 ones, you have to give them the scroll or book. Its description then says that SimPlayers "DO NOT automatically learn" it. Trade it to them once they are level 35. If they can't learn it, they hand it back.
 
 They also use some items without wearing them. With an {{ItemLink|Infused Bracelet}} and a {{ItemLink|Seaslimed Bracelet}}, they get the effects of food and water. An {{ItemLink|Amulet of Birdsong}} gives the party {{AbilityLink|Spirit of the Flock}}, and a {{ItemLink|Malaroth Tag}} summons a pet.
-=== Faster respawns ===
-Enemies [[Respawns|respawn]] sooner when you have a party: 9% sooner with one or two SimPlayers, 33% with three and 44% with four.
 === Your guild ===
 If you lead a [[Guild|guild]], you can invite SimPlayers once they like you enough. Every enemy you kill together helps a little. If you give them a gear upgrade, it counts as much as about 33 kills. Friends and Peers join sooner, and so do SimPlayers without a guild.
 === Playing several characters ===

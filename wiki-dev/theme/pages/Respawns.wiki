@@ -8,7 +8,7 @@ They come back faster if you have a party:
 {| class="wikitable"
 ! Your party !! Instead of 9 minutes
 |-
-| 2 or 3 people || 8 minutes
+| 2 or 3 people || About 8 minutes
 |-
 | 4 people || 6 minutes
 |-

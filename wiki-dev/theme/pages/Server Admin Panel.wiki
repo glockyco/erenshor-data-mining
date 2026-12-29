@@ -82,5 +82,5 @@ If you lower the number, some SimPlayers go offline.
 Click '''Reset''' on the login screen. Do it right after you start the game, before you log in. There are three ways, and none of them asks you again:
 * '''Reset Selected''' removes one SimPlayer to make room for a new one. The list has only Paladins, Druids, Arcanists and Windblades.
 * '''Reset All''' gives you new SimPlayers and keeps your characters.
-* '''Reset Server''' deletes everything, including your characters.
+* '''Reset Server''' deletes everything, including your characters. Only the saves from the last 10 times you quit stay, and you can [[Player Guide#Save and restore|go back]] to one of them.
 <div class="er-next">'''See also:''' [[Player Guide]], [[Death]], [[Simulated Players]], [[Commands]]</div>

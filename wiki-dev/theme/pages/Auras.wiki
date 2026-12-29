@@ -10,10 +10,10 @@ Hold the right mouse button on an aura to see its '''Spell Line''' and '''Spell 
 If they have the same Spell Line, you only get the one with the higher Spell Level. A second Druid with a weaker Druid aura adds nothing.
 
 Two copies of the same aura never stack.}}
-These auras for every class don't stack:
+Two auras that every class can wear replace another one:
 * {{ItemLink|Hallows Eve}} replaces {{ItemLink|Wisp's Presence}}.
 * {{ItemLink|Ethereal Shell}} replaces {{ItemLink|Aged Prism}}.
-You get both auras of these pairs, because their Spell Level is the same:
+'''These pairs do stack''', because their Spell Level is the same:
 * {{ItemLink|Primal Ice Shard}} and {{ItemLink|Sage's Trinket}}
 * {{ItemLink|Nova}} and {{ItemLink|Eclipse}}
 * {{ItemLink|Flame of the Redemption}} and {{ItemLink|Glow of Eternity}}

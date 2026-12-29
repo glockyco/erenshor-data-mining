@@ -22,7 +22,7 @@ Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Rippe
 </div>
 [[Item Quality|Improved, Blessed and Ascended]] items cost more, and rare items cost far more.
 
-Each SimPlayer sells up to 18 items, mostly for about their own level. They put up new ones when you meet them again after more than three hours in real time. [[Raids|Raid]] gear, {{ItemLink|Sivakrux}} and {{ItemLink|Planar Stone}}s are never for sale.
+Each SimPlayer sells up to 18 items, mostly for about their own level. They put up new ones when you haven't been in the same zone for more than three hours in real time and then see them again. [[Raids|Raid]] gear, {{ItemLink|Sivakrux}} and {{ItemLink|Planar Stone}}s are never for sale.
 
 If you can't find something:
 * Type whole words. "Sword" finds the Copper Sword, "Swo" finds nothing.

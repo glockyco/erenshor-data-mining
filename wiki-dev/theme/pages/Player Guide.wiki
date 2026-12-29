@@ -61,7 +61,7 @@ The game keeps a save from each of the last 10 times you quit. If you lose progr
 
 To play on two computers, turn on Steam Cloud for the game on both. Quit the game on the first one and wait until Steam has finished uploading before you start it on the second.
 
-To copy your saves yourself, close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code>. Paste this path into the address bar of the Windows Explorer, because the folder is hidden.
+To copy your saves yourself, close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code>. Paste this path into the address bar of the Windows Explorer, because the folder is hidden. To use the copy, close the game and put the folder back in its place.
 
 == Read next ==
 <div class="er-tiles">
@@ -69,6 +69,6 @@ To copy your saves yourself, close the game and copy the folder <code>%USERPROFI
 {{Tile|image=SimPlayers invite.png|alt=The Group Builder|name=[[Simulated Players]]|text=Invite a party, give them gear and set their roles.}}
 {{Tile|image=ErenshorMap.jpg|alt=The map of Erenshor|name=[[Where to go next]]|text=Find the next place for your level.}}
 </div>
-In the [[Server Admin Panel]] on the login screen, you can make the game easier or harder and turn on a minimap.
+In the [[Server Admin Panel]] on the login screen, you can make the game easier or harder and turn on a minimap. That page also shows how to start over.
 <div class="er-next">'''See also:''' [[Controls]], [[Commands]], [[Leveling]], [[Item Quality]], [[Crafting]], [[Mods]]</div>
 [[Category:Guides]]

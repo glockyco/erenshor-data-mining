@@ -5,9 +5,9 @@ Press <code>I</code> to open your '''inventory'''. The upper half shows what you
 You have 30 slots for items. Food, ore, potions and other items that stack need only one slot, no matter how many you carry.}}
 == When your bags are full ==
 {{Lead|image=Inventory trash slot.png|alt=The lower half of the inventory with the Trash Slot on the right|text=
-[[Loot]] that doesn't fit stays in the body for up to 4 minutes. If you catch a fish, buy something or finish a quest, the new item lands in the '''Trash Slot''' instead. A red message in the chat warns you.
+[[Loot]] that doesn't fit stays in the body for up to 4 minutes. If you catch a fish, buy something or finish a quest, the new item lands in the '''Trash Slot''' at the bottom right instead. A red message in the chat warns you.
 
-Free a slot and move the item there right away. The next item that lands in the Trash Slot destroys it.}}
+Free a slot in your bags and move the item from the Trash Slot into it right away. The next item that lands in the Trash Slot destroys it.}}
 To throw something away, drop it on the Trash Slot. You can still take it back until you drop the next item there. The game doesn't let you destroy some important items.
 
 == Make room ==
