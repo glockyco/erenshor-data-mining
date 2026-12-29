@@ -43,8 +43,8 @@ public sealed class CaptureStageTests
         "Step 1: a picture needs a .png path."
     )]
     [InlineData(
-        """{"do":"picture","outputPath":"a.png","windows":[{"name":"bank"}]}""",
-        "Step 1: Unknown window bank."
+        """{"do":"picture","outputPath":"a.png","windows":[{"name":"mailbox"}]}""",
+        "Step 1: Unknown window mailbox."
     )]
     [InlineData(
         """{"do":"picture","outputPath":"a.png","locate":["button:"]}""",
