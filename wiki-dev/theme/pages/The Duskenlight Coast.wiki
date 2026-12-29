@@ -50,7 +50,7 @@ __NOTOC__
 <h3>People</h3>
 <div class="zg-residents">
 {{Zone inhabitant|Alexandria Boattez}}
-{{Zone inhabitant|Addelia Zurin (Duskenlight Coast)|image=Addelia Zurin render.png}}
+{{Zone inhabitant|Addelia Zurin}}
 {{Zone inhabitant|Boshi Polok}}
 {{Zone inhabitant|Braxon Michaen|Studies the school}}
 {{Zone inhabitant|Braxon Mirre|Studies the school}}
@@ -78,7 +78,7 @@ __NOTOC__
 <h3>Molorai</h3>
 <div class="zg-residents">
 {{Zone inhabitant|Molorai Outrider}}
-{{Zone inhabitant|Molorai Archaeologist}}
+{{Zone inhabitant|Molorai Archaeologist|image=Molorai Archaeologist Dusken render.png}}
 {{Zone inhabitant|Molorai Specialist|Level 22, below the school}}
 </div>
 <h3>In the school at night</h3>

@@ -243,6 +243,135 @@
       "zoneline:brake:hidden:366.60:-380.00:782.40"
     ]
   },
+  "Duskenlight": {
+    "cover": "Erenshor Duskenlight - Coast with the Molorai camp.jpg",
+    "pictures": [
+      "Erenshor Duskenlight - The temple by the sea.jpg",
+      "Erenshor Duskenlight - The old school.jpg",
+      "Erenshor Duskenlight - Kylie Clark.jpg",
+      "Erenshor Duskenlight - The willow.jpg",
+      "Erenshor Duskenlight - The Druids.jpg",
+      "Erenshor Duskenlight - Massia the Fallen.jpg",
+      "Erenshor Duskenlight - Overseer Laseal.jpg",
+      "Erenshor Duskenlight - Spike.jpg",
+      "Molorai Archaeologist Dusken render.png"
+    ],
+    "stops": {
+      "character:arcane headmaster": {
+        "placements": [
+          {
+            "height": 80.21723175048828,
+            "night": 1
+          }
+        ],
+        "position": [
+          516.02,
+          530.92
+        ]
+      },
+      "character:ivarest hillsong:duskenlight:994.05:62.78:625.34": {
+        "placements": [
+          {
+            "height": 62.77735900878906
+          }
+        ],
+        "position": [
+          994.05,
+          625.34
+        ]
+      },
+      "character:kylie clark:duskenlight:703.49:72.93:627.03": {
+        "placements": [
+          {
+            "height": 72.93367004394531
+          }
+        ],
+        "position": [
+          703.49,
+          627.03
+        ]
+      },
+      "character:liam kilfa:duskenlight:364.21:65.34:343.17": {
+        "placements": [
+          {
+            "height": 65.33602142333984
+          }
+        ],
+        "position": [
+          364.21,
+          343.17
+        ]
+      },
+      "character:malor maya:duskenlight:1503.96:64.02:656.88": {
+        "placements": [
+          {
+            "height": 64.01758575439453
+          }
+        ],
+        "position": [
+          1503.95,
+          656.88
+        ]
+      },
+      "character:massia the felled": {
+        "placements": [
+          {
+            "height": 75.51243591308594
+          }
+        ],
+        "position": [
+          699.63,
+          104.69
+        ]
+      },
+      "character:overseer lasael": {
+        "placements": [
+          {
+            "height": 149.3699951171875
+          }
+        ],
+        "position": [
+          1011.59,
+          223.58
+        ]
+      },
+      "character:spike": {
+        "placements": [
+          {
+            "height": 49.99085235595703
+          }
+        ],
+        "position": [
+          1521.73,
+          132.51
+        ]
+      },
+      "zoneline:duskenlight:duskenportal:478.85:70.05:404.30": {
+        "position": [
+          478.85,
+          404.3
+        ]
+      },
+      "zoneline:duskenlight:hidden:223.37:61.40:117.58": {
+        "position": [
+          223.37,
+          117.58
+        ]
+      },
+      "zoneline:duskenlight:jaws:989.40:148.67:53.90": {
+        "position": [
+          989.4,
+          53.9
+        ]
+      },
+      "zoneline:duskenlight:windwashed:1640.20:67.17:775.20": {
+        "position": [
+          1640.2,
+          775.2
+        ]
+      }
+    }
+  },
   "Glowmere": {
     "cover": "Erenshor Glowmere - Pirate harbor.jpg",
     "pictures": [
@@ -569,6 +698,140 @@
         "position": [
           1123.2,
           1151.79
+        ]
+      }
+    }
+  },
+  "Rottenfoot": {
+    "cover": "Erenshor Rottenfoot - Goblins in the swamp.jpg",
+    "pictures": [
+      "Erenshor Rottenfoot - Aranuil by the hut.jpg",
+      "Erenshor Rottenfoot - The poachers.jpg",
+      "Erenshor Rottenfoot - Plunkey.jpg",
+      "Erenshor Rottenfoot - Lurk.jpg",
+      "Erenshor Rottenfoot - Tek-Nu Dah.jpg",
+      "Erenshor Rottenfoot - Ragewhip.jpg",
+      "Erenshor Rottenfoot - Beady.jpg",
+      "Erenshor Rottenfoot - Gherist Morthario.jpg",
+      "Swamp Wyrm screenshot.png"
+    ],
+    "stops": {
+      "character:aranuil olaseo:rottenfoot:234.09:23.93:439.89": {
+        "placements": [
+          {
+            "height": 23.933351516723633
+          }
+        ],
+        "position": [
+          234.09,
+          439.89
+        ]
+      },
+      "character:beady": {
+        "placements": [
+          {
+            "height": 24.880666732788086
+          }
+        ],
+        "position": [
+          787.06,
+          771.9
+        ]
+      },
+      "character:gherist morthario": {
+        "placements": [
+          {
+            "height": 24.350000381469727
+          }
+        ],
+        "position": [
+          736.72,
+          202.28
+        ]
+      },
+      "character:lurk": {
+        "placements": [
+          {
+            "height": 22.99945640563965
+          }
+        ],
+        "position": [
+          97.7,
+          304.62
+        ]
+      },
+      "character:plunkey": {
+        "placements": [
+          {
+            "height": 24.13039207458496
+          }
+        ],
+        "position": [
+          81.15,
+          97.63
+        ]
+      },
+      "character:poacher (1):rottenfoot:497.72:31.00:355.23": {
+        "placements": [
+          {
+            "height": 31.0
+          }
+        ],
+        "position": [
+          497.72,
+          355.23
+        ]
+      },
+      "character:ragewhip": {
+        "placements": [
+          {
+            "height": 23.04947280883789
+          }
+        ],
+        "position": [
+          296.11,
+          847.79
+        ]
+      },
+      "character:tal-nah lo": {
+        "placements": [
+          {
+            "height": 65.349365234375
+          }
+        ],
+        "position": [
+          580.21,
+          456.5
+        ]
+      },
+      "character:wyrm whelp": {
+        "placements": [
+          {
+            "height": 22.999452590942383,
+            "patrol": "(494.25, 24.73, 135.75), (693.10, 25.18, 77.44), (598.60, 23.00, 176.97), (598.60, 23.00, 176.97), (330.25, 23.00, 111.77), (274.09, 23.00, 99.76), (97.55, 23.01, 100.47), (286.25, 23.00, 102.87), (212.22, 23.00, 254.20), (339.21, 23.00, 257.11), (416.10, 23.00, 269.66), (404.46, 23.34, 523.23), (452.11, 23.00, 601.77), (510.08, 28.28, 560.92), (641.39, 27.80, 570.67), (682.05, 23.00, 720.63), (861.45, 23.26, 726.34), (862.14, 23.00, 572.73), (738.40, 23.00, 551.21), (685.33, 23.14, 613.18), (422.15, 23.16, 534.64), (275.98, 23.00, 153.46), (365.65, 23.00, 108.26)"
+          }
+        ],
+        "position": [
+          348.9,
+          134.5
+        ]
+      },
+      "zoneline:rottenfoot:elderstone:850.11:38.36:80.29": {
+        "position": [
+          850.11,
+          80.29
+        ]
+      },
+      "zoneline:rottenfoot:fernallafield:34.87:34.46:410.41": {
+        "position": [
+          34.87,
+          410.41
+        ]
+      },
+      "zoneline:rottenfoot:silkengrass:781.22:39.99:902.86": {
+        "position": [
+          781.22,
+          902.86
         ]
       }
     }
