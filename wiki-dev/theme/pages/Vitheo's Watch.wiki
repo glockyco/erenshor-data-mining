@@ -34,7 +34,7 @@ __NOTOC__
 <div class="zone-shots zg-encounters zg-wide-shots">
 {{Zone encounter|scene=Vitheo|id=Old_Brackey|name=Old Brackey|key=character:old bracky|image=Erenshor Vitheo - Old Brackey.jpg|alt=A huge crocodile on a white beach|text=He is the biggest crocodile on the beach and drops the {{ItemLink|Eyestalk Wand}} 40% of the time. If he isn't there, a normal crocodile stands in his place.}}
 {{Zone encounter|scene=Vitheo|id=Sea_Giant_King|name=The Lost Sea Giant King|key=character:lost sea giant king|image=Erenshor Vitheo - The Lost Sea Giant King.jpg|alt=A blue ghostly giant among broken stones|text=The king stands among his ghosts in the ruins. He drops the {{ItemLink|Ring of the Sea Giant King}} 30% of the time and Aetheria more often than the other ghosts here.}}
-{{Zone encounter|scene=Vitheo|id=Sagan_Ilth|name=Sagan Ilth|key=character:sagan ilth|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=Sagan appears in place of a soldier by the tents one time in four. He drops the {{ItemLink|Arcanist Cap}} 13% of the time.}}
+{{Zone encounter|scene=Vitheo|id=Sagan_Ilth|name=Sagan Ilth|key=character:sagan ilth|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=Sagan is at the yellow tents outside Old Krakengard. Each time the soldier there [[Respawns|respawns]], Sagan comes instead one time in four. He drops the {{ItemLink|Arcanist Cap}} 13% of the time.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
