@@ -27,6 +27,8 @@ BOUNDS = {
     "Vitheo": (8, 10, 500, 502),
     "Willowwatch": (-1145, -205, -325, 665),
     "Krakengard": (-683, -72, -225, 354),
+    "Rottenfoot": (-790, -1050, 215, -50),
+    "Duskenlight": (-206, -1730, 1114, -176),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -44,6 +46,8 @@ ALT = {
     "Vitheo": "The road, the beach and the ruins on the coast of Vitheo's Watch",
     "Willowwatch": "The village, the hills and the caves of Willowwatch Ridge",
     "Krakengard": "The halls, the basement and the tower of Old Krakengard",
+    "Rottenfoot": "The lakes, hills and camps in the swamp of Rottenfoot",
+    "Duskenlight": "The beach, the old school, the willow and the skull on The Duskenlight Coast",
 }
 
 
@@ -86,6 +90,8 @@ BOSS_STOPS = {
     "Vitheo": {"#Old_Brackey", "#Sea_Giant_King", "#Sagan_Ilth"},
     "Willowwatch": {"#Runt", "#Battlefist", "#Laflin", "#Blunga", "#Wiggleribs", "#Autmis"},
     "Krakengard": {"#Brewmistress", "#Sigrid", "#Orlok", "#Archivist", "#Spiritist", "#Chef", "#Jailor"},
+    "Rottenfoot": {"#Tek-Nu_Dah", "#Beady", "#Ragewhip", "#Plunkey", "#Lurk", "#Gherist", "#Swamp_Wyrm"},
+    "Duskenlight": {"#Massia", "#Laseal", "#Spike"},
 }
 
 POINTS = {
@@ -249,6 +255,44 @@ POINTS = {
         ("Molorai Chef", "character:molorai chef", "#Chef", "down"),
         ("Molorai Jailor", "character:molorai jailer", "#Jailor", "up"),
         ("Vitheo's Watch", "zoneline:krakengard:vitheo:373.24:5.32:111.05", "Vitheo's Watch", "up"),
+    ],
+    "Rottenfoot": [
+        ("Aranuil Olaseo", "character:aranuil olaseo:rottenfoot:234.09:23.93:439.89", "#Aranuil", ""),
+        ("Poachers", "character:poacher (1):rottenfoot:497.72:31.00:355.23", "#Poachers", ""),
+        ("Plunkey", "character:plunkey", "#Plunkey", ""),
+        ("Lurk", "character:lurk", "#Lurk", ""),
+        ("Tek-Nu Dah", "character:tal-nah lo", "#Tek-Nu_Dah", ""),
+        ("Ragewhip", "character:ragewhip", "#Ragewhip", ""),
+        ("Beady", "character:beady", "#Beady", ""),
+        ("Gherist Morthario", "character:gherist morthario", "#Gherist", ""),
+        ("Swamp Wyrm", "character:wyrm whelp", "#Swamp_Wyrm", ""),
+        (
+            "Fernalla's Revival Plains",
+            "zoneline:rottenfoot:fernallafield:34.87:34.46:410.41",
+            "Fernalla's Revival Plains",
+            "",
+        ),
+        ("The Elderstone Mines", "zoneline:rottenfoot:elderstone:850.11:38.36:80.29", "The Elderstone Mines", ""),
+        (
+            "Silkengrass Meadowlands",
+            "zoneline:rottenfoot:silkengrass:781.22:39.99:902.86",
+            "Silkengrass Meadowlands",
+            "",
+        ),
+    ],
+    "Duskenlight": [
+        ("Liam Kilfa", "character:liam kilfa:duskenlight:364.21:65.34:343.17", "#Liam", ""),
+        ("The old school", "character:arcane headmaster", "#School", ""),
+        ("Kylie Clark", "character:kylie clark:duskenlight:703.49:72.93:627.03", "#Kylie", ""),
+        ("The willow", "character:ivarest hillsong:duskenlight:994.05:62.78:625.34", "#Willow", ""),
+        ("The Druids of Fernalla", "character:malor maya:duskenlight:1503.96:64.02:656.88", "#Druids", ""),
+        ("Massia the Fallen", "character:massia the felled", "#Massia", ""),
+        ("Overseer Laseal", "character:overseer lasael", "#Laseal", ""),
+        ("Spike", "character:spike", "#Spike", "left"),
+        ("Hidden Hills", "zoneline:duskenlight:hidden:223.37:61.40:117.58", "Hidden Hills", ""),
+        ("Mysterious Portal", "zoneline:duskenlight:duskenportal:478.85:70.05:404.30", "Mysterious Portal", ""),
+        ("Jaws of Sivakaya", "zoneline:duskenlight:jaws:989.40:148.67:53.90", "Jaws of Sivakaya", ""),
+        ("Windwashed Pass", "zoneline:duskenlight:windwashed:1640.20:67.17:775.20", "Windwashed Pass", ""),
     ],
     "Glowmere": [
         ("Ghostly Oracle", "character:ghostly oracle", "#Oracle", ""),

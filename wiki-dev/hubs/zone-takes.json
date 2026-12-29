@@ -1,4 +1,234 @@
 {
+  "Erenshor Duskenlight - Kylie Clark.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      615.5061645507812,
+      71.68852233886719,
+      539.0733642578125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Kylie 7",
+      "origin": [
+        711.2713996907082,
+        75.5336700439453,
+        619.2512443522605
+      ],
+      "target": [
+        703.4932250976562,
+        74.33367004394532,
+        627.0294189453125
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12
+    },
+    "sha256": "ee6657e4cf559d19e123b78196ae55e8b46ef33a74f8b7e72c26420292208e4d"
+  },
+  "Erenshor Duskenlight - Massia the Fallen.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      681.7474365234375,
+      72.69999694824219,
+      107.65897369384766
+    ],
+    "sun": true,
+    "view": {
+      "label": "Massia 6",
+      "origin": [
+        699.6268310546875,
+        78.11243591308593,
+        95.6875991821289
+      ],
+      "target": [
+        699.6268310546875,
+        76.91243591308594,
+        104.6875991821289
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12
+    },
+    "sha256": "7d6bb369d5bb770e964fad7a2c39451ce91bf6240bc6c23dff07ff159790e6a4"
+  },
+  "Erenshor Duskenlight - Overseer Laseal.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      1007.343505859375,
+      149.8699951171875,
+      213.0800018310547
+    ],
+    "sun": true,
+    "view": {
+      "label": "Laseal 6",
+      "origin": [
+        1011.593505859375,
+        151.9699951171875,
+        214.5800018310547
+      ],
+      "target": [
+        1011.593505859375,
+        150.7699951171875,
+        223.5800018310547
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12
+    },
+    "sha256": "6d427d3a0f0d12337ddee9052a3b27aa5c42aa29eb5cc5697ab0a94d4f4e7c45",
+    "crop": [
+      480,
+      270,
+      1440,
+      810
+    ]
+  },
+  "Erenshor Duskenlight - Spike.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      1512.4827880859375,
+      50.7869987487793,
+      131.25999450683594
+    ],
+    "sun": true,
+    "view": {
+      "label": "Spike 2",
+      "origin": [
+        1521.7327880859375,
+        52.59085235595703,
+        140.50999450683594
+      ],
+      "target": [
+        1521.7327880859375,
+        51.39085235595703,
+        132.50999450683594
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12
+    },
+    "sha256": "08c6dfd61fcde6c5ac6acc98846c70b7a6111d38921f7069df383aceecde9016"
+  },
+  "Erenshor Duskenlight - The Druids.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      1509.7913818359375,
+      64.5176010131836,
+      682.6564331054688
+    ],
+    "sun": true,
+    "view": {
+      "label": "Druids 6",
+      "origin": [
+        1514.0,
+        73,
+        640.0
+      ],
+      "target": [
+        1514,
+        66,
+        670
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 52,
+      "hour": 12
+    },
+    "sha256": "312f64f5511d2ded22d7bfeec99bcbd1465858ae51c0ee079deac1d4669a29b3"
+  },
+  "Erenshor Duskenlight - The old school.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      574.954833984375,
+      74.43852233886719,
+      497.88946533203125
+    ],
+    "sun": true,
+    "view": {
+      "label": "School 7",
+      "origin": [
+        614.4974746830583,
+        98,
+        455.50252531694167
+      ],
+      "target": [
+        565,
+        76,
+        505
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 12
+    },
+    "sha256": "8a7794aecd6b3968fc5a8a17bc292fe498664549878697e1f3afffaf9f8974eb"
+  },
+  "Erenshor Duskenlight - The temple by the sea.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      474.9124450683594,
+      62.93064880371094,
+      385.5341491699219
+    ],
+    "sun": true,
+    "view": {
+      "label": "Brazier 7",
+      "origin": [
+        493.19238815542514,
+        70,
+        390.80761184457486
+      ],
+      "target": [
+        484,
+        68,
+        400
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12
+    },
+    "sha256": "e7f723e0d1d75a52c6270ffe5a961a192ce59fd42fd814fcc294bab1073f65d2"
+  },
+  "Erenshor Duskenlight - The willow.jpg": {
+    "scene": "Duskenlight",
+    "landing": [
+      1025.9498291015625,
+      70.08147430419922,
+      514.7510986328125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Willow 6",
+      "origin": [
+        1000.0,
+        77,
+        545.0
+      ],
+      "target": [
+        1000,
+        88,
+        620
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 62,
+      "hour": 12
+    },
+    "sha256": "70c3b167d4486d618497cd7db96fb6a41f9f0185467d22ee6fd8c4c8d7c5a4f9"
+  },
   "Erenshor Krakengard - Captain Sigrid.jpg": {
     "scene": "Krakengard",
     "landing": [
@@ -230,6 +460,245 @@
       "fillLight": 0.7
     },
     "sha256": "7feb55e36b510e7aac8437c7ccb9108c6f7ce130b698de6c582c2fed35bed6f7"
+  },
+  "Erenshor Rottenfoot - Aranuil by the hut.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      251.1485595703125,
+      25.256874084472656,
+      395.41326904296875
+    ],
+    "sun": true,
+    "view": {
+      "label": "Aranuil 0",
+      "origin": [
+        245.09417724609375,
+        26.933351516723633,
+        439.88525390625
+      ],
+      "target": [
+        234.09417724609375,
+        25.33335151672363,
+        439.88525390625
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "4097cc3f607e31a713e7eadc56c0620827ee589700203d1ee9a06478f37e9a50",
+    "brighten": 0.75
+  },
+  "Erenshor Rottenfoot - Beady.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      776.3099975585938,
+      25.278470993041992,
+      778.719970703125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Beady 6",
+      "origin": [
+        787.06298828125,
+        27.480666732788087,
+        764.9025268554688
+      ],
+      "target": [
+        787.06298828125,
+        26.280666732788085,
+        771.9025268554688
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "76bfafefdef6abdbe22a162a52d83ab9c1e4c9af9b637c72599c0edca6e99ec3",
+    "brighten": 0.85
+  },
+  "Erenshor Rottenfoot - Gherist Morthario.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      715.3729858398438,
+      24.850000381469727,
+      216.29100036621094
+    ],
+    "sun": true,
+    "view": {
+      "label": "Gherist 4",
+      "origin": [
+        727.7155151367188,
+        26.950000381469728,
+        202.2797393798828
+      ],
+      "target": [
+        736.7155151367188,
+        25.750000381469725,
+        202.2797393798828
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "58100ddeacf9ce873cf3e7473293c02be561fd6962928c7bf6c29354bd6dc879",
+    "brighten": 0.65
+  },
+  "Erenshor Rottenfoot - Lurk.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      100.49659729003906,
+      23.499448776245117,
+      313.8170166015625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Lurk 1",
+      "origin": [
+        104.77230072202173,
+        25.59945640563965,
+        311.6906356829592
+      ],
+      "target": [
+        97.70123291015625,
+        24.399456405639647,
+        304.61956787109375
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "759d3566b3e81c602ae0b3f343b85f35837ef28334f87e51c86e5d3317144209",
+    "brighten": 0.7
+  },
+  "Erenshor Rottenfoot - Plunkey.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      98.7158432006836,
+      23.787395477294922,
+      109.87387084960938
+    ],
+    "sun": true,
+    "view": {
+      "label": "Plunkey 0",
+      "origin": [
+        88.14710235595703,
+        26.730392074584962,
+        97.62999725341797
+      ],
+      "target": [
+        81.14710235595703,
+        25.53039207458496,
+        97.62999725341797
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "b318e2e1793e3d7e8100daa5ba7aa76f928661ad1f2ebe98b9704f52027223d6"
+  },
+  "Erenshor Rottenfoot - Ragewhip.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      280.28411865234375,
+      23.549467086791992,
+      846.9912719726562
+    ],
+    "sun": true,
+    "view": {
+      "label": "Ragewhip 3",
+      "origin": [
+        290.4506286606639,
+        25.649472808837892,
+        853.4455505385549
+      ],
+      "target": [
+        296.10748291015625,
+        24.44947280883789,
+        847.7886962890625
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "ad97d8a4fa2a3849f86c60672a82c84000a55057e578c55ace602959abd158d2",
+    "brighten": 0.8
+  },
+  "Erenshor Rottenfoot - Tek-Nu Dah.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      583.8685913085938,
+      65.84937286376953,
+      446.1039123535156
+    ],
+    "sun": true,
+    "view": {
+      "label": "Tek 6",
+      "origin": [
+        580.2083129882812,
+        67.949365234375,
+        448.4969177246094
+      ],
+      "target": [
+        580.2083129882812,
+        66.749365234375,
+        456.4969177246094
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "e059470a02b89e01de47849d60ea01a6082b7fa8a743add1733fead760706871",
+    "brighten": 0.8
+  },
+  "Erenshor Rottenfoot - The poachers.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      453.51934814453125,
+      24.913862228393555,
+      405.16864013671875
+    ],
+    "sun": true,
+    "view": {
+      "label": "Poachers 4",
+      "origin": [
+        484.0,
+        33.6,
+        352.0
+      ],
+      "target": [
+        493,
+        32.4,
+        352
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 12,
+      "fillLight": 1.0
+    },
+    "sha256": "19cd299444b88ea3efd98fc4ae74d33daced4931b8ffe0ec3b571ed88e040928",
+    "brighten": 0.85
   },
   "Erenshor Vitheo - Old Brackey.jpg": {
     "scene": "Vitheo",

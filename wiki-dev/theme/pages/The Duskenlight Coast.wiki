@@ -1,0 +1,98 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Duskenlight
+|alt=The coast with the camp of the Molorai
+|summary='''The Duskenlight Coast''' leads from [[Hidden Hills]] along the sea to [[Windwashed Pass]]. Animals and nature spirits in the south are level 4 to 10. The Nagalok and Molorai farther on are level 14 to 18.
+|context=On the hill, the Molorai camp in front of the giant skull, the entrance to the [[Jaws of Sivakaya]]. Avoid the old school by the sea at night, when level 33 ghosts teach there. Rarely, a level 22 [[Dusken Giant]] stands among the bears.
+|quote=That army marched through here not long ago... right to the hilltop they went. Tents on their backs, like they plan to stay a while.
+|speaker=[[Boshi Polok]]
+|map=Coast map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Duskenlight}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Liam">[[File:Erenshor Duskenlight - The temple by the sea.jpg|480px|alt=A brazier between stone arches by the sea]]<div>
+<div class="zg-name">'''[[Liam Kilfa]]'''<small>{{Coords|character:liam kilfa:duskenlight:364.21:65.34:343.17}}</small></div>
+<p>Liam waits near the [[Death#Wishing wells|wishing well]]. Bring him the note from [[Faerie's Brake]] for [[Liam's Note]], which leads to the [[Mysterious Portal|portal]] in the temple by the sea north of him.</p>
+</div></div>
+<div id="School">[[File:Erenshor Duskenlight - The old school.jpg|480px|alt=Statues and a fountain between the ruins of the school]]<div>
+<div class="zg-name">'''The old school'''<small>{{Coords|character:arcane headmaster}}</small></div>
+<p>By day, the ruins are empty. From 11 PM to 7 AM, the ghosts of its teachers and pupils attack you. With the {{ItemLink|Pupil's Pin}} in your charm slot, only the teachers do, and the [[Arcane Headmaster]] talks to you.</p>
+</div></div>
+<div id="Kylie">[[File:Erenshor Duskenlight - Kylie Clark.jpg|480px|alt=Kylie by a campfire with a blue tent]]<div>
+<div class="zg-name">'''[[Kylie Clark]]'''<small>{{Coords|character:kylie clark:duskenlight:703.49:72.93:627.03}}</small></div>
+<p>Kylie sells bread, water and seafruit. She is the only shop on the coast.</p>
+</div></div>
+<div id="Willow">[[File:Erenshor Duskenlight - The willow.jpg|480px|alt=The huge willow on its hill]]<div>
+<div class="zg-name">'''The willow'''<small>{{Coords|character:ivarest hillsong:duskenlight:994.05:62.78:625.34}}</small></div>
+<p>One of Fernalla's great willows. One of the five [[Willow Seeds]] is on a ledge behind the hill beside it.</p>
+</div></div>
+<div id="Druids">[[File:Erenshor Duskenlight - The Druids.jpg|480px|alt=A small village with a campfire]]<div>
+<div class="zg-name">'''The Druids of Fernalla'''<small>{{Coords|character:malor maya:duskenlight:1503.96:64.02:656.88}}</small></div>
+<p>[[Malor Mara]] tells you about a gate that opens for a worthy gift, see [[A Gift for Fernalla]].</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Duskenlight|id=Massia|name=Massia the Fallen|key=character:massia the felled|image=Erenshor Duskenlight - Massia the Fallen.jpg|alt=Massia, a green spirit, on a meadow|text=Massia is in a side valley in the south 60% of the time. She drops the {{ItemLink|Spritely Leggings}} or the {{ItemLink|Thorn}}.}}
+{{Zone encounter|scene=Duskenlight|id=Laseal|name=Overseer Laseal|key=character:overseer lasael|image=Erenshor Duskenlight - Overseer Laseal.jpg|alt=Laseal in a yellow tent|text=Laseal leads the Molorai camp and is there half of the time. He always drops {{ItemLink|Eldoth Writings: The Jaws}}, and the {{ItemLink|Molorai Warstomps}} and the {{ItemLink|Molorai Parrying Dagger}} about half of the time each.}}
+{{Zone encounter|scene=Duskenlight|id=Spike|name=Spike|key=character:spike|image=Erenshor Duskenlight - Spike.jpg|alt=Spike, a green Nagalok with spikes|text=Spike is at the pool of the Nagalok in the east half of the time. He drops the {{ItemLink|Helm of the Deep}} 67% of the time and the {{ItemLink|Seawashed Cloak}} 33% of the time.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Alexandria Boattez}}
+{{Zone inhabitant|Addelia Zurin (Duskenlight Coast)|image=Addelia Zurin render.png}}
+{{Zone inhabitant|Boshi Polok}}
+{{Zone inhabitant|Braxon Michaen|Studies the school}}
+{{Zone inhabitant|Braxon Mirre|Studies the school}}
+{{Zone inhabitant|Felden Veldspar}}
+{{Zone inhabitant|Ivarest Hillsong|By the willow}}
+{{Zone inhabitant|Faun Vulak|Druid}}
+{{Zone inhabitant|Sprig Laisey|Druid}}
+{{Zone inhabitant|Odyss Repman}}
+{{Zone inhabitant|Rylith Orthia}}
+{{Zone inhabitant|Vanther Quansy}}
+</div>
+<h3>Animals and spirits</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brown Bear Cub}}
+{{Zone inhabitant|A Brown Bear}}
+{{Zone inhabitant|Spectral Bear}}
+{{Zone inhabitant|Dryad Spirit}}
+{{Zone inhabitant|Vithean Elemental}}
+{{Zone inhabitant|Greater Vithean Elemental|Rare}}
+{{Zone inhabitant|Dusken Giant|Rare, level 22}}
+{{Zone inhabitant|An Immature Nagalok}}
+{{Zone inhabitant|A Nagalok}}
+{{Zone inhabitant|Worn Ancient Guardian|Level 20}}
+</div>
+<h3>Molorai</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Molorai Outrider}}
+{{Zone inhabitant|Molorai Archaeologist}}
+{{Zone inhabitant|Molorai Specialist|Level 22, below the school}}
+</div>
+<h3>In the school at night</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Arcane Pupil|Level 28}}
+{{Zone inhabitant|Ancient Educator|Level 33}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[The Ancient Teachings]]: [[Braxon Michaen]] wants old writings from the school.
+* [[The Loss Stone]] starts with the Arcane Headmaster.
+* [[The Duskenlight Ritual (Quest)|The Duskenlight Ritual]] opens the portal in the temple.
+* [[A Gift for Fernalla]] starts with Malor Mara. You can repeat it.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Duskenlight}}
+[[Category:The Duskenlight Coast]]
