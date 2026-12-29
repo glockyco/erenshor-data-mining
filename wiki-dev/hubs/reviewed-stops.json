@@ -1958,5 +1958,115 @@
         ]
       }
     }
+  },
+  "Windwashed": {
+    "cover": "Erenshor Windwashed - The shore.jpg",
+    "pictures": [
+      "Erenshor Windwashed - The fishers.jpg",
+      "Erenshor Windwashed - Braxon Verono.jpg",
+      "Erenshor Windwashed - Algaeth Bilgeback.jpg",
+      "Erenshor Windwashed - Chazza Priel.jpg",
+      "Erenshor Windwashed - Granitus.jpg",
+      "Erenshor Windwashed - Stoneman Diamondine.jpg"
+    ],
+    "stops": {
+      "character:algaeth bilgeflow 1": {
+        "placements": [
+          {
+            "height": 32.004608154296875
+          }
+        ],
+        "position": [
+          329.64,
+          466.61
+        ]
+      },
+      "character:braxon verono": {
+        "placements": [
+          {
+            "height": 69.12654876708984
+          }
+        ],
+        "position": [
+          912.67,
+          531.12
+        ]
+      },
+      "character:chazza priel": {
+        "placements": [
+          {
+            "height": 91.78299713134766
+          }
+        ],
+        "position": [
+          837.52,
+          242.16
+        ]
+      },
+      "character:clinton vars:windwashed:346.77:32.35:258.76": {
+        "placements": [
+          {
+            "height": 32.349998474121094
+          }
+        ],
+        "position": [
+          346.77,
+          258.76
+        ]
+      },
+      "character:granitus": {
+        "placements": [
+          {
+            "height": 55.48219680786133,
+            "patrol": "(864.83, 52.90, 357.16), (626.59, 51.15, 290.48), (554.52, 48.09, 394.87), (655.50, 50.12, 478.63), (781.70, 50.89, 390.70), (855.90, 52.95, 411.20), (946.09, 56.99, 396.12)"
+          }
+        ],
+        "position": [
+          960.37,
+          396.88
+        ]
+      },
+      "character:stoneman diamondine": {
+        "placements": [
+          {
+            "height": 71.54000091552734
+          }
+        ],
+        "position": [
+          944.51,
+          590.09
+        ]
+      },
+      "zoneline:windwashed:duskenlight:399.37:72.72:43.25": {
+        "position": [
+          399.37,
+          43.25
+        ]
+      },
+      "zoneline:windwashed:malaroth:515.43:37.30:784.28": {
+        "position": [
+          515.43,
+          784.28
+        ]
+      },
+      "zoneline:windwashed:prielplateau:885.36:101.56:193.60": {
+        "position": [
+          885.36,
+          193.6
+        ]
+      },
+      "zoneline:windwashed:rockshade:950.89:72.92:649.09": {
+        "position": [
+          950.89,
+          649.09
+        ]
+      },
+      "zoneline:windwashed:silkengrass:1169.29:100.15:236.22": {
+        "position": [
+          1169.29,
+          236.22
+        ]
+      }
+    }
   }
 }

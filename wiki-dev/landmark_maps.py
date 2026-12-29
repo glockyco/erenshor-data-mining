@@ -30,6 +30,7 @@ BOUNDS = {
     "Rottenfoot": (-790, -1050, 215, -50),
     "Duskenlight": (-206, -1730, 1114, -176),
     "Underspine": (-746, -640, 34, 0),
+    "Windwashed": (265, -849, 1227, 13),
     "Elderstone": (-1217, -855, 610, 660),
     "FernallaField": (6, -1470, 1450, 18),
 }
@@ -52,6 +53,7 @@ ALT = {
     "Rottenfoot": "The lakes, hills and camps in the swamp of Rottenfoot",
     "Duskenlight": "The beach, the old school, the willow and the skull on The Duskenlight Coast",
     "Underspine": "The tunnels and caves of Underspine Hollow",
+    "Windwashed": "The shore, the central field and the eastern hills of Windwashed Pass",
     "Elderstone": "The tunnels, the mushroom cavern and the lake of The Elderstone Mines",
     "FernallaField": "The great willow, burned Goodsoil and the swamp road in Fernalla's Revival Plains",
 }
@@ -99,6 +101,7 @@ BOSS_STOPS = {
     "Rottenfoot": {"#Tek-Nu_Dah", "#Beady", "#Ragewhip", "#Plunkey", "#Lurk", "#Gherist", "#Swamp_Wyrm"},
     "Duskenlight": {"#Massia", "#Laseal", "#Spike"},
     "Underspine": {"#Ughl", "#Obba", "#Rosle", "#Agsha", "#Druo"},
+    "Windwashed": {"#Algaeth", "#Chazza", "#Granitus", "#Diamondine"},
     "Elderstone": {"#Orator", "#Ravager", "#Sentinel", "#Queen", "#Gloopa"},
     "FernallaField": {"#Gruhglor"},
 }
@@ -341,6 +344,29 @@ POINTS = {
         ("Gloopa", "character:gloopa", "#Gloopa", ""),
         ("Blacksalt Strand", "zoneline:elderstone:saltedstrand:235.19:3.77:486.32", "Blacksalt Strand", ""),
         ("Rottenfoot", "zoneline:elderstone:rottenfoot:-593.77:-114.07:1204.14", "Rottenfoot", ""),
+    ],
+    "Windwashed": [
+        ("The fishers", "character:clinton vars:windwashed:346.77:32.35:258.76", "#Fishers", ""),
+        ("Braxon Verono", "character:braxon verono", "#Braxon", "left"),
+        ("Algaeth Bilgeback", "character:algaeth bilgeflow 1", "#Algaeth", ""),
+        ("Chazza Priel", "character:chazza priel", "#Chazza", ""),
+        ("Granitus", "character:granitus", "#Granitus", ""),
+        ("Stoneman Diamondine", "character:stoneman diamondine", "#Diamondine", "right"),
+        ("The Duskenlight Coast", "zoneline:windwashed:duskenlight:399.37:72.72:43.25", "The Duskenlight Coast", ""),
+        (
+            "Malaroth's Nesting Grounds",
+            "zoneline:windwashed:malaroth:515.43:37.30:784.28",
+            "Malaroth's Nesting Grounds",
+            "",
+        ),
+        ("Rockshade Hold", "zoneline:windwashed:rockshade:950.89:72.92:649.09", "Rockshade Hold", ""),
+        (
+            "Silkengrass Meadowlands",
+            "zoneline:windwashed:silkengrass:1169.29:100.15:236.22",
+            "Silkengrass Meadowlands",
+            "",
+        ),
+        ("Prielian Cascade", "zoneline:windwashed:prielplateau:885.36:101.56:193.60", "Prielian Cascade", "right"),
     ],
     "Underspine": [
         ("Ughl of the Skies", "character:ughl of the sky", "#Ughl", ""),

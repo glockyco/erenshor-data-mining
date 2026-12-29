@@ -1,0 +1,60 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Windwashed
+|alt=The shore of Windwashed Pass
+|summary='''Windwashed Pass''' is north of [[The Duskenlight Coast]]. Most enemies here are level 15 to 20. The Seafiends live between the rocks by the shore, and the [[Stoneman|stonemen]] on the hills in the east, below [[Rockshade Hold]].
+|context=Stay away from the hill in the northeast until you're about level 25. The Sivakayans there are level 26.
+|quote=They are fascinating, aren't they?
+|speaker=[[Braxon Verono]]
+|map=Pass map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Windwashed}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Fishers">[[File:Erenshor Windwashed - The fishers.jpg|480px|alt=Fishers and their tents near the sea]]<div>
+<div class="zg-name">'''The fishers'''<small>{{Coords|character:clinton vars:windwashed:346.77:32.35:258.76}}</small></div>
+<p>[[Bommer Olvaro|Bommer]] and [[Liam Olvaro]] and [[Clinton Vars]] camp by the shore. You can [[Fishing|fish]] here too.</p>
+</div></div>
+<div id="Braxon">[[File:Erenshor Windwashed - Braxon Verono.jpg|480px|alt=A man under a blue canopy]]<div>
+<div class="zg-name">'''[[Braxon Verono]]'''<small>{{Coords|character:braxon verono}}</small></div>
+<p>Braxon studies the stonemen. Ask him about ''immortality'' to start [[The Legend of Wishlan]].</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Windwashed|id=Algaeth|name=Algaeth Bilgeback|key=character:algaeth bilgeflow 1|image=Erenshor Windwashed - Algaeth Bilgeback.jpg|alt=A black goblin-like Seafiend|text=Algaeth is among the Seafiends and is up 75% of the time. You get the {{ItemLink|Seastone Prism}} (86%) or the {{ItemLink|Pearlescent Kelp Totem}} (14%).}}
+{{Zone encounter|scene=Windwashed|id=Chazza|name=Chazza Priel|key=character:chazza priel|image=Erenshor Windwashed - Chazza Priel.jpg|alt=Chazza Priel in her tent|text=Chazza is in the camp at the entrance to [[Prielian Cascade]], 66% of the time. You get either the {{ItemLink|Dueling Armguards}} or the {{ItemLink|Strategist's Ring}}.}}
+{{Zone encounter|scene=Windwashed|id=Granitus|name=Granitus|key=character:granitus|image=Erenshor Windwashed - Granitus.jpg|alt=A giant stone man with moss on his shoulders|text=Granitus walks around the field and leaves you alone unless you attack him. Every 6 seconds, he hits very hard if his target is within reach. You get a warning in the chat 5 seconds before. He always drops one of these: {{ItemLink|Gem of Echoes}}, {{ItemLink|Resonating Crystal}}, {{ItemLink|Stone Sword}}, {{ItemLink|Granite Belt}} or {{ItemLink|Cratermakers}}.}}
+{{Zone encounter|scene=Windwashed|id=Diamondine|name=Stoneman Diamondine|key=character:stoneman diamondine|image=Erenshor Windwashed - Stoneman Diamondine.jpg|alt=A blue stone man between two large tusks|text=Look between the two tusks in front of Rockshade Hold. A third of the time, you find Diamondine there instead of a normal stoneman. You get the {{ItemLink|Diamondine Shield}} (67%) or the {{ItemLink|Mirror Polished Plate}} (33%).}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|A Seafiend Worker|Level 15}}
+{{Zone inhabitant|A Seafiend Manathite|Level 16}}
+{{Zone inhabitant|A Seafiend Manalord|Level 17, rare}}
+{{Zone inhabitant|Priel Enforcer|Level 17}}
+{{Zone inhabitant|Priel Deceiver|Level 17}}
+{{Zone inhabitant|Rock Sprite|Level 18}}
+{{Zone inhabitant|Magma Sprite|Level 18, rare}}
+{{Zone inhabitant|Stoneman|Level 19}}
+{{Zone inhabitant|Worn Ancient Guardian|Level 20}}
+{{Zone inhabitant|Sivakayan Raider|Level 26}}
+{{Zone inhabitant|Sivakayan Reaver|Level 26}}
+{{Zone inhabitant|Sivakayan Cleric|Level 26}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[The Legend of Wishlan]]: Braxon Verono wants a journal from [[Cinder]] in Rockshade Hold.
+* Portal of Windwashed: Put the {{ItemLink|Rune of Winds}} into its slot in the [[Reliquary Hall]] to open a [[Teleportation|portal]] to this zone.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Windwashed}}
+[[Category:Windwashed Pass]]

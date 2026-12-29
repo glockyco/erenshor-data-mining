@@ -1812,5 +1812,189 @@
     },
     "sha256": "58f88d9d7f45e21e5113e4fde4627b8f57c0568681d31ddec75745e068f6918c",
     "brighten": 0.75
+  },
+  "Erenshor Windwashed - Algaeth Bilgeback.jpg": {
+    "scene": "Windwashed",
+    "landing": [
+      370.302978515625,
+      32.02762222290039,
+      475.447509765625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Algaeth3 0.5",
+      "origin": [
+        336.00521696132336,
+        34.4,
+        469.48744231037307
+      ],
+      "target": [
+        330.0,
+        33.4,
+        467.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "db526bacbf0c23a6bd64700537e3ce350f21e944e051ef9bca5bfa242bb2b1ee",
+    "brighten": 0.6
+  },
+  "Erenshor Windwashed - Chazza Priel.jpg": {
+    "scene": "Windwashed",
+    "landing": [
+      702.01171875,
+      53.93034362792969,
+      190.7972869873047
+    ],
+    "sun": true,
+    "view": {
+      "label": "Chazza3 7",
+      "origin": [
+        841.3941125496955,
+        94.2,
+        238.60588745030458
+      ],
+      "target": [
+        838.0,
+        93.3,
+        242.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "12ea0e6bdca5cddf54f27c92610a15fd3de3da3de4e13653f6a77e9ee828822d",
+    "brighten": 0.8,
+    "crop": [
+      340,
+      240,
+      1540,
+      915
+    ]
+  },
+  "Erenshor Windwashed - Stoneman Diamondine.jpg": {
+    "scene": "Windwashed",
+    "landing": [
+      912.6676025390625,
+      69.12654876708984,
+      531.119384765625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Diamondine4 6",
+      "origin": [
+        945.0,
+        75.0,
+        581.5
+      ],
+      "target": [
+        945.0,
+        74.4,
+        590.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "adc04687311b01e44955df49c166c08087d77353952fa8330244a3b20f60a106",
+    "brighten": 0.8
+  },
+  "Erenshor Windwashed - Granitus.jpg": {
+    "scene": "Windwashed",
+    "landing": [
+      704.65625,
+      48.386070251464844,
+      324.5547180175781
+    ],
+    "sun": true,
+    "view": {
+      "label": "Granitus 0.5",
+      "origin": [
+        810.34026550785,
+        59.89,
+        402.5631864033178
+      ],
+      "target": [
+        781.7,
+        58.89,
+        390.7
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "20d335edc3310837ca3721b1308f3a8b9ea427aa0822fdaa228139aff6851e8d",
+    "note": "He walks a loop, so he was held at a point of his route with the game console: scripts and NavMeshAgent off, turned to 60 degrees, SimPlayers hidden."
+  },
+  "Erenshor Windwashed - The fishers.jpg": {
+    "scene": "Windwashed",
+    "landing": [
+      428.394287109375,
+      48.17306900024414,
+      204.79638671875
+    ],
+    "sun": true,
+    "view": {
+      "label": "Olvaro 6.5",
+      "origin": [
+        354.35756805311127,
+        38.0,
+        242.06568654484198
+      ],
+      "target": [
+        349.0,
+        33.5,
+        255.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "48c5fc0d19962878c2a3e5d5523b01a128eb14128f77d782102c1eb57f59d8ee"
+  },
+  "Erenshor Windwashed - Braxon Verono.jpg": {
+    "scene": "Windwashed",
+    "landing": [
+      927.6140747070312,
+      70.8428955078125,
+      570.4959106445312
+    ],
+    "sun": true,
+    "view": {
+      "label": "Braxon 0.5",
+      "origin": [
+        924.0865543901355,
+        73.0,
+        535.5922011883811
+      ],
+      "target": [
+        913.0,
+        71.0,
+        531.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "72cea08bc2951d865a3c4010fab04b6ea25e1cd51e0ab4f99fadeb0b8ec03c6b"
   }
 }
