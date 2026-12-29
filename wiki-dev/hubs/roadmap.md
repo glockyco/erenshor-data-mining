@@ -13,21 +13,19 @@ The order follows the questions that players ask on Discord. When a page is fini
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
 1. Publish the drafts in `wiki-dev/theme/pages/`: *Auras*, *Ascension Skills*, *Server Admin Panel* and the merged pages in the page plan, together with their redirects. *Ascension Skills* goes first, because the class pages show its tables with `#lst`.
-2. Replace the old `thumb` picture frames on about 50 pages, mostly zones, willow seeds and spell scrolls. Zones get rid of them with their new layout. On phones, the captions slide under the pictures.
+2. Replace the old `thumb` picture frames that are left on the zone pages. They go with the new layout of each zone. On phones, the captions slide under the pictures.
 
 ### Answers that players still ask for on Discord
 
 Compared with all pages on 28 December 2026. Check each fact in the code before you write it. Before you write a page, search Discord again for the questions players ask, such as "how do I get back to Azure", not only for item names, and read the answers and what the developer said. Frequent questions come first.
 
-- *Combat*: what "on attack" and "on cast" effects are and what triggers them, that the combat log names the damage type, and that fleeing or feared enemies come back with others.
-- *Simulated Players*: the Loadouts tab with gear sets, heal thresholds, and how to call the party off.
-- *Server Admin Panel*: Server Population as the answer to "why are there no Bards?", raids in any zone, and resetting SimPlayers.
-- *Player Guide*: why your damage is low, what to do about lost saves and two computers, and when more character slots open.
-- *Auction House*: what decides which items are for sale.
+- *Combat*: that the combat log names the damage type, and that fleeing or feared enemies come back with others.
+- *Simulated Players*: how to call the party off.
+- *Player Guide* or *Combat*: why your damage is low.
 - *Status Effects*: how to read your buffs, and why effects end early on enemies above your level.
-- *Controls*: how to hide nameplates, damage numbers and screen shake, and how to set up chat tabs and colors.
+- *Controls*: how to set up chat tabs and colors.
 - *Item Quality*, *Planar Stone* and *Planar Stone Shards*: the two characters who turn 10 or 12 shards into a stone. *Sivakrux* and *Planar Stone*: where to get many.
-- *Loot*: when more than one guaranteed drop falls, and what happens to bodies you leave behind.
+- *Loot*: when more than one guaranteed drop falls.
 - *Guild* and *Reliquary Hall*: that players call the Reliquary their guild hall.
 - *Bard*: song range, and the highest enemy level for each sleep song.
 - Pre-raid bosses: resistances and kill order for Siraethe, the Azynthian Keeper, the Shadows and Pamia.
@@ -35,7 +33,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ### Statements to correct
 
-- *Cosmetic Items* describes an older version. *Recommended Gear* still does in several places, so ask its editors first.
+- *Recommended Gear* describes an older version in several places, so ask its editors first.
 
 ## 3. Zones
 
