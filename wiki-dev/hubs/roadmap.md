@@ -37,10 +37,10 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ## 3. Zones
 
-30 of 44 zone pages have the old layout. *Vitheo's Watch*, *Willowwatch Ridge*, *Old Krakengard*, *Rottenfoot* and *The Duskenlight Coast* are drafted and wait for approval, and *Underspine Hollow* and *Fernalla's Revival Plains* are drafted for the batch after them. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
+30 of 44 zone pages have the old layout. *Vitheo's Watch*, *Willowwatch Ridge*, *Old Krakengard*, *Rottenfoot* and *The Duskenlight Coast* are drafted and wait for approval, and *Underspine Hollow*, *Fernalla's Revival Plains* and *The Elderstone Mines* are drafted for the batch after them. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- Next comes The Elderstone Mines. `zone-takes.json` records the camera of each picture.
+- *The Elderstone Mines* needs the new `roster` parameter of `Template:Zone encounter`, so publish `Zone encounter.wiki` first. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
 - Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
 - Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.

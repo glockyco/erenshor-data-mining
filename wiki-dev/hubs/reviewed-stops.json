@@ -372,6 +372,97 @@
       }
     }
   },
+  "Elderstone": {
+    "cover": "Erenshor Elderstone - Mushroom cavern.jpg",
+    "pictures": [
+      "Erenshor Elderstone - The miners.jpg",
+      "Erenshor Elderstone - A Deepling Orator.jpg",
+      "Erenshor Elderstone - Ravager.jpg",
+      "Erenshor Elderstone - A Fungal Sentinel.jpg",
+      "Erenshor Elderstone - Slumbering Queen.jpg",
+      "Erenshor Elderstone - Gloopa.jpg"
+    ],
+    "stops": {
+      "character:a deepling orator": {
+        "placements": [
+          {
+            "height": -57.61000061035156
+          }
+        ],
+        "position": [
+          -259.4,
+          245.33
+        ]
+      },
+      "character:fungal queen": {
+        "placements": [
+          {
+            "height": -143.8699951171875
+          }
+        ],
+        "position": [
+          -210.16,
+          967.95
+        ]
+      },
+      "character:fungal sentinel": {
+        "placements": [
+          {
+            "height": -135.47000122070312
+          }
+        ],
+        "position": [
+          8.62,
+          755.86
+        ]
+      },
+      "character:gloopa": {
+        "placements": [
+          {
+            "height": -54.19235610961914
+          }
+        ],
+        "position": [
+          98.11,
+          -724.95
+        ]
+      },
+      "character:ravager": {
+        "placements": [
+          {
+            "height": -51.97999954223633
+          }
+        ],
+        "position": [
+          -773.21,
+          377.61
+        ]
+      },
+      "character:serra stiles:elderstone:121.10:0.79:636.06": {
+        "placements": [
+          {
+            "height": 0.7941083908081055
+          }
+        ],
+        "position": [
+          121.1,
+          636.06
+        ]
+      },
+      "zoneline:elderstone:rottenfoot:-593.77:-114.07:1204.14": {
+        "position": [
+          -593.77,
+          1204.14
+        ]
+      },
+      "zoneline:elderstone:saltedstrand:235.19:3.77:486.32": {
+        "position": [
+          235.19,
+          486.32
+        ]
+      }
+    }
+  },
   "FernallaField": {
     "cover": "Erenshor FernallaField - Smoke over Goodsoil.jpg",
     "pictures": [

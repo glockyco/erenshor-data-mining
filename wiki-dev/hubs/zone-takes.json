@@ -1633,5 +1633,184 @@
       "fillLight": 0
     },
     "sha256": "7628e8e4f94192f36faa1b4fb8d9b5d9e30a73fd94d963ec1172d79930425e4d"
+  },
+  "Erenshor Elderstone - A Deepling Orator.jpg": {
+    "scene": "Elderstone",
+    "landing": [
+      -269.79815673828125,
+      -60.95000076293945,
+      287.7890930175781
+    ],
+    "sun": false,
+    "view": {
+      "label": "Orator 3",
+      "origin": [
+        -271.0208152801713,
+        -53.0,
+        257.0208152801713
+      ],
+      "target": [
+        -259.0,
+        -53.0,
+        245.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "eba64b550dc5b78c31da95d896307d0a9e0e87081292815628f4b2e6d3335004",
+    "brighten": 0.75
+  },
+  "Erenshor Elderstone - Ravager.jpg": {
+    "scene": "Elderstone",
+    "landing": [
+      -756.699462890625,
+      -55.17456817626953,
+      277.4625244140625
+    ],
+    "sun": false,
+    "view": {
+      "label": "Ravager 5",
+      "origin": [
+        -788.5563491861041,
+        -46.0,
+        362.44365081389594
+      ],
+      "target": [
+        -773.0,
+        -46.0,
+        378.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "ec9086e43edf002709c80a72e3f3ff675b9627dc636eec9f4708d3adb9538619",
+    "brighten": 0.7
+  },
+  "Erenshor Elderstone - Gloopa.jpg": {
+    "scene": "Elderstone",
+    "landing": [
+      113.60623168945312,
+      -71.3193359375,
+      -533.9935302734375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Gloopa 3",
+      "origin": [
+        71.1299423149112,
+        -42.0,
+        -698.1299423149112
+      ],
+      "target": [
+        98.0,
+        -46.0,
+        -725.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "74b6b95ae866de2073d8a1498036237d1ba584ca3673d665c2c6afeb9ce88cc6",
+    "brighten": 0.7
+  },
+  "Erenshor Elderstone - Slumbering Queen.jpg": {
+    "scene": "Elderstone",
+    "landing": [
+      -171.4813690185547,
+      -158.7379150390625,
+      1011.2434692382812
+    ],
+    "sun": false,
+    "view": {
+      "label": "Queen 7",
+      "origin": [
+        -200.10050506338834,
+        -139.0,
+        958.1005050633884
+      ],
+      "target": [
+        -210.0,
+        -142.5,
+        968.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "d945335f951243b5f4e14e846f1c95a7da66e8f906fa1075019e5b4701773704"
+  },
+  "Erenshor Elderstone - A Fungal Sentinel.jpg": {
+    "scene": "Elderstone",
+    "landing": [
+      12.069999694824219,
+      -138.66000366210938,
+      775.489990234375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Sentinel 4.5",
+      "origin": [
+        -1.1626748576241557,
+        -131.0,
+        751.790482243984
+      ],
+      "target": [
+        9.0,
+        -133.8,
+        756.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "2652e167c59b59dde92ac184d1cca01c86142138a73ff3b8c52fdfd886af18f9",
+    "brighten": 0.9
+  },
+  "Erenshor Elderstone - The miners.jpg": {
+    "scene": "Elderstone",
+    "landing": [
+      47.877098083496094,
+      -8.90999984741211,
+      570.18505859375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Miners 3.5",
+      "origin": [
+        109.76120467488713,
+        5.0,
+        657.8268343236509
+      ],
+      "target": [
+        119.0,
+        2.2,
+        654.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "58f88d9d7f45e21e5113e4fde4627b8f57c0568681d31ddec75745e068f6918c",
+    "brighten": 0.75
   }
 }

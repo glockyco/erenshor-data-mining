@@ -73,6 +73,8 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
     lead_images = dict(
         re.findall(r"^\|(\w+)=([^\n]+)", (ROOT / "wiki/templates/Zone photograph.wiki").read_text(), re.M)
     )
+    # The roster lists identical copies under the key of their group.
+    groups = dict(db.execute("SELECT member_stable_key,group_key FROM character_deduplications"))
     for scene, points in POINTS.items():
         page = db.execute("SELECT wiki_page_name FROM zones WHERE scene_name=?", (scene,)).fetchone()[0]
         source = PAGES / (page + ".wiki")
@@ -83,7 +85,7 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         issues.extend(check_inhabitants(db, scene, article))
         render(db, scene)
         actors = [key.split("@")[0] for _, key, target, _ in points if target in BOSS_STOPS.get(scene, set())]
-        issues.extend(coverage(scene, bosses[scene], actors))
+        issues.extend(coverage(scene, bosses[scene], [groups.get(actor, actor) for actor in actors]))
         exits = [key for _, key, _, _ in points if key.startswith("zoneline:")]
         unverified = UNVERIFIED.intersection(
             key for (key,) in db.execute("SELECT stable_key FROM zone_line_connections WHERE scene=?", (scene,))

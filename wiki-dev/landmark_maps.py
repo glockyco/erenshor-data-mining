@@ -30,6 +30,7 @@ BOUNDS = {
     "Rottenfoot": (-790, -1050, 215, -50),
     "Duskenlight": (-206, -1730, 1114, -176),
     "Underspine": (-746, -640, 34, 0),
+    "Elderstone": (-1217, -855, 610, 660),
     "FernallaField": (6, -1470, 1450, 18),
 }
 ALT = {
@@ -51,6 +52,7 @@ ALT = {
     "Rottenfoot": "The lakes, hills and camps in the swamp of Rottenfoot",
     "Duskenlight": "The beach, the old school, the willow and the skull on The Duskenlight Coast",
     "Underspine": "The tunnels and caves of Underspine Hollow",
+    "Elderstone": "The tunnels, the mushroom cavern and the lake of The Elderstone Mines",
     "FernallaField": "The great willow, burned Goodsoil and the swamp road in Fernalla's Revival Plains",
 }
 
@@ -97,6 +99,7 @@ BOSS_STOPS = {
     "Rottenfoot": {"#Tek-Nu_Dah", "#Beady", "#Ragewhip", "#Plunkey", "#Lurk", "#Gherist", "#Swamp_Wyrm"},
     "Duskenlight": {"#Massia", "#Laseal", "#Spike"},
     "Underspine": {"#Ughl", "#Obba", "#Rosle", "#Agsha", "#Druo"},
+    "Elderstone": {"#Orator", "#Ravager", "#Sentinel", "#Queen", "#Gloopa"},
     "FernallaField": {"#Gruhglor"},
 }
 
@@ -328,6 +331,16 @@ POINTS = {
             "right",
         ),
         ("Rottenfoot", "zoneline:fernallafield:rottenfoot:1300.90:9.62:1442.93", "Rottenfoot", ""),
+    ],
+    "Elderstone": [
+        ("The miners", "character:serra stiles:elderstone:121.10:0.79:636.06", "#Miners", ""),
+        ("A Deepling Orator", "character:a deepling orator", "#Orator", ""),
+        ("Ravager, The First Infected", "character:ravager", "#Ravager", ""),
+        ("A Fungal Sentinel", "character:fungal sentinel", "#Sentinel", ""),
+        ("Slumbering Queen", "character:fungal queen", "#Queen", ""),
+        ("Gloopa", "character:gloopa", "#Gloopa", ""),
+        ("Blacksalt Strand", "zoneline:elderstone:saltedstrand:235.19:3.77:486.32", "Blacksalt Strand", ""),
+        ("Rottenfoot", "zoneline:elderstone:rottenfoot:-593.77:-114.07:1204.14", "Rottenfoot", ""),
     ],
     "Underspine": [
         ("Ughl of the Skies", "character:ughl of the sky", "#Ughl", ""),
