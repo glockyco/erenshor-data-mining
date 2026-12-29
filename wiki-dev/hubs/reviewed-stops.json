@@ -243,6 +243,135 @@
       "zoneline:brake:hidden:366.60:-380.00:782.40"
     ]
   },
+  "Braxonian": {
+    "cover": "Erenshor Braxonian - The black spire.jpg",
+    "pictures": [
+      "Erenshor Braxonian - The dig site.jpg",
+      "Erenshor Braxonian - The willow.jpg",
+      "Erenshor Braxonian - Rose Crystalshade.jpg",
+      "Erenshor Braxonian - The game board.jpg",
+      "Erenshor Braxonian - Upha, Priest of Brax.jpg",
+      "Erenshor Braxonian - Apha, Priest of Brax.jpg",
+      "Erenshor Braxonian - Overseer Refleigh.jpg",
+      "Erenshor Braxonian - Evadne the Corrupted.jpg"
+    ],
+    "stops": {
+      "character:aspen dechaffe:braxonian:332.20:6.94:1281.82": {
+        "placements": [
+          {
+            "height": 6.943122386932373
+          }
+        ],
+        "position": [
+          332.2,
+          1281.82
+        ]
+      },
+      "character:braxon elden:braxonian:99.99:33.79:993.06": {
+        "placements": [
+          {
+            "height": 33.790000915527344
+          }
+        ],
+        "position": [
+          99.99,
+          993.06
+        ]
+      },
+      "character:evadne": {
+        "placements": [
+          {
+            "height": 80.36074829101562
+          }
+        ],
+        "position": [
+          981.7,
+          585.21
+        ]
+      },
+      "character:overseer refliegh": {
+        "placements": [
+          {
+            "height": 46.689998626708984
+          }
+        ],
+        "position": [
+          678.7,
+          866.48
+        ]
+      },
+      "character:peon": {
+        "placements": [
+          {
+            "height": 28.51683807373047,
+            "item": "item:quest - game piece peon",
+            "script": "Chessboard"
+          }
+        ],
+        "position": [
+          725.82,
+          1191.13
+        ]
+      },
+      "character:priest of brax": {
+        "placements": [
+          {
+            "height": 22.7197322845459
+          }
+        ],
+        "position": [
+          264.87,
+          300.19
+        ]
+      },
+      "character:priest of brax 1": {
+        "placements": [
+          {
+            "height": 47.592018127441406
+          }
+        ],
+        "position": [
+          477.24,
+          1093.05
+        ]
+      },
+      "character:rose darkcrystal": {
+        "placements": [
+          {
+            "height": 57.689998626708984
+          }
+        ],
+        "position": [
+          642.16,
+          629.0
+        ]
+      },
+      "zoneline:braxonian:blight:680.51:45.10:76.60": {
+        "position": [
+          680.51,
+          76.6
+        ]
+      },
+      "zoneline:braxonian:braxonia:1120.23:92.99:568.02": {
+        "position": [
+          1120.23,
+          568.02
+        ]
+      },
+      "zoneline:braxonian:saltedstrand:21.46:26.38:536.22": {
+        "position": [
+          21.46,
+          536.22
+        ]
+      },
+      "zoneline:braxonian:silkengrass:537.24:18.90:1451.36": {
+        "position": [
+          537.24,
+          1451.35
+        ]
+      }
+    }
+  },
   "Duskenlight": {
     "cover": "Erenshor Duskenlight - Coast with the Molorai camp.jpg",
     "pictures": [
@@ -889,6 +1018,253 @@
       }
     }
   },
+  "Loomingwood": {
+    "cover": "Erenshor Loomingwood - Wardhaven.jpg",
+    "pictures": [
+      "Erenshor Loomingwood - Wardhaven from the wall.jpg",
+      "Erenshor Loomingwood - Boneweaver.jpg",
+      "Erenshor Loomingwood - Diva.jpg",
+      "Erenshor Loomingwood - Thorn.jpg",
+      "Erenshor Loomingwood - The Gardener of Loomingwood.jpg",
+      "Erenshor Loomingwood - Aviak.jpg",
+      "Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg",
+      "Erenshor Loomingwood - Wardwarped Alpha.jpg"
+    ],
+    "stops": {
+      "character:aviak": {
+        "placements": [
+          {
+            "height": 64.67185974121094
+          }
+        ],
+        "position": [
+          738.85,
+          870.17
+        ]
+      },
+      "character:boneweaver": {
+        "placements": [
+          {
+            "height": 27.391733169555664
+          }
+        ],
+        "position": [
+          372.83,
+          181.86
+        ]
+      },
+      "character:diva": {
+        "placements": [
+          {
+            "height": 33.065921783447266
+          }
+        ],
+        "position": [
+          140.27,
+          742.1
+        ]
+      },
+      "character:forest minotaur hero": {
+        "placements": [
+          {
+            "height": 29.492023468017578
+          }
+        ],
+        "position": [
+          900.72,
+          613.05
+        ]
+      },
+      "character:gardener": {
+        "placements": [
+          {
+            "height": 46.060218811035156
+          }
+        ],
+        "position": [
+          185.89,
+          842.43
+        ]
+      },
+      "character:snappy": {
+        "placements": [
+          {
+            "height": 33.040000915527344
+          }
+        ],
+        "position": [
+          147.11,
+          747.94
+        ]
+      },
+      "character:torado  zortia": {
+        "placements": [
+          {
+            "height": 26.9315128326416
+          }
+        ],
+        "position": [
+          356.4,
+          444.45
+        ]
+      },
+      "character:wardwarped alpha": {
+        "placements": [
+          {
+            "height": 50.959999084472656
+          }
+        ],
+        "position": [
+          827.23,
+          246.58
+        ]
+      },
+      "zoneline:loomingwood:malaroth:932.98:36.25:838.13": {
+        "position": [
+          932.98,
+          838.13
+        ]
+      },
+      "zoneline:loomingwood:ripper:141.44:38.50:315.65": {
+        "position": [
+          141.44,
+          315.65
+        ]
+      },
+      "zoneline:loomingwood:silkengrass:477.38:31.60:929.50": {
+        "position": [
+          477.38,
+          929.5
+        ]
+      },
+      "zoneline:loomingwood:soluna:590.16:38.49:141.10": {
+        "position": [
+          590.16,
+          141.1
+        ]
+      }
+    }
+  },
+  "Malaroth": {
+    "cover": "Erenshor Malaroth - The nesting grounds.jpg",
+    "pictures": [
+      "Erenshor Malaroth - The pilgrims.jpg",
+      "Erenshor Malaroth - The beach.jpg",
+      "Erenshor Malaroth - Tiallia Priel.jpg",
+      "Erenshor Malaroth - Vizijivi.jpg",
+      "Erenshor Malaroth - Xasxi.jpg",
+      "Erenshor Malaroth - Shivunax.jpg",
+      "Erenshor Malaroth - Demented Malaroth.jpg"
+    ],
+    "stops": {
+      "character:colton calavia:malaroth:460.47:25.21:271.67": {
+        "placements": [
+          {
+            "height": 25.207380294799805
+          }
+        ],
+        "position": [
+          460.47,
+          271.67
+        ]
+      },
+      "character:demented malaroth": {
+        "placements": [
+          {
+            "height": 28.3700008392334,
+            "item": "item:gen - malaroth feed bad",
+            "script": "MalarothFeed"
+          }
+        ],
+        "position": [
+          428.4,
+          642.2
+        ]
+      },
+      "character:lost soul": {
+        "placements": [
+          {
+            "height": 18.969999313354492,
+            "night": 1
+          }
+        ],
+        "position": [
+          1111.05,
+          514.56
+        ]
+      },
+      "character:shivunax": {
+        "placements": [
+          {
+            "height": 28.3700008392334,
+            "item": "item:gen - malaroth feed",
+            "script": "MalarothFeed"
+          }
+        ],
+        "position": [
+          428.4,
+          642.2
+        ]
+      },
+      "character:tiallia priel": {
+        "placements": [
+          {
+            "height": 56.721893310546875
+          }
+        ],
+        "position": [
+          968.81,
+          343.97
+        ]
+      },
+      "character:vizijivi": {
+        "placements": [
+          {
+            "height": 33.231597900390625
+          }
+        ],
+        "position": [
+          149.67,
+          886.71
+        ]
+      },
+      "character:xasxi": {
+        "placements": [
+          {
+            "height": 30.079999923706055
+          }
+        ],
+        "position": [
+          582.06,
+          924.79
+        ]
+      },
+      "zoneline:malaroth:glowmere:1146.30:32.83:147.36": {
+        "position": [
+          1146.3,
+          147.36
+        ]
+      },
+      "zoneline:malaroth:loomingwood:127.84:34.40:474.53": {
+        "position": [
+          127.84,
+          474.53
+        ]
+      },
+      "zoneline:malaroth:soluna:749.20:106.98:68.00": {
+        "position": [
+          749.2,
+          68.0
+        ]
+      },
+      "zoneline:malaroth:windwashed:963.74:43.00:853.59": {
+        "position": [
+          963.74,
+          853.59
+        ]
+      }
+    }
+  },
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
     "pictures": [
@@ -1281,6 +1657,103 @@
         "position": [
           592.45,
           671.89
+        ]
+      }
+    }
+  },
+  "Silkengrass": {
+    "cover": "Erenshor Silkengrass - Tent in the meadow.jpg",
+    "pictures": [
+      "Erenshor Silkengrass - The last houses.jpg",
+      "Erenshor Silkengrass - Jason Garlorn.jpg",
+      "Erenshor Silkengrass - Mavik Estonia.jpg",
+      "Erenshor Silkengrass - The shrine of Sivakaya.jpg",
+      "Erenshor Silkengrass - Morian the Ascended.jpg"
+    ],
+    "stops": {
+      "character:albixt munger:silkengrass:649.35:40.43:225.03": {
+        "placements": [
+          {
+            "height": 40.429527282714844
+          }
+        ],
+        "position": [
+          649.35,
+          225.03
+        ]
+      },
+      "character:edgar taether:silkengrass:1050.92:97.34:1006.71": {
+        "placements": [
+          {
+            "height": 97.34062957763672
+          }
+        ],
+        "position": [
+          1050.92,
+          1006.71
+        ]
+      },
+      "character:jason garlorn:silkengrass:275.43:32.54:470.51": {
+        "placements": [
+          {
+            "height": 32.539825439453125
+          }
+        ],
+        "position": [
+          275.43,
+          470.51
+        ]
+      },
+      "character:mavik eston": {
+        "placements": [
+          {
+            "height": 92.48674774169922
+          }
+        ],
+        "position": [
+          462.23,
+          935.77
+        ]
+      },
+      "character:morian the ascended": {
+        "placements": [
+          {
+            "height": 90.2693862915039
+          }
+        ],
+        "position": [
+          636.77,
+          639.52
+        ]
+      },
+      "zoneline:silkengrass:abyssal:1240.58:39.47:388.58": {
+        "position": [
+          1240.58,
+          388.58
+        ]
+      },
+      "zoneline:silkengrass:braxonian:925.03:43.91:31.14": {
+        "position": [
+          925.03,
+          31.14
+        ]
+      },
+      "zoneline:silkengrass:loomingwood:616.73:97.50:1396.28": {
+        "position": [
+          616.73,
+          1396.28
+        ]
+      },
+      "zoneline:silkengrass:rottenfoot:162.96:17.50:99.19": {
+        "position": [
+          162.96,
+          99.19
+        ]
+      },
+      "zoneline:silkengrass:windwashed:299.30:85.17:1220.20": {
+        "position": [
+          299.3,
+          1220.2
         ]
       }
     }

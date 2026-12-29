@@ -85,7 +85,22 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         issues.extend(check_inhabitants(db, scene, article))
         render(db, scene)
         actors = [key.split("@")[0] for _, key, target, _ in points if target in BOSS_STOPS.get(scene, set())]
-        issues.extend(coverage(scene, bosses[scene], [groups.get(actor, actor) for actor in actors]))
+        # The game board summons its bosses on one spot. They share a marker, and their own page lists them.
+        summoned = {
+            groups.get(key, key)
+            for (key,) in db.execute(
+                """SELECT character_stable_key FROM wiki_character_spawns WHERE scene=?
+                   AND (source_script='Chessboard' OR character_stable_key IN (
+                       SELECT child_stable_key FROM character_chained_spawns
+                       WHERE parent_stable_key IN (
+                           SELECT character_stable_key FROM wiki_character_spawns
+                           WHERE source_script='Chessboard')))""",
+                (scene,),
+            )
+        }
+        if summoned and "[[Braxonian Game Board" not in article:
+            issues.append(f"{scene}: link the page of the game board")
+        issues.extend(coverage(scene, bosses[scene] - summoned, [groups.get(actor, actor) for actor in actors]))
         exits = [key for _, key, _, _ in points if key.startswith("zoneline:")]
         unverified = UNVERIFIED.intersection(
             key for (key,) in db.execute("SELECT stable_key FROM zone_line_connections WHERE scene=?", (scene,))

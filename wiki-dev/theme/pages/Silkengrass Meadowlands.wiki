@@ -1,0 +1,91 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Silkengrass
+|alt=The meadows of Silkengrass
+|summary='''The Silkengrass Meadowlands''' are between [[Rottenfoot]] and [[Loomingwood Forest]]. The bears and snakes are level 15 to 17, the wolves level 22. Around the ruined shrine in the middle, you meet Sivakayans of level 25 to 27.
+|context=Watch out for the [[Giant Skeleton|Giant Skeletons]]. They are level 25 and hit very hard every 5 seconds.
+|quote=It's all gone for me. My wife is missing.
+|speaker=[[Albixt Munger]]
+|map=Meadow map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Silkengrass}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Town">[[File:Erenshor Silkengrass - The last houses.jpg|480px|alt=Wooden houses by the river]]<div>
+<div class="zg-name">'''The last houses'''<small>{{Coords|character:albixt munger:silkengrass:649.35:40.43:225.03}}</small></div>
+<p>The settlers who are left live here, guarded by Ripper's soldiers. Ask [[Albixt Munger]] what he has {{Keyword|Lost}} to start [[Albixt's Engagement Ring]]. There's a [[Death#Wishing wells|wishing well]] here too.</p>
+</div></div>
+<div id="Jason">[[File:Erenshor Silkengrass - Jason Garlorn.jpg|480px|alt=A wooden cabin by the river]]<div>
+<div class="zg-name">'''[[Jason Garlorn]]'''<small>{{Coords|character:jason garlorn:silkengrass:275.43:32.54:470.51}}</small></div>
+<p>Jason lives alone by the river. The second [[Death#Wishing wells|wishing well]] of the zone is next to him.</p>
+</div></div>
+<div id="Mavik">[[File:Erenshor Silkengrass - Mavik Estonia.jpg|480px|alt=A camp with green tents around a fire]]<div>
+<div class="zg-name">'''[[Mavik Estonia]]'''<small>{{Coords|character:mavik eston}}</small></div>
+<p>Mavik has a message for Port Azure. Say {{Keyword|Kilkay}} to start [[Mavik's Note]].</p>
+</div></div>
+<div id="Shrine">[[File:Erenshor Silkengrass - The shrine of Sivakaya.jpg|480px|alt=People on a stone floor between dark tree trunks]]<div>
+<div class="zg-name">'''The shrine of Sivakaya'''<small>{{Coords|character:edgar taether:silkengrass:1050.92:97.34:1006.71}}</small></div>
+<p>The Wisp guards this shrine. Tell [[Edgar Taether]] that it must be {{Keyword|protected}}, and he pays you for Sivakayan weapons in [[Disarming the Sivakayans]].</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Silkengrass|id=Morian|name=Morian the Ascended|key=character:morian the ascended|image=Erenshor Silkengrass - Morian the Ascended.jpg|alt=Morian the Ascended at the ruined shrine|text=Morian is at the ruined shrine, half of the time. If there's a [[Sivakayan Boneraiser]] in his spot, kill it and wait for the next [[Respawns#Rare enemies|respawn]]. You get the {{ItemLink|Shackle of Bidding}} (67%) or {{ItemLink|Ephermalia, Blade of Waning}} (33%).}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Albixt Munger|Quest}}
+{{Zone inhabitant|Bea Thornfist}}
+{{Zone inhabitant|Garrison Victoza}}
+{{Zone inhabitant|Reginald Flomb}}
+{{Zone inhabitant|Hector Yvey}}
+{{Zone inhabitant|Ripper Soldier}}
+{{Zone inhabitant|Mavik Estonia|Quest}}
+{{Zone inhabitant|Jason Garlorn}}
+{{Zone inhabitant|Edgar Taether|Quest}}
+{{Zone inhabitant|Loften Emblis}}
+{{Zone inhabitant|Virvil Destova}}
+{{Zone inhabitant|Illuminator}}
+{{Zone inhabitant|Uther Oledes|By Loomingwood}}
+{{Zone inhabitant|Gasper Bulksh}}
+{{Zone inhabitant|Navidson Zampano}}
+{{Zone inhabitant|Servash Polaro}}
+</div>
+<h3>Enemies</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Risen Pilgrim|Level 4}}
+{{Zone inhabitant|Silk Cobra|Level 15}}
+{{Zone inhabitant|Kodiak|Level 17}}
+{{Zone inhabitant|Lesser Shadowman|Level 17}}
+{{Zone inhabitant|King Cobra|Level 18, rare}}
+{{Zone inhabitant|Shadow Man|Level 19, rare}}
+{{Zone inhabitant|Dire Wolf|Level 22}}
+{{Zone inhabitant|Albino Kodiak|Level 22, rare}}
+{{Zone inhabitant|Dire Huntress|Level 25, rare}}
+{{Zone inhabitant|Giant Skeleton|Level 25}}
+{{Zone inhabitant|Sivakayan Boneraiser|Level 25}}
+{{Zone inhabitant|Sivakayan Raider|Level 26}}
+{{Zone inhabitant|Sivakayan Reaver|Level 26}}
+{{Zone inhabitant|Sivakayan Cleric|Level 26}}
+{{Zone inhabitant|Sivakayan Voidweaver|Level 27}}
+{{Zone inhabitant|Sylvan Giant|Level 32, rare}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[Albixt's Engagement Ring]]: One of the Risen Pilgrims has the ring (3%).
+* [[Disarming the Sivakayans]]: Repeatable. You get gold and experience for Sivakayan weapons.
+* [[Mavik's Note]]: Take a message to Captain Kilkay in Port Azure.
+* Portal of Silkengrass: Put the {{ItemLink|Rune of Silkengrass}} into its slot in the [[Reliquary Hall]] to open a [[Teleportation|portal]] to this zone.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Silkengrass}}
+[[Category:Silkengrass Meadowlands]]

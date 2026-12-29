@@ -1996,5 +1996,878 @@
       "fillLight": 0
     },
     "sha256": "72cea08bc2951d865a3c4010fab04b6ea25e1cd51e0ab4f99fadeb0b8ec03c6b"
+  },
+  "Erenshor Malaroth - Vizijivi.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      170.68801879882812,
+      29.440000534057617,
+      772.6400146484375
+    ],
+    "sun": true,
+    "view": {
+      "label": "M3Vizijivi 5",
+      "origin": [
+        135.85786437626905,
+        40.0,
+        872.857864376269
+      ],
+      "target": [
+        150.0,
+        37.0,
+        887.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "c53fc62075d4aba4fe17d2fb805d54e60e64cbb5c84eb470439af650986e377d",
+    "brighten": 0.75
+  },
+  "Erenshor Malaroth - Xasxi.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      675.7096557617188,
+      31.405925750732422,
+      837.6744995117188
+    ],
+    "sun": true,
+    "view": {
+      "label": "M4Xasxi 2",
+      "origin": [
+        582.0,
+        37.0,
+        945.0
+      ],
+      "target": [
+        582.0,
+        34.0,
+        925.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "c686d8a11910e124bf33925345bfd77eae68f7b79a6e336fee8d6658b0def3b8",
+    "brighten": 0.65
+  },
+  "Erenshor Malaroth - The pilgrims.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      598.212158203125,
+      39.33395004272461,
+      309.8869934082031
+    ],
+    "sun": true,
+    "view": {
+      "label": "M5Pilgrims 7",
+      "origin": [
+        491.97056274847716,
+        33.0,
+        256.02943725152284
+      ],
+      "target": [
+        475.0,
+        27.5,
+        273.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "db11706b7d0a61647afb7a2ecccda29796ea0796a8da0ba60af033376f5b55c6",
+    "brighten": 0.7
+  },
+  "Erenshor Malaroth - The beach.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      1091.19189453125,
+      17.078813552856445,
+      566.8663330078125
+    ],
+    "sun": true,
+    "view": {
+      "label": "M7Beach 6",
+      "origin": [
+        1111.0,
+        27.0,
+        489.0
+      ],
+      "target": [
+        1111.0,
+        21.0,
+        515.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "891f876d41b72b9bbbff1ab382a9ee78d47a5fe8ae94222eb4d27294b1dcb842"
+  },
+  "Erenshor Silkengrass - The last houses.jpg": {
+    "scene": "Silkengrass",
+    "landing": [
+      524.9089965820312,
+      28.834758758544922,
+      171.5095977783203
+    ],
+    "sun": true,
+    "view": {
+      "label": "S1Houses 7",
+      "origin": [
+        684.698484809835,
+        54.0,
+        185.301515190165
+      ],
+      "target": [
+        655.0,
+        43.0,
+        215.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "3980c413ede93b08b0dfa95db8fb00333ce11184ec2a8b3b7425f2187c433b9e",
+    "brighten": 0.9
+  },
+  "Erenshor Silkengrass - Mavik Estonia.jpg": {
+    "scene": "Silkengrass",
+    "landing": [
+      567.715087890625,
+      93.32456970214844,
+      939.618896484375
+    ],
+    "sun": true,
+    "view": {
+      "label": "S4Mavik 6",
+      "origin": [
+        467.0,
+        97.0,
+        917.0
+      ],
+      "target": [
+        467.0,
+        93.6,
+        932.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "5d387a245f2ca7d94210693115d1f1f321e72c2a83f6bc49ecf7fb120bc4cb43",
+    "brighten": 0.9
+  },
+  "Erenshor Silkengrass - Morian the Ascended.jpg": {
+    "scene": "Silkengrass",
+    "landing": [
+      578.5142822265625,
+      90.54127502441406,
+      677.3336181640625
+    ],
+    "sun": true,
+    "view": {
+      "label": "S2Morian-2 6",
+      "origin": [
+        637.0,
+        95.0,
+        626.0
+      ],
+      "target": [
+        637.0,
+        92.5,
+        640.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "1d451e557cd15ab68848a7ab6371fa55c7491556157c4708bdbf186fe08884bb",
+    "brighten": 0.85
+  },
+  "Erenshor Braxonian - The game board.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      733.530029296875,
+      40.130001068115234,
+      1106.760009765625
+    ],
+    "sun": true,
+    "view": {
+      "label": "B1Board 2",
+      "origin": [
+        726.0,
+        43.0,
+        1225.0
+      ],
+      "target": [
+        726.0,
+        29.0,
+        1191.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "e617f383b37b5b4aa0e464a306d93d66c6e8911b7ffff4ef8fb947def7e737e8"
+  },
+  "Erenshor Braxonian - The dig site.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      186.30999755859375,
+      44.0099983215332,
+      980.530029296875
+    ],
+    "sun": true,
+    "view": {
+      "label": "B2Dig 0",
+      "origin": [
+        119.0,
+        42.0,
+        990.0
+      ],
+      "target": [
+        97.0,
+        35.5,
+        990.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "91b2c09515c95066d7e7c28707b4dbde9b1d15090f3faa48f8ba5168f07c1108"
+  },
+  "Erenshor Braxonian - The willow.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      262.54840087890625,
+      14.75783920288086,
+      1181.05712890625
+    ],
+    "sun": true,
+    "view": {
+      "label": "B7Willow 7",
+      "origin": [
+        354.62741699796953,
+        17.0,
+        1259.3725830020305
+      ],
+      "target": [
+        332.0,
+        14.0,
+        1282.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "5d77f3d27f7ec29c96bdcbec07c98427053bf8e575e3861303fb2e06366888c6"
+  },
+  "Erenshor Braxonian - Evadne the Corrupted.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      829.1355590820312,
+      72.3124771118164,
+      447.47076416015625
+    ],
+    "sun": true,
+    "view": {
+      "label": "B6Evadne 5",
+      "origin": [
+        969.2720779386422,
+        86.0,
+        572.2720779386422
+      ],
+      "target": [
+        982.0,
+        83.0,
+        585.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "d7274a2350a2e8030b91e918432ab87a09f998735418c2524badd5a75f1f913b",
+    "brighten": 0.9,
+    "crop": [
+      310,
+      120,
+      1510,
+      795
+    ]
+  },
+  "Erenshor Braxonian - Apha, Priest of Brax.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      525.2174072265625,
+      47.592037200927734,
+      1095.01171875
+    ],
+    "sun": true,
+    "view": {
+      "label": "B4Apha-2 7",
+      "origin": [
+        483.3639610306789,
+        51.0,
+        1086.6360389693211
+      ],
+      "target": [
+        477.0,
+        49.6,
+        1093.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "54c9f3483c25fcca9fce41770ff7494223743fd816ae861d7f6dcce109faf33c",
+    "brighten": 0.9,
+    "crop": [
+      360,
+      240,
+      1560,
+      915
+    ]
+  },
+  "Erenshor Loomingwood - Wardhaven from the wall.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      466.6111145019531,
+      34.8598518371582,
+      451.24102783203125
+    ],
+    "sun": true,
+    "view": {
+      "label": "L1Wardhaven 3",
+      "origin": [
+        309.6446609406726,
+        46.0,
+        465.3553390593274
+      ],
+      "target": [
+        345.0,
+        32.0,
+        430.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "198e1a8ed3210e66bcf15cdaf4644a67460c1232cf00caab15fc8b0f83f0b1c4",
+    "brighten": 0.8
+  },
+  "Erenshor Loomingwood - Diva.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      164.10487365722656,
+      47.50081253051758,
+      677.57080078125
+    ],
+    "sun": true,
+    "view": {
+      "label": "L4Diva 6",
+      "origin": [
+        140.0,
+        39.0,
+        724.0
+      ],
+      "target": [
+        140.0,
+        37.0,
+        742.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "dce0e2bd7364199cba115276cdb72a12fc00212d187392e3dfd60204d636de87",
+    "brighten": 0.7
+  },
+  "Erenshor Loomingwood - Thorn.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      164.10487365722656,
+      47.50081253051758,
+      677.57080078125
+    ],
+    "sun": true,
+    "view": {
+      "label": "L7Thorn 0",
+      "origin": [
+        165.0,
+        39.0,
+        748.0
+      ],
+      "target": [
+        147.0,
+        37.0,
+        748.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "03b05dbc4433d9841cc918ff3a5a9cd0d653ad97e13cedf8b80e9685f0b5ca78",
+    "brighten": 0.7
+  },
+  "Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      906.5634765625,
+      26.175704956054688,
+      661.0001220703125
+    ],
+    "sun": true,
+    "view": {
+      "label": "L5Hero 6",
+      "origin": [
+        901.0,
+        34.0,
+        597.0
+      ],
+      "target": [
+        901.0,
+        32.0,
+        613.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "a1e32063d37ce88d5346652c318e35f3dc430e7d5b38d7a5b51d1f03fcff4aff",
+    "brighten": 0.65
+  },
+  "Erenshor Loomingwood - Wardwarped Alpha.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      785.782470703125,
+      41.99055099487305,
+      265.234130859375
+    ],
+    "sun": true,
+    "view": {
+      "label": "L8Alpha 3",
+      "origin": [
+        812.857864376269,
+        58.0,
+        261.14213562373095
+      ],
+      "target": [
+        827.0,
+        55.0,
+        247.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "861db2cfe17f1c564141f1ee3331154943eeede39717701d839bb3e1f07a5f50",
+    "brighten": 0.7
+  },
+  "Erenshor Malaroth - Tiallia Priel.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      990.318115234375,
+      55.92085266113281,
+      394.1011047363281
+    ],
+    "sun": true,
+    "view": {
+      "label": "M2Tiallia 4",
+      "origin": [
+        963.5,
+        59.2,
+        344.0
+      ],
+      "target": [
+        969.0,
+        58.4,
+        344.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "63372df258f109fec94fb21b49052092e2461d59f5610739537b29a016f8cc03",
+    "brighten": 0.85,
+    "crop": [
+      360,
+      200,
+      1560,
+      875
+    ]
+  },
+  "Erenshor Malaroth - Shivunax.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      303.4208984375,
+      27.608083724975586,
+      633.34619140625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Shivunax 2",
+      "origin": [
+        428.4,
+        36.4,
+        666.2
+      ],
+      "target": [
+        428.4,
+        32.4,
+        642.2
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "1bdafe034b0443f785e18ccd816219fd86c26a81d977adbfb083ed7dd21fe2e8",
+    "brighten": 0.8,
+    "note": "Spawned with the game console from the MalarothFeed of the zone, then held in place: scripts and NavMeshAgent off, turned to 45 degrees, SimPlayers hidden."
+  },
+  "Erenshor Malaroth - Demented Malaroth.jpg": {
+    "scene": "Malaroth",
+    "landing": [
+      303.4208984375,
+      27.608083724975586,
+      633.34619140625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Demented Malaroth 2",
+      "origin": [
+        428.4,
+        38.4,
+        672.2
+      ],
+      "target": [
+        428.4,
+        33.4,
+        642.2
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "646917a0b0a7e4d45e9c9ae4dbdf428b45bb0cad51a3cb21bedaf720c1af31cc",
+    "brighten": 0.75,
+    "note": "Spawned with the game console from the MalarothFeed of the zone, then held in place: scripts and NavMeshAgent off, turned to 45 degrees, SimPlayers hidden."
+  },
+  "Erenshor Silkengrass - Jason Garlorn.jpg": {
+    "scene": "Silkengrass",
+    "landing": [
+      302.8048095703125,
+      57.05609130859375,
+      573.8240966796875
+    ],
+    "sun": true,
+    "view": {
+      "label": "S7Jason 7",
+      "origin": [
+        284.19238815542514,
+        37.5,
+        461.80761184457486
+      ],
+      "target": [
+        275.0,
+        34.5,
+        471.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "79ed8ec2406b9d256d5d5a2bae2db82d4ece88192b1996650cbb8d50dfb57f3c"
+  },
+  "Erenshor Silkengrass - The shrine of Sivakaya.jpg": {
+    "scene": "Silkengrass",
+    "landing": [
+      1022.2930908203125,
+      90.1362075805664,
+      941.3118286132812
+    ],
+    "sun": true,
+    "view": {
+      "label": "S3Shrine 5",
+      "origin": [
+        1035.807611844575,
+        101.5,
+        991.8076118445749
+      ],
+      "target": [
+        1045.0,
+        99.0,
+        1001.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "35a45452e37dd2d4a14c8614dad3dead7a59d5d3d964b01679b584437fde78b7",
+    "brighten": 0.75
+  },
+  "Erenshor Braxonian - Upha, Priest of Brax.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      249.6509246826172,
+      17.459003448486328,
+      263.4115905761719
+    ],
+    "sun": true,
+    "view": {
+      "label": "B3Upha-a 5",
+      "origin": [
+        261.110912703474,
+        25.2,
+        296.110912703474
+      ],
+      "target": [
+        265.0,
+        24.4,
+        300.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "a689cbd7e3c724daef0b4896bbcdd52a9b0491de7d2eddd29e329032629d56bc",
+    "crop": [
+      360,
+      100,
+      1560,
+      775
+    ]
+  },
+  "Erenshor Braxonian - Overseer Refleigh.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      656.2793579101562,
+      47.432167053222656,
+      899.09814453125
+    ],
+    "sun": true,
+    "view": {
+      "label": "B5Refleigh 2",
+      "origin": [
+        679.0,
+        49.6,
+        873.0
+      ],
+      "target": [
+        679.0,
+        48.5,
+        866.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "5d5e5344ce66dfb87274def35d00f15d44edae0e9ed427e3f4a1aa88b47f9f2f",
+    "brighten": 0.9
+  },
+  "Erenshor Braxonian - Rose Crystalshade.jpg": {
+    "scene": "Braxonian",
+    "landing": [
+      675.9606323242188,
+      22.72559356689453,
+      686.9822998046875
+    ],
+    "sun": true,
+    "view": {
+      "label": "B8Rose 3",
+      "origin": [
+        637.0502525316941,
+        60.6,
+        633.9497474683059
+      ],
+      "target": [
+        642.0,
+        59.4,
+        629.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "fa6388f4bf2da3abeb56b103c6a47f7d0002a5020c337391691dca5f388ad6eb",
+    "brighten": 0.75,
+    "crop": [
+      360,
+      230,
+      1560,
+      905
+    ]
+  },
+  "Erenshor Loomingwood - Aviak.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      712.0718383789062,
+      55.16843032836914,
+      823.7337036132812
+    ],
+    "sun": true,
+    "view": {
+      "label": "Aviak 0",
+      "origin": [
+        752.0,
+        69.7,
+        870.0
+      ],
+      "target": [
+        739,
+        68.2,
+        870
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "7736b75bc8d4aac62b17186ed361c9b115124fe68aac496f1e3f27bb1d16307c",
+    "brighten": 0.8,
+    "note": "It flies around, then held in place: scripts and NavMeshAgent off, turned to 45 degrees, SimPlayers hidden."
+  },
+  "Erenshor Loomingwood - Boneweaver.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      350.0892333984375,
+      36.41121292114258,
+      246.5362548828125
+    ],
+    "sun": true,
+    "view": {
+      "label": "L3Boneweaver-b 4",
+      "origin": [
+        368.0,
+        29.2,
+        182.0
+      ],
+      "target": [
+        373.0,
+        27.8,
+        182.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "9dca4672ffba7e60845c5bca0b57b0032f1c1cea6da552937c0117c0b933b162",
+    "brighten": 0.65,
+    "crop": [
+      360,
+      150,
+      1560,
+      825
+    ]
+  },
+  "Erenshor Loomingwood - The Gardener of Loomingwood.jpg": {
+    "scene": "Loomingwood",
+    "landing": [
+      223.68447875976562,
+      45.54112243652344,
+      824.3922729492188
+    ],
+    "sun": true,
+    "view": {
+      "label": "L6Gardener 2",
+      "origin": [
+        186.0,
+        49.5,
+        850.0
+      ],
+      "target": [
+        186.0,
+        47.8,
+        842.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "52912ddd6e58da5e3e43fa9b4b0242ac50bb1bf68dd42f08748c16ac8ee2e6ef",
+    "brighten": 0.8
   }
 }

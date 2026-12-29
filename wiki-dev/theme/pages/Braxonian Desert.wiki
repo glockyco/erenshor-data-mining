@@ -1,0 +1,86 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Braxonian
+|alt=The Braxonian Desert
+|summary='''The Braxonian Desert''' is north of [[Blacksalt Strand]] and east of [[Silkengrass Meadowlands]]. Most enemies are level 16 to 22. The desert was once the land of Braxonia, until Brax burned it to stop the blight.
+|context=Watch out for the [[Asp|Asps]] in the eastern half. They are level 30.
+|quote=We have reason to believe that the lost people of this place may exist beneath our very feet.
+|speaker=[[Braxon Elden]]
+|map=Desert map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Braxonian}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Dig_site">[[File:Erenshor Braxonian - The dig site.jpg|480px|alt=Old walls around a hole in the sand]]<div>
+<div class="zg-name">'''[[Braxon Elden]]'''<small>{{Coords|character:braxon elden:braxonian:99.99:33.79:993.06}}</small></div>
+<p>Elden leads the excavations. Ask him about the {{Keyword|people}}, then the {{Keyword|tunnels}} to start [[The Scent of Brashell]]. He is also part of the [[Raid Unlocking Walkthrough|way to the raids]].</p>
+</div></div>
+<div id="Willow">[[File:Erenshor Braxonian - The willow.jpg|480px|alt=A willow in the green corner of the desert]]<div>
+<div class="zg-name">'''The willow'''<small>{{Coords|character:aspen dechaffe:braxonian:332.20:6.94:1281.82}}</small></div>
+<p>[[Aspen Dechaffe]] sells spells for Druids and other casters under the willow. [[Rook Allshade]] next to her sells the {{ItemLink|Braxonian Fossil}}.</p>
+</div></div>
+<div id="Rose">[[File:Erenshor Braxonian - Rose Crystalshade.jpg|480px|alt=A woman under an orange canopy]]<div>
+<div class="zg-name">'''[[Rose Crystalshade]]'''<small>{{Coords|character:rose darkcrystal}}</small></div>
+<p>Rose speaks for the Molorai. Behind her, their soldiers attack you.</p>
+</div></div>
+<div id="Board">[[File:Erenshor Braxonian - The game board.jpg|480px|alt=A huge chessboard in the sand]]<div>
+<div class="zg-name">'''The [[Braxonian Game Board|game board]]'''<small>{{Coords|character:peon}}</small></div>
+<p>If you walk onto this chessboard with a game piece in your bags, the piece comes to life as a boss of level 19 to 40. The mummies and skeletons in the desert drop a {{ItemLink|Peon (Game Piece)|text=Peon}} and an {{ItemLink|Ember Acolyte (Game Piece)|text=Ember Acolyte}} 3% of the time each.</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Braxonian|id=Upha|name=Upha, Priest of Brax|key=character:priest of brax|image=Erenshor Braxonian - Upha, Priest of Brax.jpg|alt=Upha in front of a white house|text=Upha is in the village by the eastern shore, 75% of the time. He always drops the {{ItemLink|Tempest Stone}} and the {{ItemLink|Scribbles of a Mad Priest}} for [[Orion Mycon's Lost Ring]]. You can also get the {{ItemLink|Desert Silk Sleeves}} and the {{ItemLink|Braxonian Sash}} (71% each).}}
+{{Zone encounter|scene=Braxonian|id=Apha|name=Apha, Priest of Brax|key=character:priest of brax 1|image=Erenshor Braxonian - Apha, Priest of Brax.jpg|alt=Apha by the oasis|text=Apha is west of the oasis, 55% of the time. He has the same gear as Upha: the {{ItemLink|Desert Silk Sleeves}} and the {{ItemLink|Braxonian Sash}} (71% each).}}
+{{Zone encounter|scene=Braxonian|id=Refleigh|name=Overseer Refleigh|key=character:overseer refliegh|image=Erenshor Braxonian - Overseer Refleigh.jpg|alt=Overseer Refleigh in the Molorai camp|text=Refleigh is in the Molorai camp and always drops {{ItemLink|Eldoth Writings: The Wisp}}. The {{ItemLink|Cape of the Sands}}, the {{ItemLink|Molorai Battle Chain}} and the {{ItemLink|Searing Wristwrap}} drop 14% of the time each.}}
+{{Zone encounter|scene=Braxonian|id=Evadne|name=Evadne the Corrupted|key=character:evadne|image=Erenshor Braxonian - Evadne the Corrupted.jpg|alt=Evadne in red and gold armor|text=Go up the long slope in the middle of the desert. You can't hurt Evadne while the brazier next to her burns. Put it out with {{ItemLink|Tempestalia, Ring of Storms}} from [[Repairing Orion's Ring, Part 2]]. She always drops the {{ItemLink|Ancient Braxonian Key}} to [[Fallen Braxonia]] and the {{ItemLink|Brashell}} for Elden.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Braxon Elden|Quest}}
+{{Zone inhabitant|Braxon Theio}}
+{{Zone inhabitant|Braxon Sharva}}
+{{Zone inhabitant|Braxon Bastion}}
+{{Zone inhabitant|Braxon Manfred}}
+{{Zone inhabitant|Braxon Jaylan}}
+{{Zone inhabitant|Braxon Kylith}}
+{{Zone inhabitant|Braxon Niman}}
+{{Zone inhabitant|Braxon Picalo}}
+{{Zone inhabitant|Braxon Dulu|By the game board}}
+{{Zone inhabitant|Braxon Iphi|By the game board}}
+{{Zone inhabitant|Aspen Dechaffe|Spells}}
+{{Zone inhabitant|Rook Allshade|Merchant}}
+{{Zone inhabitant|Rose Crystalshade}}
+</div>
+<h3>Enemies</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Brittle Skeleton|Level 4}}
+{{Zone inhabitant|Molorai Archaeologist|Level 16}}
+{{Zone inhabitant|Sand Mummy|Level 16}}
+{{Zone inhabitant|Braxon Fanatic|Level 17}}
+{{Zone inhabitant|Molorai Outrider|Level 17}}
+{{Zone inhabitant|Scorched Skeleton|Level 18}}
+{{Zone inhabitant|Blight Eater|Level 19}}
+{{Zone inhabitant|Seed of Blight|Level 21, rare}}
+{{Zone inhabitant|Desert Jackal|Level 22}}
+{{Zone inhabitant|Asp|Level 30}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[The Scent of Brashell]]: Get the Brashell from Evadne. Elden gives you the {{ItemLink|Rune of Winds}}.
+* [[Orion Mycon's Lost Ring]]: Upha has the notes and the Tempest Stone.
+* [[Braxonian Scripture (Quest)|Braxonian Scripture]]: Elden wants two pages from the princes of Fallen Braxonia.
+* [[A Lost Portal]]: Elden joins the two shards of the Planar Guards.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Braxonian}}
+[[Category:Braxonian Desert]]

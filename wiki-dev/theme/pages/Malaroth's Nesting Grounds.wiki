@@ -1,0 +1,69 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Malaroth
+|alt=A Malaroth in the nesting grounds
+|summary='''Malaroth's Nesting Grounds''' are north of [[Windwashed Pass]]. The [[Mature Malaroth|Malaroths]] are level 19 to 22 and all over the valley. The Priels of level 17 to 21 have their camp in the northwest.
+|context=Watch out for the minotaurs at the entrance to Loomingwood Forest. They are level 23 to 26.
+|quote=Ah, another Child of Soluna making The Pilgrimage! A fantastic journey it has been, has it not?
+|speaker=[[Colton Calavia]]
+|map=Valley map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Malaroth}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Pilgrims">[[File:Erenshor Malaroth - The pilgrims.jpg|480px|alt=Purple tents around a campfire]]<div>
+<div class="zg-name">'''The pilgrims'''<small>{{Coords|character:colton calavia:malaroth:460.47:25.21:271.67}}</small></div>
+<p>[[Colton Calavia]] and [[Olden Lennova]] rest on their way to [[Soluna's Landing]]. Ask Colton about the {{Keyword|Pilgrimage}}.</p>
+</div></div>
+<div id="Lost_Soul">[[File:Erenshor Malaroth - The beach.jpg|480px|alt=The beach of the nesting grounds]]<div>
+<div class="zg-name">'''The [[Lost Soul]]'''<small>{{Coords|character:lost soul}}</small></div>
+<p>You only find the Lost Soul here at night. It collects the pages for [[The Lost Soul]].</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Malaroth|id=Tiallia|name=Tiallia Priel|key=character:tiallia priel|image=Erenshor Malaroth - Tiallia Priel.jpg|alt=Tiallia Priel in the Priel camp|text=Tiallia is in the Priel camp, 75% of the time. You get the {{ItemLink|Nightstalker Fur Leggings}} (75%) or {{ItemLink|End's Bane}} (25%).}}
+{{Zone encounter|scene=Malaroth|id=Vizijivi|name=Vizijivi|key=character:vizijivi|image=Erenshor Malaroth - Vizijivi.jpg|alt=A large Malaroth in a canyon|text=Follow the canyon in the southeast to its end. Vizijivi is there two thirds of the time. You get either the {{ItemLink|Digested Gloves}} or the {{ItemLink|Malaroth Hide Hood}}.}}
+{{Zone encounter|scene=Malaroth|id=Xasxi|name=Xasxi|key=character:xasxi|image=Erenshor Malaroth - Xasxi.jpg|alt=A large Malaroth between rocks|text=Xasxi is in the south, a third of the time. Every 9 seconds, it hits very hard if its target is within reach. You get a warning in the chat 5 seconds before. Drops the {{ItemLink|Xasxi Bone Bracer}} (67%) or the {{ItemLink|Wild Colossus Ring}} (33%).}}
+{{Zone encounter|scene=Malaroth|id=Shivunax|name=Shivunax|key=character:shivunax|image=Erenshor Malaroth - Shivunax.jpg|alt=Shivunax in the valley|text=Get {{ItemLink|Malaroth Feed}} from one of the rare [[Priel Tamer|Priel Tamers]] in the camp and walk up to the feeding bowl. The feed is used up, and Shivunax attacks you. You get the {{ItemLink|Malaroth Sinew Cord}} (67%) or the {{ItemLink|Hardened Scale Jacket}} (33%).}}
+{{Zone encounter|scene=Malaroth|id=Demented|name=Demented Malaroth|key=character:demented malaroth|image=Erenshor Malaroth - Demented Malaroth.jpg|alt=The Demented Malaroth in the valley|text=If you bring {{ItemLink|Odd Malaroth Feed}} to the bowl, this one comes instead. It's level 40. You make the feed in the quest [[Malaroth Food]]. The {{ItemLink|Demented Brain}} always drops, for [[Completing the Ritual]], and so does either the {{ItemLink|Cursed Hide Shield}} or the {{ItemLink|Molten Axe}}.}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Colton Calavia}}
+{{Zone inhabitant|Olden Lennova}}
+{{Zone inhabitant|Lost Soul|Only at night}}
+{{Zone inhabitant|Solunarian Protector|By Soluna's Landing}}
+</div>
+<h3>Enemies</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Mature Grass Spider|Level 4}}
+{{Zone inhabitant|Vithean Elemental|Level 8, on the beach}}
+{{Zone inhabitant|Priel Enforcer|Level 17}}
+{{Zone inhabitant|Priel Deceiver|Level 17}}
+{{Zone inhabitant|Priel Tamer|Level 21, rare}}
+{{Zone inhabitant|Drowned Corpse|Level 18, on the beach}}
+{{Zone inhabitant|Skeletal Pirate|Level 23, on the beach}}
+{{Zone inhabitant|Malaroth Cub|Level 19}}
+{{Zone inhabitant|Mature Malaroth|Level 22}}
+{{Zone inhabitant|Loomingwood Minotaur Soldier|Level 23}}
+{{Zone inhabitant|Loomingwood Minotaur|Level 25}}
+{{Zone inhabitant|Loomingwood Minotaur Legionnaire|Level 26}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[The Lost Soul]]: Bring seven pages to the Lost Soul on the beach.
+* [[Completing the Ritual]]: You need the brain of the Demented Malaroth.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Malaroth}}
+[[Category:Malaroth's Nesting Grounds]]
