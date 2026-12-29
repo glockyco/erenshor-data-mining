@@ -23,7 +23,7 @@ __NOTOC__
 </div></div>
 <div id="Braxon">[[File:Erenshor Windwashed - Braxon Verono.jpg|480px|alt=A man under a blue canopy]]<div>
 <div class="zg-name">'''[[Braxon Verono]]'''<small>{{Coords|character:braxon verono}}</small></div>
-<p>Braxon studies the stonemen. Ask him about ''immortality'' to start [[The Legend of Wishlan]].</p>
+<p>Braxon studies the stonemen. Ask him about {{Keyword|immortality}} to start [[The Legend of Wishlan]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">

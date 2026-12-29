@@ -20,7 +20,7 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Urland_Garry">[[File:Erenshor Vitheo - Urland's cabin.jpg|480px|alt=Urland in front of his log cabin]]<div>
 <div class="zg-name">'''[[Urland Garry]]'''<small>{{Coords|character:urland garry}}</small></div>
-<p>Urland lives in the first house on the road from Faerie's Brake. Say ''trouble'' to him in the chat to hear what's going on at the coast.</p>
+<p>Urland lives in the first house on the road from Faerie's Brake. Say {{Keyword|trouble}} to him in the chat to hear what's going on at the coast.</p>
 </div></div>
 <div id="Saya_Seawatcher">[[File:Erenshor Vitheo - Saya's shop.jpg|480px|alt=Saya in front of a striped tent and a stone house]]<div>
 <div class="zg-name">'''[[Saya Seawatcher]]'''<small>{{Coords|character:saya seawatcher}}</small></div>

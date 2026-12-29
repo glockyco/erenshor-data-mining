@@ -20,7 +20,7 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Miners">[[File:Erenshor Elderstone - The miners.jpg|480px|alt=Four miners by a table with a torch]]<div>
 <div class="zg-name">'''The miners'''<small>{{Coords|character:serra stiles:elderstone:121.10:0.79:636.06}}</small></div>
-<p>The miners who escaped are in a side room near the entrance from Blacksalt Strand. Ask [[Serra Stiles]] about her ''shovel'' to start [[Serra Stiles Shovel]].</p>
+<p>The miners who escaped are in a side room near the entrance from Blacksalt Strand. Ask [[Serra Stiles]] about her {{Keyword|shovel}} to start [[Serra Stiles Shovel]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">

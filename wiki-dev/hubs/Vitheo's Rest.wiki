@@ -49,7 +49,7 @@ __NOTOC__
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 <h3 id="Vitheos_Tomb">Vitheo's Tomb</h3>
-<div class="zg-wing">[[File:Erenshor VitheosEnd - Tomb of Vitheo.jpg|480px|alt=A glowing circle on the floor of the tomb]]<p>The Abomination's key opens the tomb. The [[Verdant Energy]] inside hums steadily. Mention ''Fernalla'' and the hum swells for a moment. The name that comes back is ''Vitheo''.</p></div>
+<div class="zg-wing">[[File:Erenshor VitheosEnd - Tomb of Vitheo.jpg|480px|alt=A glowing circle on the floor of the tomb]]<p>The Abomination's key opens the tomb. The [[Verdant Energy]] inside hums steadily. Mention {{Keyword|Fernalla}} and the hum swells for a moment. The name that comes back is ''Vitheo''.</p></div>
 <div class="zone-shots zg-encounters">
 {{Zone encounter|scene=VitheosEnd|id=Apparition_of_Vitheo|name=Apparition of Vitheo|key=character:remains of vitheo|image=Erenshor VitheosEnd - Apparition of Vitheo.jpg|alt=Vitheo at the steps beyond the glowing floor circle|text=Past the locked door, the apparition greets challengers with "Ah, a duel for the ages!"}}
 </div>
@@ -69,7 +69,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Quests">Quests</h2>
-[[Sivakayans in Port Azure]] and the first part of [[Ripper's Questline]] both award the lighthouse key. Tell [[Styria Olafur]] the passphrase ''Shadowtide'' to avoid a fight with the Aquilamar.
+[[Sivakayans in Port Azure]] and the first part of [[Ripper's Questline]] both award the lighthouse key. Tell [[Styria Olafur]] the passphrase {{Keyword|Shadowtide}} to avoid a fight with the Aquilamar.
 {{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=VitheosEnd}}

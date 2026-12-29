@@ -62,7 +62,7 @@ __NOTOC__
 {{Zone inhabitant|Molorai Militia Warrior}}
 </div>
 <h2 id="Quests">Quests</h2>
-[[Valrae Cleary]] advises travelers to stick to the roads. Tell her you're looking for ''trouble'' and she'll suggest two detours.
+[[Valrae Cleary]] advises travelers to stick to the roads. Tell her you're looking for {{Keyword|trouble}} and she'll suggest two detours.
 
 * [[Keys for Valrae]] takes you south to [[Old Krakengard]]. Valrae wants to explore it herself and needs the {{ItemLink|Krakengard Tower Key|text=tower key}} and {{ItemLink|Krakengard Bunk Key|text=bunk key}}.
 * For [[Ogre Spice for Valrae]], head north to [[Underspine Hollow]] and bring back four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}}.

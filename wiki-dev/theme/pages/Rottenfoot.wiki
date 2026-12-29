@@ -19,7 +19,7 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Aranuil">[[File:Erenshor Rottenfoot - Aranuil by the hut.jpg|480px|alt=Aranuil in front of a hut on stilts]]<div>
 <div class="zg-name">'''[[Aranuil Olaseo]]'''<small>{{Coords|character:aranuil olaseo:rottenfoot:234.09:23.93:439.89}}</small></div>
-<p>Aranuil has a hut on the first island after the entrance from Fernalla's Revival Plains. Ask him about the ''swamp''.</p>
+<p>Aranuil has a hut on the first island after the entrance from Fernalla's Revival Plains. Ask him about the {{Keyword|swamp}}.</p>
 </div></div>
 <div id="Poachers">[[File:Erenshor Rottenfoot - The poachers.jpg|480px|alt=A poacher beside a striped canopy with crates]]<div>
 <div class="zg-name">'''The [[Poacher|poachers]]'''<small>{{Coords|character:poacher (1):rottenfoot:497.72:31.00:355.23}}</small></div>

@@ -19,11 +19,11 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Hermit">[[File:Erenshor FernallaField - The hermit's house.jpg|480px|alt=A two-story stone house below the cliffs]]<div>
 <div class="zg-name">'''[[A Hermit]]'''<small>{{Coords|character:a hermit}}</small></div>
-<p>The hermit lives between two mountains in the south. Ask him about ''they'' to help him get his toolbox back. This is also the first step toward the [[Raid Unlocking Walkthrough|raids]].</p>
+<p>The hermit lives between two mountains in the south. Ask him about {{Keyword|they}} to help him get his toolbox back. This is also the first step toward the [[Raid Unlocking Walkthrough|raids]].</p>
 </div></div>
 <div id="Shrine">[[File:Erenshor FernallaField - Shrine of Fernalla.jpg|480px|alt=A winged statue on a ring of tall stones]]<div>
 <div class="zg-name">'''The shrine'''<small>{{Coords|character:alexander farland}}</small></div>
-<p>[[Alexander Farland]] sells Druid spells, bread and water. [[Charlotte Darmask]] can tell you about ''Fernalla''.</p>
+<p>[[Alexander Farland]] sells Druid spells, bread and water. [[Charlotte Darmask]] can tell you about {{Keyword|Fernalla}}.</p>
 </div></div>
 <div id="Willow">[[File:Erenshor FernallaField - The great willow.jpg|480px|alt=The trunk of a giant tree with a green light in front of it]]<div>
 <div class="zg-name">'''The great willow'''<small>{{Coords|character:rebirth:fernallafield:420.92:41.09:407.70}}</small></div>
@@ -43,11 +43,11 @@ __NOTOC__
 </div></div>
 <div id="Camp">[[File:Erenshor FernallaField - Survivors' camp.jpg|480px|alt=Blue and white tents around a campfire]]<div>
 <div class="zg-name">'''The survivors' camp'''<small>{{Coords|character:angus hawer}}</small></div>
-<p>[[Angus Hawer]], [[Jess Webber]] and [[Victor Goldview]] escaped from Goodsoil. Ask Angus about ''Yarren'' for [[The Mathers' Demise]].</p>
+<p>[[Angus Hawer]], [[Jess Webber]] and [[Victor Goldview]] escaped from Goodsoil. Ask Angus about {{Keyword|Yarren}} for [[The Mathers' Demise]].</p>
 </div></div>
 <div id="Goodsoil">[[File:Erenshor FernallaField - Ruins of Goodsoil.jpg|480px|alt=Black smoke over burned houses]]<div>
 <div class="zg-name">'''Goodsoil'''<small>{{Coords|character:azure guard lieutenant}}</small></div>
-<p>[[Lieutenant Ulrik]] is at the burned village. Ask him about the ''village'' to start [[The Tragedy at Goodsoil]].</p>
+<p>[[Lieutenant Ulrik]] is at the burned village. Ask him about the {{Keyword|village}} to start [[The Tragedy at Goodsoil]].</p>
 </div></div>
 <div id="Ruins">[[File:Erenshor FernallaField - The haunted ruins.jpg|480px|alt=Rubble and fallen beams in a brick building without a roof]]<div>
 <div class="zg-name">'''The haunted ruins'''<small>X 212, Z 965</small></div>
