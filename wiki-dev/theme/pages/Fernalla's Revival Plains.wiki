@@ -1,0 +1,115 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=FernallaField
+|alt=Smoke over the burned village of Goodsoil
+|summary='''Fernalla's Revival Plains''' are north of [[Faerie's Brake]]. Around the great willow in the west, you meet ogres, spiders and bears of level 3 to 10. The [[A Highwayman Raider|highwaymen]] farther north are level 13 to 15, and the goblins on the way to [[Rottenfoot]] are level 10 to 15.
+|context=Run if you see a [[Sylvan Giant]]. They are level 32 and sometimes spawn in place of a bear north of the willow.
+|quote=Erenshor is anything but the promised land!
+|speaker=[[Azure Guard]]
+|map=Plains map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|FernallaField}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-wide-shots">
+<div id="Hermit">[[File:Erenshor FernallaField - The hermit's house.jpg|480px|alt=A two-story stone house below the cliffs]]<div>
+<div class="zg-name">'''[[A Hermit]]'''<small>{{Coords|character:a hermit}}</small></div>
+<p>The hermit lives between two mountains in the south. Ask him about ''they'' to help him get his toolbox back. This is also the first step toward the [[Raid Unlocking Walkthrough|raids]].</p>
+</div></div>
+<div id="Shrine">[[File:Erenshor FernallaField - Shrine of Fernalla.jpg|480px|alt=A winged statue on a ring of tall stones]]<div>
+<div class="zg-name">'''The shrine'''<small>{{Coords|character:alexander farland}}</small></div>
+<p>[[Alexander Farland]] sells Druid spells, bread and water. [[Charlotte Darmask]] can tell you about ''Fernalla''.</p>
+</div></div>
+<div id="Willow">[[File:Erenshor FernallaField - The great willow.jpg|480px|alt=The trunk of a giant tree with a green light in front of it]]<div>
+<div class="zg-name">'''The great willow'''<small>{{Coords|character:rebirth:fernallafield:420.92:41.09:407.70}}</small></div>
+<p>At the [[Spirit of the Willow]], you can reset your [[Proficiencies|proficiencies]] and those of your SimPlayers. The dungeon [[Blooming Sepulcher]] is under the roots.</p>
+</div></div>
+<div id="Brazier">[[File:Erenshor FernallaField - The ritual brazier.jpg|480px|alt=A metal brazier on a stone floor]]<div>
+<div class="zg-name">'''The brazier'''<small>{{Coords|character:sm_prop_brazier_01 (1):fernallafield:119.30:31.99:422.96}}</small></div>
+<p>For [[The Revival Plains Ritual]], trade four items to the brazier. This opens the [[Mysterious Portal]] behind the brazier.</p>
+</div></div>
+<div id="Traders">[[File:Erenshor FernallaField - Hadden and Varran.jpg|480px|alt=Two traders by blue tents and a cart]]<div>
+<div class="zg-name">'''[[Hadden Passican|Hadden]] and [[Varran Juctor|Varran]]'''<small>{{Coords|character:varran juctor}}</small></div>
+<p>Hadden is looking for someone to take his supplies to [[Ripper's Keep]]. Varran pays for the beads that you get from the [[Risen Druid]]s behind his camp.</p>
+</div></div>
+<div id="Gate">[[File:Erenshor FernallaField - Fernalla's gate.jpg|480px|alt=A green light under a tall stone arch]]<div>
+<div class="zg-name">'''Fernalla's gate'''<small>{{Coords|character:verdant energy}}</small></div>
+<p>The [[Verdant Energy]] under the stone arch makes the {{ItemLink|Rune of The Willow}} for the [[Plane of the Willow]]. See [[A Fernallan Rune]].</p>
+</div></div>
+<div id="Camp">[[File:Erenshor FernallaField - Survivors' camp.jpg|480px|alt=Blue and white tents around a campfire]]<div>
+<div class="zg-name">'''The survivors' camp'''<small>{{Coords|character:angus hawer}}</small></div>
+<p>[[Angus Hawer]], [[Jess Webber]] and [[Victor Goldview]] escaped from Goodsoil. Ask Angus about ''Yarren'' for [[The Mathers' Demise]].</p>
+</div></div>
+<div id="Goodsoil">[[File:Erenshor FernallaField - Ruins of Goodsoil.jpg|480px|alt=Black smoke over burned houses]]<div>
+<div class="zg-name">'''Goodsoil'''<small>{{Coords|character:azure guard lieutenant}}</small></div>
+<p>[[Lieutenant Ulrik]] is at the burned village. Ask him about the ''village'' to start [[The Tragedy at Goodsoil]].</p>
+</div></div>
+<div id="Ruins">[[File:Erenshor FernallaField - The haunted ruins.jpg|480px|alt=Rubble and fallen beams in a brick building without a roof]]<div>
+<div class="zg-name">'''The haunted ruins'''<small>X 212, Z 965</small></div>
+<p>Stay out of here until you're close to level 30. The [[Spectre]]s are level 29, and an [[Ancient Spectre]] is level 31.</p>
+</div></div>
+<div id="Restful_Valley">[[File:Erenshor FernallaField - Restful Valley.jpg|480px|alt=Log cabins behind a wishing well]]<div>
+<div class="zg-name">'''Restful Valley'''<small>{{Coords|character:erica spencer}}</small></div>
+<p>This village in the southeast has the only [[Death#Wishing wells|wishing well]] of the zone. Its people split off from Port Azure.</p>
+</div></div>
+</div>
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=FernallaField|id=Gruhglor|name=Gruhglor|key=character:gruhglor|image=Erenshor FernallaField - Gruhglor.jpg|alt=A giant stone golem on a green plateau|text=Gruhglor stands on a plateau on the way to Rottenfoot. Look for the class [[Auras#Class auras|auras]], which he drops 2.6% of the time each. His gear is more common, such as the {{ItemLink|Knight's Helm}} and {{ItemLink|Woebringer - Halberd of Stone}} (20% each).}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>People</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Vaeia Sevust|Quest}}
+{{Zone inhabitant|Brandt Harbar}}
+{{Zone inhabitant|Axilo O'Casta|Agent of The Wisp}}
+{{Zone inhabitant|Thomson Rhett}}
+{{Zone inhabitant|Erica Spencer|Restful Valley}}
+{{Zone inhabitant|Wintham McShanth|Restful Valley}}
+{{Zone inhabitant|Addelia Zurin|Restful Valley}}
+{{Zone inhabitant|Riley Dallo|Restful Valley}}
+{{Zone inhabitant|Vaneyer Dallo|Restful Valley}}
+</div>
+<h3>Around the willow</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Grassland Ogre Gatherer|Level 3}}
+{{Zone inhabitant|A Mature Grass Spider|Level 4}}
+{{Zone inhabitant|A Brown Bear Cub|Level 4}}
+{{Zone inhabitant|A Brown Bear|Level 7}}
+{{Zone inhabitant|A Grassland Ogre Elder|Level 8}}
+{{Zone inhabitant|Dryad Spirit|Level 8}}
+{{Zone inhabitant|Spectral Bear|Level 9}}
+{{Zone inhabitant|A Grassland Ogre Chieftain|Level 10}}
+{{Zone inhabitant|Risen Druid|Level 14}}
+</div>
+<h3>Farther out</h3>
+<div class="zg-residents">
+{{Zone inhabitant|A Rottenfoot Warrior|Level 10}}
+{{Zone inhabitant|A Rottenfoot Witchdoctor|Level 10}}
+{{Zone inhabitant|Rottenfoot Swampwalker|Level 15}}
+{{Zone inhabitant|A Highwayman Raider|Level 13}}
+{{Zone inhabitant|A Highwayman Marauder|Level 15, rare}}
+{{Zone inhabitant|Spectre|Level 29}}
+{{Zone inhabitant|Ancient Spectre|Level 31, rare}}
+{{Zone inhabitant|Sylvan Giant|Level 32, rare}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[Find The Watcher]]: Vaeia Sevust near the entrance from Faerie's Brake sends you to [[Willowwatch Ridge]].
+* [[A Hermit's Request]]: Get the hermit's toolbox back from the highwaymen.
+* [[Druid Beads for Varran]]: Repeatable. Varran pays for every set of beads.
+* [[Hadden's Supplies]]: Take a box to Ripper's Keep and bring back the receipt.
+* [[The Tragedy at Goodsoil]]: Find out who burned down the village.
+* [[The Revival Plains Ritual]]: Opens the Mysterious Portal.
+* [[A Fernallan Rune]]: Repeatable. Makes the rune for the Plane of the Willow.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=FernallaField}}
+[[Category:Fernalla's Revival Plains]]

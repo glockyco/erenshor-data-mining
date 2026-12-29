@@ -1309,5 +1309,329 @@
     },
     "sha256": "9be71b6a72bf3ba7cc1be9cabb8f9d54615845ae948bd7ba155a85ba08515108",
     "brighten": 0.75
+  },
+  "Erenshor FernallaField - The great willow.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      421.0,
+      41.0,
+      408.0
+    ],
+    "sun": true,
+    "view": {
+      "label": "WillowFar 5",
+      "origin": [
+        389.18019484660533,
+        55.0,
+        376.1801948466054
+      ],
+      "target": [
+        421.0,
+        42.4,
+        408.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "bfb63cb627e0ae3cebc707a97e290c8993261d117cb146da8eb975e64aba6e56",
+    "brighten": 0.8
+  },
+  "Erenshor FernallaField - Ruins of Goodsoil.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      226.3525848388672,
+      39.80558395385742,
+      744.8827514648438
+    ],
+    "sun": true,
+    "view": {
+      "label": "GoodsoilFar 7",
+      "origin": [
+        243.2842712474619,
+        54.0,
+        761.7157287525381
+      ],
+      "target": [
+        215.0,
+        41.4,
+        790.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "b369bec57784a7f23545bd7b06488677bd5993f907f41833e1b0a28b89cea77a",
+    "brighten": 0.75
+  },
+  "Erenshor FernallaField - Survivors' camp.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      142.84112548828125,
+      38.7400016784668,
+      664.0999755859375
+    ],
+    "sun": true,
+    "view": {
+      "label": "Camp 1",
+      "origin": [
+        185.02081528017132,
+        44,
+        597.0208152801713
+      ],
+      "target": [
+        173,
+        39.5,
+        585
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "07e5eb31fba293cc45af8deb7cb5fe528b7d0aa4537d872685260ed5d619d531"
+  },
+  "Erenshor FernallaField - Shrine of Fernalla.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      395.85809326171875,
+      30.263168334960938,
+      251.5172119140625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Shrine 2",
+      "origin": [
+        335.0416305603426,
+        40,
+        301.95836943965736
+      ],
+      "target": [
+        311,
+        41,
+        326
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "26e962ba1745a7111f80eb50317885903f025dcfca3b953c1b8ea9c9e23addbe"
+  },
+  "Erenshor FernallaField - Hadden and Varran.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      419.74176025390625,
+      41.14137649536133,
+      511.7222595214844
+    ],
+    "sun": true,
+    "view": {
+      "label": "Traders 2",
+      "origin": [
+        369.0,
+        44.5,
+        547.0
+      ],
+      "target": [
+        369.0,
+        42.4,
+        538.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "aa08c498e59dd9bf131068bb6655428cc193c0bf0f94086da621665b5dd8fb88"
+  },
+  "Erenshor FernallaField - Restful Valley.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      1242.9700927734375,
+      -12.350035667419434,
+      570.2694702148438
+    ],
+    "sun": true,
+    "view": {
+      "label": "Valley 4",
+      "origin": [
+        1234.0,
+        -6.0,
+        575.0
+      ],
+      "target": [
+        1250.0,
+        -10.6,
+        575.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "3e39e1040864d19bc9e2dab977dfe5d96927a04c40f1866700ac9820a91b70f1",
+    "brighten": 0.7
+  },
+  "Erenshor FernallaField - The ritual brazier.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      96.38854217529297,
+      31.633010864257812,
+      430.5411376953125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Brazier 2",
+      "origin": [
+        119.0,
+        35.0,
+        431.0
+      ],
+      "target": [
+        119.0,
+        33.4,
+        423.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "ad55a9ecc83bb077fd73f95104ac612c31136da187465d864cc29a9ccd291886",
+    "brighten": 0.75
+  },
+  "Erenshor FernallaField - Fernalla's gate.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      371.325439453125,
+      41.084999084472656,
+      538.1040649414062
+    ],
+    "sun": true,
+    "view": {
+      "label": "Energy 6",
+      "origin": [
+        463.0,
+        53,
+        479.0
+      ],
+      "target": [
+        463,
+        79,
+        564
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "8e5c4d77b052b3476d09a2c45143af0dc997776e36c58bf6f7fb98e0bfddff1e"
+  },
+  "Erenshor FernallaField - Gruhglor.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      805.0,
+      27.0,
+      1059.0
+    ],
+    "sun": true,
+    "view": {
+      "label": "Gruhglor 0",
+      "origin": [
+        835.0,
+        37,
+        1059.0
+      ],
+      "target": [
+        805,
+        35,
+        1059
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "94e62c89193c404ed96e6750a8706b3ecdda9b7ac8b31424ff0fc19b45d079d2"
+  },
+  "Erenshor FernallaField - The hermit's house.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      621.0,
+      29.0,
+      149.0
+    ],
+    "sun": true,
+    "view": {
+      "label": "Hermit 3",
+      "origin": [
+        602.6152236891497,
+        38,
+        167.38477631085024
+      ],
+      "target": [
+        621,
+        33,
+        149
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "7271ae9802f0c9b5b64f7aeb0529b6b3dd6ee640e843a179cfc626218f6306ea",
+    "brighten": 0.75
+  },
+  "Erenshor FernallaField - The haunted ruins.jpg": {
+    "scene": "FernallaField",
+    "landing": [
+      198.11000061035156,
+      44.08000183105469,
+      971.510009765625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Ruins 0",
+      "origin": [
+        257.0,
+        70,
+        972.0
+      ],
+      "target": [
+        205,
+        48,
+        972
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "7628e8e4f94192f36faa1b4fb8d9b5d9e30a73fd94d963ec1172d79930425e4d"
   }
 }

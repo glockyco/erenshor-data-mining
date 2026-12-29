@@ -372,6 +372,181 @@
       }
     }
   },
+  "FernallaField": {
+    "cover": "Erenshor FernallaField - Smoke over Goodsoil.jpg",
+    "pictures": [
+      "Erenshor FernallaField - The hermit's house.jpg",
+      "Erenshor FernallaField - Shrine of Fernalla.jpg",
+      "Erenshor FernallaField - The great willow.jpg",
+      "Erenshor FernallaField - The ritual brazier.jpg",
+      "Erenshor FernallaField - Hadden and Varran.jpg",
+      "Erenshor FernallaField - Fernalla's gate.jpg",
+      "Erenshor FernallaField - Survivors' camp.jpg",
+      "Erenshor FernallaField - Ruins of Goodsoil.jpg",
+      "Erenshor FernallaField - The haunted ruins.jpg",
+      "Erenshor FernallaField - Restful Valley.jpg",
+      "Erenshor FernallaField - Gruhglor.jpg"
+    ],
+    "stops": {
+      "character:a hermit": {
+        "placements": [
+          {
+            "height": 28.79550552368164
+          }
+        ],
+        "position": [
+          621.01,
+          149.18
+        ]
+      },
+      "character:alexander farland": {
+        "placements": [
+          {
+            "height": 30.8799991607666
+          }
+        ],
+        "position": [
+          310.24,
+          323.51
+        ]
+      },
+      "character:angus hawer": {
+        "placements": [
+          {
+            "height": 37.847381591796875
+          }
+        ],
+        "position": [
+          168.66,
+          593.41
+        ]
+      },
+      "character:azure guard lieutenant": {
+        "placements": [
+          {
+            "height": 39.80558395385742
+          }
+        ],
+        "position": [
+          226.35,
+          744.88
+        ]
+      },
+      "character:erica spencer": {
+        "placements": [
+          {
+            "height": -12.350035667419434
+          }
+        ],
+        "position": [
+          1242.97,
+          570.27
+        ]
+      },
+      "character:gruhglor": {
+        "placements": [
+          {
+            "height": 27.020000457763672
+          }
+        ],
+        "position": [
+          804.7,
+          1058.93
+        ]
+      },
+      "character:rebirth:fernallafield:420.92:41.09:407.70": {
+        "placements": [
+          {
+            "height": 41.09137725830078
+          }
+        ],
+        "position": [
+          420.92,
+          407.7
+        ]
+      },
+      "character:sm_prop_brazier_01 (1):fernallafield:119.30:31.99:422.96": {
+        "placements": [
+          {
+            "height": 31.98999786376953
+          }
+        ],
+        "position": [
+          119.3,
+          422.96
+        ]
+      },
+      "character:spectre caster@spawn:fernallafield:211.98:43.80:964.99": {
+        "placements": [
+          {
+            "height": 43.79999923706055
+          }
+        ],
+        "position": [
+          211.98,
+          964.99
+        ]
+      },
+      "character:varran juctor": {
+        "placements": [
+          {
+            "height": 41.084999084472656
+          }
+        ],
+        "position": [
+          371.33,
+          538.1
+        ]
+      },
+      "character:verdant energy": {
+        "placements": [
+          {
+            "height": 41.14138412475586
+          }
+        ],
+        "position": [
+          462.56,
+          564.02
+        ]
+      },
+      "zoneline:fernallafield:bloomingsepulcher:444.96:35.25:420.18": {
+        "position": [
+          444.96,
+          420.18
+        ]
+      },
+      "zoneline:fernallafield:brake:413.30:33.30:66.30": {
+        "position": [
+          413.3,
+          66.3
+        ]
+      },
+      "zoneline:fernallafield:fernallaportal:129.19:36.60:425.71": {
+        "position": [
+          129.19,
+          425.71
+        ]
+      },
+      "zoneline:fernallafield:rottenfoot:1300.90:9.62:1442.93": {
+        "position": [
+          1300.9,
+          1442.93
+        ]
+      },
+      "zoneline:fernallafield:underspine:50.65:10.26:261.69": {
+        "position": [
+          50.65,
+          261.69
+        ]
+      },
+      "zoneline:fernallafield:willowwatch:252.70:47.13:72.58": {
+        "position": [
+          252.7,
+          72.58
+        ]
+      }
+    }
+  },
   "Glowmere": {
     "cover": "Erenshor Glowmere - Pirate harbor.jpg",
     "pictures": [

@@ -30,6 +30,7 @@ BOUNDS = {
     "Rottenfoot": (-790, -1050, 215, -50),
     "Duskenlight": (-206, -1730, 1114, -176),
     "Underspine": (-746, -640, 34, 0),
+    "FernallaField": (6, -1470, 1450, 18),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -50,6 +51,7 @@ ALT = {
     "Rottenfoot": "The lakes, hills and camps in the swamp of Rottenfoot",
     "Duskenlight": "The beach, the old school, the willow and the skull on The Duskenlight Coast",
     "Underspine": "The tunnels and caves of Underspine Hollow",
+    "FernallaField": "The great willow, burned Goodsoil and the swamp road in Fernalla's Revival Plains",
 }
 
 
@@ -95,6 +97,7 @@ BOSS_STOPS = {
     "Rottenfoot": {"#Tek-Nu_Dah", "#Beady", "#Ragewhip", "#Plunkey", "#Lurk", "#Gherist", "#Swamp_Wyrm"},
     "Duskenlight": {"#Massia", "#Laseal", "#Spike"},
     "Underspine": {"#Ughl", "#Obba", "#Rosle", "#Agsha", "#Druo"},
+    "FernallaField": {"#Gruhglor"},
 }
 
 POINTS = {
@@ -297,6 +300,35 @@ POINTS = {
         ("Jaws of Sivakaya", "zoneline:duskenlight:jaws:989.40:148.67:53.90", "Jaws of Sivakaya", ""),
         ("Windwashed Pass", "zoneline:duskenlight:windwashed:1640.20:67.17:775.20", "Windwashed Pass", ""),
     ],
+    "FernallaField": [
+        ("A Hermit", "character:a hermit", "#Hermit", ""),
+        ("Shrine of Fernalla", "character:alexander farland", "#Shrine", "down"),
+        ("The great willow", "character:rebirth:fernallafield:420.92:41.09:407.70", "#Willow", ""),
+        ("Ritual brazier", "character:sm_prop_brazier_01 (1):fernallafield:119.30:31.99:422.96", "#Brazier", "left"),
+        ("Hadden and Varran", "character:varran juctor", "#Traders", ""),
+        ("Fernalla's gate", "character:verdant energy", "#Gate", ""),
+        ("Survivors' camp", "character:angus hawer", "#Camp", ""),
+        ("Goodsoil", "character:azure guard lieutenant", "#Goodsoil", ""),
+        ("Haunted ruins", "character:spectre caster@spawn:fernallafield:211.98:43.80:964.99", "#Ruins", ""),
+        ("Restful Valley", "character:erica spencer", "#Restful_Valley", ""),
+        ("Gruhglor", "character:gruhglor", "#Gruhglor", ""),
+        ("Faerie's Brake", "zoneline:fernallafield:brake:413.30:33.30:66.30", "Faerie's Brake", ""),
+        ("Willowwatch Ridge", "zoneline:fernallafield:willowwatch:252.70:47.13:72.58", "Willowwatch Ridge", ""),
+        ("Underspine Hollow", "zoneline:fernallafield:underspine:50.65:10.26:261.69", "Underspine Hollow", ""),
+        (
+            "Blooming Sepulcher",
+            "zoneline:fernallafield:bloomingsepulcher:444.96:35.25:420.18",
+            "Blooming Sepulcher",
+            "right",
+        ),
+        (
+            "Mysterious Portal",
+            "zoneline:fernallafield:fernallaportal:129.19:36.60:425.71",
+            "Mysterious Portal",
+            "right",
+        ),
+        ("Rottenfoot", "zoneline:fernallafield:rottenfoot:1300.90:9.62:1442.93", "Rottenfoot", ""),
+    ],
     "Underspine": [
         ("Ughl of the Skies", "character:ughl of the sky", "#Ughl", ""),
         ("Obba of the Warkind", "character:obba of the warkind", "#Obba", ""),
@@ -460,7 +492,11 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         keys.append(f'<div class="{classes}"><span>{mark}</span> [[{target}|{label}]]</div>')
     alt = ALT[scene]
     # Leave the northeast corner clear where it contains a stop or exit.
-    compass = "lm-north lm-southeast" if scene in {"Brake", "SaltedStrand", "Undercity", "Azure"} else "lm-north"
+    compass = (
+        "lm-north lm-southeast"
+        if scene in {"Brake", "SaltedStrand", "Undercity", "Azure", "FernallaField"}
+        else "lm-north"
+    )
     return (
         f'<div class="lm-layout"><div class="lm-map">[[File:{filename(scene)}|1000px|link=|alt={alt}]]'
         f'<span class="{compass}" role="img" aria-label="North is up">N</span>'

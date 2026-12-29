@@ -115,7 +115,11 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
                     + r'\|)([^\n]*(?:\n<div class="zg-name">[^\n]*)?)',
                     article,
                 )
-                if len(matches) != 1 or not re.search(re.escape(actor) + r"(?=[|}])", matches[0]):
+                caption = re.escape(actor) + r"(?=[|}])"
+                if "@" in key:
+                    # Coords can't select one of several spawn points, so the caption may name the position itself.
+                    caption += f"|X {x:.0f}, Z {z:.0f}(?![0-9])"
+                if len(matches) != 1 or not re.search(caption, matches[0]):
                     issues.append(f"{scene}: verify caption and character for {label}")
             stops[key] = detail
         report[scene] = {
