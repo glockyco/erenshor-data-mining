@@ -227,10 +227,17 @@
     ul a:hover {
         text-decoration: underline;
     }
+    /* Five compendiums stand as three and two, and both rows fill the width. */
     .others {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 0.75rem;
+    }
+    .others li {
+        grid-column: span 2;
+    }
+    .others li:nth-child(n + 4) {
+        grid-column: span 3;
     }
     .others a {
         gap: 0.6rem;
@@ -279,6 +286,9 @@
     @media (max-width: 639px) {
         .others {
             grid-template-columns: minmax(0, 1fr);
+        }
+        .others li:nth-child(n) {
+            grid-column: auto;
         }
     }
 </style>

@@ -1,6 +1,7 @@
 <!--
-  The other game compendiums, after the game's own community links: equal cards
-  with the logo above the name, two in a row and full-width rows on phones.
+  The other game compendiums, after the game's own community links: cards
+  with the logo above the name. The five stand as three and two that fill the
+  width, and as rows on phones.
 -->
 <script lang="ts">
     import { OTHER_COMPENDIUMS, compendiumIconUrl } from '#lib/compendiums.ts';
@@ -42,11 +43,17 @@
     }
     ul {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 1rem;
         margin: 0;
         padding: 0;
         list-style: none;
+    }
+    ul li {
+        grid-column: span 2;
+    }
+    ul li:nth-child(n + 4) {
+        grid-column: span 3;
     }
     a {
         display: flex;
@@ -74,6 +81,9 @@
     @media (max-width: 639px) {
         ul {
             grid-template-columns: minmax(0, 1fr);
+        }
+        ul li:nth-child(n) {
+            grid-column: auto;
         }
         a {
             flex-direction: row;
