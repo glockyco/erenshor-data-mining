@@ -37,7 +37,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ## 3. Zones
 
-*Vitheo's Watch*, *Willowwatch Ridge*, *Old Krakengard*, *Rottenfoot* and *The Duskenlight Coast* are drafted and wait for approval. 23 other zone pages still have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
+23 zone pages still have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
 - Next come Malaroth's Nesting Grounds, Silkengrass Meadowlands and Braxonian Desert. *Where to go next* puts Lieutenant Ulrik at the survivors' camp, but he is at Goodsoil. Correct it together with these zones. The live *Faerie's Brake* and *Vitheo's Rest* show dialog keywords in italics. Their sources are corrected, so publish both with these zones too. `zone-takes.json` records the camera of each picture.
@@ -106,17 +106,10 @@ What happens to the pages that explain something. Items, enemies, quests and zon
 | --- | --- |
 | *Recommended Gear List By Level* | It redirects to *Recommended Gear*. Point it to *Gear* once that is live. |
 | *Forge*, *Mineral Deposit* | Merge into *Crafting*. |
-| *Masks* | Merge into *Cosmetic Items*, which also explains the Cosmetic tab. |
-| *Bank* | Merge into *Inventory*. A player with full bags needs both. |
-| *Consider* | Merge into *Combat*, which compares the levels of enemies with yours. |
-| *Enemy mechanics* | Split it. Respawns, rare enemies and night go to *Respawns*, the rest to *Combat*. Redirect to *Respawns*. |
-| *Wishing Well* | Merge into *Death*. Link each well to the map instead of listing coordinates. |
-| *Minimap* | Merge into *Controls*. |
 | *Ascension Skills* | Keep. It holds the only copy of the class tables. |
 | *World Map* | Keep. It shows DiavoJinx's travel map in full size. |
 | *Zone Maps* | Redirect to *Zones*, once every drawn map is on its zone's page. |
 | *Category:Lore Items* | It holds only some of the texts that *Lore* lists. Fill it from game data or remove it. |
-| *Controller*, *Steam Deck* | Redirect to the section on *Controls*. The game itself explains no button. |
 | *Gear* | Create. |
 
 ## Keep it current
