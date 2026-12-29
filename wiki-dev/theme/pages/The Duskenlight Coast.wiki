@@ -4,10 +4,10 @@ __NOTOC__
 {{Zone overview
 |scene=Duskenlight
 |alt=The coast with the camp of the Molorai
-|summary='''The Duskenlight Coast''' connects [[Hidden Hills]] with [[Windwashed Pass]]. In the south, you'll mostly meet animals and nature spirits of level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18. The Molorai below the old school are level 22 to 24.
-|context=The Molorai camp is on the hill, in front of the giant skull that is the entrance to the [[Jaws of Sivakaya]]. At night, there are ghosts of level 28 to 33 in the old school by the sea. A level 22 [[Dusken Giant]] sometimes spawns among the bears.
-|quote=That army marched through here not long ago... right to the hilltop they went. Tents on their backs, like they plan to stay a while.
-|speaker=[[Boshi Polok]]
+|summary='''The Duskenlight Coast''' runs from [[Hidden Hills]] to [[Windwashed Pass]], with a giant willow and a giant skull on two hills above the sea.
+|context=The willow belongs to [[Fernalla]] and the skull to her mother [[Sivakaya]]. A few days ago, the [[Eldoth Molorai (Faction)|Molorai]] marched in and set up camp in front of the skull.
+|quote=It's one of the rare places two Gods have touched. Fernalla's willow, and Sivakaya's temple standing guard against one another... like a timeless duel.
+|speaker=[[Kylie Clark]]
 |map=Coast map
 |inhabitants=yes
 }}
@@ -16,83 +16,77 @@ __NOTOC__
 {{Zone landmarks|Duskenlight}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-wide-shots">
-<div id="Liam">[[File:Erenshor Duskenlight - The temple by the sea.jpg|480px|alt=A brazier between stone arches by the sea]]<div>
-<div class="zg-name">'''[[Liam Kilfa]]'''<small>{{Coords|character:liam kilfa:duskenlight:364.21:65.34:343.17}}</small></div>
-<p>Liam is near the [[Death#Wishing wells|wishing well]]. Bring him the note from [[Faerie's Brake]] to complete [[Liam's Note]]. He then tells you how to open the [[Mysterious Portal|portal]] in the temple north of him.</p>
-</div></div>
-<div id="School">[[File:Erenshor Duskenlight - The old school.jpg|480px|alt=Statues and a fountain between the ruins of the school]]<div>
-<div class="zg-name">'''The old school'''<small>{{Coords|character:arcane headmaster}}</small></div>
-<p>The ruins are empty during the day. From 11 PM, the ghosts of teachers and pupils spawn here and attack you. They're gone at 7 AM. If you wear the {{ItemLink|Pupil's Pin}} as a charm, the pupils leave you alone and you can talk to the [[Arcane Headmaster]]. The teachers still attack.</p>
-</div></div>
-<div id="Kylie">[[File:Erenshor Duskenlight - Kylie Clark.jpg|480px|alt=Kylie by a campfire with a blue tent]]<div>
-<div class="zg-name">'''[[Kylie Clark]]'''<small>{{Coords|character:kylie clark:duskenlight:703.49:72.93:627.03}}</small></div>
-<p>Kylie is the only vendor on the coast. She sells bread, water and seafruit.</p>
-</div></div>
-<div id="Willow">[[File:Erenshor Duskenlight - The willow.jpg|480px|alt=The huge willow on its hill]]<div>
-<div class="zg-name">'''The willow'''<small>{{Coords|character:ivarest hillsong:duskenlight:994.05:62.78:625.34}}</small></div>
-<p>This is one of Fernalla's great willows. One of the five seeds for [[Willow Seeds]] is on a ledge behind the hill next to it.</p>
-</div></div>
-<div id="Druids">[[File:Erenshor Duskenlight - The Druids.jpg|480px|alt=A small village with a campfire]]<div>
-<div class="zg-name">'''The Druids of Fernalla'''<small>{{Coords|character:malor maya:duskenlight:1503.96:64.02:656.88}}</small></div>
-<p>[[Malor Mara]] knows the legend of Fernalla's gate and starts the quest [[A Gift for Fernalla]]. The gate itself is in [[Fernalla's Revival Plains]].</p>
-</div></div>
-</div>
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Duskenlight|id=Massia|name=Massia the Fallen|key=character:massia the felled|image=Erenshor Duskenlight - Massia the Fallen.jpg|alt=Massia, a green spirit, on a meadow|text=Massia has a 60% chance to spawn in a side valley in the south. Drops the {{ItemLink|Spritely Leggings}} or the {{ItemLink|Thorn}}.}}
-{{Zone encounter|scene=Duskenlight|id=Laseal|name=Overseer Laseal|key=character:overseer lasael|image=Erenshor Duskenlight - Overseer Laseal.jpg|alt=Laseal in a yellow tent|text=The leader of the Molorai camp has a 50% chance to spawn. {{ItemLink|Eldoth Writings: The Jaws}} is a guaranteed drop. The {{ItemLink|Molorai Warstomps}} and the {{ItemLink|Molorai Parrying Dagger}} each drop about half of the time.}}
-{{Zone encounter|scene=Duskenlight|id=Spike|name=Spike|key=character:spike|image=Erenshor Duskenlight - Spike.jpg|alt=Spike, a green Nagalok with spikes|text=Spike spawns at the Nagalok pool in the east with a 50% chance. He drops either the {{ItemLink|Helm of the Deep}} (67%) or the {{ItemLink|Seawashed Cloak}} (33%).}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>The animals and spirits near Hidden Hills are level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18. The Worn Ancient Guardians southeast of the willow are level 20, and the Molorai below the old school level 22 to 24. Rarely, a level 22 [[Dusken Giant]] is among the bears.</p>
+<p>The [[Death#Wishing wells|wishing well]] is near [[Liam Kilfa]], not far from Hidden Hills. [[Kylie Clark]] by the campfire is the only vendor and sells food and water.</p>
+{{Said|1=There's some good stuff there, especially up around 13.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
-<h2 id="Inhabitants">Inhabitants</h2>
-<h3>People</h3>
-<div class="zg-residents">
-{{Zone inhabitant|Alexandria Boattez}}
-{{Zone inhabitant|Addelia Zurin}}
-{{Zone inhabitant|Boshi Polok}}
-{{Zone inhabitant|Braxon Michaen|Studies the school}}
-{{Zone inhabitant|Braxon Mirre|Studies the school}}
-{{Zone inhabitant|Felden Veldspar}}
-{{Zone inhabitant|Ivarest Hillsong|By the willow}}
-{{Zone inhabitant|Faun Vulak|Druid}}
-{{Zone inhabitant|Sprig Laisey|Druid}}
-{{Zone inhabitant|Odyss Repman}}
-{{Zone inhabitant|Rylith Orthia}}
-{{Zone inhabitant|Vanther Quansy}}
-</div>
-<h3>Animals and spirits</h3>
-<div class="zg-residents">
-{{Zone inhabitant|A Brown Bear Cub}}
-{{Zone inhabitant|A Brown Bear}}
-{{Zone inhabitant|Spectral Bear}}
-{{Zone inhabitant|Dryad Spirit}}
-{{Zone inhabitant|Vithean Elemental}}
-{{Zone inhabitant|Greater Vithean Elemental|Rare}}
-{{Zone inhabitant|Dusken Giant|Rare, level 22}}
-{{Zone inhabitant|An Immature Nagalok}}
-{{Zone inhabitant|A Nagalok}}
-{{Zone inhabitant|Worn Ancient Guardian|Level 20}}
-</div>
-<h3>Molorai</h3>
-<div class="zg-residents">
-{{Zone inhabitant|Molorai Outrider}}
-{{Zone inhabitant|Molorai Archaeologist|image=Molorai Archaeologist Dusken render.png}}
-{{Zone inhabitant|Molorai Specialist|Level 22, below the school}}
-</div>
-<h3>In the school at night</h3>
-<div class="zg-residents">
-{{Zone inhabitant|Arcane Pupil|Level 28}}
-{{Zone inhabitant|Ancient Educator|Level 33}}
-</div>
+<h2 id="Liam">The temple by the sea</h2>
+{{Lead|image=Erenshor Duskenlight - The temple by the sea.jpg|alt=A brazier between stone arches by the sea|text=
+[[Liam Kilfa]] waits by the wishing well for his friend Bassalt, who never made it past [[Faerie's Brake]]. If you bring Liam [[Liam's Note|the note]] that Bassalt had with him, you learn which four items the brazier in the temple needs. Then a [[Mysterious Portal|portal]] opens there.
+
+[[Massia the Fallen]], a green spirit, is often in a side valley in the south.}}
+<h2 id="School">The old school</h2>
+{{Lead|image=Erenshor Duskenlight - The old school.jpg|alt=Statues and a fountain between the ruins of the school|text=
+Sivakaya once taught magic here. By day, the ruins are empty. Between 11 PM and 4 AM game time, the ghosts of teachers and pupils come back to their lessons, and they stay until 7 AM. They are level 28 to 33 and attack everyone who disturbs them.
+
+If you wear the {{ItemLink|Pupil's Pin}} as a charm, the pupils take you for one of them, and you can talk to the [[Arcane Headmaster]]. The teachers still attack.
+{{Said|1=Find your way to class, pupil. We do not tolerate daydreamers.|2=[[Ancient Educator]]}}}}
+<h2 id="Willow">The willow</h2>
+{{Lead|image=Erenshor Duskenlight - The willow.jpg|alt=The huge willow on its hill|text=
+Fernalla put this willow in sight of the skull as a sign of her power. [[Ivarest Hillsong]] guards it. The seed for [[Willow Seeds]] is on a ledge behind the hill next to it.
+{{Said|1=Where the willow stands, so shall stand a child of Fernalla.|2=[[Ivarest Hillsong]]}}}}
+<h2 id="Jaws">The skull on the hill</h2>
+{{Lead|image=Erenshor Duskenlight - The skull.jpg|alt=The giant skull with horns above the coast|text=
+Behind the skull are the [[Jaws of Sivakaya]]. Nobody has been able to open them for a lifetime, and now the Molorai are trying. Their leader [[Overseer Laseal]] is in the yellow tent, but not always.
+{{Said|1=They think they're going to figure it out... Who knows what that'll unleash!|2=[[Rylith Orthia]]}}}}
+<h2 id="Druids">The Druids of Fernalla</h2>
+{{Lead|image=Erenshor Duskenlight - The Druids.jpg|alt=A small village with a campfire|text=
+These Druids have lived here since the war of the gods. [[Malor Mara]] knows a legend that [[Fernalla's Revival Plains#Gate|Fernalla's gate]] opens for [[A Gift for Fernalla|a worthy gift]]. What the gift is, she can't say.
+
+The Nagalok live around a pool in the east. Their boss [[Spike]] isn't always there.
+{{Said|1=When a hero perishes, they might ascend to become a God or Goddess, as Fernalla did in the war against Sivakaya.|2=[[Malor Mara]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Ancient Teachings]]: [[Braxon Michaen]] is looking for old writings from the school.
-* [[The Loss Stone]]: Starts with the Arcane Headmaster.
+* [[The Loss Stone]]: The Arcane Headmaster gives you a stone for someone who mourns Sivakaya.
 * [[The Duskenlight Ritual (Quest)|The Duskenlight Ritual]]: Opens the portal in the temple.
 * [[A Gift for Fernalla]]: Repeatable. Starts with Malor Mara.
-
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|A Brown Bear Cub|Level 4}}
+{{Zone inhabitant|A Brown Bear|Level 7}}
+{{Zone inhabitant|Dryad Spirit|Level 8}}
+{{Zone inhabitant|Vithean Elemental|Level 8}}
+{{Zone inhabitant|Spectral Bear|Level 9}}
+{{Zone inhabitant|Greater Vithean Elemental|Level 10, rare}}
+{{Zone inhabitant|An Immature Nagalok|Level 14}}
+{{Zone inhabitant|A Nagalok|Level 14}}
+{{Zone inhabitant|Molorai Archaeologist|Level 16, or 24 below the school|image=Molorai Archaeologist Dusken render.png}}
+{{Zone inhabitant|Molorai Outrider|Level 17}}
+{{Zone inhabitant|Worn Ancient Guardian|Level 20}}
+{{Zone inhabitant|Molorai Specialist|Level 22, below the school}}
+{{Zone inhabitant|Dusken Giant|Level 22, rare}}
+{{Zone inhabitant|Arcane Pupil|Level 28, at night}}
+{{Zone inhabitant|Ancient Educator|Level 33, at night}}
+{{Zone inhabitant|Liam Kilfa|Quest}}
+{{Zone inhabitant|Kylie Clark|Food and water}}
+{{Zone inhabitant|Braxon Michaen|Quest}}
+{{Zone inhabitant|Braxon Mirre|Studies the school}}
+{{Zone inhabitant|Arcane Headmaster|Quest, at night}}
+{{Zone inhabitant|Malor Mara|Quest}}
+{{Zone inhabitant|Faun Vulak|Druid}}
+{{Zone inhabitant|Sprig Laisey|Druid}}
+{{Zone inhabitant|Ivarest Hillsong|By the willow}}
+{{Zone inhabitant|Felden Veldspar|By the willow}}
+{{Zone inhabitant|Boshi Polok}}
+{{Zone inhabitant|Alexandria Boattez}}
+{{Zone inhabitant|Addelia Zurin}}
+{{Zone inhabitant|Vanther Quansy}}
+{{Zone inhabitant|Odyss Repman}}
+{{Zone inhabitant|Rylith Orthia}}
+</div>
 </div>
 {{Zone directory|connections=Duskenlight}}
 [[Category:The Duskenlight Coast]]

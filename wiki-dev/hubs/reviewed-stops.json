@@ -586,12 +586,9 @@
     "pictures": [
       "Erenshor Duskenlight - The temple by the sea.jpg",
       "Erenshor Duskenlight - The old school.jpg",
-      "Erenshor Duskenlight - Kylie Clark.jpg",
       "Erenshor Duskenlight - The willow.jpg",
+      "Erenshor Duskenlight - The skull.jpg",
       "Erenshor Duskenlight - The Druids.jpg",
-      "Erenshor Duskenlight - Massia the Fallen.jpg",
-      "Erenshor Duskenlight - Overseer Laseal.jpg",
-      "Erenshor Duskenlight - Spike.jpg",
       "Molorai Archaeologist Dusken render.png"
     ],
     "stops": {
@@ -616,17 +613,6 @@
         "position": [
           994.05,
           625.34
-        ]
-      },
-      "character:kylie clark:duskenlight:703.49:72.93:627.03": {
-        "placements": [
-          {
-            "height": 72.93367004394531
-          }
-        ],
-        "position": [
-          703.49,
-          627.03
         ]
       },
       "character:liam kilfa:duskenlight:364.21:65.34:343.17": {
@@ -715,10 +701,9 @@
     "pictures": [
       "Erenshor Elderstone - The miners.jpg",
       "Erenshor Elderstone - A Deepling Orator.jpg",
+      "Erenshor Elderstone - Gloopa.jpg",
       "Erenshor Elderstone - Ravager.jpg",
-      "Erenshor Elderstone - A Fungal Sentinel.jpg",
-      "Erenshor Elderstone - Slumbering Queen.jpg",
-      "Erenshor Elderstone - Gloopa.jpg"
+      "Erenshor Elderstone - Slumbering Queen.jpg"
     ],
     "stops": {
       "character:a deepling orator": {
@@ -805,16 +790,12 @@
     "cover": "Erenshor FernallaField - Smoke over Goodsoil.jpg",
     "pictures": [
       "Erenshor FernallaField - The hermit's house.jpg",
-      "Erenshor FernallaField - Shrine of Fernalla.jpg",
       "Erenshor FernallaField - The great willow.jpg",
-      "Erenshor FernallaField - The ritual brazier.jpg",
-      "Erenshor FernallaField - Hadden and Varran.jpg",
       "Erenshor FernallaField - Fernalla's gate.jpg",
-      "Erenshor FernallaField - Survivors' camp.jpg",
       "Erenshor FernallaField - Ruins of Goodsoil.jpg",
-      "Erenshor FernallaField - The haunted ruins.jpg",
       "Erenshor FernallaField - Restful Valley.jpg",
-      "Erenshor FernallaField - Gruhglor.jpg"
+      "Erenshor FernallaField - The haunted ruins.jpg",
+      "Erenshor FernallaField - The ritual brazier.jpg"
     ],
     "stops": {
       "character:a hermit": {
@@ -914,17 +895,6 @@
         "position": [
           211.98,
           964.99
-        ]
-      },
-      "character:varran juctor": {
-        "placements": [
-          {
-            "height": 41.084999084472656
-          }
-        ],
-        "position": [
-          371.33,
-          538.1
         ]
       },
       "character:verdant energy": {
@@ -2355,9 +2325,7 @@
     "cover": "Erenshor Underspine - Ogres in the hollow.jpg",
     "pictures": [
       "Erenshor Underspine - Ughl of the Skies.jpg",
-      "Erenshor Underspine - Obba of the Warkind.jpg",
       "Erenshor Underspine - Rosle of the Spirits.jpg",
-      "Erenshor Underspine - Agsha of the Soil.jpg",
       "Erenshor Underspine - Druo the Reborn.jpg"
     ],
     "stops": {
