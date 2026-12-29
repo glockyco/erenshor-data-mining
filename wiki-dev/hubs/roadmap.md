@@ -70,7 +70,7 @@ Write an OpenSpec change for the page before building it. Show the layout first.
 - About 140 old uploads are on no page. Ask their uploaders before deleting them.
 - [publish-wiki-progression-graph](../../openspec/changes/publish-wiki-progression-graph/tasks.md): one wrong order, then the page and its link.
 - [make-article-pictures-reproducible](../../openspec/changes/make-article-pictures-reproducible/tasks.md): the check on an external display.
-- Yarren Mathers and his eight book pages are written and wait for a review.
+- *Yarren Mathers* is written in the old character layout. Finish it with [read-infoboxes-from-game-data](../../openspec/changes/read-infoboxes-from-game-data/proposal.md), and say in plain words who he is.
 - `Module:Erenshor/Data/Standing` comes from `wiki-dev/standing.py`, not from `wiki generate-lua`, so a game update does not refresh it. Move the generator into `src/erenshor/application/wiki_lua`.
 - Replace *Wiki rules*, which is Fandom's template from 2023.
 
