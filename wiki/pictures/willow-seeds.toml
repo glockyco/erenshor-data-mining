@@ -42,9 +42,10 @@ at = [273.44, 39.51, 232.64]
 distance = 3
 bearing = 45
 
+# The name of the zone fades and arriving SimPlayers stop glowing.
 [[step]]
 do = "wait"
-seconds = 3
+seconds = 15
 
 [[step]]
 do = "picture"
@@ -71,7 +72,7 @@ bearing = 45
 
 [[step]]
 do = "wait"
-seconds = 3
+seconds = 15
 
 [[step]]
 do = "picture"
@@ -98,7 +99,7 @@ bearing = 45
 
 [[step]]
 do = "wait"
-seconds = 3
+seconds = 15
 
 [[step]]
 do = "picture"
@@ -125,7 +126,7 @@ bearing = 225
 
 [[step]]
 do = "wait"
-seconds = 3
+seconds = 15
 
 [[step]]
 do = "picture"
@@ -152,7 +153,7 @@ bearing = 225
 
 [[step]]
 do = "wait"
-seconds = 3
+seconds = 15
 
 [[step]]
 do = "picture"
