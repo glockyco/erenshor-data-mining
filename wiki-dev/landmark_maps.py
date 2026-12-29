@@ -25,6 +25,7 @@ BOUNDS = {
     "Hidden": (-372, -215, 192, 134),
     "Glowmere": (400, -620, 1980, 743),
     "Vitheo": (8, 10, 500, 502),
+    "Willowwatch": (-1145, -205, -325, 665),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -40,6 +41,7 @@ ALT = {
     "Hidden": "Hidden Hills settlement, camps and paths",
     "Glowmere": "Glowmere Grotto shoreline and exits",
     "Vitheo": "The road, the beach and the ruins on the coast of Vitheo's Watch",
+    "Willowwatch": "The village, the hills and the caves of Willowwatch Ridge",
 }
 
 
@@ -80,6 +82,7 @@ BOSS_STOPS = {
     "Hidden": {"#Gort", "#Bovo", "#Lance"},
     "Glowmere": {"#Oracle", "#Shipwright", "#Bilgerat", "#Ghostly_Captain"},
     "Vitheo": {"#Old_Brackey", "#Sea_Giant_King", "#Sagan_Ilth"},
+    "Willowwatch": {"#Runt", "#Battlefist", "#Laflin", "#Blunga", "#Wiggleribs", "#Autmis"},
 }
 
 POINTS = {
@@ -213,6 +216,25 @@ POINTS = {
         ("Sagan Ilth", "character:sagan ilth", "#Sagan_Ilth", ""),
         ("Faerie's Brake", "zoneline:vitheo:brake:51.19:44.16:73.32", "Faerie's Brake", ""),
         ("Old Krakengard", "zoneline:vitheo:krakengard:247.45:38.30:49.85", "Old Krakengard", ""),
+    ],
+    "Willowwatch": [
+        ("The village", "character:wealthen giallara", "#Village", ""),
+        ("The Watcher", "character:watcher", "#Watcher", ""),
+        ("William and Roan", "character:william cardigo", "#Guards", ""),
+        ("Sylvan Giant Runt", "character:sylvan giant runt", "#Runt", ""),
+        ("Battlefist", "character:battlefist", "#Battlefist", "down"),
+        ("Priel Lieutenant Laflin", "character:priel lieutenant 2", "#Laflin", ""),
+        ("Blunga", "character:blunga", "#Blunga", ""),
+        ("Wiggleribs", "character:wiggleribs", "#Wiggleribs", "left"),
+        ("Autmis the Lost", "character:autmis the lost", "#Autmis", ""),
+        (
+            "Fernalla's Revival Plains",
+            "zoneline:willowwatch:fernallafield:753.20:60.96:262.70",
+            "Fernalla's Revival Plains",
+            "",
+        ),
+        ("The Bonepits", "zoneline:willowwatch:bonepits:164.25:63.99:788.52", "The Bonepits", "right"),
+        ("Underspine Hollow", "zoneline:willowwatch:underspine:893.01:32.49:569.82", "Underspine Hollow", "up"),
     ],
     "Glowmere": [
         ("Ghostly Oracle", "character:ghostly oracle", "#Oracle", ""),

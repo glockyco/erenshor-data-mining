@@ -1,0 +1,426 @@
+{
+  "Erenshor Vitheo - Old Brackey.jpg": {
+    "scene": "Vitheo",
+    "landing": [
+      432.56719970703125,
+      5.325382709503174,
+      300.6506042480469
+    ],
+    "sun": true,
+    "view": {
+      "label": "Old Brackey 1 at 13",
+      "origin": [
+        452.66858444448764,
+        9.477914428710937,
+        289.047826387847
+      ],
+      "target": [
+        443.4761962890625,
+        7.077914428710938,
+        279.8554382324219
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1280,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "5c18ae4897f38ae893382c4cb6e3a6faccaf3d236065606f0a0171819a7a4e38"
+  },
+  "Erenshor Vitheo - Saya's shop.jpg": {
+    "scene": "Vitheo",
+    "landing": [
+      183.20481872558594,
+      37.903564453125,
+      325.0507507324219
+    ],
+    "sun": true,
+    "view": {
+      "label": "Saya Seawatcher 6 at 6",
+      "origin": [
+        250.2899932861328,
+        38.6733283996582,
+        308.4921875
+      ],
+      "target": [
+        250.2899932861328,
+        37.873328399658206,
+        314.4921875
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1280,
+      "fov": 50,
+      "hour": 11
+    },
+    "sha256": "41d4ef442e74d89e6280a4f045a123737e131c0f1b8765d70a7dc7931aed9bf7"
+  },
+  "Erenshor Vitheo - Tents of the militia.jpg": {
+    "scene": "Vitheo",
+    "landing": [
+      310.6585998535156,
+      27.899999618530273,
+      94.31915283203125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Sagan Ilth 3 at 13",
+      "origin": [
+        301.7173408484811,
+        31.499999618530275,
+        88.0701423668509
+      ],
+      "target": [
+        310.90972900390625,
+        29.099999618530273,
+        78.87775421142578
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1280,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "146420e38fcae3568f1818c49b4da3269a564d19893a5851a1c9bc00ca0cf243"
+  },
+  "Erenshor Vitheo - The Lost Sea Giant King.jpg": {
+    "scene": "Vitheo",
+    "landing": [
+      402.7023620605469,
+      15.850887298583984,
+      394.83013916015625
+    ],
+    "sun": true,
+    "view": {
+      "label": "King 120 at 20",
+      "origin": [
+        413.221435546875,
+        21.5,
+        428.15092189404817
+      ],
+      "target": [
+        423.221435546875,
+        20.0,
+        410.8304138183594
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 3840,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "48016446bc90aa96ce7490733f49920806219d14f73d2427c40843809454a817"
+  },
+  "Erenshor Vitheo - Urland's cabin.jpg": {
+    "scene": "Vitheo",
+    "landing": [
+      59.62678146362305,
+      51.93411636352539,
+      193.37075805664062
+    ],
+    "sun": true,
+    "view": {
+      "label": "Urland Garry 4 at 6",
+      "origin": [
+        108.94227600097656,
+        42.445526123046875,
+        121.88654327392578
+      ],
+      "target": [
+        114.94227600097656,
+        41.64552612304688,
+        121.88654327392578
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1280,
+      "fov": 50,
+      "hour": 11
+    },
+    "sha256": "e9533d12d8075c2d20d49124d382ed8ff338ff746b18ae3d5c9ba7440e286660"
+  },
+  "Erenshor Vitheo - Yarren by the tent 5.jpg": {
+    "scene": "Vitheo",
+    "landing": [
+      415.2,
+      12.6,
+      129.4
+    ],
+    "sun": true,
+    "view": {
+      "label": "Yarren by the tent 5",
+      "origin": [
+        409.07184448242185,
+        14.144404487609863,
+        130.23711853027345
+      ],
+      "target": [
+        415.1718444824219,
+        13.544404487609862,
+        128.83711853027344
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 32,
+      "hour": 5,
+      "fillLight": 0.95
+    },
+    "sha256": "f940fcffcb01245f0f919b9a507fd2dd26db2298ebdbae68dc344b498ae09992"
+  },
+  "Erenshor Willowwatch - Autmis the Lost.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      570.73291015625,
+      128.8598175048828,
+      666.5270385742188
+    ],
+    "sun": true,
+    "view": {
+      "label": "Autmis 2",
+      "origin": [
+        571.56298828125,
+        132.35999755859376,
+        694.0859985351562
+      ],
+      "target": [
+        571.56298828125,
+        131.75999755859374,
+        686.0859985351562
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "acda0901ada02c6d4147316a27bbd5e9591e88d40c8f2e83b0ecb74c68bd97d5"
+  },
+  "Erenshor Willowwatch - Battlefist.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      890.6715698242188,
+      22.652175903320312,
+      633.0664672851562
+    ],
+    "sun": true,
+    "view": {
+      "label": "Battlefist 1",
+      "origin": [
+        874.474068452554,
+        24.732999420166017,
+        628.1682212845852
+      ],
+      "target": [
+        868.110107421875,
+        23.932999420166016,
+        621.8042602539062
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11,
+      "fillLight": 0.5
+    },
+    "sha256": "fe9bc9669434b33fa32a6062883068df2ee2b905f97ad149c089e9866c227557"
+  },
+  "Erenshor Willowwatch - Blunga.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      98.52137756347656,
+      59.119998931884766,
+      589.7232666015625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Blunga 7",
+      "origin": [
+        101.7268539443166,
+        61.85999984741211,
+        604.0731262192576
+      ],
+      "target": [
+        96.06999969482422,
+        60.85999984741211,
+        609.72998046875
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11,
+      "fillLight": 0.5
+    },
+    "sha256": "33cb082ac183ad619ed4894e3c83be12cdd2556baed5b1c9f24fde84f3db753e"
+  },
+  "Erenshor Willowwatch - Laflin's camp.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      439.9537048339844,
+      51.529998779296875,
+      853.7696533203125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Laflin 7",
+      "origin": [
+        444.8039634720852,
+        53.629998779296876,
+        856.5660316451023
+      ],
+      "target": [
+        438.44000244140625,
+        52.22999877929688,
+        862.9299926757812
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "8cd58290360d42fad326402c1eac7cac67d2f6e9a5e7f5b4536cea1c0d2ece77"
+  },
+  "Erenshor Willowwatch - Sylvan Giant Runt.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      757.8184204101562,
+      51.061912536621094,
+      566.7097778320312
+    ],
+    "sun": true,
+    "view": {
+      "label": "Runt 5",
+      "origin": [
+        720.940819547573,
+        53.09435958862305,
+        549.412255094448
+      ],
+      "target": [
+        728.718994140625,
+        52.294359588623045,
+        557.1904296875
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "1579fa2a7d27f65f599872490bf83f540bbc964883e9326cd52bc31c7eff51d3"
+  },
+  "Erenshor Willowwatch - The Watcher.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      470.938720703125,
+      125.343994140625,
+      607.49853515625
+    ],
+    "sun": true,
+    "view": {
+      "label": "Watcher 6",
+      "origin": [
+        410.3351135253906,
+        118.56426849365235,
+        543.4183959960938
+      ],
+      "target": [
+        410.3351135253906,
+        117.36426849365235,
+        551.4183959960938
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "291c4ac05b0bb4bfa0bcb64f1149f1303db6e61beabb4d45881c1d2e6eb007c5"
+  },
+  "Erenshor Willowwatch - The village.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      570.227783203125,
+      49.958648681640625,
+      326.358154296875
+    ],
+    "sun": true,
+    "view": {
+      "label": "Settlement 6",
+      "origin": [
+        572.0,
+        61.0,
+        298.0
+      ],
+      "target": [
+        572.0,
+        52.0,
+        336.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 52,
+      "hour": 11
+    },
+    "sha256": "c87cea166e5b62f6c28cb88088d8d0f3617421becf51f90ba6e61c241cfad1ae"
+  },
+  "Erenshor Willowwatch - Wiggleribs.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      206.2381134033203,
+      51.377784729003906,
+      787.4140014648438
+    ],
+    "sun": true,
+    "view": {
+      "label": "Wiggleribs 2",
+      "origin": [
+        215.15130615234375,
+        53.07999877929687,
+        789.630615234375
+      ],
+      "target": [
+        215.15130615234375,
+        52.47999877929688,
+        781.630615234375
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11,
+      "fillLight": 0.3
+    },
+    "sha256": "d06f1c95acf6501a9350ff1e2bb8773fd27fcb675620506b9c5e8787c373b80f"
+  },
+  "Erenshor Willowwatch - William and Roan.jpg": {
+    "scene": "Willowwatch",
+    "landing": [
+      261.159912109375,
+      74.27276611328125,
+      546.76708984375
+    ],
+    "sun": true,
+    "view": {
+      "label": "Guards 2",
+      "origin": [
+        313.0,
+        75.4,
+        604.5
+      ],
+      "target": [
+        313.0,
+        74.2,
+        596.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 46,
+      "hour": 11
+    },
+    "sha256": "00177960637493deb1ac41dbdbe9aef68aa6d36e4db6061ca72ece6d02c78503"
+  }
+}
