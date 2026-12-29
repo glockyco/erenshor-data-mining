@@ -1,16 +1,16 @@
 {{Page links|The Cosmetic tab|Masks|Lamps|All cosmetic items|back=Inventory}}
 {{Lead|image=Inventory cosmetic tab.png|alt=The Cosmetic tab with slots for the head, chest, arms, hands, legs, feet, back and wrist|text=
-Put gear on the '''Cosmetic''' tab of your inventory to look as if you wore it. You keep the stats of the gear you really wear.}}
+The '''Cosmetic''' tab in your [[Inventory|inventory]] changes how your character looks. Gear you put there replaces the look of your equipped gear, and the stats still come from what you have equipped.}}
 == The Cosmetic tab ==
-* The slots for the head, chest, arms, hands, legs, feet, back and wrist take gear of any class.
-* To hide your helmet, take the item from '''Hide Slot''' on this tab and put it into the Head slot. It works the same for the other slots.
-* The five '''Misc''' slots are for masks and lamps. They also hold any other item that doesn't stack.
+* There are slots for the head, chest, arms, hands, legs, feet, back and wrist. They take gear of any class.
+* '''Hide Slot''' on the same tab gives you an item that makes a slot invisible. Put it into the Head slot to hide your helmet, for example.
+* The five '''Misc''' slots are meant for masks and lamps, but any item that doesn't stack fits in there.
 
 == Masks ==
-Any enemy can drop a mask, but only one in 1,000 does. There are 16 of them. Fifteen are equally rare, and {{ItemLink|Mask: Eldoth}} is the rarest. Only one in 50 masks is this one. SimPlayers can't wear masks.
+Masks are an extremely rare drop from any enemy in the game, at a chance of 1 in 1,000. Fifteen of the 16 masks are equally likely. {{ItemLink|Mask: Eldoth}} is only 1 in 50 masks. SimPlayers can't wear them.
 
 == Lamps ==
-You can buy the {{ItemLink|Belt Lamp}}, which gives you light in dark places, from vendors in the first zones. You get the {{ItemLink|Shivering Belt Lamp}} from [[Kio the Light Keeper]] in the [[Shivering Step]]. The {{ItemLink|Keeper's Lantern}} also [[Teleportation#Get back to town|sets your respawn point]].
+Lamps light up dark places. Vendors in the starting zones sell the {{ItemLink|Belt Lamp}}, and [[Kio the Light Keeper]] in the [[Shivering Step]] gives you the {{ItemLink|Shivering Belt Lamp}}. The {{ItemLink|Keeper's Lantern}} can also [[Teleportation#Get back to town|set your respawn point]].
 
 == All cosmetic items ==
 {{Item list|cosmetics}}

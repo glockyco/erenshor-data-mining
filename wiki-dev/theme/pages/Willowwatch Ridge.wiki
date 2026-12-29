@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Willowwatch
 |alt=Pools and pale cliffs with pine trees
-|summary='''Willowwatch Ridge''' is one of the two places where a new character can start. It has no tutorial, so [[Stowaway's Step]] is easier for your first character. The village sells the first spells, skills, gear and [[Auras|auras]], and has a bank and a [[Death#Wishing wells|wishing well]].
-|context=Start with the spiders and wolves around the village, and leave the bosses for later. From about level 4, you can go south through [[The Bonepits]] to [[Hidden Hills]] and on to [[Port Azure]].
+|summary='''Willowwatch Ridge''' is the second starting zone besides [[Stowaway's Step]]. If you're new to the game, start in Stowaway's Step instead, which has the tutorial. The village has a bank, a [[Death#Wishing wells|wishing well]] and vendors for spells, gear and [[Auras|auras]].
+|context=The spiders and wolves around the village are good for the first few levels. The bosses are level 5 to 8. From about level 4, you can head south through [[The Bonepits]] to [[Hidden Hills]] and [[Port Azure]].
 |quote=Not my ideal day, standing around up here... staring at those things.
 |speaker=[[Roan Glosing]], above the Bonepits
 |map=Ridge map
@@ -19,24 +19,24 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Village">[[File:Erenshor Willowwatch - The village.jpg|480px|alt=Half-timbered houses and tents beside a pool]]<div>
 <div class="zg-name">'''The village'''<small>{{Coords|character:wealthen giallara}}</small></div>
-<p>By the tents, [[Aillee Desten]] and [[Ophelia Luminee]] sell spells and skills, [[Alexandria Fadden]] one aura for each class and [[Gus Highrest]] your first weapon and armor. [[Wealthen Giallara]] is the [[Inventory#Bank|banker]]. The well and [[Javo Follay]]'s shop are at the houses farther south.</p>
+<p>Most vendors are at the tents. [[Aillee Desten]] and [[Ophelia Luminee]] sell spells and skills, [[Gus Highrest]] has starter weapons and armor, and [[Alexandria Fadden]] sells the first aura of each class. The [[Inventory#Bank|banker]] is [[Wealthen Giallara]]. You'll find the well and [[Javo Follay]]'s shop at the houses farther south.</p>
 </div></div>
 <div id="Watcher">[[File:Erenshor Willowwatch - The Watcher.jpg|480px|alt=The ghostly Watcher among glowing ruins]]<div>
 <div class="zg-name">'''The [[Watcher]]'''<small>{{Coords|character:watcher}}</small></div>
-<p>She stands on the crest of the central hill and wants the seeds of five willows, see [[Willow Seeds]].</p>
+<p>The Watcher is on top of the central hill. She collects the seeds of five willows from all over Erenshor for [[Willow Seeds]].</p>
 </div></div>
 <div id="Guards">[[File:Erenshor Willowwatch - William and Roan.jpg|480px|alt=William and Roan under a striped canopy]]<div>
 <div class="zg-name">'''[[William Cardigo]] and [[Roan Glosing]]'''<small>{{Coords|character:william cardigo}}</small></div>
-<p>They watch the way to the Bonepits from a cliff. William has a quest for you there, [[Clearing the Bonepits]].</p>
+<p>The two are on a cliff above the way to the Bonepits. William gives you the quest [[Clearing the Bonepits]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Willowwatch|id=Runt|name=Sylvan Giant Runt|key=character:sylvan giant runt|image=Erenshor Willowwatch - Sylvan Giant Runt.jpg|alt=A small giant in a ring of stone arches|text=The runt lives in the ring of stone arches, the old willow shrine. He always drops the {{ItemLink|Willow Soil}} that [[Cagnus Marlsen]] wants.}}
-{{Zone encounter|scene=Willowwatch|id=Battlefist|name=Battlefist|key=character:battlefist|image=Erenshor Willowwatch - Battlefist.jpg|alt=An ogre in a cave|text=He leads the ogres in the cave on the way to Underspine Hollow. He drops the {{ItemLink|Spidersmasher}}, the {{ItemLink|Gourd Carver}} or the {{ItemLink|Wolfguard}}.}}
-{{Zone encounter|scene=Willowwatch|id=Laflin|name=Priel Lieutenant Laflin|key=character:priel lieutenant 2|image=Erenshor Willowwatch - Laflin's camp.jpg|alt=Laflin at a table in his tent|text=Laflin is at the bandits' tents half of the time. He drops the {{ItemLink|Bear Bone Club}} 9% of the time.}}
-{{Zone encounter|scene=Willowwatch|id=Blunga|name=Blunga|key=character:blunga|image=Erenshor Willowwatch - Blunga.jpg|alt=A blue Nagalok in a cave|text=Blunga lives in the cave in the southeast, among [[Juvenile Nagalok|young Nagalok]]. He drops the {{ItemLink|Kelp Crusted Shirt}} 83% of the time and the {{ItemLink|Infused Bracelet}} 17% of the time.}}
-{{Zone encounter|scene=Willowwatch|id=Wiggleribs|name=Wiggleribs|key=character:wiggleribs|image=Erenshor Willowwatch - Wiggleribs.jpg|alt=A skeleton by dark pillars|text=The skeleton stands by the entrance to the Bonepits. He drops the {{ItemLink|Rotwood Bow}} 12% of the time.}}
-{{Zone encounter|scene=Willowwatch|id=Autmis|name=Autmis the Lost|key=character:autmis the lost|image=Erenshor Willowwatch - Autmis the Lost.jpg|alt=Autmis on a rock on the hilltop|text=Autmis is on the southwestern hill among corrupted Oreads. He drops the {{ItemLink|Hilltop Ring}} and the {{ItemLink|Oread Tunic}} 54% of the time each.}}
+{{Zone encounter|scene=Willowwatch|id=Runt|name=Sylvan Giant Runt|key=character:sylvan giant runt|image=Erenshor Willowwatch - Sylvan Giant Runt.jpg|alt=A small giant in a ring of stone arches|text=The runt is at the old willow shrine, a ring of stone arches. He always drops the {{ItemLink|Willow Soil}} for [[Cagnus Marlsen]]'s quest.}}
+{{Zone encounter|scene=Willowwatch|id=Battlefist|name=Battlefist|key=character:battlefist|image=Erenshor Willowwatch - Battlefist.jpg|alt=An ogre in a cave|text=Battlefist and his ogres are in the cave on the way to Underspine Hollow. He always drops the {{ItemLink|Spidersmasher}}, the {{ItemLink|Gourd Carver}} or the {{ItemLink|Wolfguard}}.}}
+{{Zone encounter|scene=Willowwatch|id=Laflin|name=Priel Lieutenant Laflin|key=character:priel lieutenant 2|image=Erenshor Willowwatch - Laflin's camp.jpg|alt=Laflin at a table in his tent|text=Laflin has a 50% chance to spawn at the bandit tents. He can drop the {{ItemLink|Bear Bone Club}} (9%).}}
+{{Zone encounter|scene=Willowwatch|id=Blunga|name=Blunga|key=character:blunga|image=Erenshor Willowwatch - Blunga.jpg|alt=A blue Nagalok in a cave|text=Blunga is in the southeastern cave with the [[Juvenile Nagalok|young Nagalok]]. He drops either the {{ItemLink|Kelp Crusted Shirt}} (83%) or the {{ItemLink|Infused Bracelet}} (17%).}}
+{{Zone encounter|scene=Willowwatch|id=Wiggleribs|name=Wiggleribs|key=character:wiggleribs|image=Erenshor Willowwatch - Wiggleribs.jpg|alt=A skeleton by dark pillars|text=You'll pass this skeleton at the entrance to the Bonepits. Drops the {{ItemLink|Rotwood Bow}} (12%).}}
+{{Zone encounter|scene=Willowwatch|id=Autmis|name=Autmis the Lost|key=character:autmis the lost|image=Erenshor Willowwatch - Autmis the Lost.jpg|alt=Autmis on a rock on the hilltop|text=Autmis is surrounded by corrupted Oreads on the southwestern hill. The {{ItemLink|Hilltop Ring}} and the {{ItemLink|Oread Tunic}} both have a 54% chance to drop.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -68,9 +68,9 @@ __NOTOC__
 {{Zone inhabitant|Corrupted Oread|Level 7}}
 </div>
 <h2 id="Quests">Quests</h2>
-* [[Willow Soil (Quest)|Willow Soil]] starts with Cagnus in the village and leads to the Sylvan Giant Runt.
-* [[Clearing the Bonepits]] starts with William above the way to the Bonepits.
-* [[Willow Seeds]] takes you through the whole of Erenshor. You need to be able to reach [[Ripper's Keep]].
+* [[Willow Soil (Quest)|Willow Soil]]: Get the soil for Cagnus in the village from the Sylvan Giant Runt.
+* [[Clearing the Bonepits]]: Starts with William on the cliff.
+* [[Willow Seeds]]: A long quest across all of Erenshor. You need access to [[Ripper's Keep]] to finish it.
 
 {{Quest areas|article=section}}
 </div>

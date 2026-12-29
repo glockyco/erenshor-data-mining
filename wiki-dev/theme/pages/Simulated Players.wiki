@@ -17,7 +17,7 @@ When you have a party, the Group Commands window appears. Click '''Roles''' ther
 == Fight together ==
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The member with the Puller role brings it to the party. '''Auto Pull''' brings one enemy after another until you click it again.
 
-To call everyone back from a fight, click '''Follow'''. They drop their target and come to you, and Auto Pull stops.
+'''Follow''' calls everyone back from a fight. It also stops Auto Pull.
 
 If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also give [[Commands#Your party|orders in the chat]].}}
 == More about SimPlayers ==
@@ -69,12 +69,12 @@ The level limits count from the puller's level, not from yours. The lower limit 
 
 The distance is in meters and measured in a straight line. Among the enemies in range, the puller starts with the one that has the shortest way to walk.
 === Several sets of gear ===
-{{Step|image=SimPlayers loadouts.png|alt=The gear of a SimPlayer with the Loadouts tab open beside it|text=SimPlayers keep the gear that you replace, so the same Reaver can have one set as a tank and another for damage. Right-click them and click '''Loadouts''' at the top.
+{{Step|image=SimPlayers loadouts.png|alt=The gear of a SimPlayer with the Loadouts tab open beside it|text=SimPlayers keep their old gear when you give them something new. That makes it possible to use the same Reaver as a tank in one fight and as a damage dealer in the next.
 
-To save what they wear, click '''Save Current Gear Set''' and type a name. To put it on again, choose the name under '''Load Saved Loadout''' and click '''Load'''.}}
-The buttons under '''Quick Change Gear''' put on the best pieces they own for one purpose, such as '''AC / HP''' for a tank or '''Magic Res.''' before a fight with a caster. They don't change the weapons.
+Right-click the SimPlayer and open '''Loadouts''' at the top. '''Save Current Gear Set''' saves the gear they are wearing under a name of your choice. To switch, pick a set under '''Load Saved Loadout''' and click '''Load'''.}}
+'''Quick Change Gear''' equips the best pieces they own for one purpose, for example '''AC / HP''' for a tank or '''Magic Res.''' against casters. Weapons stay the same.
 
-If you bless or ascend a piece, its slot stays empty when you load an old set. Put the piece on, delete the old set and save it again.
+A saved set doesn't recognize a piece anymore after you bless or ascend it, and leaves the slot empty. Equip the piece, delete the old set and save it again.
 === Blessing and ascending gear ===
 SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear too.
 
@@ -90,7 +90,7 @@ They also use some items without wearing them. With an {{ItemLink|Infused Bracel
 === Your guild ===
 If you lead a [[Guild|guild]], you can invite SimPlayers once they like you enough. Every enemy you kill together helps a little. If you give them a gear upgrade, it counts as much as about 33 kills. Friends and Peers join sooner, and so do SimPlayers without a guild.
 === Playing several characters ===
-All your characters meet the same SimPlayers, who keep their level and gear. Each character has their own friends and can have their own guild. They share one [[Inventory#Bank|bank]], so you can pass on gear. Your party breaks up when you log out.
+All your characters share the same world. SimPlayers have the same level and gear no matter which character you play, and there's one [[Inventory#Bank|bank]] for everyone. Each character has their own friends and can have their own guild. Your party breaks up when you log out.
 
 A SimPlayer can only be friends with one of your characters. If you add them as a friend on a second character, they are no longer friends with the first one.
 

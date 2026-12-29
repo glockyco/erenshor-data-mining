@@ -1,8 +1,6 @@
 {{Page links|Options|Presets|More SimPlayers|Start over|back=Player Guide}}
 {{Lead|image=Server Admin options.png|alt=The Server Admin Panel beside the Login and Server Admin buttons|text=
-The '''Server Admin Panel''' is the settings window for how hard the game is. Click '''Server Admin''' on the login screen, below '''Login'''.
-
-You can come back and change everything whenever you want. The settings apply to all your characters.}}
+The '''Server Admin Panel''' has the difficulty settings of the game. Click '''Server Admin''' below '''Login''' on the login screen to open it. The settings affect all of your characters and can be changed at any time.}}
 == Options ==
 {| class="wikitable"
 ! Option !! What it does
@@ -21,7 +19,7 @@ You can come back and change everything whenever you want. The settings apply to
 |-
 | Raid any zone || You can form a [[Raids|raid]] anywhere and take it to every zone. Some fights may not work correctly
 |}
-Sliders change these numbers. At 1, the game plays as it was designed:
+The sliders are multipliers with a default of 1, except for Server Population, which is a number of SimPlayers.
 {| class="wikitable"
 ! Slider !! From !! To !! What it changes
 |-
@@ -41,7 +39,7 @@ Sliders change these numbers. At 1, the game plays as it was designed:
 |}
 
 == Presets ==
-The four buttons at the top of the panel set everything at once, except the population. '''Recommended''' brings back the settings of a new game. Enemies hit hardest with '''Challenge''' and have the most health with '''Extended''':
+The four buttons at the top set all options at once, except for the population. '''Recommended''' has the default settings.
 {| class="wikitable"
 ! Option !! Recom&shy;mended !! Casual !! Chal&shy;lenge !! Ex&shy;tended
 |-
@@ -71,16 +69,16 @@ The four buttons at the top of the panel set everything at once, except the popu
 |-
 | Respawn time || 1 || 2 || 0.8 || 1
 |}
-If you level much faster than normal, you soon meet enemies that your gear isn't ready for. To see your settings in the game, type <code>/ruleset</code>.
+With a high XP Modifier, you can outlevel a zone before your party has the gear for the next one. In the game, <code>/ruleset</code> shows your current settings.
 
 == More SimPlayers ==
-If you never meet a Bard or another class, raise '''Server Population''' a little. The game then adds new SimPlayers. If you started playing before Bards were in the game, your first ones arrive this way. The panel warns that many more SimPlayers can crowd cities and early zones and slow the game down.
+A higher '''Server Population''' adds new SimPlayers to your world. This also helps if you rarely meet a class, such as Bards in a save from before the class was added. According to the panel, a very high number can crowd the cities and early zones and slow the game down.
 
-If you lower the number, some SimPlayers go offline.
+Lowering the number takes some SimPlayers offline.
 
 == Start over ==
-Click '''Reset''' on the login screen. Do it right after you start the game, before you log in. There are three ways, and none of them asks you again:
-* '''Reset Selected''' removes one SimPlayer to make room for a new one. The list has only Paladins, Druids, Arcanists and Windblades.
-* '''Reset All''' gives you new SimPlayers and keeps your characters.
-* '''Reset Server''' deletes everything, including your characters. Only the saves from the last 10 times you quit stay, and you can [[Player Guide#Save and restore|go back]] to one of them.
+The '''Reset''' button on the login screen has three options, and '''none of them asks for confirmation'''. Only use them right after starting the game, before you log in.
+* '''Reset Selected''' replaces a single SimPlayer with a new one. Only Paladins, Druids, Arcanists and Windblades are on the list.
+* '''Reset All''' replaces all SimPlayers. Your own characters stay.
+* '''Reset Server''' deletes everything, including your characters. The game keeps backups of the last 10 times you quit, which you can [[Player Guide#Save and restore|restore]].
 <div class="er-next">'''See also:''' [[Player Guide]], [[Death]], [[Simulated Players]], [[Commands]]</div>

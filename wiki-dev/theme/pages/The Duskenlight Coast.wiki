@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Duskenlight
 |alt=The coast with the camp of the Molorai
-|summary='''The Duskenlight Coast''' leads from [[Hidden Hills]] along the sea to [[Windwashed Pass]]. Animals and nature spirits in the south are level 4 to 10. The Nagalok and Molorai farther on are level 14 to 18.
-|context=On the hill, the Molorai camp in front of the giant skull, the entrance to the [[Jaws of Sivakaya]]. Avoid the old school by the sea at night, when level 33 ghosts teach there. Rarely, a level 22 [[Dusken Giant]] stands among the bears.
+|summary='''The Duskenlight Coast''' connects [[Hidden Hills]] with [[Windwashed Pass]]. In the south, you'll mostly meet animals and nature spirits of level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18.
+|context=The Molorai camp is on the hill, in front of the giant skull that is the entrance to the [[Jaws of Sivakaya]]. The old school by the sea fills with ghosts of level 28 to 33 at night. A level 22 [[Dusken Giant]] sometimes spawns among the bears.
 |quote=That army marched through here not long ago... right to the hilltop they went. Tents on their backs, like they plan to stay a while.
 |speaker=[[Boshi Polok]]
 |map=Coast map
@@ -19,29 +19,29 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Liam">[[File:Erenshor Duskenlight - The temple by the sea.jpg|480px|alt=A brazier between stone arches by the sea]]<div>
 <div class="zg-name">'''[[Liam Kilfa]]'''<small>{{Coords|character:liam kilfa:duskenlight:364.21:65.34:343.17}}</small></div>
-<p>Liam waits near the [[Death#Wishing wells|wishing well]]. Bring him the note from [[Faerie's Brake]] for [[Liam's Note]], which leads to the [[Mysterious Portal|portal]] in the temple by the sea north of him.</p>
+<p>Liam is near the [[Death#Wishing wells|wishing well]]. Bring him the note from [[Faerie's Brake]] to complete [[Liam's Note]]. He then tells you how to open the [[Mysterious Portal|portal]] in the temple north of him.</p>
 </div></div>
 <div id="School">[[File:Erenshor Duskenlight - The old school.jpg|480px|alt=Statues and a fountain between the ruins of the school]]<div>
 <div class="zg-name">'''The old school'''<small>{{Coords|character:arcane headmaster}}</small></div>
-<p>By day, the ruins are empty. From 11 PM to 7 AM, the ghosts of its teachers and pupils attack you. With the {{ItemLink|Pupil's Pin}} in your charm slot, only the teachers do, and the [[Arcane Headmaster]] talks to you.</p>
+<p>The ruins are empty during the day. From 11 PM, the ghosts of teachers and pupils spawn here and attack you. They're gone at 7 AM. If you wear the {{ItemLink|Pupil's Pin}} as a charm, the pupils leave you alone and you can talk to the [[Arcane Headmaster]]. The teachers still attack.</p>
 </div></div>
 <div id="Kylie">[[File:Erenshor Duskenlight - Kylie Clark.jpg|480px|alt=Kylie by a campfire with a blue tent]]<div>
 <div class="zg-name">'''[[Kylie Clark]]'''<small>{{Coords|character:kylie clark:duskenlight:703.49:72.93:627.03}}</small></div>
-<p>Kylie sells bread, water and seafruit. She is the only shop on the coast.</p>
+<p>Kylie is the only vendor on the coast. She sells bread, water and seafruit.</p>
 </div></div>
 <div id="Willow">[[File:Erenshor Duskenlight - The willow.jpg|480px|alt=The huge willow on its hill]]<div>
 <div class="zg-name">'''The willow'''<small>{{Coords|character:ivarest hillsong:duskenlight:994.05:62.78:625.34}}</small></div>
-<p>One of Fernalla's great willows. One of the five [[Willow Seeds]] is on a ledge behind the hill beside it.</p>
+<p>This is one of Fernalla's great willows. One of the five seeds for [[Willow Seeds]] is on a ledge behind the hill next to it.</p>
 </div></div>
 <div id="Druids">[[File:Erenshor Duskenlight - The Druids.jpg|480px|alt=A small village with a campfire]]<div>
 <div class="zg-name">'''The Druids of Fernalla'''<small>{{Coords|character:malor maya:duskenlight:1503.96:64.02:656.88}}</small></div>
-<p>[[Malor Mara]] tells you about a gate that opens for a worthy gift, see [[A Gift for Fernalla]].</p>
+<p>[[Malor Mara]] knows the legend of Fernalla's gate and starts the quest [[A Gift for Fernalla]]. The gate itself is in [[Fernalla's Revival Plains]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Duskenlight|id=Massia|name=Massia the Fallen|key=character:massia the felled|image=Erenshor Duskenlight - Massia the Fallen.jpg|alt=Massia, a green spirit, on a meadow|text=Massia is in a side valley in the south 60% of the time. She drops the {{ItemLink|Spritely Leggings}} or the {{ItemLink|Thorn}}.}}
-{{Zone encounter|scene=Duskenlight|id=Laseal|name=Overseer Laseal|key=character:overseer lasael|image=Erenshor Duskenlight - Overseer Laseal.jpg|alt=Laseal in a yellow tent|text=Laseal leads the Molorai camp and is there half of the time. He always drops {{ItemLink|Eldoth Writings: The Jaws}}, and the {{ItemLink|Molorai Warstomps}} and the {{ItemLink|Molorai Parrying Dagger}} about half of the time each.}}
-{{Zone encounter|scene=Duskenlight|id=Spike|name=Spike|key=character:spike|image=Erenshor Duskenlight - Spike.jpg|alt=Spike, a green Nagalok with spikes|text=Spike is at the pool of the Nagalok in the east half of the time. He drops the {{ItemLink|Helm of the Deep}} 67% of the time and the {{ItemLink|Seawashed Cloak}} 33% of the time.}}
+{{Zone encounter|scene=Duskenlight|id=Massia|name=Massia the Fallen|key=character:massia the felled|image=Erenshor Duskenlight - Massia the Fallen.jpg|alt=Massia, a green spirit, on a meadow|text=Massia has a 60% chance to spawn in a side valley in the south. Drops the {{ItemLink|Spritely Leggings}} or the {{ItemLink|Thorn}}.}}
+{{Zone encounter|scene=Duskenlight|id=Laseal|name=Overseer Laseal|key=character:overseer lasael|image=Erenshor Duskenlight - Overseer Laseal.jpg|alt=Laseal in a yellow tent|text=The leader of the Molorai camp has a 50% chance to spawn. {{ItemLink|Eldoth Writings: The Jaws}} is a guaranteed drop. The {{ItemLink|Molorai Warstomps}} and the {{ItemLink|Molorai Parrying Dagger}} each drop about half of the time.}}
+{{Zone encounter|scene=Duskenlight|id=Spike|name=Spike|key=character:spike|image=Erenshor Duskenlight - Spike.jpg|alt=Spike, a green Nagalok with spikes|text=Spike spawns at the Nagalok pool in the east with a 50% chance. He drops either the {{ItemLink|Helm of the Deep}} (67%) or the {{ItemLink|Seawashed Cloak}} (33%).}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -87,10 +87,10 @@ __NOTOC__
 {{Zone inhabitant|Ancient Educator|Level 33}}
 </div>
 <h2 id="Quests">Quests</h2>
-* [[The Ancient Teachings]]: [[Braxon Michaen]] wants old writings from the school.
-* [[The Loss Stone]] starts with the Arcane Headmaster.
-* [[The Duskenlight Ritual (Quest)|The Duskenlight Ritual]] opens the portal in the temple.
-* [[A Gift for Fernalla]] starts with Malor Mara. You can repeat it.
+* [[The Ancient Teachings]]: [[Braxon Michaen]] is looking for old writings from the school.
+* [[The Loss Stone]]: Starts with the Arcane Headmaster.
+* [[The Duskenlight Ritual (Quest)|The Duskenlight Ritual]]: Opens the portal in the temple.
+* [[A Gift for Fernalla]]: Repeatable. Starts with Malor Mara.
 
 {{Quest areas|article=section}}
 </div>

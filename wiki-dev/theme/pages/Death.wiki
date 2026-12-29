@@ -1,16 +1,14 @@
 {{Page links|Where you wake up|Wishing wells|The XP penalty|back=Player Guide}}
 {{Lead|image=Wishing Well.png|alt=A stone wishing well|text=
-When you die, you and your party wake up at the last [[#Wishing wells|wishing well]] you used, with full health and no buffs. You keep your items, gold and experience.
+When you die, your party respawns at the last [[#Wishing wells|wishing well]] you used. You're back at full health but lose all buffs. You keep your items and gold, and normally your experience too.
 
-If you turn on '''XP Penalty On Death''' in the [[Server Admin Panel]], you lose a third of the experience you need for your current level. The setting is off by default.}}
+The [[Server Admin Panel]] has an option called '''XP Penalty On Death''', which costs you a third of the experience needed for your current level every time you die. It's off by default.}}
 == Where you wake up ==
-Until you use your first well, you wake up in [[Stowaway's Step]] or [[Willowwatch Ridge]], where your character started.
-
-If you die in one of the four raid planes, you wake up in [[Reliquary Hall]] instead.
+Characters that have never used a well respawn where they started, in [[Stowaway's Step]] or [[Willowwatch Ridge]]. If you die in one of the four raid planes, you respawn in the [[Reliquary Hall]].
 == Wishing wells ==
-Click a wishing well to make it your respawn point. It costs one gold, but works without gold too. A pillar of light above the well shows you where it is.
+Click a wishing well to set your respawn point. This costs 1 gold, or nothing if you have none. You can spot wells from a distance by the pillar of light above them.
 
-If you reach a new zone, look for its well first. You can also set your respawn point with the {{ItemLink|Keeper's Lantern}} almost anywhere, and travel back to it with the {{ItemLink|Mooring Coin}}. See [[Teleportation]].
+The {{ItemLink|Keeper's Lantern}} sets your respawn point almost anywhere, and the {{ItemLink|Mooring Coin}} [[Teleportation|teleports]] you back to it.
 {| class="wikitable"
 ! Zone !! Place !! Map
 |-
@@ -46,7 +44,7 @@ If you reach a new zone, look for its well first. You can also set your respawn 
 |}
 
 == The XP penalty ==
-You can't lose a level. If you have less than a third of the level's experience, you drop to zero. Every member of your party loses a third of their own level's experience too.
+Party members pay the penalty as well, each based on their own level. If you have less experience than you would lose, you drop to zero but keep your level.
 {| class="wikitable"
 ! Level !! Experience for the level !! Lost per death
 |-
@@ -60,5 +58,5 @@ You can't lose a level. If you have less than a third of the level's experience,
 |-
 | 35 || 38,000 per [[Ascension Skills|ascension]] point || 12,540
 |}
-At level 35, you lose progress toward your next ascension point. You keep the points you already have.
+At level 35, the penalty only reduces your progress toward the next ascension point.
 <div class="er-next">'''See also:''' [[Combat]], [[Teleportation]], [[Where to go next]]</div>

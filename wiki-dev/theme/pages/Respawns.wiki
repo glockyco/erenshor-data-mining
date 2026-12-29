@@ -1,12 +1,10 @@
 {{Page links|Respawn times|Rare enemies|Night|back=Enemies}}
 {{Lead|image=Erenshor Vitheo - Croc on the beach.jpg|alt=A crocodile on the beach of Vitheo's Watch|text=
-Enemies come back some time after you kill them, usually at the same place. Some appear only now and then, and a few only at night.}}
+Most enemies respawn a few minutes after you kill them, usually in the same spot. Rare ones only appear with a certain chance, and a few only at night.}}
 == <span id="Respawn timers"></span>Respawn times ==
-Most enemies are back 6 to 9 minutes after you kill them, and some bosses need an hour. You find the time on the page of each enemy.
-
-They come back faster if you have a party:
+Normal enemies need 6 to 9 minutes, and some bosses take an hour. The exact time is on each enemy's page. A party speeds this up. These are the times for an enemy with a 9-minute timer:
 {| class="wikitable"
-! Your party !! Instead of 9 minutes
+! Your party !! Respawn time
 |-
 | 2 or 3 people || About 8 minutes
 |-
@@ -14,19 +12,19 @@ They come back faster if you have a party:
 |-
 | 5 people || 5 minutes
 |}
-The time also passes while you are in another zone, but your party doesn't speed it up there. To change it for all enemies, use '''Respawn Time Length''' in the [[Server Admin Panel]].
+The timer keeps running while you're in another zone, but without the party bonus. '''Respawn Time Length''' in the [[Server Admin Panel]] changes the timers of all enemies.
 
-<span id="Level variation"></span>An enemy can come back one level lower or higher than before. A level 10 enemy is level 9 in 20% of cases and level 11 in 16%.
+<span id="Level variation"></span>An enemy can also spawn one level lower or higher than usual. At level 10, the chance is 20% for level 9 and 16% for level 11.
 
 == <span id="Shared spawns"></span>Rare enemies ==
-A rare enemy shares its place with common ones. Each time an enemy comes back there, the game picks one at random. Kill whatever stands there and wait for the next one.
+Rare enemies share a spawn point with common ones. Each respawn is a new roll, so keep killing the common one until the rare one appears.
 
-A 20% chance doesn't mean that the rare one is there on the fifth try. After 5 tries, two out of three players have met it, and after 10 tries nine out of ten.
-{{Entry|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on the steps by the statue|name=[[Acceptor]]|sub=[[Blacksalt Strand]]|text=Acceptor has a 20% chance to appear on the church steps by the statue. If an [[Acolyte]] or a [[Prioress]] stands there, kill them and wait.}}
-{{Entry|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles among giant mushrooms|name=[[Tinkles]]|sub=[[Faerie's Brake]]|text=Tinkles has a 33% chance to replace one particular [[Faerie Drone]]. The drones wander around, so kill all of them near the giant mushrooms.}}
+An enemy with a 20% chance takes 5 respawns on average. About 1 in 10 players still haven't seen it after 10.
+{{Entry|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on the steps by the statue|name=[[Acceptor]]|sub=[[Blacksalt Strand]]|text=Acceptor has a 20% chance to spawn on the church steps by the statue. An [[Acolyte]] or a [[Prioress]] spawns there the rest of the time.}}
+{{Entry|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles among giant mushrooms|name=[[Tinkles]]|sub=[[Faerie's Brake]]|text=One of the [[Faerie Drone|Faerie Drones]] near the giant mushrooms has a 33% chance to respawn as Tinkles. It's hard to tell which one because they wander around, so kill them all.}}
 
 == Night ==
-Some enemies and people appear only between 11 PM and 4 AM. They leave at 7 AM. A minute in the game takes one second, so a whole day takes 24 minutes. Type <code>/time</code> to see the time.
+A few enemies and NPCs only spawn at night, between 11 PM and 4 AM. Any that are still around disappear at 7 AM. Type <code>/time</code> to check the game's clock. A full day takes 24 real minutes.
 {| class="wikitable"
 ! Zone !! Only at night
 |-

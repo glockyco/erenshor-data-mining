@@ -13,7 +13,7 @@
 {{Item sources|stablekey=item:gen - cod - pg 6}}
 
 == Returning the passages ==
-Take Passages 5 to 8 to [[Yarren Mathers]] in one trade for [[The Mathers' Demise, Part 3]]. He is at his tent on the beach in [[Vitheo's Watch]], but only at night. He comes between 11 PM and 4 AM and leaves at 7 AM.
+Take Passages 5 to 8 to [[Yarren Mathers]] in one trade for [[The Mathers' Demise, Part 3]]. He's at his tent on the beach of [[Vitheo's Watch]], but only at night (spawns between 11 PM and 4 AM, leaves at 7 AM).
 </div>
 </div>
 [[Category:Items]]

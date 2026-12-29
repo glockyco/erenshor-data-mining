@@ -1,5 +1,5 @@
 {{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
-These are the keys the game starts with. To change them, press <code>O</code> and open the '''Keys''' tab. What you can type in the chat is on [[Commands]].
+The default keys are listed here. You can change most of them on the '''Keys''' tab of the options (<code>O</code>). For chat commands, see [[Commands]].
 
 == Move ==
 {| class="wikitable er-keys"
@@ -90,7 +90,7 @@ These are the keys the game starts with. To change them, press <code>O</code> an
 |}
 
 == Minimap ==
-The minimap is off in a new game. Turn it on in the [[Server Admin Panel]] on the login screen. In each new zone it starts black, and you uncover it as you walk.
+New games start without a minimap. You can enable it in the [[Server Admin Panel]] on the login screen. Zones are covered in black until you explore them.
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
@@ -102,7 +102,7 @@ The minimap is off in a new game. Turn it on in the [[Server Admin Panel]] on th
 |-
 | <code>^</code> || Keep north at the top. Otherwise the map turns with you.
 |}
-Enemies who attack you on sight are red, other creatures are white, and SimPlayers are light blue. With quest markers on, people with quests are yellow and vendors are green. Your [[Treasure Hunting|treasure]] is an orange X.
+The dots are red for hostile enemies, white for other creatures and light blue for SimPlayers. If quest markers are enabled too, NPCs with quests are yellow and vendors are green. An orange X marks your [[Treasure Hunting|treasure]].
 
 == Items ==
 {| class="wikitable er-keys"
@@ -145,7 +145,7 @@ Enemies who attack you on sight are red, other creatures are white, and SimPlaye
 |}
 
 == Controller and Steam Deck ==
-Press any button on your controller, and the game switches to it. On a Steam Deck, it is always on. The buttons here have the names of an Xbox controller. On a Steam Deck, <code>LB</code> and <code>RB</code> are L1 and R1, and <code>LT</code> and <code>RT</code> are L2 and R2. You can't change the buttons in the game, but you can in Steam.
+The game switches to your controller when you press any button on it. On a Steam Deck, controller mode is always on. The table uses the button names of an Xbox controller. <code>LB</code> and <code>RB</code> are L1 and R1 on a Steam Deck, <code>LT</code> and <code>RT</code> are L2 and R2. The game has no option to change these buttons, but Steam does.
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
@@ -173,7 +173,7 @@ Press any button on your controller, and the game switches to it. On a Steam Dec
 |-
 | D-pad down || With the details of an item open, read what its effect does
 |}
-Hold a shoulder button or trigger for more:
+The hotbar and party commands need a second button held down:
 {| class="wikitable er-keys"
 ! Hold !! Then press !! What it does
 |-
@@ -193,12 +193,12 @@ Hold a shoulder button or trigger for more:
 |}
 
 == Change the controls ==
-Press <code>O</code> for the options. Click a key in the '''Keys''' tab and press the new one. In the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
+Most keys can be changed on the '''Keys''' tab of the options (<code>O</code>). Click a key there and press the new one. <code>Esc</code>, <code>F7</code> and <code>/</code> are fixed. On the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
 
-With the modern camera, you turn with the mouse without holding a button, and <code>A</code> and <code>D</code> step sideways. Press the middle button to free the mouse pointer. It also starts autorun, unless you give it another function in the '''Mouse''' tab. To change the camera, choose it in the options. You can also type <code>/control</code>, but then the change only lasts until you quit.
+The options also have a modern camera, which turns with the mouse without a button held down. <code>A</code> and <code>D</code> then step sideways, and the middle button frees the mouse pointer. The middle button also starts autorun unless you give it another function on the '''Mouse''' tab. The chat command <code>/control</code> switches the camera as well, but only until you quit the game.
 
 == Clean up the screen ==
-Press <code>O</code>, or press <code>Esc</code> and click '''Options'''. These settings make the screen calmer:
+If the screen gets too busy with a full party, these options (<code>O</code>) help:
 {| class="wikitable"
 ! What you want !! Tab !! Setting
 |-

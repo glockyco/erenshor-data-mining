@@ -5,8 +5,8 @@ __NOTOC__
 |community={{Community map|file=OldKrakengardMap.jpg|title=Community map|detail=Drawn by Tane, with stairs, doors and floors.|anchor=Zone_Map}}
 |scene=Krakengard
 |alt=A guard in a torchlit hall before a barred door
-|summary='''Old Krakengard''' is a castle that the Molorai have occupied, in the west of [[Vitheo's Watch]]. Most enemies are level 9 to 11 and stand in groups, so bring a party.
-|context=You need two keys to see all of it. The [[#Brewmistress|Brewmistress]] in the basement has the key to the bunks. [[#Sigrid|Captain Sigrid]] behind that door has the key to the tower, where [[#Orlok|Overseer Orlok]] is. [[Keys and locked doors#Old Krakengard|Pictures of both doors]]
+|summary='''Old Krakengard''' is a castle in the west of [[Vitheo's Watch]] that has been taken over by the Molorai. Most enemies here are level 9 to 11 and come in groups, so you'll want a party.
+|context=Two doors are locked. The key to the bunks drops from the [[#Brewmistress|Brewmistress]] in the basement. Behind that door, [[#Sigrid|Captain Sigrid]] has the key to the tower with [[#Orlok|Overseer Orlok]]. For pictures of both doors, see [[Keys and locked doors#Old Krakengard|Keys and locked doors]].
 |map=Castle map
 |inhabitants=yes
 }}
@@ -18,17 +18,17 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Cirreus">[[File:Erenshor Krakengard - Cirreus in his cell.jpg|480px|alt=Cirreus behind the bars of a cell]]<div>
 <div class="zg-name">'''[[Cirreus Alxanth]]'''<small>{{Coords|character:cirreus alxanth:krakengard:280.64:-9.61:91.17}}</small></div>
-<p>He is locked in the prison beside the large hall in the basement. Free him for [[A Missing Person]].</p>
+<p>Cirreus is a prisoner next to the large hall in the basement. You need to free him for [[A Missing Person]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Krakengard|id=Brewmistress|name=Molorai Brewmistress|key=character:molorai brewmistress|image=Erenshor Krakengard - The Brewmistress.jpg|alt=The Brewmistress between two guards in front of large barrels|text=She is in the cellar behind the large hall in the basement. She always drops the {{ItemLink|Krakengard Bunk Key}}.}}
-{{Zone encounter|scene=Krakengard|id=Sigrid|name=Molorai Captain Sigrid|key=character:molorai captain sigrid|image=Erenshor Krakengard - Captain Sigrid.jpg|alt=Sigrid with two dogs beside a bed|text=Sigrid is in the last room behind the bunk door. She always drops the {{ItemLink|Krakengard Tower Key}} and {{ItemLink|Pg. 2: Faded Entry}} for [[The Lost Soul]].}}
-{{Zone encounter|scene=Krakengard|id=Orlok|name=Overseer Orlok|key=character:overseer orlok|image=Erenshor Krakengard - Overseer Orlok.jpg|alt=Orlok in red armor behind a table with a map|text=Orlok is the strongest enemy here, in the tower behind the locked door. He drops {{ItemLink|Call To Arms}} 52% of the time, and the {{ItemLink|Anointed Sword}} and the {{ItemLink|Whipsword}} 25% each.}}
-{{Zone encounter|scene=Krakengard|id=Archivist|name=Molorai Archivist|key=character:molorai archivist|image=Erenshor Krakengard - The Archivist.jpg|alt=The Archivist in front of bookshelves|text=The Archivist is behind the bunk door too. He drops the {{ItemLink|Swirlstone Ring}} and the {{ItemLink|Runed Molorai Axe}} 71% of the time each.}}
-{{Zone encounter|scene=Krakengard|id=Spiritist|name=Molorai Spiritist|key=character:molorai spiritist|image=Erenshor Krakengard - The Spiritist.jpg|alt=The Spiritist in purple with two soldiers|text=The Spiritist is there half of the time. He always drops {{ItemLink|Spell Scroll: Group Healing}}.}}
-{{Zone encounter|scene=Krakengard|id=Chef|name=Molorai Chef|key=character:molorai chef|image=Erenshor Krakengard - The Chef.jpg|alt=The Chef beside a stone fireplace|text=The Chef is in the kitchen one time in three. He drops the {{ItemLink|Chopping Gloves}} 13% of the time.}}
-{{Zone encounter|scene=Krakengard|id=Jailor|name=Molorai Jailor|key=character:molorai jailer|image=Erenshor Krakengard - The Jailor.jpg|alt=The Jailor in front of a cell|text=The Jailor guards Cirreus one time in three. He always drops the {{ItemLink|Molorai Lute}}, and {{ItemLink|The Interrogator}} 20% of the time.}}
+{{Zone encounter|scene=Krakengard|id=Brewmistress|name=Molorai Brewmistress|key=character:molorai brewmistress|image=Erenshor Krakengard - The Brewmistress.jpg|alt=The Brewmistress between two guards in front of large barrels|text=You'll find her in the cellar behind the large hall in the basement. She always drops the {{ItemLink|Krakengard Bunk Key}}.}}
+{{Zone encounter|scene=Krakengard|id=Sigrid|name=Molorai Captain Sigrid|key=character:molorai captain sigrid|image=Erenshor Krakengard - Captain Sigrid.jpg|alt=Sigrid with two dogs beside a bed|text=Sigrid is in the last room of the bunks. Both the {{ItemLink|Krakengard Tower Key}} and {{ItemLink|Pg. 2: Faded Entry}} for [[The Lost Soul]] are guaranteed drops.}}
+{{Zone encounter|scene=Krakengard|id=Orlok|name=Overseer Orlok|key=character:overseer orlok|image=Erenshor Krakengard - Overseer Orlok.jpg|alt=Orlok in red armor behind a table with a map|text=Orlok waits at the end of the locked tower and is the strongest enemy in the castle. Drops {{ItemLink|Call To Arms}} (52%), the {{ItemLink|Anointed Sword}} (25%) and the {{ItemLink|Whipsword}} (25%).}}
+{{Zone encounter|scene=Krakengard|id=Archivist|name=Molorai Archivist|key=character:molorai archivist|image=Erenshor Krakengard - The Archivist.jpg|alt=The Archivist in front of bookshelves|text=Also in the bunks. The {{ItemLink|Swirlstone Ring}} and the {{ItemLink|Runed Molorai Axe}} each have a 71% chance to drop.}}
+{{Zone encounter|scene=Krakengard|id=Spiritist|name=Molorai Spiritist|key=character:molorai spiritist|image=Erenshor Krakengard - The Spiritist.jpg|alt=The Spiritist in purple with two soldiers|text=The Spiritist is on the ground floor, not in the bunks. He has a 50% chance to spawn and always drops {{ItemLink|Spell Scroll: Group Healing}}.}}
+{{Zone encounter|scene=Krakengard|id=Chef|name=Molorai Chef|key=character:molorai chef|image=Erenshor Krakengard - The Chef.jpg|alt=The Chef beside a stone fireplace|text=There's a 1 in 3 chance to find the Chef in the kitchen. Drops the {{ItemLink|Chopping Gloves}} (13%).}}
+{{Zone encounter|scene=Krakengard|id=Jailor|name=Molorai Jailor|key=character:molorai jailer|image=Erenshor Krakengard - The Jailor.jpg|alt=The Jailor in front of a cell|text=Spawns next to Cirreus with a chance of 1 in 3. The {{ItemLink|Molorai Lute}} is a guaranteed drop, {{ItemLink|The Interrogator}} has a 20% chance.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -44,9 +44,9 @@ __NOTOC__
 {{Zone inhabitant|Molorai Bodyguard|Level 14, in the tower}}
 </div>
 <h2 id="Quests">Quests</h2>
-* [[A Missing Person]]: free Cirreus. He then sends you on to [[A Hidden Cause]].
-* [[Keys for Valrae]]: bring both keys to [[Valrae Cleary]] in [[Faerie's Brake]].
-* [[The Lost Soul]]: Sigrid has the second of seven pages.
+* [[A Missing Person]]: Free Cirreus. The quest continues with [[A Hidden Cause]].
+* [[Keys for Valrae]]: [[Valrae Cleary]] in [[Faerie's Brake]] wants both keys.
+* [[The Lost Soul]]: Sigrid drops the second of seven pages.
 
 {{Quest areas|article=section}}
 </div>

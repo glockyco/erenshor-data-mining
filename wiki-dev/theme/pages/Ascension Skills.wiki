@@ -1,12 +1,11 @@
 {{Page links|General skills|Class skills|What SimPlayers choose|back=Leveling}}
 {{Lead|image=Ascension skills.png|alt=The Ascension tab of the inventory with the general skills|text=
-At level 35, you stop gaining levels and earn '''ascension points''' instead. Every 38,000 experience gives you one point. Spend it on the '''Ascension''' tab of your [[Inventory|inventory]].
+Level 35 is the highest level. From then on, every 38,000 experience gives you an '''ascension point''' to spend on the '''Ascension''' tab of your [[Inventory|inventory]].
 
-You can't take a point back. If you spend one badly, just keep playing: 39 points buy every skill your class can have.}}
-Each skill has 3 ranks, and each rank costs one point. You never lose a point you have earned. If you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]], dying costs you up to 12,540 of the experience toward the next one.
+Points can't be refunded, but there's no limit on how many you can earn. With 39 points, a character has every skill of their class.}}
+All skills have 3 ranks that cost one point each. Dying with [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]] turned on costs up to 12,540 experience toward the next point. Points you already have are safe.
 
 == General skills ==
-Every class has these skills.
 {| class="wikitable"
 ! Skill !! For each of 3 ranks
 |-
@@ -26,10 +25,10 @@ Every class has these skills.
 |-
 | Innate Dodge || 2% chance to dodge a melee attack from the front
 |}
-The percentages apply to what you have with your gear. If you have 50% poison resistance, two ranks of Poison Resist raise it by a tenth, to 55%.
+Except for Innate Dodge, the bonuses multiply your stats after gear and buffs. For example, two ranks of Poison Resist (+10%) turn 50% poison resistance into 55%, not 60%.
 
 == Class skills ==
-The skills of your class unlock once you have spent 8 points on general skills.
+Class skills unlock after you have spent 8 points on general skills.
 === Arcanist ===
 <section begin="Arcanist" />
 {| class="wikitable"
@@ -143,11 +142,11 @@ The skills of your class unlock once you have spent 8 points on general skills.
 |}
 <section end="Windblade" />
 == What SimPlayers choose ==
-[[Simulated Players|SimPlayers]] earn points too and spend them on their own. You can't change their choice. Target a SimPlayer and type <code>/ascview</code> to see it.
+[[Simulated Players|SimPlayers]] earn ascension points as well and spend them automatically. To see their skills, target them and type <code>/ascview</code>. You can't change what they pick.
 
 * Paladins and Reavers start with Innate Hitpoints and Innate Defense, in turn, until both have 3 ranks. Then they buy one rank of Magic Resist and one of Poison Resist.
 * All other classes start with 3 ranks of Innate Hitpoints. Then they buy one rank of every resistance and a second rank of Magic Resist.
-After these 8 points, they buy all skills of their class. The number behind a skill is its new rank:
+Next come the class skills, in the order below. The number is the rank.
 {| class="wikitable"
 ! Class !! What they buy, in order
 |-
@@ -165,6 +164,6 @@ After these 8 points, they buy all skills of their class. The number behind a sk
 |-
 | Windblade || One rank of Combat Proficiency, Coup De Grace, Critical Backstab, Double Backstab and Elusion, then a second and a third rank in the same order
 |}
-At the end, they buy the rest of the general skills. Innate Dodge comes last.
+The remaining general skills come at the end, with Innate Dodge as the last one.
 
 <div class="er-next">'''See also:''' [[Leveling]], [[Death]], [[Classes]], [[Stats]]</div>

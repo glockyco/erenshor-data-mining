@@ -20,7 +20,7 @@ Choose the class that sounds like the most fun. SimPlayers can fill the other ro
 |-
 | style="white-space:nowrap" | [[File:Class-icon-windblade.png|30px|link=Windblade|alt=]] [[Windblade]] || Melee damage with two weapons. Its attacks can heal it. || 1 of 5
 |}
-The difficulty is the game's own rating. Players often recommend the Windblade for a first character. [[Classes]] has more details. You can have five characters at first, and up to 12 once one of them is level 10.
+The difficulty is the game's own rating. Windblade is a common recommendation for a first character. For more about each class, see [[Classes]]. You have room for five characters, and for 12 after one of them has reached level 10.
 
 The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. It is an island with a tutorial of two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
 
@@ -59,9 +59,9 @@ The game saves when you enter a zone and when you quit. To quit, press <code>Esc
 
 The game keeps a save from each of the last 10 times you quit. If you lose progress, you can go back to one of them. On the login screen, open the list that says '''Load Most Recent Data''', choose a slot by its date, click '''Login''' and confirm. This replaces everything with the older save: all your characters, the SimPlayers, the guilds and the bank.
 
-To play on two computers, turn on Steam Cloud for the game on both. Quit the game on the first one and wait until Steam has finished uploading before you start it on the second.
+Steam Cloud keeps your saves in sync if you play on more than one computer. It has to be turned on for the game on both. Quit the game on the first one and let Steam finish uploading before you start it on the other.
 
-To copy your saves yourself, close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code>. Paste this path into the address bar of the Windows Explorer, because the folder is hidden. To use the copy, close the game and put the folder back in its place.
+You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, so the easiest way is to paste the path into the address bar of the Windows Explorer. To restore it, close the game and copy the folder back.
 
 == Read next ==
 <div class="er-tiles">
@@ -69,6 +69,6 @@ To copy your saves yourself, close the game and copy the folder <code>%USERPROFI
 {{Tile|image=SimPlayers invite.png|alt=The Group Builder|name=[[Simulated Players]]|text=Invite a party, give them gear and set their roles.}}
 {{Tile|image=ErenshorMap.jpg|alt=The map of Erenshor|name=[[Where to go next]]|text=Find the next place for your level.}}
 </div>
-In the [[Server Admin Panel]] on the login screen, you can make the game easier or harder and turn on a minimap. That page also shows how to start over.
+The [[Server Admin Panel]] on the login screen has the difficulty settings and the minimap. To delete your progress and begin again, see [[Server Admin Panel#Start over|Start over]].
 <div class="er-next">'''See also:''' [[Controls]], [[Commands]], [[Leveling]], [[Item Quality]], [[Crafting]], [[Mods]]</div>
 [[Category:Guides]]

@@ -1,31 +1,27 @@
 {{Page links|How auras stack|Class auras|Auras for every class|back=:Category:Items|backtext=Items}}
 {{Lead|image=Aura inventory.png|alt=The inventory of an Arcanist with an aura in its slot, and the details of the aura|text=
-An '''aura''' is an item for the aura slot. Everyone in your party gets its effect, so with five different auras you can have five effects at once.
-
-[[Simulated Players|SimPlayers]] wear auras too, so [[Simulated Players#Give them gear|trade them good ones]]. In a [[Raids|raid]], an aura only reaches the wearer's own party of five.}}
+Each character can wear one '''aura''', and its effect applies to the whole party. [[Simulated Players#Give them gear|SimPlayers wear them too]], which makes up to five different auras per party. In a [[Raids|raid]], an aura only affects the wearer's own group of five.}}
 == How auras stack ==
 {{Lead|image=Aura spell line.png|alt=The details of an Arcanist aura with Spell Level 16 and the Spell Line Aura_Arcanist|text=
-Hold the right mouse button on an aura to see its '''Spell Line''' and '''Spell Level'''. Auras with different Spell Lines stack.
+Every aura belongs to a '''Spell Line''' and has a '''Spell Level'''. Both appear in the details when you hold the right mouse button on the aura. Auras from different lines stack.
 
-If they have the same Spell Line, you only get the one with the higher Spell Level. A second Druid with a weaker Druid aura adds nothing.
-
-Two copies of the same aura never stack.}}
-Two auras that every class can wear replace another one:
-* {{ItemLink|Hallows Eve}} replaces {{ItemLink|Wisp's Presence}}.
-* {{ItemLink|Ethereal Shell}} replaces {{ItemLink|Aged Prism}}.
-'''These pairs do stack''', because their Spell Level is the same:
+Within the same line, a higher Spell Level overwrites a lower one. If your party has two Druids, the second one should wear one of the [[#Auras for every class|auras that every class can use]]. Two copies of the same aura never stack.}}
+Among the auras that every class can wear, two overwrite a weaker one:
+* {{ItemLink|Hallows Eve}} overwrites {{ItemLink|Wisp's Presence}}.
+* {{ItemLink|Ethereal Shell}} overwrites {{ItemLink|Aged Prism}}.
+Auras from the same line '''do stack''' if they have the same Spell Level:
 * {{ItemLink|Primal Ice Shard}} and {{ItemLink|Sage's Trinket}}
 * {{ItemLink|Nova}} and {{ItemLink|Eclipse}}
 * {{ItemLink|Flame of the Redemption}} and {{ItemLink|Glow of Eternity}}
 * Any two different Stormcaller auras
 * Any two different Reaver auras, or a Reaver aura and {{ItemLink|End Times}}
 
-For which auras to use in a raid, see [[Distributing Gear in the Planar March Raid#Auras|Distributing Gear in the Planar March Raid]].
+Recommendations for raids: [[Distributing Gear in the Planar March Raid#Auras|Distributing Gear in the Planar March Raid]]
 
 == Class auras ==
-Only the class in the heading can wear these auras, unless a note says otherwise. You can wear them at any level, whatever their Spell Level is.
+Most of these auras only work for one class. Reavers can also use the Paladin auras, and Stormcallers can use {{ItemLink|Ripcurrent}}. You can wear them at any level.
 
-<span id="First auras"></span>Buy the first aura of your class from [[Amanda Rostley]] in [[Stowaway's Step]] or [[Alexandria Fadden]] in [[Willowwatch Ridge]]. The merchants for your class in [[Port Azure]] and [[Ripper's Keep]] sell the second one.
+<span id="First auras"></span>The first aura of every class is sold by [[Amanda Rostley]] in [[Stowaway's Step]] and [[Alexandria Fadden]] in [[Willowwatch Ridge]]. The class vendors in [[Port Azure]] and [[Ripper's Keep]] have the second one.
 
 <span id="Rare drops"></span>The third one is a rare drop from [[Goliath]] (2.8%) in [[Blacksalt Strand]], [[Gruhglor]] (2.6%) in [[Fernalla's Revival Plains]] and [[Gloopa]] (2.1%) in [[The Elderstone Mines]].
 === Arcanist ===
@@ -43,7 +39,7 @@ Only the class in the heading can wear these auras, unless a note says otherwise
 | {{ItemLink|Cleansing Incineration}} || +40 Intelligence, Wisdom and Charisma, +58 mana regeneration at level 35 || [[Brax, God of Elements|Brax]] (38.4%) in [[Brax's Plane of Elements]]
 |}
 === Bard ===
-The Bard who wears the aura doesn't get the bonus.
+The bonus doesn't apply to the Bard who wears the aura.
 {| class="wikitable"
 ! Aura !! Everyone in the party gets !! Where to get it
 |-
@@ -72,7 +68,7 @@ The Bard who wears the aura doesn't get the bonus.
 | {{ItemLink|Rebirth}} || 10% lifesteal, +500 health, +15 to all resistances || [[Fernalla, Goddess of Nature|Fernalla]] (31.4%) in [[Plane of the Willow]]
 |}
 === Paladin ===
-Paladins and Reavers can both use these auras.
+Reavers can use these auras too.
 {| class="wikitable"
 ! Aura !! Everyone in the party gets !! Where to get it
 |-
@@ -87,7 +83,7 @@ Paladins and Reavers can both use these auras.
 | {{ItemLink|Nova}} || +40 Strength, Endurance and Dexterity, +500 health, +125 armor, +12 to all resistances, 5% chance per hit to cast {{AbilityLink|stablekey=spell:none - soluna's smite ii}} || [[Soluna]] (36%) in [[Soluna's Celestial Plane]]
 |}
 === Reaver ===
-Reavers can also use the [[#Paladin|Paladin auras]].
+Reavers can choose between these and the [[#Paladin|Paladin auras]].
 {| class="wikitable"
 ! Aura !! Everyone in the party gets !! Where to get it
 |-
@@ -100,7 +96,7 @@ Reavers can also use the [[#Paladin|Paladin auras]].
 | {{ItemLink|Evacuate Soul}} || 3% chance per hit to cast {{AbilityLink|Soul Tap}} || [[Eldoth Molorai]] (94%) in [[Azynthi's Garden]]
 |}
 === Stormcaller ===
-Stormcallers can also use {{ItemLink|Ripcurrent}}, the strongest [[#Windblade|Windblade aura]].
+The strongest [[#Windblade|Windblade aura]], {{ItemLink|Ripcurrent}}, also works for Stormcallers.
 {| class="wikitable"
 ! Aura !! Everyone in the party gets !! Where to get it
 |-
@@ -127,7 +123,7 @@ Stormcallers can also use {{ItemLink|Ripcurrent}}, the strongest [[#Windblade|Wi
 | {{ItemLink|Ripcurrent}} || +40 Dexterity and Agility, 16% haste, +15 magic resistance, +7 elemental, poison and void resistance || [[Vithean Chest]] after round 8 (36.4%) in [[Vitheo's Plane of Valor]]
 |}
 == Auras for every class ==
-Every class can use these, except that {{ItemLink|Gift of Azynthi}} is not for Paladins and Reavers.
+Paladins and Reavers can't use {{ItemLink|Gift of Azynthi}}. The others work for everyone.
 {| class="wikitable"
 ! Aura !! Everyone in the party gets !! Where to get it
 |-

@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Rottenfoot
 |alt=Goblins by their camp in the swamp
-|summary='''Rottenfoot''' is a large swamp north of [[Fernalla's Revival Plains]], where the goblins of the Rottenfoot tribe have their camps. Most enemies are level 14 to 17.
-|context=Look out for the [[#Swamp_Wyrm|Swamp Wyrm]]. It is level 34 and walks through the whole swamp. Sivakayans of level 26 camp in the northeast with [[#Gherist|Gherist Morthario]].
+|summary='''Rottenfoot''' is a large swamp north of [[Fernalla's Revival Plains]]. It's home to the goblins of the Rottenfoot tribe, and most enemies are level 14 to 17.
+|context=Watch out for the level 34 [[#Swamp_Wyrm|Swamp Wyrm]], which roams the entire swamp. The Sivakayans around [[#Gherist|Gherist Morthario]] in the northeast are level 26.
 |quote=If the rottenfoots don't get ya, the wildlife probably will.
 |speaker=[[Aranuil Olaseo]]
 |map=Swamp map
@@ -19,21 +19,21 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Aranuil">[[File:Erenshor Rottenfoot - Aranuil by the hut.jpg|480px|alt=Aranuil in front of a hut on stilts]]<div>
 <div class="zg-name">'''[[Aranuil Olaseo]]'''<small>{{Coords|character:aranuil olaseo:rottenfoot:234.09:23.93:439.89}}</small></div>
-<p>His hut is on the first island when you come from Fernalla's Revival Plains. He tells you about the ''swamp''.</p>
+<p>Aranuil has a hut on the first island after the entrance from Fernalla's Revival Plains. Ask him about the ''swamp''.</p>
 </div></div>
 <div id="Poachers">[[File:Erenshor Rottenfoot - The poachers.jpg|480px|alt=A poacher beside a striped canopy with crates]]<div>
 <div class="zg-name">'''The [[Poacher|poachers]]'''<small>{{Coords|character:poacher (1):rottenfoot:497.72:31.00:355.23}}</small></div>
-<p>They camp on the hill in the middle of the swamp. One of them buys {{ItemLink|Croc Tail|text=croc tails}}, see [[Croc Tails for the Poachers]].</p>
+<p>The poachers have their camp on the hill in the middle of the swamp. One of them wants {{ItemLink|Croc Tail|text=croc tails}} for the quest [[Croc Tails for the Poachers]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Rottenfoot|id=Plunkey|name=Plunkey|key=character:plunkey|image=Erenshor Rottenfoot - Plunkey.jpg|alt=Plunkey between two green nippers on an island|text=Plunkey is in the southeast, far from the paths. He drops the {{ItemLink|Reed Trousers}} 67% of the time and the {{ItemLink|Aged Prism}}, an [[Auras|aura]], 33% of the time.}}
-{{Zone encounter|scene=Rottenfoot|id=Lurk|name=Lurk|key=character:lurk|image=Erenshor Rottenfoot - Lurk.jpg|alt=The huge dark crocodile Lurk|text=Lurk is always there, east of the way in from Fernalla's Revival Plains. He drops the {{ItemLink|Gator Gloves}} 67% of the time and the {{ItemLink|Chewed Helmet}} 33% of the time.}}
-{{Zone encounter|scene=Rottenfoot|id=Tek-Nu_Dah|name=Tek-Nu Dah|key=character:tal-nah lo|image=Erenshor Rottenfoot - Tek-Nu Dah.jpg|alt=Tek-Nu Dah between two red tents|text=The goblins' leader is on the hill above the poachers. He drops the {{ItemLink|Petrified Club}} and the {{ItemLink|Runewoven Bracer}} 52% of the time each.}}
-{{Zone encounter|scene=Rottenfoot|id=Ragewhip|name=Ragewhip|key=character:ragewhip|image=Erenshor Rottenfoot - Ragewhip.jpg|alt=Ragewhip, a red Swamp Nettle, on the water|text=Ragewhip is under the large trees in the west half of the time. If a normal Swamp Nettle is there, kill it and wait. He drops the {{ItemLink|Jellycrown}} and the {{ItemLink|Jellystick}} 50% of the time each.}}
-{{Zone encounter|scene=Rottenfoot|id=Beady|name=Beady|key=character:beady|image=Erenshor Rottenfoot - Beady.jpg|alt=Beady in front of old stone arches|text=Beady is by the exit to Silkengrass Meadowlands. He drops {{ItemLink|Bloom}}, {{ItemLink|Amber's Gift}}, {{ItemLink|Morning Glow}} and {{ItemLink|Cinder of Birth}} 25% of the time each.}}
-{{Zone encounter|scene=Rottenfoot|id=Gherist|name=Gherist Morthario|key=character:gherist morthario|image=Erenshor Rottenfoot - Gherist Morthario.jpg|alt=Gherist and two Sivakayans in front of a black tent|text=Gherist leads the Sivakayans and is level 28. He always drops the {{ItemLink|Marching Orders}} for [[Sivakayan Intel for Kilkay (2)]].}}
-{{Zone encounter|scene=Rottenfoot|id=Swamp_Wyrm|name=Swamp Wyrm|key=character:wyrm whelp|image=Swamp Wyrm screenshot.png|alt=The Swamp Wyrm, a dark winged beast in shallow water|text=The wyrm walks a long loop past all the lakes, so it can meet you almost anywhere. The map shows where it starts. {{ItemLink|Wyrm's Bane}} kills it at once, but then you get no loot and no experience. Otherwise it drops the {{ItemLink|Gut Cord}} 50% of the time, and the {{ItemLink|Wyrm Skin Protector}} and the {{ItemLink|Wyrm Bone}} 25% each. Killing it gives you an [[Achievements|achievement]].}}
+{{Zone encounter|scene=Rottenfoot|id=Plunkey|name=Plunkey|key=character:plunkey|image=Erenshor Rottenfoot - Plunkey.jpg|alt=Plunkey between two green nippers on an island|text=Plunkey is off the paths in the southeast, with an 85% chance to spawn. He drops either the {{ItemLink|Reed Trousers}} (67%) or the {{ItemLink|Aged Prism}} (33%), which is an [[Auras|aura]].}}
+{{Zone encounter|scene=Rottenfoot|id=Lurk|name=Lurk|key=character:lurk|image=Erenshor Rottenfoot - Lurk.jpg|alt=The huge dark crocodile Lurk|text=You'll find Lurk just east of the entrance from Fernalla's Revival Plains. Drops either the {{ItemLink|Gator Gloves}} (67%) or the {{ItemLink|Chewed Helmet}} (33%).}}
+{{Zone encounter|scene=Rottenfoot|id=Tek-Nu_Dah|name=Tek-Nu Dah|key=character:tal-nah lo|image=Erenshor Rottenfoot - Tek-Nu Dah.jpg|alt=Tek-Nu Dah between two red tents|text=The leader of the goblins has a 75% chance to spawn on the hill above the poachers. Drops the {{ItemLink|Petrified Club}} (52%) and the {{ItemLink|Runewoven Bracer}} (52%).}}
+{{Zone encounter|scene=Rottenfoot|id=Ragewhip|name=Ragewhip|key=character:ragewhip|image=Erenshor Rottenfoot - Ragewhip.jpg|alt=Ragewhip, a red Swamp Nettle, on the water|text=Ragewhip has a 50% chance to spawn under the large trees in the west. If there's a normal Swamp Nettle, kill it and wait for the next respawn. He drops either the {{ItemLink|Jellycrown}} or the {{ItemLink|Jellystick}}.}}
+{{Zone encounter|scene=Rottenfoot|id=Beady|name=Beady|key=character:beady|image=Erenshor Rottenfoot - Beady.jpg|alt=Beady in front of old stone arches|text=Beady has a 75% chance to spawn near the exit to Silkengrass Meadowlands. There are four possible drops with a 25% chance each: {{ItemLink|Bloom}}, {{ItemLink|Amber's Gift}}, {{ItemLink|Morning Glow}} and {{ItemLink|Cinder of Birth}}.}}
+{{Zone encounter|scene=Rottenfoot|id=Gherist|name=Gherist Morthario|key=character:gherist morthario|image=Erenshor Rottenfoot - Gherist Morthario.jpg|alt=Gherist and two Sivakayans in front of a black tent|text=Gherist is the level 28 leader of the Sivakayans and has a 60% chance to spawn. He always drops the {{ItemLink|Marching Orders}} for the quest [[Sivakayan Intel for Kilkay (2)]].}}
+{{Zone encounter|scene=Rottenfoot|id=Swamp_Wyrm|name=Swamp Wyrm|key=character:wyrm whelp|image=Swamp Wyrm screenshot.png|alt=The Swamp Wyrm, a dark winged beast in shallow water|text=The wyrm walks a loop through the entire swamp, so the marker is only its starting point. You can kill it instantly with {{ItemLink|Wyrm's Bane}}, but that gives you no loot or experience. In a normal fight, it drops the {{ItemLink|Gut Cord}} (50%), the {{ItemLink|Wyrm Skin Protector}} (25%) or the {{ItemLink|Wyrm Bone}} (25%). There's also an [[Achievements|achievement]] for killing it.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -61,9 +61,9 @@ __NOTOC__
 {{Zone inhabitant|Sivakayan Cleric|Level 26}}
 </div>
 <h2 id="Quests">Quests</h2>
-* [[Croc Tails for the Poachers]] starts with the poachers. You can repeat it.
-* [[Rottenfoot Sashes for Alitho Echeswer]]: bring sashes of the goblins to [[Alitho Echeswer]] in [[Port Azure]].
-* [[Sivakayan Intel for Kilkay (2)]]: take Gherist's orders to [[Captain Kilkay]] in Port Azure.
+* [[Croc Tails for the Poachers]]: Repeatable. Hand in croc tails at the poachers' camp.
+* [[Rottenfoot Sashes for Alitho Echeswer]]: [[Alitho Echeswer]] in [[Port Azure]] wants sashes that the goblins drop.
+* [[Sivakayan Intel for Kilkay (2)]]: Kill Gherist and take his orders to [[Captain Kilkay]] in Port Azure.
 
 {{Quest areas|article=section}}
 </div>
