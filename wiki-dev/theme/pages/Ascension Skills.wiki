@@ -168,4 +168,3 @@ After these 8 points, they buy all skills of their class. The number behind a sk
 At the end, they buy the rest of the general skills. Innate Dodge comes last.
 
 <div class="er-next">'''See also:''' [[Leveling]], [[Death]], [[Classes]], [[Stats]]</div>
-[[Category:Skills]]

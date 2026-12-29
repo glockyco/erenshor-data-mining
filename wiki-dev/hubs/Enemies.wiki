@@ -3,15 +3,15 @@ __NOTOC__
 <div class="rd rd-people">
 <div class="rd-paths">
 <div id="Enemy_encounters">
-[[File:Greenenemyring.png|240px|link=Consider|alt=Green targeting ring around a beetle]]
-<div><span id="Enemy_Strength_&_Aggression"></span><strong>[[Consider|Reading a target]]</strong>
-Press '''C''' to compare levels. Even a green target can be hostile. [[Enemy mechanics#Strength and aggression|Will it attack?]]</div></div>
+[[File:Greenenemyring.png|240px|link=Combat#Choose an enemy|alt=Green targeting ring around a beetle]]
+<div><span id="Enemy_Strength_&_Aggression"></span><strong>[[Combat#Choose an enemy|Reading a target]]</strong>
+Press '''C''' to compare levels. Even a green target can be hostile. [[Combat#When enemies attack first|Will it attack?]]</div></div>
 <div id="Global_Drops">
 [[File:Blueenemyglow.png|180px|link=Loot|alt=Blue light rising from a fallen enemy]]
 <div><strong>[[Loot]]</strong>
 A blue glow can mean extra loot. See the [[Loot#Global drops|global drops]] and [[Loot#Get better loot|what affects the odds]].</div></div>
 </div>
-<div class="rd-nav"><span id="Named_Enemies"></span>[[#Bosses|Bosses]] · [[#Elites|Elites]] · <span id="Level_Variation"></span>[[Enemy mechanics#Level variation|Level variation]] · <span id="Respawn_Timers"></span>[[Enemy mechanics#Respawn timers|Respawn timers]]</div>
+<div class="rd-nav"><span id="Named_Enemies"></span>[[#Bosses|Bosses]] · [[#Elites|Elites]] · <span id="Level_Variation"></span>[[Respawns#Level variation|Level variation]] · <span id="Respawn_Timers"></span>[[Respawns]]</div>
 <span id="List_of_Enemies"></span><span id="List_of_Named_Enemies"></span><span id="Bosses"></span><span id="Elites"></span>
 <span id="Levels_1–5"></span><span id="Levels_6–10"></span><span id="Levels_11–15"></span><span id="Levels_16–20"></span><span id="Levels_21–25"></span><span id="Levels_26–30"></span><span id="Levels_31–35"></span><span id="Levels_36–37"></span><span id="Levels_1–5_2"></span><span id="Levels_6–10_2"></span><span id="Levels_11-15"></span><span id="Levels_16–20_2"></span><span id="Levels_21-25"></span><span id="Levels_26–30_2"></span><span id="Levels_31–35_2"></span><span id="Levels_36–40"></span><span id="Levels_40–45"></span>
 {{#invoke:Erenshor/People|render|enemy}}

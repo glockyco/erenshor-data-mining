@@ -540,6 +540,9 @@
     "Commands": {
       "source": "Reference written from the chat code of build 27574246. Editors own its text."
     },
+    "Controller": {
+      "source": "Redirect to the section on Controls."
+    },
     "Controls": {
       "source": "Reference written from the input code of build 27574246. Editors own its text."
     },
@@ -714,6 +717,9 @@
     "Respawn timer": {
       "source": "Redirect from a word that players search for to Enemy mechanics."
     },
+    "Respawns": {
+      "source": "Written from the checked game code and data. Editors own its text."
+    },
     "Respec": {
       "source": "Redirect from a word that players search for to Proficiencies."
     },
@@ -764,6 +770,9 @@
     },
     "Stand, Angel!": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Steam Deck": {
+      "source": "Redirect to the section on Controls."
     },
     "Summoned: Pocket Vendor": {
       "source": "Character page in the profile layout. Editors own its text, and its templates show the game facts."
