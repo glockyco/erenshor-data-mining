@@ -21,6 +21,13 @@
     "sha256": "95969be1dae3ff80a1ae30c453ef0c01f71f1926ce2f21120a7c04b0f1d9d7f4"
   },
   {
+    "file": "Ascension skills.png",
+    "recipe": "auras",
+    "steps_sha256": "b15f01bd55f29d734e59e5f12f3a6ae4a9ddcca29ab172546e87bdacce1fd967",
+    "game_build": "27574246",
+    "sha256": "ed18a8412cb75736ff0ccb2a83d316b4fe3179789ee18af98664d54d51d31cf7"
+  },
+  {
     "file": "Auction House Thella.png",
     "recipe": "auction-house",
     "steps_sha256": "0c51369cb3ae19762094caa9012ead569032f4cc876f38baa6293af7c88dac16",
@@ -40,6 +47,20 @@
     "steps_sha256": "23682c2ae2526d02a2efe12d0c09171dbed723771338a147d49d381dc3643573",
     "game_build": "27574246",
     "sha256": "a04a3c97a9075c8fcd25aa174edd8b903bb615aa31ee11d5b7824664e29e543f"
+  },
+  {
+    "file": "Aura inventory.png",
+    "recipe": "auras",
+    "steps_sha256": "2ac039fe2767774728f87e9d5b542512ec2352150853bee5e278debf6425d5fd",
+    "game_build": "27574246",
+    "sha256": "2e3c40f2219f9115c2909c2850bab8e599a95136f39d12fd234f029a29c2edd5"
+  },
+  {
+    "file": "Aura spell line.png",
+    "recipe": "auras",
+    "steps_sha256": "9def929db270cd34f893e71a67e28278f5d8cf9fe4d089aa79e3b1e7256bc1ce",
+    "game_build": "27574246",
+    "sha256": "1d3861062ceb2e6ffb22977dc79861721128c7419bce503b19f863b317ee003a"
   },
   {
     "file": "Bard play.png",
@@ -1260,6 +1281,34 @@
     "sha256": "440cf74126004db44cb0362ba3f095103e4fcf8fa674e36e91b6f035a9eff2c4"
   },
   {
+    "file": "Inventory bags.png",
+    "recipe": "inventory",
+    "steps_sha256": "0881beda73166a169d3501cdad9a0e6ce9092c21aae34f18539d354746d0a24c",
+    "game_build": "27574246",
+    "sha256": "1804cd0b9ebe12be245540337a5a14bd6a7643784ab9eeb8c0958b2e6395b03e"
+  },
+  {
+    "file": "Inventory bank.png",
+    "recipe": "inventory",
+    "steps_sha256": "230fa39d427fd37500a38e82701f1dc549c55f67595aafdaa373d2b6b404223e",
+    "game_build": "27574246",
+    "sha256": "5c997340264657819229707f43f90fba375ee9d50db816cc9eeae87780dffb36"
+  },
+  {
+    "file": "Inventory cosmetic tab.png",
+    "recipe": "inventory",
+    "steps_sha256": "884b96261f7785e496a230237c33fdb84139c6f1b0a84d11b9168c5275daa519",
+    "game_build": "27574246",
+    "sha256": "61694787b8a8716cc4cbef3bd2400183cf3813a40d5f79b6f4750c9002dd2b89"
+  },
+  {
+    "file": "Inventory trash slot.png",
+    "recipe": "inventory",
+    "steps_sha256": "b75f4bdde2d6c550d8d4d203e32b96cbaaf5dc9c3194cd14f4ac715e50b42ead",
+    "game_build": "27574246",
+    "sha256": "3f15da32b39a461b87c5279b4d4988883989fc9ccc5631e6e3762fa25383aec9"
+  },
+  {
     "file": "Paladin tank.png",
     "recipe": "paladin",
     "steps_sha256": "b326a1d38831c5eadaa868adcdc9d38119249b3cdacb72658fe1752b852f0e09",
@@ -1328,6 +1377,13 @@
     "steps_sha256": "81f9c7a1391f9f2f61a1efad78b1cbaff874b47d3239e15e694ad4bee800c14d",
     "game_build": "27574246",
     "sha256": "e3254ed972bb00e5827a69425d36571321aba915d55dcbaa6690db59a892fc4b"
+  },
+  {
+    "file": "SimPlayers loadouts.png",
+    "recipe": "simulated-players-loadouts",
+    "steps_sha256": "cb6b5b9ad09b0ddbabce8cb473e46211df64dd560e2e4833ec346c009635f53e",
+    "game_build": "27574246",
+    "sha256": "0b5439343825059d7d54302d18d0bb44247ef72571b09e42356685b0c0df172e"
   },
   {
     "file": "SimPlayers party.png",
@@ -1505,6 +1561,41 @@
     "sha256": "f6bdced15a6a3f4d747e642723e85dc4368bb37be690f9f6df29489bd29ca9e3"
   },
   {
+    "file": "Willow seed Azure.png",
+    "recipe": "willow-seeds",
+    "steps_sha256": "94de82718d13d7b303e936e2842e88a5369bcbb69916177e0359f2e7ab31ba1a",
+    "game_build": "27574246",
+    "sha256": "20278f3b298daae622e9a35c295a3eeed7233a726b04edda3b4e68c5fb282990"
+  },
+  {
+    "file": "Willow seed Braxonian.png",
+    "recipe": "willow-seeds",
+    "steps_sha256": "1e6f2347cc5ec160f92b6f3460df796ce235d6615e59a6d8683e7bc2f07e3017",
+    "game_build": "27574246",
+    "sha256": "82a93ccc9a01c3226aaa63d9661cad64b5f433a0bbaca6916f41ba8bd97e9fcf"
+  },
+  {
+    "file": "Willow seed Duskenlight.png",
+    "recipe": "willow-seeds",
+    "steps_sha256": "e7a12b851153ecf50d706e4e650ff0575aec8f7693b75658b60ad4b05ba35575",
+    "game_build": "27574246",
+    "sha256": "c5de52927f51cc92566f86b8c3bfcd551554cb8116e75ff93163e03d8af3b015"
+  },
+  {
+    "file": "Willow seed Fernallan.png",
+    "recipe": "willow-seeds",
+    "steps_sha256": "21d58d59270ab3dfb62d07cebdeeccd3e526ae6d47dd2aad77e22b2a66057cb4",
+    "game_build": "27574246",
+    "sha256": "d80b01109a65a3afb5991d5ccc5b09a6528d6d6ace3f5b8c7bb04185cb011e18"
+  },
+  {
+    "file": "Willow seed Ripparian.png",
+    "recipe": "willow-seeds",
+    "steps_sha256": "246e8ccc1b87f63b472d6a416cba94e902e9ff9ef138c500f566143c6f3bdc12",
+    "game_build": "27574246",
+    "sha256": "3aa0e029f3f0f0b9bb9363956a4ac6c8e85b54c8bcc466d016f5737bc080584b"
+  },
+  {
     "file": "Windblade backstab.png",
     "recipe": "windblade",
     "steps_sha256": "152e46e34237e7c384b12d51ca180314ff2604da247e841ab993192903e17927",
@@ -1524,5 +1615,110 @@
     "steps_sha256": "edc2bb2630d7da19e262c47dfdba2fed40bf5eefaf3c4e497bf3ac1e1a7d97d6",
     "game_build": "27574246",
     "sha256": "7431628f21fb1cda76455b5720b21988194ff18476b1149439229012d0f526f5"
+  },
+  {
+    "file": "Wishing well Azynthi's Garden.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "f09924a36b1be459ab23defa6627eee6aaa4f9769b6e1947fb4765e2e90c4f40",
+    "game_build": "27574246",
+    "sha256": "648e242baebccaf9e12c0daebaa089c607db5f97f42a2f85a24eb2b839cd2923"
+  },
+  {
+    "file": "Wishing well Bellwain Island.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "df881c19dacfc81ad138aefb1768691aa0d234584ff3742bbbbb30e0fd2cba03",
+    "game_build": "27574246",
+    "sha256": "1830551fd2b796c339e1be8d345a9f0b53c32c5143533b1a560b16561444eae7"
+  },
+  {
+    "file": "Wishing well Blacksalt Strand.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "7b13e2f60b9f319b8cbc69720e76cf45a4dfe5c684468e876c41fada00d171a4",
+    "game_build": "27574246",
+    "sha256": "f68620f074d50af58226f2a2bfef0cd474cc63b9d3bf1c97199eb7703455e11a"
+  },
+  {
+    "file": "Wishing well Duskenlight Coast.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "b5947d1633fe3a8204f752706d47c263a6e6382cc5c0fb7c7364ac0b788243b5",
+    "game_build": "27574246",
+    "sha256": "e1d6af3080c450b1572cc38544f6ff8e5350ff30cc4d91180c5528d9a12f1aef"
+  },
+  {
+    "file": "Wishing well Hidden Hills.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "a9e25b784282f0f842e0f42d04a54e4d5f78ff687e3b06affc34475244681055",
+    "game_build": "27574246",
+    "sha256": "7a41224bec830c8900f1333cae2ef32f9963685a14e4690e43cf050851ce9c9c"
+  },
+  {
+    "file": "Wishing well Jason Garlorn.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "80d25b424029121caa6bea4db92a04a356bae74ce99b83e337934b52913ba250",
+    "game_build": "27574246",
+    "sha256": "7774fe55208da0797de23e983ff65d5cda8ed1c09e9b17e1053a34fc1e15a9ec"
+  },
+  {
+    "file": "Wishing well Port Azure.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "658afbab75295591a7f90022f1d6a632991160217215acbeea0e7efbd7f31f07",
+    "game_build": "27574246",
+    "sha256": "5dfd9b21717b49c9a7ab4a05dca6c9c9255020b964d3b059f42b9bf4c452d15a"
+  },
+  {
+    "file": "Wishing well Restful Valley.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "9ee9a844f6880038f6ee134d4f0c1799ef5340908b8706c8435fe5d3fa939055",
+    "game_build": "27574246",
+    "sha256": "ec0693165b47c5dfcf687faa5f06428f7b69c3baf1af2e15ef2bc002336bfd20"
+  },
+  {
+    "file": "Wishing well Ripper's Keep.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "ba92647f26abd1fa8d8fa0aa9c1fe285a0818b8b46935a2373f548c4b2a610da",
+    "game_build": "27574246",
+    "sha256": "ef9b765fe9d3d9ab1d4b9eb41a571d32265833ef6216ea0a276b43da02bb541d"
+  },
+  {
+    "file": "Wishing well Silkengrass.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "d9d4ec8d070df9f8fe9ac986a022b108f4dce2c9fc0a39788cd53508dbf28dce",
+    "game_build": "27574246",
+    "sha256": "8a1a0902afd27cf90db684e3c445f0ab2f0b869efe17a057516de5ed7c6b92e0"
+  },
+  {
+    "file": "Wishing well Soluna's Landing.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "3f5b2a8b053433f59714a189a4c5352ffe39009625c281bfbbc4c836d2f7799b",
+    "game_build": "27574246",
+    "sha256": "124bc6ead74ca1a96e62a0260224111b1923ca5864e4a8481d3e507d942fbd74"
+  },
+  {
+    "file": "Wishing well Vitheo's Watch.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "27cee4196b994679c6a392fbbae6e2ad6761cdaa7d911e56c54053b07b859749",
+    "game_build": "27574246",
+    "sha256": "dcfd86a6d96002d8913da6a5764d6d4a8e548a11f39a0d494ecedb05922a97d3"
+  },
+  {
+    "file": "Wishing well Wardhaven.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "fa646d6f0b979e91084c5546eff80150abe2c066e40614c0d818b7430e026dfe",
+    "game_build": "27574246",
+    "sha256": "5f0c7e4ee63150c04379072c7773172efe5a78c9f59b4315cffdc7bdcde5212b"
+  },
+  {
+    "file": "Wishing well Wickliff.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "27ce35afd7619934647d30024f8a863e635f2004b965573d6023b2ada7bed970",
+    "game_build": "27574246",
+    "sha256": "9d2f94a12e533504aa451f2cdfb310b9b8c719fd78eb1905338d701441ad45c3"
+  },
+  {
+    "file": "Wishing well Willowwatch Ridge.jpg",
+    "recipe": "wishing-wells",
+    "steps_sha256": "ddfa9fa8ac8c6482a9741a4e7a2baf6f09c85d73a10d6a331b2eb0ccb615ee03",
+    "game_build": "27574246",
+    "sha256": "d6234b48250c81b5d6d06facf10d042eb857b3ae6785e38bf5eef722464cb541"
   }
 ]

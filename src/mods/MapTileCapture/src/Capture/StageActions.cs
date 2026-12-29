@@ -204,9 +204,18 @@ internal static class StageActions
     /// <summary>Put items and an amount of gold into the bags.</summary>
     public static void Carry(string[] names, int gold)
     {
+        // As with a purchase, an item without room lands in the trash slot, but only one fits there.
+        bool trashed = false;
         foreach (string name in names)
-            if (!GameData.PlayerInv.AddItemToInv(Named(name)))
+        {
+            var item = Named(name);
+            if (GameData.PlayerInv.AddItemToInv(item))
+                continue;
+            if (trashed)
                 throw new StageException($"The bags have no room for {name}.");
+            GameData.PlayerInv.ForceItemToInv(item);
+            trashed = true;
+        }
         GameData.PlayerInv.Gold += gold;
     }
 
