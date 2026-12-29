@@ -24,18 +24,18 @@ __NOTOC__
 </div>
 <h2 id="Memories">The scattered memories</h2>
 {{Lead|image=Erenshor BloomingSepulcher - The first memory.jpg|alt=A glowing figure among the plants|text=
-As she died, Fernalla gave a last command, and she fears that it failed. She has forgotten much of what happened, because her last moments are scattered through the cave. Defeat the [[A Protected Memory|guarded memories]], and each of them asks you to go to Vitheo's Rest and find out more.
+As she died, Fernalla gave a last command, and she fears that it failed. She has forgotten much of what happened, because her last moments are scattered through the cave. Whenever you kill a [[A Protected Memory|Protected Memory]], [[A Dying Wish]] appears and sends you to Vitheo's Rest to find out more.
 {{Said|1=I feel his presence, faint as the tide against a distant shore, yet I cannot remember why it calls to me so.|2=[[A Dying Wish]]}}
 [[Maple]] and [[Frenzy]] are in the side caves of this part.}}
 <h2 id="Remnant">The portal</h2>
 {{Lead|image=Erenshor BloomingSepulcher - The Remnant.jpg|alt=A glowing figure in front of a portal|text=
-The [[Remnant]] waits at a portal to [[Vitheo's Rest]] that has gone out. Bring it a brick from Vitheo's tomb, and it opens again. Vitheo is Fernalla's brother, and each of them needs your help to rest.}}
+The [[Remnant]] is next to a closed portal to [[Vitheo's Rest]], the tomb of Fernalla's brother. Give it a {{ItemLink|Vithean Brick}} from there to open the portal.}}
 <h2 id="Pit">The Pit</h2>
 {{Lead|image=Erenshor BloomingSepulcher - The Pit.jpg|alt=A ghostly figure on purple stones between pale rocks|text=
-The [[A Protected Memory|third memory]] is in the Pit. Four times during the fight, an [[Elder Guardian]] comes to help it. Look around for [[Vinx]] before you start, because it walks a long round through here and hits extremely hard.}}
+The [[A Protected Memory|third memory]] is in the Pit. During the fight, an [[Elder Guardian]] adds four times. Check where [[Vinx]] is before you pull, because it roams through here and hits very hard.}}
 <h2 id="Willow">Under the willow</h2>
 {{Lead|image=Erenshor BloomingSepulcher - The lake.jpg|alt=Red trees around a green lake|text=
-At the bottom of the cave, red trees stand around a lake. Behind it, under the willow, you find Fernalla herself.
+Fernalla is at the bottom of the cave, under the willow behind the lake with the red trees.
 <div class="mw-collapsible mw-collapsed">Spoiler: what happens to Fernalla
 <div class="mw-collapsible-content">
 When you have all her memories, you can talk to Fernalla. She asks you to put [[Vitheo]] to rest before Sivakaya gets hold of him too. She hopes that he can forgive her. Sivakaya still has her claws in Fernalla, so afterwards you have to [[Fallen Fernalla|fight her]].

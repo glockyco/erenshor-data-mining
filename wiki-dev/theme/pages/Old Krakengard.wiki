@@ -18,33 +18,33 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>Most enemies are level 9 to 12 and come in groups. The bodyguards in and around the tower are level 14, and [[Overseer Orlok]] is level 15.</p>
+<p>Most enemies are level 9 to 12 and come in groups. The bodyguards in and around the tower are level 14, and [[Overseer Orlok]] is level 15. The Spiritist, the Chef and the Jailor each have a [[Respawns#Rare enemies|placeholder]], so they aren't always up.</p>
 <p>Two doors are locked. The [[Molorai Brewmistress]] in the basement always drops the key to the bunks, and [[Molorai Captain Sigrid]] in the bunks the key to the tower. For pictures of the doors, see [[Keys and locked doors#Old Krakengard|Keys and locked doors]]. The nearest [[Death#Wishing wells|wishing well]] is at [[Saya Seawatcher]]'s shop in Vitheo's Watch.</p>
 {{Said|1=Orlok is really tough compared to the rest of the dungeon. Be careful!|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
 <h2 id="Halls">The halls</h2>
 {{Lead|image=Erenshor Krakengard - The Spiritist.jpg|alt=The Spiritist in purple with two soldiers|text=
-Eldoth has told his soldiers that the treasures of Erenshor are theirs, and that [[Port Azure]] wants to plunder them. He also wrote down what he expects of them. The [[Molorai Spiritist]] is sometimes on this floor.
+Eldoth has told his soldiers that the treasures of Erenshor are theirs, and that [[Port Azure]] wants to plunder them. He also wrote a manifesto for his men. The [[Molorai Spiritist]] is on the ground floor.
 {{Said|1=Discretion is our armor, and fearlessness our blade.|2={{ItemLink|Molorai Manifesto, Pg. 3}}}}}}
 <h2 id="Cellar">The kitchen and the cellar</h2>
 {{Lead|image=Erenshor Krakengard - The Brewmistress.jpg|alt=The Brewmistress between two guards in front of large barrels|text=
-The kitchen is in the basement, and sometimes the [[Molorai Chef]] is there. The [[Molorai Brewmistress]] guards the barrels in the cellar behind the large hall.}}
+The [[Molorai Chef]] is in the kitchen in the basement, and the [[Molorai Brewmistress]] in the cellar behind the large hall.}}
 <h2 id="Prison">The prison</h2>
 {{Lead|image=Erenshor Krakengard - Cirreus in his cell.jpg|alt=Cirreus behind the bars of a cell|text=
-[[Cirreus Alxanth]] is locked in a cell next to the large hall in the basement. He knows things that the Molorai want to hear. Say {{Keyword|help}} to him, then {{Keyword|open}}, and he's free. [[Xander Zaxtrough]] in [[Hidden Hills]] is [[A Missing Person|looking for him]]. Watch out for the [[Molorai Jailor]], who is sometimes at the cell.
+[[Cirreus Alxanth]] is locked in a cell next to the large hall in the basement. The Molorai took him prisoner because of what he knows. Say {{Keyword|help}} and then {{Keyword|open}} to free him. [[Xander Zaxtrough]] in [[Hidden Hills]] is [[A Missing Person|looking for him]]. The [[Molorai Jailor]] guards the cell.
 {{Said|1=The prison is hidden... but they say that you can hear the wind blow through it when you're close.|2=[[Xander Zaxtrough]]}}}}
 <h2 id="Bunks">The bunks</h2>
 {{Lead|image=Erenshor Krakengard - Captain Sigrid.jpg|alt=Sigrid with two dogs beside a bed|text=
-Behind the [[Keys and locked doors#Bunk|first locked door]], you reach the soldiers' beds. The [[Molorai Archivist]] is in front of his bookshelves, and [[Molorai Captain Sigrid]] is in the last room with her dogs. She also has the page from the treasure hunter's journal.}}
+Behind the [[Keys and locked doors#Bunk|first locked door]] are the bunks. The [[Molorai Archivist]] is by the bookshelves, and [[Molorai Captain Sigrid]] is in the last room with his dogs.}}
 <h2 id="Tower">The tower</h2>
 {{Lead|image=Erenshor Krakengard - Overseer Orlok.jpg|alt=Orlok in red armor behind a table with a map|text=
-[[Overseer Orlok]] stands over a map at the end of the tower, behind the second locked door. Now and then, he has a page of the manifesto that Eldoth wrote for his men.
+[[Overseer Orlok]] stands over a map at the end of the tower, behind the second locked door. He sometimes drops a page of the manifesto.
 {{Said|1=Rise, my brethren, and let the divine essence that courses through this place fuel the flames of our conviction!|2={{ItemLink|Molorai Manifesto, Pg. 5}}}}}}
 <h2 id="Quests">Quests</h2>
 * [[A Missing Person]]: Free Cirreus. The quest continues with [[A Hidden Cause]].
 * [[Keys for Valrae]]: [[Valrae Cleary]] in [[Faerie's Brake]] wants both keys. Your first copy of each goes on your keyring when you open the door, so you need a second one for her.
-* [[The Lost Soul]]: Sigrid always drops the second of the seven pages.
+* [[The Lost Soul]]: Sigrid always drops the second of the treasure hunter's seven pages.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

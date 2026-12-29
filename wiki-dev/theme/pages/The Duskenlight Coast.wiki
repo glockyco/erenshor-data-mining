@@ -17,21 +17,21 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The animals and spirits near Hidden Hills are level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18. The Worn Ancient Guardians southeast of the willow are level 20, and the Molorai below the old school level 22 to 24. Rarely, a level 22 [[Dusken Giant]] is among the bears.</p>
+<p>The animals and spirits near Hidden Hills are level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18. The Worn Ancient Guardians southeast of the willow are level 20, and the Molorai below the old school level 22 to 24. Watch out for the [[Dusken Giant]], a rare level 22 spawn among the bears. The bosses have a [[Respawns#Rare enemies|placeholder]] and aren't always up.</p>
 <p>The [[Death#Wishing wells|wishing well]] is near [[Liam Kilfa]], not far from Hidden Hills. [[Kylie Clark]] by the campfire is the only vendor and sells food and water.</p>
 {{Said|1=There's some good stuff there, especially up around 13.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
 <h2 id="Liam">The temple by the sea</h2>
 {{Lead|image=Erenshor Duskenlight - The temple by the sea.jpg|alt=A brazier between stone arches by the sea|text=
-[[Liam Kilfa]] waits by the wishing well for his friend Bassalt, who never made it past [[Faerie's Brake]]. If you bring Liam [[Liam's Note|the note]] that Bassalt had with him, you learn which four items the brazier in the temple needs. Then a [[Mysterious Portal|portal]] opens there.
+[[Liam Kilfa]] is by the wishing well, waiting for his friend [[Bassalt Vallano|Bassalt]], who died in [[Faerie's Brake]]. Bassalt's skeleton there drops [[Liam's Note|a note]]. Bring it to Liam to learn which four items the brazier in the temple needs. They open a [[Mysterious Portal]].
 
-[[Massia the Fallen]], a green spirit, is often in a side valley in the south.}}
+The green spirit [[Massia the Fallen]] is in a side valley in the south.}}
 <h2 id="School">The old school</h2>
 {{Lead|image=Erenshor Duskenlight - The old school.jpg|alt=Statues and a fountain between the ruins of the school|text=
-Sivakaya once taught magic here. By day, the ruins are empty. Between 11 PM and 4 AM game time, the ghosts of teachers and pupils come back to their lessons, and they stay until 7 AM. They are level 28 to 33 and attack everyone who disturbs them.
+Sivakaya once taught magic here. At night, the ruins are full of the ghosts of teachers and pupils. They're aggressive, level 28 to 33, and spawn between 11 PM and 4 AM game time. At 7 AM, they despawn.
 
-If you wear the {{ItemLink|Pupil's Pin}} as a charm, the pupils take you for one of them, and you can talk to the [[Arcane Headmaster]]. The teachers still attack.
+If you wear the {{ItemLink|Pupil's Pin}} as a charm, the pupils don't attack you, and you can talk to the [[Arcane Headmaster]]. The teachers still attack.
 {{Said|1=Find your way to class, pupil. We do not tolerate daydreamers.|2=[[Ancient Educator]]}}}}
 <h2 id="Willow">The willow</h2>
 {{Lead|image=Erenshor Duskenlight - The willow.jpg|alt=The huge willow on its hill|text=
@@ -39,17 +39,17 @@ Fernalla put this willow in sight of the skull as a sign of her power. [[Ivarest
 {{Said|1=Where the willow stands, so shall stand a child of Fernalla.|2=[[Ivarest Hillsong]]}}}}
 <h2 id="Jaws">The skull on the hill</h2>
 {{Lead|image=Erenshor Duskenlight - The skull.jpg|alt=The giant skull with horns above the coast|text=
-Behind the skull are the [[Jaws of Sivakaya]]. Nobody has been able to open them for a lifetime, and now the Molorai are trying. Their leader [[Overseer Laseal]] is in the yellow tent, but not always.
+Behind the skull are the [[Jaws of Sivakaya]]. They have been closed for a lifetime, and the Molorai are trying to open them. Their leader [[Overseer Laseal]] is in the yellow tent.
 {{Said|1=They think they're going to figure it out... Who knows what that'll unleash!|2=[[Rylith Orthia]]}}}}
 <h2 id="Druids">The Druids of Fernalla</h2>
 {{Lead|image=Erenshor Duskenlight - The Druids.jpg|alt=A small village with a campfire|text=
-These Druids have lived here since the war of the gods. [[Malor Mara]] knows a legend that [[Fernalla's Revival Plains#Gate|Fernalla's gate]] opens for [[A Gift for Fernalla|a worthy gift]]. What the gift is, she can't say.
+These Druids have lived here since the war of the gods. [[Malor Mara]] knows a legend that [[Fernalla's Revival Plains#Gate|Fernalla's gate]] opens for [[A Gift for Fernalla|a worthy gift]]. She doesn't know what the gift is.
 
-The Nagalok live around a pool in the east. Their boss [[Spike]] isn't always there.
+The Nagalok and their boss [[Spike]] are around a pool in the east.
 {{Said|1=When a hero perishes, they might ascend to become a God or Goddess, as Fernalla did in the war against Sivakaya.|2=[[Malor Mara]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Ancient Teachings]]: [[Braxon Michaen]] is looking for old writings from the school.
-* [[The Loss Stone]]: The Arcane Headmaster gives you a stone for someone who mourns Sivakaya.
+* [[The Loss Stone]]: The Arcane Headmaster gives you a stone for [[Larviso Poltir]] in [[Loomingwood Forest]].
 * [[The Duskenlight Ritual (Quest)|The Duskenlight Ritual]]: Opens the portal in the temple.
 * [[A Gift for Fernalla]]: Repeatable. Starts with Malor Mara.
 {{Quest areas|article=section}}

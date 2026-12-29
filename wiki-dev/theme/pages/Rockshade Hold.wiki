@@ -6,7 +6,7 @@ __NOTOC__
 |scene=Rockshade
 |alt=The ruins and the volcano of Rockshade Hold
 |summary='''Rockshade Hold''' was the home of silent scholars who wrote down the history of Erenshor. Then the rock from [[Soluna's Landing]] fell on it.
-|context=The scholars who survived are still here. They have turned to stone, and they can't die.
+|context=The scholars who survived slowly turned to stone. They are the [[Stoneman|Stonemen]] you fight here.
 |quote=Once a haven of silent scholars, Rockshade Hold now lies in ruin.
 |speaker={{ItemLink|The Fall of Rockshade Hold}}
 |map=Hold map
@@ -25,23 +25,23 @@ __NOTOC__
 </div>
 <h2 id="Ruins">The ruins</h2>
 {{Lead|image=Erenshor Rockshade - The ruins.jpg|alt=Ruined houses in a green valley|text=
-The [[Stoneman|Stonemen]] walk through what is left of their houses. When the burning rock came down, some of the scholars died in the fire. The others slowly turned to stone, and many were driven mad by the pain.
+The [[Stoneman|Stonemen]] walk through what is left of their houses. When the burning rock came down, some of the scholars died in the fire. The others can't die, and the pain drove many of them mad.
 
-[[Cinder]] is in one of the houses and has a page that one of them wrote. A huge [[Stoneman Colossus]] stands near the entrance. Sometimes it's a [[Diamond Colossus]] instead.
+[[Cinder]] is in one of the houses and always drops a page that one of the scholars wrote. The huge [[Stoneman Colossus]] is near the entrance. Sometimes, the [[Diamond Colossus]] spawns in its place.
 {{Said|1=Wishlan is our last hope, but kneeling at the feet of a corruptor of Sivakaya might incur the wrath of Brax himself, which, while final, would still be merciful.|2={{ItemLink|Wishlan's Hope}}}}}}
 <h2 id="Volcano">The volcano</h2>
 {{Lead|image=Erenshor Rockshade - The volcano.jpg|alt=A black volcano on burnt ground|text=
-Behind the ruins, the ground is black. The heat in the crater hurts you the whole time you're in there, and the [[Volcanic Giant]] stands right in the middle of it. It only notices you when you're next to it, so hit it from a distance and fight it outside.
+Behind the ruins, the ground is black. The heat in the crater hurts you the whole time you're in there, and the [[Volcanic Giant]] stands right in the middle of it. It only aggros when you're next to it, so pull it from range and fight it outside.
 
-The [[Volcano Scarab|Volcano Scarabs]] live south of the volcano. The [[Shelled Monstrosity]] is often among them.}}
+The [[Shelled Monstrosity]] is south of the volcano, among [[Volcano Scarab|Volcano Scarabs]].}}
 <h2 id="Platforms">The three platforms</h2>
 {{Lead|image=Erenshor Rockshade - The three platforms.jpg|alt=Three round stone platforms over black ground|text=
 A stone walkway takes you to [[Pyroclast]] on the last platform. The magic that turned the scholars to stone also created him. They begged him for mercy, but he made them hunt for him.
 {{Said|1=It demanded flesh as fuel, and so the stone men, once gentle historians, became unwilling hunters in service to their new king.|2={{ItemLink|The Fall of Rockshade Hold}}}}
-In the end, the stonemen sent one of their own to ask [[Azynthi]] for help. The book says that his story ended in silence, but you can find him in [[The Blight]]. For more, see [[History of Erenshor#Soluna and the stonemen|the history of Soluna and the stonemen]].}}
+In the end, one of the stonemen, [[Wishlan the Savior|Wishlan]], left to ask [[Azynthi]] for help. You can find him in [[The Blight]]. For more, see [[History of Erenshor#Soluna and the stonemen|the history of Soluna and the stonemen]].}}
 <h2 id="Quests">Quests</h2>
 * [[The Legend of Wishlan]]: Show the page from Cinder to Braxon Verono in Windwashed Pass. Then take it to Wishlan in [[The Blight]].
-* [[The Lost Soul]]: Pyroclast has one of the pages.
+* [[The Lost Soul]]: Pyroclast always drops one of the treasure hunter's seven pages.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

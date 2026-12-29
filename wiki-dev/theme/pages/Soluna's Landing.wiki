@@ -17,7 +17,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The enemies around the crater are level 24 to 26. Come back at about level 30 for the valley behind the cliffs. [[Astra, Rogue of the Stars|Astra]], whom you can bring back in the crater, is level 40.</p>
+<p>The enemies around the crater are level 24 to 26. Come back at about level 30 for the valley behind the cliffs. [[Astra, Rogue of the Stars|Astra]], the boss you can bring back in the crater, is level 40.</p>
 <p>The [[Death#Wishing wells|wishing well]] is in the village in the west. Most of the zone is open ground, but you only get into the valley through a narrow crack in the rocks.</p>
 {{Said|1=Look around the east wall for a hole in the rocks. It's not a zoneline, it's smaller. It'll lead you to a whole other section of the zone.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
@@ -30,22 +30,22 @@ __NOTOC__
 {{Lead|image=Erenshor Soluna - The statue.jpg|alt=The giant statue of Soluna with a raised hand on a green hill|text=
 In the village they say that Soluna walked up this hill after she had made the first Paladins, and returned to her home among the stars. The statue is said to be a shell she left behind. [[Marcus Linera]] says that no human could have made it.
 
-[[Valao the Holy]] and the other [[Solunarian Protector|guardians]] came down with her. They stand at the shrine below and wait for her. They don't bother visitors.
+[[Valao the Holy]] and the other [[Solunarian Protector|guardians]] came down with Soluna. They stand at the shrine below and wait for her. They aren't aggressive.
 {{Said|1=One day, she'll re-possess the statue and grace us again with her presence.|2=[[Valao the Holy]]}}}}
 <h2 id="Crater">The crater</h2>
 {{Lead|image=Erenshor Soluna - The pool in the crater.jpg|alt=A blue pool in the black crater, with pink trees behind it|text=
 When Soluna landed here, the impact threw rock into the sky. Most of it came down on [[Rockshade Hold]].
 
-Later, [[Astra, Rogue of the Stars|Astra]] came after her, a beast from the stars. They fought until Soluna fled. Astra was so badly hurt that she turned into the [[Stardust]] that still drifts through the crater.
+Later, [[Astra, Rogue of the Stars|Astra]], a beast from the stars, came after her. The two fought until Soluna fled. Astra was so badly hurt that she turned into the [[Stardust]] that still drifts through the crater.
 
 "An ancient presence lingers amongst the stardust..." in the chat means that you can [[Astra, Rogue of the Stars|bring Astra back]] and fight her.}}
 <h2 id="Valley">Behind the cliffs</h2>
 {{Lead|image=Erenshor Soluna - Raval's hall.jpg|alt=Raval and his two knights in front of a red banner in their hall|text=
-[[Jerrod Tunsillo]] in the village has heard of a hidden valley from a drunkard and doesn't quite believe him. The crack in the rocks is north of the [[Wild Ogre|Wild Ogres]] in the east.
+A crack in the rocks north of the [[Wild Ogre|Wild Ogres]] in the east takes you into a hidden valley. [[Jerrod Tunsillo]] in the village heard about it from a drunkard and doesn't quite believe it.
 
 When Soluna fled, she left the first Paladins behind. Astra trapped them in this valley until they lost their minds. [[Raval, The First Paladin|Raval]] still stands in his hall with his knights. The undead here don't attack you first.
 
-The Reavers were trapped too. One of them had refused to serve Soluna, and he wrote it all down:
+The Reavers were trapped too. One of them, who had refused to serve Soluna, wrote about it:
 {{Said|1=The guardians of Soluna did nothing to free us. We were a threat to the faith she left behind, and so we were allowed to rot in silence.|2={{ItemLink|Wardens of the North}}}}
 <div class="mw-collapsible mw-collapsed">Spoiler: what happens to Raval
 <div class="mw-collapsible-content">

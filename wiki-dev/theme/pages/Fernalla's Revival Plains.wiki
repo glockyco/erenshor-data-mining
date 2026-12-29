@@ -18,7 +18,7 @@ __NOTOC__
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
 <p>The ogres, spiders and bears are level 3 to 10, the goblins on the way to [[Rottenfoot]] level 10 to 15, and the highwaymen in the north level 13 to 15. The Risen Druids between the willow and the gate are level 14.</p>
-<p>Stay away from the ruins, where the ghosts are level 29. Run if you see a [[Sylvan Giant]]. They are level 32 and now and then appear among the bears north of the willow. The only [[Death#Wishing wells|wishing well]] is in Restful Valley in the southeast.</p>
+<p>Stay away from the ruins, where the ghosts are level 29. Run if you see a [[Sylvan Giant]]. It's level 32 and a rare spawn among the bears northwest of the willow. The only [[Death#Wishing wells|wishing well]] is in Restful Valley in the southeast.</p>
 {{Said|1=Those can sneak up on you even though they're huge.|2=[[Simulated Players|SimPlayers]] about the giants}}
 </div>
 </div>
@@ -50,9 +50,9 @@ The people of this village have split off from [[Port Azure]] and live off the l
 {{Said|1=I bet it was those apologists from Restful Valley... their houses aren't burned. Why do you think that is?|2=[[Victor Goldview]]}}}}
 <h2 id="Ruins">The haunted ruins</h2>
 {{Lead|image=Erenshor FernallaField - The haunted ruins.jpg|alt=Rubble and fallen beams in a brick building without a roof|text=
-[[Spectre|Spectres]] of level 29 haunt three ruins: one in the north, one in the far north near the road to Rottenfoot, and one between the willow and the brazier in the west. Now and then, a level 31 [[Ancient Spectre]] is with them.
+[[Spectre|Spectres]] of level 29 haunt three ruins: one in the north, one in the far north near the road to Rottenfoot, and one between the willow and the brazier in the west. A level 31 [[Ancient Spectre]] can spawn there too.
 
-On a plateau on the way to Rottenfoot stands [[Gruhglor]], a level 17 stone golem.
+[[Gruhglor]], a level 17 stone golem, is on a plateau on the way to Rottenfoot.
 {{Said|1=It's not advised to adventure to the north. Go at your own risk, but just stay out of the ruins.|2=[[Azure Guard]]}}}}
 <h2 id="Brazier">The brazier in the west</h2>
 {{Lead|image=Erenshor FernallaField - The ritual brazier.jpg|alt=A metal brazier on a stone floor|text=
@@ -62,7 +62,7 @@ In a small cave in the west, a [[Ceremonial Brazier|brazier]] stands in front of
 * [[A Hermit's Request]]: Get the hermit's toolbox back from the highwaymen.
 * [[The Tragedy at Goodsoil]]: Ask who burned down the village. The quest can't be completed yet.
 * [[Druid Beads for Varran]]: Repeatable. Collect beads from the Risen Druids.
-* [[Hadden's Supplies]]: Take the supplies that Goodsoil no longer needs to [[Ripper's Keep]] and bring back the receipt.
+* [[Hadden's Supplies]]: Take the supplies that were meant for Goodsoil to [[Ripper's Keep]] and bring back the receipt.
 * [[The Revival Plains Ritual]]: Bring four items to the brazier.
 * [[A Fernallan Rune]]: Repeatable. Makes the rune for the Plane of the Willow.
 {{Quest areas|article=section}}

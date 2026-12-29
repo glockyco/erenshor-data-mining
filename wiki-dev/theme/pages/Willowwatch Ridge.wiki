@@ -17,7 +17,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The spiders and wolves around the village are level 1 and 2, but now and then a level 4 skeleton is among them. In the caves, you meet ogres and snakelike Nagalok of level 3 to 5. The bandits and Oreads are level 6 and 7.</p>
+<p>The spiders and wolves around the village are level 1 and 2, but a level 4 skeleton can spawn among them. The ogres and snakelike Nagalok in the caves are level 3 to 5. The bandits and Oreads are level 6 and 7.</p>
 <p>The village has a bank, a [[Death#Wishing wells|wishing well]] and vendors for spells, gear and [[Auras|auras]]. From about level 6, you can go through [[The Bonepits]] to [[Hidden Hills]] and on to [[Port Azure]].</p>
 {{Said|1=There's a teleport rune for there that you can get in Willowwatch|2=[[Simulated Players|SimPlayers]] about Hidden Hills}}
 </div>
@@ -30,22 +30,22 @@ Many people have fled to the ridge from their homes, and the village can't take 
 {{Said|1=Their dream of adventure and fortune has turned to a nightmare of uncertainty.|2=[[Gus Highrest]]}}}}
 <h2 id="Shrine">The shrine without a willow</h2>
 {{Lead|image=Erenshor Willowwatch - Sylvan Giant Runt.jpg|alt=A small giant in a ring of stone arches|text=
-Legend has it that Fernalla's followers planted a willow here after she was gone, in soil from under another willow. It never grew. [[Cagnus Marlsen]] in the village thinks that the soil is still good, but a [[Sylvan Giant Runt]] has moved in. If you [[Willow Soil (Quest)|bring Cagnus the soil]], you get a {{ItemLink|Rune of The Hills}}, which takes you to Hidden Hills.
+Legend has it that Fernalla's followers planted a willow here after she was gone, in soil from under another willow. It never grew. [[Cagnus Marlsen]] in the village thinks that the soil is still good, but a [[Sylvan Giant Runt]] now lives at the shrine. If you [[Willow Soil (Quest)|bring Cagnus the soil]], you get a {{ItemLink|Rune of The Hills}}, which takes you to Hidden Hills.
 {{Said|1=That tiny giant decided he was gonna live there though. Can't get close to 'im.|2=[[Cagnus Marlsen]]}}}}
 <h2 id="Watcher">The Watcher on the hill</h2>
 {{Lead|image=Erenshor Willowwatch - The Watcher.jpg|alt=The ghostly Watcher among glowing ruins|text=
 The [[Watcher]] stands on top of the central hill and looks out at Fernalla's willow. She wants [[Willow Seeds|a seed from each of five willows]] in five different zones. For most players, that takes until [[Ripper's Keep]].
 
-On the next hill to the west, [[Autmis the Lost]] stands among [[Corrupted Oread|corrupted Oreads]].
+[[Autmis the Lost]] is on the next hill to the west with a group of [[Corrupted Oread|corrupted Oreads]].
 {{Said|1=OMG I know it's so hidden on that Hill in Willowwatch!|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Ogres">The cave of the ogres</h2>
 {{Lead|image=Erenshor Willowwatch - Battlefist.jpg|alt=An ogre in a cave|text=
-[[Battlefist]] and his ogres live in the cave on the way to [[Underspine Hollow]]. He sometimes has the {{ItemLink|Spidersmasher}}, which the ogres use to keep the spiders away.}}
+[[Battlefist]] and his ogres are in the cave on the way to [[Underspine Hollow]]. He sometimes drops the {{ItemLink|Spidersmasher}}, which the ogres use to keep the spiders away.}}
 <h2 id="Guards">Above the Bonepits</h2>
 {{Lead|image=Erenshor Willowwatch - William and Roan.jpg|alt=William and Roan under a striped canopy|text=
-[[William Cardigo]] and [[Roan Glosing]] watch the way to [[The Bonepits]] from a cliff. William has heard of a giant demon down there that glows red, and he [[Clearing the Bonepits|rewards you]] if you bring him proof that you killed it.
+[[William Cardigo]] and [[Roan Glosing]] watch the way to [[The Bonepits]] from a cliff. William wants you to kill the giant red demon down there, [[An Apparition of Sivakaya]]. He [[Clearing the Bonepits|rewards you]] if you bring him proof that you killed it.
 
-[[Wiggleribs]] stands at the entrance below. [[Blunga]] lives with the young Nagalok in the southeastern cave, and [[Priel Lieutenant Laflin]] is sometimes at the bandits' tents in the south.
+[[Wiggleribs]] is at the entrance below. [[Blunga]] is in the southeastern cave with the young Nagalok, and [[Priel Lieutenant Laflin]] can spawn at the bandits' tents in the south.
 {{Said|1=Those undead just keep pouring out of that place.|2=[[William Cardigo]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Willow Soil (Quest)|Willow Soil]]: Get the soil from the shrine for Cagnus. The rune is the reward.

@@ -18,7 +18,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The spiders and wolves on the road are level 1 to 4, but the skeletons are level 8. The crocodiles, giants and soldiers on the coast are level 8 to 12. A few soldiers also stand in the northeast, above the beach.</p>
+<p>The spiders and wolves on the road are level 1 to 4, but the skeletons are level 8. The crocodiles, giants and soldiers on the coast are level 8 to 12. A few soldiers are also in the northeast, above the beach. The bosses have a [[Respawns#Rare enemies|placeholder]] and aren't always up.</p>
 <p>The [[Death#Wishing wells|wishing well]] is at Saya's shop, halfway down to the beach. The dungeon [[Old Krakengard]] is in the west.</p>
 {{Said|1=Those guys are good xp at level 9-10. Some nice loot too.|2=[[Simulated Players|SimPlayers]] about the giants}}
 </div>
@@ -31,18 +31,18 @@ __NOTOC__
 {{Said|1=They're not the most pleasant bunch, probably won't welcome you if you pop around.|2=[[Saya Seawatcher]]}}}}
 <h2 id="Beach">The beach</h2>
 {{Lead|image=Erenshor Vitheo - The beach.jpg|alt=Crocodiles on a white beach below dark rocks|text=
-You can see the biggest crocodile from far away. It's [[Old Brackey]], who is here most of the time.}}
+The biggest crocodile on the beach is [[Old Brackey]], who is level 12.}}
 <h2 id="Ruins">The ruins of the giants</h2>
 {{Lead|image=Erenshor Vitheo - The Lost Sea Giant King.jpg|alt=A blue ghostly giant among broken stones|text=
-The blue ghosts among the broken walls were [[A Lost Sea Giant|sea giants]]. Their [[The Lost Sea Giant King|king]] is often with them.
+The [[A Lost Sea Giant|Lost Sea Giants]] in the ruins are blue ghosts that also attack the Molorai. [[The Lost Sea Giant King]] is with them.
 {{Said|1=I farmed those giants forever in Vitheo's Watch.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Camp">The camp of the militia</h2>
 {{Lead|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=
-About a year ago, [[Eldoth Molorai]] came to [[Port Azure]] with a shipload of men. They settled in [[Old Krakengard]], and their tents stand outside its gate. Sometimes, [[Sagan Ilth]] is here in place of one of the soldiers.
+About a year ago, [[Eldoth Molorai]] came to [[Port Azure]] with a shipload of men. They settled in [[Old Krakengard]], and their tents stand outside its gate. The boss of the camp is [[Sagan Ilth]], but he's a rare spawn.
 {{Said|1=They cause trouble here and there. Old Eldoth is involved in a lot more than meets the eye, I suspect.|2=[[Benny Bommby]]}}}}
 <h2 id="Yarren_Mathers">The man on the beach at night</h2>
 {{Lead|image=Erenshor Vitheo - Yarren by the tent 5.jpg|alt=Yarren beside a blue tent at dawn|text=
-[[Yarren Mathers]] spends his nights at a tent near the fort, because he's looking for Eldoth. He comes between 11 PM and 4 AM game time and leaves at 7 AM.
+[[Yarren Mathers]] is looking for Eldoth. He only spawns at night, by a tent near the fort, between 11 PM and 4 AM game time. At 7 AM, he despawns.
 {{Said|1=Have you seen him? It's imperative that I know where he is.|2=[[Yarren Mathers]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Aetheria for Saya Seawatcher]]: Bring Saya an Aetheria, which the ghosts in the ruins rarely drop. She trades with you only once.

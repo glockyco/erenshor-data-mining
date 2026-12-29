@@ -6,7 +6,7 @@ __NOTOC__
 |scene=Elderstone
 |alt=The mushroom cavern of the Slumbering Queen
 |summary='''The Elderstone Mines''' are a dungeon between [[Blacksalt Strand]] and [[Rottenfoot]]. The miners broke through a wall into the caves of the deeplings.
-|context=A treasure hunter sneaked through the caves after that. His journal says that he didn't find what he was looking for.
+|context=A treasure hunter searched the caves after that. He found nothing and went on to [[Rockshade Hold]].
 |quote=The miners have cracked into something magnificent and terrifying, and slinking through the caverns was no easy feat.
 |speaker={{ItemLink|Pg. 5: Faded Entry}}
 |map=Mine map
@@ -18,30 +18,30 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The enemies are level 17 to 19 and the bosses up to level 21. If you come from Blacksalt Strand, you meet the deeplings first. If you come from Rottenfoot, you start in the cavern of the Slumbering Queen and her spiders.</p>
+<p>The enemies are level 17 to 19 and the bosses up to level 21. From Blacksalt Strand, you get to the deeplings first. From Rottenfoot, you start in the cavern of the Slumbering Queen and her spiders.</p>
 <p>You can [[Fishing|fish]] in the big lake in the east. There is no wishing well in the mines. The nearest one is on [[Death#Wishing wells|Blacksalt Strand]].</p>
 {{Said|1=Around 18-19 I think Elderstone is great|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
 <h2 id="Miners">The miners who got out</h2>
 {{Lead|image=Erenshor Elderstone - The miners.jpg|alt=Four miners by a table with a torch|text=
-A few miners sit in a side room near the entrance from Blacksalt Strand, still in shock. Two more wait by the rails for the order to blow up the mine. [[Serra Stiles]] left her {{Keyword|shovel}} down there, and a slime took it. She'd like to [[Serra Stiles Shovel|have it back]].
+A few miners sit in a side room near the entrance from Blacksalt Strand, still in shock. Two more wait by the rails for the order to blow up the mine. [[Serra Stiles]] lost her {{Keyword|shovel}} to a slime and asks you to [[Serra Stiles Shovel|get it back]].
 {{Said|1=If I see them come through there, I'm running! They're so scary!|2=[[Miner Murphy]]}}}}
 <h2 id="Deeplings">The caves of the deeplings</h2>
 {{Lead|image=Erenshor Elderstone - A Deepling Orator.jpg|alt=A blue snake man in front of orange crystals|text=
-Behind the broken wall live the deeplings, who look like snakes with arms. [[A Deepling Orator]] is in the tunnel between the lake and Ravager.}}
+The deeplings behind the broken wall look like snakes with arms. Their boss, [[A Deepling Orator]], is in the tunnel between the lake and Ravager.}}
 <h2 id="Lake">The lake and the slimes</h2>
 {{Lead|image=Erenshor Elderstone - Gloopa.jpg|alt=A giant green slime with one eye|text=
-Most of the slimes live by the lake, and some are in the tunnels of the deeplings. The biggest, [[Gloopa]], has the cave behind the lake. Kill the others there first, because Gloopa splits in two when you kill it, and so does each half.}}
+Most of the slimes are around the lake and in the cave behind it. The biggest one, [[Gloopa]], is at the end of that cave. Clear the cave before you pull Gloopa, because it splits in two when it dies, and so does each half.}}
 <h2 id="Ravager">Ravager</h2>
 {{Lead|image=Erenshor Elderstone - Ravager.jpg|alt=A giant covered in mushrooms|text=
-A fungus grows on some of the brutes here. [[Ravager, The First Infected|Ravager]] in the dead end in the southwest was the first, and he's covered in mushrooms. When you read in the chat that he prepares a powerful attack, you have 5 seconds to step away from him.}}
+Some of the brutes here are infected with a fungus. [[Ravager, The First Infected|Ravager]] was the first. He's in the dead end in the southwest, covered in mushrooms. When the chat says that he prepares a powerful attack, you have 5 seconds to get out of range.}}
 <h2 id="Queen">The Slumbering Queen</h2>
 {{Lead|image=Erenshor Elderstone - Slumbering Queen.jpg|alt=A huge spider on a hill with a yellow crystal|text=
-The [[Slumbering Queen]] sleeps on a hill in the mushroom cavern near Rottenfoot. She leaves you alone until you attack her, but the drones around her don't. Kill them first, because they also join her fight. If you come from the mines, you have to get past [[A Fungal Sentinel]].}}
+The [[Slumbering Queen]] is on a hill in the mushroom cavern near Rottenfoot. She doesn't aggro on her own, so clear the spiders in the room before you pull her. Any that are left will add. If you come from the deeplings, you get to [[A Fungal Sentinel]] first.}}
 <h2 id="Quests">Quests</h2>
 * [[Serra Stiles Shovel]]: Get the {{ItemLink|Worn Shovel}} back from the goops and magmites in the mines.
-* [[The Lost Soul]]: Ravager always has one of the treasure hunter's seven pages.
+* [[The Lost Soul]]: Ravager always drops one of the treasure hunter's seven pages.
 * [[The Duskenlight Ritual (Quest)|The Duskenlight Ritual]]: You need an {{ItemLink|Elderstone Shard}} and {{ItemLink|Ancient Coal}} from here.
 * [[The Revival Plains Ritual]]: You need {{ItemLink|Ancient Coal}} here too.
 {{Quest areas|article=section}}

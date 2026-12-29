@@ -18,25 +18,26 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>Most of the ogres are level 8 to 14, and the bosses are level 15. The weakest are near the entrance from Fernalla's Revival Plains.</p>
+<p>Most of the ogres are level 8 to 14, and the bosses are level 15. The weakest ogres are near the entrance from Fernalla's Revival Plains.</p>
+<p>Except for Druo, the bosses have a [[Respawns#Rare enemies|placeholder]]. If you only find a regular ogre in their spot, kill it and wait for the respawn.</p>
 <p>The nearest [[Death#Wishing wells|wishing well]] is in the village on Willowwatch Ridge.</p>
 {{Said|1=Underspine is great but man those things are tanky at first.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
 <h2 id="Ughl">The northern path</h2>
 {{Lead|image=Erenshor Underspine - Ughl of the Skies.jpg|alt=Ughl of the Skies in front of a blue rock wall|text=
-Both entrances are in the east, and the one from Fernalla's Revival Plains is farther north. [[Ughl of the Skies]] is in a dead end off the northern path. Like most of the leaders here, he isn't always at home. If a regular ogre stands in his place, kill it and wait for the next [[Respawns#Rare enemies|respawn]].
+The entrance from Fernalla's Revival Plains is north of the one from Willowwatch Ridge. [[Ughl of the Skies]] is in a dead end off the northern path.
 {{Said|1=They're over to the west just there by the ruins, whole cave full of 'em!|2=[[Azure Guard]] in Fernalla's Revival Plains}}}}
 <h2 id="South">The southern paths</h2>
 {{Lead|image=Erenshor Underspine - Rosle of the Spirits.jpg|alt=Rosle of the Spirits|text=
-[[Obba of the Warkind]] is at the end of the path to the southeast. [[Rosle of the Spirits]] and [[Agsha of the Soil]] are farther west. There's a wall between the two, so take the way around through the south.}}
+[[Obba of the Warkind]] is at the end of the path to the southeast. [[Rosle of the Spirits]] and [[Agsha of the Soil]] are farther west, with a wall between them. To get from one to the other, go around through the south.}}
 <h2 id="Druo">Across the bridge</h2>
 {{Lead|image=Erenshor Underspine - Druo the Reborn.jpg|alt=Druo the Reborn|text=
-In the west, a bridge takes you across a large open cave to [[Druo the Reborn]]. He is always here, and so are his [[A Grassland Ogre Plaguebringer|Plaguebringers]].
+Cross the bridge in the west to reach [[Druo the Reborn]] and his [[A Grassland Ogre Plaguebringer|Plaguebringers]].
 {{Said|1=I unearthed nothing except maddening babbling and ill-located latrines.|2={{ItemLink|Pg. 3: Faded Entry}}}}}}
 <h2 id="Quests">Quests</h2>
 * [[Ogre Spice for Valrae]]: [[Valrae Cleary]] in [[Faerie's Brake]] wants four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}}.
-* [[The Lost Soul]]: Druo always has one of the treasure hunter's seven pages.
+* [[The Lost Soul]]: Druo always drops one of the treasure hunter's seven pages.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">
