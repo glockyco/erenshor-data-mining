@@ -1,5 +1,5 @@
 {{Page links|Respawn times|Rare enemies|Night|back=Enemies}}
-{{Lead|image=Erenshor Bonepits - Skeleton guards.jpg|alt=Skeletons guard a path in the Bone Pits|text=
+{{Lead|image=Erenshor Vitheo - Croc on the beach.jpg|alt=A crocodile on the beach of Vitheo's Watch|text=
 Enemies come back some time after you kill them, usually at the same place. Some appear only now and then, and a few only at night.}}
 == <span id="Respawn timers"></span>Respawn times ==
 Most enemies are back 6 to 9 minutes after you kill them, and some bosses need an hour. You find the time on the page of each enemy.
