@@ -6,7 +6,7 @@ __NOTOC__
 |scene=Vitheo
 |alt=A crocodile on the white beach
 |summary='''Vitheo's Watch''' is a coastal zone south of [[Faerie's Brake]]. On the way down from the cliffs, you pass Urland Garry's cabin, Saya Seawatcher's shop and a [[Death#Wishing wells|wishing well]]. The beach below is full of crocodiles.
-|context=Hostile sea giant ghosts are in the ruins to the east. In the west, the Molorai Militia is camped outside the dungeon [[Old Krakengard]] and attacks you too.
+|context=The ghosts of sea giants in the ruins to the east attack you, and so does the Molorai Militia. It has its camp in the west, outside the dungeon [[Old Krakengard]], and a few soldiers in the northeast.
 |quote=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!
 |speaker=[[Urland Garry]]
 |map=Coast map

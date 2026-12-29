@@ -39,6 +39,11 @@ do = "light"
 hour = 11
 sun_angle = 25
 
+# The name of the zone stays on the screen for a while after the arrival.
+[[step]]
+do = "wait"
+seconds = 15
+
 [[step]]
 do = "stand"
 who = "Prestigio Valusha"

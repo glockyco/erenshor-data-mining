@@ -1,5 +1,5 @@
 {{Page links|back=Player Guide|Choose an enemy|Attack|Aggro|Rest|Run away|More about combat}}
-{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' in Erenshor works much like in EverQuest. The game is made for a full party, which is you and four [[Simulated Players|SimPlayers]]. The tank keeps the enemy busy, the healer keeps the tank alive and everyone else deals damage. Between fights, the party rests to get its mana back.}}
+{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' in Erenshor works much like in EverQuest. The game is made for a full party, which is you and four [[Simulated Players|SimPlayers]], including a tank and a healer. Between fights, you rest until everyone has mana again.}}
 
 == Choose an enemy ==
 {{Step|image=Combat green ring.png|alt=A green ring around a spider|text=
@@ -28,42 +28,42 @@ The answer appears in the chat, together with how hard the fight would be. A fri
 
 == Attack ==
 {{Step|image=Combat hotbar.png|alt=The hotbar at the bottom of the screen, marked, and a skeleton as the target|text=
-Press <code>Q</code> to turn auto attack on or off, and the number keys to use the spells and skills on your hotbar. Bows and wands auto attack from a distance. Auto attack pauses while you cast, unless you have the skill {{AbilityLink|Multifocus}}, and turns off when the target dies or you sit down.
+Press <code>Q</code> to turn auto attack on or off, and the number keys to use the spells and skills on your hotbar. Bows and wands auto attack from a distance. You don't auto attack while you cast, unless you have the skill {{AbilityLink|Multifocus}}. Press <code>Q</code> again after your target dies, or after you sit down or swim.
 
 Damage spells have a range of 30 meters. Most spells are [[#Interrupted spells|interrupted]] if you move or jump during the cast.}}
 
 == Aggro ==
 {{Step|image=Combat target window.png|alt=The target window says that Old Brackey is targeting the tank|text=
-Enemies attack whoever has the most [[#Threat|threat]], and that player has aggro. You build threat mostly by dealing damage. The target window at the top of the screen shows who the enemy is attacking.
+If an enemy attacks you, you have aggro. Enemies attack whoever has the most [[#Threat|threat]], and you get threat mostly by dealing damage. The target window at the top of the screen shows who the enemy is attacking.
 
 The tank should have aggro. This is usually a [[Paladin]] or [[Reaver]] with a lot of armor and health. If you pull aggro off the tank, stop attacking for a moment until the tank has it back.}}
 
 == Rest ==
 To get health and mana back, turn off auto attack and stop casting. After 8 seconds, the chat says "You settle into a meditative state", and you regenerate 50 times as fast as in combat. This also works while your party is still fighting, as long as nothing attacks you.
 
-If you sit down with <code>X</code>, you get about half that rate without the 8-second wait. Reavers regenerate no health while they are in a [[Reaver#Choose a stance|stance]].
+If you sit down with <code>X</code>, you get about half that rate without the 8-second wait. As a Reaver, leave your [[Reaver#Choose a stance|stance]] first, or you get no health back.
 
 == Run away ==
 {{Step|image=Combat flee.png|alt=The Group Commands with Flee! marked|text=
 Most enemies chase you across the whole zone, so you need to reach a zone line to get rid of them. The [https://erenshor.compendiums.org/map interactive map] shows every zone line. Click '''Flee!''' under Group Commands to send your SimPlayers to one, and '''Follow''' to call them back to you.
 
-If you [[Death|die]], you keep all items and gold and respawn at the last [[Death#Wishing wells|wishing well]] you used. You only lose experience if [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]] is turned on.}}
+If you die but one of your SimPlayers survives, you get back up once the fight is over and they are next to you. If your whole party dies, you all respawn at the last [[Death#Wishing wells|wishing well]] you used. You keep your items and gold. For more, see [[Death]].}}
 
 == More about combat ==
 
 === Interrupted spells ===
-Stuns interrupt your spells, just like moving and jumping. The following spells can be cast while you move:
+You also lose a cast when you're stunned. You can move while you cast these:
 * All Bard songs
 * The Paladin's taunts, such as {{AbilityLink|Lunar Madness}}
 * The Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}
-Stuns and skills like {{AbilityLink|Kick}} interrupt the spells of enemies.
+To stop an enemy's cast, use a stun or a skill like {{AbilityLink|Kick}}.
 
 === Effects on your gear ===
-Many items have a proc, an effect that goes off by chance. A weapon with "6% chance on ATTACK" has a 6% chance to trigger its effect each time you hit.
+Many items have a proc, an effect that goes off by chance. The chance is on the item, for example "6% chance on ATTACK".
 {| class="wikitable"
 ! Text on the item !! Trigger
 |-
-| Chance on ATTACK || Hits with this weapon. In melee, Dexterity raises the chance
+| Chance on ATTACK || Attacks with this weapon. In melee, Dexterity raises the chance
 |-
 | Chance on BASH || {{AbilityLink|Shield Bash}} with this shield, and some blocks
 |-
@@ -92,13 +92,13 @@ Enemies above your level deal extra melee damage for each level they have over y
 |}
 
 === Enemies that turn back ===
-Some bosses return to their spot if you pull them too far away. All enemies turn back if they can't reach you. They heal fast on the way.
+Don't pull bosses too far. Some of them, and a few other enemies, go back to their spot and heal fast on the way. Any enemy does the same if it can't reach you.
 
 === Enemies that flee ===
 Enemies run away below 12% health if they have no allies nearby. Undead and most bosses never do. You can turn this off for all enemies in the [[Server Admin Panel]].
 
 === Threat ===
-You build threat with damage and harmful spells. Healing causes none. How much you build for the same damage depends on your class:
+You get threat for damage and harmful spells, but not for healing. For the same damage, some classes get more than others:
 {| class="wikitable"
 ! Class !! Threat
 |-
@@ -110,5 +110,5 @@ You build threat with damage and harmful spells. Healing causes none. How much y
 |-
 | [[Stormcaller]], [[Windblade]] || 80%
 |}
-Reavers build 15 times as much threat in {{AbilityLink|Stance: Taunting}} and {{AbilityLink|Stance: Hateful}}.
+Reavers get 15 times as much threat in {{AbilityLink|Stance: Taunting}} and {{AbilityLink|Stance: Hateful}}.
 <div class="er-next">'''See also:''' [[Stats]], [[Respawns]], [[Loot]], [[Simulated Players]], [[Haste]], [[Resonance]]</div>

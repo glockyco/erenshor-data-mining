@@ -14,7 +14,7 @@
 "Mods Lunaris switch.png" = "Lunaris: its window, opened with the sun, with one mod selected. Mark the mod's switch."
 
 # The login screen, which a recipe can't reach because it starts with a character. Start the capture copy,
-# confirm the welcome screen, click Server Admin and photograph the part from the panel to the login buttons.
+# confirm the welcome screen, click Server Admin and photograph only the panel.
 "Server Admin options.png" = "The game: the login screen with the Server Admin Panel open and untouched settings."
 
 "A Brackish Croc Whelp screenshot.png" = "Uploaded by the wiki editor Biridian."
@@ -122,3 +122,20 @@
 "Sivakrux icon.png" = "The icon of the item."
 "Torn Treasure Map (Top Right) icon.png" = "The icon of the item."
 "Vithean Arena Fee (2) icon.png" = "The icon of the item."
+
+# The zone maps of the wishing wells, drawn from the tiles of the interactive map: wiki-dev/well_maps.py.
+"Wishing well Wickliff map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Willowwatch Ridge map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Hidden Hills map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Port Azure map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Vitheo's Watch map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Restful Valley map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Duskenlight Coast map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Blacksalt Strand map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Silkengrass map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Jason Garlorn map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Wardhaven map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Ripper's Keep map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Soluna's Landing map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Azynthi's Garden map.jpg" = "Drawn by wiki-dev/well_maps.py."
+"Wishing well Bellwain Island map.jpg" = "Drawn by wiki-dev/well_maps.py."

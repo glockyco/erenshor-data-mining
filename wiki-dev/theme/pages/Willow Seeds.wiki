@@ -30,7 +30,7 @@
 {{Quest step
 |subject=item:gen - willow seed dusken
 |title=4. Find the Duskenlight Willow Seed
-|text=This one is easy to miss. On [[The Duskenlight Coast]], follow the road north past the giant willow and go left around the hill. Climb the small green hill and follow it around behind the larger one, where you'll find the seed on a ledge above the sea.
+|text=On [[The Duskenlight Coast]], follow the road north past the giant willow and go left around the hill. Climb the small green hill and follow it around behind the larger one, where you'll find the seed on a ledge above the sea.
 
 [[File:Willow seed Duskenlight.png|520px|alt=The place of the Duskenlight Willow Seed]]
 }}
@@ -44,7 +44,7 @@
 {{Quest step
 |subject=character:watcher
 |title=6. Give the seeds to the Watcher
-|text=Bring all five seeds to the [[Watcher]] on top of the central hill of [[Willowwatch Ridge]] ({{Coords|character:watcher}}). You get the {{ItemLink|Watcher's Lens}} for them. While you wear it in a cosmetic slot, Sivakayan Spectres can appear when you enter a zone. You need them for {{QuestLink|Sivakayans in Port Azure}}.
+|text=Bring all five seeds to the [[Watcher]] on top of the central hill of [[Willowwatch Ridge]] ({{Coords|character:watcher}}). You get the {{ItemLink|Watcher's Lens}} for them. While you wear it in a Misc slot, there's a 10% chance that a Sivakayan Spectre appears when you enter a zone, but never in Port Azure or in the zones around Stowaway's Step. You need them for {{QuestLink|Sivakayans in Port Azure}}.
 |dialogue=turnin
 }}
 
@@ -52,4 +52,4 @@
 {{Quest chain}}
 
 ==Notes==
-* The quest is not in your quest log before the hand-in.
+* You won't see this quest in your log before you hand in the seeds.

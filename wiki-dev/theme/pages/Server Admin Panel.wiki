@@ -1,6 +1,6 @@
 {{Page links|Options|Presets|More SimPlayers|Start over|back=Player Guide}}
-{{Lead|image=Server Admin options.png|alt=The Server Admin Panel beside the Login and Server Admin buttons|text=
-The '''Server Admin Panel''' has the difficulty settings of the game. Click '''Server Admin''' below '''Login''' on the login screen to open it. The settings affect all of your characters and can be changed at any time.}}
+{{Lead|whole=yes|image=Server Admin options.png|alt=The Server Admin Panel with all options and sliders|text=
+In the '''Server Admin Panel''', you can make the game easier or harder and turn on the minimap. Click '''Server Admin''' below '''Login''' on the login screen to open it. The settings count for all your characters. You can change them as often as you like, but only on the login screen.}}
 == Options ==
 {| class="wikitable"
 ! Option !! What it does
@@ -11,15 +11,15 @@ The '''Server Admin Panel''' has the difficulty settings of the game. Click '''S
 |-
 | Show Target Level || Shows the exact level of your target beside its name
 |-
-| <span id="XP Penalty On Death"></span>XP Penalty on Death || When you [[Death|die]], you lose experience worth a third of a full level. You never lose a level or an [[Ascension Skills|ascension point]]
+| <span id="XP Penalty On Death"></span>XP Penalty on Death || When your whole party [[Death|dies]], you lose experience worth a third of a full level. You can't lose a level or an [[Ascension Skills|ascension point]]
 |-
-| GMs will Jail Player || You can go to [[Prison|jail]] if you keep insulting SimPlayers or keep attacking enemies from places where they can't reach you
+| GMs will Jail Player || You go to [[Prison|jail]] if you keep insulting SimPlayers, or if you keep attacking enemies from places where they can't reach you (except in Stowaway's Step and the Island Tomb)
 |-
 | Weak MOBs Run Away || Enemies without allies nearby run away when they have less than 12% health. Undead and most bosses never do
 |-
 | Raid any zone || You can form a [[Raids|raid]] anywhere and take it to every zone. Some fights may not work correctly
 |}
-The sliders are multipliers with a default of 1, except for Server Population, which is a number of SimPlayers.
+All sliders except Server Population start at 1. At 2, the value doubles, for example the health of enemies.
 {| class="wikitable"
 ! Slider !! From !! To !! What it changes
 |-
@@ -35,11 +35,11 @@ The sliders are multipliers with a default of 1, except for Server Population, w
 |-
 | Respawn Time Length || 0.25 || 20 || Time until enemies [[Respawns|come back]]. At 0.5, they need half as long
 |-
-| Server Population || 1 || 249 || Number of [[#More SimPlayers|SimPlayers]] in your world. A new game has 150, although the panel shows 178 until you move the slider
+| Server Population || 1 || 249 || Number of [[#More SimPlayers|SimPlayers]] in your world. The default is 150
 |}
 
 == Presets ==
-The four buttons at the top set all options at once, except for the population. '''Recommended''' has the default settings.
+Click one of the four buttons at the top to set everything except the population at once. '''Recommended''' is the default.
 {| class="wikitable"
 ! Option !! Recom&shy;mended !! Casual !! Chal&shy;lenge !! Ex&shy;tended
 |-
@@ -69,16 +69,14 @@ The four buttons at the top set all options at once, except for the population. 
 |-
 | Respawn time || 1 || 2 || 0.8 || 1
 |}
-With a high XP Modifier, you can outlevel a zone before your party has the gear for the next one. In the game, <code>/ruleset</code> shows your current settings.
+With a high XP Modifier, you level faster than your party finds gear. To see your settings in the game, type <code>/ruleset</code>.
 
 == More SimPlayers ==
-A higher '''Server Population''' adds new SimPlayers to your world. This also helps if you rarely meet a class, such as Bards in a save from before the class was added. According to the panel, a very high number can crowd the cities and early zones and slow the game down.
-
-Lowering the number takes some SimPlayers offline.
+Raise the '''Server Population''' to get new SimPlayers. You can also do this if you rarely meet a class, such as Bards in a save that is older than the class. A very high number can slow the game down. If you lower the number, some SimPlayers go offline.
 
 == Start over ==
-The '''Reset''' button on the login screen has three options, and '''none of them asks for confirmation'''. Only use them right after starting the game, before you log in.
+The '''Reset''' button on the login screen has three options. You have to tick a box for each, but then '''the reset starts with one click and doesn't ask again'''. Only use them right after starting the game, before you log in.
 * '''Reset Selected''' replaces a single SimPlayer with a new one. Only Paladins, Druids, Arcanists and Windblades are on the list.
 * '''Reset All''' replaces all SimPlayers. Your own characters stay.
-* '''Reset Server''' deletes everything, including your characters. The game keeps backups of the last 10 times you quit, which you can [[Player Guide#Save and restore|restore]].
+* '''Reset Server''' deletes everything, including your characters. If you regret it, you can [[Player Guide#Save and restore|go back]] to one of the last 10 times you quit or logged out.
 <div class="er-next">'''See also:''' [[Player Guide]], [[Death]], [[Simulated Players]], [[Commands]]</div>

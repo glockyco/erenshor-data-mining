@@ -1123,5 +1123,41 @@
       "hour": 11
     },
     "sha256": "00177960637493deb1ac41dbdbe9aef68aa6d36e4db6061ca72ece6d02c78503"
+  },
+  "Erenshor Rottenfoot - Swamp Wyrm.jpg": {
+    "scene": "Rottenfoot",
+    "landing": [
+      328.8,
+      23.55,
+      153.5
+    ],
+    "sun": true,
+    "view": {
+      "label": "W12-0",
+      "origin": [
+        340.8,
+        25.67,
+        153.5
+      ],
+      "target": [
+        328.8,
+        25.67,
+        153.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 3840,
+      "fov": 50,
+      "hour": 12,
+      "fillLight": 1.5
+    },
+    "sha256": "88c125b87591ed771676ba69dda09b720a4d58b423cd10007dbdb6b0b595fe9d",
+    "note": "The wyrm walks a loop, so it was held at the landing with the game console: scripts and NavMeshAgent off, turned to 60 degrees, SimPlayers hidden.",
+    "crop": [
+      537,
+      0,
+      3840,
+      1857
+    ]
   }
 }

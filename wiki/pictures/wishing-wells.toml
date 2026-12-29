@@ -1,0 +1,152 @@
+# The wishing wells, each from a side where players recognize the place by its buildings.
+pages = ["Death"]
+
+[[view]]
+file = "Wishing well Wickliff.jpg"
+scene = "Stowaway"
+landing = [550.44, 72.50, 422.36]
+origin = [549.22, 76.13, 426.76]
+target = [555.58, 74.13, 433.12]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Willowwatch Ridge.jpg"
+scene = "Willowwatch"
+landing = [502.69, 52.04, 447.12]
+origin = [532.19, 55.73, 445.00]
+target = [523.19, 53.73, 445.00]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Hidden Hills.jpg"
+scene = "Hidden"
+landing = [-11.23, -2.95, -28.17]
+origin = [-7.78, 1.00, -24.66]
+target = [1.22, -1.00, -24.66]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Port Azure.jpg"
+scene = "Azure"
+landing = [221.22, 26.03, 193.47]
+origin = [218.92, 29.55, 179.28]
+target = [218.92, 27.55, 188.28]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Vitheo's Watch.jpg"
+scene = "Vitheo"
+landing = [250.29, 36.67, 314.49]
+origin = [230.28, 39.87, 305.76]
+target = [236.64, 37.87, 312.12]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Restful Valley.jpg"
+scene = "FernallaField"
+landing = [1242.97, -12.35, 570.27]
+origin = [1253.06, -8.80, 574.98]
+target = [1244.06, -10.80, 574.98]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Duskenlight Coast.jpg"
+scene = "Duskenlight"
+landing = [364.21, 65.34, 343.17]
+origin = [348.43, 68.94, 338.75]
+target = [354.79, 66.94, 345.11]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Blacksalt Strand.jpg"
+scene = "SaltedStrand"
+landing = [279.74, 57.63, 181.56]
+origin = [286.62, 61.25, 192.53]
+target = [286.62, 59.25, 183.53]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Silkengrass.jpg"
+scene = "Silkengrass"
+landing = [682.43, 40.42, 182.46]
+origin = [657.65, 41.57, 185.26]
+target = [666.65, 39.57, 185.26]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Jason Garlorn.jpg"
+scene = "Silkengrass"
+landing = [275.43, 32.54, 470.51]
+origin = [294.73, 36.18, 472.67]
+target = [285.73, 34.18, 472.67]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Wardhaven.jpg"
+scene = "Loomingwood"
+landing = [347.96, 29.52, 400.01]
+origin = [363.55, 30.59, 390.79]
+target = [363.55, 28.59, 399.79]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Ripper's Keep.jpg"
+scene = "Ripper"
+landing = [570.01, 52.19, 409.88]
+origin = [584.33, 55.72, 406.46]
+target = [577.97, 53.72, 400.10]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Soluna's Landing.jpg"
+scene = "Soluna"
+landing = [251.29, 100.00, 426.77]
+origin = [262.77, 103.61, 420.21]
+target = [253.77, 101.61, 420.21]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Azynthi's Garden.jpg"
+scene = "AzynthiClear"
+landing = [798.63, 45.22, 575.27]
+origin = [800.63, 48.54, 631.42]
+target = [800.63, 46.54, 622.42]
+fov = 50
+sun = true
+hour = 11
+
+[[view]]
+file = "Wishing well Bellwain Island.jpg"
+scene = "SummerEvent"
+landing = [174.65, 11.60, 144.57]
+origin = [90.57, 1.93, 171.90]
+target = [84.21, -0.07, 165.54]
+fov = 50
+sun = true
+hour = 11

@@ -41,7 +41,7 @@ If you get stuck, [[Stowaway Registration]] and [[Kio's Papers]] show where ever
 {{Step|image=SimPlayers party.png|alt=A player and four SimPlayers stand side by side|text=Go through the gate and follow the road uphill to the village of [[Wickliff]]. Talk to the people there for quests and experience. Most enemies on the island are level 1 to 4. Right-click a shopkeeper to sell what you don't need. Some also sell [[Ability Books|new spells and skills]].
 
 From here on, always play with a full party. Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to invite four SimPlayers. Good places to start are the bandit cave near [[Treven Pines]]' shop and the [[Island Tomb]], the first dungeon. [[Simulated Players]] shows how to equip and lead them.}}
-When you die, you keep your items and gold and wake up at the last [[Wishing Well]] you used. Click a well to use it. It costs one gold.
+If your whole party [[Death|dies]], you respawn at the last [[Death#Wishing wells|wishing well]] you used, with all your items and gold. Click the well in Wickliff and confirm to use it. It costs one gold.
 
 == Reach the mainland ==
 The captain at the docks won't take you to the mainland. Look for the cultists with the rowboats instead. They take you across once you find out what happened to their missing friend.
@@ -55,13 +55,13 @@ The captain at the docks won't take you to the mainland. Look for the cultists w
 [[Whispers of Wyland]] and [[A Way To Erenshor]] show where everyone stands. From Hidden Hills, follow the road through [[Faerie's Brake]] to [[Port Azure]], the first city. For the levels of all zones, see [[Zones]]. To find a person or an enemy, use the [https://erenshor.compendiums.org/map interactive map].
 
 == Save and restore ==
-The game saves when you enter a zone and when you quit. To quit, press <code>Esc</code> and choose '''Save & Disconnect'''. If the game crashes, you lose what you did since you entered the zone.
+The game saves when you enter a zone and when you quit. To quit, press <code>Esc</code> and choose '''Save & Disconnect''' and then stand still for a few seconds. If the game crashes, you lose what you did since you entered the zone.
 
-The game keeps a save from each of the last 10 times you quit. If you lose progress, you can go back to one of them. On the login screen, open the list that says '''Load Most Recent Data''', choose a slot by its date, click '''Login''' and confirm. This replaces everything with the older save: all your characters, the SimPlayers, the guilds and the bank.
+You can go back to any of the last 10 times you quit or logged out. On the login screen, open the list that says '''Load Most Recent Data''', choose a slot by its date, click '''Login''' and confirm. This replaces everything with the older save: all your characters, the SimPlayers, the guilds and the bank.
 
-Steam Cloud keeps your saves in sync if you play on more than one computer. It has to be turned on for the game on both. Quit the game on the first one and let Steam finish uploading before you start it on the other.
+If you play on two computers, turn on Steam Cloud for the game on both. Quit the game on the first one and let Steam finish uploading before you start it on the other.
 
-You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, so the easiest way is to paste the path into the address bar of the Windows Explorer. To restore it, close the game and copy the folder back.
+You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, but you can paste the path into the address bar of Windows Explorer. To restore it, copy the folder back.
 
 == Read next ==
 <div class="er-tiles">
@@ -69,6 +69,6 @@ You can also back up your saves by hand. Close the game and copy the folder <cod
 {{Tile|image=SimPlayers invite.png|alt=The Group Builder|name=[[Simulated Players]]|text=Invite a party, give them gear and set their roles.}}
 {{Tile|image=ErenshorMap.jpg|alt=The map of Erenshor|name=[[Where to go next]]|text=Find the next place for your level.}}
 </div>
-The [[Server Admin Panel]] on the login screen has the difficulty settings and the minimap. To delete your progress and begin again, see [[Server Admin Panel#Start over|Start over]].
+You can change the difficulty and turn on the minimap in the [[Server Admin Panel]] on the login screen. You can also [[Server Admin Panel#Start over|start over]] there.
 <div class="er-next">'''See also:''' [[Controls]], [[Commands]], [[Leveling]], [[Item Quality]], [[Crafting]], [[Mods]]</div>
 [[Category:Guides]]

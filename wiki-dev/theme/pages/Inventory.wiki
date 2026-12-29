@@ -1,24 +1,24 @@
 {{Page links|When your bags are full|Make room|Bank|back=Player Guide}}
 {{Lead|image=Inventory bags.png|alt=The inventory with worn gear in the upper half and carried items in the lower half|text=
-The '''inventory''' (<code>I</code>) has your worn gear in the upper half and your bags with 30 slots in the lower half. Items such as food, ore and potions stack without a limit and only take up a single slot. Right-click an item to equip or use it. The other clicks are listed under [[Controls#Items|Controls]].}}
+Press <code>I</code> to open your '''inventory'''. The gear you're wearing is at the top, and the 30 slots of your bags are below it. Food, ore, potions and other items that stack only take up one slot, no matter how many you have. Right-click an item to equip or use it. For more clicks, see [[Controls#Items|Controls]].}}
 == When your bags are full ==
 {{Lead|image=Inventory trash slot.png|alt=The lower half of the inventory with the Trash Slot on the right|text=
-[[Loot]] that doesn't fit stays on the body for 4 minutes. If you leave the zone before that, you'll find it in a Loot Chest when you come back.
+With full bags, you can only pick up [[Loot|loot]] that stacks with something you already have. You have 4 minutes to make room before the body disappears. If you need more time, see [[Loot#Bodies and chests|Loot Chests]].
 
-Items that you fish up, buy or get from a quest go into the '''Trash Slot''' at the bottom right instead, and a red message appears in the chat. Move the item to your bags as soon as you can. The next one that lands in the Trash Slot destroys it.}}
-The Trash Slot is also how you get rid of things. An item you drop there can be taken back until you drop the next one. Some important items can't be destroyed.
+Fish, purchases and quest rewards end up in the '''Trash Slot''' at the bottom right if there's no room in your bags. You'll see a red warning in the chat. Move the item to your bags before you get another one, or it's destroyed.}}
+To destroy an item, put it into the Trash Slot. You can still take it back until you put in the next one. Some keys and quest items can't be destroyed.
 
 == Make room ==
-* [[Vendors]] buy almost everything. <code>Shift</code>-click sells an item right away. Weapons, armor, charms and auras bring in more gold at the [[Auction House]].
-* Items you want to keep can go into the [[#Bank|bank]].
-* Any item that doesn't stack can go into the five Misc slots on the [[Cosmetic Items|Cosmetic]] tab.
-* From around level 16, the {{ItemLink|Box of Portals}} gets you to [[Port Azure]] and [[Teleportation#Get back to town|back to where you were]], so you can sell in the middle of a dungeon run.
+* Sell to a [[Vendors|vendor]]. With the vendor's window open, <code>Shift</code>-click an item in your bags to sell it, or one of a stack.
+* Sell weapons, armor, charms and auras at the [[Auction House]], where you get more gold for them.
+* Store what you want to keep in the [[#Bank|bank]], or use the five Misc slots on the [[Cosmetic Items|Cosmetic]] tab as extra bag slots for items that don't stack.
+* Get the {{ItemLink|Box of Portals}} at around level 16. It takes you to [[Port Azure]] and [[Teleportation#Get back to town|back again]], even from the middle of a dungeon.
 
 == Bank ==
 {{Lead|image=Inventory bank.png|alt=The bank window beside the inventory|text=
-All your characters share one '''bank''' with 98 tabs of 32 slots each, and can use it to pass gear to each other.
+Right-click a banker to open the '''bank'''. It closes when you walk away. There are 98 tabs with 32 slots each. All your characters share the bank, so you can use it to pass gear between them.
 
-Click a banker to open it. The bank closes when you walk away. <code>Shift</code>-click moves an item in or out, with stacks going 10 at a time. '''Auto Stack''' stores everything from your bags that already has a stack on the open tab.}}
+While the bank is open, <code>Shift</code>-click an item to move it in or out. From a stack, you move 10 at a time. Click '''Auto Stack''' to store everything that already has a stack on the open tab.}}
 {| class="wikitable"
 ! Zone !! Banker
 |-
@@ -30,6 +30,6 @@ Click a banker to open it. The bank closes when you walk away. <code>Shift</code
 |-
 | [[Ripper's Keep]] || [[Comstock Retalio]]
 |}
-{{ItemLink|A Magical Bag}} (950,000 gold) opens the bank anywhere, and an {{ItemLink|Ethereal Vault}} does the same once. For your [[Reliquary Hall]], you can get a {{ItemLink|Wood Bank Set}} or {{ItemLink|Stone Bank Set}}.
+You can also open the bank anywhere with {{ItemLink|A Magical Bag}} (950,000 gold), or once with an {{ItemLink|Ethereal Vault}}. For your [[Reliquary Hall]], you can get a {{ItemLink|Wood Bank Set}} or {{ItemLink|Stone Bank Set}}.
 
 <div class="er-next">'''See also:''' [[Cosmetic Items]], [[Vendors]], [[Controls]]</div>

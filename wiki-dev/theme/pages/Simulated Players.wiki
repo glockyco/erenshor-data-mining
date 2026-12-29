@@ -3,36 +3,36 @@
 == Invite them ==
 {{Step|image=SimPlayers invite.png|alt=The Group Builder with a list of Druids and the Invite button marked|text=Click the handshake [[File:Group Builder icon.png|26px|link=|alt=]] at the top of the screen to open the Group Builder. Choose a class, click a name and then '''Invite'''. The SimPlayer travels to you and joins your party.
 
-The number next to each name is their level. SimPlayers with a red name are more than 3 levels above you and won't join.}}
+The number next to each name in the Group Builder is their level. You can't invite SimPlayers with a red name, because they are more than 3 levels above you.}}
 == Give them gear ==
-{{Step|image=SimPlayers gear.png|alt=The trade window with a dagger for a SimPlayer and Give Items marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you. In the window that opens, click '''Give Items'''. They put it on right away and keep it. Items they can't use come back to you.
+{{Step|image=SimPlayers gear.png|alt=The trade window with a dagger for a SimPlayer and Give Items marked|text=Open your inventory with <code>I</code> and click an item to pick it up. Then click a SimPlayer next to you. In the window that opens, click '''Give Items'''. You can't take gear back, but you get items back that they can't use.
 
-To change what they wear, right-click them and click a slot. Then choose one of their items and click '''Equip Item'''.
+To change what they wear, right-click their name in the party window and click a slot. Then choose one of their items and click '''Equip Item'''.
 
-SimPlayers also find gear while they're away from you, and may wear it instead of yours. To stop that, open the '''Loadouts''' tab at the top of the window and tick '''No auto-upgrades for gear'''.}}
+SimPlayers may swap your gear for something they found while they were away from you. If you don't want that, tick '''No auto-upgrades for gear''' on the '''Loadouts''' tab at the top of the window.}}
 == Give them roles ==
 {{Step|image=SimPlayers roles.png|alt=The Assign Roles window with one row for each role and a diamond for each party member|text=A good party has a [[Combat#Aggro|tank]] (Paladin or Reaver), a healer (Druid), an Arcanist for crowd control (CC) and two damage dealers. You are one of the five.
 
-When you have a party, the Group Commands window appears. Click '''Roles''' there. To give someone a [[#Roles|role]], click the diamond under their name in the row of that role. The game sets the roles again when someone joins or leaves, so check them then.}}
+Click '''Roles''' in the Group Commands window, which appears once you have a party. To give someone a [[#Roles|role]], click the diamond under their name in the row of that role. Check the roles whenever someone joins or leaves, because the game sets them again.}}
 == Fight together ==
-{{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The member with the Puller role brings it to the party. '''Auto Pull''' brings one enemy after another until you click it again.
+{{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The SimPlayer with the Puller role brings it to the party. If you have that role yourself, give it to a SimPlayer first. '''Auto Pull''' brings one enemy after another until you click it again.
 
-'''Follow''' calls everyone back from a fight. It also stops Auto Pull.
+Click '''Follow''' to call everyone back from a fight. Follow, Guard and Flee! all stop Auto Pull.
 
 If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also give [[Commands#Your party|orders in the chat]].}}
 == More about SimPlayers ==
 === Who comes when you invite them ===
-White names are within 3 levels of you, and grey names are more than 3 levels below. Both accept, even if they are in another party. Nobody can join you on Bellwain Island or in the Prison.
+In the Group Builder, SimPlayers within 3 levels of you have a white name, and those further below you a grey one. You can invite all of them, even if they are in another party. Only the members of the guild Friend's Club always decline. Nobody can join you on Bellwain Island or in the Prison.
 
-In [[Port Azure]], your party spreads out and won't attack or pull until you click '''Follow''' or '''Guard'''.
+When you enter [[Port Azure]], your party spreads out. Click '''Follow''' or '''Guard''' before you want them to attack or pull.
 
 To remove someone, select them and click '''Kick''' under Group Commands. SimPlayers who die get up by themselves right after the fight, as long as someone in the party is alive and next to them. If you kick them while they're dead, they like you less and ignore your invites for about half a minute.
 === Friends and levels ===
 Add SimPlayers as friends if you want them to keep up with your level. Select them in the Group Builder and click '''Add Friend''', or target them and type <code>/friend</code>.
 
-Your friends and the SimPlayers in the Group Builder's '''Peers''' list gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30. They only start to gain levels once you have left Stowaway's Step. Those below your level can also gain up to three levels each time you start the game.
+Your friends and the SimPlayers in the Group Builder's '''Peers''' list gain levels while you play, up to one level above you. They have to be in another zone and out of your party. A level takes about 50 minutes at level 10 and more than two and a half hours at level 30. They only start to gain levels once you have left Stowaway's Step. If they are below your level, they can also gain up to three levels each time you start the game.
 === Shared experience ===
-Everyone in the party gets the same share of the experience for a kill. Quest experience isn't split.
+Everyone in the party gets the same experience for a kill. For a quest, everyone gets the full amount.
 {| class="wikitable"
 ! Party size, including you !! Experience per kill for each member
 |-
@@ -46,7 +46,7 @@ Everyone in the party gets the same share of the experience for a kill. Quest ex
 |-
 | 5 || 35%
 |}
-A SimPlayer who is 6 or more levels below the highest party member gets less, also from quests. At 10 levels below, they get half.
+SimPlayers who are 6 or more levels below the highest party member get less experience from kills and quests. At 10 levels, it's only half.
 === Roles ===
 {| class="wikitable"
 ! Role !! What it does
@@ -63,26 +63,24 @@ A SimPlayer who is 6 or more levels below the highest party member gets less, al
 |}
 The game makes a Paladin the main tank by itself, but a Reaver only if their Agility [[Proficiencies|proficiency]] is higher than their Strength. Otherwise, set the role yourself if you want a Reaver to tank. As the main tank, Reavers use {{AbilityLink|Stance: Taunting}} and, from level 30, {{AbilityLink|Stance: Hateful}}. If another member is the main tank, they use {{AbilityLink|Stance: Aggressive}} and deal much more damage. At level 35, give them the book for {{AbilityLink|Stance: Expert}}, and they use that instead.
 === Pulling settings ===
-Click '''Roles''', then the '''Pulling''' tab, to set which enemies the puller takes with '''Auto Pull'''. If you have an enemy targeted, the puller takes that one, even if it is outside the level and distance limits. Before each pull, the puller waits until everyone with the Healing role has the mana you set.
+Click '''Roles''', then the '''Pulling''' tab, to set which enemies the puller takes with '''Auto Pull'''. If you have an enemy targeted, the puller takes that one, even if it is outside the level and distance limits. With Auto Pull, the puller also waits before each pull until everyone with the Healing role has the mana you set.
 
-The level limits count from the puller's level, not from yours. The lower limit itself doesn't count. At -3, the puller takes enemies up to 2 levels below their own level.
+The level limits count from the puller's level. The lower limit itself doesn't count, so with a level 20 puller and -3, you get enemies from level 18.
 
-The distance is in meters and measured in a straight line. Among the enemies in range, the puller starts with the one that has the shortest way to walk.
+The distance is in meters, in a straight line. The puller first takes the enemy with the shortest way to walk.
 === Several sets of gear ===
-{{Step|image=SimPlayers loadouts.png|alt=The gear of a SimPlayer with the Loadouts tab open beside it|text=SimPlayers keep their old gear when you give them something new. That makes it possible to use the same Reaver as a tank in one fight and as a damage dealer in the next.
+{{Step|image=SimPlayers loadouts.png|alt=The gear of a SimPlayer with the Loadouts tab open beside it|text=SimPlayers keep their old gear. You can give a Reaver one set for tanking and one for dealing damage, save both and switch between them.
 
-Right-click the SimPlayer and open '''Loadouts''' at the top. '''Save Current Gear Set''' saves the gear they are wearing under a name of your choice. To switch, pick a set under '''Load Saved Loadout''' and click '''Load'''.}}
-'''Quick Change Gear''' equips the best pieces they own for one purpose, for example '''AC / HP''' for a tank or '''Magic Res.''' against casters. Weapons stay the same.
+Right-click the SimPlayer and open '''Loadouts''' at the top. Click '''Save Current Gear Set''' to save what they are wearing, and give it a name. To switch, pick a set under '''Load Saved Loadout''' and click '''Load'''.}}
+The buttons under '''Quick Change Gear''' put on the best gear they own for one purpose, for example '''AC / HP''' for a tank or '''Magic Res.''' against casters. This doesn't change their weapons.
 
-A saved set doesn't recognize a piece anymore after you bless or ascend it, and leaves the slot empty. Equip the piece, delete the old set and save it again.
+If you bless or ascend a piece, its slot stays empty when you load an old set. Equip the piece, delete the old set and save it again.
 === Blessing and ascending gear ===
-SimPlayers can wear [[Item Quality|Blessed and Ascended]] gear too.
+To [[Item Quality|bless]] an item, trade the SimPlayer a {{ItemLink|Sivakrux}} and go together to the [[Braxonian Flame Well]] in [[Fallen Braxonia]] or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]]. Right-click the SimPlayer there, click the item's slot and then '''Upgrade Item'''. The chance is 40% with one Sivakrux, 80% with two and 100% with three. If it fails, you only lose the Sivakruxes.
 
-To bless an item, trade the SimPlayer a {{ItemLink|Sivakrux}} and go together to the [[Braxonian Flame Well]] in [[Fallen Braxonia]] or a {{ItemLink|Flame Well Seed}} in your [[Reliquary Hall]]. Right-click the SimPlayer there, click the item's slot and then '''Upgrade Item'''. The chance is 40% with one Sivakrux, 80% with two and 100% with three. If it fails, you lose the Sivakruxes but not the item.
+To ascend a Blessed item, trade them a {{ItemLink|Planar Stone}} and do the same at any [[forge]]. That can't fail. You can't bless or ascend auras.
 
-To ascend a Blessed item, trade them a {{ItemLink|Planar Stone}} and do the same at any [[forge]]. This always works. Auras can't be upgraded.
-
-SimPlayers above level 12 also find Sivakruxes and Planar Stones while they're away from you. You can use those to upgrade their gear, but you can't take them. They find about one Sivakrux in 150 hours and one Planar Stone in 700. These are real-world hours, and they also count while the game is closed.
+SimPlayers above level 12 also find Sivakruxes and Planar Stones on their own. You can spend those on their gear, but you can't take them. Don't wait for it, because a Sivakrux takes them about 150 hours and a Planar Stone 700.
 === What they learn and use ===
 SimPlayers learn almost all spells and skills by themselves when they reach the level. For most level 35 ones, you have to give them the scroll or book. Its description then says that SimPlayers "DO NOT automatically learn" it. Trade it to them once they are level 35. If they can't learn it, they hand it back.
 

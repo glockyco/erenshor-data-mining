@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Rottenfoot
 |alt=Goblins by their camp in the swamp
-|summary='''Rottenfoot''' is a large swamp north of [[Fernalla's Revival Plains]]. It's home to the goblins of the Rottenfoot tribe, and most enemies are level 14 to 17.
-|context=Watch out for the level 34 [[#Swamp_Wyrm|Swamp Wyrm]], which roams the entire swamp. The Sivakayans around [[#Gherist|Gherist Morthario]] in the northeast are level 26.
+|summary='''Rottenfoot''' is a large swamp north of [[Fernalla's Revival Plains]]. Most enemies here are goblins and animals of level 14 to 17.
+|context=You can run into the level 34 [[#Swamp_Wyrm|Swamp Wyrm]] anywhere in the swamp. The Sivakayans around [[#Gherist|Gherist Morthario]] in the northeast are level 26.
 |quote=If the rottenfoots don't get ya, the wildlife probably will.
 |speaker=[[Aranuil Olaseo]]
 |map=Swamp map
@@ -31,9 +31,9 @@ __NOTOC__
 {{Zone encounter|scene=Rottenfoot|id=Lurk|name=Lurk|key=character:lurk|image=Erenshor Rottenfoot - Lurk.jpg|alt=The huge dark crocodile Lurk|text=You'll find Lurk just east of the entrance from Fernalla's Revival Plains. Drops either the {{ItemLink|Gator Gloves}} (67%) or the {{ItemLink|Chewed Helmet}} (33%).}}
 {{Zone encounter|scene=Rottenfoot|id=Tek-Nu_Dah|name=Tek-Nu Dah|key=character:tal-nah lo|image=Erenshor Rottenfoot - Tek-Nu Dah.jpg|alt=Tek-Nu Dah between two red tents|text=The leader of the goblins has a 75% chance to spawn on the hill above the poachers. Drops the {{ItemLink|Petrified Club}} (52%) and the {{ItemLink|Runewoven Bracer}} (52%).}}
 {{Zone encounter|scene=Rottenfoot|id=Ragewhip|name=Ragewhip|key=character:ragewhip|image=Erenshor Rottenfoot - Ragewhip.jpg|alt=Ragewhip, a red Swamp Nettle, on the water|text=Ragewhip has a 50% chance to spawn under the large trees in the west. If there's a normal Swamp Nettle, kill it and wait for the next respawn. He drops either the {{ItemLink|Jellycrown}} or the {{ItemLink|Jellystick}}.}}
-{{Zone encounter|scene=Rottenfoot|id=Beady|name=Beady|key=character:beady|image=Erenshor Rottenfoot - Beady.jpg|alt=Beady in front of old stone arches|text=Beady has a 75% chance to spawn near the exit to Silkengrass Meadowlands. There are four possible drops with a 25% chance each: {{ItemLink|Bloom}}, {{ItemLink|Amber's Gift}}, {{ItemLink|Morning Glow}} and {{ItemLink|Cinder of Birth}}.}}
+{{Zone encounter|scene=Rottenfoot|id=Beady|name=Beady|key=character:beady|image=Erenshor Rottenfoot - Beady.jpg|alt=Beady in front of old stone arches|text=Beady has a 75% chance to spawn near the exit to Silkengrass Meadowlands. You always get one of these four, each with the same chance: {{ItemLink|Bloom}}, {{ItemLink|Amber's Gift}}, {{ItemLink|Morning Glow}} and {{ItemLink|Cinder of Birth}}.}}
 {{Zone encounter|scene=Rottenfoot|id=Gherist|name=Gherist Morthario|key=character:gherist morthario|image=Erenshor Rottenfoot - Gherist Morthario.jpg|alt=Gherist and two Sivakayans in front of a black tent|text=Gherist is the level 28 leader of the Sivakayans and has a 60% chance to spawn. He always drops the {{ItemLink|Marching Orders}} for the quest [[Sivakayan Intel for Kilkay (2)]].}}
-{{Zone encounter|scene=Rottenfoot|id=Swamp_Wyrm|name=Swamp Wyrm|key=character:wyrm whelp|image=Swamp Wyrm screenshot.png|alt=The Swamp Wyrm, a dark winged beast in shallow water|text=The wyrm walks a loop through the entire swamp, so the marker is only its starting point. You can kill it instantly with {{ItemLink|Wyrm's Bane}}, but that gives you no loot or experience. In a normal fight, it drops the {{ItemLink|Gut Cord}} (50%), the {{ItemLink|Wyrm Skin Protector}} (25%) or the {{ItemLink|Wyrm Bone}} (25%). There's also an [[Achievements|achievement]] for killing it.}}
+{{Zone encounter|scene=Rottenfoot|id=Swamp_Wyrm|name=Swamp Wyrm|key=character:wyrm whelp|image=Erenshor Rottenfoot - Swamp Wyrm.jpg|alt=The Swamp Wyrm, a dark winged beast in shallow water|text=The wyrm walks a loop through the entire swamp, so the marker is only its starting point. You can kill it instantly with {{ItemLink|Wyrm's Bane}}, but then you get no loot or experience. Otherwise, it drops the {{ItemLink|Gut Cord}} (50%), the {{ItemLink|Wyrm Skin Protector}} (25%) or the {{ItemLink|Wyrm Bone}} (25%). There's also an [[Achievements|achievement]] for killing it.}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>

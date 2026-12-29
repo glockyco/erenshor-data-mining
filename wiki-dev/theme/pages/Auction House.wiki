@@ -5,7 +5,7 @@ At the '''auction house''', you sell gear to [[Simulated Players|SimPlayers]] an
 Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Ripper's Keep]]. You can also place a {{ItemLink|Wood Auction Set}} or {{ItemLink|Stone Auction Set}} in your [[Reliquary Hall]].}}
 == Sell your items ==
 <div class="er-steps">
-{{Step|text=Click '''Your Listings''', then an item in your bags. You can sell weapons, armor, charms and auras. SimPlayers don't buy anything else.|image=Auction House listing.png|alt=The listings window with a price for a Copper Sword}}
+{{Step|text=Click '''Your Listings''', open your inventory with <code>I</code> and click an item in your bags. You can sell weapons, armor, charms and auras. SimPlayers don't buy anything else.|image=Auction House listing.png|alt=The listings window with a price for a Copper Sword}}
 {{Step|text=Type a price and press the enter button beside it. You can list 18 items at once.}}
 {{Step|text=Keep playing. When something has sold, you see it in the chat the next time you enter a zone. Open the auction house again to get your gold.}}
 </div>
@@ -20,9 +20,9 @@ Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Rippe
 {{Step|text=Search for a word or choose a slot and a class. Every SimPlayer sets their own prices, so compare them.|image=Auction House window.png|alt=The auction house lists Copper Swords at different prices}}
 {{Step|text=Select an item, click '''Buy Item''' and confirm. Keep a free slot in your bags, or the item goes into the trash slot.}}
 </div>
-[[Item Quality|Improved, Blessed and Ascended]] items cost more, and rare items cost far more.
+[[Item Quality|Improved]] items cost more, and rare items cost far more. SimPlayers don't sell Blessed or Ascended items.
 
-Every SimPlayer can have up to 18 items for sale, mostly for around their own level. They put up new ones when you meet them again after at least four real hours. You won't find [[Raids|raid]] gear, {{ItemLink|Sivakrux}} or {{ItemLink|Planar Stone}}s here.
+Every SimPlayer can have up to 18 items for sale, mostly for around their own level. They put up new ones when you meet them again after at least four real hours, unless you ticked '''No auto-upgrades for gear''' for them. You won't find [[Raids|raid]] gear, {{ItemLink|Sivakrux}} or {{ItemLink|Planar Stone}}s here.
 
 If you can't find something:
 * Type whole words. "Sword" finds the Copper Sword, "Swo" finds nothing.
@@ -35,15 +35,11 @@ If you can't find something:
 <div class="mw-collapsible-content">
 '''Your items''' sell for anything below 6 times the value in their tooltip. An item with a value of 1,000 sells for up to 5,999 gold. Improved, Blessed and Ascended items don't sell for more.
 
-'''SimPlayers''' usually ask for 4.6 to 7.3 times the value, and a few for up to 10 times. Some items cost more than that:
+'''SimPlayers''' usually ask for 4.6 to 7.3 times the value, and a few for up to 10 times. If you haven't met them since you started the game, it's 3.3 to 8.3 times, and the price changes each time you open the auction house. Some items cost more than that:
 {| class="wikitable"
 ! Item !! Price
 |-
 | Improved || 1.5 times as much
-|-
-| Blessed || Twice as much
-|-
-| Ascended || 3 times as much
 |-
 | Rare item || 20 times as much
 |}

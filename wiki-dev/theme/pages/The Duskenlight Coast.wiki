@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Duskenlight
 |alt=The coast with the camp of the Molorai
-|summary='''The Duskenlight Coast''' connects [[Hidden Hills]] with [[Windwashed Pass]]. In the south, you'll mostly meet animals and nature spirits of level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18.
-|context=The Molorai camp is on the hill, in front of the giant skull that is the entrance to the [[Jaws of Sivakaya]]. The old school by the sea fills with ghosts of level 28 to 33 at night. A level 22 [[Dusken Giant]] sometimes spawns among the bears.
+|summary='''The Duskenlight Coast''' connects [[Hidden Hills]] with [[Windwashed Pass]]. In the south, you'll mostly meet animals and nature spirits of level 4 to 10. The Nagalok and Molorai farther along the coast are level 14 to 18. The Molorai below the old school are level 22 to 24.
+|context=The Molorai camp is on the hill, in front of the giant skull that is the entrance to the [[Jaws of Sivakaya]]. At night, there are ghosts of level 28 to 33 in the old school by the sea. A level 22 [[Dusken Giant]] sometimes spawns among the bears.
 |quote=That army marched through here not long ago... right to the hilltop they went. Tents on their backs, like they plan to stay a while.
 |speaker=[[Boshi Polok]]
 |map=Coast map

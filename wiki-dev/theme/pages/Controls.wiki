@@ -1,5 +1,5 @@
 {{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
-The default keys are listed here. You can change most of them on the '''Keys''' tab of the options (<code>O</code>). For chat commands, see [[Commands]].
+You can change most of these keys on the '''Keys''' tab of the options (<code>O</code>). For chat commands, see [[Commands]].
 
 == Move ==
 {| class="wikitable er-keys"
@@ -42,7 +42,7 @@ The default keys are listed here. You can change most of them on the '''Keys''' 
 |-
 | <code>H</code> || Greet your target. Many characters answer.
 |-
-| <code>E</code> || Loot the nearest body. Press it again to take everything.
+| <code>E</code> || Loot the nearest body within reach. Press it again to take everything.
 |}
 
 == Windows ==
@@ -90,7 +90,7 @@ The default keys are listed here. You can change most of them on the '''Keys''' 
 |}
 
 == Minimap ==
-New games start without a minimap. You can enable it in the [[Server Admin Panel]] on the login screen. Zones are covered in black until you explore them.
+The minimap is off by default. Turn it on in the [[Server Admin Panel]] on the login screen. It's black in the places you haven't explored yet.
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
@@ -100,7 +100,7 @@ New games start without a minimap. You can enable it in the [[Server Admin Panel
 |-
 | <code>M</code> || Open the world map
 |-
-| <code>^</code> || Keep north at the top. Otherwise the map turns with you.
+| <code>^</code> || Switch between a map with north at the top and one that turns with you
 |}
 The dots are red for hostile enemies, white for other creatures and light blue for SimPlayers. If quest markers are enabled too, NPCs with quests are yellow and vendors are green. An orange X marks your [[Treasure Hunting|treasure]].
 
@@ -112,9 +112,7 @@ The dots are red for hostile enemies, white for other creatures and light blue f
 |-
 | <code>Ctrl</code> and click || Take one from a stack
 |-
-| <code>Shift</code> and click || Take ten from a stack
-|-
-| <code>Shift</code> and click with a window open || Move the item at once: into or out of the bank, into a trade or a [[forge]], or buy or sell it at a vendor
+| <code>Shift</code> and click || Take ten from a stack. If a bank, a [[forge]] or a trade with an NPC is open, move the item there instead. At a vendor, buy or sell it.
 |-
 | Hold <code>Shift</code> over gear || Compare it with what you wear
 |-
@@ -125,9 +123,9 @@ The dots are red for hostile enemies, white for other creatures and light blue f
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
-| Left-click || Target a character. Open a door, or use a [[forge]] or [[Death#Wishing wells|wishing well]]. After you pick up an item, click a character to give it to them.
+| Left-click || Target a character. Open a door, or use a [[forge]] or [[Death#Wishing wells|wishing well]]. With an item on the pointer, click a character next to you to open a trade.
 |-
-| Right-click || Talk to a character, open a SimPlayer's gear, consider an enemy or loot a body. Next to an enemy that is already fighting, you also start to attack.
+| Right-click || Talk to a character, open a bank or shop, open a SimPlayer's gear, consider an enemy, or loot a body or Loot Chest. Next to an enemy that is already fighting, you also start to attack.
 |-
 | Hold right || Turn your character with the mouse
 |-
@@ -135,23 +133,23 @@ The dots are red for hostile enemies, white for other creatures and light blue f
 |-
 | Hold both || Run forward
 |-
-| Wheel || Zoom. All the way in, you see through your character's eyes.
+| Wheel || Zoom, all the way in to first person
 |-
 | Middle button || Run without holding a key
 |-
 | Mouse 4 || The same as a right-click
 |-
-| Mouse 5 || Loot the nearest body
+| Mouse 5 || Loot the nearest body within reach
 |}
 
 == Controller and Steam Deck ==
-The game switches to your controller when you press any button on it. On a Steam Deck, controller mode is always on. The table uses the button names of an Xbox controller. <code>LB</code> and <code>RB</code> are L1 and R1 on a Steam Deck, <code>LT</code> and <code>RT</code> are L2 and R2. The game has no option to change these buttons, but Steam does.
+Press any button on your controller at the login screen to turn it on. It's always on if you play on a Steam Deck. The buttons here have the names of an Xbox controller. <code>LB</code> and <code>RB</code> are L1 and R1 on a Steam Deck, <code>LT</code> and <code>RT</code> are L2 and R2. You can only change the buttons in Steam, not in the game.
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-
-| Left stick || Move and turn
+| Left stick || Run, step back or step sideways
 |-
-| Right stick || Turn the camera
+| Right stick || Turn your character, or move the camera up and down
 |-
 | Hold <code>LT</code> || Move the mouse pointer with the left stick. Zoom with the right stick.
 |-
@@ -159,7 +157,7 @@ The game switches to your controller when you press any button on it. On a Steam
 |-
 | <code>B</code> || Greet your target. Hold it while you press <code>A</code> on a stack to take one item.
 |-
-| <code>X</code> || Jump. With the pointer on an item, use or wear it. In a loot window, take everything.
+| <code>X</code> || Jump. With the pointer on an item, use, read or learn it. To wear something, pick it up with <code>A</code> and put it into its slot. In a loot window, take everything.
 |-
 | <code>Y</code> || Open the inventory
 |-
@@ -173,7 +171,7 @@ The game switches to your controller when you press any button on it. On a Steam
 |-
 | D-pad down || With the details of an item open, read what its effect does
 |}
-The hotbar and party commands need a second button held down:
+For the hotbar and party commands, hold one of these buttons:
 {| class="wikitable er-keys"
 ! Hold !! Then press !! What it does
 |-
@@ -193,16 +191,16 @@ The hotbar and party commands need a second button held down:
 |}
 
 == Change the controls ==
-Most keys can be changed on the '''Keys''' tab of the options (<code>O</code>). Click a key there and press the new one. <code>Esc</code>, <code>F7</code> and <code>/</code> are fixed. On the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
+Click a key on the '''Keys''' tab of the options (<code>O</code>) and press the new one. You can't change <code>Esc</code>, <code>F7</code> and <code>/</code>. On the '''Mouse''' tab, you choose what the middle button, Mouse 4 and Mouse 5 do.
 
-The options also have a modern camera, which turns with the mouse without a button held down. <code>A</code> and <code>D</code> then step sideways, and the middle button frees the mouse pointer. The middle button also starts autorun unless you give it another function on the '''Mouse''' tab. The chat command <code>/control</code> switches the camera as well, but only until you quit the game.
+If you want to look around without holding a mouse button, set '''Mouse Behavior''' to '''Modern MMORPG''' on the '''Cam''' tab of the options. <code>A</code> and <code>D</code> then step sideways, and the middle button frees the mouse pointer. The middle button also starts autorun unless you give it another function on the '''Mouse''' tab. You can also switch with the chat command <code>/control</code>, which lasts until you log in again.
 
 == Clean up the screen ==
 If the screen gets too busy with a full party, these options (<code>O</code>) help:
 {| class="wikitable"
 ! What you want !! Tab !! Setting
 |-
-| Hide names above heads || Game || Turn off Show NPC Names, Show SimPlayer Names and Show Player's Name Tag. Turn on Hide Corpse Name Tags.
+| Hide names above heads || Game || Set Show NPC Names and Show SimPlayer Names to Never. Turn off Show Player's Name Tag. Turn on Hide Corpse Name Tags.
 |-
 | Hide damage numbers || Game || Turn off Show my damage popups and Show other's damage popups.
 |-

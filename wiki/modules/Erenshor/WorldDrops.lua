@@ -14,6 +14,14 @@ local function chanceCell(chance)
 	return string.format("%.3g", chance) .. "%"
 end
 
+-- The same chance as "1 in 15,300", rounded to three significant digits.
+local function oddsCell(chance)
+	local odds = 100 / chance
+	local step = 10 ^ math.max(0, math.floor(math.log10(odds)) - 2)
+	odds = math.floor(odds / step + 0.5) * step
+	return "1 in " .. mw.getContentLanguage():formatNum(odds)
+end
+
 local function levelCell(minLevel)
 	if minLevel <= 1 then
 		return "Any"
@@ -45,7 +53,7 @@ local function dropTable(rolls)
 	local out = {
 		'{| class="wikitable sortable"',
 		"|+ Global drops",
-		"! Item !! Drop chance !! Lowest enemy level",
+		"! Item !! Drop chance !! Odds !! Lowest enemy level",
 	}
 	for _, roll in ipairs(rolls) do
 		table.insert(out, "|-")
@@ -57,6 +65,10 @@ local function dropTable(rolls)
 				.. roll.row.chance
 				.. '" | '
 				.. chanceCell(roll.row.chance)
+				.. ' || data-sort-value="'
+				.. -roll.row.chance
+				.. '" style="white-space:nowrap" | '
+				.. oddsCell(roll.row.chance)
 				.. ' || data-sort-value="'
 				.. roll.row.minLevel
 				.. '" | '
