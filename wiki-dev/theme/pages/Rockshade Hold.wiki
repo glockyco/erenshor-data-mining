@@ -1,0 +1,63 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|community={{Community map|file=RockshadeHoldMap.jpg|title=Community map|detail=Drawn by Tane. East is at the top.|anchor=Zone_Map}}
+|scene=Rockshade
+|alt=The ruins and the volcano of Rockshade Hold
+|summary='''Rockshade Hold''' was the home of silent scholars who wrote down the history of Erenshor. Then the rock from [[Soluna's Landing]] fell on it.
+|context=The scholars who survived are still here. They have turned to stone, and they can't die.
+|quote=Once a haven of silent scholars, Rockshade Hold now lies in ruin.
+|speaker={{ItemLink|The Fall of Rockshade Hold}}
+|map=Hold map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Rockshade}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>Most enemies are level 18 to 25. The [[Ruby Fiend|Ruby]] and [[Sapphire Fiend|Sapphire Fiends]] in the north are level 28.</p>
+<p>The entrance is under the tower in the cliffs on the north side of [[Windwashed Pass]]. There is no wishing well nearby. The locked gate in the ruins is only [[Keys and locked doors#Rockshade|a shortcut]].</p>
+{{Said|1=It's your first dose of magic users blowing you up.|2=[[Simulated Players|SimPlayers]] in guild chat}}
+</div>
+</div>
+<h2 id="Ruins">The ruins</h2>
+{{Lead|image=Erenshor Rockshade - The ruins.jpg|alt=Ruined houses in a green valley|text=
+The [[Stoneman|Stonemen]] walk through what is left of their houses. When the burning rock came down, some of the scholars died in the fire. The others slowly turned to stone, and many were driven mad by the pain.
+
+[[Cinder]] is in one of the houses and has a page that one of them wrote. A huge [[Stoneman Colossus]] stands near the entrance. Sometimes it's a [[Diamond Colossus]] instead.
+{{Said|1=Wishlan is our last hope, but kneeling at the feet of a corruptor of Sivakaya might incur the wrath of Brax himself, which, while final, would still be merciful.|2={{ItemLink|Wishlan's Hope}}}}}}
+<h2 id="Volcano">The volcano</h2>
+{{Lead|image=Erenshor Rockshade - The volcano.jpg|alt=A black volcano on burnt ground|text=
+Behind the ruins, the ground is black. The heat in the crater hurts you the whole time you're in there, and the [[Volcanic Giant]] stands right in the middle of it. It only notices you when you're next to it, so hit it from a distance and fight it outside.
+
+The [[Volcano Scarab|Volcano Scarabs]] live south of the volcano. The [[Shelled Monstrosity]] is often among them.}}
+<h2 id="Platforms">The three platforms</h2>
+{{Lead|image=Erenshor Rockshade - The three platforms.jpg|alt=Three round stone platforms over black ground|text=
+A stone walkway takes you to [[Pyroclast]] on the last platform. The magic that turned the scholars to stone also created him. They begged him for mercy, but he made them hunt for him.
+{{Said|1=It demanded flesh as fuel, and so the stone men, once gentle historians, became unwilling hunters in service to their new king.|2={{ItemLink|The Fall of Rockshade Hold}}}}
+In the end, the stonemen sent one of their own to ask [[Azynthi]] for help. The book says that his story ended in silence, but you can find him in [[The Blight]]. For more, see [[History of Erenshor#Soluna and the stonemen|the history of Soluna and the stonemen]].}}
+<h2 id="Quests">Quests</h2>
+* [[The Legend of Wishlan]]: Show the page from Cinder to Braxon Verono in Windwashed Pass. Then take it to Wishlan in [[The Blight]].
+* [[The Lost Soul]]: Pyroclast has one of the pages.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|Hooded Stone Serpent|Level 18}}
+{{Zone inhabitant|Stoneman|Level 19}}
+{{Zone inhabitant|Stoneman Magi|Level 23}}
+{{Zone inhabitant|Stone Hound|Level 23}}
+{{Zone inhabitant|Diamond Hound|Level 23}}
+{{Zone inhabitant|A Lava Spirit|Level 23}}
+{{Zone inhabitant|Volcano Scarab|Level 23}}
+{{Zone inhabitant|Stoneman Knight|Level 24}}
+{{Zone inhabitant|Mosscovered Stoneman|Level 25}}
+{{Zone inhabitant|Stoneman Obsidian|Level 25}}
+{{Zone inhabitant|Rock Fiend|Level 25}}
+{{Zone inhabitant|Ruby Fiend|Level 28, rare}}
+{{Zone inhabitant|Sapphire Fiend|Level 28, rare}}
+</div>
+</div>
+{{Zone directory|connections=Rockshade}}

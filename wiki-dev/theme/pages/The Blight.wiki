@@ -1,0 +1,66 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Blight
+|alt=The grey wasteland of the Blight
+|summary='''The Blight''' is a grey wasteland behind the [[Braxonian Desert]], covered in thick haze.
+|context=When [[Azynthi]] took the power of [[Sivakaya]], a disease spread over the land and drove animals and people mad. [[Brax]] burned the land into a desert to stop it. The Blight is behind that desert.
+|quote=What lies beyond this point are horrors who answer to no god. Their souls are blighted and their bodies are no longer their own.
+|speaker=[[Braxon Pliades]]
+|map=Wasteland map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Blight}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>Most enemies are level 25 to 30. The [[Blight Wyrm]] is level 40 and walks through the whole zone. There is no wishing well here.</p>
+<p>The {{ItemLink|Voidblessed Compass}} from [[The Reaver's Origin]] clears the haze for a while. {{ItemLink|Wyrm's Bane}} from [[Elysia Thistlewick]] in [[Port Azure]] kills the wyrm, but you get no loot or experience.</p>
+{{Said|1=You get used to it. Just wait til old Blighty finds you.|2=[[Simulated Players|SimPlayers]] in guild chat}}
+</div>
+</div>
+<h2 id="Wyrm">The wyrm in the haze</h2>
+{{Lead|image=Blight Wyrm screenshot.png|whole=yes|alt=The dark wyrm with a red eye in the red haze|text=
+The [[Blight Wyrm]] notices you from far away, and in the haze you often hear it before you see it. Get out of its way when you do.
+{{Said|1=Yup, there's nothing in this game that has killed me more than him.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Ring">The ring of stones</h2>
+{{Lead|image=Erenshor Blight - The ring of stones.jpg|alt=A ring of low stone walls in the wasteland|text=
+The [[Harbinger of Corruption]] is often inside the ring of stones near the entrance. [[Parzgil]] is out on the plain further south.
+
+In the southeast, a cult has made its camp. [[Fenton the Blighted]] and his followers dig for old artifacts. They want to dig up [[Fallen Braxonia]], the city that Brax buried under the sand.
+{{Said|1=The forays into The Blighted Desert have been fruitful, and we must continue.|2={{ItemLink|stablekey=item:gen - scribbles of a mad priest 4}}}}}}
+<h2 id="Wishlan">The stonemen in the east</h2>
+{{Lead|image=Erenshor Blight - Wishlan the Savior.jpg|alt=Wishlan and two stonemen on a stone platform|text=
+[[Wishlan the Savior]] left [[Rockshade Hold]] to ask Azynthi for a cure. He and his companions went to the spire and called for him, but he never answered. They don't want to go home without a cure. Out here, they have at least kept their sanity.
+{{Said|1=We were a brotherhood of historians, and now we are locked forever in history.|2=[[Wishlan the Savior]]}}}}
+<h2 id="Boatman">The boat to the garden</h2>
+{{Lead|image=Erenshor Blight - The Boatman.jpg|alt=A boat at the shore|text=
+The shore in the south is quieter. The [[Boatman]] takes you to [[Azynthi's Garden]] if you have a {{ItemLink|Sivakayan Boat Pass}}. You only need to show it once.
+{{Said|1=Beautiful place. In good hands, these days.|2=[[Boatman]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[Wishlan's Hope (Quest)|Wishlan's Hope]]: Bring Wishlan the page from Rockshade Hold.
+* [[The Dark Flame]]: Collect Blight Crystals from the enemies here.
+* [[Passage to Azynthi's Garden]]: Show the Boatman your pass.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|Braxon Fanatic|Level 17}}
+{{Zone inhabitant|Blighted Jackal|Level 25}}
+{{Zone inhabitant|Sentinel|Level 25}}
+{{Zone inhabitant|Lupine Horror|Level 25, rare}}
+{{Zone inhabitant|Blighted Priest|Level 27}}
+{{Zone inhabitant|Doomwalker|Level 27}}
+{{Zone inhabitant|Obsidian Horror|Level 27}}
+{{Zone inhabitant|Lurker|Level 29}}
+{{Zone inhabitant|Blight Demon|Level 30, rare}}
+{{Zone inhabitant|Noctua|Level 30, rare}}
+{{Zone inhabitant|Braxon Pliades}}
+{{Zone inhabitant|Wishlan the Savior|Quest}}
+{{Zone inhabitant|Stoneman Seeker}}
+{{Zone inhabitant|Boatman|To Azynthi's Garden}}
+</div>
+</div>
+{{Zone directory|connections=Blight}}

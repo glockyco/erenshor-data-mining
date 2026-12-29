@@ -84,7 +84,8 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
         issues.extend(check_item_links(db, scene, article))
         issues.extend(check_inhabitants(db, scene, article))
         render(db, scene)
-        actors = [key.split("@")[0] for _, key, target, _ in points if target in BOSS_STOPS.get(scene, set())]
+        bosses_here = BOSS_STOPS.get(scene, set())
+        actors = [key.split("@")[0] for _, key, target, _ in points if target in bosses_here or key in bosses_here]
         # The game board summons its bosses on one spot. They share a marker, and their own page lists them.
         summoned = {
             groups.get(key, key)
@@ -136,6 +137,13 @@ def audit(db: sqlite3.Connection, bosses: dict[str, set[str]]) -> tuple[dict, li
                 if "@" in key:
                     # Coords can't select one of several spawn points, so the caption may name the position itself.
                     caption += f"|X {x:.0f}, Z {z:.0f}(?![0-9])"
+                if not matches:
+                    # A walk tells of its characters in the section that the marker opens.
+                    matches = re.findall(rf'<h2 id="{re.escape(anchor)}">.*?(?=<h2 |\Z)', article, re.S)
+                    name = db.execute("SELECT wiki_page_name FROM characters WHERE stable_key=?", (actor,)).fetchone()[
+                        0
+                    ]
+                    caption = rf"\[\[{re.escape(name)}(?=[|\]])"
                 if len(matches) != 1 or not re.search(caption, matches[0]):
                     issues.append(f"{scene}: verify caption and character for {label}")
             stops[key] = detail

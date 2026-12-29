@@ -40,7 +40,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 19 zone pages still have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- Next come Rockshade Hold, Soluna's Landing, The Blight and Blooming Sepulcher, then Abyssal Lake and Shivering Step's tombs. `zone-takes.json` records the camera of each picture.
+- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing, Rockshade Hold, The Blight and Blooming Sepulcher are written that way and wait for approval. Then turn the 13 zone pages with a list of bosses and drops into walks, before Abyssal Lake and Shivering Step's tombs. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
 - Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
 - Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.

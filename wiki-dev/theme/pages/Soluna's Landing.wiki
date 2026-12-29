@@ -1,0 +1,85 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Soluna
+|alt=The crater of Soluna's Landing below the statue of the goddess
+|summary='''Soluna's Landing''' is the crater where the goddess [[Soluna]] came down to Erenshor. [[Paladin|Paladins]] make a pilgrimage to the place where she created the first of them.
+|context=Some of those first Paladins are still here, in a valley behind the cliffs.
+|quote=Beware the stardust floating about the crater. It's not what it seems. It feeds on the hope of unsuspecting explorers... it grants no wishes.
+|speaker=[[Illian Asboth]]
+|map=Crater map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Soluna}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>The enemies around the crater are level 24 to 26. Come back at about level 30 for the valley behind the cliffs. [[Astra, Rogue of the Stars|Astra]], whom you can bring back in the crater, is level 40.</p>
+<p>The [[Death#Wishing wells|wishing well]] is in the village in the west. Most of the zone is open ground, but you only get into the valley through a narrow crack in the rocks.</p>
+{{Said|1=Look around the east wall for a hole in the rocks. It's not a zoneline, it's smaller. It'll lead you to a whole other section of the zone.|2=[[Simulated Players|SimPlayers]] in guild chat}}
+</div>
+</div>
+<h2 id="Village">The village</h2>
+{{Lead|image=Erenshor Soluna - The village.jpg|alt=Houses below the western cliffs|text=
+[[Granderson Jovich]] and a few other Paladins live here to be close to Soluna. They want to make it a permanent home, but most of the builders went back to [[Port Azure]] when the guards left. [[Yale Harvey]] does his best to hold the place together.
+{{Said|1=All are welcome here, but for any civilian who doesn't follow Soluna, the journey isn't exactly worth while.|2=[[Beth Constantine]]}}}}
+<h2 id="Statue">The statue and the shrine</h2>
+{{Lead|image=Erenshor Soluna - The statue.jpg|alt=The giant statue of Soluna with a raised hand on a green hill|text=
+In the village they say that Soluna walked up this hill after she had made the first Paladins, and returned to her home among the stars. The statue is said to be a shell she left behind. [[Marcus Linera]] says that no human could have made it.
+
+[[Valao the Holy]] and the other [[Solunarian Protector|guardians]] came down with her. They stand at the shrine below and wait for her. They don't bother visitors.
+{{Said|1=One day, she'll re-possess the statue and grace us again with her presence.|2=[[Valao the Holy]]}}}}
+<h2 id="Crater">The crater</h2>
+{{Lead|image=Erenshor Soluna - The pool in the crater.jpg|alt=A blue pool in the black crater, with pink trees behind it|text=
+When Soluna landed here, the impact threw rock into the sky. Most of it came down on [[Rockshade Hold]].
+
+Later, [[Astra, Rogue of the Stars|Astra]] came after her, a beast from the stars. They fought until Soluna fled. Astra was so badly hurt that she turned into the [[Stardust]] that still drifts through the crater.
+
+"An ancient presence lingers amongst the stardust..." in the chat means that you can [[Astra, Rogue of the Stars|bring Astra back]] and fight her.}}
+<h2 id="Valley">Behind the cliffs</h2>
+{{Lead|image=Erenshor Soluna - Raval's hall.jpg|alt=Raval and his two knights in front of a red banner in their hall|text=
+[[Jerrod Tunsillo]] in the village has heard of a hidden valley from a drunkard and doesn't quite believe him. The crack in the rocks is north of the [[Wild Ogre|Wild Ogres]] in the east.
+
+When Soluna fled, she left the first Paladins behind. Astra trapped them in this valley until they lost their minds. [[Raval, The First Paladin|Raval]] still stands in his hall with his knights. The undead here don't attack you first.
+
+The Reavers were trapped too. One of them had refused to serve Soluna, and he wrote it all down:
+{{Said|1=The guardians of Soluna did nothing to free us. We were a threat to the faith she left behind, and so we were allowed to rot in silence.|2={{ItemLink|Wardens of the North}}}}
+<div class="mw-collapsible mw-collapsed">Spoiler: what happens to Raval
+<div class="mw-collapsible-content">
+When you kill Raval, his spirit shouts "At last, I am free of the bonds of flesh and bone!!" You can talk to the [[Freed Spirit of Raval]] in the graveyard behind the hall. He can't remember who he was before Soluna changed him, and he asks you to [[Raval's Last Wish|kill Astra]].
+</div></div>
+For what happened before, see [[History of Erenshor#Soluna and the stonemen|the history of Soluna and the stonemen]].}}
+<h2 id="Quests">Quests</h2>
+* [[Raval's Last Wish]]: Free the first Paladin's spirit from Astra.
+* [[Lost Faith (Quest)|Lost Faith]]: Weaken the Stardust in the crater.
+* [[Note to Soluna]]: Bring Raval's journal entry to Valao. You get a rune for a [[Teleportation|portal]] to this zone.
+* [[A Solunarian Rune]]: Prepare the rune for the raid on [[Soluna's Celestial Plane]].
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|Wild Ogre|Level 24}}
+{{Zone inhabitant|Celestial Matter|Level 24}}
+{{Zone inhabitant|Stardust|Level 25}}
+{{Zone inhabitant|Living Meteorite|Level 26}}
+{{Zone inhabitant|Ancient Corpse|Level 26}}
+{{Zone inhabitant|Ancient Guard|Level 26}}
+{{Zone inhabitant|Ancient Celestarian|Level 27}}
+{{Zone inhabitant|Ancient Knight|Level 30}}
+{{Zone inhabitant|Granderson Jovich}}
+{{Zone inhabitant|Beth Constantine}}
+{{Zone inhabitant|Heileigh Serenie}}
+{{Zone inhabitant|Halford Calloe}}
+{{Zone inhabitant|Yale Harvey}}
+{{Zone inhabitant|Jerrod Tunsillo}}
+{{Zone inhabitant|Illian Asboth}}
+{{Zone inhabitant|Marcus Linera}}
+{{Zone inhabitant|Natalia Linera}}
+{{Zone inhabitant|Valao the Holy|Quest}}
+{{Zone inhabitant|Verdant Energy|Quest}}
+{{Zone inhabitant|Solunarian Protector|Level 37}}
+</div>
+</div>
+{{Zone directory|connections=Soluna}}

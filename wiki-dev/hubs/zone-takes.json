@@ -2869,5 +2869,411 @@
     },
     "sha256": "52912ddd6e58da5e3e43fa9b4b0242ac50bb1bf68dd42f08748c16ac8ee2e6ef",
     "brighten": 0.8
+  },
+  "Erenshor Soluna - The village.jpg": {
+    "scene": "Soluna",
+    "landing": [
+      565,
+      102,
+      94
+    ],
+    "sun": true,
+    "view": {
+      "label": "Village 0",
+      "origin": [
+        280.0,
+        109,
+        418.0
+      ],
+      "target": [
+        250,
+        102,
+        418
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "0daa4e2f928fb31aa627babe20baa829dade0fa886e57828913e675c1153635a"
+  },
+  "Erenshor Soluna - The pool in the crater.jpg": {
+    "scene": "Soluna",
+    "landing": [
+      657,
+      104,
+      599
+    ],
+    "sun": true,
+    "view": {
+      "label": "Crater 4",
+      "origin": [
+        450.0,
+        120,
+        354.0
+      ],
+      "target": [
+        570,
+        94,
+        354
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 18,
+      "fillLight": 0
+    },
+    "sha256": "d4e109a4979c91a5caadcee3c389fda709175a38c9c47734cee00d1ece3247c3"
+  },
+  "Erenshor Soluna - Raval's hall.jpg": {
+    "scene": "Soluna",
+    "landing": [
+      657,
+      104,
+      599
+    ],
+    "sun": true,
+    "view": {
+      "label": "Hall 4",
+      "origin": [
+        731.0,
+        130,
+        861.0
+      ],
+      "target": [
+        740,
+        128.6,
+        861
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "5dc458f6714ea3a423b7f44accdc9c57ef5afdba5c36ac12a749ca6aac5fc48a"
+  },
+  "Erenshor Soluna - The statue.jpg": {
+    "scene": "Soluna",
+    "landing": [
+      657,
+      104,
+      599
+    ],
+    "sun": true,
+    "view": {
+      "label": "Statue4 1",
+      "origin": [
+        686.6755475495283,
+        170,
+        502.34449599066636
+      ],
+      "target": [
+        394,
+        250,
+        775
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "e8a6e7872d708b5101ed80cbab4cab769b4950db53f47eb339222209ad3bc76e"
+  },
+  "Erenshor Rockshade - The three platforms.jpg": {
+    "scene": "Rockshade",
+    "landing": [
+      571.0662231445312,
+      81.696044921875,
+      679.6351318359375
+    ],
+    "sun": true,
+    "view": {
+      "label": "R3Platforms 0",
+      "origin": [
+        670.0,
+        150.0,
+        690.0
+      ],
+      "target": [
+        440.0,
+        90.0,
+        690.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "f8cd3def90fda198037e2b06bdacca035fc5781670678bc3e92ab259abd30f4a"
+  },
+  "Erenshor Rockshade - The volcano.jpg": {
+    "scene": "Rockshade",
+    "landing": [
+      379.1487731933594,
+      77.66000366210938,
+      282.37896728515625
+    ],
+    "sun": true,
+    "view": {
+      "label": "R1Volcano 2",
+      "origin": [
+        435.0,
+        145.0,
+        608.0
+      ],
+      "target": [
+        435.0,
+        130.0,
+        418.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "06d21489bd76155172821cfa5cb622937bbb8d9e619a11e08a0505770af94e12"
+  },
+  "Erenshor Rockshade - The ruins.jpg": {
+    "scene": "Rockshade",
+    "landing": [
+      765.786865234375,
+      99.99998474121094,
+      613.2642211914062
+    ],
+    "sun": true,
+    "view": {
+      "label": "Ruins4 6",
+      "origin": [
+        850.0,
+        160,
+        565.0
+      ],
+      "target": [
+        850,
+        115,
+        640
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "5f4d330630824e4faf552787911dc00676ca9324809bdabed74677b45d43fbec"
+  },
+  "Erenshor Blight - Wishlan the Savior.jpg": {
+    "scene": "Blight",
+    "landing": [
+      490.84033203125,
+      44.25216293334961,
+      227.6307373046875
+    ],
+    "sun": true,
+    "view": {
+      "label": "B2Wishlan 5",
+      "origin": [
+        406.44365081389594,
+        50.0,
+        161.44365081389594
+      ],
+      "target": [
+        422.0,
+        44.5,
+        177.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "4b0c2ab1a5c2045fbff3c63784a4cbbdf328e52b89d913f7dab91cb8725e44bf"
+  },
+  "Erenshor Blight - The Boatman.jpg": {
+    "scene": "Blight",
+    "landing": [
+      121.18484497070312,
+      56.30344772338867,
+      581.3141479492188
+    ],
+    "sun": true,
+    "view": {
+      "label": "B3Boatman 4",
+      "origin": [
+        111.0,
+        37.0,
+        458.0
+      ],
+      "target": [
+        129.0,
+        32.0,
+        458.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "d5e5dc4f4b09fded074fa25c1ff269d992759c965e49c50e7f7e96ea450ea0d9"
+  },
+  "Erenshor Blight - The ring of stones.jpg": {
+    "scene": "Blight",
+    "landing": [
+      621.3167114257812,
+      51.80824661254883,
+      416.4864501953125
+    ],
+    "sun": true,
+    "view": {
+      "label": "B4Harbinger-1 7",
+      "origin": [
+        654.363961030679,
+        56.0,
+        471.6360389693211
+      ],
+      "target": [
+        648.0,
+        55.0,
+        478.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "1fc28ccba62da68776f0d30facd6748fb93fd8d4ebe2fe444b79e8cd8815aa43"
+  },
+  "Erenshor BloomingSepulcher - The Remnant.jpg": {
+    "scene": "BloomingSepulcher",
+    "landing": [
+      252.11996459960938,
+      366.29998779296875,
+      784.8615112304688
+    ],
+    "sun": true,
+    "view": {
+      "label": "F1Remnant 7",
+      "origin": [
+        249.65685424949237,
+        378.0,
+        843.3431457505076
+      ],
+      "target": [
+        244.0,
+        376.5,
+        849.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "ba1233df1e4696ccd09d600fb0b9ec2960f922dd61da0bb5f7a05d0b8bed711f"
+  },
+  "Erenshor BloomingSepulcher - The first memory.jpg": {
+    "scene": "BloomingSepulcher",
+    "landing": [
+      168.22772216796875,
+      370.8940124511719,
+      686.3085327148438
+    ],
+    "sun": true,
+    "view": {
+      "label": "Memory4 3",
+      "origin": [
+        173.63603896932108,
+        376,
+        619.363961030679
+      ],
+      "target": [
+        180,
+        375,
+        613
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "323963f70a3659e163659880415dd015230234e0dbae55f389328a1f3b8bb169"
+  },
+  "Erenshor BloomingSepulcher - The Pit.jpg": {
+    "scene": "BloomingSepulcher",
+    "landing": [
+      168.22772216796875,
+      370.8940124511719,
+      686.3085327148438
+    ],
+    "sun": true,
+    "view": {
+      "label": "Pit4 4",
+      "origin": [
+        763.0,
+        329,
+        378.0
+      ],
+      "target": [
+        785,
+        323,
+        378
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "efc21ffc03e812b97c391a2b06d99b8f47a47c97812a5c6dd2cb6b675e8ddafa"
+  },
+  "Erenshor BloomingSepulcher - The lake.jpg": {
+    "scene": "BloomingSepulcher",
+    "landing": [
+      729.6815795898438,
+      253.67286682128906,
+      590.6276245117188
+    ],
+    "sun": true,
+    "view": {
+      "label": "F9Willow 1",
+      "origin": [
+        772.4264068711929,
+        280.0,
+        562.4264068711929
+      ],
+      "target": [
+        730.0,
+        268.0,
+        520.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "7838393ba2f3ade0be49cc8f7b8831b17b07c2288aea6c12912cac593b972e30"
   }
 }

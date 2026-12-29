@@ -118,6 +118,215 @@
       }
     }
   },
+  "Blight": {
+    "cover": "Erenshor Blight - Stoneman between the pillars.jpg",
+    "pictures": [
+      "Blight Wyrm screenshot.png",
+      "Erenshor Blight - The ring of stones.jpg",
+      "Erenshor Blight - Wishlan the Savior.jpg",
+      "Erenshor Blight - The Boatman.jpg"
+    ],
+    "stops": {
+      "character:blight wyrm": {
+        "placements": [
+          {
+            "height": 42.270442962646484,
+            "patrol": "(542.87, 41.81, 170.15), (831.50, 53.49, 430.48), (587.51, 52.65, 407.62), (587.76, 41.39, 185.57), (402.72, 43.33, 369.11), (465.70, 31.17, 634.17), (669.04, 35.74, 720.96), (491.50, 35.37, 768.23), (337.99, 55.33, 851.19), (242.73, 57.06, 919.93), (90.74, 55.67, 950.81), (112.66, 57.01, 643.92), (191.32, 41.94, 563.36), (266.73, 40.31, 663.92), (347.86, 37.37, 553.20), (259.31, 37.58, 361.21), (476.55, 42.17, 334.44), (572.15, 42.06, 223.21), (702.08, 43.64, 262.10)"
+          }
+        ],
+        "position": [
+          866.78,
+          232.86
+        ]
+      },
+      "character:boatman": {
+        "placements": [
+          {
+            "height": 31.459999084472656
+          }
+        ],
+        "position": [
+          129.43,
+          457.86
+        ]
+      },
+      "character:fenton the blighted": {
+        "placements": [
+          {
+            "height": 56.34526062011719
+          }
+        ],
+        "position": [
+          114.66,
+          583.99
+        ]
+      },
+      "character:harbinger of corruption": {
+        "placements": [
+          {
+            "height": 52.5936164855957
+          }
+        ],
+        "position": [
+          648.1,
+          477.79
+        ]
+      },
+      "character:parzgil": {
+        "placements": [
+          {
+            "height": 42.05003356933594
+          }
+        ],
+        "position": [
+          378.58,
+          611.73
+        ]
+      },
+      "character:wishlan": {
+        "placements": [
+          {
+            "height": 43.349735260009766
+          }
+        ],
+        "position": [
+          416.64,
+          172.7
+        ]
+      },
+      "zoneline:blight:azynthiclear:120.65:31.86:455.93": {
+        "position": [
+          120.65,
+          455.93
+        ]
+      },
+      "zoneline:blight:braxonian:783.52:41.84:690.46": {
+        "position": [
+          783.52,
+          690.46
+        ]
+      }
+    }
+  },
+  "BloomingSepulcher": {
+    "cover": "Erenshor BloomingSepulcher - Under the willow.jpg",
+    "pictures": [
+      "Erenshor BloomingSepulcher - The first memory.jpg",
+      "Erenshor BloomingSepulcher - The Remnant.jpg",
+      "Erenshor BloomingSepulcher - The Pit.jpg",
+      "Erenshor BloomingSepulcher - The lake.jpg"
+    ],
+    "stops": {
+      "character:1 - memory of defeat": {
+        "placements": [
+          {
+            "height": 371.19970703125
+          }
+        ],
+        "position": [
+          179.5,
+          613.33
+        ]
+      },
+      "character:2 - memory of the order": {
+        "placements": [
+          {
+            "height": 355.3555603027344
+          }
+        ],
+        "position": [
+          533.64,
+          764.14
+        ]
+      },
+      "character:3 - memory of the gift": {
+        "placements": [
+          {
+            "height": 319.510009765625
+          }
+        ],
+        "position": [
+          785.24,
+          378.48
+        ]
+      },
+      "character:a watchlight stalzo:bloomingsepulcher:243.72:375.26:848.65": {
+        "placements": [
+          {
+            "height": 375.260009765625
+          }
+        ],
+        "position": [
+          243.72,
+          848.65
+        ]
+      },
+      "character:final fernalla 1": {
+        "placements": [
+          {
+            "height": 259.7460021972656,
+            "script": "FernallaFightEvent"
+          }
+        ],
+        "position": [
+          688.96,
+          870.12
+        ]
+      },
+      "character:frenzy": {
+        "placements": [
+          {
+            "height": 354.6600036621094
+          }
+        ],
+        "position": [
+          388.96,
+          207.59
+        ]
+      },
+      "character:maple": {
+        "placements": [
+          {
+            "height": 358.0400085449219
+          }
+        ],
+        "position": [
+          109.19,
+          345.41
+        ]
+      },
+      "character:vinx": {
+        "placements": [
+          {
+            "height": 318.8278503417969,
+            "patrol": "(890.67, 318.87, 287.68), (916.27, 322.69, 242.73), (911.29, 336.06, 157.81), (915.03, 336.71, 120.40), (871.18, 343.48, 91.40), (792.67, 355.88, 89.81), (770.08, 356.57, 116.40), (561.27, 355.93, 372.07), (534.59, 355.92, 538.34), (577.09, 355.80, 595.41), (539.82, 355.73, 543.27), (537.19, 355.13, 461.27), (573.38, 356.41, 351.58), (708.41, 355.82, 220.95), (760.44, 356.66, 121.95), (813.50, 350.45, 82.51), (875.67, 343.33, 96.03), (914.84, 334.18, 149.48), (916.88, 326.71, 208.07), (901.76, 318.94, 270.77)"
+          }
+        ],
+        "position": [
+          875.34,
+          301.57
+        ]
+      },
+      "zoneline:bloomingsepulcher:fernallafield:118.64:376.04:896.07": {
+        "position": [
+          118.64,
+          896.07
+        ]
+      },
+      "zoneline:bloomingsepulcher:vitheosend:240.74:377.79:856.04": {
+        "position": [
+          240.74,
+          856.04
+        ]
+      },
+      "zoneline:bloomingsepulcher:vitheosend:651.48:262.32:317.87": {
+        "position": [
+          651.48,
+          317.87
+        ]
+      }
+    }
+  },
   "Bonepits": {
     "cover": "Erenshor Bonepits - Skeleton guards.jpg",
     "pictures": [
@@ -1344,6 +1553,88 @@
       }
     }
   },
+  "Rockshade": {
+    "cover": "Erenshor Rockshade - The hold.jpg",
+    "pictures": [
+      "Erenshor Rockshade - The ruins.jpg",
+      "Erenshor Rockshade - The volcano.jpg",
+      "Erenshor Rockshade - The three platforms.jpg"
+    ],
+    "stops": {
+      "character:cinder": {
+        "placements": [
+          {
+            "height": 115.29959869384766
+          }
+        ],
+        "position": [
+          810.01,
+          642.89
+        ]
+      },
+      "character:pyroclast": {
+        "placements": [
+          {
+            "height": 81.69605255126953
+          }
+        ],
+        "position": [
+          261.33,
+          694.4
+        ]
+      },
+      "character:shelled monstrosity": {
+        "placements": [
+          {
+            "height": 86.0999984741211
+          }
+        ],
+        "position": [
+          418.41,
+          870.15
+        ]
+      },
+      "character:stoneman colossus": {
+        "placements": [
+          {
+            "height": 100.77999877929688
+          }
+        ],
+        "position": [
+          872.67,
+          681.56
+        ]
+      },
+      "character:stoneman colossus 1": {
+        "placements": [
+          {
+            "height": 100.77999877929688
+          }
+        ],
+        "position": [
+          872.67,
+          681.56
+        ]
+      },
+      "character:volcanic giant": {
+        "placements": [
+          {
+            "height": 122.94999694824219
+          }
+        ],
+        "position": [
+          434.76,
+          418.44
+        ]
+      },
+      "zoneline:rockshade:windwashed:989.49:104.15:689.74": {
+        "position": [
+          989.49,
+          689.74
+        ]
+      }
+    }
+  },
   "Rottenfoot": {
     "cover": "Erenshor Rottenfoot - Goblins in the swamp.jpg",
     "pictures": [
@@ -1754,6 +2045,80 @@
         "position": [
           299.3,
           1220.2
+        ]
+      }
+    }
+  },
+  "Soluna": {
+    "cover": "Erenshor Soluna - The crater.jpg",
+    "pictures": [
+      "Erenshor Soluna - The village.jpg",
+      "Erenshor Soluna - The statue.jpg",
+      "Erenshor Soluna - The pool in the crater.jpg",
+      "Erenshor Soluna - Raval's hall.jpg"
+    ],
+    "stops": {
+      "character:astral_ guardian of stars": {
+        "placements": [
+          {
+            "height": 82.54000091552734,
+            "script": "AstraListener"
+          }
+        ],
+        "position": [
+          570.35,
+          354.32
+        ]
+      },
+      "character:granderson jovich:soluna:252.74:100.00:413.15": {
+        "placements": [
+          {
+            "height": 100.00000762939453
+          }
+        ],
+        "position": [
+          252.74,
+          413.15
+        ]
+      },
+      "character:marcus:soluna:394.52:126.31:740.03": {
+        "placements": [
+          {
+            "height": 126.31385803222656
+          }
+        ],
+        "position": [
+          394.52,
+          740.03
+        ]
+      },
+      "character:raval": {
+        "placements": [
+          {
+            "height": 126.93782043457031
+          }
+        ],
+        "position": [
+          739.55,
+          860.95
+        ]
+      },
+      "zoneline:soluna:glowmere:244.31:73.11:76.30": {
+        "position": [
+          244.31,
+          76.3
+        ]
+      },
+      "zoneline:soluna:loomingwood:976.65:111.90:326.79": {
+        "position": [
+          976.65,
+          326.79
+        ]
+      },
+      "zoneline:soluna:malaroth:832.39:112.50:30.64": {
+        "position": [
+          832.39,
+          30.64
         ]
       }
     }

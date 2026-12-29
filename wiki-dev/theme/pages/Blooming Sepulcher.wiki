@@ -1,0 +1,72 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=BloomingSepulcher
+|alt=Glowing plants in the Blooming Sepulcher
+|summary='''The Blooming Sepulcher''' is a glowing cave under the willow in [[Fernalla's Revival Plains]]. It's the resting place of [[Fernalla]], who died in the war against [[Sivakaya]].
+|context=Fernalla can't rest, because Sivakaya's darkness still clings to her. You find out why from what is left of her memories.
+|quote=Help me find rest, child of the living world. Help me find peace.
+|speaker=[[A Dying Wish]]
+|map=Sepulcher map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|BloomingSepulcher}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>The enemies are level 19 to 25 in the upper part, 27 to 30 in the Pit and 33 to 35 by the willow. [[Vinx]] is level 29.</p>
+<p>The way down only opens as you do the quests of [[A Dying Wish]]. They also take you through [[Vitheo's Rest]]. The nearest [[Death#Wishing wells|wishing well]] is in Restful Valley, in the plains above.</p>
+{{Said|1=Blooming's quest will unlock Vitheo's Rest. You kind of do both at once.|2=[[Simulated Players|SimPlayers]] in guild chat}}
+</div>
+</div>
+<h2 id="Memories">The scattered memories</h2>
+{{Lead|image=Erenshor BloomingSepulcher - The first memory.jpg|alt=A glowing figure among the plants|text=
+As she died, Fernalla gave a last command, and she fears that it failed. She has forgotten much of what happened, because her last moments are scattered through the cave. Defeat the [[A Protected Memory|guarded memories]], and each of them asks you to go to Vitheo's Rest and find out more.
+{{Said|1=I feel his presence, faint as the tide against a distant shore, yet I cannot remember why it calls to me so.|2=[[A Dying Wish]]}}
+[[Maple]] and [[Frenzy]] are in the side caves of this part.}}
+<h2 id="Remnant">The portal</h2>
+{{Lead|image=Erenshor BloomingSepulcher - The Remnant.jpg|alt=A glowing figure in front of a portal|text=
+The [[Remnant]] waits at a portal to [[Vitheo's Rest]] that has gone out. Bring it a brick from Vitheo's tomb, and it opens again. Vitheo is Fernalla's brother, and each of them needs your help to rest.}}
+<h2 id="Pit">The Pit</h2>
+{{Lead|image=Erenshor BloomingSepulcher - The Pit.jpg|alt=A ghostly figure on purple stones between pale rocks|text=
+The [[A Protected Memory|third memory]] is in the Pit. Four times during the fight, an [[Elder Guardian]] comes to help it. Look around for [[Vinx]] before you start, because it walks a long round through here and hits extremely hard.}}
+<h2 id="Willow">Under the willow</h2>
+{{Lead|image=Erenshor BloomingSepulcher - The lake.jpg|alt=Red trees around a green lake|text=
+At the bottom of the cave, red trees stand around a lake. Behind it, under the willow, you find Fernalla herself.
+<div class="mw-collapsible mw-collapsed">Spoiler: what happens to Fernalla
+<div class="mw-collapsible-content">
+When you have all her memories, you can talk to Fernalla. She asks you to put [[Vitheo]] to rest before Sivakaya gets hold of him too. She hopes that he can forgive her. Sivakaya still has her claws in Fernalla, so afterwards you have to [[Fallen Fernalla|fight her]].
+</div></div>
+For what happened in the war, see [[History of Erenshor#The War of the Gods|the War of the Gods]].}}
+<h2 id="Quests">Quests</h2>
+* [[A Dying Wish, Part 1]]: Kill the Crypt Guardian in Vitheo's Rest.
+* [[A Dying Wish, Part 2]]: Kill Balaste in Vitheo's Rest.
+* [[A Dying Wish, Part 3]]: Kill Elwio in Vitheo's Rest.
+* [[A Dying Wish, Part 4]]: Put Vitheo to rest.
+* [[A Portal to Vitheo's Rest]]: Bring the Remnant a brick.
+* [[A Fernallan Rune]]: Get the rune from Fernalla.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|Canopy Crawler|Level 19}}
+{{Zone inhabitant|Grappler|Level 19}}
+{{Zone inhabitant|Stalking Wolf|Level 19}}
+{{Zone inhabitant|Elder Guardian|Level 22}}
+{{Zone inhabitant|Fungal Bear|Level 22}}
+{{Zone inhabitant|Greater Fawn|Level 22}}
+{{Zone inhabitant|Bloom Preserver|Level 27}}
+{{Zone inhabitant|Fungal Wolf|Level 27}}
+{{Zone inhabitant|Fernallan Guardian|Level 29}}
+{{Zone inhabitant|Rotting Guardian|Level 33}}
+{{Zone inhabitant|Stonetooth Croc|Level 33}}
+{{Zone inhabitant|Risen Hierophant|Level 34}}
+{{Zone inhabitant|Corrupted Fungal Bear|Level 34, rare}}
+{{Zone inhabitant|Fawn of Fernalla|Level 35}}
+{{Zone inhabitant|Remnant|Quest}}
+{{Zone inhabitant|A Dying Wish|Quest}}
+</div>
+</div>
+{{Zone directory|connections=BloomingSepulcher}}

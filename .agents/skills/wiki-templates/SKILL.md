@@ -208,6 +208,13 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Leave out closing advice that repeats the sentence before it, such as "Use it to finish an enemy, not for every spell".
 - Before you name a button, menu or default key, check that the current scene shows it and that no start-up code overrides it. The scene still holds switched-off buttons, such as "Load Backup", and `ControlProfile` replaces the mouse defaults in `InputManager`.
 
+## Zone pages
+
+- Write a zone page as a walk through its places, in the order players reach them. Each place gets a large picture (`Lead`), its part of the story and a quote (`Said`) from someone there, a book or the SimPlayers' guild chat. The maintainer rejected lists of places and bosses with their drops, because those only repeat other pages.
+- Players come to a zone page to get in, find their way, see whether the zone suits their level and learn who is there. Put levels, dangers, the nearest wishing well and the way in under "Before you go" beside the map.
+- Name a boss where it belongs in the walk and link it. Its drops, chances and attacks belong on its own page. Mention an attack or a condition only when it kills players who don't expect it.
+- Give every boss a marker on the map that leads to its place in the walk. `check_zone_coverage.py` checks this.
+
 ## Lore
 
 - Put lore in a section `Story` on the page of the faction, zone, god or character it is about, after what players need for playing and before long lists. The page *Lore* leads to it. Separate lore pages would hide it from players who look something up, and Erenshor is one game, so its pages have room for both.

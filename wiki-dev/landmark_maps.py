@@ -33,6 +33,10 @@ BOUNDS = {
     "Silkengrass": (-1618, -1193, -71, 54),
     "Braxonian": (-1601, -995, -190, 226),
     "Loomingwood": (81, 80, 990, 993),
+    "Rockshade": (-1049, 43, -176, 938),
+    "Soluna": (64, -965, 1037, 29),
+    "Blight": (-1007, -807, -223, 233),
+    "BloomingSepulcher": (-1012, 13, -49, 956),
     "Underspine": (-746, -640, 34, 0),
     "Windwashed": (265, -849, 1227, 13),
     "Elderstone": (-1217, -855, 610, 660),
@@ -60,6 +64,10 @@ ALT = {
     "Silkengrass": "The river, the ruined shrine and the meadows of Silkengrass",
     "Braxonian": "The oasis, the dig sites and the black spire of the Braxonian Desert",
     "Loomingwood": "The lit path through Wardhaven and the dark forest around it",
+    "Rockshade": "The ruins, the volcano and the three round platforms of Rockshade Hold",
+    "Soluna": "The crater, the statue and the hidden valley of Soluna's Landing",
+    "Blight": "The grey plains between the rocks of the Blight",
+    "BloomingSepulcher": "The caves, the Pit and the willow of the Blooming Sepulcher",
     "Underspine": "The tunnels and caves of Underspine Hollow",
     "Windwashed": "The shore, the central field and the eastern hills of Windwashed Pass",
     "Elderstone": "The tunnels, the mushroom cavern and the lake of The Elderstone Mines",
@@ -112,6 +120,22 @@ BOSS_STOPS = {
     "Silkengrass": {"#Morian"},
     "Braxonian": {"#Upha", "#Apha", "#Refleigh", "#Evadne"},
     "Loomingwood": {"#Boneweaver", "#Diva", "#Thorn", "#Gardener", "#Aviak", "#Hero", "#Alpha"},
+    "Rockshade": {
+        "character:cinder",
+        "character:pyroclast",
+        "character:shelled monstrosity",
+        "character:stoneman colossus",
+        "character:stoneman colossus 1",
+        "character:volcanic giant",
+    },
+    "Soluna": {"#Crater", "#Valley"},
+    "Blight": {
+        "character:blight wyrm",
+        "character:fenton the blighted",
+        "character:harbinger of corruption",
+        "character:parzgil",
+    },
+    "BloomingSepulcher": {"character:final fernalla 1", "character:frenzy", "character:maple", "character:vinx"},
     "Underspine": {"#Ughl", "#Obba", "#Rosle", "#Agsha", "#Druo"},
     "Windwashed": {"#Algaeth", "#Chazza", "#Granitus", "#Diamondine"},
     "Elderstone": {"#Orator", "#Ravager", "#Sentinel", "#Queen", "#Gloopa"},
@@ -448,6 +472,57 @@ POINTS = {
         ),
         ("Ripper's Keep", "zoneline:loomingwood:ripper:141.44:38.50:315.65", "Ripper's Keep", ""),
     ],
+    "Rockshade": [
+        ("Cinder in the ruins", "character:cinder", "#Ruins", ""),
+        ("Stoneman Colossus", "character:stoneman colossus", "#Ruins", "left"),
+        ("Diamond Colossus", "character:stoneman colossus 1", "#Ruins", "right"),
+        ("Volcanic Giant", "character:volcanic giant", "#Volcano", ""),
+        ("Shelled Monstrosity", "character:shelled monstrosity", "#Volcano", ""),
+        ("Pyroclast", "character:pyroclast", "#Platforms", ""),
+        ("Windwashed Pass", "zoneline:rockshade:windwashed:989.49:104.15:689.74", "Windwashed Pass", ""),
+    ],
+    "Soluna": [
+        ("The village", "character:granderson jovich:soluna:252.74:100.00:413.15", "#Village", ""),
+        ("The statue and the shrine", "character:marcus:soluna:394.52:126.31:740.03", "#Statue", ""),
+        ("Astra in the crater", "character:astral_ guardian of stars", "#Crater", ""),
+        ("Raval behind the cliffs", "character:raval", "#Valley", ""),
+        ("Loomingwood Forest", "zoneline:soluna:loomingwood:976.65:111.90:326.79", "Loomingwood Forest", ""),
+        (
+            "Malaroth's Nesting Grounds",
+            "zoneline:soluna:malaroth:832.39:112.50:30.64",
+            "Malaroth's Nesting Grounds",
+            "",
+        ),
+        ("Glowmere Grotto", "zoneline:soluna:glowmere:244.31:73.11:76.30", "Glowmere Grotto", ""),
+    ],
+    "Blight": [
+        ("The stonemen", "character:wishlan", "#Wishlan", ""),
+        ("The Boatman", "character:boatman", "#Boatman", ""),
+        ("Blight Wyrm", "character:blight wyrm", "#Wyrm", ""),
+        ("Harbinger of Corruption", "character:harbinger of corruption", "#Ring", ""),
+        ("Parzgil", "character:parzgil", "#Ring", ""),
+        ("Fenton the Blighted", "character:fenton the blighted", "#Ring", ""),
+        ("Azynthi's Garden", "zoneline:blight:azynthiclear:120.65:31.86:455.93", "Azynthi's Garden", ""),
+        ("Braxonian Desert", "zoneline:blight:braxonian:783.52:41.84:690.46", "Braxonian Desert", ""),
+    ],
+    "BloomingSepulcher": [
+        ("The first memory", "character:1 - memory of defeat", "#Memories", ""),
+        ("The second memory", "character:2 - memory of the order", "#Memories", ""),
+        ("The third memory", "character:3 - memory of the gift", "#Pit", ""),
+        ("The portal", "character:a watchlight stalzo:bloomingsepulcher:243.72:375.26:848.65", "#Remnant", ""),
+        ("Maple", "character:maple", "#Memories", ""),
+        ("Frenzy", "character:frenzy", "#Memories", ""),
+        ("Vinx", "character:vinx", "#Pit", ""),
+        ("Fernalla", "character:final fernalla 1", "#Willow", ""),
+        ("Vitheo's Rest", "zoneline:bloomingsepulcher:vitheosend:651.48:262.32:317.87", "Vitheo's Rest", ""),
+        (
+            "Fernalla's Revival Plains",
+            "zoneline:bloomingsepulcher:fernallafield:118.64:376.04:896.07",
+            "Fernalla's Revival Plains",
+            "",
+        ),
+        ("Vitheo's Rest", "zoneline:bloomingsepulcher:vitheosend:240.74:377.79:856.04", "Vitheo's Rest", ""),
+    ],
     "Underspine": [
         ("Ughl of the Skies", "character:ughl of the sky", "#Ughl", ""),
         ("Obba of the Warkind", "character:obba of the warkind", "#Obba", ""),
@@ -575,9 +650,10 @@ def render(db: sqlite3.Connection, scene: str) -> str:
     if len(exits) > len(ascii_uppercase) or len(photos) + len(exits) != len(POINTS[scene]):
         raise ValueError(f"Invalid landmark list for {scene}")
     bosses = BOSS_STOPS.get(scene, set())
-    if not bosses.issubset({photo[2] for photo in photos}):
+    if not bosses.issubset({name for photo in photos for name in photo[1:3]}):
         raise ValueError(f"Unknown encounter in {scene}")
     previous = ""
+    anchored: set[str] = set()
     marks = [str(n + 1) for n in range(len(photos))] + list(ascii_uppercase[: len(exits)])
     for mark, (label, key, target, offset) in zip(marks, photos + exits, strict=True):
         x, z = location(db, scene, key)
@@ -587,7 +663,7 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         pos = f"left:{100 * (u - left) / (right - left):.3f}%;top:{100 * (v - top) / (bottom - top):.3f}%"
         kind = "photo" if mark.isdigit() else "exit"
         role = kind
-        if target in bosses:
+        if target in bosses or key in bosses:
             tier = db.execute(
                 "SELECT encounter_tier FROM characters WHERE stable_key=?", (key.partition("@")[0],)
             ).fetchone()
@@ -599,7 +675,10 @@ def render(db: sqlite3.Connection, scene: str) -> str:
         coords = (
             f'<span class="lm-hidden lm-coords"> X {x:.0f}, Z {z:.0f}</span>' if kind == "exit" or "@" in key else ""
         )
-        anchor = f' id="Map_{target[1:]}"' if target.startswith("#") else ""
+        # Several stops can lead to one section, and only the first can own its anchor.
+        first = target.startswith("#") and target not in anchored
+        anchored.add(target)
+        anchor = f' id="Map_{target[1:]}"' if first else ""
         pins.append(
             f'<span{anchor} class="lm-pin {classes}{shift}" style="{pos}">[[{target}|{mark}'
             f'<span class="lm-hidden"> {label}</span>{coords}]]</span>'

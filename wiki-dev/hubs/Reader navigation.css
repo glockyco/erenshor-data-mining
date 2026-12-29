@@ -101,8 +101,8 @@
 @media (max-width:740px) {
  .rd .jr-tools .jr-search {flex-basis:100%;position:static;}
  .rd .jr-tools select {flex:1;min-width:0;}
- .rd .jr-tools output {min-width:0;font-size:.81em;}
- .rd .jr-tools {font-size:.92em;gap:.33em;}
+ .rd .jr-tools output {min-width:0;}
+ .rd .jr-tools {gap:.33em;}
  .rd .jr-filters > div {right:auto;left:0;}
  .rd .jr-tools select:not([hidden]) + .jr-filters > div {right:-3em;left:auto;}
 }
@@ -127,7 +127,7 @@
 .zone-photos .zg-view img {border:1px solid #85703d;box-sizing:border-box;}
 .zone-photos .zg-facts {margin-bottom:.55em;color:#d9cfba;font-size:.92em;}
 .zone-photos .zg-intro {line-height:1.55;}
-.zone-photos .zg-intro p + p,.zone-photos > p + p {margin-top:.7em;}
+.zone-photos .zg-intro p + p,.zone-photos > p + p,.zone-photos .zg-places > p + p,.zone-photos .er-lead-text p + p {margin-top:.7em;}
 .zone-photos .zg-voice {margin:.85em 0 0;padding-left:.9em;border-left:2px solid #aa8b46;font:italic 1.14em/1.4 Georgia,serif;color:#f7e7c2;}
 .zone-photos .zg-voice small {display:block;font:normal .77em/1.5 sans-serif;color:#c9c4b8;}
 .zone-photos .zg-bosses {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em;margin-top:1em;}
