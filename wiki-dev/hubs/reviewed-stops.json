@@ -2,23 +2,16 @@
   "Azure": {
     "cover": "Erenshor Azure - The outer wall.jpg",
     "pictures": [
-      "Erenshor Azure - Dig site.jpg",
-      "Erenshor Azure - Captain Kilkay.jpg",
       "Erenshor Azure - Market stall.jpg",
-      "Erenshor Azure - Lighthouse walk.jpg"
+      "Erenshor Azure - Over the rooftops.jpg",
+      "Erenshor Azure - Kilkay on the walkway.jpg",
+      "Erenshor Azure - Lighthouse walk.jpg",
+      "Erenshor Azure - The Reliquary.jpg",
+      "Erenshor Azure - The slums.jpg",
+      "Erenshor Azure - The tunnels.jpg",
+      "Erenshor Azure - Dig site.jpg"
     ],
     "stops": {
-      "character:breena carpenter": {
-        "placements": [
-          {
-            "height": 25.9950008392334
-          }
-        ],
-        "position": [
-          275.51,
-          210.02
-        ]
-      },
       "character:cerbantias flameward combined": {
         "placements": [
           {
@@ -28,6 +21,17 @@
         "position": [
           23.35,
           337.34
+        ]
+      },
+      "character:elizabeth dewitt": {
+        "placements": [
+          {
+            "height": 26.71466827392578
+          }
+        ],
+        "position": [
+          343.34,
+          91.89
         ]
       },
       "character:foreman hauck": {
@@ -41,15 +45,37 @@
           394.42
         ]
       },
-      "character:guard captain azure": {
+      "character:grant haxoway": {
         "placements": [
           {
-            "height": 31.600000381469727
+            "height": 12.726615905761719
           }
         ],
         "position": [
-          230.44,
-          245.27
+          205.31,
+          150.18
+        ]
+      },
+      "character:joan jetty": {
+        "placements": [
+          {
+            "height": 27.009998321533203
+          }
+        ],
+        "position": [
+          251.62,
+          222.37
+        ]
+      },
+      "character:leyor m'chante": {
+        "placements": [
+          {
+            "height": 31.889999389648438
+          }
+        ],
+        "position": [
+          160.0,
+          311.0
         ]
       },
       "character:prestigio valusha 1": {
@@ -63,6 +89,17 @@
           193.47
         ]
       },
+      "character:sven feartines": {
+        "placements": [
+          {
+            "height": 13.509088516235352
+          }
+        ],
+        "position": [
+          282.07,
+          339.24
+        ]
+      },
       "character:thella steepleton:azure:242.54:27.97:315.61": {
         "placements": [
           {
@@ -72,6 +109,17 @@
         "position": [
           242.54,
           315.61
+        ]
+      },
+      "character:tiver banes": {
+        "placements": [
+          {
+            "height": 37.0395622253418
+          }
+        ],
+        "position": [
+          354.51,
+          444.41
         ]
       },
       "zoneline:azure:brake:70.33:18.80:642.45": {
@@ -385,6 +433,7 @@
   "Brake": {
     "cover": "Erenshor Brake - Sunlight on the forest road.jpg",
     "pictures": [
+      "Erenshor Brake - Forest cottage.jpg",
       "Erenshor Brake - Bassalt by the fire.jpg",
       "Erenshor Brake - Grizzlepaw in the clearing.jpg",
       "Erenshor Brake - Tinkles.jpg"
@@ -399,6 +448,17 @@
         "position": [
           350.55,
           754.55
+        ]
+      },
+      "character:cecil threbb": {
+        "placements": [
+          {
+            "height": 32.39271926879883
+          }
+        ],
+        "position": [
+          653.55,
+          557.9
         ]
       },
       "character:grizzlepaw": {
@@ -421,6 +481,17 @@
         "position": [
           1341.14,
           1263.04
+        ]
+      },
+      "character:valrae cleary": {
+        "placements": [
+          {
+            "height": 25.93000030517578
+          }
+        ],
+        "position": [
+          290.93,
+          550.58
         ]
       },
       "zoneline:brake:azure:1397.70:61.30:613.80": {
@@ -1017,9 +1088,9 @@
     "cover": "Erenshor Hidden - The valley.jpg",
     "pictures": [
       "Erenshor Hidden - The settlement.jpg",
-      "Erenshor Hidden - Approach to Gort.jpg",
+      "Erenshor Hidden - The statue.jpg",
       "Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg",
-      "Erenshor Hidden - Approach to Priel Lieutenant Lance.jpg"
+      "Erenshor Hidden - Approach to Gort.jpg"
     ],
     "stops": {
       "character:alyssa fearnon": {
@@ -1064,6 +1135,17 @@
         "position": [
           248.31,
           -93.56
+        ]
+      },
+      "character:tilbert trape:hidden:47.34:3.34:67.26": {
+        "placements": [
+          {
+            "height": 3.3390464782714844
+          }
+        ],
+        "position": [
+          47.34,
+          67.26
         ]
       },
       "zoneline:hidden:bonepits:-92.50:1.72:-140.20": {
@@ -2083,10 +2165,13 @@
   "Stowaway": {
     "cover": "Erenshor Stowaway - Lighthouse at dusk.jpg",
     "pictures": [
+      "Erenshor Stowaway - The gazebo on the pier.jpg",
+      "Erenshor Stowaway - Kio's lighthouse.jpg",
       "Erenshor Stowaway - Village.jpg",
-      "Erenshor Stowaway - Coastal ruins.jpg",
+      "Erenshor Stowaway - Lucian Revald 7.jpg",
       "Erenshor Stowaway - Vevillo Polter.jpg",
-      "Erenshor Stowaway - Plaxitheris.jpg"
+      "Erenshor Stowaway - Plaxitheris.jpg",
+      "Erenshor Stowaway - Coastal ruins.jpg"
     ],
     "stops": {
       "character:aragath swellsteer": {
@@ -2101,6 +2186,28 @@
           344.84
         ]
       },
+      "character:island guard customs": {
+        "placements": [
+          {
+            "height": 21.328292846679688
+          }
+        ],
+        "position": [
+          778.5,
+          472.97
+        ]
+      },
+      "character:kio the lightkeeper:stowaway:799.34:20.07:585.85": {
+        "placements": [
+          {
+            "height": 20.06956672668457
+          }
+        ],
+        "position": [
+          799.34,
+          585.85
+        ]
+      },
       "character:plaxitheris": {
         "placements": [
           {
@@ -2110,6 +2217,17 @@
         "position": [
           319.08,
           582.73
+        ]
+      },
+      "character:revan gavault:stowaway:431.79:69.90:535.47": {
+        "placements": [
+          {
+            "height": 69.89600372314453
+          }
+        ],
+        "position": [
+          431.79,
+          535.47
         ]
       },
       "character:timothy allorn:stowaway:545.20:72.09:442.80": {
@@ -2175,11 +2293,11 @@
   "Tutorial": {
     "cover": "Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg",
     "pictures": [
-      "Erenshor Tutorial - The ritualists.jpg",
-      "Erenshor Tutorial - The oven.jpg",
       "Erenshor Tutorial - Woe at the throne.jpg",
       "Erenshor Tutorial - Mourning in the storeroom.jpg",
+      "Erenshor Tutorial - The oven.jpg",
       "Erenshor Tutorial - Wyland.jpg",
+      "Erenshor Tutorial - The ritualists.jpg",
       "Leah Body render.png",
       "Posta's Body render.png",
       "Revid Body render.png"

@@ -4,68 +4,69 @@ __NOTOC__
 {{Zone overview
 |scene=Azure
 |alt=Port Azure's outer wall and beacon
-|summary=In the walled city of '''Port Azure''', [[Innkeeper Ryvan|Ryvan]] has a full house at the Azure Arms.
-|context=When the city recalled its guards, settlers followed them back. Upstairs, [[Kimber Greening]] remembers the Sivakayans arriving in the [[Silkengrass Meadowlands]]. [[Harvey Alder]] remembers the view from his bedroom.
-|quote=I used to have a shop, a home... there was a gorgeous waterfall right out my bedroom window.
-|speaker=Harvey Alder
-|inhabitants=yes
+|summary='''Port Azure''' is the capital of Erenshor. The Solunarian Paladins began to build it in 1552, because they believed that their goddess [[Soluna]] had once walked on this continent.
+|context=The city has called back all its guards. Settlers who lost their homes to the Sivakayans, the followers of the war goddess [[Sivakaya]], came with them. The inn is full, and people who came without money live in the slums.
+|quote=Never thought I'd be living in an inn. I came to Erenshor for a new start, not for this.
+|speaker=[[Kimber Greening]]
 |map=City map
-|section=Services
+|inhabitants=yes
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Azure}}
 </div>
 <div class="zg-places">
-<div class="zone-shots">
-<div id="Dig_site">[[File:Erenshor Azure - Dig site.jpg|480px|alt=Blue and white striped tents beside a wooden wheel and piles of rock.]]<div>
-<div class="zg-name">'''The dig site'''<small>{{Coords|character:foreman hauck}}</small></div>
-<p>Outside the gate, [[Foreman Hauck]] is digging for the cellar of an old castle said to have collapsed on its prisoners. So far, his crew has turned up swarms of bugs.</p>
-</div></div>
-<div id="Azure_Guard">[[File:Erenshor Azure - Captain Kilkay.jpg|480px|alt=Captain Kilkay on a paved walkway with iron railings and bunting.]]<div>
-<div class="zg-name">'''Captain Kilkay'''<small>{{Coords|character:guard captain azure}}</small></div>
-<p>[[Captain Kilkay]] suspects Sivakayans have slipped inside the walls. [[Benny Bommby]] has heard reports of whole squads marching on Azure, but no sightings in town.</p>
-</div></div>
-<div id="Furniture_stall">[[File:Erenshor Azure - Market stall.jpg|480px|alt=Chairs and a table under a blue canopy edged in gold.]]<div>
-<div class="zg-name">'''Furniture stall'''<small>{{Coords|character:breena carpenter}}</small></div>
-<p>Under the blue awning, [[Breena Carpenter]] makes furniture from customers' blueprints. By her own account, some pieces have a little magic in them.</p>
-</div></div>
-<div id="Lighthouse_walk">[[File:Erenshor Azure - Lighthouse walk.jpg|480px|alt=Cerbantias on the waterfront beside a white building with stone steps.]]<div>
-<div class="zg-name">'''By the lighthouse'''<small>{{Coords|character:cerbantias flameward combined}}</small></div>
-<p>The Braxtons host a party of [[Arcanist]]s by the lighthouse. [[Cerbantias Flameward]] says their hunt for artifacts from other worlds began centuries ago.</p>
-</div></div>
+<h3 id="Before">Before you go</h3>
+<p>There are no enemies in the streets, and the ones outside the gate are level 1 to 4. The Aquilimar Guild in the tunnels under the docks is level 35 and attacks you until you've finished [[A Hidden Cause]].</p>
+<p>The [[Death#Wishing wells|wishing well]] is at the market. There are two dungeons under the city, the [[Lost Cellar]] from about level 14 and [[Vitheo's Rest]] from about level 21.</p>
+{{Said|1=Welcome to Port Azure! The greatest place in Erenshor. You can get anything you need in this place!|2=[[Bella Macmonalle]]}}
 </div>
 </div>
-</div>
-
-<h2 id="Behind_the_walls">Behind the walls</h2>
-<p><span id="History"></span>According to {{ItemLink|The Birth of Port Azure}}, in 1552 the Solunarian Paladins set out to build a capital here. They believed [[Soluna]] had once walked the continent. Fernallans, Braxonians and Vitheans followed, each convinced their own gods had done the same.</p>
-<p>Part of the castle collapsed while the city was being built. Stories about Sivakayan prisoners in the [[Lost Cellar]] survive, though the city's history records no evidence for them. Today [[The Azure Guard]] enforces the travel ban on behalf of [[Merosavilla]] in response to the growing influence of [[The Children of Sivakaya]].</p>
-<p>The [[Reliquary Guard|guard]] at [[Reliquary Hall]] says the building appears on none of the city's construction plans. Nobody wants to go inside to carry out repairs. He'd gladly hand the place over to anyone willing to look after it.</p>
-
-<h2 id="Services">Services</h2>
-<div class="zg-quests zg-services">
-<div id="Bank_wagon" class="zg-service">
-<div class="zg-name">'''Bank wagon'''<small>{{Coords|character:prestigio valusha 1}}</small></div>
-<p>Talk to [[Prestigio Valusha]] at the wagon to store items.</p></div>
-<div id="Auction_house" class="zg-service">
-<div class="zg-name">'''Auction house'''<small>{{Coords|character:thella steepleton:azure:242.54:27.97:315.61}}</small></div>
-<p>[[Thella Steepleton]] handles trades at the [[Auction House]].</p></div>
-<div>'''Market'''<p>[[Brian Meshley]] sells weapons and [[Violet Smithfield]] sells armor. Look for [[Breena Carpenter]] under the blue awning for furniture.</p></div>
-<div>'''Books and supplies'''<p>[[Roreli Gilmare]] sells skill books ({{Coords|character:roreli gilmare:azure:143.76:26.28:342.76}}). Nearby, [[Isaac Salaman]] sells fishing tackle ({{Coords|character:isaac salaman:azure:124.92:26.25:350.89}}).</p></div>
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
-<p>The [[Stormcaller]]s teach outside the walls. As [[Aphis Anglevas]] points out, the city is no place for archery practice.</p>
-<h3>Beyond the city</h3>
-<p>Port Azure has no bosses of its own. The [[Lost Cellar]], near the [[#Dig_site|dig site]] outside the gate, is home to the [[Spectral Torturer]] and the [[Spectral King's Guard]]. The two entrances to [[Vitheo's Rest]] lead to different wings. The lighthouse door requires the {{ItemLink|Port Azure Lighthouse Key}}.</p>
-<p>The western road leads to [[Faerie's Brake]]. The road north follows the coast to [[Blacksalt Strand]]. The [[Shady Fisherman]] offers passage to [[Bellwain Island]].</p>
-
+<h2 id="Market">The market</h2>
+{{Lead|image=Erenshor Azure - Market stall.jpg|alt=Chairs and a table under a blue canopy|text=
+[[Prestigio Valusha]] has the bank wagon, and [[Thella Steepleton]] runs the [[Auction House]], just inside the main gate on the left. [[Brian Meshley]] sells weapons, [[Violet Smithfield]] armor and [[Parmalee Gemlyn]] jewelry. [[Breena Carpenter]] makes furniture if you bring her the blueprint.
+[[Isaac Salaman]] sells fishing gear and [[Roreli Gilmare]] skill books. [[Elysia Thistlewick]] and [[Asaga Underloft]] sell elixirs and other oddities.<span id="Services"></span><span id="Bank_wagon"></span><span id="Furniture_stall"></span><span id="Auction_house"></span>}}
+<h2 id="Classes">The classes</h2>
+{{Lead|image=Erenshor Azure - Over the rooftops.jpg|alt=The roofs of Port Azure|text=
+Every class has its own place, where you can buy spells and skills:
+* [[Paladin]]: [[Leyor M'Chante]], in the first big building on the right behind the main gate.
+* [[Windblade]]: [[Sven Feartines]], up the stairs behind the main gate and to the left.
+* [[Arcanist]]: [[Cerbantias Flameward]], by the lighthouse.
+* [[Reaver]]: [[Grant Haxoway]], down the stairs in the slums behind the market.
+* [[Druid]]: [[Tiver Banes]], on the hill to the left before you enter the main gate.
+* [[Stormcaller]]: [[Elizabeth DeWitt]], outside the back gate towards [[Blacksalt Strand]].
+* [[Bard]]: [[Joan Jetty]], near the market.
+{{Said|1=Stinky druids aren't allowed in the city lol, they're outside of the Port Azure main gate on the hill|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Azure_Guard">The Azure Guard</h2>
+{{Lead|image=Erenshor Azure - Kilkay on the walkway.jpg|alt=Captain Kilkay in blue armor on a paved walkway|text=
+[[Captain Kilkay]] pulled the soldiers out of the settlements to defend the city. He suspects that Sivakayans are already inside and asks you to find them for [[Sivakayans in Port Azure]]. Some of the soldiers refused to come back and left with [[Ripper DeMerth (Character)|Ripper DeMerth]]. Kilkay calls her a traitor.
+{{Said|1=There's no protection outside of the city now. Folks are on their own. Makes you wonder what we don't know about the Sivakayans...|2=[[Benny Bommby]]}}}}
+<h2 id="Lighthouse_walk">The lighthouse</h2>
+{{Lead|image=Erenshor Azure - Lighthouse walk.jpg|alt=Cerbantias on the waterfront beside a white building|text=
+The Braxtons, a brotherhood that follows the god [[Brax, God of Elements|Brax]], have kept the flame of the lighthouse burning since the day it was built. Their guest [[Cerbantias Flameward]] is looking for the keys to the planes of the gods. Any class can ask him about the {{Keyword|hunt}} to start [[Accessing the Ethereal Planes]], which you finish by entering one of the [[Raids|raid]] planes. The lighthouse door needs the {{ItemLink|Port Azure Lighthouse Key}}.
+{{Said|1=There are artifacts in other worlds that were not meant for human hands, and by the gods we'll prove we can manage them!|2=[[Cerbantias Flameward]]}}}}
+<h2 id="Reliquary">Reliquary Hall</h2>
+{{Lead|image=Erenshor Azure - The Reliquary.jpg|alt=The gate of the Reliquary|text=
+[[Reliquary Hall]] isn't on any construction plan of the city, and people say that it's haunted. Ask the [[Reliquary Guard]] how to {{Keyword|enter}}, and you get the key. Once you've killed the level 16 [[Reliquary Fiend]] inside, the hall is yours. You can put your furniture and the runes for your [[Teleportation|portals]] there.
+{{Said|1=If you like what you see, you be its caretaker. I don't care what you do in there, just leave me out of it.|2=[[Reliquary Guard]]}}}}
+<h2 id="Slums">The slums</h2>
+{{Lead|image=Erenshor Azure - The slums.jpg|alt=Shacks and a cooking fire in the slums|text=
+The slums are down the stairs behind the market. People who came to Erenshor without money live here, and so do the [[Reaver|Reavers]], who aren't welcome in the city. [[Grant Haxoway]] teaches them. [[Jazmyn Challa]] believes that her people were the first in this world and that the proof is somewhere in Erenshor. She gives you [[The Reaver's Origin]].
+{{Said|1=The Paladins who run Port Azure can put us in the slums as we arrive, but we'll rise.|2=[[Jazmyn Challa]]}}}}
+<h2 id="Tunnels">Under the docks</h2>
+{{Lead|image=Erenshor Azure - The tunnels.jpg|alt=Vethalo and two guards around a table in the dark|text=
+The Aquilimar Guild has found a tomb under the city and believes that the god Vitheo is buried there. Walk through the false wall at the docks to get to the tunnels. [[Styria Olafur]] asks you for a passphrase, which you get from [[Cirreus Alxanth]] when you free him from [[Old Krakengard]] in [[A Missing Person]]. Farther in, [[Vethalo Gala]] trades you a [[A Key to Vitheo's Rest|key to Vitheo's Rest]] for a {{ItemLink|Sivakrux}}.
+{{Said|1=If you listen close in the right places, you can hear... their presence.|2=[[Wintham McShanth]]}}}}
+<h2 id="Dig_site">The dig site</h2>
+{{Lead|image=Erenshor Azure - Dig site.jpg|alt=Striped tents beside a wooden wheel and piles of rock|text=
+Part of the old castle caved in, and people say that its prisoners were buried alive. Outside the main gate, [[Foreman Hauck]] is digging for the cellar, but bugs keep his crew out. He sends you into the Lost Cellar for [[Intel from the Lost Cellar]].
+{{Said|1=If they're even real. If the jail's even real. Who knows.|2=[[Foreman Hauck]]}}}}
 <h2 id="Quests">Quests</h2>
-<div class="zg-quests">
-<div>'''The Azure Guard'''<p>Asking [[Captain Kilkay|Kilkay]] about the '''Sivakayans''' starts [[Sivakayans in Port Azure]]. The {{ItemLink|Watcher's Lens}} reveals spectres in other zones. None spawn in the city.</p></div>
-<div>'''Dungeon expeditions'''<p>[[Foreman Hauck|Hauck]] wants an {{ItemLink|Aged Interrogation Note}} in [[Intel from the Lost Cellar]]. In [[A Key to Vitheo's Rest]], [[Vethalo Gala]] trades a {{ItemLink|Key to Vitheo's Rest|text=tomb key}} for a {{ItemLink|Sivakrux}}.</p></div>
-<div>'''Beyond Erenshor'''<p>[[Accessing the Ethereal Planes]] begins at the lighthouse. [[Cerbantias Flameward|Cerbantias]] greets Arcanists, but any class can ask about his expeditions and the hunt.</p></div>
-</div>
+* [[Sivakayans in Port Azure]]: Ask Kilkay about the {{Keyword|Sivakayans}}.
+* [[Intel from the Lost Cellar]]: Bring Hauck an {{ItemLink|Aged Interrogation Note}}.
+* [[A Key to Vitheo's Rest]]: Trade a Sivakrux for the key.
+* [[Accessing the Ethereal Planes]]: Starts with Cerbantias.
+* [[The Reaver's Origin]]: Bring Jazmyn the proof that the Reavers were here first.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="mw-collapsible mw-collapsed zg-group">
@@ -77,11 +78,11 @@ __NOTOC__
 {{Zone inhabitant|Braxon Lolo|Research}}
 {{Zone inhabitant|Breena Carpenter|Furniture}}
 {{Zone inhabitant|Brian Meshley|Weapons}}
-{{Zone inhabitant|Cerbantias Flameward|Spells}}
+{{Zone inhabitant|Cerbantias Flameward|Arcanist}}
 {{Zone inhabitant|Cully Edwarse|Food}}
 {{Zone inhabitant|Edwin Ansegg|Arcanist}}
 {{Zone inhabitant|Elysia Thistlewick|Oddities}}
-{{Zone inhabitant|Innkeeper Ryvan|General}}
+{{Zone inhabitant|Innkeeper Ryvan|General store}}
 {{Zone inhabitant|Isaac Salaman|Fishing}}
 {{Zone inhabitant|Leyor M'Chante|Paladin}}
 {{Zone inhabitant|Parmalee Gemlyn|Jewelry}}
@@ -164,3 +165,4 @@ __NOTOC__
 </div>
 </div>
 {{Zone directory|connections=Azure}}
+[[Category:Port Azure]]

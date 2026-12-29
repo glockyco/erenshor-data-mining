@@ -5,10 +5,10 @@ __NOTOC__
 |community={{Community map|file=FaeriesBrakeMap.jpg|title=Community trail map|detail=Cottages, ruins and the roads to neighboring zones.|anchor=Zone_Map}}
 |scene=Brake
 |alt=Sunlight across the road beside two cottages in the woods
-|summary=Ask [[Torin Much]] for directions in '''Faerie's Brake''' and he'll point you past the next house to [[Port Azure]]. Ask him what he writes about and you'll hear about lost treasure and the secrets he can tease out of an old map.
-|context=[[Elizah Vernor]] has been watching the same road. Since the soldiers stopped patrolling the woods, she's seen [[Sivakayan Raider|Sivakayan Raiders]] heading for the very city the soldiers went home to defend.
+|summary='''Faerie's Brake''' is the large forest west of [[Port Azure]]. The roads through it connect [[Hidden Hills]], [[Fernalla's Revival Plains]] and [[Vitheo's Watch]] with the city.
+|context=The soldiers of Port Azure no longer patrol here, and the few people who live along the road see Sivakayans, the followers of the war goddess [[Sivakaya]], on their way to the city.
 |quote=Protecting the city is essential. The rest of us... we're on our own.
-|speaker=Elizah Vernor
+|speaker=[[Elizah Vernor]]
 |map=Forest map
 |inhabitants=yes
 }}
@@ -17,21 +17,42 @@ __NOTOC__
 {{Zone landmarks|Brake}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Brake|id=Bassalt_Vallano|name=Bassalt Vallano|key=character:bassalt valanno|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=Bassalt carries a {{ItemLink|Note to Liam}}. You'll find him by the burning cart on the western road.}}
-{{Zone encounter|scene=Brake|id=Grizzlepaw|name=Grizzlepaw|key=character:grizzlepaw|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=Grizzlepaw drops the {{ItemLink|Weathered Chain}} for [[Grizzlepaw's Chain]]. A [[A Brown Bear Cub|brown bear cub]] sometimes spawns here instead.}}
-{{Zone encounter|scene=Brake|id=Tinkles|name=Tinkles|key=character:tinkles|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles hovering above purple grass beneath giant mushrooms|text=Tinkles sometimes takes the place of a [[Faerie Drone]] among the giant mushrooms in the northeast. She can drop the {{ItemLink|Ring of Clarity}}.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>The spiders, wolves and skeletons near the roads are level 1 to 6, and the bears level 4 to 7. Off the roads, enemies go up to level 14. The bosses are level 9 to 11. Stay out of the ruins in the south, where the Worn Ancient Guardians are level 20. A level 26 [[Sivakayan Raider]] roams the forest.</p>
+<p>There is no [[Death#Wishing wells|wishing well]] here. The closest ones are in Hidden Hills and Vitheo's Watch.</p>
+{{Said|1=Watch for them! They sneak up on you.|2=[[Simulated Players|SimPlayers]] about the Raiders}}
 </div>
 </div>
+<h2 id="Road">The cottages on the road</h2>
+{{Lead|image=Erenshor Brake - Forest cottage.jpg|alt=A cottage with lit windows in the dark forest|text=
+[[Torin Much]] writes about lost treasures. Give him all four corners of a torn map, and he makes a {{ItemLink|Treasure Map}} for [[Treasure Hunting|treasure hunting]]. Ask [[Valrae Cleary]] about {{Keyword|trouble}} for quests in [[Old Krakengard]] and [[Underspine Hollow]].
+{{Said|1=Stick to the roads through the forest. Those who stray will find trouble.|2=[[Valrae Cleary]]}}}}
+<h2 id="Bassalt_Vallano">The burning cart</h2>
+{{Lead|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=
+[[Bassalt Vallano]] was on his way to a friend on [[The Duskenlight Coast]] and died on the western road. He is now a level 10 skeleton by the burning cart. He always drops a {{ItemLink|Note to Liam}}, which starts [[Liam's Note]].
+{{Said|1=I always do enjoy the Duskenlight Coast this time of year!|2={{ItemLink|Note to Liam}}}}}}
+<h2 id="Grizzlepaw">The old bear</h2>
+{{Lead|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=
+[[Grizzlepaw]] is in a clearing in the northwest and has a [[Respawns#Rare enemies|placeholder]]. An old chain is stuck in his teeth, and [[Windlae Oldseer]] in Hidden Hills [[Grizzlepaw's Chain|wants it]].
+{{Said|1=Belonged to a friend of mine, I suspect.|2=[[Windlae Oldseer]]}}}}
+<h2 id="Tinkles">The giant mushrooms</h2>
+{{Lead|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles above purple grass beneath giant mushrooms|text=
+The faeries around the giant mushrooms in the northeast are level 8 and 9 and aren't aggressive. Their boss [[Tinkles]] is a rare spawn. [[Nylith Valorro]] in Hidden Hills wants the dust that faeries drop.
+{{Said|1=There are strange things among those trees.|2=[[Azure Guard]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[Keys for Valrae]]: Bring Valrae both keys from [[Old Krakengard]].
+* [[Ogre Spice for Valrae]]: Bring her four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}} from [[Underspine Hollow]].
+* [[Liam's Note]]: Take Bassalt's note to [[Liam Kilfa]].
+* [[Grizzlepaw's Chain]]: Take the chain to Windlae in Hidden Hills.
+* [[Faerie Dust for Nylith Valorro]]: Take faerie dust to Nylith in Hidden Hills.
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>Along the road</h3>
 <div class="zg-residents">
-{{Zone inhabitant|Torin Much|Directions}}
-{{Zone inhabitant|Elizah Vernor|Raider sightings}}
-{{Zone inhabitant|Peony Shalmo|The ruins}}
-{{Zone inhabitant|Valrae Cleary|Keys and ogre spice}}
+{{Zone inhabitant|Torin Much|Treasure maps}}
+{{Zone inhabitant|Elizah Vernor}}
+{{Zone inhabitant|Peony Shalmo}}
+{{Zone inhabitant|Valrae Cleary|Quests}}
 {{Zone inhabitant|Pierson Obero}}
 {{Zone inhabitant|Arabetha Songshade|Envoy of Eldoth Molorai}}
 {{Zone inhabitant|Damien Torno}}
@@ -40,34 +61,27 @@ __NOTOC__
 </div>
 <h3>In the woods</h3>
 <div class="zg-residents">
-{{Zone inhabitant|A Brown Bear Cub}}
-{{Zone inhabitant|A Brown Bear}}
-{{Zone inhabitant|A Grass Spider}}
-{{Zone inhabitant|A Young Wolf}}
-{{Zone inhabitant|Spark Beetle}}
-{{Zone inhabitant|Faerie Drone}}
-{{Zone inhabitant|Faerie Guard}}
+{{Zone inhabitant|A Brown Bear Cub|Level 4}}
+{{Zone inhabitant|A Brown Bear|Level 7}}
+{{Zone inhabitant|A Grass Spider|Level 1}}
+{{Zone inhabitant|A Young Wolf|Level 2}}
+{{Zone inhabitant|Spark Beetle|Level 11}}
+{{Zone inhabitant|Faerie Drone|Level 8}}
+{{Zone inhabitant|Faerie Guard|Level 9}}
 </div>
 <h3>Ruins and patrols</h3>
 <div class="zg-residents">
-{{Zone inhabitant|A Brittle Skeleton}}
-{{Zone inhabitant|A Sturdy Skeleton}}
-{{Zone inhabitant|A Skeleton Soldier}}
-{{Zone inhabitant|Risen Druid}}
-{{Zone inhabitant|Worn Ancient Guardian}}
-{{Zone inhabitant|A Priel Bandit Recruit}}
-{{Zone inhabitant|Sivakayan Raider}}
-{{Zone inhabitant|Molorai Militia Arcanist}}
-{{Zone inhabitant|Molorai Militia Druid}}
-{{Zone inhabitant|Molorai Militia Warrior}}
+{{Zone inhabitant|A Brittle Skeleton|Level 4}}
+{{Zone inhabitant|A Sturdy Skeleton|Level 6}}
+{{Zone inhabitant|A Skeleton Soldier|Level 8}}
+{{Zone inhabitant|Risen Druid|Level 14}}
+{{Zone inhabitant|Worn Ancient Guardian|Level 20}}
+{{Zone inhabitant|A Priel Bandit Recruit|Level 6}}
+{{Zone inhabitant|Sivakayan Raider|Level 26}}
+{{Zone inhabitant|Molorai Militia Arcanist|Level 9}}
+{{Zone inhabitant|Molorai Militia Druid|Level 9}}
+{{Zone inhabitant|Molorai Militia Warrior|Level 9}}
 </div>
-<h2 id="Quests">Quests</h2>
-[[Valrae Cleary]] advises travelers to stick to the roads. Tell her you're looking for {{Keyword|trouble}} and she'll suggest two detours.
-
-* [[Keys for Valrae]] takes you south to [[Old Krakengard]]. Valrae wants to explore it herself and needs the {{ItemLink|Krakengard Tower Key|text=tower key}} and {{ItemLink|Krakengard Bunk Key|text=bunk key}}.
-* For [[Ogre Spice for Valrae]], head north to [[Underspine Hollow]] and bring back four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}}.
-
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Brake}}
 [[Category:Faerie's Brake]]

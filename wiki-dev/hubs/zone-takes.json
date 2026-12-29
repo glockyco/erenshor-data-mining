@@ -3468,5 +3468,135 @@
       1480,
       809
     ]
+  },
+  "Erenshor Hidden - The statue.jpg": {
+    "scene": "Hidden",
+    "landing": [
+      -36.91427230834961,
+      -0.8264284133911133,
+      -129.12857055664062
+    ],
+    "sun": true,
+    "view": {
+      "label": "S100 1.4",
+      "origin": [
+        -49.60095002604531,
+        30.0,
+        -62.89934758116321
+      ],
+      "target": [
+        -95.0,
+        40.0,
+        -152.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "2a3e9861e7cc08f36b563223a8a94568f12a6a4d6de650a380bc09fbfe7dd710",
+    "crop": [
+      200,
+      0,
+      1920,
+      968
+    ]
+  },
+  "Erenshor Azure - Kilkay on the walkway.jpg": {
+    "scene": "Azure",
+    "landing": [
+      251.61624145507812,
+      27.009998321533203,
+      222.37210083007812
+    ],
+    "sun": true,
+    "view": {
+      "label": "Kilkay 6",
+      "origin": [
+        230.4,
+        33.6,
+        239.3
+      ],
+      "target": [
+        230.4,
+        32.800000000000004,
+        245.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "f26d82012d29303c789d43c61fbd7aa563a0f1956a874795854e2c4ab9e5c652",
+    "crop": [
+      240,
+      150,
+      1680,
+      960
+    ]
+  },
+  "Erenshor Azure - The slums.jpg": {
+    "scene": "Azure",
+    "landing": [
+      221.21920776367188,
+      26.028648376464844,
+      193.47068786621094
+    ],
+    "sun": true,
+    "view": {
+      "label": "Slums 7",
+      "origin": [
+        214.77817459305203,
+        16.7,
+        145.22182540694797
+      ],
+      "target": [
+        207.0,
+        14.2,
+        153.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "884e0b64d7b93967ac32ce0bc4c40ff34ed358e233ba5a1d147b43d98193e854",
+    "brighten": 0.85
+  },
+  "Erenshor Azure - The tunnels.jpg": {
+    "scene": "Azure",
+    "landing": [
+      123.87999725341797,
+      26.30255889892578,
+      304.95001220703125
+    ],
+    "sun": false,
+    "view": {
+      "label": "Vethalo2 6",
+      "origin": [
+        146.2,
+        13.899999999999999,
+        306.7
+      ],
+      "target": [
+        146.2,
+        13.0,
+        312.7
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 2.0
+    },
+    "sha256": "d1c9ec54543a24e58edeb24ec3949d21c23822980781c8b7b94ea552abae8fbd",
+    "brighten": 0.6
   }
 }
