@@ -70,3 +70,4 @@ For what happened in the war, see [[History of Erenshor#The War of the Gods|the 
 </div>
 </div>
 {{Zone directory|connections=BloomingSepulcher}}
+[[Category:Blooming Sepulcher]]

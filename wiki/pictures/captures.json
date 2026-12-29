@@ -791,13 +791,6 @@
     "sha256": "b5ac693b87088915d79acf26cde61bb188d0cd6d06e9a925969c943cc371a888"
   },
   {
-    "file": "Erenshor Rottenfoot - Goblins in the swamp.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "f9a94490ea0920d128ee9d254a0c8292e42ce72d749731312444a5cfb6011862",
-    "game_build": "27574246",
-    "sha256": "5d9b9a4bceee284549959fa2b626c28833f1ab6895b7aa3774c8b2f90ba39d9c"
-  },
-  {
     "file": "Erenshor SaltedStrand - The old church door.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "0977608d01c6529160096ace141ceb8f28445aff0116a314e405c665635d2754",
@@ -957,13 +950,6 @@
     "steps_sha256": "d7497b3256ea60540525c14f50c146e44f2ae3424b964189a2175262f8578d52",
     "game_build": "27574246",
     "sha256": "b4ad3ad9e9141a735b95f2f6f4dc2c585da668c07295ca1177881537b76bd26c"
-  },
-  {
-    "file": "Erenshor Vitheo - Croc on the beach.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "bdb7c85c38eb4caf7afb5de90211503a3f10e5a4afac6081c6e903bf12ad89a8",
-    "game_build": "27574246",
-    "sha256": "51fdd5245a4bfc71a71c31371d52bb2e1b171df15ae07ef909b4a414bd303bdd"
   },
   {
     "file": "Erenshor VitheosEnd - Hall of pillars.jpg",

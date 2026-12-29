@@ -39,7 +39,7 @@ __NOTOC__
 |terrain=Erenshor Vitheo north-up terrain.jpg
 |x=53.4841
 |y=89.1985
-|zoneentry=Vitheo's Watch#Old_Brackey
+|zoneentry=Vitheo's Watch#Beach
 }}
 <div class="cp-lead">
 '''Old Brackey''' is the largest crocodile on the beach of [[Vitheo's Watch]]. You can see him from the cliffs above.
@@ -48,7 +48,7 @@ __NOTOC__
 == Location ==
 Go down to the sand south of [[Saya Seawatcher]]'s shop. Old Brackey is among the [[A Brackish Croc|Brackish Crocs]] in the middle of the beach.
 
-<div class="cp-scene">[[File:Sample Vitheo Brackey.jpg|1600px|alt=Old Brackey with his jaws open on the white sand]]<small>[[Vitheo's Watch#Old_Brackey|The beach]]</small></div>
+<div class="cp-scene">[[File:Sample Vitheo Brackey.jpg|1600px|alt=Old Brackey with his jaws open on the white sand]]<small>[[Vitheo's Watch#Beach|The beach]]</small></div>
 
 He takes the spot about four times in five. If a Brackish Croc is there instead, kill it and wait for the next one.
 

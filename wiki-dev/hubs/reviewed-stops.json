@@ -1121,14 +1121,11 @@
   "Krakengard": {
     "cover": "Erenshor Krakengard - The bunk door.jpg",
     "pictures": [
-      "Erenshor Krakengard - Cirreus in his cell.jpg",
-      "Erenshor Krakengard - The Brewmistress.jpg",
-      "Erenshor Krakengard - Captain Sigrid.jpg",
-      "Erenshor Krakengard - Overseer Orlok.jpg",
-      "Erenshor Krakengard - The Archivist.jpg",
       "Erenshor Krakengard - The Spiritist.jpg",
-      "Erenshor Krakengard - The Chef.jpg",
-      "Erenshor Krakengard - The Jailor.jpg"
+      "Erenshor Krakengard - The Brewmistress.jpg",
+      "Erenshor Krakengard - Cirreus in his cell.jpg",
+      "Erenshor Krakengard - Captain Sigrid.jpg",
+      "Erenshor Krakengard - Overseer Orlok.jpg"
     ],
     "stops": {
       "character:cirreus alxanth:krakengard:280.64:-9.61:91.17": {
@@ -1636,15 +1633,11 @@
     }
   },
   "Rottenfoot": {
-    "cover": "Erenshor Rottenfoot - Goblins in the swamp.jpg",
+    "cover": "Erenshor Rottenfoot - The swamp.jpg",
     "pictures": [
       "Erenshor Rottenfoot - Aranuil by the hut.jpg",
       "Erenshor Rottenfoot - The poachers.jpg",
-      "Erenshor Rottenfoot - Plunkey.jpg",
-      "Erenshor Rottenfoot - Lurk.jpg",
-      "Erenshor Rottenfoot - Tek-Nu Dah.jpg",
       "Erenshor Rottenfoot - Ragewhip.jpg",
-      "Erenshor Rottenfoot - Beady.jpg",
       "Erenshor Rottenfoot - Gherist Morthario.jpg",
       "Erenshor Rottenfoot - Swamp Wyrm.jpg"
     ],
@@ -2438,14 +2431,13 @@
     }
   },
   "Vitheo": {
-    "cover": "Erenshor Vitheo - Croc on the beach.jpg",
+    "cover": "Erenshor Vitheo - The coast.jpg",
     "pictures": [
-      "Erenshor Vitheo - Urland's cabin.jpg",
       "Erenshor Vitheo - Saya's shop.jpg",
-      "Erenshor Vitheo - Yarren by the tent 5.jpg",
-      "Erenshor Vitheo - Old Brackey.jpg",
+      "Erenshor Vitheo - The beach.jpg",
       "Erenshor Vitheo - The Lost Sea Giant King.jpg",
-      "Erenshor Vitheo - Tents of the militia.jpg"
+      "Erenshor Vitheo - Tents of the militia.jpg",
+      "Erenshor Vitheo - Yarren by the tent 5.jpg"
     ],
     "stops": {
       "character:lost sea giant king": {
@@ -2668,14 +2660,10 @@
     "cover": "Erenshor Willowwatch - Pools and cliffs.jpg",
     "pictures": [
       "Erenshor Willowwatch - The village.jpg",
-      "Erenshor Willowwatch - The Watcher.jpg",
-      "Erenshor Willowwatch - William and Roan.jpg",
       "Erenshor Willowwatch - Sylvan Giant Runt.jpg",
+      "Erenshor Willowwatch - The Watcher.jpg",
       "Erenshor Willowwatch - Battlefist.jpg",
-      "Erenshor Willowwatch - Laflin's camp.jpg",
-      "Erenshor Willowwatch - Blunga.jpg",
-      "Erenshor Willowwatch - Wiggleribs.jpg",
-      "Erenshor Willowwatch - Autmis the Lost.jpg"
+      "Erenshor Willowwatch - William and Roan.jpg"
     ],
     "stops": {
       "character:autmis the lost": {

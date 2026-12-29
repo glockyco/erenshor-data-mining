@@ -4,10 +4,10 @@ __NOTOC__
 {{Zone overview
 |community={{Community map|file=Vitheos Watch.jpg|title=Community map|detail=Drawn by Dannil, with the names of the people and bosses.|anchor=Zone_Map}}
 |scene=Vitheo
-|alt=A crocodile on the white beach
-|summary='''Vitheo's Watch''' is a coastal zone south of [[Faerie's Brake]]. On the way down from the cliffs, you pass Urland Garry's cabin, Saya Seawatcher's shop and a [[Death#Wishing wells|wishing well]]. The beach below is full of crocodiles.
-|context=The ghosts of sea giants in the ruins to the east attack you, and so does the Molorai Militia. It has its camp in the west, outside the dungeon [[Old Krakengard]], and a few soldiers in the northeast.
-|quote=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!
+|alt=Crocodiles on the white beach below the ruins
+|summary='''Vitheo's Watch''' is the coast south of [[Faerie's Brake]]. A road goes down from the cliffs to a white beach full of crocodiles.
+|context=The [[Eldoth Molorai (Faction)|Molorai]] have moved into the old fort by the sea, and the ghosts of giants haunt the ruins at the other end of the beach.
+|quote=Oi, what brings an adventurer out this way? Not much to be had here anymore except trouble.
 |speaker=[[Urland Garry]]
 |map=Coast map
 |inhabitants=yes
@@ -17,49 +17,52 @@ __NOTOC__
 {{Zone landmarks|Vitheo}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-wide-shots">
-<div id="Urland_Garry">[[File:Erenshor Vitheo - Urland's cabin.jpg|480px|alt=Urland in front of his log cabin]]<div>
-<div class="zg-name">'''[[Urland Garry]]'''<small>{{Coords|character:urland garry}}</small></div>
-<p>Urland lives in the first house on the road from Faerie's Brake. Say {{Keyword|trouble}} to him in the chat to hear what's going on at the coast.</p>
-</div></div>
-<div id="Saya_Seawatcher">[[File:Erenshor Vitheo - Saya's shop.jpg|480px|alt=Saya in front of a striped tent and a stone house]]<div>
-<div class="zg-name">'''[[Saya Seawatcher]]'''<small>{{Coords|character:saya seawatcher}}</small></div>
-<p>Saya sells food, water, a {{ItemLink|Basic Pick}}, a {{ItemLink|Sailor's Belt}} and {{ItemLink|Sailor's Work Gloves}}. If you bring her an {{ItemLink|Aetheria}}, you get a {{ItemLink|Bottomless Elixir}}.</p>
-</div></div>
-<div id="Yarren_Mathers">[[File:Erenshor Vitheo - Yarren by the tent 5.jpg|480px|alt=Yarren beside a blue tent at dawn]]<div>
-<div class="zg-name">'''[[Yarren Mathers]]'''<small>{{Coords|character:yarren mathers}}</small></div>
-<p>Yarren is only here at night. He spawns between 11 PM and 4 AM game time and leaves at 7 AM. You need him for all three parts of [[The Mathers' Demise]].</p>
-</div></div>
-</div>
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Vitheo|id=Old_Brackey|name=Old Brackey|key=character:old bracky|image=Erenshor Vitheo - Old Brackey.jpg|alt=A huge crocodile on a white beach|text=Old Brackey is much bigger than the other crocodiles. He's on the beach about 80% of the time, otherwise a regular crocodile spawns in his place. Drops the {{ItemLink|Eyestalk Wand}} (40%).}}
-{{Zone encounter|scene=Vitheo|id=Sea_Giant_King|name=The Lost Sea Giant King|key=character:lost sea giant king|image=Erenshor Vitheo - The Lost Sea Giant King.jpg|alt=A blue ghostly giant among broken stones|text=You'll find the king with the other ghosts in the ruins about 80% of the time. He drops the {{ItemLink|Ring of the Sea Giant King}} (30%) and {{ItemLink|Aetheria}} (13%). The other giants also drop Aetheria, but only 3 to 4% of the time.}}
-{{Zone encounter|scene=Vitheo|id=Sagan_Ilth|name=Sagan Ilth|key=character:sagan ilth|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=Sagan can appear at the yellow tents outside Old Krakengard. Whenever the soldier there [[Respawns|respawns]], there's a 25% chance that Sagan comes instead. Drops the {{ItemLink|Arcanist Cap}} (13%).}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>The spiders and wolves on the road are level 1 to 4, but the skeletons are level 8. The crocodiles, giants and soldiers on the coast are level 8 to 12. A few soldiers also stand in the northeast, above the beach.</p>
+<p>The [[Death#Wishing wells|wishing well]] is at Saya's shop, halfway down to the beach. The dungeon [[Old Krakengard]] is in the west.</p>
+{{Said|1=Those guys are good xp at level 9-10. Some nice loot too.|2=[[Simulated Players|SimPlayers]] about the giants}}
 </div>
 </div>
-<h2 id="Inhabitants">Inhabitants</h2>
-<h3>On the road</h3>
-<div class="zg-residents">
-{{Zone inhabitant|A Skeleton Soldier}}
-{{Zone inhabitant|A Young Wolf}}
-{{Zone inhabitant|A Grass Spider}}
-{{Zone inhabitant|A Mature Grass Spider}}
-</div>
-<h3>On the coast</h3>
-<div class="zg-residents">
-{{Zone inhabitant|A Brackish Croc}}
-{{Zone inhabitant|A Lost Sea Giant}}
-{{Zone inhabitant|Molorai Militia Arcanist}}
-{{Zone inhabitant|Molorai Militia Druid}}
-{{Zone inhabitant|Molorai Militia Warrior}}
-</div>
-<h2 id="Quests">Quests</h2>
-* [[Aetheria for Saya Seawatcher]]: Bring Saya an Aetheria from the sea giants in the ruins.
-* [[The Mathers' Demise]]: The first part starts in [[Blacksalt Strand]]. You need to find Yarren for it, and he gives you the other two parts.
+<h2 id="Road">The road to the beach</h2>
+{{Lead|image=Erenshor Vitheo - Saya's shop.jpg|alt=Saya in front of a striped tent and a stone house|text=
+[[Urland Garry]] lives in the first house on the road and tells you about the {{Keyword|trouble}} on the coast.
 
+[[Saya Seawatcher]] keeps the last shop before the beach. She sells food to the militia. In return, the soldiers kill ghosts in the ruins now and then and bring her {{ItemLink|Aetheria}}. If you bring her one, you get a {{ItemLink|Bottomless Elixir}}.
+{{Said|1=They're not the most pleasant bunch, probably won't welcome you if you pop around.|2=[[Saya Seawatcher]]}}}}
+<h2 id="Beach">The beach</h2>
+{{Lead|image=Erenshor Vitheo - The beach.jpg|alt=Crocodiles on a white beach below dark rocks|text=
+You can see the biggest crocodile from far away. It's [[Old Brackey]], who is here most of the time.}}
+<h2 id="Ruins">The ruins of the giants</h2>
+{{Lead|image=Erenshor Vitheo - The Lost Sea Giant King.jpg|alt=A blue ghostly giant among broken stones|text=
+The blue ghosts among the broken walls were [[A Lost Sea Giant|sea giants]]. Their [[The Lost Sea Giant King|king]] is often with them.
+{{Said|1=I farmed those giants forever in Vitheo's Watch.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Camp">The camp of the militia</h2>
+{{Lead|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=
+About a year ago, [[Eldoth Molorai]] came to [[Port Azure]] with a shipload of men. They settled in [[Old Krakengard]], and their tents stand outside its gate. Sometimes, [[Sagan Ilth]] is here in place of one of the soldiers.
+{{Said|1=They cause trouble here and there. Old Eldoth is involved in a lot more than meets the eye, I suspect.|2=[[Benny Bommby]]}}}}
+<h2 id="Yarren_Mathers">The man on the beach at night</h2>
+{{Lead|image=Erenshor Vitheo - Yarren by the tent 5.jpg|alt=Yarren beside a blue tent at dawn|text=
+[[Yarren Mathers]] spends his nights at a tent near the fort, because he's looking for Eldoth. He comes between 11 PM and 4 AM game time and leaves at 7 AM.
+{{Said|1=Have you seen him? It's imperative that I know where he is.|2=[[Yarren Mathers]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[Aetheria for Saya Seawatcher]]: Bring Saya an Aetheria, which the ghosts in the ruins rarely drop. She trades with you only once.
+* [[The Mathers' Demise]]: The first part starts in [[Blacksalt Strand]]. Yarren gives you the other two.
 {{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|A Grass Spider|Level 1}}
+{{Zone inhabitant|A Young Wolf|Level 2}}
+{{Zone inhabitant|A Mature Grass Spider|Level 4}}
+{{Zone inhabitant|A Skeleton Soldier|Level 8}}
+{{Zone inhabitant|A Brackish Croc|Level 8 to 9}}
+{{Zone inhabitant|A Lost Sea Giant|Level 8 to 11}}
+{{Zone inhabitant|Molorai Militia Arcanist|Level 9}}
+{{Zone inhabitant|Molorai Militia Druid|Level 9}}
+{{Zone inhabitant|Molorai Militia Warrior|Level 9}}
+{{Zone inhabitant|Urland Garry}}
+{{Zone inhabitant|Saya Seawatcher|Food, tools, quest}}
+{{Zone inhabitant|Yarren Mathers|Quest, only at night}}
+</div>
 </div>
 {{Zone directory|connections=Vitheo}}
 [[Category:Vitheo's Watch]]

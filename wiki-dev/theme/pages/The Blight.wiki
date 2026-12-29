@@ -64,3 +64,4 @@ The shore in the south is quieter. The [[Boatman]] takes you to [[Azynthi's Gard
 </div>
 </div>
 {{Zone directory|connections=Blight}}
+[[Category:The Blight]]

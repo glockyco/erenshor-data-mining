@@ -83,3 +83,4 @@ For what happened before, see [[History of Erenshor#Soluna and the stonemen|the 
 </div>
 </div>
 {{Zone directory|connections=Soluna}}
+[[Category:Soluna's Landing]]

@@ -1,5 +1,5 @@
 {{Page links|Respawn times|Rare enemies|Night|back=Enemies}}
-{{Lead|image=Erenshor Vitheo - Croc on the beach.jpg|alt=A crocodile on the beach of Vitheo's Watch|text=
+{{Lead|image=Erenshor Vitheo - The coast.jpg|alt=Crocodiles on a white beach, with yellow tents and a tower behind it|text=
 Most enemies are back a few minutes after you kill them, usually in the same spot. Rare ones only show up now and then, and a few only at night.}}
 == <span id="Respawn timers"></span>Respawn times ==
 With a full party, most enemies respawn after 3 to 5 minutes. For some bosses, you wait more than half an hour. You can look up the time on the enemy's page.

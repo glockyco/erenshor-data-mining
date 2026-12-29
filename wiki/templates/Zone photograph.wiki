@@ -6,7 +6,7 @@
 |hidden=Erenshor Hidden - The valley.jpg
 |bonepits=Erenshor Bonepits - Skeleton guards.jpg
 |brake=Erenshor Brake - Sunlight on the forest road.jpg
-|vitheo=Erenshor Vitheo - Croc on the beach.jpg
+|vitheo=Erenshor Vitheo - The coast.jpg
 |krakengard=Erenshor Krakengard - The bunk door.jpg
 |underspine=Erenshor Underspine - Ogres in the hollow.jpg
 |fernallafield=Erenshor FernallaField - Smoke over Goodsoil.jpg
@@ -14,7 +14,7 @@
 |undercity=Erenshor Undercity - The guard.jpg
 |duskenlight=Erenshor Duskenlight - Coast with the Molorai camp.jpg
 |duskenportal=Erenshor DuskenPortal - Portal light.jpg
-|rottenfoot=Erenshor Rottenfoot - Goblins in the swamp.jpg
+|rottenfoot=Erenshor Rottenfoot - The swamp.jpg
 |elderstone=Erenshor Elderstone - Mushroom cavern.jpg
 |windwashed=Erenshor Windwashed - The shore.jpg
 |malaroth=Erenshor Malaroth - The nesting grounds.jpg
