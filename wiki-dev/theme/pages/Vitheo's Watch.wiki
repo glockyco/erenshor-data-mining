@@ -5,8 +5,8 @@ __NOTOC__
 |community={{Community map|file=Vitheos Watch.jpg|title=Community map|detail=Drawn by Dannil, with the names of the people and bosses.|anchor=Zone_Map}}
 |scene=Vitheo
 |alt=A crocodile on the white beach
-|summary='''Vitheo's Watch''' is the coast south of [[Faerie's Brake]]. The road leads down from the cliffs past Urland's cabin to Saya's shop and a [[Death#Wishing wells|wishing well]]. South of them is a white beach full of crocodiles.
-|context=The ghosts of sea giants stand in the ruins east of the beach. In the west, soldiers of the Molorai Militia guard the gate of [[Old Krakengard]] and attack you.
+|summary='''Vitheo's Watch''' is a coastal zone south of [[Faerie's Brake]]. On the way down from the cliffs, you pass Urland Garry's cabin, Saya Seawatcher's shop and a [[Death#Wishing wells|wishing well]]. The beach below is full of crocodiles.
+|context=Hostile sea giant ghosts are in the ruins to the east. In the west, the Molorai Militia is camped outside the dungeon [[Old Krakengard]] and attacks you too.
 |quote=There's Molarai in the old beach fort, the beach is swarmin' with crocs, and those giant ghosts in the ruins... no thank you!
 |speaker=[[Urland Garry]]
 |map=Coast map
@@ -20,21 +20,21 @@ __NOTOC__
 <div class="zone-shots zg-wide-shots">
 <div id="Urland_Garry">[[File:Erenshor Vitheo - Urland's cabin.jpg|480px|alt=Urland in front of his log cabin]]<div>
 <div class="zg-name">'''[[Urland Garry]]'''<small>{{Coords|character:urland garry}}</small></div>
-<p>His log cabin is the first house on the road from Faerie's Brake. Ask him about the ''trouble'' on the coast.</p>
+<p>Urland lives in the first house on the road from Faerie's Brake. Say ''trouble'' to him in the chat to hear what's going on at the coast.</p>
 </div></div>
 <div id="Saya_Seawatcher">[[File:Erenshor Vitheo - Saya's shop.jpg|480px|alt=Saya in front of a striped tent and a stone house]]<div>
 <div class="zg-name">'''[[Saya Seawatcher]]'''<small>{{Coords|character:saya seawatcher}}</small></div>
-<p>Saya sells food, water, a {{ItemLink|Basic Pick}}, a {{ItemLink|Sailor's Belt}} and {{ItemLink|Sailor's Work Gloves}}. For {{ItemLink|Aetheria}}, she gives you a {{ItemLink|Bottomless Elixir}}.</p>
+<p>Saya sells food, water, a {{ItemLink|Basic Pick}}, a {{ItemLink|Sailor's Belt}} and {{ItemLink|Sailor's Work Gloves}}. If you bring her an {{ItemLink|Aetheria}}, you get a {{ItemLink|Bottomless Elixir}}.</p>
 </div></div>
 <div id="Yarren_Mathers">[[File:Erenshor Vitheo - Yarren by the tent 5.jpg|480px|alt=Yarren beside a blue tent at dawn]]<div>
 <div class="zg-name">'''[[Yarren Mathers]]'''<small>{{Coords|character:yarren mathers}}</small></div>
-<p>Yarren is only here at night. He comes between 11 PM and 4 AM and leaves at 7 AM. He continues [[The Mathers' Demise]].</p>
+<p>Yarren is only here at night. He spawns between 11 PM and 4 AM game time and leaves at 7 AM. You need him for all three parts of [[The Mathers' Demise]].</p>
 </div></div>
 </div>
 <div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Vitheo|id=Old_Brackey|name=Old Brackey|key=character:old bracky|image=Erenshor Vitheo - Old Brackey.jpg|alt=A huge crocodile on a white beach|text=He is the biggest crocodile on the beach and drops the {{ItemLink|Eyestalk Wand}} 40% of the time. If he isn't there, a normal crocodile stands in his place.}}
-{{Zone encounter|scene=Vitheo|id=Sea_Giant_King|name=The Lost Sea Giant King|key=character:lost sea giant king|image=Erenshor Vitheo - The Lost Sea Giant King.jpg|alt=A blue ghostly giant among broken stones|text=The king stands among his ghosts in the ruins. He drops the {{ItemLink|Ring of the Sea Giant King}} 30% of the time and Aetheria more often than the other ghosts here.}}
-{{Zone encounter|scene=Vitheo|id=Sagan_Ilth|name=Sagan Ilth|key=character:sagan ilth|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=Sagan is at the yellow tents outside Old Krakengard. Each time the soldier there [[Respawns|respawns]], Sagan comes instead one time in four. He drops the {{ItemLink|Arcanist Cap}} 13% of the time.}}
+{{Zone encounter|scene=Vitheo|id=Old_Brackey|name=Old Brackey|key=character:old bracky|image=Erenshor Vitheo - Old Brackey.jpg|alt=A huge crocodile on a white beach|text=Old Brackey is much bigger than the other crocodiles. He's on the beach about 80% of the time, otherwise a regular crocodile spawns in his place. Drops the {{ItemLink|Eyestalk Wand}} (40%).}}
+{{Zone encounter|scene=Vitheo|id=Sea_Giant_King|name=The Lost Sea Giant King|key=character:lost sea giant king|image=Erenshor Vitheo - The Lost Sea Giant King.jpg|alt=A blue ghostly giant among broken stones|text=You'll find the king with the other ghosts in the ruins about 80% of the time. He drops the {{ItemLink|Ring of the Sea Giant King}} (30%) and {{ItemLink|Aetheria}} (13%). The other giants also drop Aetheria, but only 3 to 4% of the time.}}
+{{Zone encounter|scene=Vitheo|id=Sagan_Ilth|name=Sagan Ilth|key=character:sagan ilth|image=Erenshor Vitheo - Tents of the militia.jpg|alt=Yellow and purple tents with two soldiers|text=Sagan can appear at the yellow tents outside Old Krakengard. Whenever the soldier there [[Respawns|respawns]], there's a 25% chance that Sagan comes instead. Drops the {{ItemLink|Arcanist Cap}} (13%).}}
 </div>
 <span class="zg-return">[[#Gallery|↑ Back to map]]</span>
 </div>
@@ -56,8 +56,8 @@ __NOTOC__
 {{Zone inhabitant|Molorai Militia Warrior}}
 </div>
 <h2 id="Quests">Quests</h2>
-* [[Aetheria for Saya Seawatcher]] starts and ends at Saya's shop.
-* [[The Mathers' Demise]] starts in [[Blacksalt Strand]] and leads to Yarren. He then sends you on for parts two and three.
+* [[Aetheria for Saya Seawatcher]]: Bring Saya an Aetheria from the sea giants in the ruins.
+* [[The Mathers' Demise]]: The first part starts in [[Blacksalt Strand]]. You need to find Yarren for it, and he gives you the other two parts.
 
 {{Quest areas|article=section}}
 </div>

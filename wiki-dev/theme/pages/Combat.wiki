@@ -1,92 +1,84 @@
 {{Page links|back=Player Guide|Choose an enemy|Attack|Aggro|Rest|Run away|More about combat}}
-{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' starts when you attack an enemy or an enemy attacks you. You fight with auto attacks, spells and skills, and rest between fights to get your health and mana back.}}
+{{Lead|image=Combat party fight.png|alt=A party fights the crocodile Old Brackey on a beach|text='''Combat''' in Erenshor works much like in EverQuest. The tank keeps the enemy busy, the healer keeps the tank alive and everyone else deals damage. Between fights, the party rests to get its mana back.}}
 
 == Choose an enemy ==
 {{Step|image=Combat green ring.png|alt=A green ring around a spider|text=
-Click an enemy to target it. The color of the ring at its feet compares its level with yours.
+The color of the ring under your target shows how its level compares to yours. It doesn't tell you whether the target is friendly, so press <code>C</code> to '''consider''' anyone you don't know before you attack.
 
-Start with white and blue enemies. Yellow ones hit harder, and for orange, red and pink ones you need a strong party. Green enemies, like this spider, give no experience.
-
-Press <code>C</code> to '''consider''' your target. The chat then tells you how strong it is and whether it is hostile.}}
+The answer appears in the chat, together with how hard the fight would be. A friendly NPC "looks upon you kindly", a hostile one "scowls and braces to attack". The messages in between are listed on [[Factions#Standing|Factions]]. If the chat calls an enemy "unique", it may have special abilities.}}
 {| class="wikitable"
-! Ring !! Level of the enemy
+! Ring !! Level of the enemy !!
 |-
-| Green || 5 or more below you
+| Green || 5 or more below you || No experience
 |-
-| Mint || 3 or 4 below you
+| Mint || 3 or 4 below you ||
 |-
-| Blue || 1 or 2 below you
+| Blue || 1 or 2 below you || rowspan="2" | Good targets early on
 |-
 | White || Same as yours
 |-
-| Yellow || 1 or 2 above you
+| Yellow || 1 or 2 above you || Hits harder
 |-
-| Orange || 3 or 4 above you
+| Orange || 3 or 4 above you || rowspan="3" | Needs a strong party
 |-
 | Red || 5 or 6 above you
 |-
 | Pink || 7 or more above you
 |}
-The ring says nothing about whether the creature is friendly. For that, read the message in the chat. "Looks upon you kindly" comes from a friend, "scowls and braces to attack" from an enemy. [[Factions#Standing|Factions]] lists all messages. If the chat calls an enemy "unique", it may have special abilities.
 
 == Attack ==
 {{Step|image=Combat hotbar.png|alt=The hotbar at the bottom of the screen, marked, and a skeleton as the target|text=
-Use the spells and skills on your hotbar with <code>1</code> to <code>0</code>. Damage spells have a range of 30 meters. Stand still while you cast, because moving or jumping [[#Interrupted spells|interrupts]] the spell. Taking damage doesn't.
+Press <code>Q</code> to turn auto attack on or off, and the number keys to use the spells and skills on your hotbar. Bows and wands auto attack from a distance. Auto attack pauses while you cast, unless you have the skill {{AbilityLink|Multifocus}}, and turns off when the target dies or you sit down.
 
-Press <code>Q</code> to start auto attacks. With a melee weapon, you have to stand next to the enemy. Bows and wands also hit from a distance. You keep attacking until the enemy dies, you sit down or you press <code>Q</code> again.}}
+Damage spells have a range of 30 meters. Most spells are [[#Interrupted spells|interrupted]] if you move or jump during the cast.}}
 
 == Aggro ==
 {{Step|image=Combat target window.png|alt=The target window says that Old Brackey is targeting the tank|text=
-An enemy attacks the party member who has generated the most [[#Threat|threat]], mostly through damage. That member has aggro. The target window at the top of the screen shows who has it, below the enemy's name.
+Enemies attack whoever has the most [[#Threat|threat]], and that player has aggro. You build threat mostly by dealing damage. The target window at the top of the screen shows who the enemy is attacking.
 
-In a party, the tank should have aggro. The tank is a [[Paladin]] or [[Reaver]] with enough armor and health to take the hits. If an enemy turns to you, stop attacking until the tank has aggro again.
-
-If you fight alone, choose enemies that stand apart from others, or [[Simulated Players#Invite them|invite SimPlayers]].}}
+In a party, the tank should have aggro. This is usually a [[Paladin]] or [[Reaver]] with a lot of armor and health. If you pull aggro off the tank, stop attacking for a moment until the tank has it back. When you play solo, pick enemies that stand alone, or [[Simulated Players#Invite them|invite some SimPlayers]] to your party.}}
 
 == Rest ==
-Stop attacking and casting after a fight. After 8 seconds, the chat says "You settle into a meditative state", and your health and mana regenerate 50 times as fast as during a fight. You don't have to sit down.
+To get health and mana back, turn off auto attack and stop casting. After 8 seconds, the chat says "You settle into a meditative state", and you regenerate 50 times as fast as in combat. This also works while your party is still fighting, as long as nothing attacks you.
 
-This also works while your party is still fighting, as long as nothing attacks you. If you can't wait 8 seconds, sit down with <code>X</code>. You then regenerate at about half that speed right away. Sitting down stops your auto attacks.
-
-If you play a Reaver, leave your [[Reaver#Choose a stance|stance]] before you rest, because you don't regenerate health in it.
+If you sit down with <code>X</code>, you get about half that rate without the 8-second wait. Reavers regenerate no health while they are in a [[Reaver#Choose a stance|stance]].
 
 == Run away ==
 {{Step|image=Combat flee.png|alt=The Group Commands with Flee! marked|text=
-Most enemies chase you through the whole zone, but not into the next one. Run to the nearest zone exit before your health gets low. The [https://erenshor.compendiums.org/map interactive map] shows all exits. If you have a party, click '''Flee!''' under Group Commands, and your SimPlayers run to the exit too. When you're safe, click '''Follow''' to gather them.
+Most enemies chase you across the whole zone, so you need to reach a zone line to get rid of them. The [https://erenshor.compendiums.org/map interactive map] shows every zone line. Click '''Flee!''' under Group Commands to send your SimPlayers to one, and '''Follow''' to call them back to you.
 
-If you [[Death|die]], you keep your items and gold and wake up at the last [[Death#Wishing wells|wishing well]] you used. You only lose experience if you turned on [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]].}}
+If you [[Death|die]], you keep all items and gold and respawn at the last [[Death#Wishing wells|wishing well]] you used. You only lose experience if [[Server Admin Panel#XP Penalty On Death|XP Penalty On Death]] is turned on.}}
 
 == More about combat ==
-For damage, critical hits, armor and resistance, see [[Stats]]. For the time until an enemy comes back, see [[Respawns]].
 
 === Interrupted spells ===
-Moving, jumping and stuns interrupt your spells. Turning doesn't. You can move while you play Bard songs and while you cast the Paladin's taunts, such as {{AbilityLink|Lunar Madness}}, or the Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}.
-
-You can interrupt enemies too, with stuns or with skills such as {{AbilityLink|Kick}}.
+Stuns interrupt your spells, just like moving and jumping. The following spells can be cast while you move:
+* All Bard songs
+* The Paladin's taunts, such as {{AbilityLink|Lunar Madness}}
+* The Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}
+Stuns and skills like {{AbilityLink|Kick}} interrupt the spells of enemies.
 
 === Effects on your gear ===
-Many items have an effect with a chance, such as "6% chance on ATTACK". Players call this a proc. The word in capitals tells you what sets it off:
+Many items have a proc, an effect that goes off by chance. A weapon with "6% chance on ATTACK" has a 6% chance to trigger its effect each time you hit.
 {| class="wikitable"
-! Text on the item !! When it can happen
+! Text on the item !! Trigger
 |-
-| Chance on ATTACK || Each time you hit with this weapon. In melee, Dexterity raises the chance
+| Chance on ATTACK || Hits with this weapon. In melee, Dexterity raises the chance
 |-
-| Chance on BASH || When you use {{AbilityLink|Shield Bash}} with this shield, and sometimes when you block
+| Chance on BASH || {{AbilityLink|Shield Bash}} with this shield, and some blocks
 |-
-| Chance on CAST || Each time you finish a spell that has a cast time. Only bracers have this
+| Chance on CAST || Spells with a cast time. Only bracers have this
 |-
-| Worn Effect || Always, as long as you wear the item
+| Worn Effect || Always active while you wear the item
 |}
 
 === When enemies attack first ===
-A hostile enemy attacks when you come close and it can see you. Most ignore you if you are more than 5 levels above them.
+Hostile enemies attack if they see you nearby. Most of them ignore you once you are more than 5 levels above them. Other enemies that see the fight may join in, usually those of the same kind.
 
-Most bosses and at least one in five other enemies can see you while you are invisible. Consider an enemy to check. If it can't see you, the chat says that it is "UNAWARE of your presence".
-
-When you fight an enemy, its allies nearby join in if they can see it. They are usually enemies of the same kind.
+Most bosses and many other enemies see through invisibility. Consider them while you're invisible to find out. If the chat says "UNAWARE of your presence", they can't see you.
 
 === Enemies above your level ===
-An enemy above your level hits harder in melee, and more so for each level between you. If it is only 1 or 2 levels above you, the bonus is half as large.
+Enemies above your level deal extra melee damage for each level they have over you, and the bonus per level is bigger for high-level enemies. If they are only 1 or 2 levels above you, the bonus is halved.
 {| class="wikitable"
 ! Enemy level !! Extra damage per level !! 3 levels above you
 |-
@@ -100,13 +92,13 @@ An enemy above your level hits harder in melee, and more so for each level betwe
 |}
 
 === Enemies that turn back ===
-Some bosses go back to their place when you lead them too far away. Any enemy turns around if it can't reach you. It heals quickly on the way back, so you have to start the fight again.
+Some bosses return to their spot if you pull them too far away. All enemies turn back if they can't reach you. They heal fast on the way.
 
 === Enemies that flee ===
-Enemies without allies nearby run away when they have less than 12% health. Undead and most bosses never do. You can turn fleeing off in the [[Server Admin Panel]] on the login screen.
+Enemies run away below 12% health if they have no allies nearby. Undead and most bosses never do. You can turn this off for all enemies in the [[Server Admin Panel]].
 
 === Threat ===
-Damage and harmful spells generate threat. Healing generates none. The same damage generates more threat from some classes than from others.
+You build threat with damage and harmful spells. Healing causes none. How much you build for the same damage depends on your class:
 {| class="wikitable"
 ! Class !! Threat
 |-
@@ -118,5 +110,5 @@ Damage and harmful spells generate threat. Healing generates none. The same dama
 |-
 | [[Stormcaller]], [[Windblade]] || 80%
 |}
-Reavers generate 15 times as much in {{AbilityLink|Stance: Taunting}} and {{AbilityLink|Stance: Hateful}}.
-<div class="er-next">'''See also:''' [[Respawns]], [[Loot]], [[Simulated Players]], [[Haste]], [[Resonance]]</div>
+Reavers build 15 times as much threat in {{AbilityLink|Stance: Taunting}} and {{AbilityLink|Stance: Hateful}}.
+<div class="er-next">'''See also:''' [[Stats]], [[Respawns]], [[Loot]], [[Simulated Players]], [[Haste]], [[Resonance]]</div>
