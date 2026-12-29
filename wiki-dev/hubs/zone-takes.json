@@ -1159,5 +1159,155 @@
       3840,
       1857
     ]
+  },
+  "Erenshor Underspine - Ughl of the Skies.jpg": {
+    "scene": "Underspine",
+    "landing": [
+      456.37396240234375,
+      79.74224853515625,
+      314.68505859375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Ughl 2",
+      "origin": [
+        451.47064208984375,
+        81.72589111328125,
+        313.4716491699219
+      ],
+      "target": [
+        451.47064208984375,
+        81.02589111328125,
+        306.9716491699219
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 44,
+      "hour": 12,
+      "fillLight": 2.0
+    },
+    "sha256": "ff4c1b00031f3531588f20c93f3e046816c332062519109a85eee6c46a2dde97",
+    "brighten": 0.75
+  },
+  "Erenshor Underspine - Obba of the Warkind.jpg": {
+    "scene": "Underspine",
+    "landing": [
+      102.54627990722656,
+      85.40586853027344,
+      141.6907958984375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Obba 7",
+      "origin": [
+        115.0214260113063,
+        87.53802490234375,
+        144.73563880802962
+      ],
+      "target": [
+        110.42523193359375,
+        86.83802490234375,
+        149.3318328857422
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 44,
+      "hour": 12,
+      "fillLight": 2.0
+    },
+    "sha256": "bbf0e5aa20e57e6f32af967504fc15f7f9fdc74d6cbe55424772e8e90d9285b6",
+    "brighten": 0.75
+  },
+  "Erenshor Underspine - Rosle of the Spirits.jpg": {
+    "scene": "Underspine",
+    "landing": [
+      122.7699966430664,
+      85.9000015258789,
+      275.2699890136719
+    ],
+    "sun": false,
+    "view": {
+      "label": "Rosle 3",
+      "origin": [
+        127.09022254826401,
+        87.80000305175781,
+        280.9344203960719
+      ],
+      "target": [
+        131.68641662597656,
+        87.10000305175781,
+        276.3382263183594
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 44,
+      "hour": 12,
+      "fillLight": 2.0
+    },
+    "sha256": "7236994f30e7f48123c7b4b2e4706c5aaaf4a9bbd5a705623f1e59f6ab31bb38",
+    "brighten": 0.75
+  },
+  "Erenshor Underspine - Agsha of the Soil.jpg": {
+    "scene": "Underspine",
+    "landing": [
+      131.3861846923828,
+      86.2481689453125,
+      285.88177490234375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Agsha 7",
+      "origin": [
+        163.036242295486,
+        88.47018432617188,
+        303.27157325627184
+      ],
+      "target": [
+        158.44004821777344,
+        87.77018432617187,
+        307.8677673339844
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 44,
+      "hour": 12,
+      "fillLight": 2.0
+    },
+    "sha256": "ba779fcbce0616210f54b9aba9e458931881ed0560abd2db820d187503d0c709",
+    "brighten": 0.75
+  },
+  "Erenshor Underspine - Druo the Reborn.jpg": {
+    "scene": "Underspine",
+    "landing": [
+      248.22048950195312,
+      63.129547119140625,
+      662.90576171875
+    ],
+    "sun": false,
+    "view": {
+      "label": "Druo 0",
+      "origin": [
+        258.98365783691406,
+        65.24041748046875,
+        669.8773803710938
+      ],
+      "target": [
+        252.48365783691406,
+        64.54041748046875,
+        669.8773803710938
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 44,
+      "hour": 12,
+      "fillLight": 2.0
+    },
+    "sha256": "9be71b6a72bf3ba7cc1be9cabb8f9d54615845ae948bd7ba155a85ba08515108",
+    "brighten": 0.75
   }
 }

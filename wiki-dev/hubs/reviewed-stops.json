@@ -1254,6 +1254,85 @@
       }
     }
   },
+  "Underspine": {
+    "cover": "Erenshor Underspine - Ogres in the hollow.jpg",
+    "pictures": [
+      "Erenshor Underspine - Ughl of the Skies.jpg",
+      "Erenshor Underspine - Obba of the Warkind.jpg",
+      "Erenshor Underspine - Rosle of the Spirits.jpg",
+      "Erenshor Underspine - Agsha of the Soil.jpg",
+      "Erenshor Underspine - Druo the Reborn.jpg"
+    ],
+    "stops": {
+      "character:agsha of the soil": {
+        "placements": [
+          {
+            "height": 86.47018432617188
+          }
+        ],
+        "position": [
+          158.44,
+          307.87
+        ]
+      },
+      "character:druo the reborn": {
+        "placements": [
+          {
+            "height": 63.24041748046875
+          }
+        ],
+        "position": [
+          252.48,
+          669.88
+        ]
+      },
+      "character:obba of the warkind": {
+        "placements": [
+          {
+            "height": 85.53802490234375
+          }
+        ],
+        "position": [
+          110.43,
+          149.33
+        ]
+      },
+      "character:rosle of the spirits": {
+        "placements": [
+          {
+            "height": 85.80000305175781
+          }
+        ],
+        "position": [
+          131.69,
+          276.34
+        ]
+      },
+      "character:ughl of the sky": {
+        "placements": [
+          {
+            "height": 79.72589111328125
+          }
+        ],
+        "position": [
+          451.47,
+          306.97
+        ]
+      },
+      "zoneline:underspine:fernallafield:448.50:85.00:15.23": {
+        "position": [
+          448.5,
+          15.23
+        ]
+      },
+      "zoneline:underspine:willowwatch:220.52:94.35:12.47": {
+        "position": [
+          220.52,
+          12.47
+        ]
+      }
+    }
+  },
   "Vitheo": {
     "cover": "Erenshor Vitheo - Croc on the beach.jpg",
     "pictures": [

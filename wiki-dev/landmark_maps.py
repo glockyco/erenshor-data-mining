@@ -29,6 +29,7 @@ BOUNDS = {
     "Krakengard": (-683, -72, -225, 354),
     "Rottenfoot": (-790, -1050, 215, -50),
     "Duskenlight": (-206, -1730, 1114, -176),
+    "Underspine": (-746, -640, 34, 0),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -48,6 +49,7 @@ ALT = {
     "Krakengard": "The halls, the basement and the tower of Old Krakengard",
     "Rottenfoot": "The lakes, hills and camps in the swamp of Rottenfoot",
     "Duskenlight": "The beach, the old school, the willow and the skull on The Duskenlight Coast",
+    "Underspine": "The tunnels and caves of Underspine Hollow",
 }
 
 
@@ -92,6 +94,7 @@ BOSS_STOPS = {
     "Krakengard": {"#Brewmistress", "#Sigrid", "#Orlok", "#Archivist", "#Spiritist", "#Chef", "#Jailor"},
     "Rottenfoot": {"#Tek-Nu_Dah", "#Beady", "#Ragewhip", "#Plunkey", "#Lurk", "#Gherist", "#Swamp_Wyrm"},
     "Duskenlight": {"#Massia", "#Laseal", "#Spike"},
+    "Underspine": {"#Ughl", "#Obba", "#Rosle", "#Agsha", "#Druo"},
 }
 
 POINTS = {
@@ -293,6 +296,20 @@ POINTS = {
         ("Mysterious Portal", "zoneline:duskenlight:duskenportal:478.85:70.05:404.30", "Mysterious Portal", ""),
         ("Jaws of Sivakaya", "zoneline:duskenlight:jaws:989.40:148.67:53.90", "Jaws of Sivakaya", ""),
         ("Windwashed Pass", "zoneline:duskenlight:windwashed:1640.20:67.17:775.20", "Windwashed Pass", ""),
+    ],
+    "Underspine": [
+        ("Ughl of the Skies", "character:ughl of the sky", "#Ughl", ""),
+        ("Obba of the Warkind", "character:obba of the warkind", "#Obba", ""),
+        ("Rosle of the Spirits", "character:rosle of the spirits", "#Rosle", "down"),
+        ("Agsha of the Soil", "character:agsha of the soil", "#Agsha", "up"),
+        ("Druo the Reborn", "character:druo the reborn", "#Druo", ""),
+        (
+            "Fernalla's Revival Plains",
+            "zoneline:underspine:fernallafield:448.50:85.00:15.23",
+            "Fernalla's Revival Plains",
+            "",
+        ),
+        ("Willowwatch Ridge", "zoneline:underspine:willowwatch:220.52:94.35:12.47", "Willowwatch Ridge", ""),
     ],
     "Glowmere": [
         ("Ghostly Oracle", "character:ghostly oracle", "#Oracle", ""),

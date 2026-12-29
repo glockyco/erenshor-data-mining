@@ -1,0 +1,47 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|community={{Community map|file=UnderspineHollowMap.jpg|title=Community map|detail=Drawn by Tane, before the entrance from Willowwatch Ridge.|anchor=Zone_Map}}
+|scene=Underspine
+|alt=Ogres in Underspine Hollow
+|summary='''Underspine Hollow''' is a canyon full of ogres, with one entrance in [[Fernalla's Revival Plains]] and one in [[Willowwatch Ridge]]. Most of the ogres are level 8 to 14, and the bosses are level 15.
+|context=[[#Druo|Druo the Reborn]] is always here. The other four bosses are up about two thirds of the time. If you only find a regular ogre in their spot, kill it and wait for the next [[Respawns#Rare enemies|respawn]].
+|map=Canyon map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Underspine}}
+</div>
+<div class="zg-places">
+<div class="zone-shots zg-encounters zg-wide-shots">
+{{Zone encounter|scene=Underspine|id=Ughl|name=Ughl of the Skies|key=character:ughl of the sky|image=Erenshor Underspine - Ughl of the Skies.jpg|alt=Ughl of the Skies in his cave|text=Ughl is in a dead end off the northern path. He drops either the {{ItemLink|Channeling Gloves}} or the {{ItemLink|Gapped Ring}}.}}
+{{Zone encounter|scene=Underspine|id=Obba|name=Obba of the Warkind|key=character:obba of the warkind|image=Erenshor Underspine - Obba of the Warkind.jpg|alt=Obba of the Warkind with other ogres|text=Follow the path to the southeast until it ends. You get the {{ItemLink|Etched Armlet}} (67%) or the {{ItemLink|Wolfhide Boots}} (33%).}}
+{{Zone encounter|scene=Underspine|id=Rosle|name=Rosle of the Spirits|key=character:rosle of the spirits|image=Erenshor Underspine - Rosle of the Spirits.jpg|alt=Rosle of the Spirits|text=There's only a wall between Rosle and Agsha, but you have to walk around it through the south. Drops the {{ItemLink|Ring of The Mystics}} (67%) or the {{ItemLink|Mudmold Shield}} (33%).}}
+{{Zone encounter|scene=Underspine|id=Agsha|name=Agsha of the Soil|key=character:agsha of the soil|image=Erenshor Underspine - Agsha of the Soil.jpg|alt=Agsha of the Soil|text=At the western end of the southern paths. Drops an {{ItemLink|Ogrespice Bundle}} (67%) or the {{ItemLink|Ring of The Mystics}} (33%).}}
+{{Zone encounter|scene=Underspine|id=Druo|name=Druo the Reborn|key=character:druo the reborn|image=Erenshor Underspine - Druo the Reborn.jpg|alt=Druo the Reborn|text=Cross the bridge in the large valley in the west to get to Druo. He always drops {{ItemLink|Pg. 3: Faded Entry}} for [[The Lost Soul]]. You can also get the {{ItemLink|Earthen Bracer}} (44%) and the {{ItemLink|Fungal Scab Cape}} (15%).}}
+</div>
+<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+</div>
+</div>
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|A Grassland Ogre Elder|Level 8}}
+{{Zone inhabitant|A Grassland Ogre Worker|Level 11}}
+{{Zone inhabitant|A Grassland Ogre Sentinel|Level 11}}
+{{Zone inhabitant|A Grassland Ogre Shaman|Level 12}}
+{{Zone inhabitant|A Grassland Ogre Thaumaturge|Level 12}}
+{{Zone inhabitant|A Grassland Ogre Bruiser|Level 13}}
+{{Zone inhabitant|A Grassland Ogre Mystic|Level 13}}
+{{Zone inhabitant|A Grassland Ogre Sorcerer|Level 13}}
+{{Zone inhabitant|A Grassland Ogre Plaguebringer|Level 14, in the west}}
+</div>
+<h2 id="Quests">Quests</h2>
+* [[Ogre Spice for Valrae]]: [[Valrae Cleary]] in [[Faerie's Brake]] wants four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}}. The Bruisers have them most often.
+* [[The Lost Soul]]: Druo has the third of seven pages.
+
+{{Quest areas|article=section}}
+</div>
+{{Zone directory|connections=Underspine}}
+[[Category:Underspine Hollow]]
