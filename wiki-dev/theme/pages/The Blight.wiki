@@ -23,7 +23,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Wyrm">The wyrm in the haze</h2>
-{{Lead|image=Blight Wyrm screenshot.png|whole=yes|alt=The dark wyrm with a red eye in the red haze|text=
+{{Lead|image=Erenshor Blight - Blight Wyrm.jpg|alt=The Blight Wyrm with red eyes, bared teeth and long horns|text=
 The [[Blight Wyrm]] notices you from far away, and in the haze you often hear it before you see it. Get out of its way when you do.
 {{Said|1=Yup, there's nothing in this game that has killed me more than him.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Ring">The ring of stones</h2>

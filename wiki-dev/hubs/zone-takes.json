@@ -3275,5 +3275,34 @@
       "fillLight": 0
     },
     "sha256": "7838393ba2f3ade0be49cc8f7b8831b17b07c2288aea6c12912cac593b972e30"
+  },
+  "Erenshor Blight - Blight Wyrm.jpg": {
+    "scene": "Blight",
+    "landing": [
+      391.52,
+      43.55,
+      383.29
+    ],
+    "sun": true,
+    "view": {
+      "label": "r15 6.5",
+      "origin": [
+        482.29025148547635,
+        43.97,
+        320.58180701233067
+      ],
+      "target": [
+        476.55,
+        46.67,
+        334.44
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "0975a529ef67ecdcdef01da075eeb63e5da566bcad8d504445e14716beb7ce6f"
   }
 }
