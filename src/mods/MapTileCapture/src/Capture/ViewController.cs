@@ -57,6 +57,28 @@ internal sealed class ViewController(
         }
     }
 
+    // A picture of a place shows who belongs there. SimPlayers pass through, fight and cast.
+    private void RemoveSimPlayers()
+    {
+        foreach (var sim in UnityEngine.Object.FindObjectsOfType<SimPlayer>())
+        {
+            var pet = sim.GetComponent<Character>().MyCharmedNPC;
+            if (pet != null)
+                Deactivate(pet.gameObject);
+            Deactivate(sim.gameObject);
+        }
+    }
+
+    private void Deactivate(GameObject actor)
+    {
+        actor.SetActive(false);
+        state.Push(() =>
+        {
+            if (actor != null)
+                actor.SetActive(true);
+        });
+    }
+
     private IEnumerator Run(CaptureViewRequest request)
     {
         yield return null;
@@ -92,7 +114,9 @@ internal sealed class ViewController(
                 Error(load.Error ?? "Scene unavailable");
                 yield break;
             }
-            yield return new WaitForSecondsRealtime(2);
+            // Before the wait, so that the spells they have cast are gone when the first view is taken.
+            RemoveSimPlayers();
+            yield return new WaitForSecondsRealtime(3);
             var clock = GameData.Time;
             var hour = clock.hour;
             var minute = clock.min;
@@ -123,6 +147,8 @@ internal sealed class ViewController(
                     yield return null;
                     GameData.Atmos.ForceColors();
                 }
+                // More of them arrive while the zone is loaded.
+                RemoveSimPlayers();
                 yield return new WaitForEndOfFrame();
                 try
                 {

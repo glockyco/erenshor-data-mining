@@ -14,7 +14,7 @@ Keep the manifest build, scene key, landing and sun flag. The generator groups m
 
 * For a direct shot set approach to zero and supply origin and target. Height offsets the lens above origin. To reuse an exact measured eye position from result.jsonl, use it as origin with height zero.
 * A positive approach walks back from the target along the navigation path. Review straight-line fallbacks for clipping. Inspect the nearest center-ray distance alongside the image. A foreground object can be intentional.
-* Fov is vertical degrees. Width must be a multiple of 16 from 320 to 3840. Use 960 for scouting and 3840 for final PNGs. Set hideActors to true to omit NPC renderers.
+* Fov is vertical degrees. Width must be a multiple of 16 from 320 to 3840. Use 960 for scouting and 3840 for final PNGs. Set hideActors to true to omit NPC renderers. SimPlayers and their pets never appear in these pictures.
 * Use an outdoor hour such as 6, 12 or 17, or leave it at -1 for native time. Use one lighting setup per batch for consistency. Weather, animation, spawn state and effects can vary between runs.
 * Limit each batch to 100 shots. Use a new destination for each take. After interruption check that the mod is idle and the original scene has loaded before retrying.
 
