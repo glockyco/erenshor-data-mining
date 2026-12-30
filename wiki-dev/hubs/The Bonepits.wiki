@@ -24,22 +24,23 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Stairs">The stairs</h2>
-{{Lead|image=Erenshor Bonepits - The staircase.jpg|alt=Three skeletons on old paving in front of a staircase|text=
-From Hidden Hills, you come to an old courtyard with a broad staircase. A few skeletons are in front of it, and necromancers join them in the halls behind it. Five people in Hidden Hills want something from the pits, so talk to them before you go in.}}
+{{Lead|image=Erenshor Bonepits - The staircase.jpg|alt=Two skeletons at the foot of wide stairs, with two winged statues beside a doorway at the top|text=
+From Hidden Hills, you come to wide stairs in front of an old wall. The doorway at the top, between two statues with scythes, takes you into the ruins.
+{{Said|1=It's full of skeletons and probably some necromancers.|2=[[Alyssia Fearnon]] in Hidden Hills}}}}
 <h2 id="Zashlyn">Zashlyn's courtyard</h2>
 {{Lead|image=Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg|alt=A robed figure casting a spell between two trees|text=
-The necromancer [[Zashlyn Bloodbane]] is in a walled garden west of the passage to Willowwatch Ridge. He poisons you and casts {{AbilityLink|Magic Bolt}}, which you can interrupt with {{AbilityLink|Kick}}.
+[[Zashlyn Bloodbane]] is one of the necromancers. He is in a walled garden west of the passage to Willowwatch Ridge, and two other enemies spawn beside him.
 {{Said|1=Yes... I could use you!|2=[[Zashlyn Bloodbane]]}}}}
 <h2 id="Captain">The captain</h2>
 {{Lead|image=Erenshor Bonepits - The captain and his guards.jpg|alt=The armored captain and skeletons in a dark cave|text=
-[[A Skeleton Captain]] is at the far western end of the pits. He always drops {{ItemLink|Pg. 1: Faded Entry}}, the first journal page for [[The Lost Soul]]. A treasure hunter wrote it, and he found nothing here.
+[[A Skeleton Captain]] is at the far western end of the pits with his soldiers. A treasure hunter once searched the pits, found nothing and went on to [[Old Krakengard]].
 {{Said|1=The rumors of riches here were quickly replaced by rusted metals and decaying gemstones, all seasoned by a great dose of undead stink.|2={{ItemLink|Pg. 1: Faded Entry}}}}}}
 <h2 id="The_statue">The red demon</h2>
 {{Lead|image=Erenshor Bonepits - Apparition at the statue.jpg|alt=A red apparition beside a brazier and a winged statue|text=
-A smaller statue is in the deepest part of the pits, in the northeast. [[An Apparition of Sivakaya]] stands in front of it and always drops the {{ItemLink|Ritual Stone}}, which [[William Cardigo]] on Willowwatch Ridge wants as proof. The necromancers around the statue join the fight, so pull the ones that walk away from it first.
-{{Said|1=Heard rumors of a giant demon who glows red though.|2=[[William Cardigo]]}}}}
+A smaller statue is in the deepest part of the pits, in the northeast. [[An Apparition of Sivakaya]], the red demon that the people on Willowwatch Ridge talk about, was summoned here with a ritual stone. The necromancers around the statue join the fight, so pull the ones that walk away from it first.
+{{Said|1=Heard rumors of a giant demon who glows red though.|2=[[William Cardigo]] on Willowwatch Ridge}}}}
 <h2 id="Quests">Quests</h2>
-* [[Clearing the Bonepits]]: Bring William the stone. You get a {{ItemLink|Sivakrux}}, which you can trade for the [[A Key to Vitheo's Rest|key to Vitheo's Rest]].
+* [[Clearing the Bonepits]]: Kill the red demon and bring [[William Cardigo]] its {{ItemLink|Ritual Stone}}. You get a {{ItemLink|Sivakrux}}, which you can trade for the [[A Key to Vitheo's Rest|key to Vitheo's Rest]].
 * [[A Skeleton Eye for Alyssia Fearnon]], [[Old Bonepits Songbook]] for [[Brandon Uree]] and [[A Sivakayan Horn for Ludo Luxo]]: For the adventurers in Hidden Hills.
 * [[A Necromancer's Book]]: For Trevor, on the road in Hidden Hills.
 * [[Graveweed Leaf for Benson Gamble]]: [[Benson Gamble]] studies what the plant does to the undead.

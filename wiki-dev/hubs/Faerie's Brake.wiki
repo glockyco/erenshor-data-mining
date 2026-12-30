@@ -25,26 +25,27 @@ __NOTOC__
 </div>
 <h2 id="Road">The cottages on the road</h2>
 {{Lead|image=Erenshor Brake - Forest cottage.jpg|alt=A cottage with lit windows in the dark forest|text=
-[[Torin Much]] writes about lost treasures. Give him all four corners of a torn map, and he makes a {{ItemLink|Treasure Map}} for [[Treasure Hunting|treasure hunting]]. Ask [[Valrae Cleary]] about {{Keyword|trouble}} for quests in [[Old Krakengard]] and [[Underspine Hollow]].
+[[Torin Much]] writes about lost treasures and studies old maps. If you find all four corners of a torn one, he can put it together for [[Treasure Hunting|treasure hunting]]. The bear [[Ferdinant]] is his pal and harmless.
+[[Valrae Cleary]] lives in the other cottage and doesn't see many travelers.
 {{Said|1=Stick to the roads through the forest. Those who stray will find trouble.|2=[[Valrae Cleary]]}}}}
 <h2 id="Bassalt_Vallano">The burning cart</h2>
 {{Lead|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=
-[[Bassalt Vallano]] was on his way to a friend on [[The Duskenlight Coast]] and died on the western road. He is now a level 10 skeleton by the burning cart. He always drops a {{ItemLink|Note to Liam}}, which starts [[Liam's Note]].
+[[Bassalt Vallano]] was on his way to [[The Duskenlight Coast]] to train with his friend [[Liam Kilfa|Liam]]. He only got as far as the western road. He is now a level 10 skeleton by the burning cart, and he still has the letter to Liam.
 {{Said|1=I always do enjoy the Duskenlight Coast this time of year!|2={{ItemLink|Note to Liam}}}}}}
 <h2 id="Grizzlepaw">The old bear</h2>
 {{Lead|image=Erenshor Brake - Grizzlepaw in the clearing.jpg|alt=A bear in a clearing between the trees|text=
-[[Grizzlepaw]] is in a clearing in the northwest and has a [[Respawns#Rare enemies|placeholder]]. An old chain is stuck in his teeth, and [[Windlae Oldseer]] in Hidden Hills [[Grizzlepaw's Chain|wants it]].
-{{Said|1=Belonged to a friend of mine, I suspect.|2=[[Windlae Oldseer]]}}}}
+[[Grizzlepaw]] is in a clearing in the northwest and has a [[Respawns#Rare enemies|placeholder]]. The chain of an old pendant is stuck in his teeth.
+{{Said|1=Belonged to a friend of mine, I suspect. Haven't seen it myself, but have heard enough tales to believe it's true.|2=[[Windlae Oldseer]] in Hidden Hills}}}}
 <h2 id="Tinkles">The giant mushrooms</h2>
 {{Lead|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles above purple grass beneath giant mushrooms|text=
-The faeries around the giant mushrooms in the northeast are level 8 and 9 and aren't aggressive. Their boss [[Tinkles]] is a rare spawn. [[Nylith Valorro]] in Hidden Hills wants the dust that faeries drop.
+The faeries around the giant mushrooms in the northeast are level 8 and 9 and aren't aggressive. Their boss [[Tinkles]] is a rare spawn.
 {{Said|1=There are strange things among those trees.|2=[[Azure Guard]]}}}}
 <h2 id="Quests">Quests</h2>
-* [[Keys for Valrae]]: Bring Valrae both keys from [[Old Krakengard]].
-* [[Ogre Spice for Valrae]]: Bring her four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}} from [[Underspine Hollow]].
-* [[Liam's Note]]: Take Bassalt's note to [[Liam Kilfa]].
-* [[Grizzlepaw's Chain]]: Take the chain to Windlae in Hidden Hills.
-* [[Faerie Dust for Nylith Valorro]]: Take faerie dust to Nylith in Hidden Hills.
+* [[Keys for Valrae]]: Ask Valrae about {{Keyword|trouble}} and then {{Keyword|Krakengard}}. She wants both keys from [[Old Krakengard]].
+* [[Ogre Spice for Valrae]]: Ask her about {{Keyword|Underspine}} and bring her four {{ItemLink|Ogrespice Leaf|text=Ogrespice Leaves}} from [[Underspine Hollow]].
+* [[Liam's Note]]: Take Bassalt's letter to Liam on the Duskenlight Coast.
+* [[Grizzlepaw's Chain]]: Windlae in Hidden Hills wants the chain from the bear's teeth.
+* [[Faerie Dust for Nylith Valorro]]: [[Nylith Valorro]] in Hidden Hills wants the dust that the faeries drop.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>Along the road</h3>

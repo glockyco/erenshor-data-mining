@@ -24,16 +24,17 @@ __NOTOC__
 </div>
 <h2 id="Woe">Woe</h2>
 {{Lead|image=Erenshor Tutorial - Woe at the throne.jpg|alt=Woe casting a spell by a lectern and candles|text=
-[[Woe]] is in the room with the benches and always drops the first part of the key to Wyland's door. Pull the spirits in the room before you fight him.}}
+[[Woe]] is in the room with the lectern and the benches. Pull the spirits in the room before you fight him.
+{{Said|1=Ah, yes. We are waiting for you.|2=[[Woe]]}}}}
 <h2 id="Mourning">Mourning</h2>
 {{Lead|image=Erenshor Tutorial - Mourning in the storeroom.jpg|alt=A dark robed figure beside a row of coffins|text=
-[[Mourning]] always drops the second part of the key. He is in the storeroom at the north end of the tomb.}}
+[[Mourning]] is among the coffins in the storeroom at the north end of the tomb.}}
 <h2 id="Failed_Cremation">The oven</h2>
 {{Lead|image=Erenshor Tutorial - The oven.jpg|alt=A skeleton in front of a brick oven|text=
-Downstairs, two rows of flames lead to the oven and to [[Failed Cremation]], who isn't aggressive. He always drops {{ItemLink|Coal}}, which you can use as fuel to forge the key.}}
+Downstairs, two rows of flames lead to the oven and to [[Failed Cremation]], a skeleton that isn't aggressive.}}
 <h2 id="Wyland">Wyland's cell</h2>
 {{Lead|image=Erenshor Tutorial - Wyland.jpg|alt=Wyland casting a spell in a blue chamber|text=
-To make the {{ItemLink|Ghostly Key}}, put both parts, one {{ItemLink|Aetheria}}, one {{ItemLink|Chunk of Iron Ore}} and the {{ItemLink|Mold: A Ghostly Key|text=mold}} from [[Plaxitheris]] into a [[Crafting|forge]] with coal. The spirits in the tomb drop Aetheria. Behind the door, you fight the [[Ghost of Wyland Sercher]]. He drops a note for his friends at the ritual.
+The [[Ghost of Wyland Sercher]] is behind the locked door. For the {{ItemLink|Ghostly Key}}, put the two parts from Woe and Mourning, one {{ItemLink|Aetheria}}, one {{ItemLink|Chunk of Iron Ore}} and the {{ItemLink|Mold: A Ghostly Key|text=mold}} from [[Plaxitheris]] into a [[Crafting|forge]] with coal. The spirits in the tomb drop Aetheria, and Failed Cremation has the coal.
 {{Said|1=He's in the dungeon, near the bear cave entrance|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Ritual_chamber">The four warlocks</h2>
 {{Lead|image=Erenshor Tutorial - The ritualists.jpg|alt=Bones on a stone table beside four purple chairs|text=

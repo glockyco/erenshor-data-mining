@@ -44,7 +44,7 @@ When you've found out what happened to Wyland, Lucian gets you a boat to the mai
 {{Said|1=They're not hostile don't attack them lol|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Vevillo_Polter">The bandits' cave</h2>
 {{Lead|image=Erenshor Stowaway - Vevillo Polter.jpg|alt=Vevillo in red beside a long table|text=
-The bandits have their cave near Treven's shop. Their boss [[Vevillo Polter]] is at the far end. He drops the lucky coin that the bandits took from [[Neziroth Daggerhart]], an old adventurer. Bring it back to him for [[Daggerhart Ancestral Coin (Quest)|Daggerhart Ancestral Coin]].
+The bandits have their cave near Treven's shop. Their boss [[Vevillo Polter]] is at the far end. They stole the lucky coin of [[Neziroth Daggerhart]]'s grandfather and want 300 gold for it. Neziroth used to be an adventurer.
 {{Said|1=I don't have 300 gold and I don't have the oomph to fight 'em anymore either.|2=[[Neziroth Daggerhart]]}}}}
 <h2 id="Plaxitheris">The Beast of Stowaway's Step</h2>
 {{Lead|image=Erenshor Stowaway - Plaxitheris.jpg|alt=Plaxitheris on a grassy ledge|text=
@@ -58,6 +58,7 @@ The path past Plaxitheris also takes you down to an old fortress. [[Aragath Swel
 * [[Stowaway Registration]] and [[Kio's Papers]]: Get through the gate at the docks.
 * [[Whispers of Wyland]], [[Wyland's Note]] and [[A Way To Erenshor]]: The main quest. It ends with the boat to the mainland.
 * [[Passage off the Island]]: [[Percy Ildia]] says that he can get you to Erenshor. It isn't part of the main quest.
+* [[Daggerhart Ancestral Coin (Quest)|Daggerhart Ancestral Coin]]: Get Neziroth's lucky coin back from Vevillo Polter.
 * [[Alice Hewer's Necklace]]: A croc by the lighthouse has eaten it.
 * [[Seaslimed Bracelet (Quest)|Seaslimed Bracelet]]: Give the {{ItemLink|Eye of Plaxitheris}} to [[Occuphage, Eater of Eyes]] under the lighthouse.
 * [[Meet the Fisherman]]: After you've left the island, finish [[The Angler's Ring]] in Port Azure to come back by boat from [[Blacksalt Strand]].

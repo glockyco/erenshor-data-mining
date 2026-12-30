@@ -31,14 +31,15 @@ Beetles have dug through the rock around the cellar. The northern side tunnel le
 Two tunnels lead to the castle. The northern one goes over the hill of the [[Spark Queen]]. The southern one is guarded by [[Rotting Royal Hound|hounds]] and leads straight to the prison. The queen deals up to 300 elemental damage every 2 seconds to everyone close to her, so bring elemental resistance or fight her from range. Pull the soldiers around her first.}}
 <h2 id="Spectral_Torturer">The prison</h2>
 {{Lead|image=Erenshor Undercity - The prison.jpg|alt=The torturer beside a rack in a vaulted hall|text=
-The jail is real, and the ghosts of its guards attack you. The [[Spectral Torturer]] is at his rack with several guards around him, so clear the hall first. The [[Tortured Prisoner|Tortured Prisoners]] sometimes drop the note that Hauck is looking for.
-{{Said|1=Ah, fun!|2=[[Spectral Torturer]]}}}}
+The jail is real, and the ghosts of its guards attack you. The [[Spectral Torturer]] is at his rack with several guards around him, so clear the hall first. The [[Tortured Prisoner|Tortured Prisoners]] attack you too.
+One of the interrogation notes is about the Wisp, a group that wants to restore Sivakaya as the goddess of creation.
+{{Said|1=The demons waving her banner are not her true children|2={{ItemLink|Aged Interrogation Note}}}}}}
 <h2 id="Spectral_Kings_Guard">The upper hall</h2>
 {{Lead|image=Erenshor Undercity - The upper hall.jpg|alt=Spectral guards under a blue banner with a lion|text=
 The stairs lead up to a hall with the banners of the castle. The [[Spectral King's Guard]] and his two [[Spectral Castle Guard|Castle Guards]] stand in front of the double doors at its end.
 {{Said|1=You'll fall before the Lost Guard!|2=[[Spectral King's Guard]]}}}}
 <h2 id="Quests">Quests</h2>
-* [[Intel from the Lost Cellar]]: Bring Hauck an {{ItemLink|Aged Interrogation Note}}.
+* [[Intel from the Lost Cellar]]: Hauck wants anything you can find out about the jail. The prisoners sometimes drop the {{ItemLink|Aged Interrogation Note}}.
 * [[The Lost Soul]]: The torturer drops the fourth page of the journal.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>

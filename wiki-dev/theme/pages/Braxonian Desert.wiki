@@ -28,7 +28,7 @@ The Braxons believe that their ancestors are buried here with their city, and th
 {{Said|1=All we have to do is find one opening, one window or rooftop hatch, and we may gain entry to centuries of history!|2=[[Braxon Jaylan]]}}}}
 <h2 id="Willow">The willow</h2>
 {{Lead|image=Erenshor Braxonian - The willow.jpg|alt=A large willow in the desert|text=
-A willow still grows in the desert. [[Aspen Dechaffe]] keeps watch under it for [[Fernalla]] and sells spells for Druids and other casters. [[Rook Allshade]] next to her sells the {{ItemLink|Braxonian Fossil}}.
+A willow still grows in the desert. [[Aspen Dechaffe]] keeps watch under it for [[Fernalla]] and sells spells for Druids and other casters. [[Rook Allshade]] next to her trades in the fossils that the Braxons dig up.
 {{Said|1=All these rocks they dig up got secrets in 'em, bet your britches on it.|2=[[Rook Allshade]]}}}}
 <h2 id="Board">The game board</h2>
 {{Lead|image=Erenshor Braxonian - The game board.jpg|alt=A giant chessboard in the sand|text=
@@ -40,7 +40,7 @@ The Molorai of [[Eldoth Molorai]] are searching this ridge, and [[Rose Crystalsh
 {{Said|1=Do not venture beyond this point, by order of Eldoth.|2=[[Rose Crystalshade]]}}}}
 <h2 id="Priests">The priests of Brax</h2>
 {{Lead|image=Erenshor Braxonian - Upha, Priest of Brax.jpg|alt=Upha in front of a white house|text=
-[[Upha, Priest of Brax|Upha]] is in the village by the eastern shore. He always drops the {{ItemLink|Tempest Stone}}, which you need for the ring that makes Evadne vulnerable. [[Apha, Priest of Brax|Apha]] is west of the oasis.
+[[Upha, Priest of Brax|Upha]] is in the village by the eastern shore. He carries the {{ItemLink|Tempest Stone}}, which you need for the ring that makes Evadne vulnerable. [[Apha, Priest of Brax|Apha]] is west of the oasis.
 {{Said|1=Try farming the little village by the ocean for a bit.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Evadne">Evadne and the way to Braxonia</h2>
 {{Lead|image=Erenshor Braxonian - Evadne the Corrupted.jpg|alt=Evadne in red and gold armor|text=

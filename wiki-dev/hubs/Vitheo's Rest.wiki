@@ -24,7 +24,7 @@ __NOTOC__
 </div>
 <h2 id="Entry_hall"><span id="The_Crypt_Guardian"></span>The entrance hall</h2>
 {{Lead|image=Erenshor VitheosEnd - The guarded hall.jpg|alt=A glowing guardian behind two blue pillars|text=
-[[The Crypt Guardian]] stands between the pillars and only fights when you attack him. He drops the {{ItemLink|Memory of a Guardian}}. Take it to Blooming Sepulcher for [[A Dying Wish, Part 1]].
+[[The Crypt Guardian]] was allowed to rest at the entrance of the tomb, so that he can guard its doors forever. He only fights when you attack him, and he still remembers Vitheo's burial.
 {{Said|1=You shall not defile this place!|2=[[The Crypt Guardian]]}}}}
 <h2 id="Wing_keys">The three doors</h2>
 {{Lead|image=Erenshor VitheosEnd - The three doors.jpg|alt=A wooden door between two skeletons and two statues|text=
@@ -35,15 +35,16 @@ Behind the entrance hall, three doors lead to the wings. The {{ItemLink|Shrines 
 Two shrines are at the ends of the lower passage. [[Pamia the Coward]] is at the eastern end and [[Oarik the Failure]] at the western end.}}
 <h2 id="Balaste_the_Fallen">Balaste</h2>
 {{Lead|image=Erenshor VitheosEnd - Balaste the Fallen.jpg|alt=Balaste between columns in front of the steps|text=
-[[Balaste the Fallen]] was Vitheo's closest friend and was to watch over his grave. He is in the southwest, up the stairs from the lower passage. He drops the {{ItemLink|Memory of Balaste}} for [[A Dying Wish, Part 2]].
+[[Balaste the Fallen]] was Vitheo's closest friend and was to watch over his grave. He is in the southwest, up the stairs from the lower passage. In his memory of the burial, Vitheo's followers stand around the body, and there is a gap between two of them.
 {{Said|1=The missing person is not mourned, but hated. He has done something terrible.|2={{ItemLink|Memory of Balaste}}}}}}
 <h2 id="Traitors_Halls"><span id="Elwio_the_Traitor"></span><span id="Nazura_the_Traitor"></span>The Traitor's Halls</h2>
 {{Lead|image=Erenshor VitheosEnd - The Life Flame Brazier.jpg|alt=Elwio beside a blue fountain with a brazier|text=
-[[Elwio the Traitor|Elwio]] and [[Nazura the Traitor|Nazura]] were condemned as traitors and sealed in this wing. Elwio drops the {{ItemLink|Memory of Elwio}} for [[A Dying Wish, Part 3]]. He guards the brazier for [[The Life Flame]] in the east, and Nazura guards the one for [[The Dark Flame]] in the west. If another enemy stands in Nazura's place, kill it and wait for the next spawn.
+[[Elwio the Traitor|Elwio]] and [[Nazura the Traitor|Nazura]] were condemned as traitors and sealed in this wing with their Abomination. Elwio guards the brazier of [[The Life Flame|the Life Flame]] in the east, and Nazura guards the brazier of [[The Dark Flame|the Dark Flame]] in the west. If another enemy stands in Nazura's place, kill it and wait for the next spawn.
 {{Said|1=Outside of Elwio's room there's a wall you can pass through.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="The_Abomination">The Abomination</h2>
 {{Lead|image=Erenshor VitheosEnd - The Abomination.jpg|alt=A towering armored skeleton on a throne|text=
-[[The Abomination]] sits on its throne between the two halls until you light both braziers. It has the {{ItemLink|Key to Vitheo's Tomb}}.}}
+[[The Abomination]] sits on its throne between the two halls until you light both braziers. Kill it to get the {{ItemLink|Key to Vitheo's Tomb}}.
+{{Said|1=The resting Abomination clutches the key to Vitheo's resting place. I could not free it from his grasp, and I am confident no others will find success in that endeavor either.|2={{ItemLink|The Traitor's Hall}}}}}}
 <h2 id="Vitheos_Tomb"><span id="Apparition_of_Vitheo"></span>Vitheo's tomb</h2>
 {{Lead|image=Erenshor VitheosEnd - Apparition of Vitheo.jpg|alt=Vitheo on the steps in front of his coffin|text=
 [[Sivakaya]] is Vitheo's mother and wants to control him through his dead body. Fernalla asks you to put Vitheo to rest before that happens. The [[Apparition of Vitheo]] is in front of the coffin. He heals to full three times, and after the third time he also casts spells.
@@ -54,7 +55,7 @@ This passage isn't connected to the rest of the tomb. You get the {{ItemLink|Por
 {{Said|1=For Sivakaya!|2=[[Darkwarden Ilyth]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[A Key to Vitheo's Rest]]: Trade Vethalo a Sivakrux for the key.
-* [[A Dying Wish, Part 1]], [[A Dying Wish, Part 2|2]], [[A Dying Wish, Part 3|3]] and [[A Dying Wish, Part 4|4]]: Help Fernalla in Blooming Sepulcher.
+* [[A Dying Wish, Part 1]], [[A Dying Wish, Part 2|2]], [[A Dying Wish, Part 3|3]] and [[A Dying Wish, Part 4|4]]: Help Fernalla in Blooming Sepulcher. She needs the memories of the Crypt Guardian, Balaste, Elwio and Vitheo.
 * [[The Life Flame]] and [[The Dark Flame]]: Light the two braziers in the Traitor's Halls.
 * [[A Portal to Vitheo's Rest]]: Open a shortcut from Blooming Sepulcher.
 * [[Sivakayans in Port Azure]]: Ilyth has the note that Captain Kilkay needs.

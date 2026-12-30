@@ -30,20 +30,20 @@ __NOTOC__
 {{Said|1=Some of these folks may not take too kindly to ya. Don't take it personal.|2=[[Samuel Thatcher]]}}}}
 <h2 id="Statue">The statue on the cliff</h2>
 {{Lead|image=Erenshor Hidden - The statue.jpg|alt=A giant winged statue with a scythe on a cliff|text=
-The entrance to [[The Bonepits]] is in the cliff right under the giant statue with the scythe. Alyssia wants a skeleton eye from there, [[Ludo Luxo]] a horn, [[Brandon Uree]] an old songbook and [[Trevor Ulchand]] on the road a necromancer's book.
+The entrance to [[The Bonepits]] is in the cliff right under the giant statue with the scythe. [[Trevor Ulchand]] on the road has heard that there are necromancers inside. [[Brandon Uree]] came on the last boat from Merosavilla and has already heard a story about the pits.
 {{Said|1=Seems those bonepits hold some nasty things, but they are nasty OLD things, and sometimes at night I can hear... singing.|2=[[Brandon Uree]]}}}}
 <h2 id="Bandits">The camps of the Priels</h2>
 {{Lead|image=Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg|alt=Blue tents around a fire pit|text=
 The Priel bandits have two camps. [[Priel Lieutenant Bovo]] is in the one south of the settlement, and [[Priel Lieutenant Lance]] is farther west.
-The ghost of the banker [[Finkle Maplebottom]] says that the bandits, the skeletons and the Molorai all owe him money. He pays you for four of the bandits' rings, four Molorai axes or four bones.
+The ghost of the banker [[Finkle Maplebottom]] says that the bandits, the skeletons and the Molorai all owe him money.
 {{Said|1=Rest they say. Rest in peace. No! I won't! Not until they pay!|2=[[Finkle Maplebottom]]}}}}
 <h2 id="Gort">The ruins</h2>
 {{Lead|image=Erenshor Hidden - Approach to Gort.jpg|alt=Skeletons on bare ground beside standing stones|text=
 [[Gort]], the boss of the skeletons, is in the ruins in the northwest.
 {{Said|1=Watch out for spooky skeletons lol|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Quests">Quests</h2>
-* [[A Skeleton Eye for Alyssia Fearnon]] and [[A Sivakayan Horn for Ludo Luxo]]: Both drop in The Bonepits.
-* [[Priel Rings for Finkle]], [[Ancient Bones for Finkle]] and [[Molorai Axes for Finkle]]: Four of each.
+* [[A Skeleton Eye for Alyssia Fearnon]], [[A Sivakayan Horn for Ludo Luxo]] and [[Old Bonepits Songbook]] for Brandon Uree: All three drop in The Bonepits.
+* [[Priel Rings for Finkle]], [[Ancient Bones for Finkle]] and [[Molorai Axes for Finkle]]: Bring him four of one kind, and you get an {{ItemLink|Ethereal Vault}}.
 * [[Grizzlepaw's Chain]]: [[Windlae Oldseer]] wants a chain from an old bear in [[Faerie's Brake]].
 * [[A Necromancer's Book]]: Trevor wants the book from The Bonepits.
 * [[Faerie Dust for Nylith Valorro]]: The faeries in Faerie's Brake drop it.

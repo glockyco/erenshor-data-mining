@@ -28,29 +28,32 @@ The miners in the red tents have fled from The Elderstone Mines, which are up th
 {{Said|1=We ran all the way out here, but if they come out here too what are we going to do?|2=[[Tobin Franklin]]}}}}
 <h2 id="Annaleigh">Annaleigh's yard</h2>
 {{Lead|image=Erenshor SaltedStrand - Annaleigh's yard.jpg|alt=A house with a well and crates behind an iron fence|text=
-[[Annaleigh Hephan]] is an inventor. The Nagalok have moved in by the rune stones up the hill, and she wants five of their claws to make something from them. You can keep what she makes.
+[[Annaleigh Hephan]] has claimed this corner of the coast and makes everything she needs herself. The Nagalok have moved in by the rune stones up the hill. They're aggressive, so watch out when you walk past.
 {{Said|1=I can make anything outta anything!|2=[[Annaleigh Hephan]]}}}}
 <h2 id="Stone_house"><span id="The_Corpse_of_Brice_Mathers"></span><span id="The_Corpse_of_Cyndreela_Mathers"></span>The stone house</h2>
 {{Lead|image=Erenshor SaltedStrand - The house by the sea.jpg|alt=A stone house with a blue roof beside the sea|text=
-[[The Corpse of Brice Mathers]] and [[The Corpse of Cyndreela Mathers]] are in the house. Both are level 18 and aggressive. Brice drops {{ItemLink|The Mathers Note}}, which starts [[The Mathers' Demise]]. Take the note to his brother [[Yarren Mathers|Yarren]] to get the key to the church. Yarren camps on the beach of [[Vitheo's Watch]], but only at night.
+Brice Mathers found the hidden church, and he was afraid of [[Eldoth Molorai|Eldoth]] and his men. He left a letter in case they killed him. [[The Corpse of Brice Mathers]] and [[The Corpse of Cyndreela Mathers]] are still in the house. Both are level 18 and aggressive.
 {{Said|1=There have been cloaked figures lurking on the beach at night, after dark. I wonder if they know what knowledge I possess...|2={{ItemLink|The Mathers Note}}}}}}
 <h2 id="Graveyard">The way to the church</h2>
 {{Lead|image=Erenshor SaltedStrand - The graveyard.jpg|alt=A fenced graveyard with old headstones|text=
-The church is hidden between the small graveyard and the exit to the Braxonian Desert. Walk into the bushes there to find a gap in the mountains. The door only opens with the {{ItemLink|Old Church Key}} from Yarren.
+The church is hidden between the small graveyard and the exit to the Braxonian Desert. Walk into the bushes there to find a gap in the mountains. The door at the back of the front room is locked. Brice gave the [[Keys and locked doors|key]] to his brother [[Yarren Mathers|Yarren]], who camps on the beach of [[Vitheo's Watch]] at night.
 {{Said|1=Just the odd traffic into the cliffside over there to the north. Not even to the tunnel... just into the thickets...|2=[[Felthir Bumbers]], who lives on the hill}}}}
 <h2 id="Church"><span id="Acceptor"></span><span id="Ecclesiarch"></span>The hidden church</h2>
 {{Lead|image=Erenshor SaltedStrand - The church statue.jpg|alt=Three pale figures in front of a winged statue|text=
-Yarren wants the first four passages of an old book about Sivakaya. The [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] in the church sometimes drop the first two, and [[Acceptor]] always drops the third. He spawns in front of the statue and [[Ecclesiarch]] in a room farther in. Both are rare and have a [[Respawns#Rare enemies|placeholder]].
-{{Said|1=Our resplendent Goddess of War was not always veiled in shadow.|2={{ItemLink|Chapters of Descent, Passage 1}}}}}}
+The followers of [[Sivakaya]] meet here in secret. One passage of their book says that Azynthi raised the goddess to something greater, and that the Wisp wants to undo it.
+[[Acceptor]] spawns in front of the statue and [[Ecclesiarch]] in a room farther in. Both are rare and have a [[Respawns#Rare enemies|placeholder]].
+{{Said|1=Sivakaya's transformation is no descent from grace but an ascension to a realm of dark magnificence|2={{ItemLink|Chapters of Descent, Passage 3}}}}}}
 <h2 id="Lazalith">Behind the wall</h2>
 {{Lead|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in a courtyard|text=
-Click the wall that the statue faces to open a passage. It leads to a courtyard with [[Lazalith, Soldier of Sivakaya|Lazalith]], who always drops the fourth passage.}}
+The wall that the statue faces is a hidden door. Click it to open a passage to a courtyard, where [[Lazalith, Soldier of Sivakaya|Lazalith]] guards another passage of the book.
+{{Said|1=For none have sacrificed as Sivakaya has.|2={{ItemLink|Chapters of Descent, Passage 4}}}}}}
 <h2 id="Goliath">Goliath</h2>
 {{Lead|image=Erenshor SaltedStrand - Goliath in the valley.jpg|alt=A gorilla in a field of yellow flowers|text=
-[[Goliath]] spawns in the hills between the mines and the desert and roams most of the zone. He is aggressive and has good drops for his level.
-{{Said|1=Goliath keeps a good watch over this place.|2=[[Felthir Bumbers]]}}}}
+The gorilla [[Goliath]] spawns in the hills between the mines and the desert and roams most of the zone. He is aggressive. [[Felthir Bumbers]] lives up on the hill and is glad to have him around.
+{{Said|1=Goliath keeps a good watch over this place. Keeps it quiet for the rest of us.|2=[[Felthir Bumbers]]}}}}
 <h2 id="Quests">Quests</h2>
-* [[The Mathers' Demise]] and [[The Mathers' Demise, Part 2]]: Start with the note in the stone house.
+* [[The Mathers' Demise]]: Starts with Brice's letter in the stone house. Take it to Yarren, and you get the key to the church.
+* [[The Mathers' Demise, Part 2]]: Bring Yarren the first four passages of the book from the church.
 * [[Annaleigh's Nagalok Claws]]: Bring Annaleigh five {{ItemLink|Nagalok Claw|text=Nagalok Claws}}.
 * [[Meet the Fisherman]]: Once you've finished [[The Angler's Ring]] in Port Azure, [[Bassle Wavebreaker]] is on the beach at night and takes you to [[Stowaway's Step]].
 {{Quest areas|article=section}}

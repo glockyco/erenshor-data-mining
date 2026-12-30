@@ -3965,9 +3965,9 @@
   "Erenshor Bonepits - The captain and his guards.jpg": {
     "scene": "Bonepits",
     "landing": [
-      51.45235824584961,
-      68.58304595947266,
-      442.92181396484375
+      50.58000183105469,
+      69.37000274658203,
+      428.510009765625
     ],
     "sun": false,
     "view": {
@@ -3989,13 +3989,13 @@
       "hour": 11,
       "fillLight": 0.9
     },
-    "sha256": "96a7b18c7375027e1f2bbd3e7a31c3facc5d6593b1d24e1d207ca6651d300cf2",
-    "brighten": 0.8,
+    "sha256": "ab36870ca79cb6a476a9f24f6146cf5812852117fa7db35bf1e6d14d93d81b8a",
+    "brighten": 0.75,
     "crop": [
-      200,
-      100,
+      290,
+      95,
       1720,
-      955
+      899
     ]
   },
   "Erenshor Undercity - The arches in the cave.jpg": {
@@ -4043,16 +4043,16 @@
     ],
     "sun": false,
     "view": {
-      "label": "StairsB 2",
+      "label": "Up 4",
       "origin": [
-        113.0,
-        77.0,
-        255.0
+        106.0,
+        78.0,
+        238.0
       ],
       "target": [
-        113.0,
-        75.0,
-        241.0
+        132.0,
+        78.0,
+        238.0
       ],
       "height": 0,
       "approach": 0,
@@ -4061,7 +4061,13 @@
       "hour": 11,
       "fillLight": 1.0
     },
-    "sha256": "a18ac0c55b29fdb6b4a50bbb04bc504aad4874dd4f2c5d1419d624a13f825c59",
-    "brighten": 0.6
+    "sha256": "a030afb2c0b5ab3ecfce305e6812fa32de3e96a4248f3791f38d2f622de9bc0a",
+    "brighten": 0.6,
+    "crop": [
+      130,
+      165,
+      1757,
+      1080
+    ]
   }
 }

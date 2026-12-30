@@ -51,7 +51,7 @@ The Braxtons, a brotherhood that follows the god [[Brax, God of Elements|Brax]],
 {{Said|1=If you like what you see, you be its caretaker. I don't care what you do in there, just leave me out of it.|2=[[Reliquary Guard]]}}}}
 <h2 id="Slums">The slums</h2>
 {{Lead|image=Erenshor Azure - The slums.jpg|alt=Shacks and a cooking fire in the slums|text=
-The slums are down the stairs behind the market. People who came to Erenshor without money live here, and so do the [[Reaver|Reavers]], who aren't welcome in the city. [[Grant Haxoway]] teaches them. [[Jazmyn Challa]] believes that her people were the first in this world and that the proof is somewhere in Erenshor. She gives you [[The Reaver's Origin]].
+The slums are down the stairs behind the market. People who came to Erenshor without money live here, and so do the [[Reaver|Reavers]], who aren't welcome in the city. [[Grant Haxoway]] teaches them. [[Jazmyn Challa]] believes that her people were the first in this world and that the proof is somewhere in Erenshor.
 {{Said|1=The Paladins who run Port Azure can put us in the slums as we arrive, but we'll rise.|2=[[Jazmyn Challa]]}}}}
 <h2 id="Tunnels">Under the docks</h2>
 {{Lead|image=Erenshor Azure - The tunnels.jpg|alt=Vethalo and two guards around a table in the dark|text=
@@ -59,7 +59,7 @@ The Aquilimar Guild has found a tomb under the city and believes that the god Vi
 {{Said|1=If you listen close in the right places, you can hear... their presence.|2=[[Wintham McShanth]]}}}}
 <h2 id="Dig_site">The dig site</h2>
 {{Lead|image=Erenshor Azure - Dig site.jpg|alt=Striped tents beside a wooden wheel and piles of rock|text=
-Part of the old castle caved in, and people say that its prisoners were buried alive. Outside the main gate, [[Foreman Hauck]] is digging for the cellar, but bugs keep his crew out. He sends you into the Lost Cellar for [[Intel from the Lost Cellar]].
+Part of the old castle caved in, and people say that its prisoners were buried alive. Outside the main gate, [[Foreman Hauck]] is digging for the cellar, but bugs keep his crew out. The entrance to the [[Lost Cellar]] is at his dig site.
 {{Said|1=If they're even real. If the jail's even real. Who knows.|2=[[Foreman Hauck]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Sivakayans in Port Azure]]: Ask Kilkay about the {{Keyword|Sivakayans}}.

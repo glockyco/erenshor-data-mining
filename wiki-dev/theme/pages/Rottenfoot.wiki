@@ -35,7 +35,7 @@ Two [[Poacher|poachers]] have their camp in the middle of the swamp, and one of 
 [[Swamp Nettle|Swamp Nettles]] drift over the water under the large trees in the west. One of them is the boss [[Ragewhip]]. The nipper [[Beady]] is near the way to [[Silkengrass Meadowlands]].}}
 <h2 id="Gherist">The camp of the Sivakayans</h2>
 {{Lead|image=Erenshor Rottenfoot - Gherist Morthario.jpg|alt=Gherist and two Sivakayans in front of a black tent|text=
-In the northeast, soldiers of [[Sivakaya]] have set up black tents. Their leader [[Gherist Morthario]] has orders to stay in the swamp until a courier comes. Loot the orders and bring them to [[Captain Kilkay]] in Port Azure.
+In the northeast, soldiers of [[Sivakaya]] have set up black tents. Their leader [[Gherist Morthario]] has orders to stay in the swamp until a courier comes.
 {{Said|1=Hold fast in the Swamp of Rottenfoot. Do not advance to Port Azure without further word.|2={{ItemLink|Marching Orders}}}}}}
 <h2 id="Swamp_Wyrm">The wyrm</h2>
 {{Lead|image=Erenshor Rottenfoot - Swamp Wyrm.jpg|alt=The Swamp Wyrm, a dark winged beast in shallow water|text=
@@ -44,7 +44,7 @@ The [[Swamp Wyrm]] walks a loop through the whole swamp, so look around before y
 <h2 id="Quests">Quests</h2>
 * [[Croc Tails for the Poachers]]: Bring croc tails to the poachers' camp, as often as you like.
 * [[Rottenfoot Sashes for Alitho Echeswer]]: [[Alitho Echeswer]] in [[Port Azure]] collects the sashes that the Maulers and sometimes the Witchdoctors drop.
-* [[Sivakayan Intel for Kilkay (2)]]: Take Gherist's orders to Captain Kilkay.
+* [[Sivakayan Intel for Kilkay (2)]]: Loot Gherist's orders and take them to [[Captain Kilkay]] in Port Azure.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

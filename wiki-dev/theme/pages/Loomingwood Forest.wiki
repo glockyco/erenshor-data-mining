@@ -35,7 +35,7 @@ The Wisp wants Sivakaya back as she was before [[Azynthi]] corrupted her. The me
 [[The Gardener of Loomingwood]] is surrounded by [[Devoratrix]], which are aggressive plants. Clear the ones near her before you pull her, because they add. The plant bosses [[Diva]] and [[Thorn (Enemy)|Thorn]] are so close together that you have to fight both.}}
 <h2 id="Aviak">The nest</h2>
 {{Lead|image=Erenshor Loomingwood - Aviak.jpg|alt=A blue winged beast in the forest|text=
-[[Aviak]] is in the nest behind the [[Pteriaped Matron|Pteriapeds]]. Torado in Wardhaven wants one of their pink feathers for [[Ritual Components]].}}
+[[Aviak]] is in the nest behind the [[Pteriaped Matron|Pteriapeds]].}}
 <h2 id="Hero">The canyon of the minotaurs</h2>
 {{Lead|image=Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg|alt=A green minotaur between two blue ones|text=
 The minotaurs have their camp by the entrance to [[Malaroth's Nesting Grounds]]. The [[Loomingwood Minotaur Hero]] is at the end of the canyon.
