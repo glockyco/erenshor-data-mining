@@ -51,7 +51,8 @@ def check_inhabitants(db: sqlite3.Connection, scene: str, article: str) -> list[
            WHERE s.scene=? AND coalesce(s.spawn_chance,1)>0""",
         (scene,),
     ):
-        portraits[page].add(f"{image} render.png")
+        # File titles can't contain a colon.
+        portraits[page].add(f"{image.replace(':', '')} render.png")
     issues = []
     seen = set()
     for entry in re.findall(r"{{Zone inhabitant\|([^{}]+)}}", article):

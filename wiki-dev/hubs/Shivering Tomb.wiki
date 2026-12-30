@@ -1,0 +1,59 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=ShiveringTomb2
+|alt=A giant in a dark robe between two torches in glowing mist
+|summary='''Shivering Tomb''' is the dream version of the [[Island Tomb]], below [[Shivering Step]]. It has two parts that aren't connected.
+|context=[[Kio the Light Keeper|Kio]] has hidden a light in the tomb, and the [[Founder]] wants to keep it away from him.
+|quote=Had a dream about a cave here... a bear made of dead dreams lived in it, and I was soaked... freezing.
+|speaker=[[Skelunker]]
+|map=Tomb map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|ShiveringTomb2}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>The cave of the dream is always open. You get in under water on the west coast of Shivering Step. Only [[Dream]] (level 22) is in there.</p>
+<p>A fallen angel blocks the tomb behind the graves. To raise it, finish [[Changing the Lighthouse]], defeat [[Kio the Darkbringer]] and read the {{ItemLink|Awaken the Angel}} that he drops. The enemies in the tomb are level 21 to 25, and its boss is level 26.</p>
+<p>Both parts are dark. Put the {{ItemLink|Shivering Belt Lamp}} that Kio gives you on Shivering Step into a cosmetic slot. The nearest [[Death#Wishing wells|wishing well]] is in Wickliff on [[Stowaway's Step]].</p>
+
+</div>
+</div>
+<h2 id="Dream">The cave of the dream</h2>
+{{Lead|image=Erenshor ShiveringTomb - The bear made of dreams.jpg|alt=A glowing blue bear in a dark cave|text=
+[[Dream]] is one of the six guardians of Shivering Step. It always drops the {{ItemLink|Ancient Fang}} that you need for [[Warming the Isle]]. So you have to come here long before you can open the other part of the tomb.}}
+<h2 id="Spiders">The linked spiders</h2>
+{{Lead|image=Erenshor ShiveringTomb2 - The linked spiders.jpg|alt=A spider on a glowing floor, tied to others by beams of light|text=
+At the western end of the entrance hall, you have to jump down a deep shaft. At the bottom, beams of light connect four [[Soul Linked Spider|Soul Linked Spiders]]. When you attack one, the other three add. After the first one dies, the others run at you and deal about five times the damage. One of the four always drops the key to the door of the inner tomb. An exit east of the spiders takes you back to Shivering Step.}}
+<h2 id="Hall">The hall</h2>
+{{Lead|image=Erenshor ShiveringTomb2 - The hall of the dead.jpg|alt=A dark hall with pillars and torches around a bare tree|text=
+Ten [[Headless]] are in the hall behind the door. They are level 24 elites.}}
+<h2 id="Shadow">The Warded Shadow</h2>
+{{Lead|image=Erenshor ShiveringTomb2 - The lights in the mist.jpg|alt=A giant with a red head and horns in the mist behind a low wall|text=
+The [[Warded Shadow]] is a giant. It is invulnerable until both [[Phantom's Ward|Phantom's Wards]] in the south are dead. Soon after you pull a ward, it calls four [[Undying Light|Undying Lights]] and is invulnerable too. Only one of the lights takes damage. Kill it, and you can hurt the ward until the next lights appear.
+The Warded Shadow always drops the {{ItemLink|Captured Light}}.
+{{Spoiler|What the light is|2=
+Kio took a shard of light from the lighthouse and used it to create Shivering Step, where he once had great power. You can give the light to the Founder or to Kio on [[Stowaway's Step]].
+}}
+{{Said|1=I must be sure that light never falls into Kio's hands again - neither this Kio nor the one you knew before.|2=[[Founder]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[Warming the Isle]]: Get the Ancient Fang from Dream.
+* [[Shivering Step (Quest)|Shivering Step]]: Bring the Captured Light to the Founder.
+* [[Delivering the Light]]: Give a Captured Light to Kio on Stowaway's Step.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|Daggerlegs|Level 21}}
+{{Zone inhabitant|Fright|Level 22}}
+{{Zone inhabitant|Headless|Level 24}}
+{{Zone inhabitant|Soul Linked Spider|Level 24}}
+{{Zone inhabitant|Phantom's Ward|Level 25}}
+{{Zone inhabitant|Undying Light|Level 25}}
+</div>
+</div>
+{{Zone directory|connections=ShiveringTomb2}}
+[[Category:Shivering Tomb]]

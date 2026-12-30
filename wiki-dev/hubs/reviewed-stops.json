@@ -1,4 +1,92 @@
 {
+  "Abyssal": {
+    "cover": "Erenshor Abyssal - The mushroom cavern.jpg",
+    "pictures": [
+      "Erenshor Abyssal - Awxa's camp.jpg",
+      "Erenshor Abyssal - The Nipper King.jpg",
+      "Erenshor Abyssal - The Abyssal Lord.jpg"
+    ],
+    "stops": {
+      "character:darkwarden awxa": {
+        "placements": [
+          {
+            "height": 76.67723083496094
+          }
+        ],
+        "position": [
+          53.58,
+          157.61
+        ]
+      },
+      "character:darkwarden ealdred": {
+        "placements": [
+          {
+            "height": 65.03984832763672
+          }
+        ],
+        "position": [
+          229.89,
+          37.56
+        ]
+      },
+      "character:fungal lord": {
+        "placements": [
+          {
+            "height": 59.269561767578125
+          }
+        ],
+        "position": [
+          584.4,
+          319.8
+        ]
+      },
+      "character:nipper king": {
+        "placements": [
+          {
+            "height": 85.52324676513672
+          }
+        ],
+        "position": [
+          263.22,
+          352.59
+        ]
+      },
+      "character:ripples": {
+        "placements": [
+          {
+            "height": 65.00640869140625
+          }
+        ],
+        "position": [
+          58.3,
+          301.75
+        ]
+      },
+      "character:undertow": {
+        "placements": [
+          {
+            "height": 66.55680847167969
+          }
+        ],
+        "position": [
+          161.54,
+          270.88
+        ]
+      },
+      "zoneline:abyssal:ripper:70.20:90.00:23.55": {
+        "position": [
+          70.2,
+          23.55
+        ]
+      },
+      "zoneline:abyssal:silkengrass:585.87:58.05:151.88": {
+        "position": [
+          585.87,
+          151.88
+        ]
+      }
+    }
+  },
   "Azure": {
     "cover": "Erenshor Azure - The outer wall.jpg",
     "pictures": [
@@ -1170,6 +1258,68 @@
       }
     }
   },
+  "Jaws": {
+    "cover": "Erenshor Duskenlight - The skull.jpg",
+    "pictures": [
+      "Erenshor Jaws - The candle room.jpg",
+      "Erenshor Jaws - Balthom and the cauldron.jpg",
+      "Erenshor Jaws - Vessel Siraethe.jpg",
+      "Erenshor Jaws - The steed of bones.jpg",
+      "Summoned Protector render.png"
+    ],
+    "stops": {
+      "character:aeiros": {
+        "placements": [
+          {
+            "height": -19.512025833129883
+          }
+        ],
+        "position": [
+          1443.34,
+          110.09
+        ]
+      },
+      "character:balthom": {
+        "placements": [
+          {
+            "height": -19.512025833129883
+          }
+        ],
+        "position": [
+          1259.09,
+          110.07
+        ]
+      },
+      "character:sablehart": {
+        "placements": [
+          {
+            "height": -40.06100082397461
+          }
+        ],
+        "position": [
+          1724.54,
+          -1.62
+        ]
+      },
+      "character:siraethe": {
+        "placements": [
+          {
+            "height": -19.762025833129883
+          }
+        ],
+        "position": [
+          1581.63,
+          109.59
+        ]
+      },
+      "zoneline:jaws:duskenlight:1132.92:3.74:250.28": {
+        "position": [
+          1132.92,
+          250.28
+        ]
+      }
+    }
+  },
   "Krakengard": {
     "cover": "Erenshor Krakengard - The bunk door.jpg",
     "pictures": [
@@ -2059,6 +2209,40 @@
         "position": [
           592.45,
           671.89
+        ]
+      }
+    }
+  },
+  "ShiveringTomb2": {
+    "cover": "Erenshor ShiveringTomb2 - The Warded Shadow.jpg",
+    "pictures": [
+      "Erenshor ShiveringTomb - The bear made of dreams.jpg",
+      "Erenshor ShiveringTomb2 - The linked spiders.jpg",
+      "Erenshor ShiveringTomb2 - The hall of the dead.jpg",
+      "Erenshor ShiveringTomb2 - The lights in the mist.jpg"
+    ],
+    "stops": {
+      "character:warded phantom:shiveringtomb2:-76.96:-68.40:284.89": {
+        "placements": [
+          {
+            "height": -68.4000015258789
+          }
+        ],
+        "position": [
+          -76.96,
+          284.89
+        ]
+      },
+      "zoneline:shiveringtomb2:shiveringstep:-139.58:-63.87:108.97": {
+        "position": [
+          -139.58,
+          108.97
+        ]
+      },
+      "zoneline:shiveringtomb2:shiveringstep:-216.33:15.36:126.25": {
+        "position": [
+          -216.33,
+          126.25
         ]
       }
     }

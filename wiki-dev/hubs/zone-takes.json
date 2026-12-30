@@ -5216,5 +5216,455 @@
     },
     "sha256": "97fb2936dececdaa15f3a0b730d8ce410c84ab8e1db0a4b2cc9566676abe0c04",
     "brighten": 1.05
+  },
+  "Erenshor ShiveringTomb - The bear made of dreams.jpg": {
+    "scene": "ShiveringTomb",
+    "landing": [
+      141.11561584472656,
+      -4.440000057220459,
+      26.30815315246582
+    ],
+    "sun": false,
+    "view": {
+      "label": "TombDream 7",
+      "origin": [
+        146.77247009421893,
+        -1.940000057220459,
+        20.651298902973437
+      ],
+      "target": [
+        141.11561584472656,
+        -2.940000057220459,
+        26.30815315246582
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "ca06442cd5474b601b05cd4ce0d77ae3cb59525a89747f6c182349c83bd628b7",
+    "brighten": 0.9
+  },
+  "Erenshor ShiveringTomb2 - The hall of the dead.jpg": {
+    "scene": "ShiveringTomb2",
+    "landing": [
+      -69.55608367919922,
+      -65.0999984741211,
+      206.1815185546875
+    ],
+    "sun": false,
+    "view": {
+      "label": "TombHall 1.8",
+      "origin": [
+        -72.932703908954,
+        -60.0,
+        261.6798968554736
+      ],
+      "target": [
+        -77.0,
+        -65.0,
+        236.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 1.5
+    },
+    "sha256": "613840228b36a69627101111b2329c7765039120c4ef93ab02fdd2c0c90edb1b",
+    "brighten": 0.55
+  },
+  "Erenshor ShiveringTomb2 - The linked spiders.jpg": {
+    "scene": "ShiveringTomb2",
+    "landing": [
+      -92.22000122070312,
+      -68.6500015258789,
+      93.79000091552734
+    ],
+    "sun": false,
+    "view": {
+      "label": "TombSpider 1",
+      "origin": [
+        -87.97736053358383,
+        -66.6500015258789,
+        98.03264160264663
+      ],
+      "target": [
+        -92.22000122070312,
+        -67.85000152587891,
+        93.79000091552734
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "fe2f4436f692ace44e88e2321234d7d2c9df457833ff5b5b4342e35318db8598",
+    "brighten": 0.75
+  },
+  "Erenshor ShiveringTomb2 - The lights in the mist.jpg": {
+    "scene": "ShiveringTomb2",
+    "landing": [
+      -32.31999969482422,
+      -68.3499984741211,
+      335.9653015136719
+    ],
+    "sun": false,
+    "view": {
+      "label": "TombLight 2",
+      "origin": [
+        -76.0,
+        -64.0,
+        350.0
+      ],
+      "target": [
+        -76.0,
+        -65.0,
+        336.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "204f5a512c3f17d85a417a29ffe85fe7bf7178732a06aa365ada92ab7287b84a",
+    "brighten": 0.8
+  },
+  "Erenshor DuskenPortal - The gate in the dark.jpg": {
+    "scene": "DuskenPortal",
+    "landing": [
+      120.38373565673828,
+      1.1692852973937988,
+      102.87284851074219
+    ],
+    "sun": false,
+    "view": {
+      "label": "DuskGate 4",
+      "origin": [
+        46.0,
+        14.0,
+        200.0
+      ],
+      "target": [
+        64.0,
+        14.0,
+        200.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 1.6
+    },
+    "sha256": "ba170ef496df41e83f10b00a34849877d158aaa8153f59ffe438bbc5f662b23e",
+    "brighten": 0.6
+  },
+  "Erenshor FernallaPortal - The knights in the blue woods.jpg": {
+    "scene": "FernallaPortal",
+    "landing": [
+      214.84292602539062,
+      2.7833518981933594,
+      588.3880004882812
+    ],
+    "sun": false,
+    "view": {
+      "label": "FernWoods 6",
+      "origin": [
+        218.0,
+        6.0,
+        575.0
+      ],
+      "target": [
+        218.0,
+        4.0,
+        590.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 2.0
+    },
+    "sha256": "51d6f4db6836586de013adcbaa690083ab9259a5b722aa5bf9fdebc206ce5a45",
+    "brighten": 0.5
+  },
+  "Erenshor Abyssal - The mushroom cavern.jpg": {
+    "scene": "Abyssal",
+    "landing": [
+      584.3966674804688,
+      59.269561767578125,
+      319.7964782714844
+    ],
+    "sun": true,
+    "view": {
+      "label": "AbyLord 3",
+      "origin": [
+        567.4261047319916,
+        64.26956176757812,
+        336.76704101996154
+      ],
+      "target": [
+        584.3966674804688,
+        67.26956176757812,
+        319.7964782714844
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "91c85addba7e33b19078cef196fb88fa0779906861160293d378445423d391f9",
+    "brighten": 0.85
+  },
+  "Erenshor Abyssal - The Abyssal Lord.jpg": {
+    "scene": "Abyssal",
+    "landing": [
+      584.3966674804688,
+      59.269561767578125,
+      319.7964782714844
+    ],
+    "sun": true,
+    "view": {
+      "label": "AbyLord 6",
+      "origin": [
+        584.3966674804688,
+        64.26956176757812,
+        295.7964782714844
+      ],
+      "target": [
+        584.3966674804688,
+        67.26956176757812,
+        319.7964782714844
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "8ef7173bd9c922aefb8aba3cf3a6283bfd5b788706afe0c589559e29e74f8d40",
+    "brighten": 0.8
+  },
+  "Erenshor Abyssal - Awxa's camp.jpg": {
+    "scene": "Abyssal",
+    "landing": [
+      53.581016540527344,
+      76.67723083496094,
+      157.6147003173828
+    ],
+    "sun": true,
+    "view": {
+      "label": "AbyAwxa 6",
+      "origin": [
+        53.581016540527344,
+        78.67723083496094,
+        150.6147003173828
+      ],
+      "target": [
+        53.581016540527344,
+        78.17723083496094,
+        157.6147003173828
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "3f3452338a6c8322166b3a9348677e903b15b291e8c4c6319a0acf2b491b0b54",
+    "brighten": 0.75
+  },
+  "Erenshor Abyssal - The Nipper King.jpg": {
+    "scene": "Abyssal",
+    "landing": [
+      263.22027587890625,
+      85.52324676513672,
+      352.5916442871094
+    ],
+    "sun": true,
+    "view": {
+      "label": "AbyKing 2",
+      "origin": [
+        263.22027587890625,
+        87.02324676513672,
+        357.5916442871094
+      ],
+      "target": [
+        263.22027587890625,
+        86.72324676513672,
+        352.5916442871094
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60.0,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "daacf132b522e937976662e44da44350ec6885da4735d2902576e1167c0041d4",
+    "brighten": 0.8
+  },
+  "Erenshor Jaws - The candle room.jpg": {
+    "scene": "Jaws",
+    "landing": [
+      1246.550048828125,
+      -19.512025833129883,
+      149.93051147460938
+    ],
+    "sun": false,
+    "view": {
+      "label": "JawMemory 1",
+      "origin": [
+        1187.9710342418068,
+        2.6700000047683714,
+        239.45264740098648
+      ],
+      "target": [
+        1183.7283935546875,
+        2.4700000047683717,
+        235.2100067138672
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 1.5
+    },
+    "sha256": "9e20d615a117190721bfce04a6d547fb8442355772b7ee7705eeed5eef8d1744",
+    "brighten": 0.6
+  },
+  "Erenshor Jaws - Balthom and the cauldron.jpg": {
+    "scene": "Jaws",
+    "landing": [
+      1259.090087890625,
+      -19.512025833129883,
+      110.06534576416016
+    ],
+    "sun": false,
+    "view": {
+      "label": "JawBalthom 3.8",
+      "origin": [
+        1249.2132044846737,
+        -17.012025833129883,
+        111.62969041456246
+      ],
+      "target": [
+        1259.090087890625,
+        -16.512025833129883,
+        110.06534576416016
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 70.0,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "b11e5cfd7d46ce171128b621edd99227af3a672b27736ae7f6539527672cc66d",
+    "brighten": 0.6
+  },
+  "Erenshor Jaws - Vessel Siraethe.jpg": {
+    "scene": "Jaws",
+    "landing": [
+      1581.6300048828125,
+      -19.762025833129883,
+      109.58999633789062
+    ],
+    "sun": false,
+    "view": {
+      "label": "JawVessel 0",
+      "origin": [
+        1589.6300048828125,
+        -17.762025833129883,
+        109.58999633789062
+      ],
+      "target": [
+        1581.6300048828125,
+        -17.762025833129883,
+        109.58999633789062
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 2.0
+    },
+    "sha256": "b750ae70dcaf0f4819bf303ec7d015131bfa0b6cf8378b9b8a2b3766a4512e16",
+    "brighten": 0.6
+  },
+  "Erenshor Jaws - The steed of bones.jpg": {
+    "scene": "Jaws",
+    "landing": [
+      1724.5400390625,
+      -40.06100082397461,
+      -1.6200000047683716
+    ],
+    "sun": false,
+    "view": {
+      "label": "JawSteed 5",
+      "origin": [
+        1706.1552627516498,
+        -33.06100082397461,
+        -20.004776315618606
+      ],
+      "target": [
+        1724.5400390625,
+        -32.06100082397461,
+        -1.6200000047683716
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 2.0
+    },
+    "sha256": "7d3552f0df105e457493df48bc82d36e21d7cbcb9d7af02a2ec45f9d4053a11f",
+    "brighten": 0.5
+  },
+  "Erenshor ShiveringTomb2 - The Warded Shadow.jpg": {
+    "scene": "ShiveringTomb2",
+    "landing": [
+      -76.95999908447266,
+      -68.4000015258789,
+      284.8900146484375
+    ],
+    "sun": false,
+    "view": {
+      "label": "TombGiant 6",
+      "origin": [
+        -77.0,
+        -61.0,
+        261.0
+      ],
+      "target": [
+        -77.0,
+        -59.0,
+        285.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65.0,
+      "hour": 11,
+      "fillLight": 1.2
+    },
+    "sha256": "75b1dcd8b0a0d017134f1a32c3decba1f9314a543446544387b77e53486b5d4f",
+    "brighten": 0.6
   }
 }

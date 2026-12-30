@@ -37,15 +37,15 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ## 3. Zones
 
-15 zone pages still have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
+11 zone pages still have the old layout. Reliquary Hall comes next, as a guide rather than a walk, with the furniture lists by LettersWords. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 29 zones have one. Weak pictures without a better one so far: Gort in Hidden Hills, Vevillo on Stowaway's Step, Ragewhip in Rottenfoot, the ring of stones in The Blight, the volcano in Rockshade Hold and the Spiritist in Old Krakengard. Shivering Tomb, The Bonepits and Lost Cellar need better covers. `zone-takes.json` records the camera of each picture.
+- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 33 pages have one. Weak pictures without a better one so far: Gort in Hidden Hills, Vevillo on Stowaway's Step, Ragewhip in Rottenfoot, the ring of stones in The Blight, the volcano in Rockshade Hold and the Spiritist in Old Krakengard. The Bonepits and Lost Cellar need better covers. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
-- Leave very rare spawns out of the level range at the top of a zone page. *Shivering Step* says 5 to 25 because a Golden Spirit replaces a Shiverman once in 10,000 spawns. `build_zone_overview_rows` in `zones.py` ignores the chance.
+- Leave very rare spawns out of the level range at the top of a zone page. *Shivering Step* says 5 to 25 because a Golden Spirit replaces a Shiverman once in 10,000 spawns. Leave out summoned helpers too, because *Jaws of Sivakaya* says 4 to 40 on account of the Ward of Siraethe. `build_zone_overview_rows` in `zones.py` ignores the chance.
 - Correct `AltSpawnChance` in `SpawnPointTriggerListener.cs` before the next export. It is in percent, so 1 in 10,000 is 0.01, not 0.0001.
 - Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
-- Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.
+- Settle these facts on the way: six pages disagree with the game about being a dungeon, and *Prison* is empty.
 
 ## 4. Enemies, characters and items
 

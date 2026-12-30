@@ -41,6 +41,9 @@ BOUNDS = {
     "Windwashed": (265, -849, 1227, 13),
     "Elderstone": (-1217, -855, 610, 660),
     "FernallaField": (6, -1470, 1450, 18),
+    "ShiveringTomb2": (-17, 57, 238, 373),
+    "Abyssal": (-269, 10, 286, 710),
+    "Jaws": (-1760, -37, -1098, 285),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -72,6 +75,9 @@ ALT = {
     "Windwashed": "The shore, the central field and the eastern hills of Windwashed Pass",
     "Elderstone": "The tunnels, the mushroom cavern and the lake of The Elderstone Mines",
     "FernallaField": "The great willow, burned Goodsoil and the swamp road in Fernalla's Revival Plains",
+    "ShiveringTomb2": "The corridors, the hall and the spider room of the Shivering Tomb",
+    "Abyssal": "The camps in the north, the water in the east and the mushroom cavern in the south of Abyssal Lake",
+    "Jaws": "The rooms of the Jaws of Sivakaya from the entrance in the east to the steed in the west",
 }
 
 
@@ -222,6 +228,16 @@ BOSS_STOPS = {
         "character:ravager",
     },
     "FernallaField": {"character:gruhglor"},
+    "ShiveringTomb2": {"character:warded phantom:shiveringtomb2:-76.96:-68.40:284.89"},
+    "Abyssal": {
+        "character:darkwarden awxa",
+        "character:darkwarden ealdred",
+        "character:fungal lord",
+        "character:nipper king",
+        "character:ripples",
+        "character:undertow",
+    },
+    "Jaws": {"character:aeiros", "character:balthom", "character:sablehart", "character:siraethe"},
 }
 
 POINTS = {
@@ -645,6 +661,28 @@ POINTS = {
             "Malaroth's Nesting Grounds",
             "",
         ),
+    ],
+    "ShiveringTomb2": [
+        ("Warded Shadow", "character:warded phantom:shiveringtomb2:-76.96:-68.40:284.89", "#Shadow", ""),
+        ("Shivering Step", "zoneline:shiveringtomb2:shiveringstep:-216.33:15.36:126.25", "Shivering Step", "right"),
+        ("Shivering Step", "zoneline:shiveringtomb2:shiveringstep:-139.58:-63.87:108.97", "Shivering Step", "right"),
+    ],
+    "Abyssal": [
+        ("Darkwarden Awxa", "character:darkwarden awxa", "#Awxa", ""),
+        ("Darkwarden Ealdred", "character:darkwarden ealdred", "#Awxa", ""),
+        ("Ripples", "character:ripples", "#Nippers", ""),
+        ("Undertoes", "character:undertow", "#Nippers", ""),
+        ("Nipper King", "character:nipper king", "#Nippers", ""),
+        ("Abyssal Lord", "character:fungal lord", "#Abyssal_Lord", ""),
+        ("Ripper's Keep", "zoneline:abyssal:ripper:70.20:90.00:23.55", "Ripper's Keep", ""),
+        ("Silkengrass Meadowlands", "zoneline:abyssal:silkengrass:585.87:58.05:151.88", "Silkengrass Meadowlands", ""),
+    ],
+    "Jaws": [
+        ("Balthom", "character:balthom", "#Balthom", ""),
+        ("Aeiros", "character:aeiros", "#Ward", ""),
+        ("Vessel Siraethe", "character:siraethe", "#Siraethe", ""),
+        ("Sableheart", "character:sablehart", "#Sableheart", ""),
+        ("The Duskenlight Coast", "zoneline:jaws:duskenlight:1132.92:3.74:250.28", "The Duskenlight Coast", ""),
     ],
 }
 

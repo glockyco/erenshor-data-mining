@@ -13,7 +13,7 @@
 |saltedstrand=Erenshor SaltedStrand - The valley.jpg
 |undercity=Erenshor Undercity - The arches in the cave.jpg
 |duskenlight=Erenshor Duskenlight - Coast with the Molorai camp.jpg
-|duskenportal=Erenshor DuskenPortal - Portal light.jpg
+|duskenportal=Erenshor DuskenPortal - The gate in the dark.jpg
 |rottenfoot=Erenshor Rottenfoot - The swamp.jpg
 |elderstone=Erenshor Elderstone - Mushroom cavern.jpg
 |windwashed=Erenshor Windwashed - The shore.jpg
@@ -21,8 +21,8 @@
 |silkengrass=Erenshor Silkengrass - The river valley.jpg
 |braxonian=Erenshor Braxonian - The whole spire.jpg
 |shiveringstep=Erenshor ShiveringStep - The red beam.jpg
-|shiveringtomb=Erenshor ShiveringStep - Nightmare.jpg
-|shiveringtomb2=Erenshor ShiveringStep - The dark lighthouse.jpg
+|shiveringtomb=Erenshor ShiveringTomb - The bear made of dreams.jpg
+|shiveringtomb2=Erenshor ShiveringTomb2 - The Warded Shadow.jpg
 |fernallaportal=Erenshor FernallaPortal - Portal light.jpg
 |loomingwood=Erenshor Loomingwood - Wardhaven.jpg
 |bloomingsepulcher=Erenshor BloomingSepulcher - The lake.jpg
@@ -32,7 +32,7 @@
 |soluna=Erenshor Soluna - The crater.jpg
 |blight=Erenshor Blight - The wasteland.jpg
 |ripper=Erenshor Ripper - The keep.jpg
-|abyssal=Erenshor Abyssal - The lake.jpg
+|abyssal=Erenshor Abyssal - The mushroom cavern.jpg
 |braxonia=Erenshor Braxonia - The hall.jpg
 |prielplateau=Erenshor PrielPlateau - The terraces.jpg
 |azynthiclear=Erenshor AzynthiClear - The hedge maze.jpg
