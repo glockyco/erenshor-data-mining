@@ -217,7 +217,10 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Balance the walk between the place, its people and what players do there. A quest or an item belongs in it when it says who someone is, what they want or why players come, such as Annaleigh, the inventor who wants Nagalok claws. It becomes too much when most sections of a page are errands and drops. Then keep the ones that carry the place and leave the rest to the list under "Quests". The maintainer rejected both a page that read like a quest list and a rule that bans quests, so read the page as a player and decide.
 - Link a group, a person or a place where the page first names it: the Wisp, the Sivakayans, the Priels, the Molorai, the Azure Guard and the Braxons to their faction pages, gods to their own pages, and an event to its section in *History of Erenshor*. Read the target first, because the link must fit what the sentence says.
 - Whether an enemy attacks on sight follows from the standing, not from `aggressive_towards` alone. An enemy attacks the player at a standing of 0 or lower, and one without a faction gets the standing -300 when its type is evil, undead or predator. It stays calm with an aggro range of 0 or a friendly faction, such as Failed Cremation and the Slumbering Queen. `LoadGenericWorldFaction` and `NPCAggroArea` have the rule.
-- The cover is a wide view that shows what makes the zone different from others, such as the burning machines and dead trees of The Blight. A wall, a pillar or one enemy fits any zone. Judge it at the size on the page, beside the covers of the neighbouring zones.
+- The cover makes a player want to go there. Show the whole place from far away or from above: the island with its lighthouse, the town with its harbor, the valley with its peaks. A corner of a building, a wall or one enemy fits any zone. Judge it at the size on the page, beside the covers of the neighbouring zones.
+- Decide for each picture in the walk what a visitor would point at, and stand where all of it is visible: a fountain with its pool and the trees around it, a lighthouse with its beam, a camp in its valley. Take a figure from close by only when its look is the attraction, such as a dragon. The maintainer rejected pages where every picture was one figure on empty ground from ten meters, and called them "formulaic and same-y". Look at all pictures of a page side by side and change distance, height and subject between them.
+- Check that the picture shows what the text beside it says. A sentence about red light needs the light in the picture, and a statue needs its front.
+- Fold an ending, a secret or a solution with `{{Spoiler|What it is about|2=Text}}`, and don't show it in a picture beside the box either.
 - Give every boss a marker on the map that leads to its place in the walk. `check_zone_coverage.py` checks this.
 
 ## Lore
@@ -225,7 +228,7 @@ The bot cannot edit pages with administrator protection, such as the main page `
 - Put lore in a section `Story` on the page of the faction, zone, god or character it is about, after what players need for playing and before long lists. The page *Lore* leads to it. Separate lore pages would hide it from players who look something up, and Erenshor is one game, so its pages have room for both.
 - Take lore from books, item texts, dialogue and scenes in the current game data. Read every text that names the subject before you write.
 - Link who says something or where it is written, in the sentence that uses it. When texts disagree, tell both sides. Leave out theories.
-- Fold endings of quests and raids.
+- Fold endings of quests and raids with `{{Spoiler|What it is about|2=Text}}`.
 - Use names instead of "he", "she" or "it" when a paragraph has more than one person, and say who someone is where the name first appears. Readers lose track of the story otherwise. Test a new story text with `skill://persona-trials` before the review.
 - Keep the full text of a book or letter on its item page, and don't copy long passages elsewhere.
 

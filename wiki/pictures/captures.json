@@ -343,13 +343,6 @@
     "sha256": "69ca738ea0f32386a7ea7f429d74f5015a2e3f5805534c62aadbe7d8826492d8"
   },
   {
-    "file": "Erenshor BloomingSepulcher - Under the willow.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "8f7d95b64bea9ee56bc80eab20073a4a23f141b43da2950f6fc7f6e059f4a3f5",
-    "game_build": "27574246",
-    "sha256": "31fb7b8ee1668293b5e95ed937b76bb2da2f10928aea248c08f7c974ca68c840"
-  },
-  {
     "file": "Erenshor Brake - Forest cottage.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "b1521fef3d302534dcd85734cd35880cce6d9d43e8d588059f68edfb7e770cfd",
@@ -810,13 +803,6 @@
     "steps_sha256": "25cf0912d2282395b2c999df1b6ebfd8279ff90a9012b8687fb32aaf2ebecd84",
     "game_build": "27574246",
     "sha256": "f8aaabdcdf22aad863e50da2960e7ee38e683702a12114bc5bed3f53792f0634"
-  },
-  {
-    "file": "Erenshor Silkengrass - Tent in the meadow.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "2662e326cf6cf4bfc31c08a147246deb9a162db1940ffb217add91a8d17344d0",
-    "game_build": "27574246",
-    "sha256": "75d5c93ff3f7e3f9ef35841109f1d4a85c755f471f1b0ecc6258aa8ca67249fb"
   },
   {
     "file": "Erenshor Silkengrass - Treasure spot 1.png",

@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=ShiveringStep
-|alt=Stone docks with an angel statue and a lighthouse in a red sea
+|alt=A dark island with a lighthouse and a red beam of light over a red sea
 |summary='''Shivering Step''' is a dream version of [[Stowaway's Step]] under a red sky.
 |context=The village is gone. The [[Founder]] says that the island exists only in the imagination of those who are left. Six guardians watch over it, and they don't like change.
 |quote=Just a figment of our imaginations. Funny though, how we all share it.
@@ -25,30 +25,30 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Keepers">The four keepers</h2>
-{{Lead|image=Erenshor ShiveringStep - The gate.jpg|alt=The Gatekeeper in front of a closed wooden gate|text=
+{{Lead|image=Erenshor ShiveringStep - The gatehouse.jpg|alt=A stone gatehouse and a tower with a wooden bridge|text=
 Four strange spirits look after the island: the [[Curator]] by the graves, the [[Gatekeeper]] at the gate to the docks, the [[Harbinger]] in the ruins by the sea and the [[Bridgekeeper]] on the terrace with the big statue. Talk to all four to start [[The Shivering Torch]]. They disappear when the island goes dark, so listen to them first.
 {{Said|1=It keeps things out. It keeps things in. Hard to tell which side we're on in this light.|2=[[Gatekeeper]]}}}}
 <h2 id="Lighthouse">Kio's lighthouse</h2>
-{{Lead|image=Erenshor ShiveringStep - The lighthouse tower.jpg|alt=A stone lighthouse above orange grass and a red sea|text=
+{{Lead|image=Erenshor ShiveringStep - The lighthouse and its light.jpg|alt=A lighthouse with a red light at the top, and its beam over the island|text=
 The red light comes from here. [[Kio the Light Keeper|Kio]] stands in front of the locked door and seems happy to see you. After you've met the keepers, he gives you a {{ItemLink|Shivering Belt Lamp|text=lamp}} against the dark.
 {{Said|1=Like the book thrown to the sea, you surface!|2=[[Kio the Light Keeper]]}}}}
 <h2 id="Docks">The docks</h2>
-{{Lead|image=Erenshor ShiveringStep - The docks.jpg|alt=Stone buildings and an angel statue above the red sea|text=
+{{Lead|image=Erenshor ShiveringStep - The docks by the red sea.jpg|alt=A stone hall, a gazebo and a fir on black rocks above the red sea|text=
 [[Jack]], [[Sockets]], [[Rumors]], [[Cackles]] and [[Crankles]] sit by the water. They tell you about the guardians and about their dreams, so listen to them before you explore. The [[Enterprising Spirit]] nearby sells the {{ItemLink|Eternal Ice}} that you need for Warming the Isle.
 {{Said|1=Don't fret. Fishing always clears the mind.|2=[[Sockets]]}}}}
 <h2 id="Mephallo">The bridge in the sky</h2>
-{{Lead|image=Erenshor ShiveringStep - The stone demon.jpg|alt=A huge winged stone demon on a terrace above a red sea|text=
+{{Lead|image=Erenshor ShiveringStep - The demon statue.jpg|alt=A huge horned stone demon with wings on a pillar above the red sea|text=
 The Bridgekeeper is proud of a bridge that you can't see. Jack says that [[Mephallo]] hides up there, and that you need help to see him. [[Seeing the Truth]] is the quest for it.
 {{Said|1=The bridge is wonderful, but only if you can see it!|2=[[Bridgekeeper]]}}}}
 <h2 id="Ghost_of_Plaxitheris"><span id="Fearantula"></span>The cliffs and the hill</h2>
-{{Lead|image=Erenshor ShiveringStep - The hills.jpg|alt=Bare trees and orange grass on a dark hill|text=
+{{Lead|image=Erenshor ShiveringStep - The red hills.jpg|alt=Bare trees and gravestones on a hill of red grass|text=
 The [[Ghost of Plaxitheris]] is on the same cliffs where you fought [[Plaxitheris]] as a new character. He appears after [[Find The Hider]]. [[Fearantula]] spawns on the hill where Wickliff should be, but only after [[Warming the Isle]].}}
 <h2 id="Nightmare">The ruins by the sea</h2>
-{{Lead|image=Erenshor ShiveringStep - Nightmare.jpg|alt=Nightmare among the stone pillars of the ruins|text=
+{{Lead|image=Erenshor ShiveringStep - The leaning ruins.jpg|alt=Broken and leaning stone pillars above the red sea|text=
 On Stowaway's Step, [[Aragath Swellsteer]] is in these ruins at night. Here, the Harbinger promises you that the scourge will come. After Warming the Isle, [[Nightmare]] stands in his place.
 {{Said|1=He can make you cold... like us.|2=[[Harbinger]]}}}}
 <h2 id="Kio"><span id="Tomb"></span>The tomb</h2>
-{{Lead|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=
+{{Lead|image=Erenshor ShiveringStep - The graves below the lighthouse.jpg|alt=Broken pillars among red grass below the lighthouse|text=
 When you [[Changing the Lighthouse|change the light]], Kio leaves the lighthouse and waits between the graves as [[Kio the Darkbringer]]. The beam of the lighthouse heals him to full health each time it touches him. After about 30,000 health in total, the light goes out and he attacks faster.
 A fallen angel blocks the way into the [[Shivering Tomb]] behind him. The second entrance is an underwater cave on the west coast, below [[Skelunker]]. [[Dream]], one of the six guardians, is in there. The two parts of the tomb aren't connected.
 {{Said|1=I see a beast, ancient and foggy, mouth full of fangs.|2=[[Rumors]], about Dream}}}}
@@ -59,14 +59,13 @@ A fallen angel blocks the way into the [[Shivering Tomb]] behind him. The second
 * [[Delivering the Light]]: You can also give a light from the tomb to Kio on Stowaway's Step. For both quests, you need two.
 {{Quest areas|article=section}}
 <h2 id="Island_phases">Island phases</h2>
-<div class="mw-collapsible mw-collapsed">Spoiler: maps with the solutions
-<div class="mw-collapsible-content">
+{{Spoiler|Maps with the solutions|2=
 <div class="zg-quests zg-phases">
 <div>[[File:Shivering Step Phase 1.png|480px|alt=Annotated map of the island on arrival]]'''On arrival'''<p>Use this map until [[Kio the Light Keeper]] gives you the {{ItemLink|Shivering Belt Lamp}}.</p></div>
 <div>[[File:Shivering Step Phase 2.png|480px|alt=Annotated map after receiving the lamp]]'''With the lamp'''<p>Find [[The Hider]] and light the [[Warming Flame]].</p></div>
 <div>[[File:Shivering Step Phase 3.png|480px|alt=Annotated map after Warming the Isle]]'''After Warming the Isle'''<p>Use this map to change the light of the lighthouse and to open the tomb.</p></div>
 </div>
-</div></div>
+}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>People to talk to</h3>
 <div class="zg-residents">

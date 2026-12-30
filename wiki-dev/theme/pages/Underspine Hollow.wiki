@@ -29,10 +29,10 @@ __NOTOC__
 The entrance from Fernalla's Revival Plains is north of the one from Willowwatch Ridge. [[Ughl of the Skies]] is in a dead end off the northern path.
 {{Said|1=They're over to the west just there by the ruins, whole cave full of 'em!|2=[[Azure Guard]] in Fernalla's Revival Plains}}}}
 <h2 id="South">The southern paths</h2>
-{{Lead|image=Erenshor Underspine - Rosle of the Spirits.jpg|alt=Rosle of the Spirits|text=
+{{Lead|image=Erenshor Underspine - The ogre path.jpg|alt=Three ogres on a path between high blue walls of rock|text=
 [[Obba of the Warkind]] is at the end of the path to the southeast. [[Rosle of the Spirits]] and [[Agsha of the Soil]] are farther west, with a wall between them. To get from one to the other, go around through the south.}}
 <h2 id="Druo">Across the bridge</h2>
-{{Lead|image=Erenshor Underspine - Druo the Reborn.jpg|alt=Druo the Reborn|text=
+{{Lead|image=Erenshor Underspine - Druo's hollow.jpg|alt=Ogres in a green hollow with a violet pool|text=
 Cross the bridge in the west to reach [[Druo the Reborn]] and his [[A Grassland Ogre Plaguebringer|Plaguebringers]].
 {{Said|1=I unearthed nothing except maddening babbling and ill-located latrines.|2={{ItemLink|Pg. 3: Faded Entry}}}}}}
 <h2 id="Quests">Quests</h2>

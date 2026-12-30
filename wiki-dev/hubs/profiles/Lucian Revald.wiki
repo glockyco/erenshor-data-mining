@@ -12,9 +12,8 @@ Bring Lucian the {{ItemLink|Torn Note}} during [[Whispers of Wyland]]. He offers
 <div class="cp-label">Giving him another note</div>
 <div class="cp-quote">We're square.</div>
 
-<div class="mw-collapsible mw-collapsed"><strong>Returning to the altar · Story spoilers</strong><div class="mw-collapsible-content">
+{{Spoiler|Returning to the altar|2=
 Lucian offers clues about the four items for [[Completing The Ritual|completing the ritual]]. Bring him a {{ItemLink|Loss Stone}} or another of the artifacts to hear what the scripture calls for.
 <div class="cp-label">Showing Lucian an artifact</div>
 <div class="cp-quote">You have something interesting here... with the right artifacts we could give ourselves the best chance. The scripture lists some... fabled... items - and you have one already! It calls for A Loss Stone, A Remnant of Sivakaya Herself, A Brain warped by her Dementia, and a Nightmare Crystal. Can you search for these things? Feel free to ask me about any of them for more details.</div>
-{{#invoke:Erenshor/Character profile|dialogue|character:lucian revald:stowaway:432.19:69.90:532.04}}
-</div></div>
+{{#invoke:Erenshor/Character profile|dialogue|character:lucian revald:stowaway:432.19:69.90:532.04}}}}

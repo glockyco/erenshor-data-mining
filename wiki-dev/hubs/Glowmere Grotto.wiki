@@ -23,25 +23,23 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Oracle">The garden of the oracle</h2>
-{{Lead|image=Erenshor Glowmere - The oracle in the garden.jpg|alt=A blue ghost and two skeletons among green plants|text=
+{{Lead|image=Erenshor Glowmere - The oracle's garden.jpg|alt=A blue ghost and skeletons beside a field of green plants under red cliffs|text=
 From Soluna's Landing, the path into the cave goes past a garden. The [[Ghostly Oracle]] is there with two skeletons.}}
 <h2 id="Bilgerat">The graveyard</h2>
 {{Lead|image=Erenshor Glowmere - The graveyard.jpg|alt=Headstones and a skeleton in a blue bandanna among flowers|text=
 The pirates have a graveyard in the east of the cave, far from the harbor. [[Bilgerat's Remains]] is the only boss here.}}
 <h2 id="Shipwright">The shipyard</h2>
-{{Lead|image=Erenshor Glowmere - The shipyard.jpg|alt=A black figure and two skeletons in a yard with timber and crates|text=
+{{Lead|image=Erenshor Glowmere - The shipyard and the harbor.jpg|alt=Timber and crates in a large yard above the harbor|text=
 [[Martin the Shipwright]] is in the shipyard by the pier, between timber, crates and cannons.}}
 <h2 id="Ghostly_Captain">The walled town</h2>
 {{Lead|image=Erenshor Glowmere - The town.jpg|alt=Yellow houses, a lighthouse and wrecks in a harbor|text=
 The [[Ghostly Captain]] patrols the streets of the town in the west, so clear the streets before he comes around. According to a note that he drops, he led the coup against Bellwain. He wanted to know what was behind the red skull in the wall, but Bellwain wouldn't tell him the word that opens it.
 {{Said|1=Bellwain would not tell us how to open that passage before I drove him out.|2={{ItemLink|Pirate Musings}}}}}}
 <h2 id="Pirate_camp"><span id="Secrets"></span>Behind the red skull</h2>
-{{Lead|image=Erenshor Glowmere - The parlor.jpg|alt=A wooden room above the sea with a desk and a red chair|text=
+{{Lead|image=Erenshor Glowmere - The red skull.jpg|alt=A red skull painted on a white wall beside a small dark window|text=
 There is a red skull in the wall at the western end of the town. To open the passage behind it, you need a word that only [[Captain Bellwain]] knows. He is on [[Bellwain Island]] and tells you once you've solved [[The Mystery of Bellwain Island]].
-<div class="mw-collapsible mw-collapsed">Spoiler: the word and what is behind the wall
-<div class="mw-collapsible-content">
-Say {{Keyword|respite}} near the skull, and a part of the wall slides away. The room behind it was Bellwain's parlor. There is no treasure in it, only furniture and the {{ItemLink|Pirate's Ledger}}. Use the ledger to open the [[Auction House]] wherever you are.
-</div></div>
+{{Spoiler|The word and what is behind the wall|2=<div class="er-photo">[[File:Erenshor Glowmere - The parlor.jpg|1000px|alt=A wooden room with a desk and a red chair]]</div>
+Say {{Keyword|respite}} near the skull, and a part of the wall slides away. The room behind it was Bellwain's parlor. There is no treasure in it, only furniture and the {{ItemLink|Pirate's Ledger}}. Use the ledger to open the [[Auction House]] wherever you are.}}
 {{Said|1=No buried treasure to be found. Maybe you'll find some peace though.|2=[[Captain Bellwain]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Lost Soul]]: The pirates caught the treasure hunter whose journal you collect. The Ghostly Captain has the seventh page.

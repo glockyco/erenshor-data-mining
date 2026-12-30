@@ -35,15 +35,15 @@ A willow still grows in the desert. [[Aspen Dechaffe]] keeps watch under it for 
 The Braxons have dug up a [[Braxonian Game Board|giant chessboard]]. If you step onto it with a game piece in your bags, it spawns a boss, from the level 19 [[Peon]] to the level 40 [[Monarch of the Flame]]. The mummies and skeletons in the desert sometimes drop a {{ItemLink|Peon (Game Piece)|text=Peon}} or an {{ItemLink|Ember Acolyte (Game Piece)|text=Ember Acolyte}}.
 {{Said|1=You can spawn some high level stuff there, but game pieces seem pretty unlimited so just try them all.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Rose">The Molorai on the ridge</h2>
-{{Lead|image=Erenshor Braxonian - Rose Crystalshade.jpg|alt=Rose in front of the ridge|text=
+{{Lead|image=Erenshor Braxonian - The spire and the ridge.jpg|alt=A yellow canopy on a rocky ridge below the black spire|text=
 The [[Eldoth Molorai (Faction)|Molorai]] of [[Eldoth Molorai]] are searching this ridge, and [[Rose Crystalshade]] tells you not to go past her. The soldiers behind her are aggressive. Their boss [[Overseer Refleigh]] is in another camp farther west.
 {{Said|1=Do not venture beyond this point, by order of Eldoth.|2=[[Rose Crystalshade]]}}}}
 <h2 id="Priests">The priests of Brax</h2>
-{{Lead|image=Erenshor Braxonian - Upha, Priest of Brax.jpg|alt=Upha in front of a white house|text=
+{{Lead|image=Erenshor Braxonian - The village of the Braxons.jpg|alt=White houses and palms on the shore, with giant ribs in the rocks behind|text=
 [[Upha, Priest of Brax|Upha]] is in the village by the eastern shore. He carries the {{ItemLink|Tempest Stone}}, which you need for the ring that makes Evadne vulnerable. [[Apha, Priest of Brax|Apha]] is west of the oasis.
 {{Said|1=Try farming the little village by the ocean for a bit.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Evadne">Evadne and the way to Braxonia</h2>
-{{Lead|image=Erenshor Braxonian - Evadne the Corrupted.jpg|alt=Evadne in red and gold armor|text=
+{{Lead|image=Erenshor Braxonian - The brazier and the statues.jpg|alt=Evadne beside a burning brazier and two statues|text=
 [[Evadne the Corrupted]] is at the top of the long slope in the middle of the desert. She always drops the key to Fallen Braxonia. You can't hurt her while the brazier next to her burns. Use {{ItemLink|Tempestalia, Ring of Storms}} from [[Repairing Orion's Ring, Part 2]] to make it rain and put it out.
 {{Said|1=In old Braxonian, it's called 'Evadne' so it would seem - as that word is written in every text that references the entrance to Braxonia.|2=[[Braxon Jaylan]]}}}}
 <h2 id="Quests">Quests</h2>

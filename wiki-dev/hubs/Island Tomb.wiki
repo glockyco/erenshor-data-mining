@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=Tutorial
-|alt=A figure in blue light at the end of a stone chamber
+|alt=A long brick hall with a checkered floor that leads to a burning oven
 |summary=The '''Island Tomb''' is an old crypt in the forest of [[Stowaway's Step]]. Nobody in Wickliff knows who is buried here.
 |context=The two men from the ritual are looking for their friend Wyland. The way to him is behind a locked door.
 |quote=Not sure who's buried down there, really. Creepy place though.
@@ -27,7 +27,7 @@ __NOTOC__
 [[Woe]] is in the room with the lectern and the benches. Pull the spirits in the room before you fight him.
 {{Said|1=Ah, yes. We are waiting for you.|2=[[Woe]]}}}}
 <h2 id="Mourning">Mourning</h2>
-{{Lead|image=Erenshor Tutorial - Mourning in the storeroom.jpg|alt=A dark robed figure beside a row of coffins|text=
+{{Lead|image=Erenshor Tutorial - The storeroom.jpg|alt=A dark storeroom with coffins along the wall and two blue spirits|text=
 [[Mourning]] is among the coffins in the storeroom at the north end of the tomb.}}
 <h2 id="Failed_Cremation">The oven</h2>
 {{Lead|image=Erenshor Tutorial - The oven.jpg|alt=A skeleton in front of a brick oven|text=

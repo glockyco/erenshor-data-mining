@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=BloomingSepulcher
-|alt=Glowing plants in the Blooming Sepulcher
+|alt=A turquoise lake under bright red trees
 |summary='''The Blooming Sepulcher''' is a glowing cave under the willow in [[Fernalla's Revival Plains]]. It's the resting place of [[Fernalla]], who died in the war against [[Sivakaya]].
 |context=Fernalla can't rest, because Sivakaya's darkness still clings to her. You find out why from what is left of her memories.
 |quote=Help me find rest, child of the living world. Help me find peace.
@@ -34,12 +34,10 @@ The [[Remnant]] is next to a closed portal to [[Vitheo's Rest]], the tomb of Fer
 {{Lead|image=Erenshor BloomingSepulcher - The Pit.jpg|alt=A ghostly figure on purple stones between pale rocks|text=
 The [[A Protected Memory|third memory]] is in the Pit. During the fight, an [[Elder Guardian]] adds four times. Check where [[Vinx]] is before you pull, because it roams through here and hits very hard.}}
 <h2 id="Willow">Under the willow</h2>
-{{Lead|image=Erenshor BloomingSepulcher - The lake.jpg|alt=Red trees around a green lake|text=
+{{Lead|image=Erenshor BloomingSepulcher - Under the willow.jpg|alt=A dark cave with columns and the hanging branches of the willow|text=
 Fernalla is at the bottom of the cave, under the willow behind the lake with the red trees.
-<div class="mw-collapsible mw-collapsed">Spoiler: what happens to Fernalla
-<div class="mw-collapsible-content">
-When you have all her memories, you can talk to Fernalla. She asks you to put [[Vitheo]] to rest before Sivakaya gets hold of him too. She hopes that he can forgive her. Sivakaya still has her claws in Fernalla, so afterwards you have to [[Fallen Fernalla|fight her]].
-</div></div>
+{{Spoiler|What happens to Fernalla|2=
+When you have all her memories, you can talk to Fernalla. She asks you to put [[Vitheo]] to rest before Sivakaya gets hold of him too. She hopes that he can forgive her. Sivakaya still has her claws in Fernalla, so afterwards you have to [[Fallen Fernalla|fight her]].}}
 For what happened in the war, see [[History of Erenshor#The War of the Gods|the War of the Gods]].}}
 <h2 id="Quests">Quests</h2>
 * [[A Dying Wish, Part 1]]: Kill the Crypt Guardian in Vitheo's Rest.

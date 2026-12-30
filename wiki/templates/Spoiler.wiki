@@ -1,1 +1,6 @@
-<includeonly>{{Note|tag=Spoilers|This page gives away parts of the story and its quests.}}</includeonly><noinclude>{{Note|tag=Spoilers|This page gives away parts of the story and its quests.}}</noinclude>
+<includeonly>{{#if:{{{2|}}}|<templatestyles src="Spoiler/styles.css" /><div class="er-spoiler mw-collapsible mw-collapsed"><div class="er-spoiler-bar mw-collapsible-toggle"><span class="er-spoiler-tag">Spoiler</span> <span class="er-spoiler-title">{{{1}}}</span></div><div class="er-spoiler-text mw-collapsible-content">
+{{{2}}}
+</div></div>|{{Note|tag=Spoilers|This page gives away parts of the story and its quests.}}}}</includeonly><noinclude>{{Spoiler|What the secret word opens|2=The text stays hidden until the reader clicks the bar.}}
+Hides a passage that gives away an ending, a secret or a solution. The first value says what the passage is about without giving it away. The second is the hidden text: <code><nowiki>{{Spoiler|What happens to Raval|2=Text}}</nowiki></code>.
+
+Without values, it is a banner for the top of a page that gives away parts of the story throughout: {{Spoiler}}</noinclude>

@@ -3,7 +3,7 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=Silkengrass
-|alt=The meadows of Silkengrass
+|alt=A river between green meadows and tall firs
 |summary='''The Silkengrass Meadowlands''' are between [[Rottenfoot]] and [[Loomingwood Forest]]. Pilgrims from [[Port Azure]] settled here.
 |context=Then Port Azure called [[The Azure Guard|its guards]] back, and the [[The Children of Sivakaya|Sivakayans]] destroyed almost everything. [[Ripper DeMerth|Ripper]] and some of the guards defied the order. They protect the settlers who are left.
 |quote=Tough livin' out here these days. Thankfully, Ripper's men stayed behind. Port Azure is a city of cowards!
@@ -27,11 +27,11 @@ __NOTOC__
 Only a few houses of the settlement are left, and [[Hector Yvey]] guards them with Ripper's soldiers. [[Albixt Munger]] fears that the Sivakayans have raised his missing wife from the dead. Ask him what he has {{Keyword|Lost}} to start [[Albixt's Engagement Ring]].
 {{Said|1=If you find her... if she has her ring... please bring it to me so I know she's at rest finally.|2=[[Albixt Munger]]}}}}
 <h2 id="Jason">The cabin by the river</h2>
-{{Lead|image=Erenshor Silkengrass - Jason Garlorn.jpg|alt=A wooden cabin by the river|text=
+{{Lead|image=Erenshor Silkengrass - The cabin by the river.jpg|alt=A wooden cabin beside a wide river|text=
 [[Jason Garlorn]] moved here before the Sivakayans came. Members of the [[The Agents of The Wisp|Wisp]], a group from Loomingwood Forest that also fights the Sivakayans, sometimes check on him.
 {{Said|1=Not leavin' now. I'm not buggin' anyone, I expect nobody will bug me.|2=[[Jason Garlorn]]}}}}
 <h2 id="Morian">The ruined shrine</h2>
-{{Lead|image=Erenshor Silkengrass - Morian the Ascended.jpg|alt=Morian the Ascended at the ruined shrine|text=
+{{Lead|image=Erenshor Silkengrass - The defiled shrine.jpg|alt=Dark robed figures around a shrine with black pillars and a golden statue|text=
 This was a shrine of the goddess [[Sivakaya]] until the Sivakayans defiled it. [[Morian the Ascended]] spawns here about half of the time. His [[Respawns#Rare enemies|placeholder]] is a [[Sivakayan Boneraiser]].}}
 <h2 id="Mavik">Ripper's camp</h2>
 {{Lead|image=Erenshor Silkengrass - Mavik Estonia.jpg|alt=Tents of Ripper's soldiers|text=

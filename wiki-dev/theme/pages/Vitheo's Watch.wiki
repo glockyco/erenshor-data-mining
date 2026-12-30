@@ -24,7 +24,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Road">The road to the beach</h2>
-{{Lead|image=Erenshor Vitheo - Saya's shop.jpg|alt=Saya in front of a striped tent and a stone house|text=
+{{Lead|image=Erenshor Vitheo - The road house.jpg|alt=A stone house and a striped tent beside the road through the hills|text=
 [[Urland Garry]] lives in the first house on the road and tells you about the {{Keyword|trouble}} on the coast.
 
 [[Saya Seawatcher]] keeps the last shop before the beach. She sells food to the militia. In return, the soldiers kill ghosts in the ruins now and then and bring her {{ItemLink|Aetheria}}. If you bring her one, you get a {{ItemLink|Bottomless Elixir}}.
@@ -41,7 +41,7 @@ The [[A Lost Sea Giant|Lost Sea Giants]] in the ruins are blue ghosts that also 
 About a year ago, [[Eldoth Molorai]] came to [[Port Azure]] with a shipload of men. They settled in [[Old Krakengard]], and their tents stand outside its gate. The boss of the camp is [[Sagan Ilth]], but he's a rare spawn.
 {{Said|1=They cause trouble here and there. Old Eldoth is involved in a lot more than meets the eye, I suspect.|2=[[Benny Bommby]]}}}}
 <h2 id="Yarren_Mathers">The man on the beach at night</h2>
-{{Lead|image=Erenshor Vitheo - Yarren by the tent 5.jpg|alt=Yarren beside a blue tent at dawn|text=
+{{Lead|image=Erenshor Vitheo - The lone tent.jpg|alt=A small blue tent beside the beach, with the militia's camp behind|text=
 [[Yarren Mathers]] is looking for Eldoth. He only spawns at night, by a tent near the fort, between 11 PM and 4 AM game time. At 7 AM, he despawns.
 {{Said|1=Have you seen him? It's imperative that I know where he is.|2=[[Yarren Mathers]]}}}}
 <h2 id="Quests">Quests</h2>

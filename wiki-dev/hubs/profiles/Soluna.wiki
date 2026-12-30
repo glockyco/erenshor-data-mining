@@ -30,7 +30,7 @@ Soluna periodically knocks players away. Magic resistance gives you a chance to 
 | Below 4% || New waves stop. If your raid can finish Soluna quickly, focus on her and clear the remaining shadows afterward.
 |}
 
-<div class="mw-collapsible mw-collapsed"><strong>After the fight · Story spoilers</strong><div class="mw-collapsible-content">Speak to the [[Spirit of Soluna]] in the plane to continue the story.</div></div>
+{{Spoiler|After the fight|2=Speak to the [[Spirit of Soluna]] in the plane to continue the story.}}
 
 == The celestial goddess ==
 Soluna draws power from the sun, the moon and other celestial bodies. Said to be as old as the universe, she is described as leaping from star to star.

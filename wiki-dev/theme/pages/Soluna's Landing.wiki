@@ -47,10 +47,8 @@ When Soluna fled, she left the first Paladins behind. Astra trapped them in this
 
 The Reavers were trapped too. One of them, who had refused to serve Soluna, wrote about it:
 {{Said|1=The guardians of Soluna did nothing to free us. We were a threat to the faith she left behind, and so we were allowed to rot in silence.|2={{ItemLink|Wardens of the North}}}}
-<div class="mw-collapsible mw-collapsed">Spoiler: what happens to Raval
-<div class="mw-collapsible-content">
-When you kill Raval, his spirit shouts "At last, I am free of the bonds of flesh and bone!!" You can talk to the [[Freed Spirit of Raval]] in the graveyard behind the hall. He can't remember who he was before Soluna changed him, and he asks you to [[Raval's Last Wish|kill Astra]].
-</div></div>
+{{Spoiler|What happens to Raval|2=
+When you kill Raval, his spirit shouts "At last, I am free of the bonds of flesh and bone!!" You can talk to the [[Freed Spirit of Raval]] in the graveyard behind the hall. He can't remember who he was before Soluna changed him, and he asks you to [[Raval's Last Wish|kill Astra]].}}
 For what happened before, see [[History of Erenshor#Soluna and the stonemen|the history of Soluna and the stonemen]].}}
 <h2 id="Quests">Quests</h2>
 * [[Raval's Last Wish]]: Free the first Paladin's spirit from Astra.

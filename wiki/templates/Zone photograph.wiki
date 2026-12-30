@@ -1,13 +1,13 @@
 <includeonly>{{#switch:{{lc:{{{1|}}}}}
 |azure=Erenshor Azure - The outer wall.jpg
 |stowaway=Erenshor Stowaway - Lighthouse at dusk.jpg
-|tutorial=Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg
+|tutorial=Erenshor Tutorial - The furnace hall.jpg
 |willowwatch=Erenshor Willowwatch - Pools and cliffs.jpg
 |hidden=Erenshor Hidden - The valley.jpg
 |bonepits=Erenshor Bonepits - The red demon.jpg
 |brake=Erenshor Brake - Sunlight on the forest road.jpg
 |vitheo=Erenshor Vitheo - The coast.jpg
-|krakengard=Erenshor Krakengard - The bunk door.jpg
+|krakengard=Erenshor Krakengard - The hall of the tower.jpg
 |underspine=Erenshor Underspine - Ogres in the hollow.jpg
 |fernallafield=Erenshor FernallaField - Smoke over Goodsoil.jpg
 |saltedstrand=Erenshor SaltedStrand - The valley.jpg
@@ -18,14 +18,14 @@
 |elderstone=Erenshor Elderstone - Mushroom cavern.jpg
 |windwashed=Erenshor Windwashed - The shore.jpg
 |malaroth=Erenshor Malaroth - The nesting grounds.jpg
-|silkengrass=Erenshor Silkengrass - Tent in the meadow.jpg
+|silkengrass=Erenshor Silkengrass - The river valley.jpg
 |braxonian=Erenshor Braxonian - The whole spire.jpg
-|shiveringstep=Erenshor ShiveringStep - The red sea.jpg
+|shiveringstep=Erenshor ShiveringStep - The red beam.jpg
 |shiveringtomb=Erenshor ShiveringStep - Nightmare.jpg
 |shiveringtomb2=Erenshor ShiveringStep - The dark lighthouse.jpg
 |fernallaportal=Erenshor FernallaPortal - Portal light.jpg
 |loomingwood=Erenshor Loomingwood - Wardhaven.jpg
-|bloomingsepulcher=Erenshor BloomingSepulcher - Under the willow.jpg
+|bloomingsepulcher=Erenshor BloomingSepulcher - The lake.jpg
 |vitheosend=Erenshor VitheosEnd - The painted floor.jpg
 |rockshade=Erenshor Rockshade - The hold.jpg
 |glowmere=Erenshor Glowmere - Pirate harbor.jpg

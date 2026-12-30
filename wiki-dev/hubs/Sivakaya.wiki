@@ -22,11 +22,10 @@ Sivakaya disappeared for decades. When she returned with her followers, they wer
 
 === Sivakaya today ===
 Nobody has seen Sivakaya herself for a long time. The Wisp search the land for traces of her power. [[Celeso the Historian]] suspects that Azynthi uses her like a puppet to command the Sivakayans.
-<div class="mw-collapsible mw-collapsed"><strong>Where she is now · Raid spoilers</strong><div class="mw-collapsible-content">
+{{Spoiler|Where she is now, after the raids|2=
 You meet a shard of Sivakaya in the [[Secluded Sanctuary]]. It asks you to free her and the other gods, because all of them are corrupted.
 
-After you free Fernalla in the [[Plane of the Willow]], she tells you that Azynthi keeps Sivakaya locked up in Sivakaya's own plane. You can't get there yet.
-</div></div>
+After you free Fernalla in the [[Plane of the Willow]], she tells you that Azynthi keeps Sivakaya locked up in Sivakaya's own plane. You can't get there yet.}}
 
 == What her followers believe ==
 * The Sivakayans worship her as a goddess of war. In {{ItemLink|Chapters of Descent, Passage 3}}, her priests call the change a gift from Azynthi and "an ascension to a realm of dark magnificence".

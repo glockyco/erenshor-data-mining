@@ -257,7 +257,7 @@
     }
   },
   "BloomingSepulcher": {
-    "cover": "Erenshor BloomingSepulcher - Under the willow.jpg",
+    "cover": "Erenshor BloomingSepulcher - The lake.jpg",
     "pictures": [
       "Erenshor BloomingSepulcher - The first memory.jpg",
       "Erenshor BloomingSepulcher - The Remnant.jpg",
@@ -530,9 +530,9 @@
       "Erenshor Braxonian - The dig site.jpg",
       "Erenshor Braxonian - The willow.jpg",
       "Erenshor Braxonian - The game board.jpg",
-      "Erenshor Braxonian - Rose Crystalshade.jpg",
-      "Erenshor Braxonian - Upha, Priest of Brax.jpg",
-      "Erenshor Braxonian - Evadne the Corrupted.jpg"
+      "Erenshor Braxonian - The spire and the ridge.jpg",
+      "Erenshor Braxonian - The village of the Braxons.jpg",
+      "Erenshor Braxonian - The brazier and the statues.jpg"
     ],
     "stops": {
       "character:aspen dechaffe:braxonian:332.20:6.94:1281.82": {
@@ -1019,10 +1019,11 @@
   "Glowmere": {
     "cover": "Erenshor Glowmere - Pirate harbor.jpg",
     "pictures": [
-      "Erenshor Glowmere - The oracle in the garden.jpg",
+      "Erenshor Glowmere - The oracle's garden.jpg",
       "Erenshor Glowmere - The graveyard.jpg",
-      "Erenshor Glowmere - The shipyard.jpg",
+      "Erenshor Glowmere - The shipyard and the harbor.jpg",
       "Erenshor Glowmere - The town.jpg",
+      "Erenshor Glowmere - The red skull.jpg",
       "Erenshor Glowmere - The parlor.jpg"
     ],
     "stops": {
@@ -1170,12 +1171,12 @@
     }
   },
   "Krakengard": {
-    "cover": "Erenshor Krakengard - The bunk door.jpg",
+    "cover": "Erenshor Krakengard - The hall of the tower.jpg",
     "pictures": [
       "Erenshor Krakengard - The Spiritist.jpg",
-      "Erenshor Krakengard - The Brewmistress.jpg",
+      "Erenshor Krakengard - The wine cellar.jpg",
       "Erenshor Krakengard - Cirreus in his cell.jpg",
-      "Erenshor Krakengard - Captain Sigrid.jpg",
+      "Erenshor Krakengard - The captain's room.jpg",
       "Erenshor Krakengard - Overseer Orlok.jpg"
     ],
     "stops": {
@@ -1280,7 +1281,7 @@
     "pictures": [
       "Erenshor Loomingwood - Wardhaven from the wall.jpg",
       "Erenshor Loomingwood - Boneweaver.jpg",
-      "Erenshor Loomingwood - The Gardener of Loomingwood.jpg",
+      "Erenshor Loomingwood - The Gardener's clearing.jpg",
       "Erenshor Loomingwood - Aviak.jpg",
       "Erenshor Loomingwood - Loomingwood Minotaur Hero.jpg",
       "Erenshor Loomingwood - Wardwarped Alpha.jpg"
@@ -1404,8 +1405,8 @@
     "cover": "Erenshor Malaroth - The nesting grounds.jpg",
     "pictures": [
       "Erenshor Malaroth - The pilgrims.jpg",
-      "Erenshor Malaroth - Tiallia Priel.jpg",
-      "Erenshor Malaroth - Shivunax.jpg",
+      "Erenshor Malaroth - The Priel camp.jpg",
+      "Erenshor Malaroth - The feeding ground.jpg",
       "Erenshor Malaroth - Vizijivi.jpg",
       "Erenshor Malaroth - The beach.jpg"
     ],
@@ -1521,10 +1522,10 @@
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
     "pictures": [
-      "Erenshor PlaneOfFernalla - The river.jpg",
+      "Erenshor PlaneOfFernalla - The river meadow.jpg",
       "Erenshor PlaneOfFernalla - Jinx.jpg",
-      "Erenshor PlaneOfFernalla - The fountain.jpg",
-      "Erenshor PlaneOfFernalla - Sprinkles.jpg",
+      "Erenshor PlaneOfFernalla - The great fountain.jpg",
+      "Erenshor PlaneOfFernalla - The violet forest.jpg",
       "Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg",
       "Erenshor PlaneOfFernalla - Fernalla.jpg"
     ],
@@ -1925,15 +1926,15 @@
     }
   },
   "ShiveringStep": {
-    "cover": "Erenshor ShiveringStep - The red sea.jpg",
+    "cover": "Erenshor ShiveringStep - The red beam.jpg",
     "pictures": [
-      "Erenshor ShiveringStep - The gate.jpg",
-      "Erenshor ShiveringStep - The lighthouse tower.jpg",
-      "Erenshor ShiveringStep - The docks.jpg",
-      "Erenshor ShiveringStep - The stone demon.jpg",
-      "Erenshor ShiveringStep - The hills.jpg",
-      "Erenshor ShiveringStep - Nightmare.jpg",
-      "Erenshor ShiveringStep - Kio the Darkbringer.jpg",
+      "Erenshor ShiveringStep - The gatehouse.jpg",
+      "Erenshor ShiveringStep - The lighthouse and its light.jpg",
+      "Erenshor ShiveringStep - The docks by the red sea.jpg",
+      "Erenshor ShiveringStep - The demon statue.jpg",
+      "Erenshor ShiveringStep - The red hills.jpg",
+      "Erenshor ShiveringStep - The leaning ruins.jpg",
+      "Erenshor ShiveringStep - The graves below the lighthouse.jpg",
       "Shivering Step Phase 1.png",
       "Shivering Step Phase 2.png",
       "Shivering Step Phase 3.png"
@@ -2063,11 +2064,11 @@
     }
   },
   "Silkengrass": {
-    "cover": "Erenshor Silkengrass - Tent in the meadow.jpg",
+    "cover": "Erenshor Silkengrass - The river valley.jpg",
     "pictures": [
       "Erenshor Silkengrass - The last houses.jpg",
-      "Erenshor Silkengrass - Jason Garlorn.jpg",
-      "Erenshor Silkengrass - Morian the Ascended.jpg",
+      "Erenshor Silkengrass - The cabin by the river.jpg",
+      "Erenshor Silkengrass - The defiled shrine.jpg",
       "Erenshor Silkengrass - Mavik Estonia.jpg",
       "Erenshor Silkengrass - The shrine of Sivakaya.jpg"
     ],
@@ -2362,10 +2363,10 @@
     }
   },
   "Tutorial": {
-    "cover": "Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg",
+    "cover": "Erenshor Tutorial - The furnace hall.jpg",
     "pictures": [
       "Erenshor Tutorial - Woe at the throne.jpg",
-      "Erenshor Tutorial - Mourning in the storeroom.jpg",
+      "Erenshor Tutorial - The storeroom.jpg",
       "Erenshor Tutorial - The oven.jpg",
       "Erenshor Tutorial - Wyland.jpg",
       "Erenshor Tutorial - The ritualists.jpg",
@@ -2505,11 +2506,11 @@
     }
   },
   "Underspine": {
-    "cover": "Erenshor Underspine - Ogres in the hollow.jpg",
+    "cover": "Erenshor Underspine - The ogre path.jpg",
     "pictures": [
       "Erenshor Underspine - Ughl of the Skies.jpg",
-      "Erenshor Underspine - Rosle of the Spirits.jpg",
-      "Erenshor Underspine - Druo the Reborn.jpg"
+      "Erenshor Underspine - The ogre path.jpg",
+      "Erenshor Underspine - Druo's hollow.jpg"
     ],
     "stops": {
       "character:agsha of the soil": {
@@ -2582,13 +2583,13 @@
     }
   },
   "Vitheo": {
-    "cover": "Erenshor Vitheo - The coast.jpg",
+    "cover": "Erenshor Vitheo - The bay.jpg",
     "pictures": [
-      "Erenshor Vitheo - Saya's shop.jpg",
+      "Erenshor Vitheo - The road house.jpg",
       "Erenshor Vitheo - The beach.jpg",
       "Erenshor Vitheo - The Lost Sea Giant King.jpg",
       "Erenshor Vitheo - Tents of the militia.jpg",
-      "Erenshor Vitheo - Yarren by the tent 5.jpg"
+      "Erenshor Vitheo - The lone tent.jpg"
     ],
     "stops": {
       "character:lost sea giant king": {
@@ -2938,9 +2939,9 @@
     "pictures": [
       "Erenshor Windwashed - The fishers.jpg",
       "Erenshor Windwashed - Algaeth Bilgeback.jpg",
-      "Erenshor Windwashed - Chazza Priel.jpg",
+      "Erenshor Windwashed - The blue tents.jpg",
       "Erenshor Windwashed - Braxon Verono.jpg",
-      "Erenshor Windwashed - Granitus.jpg"
+      "Erenshor Windwashed - The stone men.jpg"
     ],
     "stops": {
       "character:algaeth bilgeflow 1": {

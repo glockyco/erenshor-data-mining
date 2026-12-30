@@ -1,0 +1,48 @@
+.er-spoiler {
+	margin: 0.9em 0;
+	border: 1px solid #8a7440;
+	border-radius: 4px;
+	background: rgba( 214, 178, 84, 0.08 );
+	overflow: hidden;
+}
+
+.er-spoiler .er-spoiler-bar {
+	display: flex;
+	float: none;
+	text-align: left;
+	align-items: center;
+	gap: 0.6em;
+	padding: 0.55em 0.8em;
+	cursor: pointer;
+	color: inherit;
+}
+
+.er-spoiler-bar:hover,
+.er-spoiler-bar:focus {
+	background: rgba( 214, 178, 84, 0.16 );
+}
+
+.er-spoiler-tag {
+	padding: 0 0.5em;
+	border-radius: 3px;
+	background: #d6b254;
+	color: #1b1b1b;
+	font-weight: bold;
+}
+
+.er-spoiler-title {
+	flex: 1;
+}
+
+.er-spoiler-bar:after {
+	content: 'Hide';
+	text-decoration: underline;
+}
+
+.er-spoiler-bar.mw-collapsible-toggle-collapsed:after {
+	content: 'Show';
+}
+
+.er-spoiler-text {
+	padding: 0 0.8em 0.7em;
+}

@@ -37,11 +37,10 @@ Apostalo Ostagla says that Azynthi is still growing stronger and feeds on everyo
 The Sivakayans left writings in [[Ripper's Keep]] that only mention Azynthi, never Sivakaya. [[Celeso the Historian]], whom you meet there, suspects that Azynthi uses Sivakaya like a puppet to command the Sivakayans.
 
 Eldoth Molorai, the leader of [[Eldoth Molorai (Faction)|the Molorai]], signs orders in Azynthi's name, but he wants the stolen power for himself so that he can become a god. You can read about this in the letter {{ItemLink|Sivakayan Diplomacy}}. Eldoth has blocked the power of Azynthi's name in the garden, so you have to kill Eldoth before the hermit answers your shout.
-<div class="mw-collapsible mw-collapsed"><strong>Azynthi and the other gods · Raid spoilers</strong><div class="mw-collapsible-content">
+{{Spoiler|Azynthi and the other gods, after the raids|2=
 Azynthi's darkness has reached Fernalla, Vitheo, Brax and Soluna too, so you fight these four gods in the raids. After you win, each god is free again and talks to you.
 
-Brax tells you how he thinks it started. Sivakaya and Brax had hidden the darkness of the world underground, where it grew. Azynthi found this darkness and used it. Brax hopes that Sivakaya can still be saved, and that she can lead you to Azynthi.
-</div></div>
+Brax tells you how he thinks it started. Sivakaya and Brax had hidden the darkness of the world underground, where it grew. Azynthi found this darkness and used it. Brax hopes that Sivakaya can still be saved, and that she can lead you to Azynthi.}}
 
 == His followers ==
 * The [[Acolyte of Azynthi]] appears when you go to the hermit after the quest and say "Azynthi" to him. The Acolyte kills the hermit and fights you, and Azynthi's voice calls: "Rise, my Children!!"

@@ -24,18 +24,18 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Arbor">The river</h2>
-{{Lead|image=Erenshor PlaneOfFernalla - The river.jpg|alt=A wooden bridge over a river between red reeds|text=
+{{Lead|image=Erenshor PlaneOfFernalla - The river meadow.jpg|alt=A wooden bridge over a river between green meadows and red reeds|text=
 You arrive in a bright meadow with a river, among wolves, bears and spiders. The treant [[Arbor]] stands on the other side of the bridge. He is a good first boss.}}
 <h2 id="Jinx">The autumn trees</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=A blue figure and a guard in green under orange trees|text=
 South of Arbor, [[Jinx]] and a [[Fernallan Planar Guard]] block the path under the autumn trees. Jinx is much harder than Arbor and the High Priest. For a good order, see [[Raids#Boss order|Raids]].
 {{Said|1=You cannot pass|2=[[Jinx]]}}}}
 <h2 id="Fernallan_High_Priest">The fountain</h2>
-{{Lead|image=Erenshor PlaneOfFernalla - The fountain.jpg|alt=A large fountain in a round pool of water lilies|text=
+{{Lead|image=Erenshor PlaneOfFernalla - The great fountain.jpg|alt=A large fountain with water lilies between tall stone pillars|text=
 At the southern end of the path is a fountain in a round pool. The [[Fernallan High Priest]] stands in front of it. He can drop the {{ItemLink|Willowcutter}}.
 {{Said|1=It's kept to cut the great willow should it ever fall to evil.|2={{ItemLink|Willowcutter}}}}}}
 <h2 id="Sprinkles">The violet forest</h2>
-{{Lead|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on a stone circle under violet trees|text=
+{{Lead|image=Erenshor PlaneOfFernalla - The violet forest.jpg|alt=A faerie on a stone circle among violet trees|text=
 West of the fountain, the trees turn violet. [[Sprinkles]] is at a circle of stones in the middle of the forest, among faeries of the [[The Skyfolk|Skyfolk]].}}
 <h2 id="Xjeris">The blue mushrooms</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg|alt=Xjeris the scorpion in front of tall blue mushrooms|text=
@@ -43,11 +43,10 @@ The scorpion [[Xjeris]] is among giant blue mushrooms in the northwest, far from
 <h2 id="Fernalla">The top of the willow</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Fernalla.jpg|alt=Fernalla beneath blossoms in the canopy|text=
 The great willow is in the southwest. [[Fernalla, Goddess of Nature|Fernalla]] is at the top, under the blossoms.
-<div class="mw-collapsible mw-collapsed">Spoiler: what happens to Fernalla
-<div class="mw-collapsible-content">
+{{Spoiler|What happens to Fernalla|2=
 When you've won, the [[Spirit of Fernalla]] tells you that her mother [[Sivakaya]], or what is left of her, had put a curse on her, and that Sivakaya herself is a captive of [[Azynthi]]. Fernalla gives you half of a rune that leads to Sivakaya. Vitheo has the other half in [[Vitheo's Plane of Valor]].
 {{Said|1=You helped me put my guilt to rest and now you've freed me from this terrible curse!|2=[[Spirit of Fernalla]]}}
-</div></div>}}
+}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Lost Soul Pt. 3]]: Fish here for one half of a {{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=strange artifact}}. The other half is in Vitheo's Plane of Valor.
 * [[Stop Sivakaya!]]: Starts after you've beaten Fernalla. Sivakaya's plane isn't in the game yet.
