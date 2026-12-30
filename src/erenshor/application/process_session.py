@@ -208,9 +208,16 @@ class ProcessSession:
     def _adopt_members(self) -> None:
         """Record new members of the group while its leader proves the group is ours."""
         leader = self._leader
-        if leader is None or not identity_matches(leader, self._identity_reader(leader.pid)):
+        if leader is None or self._process is None:
             return
-        changed = False
+        current = self._identity_reader(leader.pid)
+        # CrossOver's start script turns into the Wine wrapper with exec, on a busy machine long after
+        # the first reading. Its PID can't be reused while our child process hasn't been waited for.
+        changed = current is not None and current != leader and self._process.poll() is None
+        if current is not None and changed:
+            self._leader = leader = self._members[leader.pid] = current
+        if not identity_matches(leader, current):
+            return
         for member in self._group_reader(leader.process_group):
             if member.pid not in self._members:
                 self._members[member.pid] = member

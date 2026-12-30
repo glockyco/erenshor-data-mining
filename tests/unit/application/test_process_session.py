@@ -174,6 +174,27 @@ def test_adopted_members_are_recorded(tmp_path: Path) -> None:
     assert recorded == [[asdict(WRAPPER), asdict(GAME)]]
 
 
+def test_a_game_is_recorded_when_its_start_script_becomes_the_wrapper_late(tmp_path: Path) -> None:
+    script = ProcessIdentity(WRAPPER.pid, WRAPPER.process_group, WRAPPER.started_at, "/usr/bin/perl cxstart")
+    world = World(script)
+    recorded: list[list[str]] = []
+
+    class SlowStart(FakeProcess):
+        def wait(self, timeout: float | None = None) -> int:
+            if self.waits == 0:
+                world.live.update({WRAPPER.pid: WRAPPER, GAME.pid: GAME})
+            else:
+                members = json.loads((tmp_path / "session.json").read_text())["members"]
+                recorded.append([member["command"] for member in members])
+            return super().wait(timeout)
+
+    with pytest.raises(KeyboardInterrupt):
+        _session(tmp_path, world, SlowStart(world, interrupt_after=2)).run(["cxstart"])
+
+    assert recorded[0] == [WRAPPER.command, GAME.command]
+    assert not world.live
+
+
 def test_stubborn_member_is_forced_after_grace(tmp_path: Path) -> None:
     world = World(WRAPPER, GAME, stubborn=frozenset({GAME.pid}))
     process = FakeProcess(world, interrupt_after=1)
