@@ -37,7 +37,7 @@ From Hidden Hills, you come to wide stairs in front of an old wall. The doorway 
 {{Said|1=The rumors of riches here were quickly replaced by rusted metals and decaying gemstones, all seasoned by a great dose of undead stink.|2={{ItemLink|Pg. 1: Faded Entry}}}}}}
 <h2 id="The_statue">The red demon</h2>
 {{Lead|image=Erenshor Bonepits - Apparition at the statue.jpg|alt=A red apparition beside a brazier and a winged statue|text=
-A smaller statue is in the deepest part of the pits, in the northeast. [[An Apparition of Sivakaya]], the red demon that the people on Willowwatch Ridge talk about, was summoned here with a ritual stone. The necromancers around the statue join the fight, so pull the ones that walk away from it first.
+A smaller statue is in the deepest part of the pits, in the northeast. [[An Apparition of Sivakaya]], the red demon that the people on Willowwatch Ridge talk about, was summoned here with a ritual stone. William Cardigo [[Clearing the Bonepits|rewards you]] for killing it. The necromancers around the statue join the fight, so pull the ones that walk away from it first.
 {{Said|1=Heard rumors of a giant demon who glows red though.|2=[[William Cardigo]] on Willowwatch Ridge}}}}
 <h2 id="Quests">Quests</h2>
 * [[Clearing the Bonepits]]: Kill the red demon and bring [[William Cardigo]] its {{ItemLink|Ritual Stone}}. You get a {{ItemLink|Sivakrux}}, which you can trade for the [[A Key to Vitheo's Rest|key to Vitheo's Rest]].

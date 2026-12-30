@@ -17,7 +17,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>Most enemies are level 15 to 20. Stay away from the hill in the northeast until you're about level 25, because the Sivakayans there are level 26. [[Granitus]], the level 30 boss in the field, is always up. The other bosses have a [[Respawns#Rare enemies|placeholder]].</p>
+<p>Most enemies are level 15 to 20. Stay away from the hill in the northeast until you're about level 25, because the [[The Children of Sivakaya|Sivakayans]] there are level 26. [[Granitus]], the level 30 boss in the field, is always up. The other bosses have a [[Respawns#Rare enemies|placeholder]].</p>
 <p>There is no [[Death#Wishing wells|wishing well]] here. The closest ones are on the Duskenlight Coast and in [[Silkengrass Meadowlands]].</p>
 {{Said|1=Seafiends in Windwashed would be great|2=[[Simulated Players|SimPlayers]] about levels 14 to 17}}
 </div>
@@ -32,7 +32,7 @@ Farther up the shore, you get to the [[A Seafiend Worker|Seafiends]] between the
 {{Said|1=They're worth farming through a few times for sure.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Priels">The camp of the Priels</h2>
 {{Lead|image=Erenshor Windwashed - Chazza Priel.jpg|alt=Chazza Priel in her tent|text=
-The Priels are bandits led by Savannah Priel. She has sent her sister [[Chazza Priel|Chazza]] to find a safe way through the pass. Chazza's camp is in front of the dungeon [[Prielian Cascade]], where you can fight Savannah.
+The Priels are bandits led by [[Savannah Priel]]. She has sent her sister [[Chazza Priel|Chazza]] to find a safe way through the pass. Chazza's camp is in front of the dungeon [[Prielian Cascade]], where you can fight Savannah.
 {{Said|1='Common thieves' is a term that will no longer apply to us if we can achieve our goal.|2={{ItemLink|Priel Note|text=Priel Note (1)}}}}}}
 <h2 id="Stonemen">The stonemen</h2>
 {{Lead|image=Erenshor Windwashed - Braxon Verono.jpg|alt=A man under a blue canopy|text=
@@ -41,7 +41,7 @@ In front of Rockshade Hold, [[Stoneman Diamondine]] spawns between the two tusks
 {{Said|1=They can be destroyed - no question about that - but they will not die on their own.|2=[[Braxon Verono]]}}}}
 <h2 id="Granitus">Granitus</h2>
 {{Lead|image=Erenshor Windwashed - Granitus.jpg|alt=A giant stone man with moss on his shoulders|text=
-[[Granitus]] walks around the field below the hills. He isn't aggressive, so you can walk past him until you're strong enough.
+[[Granitus]] walks around the field below the hills. He is aggressive and sees you from far away, so give him a wide berth until you're strong enough.
 {{Said|1=He's just a big old named monster, nice loot though.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Legend of Wishlan]]: Braxon Verono wants a journal from [[Cinder]] in Rockshade Hold.

@@ -29,7 +29,7 @@ __NOTOC__
 The green spirit [[Massia the Fallen]] is in a side valley in the south.}}
 <h2 id="School">The old school</h2>
 {{Lead|image=Erenshor Duskenlight - The old school.jpg|alt=Statues and a fountain between the ruins of the school|text=
-Sivakaya once taught magic here. At night, the ruins are full of the ghosts of teachers and pupils. They're aggressive, level 28 to 33, and spawn between 11 PM and 4 AM game time. At 7 AM, they despawn.
+Sivakaya once [[History of Erenshor#Siva-Braxon School of Magic|taught magic]] here. At night, the ruins are full of the ghosts of teachers and pupils. They're aggressive, level 28 to 33, and spawn between 11 PM and 4 AM game time. At 7 AM, they despawn.
 
 If you wear the {{ItemLink|Pupil's Pin}} as a charm, the pupils don't attack you, and you can talk to the [[Arcane Headmaster]]. The teachers still attack.
 {{Said|1=Find your way to class, pupil. We do not tolerate daydreamers.|2=[[Ancient Educator]]}}}}
@@ -43,7 +43,7 @@ Behind the skull are the [[Jaws of Sivakaya]]. They have been closed for a lifet
 {{Said|1=They think they're going to figure it out... Who knows what that'll unleash!|2=[[Rylith Orthia]]}}}}
 <h2 id="Druids">The Druids of Fernalla</h2>
 {{Lead|image=Erenshor Duskenlight - The Druids.jpg|alt=A small village with a campfire|text=
-These Druids have lived here since the war of the gods. [[Malor Mara]] knows a legend that [[Fernalla's Revival Plains#Gate|Fernalla's gate]] opens for [[A Gift for Fernalla|a worthy gift]]. She doesn't know what the gift is.
+These [[Fernalla's Children|Druids]] have lived here since the [[History of Erenshor#The War of the Gods|war of the gods]]. [[Malor Mara]] knows a legend that [[Fernalla's Revival Plains#Gate|Fernalla's gate]] opens for [[A Gift for Fernalla|a worthy gift]]. She doesn't know what the gift is.
 
 The Nagalok and their boss [[Spike]] are around a pool in the east.
 {{Said|1=When a hero perishes, they might ascend to become a God or Goddess, as Fernalla did in the war against Sivakaya.|2=[[Malor Mara]]}}}}

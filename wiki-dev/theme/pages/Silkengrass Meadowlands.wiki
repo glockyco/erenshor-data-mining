@@ -5,7 +5,7 @@ __NOTOC__
 |scene=Silkengrass
 |alt=The meadows of Silkengrass
 |summary='''The Silkengrass Meadowlands''' are between [[Rottenfoot]] and [[Loomingwood Forest]]. Pilgrims from [[Port Azure]] settled here.
-|context=Then Port Azure called its guards back, and the Sivakayans destroyed almost everything. [[Ripper DeMerth|Ripper]] and some of the guards defied the order. They protect the settlers who are left.
+|context=Then Port Azure called [[The Azure Guard|its guards]] back, and the [[The Children of Sivakaya|Sivakayans]] destroyed almost everything. [[Ripper DeMerth|Ripper]] and some of the guards defied the order. They protect the settlers who are left.
 |quote=Tough livin' out here these days. Thankfully, Ripper's men stayed behind. Port Azure is a city of cowards!
 |speaker=[[Reginald Flomb]]
 |map=Meadow map
@@ -28,14 +28,14 @@ Only a few houses of the settlement are left, and [[Hector Yvey]] guards them wi
 {{Said|1=If you find her... if she has her ring... please bring it to me so I know she's at rest finally.|2=[[Albixt Munger]]}}}}
 <h2 id="Jason">The cabin by the river</h2>
 {{Lead|image=Erenshor Silkengrass - Jason Garlorn.jpg|alt=A wooden cabin by the river|text=
-[[Jason Garlorn]] moved here before the Sivakayans came. Members of the Wisp, a group from Loomingwood Forest that also fights the Sivakayans, sometimes check on him.
+[[Jason Garlorn]] moved here before the Sivakayans came. Members of the [[The Agents of The Wisp|Wisp]], a group from Loomingwood Forest that also fights the Sivakayans, sometimes check on him.
 {{Said|1=Not leavin' now. I'm not buggin' anyone, I expect nobody will bug me.|2=[[Jason Garlorn]]}}}}
 <h2 id="Morian">The ruined shrine</h2>
 {{Lead|image=Erenshor Silkengrass - Morian the Ascended.jpg|alt=Morian the Ascended at the ruined shrine|text=
 This was a shrine of the goddess [[Sivakaya]] until the Sivakayans defiled it. [[Morian the Ascended]] spawns here about half of the time. His [[Respawns#Rare enemies|placeholder]] is a [[Sivakayan Boneraiser]].}}
 <h2 id="Mavik">Ripper's camp</h2>
 {{Lead|image=Erenshor Silkengrass - Mavik Estonia.jpg|alt=Tents of Ripper's soldiers|text=
-[[Mavik Estonia]] and other soldiers of Ripper watch the Sivakayans who come through the pass. Mavik has a message for Captain Kilkay, who called the guards back to Port Azure. Say {{Keyword|Kilkay}} to start [[Mavik's Note]].
+[[Mavik Estonia]] and other soldiers of Ripper watch the Sivakayans who come through the pass. Mavik has a message for [[Captain Kilkay]], who called the guards back to Port Azure. Say {{Keyword|Kilkay}} to start [[Mavik's Note]].
 {{Said|1=If he isn't going to go to war with the Sivakayans, we will. And then he'll be next.|2=[[Mavik Estonia]]}}}}
 <h2 id="Shrine">The shrine of Sivakaya</h2>
 {{Lead|image=Erenshor Silkengrass - The shrine of Sivakaya.jpg|alt=A white shrine on a hill|text=

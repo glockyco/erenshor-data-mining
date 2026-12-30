@@ -24,7 +24,7 @@ __NOTOC__
 </div>
 <h2 id="Dig_site">The dig site</h2>
 {{Lead|image=Erenshor Braxonian - The dig site.jpg|alt=Tents and stones at the dig site|text=
-The Braxons believe that their ancestors are buried here with their city, and they are digging for it. [[Braxon Elden]] has found a grate with wind blowing out of it, but nobody can open it. Ask him about the {{Keyword|people}}, then the {{Keyword|tunnels}} to start [[The Scent of Brashell]]. You also need him to [[Raid Unlocking Walkthrough|unlock the raids]].
+The [[The Torchbearers of Brax|Braxons]] believe that their ancestors are buried here with their city, and they are digging for it. [[Braxon Elden]] has found a grate with wind blowing out of it, but nobody can open it. Ask him about the {{Keyword|people}}, then the {{Keyword|tunnels}} to start [[The Scent of Brashell]]. You also need him to [[Raid Unlocking Walkthrough|unlock the raids]].
 {{Said|1=All we have to do is find one opening, one window or rooftop hatch, and we may gain entry to centuries of history!|2=[[Braxon Jaylan]]}}}}
 <h2 id="Willow">The willow</h2>
 {{Lead|image=Erenshor Braxonian - The willow.jpg|alt=A large willow in the desert|text=
@@ -36,7 +36,7 @@ The Braxons have dug up a [[Braxonian Game Board|giant chessboard]]. If you step
 {{Said|1=You can spawn some high level stuff there, but game pieces seem pretty unlimited so just try them all.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Rose">The Molorai on the ridge</h2>
 {{Lead|image=Erenshor Braxonian - Rose Crystalshade.jpg|alt=Rose in front of the ridge|text=
-The Molorai of [[Eldoth Molorai]] are searching this ridge, and [[Rose Crystalshade]] tells you not to go past her. The soldiers behind her are aggressive. Their boss [[Overseer Refleigh]] is in another camp farther west.
+The [[Eldoth Molorai (Faction)|Molorai]] of [[Eldoth Molorai]] are searching this ridge, and [[Rose Crystalshade]] tells you not to go past her. The soldiers behind her are aggressive. Their boss [[Overseer Refleigh]] is in another camp farther west.
 {{Said|1=Do not venture beyond this point, by order of Eldoth.|2=[[Rose Crystalshade]]}}}}
 <h2 id="Priests">The priests of Brax</h2>
 {{Lead|image=Erenshor Braxonian - Upha, Priest of Brax.jpg|alt=Upha in front of a white house|text=

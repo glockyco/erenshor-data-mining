@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Loomingwood
 |alt=The lights of Wardhaven in Loomingwood Forest
-|summary='''Loomingwood Forest''' is a dark forest and the home of the Wisp, a group that wants to restore the goddess [[Sivakaya]]. A lit path takes you from [[Silkengrass Meadowlands]] through the village of Wardhaven to [[Soluna's Landing]].
-|context=The gates along the path are wards that keep the Sivakayans out. Stay on the path if you only want to pass through.
+|summary='''Loomingwood Forest''' is a dark forest and the home of the [[The Agents of The Wisp|Wisp]], a group that wants to restore the goddess [[Sivakaya]]. A lit path takes you from [[Silkengrass Meadowlands]] through the village of Wardhaven to [[Soluna's Landing]].
+|context=The gates along the path are wards that keep the [[The Children of Sivakaya|Sivakayans]] out. Stay on the path if you only want to pass through.
 |quote=Beyond the road, things which are attracted to our magic wander beneath the canopy, but they do not venture close.
 |speaker=[[Wardkeeper Rossi]]
 |map=Forest map

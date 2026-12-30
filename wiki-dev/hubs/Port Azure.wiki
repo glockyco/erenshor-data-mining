@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Azure
 |alt=Port Azure's outer wall and beacon
-|summary='''Port Azure''' is the capital of Erenshor. The Solunarian Paladins began to build it in 1552, because they believed that their goddess [[Soluna]] had once walked on this continent.
-|context=The city has called back all its guards. Settlers who lost their homes to the Sivakayans, the followers of the war goddess [[Sivakaya]], came with them. The inn is full, and people who came without money live in the slums.
+|summary='''Port Azure''' is the capital of Erenshor. The [[The Solunarian Brotherhood|Solunarian Paladins]] began to build it in 1552, because they believed that their goddess [[Soluna]] had once walked on this continent.
+|context=The city has called back all its guards. Settlers who lost their homes to the [[The Children of Sivakaya|Sivakayans]], the followers of the war goddess [[Sivakaya]], came with them. The inn is full, and people who came without money live in the slums.
 |quote=Never thought I'd be living in an inn. I came to Erenshor for a new start, not for this.
 |speaker=[[Kimber Greening]]
 |map=City map
@@ -17,15 +17,15 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>There are no enemies in the streets, and the ones outside the gate are level 1 to 4. The Aquilimar Guild in the tunnels under the docks is level 35 and attacks you until you've finished [[A Hidden Cause]].</p>
+<p>There are no enemies in the streets, and the ones outside the gate are level 1 to 4. The [[Aquilimar Guild]] in the tunnels under the docks is level 35 and attacks you until you've finished [[A Hidden Cause]].</p>
 <p>The [[Death#Wishing wells|wishing well]] is at the market. There are two dungeons under the city, the [[Lost Cellar]] from about level 14 and [[Vitheo's Rest]] from about level 21.</p>
 {{Said|1=Welcome to Port Azure! The greatest place in Erenshor. You can get anything you need in this place!|2=[[Bella Macmonalle]]}}
 </div>
 </div>
 <h2 id="Market">The market</h2>
 {{Lead|image=Erenshor Azure - Market stall.jpg|alt=Chairs and a table under a blue canopy|text=
-[[Prestigio Valusha]] has the bank wagon, and [[Thella Steepleton]] runs the [[Auction House]], just inside the main gate on the left. [[Brian Meshley]] sells weapons, [[Violet Smithfield]] armor and [[Parmalee Gemlyn]] jewelry. [[Breena Carpenter]] makes furniture if you bring her the blueprint.
-[[Isaac Salaman]] sells fishing gear and [[Roreli Gilmare]] skill books. [[Elysia Thistlewick]] and [[Asaga Underloft]] sell elixirs and other oddities.<span id="Services"></span><span id="Bank_wagon"></span><span id="Furniture_stall"></span><span id="Auction_house"></span>}}
+[[Prestigio Valusha]] has the [[Inventory#Bank|bank]] wagon, and [[Thella Steepleton]] runs the [[Auction House]], just inside the main gate on the left. [[Brian Meshley]] sells weapons, [[Violet Smithfield]] armor and [[Parmalee Gemlyn]] jewelry. [[Breena Carpenter]] makes [[Reliquary Hall#Reliquary Customization|furniture]] if you bring her the blueprint.
+[[Isaac Salaman]] sells [[Fishing|fishing]] gear and [[Roreli Gilmare]] skill books. [[Elysia Thistlewick]] and [[Asaga Underloft]] sell elixirs and other oddities.<span id="Services"></span><span id="Bank_wagon"></span><span id="Furniture_stall"></span><span id="Auction_house"></span>}}
 <h2 id="Classes">The classes</h2>
 {{Lead|image=Erenshor Azure - Over the rooftops.jpg|alt=The roofs of Port Azure|text=
 Every class has its own place, where you can buy spells and skills:
@@ -39,7 +39,7 @@ Every class has its own place, where you can buy spells and skills:
 {{Said|1=Stinky druids aren't allowed in the city lol, they're outside of the Port Azure main gate on the hill|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Azure_Guard">The Azure Guard</h2>
 {{Lead|image=Erenshor Azure - Kilkay on the walkway.jpg|alt=Captain Kilkay in blue armor on a paved walkway|text=
-[[Captain Kilkay]] pulled the soldiers out of the settlements to defend the city. He suspects that Sivakayans are already inside and asks you to find them for [[Sivakayans in Port Azure]]. Some of the soldiers refused to come back and left with [[Ripper DeMerth (Character)|Ripper DeMerth]]. Kilkay calls her a traitor.
+[[Captain Kilkay]] pulled the [[The Azure Guard|soldiers]] out of the settlements to defend the city. He suspects that Sivakayans are already inside and asks you to find them for [[Sivakayans in Port Azure]]. Some of the soldiers refused to come back and left with [[Ripper DeMerth (Character)|Ripper DeMerth]]. Kilkay calls her a traitor.
 {{Said|1=There's no protection outside of the city now. Folks are on their own. Makes you wonder what we don't know about the Sivakayans...|2=[[Benny Bommby]]}}}}
 <h2 id="Lighthouse_walk">The lighthouse</h2>
 {{Lead|image=Erenshor Azure - Lighthouse walk.jpg|alt=Cerbantias on the waterfront beside a white building|text=
@@ -51,15 +51,15 @@ The Braxtons, a brotherhood that follows the god [[Brax, God of Elements|Brax]],
 {{Said|1=If you like what you see, you be its caretaker. I don't care what you do in there, just leave me out of it.|2=[[Reliquary Guard]]}}}}
 <h2 id="Slums">The slums</h2>
 {{Lead|image=Erenshor Azure - The slums.jpg|alt=Shacks and a cooking fire in the slums|text=
-The slums are down the stairs behind the market. People who came to Erenshor without money live here, and so do the [[Reaver|Reavers]], who aren't welcome in the city. [[Grant Haxoway]] teaches them. [[Jazmyn Challa]] believes that her people were the first in this world and that the proof is somewhere in Erenshor.
+The slums are down the stairs behind the market. People who came to Erenshor without money live here, and so do the [[Reaver|Reavers]], who aren't welcome in the city. [[Grant Haxoway]] teaches them. [[Jazmyn Challa]] believes that her people were the first in this world and that the proof is somewhere in Erenshor. She asks you to look for it in [[The Reaver's Origin]].
 {{Said|1=The Paladins who run Port Azure can put us in the slums as we arrive, but we'll rise.|2=[[Jazmyn Challa]]}}}}
 <h2 id="Tunnels">Under the docks</h2>
 {{Lead|image=Erenshor Azure - The tunnels.jpg|alt=Vethalo and two guards around a table in the dark|text=
-The Aquilimar Guild has found a tomb under the city and believes that the god Vitheo is buried there. Walk through the false wall at the docks to get to the tunnels. [[Styria Olafur]] asks you for a passphrase, which you get from [[Cirreus Alxanth]] when you free him from [[Old Krakengard]] in [[A Missing Person]]. Farther in, [[Vethalo Gala]] trades you a [[A Key to Vitheo's Rest|key to Vitheo's Rest]] for a {{ItemLink|Sivakrux}}.
+The [[Aquilimar Guild]] has found a tomb under the city and believes that the god [[Vitheo the Tactician|Vitheo]] is buried there. Walk through the false wall at the docks to get to the tunnels. [[Styria Olafur]] asks you for a passphrase, which you get from [[Cirreus Alxanth]] when you free him from [[Old Krakengard]] in [[A Missing Person]]. Farther in, [[Vethalo Gala]] trades you a [[A Key to Vitheo's Rest|key to Vitheo's Rest]] for a {{ItemLink|Sivakrux}}.
 {{Said|1=If you listen close in the right places, you can hear... their presence.|2=[[Wintham McShanth]]}}}}
 <h2 id="Dig_site">The dig site</h2>
 {{Lead|image=Erenshor Azure - Dig site.jpg|alt=Striped tents beside a wooden wheel and piles of rock|text=
-Part of the old castle caved in, and people say that its prisoners were buried alive. Outside the main gate, [[Foreman Hauck]] is digging for the cellar, but bugs keep his crew out. The entrance to the [[Lost Cellar]] is at his dig site.
+Part of the old castle caved in, and people say that its prisoners were buried alive. Outside the main gate, [[Foreman Hauck]] is digging for the cellar, but bugs keep his crew out. He [[Intel from the Lost Cellar|sends you in]] to look around. The entrance to the [[Lost Cellar]] is at his dig site.
 {{Said|1=If they're even real. If the jail's even real. Who knows.|2=[[Foreman Hauck]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Sivakayans in Port Azure]]: Ask Kilkay about the {{Keyword|Sivakayans}}.

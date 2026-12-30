@@ -6,7 +6,7 @@ __NOTOC__
 |scene=Brake
 |alt=Sunlight across the road beside two cottages in the woods
 |summary='''Faerie's Brake''' is the large forest west of [[Port Azure]]. The roads through it connect [[Hidden Hills]], [[Fernalla's Revival Plains]] and [[Vitheo's Watch]] with the city.
-|context=The soldiers of Port Azure no longer patrol here, and the few people who live along the road see Sivakayans, the followers of the war goddess [[Sivakaya]], on their way to the city.
+|context=The [[The Azure Guard|soldiers of Port Azure]] no longer patrol here, and the few people who live along the road see [[The Children of Sivakaya|Sivakayans]], the followers of the war goddess [[Sivakaya]], on their way to the city.
 |quote=Protecting the city is essential. The rest of us... we're on our own.
 |speaker=[[Elizah Vernor]]
 |map=Forest map
@@ -26,7 +26,7 @@ __NOTOC__
 <h2 id="Road">The cottages on the road</h2>
 {{Lead|image=Erenshor Brake - Forest cottage.jpg|alt=A cottage with lit windows in the dark forest|text=
 [[Torin Much]] writes about lost treasures and studies old maps. If you find all four corners of a torn one, he can put it together for [[Treasure Hunting|treasure hunting]]. The bear [[Ferdinant]] is his pal and harmless.
-[[Valrae Cleary]] lives in the other cottage and doesn't see many travelers.
+[[Valrae Cleary]] lives in the other cottage and has always wanted to explore [[Old Krakengard]]. She [[Keys for Valrae|asks you for the keys]].
 {{Said|1=Stick to the roads through the forest. Those who stray will find trouble.|2=[[Valrae Cleary]]}}}}
 <h2 id="Bassalt_Vallano">The burning cart</h2>
 {{Lead|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=
@@ -38,7 +38,7 @@ __NOTOC__
 {{Said|1=Belonged to a friend of mine, I suspect. Haven't seen it myself, but have heard enough tales to believe it's true.|2=[[Windlae Oldseer]] in Hidden Hills}}}}
 <h2 id="Tinkles">The giant mushrooms</h2>
 {{Lead|image=Erenshor Brake - Tinkles.jpg|alt=Tinkles above purple grass beneath giant mushrooms|text=
-The faeries around the giant mushrooms in the northeast are level 8 and 9 and aren't aggressive. Their boss [[Tinkles]] is a rare spawn.
+The [[The Skyfolk|faeries]] around the giant mushrooms in the northeast are level 8 and 9 and attack you on sight. Their boss [[Tinkles]] is a rare spawn.
 {{Said|1=There are strange things among those trees.|2=[[Azure Guard]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Keys for Valrae]]: Ask Valrae about {{Keyword|trouble}} and then {{Keyword|Krakengard}}. She wants both keys from [[Old Krakengard]].

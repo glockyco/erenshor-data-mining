@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=VitheosEnd
 |alt=A blue and gold floor in front of a coffin on a stage
-|summary='''Vitheo's Rest''' is a tomb under [[Port Azure]]. Vitheo was buried here before he became a god, and his followers still guard the tomb.
+|summary='''Vitheo's Rest''' is a tomb under [[Port Azure]]. [[Vitheo the Tactician|Vitheo]] was buried here before he became a god, and his followers still guard the tomb.
 |context=In [[Blooming Sepulcher]], the memories of his sister [[Fernalla, Goddess of Nature|Fernalla]] ask you what happened to him after his burial. You explore both dungeons together, because progress in one opens the doors in the other.
 |quote=My dear child, please... you have found the resting place of my brother Vitheo.
 |speaker=[[A Dying Wish]] of Fernalla
@@ -24,7 +24,7 @@ __NOTOC__
 </div>
 <h2 id="Entry_hall"><span id="The_Crypt_Guardian"></span>The entrance hall</h2>
 {{Lead|image=Erenshor VitheosEnd - The guarded hall.jpg|alt=A glowing guardian behind two blue pillars|text=
-[[The Crypt Guardian]] was allowed to rest at the entrance of the tomb, so that he can guard its doors forever. He only fights when you attack him, and he still remembers Vitheo's burial.
+[[The Crypt Guardian]] was allowed to rest at the entrance of the tomb, so that he can guard its doors forever. He is aggressive. Fernalla [[A Dying Wish, Part 1|needs his memory]] of Vitheo's burial.
 {{Said|1=You shall not defile this place!|2=[[The Crypt Guardian]]}}}}
 <h2 id="Wing_keys">The three doors</h2>
 {{Lead|image=Erenshor VitheosEnd - The three doors.jpg|alt=A wooden door between two skeletons and two statues|text=
@@ -58,7 +58,7 @@ This passage isn't connected to the rest of the tomb. You get the {{ItemLink|Por
 * [[A Dying Wish, Part 1]], [[A Dying Wish, Part 2|2]], [[A Dying Wish, Part 3|3]] and [[A Dying Wish, Part 4|4]]: Help Fernalla in Blooming Sepulcher. She needs the memories of the Crypt Guardian, Balaste, Elwio and Vitheo.
 * [[The Life Flame]] and [[The Dark Flame]]: Light the two braziers in the Traitor's Halls.
 * [[A Portal to Vitheo's Rest]]: Open a shortcut from Blooming Sepulcher.
-* [[Sivakayans in Port Azure]]: Ilyth has the note that Captain Kilkay needs.
+* [[Sivakayans in Port Azure]]: Ilyth has the note that [[Captain Kilkay]] needs.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>Entrance hall and Shrines</h3>

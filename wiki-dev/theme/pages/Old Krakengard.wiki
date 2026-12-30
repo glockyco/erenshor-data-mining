@@ -6,7 +6,7 @@ __NOTOC__
 |scene=Krakengard
 |alt=A guard in a torchlit hall before a barred door
 |summary='''Old Krakengard''' is an old fort on the coast of [[Vitheo's Watch]]. The men of [[Eldoth Molorai]] have moved in.
-|context=A treasure hunter searched the fort just before the soldiers came. He thought that the Sivakayans might have built it, because it seemed made for candlelight.
+|context=A treasure hunter searched the fort just before the soldiers came. He thought that the [[The Children of Sivakaya|Sivakayans]] might have built it, because it seemed made for candlelight.
 |quote=The Molorai troops are moving in, clearing the spiders and rats, and I am allowing them to evict me as well, as to avoid conflict with them.
 |speaker={{ItemLink|Pg. 2: Faded Entry}}
 |map=Castle map
@@ -32,7 +32,7 @@ Eldoth has told his soldiers that the treasures of Erenshor are theirs, and that
 The [[Molorai Chef]] is in the kitchen in the basement, and the [[Molorai Brewmistress]] in the cellar behind the large hall.}}
 <h2 id="Prison">The prison</h2>
 {{Lead|image=Erenshor Krakengard - Cirreus in his cell.jpg|alt=Cirreus behind the bars of a cell|text=
-[[Cirreus Alxanth]] is locked in a cell next to the large hall in the basement. The Molorai took him prisoner because of what he knows. Say {{Keyword|help}} and then {{Keyword|open}} to free him. [[Xander Zaxtrough]] in [[Hidden Hills]] is [[A Missing Person|looking for him]]. The [[Molorai Jailor]] guards the cell.
+[[Cirreus Alxanth]] is locked in a cell next to the large hall in the basement. The [[Eldoth Molorai (Faction)|Molorai]] took him prisoner because of what he knows. Say {{Keyword|help}} and then {{Keyword|open}} to free him. [[Xander Zaxtrough]] in [[Hidden Hills]] is [[A Missing Person|looking for him]]. The [[Molorai Jailor]] guards the cell.
 {{Said|1=The prison is hidden... but they say that you can hear the wind blow through it when you're close.|2=[[Xander Zaxtrough]]}}}}
 <h2 id="Bunks">The bunks</h2>
 {{Lead|image=Erenshor Krakengard - Captain Sigrid.jpg|alt=Sigrid with two dogs beside a bed|text=

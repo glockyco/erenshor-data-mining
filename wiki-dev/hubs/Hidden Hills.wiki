@@ -19,7 +19,7 @@ __NOTOC__
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
 <p>The spiders and young wolves are level 1 and 2, the skeletons level 4 to 6 and the Priel bandits level 6. The three bosses are level 7 and have a [[Respawns#Rare enemies|placeholder]].</p>
-<p>The [[Death#Wishing wells|wishing well]] is in the settlement. The nearest bank is in Port Azure, two zones to the east.</p>
+<p>The [[Death#Wishing wells|wishing well]] is in the settlement. The nearest [[Inventory#Bank|bank]] is in Port Azure, two zones to the east.</p>
 {{Said|1=There's a lot of class merchants there and some beginner quests, make sure you talk to everyone.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
@@ -30,12 +30,12 @@ __NOTOC__
 {{Said|1=Some of these folks may not take too kindly to ya. Don't take it personal.|2=[[Samuel Thatcher]]}}}}
 <h2 id="Statue">The statue on the cliff</h2>
 {{Lead|image=Erenshor Hidden - The statue.jpg|alt=A giant winged statue with a scythe on a cliff|text=
-The entrance to [[The Bonepits]] is in the cliff right under the giant statue with the scythe. [[Trevor Ulchand]] on the road has heard that there are necromancers inside. [[Brandon Uree]] came on the last boat from Merosavilla and has already heard a story about the pits.
+The entrance to [[The Bonepits]] is in the cliff right under the giant statue with the scythe. [[Trevor Ulchand]] on the road has heard that there are necromancers inside. [[Brandon Uree]] came on the last boat from [[Merosavilla]] and has already heard a story about the pits.
 {{Said|1=Seems those bonepits hold some nasty things, but they are nasty OLD things, and sometimes at night I can hear... singing.|2=[[Brandon Uree]]}}}}
 <h2 id="Bandits">The camps of the Priels</h2>
 {{Lead|image=Erenshor Hidden - Approach to Priel Lieutenant Bovo.jpg|alt=Blue tents around a fire pit|text=
-The Priel bandits have two camps. [[Priel Lieutenant Bovo]] is in the one south of the settlement, and [[Priel Lieutenant Lance]] is farther west.
-The ghost of the banker [[Finkle Maplebottom]] says that the bandits, the skeletons and the Molorai all owe him money.
+The [[Savannah Priel|Priel bandits]] have two camps. [[Priel Lieutenant Bovo]] is in the one south of the settlement, and [[Priel Lieutenant Lance]] is farther west.
+The ghost of the banker [[Finkle Maplebottom]] says that the bandits, the skeletons and the [[Eldoth Molorai (Faction)|Molorai]] all owe him money. He [[Priel Rings for Finkle|asks you to collect]].
 {{Said|1=Rest they say. Rest in peace. No! I won't! Not until they pay!|2=[[Finkle Maplebottom]]}}}}
 <h2 id="Gort">The ruins</h2>
 {{Lead|image=Erenshor Hidden - Approach to Gort.jpg|alt=Skeletons on bare ground beside standing stones|text=

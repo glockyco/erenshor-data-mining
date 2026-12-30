@@ -24,7 +24,7 @@ __NOTOC__
 </div>
 <h2 id="Village">The village</h2>
 {{Lead|image=Erenshor Soluna - The village.jpg|alt=Houses below the western cliffs|text=
-[[Granderson Jovich]] and a few other Paladins live here to be close to Soluna. They want to make it a permanent home, but most of the builders went back to [[Port Azure]] when the guards left. [[Yale Harvey]] does his best to hold the place together.
+[[Granderson Jovich]] and a few other [[The Solunarian Brotherhood|Paladins]] live here to be close to Soluna. They want to make it a permanent home, but most of the builders went back to [[Port Azure]] when the guards left. [[Yale Harvey]] does his best to hold the place together.
 {{Said|1=All are welcome here, but for any civilian who doesn't follow Soluna, the journey isn't exactly worth while.|2=[[Beth Constantine]]}}}}
 <h2 id="Statue">The statue and the shrine</h2>
 {{Lead|image=Erenshor Soluna - The statue.jpg|alt=The giant statue of Soluna with a raised hand on a green hill|text=
@@ -43,7 +43,7 @@ Later, [[Astra, Rogue of the Stars|Astra]], a beast from the stars, came after h
 {{Lead|image=Erenshor Soluna - Raval's hall.jpg|alt=Raval and his two knights in front of a red banner in their hall|text=
 A crack in the rocks north of the [[Wild Ogre|Wild Ogres]] in the east takes you into a hidden valley. [[Jerrod Tunsillo]] in the village heard about it from a drunkard and doesn't quite believe it.
 
-When Soluna fled, she left the first Paladins behind. Astra trapped them in this valley until they lost their minds. [[Raval, The First Paladin|Raval]] still stands in his hall with his knights. The undead here don't attack you first.
+When Soluna fled, she left the first Paladins behind. Astra trapped them in this valley until they lost their minds. [[Raval, The First Paladin|Raval]] still stands in his hall with his knights. The undead here are aggressive.
 
 The Reavers were trapped too. One of them, who had refused to serve Soluna, wrote about it:
 {{Said|1=The guardians of Soluna did nothing to free us. We were a threat to the faith she left behind, and so we were allowed to rot in silence.|2={{ItemLink|Wardens of the North}}}}

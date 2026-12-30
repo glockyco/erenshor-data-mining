@@ -5,7 +5,7 @@ __NOTOC__
 |scene=FernallaField
 |alt=Smoke over the burned village of Goodsoil
 |summary='''Fernalla's Revival Plains''' are the fields north of [[Faerie's Brake]] where [[Fernalla]] became a goddess. The largest willow in Erenshor grows here.
-|context=A short while ago, the village of Goodsoil burned down in one night. Most people blame the Sivakayans, but nobody is sure.
+|context=A short while ago, the village of Goodsoil burned down in one night. Most people blame the [[The Children of Sivakaya|Sivakayans]], but nobody is sure.
 |quote=Goodsoil has burned, some strange Hermit is asking about the bandits, that giant tree is practically *humming* with dark magic... and now the Ogres are coming out.
 |speaker=[[Azure Guard]]
 |map=Plains map
@@ -28,13 +28,13 @@ __NOTOC__
 {{Said|1=I saw it, it's true, and I wrote it down, and now they took it, and I NEED IT!|2=[[A Hermit]]}}}}
 <h2 id="Willow">The great willow</h2>
 {{Lead|image=Erenshor FernallaField - The great willow.jpg|alt=The trunk of a giant tree with a green light in front of it|text=
-Fernalla is said to be buried under this tree. Vaeia Sevust, near the entrance from Faerie's Brake, asks you to treat it with respect. At the [[Spirit of the Willow]], you can reset your [[Proficiencies|proficiencies]] and those of your SimPlayers for free.
+Fernalla is said to be buried under this tree. [[Vaeia Sevust]], near the entrance from Faerie's Brake, asks you to treat it with respect. At the [[Spirit of the Willow]], you can reset your [[Proficiencies|proficiencies]] and those of your SimPlayers for free.
 
 The dungeon [[Blooming Sepulcher]] is under the roots.
 {{Said|1=A place of rebirth invites reinvention.|2=[[Spirit of the Willow]]}}}}
 <h2 id="Gate">The shrine and the gate</h2>
 {{Lead|image=Erenshor FernallaField - Fernalla's gate.jpg|alt=A green light under a tall stone arch|text=
-When Fernalla became a goddess, her followers built her a gate, and she walked through it to her own plane. Today, the [[Verdant Energy]] under the arch can [[A Fernallan Rune|make the rune]] for the [[Plane of the Willow]].
+When Fernalla became a goddess, [[Fernalla's Children|her followers]] built her a gate, and she walked through it to her own plane. Today, the [[Verdant Energy]] under the arch can [[A Fernallan Rune|make the rune]] for the [[Plane of the Willow]].
 
 The [[Risen Druid|Risen Druids]] beside it crawled out of the ground not long ago. The trader [[Varran Juctor]] pays for [[Druid Beads for Varran|their beads]]. At the shrine southwest of the willow, [[Alexander Farland]] sells Druid spells.
 {{Said|1=Fernalla did not emerge from the gate during the raid of Goodsoil... Everybody expected her to return.|2=[[Alexander Farland]]}}}}

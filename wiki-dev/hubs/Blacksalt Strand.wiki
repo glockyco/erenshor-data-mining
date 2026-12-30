@@ -28,7 +28,7 @@ The miners in the red tents have fled from The Elderstone Mines, which are up th
 {{Said|1=We ran all the way out here, but if they come out here too what are we going to do?|2=[[Tobin Franklin]]}}}}
 <h2 id="Annaleigh">Annaleigh's yard</h2>
 {{Lead|image=Erenshor SaltedStrand - Annaleigh's yard.jpg|alt=A house with a well and crates behind an iron fence|text=
-[[Annaleigh Hephan]] has claimed this corner of the coast and makes everything she needs herself. The Nagalok have moved in by the rune stones up the hill. They're aggressive, so watch out when you walk past.
+[[Annaleigh Hephan]] has claimed this corner of the coast and makes everything she needs herself. The [[The Brackish Coast Nagaloks|Nagalok]] have moved in by the rune stones up the hill. They're aggressive, and she would love to [[Annaleigh's Nagalok Claws|make something from their claws]].
 {{Said|1=I can make anything outta anything!|2=[[Annaleigh Hephan]]}}}}
 <h2 id="Stone_house"><span id="The_Corpse_of_Brice_Mathers"></span><span id="The_Corpse_of_Cyndreela_Mathers"></span>The stone house</h2>
 {{Lead|image=Erenshor SaltedStrand - The house by the sea.jpg|alt=A stone house with a blue roof beside the sea|text=
@@ -40,7 +40,7 @@ The church is hidden between the small graveyard and the exit to the Braxonian D
 {{Said|1=Just the odd traffic into the cliffside over there to the north. Not even to the tunnel... just into the thickets...|2=[[Felthir Bumbers]], who lives on the hill}}}}
 <h2 id="Church"><span id="Acceptor"></span><span id="Ecclesiarch"></span>The hidden church</h2>
 {{Lead|image=Erenshor SaltedStrand - The church statue.jpg|alt=Three pale figures in front of a winged statue|text=
-The followers of [[Sivakaya]] meet here in secret. One passage of their book says that Azynthi raised the goddess to something greater, and that the Wisp wants to undo it.
+[[The Children of Sivakaya|Followers]] of [[Sivakaya]] meet here in secret. One passage of their book says that [[Azynthi]] raised the goddess to something greater, and that the [[The Agents of The Wisp|Wisp]] wants to undo it. Yarren [[The Mathers' Demise, Part 2|wants to read that book]].
 [[Acceptor]] spawns in front of the statue and [[Ecclesiarch]] in a room farther in. Both are rare and have a [[Respawns#Rare enemies|placeholder]].
 {{Said|1=Sivakaya's transformation is no descent from grace but an ascension to a realm of dark magnificence|2={{ItemLink|Chapters of Descent, Passage 3}}}}}}
 <h2 id="Lazalith">Behind the wall</h2>

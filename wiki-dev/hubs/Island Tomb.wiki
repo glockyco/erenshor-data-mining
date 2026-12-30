@@ -38,7 +38,7 @@ The [[Ghost of Wyland Sercher]] is behind the locked door. For the {{ItemLink|Gh
 {{Said|1=He's in the dungeon, near the bear cave entrance|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Ritual_chamber">The four warlocks</h2>
 {{Lead|image=Erenshor Tutorial - The ritualists.jpg|alt=Bones on a stone table beside four purple chairs|text=
-Downstairs, on the way to Failed Cremation, the wall behind the stone throne is a hidden door to the bodies of [[Stalzo]], [[Posta]], [[Leah]] and [[Revid]]. [[Aragath Swellsteer]] at the ruins by the sea says that they cursed him. They say that he is a demon and that they keep him prisoner. You can [[Aragath's Imprisonment|free him]] or [[Destroying Aragath|destroy him]], but not both.
+Downstairs, on the way to Failed Cremation, the wall behind the stone throne is a hidden door to the bodies of [[The Necromancers of the Island Tomb|four warlocks]], [[Stalzo]], [[Posta]], [[Leah]] and [[Revid]]. [[Aragath Swellsteer]] at the ruins by the sea says that they cursed him. They say that he is a demon and that they keep him prisoner. You can [[Aragath's Imprisonment|free him]] or [[Destroying Aragath|destroy him]], but not both.
 {{Said|1=Has he asked you to free him from us? You musn't. He is not what he says...|2=[[Posta]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Island Tomb]]: Completed as soon as you enter.

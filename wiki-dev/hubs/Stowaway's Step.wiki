@@ -19,7 +19,7 @@ __NOTOC__
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
 <p>Most enemies are level 1 to 4. [[Plaxitheris]], the hardest boss of the main quest, is level 7. Stay away from the [[Crypt Keeper]] in the eastern forest, who is level 18.</p>
-<p>The [[Death#Wishing wells|wishing well]] and the bank wagon are in Wickliff. You can only leave the island once you've finished the main quest. To skip the island, choose [[Willowwatch Ridge]] when you create your character. It has no tutorial.</p>
+<p>The [[Death#Wishing wells|wishing well]] and the [[Inventory#Bank|bank]] wagon are in Wickliff. You can only leave the island once you've finished the main quest. To skip the island, choose [[Willowwatch Ridge]] when you create your character. It has no tutorial.</p>
 {{Said|1=Work through the Island quest first! It's worth it!|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
@@ -44,7 +44,7 @@ When you've found out what happened to Wyland, Lucian gets you a boat to the mai
 {{Said|1=They're not hostile don't attack them lol|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Vevillo_Polter">The bandits' cave</h2>
 {{Lead|image=Erenshor Stowaway - Vevillo Polter.jpg|alt=Vevillo in red beside a long table|text=
-The bandits have their cave near Treven's shop. Their boss [[Vevillo Polter]] is at the far end. They stole the lucky coin of [[Neziroth Daggerhart]]'s grandfather and want 300 gold for it. Neziroth used to be an adventurer.
+The bandits have their cave near Treven's shop. Their boss [[Vevillo Polter]] is at the far end. They stole the lucky coin of [[Neziroth Daggerhart]]'s grandfather and want 300 gold for it. Neziroth used to be an adventurer, but he can't [[Daggerhart Ancestral Coin (Quest)|get it back]] himself anymore.
 {{Said|1=I don't have 300 gold and I don't have the oomph to fight 'em anymore either.|2=[[Neziroth Daggerhart]]}}}}
 <h2 id="Plaxitheris">The Beast of Stowaway's Step</h2>
 {{Lead|image=Erenshor Stowaway - Plaxitheris.jpg|alt=Plaxitheris on a grassy ledge|text=
@@ -52,7 +52,7 @@ The bandits have their cave near Treven's shop. Their boss [[Vevillo Polter]] is
 {{Said|1=Don't go pokin' at him without some muscle though, else you'll be in that gut yourself.|2=[[Amethi Plazzo]]}}}}
 <h2 id="Coastal_ruins">The ruins by the sea</h2>
 {{Lead|image=Erenshor Stowaway - Coastal ruins.jpg|alt=Open stone arches on a ledge above the sea|text=
-The path past Plaxitheris also takes you down to an old fortress. [[Aragath Swellsteer]] only spawns there at night, between 11 PM and 4 AM game time. He says that four warlocks cursed him and hid their souls in the watchlights on the island. Ask him about the {{Keyword|Watchlights}} and then the {{Keyword|four}} to start [[Aragath's Imprisonment]].
+The path past Plaxitheris also takes you down to an old fortress. [[Aragath Swellsteer]] only spawns there at night, between 11 PM and 4 AM game time. He says that [[The Necromancers of the Island Tomb|four warlocks]] cursed him and hid their souls in the watchlights on the island. Ask him about the {{Keyword|Watchlights}} and then the {{Keyword|four}} to start [[Aragath's Imprisonment]].
 {{Said|1=Wouldn't go down there at night if I were you. Odd place, that.|2=[[Staggy Garth]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Stowaway Registration]] and [[Kio's Papers]]: Get through the gate at the docks.

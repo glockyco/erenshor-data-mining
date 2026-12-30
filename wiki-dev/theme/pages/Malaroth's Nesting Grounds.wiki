@@ -5,7 +5,7 @@ __NOTOC__
 |scene=Malaroth
 |alt=A Malaroth in the nesting grounds
 |summary='''Malaroth's Nesting Grounds''' are a valley north of [[Windwashed Pass]] where the [[Mature Malaroth|Malaroths]] raise their young.
-|context=[[Paladin|Paladins]] come through here on their pilgrimage to [[Soluna's Landing]]. The Priels, a group of bandits, are here to catch and tame the Malaroths.
+|context=[[Paladin|Paladins]] come through here on their pilgrimage to [[Soluna's Landing]]. The [[Savannah Priel|Priels]], a group of bandits, are here to catch and tame the Malaroths.
 |quote=Ah, another Child of Soluna making The Pilgrimage! A fantastic journey it has been, has it not?
 |speaker=[[Colton Calavia]]
 |map=Valley map
