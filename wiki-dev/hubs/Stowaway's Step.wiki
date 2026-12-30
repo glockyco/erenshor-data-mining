@@ -28,7 +28,7 @@ __NOTOC__
 You arrive at the docks and need a key to the gate. The [[Customs Guard]] gives you a {{ItemLink|Dock Pass}}, and you take it to [[Controller Wendyl]] in the office. Then tell [[Corporal Slate]] at the gate that you're {{Keyword|registered}} and ask him about the {{Keyword|problem}}.
 {{Said|1=If you hear of anyone offering to get you there, you come and tell me.|2=[[Controller Wendyl]] about the mainland}}}}
 <h2 id="Lighthouse">Kio's lighthouse</h2>
-{{Lead|image=Erenshor Stowaway - Kio's lighthouse.jpg|alt=Kio in front of the lighthouse|text=
+{{Lead|image=Erenshor Stowaway - The lighthouse on the cliff.jpg|alt=A lighthouse with yellow windows on a cliff above the sea, with the pier behind it|text=
 The problem is [[Kio the Light Keeper]], who scares people. Slate gives you a leave order for [[Kio's Papers]]. Take it to Kio, and you get his gate key.
 The lighthouse is locked. Ask [[Garrey Ambrose]] at the docks about his {{Keyword|treasures}} to get the key.
 {{Said|1=When you stare at the sea too long, it can start to peer back... it's full of eyes.|2=[[Kio the Light Keeper]]}}}}

@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |community={{Community map|file=OldKrakengardMap.jpg|title=Community map|detail=Drawn by Tane, with stairs, doors and floors.|anchor=Zone_Map}}
 |scene=Krakengard
-|alt=A round hall with a chandelier, red banners and soldiers around a glowing map
+|alt=A guard in a torchlit hall before a barred door
 |summary='''Old Krakengard''' is an old fort on the coast of [[Vitheo's Watch]]. The men of [[Eldoth Molorai]] have moved in.
 |context=A treasure hunter searched the fort just before the soldiers came. He thought that the [[The Children of Sivakaya|Sivakayans]] might have built it, because it seemed made for candlelight.
 |quote=The Molorai troops are moving in, clearing the spiders and rats, and I am allowing them to evict me as well, as to avoid conflict with them.
@@ -35,7 +35,7 @@ The [[Molorai Chef]] is in the kitchen in the basement, and the [[Molorai Brewmi
 [[Cirreus Alxanth]] is locked in a cell next to the large hall in the basement. The [[Eldoth Molorai (Faction)|Molorai]] took him prisoner because of what he knows. Say {{Keyword|help}} and then {{Keyword|open}} to free him. [[Xander Zaxtrough]] in [[Hidden Hills]] is [[A Missing Person|looking for him]]. The [[Molorai Jailor]] guards the cell.
 {{Said|1=The prison is hidden... but they say that you can hear the wind blow through it when you're close.|2=[[Xander Zaxtrough]]}}}}
 <h2 id="Bunks">The bunks</h2>
-{{Lead|image=Erenshor Krakengard - The captain's room.jpg|alt=A wooden hall with a red carpet, with Sigrid and two dogs at the far end|text=
+{{Lead|image=Erenshor Krakengard - Captain Sigrid.jpg|alt=Sigrid with two dogs beside a bed|text=
 Behind the [[Keys and locked doors#Bunk|first locked door]] are the bunks. The [[Molorai Archivist]] is by the bookshelves, and [[Molorai Captain Sigrid]] is in the last room with his dogs.}}
 <h2 id="Tower">The tower</h2>
 {{Lead|image=Erenshor Krakengard - Overseer Orlok.jpg|alt=Orlok in red armor behind a table with a map|text=

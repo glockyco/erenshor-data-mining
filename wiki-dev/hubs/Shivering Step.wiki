@@ -41,7 +41,7 @@ The red light comes from here. [[Kio the Light Keeper|Kio]] stands in front of t
 The Bridgekeeper is proud of a bridge that you can't see. Jack says that [[Mephallo]] hides up there, and that you need help to see him. [[Seeing the Truth]] is the quest for it.
 {{Said|1=The bridge is wonderful, but only if you can see it!|2=[[Bridgekeeper]]}}}}
 <h2 id="Ghost_of_Plaxitheris"><span id="Fearantula"></span>The cliffs and the hill</h2>
-{{Lead|image=Erenshor ShiveringStep - The red hills.jpg|alt=Bare trees and gravestones on a hill of red grass|text=
+{{Lead|image=Erenshor ShiveringStep - Ghost of Plaxitheris.jpg|alt=A glowing blue beast with spikes on its back|text=
 The [[Ghost of Plaxitheris]] is on the same cliffs where you fought [[Plaxitheris]] as a new character. He appears after [[Find The Hider]]. [[Fearantula]] spawns on the hill where Wickliff should be, but only after [[Warming the Isle]].}}
 <h2 id="Nightmare">The ruins by the sea</h2>
 {{Lead|image=Erenshor ShiveringStep - The leaning ruins.jpg|alt=Broken and leaning stone pillars above the red sea|text=

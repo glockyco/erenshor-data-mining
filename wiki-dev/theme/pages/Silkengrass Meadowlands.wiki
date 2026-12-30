@@ -23,11 +23,11 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Town">The last houses</h2>
-{{Lead|image=Erenshor Silkengrass - The last houses.jpg|alt=Timbered houses in the meadow|text=
+{{Lead|image=Erenshor Silkengrass - The houses below the red peaks.jpg|alt=Two timbered houses under a pink tree, with red peaks behind|text=
 Only a few houses of the settlement are left, and [[Hector Yvey]] guards them with Ripper's soldiers. [[Albixt Munger]] fears that the Sivakayans have raised his missing wife from the dead. Ask him what he has {{Keyword|Lost}} to start [[Albixt's Engagement Ring]].
 {{Said|1=If you find her... if she has her ring... please bring it to me so I know she's at rest finally.|2=[[Albixt Munger]]}}}}
 <h2 id="Jason">The cabin by the river</h2>
-{{Lead|image=Erenshor Silkengrass - The cabin by the river.jpg|alt=A wooden cabin beside a wide river|text=
+{{Lead|image=Erenshor Silkengrass - Jason Garlorn.jpg|alt=A wooden cabin by the river|text=
 [[Jason Garlorn]] moved here before the Sivakayans came. Members of the [[The Agents of The Wisp|Wisp]], a group from Loomingwood Forest that also fights the Sivakayans, sometimes check on him.
 {{Said|1=Not leavin' now. I'm not buggin' anyone, I expect nobody will bug me.|2=[[Jason Garlorn]]}}}}
 <h2 id="Morian">The ruined shrine</h2>
@@ -38,7 +38,7 @@ This was a shrine of the goddess [[Sivakaya]] until the Sivakayans defiled it. [
 [[Mavik Estonia]] and other soldiers of Ripper watch the Sivakayans who come through the pass. Mavik has a message for [[Captain Kilkay]], who called the guards back to Port Azure. Say {{Keyword|Kilkay}} to start [[Mavik's Note]].
 {{Said|1=If he isn't going to go to war with the Sivakayans, we will. And then he'll be next.|2=[[Mavik Estonia]]}}}}
 <h2 id="Shrine">The shrine of Sivakaya</h2>
-{{Lead|image=Erenshor Silkengrass - The shrine of Sivakaya.jpg|alt=A white shrine on a hill|text=
+{{Lead|image=Erenshor Silkengrass - The shrine in the grass.jpg|alt=A shrine with a blue roof on red pillars around a dark statue|text=
 The Wisp guards the last shrine that shows Sivakaya as she was before [[Azynthi]] corrupted her. The members believe that she can be restored, and that the Sivakayans only abuse her name. Tell [[Edgar Taether]] that the shrine must be {{Keyword|protected}}, and he pays you for Sivakayan weapons in [[Disarming the Sivakayans]].
 {{Said|1=Why would she wish destruction on the world she helped create?|2=[[Edgar Taether]]}}}}
 <h2 id="Quests">Quests</h2>

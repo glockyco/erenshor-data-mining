@@ -35,7 +35,7 @@ South of Arbor, [[Jinx]] and a [[Fernallan Planar Guard]] block the path under t
 At the southern end of the path is a fountain in a round pool. The [[Fernallan High Priest]] stands in front of it. He can drop the {{ItemLink|Willowcutter}}.
 {{Said|1=It's kept to cut the great willow should it ever fall to evil.|2={{ItemLink|Willowcutter}}}}}}
 <h2 id="Sprinkles">The violet forest</h2>
-{{Lead|image=Erenshor PlaneOfFernalla - The violet forest.jpg|alt=A faerie on a stone circle among violet trees|text=
+{{Lead|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on a stone circle under violet trees|text=
 West of the fountain, the trees turn violet. [[Sprinkles]] is at a circle of stones in the middle of the forest, among faeries of the [[The Skyfolk|Skyfolk]].}}
 <h2 id="Xjeris">The blue mushrooms</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg|alt=Xjeris the scorpion in front of tall blue mushrooms|text=

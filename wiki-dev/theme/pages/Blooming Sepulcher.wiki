@@ -28,10 +28,10 @@ As she died, Fernalla gave a last command, and she fears that it failed. She has
 {{Said|1=I feel his presence, faint as the tide against a distant shore, yet I cannot remember why it calls to me so.|2=[[A Dying Wish]]}}
 [[Maple]] and [[Frenzy]] are in the side caves of this part.}}
 <h2 id="Remnant">The portal</h2>
-{{Lead|image=Erenshor BloomingSepulcher - The Remnant.jpg|alt=A glowing figure in front of a portal|text=
+{{Lead|image=Erenshor BloomingSepulcher - The portal of the Remnant.jpg|alt=A glowing light in front of a stone arch|text=
 The [[Remnant]] is next to a closed portal to [[Vitheo's Rest]], the tomb of Fernalla's brother. Give it a {{ItemLink|Vithean Brick}} from there to open the portal.}}
 <h2 id="Pit">The Pit</h2>
-{{Lead|image=Erenshor BloomingSepulcher - The Pit.jpg|alt=A ghostly figure on purple stones between pale rocks|text=
+{{Lead|image=Erenshor BloomingSepulcher - The memory in the Pit.jpg|alt=A ghostly figure on purple stones in front of bright red trees|text=
 The [[A Protected Memory|third memory]] is in the Pit. During the fight, an [[Elder Guardian]] adds four times. Check where [[Vinx]] is before you pull, because it roams through here and hits very hard.}}
 <h2 id="Willow">Under the willow</h2>
 {{Lead|image=Erenshor BloomingSepulcher - Under the willow.jpg|alt=A dark cave with columns and the hanging branches of the willow|text=

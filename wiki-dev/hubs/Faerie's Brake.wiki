@@ -29,7 +29,7 @@ __NOTOC__
 [[Valrae Cleary]] lives in the other cottage and has always wanted to explore [[Old Krakengard]]. She [[Keys for Valrae|asks you for the keys]].
 {{Said|1=Stick to the roads through the forest. Those who stray will find trouble.|2=[[Valrae Cleary]]}}}}
 <h2 id="Bassalt_Vallano">The burning cart</h2>
-{{Lead|image=Erenshor Brake - Bassalt by the fire.jpg|alt=An armored skeleton beside a burning cart|text=
+{{Lead|image=Erenshor Brake - The burning wagon.jpg|alt=An armored skeleton and others beside a burning cart and a log cabin|text=
 [[Bassalt Vallano]] was on his way to [[The Duskenlight Coast]] to train with his friend [[Liam Kilfa|Liam]]. He only got as far as the western road. He is now a level 10 skeleton by the burning cart, and he still has the letter to Liam.
 {{Said|1=I always do enjoy the Duskenlight Coast this time of year!|2={{ItemLink|Note to Liam}}}}}}
 <h2 id="Grizzlepaw">The old bear</h2>

@@ -23,7 +23,7 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Pilgrims">The pilgrims</h2>
-{{Lead|image=Erenshor Malaroth - The pilgrims.jpg|alt=Purple tents around a campfire|text=
+{{Lead|image=Erenshor Malaroth - The campfire of the pilgrims.jpg|alt=Purple canopies and a tent around a campfire, with the way up the hill behind|text=
 [[Colton Calavia]] and [[Olden Lennova]] rest at a campfire before they go up the hill to Soluna's Landing. Ask Colton about the {{Keyword|Pilgrimage}}.
 {{Said|1=The journey along the coast was breathtaking... but tiresome.|2=[[Olden Lennova]]}}}}
 <h2 id="Priels">The camp of the Priels</h2>
@@ -31,7 +31,7 @@ __NOTOC__
 [[Tiallia Priel]] leads the camp in the northwest. Savannah Priel, the leader of the bandits, has told her to capture and study the Malaroths, and dreams of riding them. They have already caught one.
 {{Said|1=Imagine riding into the settle lands upon one of those beasts and the power that would warrant us.|2={{ItemLink|Priel Note|text=Priel Note (2)}}}}}}
 <h2 id="Bowl">The feeding bowl</h2>
-{{Lead|image=Erenshor Malaroth - The feeding ground.jpg|alt=Malaroths in an open field in front of a stone gate|text=
+{{Lead|image=Erenshor Malaroth - Shivunax.jpg|alt=Shivunax in the valley|text=
 The tamers put out food to attract the strongest Malaroths. A [[Priel Tamer]] is a rare spawn in the camp and usually drops {{ItemLink|Malaroth Feed}}. Take it to the bowl in the open field to spawn [[Shivunax]].
 {{ItemLink|Odd Malaroth Feed}} from the quest [[Malaroth Food]] spawns the level 40 [[Demented Malaroth]] instead.
 {{Said|1=You'll see it, it's on a little platform.|2=[[Simulated Players|SimPlayers]] about the bowl}}}}

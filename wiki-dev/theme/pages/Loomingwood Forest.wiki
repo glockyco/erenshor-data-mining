@@ -31,7 +31,7 @@ The Wisp wants Sivakaya back as she was before [[Azynthi]] corrupted her. The me
 {{Lead|image=Erenshor Loomingwood - Boneweaver.jpg|alt=A blue spider with red legs|text=
 [[Boneweaver]] is among the [[Loomingwidow|Loomingwidows]] in the west. If it isn't up, kill its [[Respawns#Rare enemies|placeholder]].}}
 <h2 id="Gardener">The garden</h2>
-{{Lead|image=Erenshor Loomingwood - The Gardener's clearing.jpg|alt=A dark clearing with a pale stone, fallen pillars and pink trees|text=
+{{Lead|image=Erenshor Loomingwood - The Gardener of Loomingwood.jpg|alt=A woman in green on a stone in the forest|text=
 [[The Gardener of Loomingwood]] is surrounded by [[Devoratrix]], which are aggressive plants. Clear the ones near her before you pull her, because they add. The plant bosses [[Diva]] and [[Thorn (Enemy)|Thorn]] are so close together that you have to fight both.}}
 <h2 id="Aviak">The nest</h2>
 {{Lead|image=Erenshor Loomingwood - Aviak.jpg|alt=A blue winged beast in the forest|text=
@@ -41,7 +41,7 @@ The Wisp wants Sivakaya back as she was before [[Azynthi]] corrupted her. The me
 The minotaurs have their camp by the entrance to [[Malaroth's Nesting Grounds]]. The [[Loomingwood Minotaur Hero]] is at the end of the canyon.
 {{Said|1=That's an amazing camp|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Alpha">The gorillas in the southwest</h2>
-{{Lead|image=Erenshor Loomingwood - The broken arch.jpg|alt=A violet gorilla between the pillars of a broken arch, with pink trees behind|text=
+{{Lead|image=Erenshor Loomingwood - Wardwarped Alpha.jpg|alt=A huge gorilla|text=
 The [[Wardwarped Alpha]] is the boss of the gorillas. It has a power attack that hits extremely hard, and you get a warning in the chat 5 seconds before.}}
 <h2 id="Quests">Quests</h2>
 * [[Ritual Components]]: Torado wants a Pteriaped feather, a Devoratrix thorn and a faerie wing for the aura {{ItemLink|Wisp's Presence}}.

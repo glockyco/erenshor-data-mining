@@ -40,7 +40,7 @@ The Priels are bandits led by [[Savannah Priel]]. She has sent her sister [[Chaz
 In front of Rockshade Hold, [[Stoneman Diamondine]] spawns between the two tusks.
 {{Said|1=They can be destroyed - no question about that - but they will not die on their own.|2=[[Braxon Verono]]}}}}
 <h2 id="Granitus">Granitus</h2>
-{{Lead|image=Erenshor Windwashed - The stone men.jpg|alt=Blue stone men in a field below white cliffs|text=
+{{Lead|image=Erenshor Windwashed - Granitus.jpg|alt=A giant stone man with moss on his shoulders|text=
 [[Granitus]] walks around the field below the hills. He is aggressive and sees you from far away, so give him a wide berth until you're strong enough.
 {{Said|1=He's just a big old named monster, nice loot though.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Quests">Quests</h2>

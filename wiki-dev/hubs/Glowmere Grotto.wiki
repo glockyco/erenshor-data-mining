@@ -23,13 +23,13 @@ __NOTOC__
 </div>
 </div>
 <h2 id="Oracle">The garden of the oracle</h2>
-{{Lead|image=Erenshor Glowmere - The oracle's garden.jpg|alt=A blue ghost and skeletons beside a field of green plants under red cliffs|text=
+{{Lead|image=Erenshor Glowmere - The oracle and the cabbages.jpg|alt=A blue ghost and two skeletons in front of giant green plants|text=
 From Soluna's Landing, the path into the cave goes past a garden. The [[Ghostly Oracle]] is there with two skeletons.}}
 <h2 id="Bilgerat">The graveyard</h2>
-{{Lead|image=Erenshor Glowmere - The graveyard.jpg|alt=Headstones and a skeleton in a blue bandanna among flowers|text=
+{{Lead|image=Erenshor Glowmere - The pirate in the graveyard.jpg|alt=A skeleton with a blue bandanna and a saber in front of red cliffs|text=
 The pirates have a graveyard in the east of the cave, far from the harbor. [[Bilgerat's Remains]] is the only boss here.}}
 <h2 id="Shipwright">The shipyard</h2>
-{{Lead|image=Erenshor Glowmere - The shipyard and the harbor.jpg|alt=Timber and crates in a large yard above the harbor|text=
+{{Lead|image=Erenshor Glowmere - The shipwright.jpg|alt=A black figure and two skeletons in a yard with timber and crates|text=
 [[Martin the Shipwright]] is in the shipyard by the pier, between timber, crates and cannons.}}
 <h2 id="Ghostly_Captain">The walled town</h2>
 {{Lead|image=Erenshor Glowmere - The town.jpg|alt=Yellow houses, a lighthouse and wrecks in a harbor|text=

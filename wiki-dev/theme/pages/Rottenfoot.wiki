@@ -27,7 +27,7 @@ __NOTOC__
 [[Aranuil Olaseo]] lives in a hut on stilts near the entrance. Ask him about the {{Keyword|swamp}}. The huge crocodile just east of the entrance is [[Lurk]], who is level 19. The nipper [[Plunkey]] is off the paths in the southeast.
 {{Said|1=If the rottenfoots don't get ya, the wildlife probably will.|2=[[Aranuil Olaseo]]}}}}
 <h2 id="Poachers">The hill of the poachers</h2>
-{{Lead|image=Erenshor Rottenfoot - The poachers.jpg|alt=A poacher beside a striped canopy with crates|text=
+{{Lead|image=Erenshor Rottenfoot - The poachers' camp.jpg|alt=Two poachers under blue canopies with crates between them|text=
 Two [[Poacher|poachers]] have their camp in the middle of the swamp, and one of them [[Croc Tails for the Poachers|buys every tail]] you bring. Right above are the tents of the goblins and their leader [[Tek-Nu Dah]].
 {{Said|1=Croc season. We need their tails. Got any?|2=[[Poacher]]}}}}
 <h2 id="Trees">Under the large trees</h2>

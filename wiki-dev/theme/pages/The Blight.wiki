@@ -33,11 +33,11 @@ The [[Harbinger of Corruption]] is inside the ring of stones near the entrance, 
 In the southeast, a cult has made its camp. [[Fenton the Blighted]] and his followers dig for old artifacts. They want to dig up [[Fallen Braxonia]], the city that Brax buried under the sand.
 {{Said|1=The forays into The Blighted Desert have been fruitful, and we must continue.|2={{ItemLink|stablekey=item:gen - scribbles of a mad priest 4}}}}}}
 <h2 id="Wishlan">The stonemen in the east</h2>
-{{Lead|image=Erenshor Blight - Wishlan the Savior.jpg|alt=Wishlan and two stonemen on a stone platform|text=
+{{Lead|image=Erenshor Blight - Wishlan among the pillars.jpg|alt=Wishlan as a dark figure among broken pillars|text=
 [[Wishlan the Savior]] left [[Rockshade Hold]] to ask Azynthi for a cure. He and his companions went to the spire and called for him, but he never answered. They don't want to go home without a cure, and they think that being away from Rockshade Hold has kept them sane.
 {{Said|1=We were a brotherhood of historians, and now we are locked forever in history.|2=[[Wishlan the Savior]]}}}}
 <h2 id="Boatman">The boat to the garden</h2>
-{{Lead|image=Erenshor Blight - The Boatman.jpg|alt=A boat at the shore|text=
+{{Lead|image=Erenshor Blight - The boat at the pier.jpg|alt=The Boatman on a wooden pier with a rowing boat|text=
 The shore in the south is quieter. The [[Boatman]] takes you to [[Azynthi's Garden]] if you have a {{ItemLink|Sivakayan Boat Pass}}. You only need to show it once.
 {{Said|1=Beautiful place. In good hands, these days.|2=[[Boatman]]}}}}
 <h2 id="Quests">Quests</h2>

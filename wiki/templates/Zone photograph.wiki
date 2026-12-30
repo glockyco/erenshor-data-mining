@@ -1,13 +1,13 @@
 <includeonly>{{#switch:{{lc:{{{1|}}}}}
 |azure=Erenshor Azure - The outer wall.jpg
 |stowaway=Erenshor Stowaway - Lighthouse at dusk.jpg
-|tutorial=Erenshor Tutorial - The furnace hall.jpg
+|tutorial=Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg
 |willowwatch=Erenshor Willowwatch - Pools and cliffs.jpg
 |hidden=Erenshor Hidden - The valley.jpg
 |bonepits=Erenshor Bonepits - The red demon.jpg
 |brake=Erenshor Brake - Sunlight on the forest road.jpg
 |vitheo=Erenshor Vitheo - The coast.jpg
-|krakengard=Erenshor Krakengard - The hall of the tower.jpg
+|krakengard=Erenshor Krakengard - The bunk door.jpg
 |underspine=Erenshor Underspine - Ogres in the hollow.jpg
 |fernallafield=Erenshor FernallaField - Smoke over Goodsoil.jpg
 |saltedstrand=Erenshor SaltedStrand - The valley.jpg

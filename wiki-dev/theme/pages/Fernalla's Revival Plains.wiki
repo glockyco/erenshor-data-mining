@@ -27,7 +27,7 @@ __NOTOC__
 [[A Hermit]] lives between two mountains in the south, in a strangely big house. The highwaymen have stolen his toolbox. Say {{Keyword|they}} to him to get the quest. This is also the first step toward the [[Raid Unlocking Walkthrough|raids]].
 {{Said|1=I saw it, it's true, and I wrote it down, and now they took it, and I NEED IT!|2=[[A Hermit]]}}}}
 <h2 id="Willow">The great willow</h2>
-{{Lead|image=Erenshor FernallaField - The great willow.jpg|alt=The trunk of a giant tree with a green light in front of it|text=
+{{Lead|image=Erenshor FernallaField - The whole willow.jpg|alt=A giant willow between stone pillars, with smoke rising in the distance|text=
 Fernalla is said to be buried under this tree. [[Vaeia Sevust]], near the entrance from Faerie's Brake, asks you to treat it with respect. At the [[Spirit of the Willow]], you can reset your [[Proficiencies|proficiencies]] and those of your SimPlayers for free.
 
 The dungeon [[Blooming Sepulcher]] is under the roots.
@@ -55,7 +55,7 @@ The people of this village have split off from [[Port Azure]] and live off the l
 [[Gruhglor]], a level 17 stone golem, is on a plateau on the way to Rottenfoot.
 {{Said|1=It's not advised to adventure to the north. Go at your own risk, but just stay out of the ruins.|2=[[Azure Guard]]}}}}
 <h2 id="Brazier">The brazier in the west</h2>
-{{Lead|image=Erenshor FernallaField - The ritual brazier.jpg|alt=A metal brazier on a stone floor|text=
+{{Lead|image=Erenshor FernallaField - The brazier and the portal.jpg|alt=A metal brazier with benches around it in front of a stone arch|text=
 In a small cave in the west, a [[Ceremonial Brazier|brazier]] stands in front of a [[Mysterious Portal]]. [[The Revival Plains Ritual]] opens it.}}
 <h2 id="Quests">Quests</h2>
 * [[Find The Watcher]]: Vaeia Sevust near the entrance from Faerie's Brake sends you to [[Willowwatch Ridge]].
