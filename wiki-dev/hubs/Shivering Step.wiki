@@ -3,37 +3,70 @@ __NOTOC__
 <div class="zone-photos">
 {{Zone overview
 |scene=ShiveringStep
-|alt=An autumn path winds past trees in the red light of the island
-|summary=At Halloween, the road from the docks on '''Shivering Step''' looks familiar to anyone who's been to [[Stowaway's Step]]. By the light of [[Kio the Light Keeper|Kio's]] lighthouse, the [[Gatekeeper]] can't tell whether the gate is keeping things out or keeping him in.
-|context=The [[Crypt Keeper]] carries the {{ItemLink|Shivering Key (Halloween Event)|text=Shivering Key}}. Use it on the mausoleum door on Stowaway's Step.
-|inhabitants=yes
+|alt=Stone docks with an angel statue and a lighthouse in a red sea
+|summary='''Shivering Step''' is a dream version of [[Stowaway's Step]] under a red sky.
+|context=The village is gone. The [[Founder]] says that the island exists only in the imagination of those who are left. Six guardians watch over it, and they don't like change.
+|quote=Just a figment of our imaginations. Funny though, how we all share it.
+|speaker=[[Founder]]
 |map=Island map
-|section=Island phases
-|quote=The nightmares are too much. It's the light. Kio keeps it that way.
-|speaker=[[Crankles]]
+|inhabitants=yes
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|ShiveringStep}}
-<p>The map shows all three [[#Island_phases|phases]] together. Each tomb entrance leads to a different version of [[Shivering Tomb]], where you can find [[Dream]].</p>
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters">
-{{Zone encounter|scene=ShiveringStep|id=Mephallo|name=Mephallo|key=character:phantasmal demon|image=Erenshor ShiveringStep - Mephallo.jpg|alt=A horned figure above the blue bridge|text=[[Jack]] says Mephallo hides in the sky. From the [[Bridgekeeper]], look for the illusory bridge.}}
-{{Zone encounter|scene=ShiveringStep|id=Ghost_of_Plaxitheris|name=Ghost of Plaxitheris|key=character:ghost of plaxitheris|image=Erenshor ShiveringStep - Ghost of Plaxitheris.jpg|alt=The glowing ghost on the clifftop|text=After [[Find The Hider]], the beast haunts the same cliffs where [[Plaxitheris]] lives on [[Stowaway's Step]].}}
-{{Zone encounter|scene=ShiveringStep|id=Fearantula|name=Fearantula|key=character:fearantula|image=Erenshor ShiveringStep - Fearantula.jpg|alt=Silhouette of the eight-legged Fearantula seen from above|text=After [[Warming the Isle]], climb the hill where Wickliff would stand. Fearantula carries the {{ItemLink|Blue Burnstone}}.}}
-{{Zone encounter|scene=ShiveringStep|id=Nightmare|name=Nightmare|key=character:nightmare|image=Erenshor ShiveringStep - Nightmare.jpg|alt=Nightmare among the stone pillars of the ruins|text=After [[Warming the Isle]], Nightmare steps out of the shadows among the pillars where you met the [[Harbinger]].}}
-{{Zone encounter|scene=ShiveringStep|id=Kio|name=Kio the Darkbringer|key=character:endkio|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=After [[Changing the Lighthouse]], Kio appears outside the tomb. Keep him out of the lighthouse beam or it will heal him.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>Come in your early 20s. At first, you only meet Shadows of Sleep (level 19). After [[Kio the Light Keeper|Kio]] gives you a lamp, the island goes dark and Shivermen (level 19) appear around you as you walk. After [[Warming the Isle]], enemies of level 21 to 24 spawn as well.</p>
+<p>Put the lamp into a cosmetic slot, or you won't see much.</p>
+<p>To get here, kill the level 18 [[Crypt Keeper]] in the eastern forest of Stowaway's Step. He drops the {{ItemLink|Shivering Key (Halloween Event)|text=key}} to the mausoleum behind him. There is no [[Death#Wishing wells|wishing well]] here. The nearest one is in Wickliff on Stowaway's Step.</p>
+<p>The quests on the island are riddles. If you get stuck, the [[Shivering Step Walkthrough]] has all solutions.</p>
+{{Said|1=The nightmares are too much. It's the light. Kio keeps it that way.|2=[[Crankles]]}}
 </div>
 </div>
+<h2 id="Keepers">The four keepers</h2>
+{{Lead|image=Erenshor ShiveringStep - The gate.jpg|alt=The Gatekeeper in front of a closed wooden gate|text=
+Four strange spirits look after the island: the [[Curator]] by the graves, the [[Gatekeeper]] at the gate to the docks, the [[Harbinger]] in the ruins by the sea and the [[Bridgekeeper]] on the terrace with the big statue. Talk to all four to start [[The Shivering Torch]]. They disappear when the island goes dark, so listen to them first.
+{{Said|1=It keeps things out. It keeps things in. Hard to tell which side we're on in this light.|2=[[Gatekeeper]]}}}}
+<h2 id="Lighthouse">Kio's lighthouse</h2>
+{{Lead|image=Erenshor ShiveringStep - The lighthouse tower.jpg|alt=A stone lighthouse above orange grass and a red sea|text=
+The red light comes from here. [[Kio the Light Keeper|Kio]] stands in front of the locked door and seems happy to see you. After you've met the keepers, he gives you a {{ItemLink|Shivering Belt Lamp|text=lamp}} against the dark.
+{{Said|1=Like the book thrown to the sea, you surface!|2=[[Kio the Light Keeper]]}}}}
+<h2 id="Docks">The docks</h2>
+{{Lead|image=Erenshor ShiveringStep - The docks.jpg|alt=Stone buildings and an angel statue above the red sea|text=
+[[Jack]], [[Sockets]], [[Rumors]], [[Cackles]] and [[Crankles]] sit by the water. They tell you about the guardians and about their dreams, so listen to them before you explore. The [[Enterprising Spirit]] nearby sells the {{ItemLink|Eternal Ice}} that you need for Warming the Isle.
+{{Said|1=Don't fret. Fishing always clears the mind.|2=[[Sockets]]}}}}
+<h2 id="Mephallo">The bridge in the sky</h2>
+{{Lead|image=Erenshor ShiveringStep - The stone demon.jpg|alt=A huge winged stone demon on a terrace above a red sea|text=
+The Bridgekeeper is proud of a bridge that you can't see. Jack says that [[Mephallo]] hides up there, and that you need help to see him. [[Seeing the Truth]] is the quest for it.
+{{Said|1=The bridge is wonderful, but only if you can see it!|2=[[Bridgekeeper]]}}}}
+<h2 id="Ghost_of_Plaxitheris"><span id="Fearantula"></span>The cliffs and the hill</h2>
+{{Lead|image=Erenshor ShiveringStep - The hills.jpg|alt=Bare trees and orange grass on a dark hill|text=
+The [[Ghost of Plaxitheris]] is on the same cliffs where you fought [[Plaxitheris]] as a new character. He appears after [[Find The Hider]]. [[Fearantula]] spawns on the hill where Wickliff should be, but only after [[Warming the Isle]].}}
+<h2 id="Nightmare">The ruins by the sea</h2>
+{{Lead|image=Erenshor ShiveringStep - Nightmare.jpg|alt=Nightmare among the stone pillars of the ruins|text=
+On Stowaway's Step, [[Aragath Swellsteer]] is in these ruins at night. Here, the Harbinger promises you that the scourge will come. After Warming the Isle, [[Nightmare]] stands in his place.
+{{Said|1=He can make you cold... like us.|2=[[Harbinger]]}}}}
+<h2 id="Kio"><span id="Tomb"></span>The tomb</h2>
+{{Lead|image=Erenshor ShiveringStep - Kio the Darkbringer.jpg|alt=Kio in white beneath the blue beam|text=
+When you [[Changing the Lighthouse|change the light]], Kio leaves the lighthouse and waits between the graves as [[Kio the Darkbringer]]. The beam of the lighthouse heals him to full health each time it touches him. After about 30,000 health in total, the light goes out and he attacks faster.
+A fallen angel blocks the way into the [[Shivering Tomb]] behind him. The second entrance is an underwater cave on the west coast, below [[Skelunker]]. [[Dream]], one of the six guardians, is in there. The two parts of the tomb aren't connected.
+{{Said|1=I see a beast, ancient and foggy, mouth full of fangs.|2=[[Rumors]], about Dream}}}}
+<h2 id="Quests">Quests</h2>
+* [[Meet Shivering Step]], [[The Shivering Torch]], [[Find The Hider]], [[Warming the Isle]], [[Changing the Lighthouse]] and [[Stand, Angel!]]: The story of the island, in this order.
+* [[Seeing the Truth]]: Fish in the sea around the island.
+* [[Shivering Step (Quest)|Shivering Step]]: The [[Founder]] in the locked dockhouse wants the light from the tomb.
+* [[Delivering the Light]]: You can also give a light from the tomb to Kio on Stowaway's Step. For both quests, you need two.
+{{Quest areas|article=section}}
 <h2 id="Island_phases">Island phases</h2>
+<div class="mw-collapsible mw-collapsed">Spoiler: maps with the solutions
+<div class="mw-collapsible-content">
 <div class="zg-quests zg-phases">
-<div>[[File:Shivering Step Phase 1.png|480px|alt=Annotated map of the island on arrival]]'''On arrival'''<p>Use this map until [[Kio the Light Keeper]] gives you the {{ItemLink|Shivering Torch}}.</p></div>
-<div>[[File:Shivering Step Phase 2.png|480px|alt=Annotated map after receiving the Shivering Torch]]'''With the torch'''<p>Light the [[Warming Flame]] and use the {{ItemLink|Blue Burnstone}} at the lighthouse.</p></div>
-<div>[[File:Shivering Step Phase 3.png|480px|alt=Annotated map after the lighthouse turns blue]]'''Blue lighthouse'''<p>Use this map once the flame has turned blue.</p></div>
+<div>[[File:Shivering Step Phase 1.png|480px|alt=Annotated map of the island on arrival]]'''On arrival'''<p>Use this map until [[Kio the Light Keeper]] gives you the {{ItemLink|Shivering Belt Lamp}}.</p></div>
+<div>[[File:Shivering Step Phase 2.png|480px|alt=Annotated map after receiving the lamp]]'''With the lamp'''<p>Find [[The Hider]] and light the [[Warming Flame]].</p></div>
+<div>[[File:Shivering Step Phase 3.png|480px|alt=Annotated map after Warming the Isle]]'''After Warming the Isle'''<p>Use this map to change the light of the lighthouse and to open the tomb.</p></div>
 </div>
+</div></div>
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>People to talk to</h3>
 <div class="zg-residents">
@@ -55,18 +88,15 @@ __NOTOC__
 <h3>Island encounters</h3>
 <div class="zg-residents">
 {{Zone inhabitant|The Hider}}
-{{Zone inhabitant|Shadow of Sleep}}
-{{Zone inhabitant|Shiverman}}
+{{Zone inhabitant|Shadow of Sleep|Level 19}}
+{{Zone inhabitant|Shiverman|Level 19}}
 </div>
 <h3>After Warming the Isle</h3>
 <div class="zg-residents">
-{{Zone inhabitant|Daggerlegs}}
-{{Zone inhabitant|Fright}}
-{{Zone inhabitant|Gasper}}
+{{Zone inhabitant|Daggerlegs|Level 21}}
+{{Zone inhabitant|Fright|Level 22}}
+{{Zone inhabitant|Gasper|Level 21}}
 </div>
-<h2 id="Quests">Quests</h2>
-The [[Curator]] would trim the grass if someone weren't hiding in it. That's your first clue for [[Find The Hider]]. For [[Stand, Angel!]], look for [[#Kio|Kio the Darkbringer]]. The [[Shivering Step Walkthrough|full walkthrough]] gives away the solutions to the island's puzzles.
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=ShiveringStep}}
 [[Category:Shivering Step]]

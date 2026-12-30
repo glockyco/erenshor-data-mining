@@ -98,7 +98,13 @@ BOSS_STOPS = {
         "character:soldier of sivakaya",
     },
     "Brake": {"character:bassalt valanno", "character:grizzlepaw", "character:tinkles"},
-    "ShiveringStep": {"#Mephallo", "#Ghost_of_Plaxitheris", "#Fearantula", "#Nightmare", "#Kio"},
+    "ShiveringStep": {
+        "character:endkio",
+        "character:fearantula",
+        "character:ghost of plaxitheris",
+        "character:nightmare",
+        "character:phantasmal demon",
+    },
     "VitheosEnd": {
         "character:balaste the cursed",
         "character:crypt guardian",
@@ -110,7 +116,14 @@ BOSS_STOPS = {
         "character:remains of vitheo",
         "character:the abomination:vitheosend:286.50:0.57:175.67",
     },
-    "PlaneOfFernalla": {"#Xjeris", "#Fernalla", "#Jinx", "#Arbor", "#Sprinkles", "#Fernallan_High_Priest"},
+    "PlaneOfFernalla": {
+        "character:arbor",
+        "character:fernallan high priest",
+        "character:goddess fernalla",
+        "character:jeris",
+        "character:jinx2",
+        "character:sprinkles",
+    },
     "Bonepits": {"character:an apparation of sivakaya", "character:skeleton captain", "character:zashlyn bloodbane"},
     "Stowaway": {"character:plaxitheris", "character:vevillo polter"},
     "Tutorial": {
@@ -120,7 +133,7 @@ BOSS_STOPS = {
         "character:woe",
     },
     "Hidden": {"character:gort", "character:priel lieutenant", "character:priel lieutenant 1"},
-    "Glowmere": {"#Oracle", "#Shipwright", "#Bilgerat", "#Ghostly_Captain"},
+    "Glowmere": {"character:bilgerat", "character:ghostly captain", "character:ghostly oracle", "character:martin"},
     "Vitheo": {"character:lost sea giant king", "character:old bracky", "character:sagan ilth"},
     "Willowwatch": {
         "character:autmis the lost",
@@ -249,14 +262,18 @@ POINTS = {
         ("Vitheo's Watch", "zoneline:brake:vitheo:771.00:80.00:70.70", "Vitheo's Watch", ""),
     ],
     "ShiveringStep": [
+        ("Kio's lighthouse", "character:kio the lightkeeper:shiveringstep:799.34:20.07:585.85", "#Lighthouse", ""),
+        ("The docks", "character:crackles:shiveringstep:723.17:21.11:490.96", "#Docks", ""),
+        ("Gatekeeper", "character:gatekeeper:shiveringstep:672.15:29.53:421.14", "#Keepers", ""),
+        ("Bridgekeeper", "character:watchman:shiveringstep:508.96:68.49:659.72", "#Keepers", ""),
         ("Mephallo", "character:phantasmal demon", "#Mephallo", ""),
         ("Ghost of Plaxitheris", "character:ghost of plaxitheris", "#Ghost_of_Plaxitheris", ""),
-        ("Fearantula", "character:fearantula", "#Fearantula", "left"),
+        ("Fearantula", "character:fearantula", "#Ghost_of_Plaxitheris", ""),
         ("Nightmare", "character:nightmare", "#Nightmare", ""),
-        ("Kio the Darkbringer", "character:endkio", "#Kio", "right"),
+        ("Kio the Darkbringer", "character:endkio", "#Kio", "up"),
         ("Stowaway's Step", "zoneline:shiveringstep:stowaway:592.45:37.22:671.89", "Stowaway's Step", ""),
         ("Shivering Tomb", "zoneline:shiveringstep:shiveringtomb:431.94:-5.02:286.87", "Shivering Tomb", ""),
-        ("Shivering Tomb", "zoneline:shiveringstep:shiveringtomb2:809.72:19.36:645.26", "Shivering Tomb", "left"),
+        ("Shivering Tomb", "zoneline:shiveringstep:shiveringtomb2:809.72:19.36:645.26", "Shivering Tomb", "right"),
     ],
     "VitheosEnd": [
         ("The Crypt Guardian", "character:crypt guardian", "#Entry_hall", ""),
@@ -278,7 +295,7 @@ POINTS = {
         ),
     ],
     "PlaneOfFernalla": [
-        ("Arbor", "character:arbor", "#Arbor", "left"),
+        ("Arbor", "character:arbor", "#Arbor", ""),
         ("Jinx", "character:jinx2", "#Jinx", ""),
         ("Fernallan High Priest", "character:fernallan high priest", "#Fernallan_High_Priest", ""),
         ("Sprinkles", "character:sprinkles", "#Sprinkles", ""),
@@ -618,9 +635,9 @@ POINTS = {
     ],
     "Glowmere": [
         ("Ghostly Oracle", "character:ghostly oracle", "#Oracle", ""),
-        ("Martin the Shipwright", "character:martin", "#Shipwright", ""),
         ("Bilgerat's Remains", "character:bilgerat", "#Bilgerat", ""),
-        ("Ghostly Captain patrol", "character:ghostly captain", "#Ghostly_Captain", ""),
+        ("Martin the Shipwright", "character:martin", "#Shipwright", ""),
+        ("Ghostly Captain", "character:ghostly captain", "#Ghostly_Captain", ""),
         ("Soluna's Landing", "zoneline:glowmere:soluna:425.70:119.20:1325.20", "Soluna's Landing", ""),
         (
             "Malaroth's Nesting Grounds",

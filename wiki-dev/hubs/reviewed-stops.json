@@ -1019,11 +1019,11 @@
   "Glowmere": {
     "cover": "Erenshor Glowmere - Pirate harbor.jpg",
     "pictures": [
-      "Erenshor Glowmere - Approach to Ghostly Oracle.jpg",
-      "Erenshor Glowmere - Approach to Martin the Shipwright.jpg",
-      "Erenshor Glowmere - Bilgerat among the flowers.jpg",
-      "Erenshor Glowmere - Walled camp.jpg",
-      "Erenshor Glowmere - Ghost ship.jpg"
+      "Erenshor Glowmere - The oracle in the garden.jpg",
+      "Erenshor Glowmere - The graveyard.jpg",
+      "Erenshor Glowmere - The shipyard.jpg",
+      "Erenshor Glowmere - The town.jpg",
+      "Erenshor Glowmere - The parlor.jpg"
     ],
     "stops": {
       "character:bilgerat": {
@@ -1521,9 +1521,9 @@
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
     "pictures": [
-      "Erenshor PlaneOfFernalla - Arbor.jpg",
+      "Erenshor PlaneOfFernalla - The river.jpg",
       "Erenshor PlaneOfFernalla - Jinx.jpg",
-      "Erenshor PlaneOfFernalla - Fernallan High Priest.jpg",
+      "Erenshor PlaneOfFernalla - The fountain.jpg",
       "Erenshor PlaneOfFernalla - Sprinkles.jpg",
       "Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg",
       "Erenshor PlaneOfFernalla - Fernalla.jpg"
@@ -1925,11 +1925,13 @@
     }
   },
   "ShiveringStep": {
-    "cover": "Erenshor ShiveringStep - Autumn hills.jpg",
+    "cover": "Erenshor ShiveringStep - The red sea.jpg",
     "pictures": [
-      "Erenshor ShiveringStep - Mephallo.jpg",
-      "Erenshor ShiveringStep - Ghost of Plaxitheris.jpg",
-      "Erenshor ShiveringStep - Fearantula.jpg",
+      "Erenshor ShiveringStep - The gate.jpg",
+      "Erenshor ShiveringStep - The lighthouse tower.jpg",
+      "Erenshor ShiveringStep - The docks.jpg",
+      "Erenshor ShiveringStep - The stone demon.jpg",
+      "Erenshor ShiveringStep - The hills.jpg",
       "Erenshor ShiveringStep - Nightmare.jpg",
       "Erenshor ShiveringStep - Kio the Darkbringer.jpg",
       "Shivering Step Phase 1.png",
@@ -1937,6 +1939,17 @@
       "Shivering Step Phase 3.png"
     ],
     "stops": {
+      "character:crackles:shiveringstep:723.17:21.11:490.96": {
+        "placements": [
+          {
+            "height": 21.108495712280273
+          }
+        ],
+        "position": [
+          723.16,
+          490.96
+        ]
+      },
       "character:endkio": {
         "placements": [
           {
@@ -1961,6 +1974,17 @@
           450.58
         ]
       },
+      "character:gatekeeper:shiveringstep:672.15:29.53:421.14": {
+        "placements": [
+          {
+            "height": 29.528295516967773
+          }
+        ],
+        "position": [
+          672.15,
+          421.14
+        ]
+      },
       "character:ghost of plaxitheris": {
         "placements": [
           {
@@ -1971,6 +1995,17 @@
         "position": [
           318.96,
           582.37
+        ]
+      },
+      "character:kio the lightkeeper:shiveringstep:799.34:20.07:585.85": {
+        "placements": [
+          {
+            "height": 20.06956672668457
+          }
+        ],
+        "position": [
+          799.34,
+          585.85
         ]
       },
       "character:nightmare": {
@@ -1994,6 +2029,17 @@
         "position": [
           508.94,
           997.42
+        ]
+      },
+      "character:watchman:shiveringstep:508.96:68.49:659.72": {
+        "placements": [
+          {
+            "height": 68.49441528320312
+          }
+        ],
+        "position": [
+          508.96,
+          659.72
         ]
       },
       "zoneline:shiveringstep:shiveringtomb2:809.72:19.36:645.26": {

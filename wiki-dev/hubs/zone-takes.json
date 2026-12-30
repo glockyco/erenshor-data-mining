@@ -4069,5 +4069,395 @@
       1757,
       1080
     ]
+  },
+  "Erenshor Glowmere - The oracle in the garden.jpg": {
+    "scene": "Glowmere",
+    "landing": [
+      748.5042724609375,
+      95.05089569091797,
+      1224.2158203125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Oracle 4",
+      "origin": [
+        670.0,
+        98.5,
+        1178.0
+      ],
+      "target": [
+        680.0,
+        96.5,
+        1178.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "fe5895431c45f3d1e22294903cf5793f0f7597ee0d700bbc7cc4a817ae94724e"
+  },
+  "Erenshor Glowmere - The shipyard.jpg": {
+    "scene": "Glowmere",
+    "landing": [
+      202.35044860839844,
+      85.052734375,
+      832.9525146484375
+    ],
+    "sun": true,
+    "view": {
+      "label": "Martin 6",
+      "origin": [
+        198.0,
+        88.5,
+        818.0
+      ],
+      "target": [
+        198.0,
+        86.5,
+        828.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "6d1903db76fbdef70787be0fa55e93deae59e8f7e619e12007ef07dc93129390"
+  },
+  "Erenshor Glowmere - The town.jpg": {
+    "scene": "Glowmere",
+    "landing": [
+      387.21197509765625,
+      70.05550384521484,
+      780.3143920898438
+    ],
+    "sun": true,
+    "view": {
+      "label": "Town 1.5",
+      "origin": [
+        442.09517756015987,
+        135.0,
+        861.6267485762415
+      ],
+      "target": [
+        400.0,
+        90.0,
+        760.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "f567a9dd8af9ff58f417f6d7a3e6726a369eceaec8fdd61b1c8ec463efab0a37"
+  },
+  "Erenshor Glowmere - The parlor.jpg": {
+    "scene": "Glowmere",
+    "landing": [
+      180.82608032226562,
+      85.05274963378906,
+      552.4965209960938
+    ],
+    "sun": true,
+    "view": {
+      "label": "Parlor 3.5",
+      "origin": [
+        103.38060233744356,
+        72.4,
+        563.9134171618255
+      ],
+      "target": [
+        108.0,
+        71.0,
+        562.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "504f207863fd7edb5f38f5b5da4103243174273bef36e16c3b047a71081e6889"
+  },
+  "Erenshor Glowmere - The graveyard.jpg": {
+    "scene": "Glowmere",
+    "landing": [
+      1189.6932373046875,
+      95.71570587158203,
+      1295.656005859375
+    ],
+    "sun": true,
+    "view": {
+      "label": "Bilge 5",
+      "origin": [
+        1196.221825406948,
+        100.0,
+        1288.221825406948
+      ],
+      "target": [
+        1204.0,
+        97.5,
+        1296.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "817d8b6c62facdaf6d38c331a9964815e18a605063108048ede272ab49c39bb9",
+    "brighten": 0.9,
+    "crop": [
+      800,
+      60,
+      1900,
+      679
+    ]
+  },
+  "Erenshor ShiveringStep - The gate.jpg": {
+    "scene": "ShiveringStep",
+    "landing": [
+      701.3630981445312,
+      24.778297424316406,
+      439.9693298339844
+    ],
+    "sun": false,
+    "view": {
+      "label": "Gate 4.6",
+      "origin": [
+        662.198928233928,
+        33.0,
+        416.006104502865
+      ],
+      "target": [
+        672.0,
+        32.5,
+        421.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "0d7869e11a4a58e47a96b6fde9934d20afc6273e67155a5cf0383d8dbef652bd",
+    "brighten": 0.6
+  },
+  "Erenshor ShiveringStep - The lighthouse tower.jpg": {
+    "scene": "ShiveringStep",
+    "landing": [
+      781.3699951171875,
+      34.51750946044922,
+      653.280029296875
+    ],
+    "sun": false,
+    "view": {
+      "label": "Light 6",
+      "origin": [
+        804.0,
+        40.0,
+        532.0
+      ],
+      "target": [
+        804.0,
+        38.0,
+        592.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "177bd2c4ef93c0ab41ad6017812afa11a4efdca72b01b9a8282ee4bb7de35db5",
+    "brighten": 0.6
+  },
+  "Erenshor ShiveringStep - The docks.jpg": {
+    "scene": "ShiveringStep",
+    "landing": [
+      725.219970703125,
+      21.108495712280273,
+      463.010009765625
+    ],
+    "sun": false,
+    "view": {
+      "label": "Dock 7",
+      "origin": [
+        744.9705627484772,
+        29.0,
+        453.02943725152284
+      ],
+      "target": [
+        728.0,
+        25.0,
+        470.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "029463cf86f5d02055541dac03ce3473828a076b91f4c21bcb3b0cb30c219d9b",
+    "brighten": 0.6
+  },
+  "Erenshor ShiveringStep - The hills.jpg": {
+    "scene": "ShiveringStep",
+    "landing": [
+      552.0988159179688,
+      66.96306610107422,
+      528.2178955078125
+    ],
+    "sun": false,
+    "view": {
+      "label": "Hills 1.6",
+      "origin": [
+        553.9057647468726,
+        78.0,
+        542.7975432332819
+      ],
+      "target": [
+        540.0,
+        66.0,
+        500.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "6969a3f35f1e67c3e85af9cdd72dc17d6b71568d448c77c9256a2db70da43580",
+    "brighten": 0.65
+  },
+  "Erenshor ShiveringStep - The stone demon.jpg": {
+    "scene": "ShiveringStep",
+    "landing": [
+      508.9568176269531,
+      68.49441528320312,
+      659.7152099609375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Garg 6",
+      "origin": [
+        507.0,
+        78.0,
+        616.0
+      ],
+      "target": [
+        507.0,
+        88.0,
+        678.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "f9bfbdafed9bb463373cdf0d1ef36c1968f1cb9edf303be54570c2ecc315a8fd",
+    "brighten": 0.55
+  },
+  "Erenshor ShiveringStep - The red sea.jpg": {
+    "scene": "ShiveringStep",
+    "landing": [
+      725.219970703125,
+      21.108495712280273,
+      463.010009765625
+    ],
+    "sun": false,
+    "view": {
+      "label": "Dock 6",
+      "origin": [
+        728.0,
+        29.0,
+        446.0
+      ],
+      "target": [
+        728.0,
+        25.0,
+        470.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "3cc38776fb8f3a5176c0a5bb715851823b4058cf0df8f21aefe03c3480e3a911",
+    "brighten": 0.6
+  },
+  "Erenshor PlaneOfFernalla - The river.jpg": {
+    "scene": "PlaneOfFernalla",
+    "landing": [
+      170.99623107910156,
+      24.697837829589844,
+      383.4193420410156
+    ],
+    "sun": true,
+    "view": {
+      "label": "Bridge 4.6",
+      "origin": [
+        159.70577817759548,
+        34.0,
+        297.5643230088554
+      ],
+      "target": [
+        190.0,
+        24.0,
+        313.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "f0845000481ce37a94ffa3518f41d5abc2c448746d09dbaee2908d517ff4526f"
+  },
+  "Erenshor PlaneOfFernalla - The fountain.jpg": {
+    "scene": "PlaneOfFernalla",
+    "landing": [
+      356.3999938964844,
+      31.440017700195312,
+      1279.5
+    ],
+    "sun": true,
+    "view": {
+      "label": "Pool 7",
+      "origin": [
+        455.49747468305833,
+        64.0,
+        1281.5025253169417
+      ],
+      "target": [
+        406.0,
+        46.0,
+        1331.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "e7cb514f5c030929e314b35507edb24c1d849b91cea201c3ea710c5c3c5621b7"
   }
 }

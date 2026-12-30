@@ -4,47 +4,72 @@ __NOTOC__
 {{Zone overview
 |scene=PlaneOfFernalla
 |alt=The great willow rising above the plane
-|summary=Two willows figure in [[Charlotte Darmask]]'s account of [[Fernalla, Goddess of Nature|Fernalla]]. Beneath the great tree in [[Fernalla's Revival Plains]], she says, lies the goddess's mortal body. In the '''Plane of the Willow''', Fernalla rules from the branches of another.
-|context=Charlotte says Fernalla's followers built a gate for her in the plains. Adventurers enter through [[Reliquary Hall]] with a {{ItemLink|Rune of The Willow}}. The [[Raid Unlocking Walkthrough|raid unlocking walkthrough]] explains how to reach the portal.
-|inhabitants=yes
+|summary=The '''Plane of the Willow''' is the home of the goddess [[Fernalla, Goddess of Nature|Fernalla]]. It's one of the four planes where you [[Raids|raid]].
+|context=When Fernalla died in the [[History of Erenshor#The War of the Gods|war of the gods]], she became a goddess and walked through a [[Fernalla's Revival Plains#Gate|gate]] into this plane. She rules it from the top of a giant willow.
+|quote=She passed through to rule from atop the Great Willow where she can see all and know everything.
+|speaker=[[Charlotte Darmask]]
 |map=Raid map
+|inhabitants=yes
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|PlaneOfFernalla}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters">
-{{Zone encounter|scene=PlaneOfFernalla|id=Arbor|name=Arbor|key=character:arbor|image=Erenshor PlaneOfFernalla - Arbor.jpg|alt=Arbor advancing across the grass|text=Arbor can drop the {{ItemLink|Treant Eye Shield}}.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Jinx|name=Jinx|key=character:jinx2|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=Jinx beside a guard under the autumn canopy|text="You cannot pass," Jinx warns. The path continues south from [[#Arbor|Arbor]] toward the great tree.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Fernallan_High_Priest|name=Fernallan High Priest|key=character:fernallan high priest|image=Erenshor PlaneOfFernalla - Fernallan High Priest.jpg|alt=The priest on a round stone platform|text=The priest stands south of [[#Jinx|Jinx]], near the circular pool.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Sprinkles|name=Sprinkles|key=character:sprinkles|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on the paving beneath violet trees|text=Sprinkles is among the roots west of the [[#Fernallan_High_Priest|priest]].}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Xjeris|name=Xjeris|key=character:jeris|image=Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg|alt=Xjeris facing the viewer with both pincers extended and its tail raised beside blue mushrooms|text=Look for the tall blue mushrooms in the northwest. Xjeris can drop an {{ItemLink|Ethereal Shell}}.}}
-{{Zone encounter|scene=PlaneOfFernalla|id=Fernalla|name=Fernalla, Goddess of Nature|key=character:goddess fernalla|image=Erenshor PlaneOfFernalla - Fernalla.jpg|alt=Fernalla beneath blossoms in the canopy|text=Fernalla's drops include {{ItemLink|Fernalla's Paintbrush}} and a {{ItemLink|Platinum Statue: Fernalla}}.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>You [[Raids|raid]] with 14 SimPlayers from your [[Guild|guild]], in three parties of five. Your own party should be level 35. For the others, level 30 to 34 is enough at first. The enemies are level 40 to 42, and Fernalla is level 43.</p>
+<p>Put a {{ItemLink|Rune of The Willow}} into the portal in your [[Reliquary Hall]] to get in. The [[Raid Unlocking Walkthrough]] explains how to make one. You arrive in the northeast, near Arbor. There is no [[Death#Wishing wells|wishing well]] in the plane. If your whole raid dies, you respawn in the Reliquary Hall.</p>
+<p>Most of the gear here is for [[Druid|Druids]] and [[Bard|Bards]]. For the fights, see the page of each boss.</p>
+
 </div>
 </div>
+<h2 id="Arbor">The river</h2>
+{{Lead|image=Erenshor PlaneOfFernalla - The river.jpg|alt=A wooden bridge over a river between red reeds|text=
+You arrive in a bright meadow with a river, among wolves, bears and spiders. The treant [[Arbor]] stands on the other side of the bridge. He is a good first boss.}}
+<h2 id="Jinx">The autumn trees</h2>
+{{Lead|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=A blue figure and a guard in green under orange trees|text=
+South of Arbor, [[Jinx]] and a [[Fernallan Planar Guard]] block the path under the autumn trees. Jinx is much harder than Arbor and the High Priest. For a good order, see [[Raids#Boss order|Raids]].
+{{Said|1=You cannot pass|2=[[Jinx]]}}}}
+<h2 id="Fernallan_High_Priest">The fountain</h2>
+{{Lead|image=Erenshor PlaneOfFernalla - The fountain.jpg|alt=A large fountain in a round pool of water lilies|text=
+At the southern end of the path is a fountain in a round pool. The [[Fernallan High Priest]] stands in front of it. He can drop the {{ItemLink|Willowcutter}}.
+{{Said|1=It's kept to cut the great willow should it ever fall to evil.|2={{ItemLink|Willowcutter}}}}}}
+<h2 id="Sprinkles">The violet forest</h2>
+{{Lead|image=Erenshor PlaneOfFernalla - Sprinkles.jpg|alt=Sprinkles on a stone circle under violet trees|text=
+West of the fountain, the trees turn violet. [[Sprinkles]] is at a circle of stones in the middle of the forest, among faeries of the [[The Skyfolk|Skyfolk]].}}
+<h2 id="Xjeris">The blue mushrooms</h2>
+{{Lead|image=Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg|alt=Xjeris the scorpion in front of tall blue mushrooms|text=
+The scorpion [[Xjeris]] is among giant blue mushrooms in the northwest, far from the path to Fernalla. He is one of the hardest bosses before the gods.}}
+<h2 id="Fernalla">The top of the willow</h2>
+{{Lead|image=Erenshor PlaneOfFernalla - Fernalla.jpg|alt=Fernalla beneath blossoms in the canopy|text=
+The great willow is in the southwest. [[Fernalla, Goddess of Nature|Fernalla]] is at the top, under the blossoms.
+<div class="mw-collapsible mw-collapsed">Spoiler: what happens to Fernalla
+<div class="mw-collapsible-content">
+When you've won, the [[Spirit of Fernalla]] tells you that her mother [[Sivakaya]], or what is left of her, had put a curse on her, and that Sivakaya herself is a captive of [[Azynthi]]. Fernalla gives you half of a rune that leads to Sivakaya. Vitheo has the other half in [[Vitheo's Plane of Valor]].
+{{Said|1=You helped me put my guilt to rest and now you've freed me from this terrible curse!|2=[[Spirit of Fernalla]]}}
+</div></div>}}
+<h2 id="Quests">Quests</h2>
+* [[The Lost Soul Pt. 3]]: Fish here for one half of a {{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=strange artifact}}. The other half is in Vitheo's Plane of Valor.
+* [[Stop Sivakaya!]]: Starts after you've beaten Fernalla. Sivakaya's plane isn't in the game yet.
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>Guards and intruders</h3>
 <div class="zg-residents">
-{{Zone inhabitant|Fernallan High Guard}}
-{{Zone inhabitant|Fernallan Planar Guard}}
-{{Zone inhabitant|Azynthian Corruptor}}
+{{Zone inhabitant|Fernallan High Guard|Level 40}}
+{{Zone inhabitant|Fernallan Planar Guard|Level 42}}
+{{Zone inhabitant|Azynthian Corruptor|Level 42}}
 </div>
 <h3>Wildlife of the plane</h3>
 <div class="zg-residents">
-{{Zone inhabitant|Planar Cobra}}
-{{Zone inhabitant|Planar Crawler}}
-{{Zone inhabitant|Planar Faerie}}
-{{Zone inhabitant|Planar Fungus}}
-{{Zone inhabitant|Planar Grizzly}}
-{{Zone inhabitant|Planar Minotaur}}
-{{Zone inhabitant|Planar Wolf}}
+{{Zone inhabitant|Planar Cobra|Level 42}}
+{{Zone inhabitant|Planar Crawler|Level 40}}
+{{Zone inhabitant|Planar Faerie|Level 42}}
+{{Zone inhabitant|Planar Flora|Level 42}}
+{{Zone inhabitant|Planar Fungus|Level 42}}
+{{Zone inhabitant|Planar Grizzly|Level 40}}
+{{Zone inhabitant|Planar Minotaur|Level 42}}
+{{Zone inhabitant|Planar Wolf|Level 40}}
 </div>
-<h2 id="Quests">Quests</h2>
-In {{ItemLink|A Treasure Hunter's Journal|text=his journal}}, a treasure hunter wonders who would ever think to fish in the planes. For [[The Lost Soul Pt. 3]], cast a line here for {{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (fern)|text=one half of the artifact}}. The other half lies in the waters of [[Vitheo's Plane of Valor]].
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=PlaneOfFernalla}}
 [[Category:Plane of the Willow]]

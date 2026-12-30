@@ -12,7 +12,7 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 Verify every number in the code or the clean database, put the answer to the common question first, and carry out the merges in the [page plan](#page-plan) with each page. The lists of forges, ore, wells and fish come from [publish-game-lists](../../openspec/changes/publish-game-lists/proposal.md).
 
-1. Publish the drafts in `wiki-dev/theme/pages/`: *Auras*, *Ascension Skills*, *Server Admin Panel* and the merged pages in the page plan, together with their redirects. *Ascension Skills* goes first, because the class pages show its tables with `#lst`.
+1. Publish the merged pages in the [page plan](#page-plan) together with their redirects.
 2. Replace the old `thumb` picture frames that are left on the zone pages. They go with the new layout of each zone. On phones, the captions slide under the pictures.
 
 ### Answers that players still ask for on Discord
@@ -40,8 +40,10 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 15 zone pages still have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 26 zones have one. Three earlier pages have the new design but aren't walks yet: Glowmere Grotto, Shivering Step and Plane of the Willow. Turn them into walks before the 15 pages with the old layout, because new players open the first zones most. Blooming Sepulcher needs a brighter cover. `zone-takes.json` records the camera of each picture.
+- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 29 zones have one. Blooming Sepulcher needs a brighter cover. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
+- Leave very rare spawns out of the level range at the top of a zone page. *Shivering Step* says 5 to 25 because a Golden Spirit replaces a Shiverman once in 10,000 spawns. `build_zone_overview_rows` in `zones.py` ignores the chance.
+- Correct `AltSpawnChance` in `SpawnPointTriggerListener.cs` before the next export. It is in percent, so 1 in 10,000 is 0.01, not 0.0001.
 - Leave Bellwain Island alone. Fallen Braxonia, Brax's Plane of Elements and Ripper's Keep have text by other editors, so show them the change first.
 - Settle these facts on the way: six pages disagree with the game about being a dungeon, *Mysterious Portal* covers three scenes, and *Prison* is empty.
 
