@@ -5,8 +5,8 @@ __NOTOC__
 |community={{Community map|file=AbyssalLakeMap.jpg|title=Community map|detail=Drawn by Tane.|anchor=Dungeon_Map}}
 |scene=Abyssal
 |alt=A walking black and orange mushroom among glowing blue ones in a violet cavern
-|summary='''Abyssal Lake''' is a cave between [[Ripper's Keep]] and [[Silkengrass Meadowlands]].
-|context=[[The Children of Sivakaya|Sivakayans]] hold the north and the west of the cave. In the south, mushrooms have come to life.
+|summary='''Abyssal Lake''' is a large cave between [[Ripper's Keep]] and [[Silkengrass Meadowlands]]. [[The Children of Sivakaya|Sivakayans]] have their camps in the north and west, and the lake in the middle is full of living mushrooms.
+|context=The treasure hunter whose journal you collect for [[The Lost Soul]] wanted to come here too, but the pirates of [[Glowmere Grotto]] caught him first.
 |quote=It's crawling with Sivakayans. Beyond them, there is a lake crawling with living fungus.
 |speaker=[[Ta'Dah, Sorcerer of Ripper]]
 |map=Cave map
@@ -19,25 +19,30 @@ __NOTOC__
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
 <p>The enemies are level 27 and 28, and the bosses level 31 and 32. All bosses except the Abyssal Lord have a [[Respawns#Rare enemies|placeholder]] and aren't always up.</p>
-<p>Both entrances are always open. From Ripper's Keep, you arrive at the camps in the north. In Silkengrass Meadowlands, the entrance is behind the waterfall. It takes you to the southwest, where Sivakayans are close to the entrance.</p>
-<p>There is no [[Death#Wishing wells|wishing well]] here. The nearest ones are in Ripper's Keep and in Silkengrass Meadowlands.</p>
-
+<p>From Ripper's Keep, you arrive at the camps in the north. In Silkengrass Meadowlands, the entrance is behind the waterfall and takes you to the southwest. Sivakayans are close to both.</p>
+<p>The nearest [[Death#Wishing wells|wishing wells]] are in Ripper's Keep and in Silkengrass Meadowlands.</p>
+{{Said|1=Abyssal Lake would be good, maybe a bit hard.|2=[[Simulated Players|SimPlayers]] about where to go at level 26 to 29}}
 </div>
 </div>
 <h2 id="Awxa">The Darkwardens</h2>
 {{Lead|image=Erenshor Abyssal - Awxa's camp.jpg|alt=A tall figure in a dark robe and a red hood, with red tents behind|text=
-Two Darkwardens command the camps: [[Darkwarden Awxa]] in the northeast and [[Darkwarden Ealdred]] in the northwest. Awxa always drops the wick for the [[Recovering the Nighthollow Candle|Nighthollow Candle]]. Ealdred carries a journal in which he doubts his ally [[Eldoth Molorai]].
+[[Darkwarden Awxa]] commands the camp in the northeast and [[Darkwarden Ealdred]] the one in the northwest. They get their orders from [[Eldoth Molorai]], but Ealdred no longer trusts him. Eldoth gave them false information about Goodsoil, the burned village in [[Fernalla's Revival Plains]]. Ealdred believes that Eldoth uses their campaign against [[Port Azure]] for his own benefit.
+
+Awxa has the wick of the [[Recovering the Nighthollow Candle|Nighthollow Candle]], which was stolen from the [[The Agents of The Wisp|Wisp]] long ago.
 {{Said|1=Eldoth makes promises to reconnect us to our Goddess, yet never does he deliver.|2={{ItemLink|Ealdred's Journal}}}}}}
 <h2 id="Nippers"><span id="Ripples"></span><span id="Undertoes"></span>The nippers</h2>
 {{Lead|image=Erenshor Abyssal - The Nipper King.jpg|alt=Nippers in blue, yellow and green on a stone floor|text=
-Nippers spawn along the whole east side. Their bosses are [[Ripples]], [[Undertoes]] and the [[Nipper King]].}}
-<h2 id="Abyssal_Lord">The mushroom cavern</h2>
+The tunnels and the shore east of the lake are full of nippers, which look like lizards on two legs. [[Ripples]] and [[Undertoes]] each have a small side cave in the northeast, and the [[Nipper King]] is farther south.}}
+<h2 id="Abyssal_Lord">The lake and the mushrooms</h2>
 {{Lead|image=Erenshor Abyssal - The Abyssal Lord.jpg|alt=A walking black and orange mushroom among glowing blue ones|text=
-The [[Abyssal Lord]] is in the far south. Every 8 seconds, it releases one or two clouds of spores, which stay for 18 seconds. A cloud deals 750 damage every 3 seconds to everyone inside, so move out of it right away. [[Ta'Dah, Sorcerer of Ripper|Ta'Dah]] is looking for the {{ItemLink|Intact Fungal Cap|text=caps}} of the fungi. The Abyssal Fungus Protectors drop them most often, about 18% of the time.}}
+The [[Abyssal Fungus Warrior|mushrooms]] stand in the shallow water of the lake. [[Ta'Dah, Sorcerer of Ripper|Ta'Dah]] in Ripper's Keep wants three of their {{ItemLink|Intact Fungal Cap|text=caps}}, because Ta'Dah's own magic always blows them to bits.
+
+The [[Abyssal Lord]] is in the violet cavern south of the lake. Keep moving when you fight it, because its clouds of spores deal a lot of damage to anyone who stays inside.
+{{Said|1=I found a hidden fight in Abyssal behind the mushrooms the other day!|2=[[Simulated Players|SimPlayers]] in chat}}}}
 <h2 id="Quests">Quests</h2>
-* [[Recovering the Nighthollow Candle]]: Get the {{ItemLink|Nighthollow Wick}} from Awxa.
-* [[Ta'Dah's Shadows]]: Bring Ta'Dah in Ripper's Keep three caps.
-* [[Secure Port Azure]]: Bring [[Captain Kilkay|Kilkay]] in Port Azure Ealdred's Journal.
+* [[Recovering the Nighthollow Candle]]: Get the wick from Awxa.
+* [[Ta'Dah's Shadows]]: Bring Ta'Dah three caps.
+* [[Secure Port Azure]]: Show Ealdred's Journal to [[Captain Kilkay]] in Port Azure.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>The camps</h3>
@@ -47,13 +52,13 @@ The [[Abyssal Lord]] is in the far south. Every 8 seconds, it releases one or tw
 {{Zone inhabitant|Sivakayan Templar|Level 28}}
 {{Zone inhabitant|Sivakayan Faithbound|Level 28}}
 </div>
-<h3>The water</h3>
+<h3>The tunnels</h3>
 <div class="zg-residents">
 {{Zone inhabitant|Nipper Diremaw|Level 28}}
 {{Zone inhabitant|Nipper Whiptail|Level 28}}
 {{Zone inhabitant|Nipper Farseer|Level 28}}
 </div>
-<h3>The mushroom cavern</h3>
+<h3>The lake</h3>
 <div class="zg-residents">
 {{Zone inhabitant|Abyssal Fungus Warrior|Level 28}}
 {{Zone inhabitant|Abyssal Fungus Protector|Level 28}}

@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=ShiveringTomb2
 |alt=A giant in a dark robe between two torches in glowing mist
-|summary='''Shivering Tomb''' is the dream version of the [[Island Tomb]], below [[Shivering Step]]. It has two parts that aren't connected.
-|context=[[Kio the Light Keeper|Kio]] has hidden a light in the tomb, and the [[Founder]] wants to keep it away from him.
+|summary='''Shivering Tomb''' is the dream version of the [[Island Tomb]], below [[Shivering Step]]. One part is an underwater cave on the west coast, and the other is the tomb behind the graves near Kio's lighthouse.
+|context=[[Kio the Light Keeper|Kio]] has hidden his light in the tomb. The [[Founder]] wants you to bring it out, so that Kio never gets it back.
 |quote=Had a dream about a cave here... a bear made of dead dreams lived in it, and I was soaked... freezing.
 |speaker=[[Skelunker]]
 |map=Tomb map
@@ -17,33 +17,33 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The cave of the dream is always open. You get in under water on the west coast of Shivering Step. Only [[Dream]] (level 22) is in there.</p>
-<p>A fallen angel blocks the tomb behind the graves. To raise it, finish [[Changing the Lighthouse]], defeat [[Kio the Darkbringer]] and read the {{ItemLink|Awaken the Angel}} that he drops. The enemies in the tomb are level 21 to 25, and its boss is level 26.</p>
-<p>Both parts are dark. Put the {{ItemLink|Shivering Belt Lamp}} that Kio gives you on Shivering Step into a cosmetic slot. The nearest [[Death#Wishing wells|wishing well]] is in Wickliff on [[Stowaway's Step]].</p>
-
+<p>The enemies in the tomb are level 21 to 25, and the boss is level 26. Only [[Dream]], who is level 22, is in the cave. The two parts aren't connected.</p>
+<p>You can dive into the cave at any time ({{Interactive map link|zone=ShiveringTomb}}). The tomb is blocked by a fallen angel until you've defeated [[Kio the Darkbringer]] and read the {{ItemLink|Awaken the Angel|text=poem}} he drops.</p>
+<p>It's dark in both. Put the {{ItemLink|Shivering Belt Lamp}} into a cosmetic slot. The nearest [[Death#Wishing wells|wishing well]] is in Wickliff on [[Stowaway's Step]].</p>
+{{Said|1=About great bridges across the sky. About underwater caves, full of walking dreams.|2=[[Rumors]] about the nightmares on Shivering Step}}
 </div>
 </div>
 <h2 id="Dream">The cave of the dream</h2>
 {{Lead|image=Erenshor ShiveringTomb - The bear made of dreams.jpg|alt=A glowing blue bear in a dark cave|text=
-[[Dream]] is one of the six guardians of Shivering Step. It always drops the {{ItemLink|Ancient Fang}} that you need for [[Warming the Isle]]. So you have to come here long before you can open the other part of the tomb.}}
+[[Skelunker]] stands on the west coast of Shivering Step and looks for a cave he dreamed about. The cave is right below him, under water. The bear from his dream is [[Dream]], one of the six guardians of Shivering Step. You need its fang to [[Warming the Isle|warm the island]], long before you can get into the tomb.
+{{Said|1=Such a vivid dream, so I came to see. But there's nothing here. Funny though, I remember being so wet...|2=[[Skelunker]]}}}}
 <h2 id="Spiders">The linked spiders</h2>
 {{Lead|image=Erenshor ShiveringTomb2 - The linked spiders.jpg|alt=A spider on a glowing floor, tied to others by beams of light|text=
-At the western end of the entrance hall, you have to jump down a deep shaft. At the bottom, beams of light connect four [[Soul Linked Spider|Soul Linked Spiders]]. When you attack one, the other three add. After the first one dies, the others run at you and deal about five times the damage. One of the four always drops the key to the door of the inner tomb. An exit east of the spiders takes you back to Shivering Step.}}
+At the western end of the entrance hall, you jump down a deep shaft. Four [[Soul Linked Spider|Soul Linked Spiders]] are at the bottom, tied to each other by beams of light. They all attack together, and once the first one is dead, the others hit much harder. One of them has the key to the inner tomb. An exit beside the spiders takes you back to Shivering Step.}}
 <h2 id="Hall">The hall</h2>
 {{Lead|image=Erenshor ShiveringTomb2 - The hall of the dead.jpg|alt=A dark hall with pillars and torches around a bare tree|text=
-Ten [[Headless]] are in the hall behind the door. They are level 24 elites.}}
+The key opens the door south of the spiders. Behind it is a large hall full of [[Headless]], who are all elites.}}
 <h2 id="Shadow">The Warded Shadow</h2>
 {{Lead|image=Erenshor ShiveringTomb2 - The lights in the mist.jpg|alt=A giant with a red head and horns in the mist behind a low wall|text=
-The [[Warded Shadow]] is a giant. It is invulnerable until both [[Phantom's Ward|Phantom's Wards]] in the south are dead. Soon after you pull a ward, it calls four [[Undying Light|Undying Lights]] and is invulnerable too. Only one of the lights takes damage. Kill it, and you can hurt the ward until the next lights appear.
-The Warded Shadow always drops the {{ItemLink|Captured Light}}.
-{{Spoiler|What the light is|2=
-Kio took a shard of light from the lighthouse and used it to create Shivering Step, where he once had great power. You can give the light to the Founder or to Kio on [[Stowaway's Step]].
+The giant in the mist is the [[Warded Shadow]], who has Kio's light. You can't hurt him until both [[Phantom's Ward|Phantom's Wards]] in the south are dead. Each ward calls four [[Undying Light|Undying Lights]] and can't be hurt until you kill the right one. Only one of the four takes damage.
+{{Spoiler|What Kio's light is|2=
+The {{ItemLink|Captured Light}} is a shard from the lighthouse on [[Stowaway's Step]]. Kio used it to create Shivering Step, where he once had great power. You can bring it to the Founder, or to the Kio on Stowaway's Step, who doesn't remember any of this.
 }}
 {{Said|1=I must be sure that light never falls into Kio's hands again - neither this Kio nor the one you knew before.|2=[[Founder]]}}}}
 <h2 id="Quests">Quests</h2>
-* [[Warming the Isle]]: Get the Ancient Fang from Dream.
-* [[Shivering Step (Quest)|Shivering Step]]: Bring the Captured Light to the Founder.
-* [[Delivering the Light]]: Give a Captured Light to Kio on Stowaway's Step.
+* [[Warming the Isle]]: Get the {{ItemLink|Ancient Fang}} from Dream.
+* [[Shivering Step (Quest)|Shivering Step]]: Bring the light to the Founder.
+* [[Delivering the Light]]: Bring a light to Kio on Stowaway's Step.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

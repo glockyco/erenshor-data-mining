@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=Jaws
 |alt=A giant skull with burning eyes between rocks
-|summary=The '''Jaws of Sivakaya''' are an old [[The Children of Sivakaya|Sivakayan]] temple behind the skull on [[The Duskenlight Coast]].
-|context=The temple was sealed for a lifetime. Inside, her followers still wait for [[Sivakaya]] to return, and one of them claims to carry her.
+|summary=The '''Jaws of Sivakaya''' are an old [[The Children of Sivakaya|Sivakayan]] temple behind the giant skull on [[The Duskenlight Coast]]. People on the coast say that the remains of [[Sivakaya]] are inside.
+|context=Some of her followers have stayed in the temple and wait for the day she returns. One of them, [[Vessel Siraethe]], says that the goddess is present within her.
 |quote=The Jaws of Sivakaya... that ancient temple with the skullstone entrance. Nobody's been able to open it for a lifetime.
 |speaker=[[Rylith Orthia]]
 |map=Temple map
@@ -17,42 +17,44 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The enemies are level 34 to 38, and the bosses level 37 to 40. All four bosses are always up.</p>
-<p>You can always enter the first rooms. To open the rest, you need the lit {{ItemLink|Nighthollow Candle}} once with each character. The nearest [[Death#Wishing wells|wishing well]] is on The Duskenlight Coast.</p>
-
+<p>This is an endgame dungeon. The enemies are level 34 to 38, and the bosses level 37 to 40.</p>
+<p>Anyone can walk into the first hall, but it's empty. You need the {{ItemLink|Nighthollow Candle}} to get any further. The nearest [[Death#Wishing wells|wishing well]] is on The Duskenlight Coast.</p>
+{{Said|1=Is the Jaws dungeon not done? It's a big empty hall.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
-<h2 id="Candle">The Nighthollow Candle</h2>
+<h2 id="Candle"><span id="Statue"></span>The candle and the statue</h2>
 {{Lead|image=Erenshor Jaws - The candle room.jpg|alt=Three burning candles in a dark room with a checkered floor|text=
-[[Larviso Poltir]] in [[Loomingwood Forest]] can restore the old [[Recovering the Nighthollow Candle|candle]] if you bring him three parts:
-* The {{ItemLink|Nighthollow Wax}}: Forge it from the mold that [[Candlekeeper]] drops. To spawn him, bring {{ItemLink|A Strange Figurine}} to the [[Braxonian Game Board]]. [[Chazz Pillot]] gives you the mold for the figurine in [[A Note for C. Pillot]].
-* The {{ItemLink|Nighthollow Wick}}: From [[Darkwarden Awxa]] in [[Abyssal Lake]].
-* The {{ItemLink|Skull-Shaped Candleholder}}: From [[Eldoth Molorai]] in [[Azynthi's Garden]].
-[[Lighting the Nighthollow Candle|Light it]] at a [[Braxonian Flame Well]] in [[Fallen Braxonia]] or in your [[Reliquary Hall]]. With the lit candle in your bags, a [[A Memory of Sivakaya|memory of Sivakaya]] appears near the entrance of the temple. Talk to it.}}
-<h2 id="Statue">The statue</h2>
-In the next room, a statue of Sivakaya starts to turn, and a wall hides the way on.
+The candle stood by the bed of Eldrin Shadowmire, who turned away from Sivakaya and founded the [[The Agents of The Wisp|Wisp]]. It was stolen from them long ago. [[Larviso Poltir]] in [[Loomingwood Forest]] can [[Recovering the Nighthollow Candle|put it back together]], and then it has to be [[Lighting the Nighthollow Candle|lit with a flame of Brax]].
+
+Its light shows you a [[A Memory of Sivakaya|memory of Sivakaya]] near the entrance. Talk to it to wake the guardian in the next room, a statue of Sivakaya that slowly turns. A wall in that room blocks the way on.
 {{Spoiler|How to open the wall|2=
-Stay in front of the statue's face and circle with it. Its eyes glow while it sees you. After about 13 seconds in total, the wall disappears and stays open for your character. Outside its gaze, you lose the time again, three times as fast.
+Walk around the statue so that you stay in front of its face. Its eyes glow while it sees you. After about 13 seconds, the wall disappears for good. If you leave its gaze, the time runs back down.
 }}
-<h2 id="Balthom">Balthom</h2>
+{{Said|1=The guardian has awoken, let her gaze upon you...|2=[[A Memory of Sivakaya]]}}}}
+<h2 id="Balthom"><span id="Ward"></span><span id="Aeiros"></span>The soldiers of Sivakaya</h2>
 {{Lead|image=Erenshor Jaws - Balthom and the cauldron.jpg|alt=A horned skeleton with two servants in front of a glowing cauldron|text=
-[[Balthom, Soldier of Sivakaya|Balthom]] is by a cauldron in the first large room.}}
-<h2 id="Ward"><span id="Aeiros"></span>The Ward of Piety</h2>
-[[Aeiros, Soldier of Sivakaya|Aeiros]] hits everyone near him for 3,000 damage every 3 seconds. Behind him, a [[Ward of Piety]] warns you not to go on. Tell it the right word before you or a SimPlayer passes. Otherwise, six level 99 guards appear that you can't hurt. Keep your group back, because the line is close behind Aeiros.
+[[Balthom, Soldier of Sivakaya|Balthom]] is by a cauldron in the first large room, with many others who add when you pull him. [[Aeiros, Soldier of Sivakaya|Aeiros]] is farther in and hits everyone near him.
+
+Right behind Aeiros, a [[Ward of Piety]] tells you not to pass. If you or a SimPlayer passes without the right word, six level 99 guards appear and kill you. Keep your group back until you've said it.
 {{Spoiler|What to say to the ward|2=
-Say {{Keyword|Azynthi}}, the name of the one who changed Sivakaya. After that, your character can always pass. A second memory on the upper floor gives you the hint, if you have the lit candle with you.
+Say {{Keyword|Azynthi}}, the name of the one who changed Sivakaya. After that, you can always pass. The hint comes from a second memory, which only appears if you have the lit candle. To reach it, walk west from the balcony above Balthom's room over an invisible floor and through a false wall.
 }}
-{{Said|1=Only the truly pious shall pass.|2=[[A Memory of Sivakaya]]}}
+{{Said|1=Park your group at the top of the stairs and sneak down and pull the sides first yourself.|2=[[Simulated Players|SimPlayers]] in guild chat about Balthom}}}}
 <h2 id="Siraethe">The Vessel</h2>
 {{Lead|image=Erenshor Jaws - Vessel Siraethe.jpg|alt=Siraethe in a beam of light between hooded statues|text=
-[[Vessel Siraethe]] says that Sivakaya lives in her and speaks through her. She hits everyone near her for 2,000 damage every 2 seconds. About 8 seconds into the fight, she summons the first [[Ward of Siraethe]], and then another every 22 seconds. The wards heal her and make her stronger, so kill each one at once. She always drops the key to the steed's gate and a {{ItemLink|A Remnant of Sivakaya}}.}}
+[[Vessel Siraethe]] shares the words of Sivakaya with the faithful, who believe that the goddess will rise again and bring them back together. In the fight, she calls [[Ward of Siraethe|wards]] that heal her, so kill those first.
+{{Said|1=The course is true, and all must remain steadfast in their resolve - for from beyond, she observes with approval.|2={{ItemLink|Chapters of Descent, Passage 8}}}}}}
 <h2 id="Sableheart">Sivakaya's steed</h2>
 {{Lead|image=Erenshor Jaws - The steed of bones.jpg|alt=A dragon-like steed of black bones with a red skull|text=
-[[Sableheart, Steed of Sivakaya|Sableheart]] has waited for Sivakaya under the temple for so long that only its bones are left. When it has lost almost half of its health, a curse hits everyone near it again and again, and harder each time.
+[[Sableheart, Steed of Sivakaya|Sableheart]] has waited for Sivakaya in the depths of the temple for so long that only its bones are left. Siraethe has the key to its room.
+{{Spoiler|Where the room is|2=
+Behind Siraethe, at the western end of her hall, one of the walls isn't real. Walk through it and down the stairs to the door.
+}}
 {{Said|1=As the faithful toiled in dark rooms by candlelight, even her steed decayed within the shadowed depths beneath sacred halls...|2={{ItemLink|Chapters of Descent, Passage 7}}}}}}
 <h2 id="Quests">Quests</h2>
-* [[The Guardian Awakens]], [[She Sees You]] and [[A Pious Guest]]: Open the temple.
-* [[Completing the Ritual]]: Get the Remnant of Sivakaya from Siraethe.
+* [[Recovering the Nighthollow Candle]] and [[Lighting the Nighthollow Candle]]: Get the candle that opens the temple.
+* [[The Guardian Awakens]], [[She Sees You]] and [[A Pious Guest]]: Find your way through the temple.
+* [[Completing the Ritual]]: [[Lucian Revald]] needs {{ItemLink|A Remnant of Sivakaya}} from Siraethe.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">

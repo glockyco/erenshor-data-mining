@@ -679,7 +679,7 @@ POINTS = {
     ],
     "Jaws": [
         ("Balthom", "character:balthom", "#Balthom", ""),
-        ("Aeiros", "character:aeiros", "#Ward", ""),
+        ("Aeiros", "character:aeiros", "#Balthom", ""),
         ("Vessel Siraethe", "character:siraethe", "#Siraethe", ""),
         ("Sableheart", "character:sablehart", "#Sableheart", ""),
         ("The Duskenlight Coast", "zoneline:jaws:duskenlight:1132.92:3.74:250.28", "The Duskenlight Coast", ""),

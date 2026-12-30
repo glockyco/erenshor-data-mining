@@ -6,48 +6,52 @@ __NOTOC__
 <div class="zg-view">[[File:{{Zone photograph|DuskenPortal}}|1000px|alt=A stone gate filled with blue light in the dark]]</div>
 <div class="zg-intro">
 <div class="zg-facts">Three dungeons · Enemy levels 13 to 15, 20 to 24 and 29 to 38 · 3 bosses</div>
-<p>Three '''Mysterious Portals''' take you into dreams. They are in [[The Duskenlight Coast]], [[Fernalla's Revival Plains]] and [[Ripper's Keep]].</p>
-<p>The creatures in there are made of people's fears. One portal leads to the next, because the boss of each dream has something you need to open the portal after it.</p>
+<p>Three '''Mysterious Portals''' take you into dreams. They are on [[The Duskenlight Coast]], in [[Fernalla's Revival Plains]] and in [[Ripper's Keep]].</p>
+<p>The father of [[Asaga Underloft]] in [[Port Azure]] was obsessed with them. He said that he had solved the first portal, and he was working on the second when he went missing.</p>
 <div class="zg-voice">"He was obsessed, convinced they held mysteries too profound for the waking world to comprehend." <small>— [[Asaga Underloft]]</small></div>
 </div>
 </div>
 <div class="zg-nav"><span>[[#Dusken|First dream]]</span><span>[[#Fernalla|Second dream]]</span><span>[[#Ripper|Third dream]]</span><span>[[#Inhabitants|Inhabitants]]</span><span>[[#Quests|Quests]]</span></div>
 <h2 id="Before">Opening the portals</h2>
-Each portal has a brazier next to it. Give the four items to the brazier. After that, the portal stays open for your character. There is no [[Death#Wishing wells|wishing well]] in the dreams.
+Each portal has a brazier next to it. Give it the four items, and the portal stays open for your character. You have to open them in this order. The enemies of the first dream drop the two remnants for the second portal, and [[Invader of Dreams]] in the second drops the Unborn Phobia for the third.
+
+There are no [[Death#Wishing wells|wishing wells]] in the dreams. The nearest ones are near [[Liam Kilfa]] on The Duskenlight Coast, in Restful Valley in the Revival Plains and in Ripper's Keep.
 {| class="wikitable"
 ! Portal !! Items !! Where the recipe is from
 |-
-| [[The Duskenlight Coast]]<br>Level 13 to 15 || {{ItemLink|Ancient Coal}}<br>{{ItemLink|Elderstone Shard}}<br>{{ItemLink|Wolf Meat}}<br>{{ItemLink|Pristine Grass Spider Carapace}} || {{ItemLink|The Duskenlight Ritual}}, from [[Liam Kilfa]] for [[Liam's Note]]
+| [[The Duskenlight Coast]], in the temple by the sea<br>Level 13 to 15<br>{{Interactive map link|zone=DuskenPortal}} || {{ItemLink|Ancient Coal}}<br>{{ItemLink|Elderstone Shard}}<br>{{ItemLink|Wolf Meat}}<br>{{ItemLink|Pristine Grass Spider Carapace}} || {{ItemLink|The Duskenlight Ritual}}, from [[Liam Kilfa]] for [[Liam's Note]]
 |-
-| [[Fernalla's Revival Plains]]<br>Level 20 to 24 || {{ItemLink|Ancient Coal}}<br>{{ItemLink|Bag of Faerie Dust}}<br>{{ItemLink|Remnants of a Daydream}}<br>{{ItemLink|Remnants of a Nightmare}} || {{ItemLink|The Fernallan Ritual}}, from [[Asaga Underloft]] for [[Underloft's Compass]]
+| [[Fernalla's Revival Plains]], in a small cave in the west<br>Level 20 to 24<br>{{Interactive map link|zone=FernallaPortal}} || {{ItemLink|Ancient Coal}}<br>{{ItemLink|Bag of Faerie Dust}}<br>{{ItemLink|Remnants of a Daydream}}<br>{{ItemLink|Remnants of a Nightmare}} || {{ItemLink|The Fernallan Ritual}}, from [[Asaga Underloft]] for [[Underloft's Compass]]
 |-
-| [[Ripper's Keep]]<br>Level 29 to 38 || {{ItemLink|Sivakrux}}<br>{{ItemLink|Planar Stone Shards}}<br>{{ItemLink|Ghostly Giant's Blood}}<br>{{ItemLink|Unborn Phobia}} || Read the Unborn Phobia, which [[Invader of Dreams]] always drops
+| [[Ripper's Keep]], in the faerie area<br>Level 29 to 38<br>{{Interactive map link|zone=RipperPortal}} || {{ItemLink|Sivakrux}}<br>{{ItemLink|Planar Stone Shards}}<br>{{ItemLink|Ghostly Giant's Blood}}<br>{{ItemLink|Unborn Phobia}} || The poem on the {{ItemLink|Unborn Phobia}}, from [[Invader of Dreams]]
 |}
 <h2 id="Dusken">The first dream</h2>
 {{Lead|image=Erenshor DuskenPortal - Portal light.jpg|alt=Blue light on the ground of a dark cave|text=
-The fight starts when you walk west from the gate. Five waves of four or five enemies spawn around you, one every 45 seconds, even if you haven't killed the last one. Instead of a sixth wave, [[Restless Thoughts]] spawns.
-He always drops the compass for [[Underloft's Compass]], and each of the two remnants for the second portal about 79% of the time. If one is missing, come in again, because the dream starts over each time.}}
+The first dream is one long fight. When you walk away from the gate, enemies appear around you in five waves, and the next wave comes even if the last one is still alive. [[Restless Thoughts]] is last.
+
+He has a {{ItemLink|Small Engraved Compass}}, which belonged to Asaga's father. [[Underloft's Compass|Bring it to Asaga]], and you get the research for the second portal.
+{{Said|1=For M. Underloft - May the oddities you find be ever strange.|2={{ItemLink|Small Engraved Compass}}}}}}
 <h2 id="Fernalla">The second dream</h2>
 {{Lead|image=Erenshor FernallaPortal - The knights in the blue woods.jpg|alt=A knight with a red cape in front of blue bushes|text=
-[[Malignant Thoughts]] doesn't move, but it spawns enemies about every 37 seconds, eight times in total. They walk to the gate. [[Invader of Dreams]] is in the northwest. Another Malignant Thoughts wakes up when he has less than 25,000 health, and two more below 5,000.
+In these dark woods, floating orbs called [[Malignant Thoughts]] keep spawning knights, arcanists and hounds. [[Invader of Dreams]] is at the end of the path in the northwest, and more of the orbs wake up while you fight him.
 {{Said|1=He created us to find your fears and ensure they become reality.|2=A Nightmarish Voice}}}}
 <h2 id="Ripper">The third dream</h2>
 {{Lead|image=Erenshor RipperPortal - Lit cottage.jpg|alt=A timbered house with light in the door under a large tree|text=
-This dream is a puzzle, and the gate you came through disappears on the way. The way out is a second gate east of [[Hypnic]], the level 38 boss. Don't step into the fires. Each step into one deals 1,000 damage.
-{{Said|1=It is not my dream, nor is it yours. It is the dream of all of us!|2=[[Odd Statue]]}}
+The third dream is a puzzle, and it's scarier than the other two. The gate behind you disappears, and the halls and walls change while you walk. Stay out of the fires, because each step into one hurts a lot. The boss [[Hypnic]] is level 38, and the way out is a second gate east of him.
 {{Spoiler|The way through the dream|2=
-# Walk down the long hall to its southern end. A [[Shambler]] spawns on the way, and nine more when you get there.
-# Go back north until you reach the door that has closed the hall. Then a part of the east wall disappears, halfway along the hall.
+# Walk down the long hall to its southern end. A [[Shambler]] spawns on the way. At the end, nine more appear in the hall behind you, and a wall with a door closes the northern end.
+# Go back north to that door. A part of the east wall disappears, halfway along the hall.
 # Follow the passage to the east. The hall behind you disappears.
 # At the house in the far east, kill a [[Catnip (Enemy)|Catnip]] and give the item it drops to the [[Odd Statue]]. You need to do this only once.
 # Go back west. The forest is now full of enemies, and [[The Conductor]] is there.
 # Walk up to the Conductor. The rocks in the south open, and Hypnic wakes up.
 # Hypnic always drops the {{ItemLink|Small Cat Statue}}. Trade it to the Conductor for a {{ItemLink|Nightmare Crystal}} before you leave.
-}}}}
+}}
+{{Said|1=Welp, didn't expect a horror game. Third portal was a crazy ride.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Quests">Quests</h2>
-* [[Underloft's Compass]]: Bring Asaga Underloft in Port Azure the compass from the first dream.
-* [[Catnip for a Statue]] and [[A Cat for a Deer]]: The puzzle of the third dream.
-* [[Completing the Ritual]]: Needs the Nightmare Crystal.
+* [[Underloft's Compass]]: Bring the compass from the first dream to Asaga Underloft.
+* [[Catnip for a Statue]] and [[A Cat for a Deer]]: Find your way through the third dream.
+* [[Completing the Ritual]]: [[Lucian Revald]] needs a {{ItemLink|Nightmare Crystal}} from the third dream.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>First dream</h3>
