@@ -5666,5 +5666,827 @@
     },
     "sha256": "75b1dcd8b0a0d017134f1a32c3decba1f9314a543446544387b77e53486b5d4f",
     "brighten": 0.6
+  },
+  "Erenshor Reliquary - The pink willow and the portals.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      331
+    ],
+    "sun": false,
+    "view": {
+      "label": "nw",
+      "origin": [
+        268,
+        7.5,
+        380
+      ],
+      "target": [
+        279,
+        1.5,
+        342
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.6
+    },
+    "sha256": "296215239958261f8efde9d8ed3a3643c2860cdcd09518d3d28ea75d55001144",
+    "brighten": 0.85
+  },
+  "Erenshor Reliquary - The aisle of portals.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      331
+    ],
+    "sun": false,
+    "view": {
+      "label": "se",
+      "origin": [
+        282,
+        7.5,
+        306
+      ],
+      "target": [
+        271,
+        1.5,
+        345
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.6
+    },
+    "sha256": "f4aa0a0a4af362cec2b6a94c1759ce78cfc9e2cfd3272b6c4c6568fbf2523394",
+    "brighten": 0.8
+  },
+  "Erenshor Reliquary - The statues of the gods.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      331
+    ],
+    "sun": false,
+    "view": {
+      "label": "south wall",
+      "origin": [
+        275,
+        4.5,
+        329
+      ],
+      "target": [
+        275,
+        4.4,
+        297
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 70,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "24718d3c9f0b93662aa82d9599200152db87af1db55b12bd91c1e2961b3bd314",
+    "brighten": 0.8
+  },
+  "Erenshor Reliquary - The Fiend.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      380
+    ],
+    "sun": false,
+    "view": {
+      "label": "n wide",
+      "origin": [
+        275.1,
+        3,
+        343
+      ],
+      "target": [
+        275.1,
+        2.2,
+        330
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "b50382e637951b1ca53af817d6e892603525f06a784de981b4c196d606157d74",
+    "brighten": 0.8
+  },
+  "Erenshor Reliquary - Stone Bank.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Stone Bank near",
+      "origin": [
+        272.5,
+        4.2,
+        350.3
+      ],
+      "target": [
+        284,
+        1.8,
+        350.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "4b6098c504b1e295dcec68de0acb8a9199e17eed495899c0dd0e27da8a03e3f9",
+    "brighten": 0.9,
+    "crop": [
+      330,
+      180,
+      1650,
+      922
+    ]
+  },
+  "Erenshor Reliquary - Stone Auction.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Stone Auction near",
+      "origin": [
+        272.5,
+        4.2,
+        327.5
+      ],
+      "target": [
+        284,
+        1.8,
+        327.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "90d46f6d83e271e054245e8dfa7dfbfab2b49590005a2fd5c7606c9e82fb90c5",
+    "brighten": 0.8,
+    "crop": [
+      400,
+      380,
+      1600,
+      1055
+    ]
+  },
+  "Erenshor Reliquary - Loomingwood Market.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Looming Market far",
+      "origin": [
+        282.5,
+        4.8,
+        361.6
+      ],
+      "target": [
+        266,
+        2.3,
+        361.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "efee0f75749d8fe4475bed7e20948c748ae26a93e8610c6c17f0e854d1c9b49b",
+    "brighten": 0.85,
+    "crop": [
+      260,
+      0,
+      1700,
+      810
+    ]
+  },
+  "Erenshor Reliquary - Stone Vendor.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Stone Vendor near",
+      "origin": [
+        277.5,
+        4.2,
+        338.9
+      ],
+      "target": [
+        266,
+        1.8,
+        338.9
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "849b34a289a8e575a89f67307e3f4869be1b6eb0f91da272a6438181ce5b4516",
+    "brighten": 0.8
+  },
+  "Erenshor Reliquary - Enchanted Smithy.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Smithy near",
+      "origin": [
+        277.5,
+        4.2,
+        361.6
+      ],
+      "target": [
+        266,
+        1.8,
+        361.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "c5d9d2aa39ebe99475f964b7e35e1be23fcaf9150c597279afe0ac4e6fb7f37b",
+    "brighten": 0.75,
+    "crop": [
+      300,
+      280,
+      1580,
+      1000
+    ]
+  },
+  "Erenshor Reliquary - Expert Training.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Expert Training near",
+      "origin": [
+        272.5,
+        4.2,
+        327.5
+      ],
+      "target": [
+        284,
+        1.8,
+        327.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "9e11a22d7eb442233593c8b632451b64de37e6ee95afe53084232980898bbccf",
+    "brighten": 0.65,
+    "crop": [
+      420,
+      280,
+      1540,
+      910
+    ]
+  },
+  "Erenshor Reliquary - Wisp Garden.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "WispGarden far",
+      "origin": [
+        282.5,
+        4.8,
+        361.6
+      ],
+      "target": [
+        266,
+        2.3,
+        361.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "06d9854555fb097c4c208881cd03df6c91b54f1b35929e97c130e5aea04aa13a",
+    "brighten": 0.8,
+    "crop": [
+      330,
+      0,
+      1770,
+      810
+    ]
+  },
+  "Erenshor Reliquary - Flame Well.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "BraxWell far",
+      "origin": [
+        267.5,
+        4.8,
+        350.3
+      ],
+      "target": [
+        284,
+        2.3,
+        350.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "b04493f88f740b91a086f7d95696b401d5b199ff9dbc3b75e191188e34fbd0e1",
+    "brighten": 0.9,
+    "crop": [
+      240,
+      0,
+      1680,
+      810
+    ]
+  },
+  "Erenshor Reliquary - Shrine of Blessings.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Blessings far",
+      "origin": [
+        282.5,
+        4.8,
+        338.9
+      ],
+      "target": [
+        266,
+        2.3,
+        338.9
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "9d5371540481cea6d8da2e3ac4c0b17d4d73660d81d59e7394ba76bc7358cdaf",
+    "brighten": 0.9,
+    "crop": [
+      240,
+      0,
+      1680,
+      810
+    ]
+  },
+  "Erenshor Reliquary - The Living Bard.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "LivingBard near",
+      "origin": [
+        272.5,
+        4.2,
+        327.5
+      ],
+      "target": [
+        284,
+        1.8,
+        327.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "9436f68d6868edb65d7db47186b313f2e4e1b69d834248c7d74f6dbed7f638ba",
+    "brighten": 0.8,
+    "crop": [
+      240,
+      0,
+      1680,
+      810
+    ]
+  },
+  "Erenshor Reliquary - Celestine Portal.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "PortalCelestine far",
+      "origin": [
+        282.5,
+        4.8,
+        361.6
+      ],
+      "target": [
+        266,
+        2.3,
+        361.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "5f7ca29acd63b8c7f4305efda2b93c14b4faa057f982b7c5e824c544fb1f9273",
+    "brighten": 0.75,
+    "crop": [
+      300,
+      0,
+      1740,
+      810
+    ]
+  },
+  "Erenshor Reliquary - Loomingwood Shrine.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "LoomingShrine near",
+      "origin": [
+        272.5,
+        4.2,
+        350.3
+      ],
+      "target": [
+        284,
+        1.8,
+        350.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "2d7212f9c2cb60fe053143f5652c4aaea52a8a2c727238b3f1a5b3c2181c5b55",
+    "brighten": 0.85
+  },
+  "Erenshor Reliquary - Azynthian Rest.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "CoffinRoom near",
+      "origin": [
+        277.5,
+        4.2,
+        361.6
+      ],
+      "target": [
+        266,
+        1.8,
+        361.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "59b9bfb4f22ba7826ed3ec3114123e35e65ff8eab1e188f303f7abc0f2eb3c41",
+    "brighten": 0.8,
+    "crop": [
+      160,
+      200,
+      1720,
+      1078
+    ]
+  },
+  "Erenshor Reliquary - Azynthian Dining.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "AzynthiDining near",
+      "origin": [
+        277.5,
+        4.2,
+        338.9
+      ],
+      "target": [
+        266,
+        1.8,
+        338.9
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "5fdc7d9ec49f2bf277937b685963047327b6be09501370f18a5f9c9946b81525",
+    "brighten": 0.8,
+    "crop": [
+      260,
+      220,
+      1660,
+      1008
+    ]
+  },
+  "Erenshor Reliquary - Azynthian Livingroom.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "AzynthiLiving near",
+      "origin": [
+        272.5,
+        4.2,
+        327.5
+      ],
+      "target": [
+        284,
+        1.8,
+        327.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "17ec8f5f5537a222eef203e8781baedbd187baf4a1bb910c1cf73700664195e7",
+    "brighten": 0.75,
+    "crop": [
+      400,
+      300,
+      1680,
+      1020
+    ]
+  },
+  "Erenshor Reliquary - Game Room.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "GameRoom near",
+      "origin": [
+        272.5,
+        4.2,
+        350.3
+      ],
+      "target": [
+        284,
+        1.8,
+        350.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "ec088cd37ec5105afbea61acbb6802bb211c0e0194106b8069169e1a317b463c",
+    "brighten": 0.8,
+    "crop": [
+      260,
+      300,
+      1540,
+      1020
+    ]
+  },
+  "Erenshor Reliquary - Stone Dining.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Stone Dining near",
+      "origin": [
+        272.5,
+        4.2,
+        327.5
+      ],
+      "target": [
+        284,
+        1.8,
+        327.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "8d020ee7e65b20d439487e377eb19b2775f443174854be10161f00ed1231419e",
+    "brighten": 0.8,
+    "crop": [
+      160,
+      140,
+      1760,
+      1040
+    ]
+  },
+  "Erenshor Reliquary - Stone Fountain.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Stone Fountain near",
+      "origin": [
+        277.5,
+        4.2,
+        361.6
+      ],
+      "target": [
+        266,
+        1.8,
+        361.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "e11a07641f93b07f4da842ec7ca4ede809a5c346f44701c66f750cb270a6dbbd",
+    "brighten": 0.8,
+    "crop": [
+      300,
+      130,
+      1740,
+      940
+    ]
+  },
+  "Erenshor Reliquary - Wood Dining.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Wood Dining near",
+      "origin": [
+        272.5,
+        4.2,
+        350.3
+      ],
+      "target": [
+        284,
+        1.8,
+        350.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "4a14adaf1500487eff2e94a0c1073a26d817761657e1e62f18b1d07388525a1d",
+    "brighten": 0.8,
+    "crop": [
+      360,
+      360,
+      1560,
+      1035
+    ]
+  },
+  "Erenshor Reliquary - Wood Livingroom.jpg": {
+    "scene": "Reliquary",
+    "landing": [
+      275,
+      0.3,
+      372
+    ],
+    "sun": false,
+    "view": {
+      "label": "Wood Living near",
+      "origin": [
+        277.5,
+        4.2,
+        338.9
+      ],
+      "target": [
+        266,
+        1.8,
+        338.9
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 58,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "fbfd9bd66c4e047e92a422201a393a0cf6140b4637cb0f1ec6372fafad1f7411",
+    "brighten": 0.8
   }
 }

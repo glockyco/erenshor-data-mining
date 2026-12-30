@@ -26,7 +26,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 - *Controls*: how to set up chat tabs and colors.
 - *Item Quality*, *Planar Stone* and *Planar Stone Shards*: the two characters who turn 10 or 12 shards into a stone. *Sivakrux* and *Planar Stone*: where to get many.
 - *Loot*: when more than one guaranteed drop falls.
-- *Guild* and *Reliquary Hall*: that players call the Reliquary their guild hall.
+- *Guild*: that players call the Reliquary their guild hall.
 - *Bard*: song range, and the highest enemy level for each sleep song.
 - Pre-raid bosses: resistances and kill order for Siraethe, the Azynthian Keeper, the Shadows and Pamia.
 - Items: *Bag of Offering Stones* never runs out, *Mold: Ethereal Vault* can't be obtained, and *Tempestalia* is needed until Evadne is dead.
@@ -37,10 +37,10 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 ## 3. Zones
 
-11 zone pages still have the old layout. Reliquary Hall comes next, as a guide rather than a walk, with the furniture lists by LettersWords. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
+10 zone pages still have the old layout. Replace them in the order in which players reach the zones. Zones come before characters, because players open them more often and there are far fewer of them. The [scene queue](zone-inventory.md) holds the notes for each scene. Some text on them is smaller than the page, such as the facts, the services and the notes on residents. Give it the normal size with the new layout.
 
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
-- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 33 pages have one. Weak pictures without a better one so far: Gort in Hidden Hills, Vevillo on Stowaway's Step, Ragewhip in Rottenfoot, the ring of stones in The Blight, the volcano in Rockshade Hold and the Spiritist in Old Krakengard. The Bonepits and Lost Cellar need better covers. `zone-takes.json` records the camera of each picture.
+- A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 33 pages have one, and *Reliquary Hall* is a guide to the player's own hall. Weak pictures without a better one so far: Gort in Hidden Hills, Vevillo on Stowaway's Step, Ragewhip in Rottenfoot, the ring of stones in The Blight, the volcano in Rockshade Hold and the Spiritist in Old Krakengard. The Bonepits and Lost Cellar need better covers. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
 - Leave very rare spawns out of the level range at the top of a zone page. *Shivering Step* says 5 to 25 because a Golden Spirit replaces a Shiverman once in 10,000 spawns. Leave out summoned helpers too, because *Jaws of Sivakaya* says 4 to 40 on account of the Ward of Siraethe. `build_zone_overview_rows` in `zones.py` ignores the chance.
 - Check where the SimPlayer quotes on the zone pages come from. The pages say "in guild chat", but some lines are shouts or small talk, such as those in `GenericLines` and `ZoneComments`.
@@ -52,7 +52,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 [read-infoboxes-from-game-data](../../openspec/changes/read-infoboxes-from-game-data/proposal.md) gives every page an infobox that reads the game data. Start with the characters, because 14 of 942 have the new profile and it answers the most questions: where they are, what they drop, what they say. On phones, the first sentence comes before the infobox.
 
-Then write how to fight the bosses whose pages have almost no text, about 99 of 200. Start with the ones before the raids: Aeiros, Vessel Siraethe, Azynthian Keeper, the four Shadows, Pamia the Coward and the Reliquary Fiend.
+Then write how to fight the bosses whose pages have almost no text, about 99 of 200. Start with the ones before the raids: Aeiros, Vessel Siraethe, Azynthian Keeper, the four Shadows and Pamia the Coward.
 
 On item pages, say what an item is for when the infobox doesn't, such as Sivakrux and Planar Stone. Design a table of item sources for the page body, with the source, zone, chance and conditions.
 

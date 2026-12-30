@@ -22,7 +22,7 @@ Sivakaya's Plane of Destruction isn't in the game yet, but you can already prepa
 # Bring your raiders to level 35. At the start, level 30 to 34 is enough for the second and third party, because the regular enemies in the planes give a lot of experience.
 # Tick '''A Team''' for your 14 raiders in the guild window.
 # Go to the Reliquary Hall and leave your party.
-# Click '''Call Raid''' in the guild window. Your guild comes to you, and the A Team fills the raid.
+# Click '''Begin a Raid''' in the guild window. After your first raid, the button is called '''Call Raid'''. Your guild comes to you, and the A Team fills the raid.
 To take a SimPlayer from another guild, invite them to come to the hall, target them and add them to an empty place.
 
 Your raid ends when you leave the planes and the hall. To raid in every zone, turn on '''Raid any zone''' in the [[Server Admin Panel]]. The game warns that some fights may not work correctly then. In a raid, enemies below level 40 give no experience.

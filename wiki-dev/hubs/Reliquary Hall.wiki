@@ -1,0 +1,105 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Directory link|zones}}
+<div class="zg-lead">
+<div class="zg-view">[[File:{{Zone photograph|Reliquary}}|1000px|alt=A hall with glowing portals along the walls and a pink willow and a market stall between them]]</div>
+<div class="zg-intro">
+<div class="zg-facts">Your home in Port Azure · 1 boss, level 16 · {{Quest areas|article=links}}</div>
+<p>The '''Reliquary Hall''' in [[Port Azure]] is your own guild hall. You can furnish it, travel to other zones from here and call your guild together for a [[Raids|raid]].</p>
+<p>Nobody knows who built it. It isn't on any construction plan of the city, and people say that it's haunted. The governor would like to forget about it, so whoever clears it may keep it.</p>
+<div class="zg-voice">"There's no record of who built it during construction, but here it is. Full of odd things." <small>— [[Reliquary Guard]]</small></div>
+</div>
+</div>
+<div class="zg-nav"><span>[[#Before|Getting in]]</span><span>[[#Fiend|The Fiend]]</span><span>[[#Table|The table]]</span><span>[[#Portals|Portals]]</span><span>[[#Raids|Raids]]</span><span>[[#Furniture|Furniture]]</span><span>[[#Quests|Quests]]</span></div>
+<h2 id="Before">Getting in</h2>
+{{Lead|image=Erenshor Azure - The Reliquary.jpg|alt=The gate of the Reliquary in Port Azure|text=
+The gate is in [[Port Azure#Reliquary|Port Azure]]. Ask the [[Reliquary Guard]] about the {{Keyword|Reliquary}} and say that you want to {{Keyword|enter}}, and he gives you the key. Open the gate and go through the door behind it.
+
+You only have to clear the hall once. After that, it belongs to all your characters, with everything you've put in it. Each of them needs their own key for the first visit. You don't need a guild for the hall.
+{{Said|1=If you like what you see, you be its caretaker. I don't care what you do in there, just leave me out of it.|2=[[Reliquary Guard]]}}}}
+<h2 id="Fiend">The Reliquary Fiend</h2>
+{{Lead|image=Erenshor Reliquary - The Fiend.jpg|alt=A see-through skeleton in armor and a long cape in the empty hall, with a blue ward on each side|text=
+The [[Reliquary Fiend]] (level 16) is in the middle of the hall and claims it for himself. Come with a full party at about level 15.
+
+When you attack him, four [[Reliquary Ward|wards]] appear, and you can't hurt him until all of them are gone. Two are next to him, one is up the stairs at the back and one is in the corner to the right of the stairs. Let your tank hold him and destroy them yourself. His magic reaches most of the hall, so your party needs a healer.
+{{Said|1=You have to tank him while you kill his wards. He's a tough one.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Table">The table</h2>
+{{Lead|image=reliquary menu.png|whole=yes|alt=The window Customize Hall with slots for eight sets, six runes, four statues and the four planes|text=
+Once the Fiend is dead, a table appears at the back of the hall, to the right of the green carpet. Click it to open the plan of the hall. Put your furniture and runes into the slots and press '''Build'''. To take something back, drag it out again.
+
+Close the window with '''Exit''' when you're done, because that saves the hall. Esc closes it without saving, and if the game crashes after that, your furniture and runes can be lost.
+{{Said|1=There's a table near the back, you can put furniture or even your travel runes into it and they'll be housed there. It's persistent across characters too.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Portals">The portals</h2>
+{{Lead|image=Erenshor Reliquary - The aisle of portals.jpg|alt=A row of portals in different colors along the wall of the hall|text=
+Each of the six travel runes opens a portal along the walls. The place depends on the slot, so you can put them in the order you like. For where to get the runes, see [[Teleportation#Travel to a zone|Teleportation]].
+
+Take the {{ItemLink|Box of Portals}} out of the table and keep it in your bags. It brings you to the hall from anywhere. A blue portal then opens up the stairs and takes you back to the place where you used the box. There's a new box for each of your characters. Don't put anything else into its slot, because the game doesn't save that.
+
+Many players use the box in front of a boss, so that they can come straight back if the fight goes wrong.
+
+Keep your party away from the portals. When a party member walks into one, all of you go with them.
+{{Said|1=You can get a portal item off the Reliquary table to bring you back to the Reliquary from anywhere. It's awesome.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Raids">Your guild and the raids</h2>
+{{Lead|image=Erenshor Reliquary - The statues of the gods.jpg|alt=Golden statues of Brax and Vitheo in front of the stairs to the blue portal, with glowing plates in the corners|text=
+The glowing plates in the four corners lead to the planes of the gods. Each needs its own rune in the corner slot that has its name: Willow, Celestial, Honor and Elements. To get the runes, follow the [[Raid Unlocking Walkthrough]].
+
+Raids start here. Join or found a guild first, because Erenshor's Young can't raid. Then leave your party, open the guild window and click '''Begin a Raid''', and your guild comes to the hall. For everything else, see [[Raids]]. If you die in one of the planes, you wake up in the hall.
+
+The statues of the gods between the plates are only for show.}}
+<span id="Reliquary_Customization"></span><span id="Furniture_Quality-of-Life_Features"></span><h2 id="Furniture">Furnish your hall</h2>
+There's space for eight sets and four statues. [[Breena Carpenter]] has the furniture stall in the market of Port Azure and sells simple wooden sets from the start. For the others, you need to find a [[Blueprints|blueprint]] and bring it to her. Only the character who hands it in can buy the set, so do it with the one who has the money. Enemies drop most blueprints less than 1% of the time.
+
+{{Said|1=I make furniture. Infuse it with a bit o' magic here and there too. If you find blueprints, bring them to me and I can make them!|2=[[Breena Carpenter]]}}
+<h3>Useful sets</h3>
+{{Entry|image=Erenshor Reliquary - Loomingwood Market.jpg|alt=Two small market stalls under a tree with violet leaves|name={{ItemLink|Loomingwood Market Set}}|sub=Bank and auction house|text=You get both in one place.|label1=Price|row1=850,000 gold|label2=Blueprint|row2=Most enemies in [[Loomingwood Forest]]}}
+{{Entry|image=Erenshor Reliquary - Stone Bank.jpg|alt=A stone shelter with fires and a red carpet|name={{ItemLink|Stone Bank Set}}|sub=Bank|text=The {{ItemLink|Wood Bank Set}} does the same for 125,000 gold and needs no blueprint.|label1=Price|row1=245,000 gold|label2=Blueprint|row2=Stonemen in [[Rockshade Hold]] and [[Windwashed Pass]]}}
+{{Entry|image=Erenshor Reliquary - Stone Auction.jpg|alt=Stone tables around a red carpet|name={{ItemLink|Stone Auction Set}}|sub=Auction house|text=The {{ItemLink|Wood Auction Set}} does the same for 125,000 gold and needs no blueprint.|label1=Price|row1=245,000 gold|label2=Blueprint|row2=Stonemen in [[Rockshade Hold]] and [[Windwashed Pass]]}}
+{{Entry|image=Erenshor Reliquary - Stone Vendor.jpg|alt=Four stone tables with goods on them|name={{ItemLink|Stone Vendor Set}}|sub=Shop|text=You can sell your loot here and buy food, drinks and the {{ItemLink|Elixir of Enlightenment I}}. This one also has the {{ItemLink|Merging Vessel}}, the {{ItemLink|Mold: An Otherwordly Box}}, {{ItemLink|Aetheria}}, {{ItemLink|Malaroth Feed}} and {{ItemLink|An Octorunner}}. The {{ItemLink|Wood Vendor Set}} for 55,000 gold doesn't, but needs no blueprint.|label1=Price|row1=200,000 gold|label2=Blueprint|row2=Stonemen in [[Rockshade Hold]] and [[Windwashed Pass]]}}
+{{Entry|image=Erenshor Reliquary - Enchanted Smithy.jpg|alt=A forge with an anvil and a small golem|name={{ItemLink|Enchanted Smithy}}|sub=Forge|text=Its [[Forge Golem]] turns 10 {{ItemLink|Planar Stone Shards}} into a {{ItemLink|Planar Stone}}. The {{ItemLink|Smithy}} is a forge without the golem. It costs the same and needs no blueprint.|label1=Price|row1=3,500 gold|label2=Blueprint|row2=[[Stoneman|Stonemen]] in [[Rockshade Hold]] and [[Windwashed Pass]] (about 5%)}}
+{{Entry|image=Erenshor Reliquary - Expert Training.jpg|alt=A training dummy with a helmet and a shield|name={{ItemLink|Expert Training Set}}|sub=Training dummy|text=This [[Training Dummy|dummy]] is as tough as a raid enemy, so you can see how much damage you'd do in a raid. The {{ItemLink|Wood Training Set}} for 10,000 gold has an easier one and needs no blueprint. The {{ItemLink|Stone Training Set}} for 100,000 gold has two, and stonemen drop its blueprint.|label1=Price|row1=1,000,000 gold|label2=Blueprint|row2=The [[Vithean Chest]] that you get for [[Tojokom]] in [[Vitheo's Plane of Valor]] (58%)}}
+{{Entry|image=Erenshor Reliquary - Wisp Garden.jpg|alt=A willow with pink leaves and glowing wisps|name={{ItemLink|Wisp Garden}}|sub=Proficiencies|text=Stand next to it to reset the [[Proficiencies|proficiencies]] of your character and your SimPlayers for free.|label1=Get it|row1=Most enemies in the [[Blooming Sepulcher]] have a 1% chance to drop it.}}
+{{Entry|image=Erenshor Reliquary - Flame Well.jpg|alt=A bright flame between stone pillars|name={{ItemLink|Flame Well Seed}}|sub=Flame Well|text=It blesses your gear like the [[Braxonian Flame Well]] in [[Fallen Braxonia]] does. See [[Item Quality]].|label1=Get it|row1=The [[Braxonian Planar Guard (Fire)|two]] [[Braxonian Planar Guard (Ice)|Braxonian Planar Guards]] in [[Fallen Braxonia]] have a 6% chance to drop it.}}
+{{Entry|image=Erenshor Reliquary - Shrine of Blessings.jpg|alt=A statue with a dark orb between four pillars|name={{ItemLink|Shrine of Blessings}}|sub=Better loot|text=Give it items you don't need, and enemies drop more for a while. For what it accepts, see [[Shrine of Blessings]].|label1=Get it|row1=You get it from the [[Lost Soul]] for [[The Lost Soul Pt. 3]].}}
+{{Entry|image=Erenshor Reliquary - The Living Bard.jpg|alt=A thin white statue with a cane|name={{ItemLink|Statue: The Living Bard}}|sub=Music|text=Click it, and it plays another song from the soundtrack. It fits into a statue slot, so it doesn't have to take up a room.|label1=Get it|row1=You get it from [[Elysia Thistlewick]] in Port Azure for [[The Captive Artisan]].}}
+{{Entry|image=Erenshor Reliquary - Celestine Portal.jpg|alt=A stone gate with a violet ring|name={{ItemLink|Celestine Portal}}|sub=Sivakaya's plane|text=It will lead to [[Sivakaya]], but her plane isn't in the game yet. You can already light it up in [[Stop Sivakaya!]].|label1=Get it|row1=You get it from [[Soluna]] in her [[Soluna's Celestial Plane|plane]].}}
+<h3>Decoration</h3>
+These sets only look nice. Some players say that the Loomingwood Shrine resets proficiencies too, but only the Wisp Garden does.
+{{Entry|image=Erenshor Reliquary - Loomingwood Shrine.jpg|alt=A shrine under twisted branches with violet leaves|name={{ItemLink|Loomingwood Shrine Set}}|label1=Price|row1=25,000 gold|label2=Blueprint|row2=Most enemies in [[Loomingwood Forest]]}}
+{{Entry|image=Erenshor Reliquary - Azynthian Rest.jpg|alt=A coffin between two winged stone demons and many candles|name={{ItemLink|Azynthian Resting place}}|label1=Price|row1=85,000 gold|label2=Blueprint|row2=The Molorai in [[Azynthi's Garden]]}}
+{{Entry|image=Erenshor Reliquary - Azynthian Dining.jpg|alt=A dining table on a large red carpet|name={{ItemLink|Azynthian Dining Set}}|label1=Price|row1=25,000 gold|label2=Blueprint|row2=The Molorai in [[Azynthi's Garden]]}}
+{{Entry|image=Erenshor Reliquary - Azynthian Livingroom.jpg|alt=Violet chairs and a bookshelf on a violet carpet|name={{ItemLink|Azynthian Livingroom Set}}|label1=Price|row1=25,000 gold|label2=Blueprint|row2=The Molorai in [[Azynthi's Garden]]}}
+{{Entry|image=Erenshor Reliquary - Game Room.jpg|alt=A game table with chairs on a red carpet|name={{ItemLink|Game Room}}|label1=Price|row1=45,000 gold|label2=Blueprint|row2=The Molorai in the [[Braxonian Desert]] and on [[The Duskenlight Coast]]}}
+{{Entry|image=Erenshor Reliquary - Stone Dining.jpg|alt=Two stone knights behind a table on a round carpet|name={{ItemLink|Stone Dining Set}}|label1=Price|row1=3,500 gold|label2=Blueprint|row2=Stonemen in [[Rockshade Hold]] and [[Windwashed Pass]]}}
+{{Entry|image=Erenshor Reliquary - Stone Fountain.jpg|alt=A stone fountain with several basins|name={{ItemLink|Stone Fountain Set}}|label1=Price|row1=3,500 gold|label2=Blueprint|row2=Stonemen in [[Rockshade Hold]] and [[Windwashed Pass]]}}
+{{Entry|image=Erenshor Reliquary - Wood Dining.jpg|alt=A wooden table with chairs|name={{ItemLink|Wood Dining Set}}|label1=Price|row1=1,000 gold}}
+{{Entry|image=Erenshor Reliquary - Wood Livingroom.jpg|alt=A small carpet and a tall wooden shelf|name={{ItemLink|Wood Livingroom Set}}|label1=Price|row1=1,000 gold}}
+<h3>Statues</h3>
+The statues fit into the four statue slots, but also into the rooms. The stone and golden ones are rare drops in the places of each god. The gods drop the platinum ones in their planes, except for Vitheo's, which is in the last chest of his arena.
+{| class="wikitable"
+! God !! Stone and gold !! Platinum
+|-
+| {{ItemLink|Stone Statue: Brax|text=Stone Brax}}<br>{{ItemLink|Golden Statue: Brax|text=Golden Brax}}<br>{{ItemLink|Platinum Statue: Brax|text=Platinum Brax}} || [[Fallen Braxonia]] || [[Brax, God of Elements]]
+|-
+| {{ItemLink|Stone Statue: Fernalla|text=Stone Fernalla}}<br>{{ItemLink|Golden Statue: Fernalla|text=Golden Fernalla}}<br>{{ItemLink|Platinum Statue: Fernalla|text=Platinum Fernalla}} || [[Blooming Sepulcher]], [[Fernalla's Revival Plains]], [[Faerie's Brake]] || [[Fernalla, Goddess of Nature]]
+|-
+| {{ItemLink|Stone Statue: Soluna|text=Stone Soluna}}<br>{{ItemLink|Golden Statue: Soluna|text=Golden Soluna}}<br>{{ItemLink|Platinum Statue: Soluna|text=Platinum Soluna}} || [[Soluna's Landing]] || [[Soluna]]
+|-
+| {{ItemLink|Stone Statue: Vitheo|text=Stone Vitheo}}<br>{{ItemLink|Golden Statue: Vitheo|text=Golden Vitheo}}<br>{{ItemLink|Platinum Statue: Vitheo|text=Platinum Vitheo}} || [[Vitheo's Rest]] || [[Vithean Chest]]
+|}
+<h2 id="Quests">Quests</h2>
+* [[Claiming the Reliquary]]: Kill the Reliquary Fiend.
+* [[Lighting the Nighthollow Candle]]: You can use the Flame Well in your hall for it.
+* [[Journeyman: Shards to Stones]]: Bring the Forge Golem 10 shards.
+* [[Stop Sivakaya!]]: Put the Sivakayan rune into the receptacle in front of the Celestine Portal.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+If you wear a [[Watcher's Lens]], the ghost of a Sivakayan can appear in here too.
+<div class="zg-residents">
+{{Zone inhabitant|Reliquary Ward|During the fight}}
+{{Zone inhabitant|Forge Golem|With the Enchanted Smithy}}
+</div>
+</div>
+{{Zone directory|connections=article}}
+[[Category:Reliquary Hall]]
+[[Category:Zones]]
