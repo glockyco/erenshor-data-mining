@@ -4,49 +4,56 @@ __NOTOC__
 {{Zone overview
 |community={{Community map|file=TheBonePitsMap.jpg|title=Community floor plan|detail=The long drop, pools and stairs. Letters mark bosses.|anchor=Dungeon_Map}}
 |scene=Bonepits
-|alt=Two skeletons guard the steps to a torchlit stone doorway
-|summary=For [[William Cardigo]] and his companions on [[Willowwatch Ridge]], the quickest way to buy supplies is through '''The Bonepits'''. They can handle the undead coming out of the tunnels. William worries about what might follow them.
-|context=On the [[Hidden Hills]] side, [[Trevor Ulchand]] points out a statue on the cliff. The cave just below it opens onto a broad staircase guarded by two skeletons.
-|quote=They call it The Bonepits. It's the fastest way to the Hidden Hills settlement. We pass through now and again for supplies.
-|speaker=William Cardigo
-|inhabitants=yes
+|alt=A red demon in front of a winged statue with a scythe
+|summary='''The Bonepits''' are the caves and ruins under the giant statue in [[Hidden Hills]]. They connect it with [[Willowwatch Ridge]].
+|context=The adventurers on Willowwatch Ridge walk through the pits to buy supplies. More and more undead come out of the caves, and [[Trevor Ulchand]] in Hidden Hills has heard that there are necromancers inside.
+|quote=It's the fastest way to the Hidden Hills settlement. We pass through now and again for supplies.
+|speaker=[[William Cardigo]]
 |map=Dungeon map
+|inhabitants=yes
 }}
 <div id="Gallery" class="zg-guide">
 <div class="zg-chart">
 {{Zone landmarks|Bonepits}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters">
-<div id="Zashlyn">[[File:Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg|480px|alt=A robed figure casting a spell between two trees]]<div>
-<div class="zg-name">'''[[Zashlyn Bloodbane]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:zashlyn bloodbane}} · {{Coords|character:zashlyn bloodbane}}</small></div>
-<p>Zashlyn's courtyard is just west of the passage to [[Willowwatch Ridge]].</p>
-</div></div>
-<div id="Captain">[[File:Erenshor Bonepits - Captain and skeleton guards.jpg|480px|alt=The armored Captain faces the passage between two smaller skeletons, with a torch behind him]]<div>
-<div class="zg-name">'''[[A Skeleton Captain|Skeleton Captain]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:skeleton captain}} · {{Coords|character:skeleton captain}}</small></div>
-<p>The captain's room is at the far western end of the pits. He carries {{ItemLink|Pg. 1: Faded Entry|text=the first page}} of the treasure hunter's journal for [[The Lost Soul]].</p>
-</div></div>
-<div id="The_statue">[[File:Erenshor Bonepits - Apparition at the statue.jpg|480px|alt=A red apparition beside a brazier that lights a winged statue holding a scythe]]<div>
-<div class="zg-name">'''[[An Apparition of Sivakaya|Apparition of Sivakaya]]'''<small>{{#invoke:Erenshor/ZoneDirectory|facts|Bonepits|character:an apparation of sivakaya}} · {{Coords|character:an apparation of sivakaya}}</small></div>
-<p>Deep in the pits, the apparition stands before a statue of Sivakaya. When it spots you, nearby [[Neophyte Necromancer]]s join the fight.</p>
-</div></div>
+<h3 id="Before">Before you go</h3>
+<p>Enemies are level 4 to 9, and all of them are aggressive. The three bosses are level 8 and 9.</p>
+<p>You can walk in from both zones. The nearest [[Death#Wishing wells|wishing well]] is in the settlement in Hidden Hills.</p>
+{{Said|1=That's a nice level 6-10 or so newbie zone|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
-</div>
+<h2 id="Stairs">The stairs</h2>
+{{Lead|image=Erenshor Bonepits - The staircase.jpg|alt=Three skeletons on old paving in front of a staircase|text=
+From Hidden Hills, you come to an old courtyard with a broad staircase. A few skeletons are in front of it, and necromancers join them in the halls behind it. Five people in Hidden Hills want something from the pits, so talk to them before you go in.}}
+<h2 id="Zashlyn">Zashlyn's courtyard</h2>
+{{Lead|image=Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg|alt=A robed figure casting a spell between two trees|text=
+The necromancer [[Zashlyn Bloodbane]] is in a walled garden west of the passage to Willowwatch Ridge. He poisons you and casts {{AbilityLink|Magic Bolt}}, which you can interrupt with {{AbilityLink|Kick}}.
+{{Said|1=Yes... I could use you!|2=[[Zashlyn Bloodbane]]}}}}
+<h2 id="Captain">The captain</h2>
+{{Lead|image=Erenshor Bonepits - The captain and his guards.jpg|alt=The armored captain and skeletons in a dark cave|text=
+[[A Skeleton Captain]] is at the far western end of the pits. He always drops {{ItemLink|Pg. 1: Faded Entry}}, the first journal page for [[The Lost Soul]]. A treasure hunter wrote it, and he found nothing here.
+{{Said|1=The rumors of riches here were quickly replaced by rusted metals and decaying gemstones, all seasoned by a great dose of undead stink.|2={{ItemLink|Pg. 1: Faded Entry}}}}}}
+<h2 id="The_statue">The red demon</h2>
+{{Lead|image=Erenshor Bonepits - Apparition at the statue.jpg|alt=A red apparition beside a brazier and a winged statue|text=
+A smaller statue is in the deepest part of the pits, in the northeast. [[An Apparition of Sivakaya]] stands in front of it and always drops the {{ItemLink|Ritual Stone}}, which [[William Cardigo]] on Willowwatch Ridge wants as proof. The necromancers around the statue join the fight, so pull the ones that walk away from it first.
+{{Said|1=Heard rumors of a giant demon who glows red though.|2=[[William Cardigo]]}}}}
 <h2 id="Quests">Quests</h2>
-For [[Clearing the Bonepits]], take the {{ItemLink|Ritual Stone}} from the apparition back to [[William Cardigo]] on Willowwatch Ridge. The stone only drops if you aren't already carrying one. William gives you a {{ItemLink|Sivakrux}}, which [[Vethalo Gala]] accepts in exchange for [[A Key to Vitheo's Rest|a tomb key]] in [[Port Azure]].
-
-Back in [[Hidden Hills]], [[Brandon Uree]] sometimes hears singing from the cave at night. He has heard of skeleton soldiers clutching an old songbook. [[Benson Gamble]] wants to study how {{ItemLink|Graveweed Leaf|text=graveweed}} affects the undead. Collect it here for [[Graveweed Leaf for Benson Gamble|his research]].
+* [[Clearing the Bonepits]]: Bring William the stone. You get a {{ItemLink|Sivakrux}}, which you can trade for the [[A Key to Vitheo's Rest|key to Vitheo's Rest]].
+* [[A Skeleton Eye for Alyssia Fearnon]], [[Old Bonepits Songbook]] for [[Brandon Uree]] and [[A Sivakayan Horn for Ludo Luxo]]: For the adventurers in Hidden Hills.
+* [[A Necromancer's Book]]: For Trevor, on the road in Hidden Hills.
+* [[Graveweed Leaf for Benson Gamble]]: [[Benson Gamble]] studies what the plant does to the undead.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="zg-residents">
-{{Zone inhabitant|A Brittle Skeleton}}
-{{Zone inhabitant|A Lesser Avatar of Sivakaya}}
-{{Zone inhabitant|A Skeleton Soldier}}
-{{Zone inhabitant|A Sturdy Skeleton}}
-{{Zone inhabitant|Neophyte Necromancer}}
+{{Zone inhabitant|A Brittle Skeleton|Level 4}}
+{{Zone inhabitant|A Lesser Avatar of Sivakaya|Level 8}}
+{{Zone inhabitant|A Skeleton Soldier|Level 8}}
+{{Zone inhabitant|A Sturdy Skeleton|Level 6}}
+{{Zone inhabitant|Neophyte Necromancer|Level 7}}
 </div>
 </div>
 {{Zone directory|connections=Bonepits}}
+[[Category:The Bonepits]]
 [[Category:Dungeons]]
 [[Category:Hidden Hills]]

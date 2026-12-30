@@ -29,7 +29,6 @@
 "Class-icon-reaver.png" = "The colored class icon of the wiki's theme."
 "Class-icon-stormcaller.png" = "The colored class icon of the wiki's theme."
 "Class-icon-windblade.png" = "The colored class icon of the wiki's theme."
-"Erenshor Bonepits - Skeleton guards.jpg" = "A zone picture. See Landscapes.md."
 "Erenshor Brake - Sunlight on the forest road.jpg" = "A zone picture. See Landscapes.md."
 "Erenshor Glowmere - Pirate harbor.jpg" = "A zone picture. See Landscapes.md."
 "Erenshor Hidden - The settlement.jpg" = "A zone picture. See Landscapes.md."
@@ -37,7 +36,6 @@
 "Erenshor SaltedStrand - Goliath in the valley.jpg" = "A zone picture. See Landscapes.md."
 "Erenshor ShiveringStep - Autumn hills.jpg" = "A zone picture. See Landscapes.md."
 "Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg" = "A zone picture. See Landscapes.md."
-"Erenshor Undercity - The guard.jpg" = "A zone picture. See Landscapes.md."
 "Wishing Well.png" = "Uploaded by the wiki editor Jerigord."
 
 # Item icons, which erenshor images publish keeps up to date.
@@ -143,3 +141,6 @@
 "Erenshor Vitheo - The coast.jpg" = "Taken in the game. Its camera is in wiki-dev/hubs/zone-takes.json."
 "Erenshor Rottenfoot - The swamp.jpg" = "Taken in the game. Its camera is in wiki-dev/hubs/zone-takes.json."
 "Erenshor Braxonian - The whole spire.jpg" = "Taken in the game. Its camera is in wiki-dev/hubs/zone-takes.json."
+"Erenshor Bonepits - The red demon.jpg" = "Taken in the game. Its camera is in wiki-dev/hubs/zone-takes.json."
+"Erenshor Undercity - The arches in the cave.jpg" = "Taken in the game. Its camera is in wiki-dev/hubs/zone-takes.json."
+"Erenshor VitheosEnd - The painted floor.jpg" = "Taken in the game. Its camera is in wiki-dev/hubs/zone-takes.json."

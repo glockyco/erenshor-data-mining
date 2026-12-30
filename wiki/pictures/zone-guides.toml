@@ -514,12 +514,3 @@ origin = [663.355, 44, 583.355]
 target = [628, 32, 548]
 fov = 52
 fill_light = 0.6
-
-[[view]]
-file = "Erenshor VitheosEnd - Hall of pillars.jpg"
-scene = "VitheosEnd"
-landing = [261.0, 10.6, 322.0]
-origin = [168.0, 11.0, 322.0]
-target = [346.83, -6.78, 329.86]
-height = 1.65
-fov = 55

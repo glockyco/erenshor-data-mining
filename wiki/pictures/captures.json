@@ -945,13 +945,6 @@
     "sha256": "b4ad3ad9e9141a735b95f2f6f4dc2c585da668c07295ca1177881537b76bd26c"
   },
   {
-    "file": "Erenshor VitheosEnd - Hall of pillars.jpg",
-    "recipe": "zone-guides",
-    "steps_sha256": "a7c33698408839a39353c03b1d4bd446dfbd4985003e5519122293a11ba0c0c6",
-    "game_build": "27574246",
-    "sha256": "d981c1aa635a0baf7655a13c7151b9177a338fc2434c35c36148ce489a5d2303"
-  },
-  {
     "file": "Erenshor VitheosEnd - The Shrines door.jpg",
     "recipe": "zone-guides",
     "steps_sha256": "db3c8047ed641b21b922c3a12fa7994eed2790a30dfbedae883a3eead079076f",

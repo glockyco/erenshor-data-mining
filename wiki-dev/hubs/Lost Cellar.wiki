@@ -4,11 +4,11 @@ __NOTOC__
 {{Zone overview
 |community={{Community map|file=LostCellarMap.jpg|title=Community floor plan|detail=Stairs and archways on both floors. Letters mark bosses.|anchor=Dungeon_Map}}
 |scene=Undercity
-|alt=A spectral guard in a torchlit chamber beneath Port Azure
-|summary=At the gates of [[Port Azure]], [[Foreman Hauck]] is digging for a jail he isn't sure exists. He's heard that a castle collapsed here and buried the prisoners alive. So far, his crew has found beetles.
-|context=Hauck wants to know what lies beyond their tunnels. Bring him evidence and you can keep whatever else you find in the '''Lost Cellar'''. Downstairs, the king's men are still on duty.
-|quote=You'll fall before the Lost Guard!
-|speaker=[[Spectral King's Guard]]
+|alt=Lit castle arches at the end of a cave
+|summary=The '''Lost Cellar''' is a part of the castle of [[Port Azure]] that collapsed when the city was built. People say that it was a jail for the followers of [[Sivakaya]] and that the prisoners were buried alive.
+|context=[[Foreman Hauck]] is digging for it in front of the city gate, but beetles have driven out his crew. He wants to know whether the jail is real.
+|quote=The caverns gave way to old architecture and lost parts of the castle itself!
+|speaker={{ItemLink|Pg. 4: Faded Entry}}
 |map=Cellar map
 |inhabitants=yes
 }}
@@ -17,32 +17,44 @@ __NOTOC__
 {{Zone landmarks|Undercity}}
 </div>
 <div class="zg-places">
-<div class="zone-shots zg-encounters zg-wide-shots">
-{{Zone encounter|scene=Undercity|id=Spark_Royal|name=Spark Royal|key=character:spark royal|image=Erenshor Undercity - Spark Royal.jpg|alt=Blue beetle in a rock tunnel|text=Take the northern side tunnel to find Spark Royal with two [[Spark Soldier|Spark Soldiers]].}}
-{{Zone encounter|scene=Undercity|id=Spark_Queen|name=Spark Queen|key=character:spark queen|image=Erenshor Undercity - Spark Queen.jpg|alt=Beetle with pink markings in the tunnel|text=The main tunnel climbs to the queen's mound before descending into the cellar. Attacking a nearby [[Spark Soldier]] can draw her into the fight.}}
-{{Zone encounter|scene=Undercity|id=Spectral_Torturer|name=Spectral Torturer|key=character:torturer|image=Erenshor Undercity - Torturer.jpg|alt=Figures beside a rack in a vaulted stone room|text=The torturer carries {{ItemLink|Pg. 4: Faded Entry|text=the fourth page}} for [[The Lost Soul]].}}
-{{Zone encounter|scene=Undercity|id=Spectral_Kings_Guard|name=Spectral King's Guard|key=character:lost king's guard|image=Erenshor Undercity - The guard.jpg|alt=A spectral guard with a polearm beneath blue banners|text=Take the stairs to the upper floor. The guard and his [[Spectral Castle Guard|escort]] defend the double doors at the end of the hall.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>The beetles in the tunnels are level 11 to 17. The guards and prisoners in the castle are level 16 to 20, and their hounds are level 14. Everything is aggressive.</p>
+<p>The entrance is at the dig site outside the main gate of Port Azure. The nearest [[Death#Wishing wells|wishing well]] is at the market in the city.</p>
+{{Said|1=Lost Cellar is good, bring Elemental Resist though.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
+<h2 id="Spark_Royal">The beetle tunnels</h2>
+{{Lead|image=Erenshor Undercity - Spark Royal.jpg|alt=A blue beetle in a rock tunnel|text=
+Beetles have dug through the rock around the cellar. The northern side tunnel leads to [[Spark Royal]] and two [[Spark Soldier|Spark Soldiers]]. All three deal damage to everyone around them.}}
+<h2 id="Spark_Queen">The queen's hill</h2>
+{{Lead|image=Erenshor Undercity - Spark Queen.jpg|alt=A beetle with pink wings on a mound|text=
+Two tunnels lead to the castle. The northern one goes over the hill of the [[Spark Queen]]. The southern one is guarded by [[Rotting Royal Hound|hounds]] and leads straight to the prison. The queen deals up to 300 elemental damage every 2 seconds to everyone close to her, so bring elemental resistance or fight her from range. Pull the soldiers around her first.}}
+<h2 id="Spectral_Torturer">The prison</h2>
+{{Lead|image=Erenshor Undercity - The prison.jpg|alt=The torturer beside a rack in a vaulted hall|text=
+The jail is real, and the ghosts of its guards attack you. The [[Spectral Torturer]] is at his rack with several guards around him, so clear the hall first. The [[Tortured Prisoner|Tortured Prisoners]] sometimes drop the note that Hauck is looking for.
+{{Said|1=Ah, fun!|2=[[Spectral Torturer]]}}}}
+<h2 id="Spectral_Kings_Guard">The upper hall</h2>
+{{Lead|image=Erenshor Undercity - The upper hall.jpg|alt=Spectral guards under a blue banner with a lion|text=
+The stairs lead up to a hall with the banners of the castle. The [[Spectral King's Guard]] and his two [[Spectral Castle Guard|Castle Guards]] stand in front of the double doors at its end.
+{{Said|1=You'll fall before the Lost Guard!|2=[[Spectral King's Guard]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[Intel from the Lost Cellar]]: Bring Hauck an {{ItemLink|Aged Interrogation Note}}.
+* [[The Lost Soul]]: The torturer drops the fourth page of the journal.
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>Beetle tunnels</h3>
 <div class="zg-residents">
-{{Zone inhabitant|Spark Beetle}}
-{{Zone inhabitant|Spark Soldier}}
+{{Zone inhabitant|Spark Beetle|Level 11}}
+{{Zone inhabitant|Spark Soldier|Level 17}}
 </div>
 <h3>Castle chambers</h3>
 <div class="zg-residents">
-{{Zone inhabitant|Rotting Royal Hound}}
-{{Zone inhabitant|Spectral Guard}}
-{{Zone inhabitant|Spectral High Guard}}
-{{Zone inhabitant|Spectral Castle Guard}}
-{{Zone inhabitant|Tortured Prisoner|Aged Interrogation Note}}
+{{Zone inhabitant|Rotting Royal Hound|Level 14}}
+{{Zone inhabitant|Spectral Guard|Level 16}}
+{{Zone inhabitant|Spectral High Guard|Level 17}}
+{{Zone inhabitant|Spectral Castle Guard|Level 18}}
+{{Zone inhabitant|Tortured Prisoner|Level 17}}
 </div>
-<h2 id="Quests">Quests</h2>
-For [[Intel from the Lost Cellar]], search the [[Tortured Prisoner|Tortured Prisoners]] for an {{ItemLink|Aged Interrogation Note}}. Bring it back to [[Foreman Hauck]] outside the gate.
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=Undercity}}
 [[Category:Lost Cellar]]

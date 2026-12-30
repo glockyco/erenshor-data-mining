@@ -376,10 +376,11 @@
     }
   },
   "Bonepits": {
-    "cover": "Erenshor Bonepits - Skeleton guards.jpg",
+    "cover": "Erenshor Bonepits - The red demon.jpg",
     "pictures": [
+      "Erenshor Bonepits - The staircase.jpg",
       "Erenshor Bonepits - Approach to Zashlyn Bloodbane.jpg",
-      "Erenshor Bonepits - Captain and skeleton guards.jpg",
+      "Erenshor Bonepits - The captain and his guards.jpg",
       "Erenshor Bonepits - Apparition at the statue.jpg"
     ],
     "stops": {
@@ -1811,11 +1812,13 @@
   "SaltedStrand": {
     "cover": "Erenshor SaltedStrand - The valley.jpg",
     "pictures": [
-      "Erenshor SaltedStrand - The red carpet.jpg",
-      "Erenshor SaltedStrand - Goliath in the valley.jpg",
-      "Erenshor SaltedStrand - Acceptor.jpg",
-      "Erenshor SaltedStrand - Ecclesiarch.jpg",
-      "Erenshor SaltedStrand - Lazalith.jpg"
+      "Erenshor SaltedStrand - The miners' camp.jpg",
+      "Erenshor SaltedStrand - Annaleigh's yard.jpg",
+      "Erenshor SaltedStrand - The house by the sea.jpg",
+      "Erenshor SaltedStrand - The graveyard.jpg",
+      "Erenshor SaltedStrand - The church statue.jpg",
+      "Erenshor SaltedStrand - Lazalith.jpg",
+      "Erenshor SaltedStrand - Goliath in the valley.jpg"
     ],
     "stops": {
       "character:acceptor": {
@@ -1827,6 +1830,17 @@
         "position": [
           740.17,
           338.07
+        ]
+      },
+      "character:annaleigh hephan": {
+        "placements": [
+          {
+            "height": 57.626808166503906
+          }
+        ],
+        "position": [
+          279.74,
+          181.56
         ]
       },
       "character:ecclesiarch": {
@@ -1871,6 +1885,17 @@
         "position": [
           459.44,
           96.34
+        ]
+      },
+      "character:tobin franklin": {
+        "placements": [
+          {
+            "height": 44.997581481933594
+          }
+        ],
+        "position": [
+          298.07,
+          569.4
         ]
       },
       "zoneline:saltedstrand:azure:45.92:25.15:586.10": {
@@ -2373,12 +2398,12 @@
     }
   },
   "Undercity": {
-    "cover": "Erenshor Undercity - The guard.jpg",
+    "cover": "Erenshor Undercity - The arches in the cave.jpg",
     "pictures": [
       "Erenshor Undercity - Spark Royal.jpg",
       "Erenshor Undercity - Spark Queen.jpg",
-      "Erenshor Undercity - Torturer.jpg",
-      "Erenshor Undercity - The guard.jpg"
+      "Erenshor Undercity - The prison.jpg",
+      "Erenshor Undercity - The upper hall.jpg"
     ],
     "stops": {
       "character:lost king's guard": {
@@ -2602,17 +2627,14 @@
     }
   },
   "VitheosEnd": {
-    "cover": "Erenshor VitheosEnd - Hall of pillars.jpg",
+    "cover": "Erenshor VitheosEnd - The painted floor.jpg",
     "pictures": [
-      "Erenshor VitheosEnd - Guardian between the pillars.jpg",
+      "Erenshor VitheosEnd - The guarded hall.jpg",
+      "Erenshor VitheosEnd - The three doors.jpg",
       "Erenshor VitheosEnd - The Shrines.jpg",
-      "Erenshor VitheosEnd - Pamia the Coward.jpg",
-      "Erenshor VitheosEnd - Oarik the Failure.jpg",
       "Erenshor VitheosEnd - Balaste the Fallen.jpg",
-      "Erenshor VitheosEnd - Elwio the Traitor.jpg",
-      "Erenshor VitheosEnd - Nazura the Traitor.jpg",
+      "Erenshor VitheosEnd - The Life Flame Brazier.jpg",
       "Erenshor VitheosEnd - The Abomination.jpg",
-      "Erenshor VitheosEnd - Tomb of Vitheo.jpg",
       "Erenshor VitheosEnd - Apparition of Vitheo.jpg",
       "Erenshor VitheosEnd - Ilyth beneath the lighthouse.jpg"
     ],

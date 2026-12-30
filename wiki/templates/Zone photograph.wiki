@@ -4,14 +4,14 @@
 |tutorial=Erenshor Tutorial - Approach to Ghost of Wyland Sercher.jpg
 |willowwatch=Erenshor Willowwatch - Pools and cliffs.jpg
 |hidden=Erenshor Hidden - The valley.jpg
-|bonepits=Erenshor Bonepits - Skeleton guards.jpg
+|bonepits=Erenshor Bonepits - The red demon.jpg
 |brake=Erenshor Brake - Sunlight on the forest road.jpg
 |vitheo=Erenshor Vitheo - The coast.jpg
 |krakengard=Erenshor Krakengard - The bunk door.jpg
 |underspine=Erenshor Underspine - Ogres in the hollow.jpg
 |fernallafield=Erenshor FernallaField - Smoke over Goodsoil.jpg
 |saltedstrand=Erenshor SaltedStrand - The valley.jpg
-|undercity=Erenshor Undercity - The guard.jpg
+|undercity=Erenshor Undercity - The arches in the cave.jpg
 |duskenlight=Erenshor Duskenlight - Coast with the Molorai camp.jpg
 |duskenportal=Erenshor DuskenPortal - Portal light.jpg
 |rottenfoot=Erenshor Rottenfoot - The swamp.jpg
@@ -26,7 +26,7 @@
 |fernallaportal=Erenshor FernallaPortal - Portal light.jpg
 |loomingwood=Erenshor Loomingwood - Wardhaven.jpg
 |bloomingsepulcher=Erenshor BloomingSepulcher - Under the willow.jpg
-|vitheosend=Erenshor VitheosEnd - Hall of pillars.jpg
+|vitheosend=Erenshor VitheosEnd - The painted floor.jpg
 |rockshade=Erenshor Rockshade - The hold.jpg
 |glowmere=Erenshor Glowmere - Pirate harbor.jpg
 |soluna=Erenshor Soluna - The crater.jpg

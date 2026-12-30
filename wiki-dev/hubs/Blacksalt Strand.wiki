@@ -4,10 +4,10 @@ __NOTOC__
 {{Zone overview
 |scene=SaltedStrand
 |alt=The green valley and mountains above the strand
-|summary=[[Gary Truoe]] had already settled on '''Blacksalt Strand''' when he learned what the tide was bringing in. The currents carry the blight up onto the beach north of [[Port Azure]]. Every day a little more washes ashore.
-|context=Farther up the hill, the [[A Nagalok|Nagalok]] have moved in by the rune stones. [[Annaleigh Hephan]] doesn't mind her new neighbors. They mostly leave her alone, and she has plans for their claws.
-|quote=I can make anything outta anything!
-|speaker=Annaleigh Hephan
+|summary='''Blacksalt Strand''' is the coast behind [[Port Azure]]. Roads lead from here to the [[Braxonian Desert]] and [[The Elderstone Mines]].
+|context=A few people have settled on the hills above the sea. The currents wash blighted sand onto the beach. Brice Mathers, who lived by the sea, found a hidden church of [[Sivakaya]] and is dead now.
+|quote=The Strand is not a place to linger. The blighted sand washes up more and more each day.
+|speaker=[[Gary Truoe]]
 |map=Coast map
 |inhabitants=yes
 }}
@@ -16,24 +16,46 @@ __NOTOC__
 {{Zone landmarks|SaltedStrand}}
 </div>
 <div class="zg-places">
-<div class="zone-shots">
-<div id="Stone_house">[[File:Erenshor SaltedStrand - The red carpet.jpg|480px|alt=Two skeletons beside the red carpet inside the stone house]]<div>
-<div class="zg-name">'''The stone house'''<small>{{Coords|character:the corpse of brice mathers}}</small></div>
-<p><span id="The_Corpse_of_Brice_Mathers">[[The Corpse of Brice Mathers|Brice]]</span> and <span id="The_Corpse_of_Cyndreela_Mathers">[[The Corpse of Cyndreela Mathers|Cyndreela Mathers]]</span> share a room in the stone house on the coast. Brice drops {{ItemLink|The Mathers Note}}, which starts [[The Mathers' Demise]].</p>
-</div></div>
-</div>
-<div class="zone-shots zg-encounters">
-{{Zone encounter|scene=SaltedStrand|id=Goliath|name=Goliath|key=character:goliath|image=Erenshor SaltedStrand - Goliath in the valley.jpg|alt=A gorilla in a field of yellow flowers|text=[[Felthir Bumbers]] likes the peace and quiet up here. He says he has Goliath to thank for it.}}
-{{Zone encounter|scene=SaltedStrand|id=Acceptor|name=Acceptor|key=character:acceptor|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on a wooden floor between two pale figures|text=Only Acceptor drops {{ItemLink|Chapters of Descent, Passage 3|text=the third passage}}. An [[Acolyte]] or [[Prioress]] often spawns in its place by the winged statue thought to depict [[Sivakaya]].}}
-{{Zone encounter|scene=SaltedStrand|id=Ecclesiarch|name=Ecclesiarch|key=character:ecclesiarch|image=Erenshor SaltedStrand - Ecclesiarch.jpg|alt=Ecclesiarch in white beside the flames|text=Ecclesiarch rarely drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}}. If you still need it, head through the church to [[#Lazalith|Lazalith]].}}
-{{Zone encounter|scene=SaltedStrand|id=Lazalith|name=Lazalith, Soldier of Sivakaya|key=character:soldier of sivakaya|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in the courtyard|text=The doors at the back of the church lead to Lazalith's courtyard. Lazalith always drops {{ItemLink|Chapters of Descent, Passage 4|text=the fourth passage}} unless you already have it.}}
-</div>
-<span class="zg-return">[[#Gallery|↑ Back to map]]</span>
+<h3 id="Before">Before you go</h3>
+<p>Most animals are level 5 to 15, and the Nagalok are level 14. The stone house and the graveyard on the coast are level 15 to 18, and the locked church is level 16 to 20. Watch out for [[Goliath]], a level 21 gorilla that roams the hills.</p>
+<p>The [[Death#Wishing wells|wishing well]] is in Annaleigh's yard.</p>
+{{Said|1=The Hidden Church in Blacksalt has great loot for your range.|2=[[Simulated Players|SimPlayers]] in guild chat about levels 18 to 21}}
 </div>
 </div>
+<h2 id="Camp">The miners' camp</h2>
+{{Lead|image=Erenshor SaltedStrand - The miners' camp.jpg|alt=Two red tents beside a campfire|text=
+The miners in the red tents have fled from The Elderstone Mines, which are up the road. [[Tobin Franklin]] and [[Gordon Iverson]] say that they broke into a chamber full of demons.
+{{Said|1=We ran all the way out here, but if they come out here too what are we going to do?|2=[[Tobin Franklin]]}}}}
+<h2 id="Annaleigh">Annaleigh's yard</h2>
+{{Lead|image=Erenshor SaltedStrand - Annaleigh's yard.jpg|alt=A house with a well and crates behind an iron fence|text=
+[[Annaleigh Hephan]] is an inventor. The Nagalok have moved in by the rune stones up the hill, and she wants five of their claws to make something from them. You can keep what she makes.
+{{Said|1=I can make anything outta anything!|2=[[Annaleigh Hephan]]}}}}
+<h2 id="Stone_house"><span id="The_Corpse_of_Brice_Mathers"></span><span id="The_Corpse_of_Cyndreela_Mathers"></span>The stone house</h2>
+{{Lead|image=Erenshor SaltedStrand - The house by the sea.jpg|alt=A stone house with a blue roof beside the sea|text=
+[[The Corpse of Brice Mathers]] and [[The Corpse of Cyndreela Mathers]] are in the house. Both are level 18 and aggressive. Brice drops {{ItemLink|The Mathers Note}}, which starts [[The Mathers' Demise]]. Take the note to his brother [[Yarren Mathers|Yarren]] to get the key to the church. Yarren camps on the beach of [[Vitheo's Watch]], but only at night.
+{{Said|1=There have been cloaked figures lurking on the beach at night, after dark. I wonder if they know what knowledge I possess...|2={{ItemLink|The Mathers Note}}}}}}
+<h2 id="Graveyard">The way to the church</h2>
+{{Lead|image=Erenshor SaltedStrand - The graveyard.jpg|alt=A fenced graveyard with old headstones|text=
+The church is hidden between the small graveyard and the exit to the Braxonian Desert. Walk into the bushes there to find a gap in the mountains. The door only opens with the {{ItemLink|Old Church Key}} from Yarren.
+{{Said|1=Just the odd traffic into the cliffside over there to the north. Not even to the tunnel... just into the thickets...|2=[[Felthir Bumbers]], who lives on the hill}}}}
+<h2 id="Church"><span id="Acceptor"></span><span id="Ecclesiarch"></span>The hidden church</h2>
+{{Lead|image=Erenshor SaltedStrand - The church statue.jpg|alt=Three pale figures in front of a winged statue|text=
+Yarren wants the first four passages of an old book about Sivakaya. The [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] in the church sometimes drop the first two, and [[Acceptor]] always drops the third. He spawns in front of the statue and [[Ecclesiarch]] in a room farther in. Both are rare and have a [[Respawns#Rare enemies|placeholder]].
+{{Said|1=Our resplendent Goddess of War was not always veiled in shadow.|2={{ItemLink|Chapters of Descent, Passage 1}}}}}}
+<h2 id="Lazalith">Behind the wall</h2>
+{{Lead|image=Erenshor SaltedStrand - Lazalith.jpg|alt=An armored figure by a fire in a courtyard|text=
+Click the wall that the statue faces to open a passage. It leads to a courtyard with [[Lazalith, Soldier of Sivakaya|Lazalith]], who always drops the fourth passage.}}
+<h2 id="Goliath">Goliath</h2>
+{{Lead|image=Erenshor SaltedStrand - Goliath in the valley.jpg|alt=A gorilla in a field of yellow flowers|text=
+[[Goliath]] spawns in the hills between the mines and the desert and roams most of the zone. He is aggressive and has good drops for his level.
+{{Said|1=Goliath keeps a good watch over this place.|2=[[Felthir Bumbers]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[The Mathers' Demise]] and [[The Mathers' Demise, Part 2]]: Start with the note in the stone house.
+* [[Annaleigh's Nagalok Claws]]: Bring Annaleigh five {{ItemLink|Nagalok Claw|text=Nagalok Claws}}.
+* [[Meet the Fisherman]]: Once you've finished [[The Angler's Ring]] in Port Azure, [[Bassle Wavebreaker]] is on the beach at night and takes you to [[Stowaway's Step]].
+{{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <h3>People on the strand</h3>
-At the mining camp, [[Gordon Iverson]] refuses to go back into [[The Elderstone Mines]]. [[Tobin Franklin]] says he saw demons down there.
 <div class="zg-residents">
 {{Zone inhabitant|Annaleigh Hephan|Nagalok claws}}
 {{Zone inhabitant|Azure Guard}}
@@ -46,23 +68,20 @@ At the mining camp, [[Gordon Iverson]] refuses to go back into [[The Elderstone 
 </div>
 <h3>Wildlife</h3>
 <div class="zg-residents">
-{{Zone inhabitant|A Brackish Croc}}
-{{Zone inhabitant|A Grizzly Bear}}
-{{Zone inhabitant|A Mature Grass Spider}}
-{{Zone inhabitant|A Seaside Gorilla}}
+{{Zone inhabitant|A Brackish Croc|Level 9}}
+{{Zone inhabitant|A Grizzly Bear|Level 13}}
+{{Zone inhabitant|A Mature Grass Spider|Level 5}}
+{{Zone inhabitant|A Seaside Gorilla|Level 15}}
 </div>
 <h3>Other encounters</h3>
 <div class="zg-residents">
-{{Zone inhabitant|A Nagalok}}
-{{Zone inhabitant|An Immature Nagalok}}
-{{Zone inhabitant|A Seafiend}}
-{{Zone inhabitant|Acolyte}}
-{{Zone inhabitant|Prioress}}
-{{Zone inhabitant|Restless Corpse}}
+{{Zone inhabitant|A Nagalok|Level 14}}
+{{Zone inhabitant|An Immature Nagalok|Level 14}}
+{{Zone inhabitant|A Seafiend|Level 10}}
+{{Zone inhabitant|Acolyte|Level 16}}
+{{Zone inhabitant|Prioress|Level 16}}
+{{Zone inhabitant|Restless Corpse|Level 15}}
 </div>
-<h2 id="Quests">Quests</h2>
-<p id="Church">For [[The Mathers' Demise, Part 2]], take [[Yarren Mathers|Yarren]]'s {{ItemLink|Old Church Key}} to the hidden church in the hills. [[Acolyte|Acolytes]] and [[Prioress|Prioresses]] can drop {{ItemLink|Chapters of Descent, Passage 1|text=Passage 1}} and {{ItemLink|Chapters of Descent, Passage 2|text=Passage 2}}. For the last two, see [[#Acceptor|Acceptor]] and [[#Lazalith|Lazalith]].</p>
-Bring five {{ItemLink|Nagalok Claw|text=Nagalok claws}} to [[Annaleigh Hephan]] for [[Annaleigh's Nagalok Claws]]. She'll let you keep whatever she makes.
-{{Quest areas|article=section}}
 </div>
 {{Zone directory|connections=SaltedStrand}}
+[[Category:Blacksalt Strand]]

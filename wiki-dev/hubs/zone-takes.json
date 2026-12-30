@@ -3598,5 +3598,470 @@
     },
     "sha256": "d1c9ec54543a24e58edeb24ec3949d21c23822980781c8b7b94ea552abae8fbd",
     "brighten": 0.6
+  },
+  "Erenshor SaltedStrand - The house by the sea.jpg": {
+    "scene": "SaltedStrand",
+    "landing": [
+      490.8070373535156,
+      28.828643798828125,
+      230.7957763671875
+    ],
+    "sun": true,
+    "view": {
+      "label": "House 0",
+      "origin": [
+        486.0,
+        27.0,
+        98.0
+      ],
+      "target": [
+        456.0,
+        20.0,
+        98.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "9c75e1e1e9fd30852659fe8567227c5781a00811e2c97db868a4e803ffb08432",
+    "brighten": 0.9
+  },
+  "Erenshor SaltedStrand - Annaleigh's yard.jpg": {
+    "scene": "SaltedStrand",
+    "landing": [
+      274.39080810546875,
+      15.901054382324219,
+      108.60919189453125
+    ],
+    "sun": true,
+    "view": {
+      "label": "Anna 1.4",
+      "origin": [
+        286.80985749609323,
+        64.0,
+        195.3650978628255
+      ],
+      "target": [
+        280.0,
+        60.0,
+        182.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "5b8c99efb3d33e687adc8fb8d4017d2ca6d528f0461a0a435263a36f4a533689"
+  },
+  "Erenshor SaltedStrand - The miners' camp.jpg": {
+    "scene": "SaltedStrand",
+    "landing": [
+      233.63897705078125,
+      45.871910095214844,
+      540.20458984375
+    ],
+    "sun": true,
+    "view": {
+      "label": "Camp 7",
+      "origin": [
+        306.0208152801713,
+        51.0,
+        552.9791847198287
+      ],
+      "target": [
+        294.0,
+        47.0,
+        565.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "2283d93394e6140e590f96ab35770a318d2f0e3350da2e23f007585878953f88"
+  },
+  "Erenshor SaltedStrand - The church statue.jpg": {
+    "scene": "SaltedStrand",
+    "landing": [
+      710.2969970703125,
+      25.365032196044922,
+      334.84600830078125
+    ],
+    "sun": false,
+    "view": {
+      "label": "Statue 7.6",
+      "origin": [
+        750.363734711837,
+        28.0,
+        333.9827790731257
+      ],
+      "target": [
+        738.0,
+        30.0,
+        338.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "57560486812fe820cc27748d84cb6b81cbbeaaa1eaa826710d63075fbf52879b",
+    "brighten": 0.95
+  },
+  "Erenshor SaltedStrand - The graveyard.jpg": {
+    "scene": "SaltedStrand",
+    "landing": [
+      509.1300048828125,
+      25.360000610351562,
+      226.36000061035156
+    ],
+    "sun": true,
+    "view": {
+      "label": "Grave 7",
+      "origin": [
+        562.5563491861041,
+        33.0,
+        200.44365081389594
+      ],
+      "target": [
+        547.0,
+        26.0,
+        216.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "f04db9d9559a352db6cb59d02cdb23f0692bf9e0b834334b182689108a3403bb"
+  },
+  "Erenshor Bonepits - The red demon.jpg": {
+    "scene": "Bonepits",
+    "landing": [
+      245.3408966064453,
+      42.630001068115234,
+      260.94000244140625
+    ],
+    "sun": false,
+    "view": {
+      "label": "Reaper 2.4",
+      "origin": [
+        240.29179606750063,
+        46.0,
+        291.41267819554184
+      ],
+      "target": [
+        244.0,
+        47.0,
+        280.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.9
+    },
+    "sha256": "b19343344ff0be8b2a28ba27dd7405496b519c3ea8ba0b8b8d3598279dda21bf",
+    "brighten": 0.85,
+    "crop": [
+      240,
+      0,
+      1920,
+      945
+    ]
+  },
+  "Erenshor Undercity - The prison.jpg": {
+    "scene": "Undercity",
+    "landing": [
+      271.51263427734375,
+      133.00003051757812,
+      290.4751281738281
+    ],
+    "sun": false,
+    "view": {
+      "label": "Torture 6",
+      "origin": [
+        269.0,
+        136.0,
+        262.0
+      ],
+      "target": [
+        269.0,
+        134.5,
+        271.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "506e9cda67aa7b924a5dd82ae605e0c6bffb268f96866e0000118828fc4583b9",
+    "brighten": 0.72
+  },
+  "Erenshor Undercity - The upper hall.jpg": {
+    "scene": "Undercity",
+    "landing": [
+      291.5597839355469,
+      133.00003051757812,
+      322.3382873535156
+    ],
+    "sun": false,
+    "view": {
+      "label": "King 2.8",
+      "origin": [
+        310.5343622247828,
+        151.0,
+        415.89918693812444
+      ],
+      "target": [
+        317.0,
+        150.0,
+        407.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "3520c0213232ef1c1a2a9c730dc07b1d9ca9705d4f7b77aae8d6e8e60f8f4bc1",
+    "brighten": 0.72
+  },
+  "Erenshor VitheosEnd - The three doors.jpg": {
+    "scene": "VitheosEnd",
+    "landing": [
+      255.90841674804688,
+      10.616999626159668,
+      322.7190856933594
+    ],
+    "sun": false,
+    "view": {
+      "label": "Doors 4",
+      "origin": [
+        276.0,
+        6.0,
+        322.0
+      ],
+      "target": [
+        287.0,
+        5.5,
+        322.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.6
+    },
+    "sha256": "d2e2521c48730ff9d891f8fb77835a02188ec6c29850fb4a3adb7bdbec39819e",
+    "brighten": 0.85
+  },
+  "Erenshor VitheosEnd - The painted floor.jpg": {
+    "scene": "VitheosEnd",
+    "landing": [
+      402.1098937988281,
+      10.315999984741211,
+      327.2877502441406
+    ],
+    "sun": false,
+    "view": {
+      "label": "Tomb 4",
+      "origin": [
+        430.0,
+        15.0,
+        323.0
+      ],
+      "target": [
+        445.0,
+        12.0,
+        323.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.6
+    },
+    "sha256": "d8b4337fc735198f0bcd025324414f8eb9e33a5d12c48a8712795fa10d491c77",
+    "brighten": 0.95
+  },
+  "Erenshor VitheosEnd - The Life Flame Brazier.jpg": {
+    "scene": "VitheosEnd",
+    "landing": [
+      257.17999267578125,
+      0.5661819577217102,
+      160.42999267578125
+    ],
+    "sun": false,
+    "view": {
+      "label": "Spring 3.3",
+      "origin": [
+        239.32623852081318,
+        4.0,
+        107.70248708244354
+      ],
+      "target": [
+        247.0,
+        3.0,
+        103.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.6
+    },
+    "sha256": "4adc7c09d1a0b7f44277f98b091991c85266cd6ab67b087e26811caa2bfef792",
+    "brighten": 0.9
+  },
+  "Erenshor VitheosEnd - The guarded hall.jpg": {
+    "scene": "VitheosEnd",
+    "landing": [
+      235.87884521484375,
+      10.066182136535645,
+      317.6554870605469
+    ],
+    "sun": false,
+    "view": {
+      "label": "Entry 3.8",
+      "origin": [
+        237.1600515722632,
+        14.0,
+        325.033648045523
+      ],
+      "target": [
+        250.0,
+        13.5,
+        323.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.6
+    },
+    "sha256": "da2899870b0df6817d541a87fe416fb1afe98acc8eb27332590e478406d63843",
+    "brighten": 0.85
+  },
+  "Erenshor Bonepits - The captain and his guards.jpg": {
+    "scene": "Bonepits",
+    "landing": [
+      51.45235824584961,
+      68.58304595947266,
+      442.92181396484375
+    ],
+    "sun": false,
+    "view": {
+      "label": "Captain 4",
+      "origin": [
+        29.0,
+        72.0,
+        435.0
+      ],
+      "target": [
+        38.0,
+        70.5,
+        435.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.9
+    },
+    "sha256": "96a7b18c7375027e1f2bbd3e7a31c3facc5d6593b1d24e1d207ca6651d300cf2",
+    "brighten": 0.8,
+    "crop": [
+      200,
+      100,
+      1720,
+      955
+    ]
+  },
+  "Erenshor Undercity - The arches in the cave.jpg": {
+    "scene": "Undercity",
+    "landing": [
+      206.2251434326172,
+      133.7974853515625,
+      245.71324157714844
+    ],
+    "sun": false,
+    "view": {
+      "label": "Arches 4.4",
+      "origin": [
+        183.58732180445816,
+        140.0,
+        258.2917960675006
+      ],
+      "target": [
+        195.0,
+        138.0,
+        262.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.7
+    },
+    "sha256": "726418f508037e07b895d1e84da1cafe00824191186b6385e70a4addb826f2ef",
+    "brighten": 0.6,
+    "crop": [
+      0,
+      60,
+      1200,
+      735
+    ]
+  },
+  "Erenshor Bonepits - The staircase.jpg": {
+    "scene": "Bonepits",
+    "landing": [
+      134.97999572753906,
+      74.31180572509766,
+      232.63999938964844
+    ],
+    "sun": false,
+    "view": {
+      "label": "StairsB 2",
+      "origin": [
+        113.0,
+        77.0,
+        255.0
+      ],
+      "target": [
+        113.0,
+        75.0,
+        241.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "a18ac0c55b29fdb6b4a50bbb04bc504aad4874dd4f2c5d1419d624a13f825c59",
+    "brighten": 0.6
   }
 }
