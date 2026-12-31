@@ -9,7 +9,7 @@ Interactive Map Companion shows your live Erenshor position, SimPlayers, NPCs, e
 Choose the release for your loader:
 
 - [BepInEx installation and settings](thunderstore/README.md).
-- [Lunaris installation and settings](vault/README.md).
+- [Lunaris installation](https://erenshor.compendiums.org/mod#lunaris). Change the settings in the Lunaris config UI in the game.
 
 Launch Erenshor and log in with a character. Open the map, choose **Live**, then **Connect to Erenshor on this PC**. For the in-game overlay, launch through Steam and press M to show or hide it with the initial key setting. The loader READMEs above also explain how to show the map on a phone or another PC.
 
@@ -24,7 +24,6 @@ The mod streams game state directly to the map on this PC through a WebSocket se
 Follow the [repository setup](../../../README.md#setup) first. From the repository root, with the game closed:
 
 ```sh
-uv run erenshor mod setup
 uv run erenshor mod build --mod interactive-map-companion --loader bepinex
 uv run erenshor mod deploy --mod interactive-map-companion --loader bepinex
 ```

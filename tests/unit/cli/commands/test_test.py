@@ -1335,7 +1335,7 @@ def test_composite_invokes_each_expanded_leaf_once_then_release_actions(tmp_path
     assert [leaf["task_id"] for leaf in payload["leaves"]] == expected_leaves
     assert len(expected_leaves) == len(set(expected_leaves)) == 8
     assert payload["release_actions"]["status"] == "passed"
-    assert payload["release_actions"]["result_counts"] == {"commands": 3, "completed_commands": 3}
+    assert payload["release_actions"]["result_counts"] == {"commands": 2, "completed_commands": 2}
 
 
 def test_release_actions_are_blocked_when_a_leaf_fails(tmp_path: Path, monkeypatch: Any) -> None:

@@ -6,7 +6,7 @@ Justice for F7 extends Erenshor's F7 "Hide UI" action to hide nameplates, target
 
 This package requires [BepInEx 5](https://thunderstore.io/c/erenshor/p/BepInEx/BepInExPack/). Install it with your Thunderstore mod manager, or copy the package's `JusticeForF7/` folder into the game's `BepInEx/plugins/` directory. Keep `JusticeForF7.dll` inside that folder, then launch the game.
 
-This is the BepInEx build. Use the Erenshor Vault release instead if you run Lunaris.
+This is the BepInEx build. If you run Lunaris, download the Lunaris file from [our mod page](https://erenshor.compendiums.org/mod) instead.
 
 ## Hide world UI
 

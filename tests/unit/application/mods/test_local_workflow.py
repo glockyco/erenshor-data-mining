@@ -20,6 +20,17 @@ def _ctx(tmp_path: Path) -> SimpleNamespace:
     return SimpleNamespace(config=config, variant="main", repo_root=tmp_path)
 
 
+def _write_sprint(root: Path) -> Path:
+    references = root / local_workflow.REFERENCES_DIR
+    for folder, names in {"game": REQUIRED_DLLS, **local_workflow.LOADER_REFERENCES}.items():
+        (references / folder).mkdir(parents=True)
+        for name in names:
+            (references / folder / name).write_bytes(b"reference")
+    mod_dir = root / "src/mods/Sprint"
+    mod_dir.mkdir()
+    return mod_dir
+
+
 def test_target_selection_is_ordered_and_loader_specific() -> None:
     assert local_workflow.resolve_build_targets(None, "default") == [
         ("interactive-map-companion", "bepinex"),
@@ -38,9 +49,7 @@ def test_target_selection_is_ordered_and_loader_specific() -> None:
 
 def test_build_injects_runner_and_preserves_flags(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ctx = _ctx(tmp_path)
-    mod_dir = tmp_path / "src/mods/Sprint"
-    (mod_dir / "lib").mkdir(parents=True)
-    (mod_dir / "lib" / REQUIRED_DLLS[0]).write_bytes(b"reference")
+    mod_dir = _write_sprint(tmp_path)
     calls: list[tuple[list[str], dict[str, object]]] = []
     monkeypatch.setattr(local_workflow, "check_dotnet_available", lambda: True)
     monkeypatch.setattr(local_workflow, "verify_built_mod_artifacts", lambda *_args: ())
@@ -53,33 +62,26 @@ def test_build_injects_runner_and_preserves_flags(tmp_path: Path, monkeypatch: p
         ctx,
         "sprint",
         version="1.2.3",
-        loader="lunaris",
-        skip_ilrepack=True,
+        loader="all",
+        configuration="Release",
+        packaged=True,
         runner=runner,
     )
 
     assert result.failed == ()
+    common = ["dotnet", "build", "--configuration", "Release"]
     assert calls == [
         (
-            [
-                "dotnet",
-                "build",
-                "--configuration",
-                "Debug",
-                "-p:ModLoader=lunaris",
-                "-p:ModVersion=1.2.3",
-                "-p:SkipILRepack=true",
-            ],
+            [*common, "-p:ModLoader=bepinex", "-p:ModVersion=1.2.3", "-p:SkipILRepack=true"],
             {"cwd": mod_dir, "check": False},
-        )
+        ),
+        ([*common, "-p:ModLoader=lunaris", "-p:ModVersion=1.2.3"], {"cwd": mod_dir, "check": False}),
     ]
 
 
 def test_build_failure_skips_artifact_verification(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ctx = _ctx(tmp_path)
-    mod_dir = tmp_path / "src/mods/Sprint"
-    (mod_dir / "lib").mkdir(parents=True)
-    (mod_dir / "lib" / REQUIRED_DLLS[0]).write_bytes(b"reference")
+    _write_sprint(tmp_path)
     verified = []
     monkeypatch.setattr(local_workflow, "check_dotnet_available", lambda: True)
     monkeypatch.setattr(local_workflow, "verify_built_mod_artifacts", lambda *_args: verified.append(True) or ())

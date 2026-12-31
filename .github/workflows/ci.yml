@@ -159,6 +159,10 @@ jobs:
       - name: Run mods leaf
         run: nix develop --command erenshor test mods
 
+      # New references after a game update show here which mods they break.
+      - name: Build every mod for both loaders
+        run: nix develop --command erenshor mod build --loader all
+
       - name: Upload mod reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

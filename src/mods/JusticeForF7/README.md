@@ -7,7 +7,7 @@ Justice for F7 extends Erenshor's F7 "Hide UI" action to hide nameplates, target
 Choose the release for your loader:
 
 - [BepInEx installation and settings](thunderstore/README.md).
-- [Lunaris installation and settings](vault/README.md).
+- [Lunaris installation](https://erenshor.compendiums.org/mod#lunaris). Change the settings in the Lunaris config UI in the game.
 
 Press F7 to hide the UI and press it again to show it. Choose which element categories to hide through your loader's configuration. Turn off Enabled to restore the game's normal F7 behavior.
 
@@ -16,7 +16,6 @@ Press F7 to hide the UI and press it again to show it. Choose which element cate
 Follow the [repository setup](../../../README.md#setup) first. From the repository root, with the game closed:
 
 ```sh
-uv run erenshor mod setup
 uv run erenshor mod build --mod justice-for-f7 --loader bepinex
 uv run erenshor mod deploy --mod justice-for-f7 --loader bepinex
 ```

@@ -2,22 +2,18 @@
 
 from __future__ import annotations
 
-import io
-import os
-import stat
 import subprocess
 import zipfile
 from dataclasses import FrozenInstanceError, replace
-from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
-from urllib.error import HTTPError, URLError
+from urllib.error import URLError
 
 import pytest
 import typer
 
-from erenshor.application.mods import local_workflow, release
+from erenshor.application.mods import local_workflow
 from erenshor.application.mods.artifacts import REQUIRED_DLLS, ArtifactIssue
 from erenshor.application.mods.catalog import iter_mods, lookup_mod, public_mods
 from erenshor.application.process_session import ProcessIdentity
@@ -33,6 +29,14 @@ def _installed(monkeypatch: pytest.MonkeyPatch, game: Path, bottle: str = "Steam
         "find_game_installation",
         lambda _variant, _app_id: GameInstallation(game, game.parent.parent / "appmanifest.acf", bottle),
     )
+
+
+def _write_references(repo_root: Path) -> None:
+    references = repo_root / local_workflow.REFERENCES_DIR
+    for folder, names in {"game": REQUIRED_DLLS, **local_workflow.LOADER_REFERENCES}.items():
+        (references / folder).mkdir(parents=True)
+        for name in names:
+            (references / folder / name).write_bytes(b"reference")
 
 
 def _mod(mod_id: str):
@@ -161,9 +165,8 @@ def test_output_paths_are_isolated_by_loader(tmp_path: Path) -> None:
 
 def test_dotnet_build_receives_loader_property(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ctx = _ctx(tmp_path).obj
-    mod_dir = tmp_path / _mod("sprint").directory
-    (mod_dir / "lib").mkdir(parents=True)
-    (mod_dir / "lib" / "Assembly-CSharp.dll").write_bytes(b"reference")
+    (tmp_path / _mod("sprint").directory).mkdir(parents=True)
+    _write_references(tmp_path)
     calls: list[tuple[list[str], dict[str, Any]]] = []
 
     def fake_run(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
@@ -188,9 +191,8 @@ def test_built_verifier_receives_exact_resolved_targets(tmp_path: Path, monkeypa
     ctx = _ctx(tmp_path).obj
     targets = [("sprint", "lunaris"), ("justice-for-f7", "bepinex")]
     for mod_id, _loader in targets:
-        mod_dir = tmp_path / _mod(mod_id).directory
-        (mod_dir / "lib").mkdir(parents=True)
-        (mod_dir / "lib" / "Assembly-CSharp.dll").write_bytes(b"reference")
+        (tmp_path / _mod(mod_id).directory).mkdir(parents=True)
+    _write_references(tmp_path)
 
     forwarded: list[tuple[str, str]] = []
     monkeypatch.setattr(local_workflow, "resolve_build_targets", lambda *_args: targets)
@@ -203,7 +205,7 @@ def test_built_verifier_receives_exact_resolved_targets(tmp_path: Path, monkeypa
     monkeypatch.setattr(
         local_workflow,
         "verify_built_mod_artifacts",
-        lambda _root, _specs, received: forwarded.extend(received) or (),
+        lambda _root, _specs, received, _configuration: forwarded.extend(received) or (),
     )
 
     local_workflow.build_mods(ctx, loader="all", runner=mod_command.subprocess.run)
@@ -215,9 +217,8 @@ def test_built_artifact_failure_exits_before_completion(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: Any
 ) -> None:
     ctx = _ctx(tmp_path).obj
-    mod_dir = tmp_path / _mod("sprint").directory
-    (mod_dir / "lib").mkdir(parents=True)
-    (mod_dir / "lib" / "Assembly-CSharp.dll").write_bytes(b"reference")
+    (tmp_path / _mod("sprint").directory).mkdir(parents=True)
+    _write_references(tmp_path)
     monkeypatch.setattr(local_workflow, "check_dotnet_available", lambda: True)
     monkeypatch.setattr(
         mod_command.subprocess,
@@ -237,9 +238,8 @@ def test_built_artifact_failure_exits_before_completion(
 
 def test_failed_build_does_not_run_built_verifier(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ctx = _ctx(tmp_path).obj
-    mod_dir = tmp_path / _mod("sprint").directory
-    (mod_dir / "lib").mkdir(parents=True)
-    (mod_dir / "lib" / "Assembly-CSharp.dll").write_bytes(b"reference")
+    (tmp_path / _mod("sprint").directory).mkdir(parents=True)
+    _write_references(tmp_path)
     verification_calls: list[object] = []
     monkeypatch.setattr(local_workflow, "check_dotnet_available", lambda: True)
     monkeypatch.setattr(
@@ -344,9 +344,7 @@ def test_deploy_routes_explicit_loader_output(tmp_path: Path, monkeypatch: pytes
     output = local_workflow.mod_output_dir(ctx, "sprint", "bepinex")
     output.mkdir(parents=True)
     (output / "Sprint.dll").write_bytes(b"bepinex")
-    reference = tmp_path / _mod("sprint").directory / "lib/Assembly-CSharp.dll"
-    reference.parent.mkdir(parents=True)
-    reference.write_bytes(b"reference")
+    _write_references(tmp_path)
     calls: list[str] = []
     monkeypatch.setattr(local_workflow, "get_game_path", lambda _ctx: game)
     monkeypatch.setattr(
@@ -360,7 +358,7 @@ def test_deploy_routes_explicit_loader_output(tmp_path: Path, monkeypatch: pytes
     mod_command.deploy(ctx=SimpleNamespace(obj=ctx), mod="sprint", loader="bepinex", scripts=False)
 
     assert calls == ["bepinex"]
-    assert (game / "BepInEx" / "plugins" / "Sprint.dll").read_bytes() == b"bepinex"
+    assert (game / "BepInEx/plugins/Sprint/Sprint.dll").read_bytes() == b"bepinex"
     assert (game / "winhttp.dll").read_bytes() == b"bepinex-proxy"
 
 
@@ -374,36 +372,9 @@ def test_bepinex_deploy_uses_thunderstore_runtime_layout(tmp_path: Path, monkeyp
     mod_dir = tmp_path / _mod("adventure-guide").directory
     output = mod_dir / "bin/Debug/netstandard2.1/bepinex"
     output.mkdir(parents=True)
-    (output / "AdventureGuide.dll").write_bytes(b"plugin")
-    (output / "ImGui.NET.dll").write_bytes(b"imgui")
-    reference = mod_dir / "lib/Assembly-CSharp.dll"
-    reference.parent.mkdir(parents=True)
-    reference.write_bytes(b"reference")
-    thunderstore = mod_dir / "thunderstore"
-    thunderstore.mkdir()
-    (thunderstore / "icon.png").write_bytes(b"icon")
-    (thunderstore / "README.md").write_text("# Fixture\n")
-    (thunderstore / "CHANGELOG.md").write_text("# Changelog\n")
-    (mod_dir / "thunderstore.toml").write_text(
-        """[package]
-namespace = "WoW_Much"
-name = "AdventureGuide"
-
-[build]
-icon = "./thunderstore/icon.png"
-readme = "./thunderstore/README.md"
-changelog = "./thunderstore/CHANGELOG.md"
-outdir = "./thunderstore/build"
-
-[[build.copy]]
-source = "./bin/Debug/netstandard2.1/bepinex/AdventureGuide.dll"
-target = "plugins/AdventureGuide/"
-
-[[build.copy]]
-source = "./bin/Debug/netstandard2.1/bepinex/ImGui.NET.dll"
-target = "plugins/AdventureGuide/"
-"""
-    )
+    for name in _mod("adventure-guide").thunderstore_files:
+        (output / name).write_bytes(name.encode())
+    _write_references(tmp_path)
     monkeypatch.setattr(local_workflow, "get_game_path", lambda _ctx: game)
     monkeypatch.setattr(
         local_workflow,
@@ -419,8 +390,9 @@ target = "plugins/AdventureGuide/"
     )
 
     deployed = game / "BepInEx/plugins/AdventureGuide"
-    assert (deployed / "AdventureGuide.dll").read_bytes() == b"plugin"
-    assert (deployed / "ImGui.NET.dll").read_bytes() == b"imgui"
+    assert {path.name: path.read_bytes() for path in deployed.iterdir()} == {
+        name: name.encode() for name in _mod("adventure-guide").thunderstore_files
+    }
     assert not stale.exists()
     assert (game / "winhttp.dll").read_bytes() == b"bepinex-proxy"
 
@@ -450,792 +422,75 @@ def test_deploy_rejects_scripts_for_default_lunaris_before_build(
         mod_command.deploy(ctx, mod="sprint", loader="default", scripts=True)
 
 
-PUBLIC_THUNDERSTORE_IDS = {
-    "adventure-guide": "WoW_Much/AdventureGuide",
-    "interactive-map-companion": "WoW_Much/InteractiveMapCompanion",
-    "sprint": "WoW_Much/Sprint",
-    "justice-for-f7": "WoW_Much/JusticeForF7",
-}
-
-
-def _write_fixture_file(path: Path, content: bytes | str = b"fixture") -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if isinstance(content, bytes):
-        path.write_bytes(content)
-    else:
-        path.write_text(content)
-    return path
-
-
-def _thunderstore_fixture(
-    tmp_path: Path,
-    mod_id: str = "sprint",
-    *,
-    icon: str = "./vault/icon.png",
-    source: str | None = None,
-    target: str | None = None,
-    outdir: str = "./thunderstore/build",
-    readme: str = "./thunderstore/README.md",
-    changelog: str = "./thunderstore/CHANGELOG.md",
-) -> tuple[Path, Path, Path]:
-    """Create a small manifest and all declared regular-file inputs."""
-    definition = _mod(mod_id)
-    mod_dir = tmp_path / definition.directory
-    manifest_path = mod_dir / "thunderstore.toml"
-    source = source or f"./bin/Debug/netstandard2.1/bepinex/{definition.dll_name}"
-    target = target or f"plugins/{definition.dll_name[:-4]}/"
-
-    def write_declared(raw: str, content: bytes | str) -> None:
-        candidate = (mod_dir / raw.removeprefix("./")).resolve(strict=False)
-        if candidate.is_relative_to(mod_dir.resolve()):
-            _write_fixture_file(candidate, content)
-
-    source_path = (mod_dir / source.removeprefix("./")).resolve(strict=False)
-    write_declared(source, b"compiled dll")
-    write_declared(icon, b"icon")
-    write_declared(readme, "# Fixture\n")
-    write_declared(changelog, "# Changelog\n")
-    namespace, name = PUBLIC_THUNDERSTORE_IDS.get(mod_id, "WoW_Much/Fixture").split("/")
-
-    def toml_string(raw: str) -> str:
-        return raw.replace("\\", "\\\\").replace('"', '\\"')
-
-    manifest = f"""[package]
-namespace = "{namespace}"
-name = "{name}"
-
-[build]
-icon = "{toml_string(icon)}"
-readme = "{toml_string(readme)}"
-changelog = "{toml_string(changelog)}"
-outdir = "{toml_string(outdir)}"
-
-[[build.copy]]
-source = "{toml_string(source)}"
-target = "{toml_string(target)}"
-"""
-    _write_fixture_file(manifest_path, manifest)
-    outdir_path = (mod_dir / outdir.removeprefix("./")).resolve(strict=False)
-    if outdir_path.is_relative_to(mod_dir.resolve()):
-        outdir_path.mkdir(parents=True, exist_ok=True)
-    return mod_dir, manifest_path, source_path
-
-
-def _valid_package(
-    manifest: Any,
-    version: str,
-    *,
-    names: set[str] | None = None,
-    symlink_name: str | None = None,
-) -> Path:
-    package_path = manifest.outdir / f"{manifest.namespace}-{manifest.name}-{version}.zip"
-    package_path.parent.mkdir(parents=True, exist_ok=True)
-    entries = names or (set(manifest.allowed_package_names) - {"CHANGELOG.md"})
-    with zipfile.ZipFile(package_path, "w") as archive:
-        for name in entries:
-            if name == symlink_name:
-                info = zipfile.ZipInfo(name)
-                info.create_system = 3
-                info.external_attr = (stat.S_IFLNK | 0o777) << 16
-                archive.writestr(info, "target")
-            else:
-                archive.writestr(name, b"package")
-    return package_path
-
-
-def _tcli_runner(
-    manifests: dict[str, Any],
-    calls: list[tuple[list[str], dict[str, Any]]],
-    *,
-    build_returncode: int = 0,
-    publish_returncode: int = 0,
-    after_build: Any | None = None,
-) -> Any:
-    def run(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
-        calls.append((args, kwargs))
-        config_path = str(args[-1])
-        if args[1] == "build":
-            if build_returncode == 0:
-                _valid_package(manifests[config_path], args[3])
-                if after_build is not None:
-                    after_build(manifests[config_path])
-            return subprocess.CompletedProcess(args, build_returncode)
-        return subprocess.CompletedProcess(args, publish_returncode)
-
-    return run
-
-
-def _prepare_thunderstore_command(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    mod_ids: list[str],
-    *,
-    version: str = "2099.101.0",
-) -> tuple[
-    SimpleNamespace,
-    dict[str, Any],
-    list[tuple[str, str, dict[str, Any]]],
-    list[tuple[list[str], dict[str, Any]]],
-]:
-    ctx = _ctx(tmp_path).obj
-    tools = tmp_path / "tools"
-    tools.mkdir()
-    tcli = tools / "tcli"
-    tcli.write_text("#!/bin/sh\nexit 0\n")
-    tcli.chmod(0o755)
-    monkeypatch.setenv("PATH", f"{tools}{os.pathsep}{os.environ['PATH']}")
-    manifests: dict[str, Any] = {}
-    for mod_id in mod_ids:
-        _mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, mod_id)
-        manifests[str(manifest_path)] = release.parse_thunderstore_manifest(
-            manifest_path,
-            manifest_path.parent,
-            tmp_path,
-            expected_namespace="WoW_Much",
-            expected_name=PUBLIC_THUNDERSTORE_IDS[mod_id].split("/", 1)[1],
-        )
-
-    monkeypatch.setattr(release, "check_tcli_available", lambda: True)
-    monkeypatch.setattr(release, "get_thunderstore_version", lambda _namespace, _name: version)
-    builds: list[tuple[str, str, dict[str, Any]]] = []
-
-    def build(_ctx: Any, mod: str | None = None, **kwargs: Any) -> None:
-        kwargs.pop("runner", None)
-        builds.append((mod or "", kwargs.pop("loader", ""), kwargs))
-
-    monkeypatch.setattr(local_workflow, "build_mods", build)
-    subprocess_calls: list[tuple[list[str], dict[str, Any]]] = []
-    monkeypatch.setattr(
-        mod_command.subprocess,
-        "run",
-        _tcli_runner(manifests, subprocess_calls),
-    )
-    return SimpleNamespace(obj=ctx), manifests, builds, subprocess_calls
-
-
-def test_thunderstore_registry_has_exact_public_ids() -> None:
-    assert {
-        definition.mod_id: definition.thunderstore_id
-        for definition in iter_mods()
-        if definition.thunderstore_id is not None
-    } == (PUBLIC_THUNDERSTORE_IDS)
-
-
-def test_internal_mod_rejected_before_build_or_tcli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx = _ctx(tmp_path).obj
-    monkeypatch.setattr(release, "check_tcli_available", lambda: True)
-    monkeypatch.setattr(
-        local_workflow,
-        "build_mods",
-        lambda *_args, **_kwargs: pytest.fail("built internal mod"),
-    )
-    monkeypatch.setattr(mod_command.subprocess, "run", lambda *_args, **_kwargs: pytest.fail("ran tcli"))
-
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=replace(ctx, dry_run=True)), mod="map-tile-capture")
-
-
-def test_real_upload_requires_exactly_one_mod_and_non_placeholder_token(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    ctx = _ctx(tmp_path).obj
-    monkeypatch.setattr(release, "check_tcli_available", lambda: True)
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", "valid-sentinel")
-    monkeypatch.setattr(
-        local_workflow,
-        "build_mods",
-        lambda *_args, **_kwargs: pytest.fail("built unexpectedly"),
-    )
-    monkeypatch.setattr(mod_command.subprocess, "run", lambda *_args, **_kwargs: pytest.fail("ran tcli"))
-
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=ctx), mod=None)
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", "your_token_here")
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=ctx), mod="sprint")
-
-
-def test_tcli_missing_is_rejected_before_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx = _ctx(tmp_path).obj
-    monkeypatch.setattr(release, "check_tcli_available", lambda: False)
-    monkeypatch.setattr(
-        local_workflow,
-        "build_mods",
-        lambda *_args, **_kwargs: pytest.fail("built unexpectedly"),
-    )
-
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=replace(ctx, dry_run=True)), mod="sprint")
-
-
-def test_dry_run_builds_all_public_mods_and_never_publishes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx, _manifests, builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, list(PUBLIC_THUNDERSTORE_IDS))
-    mod_command.thunderstore(SimpleNamespace(obj=replace(ctx.obj, dry_run=True)), mod=None)
-
-    expected = [definition.mod_id for definition in public_mods() if definition.thunderstore_id is not None]
-    assert [mod_id for mod_id, _loader, _kwargs in builds] == expected
-    assert all(loader == "bepinex" for _mod_id, loader, _kwargs in builds)
-    assert [args[1] for args, _kwargs in calls] == ["build"] * 4
-
-
-def test_all_selected_releases_are_preflighted_before_any_build(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    ctx = _ctx(tmp_path).obj
-    for mod_id in PUBLIC_THUNDERSTORE_IDS:
-        _thunderstore_fixture(tmp_path, mod_id)
-    bad_manifest = tmp_path / _mod("sprint").directory / "thunderstore.toml"
-    bad_manifest.write_text(bad_manifest.read_text().replace("./vault/icon.png", "./missing.png"))
-    builds: list[str] = []
-    monkeypatch.setattr(release, "check_tcli_available", lambda: True)
-    monkeypatch.setattr(release, "get_thunderstore_version", lambda *_args: "2099.101.0")
-    monkeypatch.setattr(local_workflow, "build_mods", lambda _ctx, mod=None, **_kwargs: builds.append(mod or ""))
-    monkeypatch.setattr(mod_command.subprocess, "run", lambda *_args, **_kwargs: pytest.fail("ran tcli"))
-
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=replace(ctx, dry_run=True)), mod=None)
-    assert builds == []
-
-
-def test_manifest_is_toml_driven_and_reuses_vault_icon(tmp_path: Path) -> None:
-    mod_dir, manifest_path, source = _thunderstore_fixture(tmp_path, "adventure-guide")
-    manifest = release.parse_thunderstore_manifest(
-        manifest_path,
-        mod_dir,
+def _installed_game(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
+    """Install a game with both loaders whose files hold their own names."""
+    game = tmp_path / "steamapps/common/Erenshor"
+    lunaris_lib = tmp_path / "lunaris-libs"
+    folders = {
+        local_workflow.managed_dir(game): REQUIRED_DLLS,
+        game / "BepInEx/core": ("0Harmony.dll",),
+        lunaris_lib: local_workflow.LOADER_REFERENCES["lunaris"],
+    }
+    for folder, names in folders.items():
+        folder.mkdir(parents=True)
+        for name in names:
+            (folder / name).write_text(f"{folder.name}/{name}")
+    (tmp_path / "steamapps/appmanifest.acf").write_text('"AppState"\n{\n\t"buildid"\t\t"123"\n}\n')
+    _installed(monkeypatch, game)
+    monkeypatch.setattr("shutil.which", lambda name: f"/bin/{name}")
+    monkeypatch.delenv("ERENSHOR_LUNARIS_DLL", raising=False)
+    monkeypatch.delenv("ERENSHOR_LUNARIS_LIB_DIR", raising=False)
+    return _ctx(
         tmp_path,
-        expected_namespace="WoW_Much",
-        expected_name="AdventureGuide",
-    )
-
-    assert manifest.icon == mod_dir / "vault/icon.png"
-    assert manifest.readme == mod_dir / "thunderstore/README.md"
-    assert manifest.changelog == mod_dir / "thunderstore/CHANGELOG.md"
-    assert manifest.outdir == mod_dir / "thunderstore/build"
-    assert manifest.copies[0].source == source
-    assert str(manifest.copies[0].package_path) == "plugins/AdventureGuide/AdventureGuide.dll"
-    assert {manifest.icon, manifest.readme, manifest.changelog, source} <= set(manifest.input_paths)
-    assert {
-        "manifest.json",
-        "icon.png",
-        "README.md",
-        "CHANGELOG.md",
-        "plugins/AdventureGuide/AdventureGuide.dll",
-    } <= set(manifest.allowed_package_names)
-
-
-@pytest.mark.parametrize(
-    ("field", "value"),
-    [
-        ("icon", "../../../../outside.png"),
-        ("readme", "../../../../outside.md"),
-        ("changelog", "../../../../outside.md"),
-        ("outdir", "../../../../outside"),
-        ("copy_source", "../../../../outside.dll"),
-        ("copy_target", "../escape/"),
-        ("copy_target", "/absolute/"),
-        ("copy_target", "plugins\\Sprint\\Sprint.dll"),
-    ],
-)
-def test_manifest_rejects_path_escape_and_non_posix_copy_targets(tmp_path: Path, field: str, value: str) -> None:
-    fixture_kwargs: dict[str, str] = {}
-    if field == "copy_source":
-        fixture_kwargs["source"] = value
-    elif field == "copy_target":
-        fixture_kwargs["target"] = value
-    else:
-        fixture_kwargs[field] = value
-    mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, "sprint", **fixture_kwargs)
-    with pytest.raises((ValueError, RuntimeError)):
-        release.parse_thunderstore_manifest(
-            manifest_path,
-            mod_dir,
-            tmp_path,
-            expected_namespace="WoW_Much",
-            expected_name="Sprint",
-        )
-
-
-def test_hash_release_inputs_covers_manifest_and_every_declared_asset(tmp_path: Path) -> None:
-    mod_dir, manifest_path, source = _thunderstore_fixture(tmp_path, "sprint")
-    manifest = release.parse_thunderstore_manifest(
-        manifest_path,
-        mod_dir,
-        tmp_path,
-        expected_namespace="WoW_Much",
-        expected_name="Sprint",
-    )
-    initial = dict(release.hash_release_inputs(manifest))
-    assert set(initial) == set(manifest.input_paths)
-    (mod_dir / "vault/icon.png").write_bytes(b"changed icon")
-    changed = dict(release.hash_release_inputs(manifest))
-    assert changed[mod_dir / "vault/icon.png"] != initial[mod_dir / "vault/icon.png"]
-    assert changed[source] == initial[source]
-
-
-def test_manifest_rejects_directory_copy_source(tmp_path: Path) -> None:
-    mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, "sprint", source="./bin/source-dir")
-    source_path = mod_dir / "bin/source-dir"
-    source_path.unlink()
-    source_path.mkdir(parents=True)
-    with pytest.raises((ValueError, RuntimeError)):
-        release.parse_thunderstore_manifest(
-            manifest_path,
-            mod_dir,
-            tmp_path,
-            expected_namespace="WoW_Much",
-            expected_name="Sprint",
-        )
-
-
-@pytest.mark.parametrize(
-    "dll_name",
-    [
-        "Assembly-CSharp.dll",
-        "UnityEngine.CoreModule.dll",
-        "com.rlabrecque.steamworks.net.dll",
-        "BepInEx.dll",
-        "Lunaris.dll",
-        "0Harmony.dll",
-    ],
-)
-def test_manifest_rejects_proprietary_runtime_copy_sources(tmp_path: Path, dll_name: str) -> None:
-    mod_dir, manifest_path, _source = _thunderstore_fixture(
-        tmp_path,
-        "sprint",
-        source=f"./bin/Debug/netstandard2.1/bepinex/{dll_name}",
-    )
-    with pytest.raises(ValueError, match="game/runtime DLL"):
-        release.parse_thunderstore_manifest(
-            manifest_path,
-            mod_dir,
-            tmp_path,
-            expected_namespace="WoW_Much",
-            expected_name="Sprint",
-        )
-
-
-def test_manifest_rejects_symlinked_copy_source(tmp_path: Path) -> None:
-    mod_dir, manifest_path, source = _thunderstore_fixture(tmp_path, "sprint")
-    source.unlink()
-    linked = tmp_path / "linked.dll"
-    linked.write_bytes(b"outside")
-    source.symlink_to(linked)
-    with pytest.raises((ValueError, RuntimeError)):
-        release.parse_thunderstore_manifest(
-            manifest_path,
-            mod_dir,
-            tmp_path,
-            expected_namespace="WoW_Much",
-            expected_name="Sprint",
-        )
-
-
-class _FixedDate(datetime):
-    @classmethod
-    def now(cls, tz: Any = None) -> datetime:
-        return cls(2099, 1, 1, tzinfo=tz)
-
-
-class _Response:
-    def __init__(self, payload: bytes) -> None:
-        self.payload = payload
-
-    def __enter__(self) -> _Response:
-        return self
-
-    def __exit__(self, *_args: Any) -> None:
-        return None
-
-    def read(self) -> bytes:
-        return self.payload
-
-
-def test_thunderstore_version_uses_latest_version_schema(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(release, "datetime", _FixedDate)
-    monkeypatch.setattr(
-        release,
-        "urlopen",
-        lambda *_args, **_kwargs: _Response(b'{"latest":{"version_number":"2099.101.3"}}'),
-    )
-    assert release.get_thunderstore_version("WoW_Much", "Sprint") == "2099.101.4"
-
-
-@pytest.mark.parametrize(
-    "failure",
-    [
-        HTTPError("https://example.invalid", 503, "unavailable", {}, None),
-        URLError("offline"),
-        TimeoutError("timed out"),
-    ],
-)
-def test_thunderstore_version_network_http_and_timeout_failures(
-    monkeypatch: pytest.MonkeyPatch, failure: Exception
-) -> None:
-    monkeypatch.setattr(release, "urlopen", lambda *_args, **_kwargs: (_ for _ in ()).throw(failure))
-    with pytest.raises((ValueError, RuntimeError)):
-        release.get_thunderstore_version("WoW_Much", "Sprint")
-
-
-@pytest.mark.parametrize(
-    "payload",
-    [
-        b"not-json",
-        b"{}",
-        b'{"latest":{}}',
-        b'{"latest":{"version_number":"not-a-version"}}',
-        b'{"latest":{"version_number":"2099.1332.0"}}',
-    ],
-)
-def test_thunderstore_version_malformed_or_missing_latest_fails(
-    monkeypatch: pytest.MonkeyPatch, payload: bytes
-) -> None:
-    monkeypatch.setattr(release, "urlopen", lambda *_args, **_kwargs: _Response(payload))
-    with pytest.raises((ValueError, RuntimeError)):
-        release.get_thunderstore_version("WoW_Much", "Sprint")
-
-
-def test_vault_version_continues_after_latest_published_revision(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(release, "datetime", _FixedDate)
-    payload = b'{"versions":[{"version":"2099.101.0"},{"version":"2099.101.2"},{"version":"2098.1231.9"}]}'
-    monkeypatch.setattr(release, "urlopen", lambda *_args, **_kwargs: _Response(payload))
-
-    assert release.get_vault_version("sprint") == "2099.101.3"
-
-
-def test_vault_version_starts_at_zero_for_a_mod_the_vault_does_not_list(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(release, "datetime", _FixedDate)
-    not_found = HTTPError("https://example.invalid", 404, "Not Found", {}, io.BytesIO(b'{"error":"Mod not found"}'))
-    monkeypatch.setattr(release, "urlopen", lambda *_args, **_kwargs: (_ for _ in ()).throw(not_found))
-
-    assert release.get_vault_version("new-mod") == "2099.101.0"
-
-
-@pytest.mark.parametrize(
-    "failure",
-    [
-        HTTPError("https://example.invalid", 503, "unavailable", {}, io.BytesIO(b"")),
-        HTTPError("https://example.invalid", 404, "Not Found", {}, io.BytesIO(b"<html>moved</html>")),
-        URLError("offline"),
-        TimeoutError("timed out"),
-    ],
-)
-def test_unreachable_vault_does_not_produce_a_revision(monkeypatch: pytest.MonkeyPatch, failure: Exception) -> None:
-    monkeypatch.setattr(release, "urlopen", lambda *_args, **_kwargs: (_ for _ in ()).throw(failure))
-
-    with pytest.raises(RuntimeError, match="Vault version lookup failed for sprint"):
-        release.get_vault_version("sprint")
-
-
-@pytest.mark.parametrize("payload", [b"not-json", b"{}", b'{"versions":{}}', b'{"versions":[{"id":"x"}]}'])
-def test_malformed_vault_listing_does_not_produce_a_revision(monkeypatch: pytest.MonkeyPatch, payload: bytes) -> None:
-    monkeypatch.setattr(release, "urlopen", lambda *_args, **_kwargs: _Response(payload))
-
-    with pytest.raises(RuntimeError, match="Vault version lookup failed for sprint"):
-        release.get_vault_version("sprint")
-
-
-def test_exact_bepinex_build_and_tcli_argv_and_cwd(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx, manifests, builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    token = "sentinel-token-not-for-output"
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", token)
-    mod_command.thunderstore(ctx, mod="sprint")
-
-    assert builds == [("sprint", "bepinex", {"version": "2099.101.0", "skip_ilrepack": True})]
-    manifest_path = next(iter(manifests))
-    mod_dir = tmp_path / _mod("sprint").directory
-    assert calls[0] == (
-        ["tcli", "build", "--package-version", "2099.101.0", "--config-path", manifest_path],
-        {"cwd": mod_dir, "check": False},
-    )
-    package_path = mod_dir / "thunderstore" / "build" / "WoW_Much-Sprint-2099.101.0.zip"
-    with zipfile.ZipFile(package_path) as archive:
-        assert archive.read("CHANGELOG.md") == b"# Changelog\n"
-    publish_args, publish_kwargs = calls[1]
-    assert publish_args == [
-        "tcli",
-        "publish",
-        "--file",
-        str(package_path),
-        "--config-path",
-        manifest_path,
-    ]
-    assert publish_kwargs["cwd"] == mod_dir
-    assert publish_kwargs["check"] is False
-    assert publish_kwargs["env"]["TCLI_AUTH_TOKEN"] == token
-    assert token not in publish_args
-
-
-def test_real_sprint_publishes_once_after_validated_zip_without_printing_token(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    ctx, _manifests, builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    token = "sentinel-auth-token"
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", token)
-    mod_command.thunderstore(ctx, mod="sprint")
-
-    assert len(builds) == 1
-    assert [args[1] for args, _kwargs in calls] == ["build", "publish"]
-    assert token not in capsys.readouterr().out
-
-
-def test_static_input_changed_during_build_aborts_before_tcli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx, manifests, builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    manifest = manifests[next(iter(manifests))]
-
-    def build_and_mutate(_ctx: Any, mod: str | None = None, **kwargs: Any) -> None:
-        kwargs.pop("runner", None)
-        builds.append((mod or "", kwargs.pop("loader", ""), kwargs))
-        manifest.readme.write_text("changed during mod build")
-
-    monkeypatch.setattr(local_workflow, "build_mods", build_and_mutate)
-
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=replace(ctx.obj, dry_run=True)), mod="sprint")
-
-    assert builds == [("sprint", "bepinex", {"version": "2099.101.0", "skip_ilrepack": True})]
-    assert calls == []
-
-
-def test_changed_input_aborts_publish(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx, manifests, builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    token = "sentinel-auth-token"
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", token)
-    source = next(path for path in manifests[next(iter(manifests))].input_paths if path.name == "Sprint.dll")
-
-    def mutate(_manifest: Any) -> None:
-        source.write_bytes(b"changed after package build")
-
-    monkeypatch.setattr(
-        mod_command.subprocess,
-        "run",
-        _tcli_runner(manifests, calls, after_build=mutate),
-    )
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(ctx, mod="sprint")
-    assert [args[1] for args, _kwargs in calls] == ["build"]
-    assert builds == [("sprint", "bepinex", {"version": "2099.101.0", "skip_ilrepack": True})]
-
-
-@pytest.mark.parametrize("build_returncode", [1, 7])
-def test_tcli_build_nonzero_aborts_before_publish(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, build_returncode: int
-) -> None:
-    ctx, manifests, _builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", "sentinel-auth-token")
-    monkeypatch.setattr(
-        mod_command.subprocess,
-        "run",
-        _tcli_runner(manifests, calls, build_returncode=build_returncode),
-    )
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(ctx, mod="sprint")
-    assert [args[1] for args, _kwargs in calls] == ["build"]
-
-
-def test_tcli_launch_error_is_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx, _manifests, _builds, _calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    monkeypatch.setattr(
-        mod_command.subprocess,
-        "run",
-        lambda *_args, **_kwargs: (_ for _ in ()).throw(FileNotFoundError("tcli disappeared")),
-    )
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(SimpleNamespace(obj=replace(ctx.obj, dry_run=True)), mod="sprint")
-
-
-def test_tcli_publish_nonzero_is_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx, manifests, _builds, calls = _prepare_thunderstore_command(tmp_path, monkeypatch, ["sprint"])
-    monkeypatch.setenv("TCLI_AUTH_TOKEN", "sentinel-auth-token")
-    monkeypatch.setattr(
-        mod_command.subprocess,
-        "run",
-        _tcli_runner(manifests, calls, publish_returncode=1),
-    )
-    with pytest.raises(typer.Exit):
-        mod_command.thunderstore(ctx, mod="sprint")
-    assert [args[1] for args, _kwargs in calls] == ["build", "publish"]
-
-
-def test_package_validation_requires_matching_declared_changelog(tmp_path: Path) -> None:
-    mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, "sprint")
-    manifest = release.parse_thunderstore_manifest(
-        manifest_path, mod_dir, tmp_path, expected_namespace="WoW_Much", expected_name="Sprint"
-    )
-    package = _valid_package(manifest, "2099.101.0")
-
-    with pytest.raises(ValueError, match=r"missing entries: CHANGELOG\.md"):
-        release.validate_thunderstore_package(package, manifest)
-
-    release.include_thunderstore_changelog(package, manifest)
-    release.include_thunderstore_changelog(package, manifest)
-    release.validate_thunderstore_package(package, manifest)
-
-    mismatched = _valid_package(
-        manifest,
-        "2099.101.0",
-        names=set(manifest.allowed_package_names),
-    )
-    with pytest.raises(ValueError, match=r"does not match build\.changelog"):
-        release.validate_thunderstore_package(mismatched, manifest)
-
-
-@pytest.mark.parametrize(
-    "bad_names",
-    [
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "extra.txt"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "Assembly-CSharp.dll"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "UnityEngine.CoreModule.dll"},
-        {
-            "manifest.json",
-            "icon.png",
-            "README.md",
-            "plugins/Sprint/Sprint.dll",
-            "com.rlabrecque.steamworks.net.dll",
-        },
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "BepInEx.dll"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "0Harmony.dll"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "Lunaris.dll"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "../escape.txt"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "/absolute.txt"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "plugins\\Sprint\\bad.dll"},
-        {"manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll", "plugins/"},
-        {"manifest.json", "icon.png", "README.md"},
-    ],
-)
-def test_package_zip_allowlist_rejects_extra_proprietary_traversal_and_missing_entries(
-    tmp_path: Path, bad_names: set[str]
-) -> None:
-    mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, "sprint")
-    manifest = release.parse_thunderstore_manifest(
-        manifest_path, mod_dir, tmp_path, expected_namespace="WoW_Much", expected_name="Sprint"
-    )
-    package = _valid_package(manifest, "2099.101.0", names=bad_names)
-    with pytest.raises((ValueError, RuntimeError)):
-        release.validate_thunderstore_package(package, manifest)
-
-
-def test_package_zip_allowlist_rejects_symlinks_and_duplicate_entries(tmp_path: Path) -> None:
-    mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, "sprint")
-    manifest = release.parse_thunderstore_manifest(
-        manifest_path, mod_dir, tmp_path, expected_namespace="WoW_Much", expected_name="Sprint"
-    )
-    package = _valid_package(
-        manifest,
-        "2099.101.0",
-        symlink_name="plugins/Sprint/Sprint.dll",
-    )
-    with pytest.raises((ValueError, RuntimeError)):
-        release.validate_thunderstore_package(package, manifest)
-
-    duplicate = manifest.outdir / "duplicate.zip"
-    expected = ["manifest.json", "icon.png", "README.md", "plugins/Sprint/Sprint.dll"]
-    with zipfile.ZipFile(duplicate, "w") as archive:
-        for name in expected:
-            archive.writestr(name, b"package")
-        with pytest.warns(UserWarning, match="Duplicate name"):
-            archive.writestr("README.md", b"duplicate")
-    with pytest.raises((ValueError, RuntimeError)):
-        release.validate_thunderstore_package(duplicate, manifest)
-
-
-def test_package_zip_location_requires_exact_single_expected_zip(tmp_path: Path) -> None:
-    mod_dir, manifest_path, _source = _thunderstore_fixture(tmp_path, "sprint")
-    manifest = release.parse_thunderstore_manifest(
-        manifest_path, mod_dir, tmp_path, expected_namespace="WoW_Much", expected_name="Sprint"
-    )
-    expected = manifest.outdir / "WoW_Much-Sprint-2099.101.0.zip"
-    expected.write_bytes(b"not-a-zip")
-    assert release.locate_thunderstore_package(manifest, "2099.101.0") == expected
-    with pytest.raises((ValueError, RuntimeError)):
-        release.validate_thunderstore_package(expected, manifest)
-    expected.unlink()
-    with pytest.raises((ValueError, RuntimeError)):
-        release.locate_thunderstore_package(manifest, "2099.101.0")
-
-
-def test_vault_build_is_explicitly_lunaris(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    ctx = _ctx(tmp_path).obj
-    mod_dir = tmp_path / _mod("sprint").directory
-    vault_dir = mod_dir / "vault"
-    vault_dir.mkdir(parents=True)
-    (vault_dir / "vault.toml").write_text('[mod]\nmod_ref = "sprint"\n')
-    (vault_dir / "CHANGELOG.md").write_text("## v2026.716.0\n")
-    calls: list[str] = []
-    monkeypatch.setattr(release, "get_vault_version", lambda _ref: "2026.716.0")
-    monkeypatch.setattr(
-        local_workflow,
-        "build_mods",
-        lambda _ctx, mod=None, **kwargs: (
-            calls.append(kwargs["loader"]) or local_workflow.BuildResult(((mod or "sprint", kwargs["loader"]),))
+        mods_config=SimpleNamespace(
+            lunaris_lib_dir=str(lunaris_lib),
+            lunaris_libs_url="https://invalid.invalid/LunarisLibs.zip",
+            resolved_lunaris_lib_dir=lambda _root: lunaris_lib,
         ),
     )
 
-    mod_command.vault(SimpleNamespace(obj=ctx), mod="sprint")
 
-    assert calls == ["lunaris"]
+def _refasmer(args: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
+    if args[1] == "refasmer":
+        source, output = Path(args[-1]), Path(args[args.index("--output") + 1])
+        output.write_text(f"names of {source.read_text()}")
+    return subprocess.CompletedProcess(args, 0)
 
 
-def test_setup_provisions_union_of_loader_references(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    game = tmp_path / "game"
-    managed = game / "Erenshor_Data" / "Managed"
-    managed.mkdir(parents=True)
-    for dll_name in REQUIRED_DLLS:
-        (managed / dll_name).write_bytes(b"game")
-    (game / "BepInEx" / "core").mkdir(parents=True)
-    (game / "BepInEx" / "core" / "0Harmony.dll").write_bytes(b"bepinex harmony")
-
-    lunaris_lib = tmp_path / "lunaris-libs"
-    lunaris_lib.mkdir()
-    (lunaris_lib / "Lunaris.dll").write_bytes(b"lunaris")
-    (lunaris_lib / "0Harmony.dll").write_bytes(b"lunaris harmony")
-    for dll_name in ("ImGui.NET.dll", "Newtonsoft.Json.dll", "System.Numerics.Vectors.dll"):
-        (lunaris_lib / dll_name).write_bytes(dll_name.encode())
-    mods_config = SimpleNamespace(
-        lunaris_lib_dir=str(lunaris_lib),
-        lunaris_libs_url="https://invalid.invalid/LunarisLibs.zip",
-        resolved_lunaris_lib_dir=lambda _root: lunaris_lib,
-    )
-    ctx = _ctx(tmp_path, mods_config=mods_config)
-    _installed(monkeypatch, game)
+def test_setup_replaces_the_references_with_names_from_the_installed_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ctx = _installed_game(tmp_path, monkeypatch)
+    monkeypatch.setattr(mod_command.subprocess, "run", _refasmer)
+    references = tmp_path / "src/mods/references"
+    (references / "game").mkdir(parents=True)
+    (references / "game/Removed.dll").write_bytes(b"stale")
 
     mod_command.setup(ctx)
 
-    for definition in iter_mods():
-        lib_dir = tmp_path / definition.directory / "lib"
-        assert all((lib_dir / dll_name).exists() for dll_name in REQUIRED_DLLS)
-        assert (lib_dir / "lunaris" / "Lunaris.dll").read_bytes() == b"lunaris"
-    assert (
-        tmp_path / _mod("interactive-map-companion").directory / "lib/bepinex/0Harmony.dll"
-    ).read_bytes() == b"bepinex harmony"
-    assert (
-        tmp_path / _mod("interactive-map-companion").directory / "lib/lunaris/0Harmony.dll"
-    ).read_bytes() == b"lunaris harmony"
-    assert (tmp_path / _mod("sprint").directory / "lib/lunaris/0Harmony.dll").read_bytes() == b"lunaris harmony"
-    assert (tmp_path / _mod("adventure-guide").directory / "lib/lunaris/ImGui.NET.dll").read_bytes() == b"ImGui.NET.dll"
+    assert {path.name for path in (references / "game").iterdir()} == set(REQUIRED_DLLS)
+    assert (references / "game/UnityEngine.dll").read_text() == "names of Managed/UnityEngine.dll"
+    assert (references / "bepinex/0Harmony.dll").read_text() == "names of core/0Harmony.dll"
+    assert (references / "lunaris/0Harmony.dll").read_text() == "names of lunaris-libs/0Harmony.dll"
+    assert (references / "game-build.txt").read_text() == "variant: main\nsteam build: 123\n"
 
 
-def test_setup_can_provision_one_bepinex_target_without_lunaris(
+def test_setup_keeps_the_old_references_when_one_assembly_fails(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    game = tmp_path / "game"
-    managed = game / "Erenshor_Data" / "Managed"
-    managed.mkdir(parents=True)
-    for dll_name in REQUIRED_DLLS:
-        (managed / dll_name).write_bytes(b"game")
+    ctx = _installed_game(tmp_path, monkeypatch)
+    _write_references(tmp_path)
 
-    bepinex_core = game / "BepInEx" / "core"
-    bepinex_core.mkdir(parents=True)
-    (bepinex_core / "0Harmony.dll").write_bytes(b"bepinex harmony")
-    ctx = _ctx(tmp_path)
-    _installed(monkeypatch, game)
+    def fail_on_lunaris(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(args, 1) if args[-1].endswith("Lunaris.dll") else _refasmer(args, **kwargs)
 
-    mod_command.setup(ctx, mod="map-tile-capture", loader="bepinex")
+    monkeypatch.setattr(mod_command.subprocess, "run", fail_on_lunaris)
 
-    lib_dir = tmp_path / _mod("map-tile-capture").directory / "lib"
-    assert all((lib_dir / dll_name).exists() for dll_name in REQUIRED_DLLS)
-    assert (lib_dir / "bepinex" / "0Harmony.dll").read_bytes() == b"bepinex harmony"
-    assert not (lib_dir / "lunaris").exists()
-    assert not (tmp_path / _mod("sprint").directory / "lib").exists()
+    with pytest.raises(typer.Exit):
+        mod_command.setup(ctx)
+
+    assert (tmp_path / "src/mods/references/game/UnityEngine.dll").read_bytes() == b"reference"
+    assert [path.name for path in (tmp_path / "src/mods").iterdir()] == ["references"]
 
 
 def test_dev_setup_network_failure_does_not_report_completion(
@@ -1258,14 +513,6 @@ def test_dev_setup_network_failure_does_not_report_completion(
     output = capsys.readouterr().out
     assert "ScriptEngine" in output and "offline" in output
     assert "Dev setup complete" not in output
-
-
-def test_lunaris_shared_lib_sourced_only_from_resolved_lib_dir(tmp_path: Path) -> None:
-    lib_dir = tmp_path / "libs"
-    lib_dir.mkdir()
-    (lib_dir / "ImGui.NET.dll").write_bytes(b"stub")
-    assert local_workflow.find_lunaris_shared_lib("ImGui.NET.dll", lib_dir) == lib_dir / "ImGui.NET.dll"
-    assert local_workflow.find_lunaris_shared_lib("Newtonsoft.Json.dll", None) is None
 
 
 def test_configured_lunaris_lib_dir_prefers_env_over_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1362,10 +609,3 @@ def test_launch_mutes_the_game_with_and_without_a_loader(
         str(game),
         str(executable),
     )
-
-
-def test_next_calver_revision_handles_day_boundary_and_revision() -> None:
-    assert release.next_calver_revision("2026.716", None) == "2026.716.0"
-    assert release.next_calver_revision("2026.716", "2026.715.3") == "2026.716.0"
-    assert release.next_calver_revision("2026.716", "2026.716.4") == "2026.716.5"
-    assert release.latest_calver_for_prefix(["2026.716.0", "2026.716.2", "2026.716.1"], "2026.716") == "2026.716.2"

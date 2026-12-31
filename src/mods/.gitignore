@@ -39,14 +39,15 @@ ExportedObj/
 !tests/**
 !src/
 !src/**
-!lib/README.md
 !resources/
 !resources/**
 !resources/**/*.dll
+# Names-only assemblies that every mod compiles against.
+!references/**/*.dll
 !ILRepack.targets
 !packages.config
 !thunderstore.toml
 !thunderstore/
 !thunderstore/icon.png
 !thunderstore/README.md
-!thunderstore/CHANGELOG.md
+!CHANGELOG.md

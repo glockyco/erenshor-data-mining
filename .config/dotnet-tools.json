@@ -5,6 +5,16 @@
     "csharpier": {
       "version": "1.4.3",
       "commands": ["csharpier"]
+    },
+    "jetbrains.refasmer.clitool": {
+      "version": "2.0.3",
+      "commands": ["refasmer"],
+      "rollForward": true
+    },
+    "tcli": {
+      "version": "0.2.4",
+      "commands": ["tcli"],
+      "rollForward": true
     }
   }
 }

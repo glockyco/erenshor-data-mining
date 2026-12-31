@@ -1,10 +1,10 @@
 # Changelog
 
-## v2026.1201.0
+## 2026.1201.0
 
 - Support Erenshor 0.8 (Verses of Adventure).
 
-## v2026.1017.0
+## 2026.1017.0
 
 - Word quest, item, room and encounter requirements as the interactive map and the wiki do, such as "Requires Claiming the Reliquary".
 - Show fishing hours and the current time on the game's 12-hour clock, and say when a night spawn appears and when it leaves.
@@ -40,7 +40,7 @@
 - Show each furnished Reliquary room source with only the room it needs.
 - Pick the earliest way to get an item when every source needs something first, such as the Planar Stone trade for the first arena fee.
 
-## v2026.1008.0
+## 2026.1008.0
 
 - List world drops from any enemy as item sources, with the drop chance.
 - List torn map pieces from fishing, treasure map chests, and items you get by using another item as sources.
@@ -66,15 +66,15 @@
 - Let Escape close the game's journal again.
 - Improve performance and reduce memory use.
 
-## v2026.718.0
+## 2026.718.0
 
 - Fix error spam in the log after returning to the main menu.
 
-## v2026.717.0
+## 2026.717.0
 
 - Hide the navigation arrow, ground path, and world markers while Hide UI mode (F7) is active.
 
-## v2026.713.0
+## 2026.713.0
 
 - Add Planar March quest data.
 - Update NPC and item locations.
@@ -83,15 +83,15 @@
 - Suppress incorrect respawn markers on quest-gated and scripted spawns.
 - Fix a crash on game exit.
 
-## v2026.327.2
+## 2026.327.2
 
 - Fixed mod not working if HideManagerGameObject is not set in BepInEx config
 
-## v2026.327.1
+## 2026.327.1
 
 - Fixed compatibility issue when installed via Thunderstore (assembly conflict with Unity's built-in types)
 
-## v2026.327.0
+## 2026.327.0
 
 - Added keyboard shortcut to toggle the ground path on/off (default: P, configurable in settings)
 - Tracker window hides automatically when covered by native game UI panels
@@ -99,10 +99,10 @@
 - Ground path dashes remain stable as you walk — only the short endpoint segments adjust, reducing visual noise
 - Navigation path and arrow diamond now render at a consistent height above terrain
 
-## v2026.326.1
+## 2026.326.1
 
 - Updated mod icon
 
-## v2026.326.0
+## 2026.326.0
 
 - Initial release: 170+ quests with step-by-step walkthroughs, GPS navigation arrow, ground path, floating world markers, and quest tracker

@@ -9,6 +9,7 @@ from unittest.mock import Mock
 import pytest
 import typer
 
+from erenshor.application.mods.artifacts import REQUIRED_DLLS
 from erenshor.cli.commands import eval as eval_command
 from erenshor.cli.commands import mod as mod_command
 from erenshor.cli.preconditions.checks.capture import capture_config, captured_masters
@@ -99,14 +100,15 @@ def test_capture_masters_require_all_selected_masters(tmp_path: Path) -> None:
 def test_mod_setup_source_names_missing_managed_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     game = tmp_path / "game"
     monkeypatch.setattr("erenshor.application.mods.local_workflow.get_game_path", lambda *_args, **_kwargs: game)
-    context = {"cli_ctx": object(), "variant": "main", "mod": "sprint", "loader": "lunaris"}
+    context = {"cli_ctx": object(), "variant": "main"}
     assert not mod_setup_source(context).passed
     assert str(game / "Erenshor_Data/Managed") in str(mod_setup_source(context))
     (game / "Erenshor_Data/Managed").mkdir(parents=True)
-    from erenshor.application.mods.artifacts import REQUIRED_DLLS
-
     for name in REQUIRED_DLLS:
         (game / "Erenshor_Data/Managed" / name).write_bytes(b"reference")
+    assert "0Harmony.dll" in str(mod_setup_source(context))
+    (game / "BepInEx/core").mkdir(parents=True)
+    (game / "BepInEx/core/0Harmony.dll").write_bytes(b"reference")
     assert mod_setup_source(context).passed
 
 
@@ -114,10 +116,17 @@ def test_mod_references_require_selected_build_inputs(tmp_path: Path) -> None:
     context = {"cli_ctx": SimpleNamespace(repo_root=tmp_path), "mod": "sprint", "loader": "bepinex"}
     assert not mod_references(context).passed
     assert str(tmp_path / "src/mods/Sprint") in str(mod_references(context))
-    mod_dir = tmp_path / "src/mods/Sprint/lib"
-    mod_dir.mkdir(parents=True)
-    (mod_dir / "Assembly-CSharp.dll").write_bytes(b"reference")
+    (tmp_path / "src/mods/Sprint").mkdir(parents=True)
+    references = tmp_path / "src/mods/references"
+    (references / "game").mkdir(parents=True)
+    for name in REQUIRED_DLLS:
+        (references / "game" / name).write_bytes(b"reference")
+    assert "erenshor mod setup" in str(mod_references(context))
+    (references / "bepinex").mkdir()
+    (references / "bepinex/0Harmony.dll").write_bytes(b"reference")
     assert mod_references(context).passed
+    context["loader"] = "lunaris"
+    assert "Lunaris.dll" in str(mod_references(context))
 
 
 def test_dev_tools_preflight_refuses_missing_config_before_creating_dirs(

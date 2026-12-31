@@ -86,7 +86,7 @@
             DebugInfo="true"
             Internalize="true"
             InputAssemblies="@(MergeAssemblies)"
-            LibraryPath="$(OutputPath);$(ProjectDir)lib;$(ProjectDir)lib/bepinex"
+            LibraryPath="$(OutputPath);$(ProjectDir)../references/game;$(ProjectDir)../references/bepinex"
             TargetKind="Dll"
             OutputFile="$(OutputPath)$(TargetName)$(TargetExt)"
         />
@@ -171,7 +171,7 @@
             DebugInfo="true"
             Internalize="true"
             InputAssemblies="@(LunarisMergeAssemblies)"
-            LibraryPath="$(OutputPath);$(ProjectDir)lib;$(ProjectDir)lib/lunaris"
+            LibraryPath="$(OutputPath);$(ProjectDir)../references/game;$(ProjectDir)../references/lunaris"
             TargetKind="Dll"
             OutputFile="$(OutputPath)$(TargetName)$(TargetExt)"
         />

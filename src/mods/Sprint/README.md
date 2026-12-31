@@ -7,7 +7,7 @@ Sprint adds a configurable sprint key to Erenshor. Use it to move your character
 Choose the release for your loader:
 
 - [BepInEx installation and controls](thunderstore/README.md).
-- [Lunaris installation and controls](vault/README.md).
+- [Lunaris installation](https://erenshor.compendiums.org/mod#lunaris). Change the controls in the Lunaris config UI in the game.
 
 Hold Left Shift to sprint with the initial settings. Sprint affects only your character and applies its multiplier after movement buffs and debuffs. Change the key, toggle mode and multiplier through your loader's configuration.
 
@@ -16,7 +16,6 @@ Hold Left Shift to sprint with the initial settings. Sprint affects only your ch
 Follow the [repository setup](../../../README.md#setup) first. From the repository root, with the game closed:
 
 ```sh
-uv run erenshor mod setup
 uv run erenshor mod build --mod sprint --loader bepinex
 uv run erenshor mod deploy --mod sprint --loader bepinex
 ```

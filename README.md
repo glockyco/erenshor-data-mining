@@ -36,7 +36,7 @@ pnpm exec lefthook install --reset-hooks-path
 erenshor status
 ```
 
-Copy `config.local.toml.example` to `.erenshor/config.local.toml` and fill in the wiki and Google credentials. The Thunderstore token goes in `.env` (see `.env.example`).
+Copy `config.local.toml.example` to `.erenshor/config.local.toml` and fill in the wiki and Google credentials.
 
 The dev shell must never build a toolchain from source. If entering it starts a compiler, stop it and run `nix build --dry-run 'path:.#devShells.aarch64-darwin.default'`. The plan must not contain `swift`, `dotnet-vmr`, or `dotnet-stage0`.
 

@@ -33,7 +33,7 @@ dotnet build "$HOTREPL/src/HotRepl.BepInEx" --nologo -v q
 
 With the game closed, replace the dedicated `<game>/BepInEx/plugins/HotRepl/` directory as one unit. Copy every top-level DLL from `$HOTREPL/src/HotRepl.BepInEx/bin/Debug/netstandard2.1/` into it. Remove old HotRepl DLLs from `BepInEx/plugins/` itself. A partial or duplicate assembly set causes resolution failures. No `erenshor mod` command installs this host. The default server listens on `127.0.0.1:18590`.
 
-For Lunaris, build `$HOTREPL/src/HotRepl.Host.Lunaris/HotRepl.Host.Lunaris.csproj` with `-p:LunarisPath=<repo>/src/mods/AdventureGuide/lib/lunaris/Lunaris.dll`. Replace `<game>/plugins/HotRepl/` with the contents of its `bin/Debug/netstandard2.1/plugins/HotRepl/` directory. Lunaris starts manually installed plugins disabled; enable HotRepl once in the Lunaris plugin installer. The enabled state persists in `plugins/config/pluginManifests.lpm`. Lunaris hot-reloads the host when its DLL changes, but libraries such as `HotRepl.Core.dll` load once per game process, so changes to them need a restart.
+For Lunaris, build `$HOTREPL/src/HotRepl.Host.Lunaris/HotRepl.Host.Lunaris.csproj` with `-p:LunarisPath=<game>/Lunaris.dll`. Replace `<game>/plugins/HotRepl/` with the contents of its `bin/Debug/netstandard2.1/plugins/HotRepl/` directory. Lunaris starts manually installed plugins disabled; enable HotRepl once in the Lunaris plugin installer. The enabled state persists in `plugins/config/pluginManifests.lpm`. Lunaris hot-reloads the host when its DLL changes, but libraries such as `HotRepl.Core.dll` load once per game process, so changes to them need a restart.
 
 ## Evaluate code
 

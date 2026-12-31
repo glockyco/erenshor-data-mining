@@ -31,9 +31,11 @@ class ModDefinition:
     public: bool
     thunderstore_id: str | None = None
     thunderstore_files: tuple[str, ...] = ()
-    bepinex_dlls: tuple[str, ...] = ()
-    lunaris_dlls: tuple[str, ...] = ()
-    vault_mod_ref: str | None = None
+
+    @property
+    def package_name(self) -> str:
+        """Name of the Thunderstore package and its plugin folder."""
+        return self.dll_name.removesuffix(".dll")
 
     def artifact_spec(self) -> ModArtifactSpec:
         """Return the artifact-verifier view of this definition."""
@@ -66,10 +68,6 @@ _MOD_DEFINITIONS: tuple[ModDefinition, ...] = (
             "BouncyCastle.Cryptography.dll",
             "Newtonsoft.Json.dll",
         ),
-        # Harmony ships with BepInEx, not with the game — copy from BepInEx/core/
-        bepinex_dlls=("0Harmony.dll",),
-        lunaris_dlls=("Newtonsoft.Json.dll", "0Harmony.dll"),
-        vault_mod_ref="interactive-map-companion",
     ),
     ModDefinition(
         mod_id="justice-for-f7",
@@ -81,8 +79,6 @@ _MOD_DEFINITIONS: tuple[ModDefinition, ...] = (
         public=True,
         thunderstore_id="WoW_Much/JusticeForF7",
         thunderstore_files=("JusticeForF7.dll",),
-        lunaris_dlls=("0Harmony.dll",),
-        vault_mod_ref="justice-for-f7",
     ),
     ModDefinition(
         mod_id="sprint",
@@ -94,8 +90,6 @@ _MOD_DEFINITIONS: tuple[ModDefinition, ...] = (
         public=True,
         thunderstore_id="WoW_Much/Sprint",
         thunderstore_files=("Sprint.dll",),
-        lunaris_dlls=("0Harmony.dll",),
-        vault_mod_ref="sprint",
     ),
     ModDefinition(
         mod_id="map-tile-capture",
@@ -105,8 +99,6 @@ _MOD_DEFINITIONS: tuple[ModDefinition, ...] = (
         loaders=("bepinex", "lunaris"),
         default_loader="bepinex",
         public=False,
-        bepinex_dlls=("0Harmony.dll",),
-        lunaris_dlls=("Newtonsoft.Json.dll", "0Harmony.dll"),
     ),
     ModDefinition(
         mod_id="adventure-guide",
@@ -125,14 +117,6 @@ _MOD_DEFINITIONS: tuple[ModDefinition, ...] = (
             "System.Runtime.CompilerServices.Unsafe.dll",
             "cimgui.dll",
         ),
-        bepinex_dlls=("0Harmony.dll",),
-        lunaris_dlls=(
-            "ImGui.NET.dll",
-            "Newtonsoft.Json.dll",
-            "System.Numerics.Vectors.dll",
-            "0Harmony.dll",
-        ),
-        vault_mod_ref="adventure-guide",
     ),
 )
 

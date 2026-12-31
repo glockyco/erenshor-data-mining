@@ -22,7 +22,7 @@ dotnet restore src/mods/<Mod>/<Mod>.csproj -p:ModLoader=lunaris --force-evaluate
 uv run erenshor test dependency-state
 ```
 
-Lunaris references come from `mod setup`. Merge only dependencies the active loader does not provide.
+Game and loader references are the committed names-only assemblies in `src/mods/references`. Merge only dependencies the active loader does not provide.
 
 ## AdventureGuide
 

@@ -11,7 +11,7 @@ The guide shows quest objectives, item counts and navigation actions.
 
 This package requires [BepInEx 5](https://thunderstore.io/c/erenshor/p/BepInEx/BepInExPack/). Install it with your Thunderstore mod manager, or copy the package's whole `AdventureGuide/` folder into the game's `BepInEx/plugins/` directory. Keep the bundled runtime files beside `AdventureGuide.dll`, then launch the game.
 
-This is the BepInEx build. Use the Erenshor Vault release instead if you run Lunaris. Do not move this package's DLL into Lunaris's plugin directory.
+This is the BepInEx build. If you run Lunaris, download the Lunaris file from [our mod page](https://erenshor.compendiums.org/mod) instead. Do not move this package's DLL into Lunaris's plugin directory.
 
 ## Follow quest objectives
 

@@ -1,16 +1,15 @@
 """Mod commands for companion mod development.
 
-This module provides commands for building and deploying companion mods:
-- Copying game DLLs for compilation
+This module provides commands for companion mods:
+- Making the names-only references that the mods compile against
 - Building mods with dotnet
-- Deploying to BepInEx plugins folder
-- Publishing to Thunderstore
+- Deploying to a loader's plugins folder
+- Packaging a release and fetching released files for the website
 - Launching the game
 """
 
 from __future__ import annotations
 
-import os
 import subprocess
 import zipfile
 from pathlib import Path
@@ -22,12 +21,14 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
-from erenshor.application.mods import local_workflow, release
+from erenshor.application.mods import downloads as mod_downloads
+from erenshor.application.mods import local_workflow
+from erenshor.application.mods import package as mod_package
 from erenshor.application.mods.artifacts import format_artifact_issues
 from erenshor.application.mods.catalog import LoaderName, lookup_mod
 from erenshor.application.process_session import read_process_identity
 from erenshor.cli.preconditions import require_preconditions
-from erenshor.cli.preconditions.checks.inputs import game_installation, program_available
+from erenshor.cli.preconditions.checks.inputs import game_installation, program_available, required_path
 from erenshor.cli.preconditions.checks.mod import (
     dev_tools_configured,
     launch_installation,
@@ -62,28 +63,24 @@ def _require_game_path(cli_ctx: CLIContext) -> Path:
 
 
 @app.command()
-@require_preconditions(mod_setup_source)
-def setup(
-    ctx: typer.Context,
-    mod: Annotated[str | None, typer.Option("--mod", help="Set up one mod (or all if not specified)")] = None,
-    loader: Annotated[
-        BuildLoader,
-        typer.Option("--loader", help="Set up target: default, bepinex, lunaris, or all"),
-    ] = "all",
-) -> None:
-    """Provision mod compilation references."""
+@require_preconditions(program_available("dotnet"), mod_setup_source)
+def setup(ctx: typer.Context) -> None:
+    """Make the committed names-only references from the selected installation.
+
+    Run this after a game update and commit src/mods/references.
+    """
     cli_ctx: CLIContext = ctx.obj
     console.print()
     console.print(Panel.fit("[bold cyan]Mod Setup[/bold cyan]", border_style="cyan"))
     console.print()
     try:
-        result = local_workflow.setup_mods(cli_ctx, mod, loader=loader)
+        result = local_workflow.setup_mods(cli_ctx, runner=subprocess.run)
     except (OSError, RuntimeError, ValueError) as exc:
         console.print(f"[red]Error: {exc}[/red]")
         raise typer.Exit(1) from exc
-    console.print(f"[dim]Source: {local_workflow.managed_dir(result.game_path)}[/dim]")
-    console.print()
-    console.print("[green]Setup complete![/green]")
+    console.print(f"[dim]Source: {result.game_path}[/dim]")
+    console.print(f"[dim]Steam build: {result.build_id}[/dim]")
+    console.print(f"[green]References written to {result.references}[/green]")
     console.print()
 
 
@@ -99,7 +96,6 @@ def dev_setup(ctx: typer.Context) -> None:
     Also creates the BepInEx/scripts/ directory for hot reload.
 
     Safe to run multiple times (idempotent). Requires BepInEx installed.
-    Run 'erenshor mod setup' first to copy game DLLs.
     """
     cli_ctx: CLIContext = ctx.obj
 
@@ -279,7 +275,9 @@ def deploy(
         raise typer.Exit(1) from exc
     console.print("[bold]Building mods...[/bold]")
     try:
-        build_result = local_workflow.build_mods(cli_ctx, mod, loader=loader, runner=subprocess.run)
+        build_result = local_workflow.build_mods(
+            cli_ctx, mod, loader=loader, packaged=not scripts, runner=subprocess.run
+        )
     except (OSError, RuntimeError, ValueError) as exc:
         console.print(f"[red]Error: {exc}[/red]")
         raise typer.Exit(1) from exc
@@ -292,11 +290,7 @@ def deploy(
             console.print(f"  ✗ {diagnostic}", style="red", markup=False)
         raise typer.Exit(1)
     try:
-        plan = local_workflow.prepare_deploy(
-            cli_ctx,
-            selection,
-            manifest_parser=release.parse_thunderstore_manifest,
-        )
+        plan = local_workflow.prepare_deploy(cli_ctx, selection)
     except (OSError, ValueError) as exc:
         console.print(f"[red]Error: {exc}[/red]")
         raise typer.Exit(1) from exc
@@ -329,115 +323,36 @@ def deploy(
 
 
 @app.command()
-@require_preconditions(
-    program_available("dotnet"), program_available("tcli", extra_dirs=(Path.home() / ".dotnet/tools",))
-)
-def thunderstore(
+@require_preconditions(program_available("dotnet"))
+def package(
     ctx: typer.Context,
-    mod: str | None = typer.Option(
-        None,
-        "--mod",
-        help="Publish one mod; omit only with --dry-run to package all public mods",
-    ),
+    tag: Annotated[str, typer.Argument(help="Release tag, such as adventure-guide-v2027.104.0")],
+    output: Annotated[Path, typer.Option("--output", help="Directory for the release files")],
 ) -> None:
-    """Package and optionally publish BepInEx mods to Thunderstore."""
+    """Build the BepInEx package, Lunaris DLL and notes of one release."""
     cli_ctx: CLIContext = ctx.obj
-    token = os.environ.get("TCLI_AUTH_TOKEN", "")
-    console.print()
-    console.print(Panel.fit("[bold cyan]Thunderstore Publish[/bold cyan]", border_style="cyan"))
-    console.print()
     try:
-        plan = release.plan_thunderstore(
-            cli_ctx,
-            mod,
-            dry_run=cli_ctx.dry_run,
-            token=token,
-            tcli_available=release.check_tcli_available,
-            version_lookup=release.get_thunderstore_version,
-        )
-        for planned in plan.releases:
-            console.print(f"[bold]{lookup_mod(planned.mod_id).display_name}[/bold]")
-            console.print(f"  Version: [cyan]{planned.version}[/cyan]")
-        built_plan = release.build_thunderstore(
-            cli_ctx,
-            plan,
-            build_client=local_workflow.build_mods,
-            runner=subprocess.run,
-        )
-        packages = release.package_thunderstore(built_plan, runner=subprocess.run)
-        for package in packages:
-            console.print(f"  [green]✓ Package validated[/green] [dim]{package.path}[/dim]")
-        if cli_ctx.dry_run:
-            console.print()
-            console.print("[yellow]Dry run — not uploading.[/yellow]")
-            console.print()
-            return
-        published = release.publish_thunderstore(packages, token, runner=subprocess.run)
-        for package in published:
-            manifest = package.release.manifest
-            console.print(
-                f"  [green]✓ Published {manifest.namespace}-{manifest.name}-{package.release.version}[/green]"
-            )
-            console.print(f"  [dim]https://thunderstore.io/c/erenshor/p/{manifest.namespace}/{manifest.name}/[/dim]")
+        paths = mod_package.package_release(cli_ctx, tag, output, runner=subprocess.run)
     except (OSError, RuntimeError, ValueError) as exc:
         console.print(f"[red]Error: {exc}[/red]")
         raise typer.Exit(1) from exc
-    console.print()
-    console.print("[green]Thunderstore publish complete![/green]")
-    console.print()
+    for path in paths:
+        console.print(f"[green]✓[/green] {path} ({path.stat().st_size / 1024:.1f} KB)")
 
 
 @app.command()
-@require_preconditions(program_available("dotnet"))
-def vault(
-    ctx: typer.Context,
-    mod: str | None = typer.Option(
-        None, "--mod", help="Build a specific Vault mod (default: all mods with a vault/ listing)"
-    ),
-) -> None:
-    """Build a native Lunaris mod for an Erenshor Vault release."""
+@require_preconditions(required_path("maps_source_dir", kind="directory"))
+def downloads(ctx: typer.Context) -> None:
+    """Record and download the newest released mod files for the website."""
     cli_ctx: CLIContext = ctx.obj
-    console.print()
-    console.print(Panel.fit("[bold cyan]Erenshor Vault Release[/bold cyan]", border_style="cyan"))
-    console.print()
+    maps_dir = cli_ctx.config.variants[cli_ctx.variant].maps.resolved_source_dir(cli_ctx.repo_root)
     try:
-        plan = release.plan_vault(cli_ctx, mod, version_lookup=release.get_vault_version)
-        if not plan.releases:
-            console.print("[yellow]No mods have a vault/vault.toml listing.[/yellow]")
-            raise typer.Exit(0)
-        for planned in plan.releases:
-            definition = lookup_mod(planned.mod_id)
-            console.print(f"[bold]{definition.display_name}[/bold]")
-            console.print(f"  Version: [cyan]{planned.version}[/cyan]  (mod_ref: {planned.listing.mod_ref})")
-            if planned.changelog_version != planned.version:
-                console.print(
-                    f"  [yellow]⚠ CHANGELOG.md leads with v{planned.changelog_version or '(none)'}; "
-                    f"expected v{planned.version}. Update it before uploading.[/yellow]"
-                )
-        result = release.build_vault(
-            cli_ctx,
-            plan,
-            build_client=local_workflow.build_mods,
-            runner=subprocess.run,
-        )
-        for planned in result.plan.releases:
-            console.print(f"  [green]✓[/green] {planned.dll}")
-            console.print()
-            console.print("  [bold]Upload (manual until the Vault write API ships):[/bold]")
-            console.print(
-                f"    1. erenshorvault.app -> new version for '{planned.listing.mod_ref}', "
-                f"version [cyan]{planned.version}[/cyan]"
-            )
-            console.print(f"    2. Main file: {planned.dll.name}  (no asset files)")
-            console.print("    3. Changelog: the top entry of vault/CHANGELOG.md")
-            console.print()
-    except typer.Exit:
-        raise
-    except (OSError, RuntimeError, ValueError) as exc:
+        recorded = mod_downloads.update_downloads(maps_dir)
+    except (OSError, ValueError) as exc:
         console.print(f"[red]Error: {exc}[/red]")
         raise typer.Exit(1) from exc
-    console.print("[green]Vault release prepared![/green]")
-    console.print()
+    for mod_id, entry in recorded.items():
+        console.print(f"[green]✓[/green] {mod_id} {entry['version']} ({entry['released']})")
 
 
 @app.command()

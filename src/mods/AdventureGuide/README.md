@@ -9,7 +9,7 @@ Adventure Guide adds quest walkthroughs, item-source lookup and navigation to Er
 Choose the release for your loader:
 
 - [BepInEx installation and settings](thunderstore/README.md).
-- [Lunaris installation and settings](vault/README.md).
+- [Lunaris installation](https://erenshor.compendiums.org/mod#lunaris). Change the settings in the Lunaris config UI in the game.
 
 Press L to open the guide, K to show or hide the tracker, and P to toggle the ground path with the initial key settings. Select a quest, then use NAV to follow an objective or "Choose a source" to inspect alternative item sources. Browsing quests does not change your tracked action.
 
@@ -20,7 +20,6 @@ The guide evaluates requirements from live quest, inventory and world state. Loc
 Follow the [repository setup](../../../README.md#setup) first. From the repository root, with the game closed:
 
 ```sh
-uv run erenshor mod setup
 uv run erenshor mod build --mod adventure-guide --loader bepinex
 uv run erenshor mod deploy --mod adventure-guide --loader bepinex
 ```

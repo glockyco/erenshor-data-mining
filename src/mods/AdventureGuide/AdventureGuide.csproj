@@ -61,28 +61,28 @@
         />
     </ItemGroup>
 
-    <!-- Lunaris supplies these assemblies at runtime; the Vault package is
-       intentionally a single AdventureGuide.dll. -->
+    <!-- Lunaris supplies these assemblies at runtime, so the release is a single
+       AdventureGuide.dll. -->
     <ItemGroup Condition="'$(ModLoader)' == 'lunaris'">
         <Reference Include="Lunaris">
-            <HintPath>lib/lunaris/Lunaris.dll</HintPath>
+            <HintPath>../references/lunaris/Lunaris.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="ImGui.NET">
-            <HintPath>lib/lunaris/ImGui.NET.dll</HintPath>
+            <HintPath>../references/lunaris/ImGui.NET.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="System.Numerics.Vectors">
-            <HintPath>lib/lunaris/System.Numerics.Vectors.dll</HintPath>
+            <HintPath>../references/lunaris/System.Numerics.Vectors.dll</HintPath>
             <Private>false</Private>
             <Aliases>vectors</Aliases>
         </Reference>
         <Reference Include="Newtonsoft.Json">
-            <HintPath>lib/lunaris/Newtonsoft.Json.dll</HintPath>
+            <HintPath>../references/lunaris/Newtonsoft.Json.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="0Harmony">
-            <HintPath>lib/lunaris/0Harmony.dll</HintPath>
+            <HintPath>../references/lunaris/0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
@@ -100,7 +100,7 @@
         />
         <PackageReference Include="Newtonsoft.Json" PrivateAssets="all" />
         <Reference Include="0Harmony">
-            <HintPath>lib/bepinex/0Harmony.dll</HintPath>
+            <HintPath>../references/bepinex/0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
@@ -127,47 +127,47 @@
     <!-- Game assembly references -->
     <ItemGroup>
         <Reference Include="Assembly-CSharp">
-            <HintPath>lib/Assembly-CSharp.dll</HintPath>
+            <HintPath>../references/game/Assembly-CSharp.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine">
-            <HintPath>lib/UnityEngine.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.CoreModule">
-            <HintPath>lib/UnityEngine.CoreModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.CoreModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.InputLegacyModule">
-            <HintPath>lib/UnityEngine.InputLegacyModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.InputLegacyModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.IMGUIModule">
-            <HintPath>lib/UnityEngine.IMGUIModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.IMGUIModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UIModule">
-            <HintPath>lib/UnityEngine.UIModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.UIModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.TextRenderingModule">
-            <HintPath>lib/UnityEngine.TextRenderingModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.TextRenderingModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UI">
-            <HintPath>lib/UnityEngine.UI.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.UI.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.AIModule">
-            <HintPath>lib/UnityEngine.AIModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.AIModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.PhysicsModule">
-            <HintPath>lib/UnityEngine.PhysicsModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.PhysicsModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="Unity.TextMeshPro">
-            <HintPath>lib/Unity.TextMeshPro.dll</HintPath>
+            <HintPath>../references/game/Unity.TextMeshPro.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

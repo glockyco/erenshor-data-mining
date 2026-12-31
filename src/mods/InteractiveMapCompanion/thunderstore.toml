@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "WoW_Much"
 name = "InteractiveMapCompanion"
-# Version is set dynamically at publish time via --package-version
+# CHANGELOG.md holds the released version. tcli only checks that this value is a version number.
 versionNumber = "0.0.0"
 description = "Companion mod for the interactive world map. Live tracking of all characters — player, SimPlayers, NPCs, enemies, and pets — right in your browser."
 websiteUrl = ""
@@ -12,28 +12,6 @@ containsNsfwContent = false
 
 [package.dependencies]
 BepInEx-BepInExPack = "5.4.2304"
-
-[build]
-icon = "./thunderstore/icon.png"
-readme = "./thunderstore/README.md"
-changelog = "./thunderstore/CHANGELOG.md"
-outdir = "./thunderstore/build"
-
-[[build.copy]]
-source = "./bin/Debug/netstandard2.1/bepinex/InteractiveMapCompanion.dll"
-target = "plugins/InteractiveMapCompanion/"
-
-[[build.copy]]
-source = "./bin/Debug/netstandard2.1/bepinex/Fleck.dll"
-target = "plugins/InteractiveMapCompanion/"
-
-[[build.copy]]
-source = "./bin/Debug/netstandard2.1/bepinex/BouncyCastle.Cryptography.dll"
-target = "plugins/InteractiveMapCompanion/"
-
-[[build.copy]]
-source = "./bin/Debug/netstandard2.1/bepinex/Newtonsoft.Json.dll"
-target = "plugins/InteractiveMapCompanion/"
 
 [publish]
 repository = "https://thunderstore.io"

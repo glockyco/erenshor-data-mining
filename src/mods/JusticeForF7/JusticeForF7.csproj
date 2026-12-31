@@ -32,7 +32,7 @@
 
     <ItemGroup Condition="'$(ModLoader)' == 'bepinex'">
         <Reference Include="0Harmony">
-            <HintPath>lib/bepinex/0Harmony.dll</HintPath>
+            <HintPath>../references/bepinex/0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
@@ -59,42 +59,42 @@
         />
     </ItemGroup>
 
-    <!-- Loader and Lunaris-provided shared assembly references (copied via erenshor mod setup) -->
+    <!-- Loader and Lunaris-provided shared assembly references (names only, made by erenshor mod setup) -->
     <ItemGroup Condition="'$(ModLoader)' == 'lunaris'">
         <Reference Include="Lunaris">
-            <HintPath>lib/lunaris/Lunaris.dll</HintPath>
+            <HintPath>../references/lunaris/Lunaris.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="0Harmony">
-            <HintPath>lib/lunaris/0Harmony.dll</HintPath>
+            <HintPath>../references/lunaris/0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
 
-    <!-- Game assembly references (copied via erenshor mod setup) -->
+    <!-- Game assembly references (names only, made by erenshor mod setup) -->
     <ItemGroup>
         <Reference Include="Assembly-CSharp">
-            <HintPath>lib/Assembly-CSharp.dll</HintPath>
+            <HintPath>../references/game/Assembly-CSharp.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine">
-            <HintPath>lib/UnityEngine.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.CoreModule">
-            <HintPath>lib/UnityEngine.CoreModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.CoreModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UIModule">
-            <HintPath>lib/UnityEngine.UIModule.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.UIModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UI">
-            <HintPath>lib/UnityEngine.UI.dll</HintPath>
+            <HintPath>../references/game/UnityEngine.UI.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="Unity.TextMeshPro">
-            <HintPath>lib/Unity.TextMeshPro.dll</HintPath>
+            <HintPath>../references/game/Unity.TextMeshPro.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

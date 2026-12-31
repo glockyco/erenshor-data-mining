@@ -13,6 +13,7 @@ Run these steps from the repository root. Put `-V {v}` before the command group.
 2. Run `uv run erenshor extract packages` on a fresh checkout. It restores the Editor dependencies before the rip.
 3. Run `uv run erenshor -V {v} extract rip` for each new build. It replaces the Unity project only after a successful staged extraction and records the ripped build in the project's `build.json`. Export refuses a project from another build than the installed one.
 4. Compare the new scripts with the preceding build's `variants/{v}/backups/build-{id}/scripts/`. Investigate changed mechanics outside the code-facts registry before publication.
+5. For `main`, refresh the names that the mods compile against, as `skill://mod-pipeline` describes.
 
 If rip reports an unreadable old `Packages/manifest.json`, repair it before retrying. Rip must preserve manually added UPM dependencies. It also injects Newtonsoft.Json through `com.unity.nuget.newtonsoft-json`. Do not install another copy under `src/Assets/Packages`.
 

@@ -6,34 +6,27 @@ from typing import Any
 
 from erenshor.application.mods import local_workflow
 from erenshor.application.mods.artifacts import REQUIRED_DLLS
-from erenshor.application.mods.catalog import lookup_mod
 from erenshor.cli.preconditions.base import PreconditionResult
 from erenshor.cli.preconditions.checks.inputs import game_installation
 from erenshor.infrastructure.steam.installation import GameInstallationError
 
 
 def mod_setup_source(context: dict[str, Any]) -> PreconditionResult:
-    """Require the installed game's managed assemblies and loader references."""
+    """Require the installed game's managed assemblies and BepInEx."""
     try:
-        selected = local_workflow.resolve_build_targets(context.get("mod"), context.get("loader", "all"))
         game = local_workflow.get_game_path(context["cli_ctx"])
-    except (GameInstallationError, ValueError) as error:
+    except GameInstallationError as error:
         return PreconditionResult(False, "mod_setup_source", "Cannot resolve mod references", str(error))
     managed = local_workflow.managed_dir(game)
-    missing = [managed / name for name in REQUIRED_DLLS if not (managed / name).is_file()]
-    for mod_id, loader in selected:
-        if loader == "bepinex":
-            missing.extend(
-                game / "BepInEx/core" / name
-                for name in lookup_mod(mod_id).bepinex_dlls
-                if not (game / "BepInEx/core" / name).is_file()
-            )
+    sources = [managed / name for name in REQUIRED_DLLS]
+    sources += [game / "BepInEx/core" / name for name in local_workflow.LOADER_REFERENCES["bepinex"]]
+    missing = [path for path in sources if not path.is_file()]
     if missing:
         return PreconditionResult(
             False,
             "mod_setup_source",
             "Mod reference assemblies missing",
-            "\n".join(str(path) for path in dict.fromkeys(missing)),
+            "\n".join(str(path) for path in missing),
         )
     return PreconditionResult(True, "mod_setup_source", f"Managed references: {managed}")
 

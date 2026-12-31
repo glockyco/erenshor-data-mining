@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import sqlite3
 import subprocess
@@ -14,6 +15,7 @@ import pytest
 import typer
 
 from erenshor.application.maps import build_info, publication
+from erenshor.application.mods import downloads as mod_downloads
 from erenshor.cli.commands import maps
 from erenshor.cli.context import CLIContext
 from erenshor.infrastructure.config.schema import Config, GlobalConfig, MapsConfig, UnityConfig, VariantConfig
@@ -192,6 +194,32 @@ def test_build_generates_missing_manifest_from_captured_tiles(tmp_path: Path, mo
 
     assert calls[0] == ["node", "scripts/generate-tiles-manifest.js"]
     assert manifest_path.is_file()
+
+
+def test_build_stops_when_a_mod_file_differs_from_its_checksum(
+    tmp_path: Path, monkeypatch: Any, capsys: pytest.CaptureFixture[str]
+) -> None:
+    maps_dir, database_path = _write_project(tmp_path)
+    released = tmp_path / "Sprint.dll"
+    released.write_bytes(b"replaced after the release")
+    entry = {"file": "Sprint.dll", "sha256": "0" * 64, "url": released.as_uri()}
+    metadata = maps_dir / mod_downloads.METADATA_PATH
+    metadata.parent.mkdir(parents=True)
+    metadata.write_text(json.dumps({"sprint": {"bepinex": entry, "lunaris": entry}}))
+    calls: list[list[str]] = []
+
+    def fake_run(args: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
+        calls.append(args)
+        return subprocess.CompletedProcess(args=args, returncode=0)
+
+    monkeypatch.setattr("erenshor.cli.commands.maps.subprocess.run", fake_run)
+
+    with pytest.raises(typer.Exit):
+        maps.build(_ctx(tmp_path, maps_dir, database_path))
+
+    assert "SHA-256" in capsys.readouterr().out
+    assert calls == [["node", "scripts/generate-tiles-manifest.js"]]
+    assert not (maps_dir / "static/mods/Sprint.dll").exists()
 
 
 def test_check_runs_only_deterministic_frontend_checks(tmp_path: Path, monkeypatch: Any) -> None:

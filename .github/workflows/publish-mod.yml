@@ -1,0 +1,118 @@
+name: Publish Mod
+
+# Publishing a tested draft uploads its BepInEx package to the stores.
+# The jobs don't depend on each other, so a failed one can be rerun alone.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  attestations: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  thunderstore:
+    name: Thunderstore
+    if: contains(github.ref_name, '-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: thunderstore
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the published package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern '*-BepInEx.zip' --dir dist
+          gh attestation verify dist/*.zip --repo "$GITHUB_REPOSITORY" --source-ref "$GITHUB_REF"
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
+
+      - name: Restore tools
+        run: nix develop --command dotnet tool restore
+
+      - name: Upload to Thunderstore
+        env:
+          TCLI_AUTH_TOKEN: ${{ secrets.TCLI_AUTH_TOKEN }}
+        run: |
+          package=$(echo dist/*.zip)
+          # The file name starts with the name of the mod's folder.
+          mod=$(basename "${package%%-*}")
+          nix develop --command dotnet tcli publish --file "$package" --config-path "src/mods/$mod/thunderstore.toml"
+
+  nexus:
+    name: Nexus Mods
+    if: contains(github.ref_name, '-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: nexus
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Look up the Nexus page
+        id: page
+        run: |
+          mod=${GITHUB_REF_NAME%-v*}
+          if ! jq -e --arg mod "$mod" 'has($mod)' src/mods/nexus.json > /dev/null; then
+            echo "::notice::$mod has no entry in src/mods/nexus.json, so nothing was uploaded to Nexus Mods."
+            exit 0
+          fi
+          jq -er --arg mod "$mod" '.[$mod] | "mod_id=\(.mod_id // error("no mod_id"))", "file_id=\(.file_id // error("no file_id"))"' \
+            src/mods/nexus.json >> "$GITHUB_OUTPUT"
+
+      - name: Get the published package
+        if: steps.page.outputs.file_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern '*-BepInEx.zip' --dir dist
+          gh attestation verify dist/*.zip --repo "$GITHUB_REPOSITORY" --source-ref "$GITHUB_REF"
+
+      - name: Read the version and its changelog
+        id: package
+        if: steps.page.outputs.file_id != ''
+        run: |
+          package=$(echo dist/*.zip)
+          mod=$(basename "${package%%-*}")
+          version=${GITHUB_REF_NAME##*-v}
+          delimiter=$(uuidgen)
+          {
+            echo "file=$package"
+            echo "version=$version"
+            echo "changelog<<$delimiter"
+            # Nexus takes one plain line per entry.
+            awk -v heading="## $version" '
+              /^## / { on = $0 == heading; next }
+              on && /^- / { if (entries++) print ""; printf "%s", substr($0, 3); next }
+              on && NF { sub(/^ +/, " "); printf "%s", $0 }
+              END { print "" }
+            ' "src/mods/$mod/CHANGELOG.md"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload to Nexus Mods
+        if: steps.page.outputs.file_id != ''
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          mod_id: ${{ steps.page.outputs.mod_id }}
+          file_id: ${{ steps.page.outputs.file_id }}
+          filename: ${{ steps.package.outputs.file }}
+          version: ${{ steps.package.outputs.version }}
+          changelog: ${{ steps.package.outputs.changelog }}
+          archive_existing_version: true
+          update_mod_version: true
+          primary_mod_manager_download: true
+          show_requirements_pop_up: true

@@ -23,6 +23,7 @@ from rich.panel import Panel
 
 from erenshor.application.maps import build_info, publication
 from erenshor.application.maps.catalog_images import build_character_portraits, build_item_icons
+from erenshor.application.mods.downloads import ensure_downloads
 from erenshor.cli.preconditions import require_preconditions
 from erenshor.cli.preconditions.checks.database import database_exists, database_has_items, database_valid
 from erenshor.cli.preconditions.checks.inputs import program_available, required_path
@@ -353,6 +354,8 @@ def build(
     console.print()
 
     try:
+        ensure_downloads(maps_dir)
+
         if not skip_checks:
             logger.info("Running maps verification")
             _run_checks(maps_dir)
