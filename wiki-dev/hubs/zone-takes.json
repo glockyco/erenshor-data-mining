@@ -6488,5 +6488,417 @@
     },
     "sha256": "fbfd9bd66c4e047e92a422201a393a0cf6140b4637cb0f1ec6372fafad1f7411",
     "brighten": 0.8
+  },
+  "Erenshor PrielPlateau - The Malaroth cages.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      146.21156311035156,
+      1.057142972946167,
+      166.75503540039062
+    ],
+    "sun": true,
+    "view": {
+      "label": "10Cages 4.5",
+      "origin": [
+        102.74033682959367,
+        14.0,
+        124.22339643485677
+      ],
+      "target": [
+        136.0,
+        6.0,
+        138.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "a3ed51fd580b826ecc33c087756f5b9299a61bad3f8147e0775c8d051e29b10c",
+    "brighten": 0.8,
+    "crop": [
+      60,
+      60,
+      1660,
+      960
+    ]
+  },
+  "Erenshor PrielPlateau - The garden shed.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      224.85333251953125,
+      14.937682151794434,
+      177.08462524414062
+    ],
+    "sun": true,
+    "view": {
+      "label": "14Shed 6",
+      "origin": [
+        205.0,
+        23.6,
+        193.0
+      ],
+      "target": [
+        205.0,
+        17.6,
+        214.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "a62e93192543b280c0cdf1664e10dcf7ad6a3facec2c9a6e3d9222ce6d86bcc2",
+    "brighten": 0.9
+  },
+  "Erenshor PrielPlateau - The Brood Mother.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      190.263427734375,
+      22.06259536743164,
+      497.5650634765625
+    ],
+    "sun": true,
+    "view": {
+      "label": "15Brood 0",
+      "origin": [
+        119.9,
+        20.8,
+        532.7
+      ],
+      "target": [
+        108.9,
+        20.1,
+        532.7
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "f74e7596c7fd6fa1fc3229b1cda1e259df98825c85d0830b8387eeffd6d24b86",
+    "brighten": 0.9
+  },
+  "Erenshor PrielPlateau - The purple camp.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      315.2649841308594,
+      44.58269500732422,
+      332.3406066894531
+    ],
+    "sun": true,
+    "view": {
+      "label": "16Camp 5",
+      "origin": [
+        240.07968978321702,
+        58.0,
+        277.079689783217
+      ],
+      "target": [
+        262.0,
+        45.0,
+        299.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "a5652135f359ad5977f7147d9bc803ceeebc7f7b7a7b3a7c72fb16a2342f83b2",
+    "brighten": 0.85
+  },
+  "Erenshor PrielPlateau - Lacy.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      315.2649841308594,
+      44.58269500732422,
+      332.3406066894531
+    ],
+    "sun": true,
+    "view": {
+      "label": "17Lacy 5.6",
+      "origin": [
+        403.60081306187556,
+        48.1,
+        345.7383783207533
+      ],
+      "target": [
+        407.0,
+        47.9,
+        356.2
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "8b7180fd92d7a6f3cddf3fee41f9c78dc1adaea8797185f4e8e100f637df551a",
+    "brighten": 0.9
+  },
+  "Erenshor PrielPlateau - Savannah's house.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      407.021484375,
+      45.103416442871094,
+      356.1809387207031
+    ],
+    "sun": true,
+    "view": {
+      "label": "18House 6",
+      "origin": [
+        490.0,
+        55.0,
+        495.0
+      ],
+      "target": [
+        490.0,
+        48.0,
+        524.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "255cc929440a23ca85a4038e31ce5fc6dbe8e135d8338fe3093227e64332983c",
+    "brighten": 0.9
+  },
+  "Erenshor AzynthiClear - The hermit's hut.jpg": {
+    "scene": "AzynthiClear",
+    "landing": [
+      740.3883056640625,
+      94.17352294921875,
+      513.1621704101562
+    ],
+    "sun": true,
+    "view": {
+      "label": "21Hermit 2.4",
+      "origin": [
+        795.5098300562505,
+        48.400000000000006,
+        584.8105651629514
+      ],
+      "target": [
+        798.6,
+        47.0,
+        575.3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "7816efa8ae4cae82049c20d4b62703fa02fa7a538153055cc49478970a9d9581",
+    "crop": [
+      200,
+      60,
+      1800,
+      960
+    ]
+  },
+  "Erenshor AzynthiClear - The tomb with a Flicker.jpg": {
+    "scene": "AzynthiClear",
+    "landing": [
+      515.852783203125,
+      85.76710510253906,
+      343.3294982910156
+    ],
+    "sun": true,
+    "view": {
+      "label": "25Tomb 4",
+      "origin": [
+        523.0,
+        74.4,
+        278.0
+      ],
+      "target": [
+        545.0,
+        70.4,
+        278.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "ed6c817638e9a25099b1f4d87aee083b0544b95253a492f93fad19c4acc23e9f"
+  },
+  "Erenshor Azynthi - Apostalo in his tower.jpg": {
+    "scene": "Azynthi",
+    "landing": [
+      693.1785888671875,
+      91.81929016113281,
+      482.8087463378906
+    ],
+    "sun": false,
+    "view": {
+      "label": "35Apostalo 1",
+      "origin": [
+        736.9112698372207,
+        96.0,
+        497.6112698372208
+      ],
+      "target": [
+        733.8,
+        95.3,
+        494.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "162928a87ea9acc669fe50ffcf7c837c3c43be616a856751b736f20a25ec3f90",
+    "brighten": 0.9,
+    "crop": [
+      240,
+      100,
+      1680,
+      910
+    ]
+  },
+  "Erenshor Azynthi - The Grounds Keeper.jpg": {
+    "scene": "Azynthi",
+    "landing": [
+      532.7938842773438,
+      90.87586975097656,
+      552.3170776367188
+    ],
+    "sun": false,
+    "view": {
+      "label": "30Keeper 5",
+      "origin": [
+        504.3824855787278,
+        93.5,
+        575.2824855787278
+      ],
+      "target": [
+        511.1,
+        93.7,
+        582.0
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.0
+    },
+    "sha256": "ff402620a859301de21eb8dd1d27456978090a1d6dbadf379a2ff3fc9a2d9ea5",
+    "brighten": 0.85
+  },
+  "Erenshor Azynthi - The Exalted Firebone.jpg": {
+    "scene": "Azynthi",
+    "landing": [
+      590.4973754882812,
+      103.8139877319336,
+      467.7171325683594
+    ],
+    "sun": false,
+    "view": {
+      "label": "37Firebone 7",
+      "origin": [
+        573.489087296526,
+        106.0,
+        478.71091270347404
+      ],
+      "target": [
+        569.6,
+        105.2,
+        482.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.8
+    },
+    "sha256": "28077b8dc97a44d8989f0b435c4bb1c2ca554cd5c8019c619905f538cd2aeb14",
+    "brighten": 0.8
+  },
+  "Erenshor Azynthi - Vos Ashlyn.jpg": {
+    "scene": "Azynthi",
+    "landing": [
+      520.4846801757812,
+      85.70539093017578,
+      345.715087890625
+    ],
+    "sun": false,
+    "view": {
+      "label": "34Ashlyn 5",
+      "origin": [
+        530.0431457505076,
+        70.0,
+        264.94314575050765
+      ],
+      "target": [
+        535.7,
+        69.0,
+        270.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.8
+    },
+    "sha256": "f06f31cabd3cc7ae02be5d8ca38954942f589170a3512192b4e106c523657ffe",
+    "brighten": 0.67,
+    "crop": [
+      330,
+      150,
+      1690,
+      915
+    ]
+  },
+  "Erenshor PrielPlateau - Addison Priel.jpg": {
+    "scene": "PrielPlateau",
+    "landing": [
+      372.121337890625,
+      0.09008809179067612,
+      220.14285278320312
+    ],
+    "sun": false,
+    "view": {
+      "label": "13Addison 0",
+      "origin": [
+        422.7,
+        3.0,
+        207.5
+      ],
+      "target": [
+        416.2,
+        1.9,
+        207.5
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 1.1
+    },
+    "sha256": "bbd806e739694232f3d146e149f282016031c5cd06da51a58838b3ad5c90cd27",
+    "brighten": 0.8
   }
 }

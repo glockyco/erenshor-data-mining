@@ -18,6 +18,8 @@ HUBS = ROOT / "wiki-dev/hubs"
 PAGES = ROOT / "wiki-dev/theme/pages"
 DATABASE = ROOT / "variants/main/erenshor-main.sqlite"
 SNAPSHOT = HUBS / "reviewed-stops.json"
+# AstraListener spawns the Ancient Canine only while its field Astra is empty, but the scene sets it to the prefab.
+NEVER_SPAWNS = {"character:ancient canine"}
 
 
 def coverage(scene: str, expected: set[str], actual: list[str]) -> list[str]:
@@ -45,11 +47,13 @@ def check_item_links(db: sqlite3.Connection, scene: str, article: str) -> list[s
 def check_inhabitants(db: sqlite3.Connection, scene: str, article: str) -> list[str]:
     """Curated lists can be partial, but each portrait needs a matching spawn."""
     portraits: dict[str, set[str]] = defaultdict(set)
+    # One article can cover several scenes, such as both sides of Azynthi's Garden.
+    scenes = sorted({scene, *re.findall(r"{{Zone landmarks\|(\w+)}}", article)})
     for page, image in db.execute(
-        """SELECT DISTINCT c.wiki_page_name,c.image_name
+        f"""SELECT DISTINCT c.wiki_page_name,c.image_name
            FROM characters c JOIN wiki_character_spawns s ON s.character_stable_key=c.stable_key
-           WHERE s.scene=? AND coalesce(s.spawn_chance,1)>0""",
-        (scene,),
+           WHERE s.scene IN ({",".join("?" * len(scenes))}) AND coalesce(s.spawn_chance,1)>0""",
+        scenes,
     ):
         # File titles can't contain a colon.
         portraits[page].add(f"{image.replace(':', '')} render.png")
@@ -166,7 +170,7 @@ def main() -> None:
     bosses = defaultdict(set)
     with DatabaseConnection(DATABASE, read_only=True) as db:
         for row in CharacterRepository(db).get_zone_roster_spawns():
-            if row["tier"] == "boss":
+            if row["tier"] == "boss" and row["character"] not in NEVER_SPAWNS:
                 bosses[str(row["zone"])].add(str(row["character"]))
     conn = sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True)
     try:

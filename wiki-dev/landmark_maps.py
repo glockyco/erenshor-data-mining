@@ -44,6 +44,9 @@ BOUNDS = {
     "ShiveringTomb2": (-17, 57, 238, 373),
     "Abyssal": (-269, 10, 286, 710),
     "Jaws": (-1760, -37, -1098, 285),
+    "PrielPlateau": (-525, 56, -44, 563),
+    "AzynthiClear": (-844, 218, -238, 815),
+    "Azynthi": (-855, 205, -249, 772),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -78,6 +81,9 @@ ALT = {
     "ShiveringTomb2": "The corridors, the hall and the spider room of the Shivering Tomb",
     "Abyssal": "The camps in the north, the water in the east and the mushroom cavern in the south of Abyssal Lake",
     "Jaws": "The rooms of the Jaws of Sivakaya from the entrance in the east to the steed in the west",
+    "PrielPlateau": "The three levels of Prielian Cascade, with the entrance in the east and Savannah in the southwest",
+    "AzynthiClear": "The light side of Azynthi's Garden, with the dock in the southeast and the house in the middle",
+    "Azynthi": "The dark side of Azynthi's Garden, with the graveyard in the north and the maze south of the house",
 }
 
 
@@ -238,6 +244,28 @@ BOSS_STOPS = {
         "character:undertow",
     },
     "Jaws": {"character:aeiros", "character:balthom", "character:sablehart", "character:siraethe"},
+    "PrielPlateau": {
+        "character:addison priel",
+        "character:broodmother",
+        "character:julianna priel 1",
+        "character:lacy",
+        "character:savannah priel",
+    },
+    "AzynthiClear": {
+        "character:eldoth molorai",
+        "character:molorai acquirer",
+        "character:molorai curator",
+        "character:molorai dockmaster",
+        "character:molorai eldermistress",
+        "character:molorai mason",
+    },
+    "Azynthi": {
+        "character:curator",
+        "character:exalted skeleton",
+        "character:oracle miress",
+        "character:oracle tretha",
+        "character:vos ashlyn",
+    },
 }
 
 POINTS = {
@@ -683,6 +711,37 @@ POINTS = {
         ("Vessel Siraethe", "character:siraethe", "#Siraethe", ""),
         ("Sableheart", "character:sablehart", "#Sableheart", ""),
         ("The Duskenlight Coast", "zoneline:jaws:duskenlight:1132.92:3.74:250.28", "The Duskenlight Coast", ""),
+    ],
+    "PrielPlateau": [
+        ("Garden shed", "character:sm_prop_furnace_01:prielplateau:205.24:15.59:215.02", "#Shed", ""),
+        ("Julianna Priel", "character:julianna priel 1", "#Miners", ""),
+        ("Addison Priel", "character:addison priel", "#Miners", ""),
+        ("Brood Mother", "character:broodmother", "#Brood_Mother", ""),
+        ("Lacy", "character:lacy", "#Lacy", ""),
+        ("Savannah Priel", "character:savannah priel", "#Savannah", ""),
+        ("Windwashed Pass", "zoneline:prielplateau:windwashed:84.68:12.25:229.00", "Windwashed Pass", ""),
+    ],
+    "AzynthiClear": [
+        ("A Strange Hermit", "character:a strange hermit", "#Hermit", ""),
+        ("Flicker, north", "character:flickering souls@spawn:azynthiclear:545.04:67.44:278.02", "#Flickers", ""),
+        ("Flicker, west", "character:flickering souls@spawn:azynthiclear:694.62:91.79:481.24", "#Flickers", ""),
+        ("Flicker, house", "character:flickering souls@spawn:azynthiclear:592.94:98.01:494.36", "#Flickers", "down"),
+        ("Flicker, maze", "character:flickering souls@spawn:azynthiclear:521.20:90.95:581.19", "#Flickers", ""),
+        ("Molorai Dockmaster", "character:molorai dockmaster", "#Hermit", ""),
+        ("Molorai Mason", "character:molorai mason", "#Eldoth", "left"),
+        ("Molorai Curator", "character:molorai curator", "#Eldoth", "up"),
+        ("Molorai Acquirer", "character:molorai acquirer", "#Eldoth", "up right"),
+        ("Molorai Eldermistress", "character:molorai eldermistress", "#Eldoth", "right"),
+        ("Eldoth Molorai", "character:eldoth molorai", "#Eldoth", "down left"),
+        ("The Blight", "zoneline:azynthiclear:blight:310.70:14.60:754.01", "The Blight", ""),
+    ],
+    "Azynthi": [
+        ("Apostalo Ostagla", "character:apostalo ostagla:azynthi:733.75:94.12:494.53", "#Tower", ""),
+        ("Grounds Keeper", "character:curator", "#Maze", ""),
+        ("Exalted Firebone", "character:exalted skeleton", "#Dark_house", "down"),
+        ("Oracle Miress", "character:oracle miress", "#Dark_house", "left"),
+        ("Oracle Tretha", "character:oracle tretha", "#Dark_house", "right"),
+        ("Vos Ashlyn", "character:vos ashlyn", "#Ashlyn", ""),
     ],
 }
 

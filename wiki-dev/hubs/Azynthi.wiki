@@ -43,7 +43,7 @@ Azynthi's darkness has reached Fernalla, Vitheo, Brax and Soluna too, so you fig
 Brax tells you how he thinks it started. Sivakaya and Brax had hidden the darkness of the world underground, where it grew. Azynthi found this darkness and used it. Brax hopes that Sivakaya can still be saved, and that she can lead you to Azynthi.}}
 
 == His followers ==
-* The [[Acolyte of Azynthi]] appears when you go to the hermit after the quest and say "Azynthi" to him. The Acolyte kills the hermit and fights you, and Azynthi's voice calls: "Rise, my Children!!"
+* The [[Acolyte of Azynthi]] appears when you go to the hermit after the quest and say "Azynthi" to him. The hermit turns into the Acolyte and attacks you, and Azynthi's voice calls: "Rise, my Children!!"
 * [[Faceless Necromancer|Faceless Necromancers]] and [[Vos Ashlyn]] attack you on the dark side of the garden with the words "For Azynthi!"
 * The Azynthian Corruptors shout "Umbran!" In {{ItemLink|Azynthian Scripture 1}}, this is the cry that called Azynthi's men to battle.
 <div class="er-next">'''See also:''' [[Lore]], [[Sivakaya]], [[Azynthi's Garden]], [[Eldoth Molorai]]</div>

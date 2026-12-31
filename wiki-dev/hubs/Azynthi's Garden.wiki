@@ -1,0 +1,119 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=AzynthiClear
+|alt=A hedge maze and a stone house on a green island
+|summary='''Azynthi's Garden''' is an island in the east of [[Erenshor]] with a hedge maze and a large stone house. [[Azynthi]] made his home here after he came back from the north.
+|context=Now the vampire [[Eldoth Molorai]] and his [[Eldoth Molorai (Faction)|Molorai]] have taken it over. The island also has a dark side, where Azynthi's undead servants still are.
+|quote=Heh... his power flows through this place. Replaced by another but never absent.
+|speaker=[[A Strange Hermit]]
+|map=Island map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|AzynthiClear}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>Most enemies are level 30 to 33 on the light side and level 34 to 35 on the dark side. The bosses are level 29 to 38, but Eldoth is much stronger, unless you weaken him first. Eldoth, [[Vos Ashlyn]], the [[Grounds Keeper]] and [[Oracle Miress]] are always up. The other bosses have a [[Respawns#Rare enemies|placeholder]].</p>
+<p>To get here, you need a {{ItemLink|Sivakayan Boat Pass}}, a rare drop from the [[Sivakayan Devoted]] and [[Sivakayan Faithbound]] in [[Abyssal Lake]]. Show it to the [[Boatman]] in [[The Blight]]. You only have to do this once with each character.</p>
+<p>The [[Death#Wishing wells|wishing well]] is on the west coast of the light side, near the hermit.</p>
+{{Said|1=Farm around in Abyssal for a bit and you'll get one.|2=[[Simulated Players|SimPlayers]] about the boat pass}}
+</div>
+</div>
+<h2 id="Hermit">The way to the hermit</h2>
+{{Lead|image=Erenshor AzynthiClear - The hermit's hut.jpg|alt=The hermit in front of his wooden hut by the sea|text=
+The boat takes you to the southeast of the light side. The Molorai have camps along the road to the west, and nearly everyone on the island attacks you on sight. The [[Molorai Dockmaster]] is a rare spawn in the first camp.
+
+At the end of the road, [[A Strange Hermit]] has a hut on the west coast. He isn't hostile. In his journal, Eldoth connects the hermit with Azynthi and warns that nobody should say Azynthi's name aloud.
+
+If you say the right word to the hermit, he gives you the {{ItemLink|Azynthian Riftstone}}. It takes you and your party to the same spot on the dark side, and back again. Three [[Deadweb Spider|spiders]] are close to the hut on the dark side, so be ready to fight when you use the stone here.
+{{Spoiler|The word|2=
+Say {{Keyword|Umbran}}. It comes from {{ItemLink|Azynthian Scripture 1}}, a rare drop from the Molorai.
+}}
+{{Said|1=There is a reason why his name is uttered only in whispers.|2={{ItemLink|Eldoth's Journal Entry}}}}}}
+<h2 id="Dark_side">The dark side</h2>
+<div class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Azynthi}}
+</div>
+<div class="zg-places">
+<p>The dark side is the same island at night. Some walls and hedges are different, so there are places on each side that you can only get into from the other one.</p>
+</div>
+</div>
+<h2 id="Tower">The sealed tower</h2>
+{{Lead|image=Erenshor Azynthi - Apostalo in his tower.jpg|alt=A white-haired Paladin with a sword in a round stone room|text=
+[[Apostalo Ostagla]] is locked in the tower west of the house. He was one of the first [[Paladin|Paladins]] and came to stop Azynthi, who cursed him to stay and took his memories. To visit him, walk into the ruin of the tower on the light side and use the stone.
+{{Said|1=I cannot leave even if this place crumbles.|2=[[Apostalo Ostagla]]}}}}
+<h2 id="Maze">The hedge maze</h2>
+{{Lead|image=Erenshor Azynthi - The Grounds Keeper.jpg|alt=The Grounds Keeper with his antlers in front of a statue in the torchlight|text=
+[[Botanist|Botanists]] look after the maze south of the house. They root you and poison you. The [[Grounds Keeper]] is in a clearing that you can only reach on this side.
+{{Said|1=My my... fertilizer!|2=[[Botanist]]}}}}
+<h2 id="Dark_house">The house at night</h2>
+{{Lead|image=Erenshor Azynthi - The Exalted Firebone.jpg|alt=A skeleton in glowing orange armor|text=
+Skeletons and [[Ghoul|ghouls]] are all over the house. [[Oracle Miress]] and the [[Exalted Firebone]] are on the middle floor, and [[Oracle Tretha]] is on the terrace of the top floor.
+{{Said|1=I've seen this moment.|2=[[Oracle Tretha]]}}}}
+<h2 id="Ashlyn">The graveyard</h2>
+{{Lead|image=Erenshor Azynthi - Vos Ashlyn.jpg|alt=Vos Ashlyn in front of a tomb at night|text=
+[[Vos Ashlyn]] walks around the graveyard at the northern end of the island, among [[Faceless Necromancer|necromancers]] who serve Azynthi. On the light side, a Flicker of Souls is in one of the tombs there.
+{{Said|1=For Azynthi!|2=[[Vos Ashlyn]]}}}}
+<h2 id="Flickers">The Flickers of Souls</h2>
+{{Lead|image=Erenshor AzynthiClear - The tomb with a Flicker.jpg|alt=A white tomb with a yellow glow inside, among dead trees by the sea|text=
+Four [[Flicker of Souls|Flickers of Souls]] on the light side protect Eldoth, and each one makes him stronger. Give each a {{ItemLink|Riftsnare Gem}} to destroy it. The Grounds Keeper, the two Oracles and Vos Ashlyn on the dark side each drop one. You can walk to two of the Flickers, one in the tomb in the north and one between the house and the ruined tower.
+
+With a full party, they come back after about 28 minutes, even during the fight. So destroy all four shortly before you fight Eldoth.
+{{Spoiler|How to reach the last two|2=
+One Flicker is in the clearing of the Grounds Keeper, and one is in a walled-up room on the ground floor of the house. Go there on the dark side, where both are open, and use the Riftstone.
+}}
+{{Said|1=There's a trick to getting to it. You have to think outside the box a bit!|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Eldoth"><span id="House"></span>Eldoth's library</h2>
+{{Lead|image=Erenshor AzynthiClear - Eldoth's library.jpg|alt=A library under the roof with a red carpet, and Eldoth in front of a coffin|text=
+The house is full of Molorai. The [[Molorai Mason]] is on the ground floor, and the [[Molorai Curator]] and the [[Molorai Acquirer]] are on the middle floor. [[Eldoth Molorai|Eldoth]] is in a library on the top floor, behind a [[Keys and locked doors#Bookcase|bookcase]]. The [[Molorai Eldermistress]] on the terrace at the other end of that floor has the key. She only spawns about half of the time, so you may have to kill her [[Respawns#Rare enemies|placeholder]] first.
+
+Eldoth tells his followers that he protects the history of Erenshor. In truth, he wants the power that Azynthi stole from [[Sivakaya]], so that he can become a god.
+{{Spoiler|What happens after his death|2=
+Shout "Azynthi" while Eldoth is dead, then go to the hermit and say {{Keyword|Azynthi}}. He turns into the [[Acolyte of Azynthi]], a level 45 enemy, and attacks you at once. The Acolyte drops the {{ItemLink|Stolen Memories}} of Apostalo.
+}}
+{{Said|1=As you ascend to divinity, may you reign as a powerful God.|2={{ItemLink|Sivakayan Diplomacy}}, a letter to Eldoth}}}}
+<h2 id="Quests">Quests</h2>
+* [[The Riftstone]]: Get the stone from the hermit and go to the dark side.
+* [[Recovering the Nighthollow Candle]]: Get the candleholder from Eldoth.
+* [[Awakening Azynthi]]: Find out what the hermit does after Eldoth's death.
+* [[Soluna's Celestial Blade - Part 2]]: Help Apostalo get his memories back.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>The light side</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Molorai Anointed|Level 30}}
+{{Zone inhabitant|Molorai Truthseeker|Level 30 to 31}}
+{{Zone inhabitant|Molorai Nightmistress|Level 30}}
+{{Zone inhabitant|Molorai Outrider|Level 31}}
+{{Zone inhabitant|Molorai Ancille|Level 32}}
+{{Zone inhabitant|Molorai Bloodwarden|Level 33}}
+{{Zone inhabitant|Sivakayan Bodyguard|Level 32}}
+{{Zone inhabitant|Sivakayan Emissary|Level 32, elite}}
+{{Zone inhabitant|Wild Ancestral Dog|Level 32}}
+{{Zone inhabitant|Giant Watchdog|Level 33}}
+{{Zone inhabitant|A Mature Grass Spider|Level 4}}
+{{Zone inhabitant|A Strange Hermit|Quest}}
+{{Zone inhabitant|Flicker of Souls}}
+{{Zone inhabitant|Boatman|To The Blight}}
+</div>
+<h3>The dark side</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Deadweb Spider|Level 34}}
+{{Zone inhabitant|Azynthian Icebone|Level 34}}
+{{Zone inhabitant|Azynthian Firebone|Level 34}}
+{{Zone inhabitant|Greater Azynthian Icebone|Level 34}}
+{{Zone inhabitant|Greater Azynthian Firebone|Level 34}}
+{{Zone inhabitant|Ghoul|Level 35}}
+{{Zone inhabitant|Gargoth|Level 35}}
+{{Zone inhabitant|Botanist|Level 35}}
+{{Zone inhabitant|Faceless Necromancer|Level 35}}
+{{Zone inhabitant|Apostalo Ostagla|Quest}}
+</div>
+</div>
+{{Zone directory|connections=AzynthiClear}}
+[[Category:Azynthi's Garden]]

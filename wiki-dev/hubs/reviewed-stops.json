@@ -254,6 +254,227 @@
       }
     }
   },
+  "Azynthi": {
+    "cover": "Erenshor Azynthi - The great hall.jpg",
+    "pictures": [
+      "Erenshor AzynthiClear - The hermit's hut.jpg",
+      "Erenshor Azynthi - Apostalo in his tower.jpg",
+      "Erenshor Azynthi - The Grounds Keeper.jpg",
+      "Erenshor Azynthi - The Exalted Firebone.jpg",
+      "Erenshor Azynthi - Vos Ashlyn.jpg",
+      "Erenshor AzynthiClear - The tomb with a Flicker.jpg",
+      "Erenshor AzynthiClear - Eldoth's library.jpg"
+    ],
+    "stops": {
+      "character:apostalo ostagla:azynthi:733.75:94.12:494.53": {
+        "placements": [
+          {
+            "height": 94.12351989746094
+          }
+        ],
+        "position": [
+          733.75,
+          494.53
+        ]
+      },
+      "character:curator": {
+        "placements": [
+          {
+            "height": 90.87586212158203
+          }
+        ],
+        "position": [
+          511.11,
+          581.95
+        ]
+      },
+      "character:exalted skeleton": {
+        "placements": [
+          {
+            "height": 103.8139877319336
+          }
+        ],
+        "position": [
+          569.6,
+          482.65
+        ]
+      },
+      "character:oracle miress": {
+        "placements": [
+          {
+            "height": 103.8139877319336
+          }
+        ],
+        "position": [
+          590.5,
+          467.72
+        ]
+      },
+      "character:oracle tretha": {
+        "placements": [
+          {
+            "height": 109.56398010253906
+          }
+        ],
+        "position": [
+          557.98,
+          479.94
+        ]
+      },
+      "character:vos ashlyn": {
+        "placements": [
+          {
+            "height": 67.43692016601562
+          }
+        ],
+        "position": [
+          535.68,
+          270.55
+        ]
+      }
+    }
+  },
+  "AzynthiClear": {
+    "cover": "Erenshor AzynthiClear - The hedge maze.jpg",
+    "pictures": [
+      "Erenshor AzynthiClear - The hermit's hut.jpg",
+      "Erenshor Azynthi - Apostalo in his tower.jpg",
+      "Erenshor Azynthi - The Grounds Keeper.jpg",
+      "Erenshor Azynthi - The Exalted Firebone.jpg",
+      "Erenshor Azynthi - Vos Ashlyn.jpg",
+      "Erenshor AzynthiClear - The tomb with a Flicker.jpg",
+      "Erenshor AzynthiClear - Eldoth's library.jpg"
+    ],
+    "stops": {
+      "character:a strange hermit": {
+        "placements": [
+          {
+            "height": 45.22342300415039
+          }
+        ],
+        "position": [
+          798.63,
+          575.27
+        ]
+      },
+      "character:eldoth molorai": {
+        "placements": [
+          {
+            "height": 109.36799621582031
+          }
+        ],
+        "position": [
+          623.09,
+          496.81
+        ]
+      },
+      "character:flickering souls@spawn:azynthiclear:521.20:90.95:581.19": {
+        "placements": [
+          {
+            "height": 90.95392608642578
+          }
+        ],
+        "position": [
+          521.2,
+          581.19
+        ]
+      },
+      "character:flickering souls@spawn:azynthiclear:545.04:67.44:278.02": {
+        "placements": [
+          {
+            "height": 67.4369125366211
+          }
+        ],
+        "position": [
+          545.04,
+          278.02
+        ]
+      },
+      "character:flickering souls@spawn:azynthiclear:592.94:98.01:494.36": {
+        "placements": [
+          {
+            "height": 98.01287078857422
+          }
+        ],
+        "position": [
+          592.94,
+          494.36
+        ]
+      },
+      "character:flickering souls@spawn:azynthiclear:694.62:91.79:481.24": {
+        "placements": [
+          {
+            "height": 91.79055786132812
+          }
+        ],
+        "position": [
+          694.62,
+          481.24
+        ]
+      },
+      "character:molorai acquirer": {
+        "placements": [
+          {
+            "height": 103.8139877319336
+          }
+        ],
+        "position": [
+          569.41,
+          483.07
+        ]
+      },
+      "character:molorai curator": {
+        "placements": [
+          {
+            "height": 103.8139877319336
+          }
+        ],
+        "position": [
+          591.59,
+          468.54
+        ]
+      },
+      "character:molorai dockmaster": {
+        "placements": [
+          {
+            "height": 15.582856178283691
+          }
+        ],
+        "position": [
+          409.26,
+          752.27
+        ]
+      },
+      "character:molorai eldermistress": {
+        "placements": [
+          {
+            "height": 109.3139877319336
+          }
+        ],
+        "position": [
+          561.68,
+          481.2
+        ]
+      },
+      "character:molorai mason": {
+        "placements": [
+          {
+            "height": 98.01287078857422
+          }
+        ],
+        "position": [
+          594.13,
+          477.09
+        ]
+      },
+      "zoneline:azynthiclear:blight:310.70:14.60:754.01": {
+        "position": [
+          310.7,
+          754.01
+        ]
+      }
+    }
+  },
   "Blight": {
     "cover": "Erenshor Blight - The wasteland.jpg",
     "pictures": [
@@ -1744,6 +1965,92 @@
         "position": [
           1123.2,
           1151.79
+        ]
+      }
+    }
+  },
+  "PrielPlateau": {
+    "cover": "Erenshor PrielPlateau - The terraces.jpg",
+    "pictures": [
+      "Erenshor PrielPlateau - Addison Priel.jpg",
+      "Erenshor PrielPlateau - The Malaroth cages.jpg",
+      "Erenshor PrielPlateau - The garden shed.jpg",
+      "Erenshor PrielPlateau - The Brood Mother.jpg",
+      "Erenshor PrielPlateau - The purple camp.jpg",
+      "Erenshor PrielPlateau - Lacy.jpg",
+      "Erenshor PrielPlateau - Savannah's house.jpg"
+    ],
+    "stops": {
+      "character:addison priel": {
+        "placements": [
+          {
+            "height": 0.7033383846282959
+          }
+        ],
+        "position": [
+          416.17,
+          207.54
+        ]
+      },
+      "character:broodmother": {
+        "placements": [
+          {
+            "height": 17.647512435913086
+          }
+        ],
+        "position": [
+          108.87,
+          532.75
+        ]
+      },
+      "character:julianna priel 1": {
+        "placements": [
+          {
+            "height": 0.800000011920929
+          }
+        ],
+        "position": [
+          102.94,
+          338.6
+        ]
+      },
+      "character:lacy": {
+        "placements": [
+          {
+            "height": 45.103416442871094
+          }
+        ],
+        "position": [
+          407.02,
+          356.18
+        ]
+      },
+      "character:savannah priel": {
+        "placements": [
+          {
+            "height": 45.45899963378906
+          }
+        ],
+        "position": [
+          490.57,
+          532.79
+        ]
+      },
+      "character:sm_prop_furnace_01:prielplateau:205.24:15.59:215.02": {
+        "placements": [
+          {
+            "height": 15.594459533691406
+          }
+        ],
+        "position": [
+          205.24,
+          215.01
+        ]
+      },
+      "zoneline:prielplateau:windwashed:84.68:12.25:229.00": {
+        "position": [
+          84.68,
+          229.0
         ]
       }
     }
