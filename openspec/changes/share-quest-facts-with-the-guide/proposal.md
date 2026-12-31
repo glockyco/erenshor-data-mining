@@ -8,7 +8,7 @@ The Adventure Guide mod shows quest facts that the game contradicts, measured on
 - She Sees You and Bellwain Isle show no way to finish, although scene scripts complete them.
 - Quests that need an earlier quest often do not name it, such as each part of A Dying Wish.
 - 15 starts close while the player carries an item, such as Kio's Papers with the Deportation Papers, but the guide still points to the giver.
-- Sivakayan Intel for Kilkay (3) cannot be completed, and the guide does not say so.
+- Six quests in the guide cannot be completed, such as Sivakayan Intel for Kilkay (3), and the guide does not say so.
 
 The clean database already holds the right facts, and the wiki reads them.
 
@@ -22,5 +22,5 @@ Not included: quest chains with forks, lists of what a quest opens, quoted event
 
 ## Impact
 
-- `src/erenshor/application/guide/` and `quest_guides/quest-guide.json`, owned by the guide export.
+- `src/erenshor/application/guide/` and `quest_guides/quest-guide.json`, owned by the guide export. The wiki's `QuestRepository` gains the two reads that both use.
 - `src/mods/AdventureGuide/`. A release needs approval. The previous release stays available as the rollback.
