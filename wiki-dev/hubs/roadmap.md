@@ -53,7 +53,7 @@ Compared with all pages on 28 December 2026. Check each fact in the code before 
 
 [read-infoboxes-from-game-data](../../openspec/changes/read-infoboxes-from-game-data/proposal.md) gives every page an infobox that reads the game data. Start with the characters, because 14 of 942 have the new profile and it answers the most questions: where they are, what they drop, what they say. On phones, the first sentence comes before the infobox.
 
-Then write how to fight the bosses whose pages have almost no text, about 99 of 200. Start with the ones before the raids: Aeiros, Vessel Siraethe, Azynthian Keeper, the four Shadows and Pamia the Coward.
+Then write how to fight the bosses whose pages have almost no text, about 99 of 200. Start with the ones before the raids: Aeiros, Vessel Siraethe, Azynthian Keeper, the four Shadows and Pamia the Coward. Soul Linked Spider, Xasxi, Wardwarped Alpha and Elder Guardian also need theirs. Their fights were described on the zone pages until `8e686d3da`, which has the old sentences.
 
 On item pages, say what an item is for when the infobox doesn't, such as Sivakrux and Planar Stone. Design a table of item sources for the page body, with the source, zone, chance and conditions.
 
