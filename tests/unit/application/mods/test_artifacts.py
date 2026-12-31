@@ -13,6 +13,7 @@ from erenshor.application.mods.artifacts import (
     verify_built_mod_artifacts,
     verify_static_mod_artifacts,
 )
+from erenshor.application.mods.changelog import latest_release
 
 _SPEC = ModArtifactSpec(
     mod_id="test-mod",
@@ -177,6 +178,8 @@ def test_static_rejects_wrong_dependency_and_missing_package_input(tmp_path: Pat
         "## Notes\n\n## 2026.723.0\n\n- Entry.\n",
         "## 2026.1332.0\n\n- Entry.\n",
         "## 2026.723.0\n",
+        "## Unreleased\n\n- Next.\n",
+        "## Unreleased\n\n- Next.\n\n## Notes\n\n- Entry.\n",
     ],
 )
 def test_static_rejects_a_changelog_without_a_released_version_first(tmp_path: Path, changelog: str) -> None:
@@ -184,6 +187,16 @@ def test_static_rejects_a_changelog_without_a_released_version_first(tmp_path: P
     (root / "src/mods/TestMod/CHANGELOG.md").write_text(changelog, encoding="utf-8")
 
     assert _checks(verify_static_mod_artifacts(root, (spec,))) == {"changelog"}
+
+
+def test_static_accepts_entries_for_the_next_release_before_the_released_version(tmp_path: Path) -> None:
+    root, spec = _write_fixture(tmp_path)
+    changelog = "# Changelog\n\n## Unreleased\n\n- Next.\n\n## 2026.723.0\n\n- Entry.\n"
+    (root / "src/mods/TestMod/CHANGELOG.md").write_text(changelog, encoding="utf-8")
+
+    assert _checks(verify_static_mod_artifacts(root, (spec,))) == set()
+    with pytest.raises(ValueError, match="Unreleased"):
+        latest_release(changelog)
 
 
 def test_static_aggregates_in_spec_and_check_order(tmp_path: Path) -> None:

@@ -4,7 +4,16 @@ from __future__ import annotations
 
 import re
 
+_UNRELEASED = "## Unreleased\n"
 _VERSION = re.compile(r"\d{4}\.(?P<month>\d{1,2})(?P<day>\d{2})\.\d+")
+
+
+def without_unreleased(text: str) -> str:
+    """Leave out the section that collects entries for the next release."""
+    before, found, after = text.partition(f"\n{_UNRELEASED}")
+    if not found or "\n## " in before:
+        return text
+    return before + "\n" + "".join(f"## {part}" for part in after.split("\n## ", 1)[1:])
 
 
 def latest_release(text: str) -> tuple[str, str]:
