@@ -40,6 +40,9 @@ public sealed partial class GuideData
     public IReadOnlyList<ZoneLineEntry> ZoneLines { get; private set; } =
         Array.Empty<ZoneLineEntry>();
 
+    /// <summary>Ways into a zone by using an item, which no zone line shows.</summary>
+    public IReadOnlyList<ItemRoute> ItemRoutes { get; private set; } = Array.Empty<ItemRoute>();
+
     /// <summary>Pre-computed quest chain groups.</summary>
     public IReadOnlyList<ChainGroupEntry> ChainGroups { get; private set; } =
         Array.Empty<ChainGroupEntry>();
@@ -132,6 +135,7 @@ public sealed partial class GuideData
         data.CharacterSpawns = wrapper.CharacterSpawns
             ?? new Dictionary<string, List<SpawnPoint>>();
         data.ZoneLines = wrapper.ZoneLines ?? new List<ZoneLineEntry>();
+        data.ItemRoutes = wrapper.ItemRoutes ?? new List<ItemRoute>();
         data.ChainGroups = wrapper.ChainGroups ?? new List<ChainGroupEntry>();
         data.Conditions = wrapper.Conditions ?? new List<List<List<GateAtom>>>();
         data.GateItems = wrapper.GateItems ?? new Dictionary<string, GateItem>();
@@ -175,7 +179,7 @@ public sealed partial class GuideData
         !_byDBName.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
-    internal const int SchemaVersion = 12;
+    internal const int SchemaVersion = 13;
 
     internal static void ValidateWrapper(GuideWrapper wrapper)
     {
@@ -274,6 +278,7 @@ public sealed partial class GuideData
                             break;
                         case GateAtomKind.ItemHeld:
                         case GateAtomKind.ItemNotHeld:
+                        case GateAtomKind.ItemWorn:
                         case GateAtomKind.KeyHeld:
                         case GateAtomKind.RoomFurnished:
                         case GateAtomKind.PlanningSlotItem:
@@ -344,6 +349,9 @@ public sealed partial class GuideData
         if (wrapper.ZoneLines != null)
             foreach (var line in wrapper.ZoneLines)
                 ValidateIndex(line.Condition);
+        if (wrapper.ItemRoutes != null)
+            foreach (var route in wrapper.ItemRoutes)
+                ValidateIndex(route.Condition);
         if (wrapper.CharacterSpawns != null)
             foreach (var spawns in wrapper.CharacterSpawns.Values)
             foreach (var spawn in spawns)
@@ -585,6 +593,9 @@ internal sealed partial class GuideWrapper
     [JsonProperty("_zone_lines")]
     public List<ZoneLineEntry>? ZoneLines { get; set; }
 
+    [JsonProperty("_item_routes")]
+    public List<ItemRoute>? ItemRoutes { get; set; }
+
     [JsonProperty("_chain_groups")]
     public List<ChainGroupEntry>? ChainGroups { get; set; }
 
@@ -697,6 +708,17 @@ public sealed class SpawnPoint
     [JsonProperty("activations")]
     public List<ActivationReference>? Activations { get; set; }
 
+    /// <summary>
+    /// How a character appears that no spawn timer brings: "trigger" when the
+    /// player walks up, "script" during an event. Null for every other placement.
+    /// </summary>
+    [JsonProperty("appears")]
+    public string? Appears { get; set; }
+
+    /// <summary>Percent of the spawns here that are this character. Null means always.</summary>
+    [JsonProperty("spawn_chance")]
+    public float? SpawnChance { get; set; }
+
     internal SpawnPoint Copy() => (SpawnPoint)MemberwiseClone();
 }
 
@@ -733,6 +755,33 @@ public sealed class ZoneLineEntry
     [JsonProperty("landing_z")]
     public float? LandingZ { get; set; }
 
+    [JsonProperty("condition")]
+    public int? Condition { get; set; }
+}
+
+/// <summary>Using an item in one zone takes the player to another.</summary>
+public sealed class ItemRoute
+{
+    [JsonProperty("stable_key"), JsonRequired]
+    public string StableKey { get; set; } = "";
+
+    [JsonProperty("scene"), JsonRequired]
+    public string Scene { get; set; } = "";
+
+    [JsonProperty("destination_zone_key"), JsonRequired]
+    public string DestinationZoneKey { get; set; } = "";
+
+    [JsonProperty("destination_display"), JsonRequired]
+    public string DestinationDisplay { get; set; } = "";
+
+    /// <summary>The item to use, whose sources the guide's gate items hold.</summary>
+    [JsonProperty("item"), JsonRequired]
+    public string Item { get; set; } = "";
+
+    [JsonProperty("item_name"), JsonRequired]
+    public string ItemName { get; set; } = "";
+
+    /// <summary>Requires the item, so a missing one leads to its sources.</summary>
     [JsonProperty("condition")]
     public int? Condition { get; set; }
 }

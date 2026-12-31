@@ -100,12 +100,14 @@ internal sealed class GuideRowConverter : JsonConverter
     private static readonly RowField<SpawnPoint>[] SpawnFields =
     {
         new("activations", (v, r, s) => v.Activations = ReadList<ActivationReference>(r, s)),
+        new("appears", (v, r, s) => v.Appears = ReadString(r)),
         new("condition", (v, r, s) => v.Condition = ReadNullableInt(r)),
         new("entries", (v, r, s) => v.Entries = ReadList<int>(r, s)),
         new("is_directly_placed", (v, r, s) => v.IsDirectlyPlaced = ReadBoolean(r)),
         new("night_spawn", (v, r, s) => v.NightSpawn = ReadBoolean(r)),
         new("scene", (v, r, s) => v.Scene = ReadText(r)),
         new("source_script", (v, r, s) => v.SourceScript = ReadString(r)),
+        new("spawn_chance", (v, r, s) => v.SpawnChance = ReadNullableFloat(r)),
         new("stable_key", (v, r, s) => v.StableKey = ReadText(r)),
         new("x", (v, r, s) => v.X = ReadFloat(r)),
         new("y", (v, r, s) => v.Y = ReadFloat(r)),

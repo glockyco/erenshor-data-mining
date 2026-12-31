@@ -8,12 +8,14 @@ from typing import Any
 
 SPAWN_FIELDS = (
     "activations",
+    "appears",
     "condition",
     "entries",
     "is_directly_placed",
     "night_spawn",
     "scene",
     "source_script",
+    "spawn_chance",
     "stable_key",
     "x",
     "y",

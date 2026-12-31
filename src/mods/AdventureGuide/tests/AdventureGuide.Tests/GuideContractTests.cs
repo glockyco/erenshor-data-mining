@@ -32,7 +32,7 @@ public sealed class GuideContractTests
     [InlineData(7)]
     [InlineData(10)]
     [InlineData(11)]
-    [InlineData(13)]
+    [InlineData(12)]
     public void Validation_rejects_other_schema_versions(int version)
     {
         var error = Assert.Throws<InvalidDataException>(() =>
@@ -136,7 +136,7 @@ public sealed class GuideContractTests
     {
         const string json = """
             {
-              "_version": 12,
+              "_version": 13,
               "_encounters": {"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
               "_sources": {}, "_place_sets": {}, "_item_uses": {}, "_quest_state_keys": {},
               "_conditions": [

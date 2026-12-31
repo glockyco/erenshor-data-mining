@@ -1074,7 +1074,7 @@ def test_wire_decoder_expands_pooled_names_values_native_references_and_masked_r
 
     encoded = {
         "_strings": ["~literal", "pooled-property", "pooled-value"],
-        "_version": 12,
+        "_version": 13,
         "~1": "~2",
         "literal": "~0",
         "object": {"$id": "1", "name": "~2"},
@@ -1098,7 +1098,7 @@ def test_wire_decoder_expands_pooled_names_values_native_references_and_masked_r
 
 def test_wire_decoder_accepts_unpooled_object_rows() -> None:
     guide = {
-        "_version": 12,
+        "_version": 13,
         "_spawn_points": [{"stable_key": "spawn:one", "scene": "Town", "x": 1, "y": 2, "z": 3}],
         "_character_spawns": {"character:one": [0]},
         "_place_sets": {"places:one": [{"place_key": "0", "relation": "fixed", "scene": "Town"}]},
@@ -1166,7 +1166,7 @@ def test_wire_does_not_share_equal_shaped_unrelated_dtos_or_empty_lists() -> Non
     from erenshor.application.guide.wire import encode_guide
 
     guide = {
-        "_version": 12,
+        "_version": 13,
         "_character_spawns": {},
         "_place_sets": {},
         "_zone_lookup": {"Town": {"display_name": "Shared name"}},
