@@ -338,7 +338,7 @@ public sealed class QuestDetailPanel
 
         if (NavigationDisplay.IsOrigin(_nav, quest, step))
             NavigationDisplay.DrawRequirements(_nav, _state.CurrentZone);
-        else
+        else if (!_state.IsCompleted(quest))
             DrawGateRequirements(display.Requirements);
 
         // Drop/vendor sources and tips for collect steps

@@ -1162,11 +1162,8 @@ public sealed class WorldMarkerSystem
                     )
                 )
                 {
-                    existing.SharedNames ??= new SharedSpawnMarkerNames(
-                        existing.CharacterKey,
-                        existing.DisplayName
-                    );
-                    existing.SharedNames.Add(entry.CharacterKey, entry.DisplayName);
+                    existing.SharedNames ??= new SharedSpawnMarkerNames(existing.DisplayName);
+                    existing.SharedNames.Add(entry.DisplayName);
                     existing.DisplayName = existing.SharedNames.DisplayName;
                     existing.Target = null;
                 }
