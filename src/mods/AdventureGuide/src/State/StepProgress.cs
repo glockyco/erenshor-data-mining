@@ -24,7 +24,9 @@ public static class StepProgress
     /// Step 0 is auto-completed for active quests when it matches the
     /// acquisition action (talk to quest giver, read trigger item, enter zone).
     /// For non-active quests, collect steps are still verified so the UI
-    /// reflects actual inventory state.
+    /// reflects actual inventory state, and a giver who offers nothing while
+    /// the player carries the item is skipped. The turn-in works without
+    /// accepting the quest.
     /// </summary>
     public static int GetCurrentStepIndex(QuestEntry quest, QuestStateTracker state, GuideData data)
     {
@@ -40,7 +42,11 @@ public static class StepProgress
         // Acquisition step is only auto-completed for active quests —
         // the player has already done it. For available quests, verify
         // all steps from the beginning.
-        int start = actionable && IsAcquisitionStep(quest, steps[0]) ? 1 : 0;
+        int start =
+            IsAcquisitionStep(quest, steps[0])
+            && (actionable || QuestStarts.IsClosed(quest, steps[0], state.Gates))
+                ? 1
+                : 0;
 
         for (int i = start; i < steps.Count; )
         {
@@ -83,7 +89,19 @@ public static class StepProgress
                 // alternative means the player chose that path, so skip all
                 // members of the group as iteration proceeds.
                 if (!IsOrGroupSatisfied(quest, steps, group, state, data, actionable))
+                {
+                    while (
+                        i + 1 < steps.Count
+                        && string.Equals(
+                            steps[i + 1].OrGroup,
+                            group,
+                            System.StringComparison.Ordinal
+                        )
+                        && QuestStarts.IsClosed(quest, steps[i], state.Gates)
+                    )
+                        i++;
                     return i;
+                }
 
                 i++;
                 while (
@@ -113,6 +131,7 @@ public static class StepProgress
         bool actionable
     )
     {
+        bool allClosed = true;
         for (int i = 0; i < steps.Count; i++)
         {
             var candidate = steps[i];
@@ -126,9 +145,10 @@ public static class StepProgress
 
             if (IsStepComplete(candidate, state, data))
                 return true;
+            allClosed &= QuestStarts.IsClosed(quest, candidate, state.Gates);
         }
 
-        return false;
+        return allClosed;
     }
 
     internal static bool IsStepComplete(QuestStep step, QuestStateTracker state, GuideData data)

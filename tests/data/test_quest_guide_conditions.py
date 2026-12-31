@@ -132,7 +132,11 @@ def test_public_sources_and_shared_places_are_serialized_once(
         path = Path(__file__).resolve().parents[2] / "quest_guides" / "quest-guide.json"
         guide = decode_mod_guide(path.read_text())
 
-    item_keys = set(guide["_gate_items"])
+    # An item that only closes a quest start needs its name, not its sources.
+    atoms = [atom for condition in guide["_conditions"] for group in condition for atom in group]
+    named_only = {atom["ref"] for atom in atoms if atom["kind"] == "item_not_held"}
+    named_only -= {atom["ref"] for atom in atoms if atom["kind"] != "item_not_held"}
+    item_keys = {key for key, item in guide["_gate_items"].items() if key not in named_only or "sources" in item}
     use_keys: set[str] = set()
     acquisition_keys: set[str] = set()
 
@@ -174,7 +178,7 @@ def test_public_sources_and_shared_places_are_serialized_once(
     assert len(guide["_sources"]) == len(expected)
     assert set(guide["_sources"]) == set(expected)
     assert acquisition_keys <= expected.keys()
-    assert guide["_version"] == 11
+    assert guide["_version"] == 12
     assert "_source_facts" not in guide
     assert "_source_ranks" not in guide
     assert set(guide["_place_sets"]) == place_sets

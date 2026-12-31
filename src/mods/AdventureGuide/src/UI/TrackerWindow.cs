@@ -41,6 +41,7 @@ public sealed class TrackerWindow
     private readonly TrackerState _tracker;
     private readonly GuideWindow _guide;
     private readonly GuideConfig _config;
+    private readonly Func<string, bool> _isCompleted;
     private bool _visible = true;
     private LayoutResetState _layoutReset;
 
@@ -118,6 +119,7 @@ public sealed class TrackerWindow
         _tracker = tracker;
         _guide = guide;
         _config = config;
+        _isCompleted = key => _data.GetByStableKey(key) is { } quest && _state.IsCompleted(quest);
 
         // Subscribe to TrackerState events for animation triggers
         _tracker.Tracked += OnQuestTracked;
@@ -640,18 +642,10 @@ public sealed class TrackerWindow
 
         if (quest.Prerequisites != null)
         {
-            foreach (var pre in quest.Prerequisites)
+            if (PrerequisitePolicy.Blocking(quest.Prerequisites, _isCompleted) is { } blocking)
             {
-                if (pre.Item != null)
-                    continue;
-                var requiredQuest = _data.GetByStableKey(pre.QuestKey);
-                if (requiredQuest != null && _state.IsCompleted(requiredQuest))
-                    continue;
-
-                // Show only the first blocking prerequisite
-                row.PrerequisiteLabel = $"Requires {pre.QuestName}##prereq{pre.QuestKey}";
-                row.PrerequisiteQuest = requiredQuest;
-                break;
+                row.PrerequisiteLabel = $"{blocking.Label}##prereq{blocking.QuestKey}";
+                row.PrerequisiteQuest = _data.GetByStableKey(blocking.QuestKey);
             }
         }
         return row;
@@ -666,7 +660,9 @@ public sealed class TrackerWindow
     {
         if (step == null)
         {
-            return _state.IsCompleted(quest) ? "Completed" : "No guide data available.";
+            return _state.IsCompleted(quest) ? "Completed"
+                : quest.CannotComplete ? QuestDetailPanel.CannotCompleteText
+                : "No guide data available.";
         }
 
         // For cross-zone non-travel steps, show "Travel to {zone}" instead
@@ -858,6 +854,9 @@ public sealed class TrackerWindow
     )
     {
         if (quest.Steps == null || quest.Steps.Count == 0)
+            return (null, null, quest);
+        // The steps of a quest without an ending only start it.
+        if (quest.CannotComplete && _state.IsActionable(quest))
             return (null, null, quest);
         var originStep = _nav.OriginQuest?.DBName == quest.DBName ? _nav.OriginStep : null;
         int idx = originStep == null ? StepProgress.GetCurrentStepIndex(quest, _state, _data) : -1;

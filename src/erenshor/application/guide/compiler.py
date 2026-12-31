@@ -149,7 +149,7 @@ MAX_GROUP_ATOMS = 8
 
 @dataclass(slots=True)
 class SubjectCondition:
-    """Where a condition applies: a zone line, a placement, an item bag, or a vendor item."""
+    """Where a condition applies: a zone line, a placement, an item bag, a vendor item, or a quest start."""
 
     kind: SubjectKind
     key: str
@@ -528,7 +528,7 @@ def _atom_order(atom: GateAtom) -> tuple[str, ...]:
 
 
 def _compile_conditions(graph: EntityGraph, compiled: CompiledData) -> None:
-    """Combine the gates of every zone line, placement, item bag, and vendor item."""
+    """Combine the gates of every zone line, placement, item bag, vendor item, and quest start."""
     index: dict[Condition, int] = {}
 
     def add(kind: SubjectKind, key: str, condition: Condition | None, detail: str | None = None) -> None:
@@ -566,6 +566,10 @@ def _compile_conditions(graph: EntityGraph, compiled: CompiledData) -> None:
         add(
             SubjectKind.VENDOR_ITEM, vendor, combine_gates(graph.gates_for(SubjectKind.VENDOR_ITEM, vendor, item)), item
         )
+    for route in sorted(
+        {gate.subject_key for gate in graph.all_gates() if gate.subject_kind == SubjectKind.QUEST_START}
+    ):
+        add(SubjectKind.QUEST_START, route, combine_gates(graph.gates_for(SubjectKind.QUEST_START, route)))
 
 
 # A requirement chain longer than this ends the search as satisfiable.

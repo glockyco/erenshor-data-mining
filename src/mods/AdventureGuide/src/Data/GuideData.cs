@@ -175,7 +175,7 @@ public sealed partial class GuideData
         !_byDBName.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
-    internal const int SchemaVersion = 11;
+    internal const int SchemaVersion = 12;
 
     internal static void ValidateWrapper(GuideWrapper wrapper)
     {
@@ -273,6 +273,7 @@ public sealed partial class GuideData
                                 );
                             break;
                         case GateAtomKind.ItemHeld:
+                        case GateAtomKind.ItemNotHeld:
                         case GateAtomKind.KeyHeld:
                         case GateAtomKind.RoomFurnished:
                         case GateAtomKind.PlanningSlotItem:
@@ -387,6 +388,9 @@ public sealed partial class GuideData
             }
         foreach (var quest in wrapper.Quests!)
         {
+            if (quest.Acquisition != null)
+                foreach (var start in quest.Acquisition)
+                    ValidateIndex(start.Condition);
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
                     ValidateSourceConditions(step.Sources);

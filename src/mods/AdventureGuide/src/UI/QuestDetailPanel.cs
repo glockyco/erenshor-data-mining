@@ -12,11 +12,16 @@ namespace AdventureGuide.UI;
 /// </summary>
 public sealed class QuestDetailPanel
 {
+    internal const string CannotCompleteText =
+        "This quest can't be completed in the current version of the game.";
+
     private readonly GuideData _data;
     private readonly QuestStateTracker _state;
     private readonly NavigationController _nav;
     private readonly TrackerState _tracker;
     private readonly GuideConfig _config;
+    private readonly Func<string, bool> _isCompleted;
+    private bool _prerequisitesMet;
 
     // Rebuilt only when selection or quest/inventory state changes.
     // Pre-cache closed trees too, so opening a tree does not allocate.
@@ -48,6 +53,7 @@ public sealed class QuestDetailPanel
         _nav = nav;
         _tracker = tracker;
         _config = config;
+        _isCompleted = key => _data.GetByStableKey(key) is { } quest && _state.IsCompleted(quest);
     }
 
     public void Draw()
@@ -114,6 +120,13 @@ public sealed class QuestDetailPanel
         ImGui.PushStyleColor(ImGuiCol.Text, Theme.Header);
         Theme.TextWrapped(quest.DisplayName);
         ImGui.PopStyleColor();
+
+        if (quest.CannotComplete)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
+            Theme.TextWrapped(CannotCompleteText);
+            ImGui.PopStyleColor();
+        }
 
         // Level + zone on one line (replaces separate "Zone:" line)
         DrawLevelZoneLine(quest);
@@ -184,6 +197,8 @@ public sealed class QuestDetailPanel
     {
         if (!quest.HasSteps)
         {
+            if (quest.CannotComplete)
+                return;
             ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
             Theme.TextWrapped("No guide data available for this quest.");
             ImGui.PopStyleColor();
@@ -774,25 +789,22 @@ public sealed class QuestDetailPanel
         if (filtered.Count == 0)
             return;
 
-        // Auto-expand when any prerequisite is incomplete
-        bool anyIncomplete = false;
-        foreach (var p in filtered)
-        {
-            if (!IsPrerequisiteCompleted(p.Prerequisite))
-            {
-                anyIncomplete = true;
-                break;
-            }
-        }
-
-        var flags = anyIncomplete ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None;
+        var flags = _prerequisitesMet ? ImGuiTreeNodeFlags.None : ImGuiTreeNodeFlags.DefaultOpen;
         if (!ImGui.CollapsingHeader("Prerequisites", flags))
             return;
 
         ImGui.Indent();
+        int? alternative = null;
         foreach (var prereq in filtered)
         {
-            bool completed = IsPrerequisiteCompleted(prereq.Prerequisite);
+            if (prereq.Prerequisite.Alternative != alternative)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+                ImGui.TextUnformatted(alternative == null ? "One of:" : "  -- OR --");
+                ImGui.PopStyleColor();
+                alternative = prereq.Prerequisite.Alternative;
+            }
+            bool completed = _isCompleted(prereq.Prerequisite.QuestKey);
             var color = completed ? Theme.QuestCompleted : Theme.TextPrimary;
 
             ImGui.PushStyleColor(ImGuiCol.Text, color);
@@ -845,12 +857,6 @@ public sealed class QuestDetailPanel
             if (src.Children != null)
                 CollectQuestRewardKeys(src.Children, keys);
         }
-    }
-
-    private bool IsPrerequisiteCompleted(Prerequisite prereq)
-    {
-        var quest = _data.GetByStableKey(prereq.QuestKey);
-        return quest != null && _state.IsCompleted(quest);
     }
 
     // ── Display cache ────────────────────────────────────────────────
@@ -986,13 +992,17 @@ public sealed class QuestDetailPanel
         _stepTreeQuestKeys = CollectStepTreeQuestKeys(quest);
         if (quest.Prerequisites != null)
         {
+            _prerequisitesMet = PrerequisitePolicy.AllMet(quest.Prerequisites, _isCompleted);
             foreach (var prereq in quest.Prerequisites)
             {
-                if (_stepTreeQuestKeys.Contains(prereq.QuestKey))
+                // An alternative stays, or the others would look required.
+                if (prereq.Alternative == null && _stepTreeQuestKeys.Contains(prereq.QuestKey))
                     continue;
                 string label =
                     prereq.Item != null ? $"{prereq.QuestName} ({prereq.Item})" : prereq.QuestName;
-                _prerequisites.Add((prereq, $"{label}##prereq_{prereq.QuestKey}"));
+                _prerequisites.Add(
+                    (prereq, $"{label}##prereq_{prereq.Alternative}_{prereq.QuestKey}")
+                );
             }
         }
 
@@ -1042,7 +1052,9 @@ public sealed class QuestDetailPanel
                     continue;
                 if (acq.ZoneName != null && acq.Method == "dialog")
                     line += $" ({acq.ZoneName})";
-                _acquisitionLines.Add(line);
+                // A giver with two lines still is one giver.
+                if (!_acquisitionLines.Contains(line))
+                    _acquisitionLines.Add(line);
             }
         }
 
@@ -1054,7 +1066,8 @@ public sealed class QuestDetailPanel
                 {
                     "item_turnin" or "dialog" when comp.SourceName != null =>
                         $"Turn in to: {comp.SourceName}",
-                    "zone" when comp.SourceName != null => $"Complete at: {comp.SourceName}",
+                    "zone" or "scripted" when comp.SourceName != null =>
+                        $"Complete at: {comp.SourceName}",
                     _ when comp.SourceName != null => $"Complete: {comp.SourceName}",
                     _ => null,
                 };
@@ -1223,6 +1236,8 @@ public sealed class QuestDetailPanel
                 && level != quest.LevelEstimate?.Recommended
             )
                 display.Text += $" (Lv {level})";
+            if (step.Action == "event")
+                display.Text += $"  \u00b7  {step.TargetName}";
         }
 
         var sources = ItemSourcePolicy.SourcesFor(quest, step);
@@ -1248,7 +1263,13 @@ public sealed class QuestDetailPanel
                     _state.Gates.ExplainCharacter(step.TargetKey)
                 );
         }
-        else if (step.TargetType == "zone")
+        if (!_state.IsActionable(quest) && !_state.IsCompleted(quest))
+        {
+            var closed = _state.Gates.Explain(QuestStarts.ConditionOf(quest, step));
+            if (closed.Count > 0)
+                (display.Requirements ??= new()).AddRange(CacheGateRequirements(closed));
+        }
+        if (step.TargetType == "zone")
             display.Navigable = step.ZoneName != null || step.TargetKey != null;
 
         if (

@@ -73,6 +73,7 @@ public sealed partial class GateConditions
             GateAtomKind.AccountState => _data.EncounterProjection.ReadAccountState(atom.Ref, Facts)
                 == (atom.Value == "true"),
             GateAtomKind.ItemHeld => Facts.ItemCount(atom.Ref) > 0,
+            GateAtomKind.ItemNotHeld => Facts.ItemCount(atom.Ref) == 0,
             GateAtomKind.KeyHeld => Facts.ItemCount(atom.Ref) > 0
                 || (atom.GameId != null && Facts.IsOnKeyring(atom.GameId)),
             GateAtomKind.RoomFurnished or GateAtomKind.PlanningSlotItem => atom.Slot != null
@@ -275,6 +276,7 @@ public sealed partial class GateConditions
             GateAtomKind.QuestDone => "Requires " + name,
             GateAtomKind.QuestNotDone => "Only before " + name,
             GateAtomKind.ItemHeld => DescribeItemRequirement(atom.Ref, name),
+            GateAtomKind.ItemNotHeld => "You already have " + name,
             GateAtomKind.KeyHeld => DescribeItemRequirement(atom.Ref, name),
             GateAtomKind.RoomFurnished => "Requires the " + name + " in a Reliquary room",
             GateAtomKind.AccountState => atom.Value == "false"

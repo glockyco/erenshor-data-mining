@@ -252,14 +252,15 @@ public sealed class WorldMarkerSystem
         foreach (var quest in _data.All)
         {
             bool isActive = _state.IsActionable(quest);
-            bool isCompleted = _state.IsCompleted(quest);
             bool isRepeatable = quest.Flags is { Repeatable: true };
 
-            // Quest givers: available quests (not active, not completed, or repeatable+completed)
-            if (!isActive && (!isCompleted || isRepeatable))
-                CollectQuestGiverMarkers(quest, currentScene, isRepeatable);
-
             if (!isActive)
+            {
+                CollectQuestGiverMarkers(quest, currentScene, isRepeatable);
+                continue;
+            }
+            // Its only steps start it, and the player has done that.
+            if (quest.CannotComplete)
                 continue;
 
             // Turn-in markers and objectives: only for active quests
@@ -304,34 +305,19 @@ public sealed class WorldMarkerSystem
 
     /// <summary>
     /// Quest giver markers: ! over NPCs that can assign quests the player
-    /// hasn't started (or repeatable quests they've completed).
+    /// hasn't started (or repeatable quests they've completed), while the
+    /// start is open. Of several starts of one NPC, the first open one shows.
     /// </summary>
     private void CollectQuestGiverMarkers(QuestEntry quest, string scene, bool repeatable)
     {
         if (quest.Acquisition == null)
             return;
 
-        // Check chain prerequisites — skip if any isn't completed.
-        // Prerequisites with an Item field are item-acquisition chains (needed
-        // to complete the quest, not to start it) and don't gate availability.
-        if (quest.Prerequisites != null)
-        {
-            foreach (var prereq in quest.Prerequisites)
-            {
-                if (prereq.Item != null)
-                    continue;
-                var prereqQuest = _data.GetByStableKey(prereq.QuestKey);
-                if (prereqQuest == null || !_state.IsCompleted(prereqQuest))
-                    return;
-            }
-        }
-
         foreach (var acq in quest.Acquisition)
         {
             if (
-                acq.SourceType != "character"
-                || acq.SourceStableKey == null
-                || !HasSpawnInScene(acq.SourceStableKey, scene)
+                !QuestStarts.ShowsGiver(quest, acq, _state)
+                || !HasSpawnInScene(acq.SourceStableKey!, scene)
             )
                 continue;
 
@@ -339,7 +325,7 @@ public sealed class WorldMarkerSystem
             string? subText = acq.Keyword != null ? $"Say '{acq.Keyword}'" : "Talk to";
             string displayName = acq.SourceName ?? quest.DisplayName;
 
-            EmitPerSpawnMarkers(acq.SourceStableKey, scene, displayName, questType, subText);
+            EmitPerSpawnMarkers(acq.SourceStableKey!, scene, displayName, questType, subText);
         }
     }
 

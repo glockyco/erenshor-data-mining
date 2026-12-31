@@ -1,4 +1,4 @@
-"""Test-side decoding of the schema 11 guide wire contract."""
+"""Test-side decoding of the guide wire contract."""
 
 from __future__ import annotations
 

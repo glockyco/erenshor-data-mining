@@ -75,6 +75,8 @@ class EdgeType(StrEnum):
     STEP_TRAVEL = "step_travel"
     STEP_SHOUT = "step_shout"
     STEP_READ = "step_read"
+    STEP_COMPLETE_QUEST = "step_complete_quest"
+    STEP_EVENT = "step_event"
     COMPLETED_BY = "completed_by"
     ASSIGNED_BY = "assigned_by"
     REWARDS_ITEM = "rewards_item"
@@ -137,6 +139,7 @@ class SubjectKind(StrEnum):
     ITEM_BAG = "item_bag"
     UI_ITEM_ACCESS_TARGET = "ui_item_access_target"
     DOOR = "door"
+    QUEST_START = "quest_start"
 
 
 class AtomKind(StrEnum):
@@ -145,6 +148,8 @@ class AtomKind(StrEnum):
     QUEST_DONE = "quest_done"
     QUEST_NOT_DONE = "quest_not_done"
     ITEM_HELD = "item_held"
+    # A giver who hands over an item starts nothing while the player carries that item.
+    ITEM_NOT_HELD = "item_not_held"
     KEY_HELD = "key_held"
     ROOM_FURNISHED = "room_furnished"
     PLANNING_SLOT_ITEM = "planning_slot_item"
@@ -305,6 +310,7 @@ class Node:
     disabled: bool = False
     disabled_text: str | None = None
     implicit: bool = False  # completable without formal acceptance
+    cannot_complete: bool = False  # the game has no usable way to finish it
     kill_turn_in_holder: bool = False
     destroy_turn_in_holder: bool = False
     drop_invuln_on_holder: bool = False
@@ -408,6 +414,10 @@ class Edge:
     chance: float | None = None
     amount: int | None = None
     slot: int | None = None
+    # How a quest route starts or finishes the quest, such as "dialog" or "item_turnin".
+    method: str | None = None
+    # The quest start route whose gate decides when this start is open.
+    route_key: str | None = None
     time_restriction: str | None = None  # "day" or "night"; None = always
     # Fishing percentages per successful catch, not per cast.
     day_chance: float | None = None

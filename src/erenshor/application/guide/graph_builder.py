@@ -22,6 +22,7 @@ from .graph_validation import (
     _denormalize_zone_and_source_levels,
 )
 from .node_builder import _build_scene_to_zone, build_nodes
+from .quest_edges import QuestFacts
 from .schema import AtomKind, Gate, GateAtom, SubjectKind
 
 
@@ -33,8 +34,9 @@ def build_graph(db_path: Path) -> EntityGraph:
         for row in conn.execute("SELECT stable_key, db_name FROM quests"):
             graph.add_quest_db_name(row["stable_key"], row["db_name"])
         scene_to_zone = _build_scene_to_zone(conn)
-        build_nodes(conn, graph, scene_to_zone)
-        build_edges(conn, graph, scene_to_zone)
+        facts = QuestFacts.read(database)
+        build_nodes(conn, graph, scene_to_zone, facts)
+        build_edges(conn, graph, scene_to_zone, facts)
         add_canonical_sources(ItemPublicViewRepository(database), conn, graph)
         graph.group_furnishing_characters()
         for placement in graph.encounters["encounter_placements"]:

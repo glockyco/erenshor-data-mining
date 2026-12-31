@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Show experience, gold and items only for quests that pay them. 28 quests listed rewards you never get, such as Bellwain Isle.
+- Show how to finish She Sees You and Bellwain Isle.
+- Name the quests you need to do first, such as A Dying Wish, Part 2 for Part 3. When one of several quests is enough, list them as a choice.
+- Mark a quest giver only while they offer the quest. Corporal Slate has nothing for you while you carry Kio's Leave Order, so the guide leads you straight to Kio.
+- Mark quest givers who offer a quest before you have done the quests it needs.
+- Say when a quest can't be completed in the current version of the game, such as Sivakayan Intel for Kilkay (3).
+
 ## 2026.1231.0
 
 - Fix quests that listed a reward you don't get, such as the Loss Stone.

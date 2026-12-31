@@ -349,9 +349,15 @@ public sealed class NavigationController
         {
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
-                    if (StepProgress.IsAcquisitionStep(quest, step))
+                    if (
+                        StepProgress.IsAcquisitionStep(quest, step)
+                        && !QuestStarts.IsClosed(quest, step, _state.Gates)
+                    )
                         return step;
-            if (_requirements.BuildAcquisitionStep(quest) is { } acquisition)
+            if (
+                QuestStarts.AnyOpen(quest, _state.Gates)
+                && _requirements.BuildAcquisitionStep(quest) is { } acquisition
+            )
                 return acquisition;
         }
         if (quest.Steps == null || quest.Steps.Count == 0)

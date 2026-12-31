@@ -70,6 +70,11 @@
         <Compile Include="../../src/State/GameGateFacts.cs" Link="State/GameGateFacts.cs" />
         <Compile Include="../../src/State/TreasureHunt.cs" Link="State/TreasureHunt.cs" />
         <Compile Include="../../src/State/NavigationHistory.cs" Link="State/NavigationHistory.cs" />
+        <Compile Include="../../src/State/QuestStarts.cs" Link="State/QuestStarts.cs" />
+        <Compile
+            Include="../../src/State/PrerequisitePolicy.cs"
+            Link="State/PrerequisitePolicy.cs"
+        />
         <Compile Include="../../src/State/StepProgress.cs" Link="State/StepProgress.cs" />
         <Compile Include="../../src/State/GateConditions.cs" Link="State/GateConditions.cs" />
         <Compile Include="../../src/State/SourceConditions.cs" Link="State/SourceConditions.cs" />

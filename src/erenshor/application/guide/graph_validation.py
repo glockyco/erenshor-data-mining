@@ -112,7 +112,9 @@ def _target_zone_key(
     if zone_key is not None:
         return zone_key
     target = graph.get_node(target_key)
-    return target.zone_key if target is not None else None
+    if target is None:
+        return None
+    return target.key if target.type == NodeType.ZONE else target.zone_key
 
 
 def _best_interaction_zone_key(
@@ -232,7 +234,7 @@ def _estimate_quest_level(
     for edge in graph.out_edges(quest.key, EdgeType.ASSIGNED_BY):
         if edge.target not in assign_targets:
             continue
-        if edge.note == "quest_chain":
+        if edge.method == "quest_chain":
             # Already handled via CHAINS_TO — skip to avoid double-counting
             continue
         target = graph.get_node(edge.target)
@@ -269,7 +271,9 @@ def _add_step_level_factors(quest_key: str, ctx: _LevelContext, factors: list[in
         elif edge.type in (EdgeType.STEP_TALK, EdgeType.STEP_SHOUT):
             zone_key = ctx.char_zones.get(edge.target)
             level = ctx.zone_medians.get(zone_key) if zone_key else None
-        elif edge.type == EdgeType.STEP_TRAVEL:
+        elif edge.type == EdgeType.STEP_COMPLETE_QUEST:
+            level = ctx.quest_levels.get(edge.target)
+        elif edge.type in (EdgeType.STEP_TRAVEL, EdgeType.STEP_EVENT):
             target = ctx.graph.get_node(edge.target)
             if target is None:
                 continue

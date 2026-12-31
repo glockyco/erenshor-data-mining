@@ -61,6 +61,10 @@ public sealed class QuestEntry
     [JsonProperty("acceptance")]
     public string? Acceptance { get; set; }
 
+    /// <summary>The current version of the game has no way to finish this quest.</summary>
+    [JsonProperty("cannot_complete")]
+    public bool CannotComplete { get; set; }
+
     /// <summary>
     /// True when the quest is classified as implicit — no acquisition NPC,
     /// becomes active when the player enters the completion zone.
@@ -147,6 +151,10 @@ public sealed class AcquisitionSource
 
     [JsonProperty("note")]
     public string? Note { get; set; }
+
+    /// <summary>When this start is open. Null means always.</summary>
+    [JsonProperty("condition")]
+    public int? Condition { get; set; }
 }
 
 public sealed class CompletionSource
@@ -396,8 +404,16 @@ public sealed class Prerequisite
     [JsonProperty("quest_name")]
     public string QuestName { get; set; } = "";
 
+    /// <summary>Set when the earlier quest is needed only for this item.</summary>
     [JsonProperty("item")]
     public string? Item { get; set; }
+
+    /// <summary>
+    /// Null when the quest is always needed. Quests with the same number form
+    /// one alternative, and one alternative is enough.
+    /// </summary>
+    [JsonProperty("alternative")]
+    public int? Alternative { get; set; }
 }
 
 public sealed class LevelEstimate
