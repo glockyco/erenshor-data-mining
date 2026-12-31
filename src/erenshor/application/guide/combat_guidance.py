@@ -107,7 +107,9 @@ def _preparation(conn: sqlite3.Connection, mechanism: str, conditions: list[sqli
             )
             if names:
                 groups.append(names)
-        return _defeat(groups)
+        defeat = _defeat(groups)
+        # The wards appear once the player attacks.
+        return f"Attack it first. {defeat}" if defeat else None
     return None
 
 

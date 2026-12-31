@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import json
+import sqlite3
 from typing import TYPE_CHECKING, Any
 
 import pytest
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from erenshor.application.guide.graph import EntityGraph
 
 pytestmark = pytest.mark.production
@@ -143,3 +147,275 @@ def test_backup_copies_of_characters_stay_out_of_the_quests(quests: dict[str, di
     }
     assert "character:leyor m'chante" in named
     assert "character:leyor m'chante bkp" not in named
+
+
+def _placements(guide: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    return [(character, spawn) for character, spawns in guide["_character_spawns"].items() for spawn in spawns]
+
+
+def test_each_note_that_a_step_reads_says_where_to_get_it(quests: dict[str, dict[str, Any]]) -> None:
+    reads = [
+        (quest["stable_key"], step)
+        for quest in quests.values()
+        for step in quest.get("steps", [])
+        if step["action"] == "read"
+    ]
+    assert len(reads) > 10
+    assert [(quest, step["target_name"]) for quest, step in reads if not step.get("sources")] == []
+
+
+def test_reading_an_item_never_needs_a_second_step_unless_it_is_handed_in(quests: dict[str, dict[str, Any]]) -> None:
+    for quest in quests.values():
+        read = {step["target_key"] for step in quest.get("steps", []) if step["action"] == "read"}
+        handed_in = {item["item_stable_key"] for item in quest.get("required_items", []) if "use_keys" in item}
+        collected = {step["target_key"] for step in quest.get("steps", []) if step["action"] == "collect"}
+        assert read & collected <= handed_in, quest["stable_key"]
+
+
+def test_only_a_dialog_start_is_a_talk_step(quests: dict[str, dict[str, Any]]) -> None:
+    ritual = quests["quest:stowawayritualcomplete"]
+    assert [start["method"] for start in ritual["acquisition"]] == ["partial_turnin"]
+    assert "Lucian Revald" in next(step["hint"] for step in ritual["steps"] if step["action"] == "collect")
+    for quest in quests.values():
+        silent = {
+            start["source_stable_key"] for start in quest.get("acquisition", []) if start["method"] == "partial_turnin"
+        }
+        talks = {step["target_key"] for step in quest.get("steps", []) if step["action"] == "talk"}
+        assert not silent & talks, quest["stable_key"]
+
+
+def test_claiming_the_reliquary_ends_only_with_the_fiend(quests: dict[str, dict[str, Any]]) -> None:
+    (step,) = quests["quest:claimreliquary"]["steps"]
+    assert (step["action"], step["target_key"]) == ("kill", "character:reliquary fiend")
+    assert step["hint"].startswith("Attack it first.")
+
+
+def test_no_source_is_the_auction_house(guide: dict[str, Any]) -> None:
+    assert guide["_sources"]
+    assert not [key for key, source in guide["_sources"].items() if source["kind"] == "auction_house"]
+
+
+def test_creatures_that_need_a_worn_item_say_which(guide: dict[str, Any]) -> None:
+    lens = "item:gen - watcher's lens"
+    assert guide["_gate_items"][lens]["sources"]
+    spectres = [
+        source
+        for source in guide["_sources"].values()
+        if (source.get("source_key") or "").endswith("sivakayan spectre") and source["kind"] == "character_drop"
+    ]
+    assert len({source["source_key"] for source in spectres}) == 5
+    for source in spectres:
+        assert "Watcher's Lens" in source["instruction"]
+        assert any(
+            atom["predicate"] == "item_worn" and atom["reference_stable_key"] == lens for atom in source["conditions"]
+        )
+
+
+def test_the_arcane_headmaster_needs_the_worn_pin(guide: dict[str, Any]) -> None:
+    pin = "item:charm - 5 - pupil's pin"
+    (spawn,) = guide["_character_spawns"]["character:arcane headmaster"]
+    assert guide["_conditions"][spawn["condition"]] == [[{"kind": "item_worn", "ref": pin}]]
+    assert guide["_gate_items"][pin]["sources"]
+
+
+def test_characters_that_only_a_death_brings_wait_for_it(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]], main_clean_db: Path
+) -> None:
+    with sqlite3.connect(main_clean_db) as conn:
+        only_deaths = {
+            row[0]
+            for row in conn.execute(
+                "SELECT character_stable_key FROM character_summons GROUP BY 1"
+                " HAVING MIN(summon) = 'defeated' AND MAX(summon) = 'defeated'"
+            )
+        }
+    assert "character:fernalla's wish - 1" in only_deaths
+    for character in only_deaths:
+        for spawn in guide["_character_spawns"][character]:
+            groups = guide["_conditions"][spawn["condition"]]
+            assert all(any(atom["kind"] == "encounter_won" for atom in group) for group in groups), character
+    for part in (1, 2, 3):
+        steps = quests[f"quest:sepulcher{part}"]["steps"]
+        assert {"First defeat A Protected Memory. A Dying Wish appears afterwards."} == {
+            step["hint"] for step in steps if step["target_type"] == "character"
+        }
+
+
+def test_item_routes_reach_every_zone_that_a_step_visits(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]]
+) -> None:
+    routes = {(route["scene"], route["destination_zone_key"]): route for route in guide["_item_routes"]}
+    assert set(routes) == {("Azynthi", "zone:azynthiclear"), ("AzynthiClear", "zone:azynthi")}
+    for route in routes.values():
+        assert guide["_conditions"][route["condition"]] == [[{"kind": "item_held", "ref": route["item"]}]]
+        assert guide["_gate_items"][route["item"]]["sources"]
+    reached = {line.get("destination_zone_key") for line in guide["_zone_lines"]} | {key for _, key in routes}
+    reached |= {line for line, context in guide["_zone_line_destination_contexts"].items() if context}
+    visited = {
+        step["target_key"] for quest in quests.values() for step in quest.get("steps", []) if step["action"] == "travel"
+    }
+    assert "zone:azynthi" in visited
+    assert visited <= reached
+
+
+def test_quests_are_as_hard_as_their_hardest_unavoidable_part(quests: dict[str, dict[str, Any]]) -> None:
+    levels = {key: quest.get("level_estimate", {}).get("recommended", 0) for key, quest in quests.items()}
+    by_name = {quest["display_name"]: levels[key] for key, quest in quests.items()}
+    # A follow-up quest never counts, and a bounty on a friendly character is as hard as that character.
+    assert by_name["The Mathers' Demise"] == 18
+    assert by_name["A Bounty on Ripper DeMerth"] == 38
+    checked = 0
+    for key, quest in quests.items():
+        several = len({item.get("variant_key") for item in quest.get("required_items", [])}) > 1
+        for step in quest.get("steps", []):
+            if "or_group" in step or (several and "requirement_variant" in step):
+                continue
+            if step["action"] in {"kill", "collect"} and (level := step.get("level_estimate", {}).get("recommended")):
+                assert levels[key] >= level, (quest["display_name"], step["description"])
+                checked += 1
+        endings = quest.get("completion", [])
+        if endings and all(ending["method"] == "chain" for ending in endings):
+            assert levels[key] >= min(levels[ending["source_stable_key"]] for ending in endings), quest["display_name"]
+    assert checked > 150
+
+
+def test_each_character_step_names_a_zone_of_its_character(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]]
+) -> None:
+    names = {zone["display_name"] for zone in guide["_zone_lookup"].values()}
+    by_scene = {scene: zone["display_name"] for scene, zone in guide["_zone_lookup"].items()}
+    checked = 0
+    for quest in quests.values():
+        for step in quest.get("steps", []):
+            if step["target_type"] != "character":
+                continue
+            assert step["zone_name"] in names, (quest["display_name"], step["description"])
+            scenes = {spawn["scene"] for spawn in guide["_character_spawns"].get(step["target_key"], [])}
+            if scenes:
+                assert step["zone_name"] in {by_scene[scene] for scene in scenes}, step["description"]
+                checked += 1
+    assert checked > 250
+
+
+def test_rewards_use_names_once_and_promise_only_what_the_quest_opens(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]]
+) -> None:
+    names = {quest["display_name"] for quest in quests.values()}
+    db_names = {quest["db_name"] for quest in quests.values()} - names
+    for quest in quests.values():
+        rewards = quest["rewards"]
+        assert set(rewards.get("also_completes", [])) <= names
+        for field in ("unlocked_zone_lines", "unlocked_characters"):
+            shown = [json.dumps(entry, sort_keys=True) for entry in rewards.get(field, [])]
+            assert len(shown) == len(set(shown)), quest["display_name"]
+            for entry in rewards.get(field, []):
+                assert not set(entry.get("co_requirements", [])) & db_names, quest["display_name"]
+    assert quests["quest:claimreliquary"]["rewards"]["unlocked_zone_lines"] == [
+        {"from_zone": "Port Azure", "to_zone": "Reliquary Hall"}
+    ]
+    by_name = {quest["display_name"]: quest["rewards"] for quest in quests.values()}
+    assert "Island Tomb" not in {line["to_zone"] for line in by_name["Stand, Angel!"]["unlocked_zone_lines"]}
+    (abomination,) = by_name["The Dark Flame"]["unlocked_characters"]
+    assert abomination["co_requirements"] == ["The Life Flame"]
+
+
+def test_a_greeting_for_one_class_says_so(quests: dict[str, dict[str, Any]]) -> None:
+    limited = {
+        (quest["display_name"], tuple(step["classes"]))
+        for quest in quests.values()
+        for step in quest.get("steps", [])
+        if "classes" in step
+    }
+    assert limited == {("Faerie Dust for Nylith Valorro", ("Arcanist",))}
+
+
+def test_items_that_come_back_and_quests_that_repeat(quests: dict[str, dict[str, Any]]) -> None:
+    returning = {
+        quest["display_name"] for quest in quests.values() if any(s.get("gives_back") for s in quest.get("steps", []))
+    }
+    assert returning == {
+        "Bellwain's Lost Letters (Captain Bellwain)",
+        "Repairing Orion's Ring",
+        "The Captive Artisan (Ripper)",
+        "The Eldrich Crystal",
+        "The Legend of Wishlan",
+        "The Loss Stone",
+        "The Secrets of Creation (To Lucian)",
+    }
+    # Only a trade finishes a quest again.
+    for quest in quests.values():
+        if quest["flags"]["repeatable"]:
+            assert "item_turnin" in {ending["method"] for ending in quest["completion"]}, quest["display_name"]
+    single = {quest["display_name"] for quest in quests.values() if not quest["flags"]["repeatable"]}
+    assert {"The Riftstone", "The Tragedy at Goodsoil", "A Gift for Fernalla", "Passage off the Island"} <= single
+
+
+def test_sources_say_what_the_player_pays(guide: dict[str, Any]) -> None:
+    kinds: dict[str, list[dict[str, Any]]] = {}
+    for source in guide["_sources"].values():
+        kinds.setdefault(source["type"], []).append(source)
+    assert kinds["crafting"]
+    assert kinds["vendor"]
+    assert all(source["fuel"] for source in kinds["crafting"])
+    assert [source["item_stable_key"] for source in kinds["vendor"] if "price" not in source] == []
+
+
+def test_peaceful_characters_are_marked_and_enemies_are_not(guide: dict[str, Any]) -> None:
+    friendly = {
+        source["source_key"]: source.get("friendly", False)
+        for source in guide["_sources"].values()
+        if source["type"] == "drop"
+    }
+    assert friendly["character:larviso poltir:loomingwood:323.78:29.25:429.23"]
+    assert friendly["character:ripper demerth"]
+    assert not friendly["character:shiverman"]
+    assert 20 < sum(friendly.values()) < len(friendly) / 4
+
+
+def test_only_placements_that_can_spawn_are_exported(guide: dict[str, Any], main_clean_db: Path) -> None:
+    with sqlite3.connect(main_clean_db) as conn:
+        impossible = set(
+            conn.execute(
+                "SELECT character_stable_key, spawn_point_stable_key FROM character_spawns"
+                " WHERE spawn_chance = 0 AND source_script IS NULL AND is_directly_placed = 0"
+            )
+        )
+        never = {
+            row[0]
+            for row in conn.execute(
+                "SELECT spawn_point_stable_key FROM character_spawns s JOIN characters c"
+                " ON c.stable_key = s.character_stable_key WHERE s.is_map_visible = 0 AND c.is_map_visible = 1"
+            )
+        }
+    exported = {(character, spawn["stable_key"]) for character, spawn in _placements(guide)}
+    assert impossible
+    assert never
+    assert not impossible & exported
+    assert not never & {spawn for _, spawn in exported}
+    assert all(0 < spawn.get("spawn_chance", 100) <= 100 for _, spawn in _placements(guide))
+
+
+def test_placements_say_when_an_event_in_the_zone_brings_the_creature(guide: dict[str, Any]) -> None:
+    appears: dict[str, set[str | None]] = {}
+    for character, spawn in _placements(guide):
+        appears.setdefault(character, set()).add(spawn.get("appears"))
+    assert appears["character:shiverman"] == appears["character:golden spirit"] == {"trigger"}
+    waiting = {
+        key.split(":")[1].split(" (")[0]
+        for key, kinds in appears.items()
+        if kinds == {"script"} and ("ripperportal" in key or "malignant" in key)
+    }
+    assert waiting == {"shambler", "malignant dream"}
+    assert appears["character:arcane headmaster"] == {None}
+
+
+def test_the_guards_of_eldoth_molorai_need_his_key(guide: dict[str, Any]) -> None:
+    behind = [
+        spawn
+        for _, spawn in _placements(guide)
+        if spawn["scene"] == "AzynthiClear" and 589 < spawn["x"] < 613 and spawn["y"] > 109 and 464 < spawn["z"] < 476
+    ]
+    assert len({spawn["stable_key"] for spawn in behind}) >= 6
+    for spawn in behind:
+        groups = guide["_conditions"][spawn["condition"]]
+        assert all({"kind": "key_held", "ref": "item:key - intricate"} in group for group in groups)

@@ -8,11 +8,11 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from erenshor.application.guide.quest_edges import QuestFacts, build_quest_edges
+from erenshor.application.guide.quest_edges import QuestFacts, build_quest_edges, drop_circular_endings
 from erenshor.application.guide.schema import AtomKind, Edge, EdgeType, GateAtom, Node, NodeType, SubjectKind
 from erenshor.domain.value_objects.progression import ProgressionLink, ProgressionPrerequisite
 
-from .fixtures import build_graph, character_node, item_node, quest_node
+from .fixtures import build_graph, character_node, item_node, quest_gate, quest_node
 
 if TYPE_CHECKING:
     from erenshor.application.guide.graph import EntityGraph
@@ -161,6 +161,36 @@ def test_a_scripted_event_lists_what_it_waits_for_and_then_what_the_player_does(
     assert [edge.target for edge in _edges(graph, "quest:isle", EdgeType.REQUIRES_ITEM)] == ["item:flint"]
     (event,) = _edges(graph, "quest:isle", EdgeType.STEP_EVENT)
     assert (event.target, event.note) == ("zone:island", "Light every torch")
+
+
+def test_an_ending_by_an_item_that_only_the_finished_quest_yields_is_dropped() -> None:
+    quest = quest_node("quest:claim", "CLAIM")
+    gate = quest_gate(SubjectKind.ITEM_BAG, "bag:table", ("quest:claim",))
+    graph = build_graph(
+        quest,
+        item_node("item:box"),
+        item_node("item:letter"),
+        character_node("char:fiend"),
+        Node("bag:table", NodeType.ITEM_BAG, "Table"),
+        Node("bag:chest", NodeType.ITEM_BAG, "Chest"),
+        edges=[
+            Edge("bag:table", "item:box", EdgeType.YIELDS_ITEM),
+            Edge("bag:table", "item:letter", EdgeType.YIELDS_ITEM),
+            Edge("bag:chest", "item:letter", EdgeType.YIELDS_ITEM),
+        ],
+        gates=[gate],
+    )
+    _build(
+        graph,
+        _route(quest.key, "completion", "read", "item:box"),
+        _route(quest.key, "completion", "read", "item:letter"),
+        _route(quest.key, "completion", "death", "char:fiend"),
+    )
+
+    drop_circular_endings(graph)
+
+    assert {edge.target for edge in _edges(graph, quest.key, EdgeType.COMPLETED_BY)} == {"item:letter", "char:fiend"}
+    assert {edge.target for edge in _edges(graph, quest.key, EdgeType.STEP_READ)} == {"item:letter"}
 
 
 def _prerequisites(graph: EntityGraph, quest: str) -> set[tuple[str, str | None, str | None]]:

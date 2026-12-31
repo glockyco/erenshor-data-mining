@@ -259,6 +259,7 @@ def test_graph_builder_spawn_nodes_preserve_source_script() -> None:
                 furniture_item_stable_key TEXT,
                 furniture_slot TEXT
             );
+            CREATE TABLE gate_conditions (subject_stable_key TEXT);
             """
         )
         conn.execute("INSERT INTO zones VALUES (?, ?)", ("zone:arena", "Arena"))
@@ -456,6 +457,12 @@ def _level_db(characters: str, spawns: str, stop_quests: str = "") -> sqlite3.Co
         """
     )
     conn.execute("ALTER TABLE characters ADD COLUMN can_be_damaged INTEGER NOT NULL DEFAULT 1")
+    conn.executescript("""
+        ALTER TABLE character_spawns ADD COLUMN is_map_visible INTEGER DEFAULT 1;
+        ALTER TABLE character_spawns ADD COLUMN spawn_chance REAL DEFAULT 100;
+        ALTER TABLE character_spawns ADD COLUMN source_script TEXT;
+        ALTER TABLE character_spawns ADD COLUMN is_directly_placed INTEGER DEFAULT 0;
+    """)
     return conn
 
 
@@ -630,7 +637,7 @@ def test_item_use_unknown_source_and_cycle_have_no_obtainability_level() -> None
 def test_quest_levels_preserve_required_steps_and_explicit_alternatives(
     action: EdgeType, groups: tuple[str | None, str | None], common_level: int | None, expected: int
 ) -> None:
-    from erenshor.application.guide.graph_validation import _estimate_quest_level
+    from erenshor.application.guide.graph_validation import _estimate_quest_level, _LevelContext
 
     quest = quest_node("quest:choices", "CHOICES")
     zones = [Node(f"zone:{name}", NodeType.ZONE, name) for name in ("easy", "hard", "common")]
@@ -656,9 +663,47 @@ def test_quest_levels_preserve_required_steps_and_explicit_alternatives(
     character_levels = {"character:easy": 4, "character:hard": 24, "character:common": common_level or 1}
     character_zones = {character.key: zone.key for character, zone in zip(characters, zones, strict=True)}
 
-    assert (
-        _estimate_quest_level(
-            quest, graph, zone_levels, character_levels, character_zones, quest_levels={}, item_cache={}
-        )
-        == expected
+    ctx = _LevelContext(graph, zone_levels, character_levels, character_zones, {}, item_cache={})
+    assert _estimate_quest_level(quest, ctx) == expected
+
+
+def test_quest_levels_count_what_comes_before_and_never_what_follows() -> None:
+    from erenshor.application.guide.graph_validation import _denormalize_quest_metadata
+
+    conn = _level_db(
+        "('character:mob', 4, 0, 1, 'enemy', NULL), ('character:guard', 38, 1, 1, 'npc', NULL),"
+        " ('character:boss', 42, 0, 1, 'boss', NULL)",
+        "('character:mob', 'spawn:m', 'zone:town'), ('character:guard', 'spawn:g', 'zone:town'),"
+        " ('character:boss', 'spawn:b', 'zone:keep')",
     )
+    try:
+        # The order of the quests must not matter, so each comes before the quest it needs.
+        graph = build_graph(
+            *(quest_node(f"quest:{name}", name.upper()) for name in ("completed", "middle", "first", "last")),
+            Node("character:mob", NodeType.CHARACTER, "Mob"),
+            Node("character:guard", NodeType.CHARACTER, "Guard", is_friendly=True),
+            Node("character:boss", NodeType.CHARACTER, "Boss"),
+            edges=[
+                # Killing a friendly guard is as hard as the guard, but talking to one is not.
+                Edge("quest:first", "character:guard", EdgeType.STEP_KILL),
+                Edge("quest:first", "quest:middle", EdgeType.CHAINS_TO),
+                Edge("quest:middle", "quest:first", EdgeType.ASSIGNED_BY, method="quest_chain"),
+                Edge("quest:middle", "character:guard", EdgeType.COMPLETED_BY, method="item_turnin"),
+                Edge("quest:middle", "quest:last", EdgeType.CHAINS_TO),
+                Edge("quest:last", "character:boss", EdgeType.STEP_KILL),
+                Edge("quest:completed", "character:guard", EdgeType.ASSIGNED_BY, method="dialog"),
+                Edge("quest:completed", "quest:last", EdgeType.COMPLETED_BY, method="chain"),
+            ],
+        )
+        _denormalize_quest_metadata(conn, graph)
+    finally:
+        conn.close()
+
+    assert {node.key.removeprefix("quest:"): node.level for node in graph.nodes_of_type(NodeType.QUEST)} == {
+        "first": 38,
+        "middle": 38,
+        "last": 42,
+        "completed": 42,
+    }
+    # A creature of a spawn point takes the zone of its spawns.
+    assert graph.get_node("character:guard").zone_key == "zone:town"

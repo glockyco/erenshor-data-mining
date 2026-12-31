@@ -293,13 +293,12 @@ def test_build_mod_guide_emits_acquisition_completion_and_ordered_steps() -> Non
         (1, "talk", "char:giver"),
         (2, "collect", "item:alpha"),
         (3, "collect", "item:beta"),
-        (4, "collect", "item:read"),
-        (5, "talk", "char:completer"),
-        (6, "kill", "char:mob"),
-        (7, "read", "item:read"),
-        (8, "travel", "zone:travel"),
-        (9, "shout", "char:mob"),
-        (10, "turn_in", "char:completer"),
+        (4, "talk", "char:completer"),
+        (5, "kill", "char:mob"),
+        (6, "read", "item:read"),
+        (7, "travel", "zone:travel"),
+        (8, "shout", "char:mob"),
+        (9, "turn_in", "char:completer"),
     ]
     assert (
         next(step for step in steps if step["target_key"] == "char:mob" and step["action"] == "kill")["or_group"]
@@ -347,7 +346,7 @@ def test_build_mod_guide_emits_rewards_chain_and_flags() -> None:
     assert main["rewards"]["gold"] == 45
     assert main["rewards"]["item_name"] == "Reward Relic"
     assert main["rewards"]["item_stable_key"] == "item:reward"
-    assert "ALSO" in main["rewards"]["also_completes"]
+    assert "Also Quest" in main["rewards"]["also_completes"]
     assert main["chain"] == [
         {"quest_name": "Second Quest", "quest_stable_key": "quest:second", "relationship": "next"},
         {"quest_name": "Previous Quest", "quest_stable_key": "quest:previous", "relationship": "previous"},
@@ -601,10 +600,33 @@ def test_build_mod_guide_synthesizes_deduped_item_requirements_from_item_steps()
             ],
         }
     ]
-    assert [(step["action"], step["target_key"]) for step in main["steps"]] == [
-        ("collect", "item:item-step"),
-        ("read", "item:item-step"),
-    ]
+    # Reading is all the player does with it, so one step names the item and where to get it.
+    (step,) = main["steps"]
+    assert (step["action"], step["target_key"]) == ("read", "item:item-step")
+    assert step["sources"] == main["required_items"][0]["sources"]
+
+
+def test_a_quest_that_starts_with_a_hand_in_has_no_talk_step() -> None:
+    quest, giver, item = (
+        quest_node("quest:ritual", "RITUAL"),
+        character_node("char:giver", "Lucian"),
+        item_node("item:a"),
+    )
+    graph = build_graph(
+        quest,
+        giver,
+        item,
+        edges=[
+            Edge(quest.key, giver.key, EdgeType.ASSIGNED_BY, method="partial_turnin"),
+            Edge(quest.key, item.key, EdgeType.REQUIRES_ITEM),
+            Edge(quest.key, giver.key, EdgeType.COMPLETED_BY, method="item_turnin"),
+        ],
+    )
+
+    steps = _main_entry(build_mod_guide(graph, compile_graph(graph)), quest.key)["steps"]
+
+    assert [step["action"] for step in steps] == ["collect", "turn_in"]
+    assert "Lucian" in steps[0]["hint"]
 
 
 def _level_step_graph() -> EntityGraph:
@@ -704,6 +726,21 @@ def test_sources_put_vendors_givers_and_pickups_first_within_five_levels() -> No
         "Mob",
         "Any enemy",
     ]
+
+
+def test_sources_within_reach_come_by_chance_and_the_rest_by_level() -> None:
+    from erenshor.application.guide.mod_writer import _sort_sources
+
+    values = [
+        {"type": "drop", "name": "Night Terror", "level": 13, "chance": 4.5},
+        {"type": "drop", "name": "Elder", "level": 40, "chance": 100},
+        {"type": "drop", "name": "Restless Thoughts", "level": 15, "chance": 79},
+        {"type": "fishing", "name": "Fishing", "level": 14, "day_chance": 60, "night_chance": 0},
+        {"type": "drop", "name": "Champion", "level": 30, "chance": 1},
+    ]
+    _sort_sources(values)
+
+    assert [value["name"] for value in values] == ["Restless Thoughts", "Fishing", "Night Terror", "Champion", "Elder"]
 
 
 def test_build_mod_guide_separates_required_prerequisites_from_alternatives() -> None:

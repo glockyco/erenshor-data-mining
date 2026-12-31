@@ -42,6 +42,12 @@ def merge_overrides(graph: EntityGraph, overrides_path: Path, *, db_path: Path |
     for gate_data in data.get("gates", []):
         graph.add_gate(_parse_gate(gate_data))
 
+    for hint in data.get("event_hints", []):
+        quest = graph.get_node(hint["quest"])
+        if quest is None or not any(edge.type == EdgeType.STEP_EVENT for edge in graph.out_edges(quest.key)):
+            raise ValueError(f"Hint names no quest with an event: {hint!r}")
+        quest.event_hint = hint["text"]
+
     notes = data.get("source_notes", [])
     if notes:
         if db_path is None:
@@ -80,6 +86,9 @@ def _merge_source_note(graph: EntityGraph, conn: sqlite3.Connection, entry: dict
         raise ValueError(f"Preparation note has no supported drop instructions to replace: {source}")
     for edge in edges:
         edge.note = text
+    character = graph.get_node(edges[0].source)
+    assert character is not None
+    character.preparation = text
 
 
 def _parse_node(data: dict[str, Any]) -> Node:

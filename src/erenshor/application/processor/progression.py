@@ -140,7 +140,7 @@ _GATE_RELATIONS = frozenset(
 # code-fact: faction.generic_world_factions
 # A character without a world faction takes Generic Good when its native
 # faction is one of these, and Generic Evil otherwise.
-_GENERIC_GOOD_FACTIONS = frozenset({"GoodHuman", "GoodGuard", "OtherGood", "PreyAnimal", "Villager", "Unseen", "DEBUG"})
+GENERIC_GOOD_FACTIONS = frozenset({"GoodHuman", "GoodGuard", "OtherGood", "PreyAnimal", "Villager", "Unseen", "DEBUG"})
 
 
 def _json(value: object) -> str:
@@ -1020,7 +1020,7 @@ class ProgressionBuilder:
         # code-fact: faction.generic_world_faction
         if row["my_faction"] in {"PC", "Player"}:
             return None
-        return self.standings().generic[row["my_faction"] in _GENERIC_GOOD_FACTIONS]
+        return self.standings().generic[row["my_faction"] in GENERIC_GOOD_FACTIONS]
 
     def friendly_standing(self, character: str, *, hail: bool) -> list[Need]:
         """The standing that dealing with a character needs (design D11).

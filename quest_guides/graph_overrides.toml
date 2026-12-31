@@ -56,3 +56,9 @@ text = "Rain puts out her brazier and makes her vulnerable. Tempestalia, Ring of
 source = "character:warded phantom:shiveringtomb2:-76.96:-68.40:284.89"
 mechanism = "shivering_phantom_wards"
 text = "Defeat both Phantom's Wards to make Warded Shadow vulnerable."
+
+# IslandTorches of the twelve stone lanterns in SummerEvent, read from RightColorIndex, AllColors
+# and their positions. The compass puts north at -z (TRUENORTH in LoadScene).
+[[event_hints]]
+quest = "quest:bellwain"
+text = "Twelve torches stand in a circle. Each click changes a torch to the next color: red, blue, white, orange, green. Going clockwise from the northern torch, they must be green, white, white, blue, orange, orange, white, blue, green, blue, red, blue."

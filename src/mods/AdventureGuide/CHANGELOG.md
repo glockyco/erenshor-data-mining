@@ -8,6 +8,24 @@
 - Mark a quest giver only while they offer the quest. A Strange Hermit offers The Riftstone again only when you no longer carry the Azynthian Riftstone.
 - Mark quest givers who offer a quest before you have done the quests it needs.
 - Say when a quest can't be completed in the current version of the game, such as Sivakayan Intel for Kilkay (3).
+- Show where to get the note that starts or ends a quest, such as Marching Orders for Whispers of Wyland.
+- Start Completing the Ritual with its items. Talking to Lucian Revald starts nothing.
+- Start Claiming the Reliquary with the fight. The Box of Portals only exists after it.
+- Say how to meet the Sivakayans that the Watcher's Lens brings, the givers of A Dying Wish and the Acolyte of Azynthi.
+- List A Hidden Cause before A Key to Vitheo's Rest, because Vethalo Gala attacks you until it is done.
+- List only Awakening Azynthi before Soluna's Celestial Blade - Part 2. The two rituals never helped.
+- Say that the Arcane Headmaster only talks to you while you wear the Pupil's Pin.
+- Correct the recommended level of 35 quests. A quest no longer takes the level of its follow-up quest, and bounties use the level of their target.
+- Name the zone of every character in a quest's steps.
+- Name everything a reward needs before it opens a path or brings a character.
+- Stop listing the Auction House as a source, because its stock is random.
+- Rank sources by their chance when their levels are close.
+- Stop leading to 87 spawn points where the creature never spawns, such as 14 of 15 for Fearantula.
+- Stop leading to a fall net under Faerie's Brake.
+- Ask for the Intricate Key before leading to the guards in Eldoth Molorai's room.
+- Give the colors of the twelve torches on Bellwain Isle.
+- Call the quest Picnic Lunch by its name.
+- Stop calling six quests repeatable that you can do only once, such as Passage off the Island.
 
 ## 2026.1231.0
 

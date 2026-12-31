@@ -109,6 +109,9 @@ def test_every_database_gate_reaches_the_guide(main_clean_db: Path, graph: Entit
     checked = 0
     missing: list[str] = []
     for (kind, subject, item, gate), gate_groups in sorted(gates.items(), key=lambda pair: str(pair[0])):
+        if kind == "spawn_point" and gate.startswith("damage_release:"):
+            # The creature stands there before the fight, so this only prepares its defeat.
+            continue
         for condition in conditions.get((kind, subject, item), []):
             checked += 1
             if condition is None or not all(any(g <= group for g in gate_groups) for group in condition):
@@ -167,7 +170,11 @@ def test_public_sources_and_shared_places_are_serialized_once(
     with DatabaseConnection(main_clean_db, read_only=True) as database:
         repository = ItemPublicViewRepository(database)
         sources = repository.sources()
-        expected = {source.source_key: source for source in sources if source.item_stable_key in item_keys}
+        expected = {
+            source.source_key: source
+            for source in sources
+            if source.item_stable_key in item_keys and source.kind != "auction_house"
+        }
         place_sets = {source.place_set_key for source in expected.values() if source.place_set_key is not None}
         place_sets.update(
             use["place_set_key"] for use in guide["_item_uses"].values() if use.get("place_set_key") is not None

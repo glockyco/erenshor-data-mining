@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any
 from erenshor.infrastructure.database.repositories.progression import ProgressionRepository
 from erenshor.infrastructure.database.repositories.quests import QuestRepository
 
-from .schema import AtomKind, Edge, EdgeType, Gate, GateAtom, NodeType, SubjectKind
+from .schema import ITEM_SOURCE_EDGES, AtomKind, Edge, EdgeType, Gate, GateAtom, NodeType, SubjectKind
 
 if TYPE_CHECKING:
     import sqlite3
@@ -91,6 +91,11 @@ class QuestFacts:
             if route["phase"] == "completion"
         )
 
+    @cached_property
+    def repeatable(self) -> frozenset[str]:
+        """Quests that a trade finishes again. The game starts no finished quest again and ends one only in a trade."""
+        return frozenset(route["quest_stable_key"] for route in self.routes if route["grants_resource_rewards"])
+
     def stands_for(self, entry: ProgressionPrerequisite) -> frozenset[str]:
         """The quests of a prerequisite: itself, or for a locked area the quests that open it.
 
@@ -139,6 +144,43 @@ def build_quest_edges(conn: sqlite3.Connection, graph: EntityGraph, facts: Quest
     _add_also_completes_edges(conn, graph, facts)
     _add_faction_edges(conn, graph, facts)
     _add_prerequisite_edges(graph, facts)
+
+
+def drop_circular_endings(graph: EntityGraph) -> None:
+    """Remove each ending by an item that the player only gets once the quest is done."""
+    circular = []
+    for edge in graph.all_edges():
+        if edge.type != EdgeType.COMPLETED_BY or not _only_after(graph, edge.target, edge.source):
+            continue
+        circular.append(edge)
+        circular.extend(step for step in graph.out_edges(edge.source, EdgeType.STEP_READ) if step.target == edge.target)
+    if not circular:
+        return
+    graph.remove_edges(circular)
+    graph.build_indexes()
+    for quest in {edge.source for edge in circular}:
+        endings = graph.out_edges(quest, EdgeType.COMPLETED_BY)
+        if len(endings) == 1:
+            # The one ending that is left is no alternative any more.
+            for edge in graph.out_edges(quest):
+                if edge.group == endings[0].group:
+                    edge.group = None
+
+
+def _only_after(graph: EntityGraph, item: str, quest: str) -> bool:
+    """Whether every source of an item needs the quest to be done."""
+    done = GateAtom(AtomKind.QUEST_DONE, quest)
+
+    def needs_quest(source: str) -> bool:
+        return source == quest or any(
+            all(done in group for group in gate.groups)
+            for kind in (SubjectKind.ITEM_BAG, SubjectKind.CHARACTER)
+            for gate in graph.gates_for(kind, source)
+        )
+
+    node = graph.get_node(item)
+    sources = [edge.source for edge in graph.in_edges(item) if edge.type in ITEM_SOURCE_EDGES]
+    return node is not None and node.type == NodeType.ITEM and bool(sources) and all(map(needs_quest, sources))
 
 
 def _first_keyword(route: dict[str, Any]) -> str | None:

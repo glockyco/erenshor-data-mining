@@ -27,6 +27,12 @@ if TYPE_CHECKING:
     from .quest_edges import QuestFacts
 
 
+# A spawn point never picks a creature with a chance of 0, but a script can still place it.
+POSSIBLE_PLACEMENT = """COALESCE(cs.is_map_visible, 1) = 1 AND cs.spawn_point_stable_key IS NOT NULL
+            AND (cs.spawn_chance IS NULL OR cs.spawn_chance > 0 OR cs.source_script IS NOT NULL
+                OR cs.is_directly_placed = 1)"""
+
+
 def build_nodes(
     conn: sqlite3.Connection,
     graph: EntityGraph,
@@ -107,6 +113,18 @@ def _add_quest_nodes(conn: sqlite3.Connection, graph: EntityGraph, facts: QuestF
         if r["resource_name"] in facts.rewarded_variants:
             rewards.setdefault(r["quest_stable_key"], (r["xp_on_complete"] or 0, r["gold_on_complete"] or 0))
 
+    handed_in = {
+        (resource, item)
+        for resource, item in conn.execute(
+            "SELECT quest_variant_resource_name, item_stable_key FROM quest_required_items"
+        )
+    }
+    returning = {
+        quest
+        for resource, quest, item in facts.variant_items
+        if resource in facts.rewarded_variants and (resource, item) in handed_in
+    }
+
     # Some quests have multiple variants (e.g., Disarming the Sivakayans has
     # sword/sceptre variants).  Pick the primary variant per quest: the one
     # whose resource_name sorts first alphabetically.
@@ -137,9 +155,10 @@ def _add_quest_nodes(conn: sqlite3.Connection, graph: EntityGraph, facts: QuestF
                 step_note=r["step_note"],
                 xp_reward=xp,
                 gold_reward=gold,
-                repeatable=bool(r["repeatable"]),
+                repeatable=bool(r["repeatable"]) and r["stable_key"] in facts.repeatable,
                 disabled=bool(r["disable_quest"]),
                 disabled_text=r["disable_text"],
+                gives_back=r["stable_key"] in returning,
                 implicit=r["stable_key"] not in facts.started,
                 cannot_complete=facts.cannot_complete(r["stable_key"]),
                 kill_turn_in_holder=bool(r["kill_turn_in_holder"]),
@@ -154,7 +173,7 @@ def _add_item_nodes(conn: sqlite3.Connection, graph: EntityGraph) -> None:
     rows = conn.execute("""
         SELECT stable_key, id, display_name, item_level, stackable, is_unique,
                template, teach_spell_stable_key, assign_quest_on_read_stable_key,
-               complete_on_read_stable_key, lore
+               complete_on_read_stable_key, lore, item_value, fuel_source
         FROM items
         WHERE is_map_visible = 1
     """)
@@ -170,6 +189,8 @@ def _add_item_nodes(conn: sqlite3.Connection, graph: EntityGraph) -> None:
                 is_unique=bool(r["is_unique"]),
                 template=bool(r["template"]),
                 description=r["lore"],
+                value=r["item_value"],
+                is_fuel=bool(r["fuel_source"]),
             )
         )
 
@@ -183,7 +204,7 @@ def _add_character_nodes(
     rows = conn.execute("""
         SELECT stable_key, display_name, scene, x, y, z,
                level, is_vendor, is_friendly, invulnerable,
-               my_world_faction_stable_key, is_enabled, encounter_tier
+               my_world_faction_stable_key, is_enabled, encounter_tier, greeting_classes
         FROM characters
         WHERE is_map_visible = 1
     """)
@@ -208,6 +229,7 @@ def _add_character_nodes(
                 faction_key=r["my_world_faction_stable_key"],
                 is_enabled=bool(r["is_enabled"]) if r["is_enabled"] is not None else True,
                 encounter_tier=r["encounter_tier"],
+                greeting_classes=tuple(filter(None, map(str.strip, (r["greeting_classes"] or "").split(",")))),
             )
         )
 
@@ -279,18 +301,29 @@ def _add_spawn_point_nodes(
     scene_to_zone: dict[str, str],
 ) -> None:
     zone_displays = _zone_display(conn)
-    rows = conn.execute("""
+    # A copy placed in the scene but switched off, without a condition that switches it on
+    # when the player arrives, waits for an event in the zone.
+    rows = conn.execute(f"""
         SELECT cs.spawn_point_stable_key, cs.character_stable_key,
                cs.scene, cs.x, cs.y, cs.z, cs.is_enabled,
                cs.night_spawn, cs.spawn_chance, cs.is_rare,
-               cs.is_directly_placed, cs.is_trigger_spawn,
+               cs.is_directly_placed,
+               CASE WHEN cs.source_script IS NOT NULL THEN 'script'
+                    WHEN cs.is_trigger_spawn = 1 THEN 'trigger'
+                    WHEN cs.is_directly_placed = 1 AND cs.is_enabled = 0
+                        AND cs.furniture_item_stable_key IS NULL
+                        AND NOT EXISTS (
+                            SELECT 1 FROM gate_conditions g
+                            WHERE g.subject_stable_key IN (cs.character_stable_key, cs.spawn_point_stable_key)
+                        ) THEN 'script'
+               END AS appears,
                cs.source_script,
                cs.zone_stable_key,
                cs.furniture_item_stable_key, cs.furniture_slot,
                c.display_name AS char_display
         FROM character_spawns cs
         JOIN characters c ON c.stable_key = cs.character_stable_key
-        WHERE COALESCE(cs.is_map_visible, 1) = 1 AND cs.spawn_point_stable_key IS NOT NULL
+        WHERE {POSSIBLE_PLACEMENT}
         ORDER BY cs.spawn_point_stable_key, cs.source_script
     """)
     seen: set[str] = set()
@@ -319,7 +352,7 @@ def _add_spawn_point_nodes(
                 is_rare=bool(r["is_rare"]),
                 is_directly_placed=bool(r["is_directly_placed"]),
                 source_script=r["source_script"],
-                is_trigger_spawn=bool(r["is_trigger_spawn"]),
+                appears=r["appears"],
                 furniture_item_key=r["furniture_item_stable_key"],
                 furniture_slot=r["furniture_slot"],
             )
