@@ -27,8 +27,10 @@ internal static class CharacterCreatePatch
             && slot.index == __state.Value
             && !string.IsNullOrEmpty(slot.CharName)
         )
-            Config?.ResetCharacterSlot(__state.Value);
+            PatchGuard.Run(nameof(CharacterCreatePatch), __state.Value, ResetSlot);
     }
+
+    private static void ResetSlot(int slot) => Config?.ResetCharacterSlot(slot);
 }
 
 [HarmonyPatch(typeof(CharSelectManager), nameof(CharSelectManager.EraseCharacter))]
@@ -45,6 +47,8 @@ internal static class CharacterDeletePatch
     private static void Postfix(int __state)
     {
         if (__state >= 0)
-            Config?.ResetCharacterSlot(__state);
+            PatchGuard.Run(nameof(CharacterDeletePatch), __state, ResetSlot);
     }
+
+    private static void ResetSlot(int slot) => Config?.ResetCharacterSlot(slot);
 }

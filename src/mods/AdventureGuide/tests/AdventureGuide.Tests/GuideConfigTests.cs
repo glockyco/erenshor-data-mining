@@ -191,7 +191,7 @@ public sealed class GuideConfigTests
             config.ZoneFilter,
         };
         for (var index = 0; index < boundEntries.Length; index++)
-            Assert.Same(boundEntries[index], backend.Bindings[index].Entry);
+            Assert.Equal(backend.Bindings[index].Key, (string)((dynamic)boundEntries[index]).Key);
 
         Assert.Equal(KeyCode.L, config.ToggleKey.Value);
         Assert.Equal(KeyCode.K, config.TrackerToggleKey.Value);
@@ -258,6 +258,76 @@ public sealed class GuideConfigTests
 
         Assert.Equal(1, backend.DisposeCount);
         Assert.All(backend.Bindings, binding => Assert.Equal(1, binding.Entry.DisposeCount));
+    }
+
+    [Fact]
+    public void A_value_that_cannot_be_saved_lasts_for_the_session_and_is_reported_once()
+    {
+        var backend = new RecordingGuideConfigBackend();
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            using var config = new GuideConfig(backend);
+            var quest = config.BindPerCharacter(0, CharacterSlotState.NavQuest);
+            var step = config.BindPerCharacter(0, CharacterSlotState.NavStep);
+            int changes = 0;
+            quest.SettingChanged += (_, _) => changes++;
+
+            quest.Value = "FIRST";
+            backend.WriteError = new UnauthorizedAccessException("read-only");
+            quest.Value = "SECOND";
+            step.Value = 4;
+            Assert.Equal("SECOND", quest.Value);
+            Assert.Equal(4, step.Value);
+            Assert.Equal(2, changes);
+            Assert.Equal(1, log.Warnings);
+
+            backend.WriteError = null;
+            quest.Value = "THIRD";
+            Assert.Equal("THIRD", quest.Value);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    [Fact]
+    public void A_failing_patch_never_throws_into_the_game_and_is_reported_once()
+    {
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            for (int i = 0; i < 3; i++)
+                Patches.PatchGuard.Run<string>("Patch", "quest", _ =>
+                    throw new InvalidOperationException()
+                );
+            Assert.Equal(1, log.Errors);
+        }
+        finally
+        {
+            Patches.PatchGuard.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    private sealed class CountingLogger : IModLogger
+    {
+        public int Warnings { get; private set; }
+        public int Errors { get; private set; }
+
+        public void LogDebug(string message) { }
+
+        public void LogInfo(string message) { }
+
+        public void LogWarning(string message) => Warnings++;
+
+        public void LogError(string message) => Errors++;
+
+        public void LogError(string message, Exception exception) => Errors++;
     }
 
     private static void AssertBinding(ExpectedBinding expected, BindingCall actual)
@@ -343,6 +413,7 @@ public sealed class GuideConfigTests
     {
         public List<BindingCall> Bindings { get; } = new();
         public int DisposeCount { get; private set; }
+        public Exception? WriteError { get; set; }
 
         public IConfigValue<T> Bind<T>(
             string section,
@@ -354,7 +425,7 @@ public sealed class GuideConfigTests
             float? max = null
         )
         {
-            var entry = new RecordingConfigValue<T>(key, defaultValue);
+            var entry = new RecordingConfigValue<T>(this, key, defaultValue);
             Bindings.Add(
                 new BindingCall(section, key, typeof(T), defaultValue, hidden, min, max, entry)
             );
@@ -366,10 +437,12 @@ public sealed class GuideConfigTests
 
     private sealed class RecordingConfigValue<T> : IConfigValue<T>, IRecordingConfigValue
     {
+        private readonly RecordingGuideConfigBackend _backend;
         private T _value;
 
-        public RecordingConfigValue(string key, T defaultValue)
+        public RecordingConfigValue(RecordingGuideConfigBackend backend, string key, T defaultValue)
         {
+            _backend = backend;
             Key = key;
             _value = defaultValue;
         }
@@ -379,6 +452,8 @@ public sealed class GuideConfigTests
             get => _value;
             set
             {
+                if (_backend.WriteError != null)
+                    throw _backend.WriteError;
                 _value = value;
                 SettingChanged?.Invoke(this, EventArgs.Empty);
             }

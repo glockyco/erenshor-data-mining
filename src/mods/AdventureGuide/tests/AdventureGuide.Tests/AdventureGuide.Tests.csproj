@@ -21,6 +21,7 @@
     <ItemGroup>
         <Compile Include="../../src/Config/LoaderContracts.cs" Link="Config/LoaderContracts.cs" />
         <Compile Include="../../src/Config/GuideConfig.cs" Link="Config/GuideConfig.cs" />
+        <Compile Include="../../src/Config/SavedConfigValue.cs" Link="Config/SavedConfigValue.cs" />
         <Compile
             Include="../../src/Config/CharacterSlotState.cs"
             Link="Config/CharacterSlotState.cs"
@@ -99,6 +100,7 @@
             Link="State/InventoryCountPolicy.cs"
         />
         <Compile Include="../../src/State/QuestMirrorPolicy.cs" Link="State/QuestMirrorPolicy.cs" />
+        <Compile Include="../../src/Patches/PatchGuard.cs" Link="Patches/PatchGuard.cs" />
         <Compile
             Include="../../src/Patches/DeathObservationPolicy.cs"
             Link="Patches/DeathObservationPolicy.cs"

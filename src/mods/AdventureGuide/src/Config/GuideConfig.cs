@@ -327,7 +327,9 @@ public sealed class GuideConfig : IDisposable
         float? max = null
     )
     {
-        var entry = _backend.Bind(section, key, defaultValue, description, hidden, min, max);
+        var entry = new SavedConfigValue<T>(
+            _backend.Bind(section, key, defaultValue, description, hidden, min, max)
+        );
         _entries.Add(entry);
         return entry;
     }

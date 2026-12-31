@@ -553,6 +553,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private static void ClearPatchStatics()
     {
+        PatchGuard.Reset();
+        ConfigWriteFailure.Reset();
         QuestAssignPatch.Tracker = null;
         QuestAssignPatch.Nav = null;
         QuestAssignPatch.Loot = null;
