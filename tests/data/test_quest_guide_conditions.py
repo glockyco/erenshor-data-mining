@@ -178,7 +178,7 @@ def test_public_sources_and_shared_places_are_serialized_once(
     assert len(guide["_sources"]) == len(expected)
     assert set(guide["_sources"]) == set(expected)
     assert acquisition_keys <= expected.keys()
-    assert guide["_version"] == 12
+    assert guide["_version"] == 13
     assert "_source_facts" not in guide
     assert "_source_ranks" not in guide
     assert set(guide["_place_sets"]) == place_sets
