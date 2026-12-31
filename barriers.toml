@@ -108,8 +108,16 @@ check = "render"
 kind = "door"
 name = "Bookcase to Eldoth Molorai's room"
 objects = ["door:azynthiclear:610.49:110.71:493.31"]
-targets = ["character:eldoth molorai"]
-reason = "The bookcase on the top floor of the central building. Eldoth Molorai's room is behind it."
+targets = [
+    "character:eldoth molorai",
+    "spawn:azynthiclear:589.75:109.31:469.65",
+    "spawn:azynthiclear:591.03:109.31:464.79",
+    "spawn:azynthiclear:592.93:109.37:468.50",
+    "spawn:azynthiclear:608.83:109.31:468.69",
+    "spawn:azynthiclear:610.60:109.31:475.20",
+    "spawn:azynthiclear:612.29:109.31:470.44",
+]
+reason = "The bookcase on the top floor of the central building. Eldoth Molorai's room is behind it, with the guards beside him."
 check = "navmesh"
 
 [[barriers]]
