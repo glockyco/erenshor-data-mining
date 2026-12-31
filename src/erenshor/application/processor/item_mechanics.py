@@ -270,6 +270,7 @@ def process_item_mechanics(raw: sqlite3.Connection, writer: Writer) -> None:
             (_FISHING_BONUS_POOL,),
         )
     ]
+    # The game compares the object's name, but NPC.Start sets that to the NPC name.
     flame_well_keys = [
         str(row[0])
         for row in clean.execute("SELECT stable_key FROM characters WHERE npc_name = ?", (_FLAME_WELL_NPC_NAME,))

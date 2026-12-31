@@ -177,7 +177,7 @@ def _minimal(sets: Iterable[frozenset[str]]) -> Alternatives:
 
 @dataclass(frozen=True)
 class _Standings:
-    """The world factions and the standing a new character starts with in each (design D11)."""
+    """The world factions and the standing a new character starts with in each."""
 
     starts: dict[str, float]
     generic: dict[bool, str]
@@ -966,7 +966,7 @@ class ProgressionBuilder:
         return str(values[0])
 
     def standings(self) -> _Standings:
-        """The rules that decide whether a character talks, read on first use (design D11)."""
+        """The rules that decide whether a character talks, read on first use."""
         if self._standings is not None:
             return self._standings
         # code-fact: faction.hail_silence
@@ -1023,7 +1023,7 @@ class ProgressionBuilder:
         return self.standings().generic[row["my_faction"] in GENERIC_GOOD_FACTIONS]
 
     def friendly_standing(self, character: str, *, hail: bool) -> list[Need]:
-        """The standing that dealing with a character needs (design D11).
+        """The standing that dealing with a character needs.
 
         A fighting character answers neither a hail nor a keyword, sells
         nothing and kills the player who hands it something. A character that

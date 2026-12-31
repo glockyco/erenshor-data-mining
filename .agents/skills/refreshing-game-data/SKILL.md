@@ -47,7 +47,7 @@ If Unity reports `Unity licensing validation failed`, open Unity Hub, wait for l
 | Article pictures | The pictures of guide, class and help pages come from recipes. Run `uv run erenshor capture setup`, look for changed windows, gear or text, and retake what is outdated as `skill://wiki-pictures` describes. |
 | AdventureGuide | `uv run erenshor -V {v} guide export-mod` replaces `quest_guides/quest-guide.json`, which the mod embeds. Run it for the shipping variant and commit the file before building the mod. |
 | Map | `uv run erenshor -V {v} maps build` reads that variant's clean database. Check with `uv run erenshor -V {v} maps preview`. After approval, deploy the shipping variant with `uv run erenshor -V {v} maps deploy` to both Workers. |
-| Tiles | Map tiles, `src/maps/src/lib/data/zone-capture-config.json`, `src/maps/src/lib/data/zone-positions.json`, and `mapping.json` are shared. Review cross-variant effects. |
+| Tiles | Map tiles, `src/maps/src/lib/data/zone-capture-config.json`, `src/maps/src/lib/data/zone-positions.json`, and `mapping.json` are shared. Review cross-variant effects. Keep tiles of a playtest build local until that build ships on main, because the live map would show them to everyone. |
 
 For new zones, follow `skill://tile-capture` to add capture bounds and tiles. Add the overview position using `skill://interactive-map`. Without a capture-config entry, the map omits the zone and its markers. Without an overview position, `/map` can fail. Restart the game between bounds discovery and `capture run` if auto-login waits for `MainCam`.
 

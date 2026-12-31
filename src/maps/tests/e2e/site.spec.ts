@@ -268,6 +268,25 @@ test('zone map shows fixture spawn points', async ({ page, request }) => {
     await expect(page.locator('.leaflet-popup-content')).toContainText('Fixture Enemy');
 });
 
+test('the retired companion mod still shows the player on the zone map', async ({ page }) => {
+    // The mod is no longer released, so this message can't change.
+    const update = { x: 300, y: 0, z: 300, fx: 0, fy: 0, fz: 1 };
+    let send: (scene: string) => void = () => {
+        throw new Error('the page did not connect to port 18584');
+    };
+    await page.routeWebSocket('ws://localhost:18584', (socket) => {
+        send = (scene) => socket.send(JSON.stringify({ scene, ...update }));
+    });
+    await page.goto('/maps/Stowaway');
+    await expect(page.locator('.leaflet-marker-icon').first()).toBeVisible();
+
+    send('Stowaway');
+    await expect(page.locator('.player-marker')).toBeVisible();
+
+    send('Hidden');
+    await expect(page.locator('.player-marker')).toHaveCount(0);
+});
+
 test('a wiki chest link highlights only eligible treasure sites and opens their encounter', async ({ page }) => {
     await page.goto('/map?sel=enemy:Lost%20Treasure%20(1-10)');
     await expect(page.getByRole('button', { name: 'Show all 1 dig site', exact: true })).toBeVisible();

@@ -1,6 +1,6 @@
 # Full wiki release review
 
-The owner approved supervised publication of the rehearsed candidate on 20 December 2026. All eight batches were saved by 21 December 2026. The [roadmap](roadmap.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
+The owner approved supervised publication of the rehearsed candidate on 20 December 2026. All eight batches were saved by 21 December 2026. The [roadmap](../../ROADMAP.md) defines scope. The [Journal rehearsal](journal-release.md) covers just one part of this release.
 
 See [release operations](release-operations.md) for the frozen bundle, read-only production plan, private integrated rehearsal, recovery and browser checkpoints. The older text-only rehearsal is useful for focused debugging.
 

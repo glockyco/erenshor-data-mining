@@ -52,6 +52,7 @@ public class UiItemSourceListener : IAssetScanListener<GameObject>
             AddSource(source, nameof(ReplenishTMOGHide.MyIcon), source.MyIcon);
         foreach (var source in asset.GetComponents<PlanningTableUI>())
         {
+            // Unlike the transmog slot above, this one stays empty after the player takes the box.
             // code-fact: ui.planning_reference
             // code-fact: ui.planning_portal_not_reset
             AddSource(source, nameof(PlanningTableUI.Portal), source.Portal);

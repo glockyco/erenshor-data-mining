@@ -27,11 +27,9 @@ Most enemies roll for loot several times. These are the chances for each roll:
 |-
 | Nothing || 30% || 0%
 |}
-If you roll a rarity that the enemy has no items for, you get the next lower one. You can only get a few items above common from the same enemy. Any weapon or armor can drop in a better [[Item Quality#Quality tiers|quality]].
+If you roll a rarity that the enemy has no items for, you get the next lower one. You can only get a few items above common from the same enemy. Many bosses have guaranteed drops on top of that, usually one item from a list. [[Astra, Rogue of the Stars|Astra]] and most raid bosses drop two. Any weapon or armor can drop in a better [[Item Quality#Quality tiers|quality]].
 
-Many bosses also have guaranteed drops, usually one item from a list. [[Astra, Rogue of the Stars|Astra]] and most raid bosses drop two of them.
-
-You can get at most 8 items from one body or chest. The guaranteed ones come first, and the rest is lost.
+You get at most 8 items from a body or chest. If more would drop, the guaranteed drops come first, and you don't get the rest.
 
 == Global drops ==
 You can get '''global drops''' from any enemy that has loot and is of a high enough level:
@@ -41,9 +39,9 @@ You can get '''global drops''' from any enemy that has loot and is of a high eno
 About 1 in 10 common drops is just {{ItemLink|Bread}}, {{ItemLink|Water}}, {{ItemLink|Brackfruit Juice}}, {{ItemLink|Luminstone}}, {{ItemLink|Citrine Stone}} or {{ItemLink|Star Stone}}.
 
 == Get better loot ==
-The game rolls an enemy's loot when it spawns. These only help with enemies that spawn afterwards:
-* The blessing of the [[Shrine of Blessings]] doubles your chances for global drops and for everything above common. Bosses drop one more of their guaranteed items. It helps less if you have raised the Rare Drop Rate Modifier.
-* Raise the [[Server Admin Panel#Options|Rare Drop Rate Modifier]] in the Server Admin Panel. 2 does the same as the blessing. With a higher number, most raid bosses drop so many guaranteed items that fewer {{ItemLink|Sivakrux}} and {{ItemLink|Planar Stone|text=Planar Stones}} fit among the 8. At 5, you get fewer of them from most raid bosses than at 1.
+The game rolls an enemy's loot when it spawns, which happens when you enter its zone or when it respawns. So do this before you go there:
+* Get the blessing of the [[Shrine of Blessings]] in your [[Reliquary Hall]]. It runs for a while, and you keep it when you change zones. It doubles your chances for global drops and for everything above common, and bosses drop one more guaranteed item. It helps less if you have raised the Rare Drop Rate Modifier.
+* Raise the [[Server Admin Panel#Options|Rare Drop Rate Modifier]] in the Server Admin Panel. At 2, it does the same as the blessing. If you go higher, bosses drop more guaranteed items. Most raid bosses then have less room for {{ItemLink|Sivakrux}} and {{ItemLink|Planar Stone|text=Planar Stones}} among their 8 items. At 5, you get fewer of those two than at 1.
 * If your guild is first in the [[Guild#Guild_Rank|guild rankings]], you get one extra roll per enemy and 50% more global drops.
 
 The chances for [[Cosmetic Items#Masks|masks]] and better item quality always stay the same.

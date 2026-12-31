@@ -1,14 +1,12 @@
 # Reader hubs in wiki-dev
 
-Start with the [active roadmap](roadmap.md) for priorities and release boundaries.
+Start with the [roadmap](../../ROADMAP.md) for open work and the [page plan](page-plan.md) for what a page is for.
 
 See the [full release review](full-release.md) for published scope, live checks, recovery records and exclusions.
 
 See [character article review](character-articles.md) for the separate fourteen-page pilot, browser checks and recovery steps.
 
 The wikitext and TemplateStyles here are review copies of editor-owned pages. Keep them outside the bot's managed content tree. Preserve contributor attribution and page history when updating an existing wiki page. The shared templates, Lua and gadgets under `wiki/` use the repository's normal review and deployment process.
-
-See the [reader rollout](roadmap.md) for milestones and validation evidence.
 
 ## Refresh a populated local mirror
 

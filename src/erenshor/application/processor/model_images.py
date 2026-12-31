@@ -3,8 +3,7 @@
 A wiki page can hold several kinds of a character, such as the four training
 dummies or the eight Vithean chests. Kinds that show the same model share the
 page's image. A kind whose model differs from the page's reference model gets
-its display name as its image title, so that it can show its own picture
-(design D5 of the change restore-missing-wiki-images).
+its display name as its image title, so that it can show its own picture.
 """
 
 from __future__ import annotations

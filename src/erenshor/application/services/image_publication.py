@@ -1,22 +1,21 @@
 """The plan that publishes the picture catalog of the clean build to the wiki.
 
 The planner reads the wiki's files and file pages once and gives every file
-title that a page names one verdict (design D4 of the change
-rebuild-game-image-pipeline):
+title that a page names one verdict:
 
 - ``create``: the picture's file is missing, so it is uploaded; at a title
   whose page is a redirect, the run then writes the picture's description in
   place of the redirect
 - ``move``: the picture's file is missing at its title, and a file of the
   project at a title outside the catalog holds the picture, so the run moves
-  that file with its history and leaves a redirect at the old title (design D6
-  of name-pictures-by-role)
+  that file with its history and leaves a redirect at the old title
 - ``update``: the picture's file holds other pixels and the project uploaded
   its latest version, so a new version is uploaded
 - ``unchanged``: the title shows the picture already
 - ``redirect``: the title should redirect to the picture's file and does not
 - ``retire``: the title holds a copy that the project uploaded, which the run
-  deletes so that the title can redirect to the picture's file
+  deletes so that the title can redirect to the picture's file. A redirect on
+  the same title has no effect before that, because MediaWiki shows the file
 - ``describe``: the title holds the picture's file, but its description page
   is a redirect left by the old pipeline, which sends readers of the file page
   elsewhere, or the project's file has an empty description page, which an
@@ -25,9 +24,9 @@ rebuild-game-image-pipeline):
 - ``conflict``: someone else uploaded the file at the title, or the title holds
   a page that is not a redirect, so the bot leaves it alone
 
-Each picture has one file (design D5), and every other title of the picture
+Each picture has one file, and every other title of the picture
 redirects to it. A file is the project's when one of its accounts uploaded the
-latest version (design D3). Pixels are compared without downloads where the
+latest version. Pixels are compared without downloads where the
 listing settles it: equal bytes, a different size, or the picture's hash in the
 upload comment of the project's own version. Only the remaining files are
 downloaded, once, into a cache keyed by their SHA-1. Every File redirect that
@@ -475,7 +474,7 @@ class _Planner:
         return self.pictures.pixel_hash(file) == picture.image_hash
 
     def choose_file(self, image_hash: str, members: Sequence[str]) -> str | None:
-        """The title of a picture's file (design D5).
+        """The title of a picture's file.
 
         A file that holds the picture already comes first, at one of the
         picture's titles or at the target of one's redirect. Then come a title

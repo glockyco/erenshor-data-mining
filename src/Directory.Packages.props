@@ -1,4 +1,6 @@
 <Project>
+    <!-- This file and Directory.Build.props stay under src. At the repository root, MSBuild
+         would also apply them to the decompiled game projects under variants/. -->
     <PropertyGroup>
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     </PropertyGroup>

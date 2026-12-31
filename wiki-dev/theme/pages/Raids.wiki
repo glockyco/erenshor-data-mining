@@ -78,7 +78,7 @@ The raid window replaces the party window. These are its main controls:
 |-
 | '''Burn''' || Click it beside an enemy in the Extended Target Window. Everyone attacks that enemy until it's dead, except tanks who are tanking their party's own target.
 |-
-| '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells. One slider is for the whole raid, and each party has its own.
+| '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells. Each party also has its own slider.
 |-
 | '''Battle rez''' || Your raid earns one for every 9,000 raid experience and can save up to three. When a raider dies, click the plus sign beside their name. At least one raider has to be alive.
 |-
@@ -88,7 +88,7 @@ The raid window replaces the party window. These are its main controls:
 |-
 | '''Save / Load Raid''' || You save places, roles and heal settings. When you load them, nobody comes to you, so you still have to call your raiders.
 |}
-Bosses announce their strongest attacks in the chat. Open a second chat window that only shows '''Game & Battle Events''', so that you don't miss them. Raid chat is off at first, and you turn it on in the chat settings.
+Bosses announce their strongest attacks in the chat. Open another chat window that only shows '''Game & Battle Events''', so that you don't miss them. Raid chat is off at first, and you turn it on in the chat settings.
 
 == More about raids ==
 For who should get which gear, see [[Distributing Gear in the Planar March Raid]]. Raid bosses drop {{ItemLink|Sivakrux|text=Sivakruxes}} and {{ItemLink|Planar Stone|text=Planar Stones}}, which you use to upgrade the [[Item Quality|quality]] of your gear.

@@ -44,7 +44,7 @@ Use one `--loader` per deployment. `build --loader all` builds both targets but 
 
 The public mods are `adventure-guide`, `interactive-map-companion`, `sprint`, and `justice-for-f7`. `map-tile-capture` is internal. A release has one version and one changelog for both loaders.
 
-1. Add a section such as `## 2027.104.0` at the top of `src/mods/<Mod>/CHANGELOG.md`. The version is `YYYY.MDD.R`, where R counts the releases of one day from 0. Write a few lines that players notice, such as new game support or a new feature, one `- ` entry each. Leave out internal fixes. Entries for work that is not released yet stand under `## Unreleased`. Turn that heading into the version, because the next step rejects it.
+1. Add a section such as `## 2027.104.0` at the top of `src/mods/<Mod>/CHANGELOG.md`. The version is `YYYY.MDD.R`, where R counts the releases of one day from 0. Write a few lines that players notice, such as new game support or a new feature, one `- ` entry each. Keep an entry to about 80 characters and split a longer one. Leave out internal fixes.
 2. Check the files with `uv run erenshor mod package adventure-guide-v2027.104.0 --output /tmp/release`. The command stops when the tag and the first changelog heading differ.
 3. Commit and push. Then ask before you push the tag `adventure-guide-v2027.104.0`. `release-mod.yml` builds the BepInEx ZIP and the Lunaris DLL and puts them into a draft release on GitHub.
 4. Download both files from the draft and test each one in the game with its loader.

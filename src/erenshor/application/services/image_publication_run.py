@@ -1,4 +1,4 @@
-"""Carrying out a publication plan and reverting a run (design D8 of rebuild-game-image-pipeline).
+"""Carrying out a publication plan and reverting a run.
 
 A run moves files first, then uploads, then writes redirects to the pictures'
 files, then deletes each copy followed at once by the redirect that replaces

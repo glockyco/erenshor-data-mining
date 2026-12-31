@@ -6,7 +6,7 @@ scene loads once. It reviews each answer, records the result, and at the end
 asks the mod to take the player back to where the batch started. The review
 rejects output that is clipped, empty, or of another object than the entry
 names, and flags dark output for the reviewer, because some creatures are dark
-in the game (design D3 of the change restore-missing-wiki-images).
+in the game.
 """
 
 from __future__ import annotations

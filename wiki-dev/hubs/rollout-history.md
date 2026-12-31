@@ -1,6 +1,6 @@
 # Reader experience rollout
 
-Archived after the first release on 21 December 2026. Earlier open items and rehearsal instructions reflect their original dates. See the [active roadmap](roadmap.md).
+Archived after the first release on 21 December 2026. Earlier open items and rehearsal instructions reflect their original dates. See the [active roadmap](../../ROADMAP.md).
 
 See the [full release review](full-release.md) for published scope, live checks, recovery records and exclusions.
 

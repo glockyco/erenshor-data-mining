@@ -10,18 +10,22 @@ Keep standalone generated-article, repository-page, and interface-gadget command
 
 ## Rules
 
-The reader design and its next steps are in `wiki-dev/hubs/roadmap.md`. Open data work has its own OpenSpec changes.
+`ROADMAP.md` lists the open wiki work, and `wiki-dev/hubs/page-plan.md` says what a page is for and which pages belong to someone else.
 
-- Track wiki work in OpenSpec and the roadmap. Do not open GitHub issues for wiki work.
+- Track wiki work in `ROADMAP.md`. Do not open GitHub issues for it.
 - The bot owns `Module:Erenshor/Data/*`. The repository owns the modules, templates, content pages and gadgets under `wiki/` and the redesign's sources in `wiki-dev/hubs/`. People own article text, the main page, the sidebar and modules that editors write. Keep one source file per page, and own every template that a generated article calls.
 - The processor makes every selection and aggregate in the clean database. The generator only writes them down. A record holds its own values and the stable keys of other things, never copies of their names or places.
 - Declare each dataset in `wiki_lua/schema.py` and read it through `Module:Erenshor/GameData`, never with `mw.loadData`. A dataset's title carries its format version. Wording belongs to the module that renders it.
 - The legacy templates `Item`, `Character`, `Ability`, `Stance`, `Quest`, `Zone`, and `MapLink` render only their parameters. They call no module. Do not add a Lua branch or a `lua=1` switch. `stablekey` is an identity, never a switch.
-- Infoboxes that read game data come with `read-infoboxes-from-game-data`, not with changes to the legacy templates.
+- An infobox that reads game data gets a template of its own, such as `Character profile`. Do not change the legacy templates for it.
 - Generation skips a page whose live text uses `Character profile`, `Item profile` or `Zone overview`, and names it in a warning. Those layouts read the data modules.
 - Generated data lives only on the bot-owned `Module:Erenshor/Data/*` pages. A list that spans entities, such as a vendor's stock, is a view: a generated data module keyed by the page's entity, a repository module, and a template. The wiki stores no Cargo data, so no page under `wiki/` declares, stores, or queries it.
 - A fact the export misses goes into code facts or the export. A correction of how the export is read goes into `mapping.json` with a reason. An editor's fact goes into the pipeline after a report on the talk page of `Erenshor Wiki:Game Data`. Article parameters only present fields that people own.
 - Do not change the structure of a live data module in place. Publish the new structure under a new title, move the readers, then remove the old page.
+- When a module function gets a new name, publish the module with both names, then its callers, then the module without the old name. The deploy checks each module alone against the live pages and stops at a caller of a missing function.
+- When a template parameter or a stable key changes, publish the templates, the link data and the regenerated pages in one plan. Pages keep their old parameters until they are written, so readers saw "Unresolved item link" in between. Some character keys hold coordinates, so a moved spawn changes the key.
+- Check whether a picture exists with `#ifexist:Media:`. `#ifexist:File:` is also true for a description page without a picture.
+- A tooltip quotes the game's text even where the game is wrong, because players compare it with the game. Put the correction in the article.
 - Every live write needs approval after a dry run. Read the dry run's whole output before asking: `grep` drops the lines that Rich wraps and the warnings it was not written for. The bot cannot delete pages, and wiki.gg limits it to 8 moves a minute, so publishing images moves and deletes files with the administrator account. Delete other retired pages that no page transcludes with `uv run erenshor --dry-run wiki delete-pages --pages-file pages.txt --reason "..."`, then the same command without `--dry-run` after approval. It uses the administrator account, checks each page's revision and users again directly before its deletion, and writes a manifest under `page-deletions/` that `wiki restore-deleted-pages --manifest` undeletes.
 - Show a screenshot of the local wiki for review before deploying a visible change. Review the wiki's appearance, not code, a spec, or the game's UI.
 - Keep the note of the world drop table to the default loot rate, without eligibility or the replacement of owned items. Keep the gradient ring of item icons, which matches the framed icons that editors made before.

@@ -9,9 +9,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Documents a contributor or agent reads to learn how the project works today.
-# Plans are dated records and are not checked.
 ACTIVE_DOCUMENTS = (
     "README.md",
+    "ROADMAP.md",
     ".env.example",
     "config.toml",
     "config.local.toml.example",
@@ -24,7 +24,6 @@ TRACKED_ROOTS = (
     ".config",
     ".github",
     "nix",
-    "openspec",
     "quest_guides",
     "scripts",
     "src",

@@ -88,6 +88,7 @@ public sealed class ScriptedActivatorListener : IAssetScanListener<MonoBehaviour
             "restored_vitheo",
             new() { ["RestoredVitheo"] = typeof(GameObject) }
         ),
+        // The Skald's spawn point is in no PlanarMusicManager list, so only this names it a boss.
         [typeof(RaidSkaldEvent)] = (
             "raid_boss_alive",
             new()

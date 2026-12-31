@@ -66,6 +66,8 @@ class SheetsRequestError(Exception):
 
 
 # Stored cell content the guard compares. Computed values and formats are left out.
+# chipRuns is needed because a file chip and plain text with its title have the same
+# userEnteredValue.
 _OUTSIDE_FIELDS = (
     "sheets(properties(sheetId),data(startRow,startColumn,rowMetadata,columnMetadata,"
     "rowData(values(userEnteredValue,userEnteredFormat,note,textFormatRuns,chipRuns,"

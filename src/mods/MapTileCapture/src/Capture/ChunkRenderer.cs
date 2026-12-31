@@ -34,8 +34,9 @@ internal static class ChunkRenderer
     }
 
     /// <summary>
-    /// Render one chunk to disk as PNG using a temporary orthographic camera.
-    /// Returns the measured world-space bounds of the camera frustum.
+    /// Render one chunk to disk as PNG and return the measured world-space bounds of
+    /// the camera frustum. This moves the player's camera and leaves it there, so a
+    /// capture that returns to play, such as a portrait, uses a camera of its own.
     /// </summary>
     public static MeasuredBounds RenderChunk(Camera mainCam, ChunkSpec chunk)
     {

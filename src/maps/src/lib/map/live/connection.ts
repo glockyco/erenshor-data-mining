@@ -90,7 +90,8 @@ export class WebSocketTransport implements LiveTransport {
 /**
  * WebRTC data channel to the mod on another PC. The browser makes the offer and
  * answers it itself from the pairing link, so nothing travels to the game before the
- * connection checks.
+ * connection checks. A WebSocket can't replace it, because Safari and Firefox block one
+ * from the HTTPS map to another device.
  */
 export class WebRtcTransport implements LiveTransport {
     private pc: RTCPeerConnection | null = null;

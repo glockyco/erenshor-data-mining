@@ -213,7 +213,11 @@ class SkillSectionGenerator(SectionGeneratorBase):
         return context
 
     def _format_cooldown(self, cooldown: float | None) -> str:
-        """Format a skill cooldown in ticks as seconds."""
+        """Format a skill cooldown in ticks as seconds.
+
+        The game counts cooldowns down by 60 a second. It multiplies a spell's
+        cooldown by 60 first but takes a skill's as it is, so only skills are in ticks.
+        """
         if not cooldown:
             return ""
         return seconds_text(ticks_to_seconds(cooldown))

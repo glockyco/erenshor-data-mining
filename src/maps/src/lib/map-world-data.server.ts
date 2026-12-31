@@ -557,7 +557,8 @@ export async function buildMapWorldData(
     const allItems = await repo.getAllItems();
 
     // Display-name index for the live-entity popup, which only knows a name
-    // and a scene. Popup drops and vendor stock come from itemSources.
+    // and a scene. Popup drops and vendor stock come from itemSources. The markers
+    // can't replace it, because they leave out friendly characters without a place.
     const charactersByName = await repo.getCharactersByName();
 
     return {

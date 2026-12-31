@@ -6,7 +6,7 @@ namespace MapTileCapture.Capture;
 
 /// <summary>
 /// The game objects that show an item's model, and how a copy of them shows
-/// the item by itself (design D2 of show-item-pictures-by-role).
+/// the item by itself.
 ///
 /// Equipping an item turns on the parts of the player's body whose name is the
 /// item's <c>EquipmentToActivate</c>, among all descendants of the slot

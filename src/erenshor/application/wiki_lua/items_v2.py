@@ -122,7 +122,7 @@ def _effects(item: Item) -> list[dict[str, object]]:
             if chance is not None:
                 row["chance"] = chance
         if kind == "clickEffect":
-            # Clicking casts for the item's own time, not the spell's (design D14).
+            # Clicking casts for the item's own time, not the spell's.
             row["castTimeSeconds"] = ticks_to_seconds(item.spell_cast_time or 0)
         effects.append(row)
     return effects

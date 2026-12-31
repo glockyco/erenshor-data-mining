@@ -88,6 +88,7 @@ function handleMessage(message: ProtocolMessage): void {
             state.capabilities = message.capabilities;
             state.protocolVersion = message.protocolVersion;
             state.modVersion = message.modVersion;
+            // Mod 0.2.0 sends no sharing status, and players update the mod on their own.
             setSharing(message.sharing ?? null);
             break;
 

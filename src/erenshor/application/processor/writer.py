@@ -1511,6 +1511,7 @@ CREATE TABLE character_deduplications (
     is_map_visible      INTEGER NOT NULL DEFAULT 1
 );
 
+-- Not WITHOUT ROWID like its neighbours, because a character can lack a spawn point.
 CREATE TABLE character_spawns (
     character_stable_key    TEXT NOT NULL REFERENCES characters (stable_key),
     spawn_point_stable_key  TEXT,
@@ -1540,6 +1541,8 @@ CREATE TABLE character_spawns (
     requires_alive_spawn_point_stable_key TEXT,
     spawn_chance            REAL,
     is_common               INTEGER,
+    -- The spawn point lists the character as rare. That says nothing about the
+    -- chance: some rare entries spawn more often than common ones.
     is_rare                 INTEGER,
     is_wiki_generated       INTEGER,
     is_map_visible          INTEGER,
@@ -1734,6 +1737,7 @@ CREATE TABLE character_ae_events (
     PRIMARY KEY (character_stable_key, component_type)
 ) WITHOUT ROWID;
 
+-- Not WITHOUT ROWID like its neighbours, because an event can lack a character.
 CREATE TABLE ae_event_mutations (
     character_stable_key          TEXT,
     script_type                   TEXT NOT NULL,

@@ -31,8 +31,7 @@ internal sealed class PortraitResult
 
 /// <summary>
 /// Renders one character alone, as the player's camera shows it in an outdoor
-/// zone at midday, to a PNG with a transparent background (design D3 of
-/// restore-missing-wiki-images).
+/// zone at midday, to a PNG with a transparent background.
 ///
 /// A copy of the subject goes on a layer that only a temporary camera renders,
 /// so the scene, the player, other characters, and the UI never appear, and

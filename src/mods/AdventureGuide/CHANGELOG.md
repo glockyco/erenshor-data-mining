@@ -2,27 +2,20 @@
 
 ## Unreleased
 
-- Guide you through repeatable quests again, including corpses with the items.
-- Lead to the nearest place, and to the next step when you finish one early.
-- Point the arrow at living enemies and at the exact enemy a quest needs.
-- Stop leading to places where a creature never appears.
-- Say what to do first when a quest, a key or a closed door is in the way.
-- Say when a quest can't be completed in the current version of the game.
-- Mark a quest giver only while they offer the quest.
-- Correct rewards, levels, names and repeatable marks of many quests.
-- Show how to finish She Sees You and Bellwain Isle, with the torch colors.
-- Show where to get the notes that start or end a quest.
-- Say how to meet the Sivakayans of the Watcher's Lens, and where they never appear.
-- Say how to leave a plane without a way out.
-- Lead through the Azynthian Riftstone to the dark side of Azynthi's Garden.
-- Rank the best way to an item first, and stop listing the Auction House.
-- Wait for the right time of day for fish that only bite by day or by night.
-- Name the molds, fuel and feeds you need to craft an item.
-- Show what vendors ask and how often a rare enemy appears.
-- Say which factions dislike it when you kill a character who isn't hostile.
-- Count worn items, and notice at once when an item leaves your bags.
-- Mark quests as completed that the game completes without a message.
-- Start and keep your changes until you quit when settings can't be saved.
+- Repeatable quests work again after the first time.
+- The arrow follows living enemies and leads to the nearest place.
+- The arrow no longer leads to places where a creature never appears.
+- Quests that got stuck now lead you through to the end.
+- Locked targets show what you need first, such as a key or another quest.
+- Many quests have the right level, rewards and name.
+- She Sees You and Bellwain Isle show how to finish them, torch colors included.
+- Notes that start a quest show where to find them.
+- The best way to get an item comes first, and the Auction House is gone.
+- Crafted items name their mold, fuel and other ingredients.
+
+## 2026.1231.1
+
+- Fix freezes when you loot an item while [NAV] is on.
 
 ## 2026.1231.0
 

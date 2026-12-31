@@ -245,7 +245,8 @@ def _packed_way(sentence: str, needs: Sequence[Mapping[str, object]]) -> str:
     """Encode a way as a JSON array: its sentence, then each need in _NEED_FIELDS order.
 
     Trailing null fields are omitted. Internal nulls retain positional meaning.
-    JSON escaping preserves player text for lazy mw.text.jsonDecode in Lua.
+    JSON escaping preserves player text for lazy mw.text.jsonDecode in Lua. Nested
+    tables would cost Lua memory for every way on each page that loads the module.
     """
     packed: list[object] = [sentence]
     for row in needs:
