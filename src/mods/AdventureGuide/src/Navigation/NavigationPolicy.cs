@@ -75,11 +75,4 @@ public static class NavigationPolicy
         float dz = secondZ - firstZ;
         return MathF.Sqrt(dx * dx + dy * dy + dz * dz);
     }
-
-    /// <summary>
-    /// The step to resume at login. Another guide version can number the steps
-    /// differently, so its number gives way to the current step.
-    /// </summary>
-    public static int SavedStepOrder(int saved, int savedGuide, int guide, QuestStep? current) =>
-        saved <= 0 || savedGuide == guide ? saved : current?.Order ?? 0;
 }

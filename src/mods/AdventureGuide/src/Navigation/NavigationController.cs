@@ -231,7 +231,7 @@ public sealed class NavigationController
     // ── Per-character config persistence ──────────────────────────
     private IConfigValue<string>? _navQuestEntry;
     private IConfigValue<int>? _navStepEntry;
-    private IConfigValue<int>? _navGuideEntry;
+    private IConfigValue<string>? _navTargetEntry;
     private int _boundSlotIndex = -1;
 
     /// <summary>Throttle for multi-source closest-spawn resolution.</summary>
@@ -790,7 +790,7 @@ public sealed class NavigationController
         _pinnedStep = false;
         _navQuestEntry = null;
         _navStepEntry = null;
-        _navGuideEntry = null;
+        _navTargetEntry = null;
         _boundSlotIndex = -1;
     }
 
@@ -827,14 +827,15 @@ public sealed class NavigationController
         _boundSlotIndex = slot.index;
         _navQuestEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavQuest);
         _navStepEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavStep);
-        _navGuideEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavGuide);
+        _navTargetEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavTarget);
         var quest = _data.GetByDBName(_navQuestEntry.Value);
-        int order = NavigationPolicy.SavedStepOrder(
-            _navStepEntry.Value,
-            _navGuideEntry.Value,
-            quest == null ? 0 : StepProgress.Fingerprint(quest),
-            quest == null ? null : StepProgress.GetCurrentStep(quest, _state, _data)
-        );
+        int order = _navStepEntry.Value;
+        if (quest != null && order > 0)
+            order = (
+                StepProgress.FindSaved(quest, order, _navTargetEntry.Value)
+                ?? StepProgress.GetCurrentStep(quest, _state, _data)
+            )?.Order
+                ?? 0;
         TryNavigateToSaved(_navQuestEntry.Value, order, currentScene);
     }
 
@@ -872,7 +873,8 @@ public sealed class NavigationController
         _navQuestEntry.Value = questKey;
         _navStepEntry!.Value = stepOrder;
         var quest = string.IsNullOrEmpty(questKey) ? null : _data.GetByDBName(questKey);
-        _navGuideEntry!.Value = quest == null ? 0 : StepProgress.Fingerprint(quest);
+        var step = quest?.Steps?.Find(step => step.Order == stepOrder);
+        _navTargetEntry!.Value = step == null ? "" : StepProgress.Identity(step);
     }
 
     /// <summary>

@@ -306,34 +306,6 @@ public sealed class QuestProgressTests
         Assert.Equal("turn_in", StepProgress.GetCurrentStep(quest, state, data)!.Action);
     }
 
-    [Fact]
-    public void Saved_step_numbers_survive_only_while_the_quests_steps_stay_the_same()
-    {
-        QuestEntry Build(params string[] targets) =>
-            new()
-            {
-                Steps =
-                [
-                    .. targets.Select(
-                        (target, i) =>
-                            new QuestStep
-                            {
-                                Order = i + 1,
-                                Action = "collect",
-                                TargetKey = target,
-                            }
-                    ),
-                ],
-            };
-        int saved = StepProgress.Fingerprint(Build("item:a", "item:b"));
-
-        Assert.Equal(saved, StepProgress.Fingerprint(Build("item:a", "item:b")));
-        Assert.NotEqual(saved, StepProgress.Fingerprint(Build("item:new", "item:a", "item:b")));
-        Assert.NotEqual(saved, StepProgress.Fingerprint(Build("item:b", "item:a")));
-        // Another game session must compute the same number.
-        Assert.Equal(415047110, saved);
-    }
-
     [Theory]
     [InlineData("item:gen - malaroth feed", "Malaroth Food")]
     [InlineData("item:gen - malaroth feed bad", "Malaroth Food Bad")]

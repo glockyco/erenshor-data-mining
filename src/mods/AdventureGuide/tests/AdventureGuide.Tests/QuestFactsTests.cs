@@ -123,18 +123,6 @@ public sealed class QuestFactsTests
         Assert.Equal(entries[2].QuestName, PrerequisitePolicy.Label(entries[2], entries[1]));
     }
 
-    [Theory]
-    [InlineData(12, 4)]
-    [InlineData(0, 3)]
-    public void Saved_navigation_resumes_at_the_current_step_after_a_guide_update(
-        int savedGuide,
-        int expected
-    ) =>
-        Assert.Equal(
-            expected,
-            NavigationPolicy.SavedStepOrder(4, savedGuide, 12, new QuestStep { Order = 3 })
-        );
-
     [Fact]
     public void An_accepted_quest_without_an_ending_has_no_current_step()
     {

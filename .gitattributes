@@ -140,3 +140,6 @@ Makefile text eol=lf
 .gitkeep text
 src/maps/static/zone-maps-companion.gif filter=lfs diff=lfs merge=lfs -text
 src/mods/**/resources/*.dll filter=lfs diff=lfs merge=lfs -text
+
+# Written by a released mod, which leaves spaces after empty values
+src/mods/AdventureGuide/tests/AdventureGuide.Tests/saved-by-*.cfg -whitespace
