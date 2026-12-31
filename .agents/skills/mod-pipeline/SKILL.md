@@ -49,7 +49,7 @@ The public mods are `adventure-guide`, `interactive-map-companion`, `sprint`, an
 3. Commit and push. Then ask before you push the tag `adventure-guide-v2027.104.0`. `release-mod.yml` builds the BepInEx ZIP and the Lunaris DLL and puts them into a draft release on GitHub.
 4. Download both files from the draft and test each one in the game with its loader.
 5. Ask before you publish the draft. Publishing starts `publish-mod.yml`, which uploads the ZIP to Thunderstore and Nexus Mods.
-6. Run `uv run erenshor mod downloads` and commit `src/maps/src/lib/data/mod-downloads.json`. Then build and deploy the website as `interactive-map` describes. `maps build` downloads the files that the JSON names and checks their SHA-256.
+6. Run `uv run erenshor mod downloads` and commit the JSON file that it writes. Then build and deploy the website as `interactive-map` describes. `maps build` downloads the files that the JSON names and checks their SHA-256.
 
 The Lunaris file must keep the name `<PackageName>.dll`. Lunaris loads every DLL in its folder, so a second name would load the mod twice.
 
