@@ -97,7 +97,10 @@ public static class StepProgress
                             group,
                             System.StringComparison.Ordinal
                         )
-                        && QuestStarts.IsClosed(quest, steps[i], state.Gates)
+                        && (
+                            QuestStarts.IsClosed(quest, steps[i], state.Gates)
+                            || QuestStarts.IsEndingClosed(quest, steps[i], state.Gates)
+                        )
                     )
                         i++;
                     return i;

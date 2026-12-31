@@ -134,6 +134,25 @@ def _first_keyword(route: dict[str, Any]) -> str | None:
     return keywords.split(",", maxsplit=1)[0].strip() if keywords else None
 
 
+def _route_atoms(route: dict[str, Any], facts: QuestFacts) -> frozenset[GateAtom]:
+    """What a route needs. The mod offers no finished quest, so that condition says nothing new."""
+    return frozenset(
+        GateAtom(_ROUTE_ATOMS[atom["atom_kind"]], atom["atom_stable_key"])
+        for atom in facts.conditions.get(route["route_key"], ())
+        if (atom["atom_kind"], atom["atom_stable_key"]) != ("quest_not_done", route["quest_stable_key"])
+    )
+
+
+def _add_route_gate(graph: EntityGraph, route: dict[str, Any], atoms: frozenset[GateAtom]) -> str | None:
+    """Record the condition of a route and return its key, or None for a route that is always open."""
+    if not atoms:
+        return None
+    key: str = route["route_key"]
+    group = tuple(sorted(atoms, key=lambda atom: (atom.kind, atom.ref)))
+    graph.add_gate(Gate(SubjectKind.QUEST_ROUTE, key, route["phase"], (group,)))
+    return key
+
+
 def _add_start_edges(graph: EntityGraph, facts: QuestFacts) -> None:
     """quest -> giver, item, zone or quest (ASSIGNED_BY), and the chain edge of a quest that starts it."""
     starts: dict[str, list[tuple[dict[str, Any], frozenset[GateAtom]]]] = {}
@@ -141,12 +160,7 @@ def _add_start_edges(graph: EntityGraph, facts: QuestFacts) -> None:
         quest, source = route["quest_stable_key"], route["source_stable_key"]
         if route["phase"] != "start" or not graph.has_node(quest) or not source or not graph.has_node(source):
             continue
-        # The mod shows no giver for a quest that is done, so that condition says nothing new.
-        atoms = frozenset(
-            GateAtom(_ROUTE_ATOMS[atom["atom_kind"]], atom["atom_stable_key"])
-            for atom in facts.conditions.get(route["route_key"], ())
-            if (atom["atom_kind"], atom["atom_stable_key"]) != ("quest_not_done", quest)
-        )
+        atoms = _route_atoms(route, facts)
         kept = starts.setdefault(quest, [])
         # A second line of the same giver matters only while it works and the first does not.
         if any(other["source_stable_key"] == source and needs <= atoms for other, needs in kept):
@@ -154,15 +168,6 @@ def _add_start_edges(graph: EntityGraph, facts: QuestFacts) -> None:
         kept.append((route, atoms))
     for quest, kept in starts.items():
         for route, atoms in kept:
-            if atoms:
-                graph.add_gate(
-                    Gate(
-                        SubjectKind.QUEST_START,
-                        route["route_key"],
-                        "start",
-                        (tuple(sorted(atoms, key=lambda atom: (atom.kind, atom.ref))),),
-                    )
-                )
             graph.add_edge(
                 Edge(
                     source=quest,
@@ -172,7 +177,7 @@ def _add_start_edges(graph: EntityGraph, facts: QuestFacts) -> None:
                     keyword=_first_keyword(route),
                     group=f"acquisition:{quest}" if len(kept) > 1 else None,
                     note=route["note"],
-                    route_key=route["route_key"] if atoms else None,
+                    route_key=_add_route_gate(graph, route, atoms),
                 )
             )
             if route["method"] == "quest_chain":
@@ -196,6 +201,8 @@ def _add_completion_edges(conn: sqlite3.Connection, graph: EntityGraph, facts: Q
         for source, route in by_source.items():
             method = route["method"]
             keyword = shouts.get(source) if method == "shout" else _first_keyword(route)
+            # The conditions of a scripted event are steps of the quest instead.
+            atoms = frozenset() if method == "scripted" else _route_atoms(route, facts)
             graph.add_edge(
                 Edge(
                     source=quest,
@@ -205,6 +212,7 @@ def _add_completion_edges(conn: sqlite3.Connection, graph: EntityGraph, facts: Q
                     group=group,
                     keyword=keyword,
                     note=route["note"],
+                    route_key=_add_route_gate(graph, route, atoms),
                 )
             )
             if method in _STEP_EDGES:

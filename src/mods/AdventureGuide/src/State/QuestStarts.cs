@@ -43,6 +43,16 @@ internal static class QuestStarts
         return false;
     }
 
+    /// <summary>
+    /// Whether the step's talk finishes nothing right now. An NPC who hands
+    /// over an item finishes nothing while the player carries that item.
+    /// </summary>
+    internal static bool IsEndingClosed(QuestEntry quest, QuestStep step, GateConditions gates)
+    {
+        var condition = EndingConditionOf(quest, step);
+        return condition.HasValue && !gates.IsAvailable(condition);
+    }
+
     /// <summary>The condition of the start that a step describes. One giver can have several.</summary>
     internal static int? ConditionOf(QuestEntry quest, QuestStep step)
     {
@@ -55,6 +65,17 @@ internal static class QuestStarts
                 && start.Keyword == step.Keyword
             )
                 return start.Condition;
+        return null;
+    }
+
+    /// <summary>The condition of the ending that a step describes.</summary>
+    internal static int? EndingConditionOf(QuestEntry quest, QuestStep step)
+    {
+        if (step.Action != "talk" || step.TargetKey == null || quest.Completion == null)
+            return null;
+        foreach (var ending in quest.Completion)
+            if (ending.Condition.HasValue && ending.SourceStableKey == step.TargetKey)
+                return ending.Condition;
         return null;
     }
 }

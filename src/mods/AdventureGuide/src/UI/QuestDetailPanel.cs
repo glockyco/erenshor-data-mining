@@ -1263,9 +1263,12 @@ public sealed class QuestDetailPanel
                     _state.Gates.ExplainCharacter(step.TargetKey)
                 );
         }
-        if (!_state.IsActionable(quest) && !_state.IsCompleted(quest))
+        if (!_state.IsCompleted(quest))
         {
-            var closed = _state.Gates.Explain(QuestStarts.ConditionOf(quest, step));
+            var closed = _state.Gates.Explain(
+                (_state.IsActionable(quest) ? null : QuestStarts.ConditionOf(quest, step))
+                    ?? QuestStarts.EndingConditionOf(quest, step)
+            );
             if (closed.Count > 0)
                 (display.Requirements ??= new()).AddRange(CacheGateRequirements(closed));
         }

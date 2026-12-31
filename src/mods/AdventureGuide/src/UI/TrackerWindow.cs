@@ -685,6 +685,11 @@ public sealed class TrackerWindow
             int need = step.Quantity!.Value;
             return $"{step.Description} ({have}/{need})";
         }
+        if (QuestStarts.IsEndingClosed(quest, step, _state.Gates))
+        {
+            var reason = _state.Gates.Explain(QuestStarts.EndingConditionOf(quest, step))[0];
+            return $"{step.Description} {_state.Gates.Describe(reason)}.";
+        }
 
         return step.Description;
     }

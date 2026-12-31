@@ -105,7 +105,7 @@ def test_a_start_closes_only_for_a_condition_other_than_its_own_completion() -> 
 
     (start,) = _edges(graph, "quest:papers", EdgeType.ASSIGNED_BY)
     assert (start.keyword, start.route_key) == ("problem", "route:papers")
-    (gate,) = graph.gates_for(SubjectKind.QUEST_START, "route:papers")
+    (gate,) = graph.gates_for(SubjectKind.QUEST_ROUTE, "route:papers")
     assert gate.groups == ((GateAtom(AtomKind.ITEM_NOT_HELD, "item:papers"),),)
 
 

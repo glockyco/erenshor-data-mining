@@ -139,7 +139,7 @@ class SubjectKind(StrEnum):
     ITEM_BAG = "item_bag"
     UI_ITEM_ACCESS_TARGET = "ui_item_access_target"
     DOOR = "door"
-    QUEST_START = "quest_start"
+    QUEST_ROUTE = "quest_route"
 
 
 class AtomKind(StrEnum):
@@ -416,7 +416,7 @@ class Edge:
     slot: int | None = None
     # How a quest route starts or finishes the quest, such as "dialog" or "item_turnin".
     method: str | None = None
-    # The quest start route whose gate decides when this start is open.
+    # The quest route whose gate decides when this start or ending is open.
     route_key: str | None = None
     time_restriction: str | None = None  # "day" or "night"; None = always
     # Fishing percentages per successful catch, not per cast.

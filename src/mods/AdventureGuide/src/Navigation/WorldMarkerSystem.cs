@@ -345,6 +345,7 @@ public sealed class WorldMarkerSystem
             if (
                 comp.SourceType != "character"
                 || comp.SourceStableKey == null
+                || !_state.Gates.IsAvailable(comp.Condition)
                 || !HasSpawnInScene(comp.SourceStableKey, scene)
             )
                 continue;
@@ -380,8 +381,9 @@ public sealed class WorldMarkerSystem
         bool hasSubQuest = resolved != step && resolvedQuest != null;
 
         // Current step target (or resolved sub-quest step target)
-        EmitStepTargetMarker(step, scene);
-        if (hasSubQuest)
+        if (!QuestStarts.IsEndingClosed(quest, step, _state.Gates))
+            EmitStepTargetMarker(step, scene);
+        if (hasSubQuest && !QuestStarts.IsEndingClosed(resolvedQuest!, resolved!, _state.Gates))
             EmitStepTargetMarker(resolved!, scene);
 
         // NPC sources for ALL uncollected required items (not just current step)

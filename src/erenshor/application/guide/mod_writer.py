@@ -519,7 +519,7 @@ def _quest_entry(
     acquisition = _acquisition(graph, quest, nodes, compiled)
     required_items = _required_items(graph, quest, nodes, compiled, compiled_nodes, reward_by_item=reward_by_item)
     prerequisites = _prerequisites(graph, quest, nodes)
-    completion = _completion(graph, quest, nodes, required_items)
+    completion = _completion(graph, quest, nodes, required_items, compiled)
     steps = _steps(graph, quest, nodes, required_items, completion, compiled=compiled, compiled_nodes=compiled_nodes)
     rewards = _rewards(quest, graph, nodes)
     chain = _chain(graph, quest, nodes, incoming_chain, db_names)
@@ -567,7 +567,7 @@ def _acquisition(
         _put_if(value, "keyword", edge.keyword)
         _put_if(value, "note", edge.note)
         if edge.route_key is not None:
-            value["condition"] = compiled.condition_by_subject[(SubjectKind.QUEST_START, edge.route_key, None)]
+            value["condition"] = compiled.condition_by_subject[(SubjectKind.QUEST_ROUTE, edge.route_key, None)]
         result.append((edge.ordinal if edge.ordinal is not None else 2**31, target.key, value))
     result.sort(key=lambda item: (item[0], item[1]))
     return [value for _, _, value in result]
@@ -801,7 +801,11 @@ def _sort_sources(sources: list[dict[str, Any]]) -> None:
 
 
 def _completion(
-    graph: EntityGraph, quest: Node, nodes: dict[str, Node], required_items: list[dict[str, Any]]
+    graph: EntityGraph,
+    quest: Node,
+    nodes: dict[str, Node],
+    required_items: list[dict[str, Any]],
+    compiled: CompiledData,
 ) -> list[dict[str, Any]]:
     result: list[tuple[str, dict[str, Any]]] = []
     step_kill = {edge.target for edge in graph.out_edges(quest.key, EdgeType.STEP_KILL)}
@@ -838,6 +842,8 @@ def _completion(
         _put_if(value, "keyword", source_edge.keyword if source_edge else edge.keyword)
         _put_if(value, "note", edge.note)
         _put_if(value, "or_group", edge.group)
+        if edge.route_key is not None:
+            value["condition"] = compiled.condition_by_subject[(SubjectKind.QUEST_ROUTE, edge.route_key, None)]
         result.append((target.key, value))
     result.sort(key=lambda item: (graph.is_furnishing_character(item[0]), item[0]))
     return [value for _, value in result]

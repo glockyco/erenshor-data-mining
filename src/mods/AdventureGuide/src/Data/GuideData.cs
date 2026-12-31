@@ -391,6 +391,9 @@ public sealed partial class GuideData
             if (quest.Acquisition != null)
                 foreach (var start in quest.Acquisition)
                     ValidateIndex(start.Condition);
+            if (quest.Completion != null)
+                foreach (var ending in quest.Completion)
+                    ValidateIndex(ending.Condition);
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
                     ValidateSourceConditions(step.Sources);

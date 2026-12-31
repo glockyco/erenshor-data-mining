@@ -86,6 +86,22 @@ def test_kios_papers_closes_while_the_player_carries_the_papers(
     assert guide["_gate_items"][atom["ref"]]["game_id"]
 
 
+@pytest.mark.parametrize(
+    ("quest", "method", "item"),
+    [
+        ("quest:shiver-torch", "talk", "item:gen - shivering belt lamp"),
+        ("quest:shiver-hider", "talk", "item:gen - instructions for warmth"),
+        ("quest:a way to erenshor", "talk", "item:gen - beta test note"),
+    ],
+)
+def test_a_talk_that_hands_over_an_item_finishes_nothing_while_the_player_carries_it(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]], quest: str, method: str, item: str
+) -> None:
+    (ending,) = [entry for entry in quests[quest]["completion"] if entry["method"] == method]
+    (group,) = guide["_conditions"][ending["condition"]]
+    assert {"kind": "item_not_held", "ref": item} in group
+
+
 def test_quests_without_an_ending_say_so_and_promise_nothing(quests: dict[str, dict[str, Any]]) -> None:
     entry = quests["quest:inteltokilkay3"]
     assert entry["cannot_complete"] is True

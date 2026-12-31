@@ -179,6 +179,10 @@ public sealed class CompletionSource
 
     [JsonProperty("note")]
     public string? Note { get; set; }
+
+    /// <summary>When this ending works. Null means always.</summary>
+    [JsonProperty("condition")]
+    public int? Condition { get; set; }
 }
 
 /// <summary>A resolved per-place source or a path-specific ingredient requirement.</summary>

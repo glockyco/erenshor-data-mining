@@ -132,6 +132,24 @@ public sealed class QuestFactsTests
     }
 
     [Fact]
+    public void A_closed_talk_gives_way_to_the_other_ending()
+    {
+        var game = new Snapshot();
+        var quest = Quest("quest:a way to erenshor");
+        game.Active.Add(quest.DBName);
+        var state = State(game);
+        string Current() =>
+            quest.Steps![StepProgress.GetCurrentStepIndex(quest, state, Guide)].Action;
+
+        var talk = quest.Steps!.Single(step => step.Action == "talk");
+        Assert.False(QuestStarts.IsEndingClosed(quest, talk, state.Gates));
+        game.Inventory["item:gen - beta test note"] = 1;
+        state.OnInventoryChanged();
+        Assert.True(QuestStarts.IsEndingClosed(quest, talk, state.Gates));
+        Assert.Equal("travel", Current());
+    }
+
+    [Fact]
     public void Quests_without_an_ending_are_marked()
     {
         Assert.True(Quest("quest:inteltokilkay3").CannotComplete);
