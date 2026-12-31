@@ -214,9 +214,15 @@ def _ward_releases(raw: sqlite3.Connection, characters: set[str]) -> list[_Relea
 
 def process_combat_eligibility(raw: sqlite3.Connection, writer: Writer) -> None:
     """Populate every clean copy, rejecting missing or unknown source contracts."""
+    # A creature whose Character component is off is scenery. It takes no hit, and no script switches one on.
     raw_characters = {
         _key(row["StableKey"], "character"): _flag(row["Invulnerable"], str(row["StableKey"]))
         for row in _rows(raw, "Characters", "StableKey, Invulnerable")
+    }
+    scenery = {
+        row["StableKey"]
+        for row in _rows(raw, "Characters", "StableKey, ComponentIsEnabled")
+        if not _flag(row["ComponentIsEnabled"], str(row["StableKey"]))
     }
     clean_characters = {row[0] for row in writer.conn.execute("SELECT stable_key FROM characters")}
     if missing := clean_characters - raw_characters.keys():
@@ -224,13 +230,13 @@ def process_combat_eligibility(raw: sqlite3.Connection, writer: Writer) -> None:
     characters = set(raw_characters)
     releases = _script_releases(raw, characters) + _ward_releases(raw, characters)
     _validate_quest_releases(raw, releases)
-    damageable = {character for character, immune in raw_characters.items() if not immune}
+    damageable = {character for character, immune in raw_characters.items() if not immune} - scenery
     changed = True
     while changed:
         changed = False
         for release in releases:
             if (
-                release.character not in damageable
+                release.character not in damageable | scenery
                 and release.enabled
                 and release.can_release
                 and all(dependency & damageable for dependency in release.dependencies)
