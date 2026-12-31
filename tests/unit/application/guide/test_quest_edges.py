@@ -53,12 +53,13 @@ def _build(
     *routes: dict[str, Any],
     conditions: dict[str, list[tuple[str, str]]] | None = None,
     progression: _Progression | None = None,
+    variant_items: list[tuple[str, str, str]] | None = None,
 ) -> EntityGraph:
     atoms = {
         key: [{"atom_kind": kind, "atom_stable_key": ref} for kind, ref in values]
         for key, values in (conditions or {}).items()
     }
-    facts = QuestFacts(list(routes), atoms, progression or _Progression())  # type: ignore[arg-type]
+    facts = QuestFacts(list(routes), atoms, progression or _Progression(), variant_items or [])  # type: ignore[arg-type]
     connection = sqlite3.connect(":memory:")
     try:
         connection.executescript(
@@ -213,12 +214,24 @@ def test_a_prerequisite_names_its_items_only_when_nothing_else_needs_the_quest()
         ("quest:ring", 0, "quest:letter", "required item", "item:stone"),
         ("quest:next", 0, "quest:letter", "started", "quest_start:quest:next"),
     )
-    graph = _build(
-        build_graph(
-            *map(quest_node, ("quest:ring", "quest:next", "quest:letter")), item_node("item:stone", "Offering Stone")
-        ),
-        progression=progression,
+    letter = _route(
+        "quest:letter", "completion", "turn_in", "char:a", variant_resource_name="LETTER", grants_resource_rewards=1
     )
 
+    def build(*variant_items: tuple[str, str, str]) -> EntityGraph:
+        return _build(
+            build_graph(
+                *map(quest_node, ("quest:ring", "quest:next", "quest:letter")),
+                character_node("char:a"),
+                item_node("item:stone", "Offering Stone"),
+            ),
+            letter,
+            progression=progression,
+            variant_items=list(variant_items),
+        )
+
+    # The letter only opens the way to the stone, so the player has to be told of the quest.
+    assert _prerequisites(build(), "quest:ring") == {("quest:letter", None, None)}
+    graph = build(("LETTER", "quest:letter", "item:stone"))
     assert _prerequisites(graph, "quest:ring") == {("quest:letter", None, "Offering Stone")}
     assert _prerequisites(graph, "quest:next") == {("quest:letter", None, None)}

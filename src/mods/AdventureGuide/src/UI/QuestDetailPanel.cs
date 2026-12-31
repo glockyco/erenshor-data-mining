@@ -998,8 +998,10 @@ public sealed class QuestDetailPanel
                 // An alternative stays, or the others would look required.
                 if (prereq.Alternative == null && _stepTreeQuestKeys.Contains(prereq.QuestKey))
                     continue;
-                string label =
-                    prereq.Item != null ? $"{prereq.QuestName} ({prereq.Item})" : prereq.QuestName;
+                string label = PrerequisitePolicy.Label(
+                    prereq,
+                    _prerequisites.Count == 0 ? null : _prerequisites[^1].Prerequisite
+                );
                 _prerequisites.Add(
                     (prereq, $"{label}##prereq_{prereq.Alternative}_{prereq.QuestKey}")
                 );

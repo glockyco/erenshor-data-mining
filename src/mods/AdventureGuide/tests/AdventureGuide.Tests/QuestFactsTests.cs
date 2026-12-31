@@ -1,5 +1,6 @@
 using AdventureGuide.Config;
 using AdventureGuide.Data;
+using AdventureGuide.Navigation;
 using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
@@ -83,6 +84,17 @@ public sealed class QuestFactsTests
     }
 
     [Fact]
+    public void A_quest_that_opens_the_way_to_an_item_is_named()
+    {
+        var quest = Quest("quest:mathersdemise3");
+        string? Blocking() =>
+            PrerequisitePolicy
+                .Blocking(quest.Prerequisites!, key => key != "quest:jawsseen")
+                ?.Label;
+        Assert.Equal("Requires She Sees You", Blocking());
+    }
+
+    [Fact]
     public void Aragath_names_either_way_and_never_requires_one()
     {
         var prerequisites = Quest("quest:aragath").Prerequisites!;
@@ -100,7 +112,42 @@ public sealed class QuestFactsTests
     }
 
     [Fact]
-    public void Blocking_joins_the_next_quest_of_each_alternative()
+    public void The_list_joins_quests_that_are_needed_together()
+    {
+        var entries = Quest("quest:breadedislandfinmade").Prerequisites!;
+        Assert.Equal("Claiming the Reliquary", PrerequisitePolicy.Label(entries[0], null));
+        Assert.Equal(
+            "and " + entries[1].QuestName,
+            PrerequisitePolicy.Label(entries[1], entries[0])
+        );
+        Assert.Equal(entries[2].QuestName, PrerequisitePolicy.Label(entries[2], entries[1]));
+    }
+
+    [Theory]
+    [InlineData(12, 4)]
+    [InlineData(0, 3)]
+    public void Saved_navigation_resumes_at_the_current_step_after_a_guide_update(
+        int savedGuide,
+        int expected
+    ) =>
+        Assert.Equal(
+            expected,
+            NavigationPolicy.SavedStepOrder(4, savedGuide, 12, new QuestStep { Order = 3 })
+        );
+
+    [Fact]
+    public void An_accepted_quest_without_an_ending_has_no_current_step()
+    {
+        var game = new Snapshot();
+        var quest = Quest("quest:goodsoil");
+
+        Assert.NotNull(StepProgress.GetCurrentStep(quest, State(game), Guide));
+        game.Active.Add(quest.DBName);
+        Assert.Null(StepProgress.GetCurrentStep(quest, State(game), Guide));
+    }
+
+    [Fact]
+    public void Blocking_names_the_alternative_with_the_fewest_quests_left()
     {
         Prerequisite Entry(string name, int? alternative = null) =>
             new()
@@ -122,6 +169,17 @@ public sealed class QuestFactsTests
             "Requires Hall",
             PrerequisitePolicy.Blocking(prerequisites, done.Contains)?.Label
         );
+        prerequisites = [Entry("A", 1), Entry("B", 1), Entry("C", 2)];
+        Assert.Equal(
+            ("Requires C", "C"),
+            PrerequisitePolicy.Blocking(prerequisites, done.Contains)
+        );
+        prerequisites = [Entry("A", 1), Entry("B", 1), Entry("C", 2), Entry("D", 2)];
+        Assert.Equal(
+            "Requires A and B or C and D",
+            PrerequisitePolicy.Blocking(prerequisites, done.Contains)?.Label
+        );
+        prerequisites = [Entry("Hall"), Entry("Rune A", 1), Entry("Rune B", 2), Entry("Ring", 2)];
         done.UnionWith(["Hall", "Rune B"]);
         Assert.Equal(
             "Requires Rune A or Ring",

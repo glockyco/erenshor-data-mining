@@ -229,7 +229,7 @@ internal static class TrackerSorter
     /// </summary>
     public static string? GetStepZoneName(QuestEntry quest, QuestStateTracker state, GuideData data)
     {
-        var raw = GetCurrentStep(quest, state, data);
+        var raw = StepProgress.GetCurrentStep(quest, state, data);
         if (raw == null)
             return null;
         var (step, resolvedQuest) = StepProgress.ResolveActiveStep(raw, quest, state, data);
@@ -266,7 +266,7 @@ internal static class TrackerSorter
         string currentScene
     )
     {
-        var raw = GetCurrentStep(quest, state, data);
+        var raw = StepProgress.GetCurrentStep(quest, state, data);
         if (raw == null)
             return false;
         var (step, resolvedQuest) = StepProgress.ResolveActiveStep(raw, quest, state, data);
@@ -304,7 +304,7 @@ internal static class TrackerSorter
         Vector3 playerPos
     )
     {
-        var raw = GetCurrentStep(quest, state, data);
+        var raw = StepProgress.GetCurrentStep(quest, state, data);
         if (raw == null)
             return SourceDistance.None;
 
@@ -469,19 +469,5 @@ internal static class TrackerSorter
                 best = d;
         }
         return new SourceDistance(best);
-    }
-
-    // ── Helpers ──────────────────────────────────────────────────────
-
-    private static QuestStep? GetCurrentStep(
-        QuestEntry quest,
-        QuestStateTracker state,
-        GuideData data
-    )
-    {
-        if (quest.Steps == null || quest.Steps.Count == 0)
-            return null;
-        int idx = StepProgress.GetCurrentStepIndex(quest, state, data);
-        return idx >= 0 && idx < quest.Steps.Count ? quest.Steps[idx] : null;
     }
 }

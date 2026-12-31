@@ -858,16 +858,11 @@ public sealed class TrackerWindow
         QuestEntry quest
     )
     {
-        if (quest.Steps == null || quest.Steps.Count == 0)
-            return (null, null, quest);
-        // The steps of a quest without an ending only start it.
-        if (quest.CannotComplete && _state.IsActionable(quest))
-            return (null, null, quest);
-        var originStep = _nav.OriginQuest?.DBName == quest.DBName ? _nav.OriginStep : null;
-        int idx = originStep == null ? StepProgress.GetCurrentStepIndex(quest, _state, _data) : -1;
-        var raw = originStep ?? (idx >= 0 && idx < quest.Steps.Count ? quest.Steps[idx] : null);
+        var raw = StepProgress.GetCurrentStep(quest, _state, _data);
         if (raw == null)
             return (null, null, quest);
+        if (_nav.OriginQuest?.DBName == quest.DBName)
+            raw = _nav.OriginStep ?? raw;
         var (resolved, resolvedQuest) = StepProgress.ResolveActiveStep(raw, quest, _state, _data);
         return (raw, resolved, resolvedQuest ?? quest);
     }

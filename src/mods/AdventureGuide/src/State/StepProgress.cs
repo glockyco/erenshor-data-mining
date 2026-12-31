@@ -11,6 +11,17 @@ namespace AdventureGuide.State;
 /// </summary>
 public static class StepProgress
 {
+    /// <summary>The step to do now, or null when none is left.</summary>
+    public static QuestStep? GetCurrentStep(
+        QuestEntry quest,
+        QuestStateTracker state,
+        GuideData data
+    )
+    {
+        int index = GetCurrentStepIndex(quest, state, data);
+        return quest.Steps != null && index < quest.Steps.Count ? quest.Steps[index] : null;
+    }
+
     /// <summary>
     /// Returns the index of the first incomplete step, or Steps.Count if all
     /// verifiable steps are done. Conservative: only advances past steps we
@@ -38,6 +49,9 @@ public static class StepProgress
 
         var steps = quest.Steps;
         bool actionable = state.IsActionable(quest);
+        // The steps of a quest without an ending only start it.
+        if (quest.CannotComplete && actionable)
+            return steps.Count;
 
         // Acquisition step is only auto-completed for active quests —
         // the player has already done it. For available quests, verify

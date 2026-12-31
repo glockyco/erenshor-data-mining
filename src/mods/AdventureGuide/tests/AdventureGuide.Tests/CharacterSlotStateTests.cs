@@ -29,7 +29,7 @@ public sealed class CharacterSlotStateTests
             .ToArray();
         Assert.Equal(declared, CharacterSlotState.All);
         Assert.Equal(
-            new[] { "Owner", "TrackedQuests", "NavQuest", "NavStep" },
+            new[] { "Owner", "TrackedQuests", "NavQuest", "NavStep", "NavGuide" },
             CharacterSlotState.All.Select(key => key.Name)
         );
         Assert.Equal(

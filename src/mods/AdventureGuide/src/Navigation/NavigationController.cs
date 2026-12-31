@@ -231,6 +231,7 @@ public sealed class NavigationController
     // ── Per-character config persistence ──────────────────────────
     private IConfigValue<string>? _navQuestEntry;
     private IConfigValue<int>? _navStepEntry;
+    private IConfigValue<int>? _navGuideEntry;
     private int _boundSlotIndex = -1;
 
     /// <summary>Throttle for multi-source closest-spawn resolution.</summary>
@@ -360,10 +361,7 @@ public sealed class NavigationController
             )
                 return acquisition;
         }
-        if (quest.Steps == null || quest.Steps.Count == 0)
-            return null;
-        int index = StepProgress.GetCurrentStepIndex(quest, _state, _data);
-        return index >= 0 && index < quest.Steps.Count ? quest.Steps[index] : null;
+        return StepProgress.GetCurrentStep(quest, _state, _data);
     }
 
     /// <summary>
@@ -810,6 +808,7 @@ public sealed class NavigationController
         _originStepOrder = 0;
         _navQuestEntry = null;
         _navStepEntry = null;
+        _navGuideEntry = null;
         _boundSlotIndex = -1;
     }
 
@@ -845,7 +844,15 @@ public sealed class NavigationController
         _boundSlotIndex = slot.index;
         _navQuestEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavQuest);
         _navStepEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavStep);
-        TryNavigateToSaved(_navQuestEntry.Value, _navStepEntry.Value, currentScene);
+        _navGuideEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavGuide);
+        var quest = _data.GetByDBName(_navQuestEntry.Value);
+        int order = NavigationPolicy.SavedStepOrder(
+            _navStepEntry.Value,
+            _navGuideEntry.Value,
+            GuideData.SchemaVersion,
+            quest == null ? null : StepProgress.GetCurrentStep(quest, _state, _data)
+        );
+        TryNavigateToSaved(_navQuestEntry.Value, order, currentScene);
     }
 
     /// <summary>
@@ -881,6 +888,7 @@ public sealed class NavigationController
         var (questKey, stepOrder) = _treasureHunt.Saved(_originQuestKey, _originStepOrder);
         _navQuestEntry.Value = questKey;
         _navStepEntry!.Value = stepOrder;
+        _navGuideEntry!.Value = GuideData.SchemaVersion;
     }
 
     /// <summary>

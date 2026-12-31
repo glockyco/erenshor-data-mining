@@ -21,8 +21,9 @@ internal static class PrerequisitePolicy
     }
 
     /// <summary>
-    /// "Requires X" for the first missing quest, or null. A quest that is
-    /// needed only for its item is left out, because the steps show the item.
+    /// "Requires X" for the first missing quest, or null. Of several
+    /// alternatives it names the one with the fewest quests left. A quest that
+    /// is needed only for its item is left out, because the steps show the item.
     /// </summary>
     internal static (string Label, string QuestKey)? Blocking(
         IReadOnlyList<Prerequisite> prerequisites,
@@ -35,27 +36,48 @@ internal static class PrerequisitePolicy
         if (AlternativeMet(prerequisites, isCompleted))
             return null;
 
-        // Each alternative contributes the quest that the player would do next.
+        // The alternatives with the fewest quests left, each as one phrase.
         var names = new List<string>();
-        string? first = null;
-        int? named = null;
-        foreach (var entry in prerequisites)
+        string? key = null;
+        int fewest = int.MaxValue;
+        for (int i = 0; i < prerequisites.Count; )
         {
-            if (
-                entry.Alternative == null
-                || entry.Alternative == named
-                || isCompleted(entry.QuestKey)
-            )
+            int? alternative = prerequisites[i].Alternative;
+            string? next = null;
+            string label = "";
+            int missing = 0;
+            for (; i < prerequisites.Count && prerequisites[i].Alternative == alternative; i++)
+            {
+                var entry = prerequisites[i];
+                if (alternative == null || isCompleted(entry.QuestKey))
+                    continue;
+                missing++;
+                if (entry.Item != null)
+                    continue;
+                label = next == null ? entry.QuestName : label + " and " + entry.QuestName;
+                next ??= entry.QuestKey;
+            }
+            if (alternative == null)
                 continue;
-            if (entry.Item != null)
+            // The steps already lead through an alternative that needs only items.
+            if (next == null)
                 return null;
-            named = entry.Alternative;
-            first ??= entry.QuestKey;
-            if (!names.Contains(entry.QuestName))
-                names.Add(entry.QuestName);
+            if (missing < fewest)
+            {
+                names.Clear();
+                key = next;
+                fewest = missing;
+            }
+            if (missing == fewest && !names.Contains(label))
+                names.Add(label);
         }
-        return ("Requires " + string.Join(" or ", names), first!);
+        return ("Requires " + string.Join(" or ", names), key!);
     }
+
+    /// <summary>One line of the list. The quests of one alternative are joined by "and".</summary>
+    internal static string Label(Prerequisite entry, Prerequisite? previous) =>
+        (entry.Alternative != null && entry.Alternative == previous?.Alternative ? "and " : "")
+        + (entry.Item != null ? $"{entry.QuestName} ({entry.Item})" : entry.QuestName);
 
     private static bool AlternativeMet(
         IReadOnlyList<Prerequisite> prerequisites,

@@ -98,6 +98,17 @@ class QuestRepository(BaseRepository[Quest]):
             conditions.setdefault(str(row["route_key"]), []).append(dict(row))
         return conditions
 
+    def get_variant_items(self) -> list[tuple[str, str, str]]:
+        """The resource, quest and item of each quest resource with a reward item, paid or not."""
+        return [
+            (str(row["resource_name"]), str(row["quest_stable_key"]), str(row["item_on_complete_stable_key"]))
+            for row in self._execute_raw(
+                "SELECT resource_name, quest_stable_key, item_on_complete_stable_key FROM quest_variants"
+                " WHERE item_on_complete_stable_key IS NOT NULL ORDER BY resource_name",
+                (),
+            )
+        ]
+
     def get_quest_panel_rows(self) -> dict[str, list[dict[str, object]]]:
         """Present canonical quest routes and their item grants as wiki panel rows."""
         try:

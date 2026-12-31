@@ -102,6 +102,20 @@ def test_a_talk_that_hands_over_an_item_finishes_nothing_while_the_player_carrie
     assert {"kind": "item_not_held", "ref": item} in group
 
 
+def test_a_prerequisite_names_an_item_only_if_its_quest_hands_it_out(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]]
+) -> None:
+    named = [
+        (quest["display_name"], entry["quest_name"], entry["item"], quests[entry["quest_key"]].get("rewards", {}))
+        for quest in guide["quests"]
+        for entry in quest.get("prerequisites") or []
+        if "item" in entry
+    ]
+
+    assert named
+    assert [entry[:3] for entry in named if entry[2] != entry[3].get("item_name")] == []
+
+
 def test_quests_without_an_ending_say_so_and_promise_nothing(quests: dict[str, dict[str, Any]]) -> None:
     entry = quests["quest:inteltokilkay3"]
     assert entry["cannot_complete"] is True

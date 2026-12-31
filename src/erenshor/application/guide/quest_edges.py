@@ -7,7 +7,7 @@ neither of them itself.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
@@ -52,12 +52,17 @@ class QuestFacts:
     routes: list[dict[str, Any]]
     conditions: dict[str, list[dict[str, Any]]]
     progression: ProgressionRepository
+    # The resource, quest and item of each quest resource with a reward item.
+    variant_items: list[tuple[str, str, str]] = field(default_factory=list)
 
     @classmethod
     def read(cls, database: DatabaseConnection) -> QuestFacts:
         repository = QuestRepository(database)
         return cls(
-            repository.get_quest_routes(), repository.get_quest_route_conditions(), ProgressionRepository(database)
+            repository.get_quest_routes(),
+            repository.get_quest_route_conditions(),
+            ProgressionRepository(database),
+            repository.get_variant_items(),
         )
 
     @cached_property
@@ -69,6 +74,13 @@ class QuestFacts:
     def rewarded_variants(self) -> frozenset[str]:
         """Resources whose experience, gold and item the game pays, which only a trade does."""
         return frozenset(route["variant_resource_name"] for route in self.routes if route["grants_resource_rewards"])
+
+    @cached_property
+    def rewarded_items(self) -> frozenset[tuple[str, str]]:
+        """Each quest with an item that it really hands out."""
+        return frozenset(
+            (quest, item) for resource, quest, item in self.variant_items if resource in self.rewarded_variants
+        )
 
     @cached_property
     def finished(self) -> frozenset[tuple[str, str | None]]:
@@ -292,7 +304,7 @@ def _add_prerequisite_edges(graph: EntityGraph, facts: QuestFacts) -> None:
 
 
 def _reward_items(graph: EntityGraph, facts: QuestFacts, quest: str) -> dict[str, str]:
-    """The items of each earlier quest that is needed for nothing but its items."""
+    """The items of each earlier quest that is needed for nothing but the items it hands out."""
     entries = facts.progression.requires(quest)
     through_areas = {other for entry in entries if not _is_quest(entry.stable_key) for other in facts.stands_for(entry)}
     return {
@@ -300,7 +312,10 @@ def _reward_items(graph: EntityGraph, facts: QuestFacts, quest: str) -> dict[str
         for entry in entries
         if _is_quest(entry.stable_key)
         and entry.stable_key not in through_areas
-        and all(link.relation in _ITEM_RELATIONS for link in entry.links)
+        and all(
+            link.relation in _ITEM_RELATIONS and (entry.stable_key, link.via_stable_key) in facts.rewarded_items
+            for link in entry.links
+        )
     }
 
 
