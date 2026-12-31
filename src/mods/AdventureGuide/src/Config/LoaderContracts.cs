@@ -13,10 +13,13 @@ public interface IModLogger
 /// <summary>A typed, persisted configuration value independent of the host loader.</summary>
 public interface IConfigValue<T> : IDisposable
 {
+    /// <summary>
+    /// Setting it saves the file. When that throws, the value counts anyway, but
+    /// nobody is told of the change.
+    /// </summary>
     T Value { get; set; }
     string Key { get; }
     event EventHandler? SettingChanged;
-    void SetSerializedValue(string value);
 }
 
 /// <summary>Configuration binding operations supplied by a native loader adapter.</summary>

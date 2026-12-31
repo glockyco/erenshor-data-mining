@@ -1,4 +1,3 @@
-using System.Globalization;
 using AdventureGuide.Config;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -108,8 +107,6 @@ internal sealed class BepInExConfigValue<T> : IConfigValue<T>
 
     public event EventHandler? SettingChanged;
 
-    public void SetSerializedValue(string value) => Value = Deserialize(value);
-
     public void Dispose()
     {
         if (_disposed)
@@ -123,12 +120,5 @@ internal sealed class BepInExConfigValue<T> : IConfigValue<T>
     {
         if (!_disposed)
             SettingChanged?.Invoke(this, args);
-    }
-
-    private static T Deserialize(string value)
-    {
-        if (typeof(T).IsEnum)
-            return (T)Enum.Parse(typeof(T), value);
-        return (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
     }
 }

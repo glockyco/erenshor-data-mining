@@ -48,7 +48,8 @@ public class FilterState
             {
                 _filterMode = value;
                 Version++;
-                _config?.FilterMode.SetSerializedValue(value.ToString());
+                if (_config != null)
+                    _config.FilterMode.Value = value;
             }
         }
     }
@@ -76,7 +77,8 @@ public class FilterState
             {
                 _zoneFilter = value;
                 Version++;
-                _config?.ZoneFilter.SetSerializedValue(value ?? "");
+                if (_config != null)
+                    _config.ZoneFilter.Value = value ?? "";
             }
         }
     }
@@ -90,7 +92,8 @@ public class FilterState
             {
                 _sortMode = value;
                 Version++;
-                _config?.SortMode.SetSerializedValue(value.ToString());
+                if (_config != null)
+                    _config.SortMode.Value = value;
             }
         }
     }

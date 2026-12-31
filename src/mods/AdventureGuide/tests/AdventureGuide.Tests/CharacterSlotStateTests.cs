@@ -219,8 +219,6 @@ public sealed class CharacterSlotStateTests
         }
         public event EventHandler? SettingChanged;
 
-        public void SetSerializedValue(string value) => throw new NotSupportedException();
-
         public void Dispose() { }
     }
 }

@@ -27,6 +27,10 @@
             Include="../../src/Adapters/BepInExConfigBackend.cs"
             Link="Adapters/BepInExConfigBackend.cs"
         />
+        <Compile
+            Include="../../src/Adapters/LunarisConfigBackend.cs"
+            Link="Adapters/LunarisConfigBackend.cs"
+        />
         <Compile Include="../../src/Config/SavedConfigValue.cs" Link="Config/SavedConfigValue.cs" />
         <Compile
             Include="../../src/Config/CharacterSlotState.cs"

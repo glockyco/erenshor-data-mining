@@ -116,18 +116,26 @@ internal sealed class LunarisConfigValue<T> : IConfigValue<T>
         {
             if (EqualityComparer<T>.Default.Equals(_value, value))
                 return;
-            if (StoredByName)
-                _config.Write(_key, value!.ToString());
-            else
-                _config.Write(_key, value);
+            try
+            {
+                if (StoredByName)
+                    _config.Write(_key, value!.ToString());
+                else
+                    _config.Write(_key, value);
+            }
+            catch (Exception error) when (ConfigWriteFailure.IsExpected(error))
+            {
+                // Lunaris holds the value before it saves the file, but tells
+                // nobody about it when that fails.
+                _value = value;
+                throw;
+            }
         }
     }
 
     public string Key => _key;
 
     public event EventHandler? SettingChanged;
-
-    public void SetSerializedValue(string value) => Value = Deserialize(value);
 
     public void Dispose()
     {
@@ -151,13 +159,6 @@ internal sealed class LunarisConfigValue<T> : IConfigValue<T>
         if (string.IsNullOrEmpty(name) || !Enum.IsDefined(typeof(T), name))
             return defaultValue;
         return (T)Enum.Parse(typeof(T), name);
-    }
-
-    private static T Deserialize(string value)
-    {
-        if (typeof(T).IsEnum)
-            return (T)Enum.Parse(typeof(T), value);
-        return (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
     }
 
     private static T ConvertValue(object value)

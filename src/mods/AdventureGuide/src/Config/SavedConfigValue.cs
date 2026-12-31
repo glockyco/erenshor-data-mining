@@ -44,8 +44,6 @@ internal static class ConfigWriteFailure
 internal sealed class SavedConfigValue<T> : IConfigValue<T>
 {
     private readonly IConfigValue<T> _entry;
-    private T _unsaved = default!;
-    private bool _hasUnsaved;
 
     internal SavedConfigValue(IConfigValue<T> entry)
     {
@@ -55,19 +53,15 @@ internal sealed class SavedConfigValue<T> : IConfigValue<T>
 
     public T Value
     {
-        get => _hasUnsaved ? _unsaved : _entry.Value;
+        get => _entry.Value;
         set
         {
             try
             {
-                _hasUnsaved = false;
                 _entry.Value = value;
             }
             catch (Exception error) when (ConfigWriteFailure.IsExpected(error))
             {
-                // The loader stops before it tells anyone about the new value.
-                _unsaved = value;
-                _hasUnsaved = true;
                 ConfigWriteFailure.Report(error);
                 SettingChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -78,8 +72,6 @@ internal sealed class SavedConfigValue<T> : IConfigValue<T>
 
     public event EventHandler? SettingChanged;
 
-    public void SetSerializedValue(string value) => _entry.SetSerializedValue(value);
-
     public void Dispose()
     {
         _entry.SettingChanged -= OnEntryChanged;
@@ -87,9 +79,6 @@ internal sealed class SavedConfigValue<T> : IConfigValue<T>
         _entry.Dispose();
     }
 
-    private void OnEntryChanged(object? sender, EventArgs args)
-    {
-        _hasUnsaved = false;
+    private void OnEntryChanged(object? sender, EventArgs args) =>
         SettingChanged?.Invoke(this, args);
-    }
 }

@@ -1,5 +1,6 @@
 using AdventureGuide.Config;
 using AdventureGuide.UI;
+using Lunaris.Config;
 using UnityEngine;
 
 namespace AdventureGuide.Tests;
@@ -359,6 +360,57 @@ public sealed class GuideConfigTests
     }
 
     [Fact]
+    public void Lunaris_tells_of_every_change_when_nothing_can_be_saved()
+    {
+        var file = new ReadOnlyLunarisConfig();
+        AdventureGuideLog.Current = new CountingLogger();
+        try
+        {
+            using var config = new GuideConfig(new LunarisConfigBackend(file));
+            bool shown = config.ShowGroundPath.Value;
+            config.ShowGroundPath.SettingChanged += (_, _) => shown = config.ShowGroundPath.Value;
+            for (int press = 1; press <= 4; press++)
+            {
+                config.ShowGroundPath.Value = !config.ShowGroundPath.Value;
+                Assert.Equal(press % 2 == 1, shown);
+                Assert.Equal(shown, file.Values["Navigation.ShowGroundPath"]);
+            }
+            config.FilterMode.Value = QuestFilterMode.All;
+            Assert.Equal(QuestFilterMode.All, config.FilterMode.Value);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    /// <summary>Like Lunaris: Write holds the value, saves the file and then tells of the change.</summary>
+    private sealed class ReadOnlyLunarisConfig : IConfig
+    {
+        public Dictionary<string, object> Values { get; } = new();
+
+        public T Read<T>(string key, T defaultValue) =>
+            Values.TryGetValue(key, out var value) ? (T)value : defaultValue;
+
+        public void Write<T>(string key, T value)
+        {
+            Values[key] = value!;
+            Save();
+        }
+
+        public void Save() => throw new UnauthorizedAccessException("read-only");
+
+        public void SetDesc(string key, string description) { }
+
+        public void SetRange(string key, float min, float max) { }
+
+        public void SetSection(string key, string section) { }
+
+        public void OnChanged(string key, Action<object> callback) { }
+    }
+
+    [Fact]
     public void BepInEx_writes_new_settings_once_the_guide_has_started()
     {
         var folder = Directory.CreateTempSubdirectory();
@@ -544,9 +596,9 @@ public sealed class GuideConfigTests
             get => _value;
             set
             {
+                _value = value;
                 if (_backend.WriteError != null)
                     throw _backend.WriteError;
-                _value = value;
                 SettingChanged?.Invoke(this, EventArgs.Empty);
             }
         }
@@ -554,8 +606,6 @@ public sealed class GuideConfigTests
         public string Key { get; }
         public int DisposeCount { get; private set; }
         public event EventHandler? SettingChanged;
-
-        public void SetSerializedValue(string value) { }
 
         public void Dispose() => DisposeCount++;
     }
