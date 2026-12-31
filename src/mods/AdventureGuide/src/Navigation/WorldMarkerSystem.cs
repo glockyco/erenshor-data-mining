@@ -847,43 +847,15 @@ public sealed class WorldMarkerSystem
 
     private string FormatLootContainerText(LootScanner.LootContainer container)
     {
-        // Show progress for each matching item: "Loot: 0/1 Dragon Scale"
-        // If multiple items match, show first with count hint.
+        // "Loot: 0/1 Dragon Scale", with a count of further matching items.
         string? firstLine = null;
-        int count = 0;
         foreach (var itemName in container.MatchingItems)
         {
-            count++;
-            if (firstLine == null)
-            {
-                int have = 0;
-                // Find the required quantity from active quests
-                int need = 1;
-                foreach (var quest in _data.All)
-                {
-                    if (!_state.IsActionable(quest))
-                        continue;
-                    var missing = StepProgress.MissingRequirements(quest, _state.CountItemDelegate);
-                    while (missing.MoveNext())
-                    {
-                        var ri = missing.Current;
-                        if (
-                            string.Equals(
-                                ri.ItemName,
-                                itemName,
-                                System.StringComparison.OrdinalIgnoreCase
-                            )
-                        )
-                        {
-                            have = missing.Have;
-                            need = ri.Quantity;
-                            break;
-                        }
-                    }
-                }
-                firstLine = $"Loot: {have}/{need} {itemName}";
-            }
+            var (have, need) = _lootScanner.ProgressOf(itemName);
+            firstLine = $"Loot: {have}/{need} {itemName}";
+            break;
         }
+        int count = container.MatchingItems.Count;
         if (count > 1)
             firstLine += $" (+{count - 1} more)";
         return firstLine ?? container.DisplayName;

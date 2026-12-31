@@ -68,6 +68,7 @@
             Include="../../src/Data/ZoneLineDestinationContext.cs"
             Link="Data/ZoneLineDestinationContext.cs"
         />
+        <Compile Include="../../src/State/LootNeeds.cs" Link="State/LootNeeds.cs" />
         <Compile
             Include="../../src/State/EncounterProjection.cs"
             Link="State/EncounterProjection.cs"

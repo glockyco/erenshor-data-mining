@@ -284,8 +284,13 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
         var currentZone = _state?.CurrentZone ?? "";
         _state?.Update();
-        if (_data != null && _state != null)
-            _lootScanner?.Update(_data, _state);
+        if (_data != null && _state != null && _trackerState != null)
+            _lootScanner?.Update(
+                _data,
+                _state,
+                _nav?.OriginQuest?.DBName,
+                _trackerState.TrackedQuests
+            );
         _nav?.Update(currentZone);
         _groundPath?.Update(currentZone);
         _markers?.Update(currentZone);
