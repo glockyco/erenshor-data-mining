@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Sprint.Config;
+using Sprint.UI;
 using UnityEngine;
 
 namespace Sprint.Core;
@@ -19,6 +20,7 @@ internal static class SprintRuntime
     private static SprintInputState _inputState;
     private static float _multiplier = DefaultMultiplier;
     private static bool _started;
+    private static readonly SprintIcon Icon = new();
 
     /// <summary>
     /// Starts the shared lifecycle once. A repeated start is ignored and returns
@@ -52,6 +54,7 @@ internal static class SprintRuntime
             if (player != null)
                 _playerStats = player.GetComponent<Stats>();
             _inputState = SprintInputPolicy.Deactivate(_inputState);
+            Icon.Hide();
             return;
         }
 
@@ -64,6 +67,12 @@ internal static class SprintRuntime
         );
 
         Apply(_playerStats, _inputState.Active);
+
+        // The sprint key can be part of what the player types into the chat.
+        if (_inputState.Active && !GameData.PlayerTyping)
+            Icon.Show(_playerStats, _multiplier);
+        else
+            Icon.Hide();
     }
 
     /// <summary>
@@ -95,6 +104,7 @@ internal static class SprintRuntime
         if (_playerStats != null)
             Apply(_playerStats, false);
 
+        Icon.Remove();
         _harmony?.UnpatchSelf();
         _harmony = null;
         Reset();

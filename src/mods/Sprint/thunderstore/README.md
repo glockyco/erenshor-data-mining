@@ -12,6 +12,8 @@ This is the BepInEx build. If you run Lunaris, download the Lunaris file from [o
 
 Hold your sprint key to increase your character's run speed. Sprint affects only your character and adds no stamina cost or cooldown. `General.Enabled` is on by default. Turn it off to disable sprint without removing the mod.
 
+While you sprint, an icon appears next to your buffs. Point at it to see how much faster you are. The icon is only a display, so it isn't saved with your character and doesn't take a buff slot.
+
 `Settings.SprintMultiplier` sets the speed increase. Its default is 1.5, which makes you run 50% faster. It applies after movement buffs and debuffs, so Flight of Foot increases the speed you sprint from and a snare reduces it.
 
 ## Hold or toggle sprint

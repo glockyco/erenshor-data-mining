@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.1231.1
+
+- While you sprint, an icon appears next to your buffs. Point at it to see how much faster you are.
+
 ## 2026.1231.0
 
 - The BepInEx and Lunaris versions now have the same version number. The new Lunaris files are on erenshor.compendiums.org/mod, because the Erenshor Vault is closing.
