@@ -8,6 +8,8 @@ from pathlib import Path
 from string import ascii_uppercase
 from tempfile import TemporaryDirectory
 
+from floor_plan import draw
+
 ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / "src/maps"
 # Left, top, right, bottom in the interactive map's north-up projection.
@@ -755,6 +757,14 @@ def filename(scene: str) -> str:
 def terrain(scene: str, output: Path, *, bounds: tuple[int, int, int, int] | None = None) -> None:
     from PIL import Image
 
+    if scene in FLOOR_PLANS:
+        mesh, arrival = FLOOR_PLANS[scene]
+        db = sqlite3.connect(f"file:{ROOT}/variants/main/erenshor-main.sqlite?mode=ro", uri=True)
+        try:
+            draw(mesh, arrival, output, rotation(db, scene), bounds or BOUNDS[scene])
+        finally:
+            db.close()
+        return
     cfg = json.loads((MAPS / "src/lib/data/zone-capture-config.json").read_text())[scene]
     size = cfg["tileSize"]
     zoom = min(cfg["maxZoom"], 1)
@@ -813,6 +823,15 @@ def location(db: sqlite3.Connection, scene: str, key: str) -> tuple[float, float
 # Recheck accessibility after updates. No crop is grounds for excluding a road.
 UNVERIFIED = {"zoneline:brake:hidden:366.60:-380.00:782.40"}
 
+# These triggers lie below the floor and catch players who fall. They aren't on the map.
+FALLS = {
+    "zoneline:stowawayportal:stowaway:-76.19:-53.80:-48.60",
+    "zoneline:planeofsoluna:soluna:260.00:254.00:951.00",
+}
+# The map tiles of these buildings show a roof, so the ground is drawn from the
+# walking mesh. Each needs its mesh and the point where players arrive.
+FLOOR_PLANS = {"PlaneOfSoluna": ("NavMesh_1.asset", (601.0, 318.0, 998.0))}
+
 
 def check_exits(db: sqlite3.Connection, scene: str, exits: list[tuple[str, str, str, str]]) -> None:
     """Compare every trigger, including separate doors into the same zone, before cropping."""
@@ -824,7 +843,7 @@ def check_exits(db: sqlite3.Connection, scene: str, exits: list[tuple[str, str, 
                WHERE c.scene=? AND c.is_usable=1""",
             (scene,),
         )
-        if key not in UNVERIFIED
+        if key not in UNVERIFIED | FALLS
     }
     for _, key, target, _ in exits:
         if expected.pop(key, None) != target:
