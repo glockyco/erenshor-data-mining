@@ -20,18 +20,18 @@ __NOTOC__
 <h3 id="Before">Before you go</h3>
 <p>The beetles in the tunnels are level 11 to 17. The guards and prisoners in the castle are level 16 to 20, and their hounds are level 14. Everything is aggressive.</p>
 <p>The entrance is at the dig site outside the main gate of Port Azure. The nearest [[Death#Wishing wells|wishing well]] is at the market in the city.</p>
-{{Said|1=Lost Cellar is good, bring Elemental Resist though.|2=[[Simulated Players|SimPlayers]] in guild chat}}
+{{Said|1=Buried men alive, including supposed prisoners.|2=[[Foreman Hauck]]}}
 </div>
 </div>
 <h2 id="Spark_Royal">The beetle tunnels</h2>
 {{Lead|image=Erenshor Undercity - Spark Royal.jpg|alt=A blue beetle in a rock tunnel|text=
-Beetles have dug through the rock around the cellar. The northern side tunnel leads to [[Spark Royal]] and two [[Spark Soldier|Spark Soldiers]]. All three deal damage to everyone around them.}}
+Beetles have dug through the rock around the cellar. The northern side tunnel leads to [[Spark Royal]] and two [[Spark Soldier|Spark Soldiers]].}}
 <h2 id="Spark_Queen">The queen's hill</h2>
 {{Lead|image=Erenshor Undercity - Spark Queen.jpg|alt=A beetle with pink wings on a mound|text=
-Two tunnels lead to the castle. The northern one goes over the hill of the [[Spark Queen]]. The southern one is guarded by [[Rotting Royal Hound|hounds]] and leads straight to the prison. The queen deals up to 300 elemental damage every 2 seconds to everyone close to her, so bring [[Stats#Other Stats|elemental resistance]] or fight her from range. Pull the soldiers around her first.}}
+Two tunnels lead to the castle. The northern one goes over the hill of the [[Spark Queen]]. The southern one is guarded by [[Rotting Royal Hound|hounds]] and leads straight to the prison.}}
 <h2 id="Spectral_Torturer">The prison</h2>
 {{Lead|image=Erenshor Undercity - The prison.jpg|alt=The torturer beside a rack in a vaulted hall|text=
-The jail is real, and the ghosts of its guards attack you. The [[Spectral Torturer]] is at his rack with several guards around him, so clear the hall first. The [[Tortured Prisoner|Tortured Prisoners]] attack you too, and some of them drop the [[Intel from the Lost Cellar|proof that Hauck needs]].
+The jail is real, and the ghosts of its guards attack you. The [[Spectral Torturer]] is at his rack with several guards around him. The [[Tortured Prisoner|Tortured Prisoners]] attack you too, and some of them drop the [[Intel from the Lost Cellar|proof that Hauck needs]].
 One of the interrogation notes is about the [[The Agents of The Wisp|Wisp]], a group that wants to restore Sivakaya as the goddess of creation.
 {{Said|1=The demons waving her banner are not her true children|2={{ItemLink|Aged Interrogation Note}}}}}}
 <h2 id="Spectral_Kings_Guard">The upper hall</h2>

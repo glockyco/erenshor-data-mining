@@ -4,8 +4,8 @@ __NOTOC__
 {{Zone overview
 |scene=AzynthiClear
 |alt=A hedge maze and a stone house on a green island
-|summary='''Azynthi's Garden''' is an island in the east of [[Erenshor]] with a hedge maze and a large stone house. [[Azynthi]] made his home here after he came back from the north.
-|context=Now the vampire [[Eldoth Molorai]] and his [[Eldoth Molorai (Faction)|Molorai]] have taken it over. The island also has a dark side, where Azynthi's undead servants still are.
+|summary='''Azynthi's Garden''' is a small island east of the [[Braxonian Desert]]. [[Azynthi]] came back changed from a journey to the north and made his home here, before he stole the power of the goddess [[Sivakaya]].
+|context=Now the vampire [[Eldoth Molorai]] lives in Azynthi's house. He says that he has cleansed the island of Azynthi's presence, but Azynthi's followers are still here, in another realm where the garden belongs to him.
 |quote=Heh... his power flows through this place. Replaced by another but never absent.
 |speaker=[[A Strange Hermit]]
 |map=Island map
@@ -25,12 +25,12 @@ __NOTOC__
 </div>
 <h2 id="Hermit">The way to the hermit</h2>
 {{Lead|image=Erenshor AzynthiClear - The hermit's hut.jpg|alt=The hermit in front of his wooden hut by the sea|text=
-The boat takes you to the southeast of the light side. The Molorai have camps along the road to the west, and nearly everyone on the island attacks you on sight. The [[Molorai Dockmaster]] is a rare spawn in the first camp.
+The boat takes you to the southeast of the island. Eldoth's followers, the [[Eldoth Molorai (Faction)|Molorai]], have camps along the road. The [[Molorai Dockmaster]] is a rare spawn in the first camp.
 
-At the end of the road, [[A Strange Hermit]] has a hut on the west coast. He isn't hostile. In his journal, Eldoth connects the hermit with Azynthi and warns that nobody should say Azynthi's name aloud.
+[[A Strange Hermit]] lives in a hut on the west coast. He calls Eldoth a swine, a demon and a trickster. Eldoth writes in his journal that the hermit has something to do with Azynthi. He warns his people not to say Azynthi's name aloud, because it could undo everything that Eldoth has done here.
 
-If you say the right word to the hermit, he gives you the {{ItemLink|Azynthian Riftstone}}. It takes you and your party to the same spot on the dark side, and back again. Three [[Deadweb Spider|spiders]] are close to the hut on the dark side, so be ready to fight when you use the stone here.
-{{Spoiler|The word|2=
+Azynthi's men had a battle cry. If you say it to the hermit, he thinks that you're one of them. He gives you the {{ItemLink|Azynthian Riftstone}} and asks you to remove "the demon" and restore the garden.
+{{Spoiler|The battle cry|2=
 Say {{Keyword|Umbran}}. It comes from {{ItemLink|Azynthian Scripture 1}}, a rare drop from the Molorai.
 }}
 {{Said|1=There is a reason why his name is uttered only in whispers.|2={{ItemLink|Eldoth's Journal Entry}}}}}}
@@ -40,43 +40,50 @@ Say {{Keyword|Umbran}}. It comes from {{ItemLink|Azynthian Scripture 1}}, a rare
 {{Zone landmarks|Azynthi}}
 </div>
 <div class="zg-places">
-<p>The dark side is the same island at night. Some walls and hedges are different, so there are places on each side that you can only get into from the other one.</p>
+<p>The Riftstone takes you to another realm, where Azynthi's power is still at work. It has the same house, the same maze and the same shores, but the sky is black and red, and there are no Molorai.</p>
+<p>{{ItemLink|Azynthian Scripture 2}} tells how Azynthi's men celebrated a victory at his feet in this garden. The skeletons and ghouls here still use their battle cry and want to fight for him.</p>
+<p>Some places are closed on one side and open on the other. Use the stone where you stand to change sides.</p>
+{{Said|1=We will rekindle our cause!|2=[[Exalted Firebone]]}}
 </div>
 </div>
 <h2 id="Tower">The sealed tower</h2>
 {{Lead|image=Erenshor Azynthi - Apostalo in his tower.jpg|alt=A white-haired Paladin with a sword in a round stone room|text=
-[[Apostalo Ostagla]] is locked in the tower west of the house. He was one of the first [[Paladin|Paladins]] and came to stop Azynthi, who cursed him to stay and took his memories. To visit him, walk into the ruin of the tower on the light side and use the stone.
+[[Apostalo Ostagla]] was one of the first [[Paladin|Paladins]]. He came to stop Azynthi and failed. Azynthi sealed him in this tower. Apostalo had once seen [[Soluna's Celestial Blade]], and Azynthi took nearly all of that memory from him, as if the sword were a threat.
+
+On the light side, the tower west of the house is a ruin. To visit Apostalo, walk in there and use the stone.
 {{Said|1=I cannot leave even if this place crumbles.|2=[[Apostalo Ostagla]]}}}}
 <h2 id="Maze">The hedge maze</h2>
 {{Lead|image=Erenshor Azynthi - The Grounds Keeper.jpg|alt=The Grounds Keeper with his antlers in front of a statue in the torchlight|text=
-[[Botanist|Botanists]] look after the maze south of the house. They root you and poison you. The [[Grounds Keeper]] is in a clearing that you can only reach on this side.
+The hedge maze south of the house still has its gardeners. The [[Botanist|Botanists]] would like to use you as fertilizer. The [[Grounds Keeper]] is in a clearing with a statue. On the light side, hedges close it off.
 {{Said|1=My my... fertilizer!|2=[[Botanist]]}}}}
-<h2 id="Dark_house">The house at night</h2>
+<h2 id="Dark_house">Azynthi's house</h2>
 {{Lead|image=Erenshor Azynthi - The Exalted Firebone.jpg|alt=A skeleton in glowing orange armor|text=
-Skeletons and [[Ghoul|ghouls]] are all over the house. [[Oracle Miress]] and the [[Exalted Firebone]] are on the middle floor, and [[Oracle Tretha]] is on the terrace of the top floor.
+On this side, Azynthi's followers still have his house. The [[Exalted Firebone]] and [[Oracle Miress]] are on the middle floor. [[Oracle Tretha]] is on the terrace at the top, and your visit doesn't surprise her.
 {{Said|1=I've seen this moment.|2=[[Oracle Tretha]]}}}}
 <h2 id="Ashlyn">The graveyard</h2>
-{{Lead|image=Erenshor Azynthi - Vos Ashlyn.jpg|alt=Vos Ashlyn in front of a tomb at night|text=
-[[Vos Ashlyn]] walks around the graveyard at the northern end of the island, among [[Faceless Necromancer|necromancers]] who serve Azynthi. On the light side, a Flicker of Souls is in one of the tombs there.
+{{Lead|image=Erenshor Azynthi - Vos Ashlyn.jpg|alt=Vos Ashlyn in front of a tomb under a dark sky|text=
+The graveyard is at the northern end of the island. [[Vos Ashlyn]] walks between the tombs with [[Faceless Necromancer|necromancers]] who serve Azynthi.
 {{Said|1=For Azynthi!|2=[[Vos Ashlyn]]}}}}
 <h2 id="Flickers">The Flickers of Souls</h2>
 {{Lead|image=Erenshor AzynthiClear - The tomb with a Flicker.jpg|alt=A white tomb with a yellow glow inside, among dead trees by the sea|text=
-Four [[Flicker of Souls|Flickers of Souls]] on the light side protect Eldoth, and each one makes him stronger. Give each a {{ItemLink|Riftsnare Gem}} to destroy it. The Grounds Keeper, the two Oracles and Vos Ashlyn on the dark side each drop one. You can walk to two of the Flickers, one in the tomb in the north and one between the house and the ruined tower.
+Back on the light side, there are four [[Flicker of Souls|Flickers of Souls]]. They are the wards that protect Eldoth, and each makes him stronger. They aren't fully in this world, so you can't hurt them. The hermit wants you to pull them into it and destroy them. For that, you need a {{ItemLink|Riftsnare Gem}} for each. The Grounds Keeper, the two Oracles and Vos Ashlyn have them.
 
-With a full party, they come back after about 28 minutes, even during the fight. So destroy all four shortly before you fight Eldoth.
+One Flicker is in a tomb in the graveyard, and one is between the house and the ruined tower. You can see the other two, but you can't walk to them. Eldoth restores his wards after a while.
 {{Spoiler|How to reach the last two|2=
-One Flicker is in the clearing of the Grounds Keeper, and one is in a walled-up room on the ground floor of the house. Go there on the dark side, where both are open, and use the Riftstone.
+One is in the clearing of the Grounds Keeper, and one is in a closed room on the ground floor of the house. Go there on the dark side, where both are open, and use the Riftstone.
 }}
 {{Said|1=There's a trick to getting to it. You have to think outside the box a bit!|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Eldoth"><span id="House"></span>Eldoth's library</h2>
 {{Lead|image=Erenshor AzynthiClear - Eldoth's library.jpg|alt=A library under the roof with a red carpet, and Eldoth in front of a coffin|text=
-The house is full of Molorai. The [[Molorai Mason]] is on the ground floor, and the [[Molorai Curator]] and the [[Molorai Acquirer]] are on the middle floor. [[Eldoth Molorai|Eldoth]] is in a library on the top floor, behind a [[Keys and locked doors#Bookcase|bookcase]]. The [[Molorai Eldermistress]] on the terrace at the other end of that floor has the key. She only spawns about half of the time, so you may have to kill her [[Respawns#Rare enemies|placeholder]] first.
+Eldoth is centuries old. He chose this island because the veil between the worlds is thin here, and he wants to draw power from the other side. His followers believe that the gods will return to Erenshor through his body. The [[The Children of Sivakaya|Sivakayans]] support him, because he has promised to bring them back to their goddess. In a letter, their [[Sivakayan Emissary|emissary]] asks him to take the power that Azynthi stole.
 
-Eldoth tells his followers that he protects the history of Erenshor. In truth, he wants the power that Azynthi stole from [[Sivakaya]], so that he can become a god.
+The [[Molorai Mason]] is on the ground floor, and the [[Molorai Curator]] and the [[Molorai Acquirer]] are on the middle floor. Eldoth hides in a library on the top floor, where he also keeps a coffin. The way in is behind a [[Keys and locked doors#Bookcase|bookcase]], and the [[Molorai Eldermistress]] on the terrace has the key. She has a [[Respawns#Rare enemies|placeholder]].
 {{Spoiler|What happens after his death|2=
-Shout "Azynthi" while Eldoth is dead, then go to the hermit and say {{Keyword|Azynthi}}. He turns into the [[Acolyte of Azynthi]], a level 45 enemy, and attacks you at once. The Acolyte drops the {{ItemLink|Stolen Memories}} of Apostalo.
+With his last words, Eldoth claims that he is everywhere. Shout "Azynthi" while he is dead. The hermit hears the name and calls you to him. Say {{Keyword|Azynthi}}, and he feels the power come back and turns into the [[Acolyte of Azynthi]], who is level 45 and attacks you. Azynthi himself calls: "Rise, my Children!!"
+
+The Acolyte carries the memories that Azynthi took from Apostalo.
 }}
-{{Said|1=As you ascend to divinity, may you reign as a powerful God.|2={{ItemLink|Sivakayan Diplomacy}}, a letter to Eldoth}}}}
+{{Said|1=The veil between worlds is thin here, granting us power from beyond.|2=[[Eldoth Molorai]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Riftstone]]: Get the stone from the hermit and go to the dark side.
 * [[Recovering the Nighthollow Candle]]: Get the candleholder from Eldoth.

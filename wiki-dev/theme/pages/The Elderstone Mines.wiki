@@ -32,13 +32,13 @@ A few miners sit in a side room near the entrance from Blacksalt Strand, still i
 The deeplings behind the broken wall look like snakes with arms. Their boss, [[A Deepling Orator]], is in the tunnel between the lake and Ravager.}}
 <h2 id="Lake">The lake and the slimes</h2>
 {{Lead|image=Erenshor Elderstone - Gloopa.jpg|alt=A giant green slime with one eye|text=
-Most of the slimes are around the lake and in the cave behind it. The biggest one, [[Gloopa]], is at the end of that cave. Clear the cave before you pull Gloopa, because it splits in two when it dies, and so does each half.}}
+Most of the slimes are around the lake and in the cave behind it. The biggest one, [[Gloopa]], is at the end of that cave.}}
 <h2 id="Ravager">Ravager</h2>
 {{Lead|image=Erenshor Elderstone - Ravager.jpg|alt=A giant covered in mushrooms|text=
-Some of the brutes here are infected with a fungus. [[Ravager, The First Infected|Ravager]] was the first. He's in the dead end in the southwest, covered in mushrooms. When the chat says that he prepares a powerful attack, you have 5 seconds to get out of range.}}
+Some of the brutes here are infected with a fungus. [[Ravager, The First Infected|Ravager]] was the first. He's in the dead end in the southwest, covered in mushrooms.}}
 <h2 id="Queen">The Slumbering Queen</h2>
 {{Lead|image=Erenshor Elderstone - Slumbering Queen.jpg|alt=A huge spider on a hill with a yellow crystal|text=
-The [[Slumbering Queen]] is on a hill in the mushroom cavern near Rottenfoot. She doesn't aggro on her own, so clear the spiders in the room before you pull her. Any that are left will add. If you come from the deeplings, you get to [[A Fungal Sentinel]] first.}}
+The [[Slumbering Queen]] is on a hill in the mushroom cavern near Rottenfoot. She sleeps until you attack her, and her spiders are all around her. If you come from the deeplings, you get to [[A Fungal Sentinel]] first.}}
 <h2 id="Quests">Quests</h2>
 * [[Serra Stiles Shovel]]: Get the {{ItemLink|Worn Shovel}} back from the goops and magmites in the mines.
 * [[The Lost Soul]]: Ravager always drops one of the treasure hunter's seven pages.

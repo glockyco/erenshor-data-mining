@@ -52,7 +52,7 @@ The bandits have their cave near Treven's shop. Their boss [[Vevillo Polter]] is
 {{Said|1=Don't go pokin' at him without some muscle though, else you'll be in that gut yourself.|2=[[Amethi Plazzo]]}}}}
 <h2 id="Coastal_ruins">The ruins by the sea</h2>
 {{Lead|image=Erenshor Stowaway - Coastal ruins.jpg|alt=Open stone arches on a ledge above the sea|text=
-The path past Plaxitheris also takes you down to an old fortress. [[Aragath Swellsteer]] only spawns there at night, between 11 PM and 4 AM game time. He says that [[The Necromancers of the Island Tomb|four warlocks]] cursed him and hid their souls in the watchlights on the island. Ask him about the {{Keyword|Watchlights}} and then the {{Keyword|four}} to start [[Aragath's Imprisonment]].
+The path past Plaxitheris also takes you down to an old fortress. [[Aragath Swellsteer]] only spawns there at night, between 11 PM and 4 AM game time. He says that [[The Necromancers of the Island Tomb|four warlocks]] cursed him as they died, and that the watchlights on the island are their souls. Ask him about the {{Keyword|Watchlights}} and then the {{Keyword|four}} to start [[Aragath's Imprisonment]].
 {{Said|1=Wouldn't go down there at night if I were you. Odd place, that.|2=[[Staggy Garth]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[Stowaway Registration]] and [[Kio's Papers]]: Get through the gate at the docks.

@@ -29,10 +29,10 @@ The Wisp wants Sivakaya back as she was before [[Azynthi]] corrupted her. The me
 {{Said|1=I fear we may have to fell her current form to restore her former one.|2=[[Katia Marado]]}}}}
 <h2 id="Boneweaver">The spiders in the west</h2>
 {{Lead|image=Erenshor Loomingwood - Boneweaver.jpg|alt=A blue spider with red legs|text=
-[[Boneweaver]] is among the [[Loomingwidow|Loomingwidows]] in the west. If it isn't up, kill its [[Respawns#Rare enemies|placeholder]].}}
+[[Boneweaver]] is among the [[Loomingwidow|Loomingwidows]] in the west. It has a [[Respawns#Rare enemies|placeholder]].}}
 <h2 id="Gardener">The garden</h2>
 {{Lead|image=Erenshor Loomingwood - The Gardener of Loomingwood.jpg|alt=A woman in green on a stone in the forest|text=
-[[The Gardener of Loomingwood]] is surrounded by [[Devoratrix]], which are aggressive plants. Clear the ones near her before you pull her, because they add. The plant bosses [[Diva]] and [[Thorn (Enemy)|Thorn]] are so close together that you have to fight both.}}
+[[The Gardener of Loomingwood]] is surrounded by [[Devoratrix]], which are aggressive plants. The plant bosses [[Diva]] and [[Thorn (Enemy)|Thorn]] are next to each other.}}
 <h2 id="Aviak">The nest</h2>
 {{Lead|image=Erenshor Loomingwood - Aviak.jpg|alt=A blue winged beast in the forest|text=
 [[Aviak]] is in the nest behind the [[Pteriaped Matron|Pteriapeds]].}}
@@ -42,7 +42,8 @@ The minotaurs have their camp by the entrance to [[Malaroth's Nesting Grounds]].
 {{Said|1=That's an amazing camp|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Alpha">The gorillas in the southwest</h2>
 {{Lead|image=Erenshor Loomingwood - Wardwarped Alpha.jpg|alt=A huge gorilla|text=
-The [[Wardwarped Alpha]] is the boss of the gorillas. It has a power attack that hits extremely hard, and you get a warning in the chat 5 seconds before.}}
+The wards of the Wisp keep the Sivakayans out, but their magic attracts other things. The [[Wardwarped Alpha]] is the leader of the gorillas here.
+{{Said|1=...they attract what some might consider to be... far worse.|2=[[Wardkeeper Rossi]] about the wards}}}}
 <h2 id="Quests">Quests</h2>
 * [[Ritual Components]]: Torado wants a Pteriaped feather, a Devoratrix thorn and a faerie wing for the aura {{ItemLink|Wisp's Presence}}.
 * [[Recovering the Nighthollow Candle]]: Larviso is looking for three parts of the candle.

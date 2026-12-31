@@ -25,10 +25,10 @@ __NOTOC__
 </div>
 <h2 id="Arbor">The river</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - The river meadow.jpg|alt=A wooden bridge over a river between green meadows and red reeds|text=
-You arrive in a bright meadow with a river, among wolves, bears and spiders. The treant [[Arbor]] stands on the other side of the bridge. He is a good first boss.}}
+You arrive in a bright meadow with a river, among wolves, bears and spiders. The treant [[Arbor]] stands on the other side of the bridge.}}
 <h2 id="Jinx">The autumn trees</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Jinx.jpg|alt=A blue figure and a guard in green under orange trees|text=
-South of Arbor, [[Jinx]] and a [[Fernallan Planar Guard]] block the path under the autumn trees. Jinx is much harder than Arbor and the High Priest. For a good order, see [[Raids#Boss order|Raids]].
+South of Arbor, [[Jinx]] and a [[Fernallan Planar Guard]] block the path under the autumn trees. For a good order, see [[Raids#Boss order|Raids]].
 {{Said|1=You cannot pass|2=[[Jinx]]}}}}
 <h2 id="Fernallan_High_Priest">The fountain</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - The great fountain.jpg|alt=A large fountain with water lilies between tall stone pillars|text=
@@ -39,7 +39,7 @@ At the southern end of the path is a fountain in a round pool. The [[Fernallan H
 West of the fountain, the trees turn violet. [[Sprinkles]] is at a circle of stones in the middle of the forest, among faeries of the [[The Skyfolk|Skyfolk]].}}
 <h2 id="Xjeris">The blue mushrooms</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Xjeris and the blue mushrooms 6.jpg|alt=Xjeris the scorpion in front of tall blue mushrooms|text=
-The scorpion [[Xjeris]] is among giant blue mushrooms in the northwest, far from the path to Fernalla. He is one of the hardest bosses before the gods.}}
+The scorpion [[Xjeris]] is among giant blue mushrooms in the northwest, far from the path to Fernalla.}}
 <h2 id="Fernalla">The top of the willow</h2>
 {{Lead|image=Erenshor PlaneOfFernalla - Fernalla.jpg|alt=Fernalla beneath blossoms in the canopy|text=
 The great willow is in the southwest. [[Fernalla, Goddess of Nature|Fernalla]] is at the top, under the blossoms.

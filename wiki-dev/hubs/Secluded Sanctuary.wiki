@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=StowawayPortal
 |alt=A dark portal with horns and a skull, in front of floating rocks
-|summary=The '''Secluded Sanctuary''' is a round platform among floating rocks. The goddess [[Sivakaya]] is hiding here from [[Azynthi]], who stole her power. You get in through a portal on [[Stowaway's Step]].
+|summary=The '''Secluded Sanctuary''' is a round platform among floating rocks. [[Azynthi]] stole the power of the goddess [[Sivakaya]], and she has hidden the last remnant of herself here. You get in through a portal on [[Stowaway's Step]].
 |context=You need {{ItemLink|Eldrich Crystal|text=Eldrich Crystals}} from here to [[Raid Unlocking Walkthrough|unlock the raids]], and the main story continues here.
 |quote=I hid this last remnant of myself here. I called to my followers, but few still listen.
 |speaker=[[Shattered Sivakaya]]
@@ -27,17 +27,17 @@ __NOTOC__
 {{Lead|image=Erenshor StowawayPortal - Shattered Sivakaya.jpg|alt=Shattered Sivakaya, a woman with turquoise hair, in front of stone pillars|text=
 On your first visit, [[Shattered Sivakaya]] is alone in the middle of the platform. She is only a small part of the goddess. Azynthi took everything else from her, and now something has followed you here.
 
-Before you answer her last line with {{Keyword|again}}, get your party ready. She disappears for good at that word, and the first four bosses spawn a few seconds later. On your next visits, they spawn on their own.
+When you answer her last line with {{Keyword|again}}, she disappears for good, and what has followed you takes shape. On your next visits, they spawn on their own.
 {{Said|1=We will meet again, but I fear it will not truly be... me... when we do.|2=[[Shattered Sivakaya]]}}}}
 <h2 id="Shadows"><span id="Fernalla"></span><span id="Soluna"></span><span id="Vitheo"></span><span id="Brax"></span>The four Shadows</h2>
 {{Lead|image=Erenshor StowawayPortal - The Shadows.jpg|alt=Four skeletons in a row between stone pillars|text=
-The Shadows of [[Shadow of Fernalla|Fernalla]], [[Shadow of Soluna|Soluna]], [[Shadow of Vitheo|Vitheo]] and [[Shadow of Brax|Brax]] stand in a row in the south. If you attack one, all of them come. Each time one dies, the others get stronger. The last two also hit your whole party at once, so your healer should save mana for the end.
+The corruption takes the shape of four gods. The Shadows of [[Shadow of Fernalla|Fernalla]], [[Shadow of Soluna|Soluna]], [[Shadow of Vitheo|Vitheo]] and [[Shadow of Brax|Brax]] stand in a row in the south.
 
 All four come back every time you enter the Sanctuary.
 {{Said|1=It's beginning to manifest itself! You must take from it that which it took from me.|2=[[Shattered Sivakaya]]}}}}
 <h2 id="Keeper">The Azynthian Keeper</h2>
 {{Lead|image=Erenshor StowawayPortal - Azynthian Keeper.jpg|alt=The Azynthian Keeper, a black figure with horns and wide wings|text=
-When the last Shadow is dead, the [[Azynthian Keeper]] spawns in the same place. It calls [[Azynthian Sacrifice|Azynthian Sacrifices]], which appear in a wide circle around you. Kill each one within 10 seconds, or it hits your whole party very hard.
+When the last Shadow is dead, the [[Azynthian Keeper]] spawns in the same place. It is a servant of Azynthi and calls [[Azynthian Sacrifice|others]] who give their lives for his cause.
 
 Apart from the crystals, the Keeper drops a locked bag, the {{ItemLink|Secrets of Creation}}. Sivakaya asks you to bring it to the [[The Agents of The Wisp|Wisp]]. Take it to [[Larviso Poltir]] in [[Loomingwood Forest]], who can open it.
 {{Spoiler|What is in the bag|2=

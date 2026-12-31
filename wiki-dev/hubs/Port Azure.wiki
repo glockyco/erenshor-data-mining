@@ -66,7 +66,7 @@ Part of the old castle caved in, and people say that its prisoners were buried a
 * [[Intel from the Lost Cellar]]: Bring Hauck an {{ItemLink|Aged Interrogation Note}}.
 * [[A Key to Vitheo's Rest]]: Trade a Sivakrux for the key.
 * [[Accessing the Ethereal Planes]]: Starts with Cerbantias.
-* [[The Reaver's Origin]]: Bring Jazmyn the proof that the Reavers were here first.
+* [[The Reaver's Origin]]: Look for clues about where the Reavers come from.
 {{Quest areas|article=section}}
 <h2 id="Inhabitants">Inhabitants</h2>
 <div class="mw-collapsible mw-collapsed zg-group">

@@ -5,7 +5,7 @@ __NOTOC__
 |scene=PrielPlateau
 |alt=Waterfalls over the cliffs between two green terraces
 |summary='''Prielian Cascade''' is a valley south of [[Windwashed Pass]] with cliffs and waterfalls on three levels. It's the hideout of the [[Savannah Priel|Priels]], the bandits who catch Malaroths.
-|context=They tame the beasts here and plan to sell them to armies overseas. Their leader [[Savannah Priel (Character)|Savannah]] is at the very top.
+|context=Their leader [[Savannah Priel (Character)|Savannah]] no longer wants to be called a common thief. She plans to sell the beasts to armies in [[Merosavilla]] and dreams that the world will kneel before her.
 |quote=Some will call me ruthless. Some will call me brilliant. Both will be correct.
 |speaker={{ItemLink|Savannah's Musings}}
 |map=Valley map
@@ -19,39 +19,41 @@ __NOTOC__
 <h3 id="Before">Before you go</h3>
 <p>Most enemies are level 28 to 30 on the lowest level and level 30 to 33 farther up. The bosses are level 28 to 33, except for Savannah, who is level 39. All of them are always up.</p>
 <p>The entrance is on the south side of Windwashed Pass, above the waterfall and next to [[Chazza Priel|Chazza]]'s camp. There is no [[Death#Wishing wells|wishing well]] here or in the pass. The nearest one is in [[Silkengrass Meadowlands]].</p>
-<p>Be careful with auto-pull on the upper levels. It picks the nearest enemy, so your puller may jump off a cliff and bring you the enemies from the level below. Target the enemies you want instead.</p>
+<p>On the upper levels, don't use auto-pull near the cliffs. Your puller may jump down and bring you the enemies from the level below.</p>
 {{Said|1=Some really good loot comes out of Prielian Cascade, but it's a high 20s dungeon at least.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
 </div>
 <h2 id="Miners">The dig</h2>
 {{Lead|image=Erenshor PrielPlateau - Addison Priel.jpg|alt=Addison Priel in blue between two guards and crates in a cave|text=
-The Priels force [[Captive Miner|miners]] to dig for them, most of them in two caves. One cave is south of the entrance, where [[Julianna Priel]] watches them. In the other one, farther west, it's [[Addison Priel]], who announces a very strong attack in the chat 5 seconds before it hits. Nobody has told them what they are digging for, and you can't free them. Be careful with area spells, because you lose standing with [[Port Azure]] when you kill one.
+The Priels force [[Captive Miner|miners]] to dig, most of them in two caves on the lowest level. [[Julianna Priel]] watches the one south of the entrance and [[Addison Priel]] the one farther west. Nobody has told the miners what they are digging for. They ask you for help, but you can't free them.
 {{Said|1=They're making us dig... they won't tell us what for. Please help us!|2=[[Captive Miner]]}}}}
 <h2 id="Cages">The cages</h2>
 {{Lead|image=Erenshor PrielPlateau - The Malaroth cages.jpg|alt=Two large cages by the river with Malaroths behind them|text=
-The Priels keep their [[Tamed Malaroth|Malaroths]] north of the entrance. The beasts have already killed a few of their handlers. Other handlers beg Savannah to stop, but she calls them weak.
+The Priels keep their [[Tamed Malaroth|Malaroths]] north of the entrance. The beasts sense fear, and they have already killed some of the handlers. Others have begged Savannah to stop, but she only sees weakness in that.
 {{Said|1=They see a friend perish, I see a stepping stone to a better future for all of us.|2={{ItemLink|Savannah's Musings}}}}}}
 <h2 id="Shed">The garden shed</h2>
 {{Lead|image=Erenshor PrielPlateau - The garden shed.jpg|alt=A wooden house with a torch and two guards beside the rapids|text=
-The path to the second level starts near Addison and comes out at a wooden house with a garden. Its [[Baking Oven|oven]] is where the Priels make the [[Malaroth Food|feed]] that attracts Malaroths in the [[Malaroth's Nesting Grounds|nesting grounds]].
+The path to the second level starts near Addison and comes out at a wooden house with a garden. In its [[Baking Oven|oven]], the Priels bake the [[Malaroth Food|feed]] that attracts Malaroths.
 
-Savannah has forbidden one ingredient, the {{ItemLink|A Moongill|text=moongill}}. With it, the feed attracts the [[Demented Malaroth]], which only looks like a Malaroth.
-{{Said|1=It's shaped like a Malaroth but it acts like a shadow wrapped in flesh.|2={{ItemLink|Savannah's Musings}}}}}}
+In her journal, Savannah writes about one ingredient that changes everything, the {{ItemLink|A Moongill|text=moongill}}. If you put this feed into the bowl in the [[Malaroth's Nesting Grounds|nesting grounds]], the usual Malaroths stay away, and a [[Demented Malaroth]] comes instead. A darkness has taken hold of this one. It's faster and meaner, its eyes look crazed, and it seems to breathe dark fog. Savannah thinks that the true power lies in these beasts, but nobody can control them, so she has forbidden the moongill for now.
+{{Said|1=There's something primal and ancient about its presence.|2={{ItemLink|Savannah's Musings}}}}}}
 <h2 id="Brood_Mother">The Brood Mother</h2>
 {{Lead|image=Erenshor PrielPlateau - The Brood Mother.jpg|alt=A huge green Malaroth with red eyes|text=
-From the garden, the path follows the water to the south. The [[Brood Mother]] is in the southeast corner, away from the way up. She has no special attacks, but only Savannah hits harder.}}
+From the garden, the path follows the water to the south. The [[Brood Mother]], a huge Malaroth, is in the southeast corner of the valley, away from the way up.}}
 <h2 id="Camp">The camp</h2>
 {{Lead|image=Erenshor PrielPlateau - The purple camp.jpg|alt=Purple tents and crates in front of a waterfall|text=
-The path to the third level starts in the south and goes over a bridge. Up there is the largest camp in the valley. Savannah wanted a place where the Molorai wouldn't find the Priels.
+The path to the third level starts in the south and goes over a bridge. Up there is the largest camp in the valley. Savannah has written to her sister that they have found a place away from the Molorai.
 {{Said|1=We've established a foothold in the North away from the Molorai and other prying eyes.|2={{ItemLink|Priel Note|text=Priel Note (1)}}}}}}
 <h2 id="Lacy">Lacy</h2>
 {{Lead|image=Erenshor PrielPlateau - Lacy.jpg|alt=Lacy, a huge green Malaroth, shows her teeth|text=
-[[Lacy]] is the strongest Malaroth of the Priels. She stomps the ground every few seconds, and that hurts everyone nearby. You have to pass close by her to get to Savannah.
+The Malaroth [[Lacy]] is on the way to Savannah's house, so you have to get past her.
 {{Said|1=While carrying it, something unseen stomps around in distant shadows|2={{ItemLink|Malaroth Tag}}, which Lacy drops}}}}
 <h2 id="Savannah">Savannah's house</h2>
 {{Lead|image=Erenshor PrielPlateau - Savannah's house.jpg|alt=A blue house in a garden of red flowers by a lake|text=
-[[Savannah Priel (Character)|Savannah]] has a house with a flower garden by a lake, where the path ends. Three [[Priel Consort|consorts]] are with her. She wants to leave Erenshor soon, because the darkness she has seen in some of the Malaroths could spread to her whole herd.
-{{Said|1=My name will be carved into Erenshor history, and with these beasts by my side, the world will kneel in my wake.|2={{ItemLink|Savannah's Musings}}}}}}
+[[Savannah Priel (Character)|Savannah]] lives where the path ends, in a house with a flower garden by a lake. Three [[Priel Consort|consorts]] are with her.
+
+Some of her Malaroths already show the darkness, and she is afraid that it will spread to the whole herd. She doesn't know where it comes from. That's why she wants to move everything to Merosavilla and start a new herd there with healthy Malaroths.
+{{Said|1=I wonder if it was placed there by this land itself or something worse. I wish not to find out.|2={{ItemLink|Savannah's Musings}}}}}}
 <h2 id="Quests">Quests</h2>
 * [[Malaroth Food]]: Bake the feed in the oven of the garden shed.
 {{Quest areas|article=section}}

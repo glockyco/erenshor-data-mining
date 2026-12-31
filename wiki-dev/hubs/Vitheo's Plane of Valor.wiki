@@ -25,19 +25,19 @@ __NOTOC__
 </div>
 <h2 id="Beach">The beach</h2>
 {{Lead|image=Vitheos Plane.png|alt=A path up to the arena with blue banners and a giant statue of Vitheo|text=
-You arrive on a beach in the northwest. Vitheo's arena is on a hill in the middle of the island, and nobody attacks you on the straight way to its gates. [[Wandering Gladiator|Wandering Gladiators]] walk around in the meadows. Practice on them first, one at a time, because you fight two at once in the first round.
+You arrive on a beach in the northwest. Vitheo's arena is on a hill in the middle of the island, and nobody attacks you on the straight way to its gates. [[Wandering Gladiator|Wandering Gladiators]] walk around in the meadows.
 {{Said|1=His skill with all weapons is legendary, and those who follow him long to be as effective with a weapon as he, though none ever will be.|2=[[Annabelle Swisher]]}}}}
 <h2 id="Master">The gates</h2>
 {{Lead|image=Erenshor PlaneOfVitheo - Master of Battle.jpg|alt=The Master of Battle beside a stone gate with a blue banner|text=
 The [[Master of Battle]] stands at the two gates of the arena. Each round costs a {{ItemLink|Vithean Arena Fee (1)|text=Vithean Arena Fee}} with the number of that round. Give him a Planar Stone, and you get the first one. When you win a round, the fee for the next one is in its chest. You can also catch fees 2 to 5 when you fish here.
 
-If you have a spare fee, you can give it to him. He keeps it, but from then on he sells you fees for that round, so you can go back to it whenever you want. They cost 250,000 gold for the first round and 4,000,000 for the last.
+If you have a spare fee, you can give it to him. He keeps it, but from then on he sells you fees for that round, so you can go back to it whenever you want.
 {{Said|1=None have ever met his challenge. He has not found the one he seeks yet.|2=[[Master of Battle]]}}}}
 <h2 id="Arena"><span id="Tojokom"></span><span id="Opus"></span><span id="Honsus"></span>The arena</h2>
 {{Lead|image=Erenshor PlaneOfVitheo - In the arena.jpg|alt=The sandy ground of the arena between two rows of stone seats|text=
 A round starts as soon as you step onto the platform under Vitheo with a fee in your bags, so get your raid ready first. The gates close, and your enemies appear behind you at the entrance. If you carry several fees, the lowest one is taken.
 
-There are eight rounds, and you can stop after any of them and go on another day. [[Tojokom]] in round 2 is one of the first bosses that new raids beat. [[Opus]] in round 5 and [[Honsus]] in round 7 are much harder, and Vitheo is round 8. The other rounds are against gladiators. For a good order, see [[Raids#Boss order|Raids]]. When you've won, kill the [[Vithean Chest]] in the middle to loot it. Then step off the platform and back on with the next fee.
+There are eight rounds, and you can stop after any of them and go on another day. You meet [[Tojokom]] in round 2, [[Opus]] in round 5, [[Honsus]] in round 7 and Vitheo in round 8. The other rounds are against gladiators. For a good order, see [[Raids#Boss order|Raids]]. When you've won, kill the [[Vithean Chest]] in the middle to loot it. Then step off the platform and back on with the next fee.
 
 If your raid dies or you leave during a round, the fee is gone.
 {{Said|1=Sometimes winning a battle is knowing when you leave.|2=[[Master of Battle]]}}}}
@@ -51,7 +51,7 @@ When you've won, the [[Spirit of Vitheo]] appears in the arena. Talk to it befor
 }}}}
 <h2 id="Skald">The shipwreck</h2>
 {{Lead|image=Erenshor PlaneOfVitheo - The Skald.jpg|alt=The Skald with a feathered hat and his accompanists beside a wrecked ship|text=
-A wrecked ship lies at the eastern tip of the island. [[The Skald]] and his four accompanists play beside it. You don't need a fee for this boss, but some gladiators walk around on the way there. Killed accompanists respawn after a short time, until The Skald is dead.
+A wrecked ship lies at the eastern tip of the island. [[The Skald]] and his four accompanists play beside it. You don't need a fee for this boss, but some gladiators walk around on the way there.
 {{Said|1=My songs will haunt you!|2=[[The Skald]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[An Arena Token]]: Give the Master of Battle a Planar Stone for the first fee.

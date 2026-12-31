@@ -49,7 +49,7 @@ On Stowaway's Step, [[Aragath Swellsteer]] is in these ruins at night. Here, the
 {{Said|1=He can make you cold... like us.|2=[[Harbinger]]}}}}
 <h2 id="Kio"><span id="Tomb"></span>The tomb</h2>
 {{Lead|image=Erenshor ShiveringStep - The graves below the lighthouse.jpg|alt=Broken pillars among red grass below the lighthouse|text=
-When you [[Changing the Lighthouse|change the light]], Kio leaves the lighthouse and waits between the graves as [[Kio the Darkbringer]]. The beam of the lighthouse heals him to full health each time it touches him. After about 30,000 health in total, the light goes out and he attacks faster.
+When you [[Changing the Lighthouse|change the light]], Kio leaves the lighthouse and waits between the graves as [[Kio the Darkbringer]].
 A fallen angel blocks the way into the [[Shivering Tomb]] behind him. The second entrance is an underwater cave on the west coast, below [[Skelunker]]. [[Dream]], one of the six guardians, is in there. The two parts of the tomb aren't connected.
 {{Said|1=I see a beast, ancient and foggy, mouth full of fangs.|2=[[Rumors]], about Dream}}}}
 <h2 id="Quests">Quests</h2>

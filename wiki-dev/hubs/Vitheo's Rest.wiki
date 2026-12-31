@@ -4,7 +4,7 @@ __NOTOC__
 {{Zone overview
 |scene=VitheosEnd
 |alt=A blue and gold floor in front of a coffin on a stage
-|summary='''Vitheo's Rest''' is a tomb under [[Port Azure]]. [[Vitheo the Tactician|Vitheo]] was buried here before he became a god, and his followers still guard the tomb.
+|summary='''Vitheo's Rest''' is a tomb under [[Port Azure]]. [[Vitheo the Tactician|Vitheo]] became a god when he died in the war against [[Sivakaya]]. His body was buried here, and his followers still guard it.
 |context=In [[Blooming Sepulcher]], the memories of his sister [[Fernalla, Goddess of Nature|Fernalla]] ask you what happened to him after his burial. You explore both dungeons together, because progress in one opens the doors in the other.
 |quote=My dear child, please... you have found the resting place of my brother Vitheo.
 |speaker=[[A Dying Wish]] of Fernalla
@@ -39,7 +39,7 @@ Two shrines are at the ends of the lower passage. [[Pamia the Coward]] is at the
 {{Said|1=The missing person is not mourned, but hated. He has done something terrible.|2={{ItemLink|Memory of Balaste}}}}}}
 <h2 id="Traitors_Halls"><span id="Elwio_the_Traitor"></span><span id="Nazura_the_Traitor"></span>The Traitor's Halls</h2>
 {{Lead|image=Erenshor VitheosEnd - The Life Flame Brazier.jpg|alt=Elwio beside a blue fountain with a brazier|text=
-[[Elwio the Traitor|Elwio]] and [[Nazura the Traitor|Nazura]] were condemned as traitors and sealed in this wing with their Abomination. Elwio guards the brazier of [[The Life Flame|the Life Flame]] in the east, and Nazura guards the brazier of [[The Dark Flame|the Dark Flame]] in the west. If another enemy stands in Nazura's place, kill it and wait for the next spawn.
+[[Elwio the Traitor|Elwio]] and [[Nazura the Traitor|Nazura]] were condemned as traitors and sealed in this wing with their Abomination. Elwio guards the brazier of [[The Life Flame|the Life Flame]] in the east, and Nazura guards the brazier of [[The Dark Flame|the Dark Flame]] in the west.
 {{Said|1=Outside of Elwio's room there's a wall you can pass through.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="The_Abomination">The Abomination</h2>
 {{Lead|image=Erenshor VitheosEnd - The Abomination.jpg|alt=A towering armored skeleton on a throne|text=
@@ -47,7 +47,7 @@ Two shrines are at the ends of the lower passage. [[Pamia the Coward]] is at the
 {{Said|1=The resting Abomination clutches the key to Vitheo's resting place. I could not free it from his grasp, and I am confident no others will find success in that endeavor either.|2={{ItemLink|The Traitor's Hall}}}}}}
 <h2 id="Vitheos_Tomb"><span id="Apparition_of_Vitheo"></span>Vitheo's tomb</h2>
 {{Lead|image=Erenshor VitheosEnd - Apparition of Vitheo.jpg|alt=Vitheo on the steps in front of his coffin|text=
-[[Sivakaya]] is Vitheo's mother and wants to control him through his dead body. Fernalla asks you to put Vitheo to rest before that happens. The [[Apparition of Vitheo]] is in front of the coffin. He heals to full three times, and after the third time he also casts spells.
+[[Sivakaya]] is Vitheo's mother and wants to control him through his dead body. Fernalla asks you to put Vitheo to rest before that happens. The [[Apparition of Vitheo]] is in front of the coffin.
 {{Said|1=Ah, a duel for the ages!|2=[[Apparition of Vitheo]]}}}}
 <h2 id="Lighthouse"><span id="Darkwarden_Ilyth"></span>Under the lighthouse</h2>
 {{Lead|image=Erenshor VitheosEnd - Ilyth beneath the lighthouse.jpg|alt=Ilyth and two guards in a low stone passage|text=

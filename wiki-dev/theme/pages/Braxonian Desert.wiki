@@ -28,7 +28,7 @@ The [[The Torchbearers of Brax|Braxons]] believe that their ancestors are buried
 {{Said|1=All we have to do is find one opening, one window or rooftop hatch, and we may gain entry to centuries of history!|2=[[Braxon Jaylan]]}}}}
 <h2 id="Willow">The willow</h2>
 {{Lead|image=Erenshor Braxonian - The willow.jpg|alt=A large willow in the desert|text=
-A willow still grows in the desert. [[Aspen Dechaffe]] keeps watch under it for [[Fernalla]] and sells spells for Druids and other casters. [[Rook Allshade]] next to her trades in the fossils that the Braxons dig up.
+A willow still grows in the desert. [[Aspen Dechaffe]] keeps watch under it for [[Fernalla]] and sells spells for Druids and other casters. Next to them, [[Rook Allshade]] trades in the fossils that the Braxons dig up.
 {{Said|1=All these rocks they dig up got secrets in 'em, bet your britches on it.|2=[[Rook Allshade]]}}}}
 <h2 id="Board">The game board</h2>
 {{Lead|image=Erenshor Braxonian - The game board.jpg|alt=A giant chessboard in the sand|text=
@@ -44,7 +44,7 @@ The [[Eldoth Molorai (Faction)|Molorai]] of [[Eldoth Molorai]] are searching thi
 {{Said|1=Try farming the little village by the ocean for a bit.|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
 <h2 id="Evadne">Evadne and the way to Braxonia</h2>
 {{Lead|image=Erenshor Braxonian - The brazier and the statues.jpg|alt=Evadne beside a burning brazier and two statues|text=
-[[Evadne the Corrupted]] is at the top of the long slope in the middle of the desert. She always drops the key to Fallen Braxonia. You can't hurt her while the brazier next to her burns. Use {{ItemLink|Tempestalia, Ring of Storms}} from [[Repairing Orion's Ring, Part 2]] to make it rain and put it out.
+[[Evadne the Corrupted]] is at the top of the long slope in the middle of the desert. She always drops the key to Fallen Braxonia. The last of Brax's flames burn in the brazier next to her, and as long as she can feed on them, you can't hurt her. Use {{ItemLink|Tempestalia, Ring of Storms}} from [[Repairing Orion's Ring, Part 2]] to make it rain and put it out.
 {{Said|1=In old Braxonian, it's called 'Evadne' so it would seem - as that word is written in every text that references the entrance to Braxonia.|2=[[Braxon Jaylan]]}}}}
 <h2 id="Quests">Quests</h2>
 * [[The Scent of Brashell]]: Get the Brashell from Evadne. Elden gives you the {{ItemLink|Rune of Winds}}.

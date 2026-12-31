@@ -6,7 +6,7 @@ __NOTOC__
 |scene=Underspine
 |alt=Ogres in Underspine Hollow
 |summary='''Underspine Hollow''' is a cave full of ogres between [[Willowwatch Ridge]] and [[Fernalla's Revival Plains]].
-|context=A treasure hunter once searched the cave. He hid behind some leaves, and the ogres let him walk around freely.
+|context=A treasure hunter once searched the cave. He covered himself with some leaves, and the ogres were too stupid to notice him.
 |quote=When you think you've met the most dense being, it will be an ogre.
 |speaker={{ItemLink|Pg. 3: Faded Entry}}
 |map=Cave map
@@ -19,7 +19,7 @@ __NOTOC__
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
 <p>Most of the ogres are level 8 to 14, and the bosses are level 15. The weakest ogres are near the entrance from Fernalla's Revival Plains.</p>
-<p>Except for Druo, the bosses have a [[Respawns#Rare enemies|placeholder]]. If you only find a regular ogre in their spot, kill it and wait for the respawn.</p>
+<p>Except for Druo, the bosses have a [[Respawns#Rare enemies|placeholder]].</p>
 <p>The nearest [[Death#Wishing wells|wishing well]] is in the village on Willowwatch Ridge.</p>
 {{Said|1=Underspine is great but man those things are tanky at first.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>

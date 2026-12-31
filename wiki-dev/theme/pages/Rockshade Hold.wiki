@@ -25,13 +25,13 @@ __NOTOC__
 </div>
 <h2 id="Ruins">The ruins</h2>
 {{Lead|image=Erenshor Rockshade - The ruins.jpg|alt=Ruined houses in a green valley|text=
-The [[Stoneman|Stonemen]] walk through what is left of their houses. When the burning rock came down, some of the scholars died in the fire. The others can't die, and the pain drove many of them mad.
+The [[Stoneman|Stonemen]] walk through what is left of their houses. When the burning rock came down, some of the scholars died in the fire. The others don't age or die on their own anymore, and the pain drove many of them mad.
 
 [[Cinder]] is in one of the houses and always drops a page that one of the scholars wrote. The huge [[Stoneman Colossus]] is near the entrance. Sometimes, the [[Diamond Colossus]] spawns in its place.
 {{Said|1=Wishlan is our last hope, but kneeling at the feet of a corruptor of Sivakaya might incur the wrath of Brax himself, which, while final, would still be merciful.|2={{ItemLink|Wishlan's Hope}}}}}}
 <h2 id="Volcano">The volcano</h2>
 {{Lead|image=Erenshor Rockshade - The volcano.jpg|alt=A black volcano on burnt ground|text=
-Behind the ruins, the ground is black. The heat in the crater hurts you the whole time you're in there, and the [[Volcanic Giant]] stands right in the middle of it. It only aggros when you're next to it, so pull it from range and fight it outside.
+Behind the ruins, the ground is black. The heat in the crater hurts you the whole time you're in there, and the [[Volcanic Giant]] stands right in the middle of it.
 
 The [[Shelled Monstrosity]] is south of the volcano, among [[Volcano Scarab|Volcano Scarabs]].}}
 <h2 id="Platforms">The three platforms</h2>

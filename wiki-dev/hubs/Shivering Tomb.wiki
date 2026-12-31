@@ -29,15 +29,15 @@ __NOTOC__
 {{Said|1=Such a vivid dream, so I came to see. But there's nothing here. Funny though, I remember being so wet...|2=[[Skelunker]]}}}}
 <h2 id="Spiders">The linked spiders</h2>
 {{Lead|image=Erenshor ShiveringTomb2 - The linked spiders.jpg|alt=A spider on a glowing floor, tied to others by beams of light|text=
-At the western end of the entrance hall, you jump down a deep shaft. Four [[Soul Linked Spider|Soul Linked Spiders]] are at the bottom, tied to each other by beams of light. They all attack together, and once the first one is dead, the others hit much harder. One of them has the key to the inner tomb. An exit beside the spiders takes you back to Shivering Step.}}
+At the western end of the entrance hall, you jump down a deep shaft. Four [[Soul Linked Spider|Soul Linked Spiders]] are at the bottom, tied to each other by beams of light. One of them has the key to the inner tomb. An exit beside the spiders takes you back to Shivering Step.}}
 <h2 id="Hall">The hall</h2>
 {{Lead|image=Erenshor ShiveringTomb2 - The hall of the dead.jpg|alt=A dark hall with pillars and torches around a bare tree|text=
 The key opens the door south of the spiders. Behind it is a large hall full of [[Headless]], who are all elites.}}
 <h2 id="Shadow">The Warded Shadow</h2>
 {{Lead|image=Erenshor ShiveringTomb2 - The lights in the mist.jpg|alt=A giant with a red head and horns in the mist behind a low wall|text=
-The giant in the mist is the [[Warded Shadow]], who has Kio's light. You can't hurt him until both [[Phantom's Ward|Phantom's Wards]] in the south are dead. Each ward calls four [[Undying Light|Undying Lights]] and can't be hurt until you kill the right one. Only one of the four takes damage.
+The giant in the mist is the [[Warded Shadow]], who has Kio's light. Two [[Phantom's Ward|Phantom's Wards]] in the south protect him.
 {{Spoiler|What Kio's light is|2=
-The {{ItemLink|Captured Light}} is a shard from the lighthouse on [[Stowaway's Step]]. Kio used it to create Shivering Step, where he once had great power. You can bring it to the Founder, or to the Kio on Stowaway's Step, who doesn't remember any of this.
+The {{ItemLink|Captured Light}} is a shard from the lighthouse on [[Stowaway's Step]]. Kio used it to create Shivering Step, where he once had great power. You can bring it to the Founder, or to the Kio on Stowaway's Step, who only has a feeling that he has held it before.
 }}
 {{Said|1=I must be sure that light never falls into Kio's hands again - neither this Kio nor the one you knew before.|2=[[Founder]]}}}}
 <h2 id="Quests">Quests</h2>

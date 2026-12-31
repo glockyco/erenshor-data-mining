@@ -39,7 +39,7 @@ Fernalla put this willow in sight of the skull as a sign of her power. [[Ivarest
 {{Said|1=Where the willow stands, so shall stand a child of Fernalla.|2=[[Ivarest Hillsong]]}}}}
 <h2 id="Jaws">The skull on the hill</h2>
 {{Lead|image=Erenshor Duskenlight - The skull.jpg|alt=The giant skull with horns above the coast|text=
-Behind the skull are the [[Jaws of Sivakaya]]. They have been closed for a lifetime, and the Molorai are trying to open them. Their leader [[Overseer Laseal]] is in the yellow tent.
+Behind the skull are the [[Jaws of Sivakaya]]. People say that nobody has been able to open this old temple for a lifetime. Now the Molorai want to find out how. Their leader [[Overseer Laseal]] is in the yellow tent.
 {{Said|1=They think they're going to figure it out... Who knows what that'll unleash!|2=[[Rylith Orthia]]}}}}
 <h2 id="Druids">The Druids of Fernalla</h2>
 {{Lead|image=Erenshor Duskenlight - The Druids.jpg|alt=A small village with a campfire|text=

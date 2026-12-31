@@ -33,16 +33,16 @@ Walk around the statue so that you stay in front of its face. Its eyes glow whil
 {{Said|1=The guardian has awoken, let her gaze upon you...|2=[[A Memory of Sivakaya]]}}}}
 <h2 id="Balthom"><span id="Ward"></span><span id="Aeiros"></span>The soldiers of Sivakaya</h2>
 {{Lead|image=Erenshor Jaws - Balthom and the cauldron.jpg|alt=A horned skeleton with two servants in front of a glowing cauldron|text=
-[[Balthom, Soldier of Sivakaya|Balthom]] is by a cauldron in the first large room, with many others who add when you pull him. [[Aeiros, Soldier of Sivakaya|Aeiros]] is farther in and hits everyone near him.
+[[Balthom, Soldier of Sivakaya|Balthom]] is by a cauldron in the first large room, with many other soldiers around him. [[Aeiros, Soldier of Sivakaya|Aeiros]] is farther in.
 
 Right behind Aeiros, a [[Ward of Piety]] tells you not to pass. If you or a SimPlayer passes without the right word, six level 99 guards appear and kill you. Keep your group back until you've said it.
 {{Spoiler|What to say to the ward|2=
 Say {{Keyword|Azynthi}}, the name of the one who changed Sivakaya. After that, you can always pass. The hint comes from a second memory, which only appears if you have the lit candle. To reach it, walk west from the balcony above Balthom's room over an invisible floor and through a false wall.
 }}
-{{Said|1=Park your group at the top of the stairs and sneak down and pull the sides first yourself.|2=[[Simulated Players|SimPlayers]] in guild chat about Balthom}}}}
+{{Said|1=In misguided destruction or quiet meditation - her children wait.|2={{ItemLink|Chapters of Descent, Passage 7}}}}}}
 <h2 id="Siraethe">The Vessel</h2>
 {{Lead|image=Erenshor Jaws - Vessel Siraethe.jpg|alt=Siraethe in a beam of light between hooded statues|text=
-[[Vessel Siraethe]] shares the words of Sivakaya with the faithful, who believe that the goddess will rise again and bring them back together. In the fight, she calls [[Ward of Siraethe|wards]] that heal her, so kill those first.
+[[Vessel Siraethe]] shares the words of Sivakaya with the faithful, who believe that the goddess will rise again and bring them back together.
 {{Said|1=The course is true, and all must remain steadfast in their resolve - for from beyond, she observes with approval.|2={{ItemLink|Chapters of Descent, Passage 8}}}}}}
 <h2 id="Sableheart">Sivakaya's steed</h2>
 {{Lead|image=Erenshor Jaws - The steed of bones.jpg|alt=A dragon-like steed of black bones with a red skull|text=

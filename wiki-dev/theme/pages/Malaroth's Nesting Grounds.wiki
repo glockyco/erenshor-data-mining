@@ -37,7 +37,7 @@ The tamers put out food to attract the strongest Malaroths. A [[Priel Tamer]] is
 {{Said|1=You'll see it, it's on a little platform.|2=[[Simulated Players|SimPlayers]] about the bowl}}}}
 <h2 id="Canyons">The canyons in the south</h2>
 {{Lead|image=Erenshor Malaroth - Vizijivi.jpg|alt=A large Malaroth in a canyon|text=
-[[Vizijivi]] is at the end of the canyon in the southeast. [[Xasxi]] is between the rocks in the south. It has a power attack, and you get a warning in the chat 5 seconds before.}}
+[[Vizijivi]] is at the end of the canyon in the southeast. [[Xasxi]] is between the rocks in the south.}}
 <h2 id="Lost_Soul">The beach at night</h2>
 {{Lead|image=Erenshor Malaroth - The beach.jpg|alt=The beach of the nesting grounds|text=
 The [[Lost Soul]] only spawns on the beach at night. Bring it the seven pages of a treasure hunter's journal for the quest [[The Lost Soul]]. The [[Drowned Corpse|drowned corpses]] and pirates on the beach are level 18 to 23.

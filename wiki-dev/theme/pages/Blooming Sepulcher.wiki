@@ -32,7 +32,7 @@ As she died, Fernalla gave a last command, and she fears that it failed. She has
 The [[Remnant]] is next to a closed portal to [[Vitheo's Rest]], the tomb of Fernalla's brother. Give it a {{ItemLink|Vithean Brick}} from there to open the portal.}}
 <h2 id="Pit">The Pit</h2>
 {{Lead|image=Erenshor BloomingSepulcher - The memory in the Pit.jpg|alt=A ghostly figure on purple stones in front of bright red trees|text=
-The [[A Protected Memory|third memory]] is in the Pit. During the fight, an [[Elder Guardian]] adds four times. Check where [[Vinx]] is before you pull, because it roams through here and hits very hard.}}
+The [[A Protected Memory|third memory]] is in the Pit. [[Vinx]] roams through here too.}}
 <h2 id="Willow">Under the willow</h2>
 {{Lead|image=Erenshor BloomingSepulcher - Under the willow.jpg|alt=A dark cave with columns and the hanging branches of the willow|text=
 Fernalla is at the bottom of the cave, under the willow behind the lake with the red trees.

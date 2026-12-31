@@ -33,7 +33,7 @@ The pirates have a graveyard in the east of the cave, far from the harbor. [[Bil
 [[Martin the Shipwright]] is in the shipyard by the pier, between timber, crates and cannons.}}
 <h2 id="Ghostly_Captain">The walled town</h2>
 {{Lead|image=Erenshor Glowmere - The town.jpg|alt=Yellow houses, a lighthouse and wrecks in a harbor|text=
-The [[Ghostly Captain]] patrols the streets of the town in the west, so clear the streets before he comes around. According to a note that he drops, he led the coup against Bellwain. He wanted to know what was behind the red skull in the wall, but Bellwain wouldn't tell him the word that opens it.
+The [[Ghostly Captain]] patrols the streets of the town in the west. According to a note that he drops, he led the coup against Bellwain. He wanted to know what was behind the red skull in the wall, but Bellwain wouldn't tell him the word that opens it.
 {{Said|1=Bellwain would not tell us how to open that passage before I drove him out.|2={{ItemLink|Pirate Musings}}}}}}
 <h2 id="Pirate_camp"><span id="Secrets"></span>Behind the red skull</h2>
 {{Lead|image=Erenshor Glowmere - The red skull.jpg|alt=A red skull painted on a white wall beside a small dark window|text=

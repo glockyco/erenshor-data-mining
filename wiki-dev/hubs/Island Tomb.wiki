@@ -24,7 +24,7 @@ __NOTOC__
 </div>
 <h2 id="Woe">Woe</h2>
 {{Lead|image=Erenshor Tutorial - Woe at the throne.jpg|alt=Woe casting a spell by a lectern and candles|text=
-[[Woe]] is in the room with the lectern and the benches. Pull the spirits in the room before you fight him.
+[[Woe]] is in the room with the lectern and the benches.
 {{Said|1=Ah, yes. We are waiting for you.|2=[[Woe]]}}}}
 <h2 id="Mourning">Mourning</h2>
 {{Lead|image=Erenshor Tutorial - Mourning in the storeroom.jpg|alt=A dark robed figure beside a row of coffins|text=

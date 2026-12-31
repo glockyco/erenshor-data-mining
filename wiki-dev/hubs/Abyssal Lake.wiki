@@ -37,7 +37,7 @@ The tunnels and the shore east of the lake are full of nippers, which look like 
 {{Lead|image=Erenshor Abyssal - The Abyssal Lord.jpg|alt=A walking black and orange mushroom among glowing blue ones|text=
 The [[Abyssal Fungus Warrior|mushrooms]] stand in the shallow water of the lake. [[Ta'Dah, Sorcerer of Ripper|Ta'Dah]] in Ripper's Keep wants three of their {{ItemLink|Intact Fungal Cap|text=caps}}, because Ta'Dah's own magic always blows them to bits.
 
-The [[Abyssal Lord]] is in the violet cavern south of the lake. Keep moving when you fight it, because its clouds of spores deal a lot of damage to anyone who stays inside.
+The [[Abyssal Lord]] is in the violet cavern south of the lake.
 {{Said|1=I found a hidden fight in Abyssal behind the mushrooms the other day!|2=[[Simulated Players|SimPlayers]] in chat}}}}
 <h2 id="Quests">Quests</h2>
 * [[Recovering the Nighthollow Candle]]: Get the wick from Awxa.

@@ -17,7 +17,7 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>The bears and snakes are level 15 to 17 and the wolves level 22. The Sivakayans around the ruined shrine in the middle are level 25 to 27, and their boss Morian is level 28. The [[Giant Skeleton|Giant Skeletons]] are level 25 and have a power attack every 5 seconds. Run if you see the [[Sylvan Giant]], a rare spawn of level 32.</p>
+<p>The bears and snakes are level 15 to 17 and the wolves level 22. The Sivakayans around the ruined shrine in the middle are level 25 to 27, and their boss Morian is level 28. The [[Giant Skeleton|Giant Skeletons]] are level 25. Run if you see the [[Sylvan Giant]], a rare spawn of level 32.</p>
 <p>There are two [[Death#Wishing wells|wishing wells]], one at the last houses of the settlers and one at Jason Garlorn's cabin by the river. The cave to [[Abyssal Lake]] is behind the waterfall.</p>
 {{Said|1=It's a fake wall on the land that is behind the waterfall on the right. You just walk through.|2=[[Simulated Players|SimPlayers]] in guild chat}}
 </div>
@@ -32,7 +32,7 @@ Only a few houses of the settlement are left, and [[Hector Yvey]] guards them wi
 {{Said|1=Not leavin' now. I'm not buggin' anyone, I expect nobody will bug me.|2=[[Jason Garlorn]]}}}}
 <h2 id="Morian">The ruined shrine</h2>
 {{Lead|image=Erenshor Silkengrass - The defiled shrine.jpg|alt=Dark robed figures around a shrine with black pillars and a golden statue|text=
-This was a shrine of the goddess [[Sivakaya]] until the Sivakayans defiled it. [[Morian the Ascended]] spawns here about half of the time. His [[Respawns#Rare enemies|placeholder]] is a [[Sivakayan Boneraiser]].}}
+This was a shrine of the goddess [[Sivakaya]] until the Sivakayans defiled it. Their leader here is [[Morian the Ascended]], who has a [[Respawns#Rare enemies|placeholder]].}}
 <h2 id="Mavik">Ripper's camp</h2>
 {{Lead|image=Erenshor Silkengrass - Mavik Estonia.jpg|alt=Tents of Ripper's soldiers|text=
 [[Mavik Estonia]] and other soldiers of Ripper watch the Sivakayans who come through the pass. Mavik has a message for [[Captain Kilkay]], who called the guards back to Port Azure. Say {{Keyword|Kilkay}} to start [[Mavik's Note]].
@@ -42,7 +42,7 @@ This was a shrine of the goddess [[Sivakaya]] until the Sivakayans defiled it. [
 The Wisp guards the last shrine that shows Sivakaya as she was before [[Azynthi]] corrupted her. The members believe that she can be restored, and that the Sivakayans only abuse her name. Tell [[Edgar Taether]] that the shrine must be {{Keyword|protected}}, and he pays you for Sivakayan weapons in [[Disarming the Sivakayans]].
 {{Said|1=Why would she wish destruction on the world she helped create?|2=[[Edgar Taether]]}}}}
 <h2 id="Quests">Quests</h2>
-* [[Albixt's Engagement Ring]]: The ring drops from the Risen Pilgrims (3%).
+* [[Albixt's Engagement Ring]]: Look for the ring of Albixt's wife among the Risen Pilgrims.
 * [[Disarming the Sivakayans]]: Repeatable. You get gold and experience for Sivakayan weapons.
 * [[Mavik's Note]]: Take a message to Captain Kilkay in Port Azure.
 * Portal of Silkengrass: Put the {{ItemLink|Rune of Silkengrass}} into its slot in the [[Reliquary Hall]] to open a [[Teleportation|portal]] to this zone.
