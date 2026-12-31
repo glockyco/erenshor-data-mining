@@ -159,14 +159,19 @@ public sealed partial class GateConditions
                 : source.SourceKey == null || IsCharacterAvailable(source.SourceKey)
         );
 
-    public bool UsesFurnishings(int? condition)
+    public bool UsesFurnishings(int? condition) => Mentions(condition, GateAtomKind.RoomFurnished);
+
+    /// <summary>Whether a won fight brings the character, who then is gone until the next one.</summary>
+    internal bool FollowsFight(int? condition) => Mentions(condition, GateAtomKind.EncounterWon);
+
+    private bool Mentions(int? condition, GateAtomKind kind)
     {
         if (!condition.HasValue)
             return false;
         var groups = _data.Conditions[condition.Value];
         for (int i = 0; i < groups.Count; i++)
         for (int j = 0; j < groups[i].Count; j++)
-            if (groups[i][j].Kind == GateAtomKind.RoomFurnished)
+            if (groups[i][j].Kind == kind)
                 return true;
         return false;
     }

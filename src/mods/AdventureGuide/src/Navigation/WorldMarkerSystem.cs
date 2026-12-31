@@ -257,6 +257,10 @@ public sealed class WorldMarkerSystem
             if (!isActive)
             {
                 CollectQuestGiverMarkers(quest, currentScene, isRepeatable);
+                // Another round has no journal entry, so only items in hand show
+                // that the player wants to hand it in.
+                if (_state.CanRepeat(quest) && HasAllRequiredItems(quest))
+                    CollectTurnInMarkers(quest, currentScene, isRepeatable);
                 continue;
             }
             // Its only steps start it, and the player has done that.
@@ -715,7 +719,7 @@ public sealed class WorldMarkerSystem
                 OfferingCharacter =
                     sp.Activations == null ? null : info.LiveNPC?.GetComponent<Character>(),
                 LiveMiningNode = info.LiveMiningNode,
-                TargetNpcName = info.TargetName,
+                Target = info.Target,
                 QuestType = questType,
                 QuestSubText = questSubText,
             };
@@ -745,12 +749,7 @@ public sealed class WorldMarkerSystem
                     break;
 
                 case SpawnPointBridge.SpawnState.DirectlyPlacedDead:
-                    // Available conditions do not make script-managed or unbuilt
-                    // furnishings respawn when the player re-enters the zone.
-                    if (
-                        !string.IsNullOrEmpty(sp.SourceScript)
-                        || _state.Gates.UsesFurnishings(sp.Condition)
-                    )
+                    if (!SpawnMarkerPolicy.RespawnsOnEntry(sp, _state.Gates))
                         break;
 
                     TryAddMarker(
@@ -801,7 +800,7 @@ public sealed class WorldMarkerSystem
             if (!RespawnTimerPolicy.Shows(showAll, showBosses, showElites, tiers))
                 continue;
 
-            var phase = _bridge.GetPhase(sp, targetName: null);
+            var phase = _bridge.GetPhase(sp, target: null);
             bool show =
                 phase == SpawnPointPhase.Respawning
                 || (phase == SpawnPointPhase.NightLocked && _bridge.HasRespawnHistory(sp));
@@ -996,7 +995,8 @@ public sealed class WorldMarkerSystem
     {
         var sp = m.LiveSpawnPoint!;
 
-        bool isAlive = SpawnPointBridge.IsTargetAlive(sp, m.TargetNpcName ?? m.DisplayName);
+        var target = m.Target ?? new SpawnTarget(null, m.DisplayName);
+        bool isAlive = _bridge.IsTargetAlive(sp, target);
 
         if (isAlive && m.Type != m.QuestType)
         {
@@ -1012,9 +1012,7 @@ public sealed class WorldMarkerSystem
         {
             // Lost target: the spawn phase decides clock, moon, or no marker.
             m.TargetKey = null;
-            var type = SpawnMarkerPolicy.TypeWhenTargetLost(
-                _bridge.GetPhase(sp, m.TargetNpcName ?? m.DisplayName)
-            );
+            var type = SpawnMarkerPolicy.TypeWhenTargetLost(_bridge.GetPhase(sp, target));
             if (type == null)
             {
                 instance.SetActive(false);
@@ -1198,7 +1196,7 @@ public sealed class WorldMarkerSystem
                     );
                     existing.SharedNames.Add(entry.CharacterKey, entry.DisplayName);
                     existing.DisplayName = existing.SharedNames.DisplayName;
-                    existing.TargetNpcName = null;
+                    existing.Target = null;
                 }
                 if (MarkerDecision.ShouldReplace(existing.QuestType, entry.QuestType))
                 {
@@ -1329,11 +1327,8 @@ public struct MarkerEntry
     /// <summary>Quest sub-text to restore when NPC respawns.</summary>
     public string? QuestSubText;
 
-    /// <summary>
-    /// NPCName the quest target spawns with at <see cref="LiveSpawnPoint"/>;
-    /// it can differ from <see cref="DisplayName"/>.
-    /// </summary>
-    public string? TargetNpcName;
+    /// <summary>The character the marker waits for at <see cref="LiveSpawnPoint"/>.</summary>
+    internal SpawnTarget? Target;
 
     /// <summary>
     /// Respawn timer without a quest target (ShowAllRespawnTimers). It has

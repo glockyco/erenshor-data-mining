@@ -211,4 +211,17 @@ public sealed class RespawnPolicyTests
     [InlineData("item:gen - an ancient bone")]
     public void Prefab_and_malformed_keys_name_no_placement(string key) =>
         Assert.False(CharacterStableKey.TryParsePlaced(key, out _));
+
+    [Fact]
+    public void An_enemy_of_another_kind_with_the_same_name_is_not_the_target()
+    {
+        var target = new SpawnTarget("character:bandit 2", "Bandit");
+        Assert.True(SpawnPointPolicy.IsTarget("character:Bandit 2", "Bandit", target));
+        Assert.False(SpawnPointPolicy.IsTarget("character:bandit", "Bandit", target));
+        // Without a known prefab the name is all there is.
+        Assert.True(SpawnPointPolicy.IsTarget(null, "Bandit", target));
+        Assert.True(
+            SpawnPointPolicy.IsTarget("character:bandit", "Bandit", new SpawnTarget(null, "Bandit"))
+        );
+    }
 }
