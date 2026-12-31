@@ -631,7 +631,7 @@ public sealed class NavigationController
                 Requirements = NavigationResolutionPolicy.ExplainDeadEnd(
                     result,
                     currentScene,
-                    _zoneGraph.HasExit(currentScene)
+                    _zoneGraph.HasOpenExit(currentScene)
                 );
                 InvalidateCrossZoneCache();
                 return false;

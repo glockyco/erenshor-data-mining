@@ -37,6 +37,12 @@ public sealed class RequirementResolution
     /// <summary>What to do where no arrow can lead, such as crafting with what is in the bags.</summary>
     internal ManualAction? Manual { get; set; }
 
+    /// <summary>
+    /// Whether the plan failed because no way leads there: no route, or only one
+    /// that waits for the quest itself. Leaving the zone can then help.
+    /// </summary>
+    internal bool IsWayBlocked { get; set; }
+
     public RequirementResolution(
         QuestEntry quest,
         QuestStep step,
@@ -98,10 +104,10 @@ public sealed class RequirementResolver
     // share these.
     private readonly Dictionary<
         (GateAtomKind Kind, string Ref, string? Slot),
-        (int Cost, string? Failure)
+        (int Cost, Failure? Failure)
     > _costs = new();
     private readonly Dictionary<(string From, string To), Choice?> _hops = new();
-    private readonly Dictionary<ItemSource, (string? Failure, List<Choice> Choices)> _sources =
+    private readonly Dictionary<ItemSource, (Failure? Failure, List<Choice> Choices)> _sources =
         new();
     private QuestEntry? _rememberedOwner;
 
@@ -199,7 +205,7 @@ public sealed class RequirementResolver
         {
             string identity = quest.DBName + ":" + step.Order + ":" + step.TargetKey;
             if (!visited.Add("step:" + identity))
-                return Finish(false, "Requirement cycle prevents navigation.");
+                return Fail(Failure.Cycle);
 
             if (!ReferenceEquals(_rememberedOwner, quest))
             {
@@ -222,6 +228,19 @@ public sealed class RequirementResolver
                 );
                 quest = inner;
                 step = innerStep;
+                requirement = true;
+                continue;
+            }
+            if (
+                QuestBeforeEnding(quest, step) is { } first
+                && _currentStep(first, null) is { } firstStep
+            )
+            {
+                chain.Add(
+                    new RequirementLink("Requires " + first.DisplayName, Array.Empty<string>())
+                );
+                quest = first;
+                step = firstStep;
                 requirement = true;
                 continue;
             }
@@ -311,7 +330,7 @@ public sealed class RequirementResolver
                         )
                     );
                 }
-                return Finish(false, best.Failure);
+                return Fail(best.Failure);
             }
             if (best.Missing != null)
             {
@@ -326,7 +345,7 @@ public sealed class RequirementResolver
                 var choice = best.Missing;
                 var atom = choice.First!;
                 if (!visited.Add("atom:" + atom.Kind + ":" + atom.Ref + ":" + atom.Slot))
-                    return Finish(false, "Requirement cycle prevents navigation.");
+                    return Fail(Failure.Cycle);
                 chain.Add(
                     new RequirementLink(DescribeGroup(choice.Group!), Alternatives(choice), atom)
                 );
@@ -448,6 +467,13 @@ public sealed class RequirementResolver
             return result;
         }
 
+        RequirementResolution Fail(Failure failure)
+        {
+            var result = Finish(false, failure.Message);
+            result.IsWayBlocked = failure.IsWay;
+            return result;
+        }
+
         RequirementResolution Finish(
             bool canNavigate,
             string? message,
@@ -476,6 +502,21 @@ public sealed class RequirementResolver
         }
     }
 
+    /// <summary>Why something can't be reached. "IsWay" says that only the way there is missing.</summary>
+    private sealed class Failure(string message, bool isWay)
+    {
+        public static readonly Failure NoRoute = new("No route reaches this requirement.", true);
+        public static readonly Failure Cycle = new("Requirement cycle prevents navigation.", true);
+        public static readonly Failure Gone = new("This target is no longer available.", false);
+        public static readonly Failure NoGroup = new(
+            "This target has no available condition group.",
+            false
+        );
+
+        public string Message { get; } = message;
+        public bool IsWay { get; } = isWay;
+    }
+
     private sealed class Choice
     {
         public List<GateAtom>? Group;
@@ -483,7 +524,7 @@ public sealed class RequirementResolver
         public IReadOnlyList<List<GateAtom>>? Groups;
         public int Missing;
         public int Cost = int.MaxValue;
-        public string? Failure;
+        public Failure? Failure;
     }
 
     private sealed class Candidate
@@ -499,7 +540,7 @@ public sealed class RequirementResolver
         public ItemSource? Input;
         public double InputQuantity;
         public Choice? Missing;
-        public string? Failure;
+        public Failure? Failure;
         public int Hops;
         public bool Friendly => SourceChain.Exists(source => source.Friendly);
         public bool HadGatedAlternative;
@@ -769,7 +810,7 @@ public sealed class RequirementResolver
             candidate.Placement ??= routes.GetPlacementRoute(candidate.Spawn);
         if (candidate.Spawn != null && candidate.Placement == null)
         {
-            candidate.Failure = "No route reaches this requirement.";
+            candidate.Failure = Failure.NoRoute;
             return;
         }
         if (
@@ -837,7 +878,7 @@ public sealed class RequirementResolver
             if (candidate.RewardQuest != null)
                 candidate.Hops = int.MaxValue;
             else
-                candidate.Failure ??= "No route reaches this requirement.";
+                candidate.Failure ??= Failure.NoRoute;
             return;
         }
         candidate.Hops = route.Path.Count - 1;
@@ -847,7 +888,7 @@ public sealed class RequirementResolver
                 Apply(candidate, choice);
     }
 
-    private (string? Failure, List<Choice> Choices) SourceChoices(
+    private (Failure? Failure, List<Choice> Choices) SourceChoices(
         ItemSource source,
         QuestEntry owner,
         ZoneGraph.RouteLookup routes
@@ -855,7 +896,12 @@ public sealed class RequirementResolver
     {
         if (_sources.TryGetValue(source, out var result))
             return result;
-        result = (_gates.CanonicalSourceFailure(source), new List<Choice>());
+        result = (
+            _gates.CanonicalSourceFailure(source) is { } message
+                ? new Failure(message, false)
+                : null,
+            new List<Choice>()
+        );
         foreach (var groups in _gates.SourceRequirements(source))
             result.Choices.Add(SelectGroups(groups, owner, routes));
         _sources.Add(source, result);
@@ -940,9 +986,9 @@ public sealed class RequirementResolver
                     atom.Kind == GateAtomKind.QuestNotDone
                     || atom.Kind == GateAtomKind.AccountState && atom.Value == "false"
                 )
-                    choice.Failure = "This target is no longer available.";
+                    choice.Failure = Failure.Gone;
                 else if (WaitsForPursuedQuest(atom))
-                    choice.Failure ??= "Requirement cycle prevents navigation.";
+                    choice.Failure ??= Failure.Cycle;
             }
             // An item that only has to be put on needs no way to it.
             if (
@@ -955,12 +1001,7 @@ public sealed class RequirementResolver
             if (best == null || Better(choice, best))
                 best = choice;
         }
-        return best
-            ?? new Choice
-            {
-                Groups = groups,
-                Failure = "This target has no available condition group.",
-            };
+        return best ?? new Choice { Groups = groups, Failure = Failure.NoGroup };
     }
 
     private static bool Better(Choice candidate, Choice best)
@@ -1011,7 +1052,7 @@ public sealed class RequirementResolver
         return candidate.Hops < best.Hops;
     }
 
-    private (int Cost, string? Failure) CachedCost(
+    private (int Cost, Failure? Failure) CachedCost(
         GateAtom atom,
         QuestEntry owner,
         ZoneGraph.RouteLookup routes
@@ -1020,19 +1061,29 @@ public sealed class RequirementResolver
         var key = (atom.Kind, atom.Ref, atom.Slot);
         if (!_costs.TryGetValue(key, out var result))
         {
-            int cost = RequirementCost(atom, owner, routes);
-            result = (cost, cost == int.MaxValue ? NoRequirementSourceMessage(atom, owner) : null);
+            int cost = RequirementCost(atom, owner, routes, out bool hasCandidate);
+            result = (
+                cost,
+                cost == int.MaxValue
+                    ? new Failure(NoRequirementSourceMessage(atom, owner), hasCandidate)
+                    : null
+            );
             _costs.Add(key, result);
         }
         return result;
     }
 
-    private int RequirementCost(GateAtom atom, QuestEntry owner, ZoneGraph.RouteLookup routes)
+    private int RequirementCost(
+        GateAtom atom,
+        QuestEntry owner,
+        ZoneGraph.RouteLookup routes,
+        out bool hasCandidate
+    )
     {
+        hasCandidate = false;
         if (!TryRequirement(atom, owner, out var quest, out var step))
             return int.MaxValue;
         int best = int.MaxValue;
-        bool hasCandidate = false;
         foreach (var candidate in Candidates(quest, step, routes, null))
         {
             hasCandidate = true;
@@ -1120,6 +1171,29 @@ public sealed class RequirementResolver
         return crafting != null
             ? $"{name} is crafted ({crafting.Name}) and has no source the guide can navigate to."
             : "No reachable source is known for " + name + ".";
+    }
+
+    /// <summary>
+    /// The quest that has to be done before the step's character finishes this
+    /// one, or null when none is missing.
+    /// </summary>
+    private QuestEntry? QuestBeforeEnding(QuestEntry quest, QuestStep step)
+    {
+        if (
+            QuestStarts.EndingConditionOf(quest, step) is not int condition
+            || !CanOpen(condition)
+            || _gates.IsAvailable(condition)
+        )
+            return null;
+        foreach (var group in _data.Conditions[condition])
+        foreach (var atom in group)
+            if (
+                atom.Kind == GateAtomKind.QuestDone
+                && !_gates.Holds(atom)
+                && !WaitsForPursuedQuest(atom)
+            )
+                return _data.GetByDBName(atom.Ref);
+        return null;
     }
 
     /// <summary>What the player can do right now with what is in the bags.</summary>

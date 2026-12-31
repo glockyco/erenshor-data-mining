@@ -139,10 +139,30 @@ public sealed class QuestWalkTests : IDisposable
         GameData.Time.Hour = hour;
         var walk = new QuestWalk(Guide, Rewards);
         var problems = new List<string>();
-        foreach (var quest in Quests)
+        // Some quests can no longer be finished after another one, so they go first.
+        foreach (var quest in Quests.OrderBy(quest => !ClosesWithAnotherQuest(quest)))
             if (!walk.State.IsCompleted(quest) && walk.Finish(quest) is { } problem)
                 problems.Add($"{quest.StableKey} {problem}");
         AssertNone(problems);
+    }
+
+    private static bool ClosesWithAnotherQuest(QuestEntry quest) =>
+        quest.Completion?.Exists(ending =>
+            ending.Condition is int condition
+            && Guide
+                .Conditions[condition]
+                .Exists(group => group.Exists(atom => atom.Kind == GateAtomKind.QuestNotDone))
+        ) == true;
+
+    [Fact]
+    public void A_walk_fails_at_an_ending_that_the_game_refuses()
+    {
+        // The giver hands over the lamp and finishes nothing while the player carries it.
+        var quest = Guide.GetByStableKey("quest:shiver-torch")!;
+        var walk = new QuestWalk(Guide, Rewards);
+        walk.Game.Inventory["item:gen - shivering belt lamp"] = 1;
+        walk.State.OnInventoryChanged();
+        Assert.Contains("the game refuses this ending now", walk.Finish(quest));
     }
 
     [Fact]

@@ -108,9 +108,9 @@ internal sealed class QuestWalk
             }
             if (!plan.CanNavigate)
             {
-                if (_graph.HasExit(State.CurrentZone) || State.CurrentZone == "Azure")
+                if (!plan.IsWayBlocked || _graph.HasOpenExit(State.CurrentZone))
                     return $"stops at \"{plan.Step.Description}\": {plan.Message} [{string.Join(" > ", plan.Chain.Select(link => link.Label))}] in {State.CurrentZone}";
-                // The guide names the ways out of a zone without an exit.
+                // The guide names the ways out of a zone without an open exit.
                 MoveTo("Azure");
                 continue;
             }
@@ -120,6 +120,20 @@ internal sealed class QuestWalk
                 return $"stops at \"{plan.Step.Description}\": {problem}";
         }
         return "never ends: " + string.Join(" / ", Moves.TakeLast(4));
+    }
+
+    /// <summary>What the guide says about the quest's next step in the scene.</summary>
+    public RequirementResolution? PlanFrom(string scene, QuestEntry quest)
+    {
+        MoveTo(scene);
+        var active = StepProgress.GetActiveStep(quest, State, _data);
+        return active.Step == null
+            ? null
+            : NavigationResolutionPolicy.ExplainDeadEnd(
+                _resolver.Resolve(active.Quest, active.Step, scene),
+                scene,
+                _graph.HasOpenExit(scene)
+            );
     }
 
     private readonly HashSet<string> _finished = new(StringComparer.OrdinalIgnoreCase);
@@ -249,11 +263,34 @@ internal sealed class QuestWalk
         // One step can do both, such as entering a zone that ends the quest.
         if (ends)
         {
+            var endings = (quest.Completion ?? [])
+                .Where(ending =>
+                    ending.SourceStableKey == step.TargetKey
+                    // A script ends the quest once everything in it is done.
+                    || ending.Method == "scripted"
+                        && steps.TrueForAll(done =>
+                            StepProgress.IsStepComplete(quest, done, State, _data)
+                        )
+                )
+                .ToList();
+            if (endings.Count == 0)
+                return "the quest lists no such ending";
+            if (!endings.Exists(ending => State.Gates.IsAvailable(ending.Condition)))
+                return "the game refuses this ending now";
             Complete(quest);
             return null;
         }
         if (!starts || Game.Active.Contains(quest.DBName) || Game.Completed.Contains(quest.DBName))
             return "the step is done, but the guide can't tell";
+        var openings = (quest.Acquisition ?? [])
+            .Where(start =>
+                start.SourceStableKey == step.TargetKey && start.Keyword == step.Keyword
+            )
+            .ToList();
+        if (openings.Count == 0)
+            return "the quest lists no such start";
+        if (!openings.Exists(start => State.Gates.IsAvailable(start.Condition)))
+            return "the giver doesn't offer the quest now";
         Start(quest);
         return null;
     }

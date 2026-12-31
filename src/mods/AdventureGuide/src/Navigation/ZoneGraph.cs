@@ -194,9 +194,9 @@ public sealed class ZoneGraph
     internal string? SceneOf(string? zoneKey) =>
         zoneKey != null && _zoneKeyToScene.TryGetValue(zoneKey, out var scene) ? scene : null;
 
-    /// <summary>Whether any way leads out of the scene, open or not.</summary>
-    internal bool HasExit(string scene) =>
-        _adj.TryGetValue(scene, out var edges) && edges.Count > 0;
+    /// <summary>Whether the player can leave the scene right now.</summary>
+    internal bool HasOpenExit(string scene) =>
+        _adj.TryGetValue(scene, out var edges) && edges.Exists(edge => edge.accessible);
 
     /// <summary>The item that takes the player to the zone, or null when none does.</summary>
     internal ItemRoute? FindItemRoute(string scene, string destinationZoneKey)

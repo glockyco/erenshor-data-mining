@@ -310,32 +310,63 @@ public sealed class NavigationResolutionPolicyTests
         );
 
     [Theory]
-    [InlineData("PlaneOfBrax", false, "No route reaches this requirement.", "Mooring Coin")]
-    [InlineData("Detention", false, "No route reaches this requirement.", "released from prison")]
-    [InlineData("Azure", true, "No route reaches this requirement.", "No route")]
-    [InlineData("PlaneOfBrax", false, "Wear the Pin.", "Wear the Pin.")]
-    public void A_zone_without_an_exit_names_the_way_out(
+    [InlineData("PlaneOfBrax", false, true, "Mooring Coin")]
+    [InlineData("Detention", false, true, "released from prison")]
+    [InlineData("Azure", true, true, "The reason.")]
+    [InlineData("PlaneOfBrax", false, false, "The reason.")]
+    public void A_zone_without_an_open_exit_names_the_way_out(
         string scene,
-        bool hasExit,
-        string message,
+        bool hasOpenExit,
+        bool isWayBlocked,
         string expected
     )
     {
-        var step = new QuestStep { Order = 1 };
-        var blocked = new RequirementResolution(new(), step, false, message, [], []);
-        var explained = NavigationResolutionPolicy.ExplainDeadEnd(blocked, scene, hasExit);
+        var blocked = new RequirementResolution(
+            new(),
+            new QuestStep { Order = 1 },
+            false,
+            "The reason.",
+            [],
+            []
+        )
+        {
+            IsWayBlocked = isWayBlocked,
+        };
+        var explained = NavigationResolutionPolicy.ExplainDeadEnd(blocked, scene, hasOpenExit);
         Assert.Contains(expected, explained.Message);
         Assert.False(explained.CanNavigate);
     }
 
+    [Theory]
+    [InlineData("PlaneOfBrax")]
+    [InlineData("Azynthi")]
+    public void No_quest_elsewhere_leaves_the_player_without_a_way_out(string scene)
+    {
+        var guide = GuideData.Load(Config.NullModLogger.Instance);
+        var rewards = QuestWalk.RewardItems(guide);
+        int explained = 0;
+        foreach (var quest in guide.All)
+        {
+            if (quest is not { HasSteps: true, CannotComplete: false })
+                continue;
+            var walk = new QuestWalk(guide, rewards);
+            var plan = walk.PlanFrom(scene, quest);
+            if (plan is not { CanNavigate: false, Manual: null })
+                continue;
+            Assert.Contains("No path leads out of this zone.", plan.Message);
+            explained++;
+        }
+        Assert.True(explained > 100, $"{explained} quests");
+    }
+
     [Fact]
-    public void The_planes_have_no_exit_and_an_item_leads_to_the_dark_garden()
+    public void The_planes_have_no_open_exit_and_an_item_leads_to_the_dark_garden()
     {
         var guide = GuideData.Load(Config.NullModLogger.Instance);
         var graph = new ZoneGraph(guide, new GateConditions(guide, new GateTestFacts()));
         foreach (string plane in new[] { "PlaneOfBrax", "PlaneOfFernalla", "PlaneOfVitheo" })
-            Assert.False(graph.HasExit(plane));
-        Assert.True(graph.HasExit("Azure"));
+            Assert.False(graph.HasOpenExit(plane));
+        Assert.True(graph.HasOpenExit("Azure"));
 
         var route = Assert.Single(guide.ItemRoutes, route => route.Scene == "AzynthiClear");
         Assert.Equal(
@@ -343,10 +374,12 @@ public sealed class NavigationResolutionPolicyTests
             graph.FindItemRoute("AzynthiClear", guide.ZoneLookup["Azynthi"].StableKey)
         );
         // Without the stone the way is known but closed.
+        Assert.False(graph.HasOpenExit("Azynthi"));
         Assert.Equal(ZoneGraph.LockedCost + 1, graph.RouteCost("AzynthiClear", "Azynthi"));
         var facts = new GateTestFacts();
         facts.Inventory[route.Item] = 1;
         graph = new ZoneGraph(guide, new GateConditions(guide, facts));
         Assert.Equal(1, graph.RouteCost("AzynthiClear", "Azynthi"));
+        Assert.True(graph.HasOpenExit("Azynthi"));
     }
 }

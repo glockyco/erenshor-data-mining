@@ -42,17 +42,15 @@ public static class NavigationResolutionPolicy
     private const string PrisonScene = "Detention";
 
     /// <summary>
-    /// Tell the player how to leave a zone without any way out, such as Brax's
+    /// Tell the player how to leave a zone without an open way out, such as Brax's
     /// Plane of Elements, instead of only that nothing can be reached.
     /// </summary>
     public static RequirementResolution ExplainDeadEnd(
         RequirementResolution result,
         string scene,
-        bool hasExit
+        bool hasOpenExit
     ) =>
-        hasExit
-        || result.Message == null
-        || !result.Message.StartsWith("No ", StringComparison.Ordinal)
+        hasOpenExit || !result.IsWayBlocked
             ? result
             : WithMessage(
                 result,
@@ -133,6 +131,7 @@ public static class NavigationResolutionPolicy
             {
                 Activation = result.Activation,
                 Manual = result.Manual,
+                IsWayBlocked = result.IsWayBlocked,
             };
     }
 
