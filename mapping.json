@@ -3678,10 +3678,10 @@
     },
     "quest:breadedislandfinmade": {
       "wiki_page_name": "The Mystery of Bellwain Island",
-      "display_name": "The Mystery of Bellwain Island",
+      "display_name": "Picnic Lunch",
       "image_name": "The Mystery of Bellwain Island",
       "mapping_type": "custom",
-      "reason": "Map to main quest page"
+      "reason": "Map to main quest page. The journal calls this quest Picnic Lunch."
     },
     "quest:clearbonepits": {
       "wiki_page_name": "Clearing the Bonepits",
