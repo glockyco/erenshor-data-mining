@@ -90,11 +90,15 @@ You can change most of these keys on the '''Keys''' tab of the options (<code>O<
 |}
 
 == Chat windows ==
-At first, you have two chat windows, one for conversations and one for combat. Move the mouse over a window and click the gear in its bottom right corner to choose the messages for it. Untick what you don't want to see. '''Add Tab''' gives the window another tab, up to six. Click the new tab before you choose its messages.
+At the start, you have two chat windows. The left one is for conversations and the right one for combat.
 
-For another window, click the speech bubble [[File:Button Chat settings.png|26px|link=|alt=]] at the top of the screen and then '''Add'''. You can have four. New windows and tabs are empty until you choose their messages. Drag the small plus in the top right corner of a window to resize it. If you want to move it, click the padlock at the top of the screen first and then drag the blue diamond at the bottom left of the window.
+To choose which messages you see, move the mouse over the window and click the gear at its bottom right. Then tick or untick the kinds of messages. '''Add Tab''' makes another tab, and you can have up to six. New tabs and windows stay empty until you tick something.
 
-Bosses announce their attacks under '''Game & Battle Events'''. Give these messages a window of their own, or they get buried between all the others. '''Raid''', '''MOB Spell Dmg''' and '''Sim Spell Dmg.''' are off at first. To change the colors, open the options (<code>O</code>) and go to the '''UI''' tab.
+If you want another window, click the speech bubble [[File:Button Chat settings.png|26px|link=|alt=]] at the top of the screen and then '''Add'''. You can have up to four windows. To get rid of one, click '''Remove'''.
+
+To resize a window, drag the small plus at its top right. To move it, click the padlock at the top of the screen and drag the blue diamond at the bottom left of the window.
+
+To see what bosses announce, tick '''Game & Battle Events'''. You can change the chat colors on the '''UI''' tab of the options (<code>O</code>).
 
 == Minimap ==
 The minimap is off by default. Turn it on in the [[Server Admin Panel]] on the login screen. It's black in the places you haven't explored yet.
