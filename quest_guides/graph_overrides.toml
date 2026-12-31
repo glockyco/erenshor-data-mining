@@ -58,7 +58,8 @@ mechanism = "shivering_phantom_wards"
 text = "Defeat both Phantom's Wards to make Warded Shadow vulnerable."
 
 # IslandTorches of the twelve stone lanterns in SummerEvent, read from RightColorIndex, AllColors
-# and their positions. The compass puts north at -z (TRUENORTH in LoadScene).
+# and their positions. The compass there points north at 60 degrees from +z towards +x, which is
+# zones.north_bearing plus 180, and the running game shows the same.
 [[event_hints]]
 quest = "quest:bellwain"
-text = "Twelve torches stand in a circle. Each click changes a torch to the next color: red, blue, white, orange, green. Going clockwise from the northern torch, they must be green, white, white, blue, orange, orange, white, blue, green, blue, red, blue."
+text = "Twelve torches stand in a circle. Each click changes a torch to the next color: red, blue, white, orange, green. Going clockwise from the northern torch, they must be green, blue, red, blue, green, white, white, blue, orange, orange, white, blue."
