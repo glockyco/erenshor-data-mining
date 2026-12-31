@@ -1,0 +1,74 @@
+root = "."
+
+[game]
+app = 2382520
+
+# The comparison of code reads the release builds of the mods, so build them first.
+[mods]
+files = ["src/mods/*/bin/Release/netstandard2.1/*/*.dll"]
+
+[text]
+files = [
+  ".agents/**/*.md",
+  "src/erenshor/**/*.py",
+  "src/erenshor/**/*.sql",
+  "wiki/**/*.lua",
+  "wiki/**/*.wiki",
+  "wiki-dev/**/*.py",
+  "wiki-dev/**/*.md",
+]
+
+[[structured]]
+files = ["src/tools/CodeFacts/specs/erenshor-facts.json"]
+items = "facts"
+type = "type"
+member = "method"
+id = "id"
+tag = "code-fact:"
+only = { variants = "main" }
+
+# The raw databases. The clean ones also change when the build code changes.
+[data]
+export = "variants/main/backups/build-{build}/database/erenshor-main-raw.sqlite"
+
+[[data.ignore]]
+tables = ["ObjectHierarchy"]
+columns = [
+  "*.ObjectKey",
+  "*.ControllerObjectKey",
+  "*.SourceComponentKey",
+  "*.Guid",
+  "*.PrefabGuid",
+  "*.ModelKey",
+  "LootTableSources.StableKey",
+  "QuestActivationEffects.RecordKey",
+  "QuestActivationEffects.ListenerKey",
+  "*.ListenerObjectKey",
+  "*.TargetObjectKey",
+  "ScriptedTexts.TextKey",
+]
+reason = "Every export of the Unity project gives objects and prefabs other numbers."
+
+[[data.ignore]]
+columns = [
+  "*DBIndex",
+  "CharacterVendorItems.ItemSlot",
+  "ItemModelParts.Position",
+  "KnowledgeEntries.Position",
+  "LootTablePoolSlots.Position",
+  "WaterFishables.Position",
+  "ZoneAtlasEntries.AtlasIndex",
+]
+reason = "The place in a list of the game. A new entry moves the ones after it."
+
+[[data.ignore]]
+tables = ["KnowledgeEntryDrops"]
+reason = "Names an entry only by its place in KnowledgeEntries, which moves."
+
+[[data.ignore]]
+columns = ["Items.ResourceName"]
+reason = "Repeats the key."
+
+[[data.ignore]]
+columns = ["LootDrops.LootTableStableKey", "LootDrops.DropCountDistribution"]
+reason = "Repeats the character and what follows from the drop chance, which are in the same row."

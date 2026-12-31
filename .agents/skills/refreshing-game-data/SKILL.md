@@ -12,7 +12,7 @@ Run these steps from the repository root. Put `-V {v}` before the command group.
 1. Update the selected variant in Steam. Run `uv run erenshor -V {v} status` to check the resolved installation and tools.
 2. Run `uv run erenshor extract packages` on a fresh checkout. It restores the Editor dependencies before the rip.
 3. Run `uv run erenshor -V {v} extract rip` for each new build. It replaces the Unity project only after a successful staged extraction and records the ripped build in the project's `build.json`. Export refuses a project from another build than the installed one.
-4. Compare the new scripts with the preceding build's `variants/{v}/backups/build-{id}/scripts/`. Investigate changed mechanics outside the code-facts registry before publication.
+4. Run `diffodil keep`. It saves the installed build, because Steam replaces the files with the next update. If the command is missing, install it from [diffodil.glockyco.com](https://diffodil.glockyco.com).
 5. For `main`, refresh the names that the mods compile against, as `skill://mod-pipeline` describes.
 
 If rip reports an unreadable old `Packages/manifest.json`, repair it before retrying. Rip must preserve manually added UPM dependencies. It also injects Newtonsoft.Json through `com.unity.nuget.newtonsoft-json`. Do not install another copy under `src/Assets/Packages`.
@@ -30,6 +30,14 @@ If rip reports an unreadable old `Packages/manifest.json`, repair it before retr
 If Unity reports `Unity licensing validation failed`, open Unity Hub, wait for licensing, and retry export.
 
 ## 3. Review and validate
+
+Start with Diffodil. For `main`, it lists what changed in the game's code and raw data and which of our files that affects:
+
+1. Build the release versions of the mods with `uv run erenshor mod package`, as `skill://mod-pipeline` describes, because the check reads their DLLs.
+2. Run `nice -n 15 diffodil check` and work through its answer as `diffodil guide` describes. Read the changes without a link too. A new mechanic often isn't mentioned anywhere yet, and it may need a code fact, an export field or a change on the wiki.
+3. Mark each change with `diffodil done <name> --note "..."` and commit `diffodil.done.json`. Never publish the folder `.diffodil`, because it holds game code.
+
+Then review our own data:
 
 1. If an earlier clean backup exists, run `uv run erenshor -V {v} extract changes --limit 0`. Use `--since <build-id>` to select another backed-up build, or `--baseline <path>` to compare a saved clean database from before a processor change in the same game build. These options are mutually exclusive. Review removals and changed values, not only totals. Without an earlier backup or saved database, inspect the new clean database directly.
 2. Review the requirement graph's rows in that report (`progression_nodes`, `progression_ways`, and `progression_needs`), then run `uv run erenshor -V {v} progression show --gaps`. For each new gap, and for each changed tier on a chain that a consumer explains, such as a raid plane's, read `uv run erenshor -V {v} progression show <key>`. Add a missing fact at its source: the export, code facts, or a reviewed file.

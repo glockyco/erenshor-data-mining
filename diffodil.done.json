@@ -1,0 +1,55 @@
+{
+  "build": "27574246",
+  "changes": [
+    {
+      "name": "AHItemSlot.LoadNewItem",
+      "id": "9e97c0758839",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "Inventory.UpdatePlayerInventory",
+      "id": "ecbf84773872",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "ItemInfoWindow.DisplayItem",
+      "id": "0641d67ff1b2",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "SimTradeWindow.CompleteTrade",
+      "id": "b0b6eab50305",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "VendorWindow.DoSellStack",
+      "id": "8e479542db9d",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "VendorWindow.LoadWindow",
+      "id": "c02af02ee0f5",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "VendorWindow.Transaction",
+      "id": "4355b8fef6a2",
+      "note": "Prices have thousands separators now. The wiki shows them the same way, and no mod reads these texts."
+    },
+    {
+      "name": "Characters/character:template",
+      "id": "d578ef83640a",
+      "note": "Read from the current export: the treasure in Faerie's Brake moved, and an unused template got another name."
+    },
+    {
+      "name": "TreasureLocations/treasure:brake:1076.15:40.08:602.48",
+      "id": "6e776e9871d6",
+      "note": "Read from the current export: the treasure in Faerie's Brake moved, and an unused template got another name."
+    },
+    {
+      "name": "TreasureLocations/treasure:brake:835.87:28.52:367.16",
+      "id": "44e9f23d479e",
+      "note": "Read from the current export: the treasure in Faerie's Brake moved, and an unused template got another name."
+    }
+  ]
+}
