@@ -302,9 +302,15 @@ public class ItemSource
     [JsonProperty("output_quality")]
     public string? OutputQuality { get; set; }
 
-    /// <summary>A character who doesn't attack the player and whose death costs faction.</summary>
-    [JsonProperty("friendly")]
-    public bool Friendly { get; set; }
+    /// <summary>
+    /// The factions that think less of the player after the kill of a character
+    /// who doesn't attack. Null when nothing speaks against the kill.
+    /// </summary>
+    [JsonProperty("standing_loss")]
+    public List<string>? StandingLoss { get; set; }
+
+    [JsonIgnore]
+    public bool Friendly => StandingLoss is { Count: > 0 };
 
     /// <summary>What a vendor asks for one, in gold.</summary>
     [JsonProperty("price")]
@@ -397,7 +403,7 @@ public class ItemSource
         OperationContext = source.OperationContext;
         Quantity = source.Quantity;
         OutputQuality = source.OutputQuality;
-        Friendly = source.Friendly;
+        StandingLoss = source.StandingLoss;
         Price = source.Price;
         VariantKey = source.VariantKey;
         Fuel = source.Fuel;

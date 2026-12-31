@@ -61,6 +61,14 @@ def main_raw_db() -> Path:
 
 
 @pytest.fixture(scope="session")
+def main_scenes() -> Path:
+    """Return the scenes of the ripped main project, or fail when they are absent."""
+    scenes = _MAIN_VARIANT.resolved_unity_project(REPO_ROOT) / "ExportedProject" / "Assets" / "Scenes"
+    _required_file(scenes / "Azure.unity", "Main scenes", "uv run erenshor -V main extract rip")
+    return scenes
+
+
+@pytest.fixture(scope="session")
 def shipped_main_dll() -> Path:
     """Return the shipped main Assembly-CSharp binary, or fail when absent."""
     try:

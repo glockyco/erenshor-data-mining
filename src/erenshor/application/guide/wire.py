@@ -79,7 +79,6 @@ def encode_guide(guide: dict[str, Any]) -> dict[str, Any]:
                         "once_per_spawn_instance",
                         "random",
                         "gives_back",
-                        "friendly",
                     }
                     and member is False
                 )

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from dataclasses import replace
 from typing import TYPE_CHECKING
@@ -114,33 +115,65 @@ def _with_zone_wide_needs(conn: sqlite3.Connection, sources: tuple[PublicSource,
     )
 
 
+def _describe_zone_wide_spawns(conn: sqlite3.Connection, graph: EntityGraph) -> None:
+    """Say how to meet the creatures that a worn item brings into most zones, and where it never does."""
+    without: dict[str, list[str]] = {}
+    for rule, zone in conn.execute(
+        "SELECT r.rule_id, z.display_name FROM zone_wide_spawn_rules r CROSS JOIN zones z"
+        " WHERE z.stable_key NOT IN (SELECT zone_stable_key FROM zone_wide_spawn_zones WHERE rule_id = r.rule_id)"
+        "  AND EXISTS (SELECT 1 FROM character_spawns s WHERE s.zone_stable_key = z.stable_key)"
+        " ORDER BY z.display_name"
+    ).fetchall():
+        # The guide's other texts tell zones of one name apart by their number.
+        name = re.sub(r" \(\d+\)$", "", zone)
+        if name not in without.setdefault(rule, []):
+            without[rule].append(name)
+    for key, name, item, rule, probability in conn.execute(
+        "SELECT c.stable_key, c.display_name, i.display_name, r.rule_id, r.attempt_probability"
+        " FROM zone_wide_spawn_candidates z"
+        " JOIN zone_wide_spawn_rules r USING (rule_id) JOIN characters c ON c.stable_key = z.character_stable_key"
+        " JOIN items i ON i.stable_key = r.required_cosmetic_item_stable_key"
+    ).fetchall():
+        if (node := graph.get_node(key)) is None:
+            continue
+        node.arrival = (
+            f"Wear the {item} in a cosmetic slot and enter different zones."
+            f" About 1 time in {round(1 / probability)}, a {name} appears."
+        )
+        if zones := without.get(rule):
+            *most, last = zones
+            listed = f"{', '.join(most)} and {last}" if most else last
+            node.arrival += f" That never happens in {listed}."
+
+
 def _describe_characters(conn: sqlite3.Connection, graph: EntityGraph) -> None:
     """Record how each character is met or hurt, and who leaves the player alone."""
     for key, text in combat_preparations(conn).items():
         if (node := graph.get_node(key)) is not None:
             node.preparation = text
-    for key, name, item in conn.execute(
-        "SELECT c.stable_key, c.display_name, i.display_name FROM zone_wide_spawn_candidates z"
-        " JOIN zone_wide_spawn_rules r USING (rule_id) JOIN characters c ON c.stable_key = z.character_stable_key"
-        " JOIN items i ON i.stable_key = r.required_cosmetic_item_stable_key"
-    ).fetchall():
-        if (node := graph.get_node(key)) is not None:
-            node.arrival = f"Wear the {item} in a cosmetic slot and go from zone to zone. Sometimes a {name} appears."
-    for (key,) in conn.execute(
+    _describe_zone_wide_spawns(conn, graph)
+    for key, factions in conn.execute(
         # A character without a world faction of its own takes one of the generic ones.
-        "SELECT c.stable_key FROM characters c"
+        "SELECT c.stable_key,"
+        " (SELECT group_concat(name, char(10)) FROM"
+        "  (SELECT l.display_name AS name FROM character_faction_modifiers m"
+        "   JOIN factions l ON l.stable_key = m.faction_stable_key"
+        "   WHERE m.character_stable_key = c.stable_key AND m.modifier_value < 0"
+        "   ORDER BY m.modifier_value, l.display_name))"
+        " FROM characters c"
         " JOIN factions f ON f.stable_key = c.my_world_faction_stable_key"
         "  OR (c.my_world_faction_stable_key IS NULL"
         f"   AND f.resource_name = CASE WHEN c.my_faction IN ({', '.join('?' * len(GENERIC_GOOD_FACTIONS))})"
         "    THEN 'Generic Good' ELSE 'Generic Evil' END)"
         " WHERE ', ' || COALESCE(c.aggressive_towards, '') || ',' NOT LIKE '%, Player,%'"
         "  AND (c.never_aggro = 1 OR f.default_value > 0)"
-        "  AND EXISTS (SELECT 1 FROM character_faction_modifiers m"
-        "   WHERE m.character_stable_key = c.stable_key AND m.modifier_value < 0)",
+        # A kill that wins more standing than it costs is no reason to leave them alone.
+        "  AND (SELECT min(m.modifier_value) < 0 AND sum(m.modifier_value) <= 0"
+        "   FROM character_faction_modifiers m WHERE m.character_stable_key = c.stable_key)",
         tuple(sorted(GENERIC_GOOD_FACTIONS)),
     ).fetchall():
         if (node := graph.get_node(key)) is not None:
-            node.is_peaceful = True
+            node.standing_loss = tuple(factions.split("\n"))
 
 
 def add_canonical_sources(repository: ItemPublicViewRepository, conn: sqlite3.Connection, graph: EntityGraph) -> None:

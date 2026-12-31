@@ -4234,6 +4234,31 @@
       "wiki_page_name": "Normal",
       "display_name": "Normal"
     },
+    "spawn:braxonian:725.82:28.52:1191.13": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2475.93:75.76:335.52": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2476.39:75.76:473.10": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2540.41:75.76:472.43": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2541.17:75.76:334.05": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
     "spawn:planeoffernalla:309.15:31.25:1239.43": {
       "is_wiki_generated": 0,
       "is_map_visible": 0,

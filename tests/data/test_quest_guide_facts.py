@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from typing import TYPE_CHECKING, Any
 
@@ -209,7 +210,12 @@ def test_creatures_that_need_a_worn_item_say_which(guide: dict[str, Any]) -> Non
     ]
     assert len({source["source_key"] for source in spectres}) == 5
     for source in spectres:
-        assert "Watcher's Lens" in source["instruction"]
+        assert source["instruction"] == (
+            "Wear the Watcher's Lens in a cosmetic slot and enter different zones."
+            f" About 1 time in 10, a {source['name']} appears."
+            " That never happens in Bellwain Island, Island Tomb, Port Azure, Shivering Step, Shivering Tomb"
+            " and Stowaway's Step."
+        )
         assert any(
             atom["predicate"] == "item_worn" and atom["reference_stable_key"] == lens for atom in source["conditions"]
         )
@@ -364,38 +370,107 @@ def test_sources_say_what_the_player_pays(guide: dict[str, Any]) -> None:
     assert [source["item_stable_key"] for source in kinds["vendor"] if "price" not in source] == []
 
 
-def test_peaceful_characters_are_marked_and_enemies_are_not(guide: dict[str, Any]) -> None:
-    friendly = {
-        source["source_key"]: source.get("friendly", False)
+def test_characters_whose_death_costs_standing_say_with_whom(guide: dict[str, Any]) -> None:
+    losses = {
+        source["source_key"]: source.get("standing_loss")
         for source in guide["_sources"].values()
         if source["type"] == "drop"
     }
-    assert friendly["character:larviso poltir:loomingwood:323.78:29.25:429.23"]
-    assert friendly["character:ripper demerth"]
-    assert not friendly["character:shiverman"]
-    assert 20 < sum(friendly.values()) < len(friendly) / 4
+    assert losses["character:ripper demerth"] == ["Ripper DeMerth", "The Citizens of Erenshor"]
+    assert losses["character:larviso poltir:loomingwood:323.78:29.25:429.23"]
+    assert losses["character:shiverman"] is None
+    # Three factions like these kills and one dislikes them as much.
+    for name in ("elizah vernor", "thella steepleton", "cerynth duskveil", "myrre morrigane", "rose darkcrystal"):
+        kills = [loss for key, loss in losses.items() if key.startswith(f"character:{name}")]
+        assert kills, name
+        assert not any(kills), name
+    marked = sum(loss is not None for loss in losses.values())
+    assert 20 < marked < len(losses) / 4
 
 
-def test_only_placements_that_can_spawn_are_exported(guide: dict[str, Any], main_clean_db: Path) -> None:
-    with sqlite3.connect(main_clean_db) as conn:
-        impossible = set(
+def _dead_spawn_points(scene: Path) -> set[str]:
+    """Read the spawn points that nothing ever switches on from the scene file itself."""
+    text = scene.read_text(encoding="utf-8", errors="replace")
+    if "canSpawn: 0" not in text:
+        return set()
+    bodies = dict(re.findall(r"^--- !u!\d+ &(-?\d+)[^\n]*\n(.*?)(?=^--- |\Z)", text, re.M | re.S))
+
+    def reference(body: str, field: str) -> str:
+        found = re.search(rf"^  {field}: \{{fileID: (-?\d+)", body, re.M)
+        assert found, field
+        return found[1]
+
+    def vector(body: str, field: str) -> list[float]:
+        found = re.search(rf"^  {field}: \{{(.*?)\}}", body, re.M)
+        assert found, field
+        return [float(part.split(":")[1]) for part in found[1].split(",")]
+
+    transforms = {
+        reference(body, "m_GameObject"): body
+        for body in bodies.values()
+        if body.startswith(("Transform:", "RectTransform:")) and "m_LocalPosition" in body
+    }
+
+    def position(transform: str) -> list[float]:
+        place = vector(transform, "m_LocalPosition")
+        while (parent := reference(transform, "m_Father")) != "0":
+            transform = bodies[parent]
+            place = [a * b for a, b in zip(place, vector(transform, "m_LocalScale"), strict=True)]
+            *axis, w = vector(transform, "m_LocalRotation")
+            twist = [2 * part for part in _cross(axis, place)]
+            place = [
+                p + w * t + c + o
+                for p, t, c, o in zip(
+                    place, twist, _cross(axis, twist), vector(transform, "m_LocalPosition"), strict=True
+                )
+            ]
+        return place
+
+    dead = set()
+    for key, body in bodies.items():
+        if "\n  canSpawn: 0\n" not in body or reference(body, "SpawnUponQuestComplete") != "0":
+            continue
+        own = reference(body, "m_GameObject")
+        # An event script that switches the point on holds it in one of its fields.
+        if any(
+            f"{{fileID: {key}}}" in other
+            for name, other in bodies.items()
+            if name != own and other.startswith("MonoBehaviour:")
+        ):
+            continue
+        dead.add(f"spawn:{scene.stem.lower()}:" + ":".join(f"{part:.2f}" for part in position(transforms[own])))
+    return dead
+
+
+def _cross(a: list[float], b: list[float]) -> list[float]:
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def test_only_placements_that_can_spawn_are_exported(
+    guide: dict[str, Any], main_raw_db: Path, main_scenes: Path
+) -> None:
+    dead = set().union(*map(_dead_spawn_points, sorted(main_scenes.glob("*.unity"))))
+    with sqlite3.connect(main_raw_db) as conn:
+        known = {row[0] for row in conn.execute("SELECT StableKey FROM SpawnPoints")}
+        never = set(
             conn.execute(
-                "SELECT character_stable_key, spawn_point_stable_key FROM character_spawns"
-                " WHERE spawn_chance = 0 AND source_script IS NULL AND is_directly_placed = 0"
+                "SELECT CharacterStableKey, SpawnPointStableKey FROM SpawnPointCharacters"
+                " GROUP BY 1, 2 HAVING max(SpawnChance) = 0"
             )
         )
-        never = {
-            row[0]
-            for row in conn.execute(
-                "SELECT spawn_point_stable_key FROM character_spawns s JOIN characters c"
-                " ON c.stable_key = s.character_stable_key WHERE s.is_map_visible = 0 AND c.is_map_visible = 1"
-            )
-        }
     exported = {(character, spawn["stable_key"]) for character, spawn in _placements(guide)}
-    assert impossible
-    assert never
-    assert not impossible & exported
-    assert not never & {spawn for _, spawn in exported}
+    assert len(never) > 50
+    assert not never & exported
+    # The check reads the right places, and all of them are points the export knows.
+    assert "spawn:rockshade:452.90:85.15:875.30" in dead
+    assert len(dead & known) > 40
+    # An empty condition never holds, so the mod treats the place as closed for good.
+    open_places = {
+        spawn["stable_key"]
+        for _, spawn in _placements(guide)
+        if "condition" not in spawn or guide["_conditions"][spawn["condition"]]
+    }
+    assert not dead & open_places
     assert all(0 < spawn.get("spawn_chance", 100) <= 100 for _, spawn in _placements(guide))
 
 

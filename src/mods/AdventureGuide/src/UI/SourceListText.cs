@@ -92,13 +92,24 @@ internal static class SourceListText
             Add($"Costs {price.ToString("N0", CultureInfo.InvariantCulture)} gold.");
         if (source.Fuel is { Count: > 0 } fuel)
             Add($"Needs fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}.");
-        if (source.Friendly)
-            Add("Not hostile. Killing them lowers your standing.");
+        if (source.StandingLoss is { Count: > 0 } factions)
+            Add($"Not hostile. Killing them lowers your standing with {Join(factions)}.");
         if (source.CanonicalSpawn?.SpawnChance is { } chance)
             Add($"Appears here {Percent(chance)} of the time.");
         return text;
 
         void Add(string sentence) => text = text == null ? sentence : text + " " + sentence;
+    }
+
+    private static string Join(List<string> factions)
+    {
+        var names = factions.ConvertAll(name =>
+            name.StartsWith("The ", StringComparison.Ordinal) ? "the " + name.Substring(4) : name
+        );
+        int last = names.Count - 1;
+        return last == 0
+            ? names[0]
+            : string.Join(", ", names.GetRange(0, last)) + " and " + names[last];
     }
 
     private static string? RoomSlot(ItemSource source)

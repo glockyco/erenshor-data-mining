@@ -42,7 +42,7 @@ public sealed class SourcePlacesTests
             Name = key,
             SourceKey = key,
             Level = level,
-            Friendly = friendly,
+            StandingLoss = friendly ? ["The Azure Guard"] : null,
         };
 
     private static ItemSource Fish(string scene, int level, string? time) =>

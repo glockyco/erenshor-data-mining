@@ -92,7 +92,7 @@ public sealed class QuestProgressTests
         var friendly = new ItemSource
         {
             Type = "drop",
-            Friendly = true,
+            StandingLoss = ["The Azure Guard"],
             Rank = new SourceRank { Tier = 1, Depth = 1 },
         };
         var reward = new ItemSource

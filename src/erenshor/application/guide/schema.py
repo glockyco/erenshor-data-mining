@@ -374,8 +374,9 @@ class Node:
     faction_key: str | None = None
     # The classes that the greeting serves. It turns every other class away.
     greeting_classes: tuple[str, ...] = ()
-    # Leaves the player alone, and killing them costs faction.
-    is_peaceful: bool = False
+    # The factions that a kill angers most, for a character who leaves the player
+    # alone and whose death costs at least as much standing as it wins.
+    standing_loss: tuple[str, ...] = ()
     # What the player does so that the character appears, and so that it can be hurt.
     arrival: str | None = None
     preparation: str | None = None

@@ -76,8 +76,20 @@ public sealed class StepTextTests
             )
         );
         Assert.Equal(
-            "Not hostile. Killing them lowers your standing.",
-            SourceListText.Detail(new ItemSource { Type = "drop", Friendly = true })
+            "Not hostile. Killing them lowers your standing with Ripper DeMerth, the Azure Guard and the Skyfolk.",
+            SourceListText.Detail(
+                new ItemSource
+                {
+                    Type = "drop",
+                    StandingLoss = ["Ripper DeMerth", "The Azure Guard", "The Skyfolk"],
+                }
+            )
+        );
+        Assert.Equal(
+            "Not hostile. Killing them lowers your standing with Ripper DeMerth.",
+            SourceListText.Detail(
+                new ItemSource { Type = "drop", StandingLoss = ["Ripper DeMerth"] }
+            )
         );
     }
 }

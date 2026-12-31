@@ -1510,8 +1510,8 @@ def _canonical_item_sources(
             if fact.kind == "character_drop" and (lowest := min((level or 0 for level in brackets), default=0)) > 1:
                 # A treasure chest of level 1 lies there only for players from the map's level on.
                 value["level"] = max(int(lowest), value.get("level", 0))
-            if fact.kind == "character_drop" and source.is_peaceful:
-                value["friendly"] = True
+            if fact.kind == "character_drop" and source.standing_loss:
+                value["standing_loss"] = list(source.standing_loss)
         if metadata is not None:
             _put_if(value, "keyword", metadata.keyword)
             _put_if(value, "instruction", metadata.note)
