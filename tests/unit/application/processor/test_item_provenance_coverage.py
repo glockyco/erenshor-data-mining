@@ -808,6 +808,14 @@ def test_zero_chance_spawn_is_a_location_only_when_a_script_uses_it(
     assert ("unlocated" not in {location.relation for location in locations}) is placed
 
 
+def test_a_spawn_point_that_the_mapping_excludes_is_no_location(native_inputs: sqlite3.Connection) -> None:
+    native_inputs.execute("UPDATE character_spawns SET is_map_visible=0 WHERE character_stable_key='character:b'")
+
+    locations = ProvenanceBuilder(native_inputs).character_locations("character:b")
+
+    assert [location.relation for location in locations] == ["unlocated"]
+
+
 @pytest.mark.parametrize(
     "kind",
     [

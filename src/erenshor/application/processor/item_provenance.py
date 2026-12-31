@@ -200,6 +200,9 @@ class ProvenanceBuilder:
             # SpawnPoint never picks an NPC with a 0% chance. A script can still place it.
             if row["spawn_chance"] == 0 and not row["source_script"] and not row["is_directly_placed"]:
                 continue
+            # A reviewed rule excludes a point that never spawns, while the NPC stays visible elsewhere.
+            if row["is_map_visible"] == 0 and self._characters[copy]["is_map_visible"]:
+                continue
             spawn_key = row["spawn_point_stable_key"]
             key = identity("placement", copy, spawn_key, row["is_directly_placed"])
             conditions = self.gate_conditions("character", copy, scope=key)
