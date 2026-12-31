@@ -17,14 +17,23 @@ Click '''Roles''' in the Group Commands window, which appears once you have a pa
 == Fight together ==
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The SimPlayer with the Puller role brings it to the party. If you have that role yourself, give it to a SimPlayer first. '''Auto Pull''' brings one enemy after another until you click it again.
 
-To get out of a fight, click '''Flee!'''. Everyone runs to the nearest zone line until you click '''Follow'''. Follow, Guard and Flee! all stop Auto Pull.
+Your party fights until the enemy is dead. '''Follow''' and '''Guard''' don't call them back from a fight, they only stop Auto Pull. For what works instead, see [[#Make them stop attacking|Make them stop attacking]].
 
 If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also give [[Commands#Your party|orders in the chat]].}}
 == More about SimPlayers ==
-=== Call them off an enemy ===
-Your party won't leave an enemy alone while it is fighting them. After '''Follow''' or '''Guard''', they attack it again right away. If you want them on another enemy, target that one and click '''Attack'''.
-
-In a raid, there is no Flee! button. '''Here!''' only brings a party back to you for a moment. To make your raid nearly stop attacking, use the '''Raid DPS''' slider in the [[Raids#The raid window|raid window]].
+=== Make them stop attacking ===
+While an enemy is fighting your party, they don't leave it alone. After '''Follow''' or '''Guard''', they attack it again right away. What helps depends on what you want:
+{| class="wikitable"
+! What you want !! What to do
+|-
+| Stop the damage for a while, for example because a boss sends it back to you || In a raid, drag the '''Raid DPS''' slider in the [[Raids#The raid window|raid window]] all the way to the left. Your raid then nearly stops attacking. A normal party has no such slider.
+|-
+| Have them attack another enemy || Target it and click '''Attack'''. In a raid, click '''Burn'''.
+|-
+| Move them out of an area attack || You can't. Bosses are made so that everyone takes these hits, so give your party gear with resistance against that damage.
+|-
+| Run away || Click '''Flee!'''. Everyone runs to the nearest zone line until you click '''Follow'''. A raid has no such button.
+|}
 === Who comes when you invite them ===
 In the Group Builder, SimPlayers within 3 levels of you have a white name, and those further below you a grey one. You can invite all of them, even if they are in another party. Only the members of the guild Friend's Club always decline. Nobody can join you on Bellwain Island or in the Prison.
 
