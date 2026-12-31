@@ -332,7 +332,13 @@ public sealed class NavigationResolutionPolicyTests
         {
             IsWayBlocked = isWayBlocked,
         };
-        var explained = NavigationResolutionPolicy.ExplainDeadEnd(blocked, scene, hasOpenExit);
+        // The same holds when the step needs another quest first.
+        var explained = NavigationResolutionPolicy.ExplainDeadEnd(
+            NavigationResolutionPolicy.StartingWith(blocked, "Other quest"),
+            scene,
+            hasOpenExit
+        );
+        Assert.Equal("Other quest", Assert.Single(explained.Chain).Label);
         Assert.Contains(expected, explained.Message);
         Assert.False(explained.CanNavigate);
     }

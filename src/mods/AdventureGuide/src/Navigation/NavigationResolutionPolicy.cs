@@ -77,6 +77,40 @@ public static class NavigationResolutionPolicy
             Manual = result.Manual,
         };
 
+    /// <summary>The same plan for a step that led to another quest first.</summary>
+    internal static RequirementResolution StartingWith(RequirementResolution result, string label)
+    {
+        var chain = new List<RequirementLink>(result.Chain.Count + 1)
+        {
+            new RequirementLink(label, Array.Empty<string>()),
+        };
+        chain.AddRange(result.Chain);
+        return WithChain(result, chain, result.Advisories);
+    }
+
+    private static RequirementResolution WithChain(
+        RequirementResolution result,
+        IReadOnlyList<RequirementLink> chain,
+        IReadOnlyList<GateAtom> advisories
+    ) =>
+        new(
+            result.Quest,
+            result.Step,
+            result.CanNavigate,
+            result.Message,
+            chain,
+            advisories,
+            result.SelectedScene,
+            result.SelectedSpawn,
+            result.EntryLine,
+            result.AvailableSpawns
+        )
+        {
+            Activation = result.Activation,
+            Manual = result.Manual,
+            IsWayBlocked = result.IsWayBlocked,
+        };
+
     public static IReadOnlyList<RequirementLink> CaptureAdvisories(RequirementResolution? result)
     {
         if (result == null || result.Advisories.Count == 0)
@@ -114,25 +148,7 @@ public static class NavigationResolutionPolicy
             chain.Add(link);
             advisories.Add(atom);
         }
-        return chain == null
-            ? result
-            : new RequirementResolution(
-                result.Quest,
-                result.Step,
-                result.CanNavigate,
-                result.Message,
-                chain,
-                advisories!,
-                result.SelectedScene,
-                result.SelectedSpawn,
-                result.EntryLine,
-                result.AvailableSpawns
-            )
-            {
-                Activation = result.Activation,
-                Manual = result.Manual,
-                IsWayBlocked = result.IsWayBlocked,
-            };
+        return chain == null ? result : WithChain(result, chain, advisories!);
     }
 
     public static bool ShouldResolveRequirements(int stateVersion, int resolutionVersion) =>

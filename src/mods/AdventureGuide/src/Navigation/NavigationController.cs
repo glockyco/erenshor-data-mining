@@ -571,29 +571,10 @@ public sealed class NavigationController
                 pinnedLine
             );
             if (activeStep != null && !ReferenceEquals(activeStep, step) && result.Chain.Count > 0)
-            {
-                var chain = new List<RequirementLink>(result.Chain.Count + 1)
-                {
-                    new RequirementLink(step.TargetName ?? step.Description, Array.Empty<string>()),
-                };
-                chain.AddRange(result.Chain);
-                result = new RequirementResolution(
-                    result.Quest,
-                    result.Step,
-                    result.CanNavigate,
-                    result.Message,
-                    chain,
-                    result.Advisories,
-                    result.SelectedScene,
-                    result.SelectedSpawn,
-                    result.EntryLine,
-                    result.AvailableSpawns
-                )
-                {
-                    Activation = result.Activation,
-                    Manual = result.Manual,
-                };
-            }
+                result = NavigationResolutionPolicy.StartingWith(
+                    result,
+                    step.TargetName ?? step.Description
+                );
             if (_navigationOverride is { } navigationOverride)
                 result = NavigationResolutionPolicy.PreserveAdvisories(
                     result,
