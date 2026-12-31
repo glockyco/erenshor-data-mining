@@ -1379,6 +1379,24 @@ def test_a_keyword_to_a_faction_at_or_below_zero_needs_a_positive_standing(conn)
     assert list(graph.ways["faction_standing:school:positive"].values()) == [(Need("equipped", "item:key"),)]
 
 
+@pytest.mark.parametrize(("method", "never_aggro", "needed"), [("item_turnin", 0, True), ("item_turnin", 1, False)])
+def test_handing_an_item_to_a_character_that_would_attack_needs_a_positive_standing(conn, method, never_aggro, needed):
+    conn.execute(
+        "UPDATE characters SET my_world_faction_stable_key='faction:guild', never_aggro=?"
+        " WHERE stable_key='character:copy'",
+        (never_aggro,),
+    )
+    route(conn, method, "character", "character:copy")
+    graph = builder(conn)
+    assert (Need("standing", "faction_standing:guild:positive") in needs(graph, "quest:q")) == needed
+
+
+def test_buying_from_a_character_that_would_attack_needs_a_positive_standing(conn):
+    conn.execute("UPDATE characters SET my_world_faction_stable_key='faction:guild' WHERE stable_key='character:copy'")
+    acquisition(conn, "vendor", "character:copy", source_copy_stable_key="character:copy")
+    assert Need("standing", "faction_standing:guild:positive") in needs(builder(conn), "item:result")
+
+
 @pytest.mark.parametrize(("native", "standing"), [("OtherEvil", "faction_standing:evil:positive"), ("Villager", None)])
 def test_a_character_without_a_world_faction_takes_the_generic_one(conn, native, standing):
     conn.execute("UPDATE characters SET my_faction=? WHERE stable_key='character:copy'", (native,))

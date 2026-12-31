@@ -713,7 +713,7 @@ class ProgressionBuilder:
             elif row["summon"] == "dialog":
                 for dialog in dialogs.get((summoner, character), ()):
                     needs = [Need("talk to", summoner, keywords=dialog["keywords"])]
-                    needs.extend(self.dialog_standing(summoner, dialog["keywords"]))
+                    needs.extend(self.friendly_standing(summoner, hail=not dialog["keywords"]))
                     if dialog["required_quest_stable_key"]:
                         needs.append(Need("quest done", dialog["required_quest_stable_key"]))
                     ways.append(canonical_way(needs))
@@ -831,7 +831,11 @@ class ProgressionBuilder:
                     dialog = (source, int(str(acquisition.variant_key)))
                     if dialog not in self.dialog_keywords:
                         raise _error(node, fact, f"dialog gift without its dialog: {dialog}")
-                    bases = [(*base, *self.dialog_standing(source, self.dialog_keywords[dialog])) for base in bases]
+                    needs = self.friendly_standing(source, hail=not self.dialog_keywords[dialog])
+                    bases = [(*base, *needs) for base in bases]
+                elif kind == "vendor":
+                    needs = self.friendly_standing(source, hail=False)
+                    bases = [(*base, *needs) for base in bases]
             elif kind in {"mining", "fishing", "fishing_bonus", "item_bag"}:
                 for location in locations:
                     zone = location.zone_stable_key
@@ -888,7 +892,9 @@ class ProgressionBuilder:
                     raise _error(node, fact, f"need resolves to no {kind} node: {source}")
                 base = [Need(relation, source, keywords=route["keywords"])]
                 if method in {"dialog", "talk"}:
-                    base.extend(self.dialog_standing(source, route["keywords"]))
+                    base.extend(self.friendly_standing(source, hail=not route["keywords"]))
+                elif method in {"item_turnin", "partial_turnin"}:
+                    base.extend(self.friendly_standing(source, hail=False))
             # The game completes a quest without checking that the player started it. Require
             # the start, so that no route skips the quest's story.
             if phase == "completion" and quest in started:
@@ -1016,15 +1022,17 @@ class ProgressionBuilder:
             return None
         return self.standings().generic[row["my_faction"] in _GENERIC_GOOD_FACTIONS]
 
-    def dialog_standing(self, character: str, keywords: str | None) -> list[Need]:
-        """The standing that a hail or a keyword to a character needs (design D11).
+    def friendly_standing(self, character: str, *, hail: bool) -> list[Need]:
+        """The standing that dealing with a character needs (design D11).
 
-        A fighting character answers neither. A character that can aggro turns
-        on the player at a standing of zero or less, and one that is hostile by
-        nature stays so until its standing is positive, so it talks only with a
-        positive standing. A character that never aggroes answers any keyword,
-        and a hail at a standing of zero or more, or a positive one while it is
-        hostile towards the player by nature. The graph has no player levels or
+        A fighting character answers neither a hail nor a keyword, sells
+        nothing and kills the player who hands it something. A character that
+        can aggro turns on the player at a standing of zero or less, and one
+        that is hostile by nature stays so until its standing is positive, so
+        it deals only with a positive standing. A character that never aggroes
+        always trades and answers any keyword, but it answers a hail only at a
+        standing of zero or more, or a positive one while it is hostile towards
+        the player by nature. The graph has no player levels or
         invisibility, so it ignores that a character leaves alone a player that
         it cannot see or that is more than five levels above it.
         """
@@ -1036,7 +1044,7 @@ class ProgressionBuilder:
         row = self.characters[character]
         if not row["never_aggro"]:
             required = "positive"
-        elif keywords:
+        elif not hail:
             return []
         else:
             hostile = "Player" in {name.strip() for name in (row["aggressive_towards"] or "").split(",")}
