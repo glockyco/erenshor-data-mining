@@ -1328,14 +1328,8 @@ public sealed class RequirementResolver
             Sources = sources,
         };
 
-    private string DescribeGroup(List<GateAtom> group)
-    {
-        var labels = new List<string>();
-        foreach (var atom in group)
-            if (!atom.IsAdvisory && !_gates.Holds(atom))
-                labels.Add(_gates.Describe(atom));
-        return string.Join(" and ", labels);
-    }
+    private string DescribeGroup(List<GateAtom> group) =>
+        _gates.DescribeAll(group.FindAll(atom => !atom.IsAdvisory && !_gates.Holds(atom)));
 
     private IReadOnlyList<string> Alternatives(Choice choice)
     {

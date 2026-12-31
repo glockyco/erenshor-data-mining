@@ -208,6 +208,28 @@ public sealed class QuestFactsTests
     }
 
     [Fact]
+    public void Requirements_together_read_as_one_phrase()
+    {
+        var gates = State(new GameSnapshot()).Gates;
+        GateAtom Atom(GateAtomKind kind, string quest) => new() { Kind = kind, Ref = quest };
+
+        Assert.Equal(
+            "Requires The Angler's Ring and Meet the Fisherman",
+            gates.DescribeAll([
+                Atom(GateAtomKind.QuestDone, "ANGLERRING"),
+                Atom(GateAtomKind.QuestDone, Quest("quest:meetbassle").DBName),
+            ])
+        );
+        Assert.Equal(
+            "Requires The Angler's Ring and Only before The Angler's Ring",
+            gates.DescribeAll([
+                Atom(GateAtomKind.QuestDone, "ANGLERRING"),
+                Atom(GateAtomKind.QuestNotDone, "ANGLERRING"),
+            ])
+        );
+    }
+
+    [Fact]
     public void Quests_without_an_ending_are_marked()
     {
         Assert.True(Quest("quest:inteltokilkay3").CannotComplete);

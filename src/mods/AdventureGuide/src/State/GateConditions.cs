@@ -268,6 +268,27 @@ public sealed partial class GateConditions
         return Explain(best);
     }
 
+    /// <summary>All of the requirements in one phrase: "Requires A and B".</summary>
+    public string DescribeAll(IEnumerable<GateAtom> atoms)
+    {
+        const string prefix = "Requires ";
+        string result = "";
+        foreach (var atom in atoms)
+        {
+            string label = Describe(atom);
+            if (result.Length == 0)
+                result = label;
+            else if (
+                result.StartsWith(prefix, StringComparison.Ordinal)
+                && label.StartsWith(prefix, StringComparison.Ordinal)
+            )
+                result += " and " + label.Substring(prefix.Length);
+            else
+                result += " and " + label;
+        }
+        return result;
+    }
+
     public string Describe(GateAtom atom)
     {
         if (atom.Kind == GateAtomKind.PlanningSlotItem)
