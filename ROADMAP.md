@@ -4,9 +4,9 @@ What the mods, the wiki, the map and the sheets still need, with the most useful
 
 ## 1. Release the corrected Adventure Guide
 
-The branch `guide-audit-mod` fixes wrong quest facts, places where nothing spawns and quests that get stuck. Two steps are missing:
+The branch `guide-audit-mod` fixes wrong quest facts, places where nothing spawns and quests that get stuck. It passed its check in the game. Two steps are missing:
 
-- Check it in the game: an arena round with a reload during the fight, a chessboard piece, the way to Eldoth Molorai, a crafted recipe, Corporal Slate's marker with and without Kio's Leave Order, a quest with alternatives and one that can't be completed. Compare its speed with the released version.
+- Finish the second review, and test the final files with both loaders.
 - Release it after approval, and publish the wiki, the map and the sheets from the same data. Then close issues #298 and #309 if they are solved.
 
 ## 2. Correct what is wrong today
