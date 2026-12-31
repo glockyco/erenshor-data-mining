@@ -116,11 +116,14 @@ def package_release(
         for loader in mod.loaders
     }
     package = tomllib.loads((source / "thunderstore.toml").read_text(encoding="utf-8"))["package"]
+    # The MIT License of the bundled libraries asks for its text in every copy.
+    licenses = source / "thunderstore/THIRD-PARTY-LICENSES.txt"
     files = {
         "manifest.json": thunderstore_manifest(package, release.version).encode(),
         "icon.png": (source / "thunderstore/icon.png").read_bytes(),
         "README.md": (source / "thunderstore/README.md").read_bytes(),
         "CHANGELOG.md": (source / "CHANGELOG.md").read_bytes(),
+        **({licenses.name: licenses.read_bytes()} if licenses.is_file() else {}),
         **{
             f"plugins/{mod.package_name}/{name}": (built["bepinex"] / name).read_bytes()
             for name in mod.thunderstore_files

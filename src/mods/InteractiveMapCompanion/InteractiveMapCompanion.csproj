@@ -64,6 +64,8 @@
     </ItemGroup>
 
     <ItemGroup Condition="'$(ModLoader)' == 'lunaris'">
+        <!-- The Lunaris version is one DLL with the libraries merged into it, so their licenses go inside too. -->
+        <EmbeddedResource Include="thunderstore/THIRD-PARTY-LICENSES.txt" LogicalName="THIRD-PARTY-LICENSES.txt" />
         <PackageReference Include="Fleck" />
         <PackageReference Include="BouncyCastle.Cryptography" />
         <PackageReference Include="ILRepack.Lib.MSBuild.Task" PrivateAssets="all" />

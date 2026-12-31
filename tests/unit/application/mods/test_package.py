@@ -29,6 +29,7 @@ def _repo(tmp_path: Path) -> SimpleNamespace:
     (mod / "thunderstore").mkdir(parents=True)
     (mod / "thunderstore/icon.png").write_bytes(b"icon")
     (mod / "thunderstore/README.md").write_text("# Read me\n")
+    (mod / "thunderstore/THIRD-PARTY-LICENSES.txt").write_text("MIT\n")
     (mod / "CHANGELOG.md").write_text("# Changelog\n\n## 2027.104.0\n\n- New.\n\n## 2026.101.0\n\n- Old.\n")
     (mod / "thunderstore.toml").write_text(
         """[package]
@@ -84,6 +85,7 @@ def test_release_holds_both_builds_and_the_notes_of_its_version(tmp_path: Path) 
     assert contents == {
         "icon.png": b"icon",
         "README.md": b"# Read me\n",
+        "THIRD-PARTY-LICENSES.txt": b"MIT\n",
         **{
             f"{plugins}/{name}": f"bepinex 2027.104.0 {name}".encode()
             for name in lookup_mod("interactive-map-companion").thunderstore_files
