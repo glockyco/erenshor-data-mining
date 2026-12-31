@@ -65,7 +65,9 @@ export default defineConfig({
         sveltekit({
             preprocess: vitePreprocess(),
             files: { assets: process.env.ERENSHOR_MAPS_ASSETS_DIR ?? 'static' },
-            // Every reachable route is prerendered. Unknown URLs should 404.
+            // The `404.html` is served at any depth, where relative asset paths would miss.
+            paths: { relative: false },
+            // Every reachable route is prerendered. Unknown URLs get the prerendered `404.html`.
             adapter: adapter({
                 pages: process.env.ERENSHOR_MAPS_BUILD_DIR ?? 'build',
                 assets: process.env.ERENSHOR_MAPS_BUILD_DIR ?? 'build'
