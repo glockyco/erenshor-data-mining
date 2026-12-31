@@ -30,6 +30,7 @@ REASON_RELATIONS = frozenset(
         "hear",
         "enter",
         "zone line",
+        "standing",
         "quest done",
         "quest active",
         "after",

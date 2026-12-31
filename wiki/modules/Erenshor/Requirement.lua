@@ -40,6 +40,7 @@ local REASONS = {
 	["hear"] = "to reach %s",
 	["enter"] = "to reach %s",
 	["zone line"] = "to reach %s",
+	["standing"] = "for a %s",
 	["quest done"] = "after %s",
 	["quest active"] = "during %s",
 	["after"] = "after %s",
@@ -50,6 +51,7 @@ local REASON_ORDER = {
 	"for %s",
 	"to pass %s",
 	"to reach %s",
+	"for a %s",
 	"for an event in %s",
 	"after %s",
 	"during %s",
@@ -127,7 +129,12 @@ local function nameOf(key)
 			or prefix
 		name = Link.resolve(kind, { stablekey = key }).text
 	end
-	return Format.escape(name or error("No name for " .. tostring(key), 3))
+	name = name or error("No name for " .. tostring(key), 3)
+	if tostring(key):find("^faction_standing:") then
+		-- "Positive standing with Aquilimar" stands inside a sentence here.
+		name = name:sub(1, 1):lower() .. name:sub(2)
+	end
+	return Format.escape(name)
 end
 
 -- A condition's bounds in words, or "" for a condition without bounds.
