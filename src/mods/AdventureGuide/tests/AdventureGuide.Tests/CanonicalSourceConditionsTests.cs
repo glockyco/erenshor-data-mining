@@ -204,10 +204,7 @@ public sealed class CanonicalSourceConditionsTests
     [InlineData(6, true)]
     [InlineData(21, true)]
     [InlineData(22, false)]
-    public void Public_fishing_time_conditions_use_the_live_operation_window(
-        int hour,
-        bool available
-    )
+    public void Fishing_waits_outside_its_hours_but_stays_a_source(int hour, bool bites)
     {
         var condition = Condition("time_of_day", phase: "operation_input");
         condition.Value = "day";
@@ -223,9 +220,9 @@ public sealed class CanonicalSourceConditionsTests
         var source = Source(data);
         Assert.Equal(5, source.Chance);
         Assert.Equal(7, source.ChanceMax);
-        Assert.Equal(available ? 5d : 0d, ItemSourcePolicy.FishingChance(source, hour));
-        Assert.Equal(
-            available,
+        Assert.Equal(bites ? 5d : 0d, ItemSourcePolicy.FishingChance(source, hour));
+        Assert.Equal(!bites, ItemSourcePolicy.WaitsForHour(source, hour));
+        Assert.True(
             new GateConditions(data, new GateTestFacts { Hour = hour }).IsSourceAvailable(source)
         );
         Assert.Null(source.CanonicalSpawn);

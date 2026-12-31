@@ -81,6 +81,26 @@ internal static class SourceListText
             : $"{location} · Room {slot}";
     }
 
+    /// <summary>
+    /// What the player should know before choosing the source: its price, the
+    /// fuel for a recipe, what a kill costs and how rarely the enemy appears.
+    /// </summary>
+    public static string? Detail(ItemSource source)
+    {
+        string? text = null;
+        if (source.Price is int price)
+            Add($"Costs {price.ToString("N0", CultureInfo.InvariantCulture)} gold.");
+        if (source.Fuel is { Count: > 0 } fuel)
+            Add($"Needs fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}.");
+        if (source.Friendly)
+            Add("Not hostile. Killing them lowers your standing.");
+        if (source.CanonicalSpawn?.SpawnChance is { } chance)
+            Add($"Appears here {Percent(chance)} of the time.");
+        return text;
+
+        void Add(string sentence) => text = text == null ? sentence : text + " " + sentence;
+    }
+
     private static string? RoomSlot(ItemSource source)
     {
         if (source.CanonicalLocation == null)

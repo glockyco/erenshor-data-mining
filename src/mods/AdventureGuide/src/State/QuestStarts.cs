@@ -19,12 +19,21 @@ internal static class QuestStarts
     {
         if (start.SourceType != "character" || start.SourceStableKey == null)
             return false;
-        var status = state.GetStatus(quest);
-        return (
-                status == QuestRuntimeStatus.Available
-                || (status == QuestRuntimeStatus.Completed && quest.Flags is { Repeatable: true })
-            ) && state.Gates.IsAvailable(start.Condition);
+        return (state.GetStatus(quest) == QuestRuntimeStatus.Available || state.CanRepeat(quest))
+            && state.Gates.IsAvailable(start.Condition);
     }
+
+    /// <summary>
+    /// Whether the talk that starts the quest works right now: the start is
+    /// open, and the giver greets the player's class.
+    /// </summary>
+    internal static bool IsOffered(QuestEntry quest, QuestStep step, QuestStateTracker state) =>
+        !IsClosed(quest, step, state.Gates) && !IsForOtherClass(step, state);
+
+    internal static bool IsForOtherClass(QuestStep step, QuestStateTracker state) =>
+        step.Classes is { Count: > 0 } classes
+        && state.PlayerClass is { } playerClass
+        && !classes.Contains(playerClass);
 
     /// <summary>Whether the step starts the quest through a start that is closed.</summary>
     internal static bool IsClosed(QuestEntry quest, QuestStep step, GateConditions gates)

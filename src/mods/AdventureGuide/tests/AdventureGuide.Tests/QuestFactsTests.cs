@@ -16,7 +16,7 @@ public sealed class QuestFactsTests
     [Fact]
     public void A_giver_disappears_while_the_player_carries_the_item()
     {
-        var game = new Snapshot();
+        var game = new GameSnapshot();
         var state = State(game);
         var quest = Quest("quest:kio's papers");
         var start = Assert.Single(quest.Acquisition!);
@@ -41,7 +41,7 @@ public sealed class QuestFactsTests
     [Fact]
     public void A_giver_offers_a_quest_whose_prerequisite_is_open()
     {
-        var state = State(new Snapshot());
+        var state = State(new GameSnapshot());
         var quest = Quest("quest:sivakayanrunesfuse");
 
         Assert.NotNull(PrerequisitePolicy.Blocking(quest.Prerequisites!, _ => false));
@@ -53,9 +53,9 @@ public sealed class QuestFactsTests
     {
         var quest = Quest("quest:kio's papers");
         var start = Assert.Single(quest.Acquisition!);
-        var active = new Snapshot();
+        var active = new GameSnapshot();
         active.Active.Add(quest.DBName);
-        var finished = new Snapshot();
+        var finished = new GameSnapshot();
         finished.Completed.Add(quest.DBName);
 
         Assert.False(QuestStarts.ShowsGiver(quest, start, State(active)));
@@ -65,7 +65,7 @@ public sealed class QuestFactsTests
     [Fact]
     public void A_giver_with_two_lines_leads_to_the_one_that_works()
     {
-        var game = new Snapshot();
+        var game = new GameSnapshot();
         var state = State(game);
         var quest = Quest("quest:sepulcher3");
         string? Keyword() =>
@@ -138,7 +138,7 @@ public sealed class QuestFactsTests
     [Fact]
     public void An_accepted_quest_without_an_ending_has_no_current_step()
     {
-        var game = new Snapshot();
+        var game = new GameSnapshot();
         var quest = Quest("quest:goodsoil");
 
         Assert.NotNull(StepProgress.GetCurrentStep(quest, State(game), Guide));
@@ -192,7 +192,7 @@ public sealed class QuestFactsTests
     [Fact]
     public void A_closed_talk_gives_way_to_the_other_ending()
     {
-        var game = new Snapshot();
+        var game = new GameSnapshot();
         var quest = Quest("quest:a way to erenshor");
         game.Active.Add(quest.DBName);
         var state = State(game);
@@ -216,37 +216,10 @@ public sealed class QuestFactsTests
 
     private static QuestEntry Quest(string key) => Guide.GetByStableKey(key)!;
 
-    private static QuestStateTracker State(Snapshot game)
+    private static QuestStateTracker State(GameSnapshot game)
     {
         var state = new QuestStateTracker(Guide, game);
         state.SyncFromGameData();
         return state;
-    }
-
-    private sealed class Snapshot : IQuestGameState
-    {
-        public HashSet<string> Active { get; } = [];
-        public HashSet<string> Completed { get; } = [];
-        public Dictionary<string, int> Inventory { get; } = [];
-
-        public void CopyActiveQuestsTo(HashSet<string> destination) =>
-            destination.UnionWith(Active);
-
-        public void CopyCompletedQuestsTo(HashSet<string> destination) =>
-            destination.UnionWith(Completed);
-
-        public void CopyInventoryCountsTo(Dictionary<string, int> destination)
-        {
-            foreach (var pair in Inventory)
-                destination.Add(pair.Key, pair.Value);
-        }
-
-        public bool ReadAccountState(string key) => false;
-
-        public string? ReadCharacterZoneState(string key) => null;
-
-        public UnityEngine.Vector3? ReadCharacterPositionState(string key) => null;
-
-        public int PlayerLevel => 1;
     }
 }

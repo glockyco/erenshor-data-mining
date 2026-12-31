@@ -5,34 +5,76 @@ namespace AdventureGuide.Navigation;
 
 public static class NavigationResolutionPolicy
 {
-    /// <summary>Returns zero when the selection has no remaining navigable step.</summary>
+    /// <summary>
+    /// The step to lead to: the one the player picked while it is still to do,
+    /// else the quest's current step. Zero means that no step is left to lead to.
+    /// "pinned" says whether the player picked another step than the current one.
+    /// </summary>
     public static int SelectOriginStepOrder(
-        IReadOnlyList<QuestStep> steps,
+        QuestEntry quest,
         int selectedOrder,
-        int currentStepIndex
+        ref bool pinned,
+        QuestStateTracker state,
+        GuideData data
     )
     {
-        int selectedIndex = -1;
-        for (int i = 0; i < steps.Count; i++)
-        {
-            if (steps[i].Order == selectedOrder)
-            {
-                selectedIndex = i;
-                break;
-            }
-        }
-
-        if (selectedIndex < 0)
+        var steps = quest.Steps;
+        if (steps == null)
             return 0;
-
-        for (int i = Math.Max(selectedIndex, currentStepIndex); i < steps.Count; i++)
+        int current = StepProgress.GetCurrentStepIndex(quest, state, data);
+        if (pinned)
         {
+            int selected = steps.FindIndex(step => step.Order == selectedOrder);
+            pinned =
+                selected >= 0
+                && selected != current
+                && StepProgress.IsStillToDo(quest, selected, current, state, data);
+            if (pinned)
+                return selectedOrder;
+        }
+        for (int i = current; i < steps.Count; i++)
             if (steps[i].TargetKey != null || steps[i].Location != null)
                 return steps[i].Order;
-        }
-
         return 0;
     }
+
+    /// <summary>The prison, which releases the player after a while.</summary>
+    private const string PrisonScene = "Detention";
+
+    /// <summary>
+    /// Tell the player how to leave a zone without any way out, such as Brax's
+    /// Plane of Elements, instead of only that nothing can be reached.
+    /// </summary>
+    public static RequirementResolution ExplainDeadEnd(
+        RequirementResolution result,
+        string scene,
+        bool hasExit
+    ) =>
+        hasExit
+        || result.Message == null
+        || !result.Message.StartsWith("No ", StringComparison.Ordinal)
+            ? result
+            : WithMessage(
+                result,
+                scene == PrisonScene
+                    ? "The way continues once you are released from prison."
+                    : "No path leads out of this zone. Use a Mooring Coin or a Box of Portals, or have an Arcanist cast Returning Wish or Portal to Reliquary."
+            );
+
+    /// <summary>The same plan, but navigation is impossible for the given reason.</summary>
+    public static RequirementResolution WithMessage(RequirementResolution result, string message) =>
+        new(
+            result.Quest,
+            result.Step,
+            false,
+            message,
+            result.Chain,
+            result.Advisories,
+            result.SelectedScene,
+            result.SelectedSpawn,
+            result.EntryLine,
+            result.AvailableSpawns
+        );
 
     public static IReadOnlyList<RequirementLink> CaptureAdvisories(RequirementResolution? result)
     {
@@ -150,6 +192,4 @@ public static class NavigationResolutionPolicy
 
     public static bool CanUseZoneLine(ZoneLineEntry line, GateConditions gates) =>
         gates.CanBecomeAvailable(line.Condition);
-
-    public static bool CanResolveQuest(bool isCompleted) => !isCompleted;
 }

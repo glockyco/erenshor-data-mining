@@ -249,16 +249,23 @@ public sealed class QuestDetailPanel
                 ImGui.PopStyleColor();
             }
 
+            // The nearest of several alternatives is current. Those listed
+            // before it are still open, not done.
             StepState state;
-            if (
+            if (i == currentStepIndex)
+                state = StepState.Current;
+            else if (
                 step.RequirementVariant != null
                     ? currentStepIndex == quest.Steps.Count
                         || _questDisplay[quest].Steps[step].HasRequiredQuantity
                     : i < currentStepIndex
+                        && (
+                            step.OrGroup == null
+                            || currentStepIndex == quest.Steps.Count
+                            || step.OrGroup != quest.Steps[currentStepIndex].OrGroup
+                        )
             )
                 state = StepState.Completed;
-            else if (i == currentStepIndex)
-                state = StepState.Current;
             else
                 state = StepState.Future;
 
@@ -321,6 +328,13 @@ public sealed class QuestDetailPanel
         ImGui.PushStyleColor(ImGuiCol.Text, color);
         Theme.TextWrapped(display.Text);
         ImGui.PopStyleColor();
+        if (display.Notes.Count > 0)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+            foreach (var note in display.Notes)
+                Theme.TextWrapped(note);
+            ImGui.PopStyleColor();
+        }
 
         if (NavigationDisplay.IsOrigin(_nav, quest, step))
             NavigationDisplay.DrawRequirements(_nav, _state.CurrentZone);
@@ -646,6 +660,8 @@ public sealed class QuestDetailPanel
             ImGui.PopStyleColor();
         if (display.Odds is string odds)
             Theme.TextWrapped(odds);
+        if (display.Detail is string detail)
+            Theme.TextWrapped(detail);
         if (!hidePreparation && display.Instruction is string preparation)
             Theme.TextWrapped(preparation);
     }
@@ -772,6 +788,7 @@ public sealed class QuestDetailPanel
         r.XP > 0
         || r.Gold > 0
         || r.ItemName != null
+        || r.Items is { Count: > 0 }
         || r.VendorUnlock != null
         || r.UnlockedZoneLines is { Count: > 0 }
         || r.UnlockedCharacters is { Count: > 0 }
@@ -870,6 +887,7 @@ public sealed class QuestDetailPanel
     private sealed class StepDisplayCache
     {
         public string Text = "";
+        public List<string> Notes = null!;
         public string NavLabel = "";
         public string TipsLabel = "";
         public ItemSource? PreviewSource;
@@ -901,6 +919,7 @@ public sealed class QuestDetailPanel
         public string PlacementLabel = "";
         public string? Instruction;
         public string? Odds;
+        public string? Detail;
         public string? Location;
         public string InlineLabel = "";
         public bool KeepLocationWithAction;
@@ -1090,7 +1109,11 @@ public sealed class QuestDetailPanel
             _rewardLines.Add(($"{r.XP} XP", false));
         if (r.Gold > 0)
             _rewardLines.Add(($"{r.Gold} Gold", false));
-        if (r.ItemName != null)
+        if (r.Items is { Count: > 0 })
+            _rewardLines.Add(
+                (string.Join(" or ", r.Items.ConvertAll(item => item.ItemName)), false)
+            );
+        else if (r.ItemName != null)
             _rewardLines.Add((r.ItemName, false));
 
         // Vendor item unlock
@@ -1118,6 +1141,8 @@ public sealed class QuestDetailPanel
             {
                 string text =
                     ch.Zone != null ? $"Enables {ch.Name} in {ch.Zone}" : $"Enables {ch.Name}";
+                if (ch.CoRequirements is { Count: > 0 })
+                    text += $" (also requires {string.Join(", ", ch.CoRequirements)})";
                 _rewardLines.Add((text, false));
             }
         }
@@ -1210,6 +1235,7 @@ public sealed class QuestDetailPanel
             Text = $"{step.Order}. {step.Description}",
             NavLabel = $"[NAV]##{step.Order}",
             TipsLabel = $"Tips##{step.Order}",
+            Notes = StepText.Notes(quest, step, _state),
         };
 
         // Collect steps: have/need counts change only with the state version.
@@ -1265,11 +1291,14 @@ public sealed class QuestDetailPanel
                     _state.Gates.ExplainCharacter(step.TargetKey)
                 );
         }
-        if (!_state.IsCompleted(quest))
+        if (!_state.IsFinished(quest))
         {
             var closed = _state.Gates.Explain(
-                (_state.IsActionable(quest) ? null : QuestStarts.ConditionOf(quest, step))
-                    ?? QuestStarts.EndingConditionOf(quest, step)
+                (
+                    _state.IsActionable(quest) || _state.CanRepeat(quest)
+                        ? null
+                        : QuestStarts.ConditionOf(quest, step)
+                ) ?? QuestStarts.EndingConditionOf(quest, step)
             );
             if (closed.Count > 0)
                 (display.Requirements ??= new()).AddRange(CacheGateRequirements(closed));
@@ -1382,6 +1411,7 @@ public sealed class QuestDetailPanel
             Location = SourceListText.Location(src),
             KeepLocationWithAction = src.Type is "fishing" or "mining",
             Odds = src.Type == "fishing" ? SourceListText.OptionOdds(src) : null,
+            Detail = SourceListText.Detail(src),
             Navigable = CanChooseSource(src, inputSiblings),
             Available = IsSourceAvailable(src),
             NeedsInput = ItemSourcePolicy.NeedsUsedItem(

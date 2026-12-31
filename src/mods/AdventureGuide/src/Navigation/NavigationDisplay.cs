@@ -16,6 +16,7 @@ internal static class NavigationDisplay
 
     internal static bool HasGuidance(NavigationController nav) =>
         nav.SelectedItemSource != null
+        || nav.RouteInstruction != null
         || (
             nav.Requirements is RequirementResolution requirements
             && (
@@ -28,7 +29,7 @@ internal static class NavigationDisplay
     internal static void DrawRequirements(NavigationController nav, string currentScene)
     {
         var requirements = nav.Requirements;
-        if (requirements == null && nav.SelectedItemSource == null)
+        if (requirements == null && nav.SelectedItemSource == null && nav.RouteInstruction == null)
             return;
 
         ImGui.PushID("navigation-requirements");
@@ -49,6 +50,8 @@ internal static class NavigationDisplay
             Theme.TextWrapped(location);
         if (nav.SelectedSourceOdds is string odds)
             Theme.TextWrapped(odds);
+        if (nav.SelectedSourceDetail is string detail)
+            Theme.TextWrapped(detail);
         if (
             nav.SelectedItemSource is { Type: "drop" } preparedSource
             && UI.SourceListText.Preparation(preparedSource) is string preparation
@@ -57,6 +60,8 @@ internal static class NavigationDisplay
             Theme.TextWrapped(preparation);
         if (nav.SelectedSourceTiming is string timing)
             Theme.TextWrapped(timing);
+        if (nav.RouteInstruction is string instruction)
+            Theme.TextWrapped(instruction);
         if (!string.IsNullOrEmpty(requirements?.Message))
             Theme.TextWrapped(requirements!.Message!);
         ImGui.PopStyleColor();

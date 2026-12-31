@@ -125,6 +125,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _state.FurnishingsChanged += OnFurnishingsChanged;
             _state.InventoryChanged += OnInventoryChanged;
             _state.KeyringChanged += OnKeyringChanged;
+            _state.QuestListsChanged += OnQuestListsChanged;
             _state.PrimitiveStateChanged += OnPrimitiveStateChanged;
             _state.TreasureHuntChanged += OnTreasureHuntChanged;
             _arrow = new ArrowRenderer(_nav) { Enabled = _config.ShowArrow.Value };
@@ -324,6 +325,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _state.FurnishingsChanged -= OnFurnishingsChanged;
             _state.InventoryChanged -= OnInventoryChanged;
             _state.KeyringChanged -= OnKeyringChanged;
+            _state.QuestListsChanged -= OnQuestListsChanged;
             _state.PrimitiveStateChanged -= OnPrimitiveStateChanged;
             _state.TreasureHuntChanged -= OnTreasureHuntChanged;
         }
@@ -462,6 +464,12 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
     private void OnInventoryChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
 
     private void OnKeyringChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
+
+    private void OnQuestListsChanged()
+    {
+        _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
+        _lootScanner?.MarkDirty();
+    }
 
     private void OnPrimitiveStateChanged()
     {

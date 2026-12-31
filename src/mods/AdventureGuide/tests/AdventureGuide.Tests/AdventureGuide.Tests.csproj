@@ -137,10 +137,7 @@
             Include="../../src/Navigation/CorpsePriorityPolicy.cs"
             Link="Navigation/CorpsePriorityPolicy.cs"
         />
-        <Compile
-            Include="../../src/Navigation/NavigationCompletionPolicy.cs"
-            Link="Navigation/NavigationCompletionPolicy.cs"
-        />
+        <Compile Include="../../src/Navigation/SourcePlaces.cs" Link="Navigation/SourcePlaces.cs" />
         <Compile Include="../../src/Navigation/ZoneLineText.cs" Link="Navigation/ZoneLineText.cs" />
         <Compile Include="../../src/Navigation/ZoneGraph.cs" Link="Navigation/ZoneGraph.cs" />
         <Compile
@@ -206,6 +203,9 @@
         />
         <Compile Include="../../src/UI/TypingFlagSync.cs" Link="UI/TypingFlagSync.cs" />
         <Compile Include="../../src/UI/StepCountPolicy.cs" Link="UI/StepCountPolicy.cs" />
+        <Compile Include="../../src/UI/StepDistance.cs" Link="UI/StepDistance.cs" />
+        <Compile Include="../../src/UI/StepLocator.cs" Link="UI/StepLocator.cs" />
+        <Compile Include="../../src/UI/StepText.cs" Link="UI/StepText.cs" />
         <Compile Include="../../src/UI/SourceListText.cs" Link="UI/SourceListText.cs" />
         <Compile Include="../../src/UI/LayoutResetState.cs" Link="UI/LayoutResetState.cs" />
         <Compile Include="../../src/UI/ThemeMetrics.cs" Link="UI/ThemeMetrics.cs" />

@@ -68,7 +68,7 @@ public sealed class RequirementResolverTests
             a == 1 || b == 1,
             StepProgress.HasRequiredItems(quest, state.CountItemDelegate)
         );
-        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest.Steps![0], state, data));
+        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest, quest.Steps![0], state, data));
     }
 
     [Theory]
@@ -101,7 +101,7 @@ public sealed class RequirementResolverTests
 
         Assert.Equal(current, StepProgress.GetCurrentStepIndex(quest, state, data));
         Assert.Equal(current == 4, StepProgress.HasRequiredItems(quest, state.CountItemDelegate));
-        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest.Steps![0], state, data));
+        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest, quest.Steps![0], state, data));
     }
 
     [Theory]
@@ -264,35 +264,12 @@ public sealed class RequirementResolverTests
     )
     {
         var data = GuideData.FromWrapper(wrapper);
-        var snapshot = new RequirementSnapshot();
+        var snapshot = new GameSnapshot();
         foreach (var (item, count) in inventory)
             snapshot.Inventory[item] = count;
         var state = new QuestStateTracker(data, snapshot);
         state.SyncFromGameData();
         return (data, wrapper.Quests![0], state);
-    }
-
-    private sealed class RequirementSnapshot : IQuestGameState
-    {
-        public Dictionary<string, int> Inventory { get; } = new(StringComparer.OrdinalIgnoreCase);
-
-        public void CopyActiveQuestsTo(HashSet<string> destination) { }
-
-        public void CopyCompletedQuestsTo(HashSet<string> destination) { }
-
-        public void CopyInventoryCountsTo(Dictionary<string, int> destination)
-        {
-            foreach (var pair in Inventory)
-                destination.Add(pair.Key, pair.Value);
-        }
-
-        public bool ReadAccountState(string key) => false;
-
-        public string? ReadCharacterZoneState(string key) => null;
-
-        public UnityEngine.Vector3? ReadCharacterPositionState(string key) => null;
-
-        public int PlayerLevel => 1;
     }
 
     private static QuestEntry Quest(string name, QuestStep step) =>
@@ -1313,7 +1290,7 @@ public sealed class RequirementResolverTests
         var gates = new GateConditions(data, facts);
         RequirementResolver? resolver = null;
         resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
-            !NavigationResolutionPolicy.CanResolveQuest(facts.IsQuestCompleted(quest.DBName))
+            facts.IsQuestCompleted(quest.DBName)
                 ? null
                 : resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
         );

@@ -10,7 +10,12 @@ public interface IGateFacts
     UnityEngine.Vector3? ReadCharacterPositionState(string key);
     int PlayerLevel { get; }
     int Hour { get; }
+
+    /// <summary>Items in the bags and equipment slots, as the game's item checks count.</summary>
     int ItemCount(string itemStableKey);
+
+    /// <summary>Whether the item is in an equipment, aura, charm or cosmetic slot.</summary>
+    bool IsWorn(string itemStableKey);
     bool IsOnKeyring(string gameId);
     string? StoredItemIn(string slot);
 }
@@ -74,6 +79,7 @@ public sealed partial class GateConditions
                 == (atom.Value == "true"),
             GateAtomKind.ItemHeld => Facts.ItemCount(atom.Ref) > 0,
             GateAtomKind.ItemNotHeld => Facts.ItemCount(atom.Ref) == 0,
+            GateAtomKind.ItemWorn => Facts.IsWorn(atom.Ref),
             GateAtomKind.KeyHeld => Facts.ItemCount(atom.Ref) > 0
                 || (atom.GameId != null && Facts.IsOnKeyring(atom.GameId)),
             GateAtomKind.RoomFurnished or GateAtomKind.PlanningSlotItem => atom.Slot != null
@@ -277,6 +283,7 @@ public sealed partial class GateConditions
             GateAtomKind.QuestNotDone => "Only before " + name,
             GateAtomKind.ItemHeld => DescribeItemRequirement(atom.Ref, name),
             GateAtomKind.ItemNotHeld => "You already have " + name,
+            GateAtomKind.ItemWorn => "Wear the " + name,
             GateAtomKind.KeyHeld => DescribeItemRequirement(atom.Ref, name),
             GateAtomKind.RoomFurnished => "Requires the " + name + " in a Reliquary room",
             GateAtomKind.AccountState => atom.Value == "false"

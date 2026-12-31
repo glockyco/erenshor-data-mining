@@ -6,63 +6,6 @@ namespace AdventureGuide.Tests;
 
 public sealed class NavigationResolutionPolicyTests
 {
-    [Fact]
-    public void Completed_first_step_stays_advanced_across_source_repicks_and_state_changes()
-    {
-        QuestStep[] steps =
-        [
-            new() { Order = 1, TargetKey = "item:first" },
-            new() { Order = 2, TargetKey = "item:second" },
-        ];
-        int selectedOrder = NavigationResolutionPolicy.SelectOriginStepOrder(steps, 1, 1);
-        Assert.Equal(2, selectedOrder);
-
-        int resolutionVersion = 10;
-        foreach (int stateVersion in new[] { 10, 10, 11, 11, 12 })
-        {
-            if (
-                NavigationResolutionPolicy.ShouldResolveRequirements(
-                    stateVersion,
-                    resolutionVersion
-                )
-            )
-                resolutionVersion = stateVersion;
-            selectedOrder = NavigationResolutionPolicy.SelectOriginStepOrder(
-                steps,
-                selectedOrder,
-                1
-            );
-            Assert.Equal(2, selectedOrder);
-        }
-    }
-
-    [Fact]
-    public void Explicit_future_selection_does_not_move_back_to_current_step()
-    {
-        QuestStep[] steps =
-        [
-            new() { Order = 10, TargetKey = "item:first" },
-            new() { Order = 20, TargetKey = "item:second" },
-            new() { Order = 30, TargetKey = "item:third" },
-        ];
-        Assert.Equal(30, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 30, 1));
-    }
-
-    [Fact]
-    public void Advancement_skips_non_navigable_steps_and_accepts_locations()
-    {
-        QuestStep[] steps =
-        [
-            new() { Order = 1, TargetKey = "item:first" },
-            new() { Order = 2 },
-            new() { Order = 3, Location = new StepLocation() },
-        ];
-        Assert.Equal(3, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 1, 1));
-        Assert.Equal(0, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 1, 3));
-        Assert.Equal(0, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 99, 0));
-        Assert.Equal(0, NavigationResolutionPolicy.SelectOriginStepOrder([], 1, 0));
-    }
-
     [Theory]
     [InlineData(10, 10, false)]
     [InlineData(11, 10, true)]
@@ -151,14 +94,6 @@ public sealed class NavigationResolutionPolicyTests
         Assert.False(gates.IsAvailable(1));
         Assert.True(NavigationResolutionPolicy.CanUseZoneLine(new() { Condition = 1 }, gates));
         Assert.True(NavigationResolutionPolicy.CanUseZoneLine(new(), gates));
-    }
-
-    [Theory]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    public void Completed_quests_cannot_be_resolved_again(bool completed, bool expected)
-    {
-        Assert.Equal(expected, NavigationResolutionPolicy.CanResolveQuest(completed));
     }
 
     [Theory]

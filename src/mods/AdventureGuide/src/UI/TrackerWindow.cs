@@ -616,9 +616,14 @@ public sealed class TrackerWindow
     private TrackerRow BuildRow(QuestEntry quest)
     {
         var row = new TrackerRow();
-        var (rawStep, displayStep, displayQuest) = GetCurrentStep(quest);
-        row.RawStep = rawStep;
-        row.DisplayStep = displayStep;
+        var active = StepProgress.GetActiveStep(
+            quest,
+            _state,
+            _data,
+            _nav.OriginQuest?.DBName == quest.DBName ? _nav.OriginStep : null
+        );
+        row.RawStep = active.Raw;
+        row.DisplayStep = active.Step;
 
         // Match guide list format: level prefix + quest name in status color
         string label = quest.LevelEstimate?.Recommended is int lvl
@@ -626,10 +631,10 @@ public sealed class TrackerWindow
             : $"    {quest.DisplayName}";
 
         // Append distance or source label (e.g. "Fishing")
-        bool isCrossZone = false;
+        string? travelScene = null;
         if (_distances.TryGetValue(quest.DBName, out var dist))
         {
-            isCrossZone = !dist.InCurrentZone;
+            travelScene = dist.InCurrentZone ? null : dist.Scene;
             if (dist.HasDistance)
                 label += $" ({dist.Meters:0}m)";
             else if (dist.HasLabel)
@@ -638,7 +643,7 @@ public sealed class TrackerWindow
         // "###" keeps the ID stable while the distance in the label changes.
         row.NameLabel = label + "###name" + quest.DBName;
         row.ContextId = "##ctx" + quest.DBName;
-        row.StepText = FormatStepLine(quest, displayStep, displayQuest, isCrossZone);
+        row.StepText = FormatStepLine(quest, active, travelScene);
 
         if (quest.Prerequisites != null)
         {
@@ -653,12 +658,11 @@ public sealed class TrackerWindow
 
     private string FormatStepLine(
         QuestEntry quest,
-        QuestStep? step,
-        QuestEntry displayQuest,
-        bool isCrossZone
+        StepProgress.ActiveStep active,
+        string? travelScene
     )
     {
-        if (step == null)
+        if (active.Step is not { } step)
         {
             return _state.IsCompleted(quest) ? "Completed"
                 : quest.CannotComplete ? QuestDetailPanel.CannotCompleteText
@@ -667,31 +671,13 @@ public sealed class TrackerWindow
 
         // For cross-zone non-travel steps, show "Travel to {zone}" instead
         // of the step description. Travel steps already say where to go.
-        if (isCrossZone && step.Action != "travel")
-        {
-            var zone = TrackerSorter.GetStepZoneName(quest, _state, _data);
-            if (zone != null)
-                return $"Travel to {zone}.";
-        }
+        if (travelScene != null && step.Action != "travel")
+            return $"Travel to {_data.GetZoneDisplayName(travelScene)}.";
 
-        return FormatStepText(displayQuest, step);
-    }
-
-    private string FormatStepText(QuestEntry quest, QuestStep step)
-    {
-        if (StepCountPolicy.ShowsInventoryCount(step))
-        {
-            int have = _state.CountItem(step.TargetKey!);
-            int need = step.Quantity!.Value;
-            return $"{step.Description} ({have}/{need})";
-        }
-        if (QuestStarts.IsEndingClosed(quest, step, _state.Gates))
-        {
-            var reason = _state.Gates.Explain(QuestStarts.EndingConditionOf(quest, step))[0];
-            return $"{step.Description} {_state.Gates.Describe(reason)}.";
-        }
-
-        return step.Description;
+        string text = StepText.Line(active.Quest, step, _state);
+        foreach (string note in StepText.Notes(active.Quest, step, _state))
+            text += "\n" + note;
+        return text;
     }
 
     // ── Animation management ─────────────────────────────────────────
@@ -834,12 +820,7 @@ public sealed class TrackerWindow
                 continue;
 
             int idx = StepProgress.GetCurrentStepIndex(quest, _state, _data);
-            if (idx < 0)
-            {
-                _cachedStepIndex.Remove(questKey);
-                continue;
-            }
-
+            // Losing an item or starting another round leads back to an earlier step.
             if (_cachedStepIndex.TryGetValue(questKey, out int prev) && idx > prev)
                 _tracker.OnStepAdvanced(questKey);
             _cachedStepIndex[questKey] = idx;
@@ -847,25 +828,6 @@ public sealed class TrackerWindow
     }
 
     // ── Helpers ──────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Get the current step for display and navigation.
-    /// Returns the raw step (from the parent quest, for navigation identity),
-    /// the resolved display step (from sub-quest, for text/icon rendering),
-    /// and the resolved quest (for inventory count formatting).
-    /// </summary>
-    private (QuestStep? rawStep, QuestStep? displayStep, QuestEntry displayQuest) GetCurrentStep(
-        QuestEntry quest
-    )
-    {
-        var raw = StepProgress.GetCurrentStep(quest, _state, _data);
-        if (raw == null)
-            return (null, null, quest);
-        if (_nav.OriginQuest?.DBName == quest.DBName)
-            raw = _nav.OriginStep ?? raw;
-        var (resolved, resolvedQuest) = StepProgress.ResolveActiveStep(raw, quest, _state, _data);
-        return (raw, resolved, resolvedQuest ?? quest);
-    }
 
     private EntryAnimation GetOrDefaultAnim(string dbName) =>
         _animations.TryGetValue(dbName, out var anim) ? anim : default;

@@ -1,3 +1,5 @@
+using AdventureGuide.State;
+
 namespace AdventureGuide.Data;
 
 /// <summary>Sources without fixed locations never enter static spawn resolution.</summary>
@@ -40,6 +42,62 @@ internal static class ItemSourcePolicy
 
     public static double? FishingChance(ItemSource source, int hour) =>
         IsFishingDay(hour) ? source.DayChance : source.NightChance;
+
+    /// <summary>Whether the source gives nothing at this hour but will later in the day.</summary>
+    public static bool WaitsForHour(ItemSource source, int hour) =>
+        source.Type == "fishing" && source.TimeRestriction != null
+            ? FishingChance(source, hour) is not > 0
+            : false;
+
+    /// <summary>
+    /// Order of two ways to an item. Characters who don't attack the player
+    /// come last, because killing them costs standing. The others follow the
+    /// progression build's rank, and a way without a rank follows them.
+    /// </summary>
+    public static int CompareWays(ItemSource left, ItemSource right)
+    {
+        if (left.Friendly != right.Friendly)
+            return left.Friendly ? 1 : -1;
+        if (left.Rank == null || right.Rank == null)
+            return (left.Rank == null).CompareTo(right.Rank == null);
+        int tier = left.Rank.Tier.CompareTo(right.Rank.Tier);
+        return tier != 0 ? tier : left.Rank.Depth.CompareTo(right.Rank.Depth);
+    }
+
+    /// <summary>
+    /// The quest reward that is the first way to the item, or null when the
+    /// player can get it more directly. Only ways with a known place compete.
+    /// </summary>
+    public static ItemSource? FirstRewardWay(
+        List<ItemSource>? sources,
+        QuestStateTracker state,
+        GuideData data
+    )
+    {
+        if (sources == null)
+            return null;
+        ItemSource? reward = null;
+        foreach (var source in sources)
+            if (
+                source.Type == "quest_reward"
+                && source.QuestKey != null
+                && (reward == null || CompareWays(source, reward) < 0)
+                && data.GetByStableKey(source.QuestKey) is { HasSteps: true } quest
+                && !state.IsFinished(quest)
+            )
+                reward = source;
+        if (reward == null)
+            return null;
+        foreach (var source in sources)
+            if (
+                source.Type != "quest_reward"
+                && !IsRandomSource(source)
+                && CompareWays(source, reward) <= 0
+                && state.Gates.IsSourceAvailable(source)
+            )
+                return null;
+        return reward;
+    }
 
     public static bool NeedsUsedItem(
         ItemSource source,

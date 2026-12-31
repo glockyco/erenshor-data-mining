@@ -7,6 +7,7 @@ internal sealed class GateTestFacts : IGateFacts
 {
     public HashSet<string> Quests { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, int> Inventory { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public HashSet<string> Worn { get; } = new(StringComparer.OrdinalIgnoreCase);
     public HashSet<string> Keyring { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> Rooms { get; } = new(StringComparer.OrdinalIgnoreCase);
     public bool AccountClaimed { get; set; }
@@ -33,6 +34,8 @@ internal sealed class GateTestFacts : IGateFacts
             : throw new ArgumentException($"Unknown character position state {key}", nameof(key));
 
     public int ItemCount(string itemStableKey) => Inventory.GetValueOrDefault(itemStableKey);
+
+    public bool IsWorn(string itemStableKey) => Worn.Contains(itemStableKey);
 
     public bool IsOnKeyring(string gameId) => Keyring.Contains(gameId);
 

@@ -33,6 +33,16 @@ public sealed class SavedReturnRouteTests
 
         public int ItemCount(string itemStableKey) => 0;
 
+        public bool IsWorn(string itemStableKey) => false;
+
+        public string? PlayerClass => null;
+
+        public (int Active, int Completed) QuestListLengths => (0, 0);
+
+        public void CopyEquippedCountsTo(Dictionary<string, int> destination) { }
+
+        public void CopyOtherWornItemsTo(HashSet<string> destination) { }
+
         public bool IsOnKeyring(string gameId) => false;
 
         public string? StoredItemIn(string slot) => null;

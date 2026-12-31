@@ -31,7 +31,7 @@ public sealed class EncounterProjectionTests : IDisposable
     )
     {
         var data = Data();
-        var game = new Snapshot { AccountClaimed = claimed };
+        var game = new GameSnapshot { AccountClaimed = claimed };
         if (completed)
             game.Completed.Add("CLAIM");
         var state = new QuestStateTracker(data, game);
@@ -63,9 +63,8 @@ public sealed class EncounterProjectionTests : IDisposable
         };
         wrapper.Quests.Add(Quest("quest:ordinary", "ORDINARY"));
         var data = GuideData.FromWrapper(wrapper);
-        var game = new Snapshot { AccountClaimed = true };
+        var game = new GameSnapshot { AccountClaimed = true };
         game.Active.UnionWith(["CLAIM", "ORDINARY"]);
-        game.Completed.Add("ORDINARY");
         var state = new QuestStateTracker(data, game);
         state.OnSceneChanged("TestScene");
 
@@ -253,7 +252,7 @@ public sealed class EncounterProjectionTests : IDisposable
     [Fact]
     public void Primitive_changes_invalidate_once_and_expose_current_typed_reads()
     {
-        var game = new Snapshot();
+        var game = new GameSnapshot();
         var state = new QuestStateTracker(Data(), game);
         int events = 0;
         int eventVersion = -1;
@@ -294,7 +293,7 @@ public sealed class EncounterProjectionTests : IDisposable
     [Fact]
     public void Character_load_changes_projection_and_return_state_with_one_invalidation()
     {
-        var game = new Snapshot { ReturnZone = "ZoneA", ReturnLanding = new Vector3(1, 2, 3) };
+        var game = new GameSnapshot { ReturnZone = "ZoneA", ReturnLanding = new Vector3(1, 2, 3) };
         game.Completed.Add("CLAIM");
         var data = Data();
         var state = new QuestStateTracker(data, game);
@@ -322,7 +321,7 @@ public sealed class EncounterProjectionTests : IDisposable
     {
         var state = new QuestStateTracker(
             Data(),
-            new Snapshot { ReturnZone = "ZoneA", ReturnLanding = new Vector3(float.NaN, 2, 3) }
+            new GameSnapshot { ReturnZone = "ZoneA", ReturnLanding = new Vector3(float.NaN, 2, 3) }
         );
         for (int i = 0; i < 64; i++)
             state.Update();
@@ -514,44 +513,6 @@ public sealed class EncounterProjectionTests : IDisposable
                 },
             ],
         };
-
-    private sealed class Snapshot : IQuestGameState
-    {
-        public HashSet<string> Active { get; } = new(StringComparer.OrdinalIgnoreCase);
-        public HashSet<string> Completed { get; } = new(StringComparer.OrdinalIgnoreCase);
-        public Dictionary<string, int> Inventory { get; } = new(StringComparer.OrdinalIgnoreCase);
-        public bool AccountClaimed { get; set; }
-        public string? ReturnZone { get; set; }
-        public Vector3? ReturnLanding { get; set; }
-        public int PlayerLevel { get; set; }
-
-        public void CopyActiveQuestsTo(HashSet<string> destination) =>
-            destination.UnionWith(Active);
-
-        public void CopyCompletedQuestsTo(HashSet<string> destination) =>
-            destination.UnionWith(Completed);
-
-        public void CopyInventoryCountsTo(Dictionary<string, int> destination)
-        {
-            foreach (var item in Inventory)
-                destination[item.Key] = item.Value;
-        }
-
-        public bool ReadAccountState(string key) =>
-            key == EncounterStateKeys.ReliquaryClaimed
-                ? AccountClaimed
-                : throw new ArgumentException(key, nameof(key));
-
-        public string? ReadCharacterZoneState(string key) =>
-            key == EncounterStateKeys.ReturnZone
-                ? ReturnZone
-                : throw new ArgumentException(key, nameof(key));
-
-        public Vector3? ReadCharacterPositionState(string key) =>
-            key == EncounterStateKeys.ReturnLanding
-                ? ReturnLanding
-                : throw new ArgumentException(key, nameof(key));
-    }
 
     private static void ResetGameState()
     {

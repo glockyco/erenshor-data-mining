@@ -14,9 +14,15 @@ public sealed class QuestStateTracker
     private readonly HashSet<string> _implicitlyActiveQuests = new(
         StringComparer.OrdinalIgnoreCase
     );
+
+    // Bags and equipment slots together, as the game's own item checks count.
     private readonly Dictionary<string, int> _inventoryCache = new(
         StringComparer.OrdinalIgnoreCase
     );
+    private readonly Dictionary<string, int> _equippedCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _repeatableQuests = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _otherWornItems = new(StringComparer.OrdinalIgnoreCase);
+    private (int Active, int Completed) _questListLengths;
     private bool _dirty = true;
     private bool _inventoryChanged;
     private NavigationHistory? _history;
@@ -59,6 +65,16 @@ public sealed class QuestStateTracker
     /// <summary>Supported account or character primitives changed after Version moved.</summary>
     public event Action? PrimitiveStateChanged;
 
+    /// <summary>The game's quest lists changed without a call the patches see.</summary>
+    public event Action? QuestListsChanged;
+
+    /// <summary>
+    /// Zone crossings from the current zone to a scene, with locked ways far
+    /// behind open ones. The navigation supplies it, so that the step logic
+    /// can prefer the nearest of several places.
+    /// </summary>
+    internal Func<string, int> RouteCost { get; set; } = _ => int.MaxValue;
+
     public QuestStateTracker(GuideData data)
         : this(data, LiveQuestGameState.Instance) { }
 
@@ -73,11 +89,11 @@ public sealed class QuestStateTracker
 
         foreach (var quest in data.All)
         {
+            if (quest.Flags is { Repeatable: true })
+                _repeatableQuests.Add(quest.DBName);
             if (!quest.IsImplicit || quest.Steps is not { Count: > 0 })
                 continue;
-            var lastStep = quest.Steps[^1];
-            string? scene = StepSceneResolver.ResolveScene(quest, lastStep, data);
-            _implicitQuests.Add(new ImplicitQuest(quest.DBName, scene));
+            _implicitQuests.Add(new ImplicitQuest(quest.DBName, EndingScenes(quest, data)));
         }
     }
 
@@ -102,10 +118,11 @@ public sealed class QuestStateTracker
     {
         if (Gates.IsProjectedQuestCompleted(quest))
             return QuestRuntimeStatus.Completed;
-        if (_activeQuests.Contains(quest.DBName))
-            return QuestRuntimeStatus.Active;
+        // A script can complete a quest and leave it in the journal's list.
         if (_completedQuests.Contains(quest.DBName))
             return QuestRuntimeStatus.Completed;
+        if (_activeQuests.Contains(quest.DBName))
+            return QuestRuntimeStatus.Active;
         EnsureCacheCurrent();
         return _implicitlyActiveQuests.Contains(quest.DBName)
             ? QuestRuntimeStatus.ImplicitlyActive
@@ -125,6 +142,24 @@ public sealed class QuestStateTracker
 
     public bool IsCompleted(QuestEntry quest) => GetStatus(quest) == QuestRuntimeStatus.Completed;
 
+    /// <summary>
+    /// Whether the player completed the quest and can hand it in again. The
+    /// game never puts such a quest back into the journal.
+    /// </summary>
+    public bool CanRepeat(QuestEntry quest) =>
+        quest.Flags is { Repeatable: true } && IsCompleted(quest);
+
+    /// <summary>
+    /// Whether the game call that just finished a quest was another round of a
+    /// repeatable one, which leaves the game's lists as they were.
+    /// </summary>
+    internal bool IsAnotherRound(string dbName) =>
+        _completedQuests.Contains(dbName) && _repeatableQuests.Contains(dbName);
+
+    /// <summary>Whether nothing is left to do in the quest, now or later.</summary>
+    public bool IsFinished(QuestEntry quest) =>
+        quest.Flags is not { Repeatable: true } && IsCompleted(quest);
+
     public bool IsGameQuestCompleted(string dbName) => _completedQuests.Contains(dbName);
 
     public bool IsGameQuestActive(string dbName) => _activeQuests.Contains(dbName);
@@ -138,12 +173,15 @@ public sealed class QuestStateTracker
 
     public int PlayerLevel => _gameState.PlayerLevel;
 
+    public string? PlayerClass => _gameState.PlayerClass;
+
     public void SyncFromGameData()
     {
         _activeQuests.Clear();
         _completedQuests.Clear();
         _gameState.CopyActiveQuestsTo(_activeQuests);
         _gameState.CopyCompletedQuestsTo(_completedQuests);
+        _questListLengths = _gameState.QuestListLengths;
 
         _dirty = true;
         Version++;
@@ -154,6 +192,7 @@ public sealed class QuestStateTracker
     public void OnQuestAssigned(string dbName)
     {
         _activeQuests.Add(dbName);
+        _questListLengths = _gameState.QuestListLengths;
         _dirty = true;
         Version++;
     }
@@ -162,6 +201,7 @@ public sealed class QuestStateTracker
     {
         _activeQuests.Remove(dbName);
         _completedQuests.Add(dbName);
+        _questListLengths = _gameState.QuestListLengths;
         _dirty = true;
         Version++;
     }
@@ -175,6 +215,11 @@ public sealed class QuestStateTracker
 
     public void Update()
     {
+        if (_gameState.QuestListLengths != _questListLengths)
+        {
+            SyncFromGameData();
+            QuestListsChanged?.Invoke();
+        }
         if (CapturePrimitiveState())
         {
             Version++;
@@ -219,6 +264,17 @@ public sealed class QuestStateTracker
         return _inventoryCache.TryGetValue(itemStableKey, out int count) ? count : 0;
     }
 
+    /// <summary>How many of the item are in the equipment slots, which <see cref="CountItem"/> includes.</summary>
+    public int CountEquipped(string itemStableKey)
+    {
+        EnsureCacheCurrent();
+        return _equippedCache.TryGetValue(itemStableKey, out int count) ? count : 0;
+    }
+
+    /// <summary>Whether the player wears the item in any slot, such as a charm or a cosmetic.</summary>
+    public bool IsWorn(string itemStableKey) =>
+        CountEquipped(itemStableKey) > 0 || _otherWornItems.Contains(itemStableKey);
+
     private bool CapturePrimitiveState()
     {
         bool claimed = ReadAccountState(EncounterStateKeys.ReliquaryClaimed);
@@ -259,8 +315,15 @@ public sealed class QuestStateTracker
     private void RebuildInventoryCache()
     {
         _inventoryCache.Clear();
+        _equippedCache.Clear();
+        _otherWornItems.Clear();
         _dirty = false;
         _gameState.CopyInventoryCountsTo(_inventoryCache);
+        _gameState.CopyEquippedCountsTo(_equippedCache);
+        _gameState.CopyOtherWornItemsTo(_otherWornItems);
+        foreach (var (key, count) in _equippedCache)
+            _inventoryCache[key] =
+                (_inventoryCache.TryGetValue(key, out int bagged) ? bagged : 0) + count;
     }
 
     private void RebuildImplicitQuests()
@@ -271,27 +334,45 @@ public sealed class QuestStateTracker
             if (
                 _activeQuests.Contains(implicitQuest.DBName)
                 || _completedQuests.Contains(implicitQuest.DBName)
-                || implicitQuest.ActivationScene == null
-                || !string.Equals(
-                    implicitQuest.ActivationScene,
-                    CurrentZone,
-                    StringComparison.OrdinalIgnoreCase
-                )
+                || !implicitQuest.ActivationScenes.Contains(CurrentZone)
             )
                 continue;
             _implicitlyActiveQuests.Add(implicitQuest.DBName);
         }
     }
 
+    /// <summary>Every scene with a place that ends the quest.</summary>
+    private static HashSet<string> EndingScenes(QuestEntry quest, GuideData data)
+    {
+        var scenes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var last = quest.Steps![^1];
+        for (int i = quest.Steps.Count - 1; i >= 0; i--)
+        {
+            var step = quest.Steps[i];
+            if (step != last && (last.OrGroup == null || step.OrGroup != last.OrGroup))
+                break;
+            if (
+                step.TargetType == "character"
+                && step.TargetKey != null
+                && data.CharacterSpawns.TryGetValue(step.TargetKey, out var spawns)
+            )
+                foreach (var spawn in spawns)
+                    scenes.Add(spawn.Scene);
+            else if (StepSceneResolver.ResolveScene(quest, step, data) is { } scene)
+                scenes.Add(scene);
+        }
+        return scenes;
+    }
+
     private readonly struct ImplicitQuest
     {
         public readonly string DBName;
-        public readonly string? ActivationScene;
+        public readonly HashSet<string> ActivationScenes;
 
-        public ImplicitQuest(string dbName, string? activationScene)
+        public ImplicitQuest(string dbName, HashSet<string> activationScenes)
         {
             DBName = dbName;
-            ActivationScene = activationScene;
+            ActivationScenes = activationScenes;
         }
     }
 }

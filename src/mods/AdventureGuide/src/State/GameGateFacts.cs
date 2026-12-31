@@ -22,6 +22,8 @@ public sealed class GameGateFacts : IGateFacts
 
     public int ItemCount(string itemStableKey) => _state.CountItem(itemStableKey);
 
+    public bool IsWorn(string itemStableKey) => _state.IsWorn(itemStableKey);
+
     public bool IsOnKeyring(string gameId) =>
         GameData.Keyring != null && GameData.Keyring.Contains(gameId);
 
