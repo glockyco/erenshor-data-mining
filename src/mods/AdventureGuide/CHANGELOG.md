@@ -2,52 +2,27 @@
 
 ## Unreleased
 
-- Fix a freeze of up to several seconds whenever your bag changes while [NAV] leads to an item with many sources, such as the Angler's Ring.
-- Show experience, gold and items only for quests that pay them. 28 quests listed rewards you never get, such as Bellwain Isle.
-- Show how to finish She Sees You and Bellwain Isle.
-- Name the quests you need to do first, such as A Dying Wish, Part 2 for Part 3. When one of several quests is enough, list them as a choice.
-- Mark a quest giver only while they offer the quest. A Strange Hermit offers The Riftstone again only when you no longer carry the Azynthian Riftstone.
-- Mark quest givers who offer a quest before you have done the quests it needs.
-- Say when a quest can't be completed in the current version of the game, such as Sivakayan Intel for Kilkay (3).
-- Show where to get the note that starts or ends a quest, such as Marching Orders for Whispers of Wyland.
-- Start Completing the Ritual with its items. Talking to Lucian Revald starts nothing.
-- Start Claiming the Reliquary with the fight. The Box of Portals only exists after it.
-- Say how to meet the Sivakayans that the Watcher's Lens brings, the givers of A Dying Wish and the Acolyte of Azynthi.
-- List A Hidden Cause before A Key to Vitheo's Rest, because Vethalo Gala attacks you until it is done.
-- List only Awakening Azynthi before Soluna's Celestial Blade - Part 2. The two rituals never helped.
-- Say that the Arcane Headmaster only talks to you while you wear the Pupil's Pin.
-- Correct the recommended level of 35 quests. A quest no longer takes the level of its follow-up quest, and bounties use the level of their target.
-- Name the zone of every character in a quest's steps.
-- Name everything a reward needs before it opens a path or brings a character.
-- Stop listing the Auction House as a source, because its stock is random.
-- Rank sources by their chance when their levels are close.
-- Stop leading to 87 spawn points where the creature never spawns, such as 14 of 15 for Fearantula.
-- Stop leading to a fall net under Faerie's Brake.
-- Ask for the Intricate Key before leading to the guards in Eldoth Molorai's room.
-- Give the colors of the twelve torches on Bellwain Isle.
-- Call the quest Picnic Lunch by its name.
-- Stop calling six quests repeatable that you can do only once, such as Passage off the Island.
-- Guide you through repeatable quests again after you finish them once, and count them as a source for the items they pay.
-- Lead to the nearest place when you can hand in a quest in several, and to the zone with the fewest zone changes when an item comes from several.
-- Lead to an item's best source instead of always to a quest that pays it.
-- Move on to the next open step when you finish a step you picked with [NAV] early.
-- Count items you wear, as the game does, and say that you are wearing them.
-- Notice at once when you store your bags at the bank, use up an item or put one up for sale.
-- Follow living enemies with the arrow instead of pointing at their spawn point.
-- Wait for the right time of day when a fish only bites by day or by night, instead of leading to a stronger enemy.
-- Say when you have everything to craft an item, which mold to use and which fuel works.
-- Say which feed each recipe of Malaroth Food makes, and lead to the one you need.
+- Guide you through repeatable quests again, including corpses with the items.
+- Lead to the nearest place, and to the next step when you finish one early.
+- Point the arrow at living enemies and at the exact enemy a quest needs.
+- Stop leading to places where a creature never appears.
+- Say what to do first when a quest, a key or a closed door is in the way.
+- Say when a quest can't be completed in the current version of the game.
+- Mark a quest giver only while they offer the quest.
+- Correct rewards, levels, names and repeatable marks of many quests.
+- Show how to finish She Sees You and Bellwain Isle, with the torch colors.
+- Show where to get the notes that start or end a quest.
+- Say how to meet the Sivakayans of the Watcher's Lens, and where they never appear.
+- Say how to leave a plane without a way out.
 - Lead through the Azynthian Riftstone to the dark side of Azynthi's Garden.
-- Say how to leave planes that have no way out, with a Mooring Coin, a Box of Portals or an Arcanist.
-- Find the longer way to a zone when the short one only opens with the quest you are on, such as Vitheo's Rest for A Dying Wish.
-- Put characters who aren't hostile last among the sources, and say that killing them lowers your standing.
-- Show what a vendor asks for an item, how often a rare enemy appears, and which items you get back.
-- Skip a greeting that does nothing for your class.
-- Mark only the enemy a quest needs when another one has the same name.
-- Stop promising that the restored gods and other summoned characters come back when you re-enter the zone.
-- Mark quests as completed that the game completes without a message, such as Meet Shivering Step.
-- Continue at the right step after an update of the guide changed a quest's steps.
-- Keep working when your settings can't be saved, such as with a read-only folder.
+- Rank the best way to an item first, and stop listing the Auction House.
+- Wait for the right time of day for fish that only bite by day or by night.
+- Name the molds, fuel and feeds you need to craft an item.
+- Show what vendors ask and how often a rare enemy appears.
+- Say which factions dislike it when you kill a character who isn't hostile.
+- Count worn items, and notice at once when an item leaves your bags.
+- Mark quests as completed that the game completes without a message.
+- Start and keep your changes until you quit when settings can't be saved.
 
 ## 2026.1231.0
 
