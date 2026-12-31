@@ -119,6 +119,7 @@ public class SpawnPointListener : IAssetScanListener<SpawnPoint>
             Y = y,
             Z = z,
             IsEnabled = spawnPoint.isActiveAndEnabled,
+            CanSpawn = spawnPoint.canSpawn,
             IsDirectlyPlaced = false,
             RareNPCChance = spawnPoint.RareNPCChance,
             LevelMod = spawnPoint.levelMod,
