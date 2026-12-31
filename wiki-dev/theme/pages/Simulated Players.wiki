@@ -17,10 +17,14 @@ Click '''Roles''' in the Group Commands window, which appears once you have a pa
 == Fight together ==
 {{Step|image=SimPlayers group commands.png|alt=The Group Commands with Guard and Pull Targ. marked|text=Go where you want to fight and click '''Guard''', so that the party stays there. Then target an enemy and click '''Pull Targ.''' The SimPlayer with the Puller role brings it to the party. If you have that role yourself, give it to a SimPlayer first. '''Auto Pull''' brings one enemy after another until you click it again.
 
-Click '''Follow''' to call everyone back from a fight. Follow, Guard and Flee! all stop Auto Pull.
+To get out of a fight, click '''Flee!'''. Everyone runs to the nearest zone line until you click '''Follow'''. Follow, Guard and Flee! all stop Auto Pull.
 
 If the puller runs too far, lower the maximum distance in the [[#Pulling settings|pulling settings]]. You can also give [[Commands#Your party|orders in the chat]].}}
 == More about SimPlayers ==
+=== Call them off an enemy ===
+Your party won't leave an enemy alone while it is fighting them. After '''Follow''' or '''Guard''', they attack it again right away. If you want them on another enemy, target that one and click '''Attack'''.
+
+In a raid, there is no Flee! button. '''Here!''' only brings a party back to you for a moment. To make your raid nearly stop attacking, use the '''Raid DPS''' slider in the [[Raids#The raid window|raid window]].
 === Who comes when you invite them ===
 In the Group Builder, SimPlayers within 3 levels of you have a white name, and those further below you a grey one. You can invite all of them, even if they are in another party. Only the members of the guild Friend's Club always decline. Nobody can join you on Bellwain Island or in the Prison.
 
@@ -61,7 +65,9 @@ SimPlayers who are 6 or more levels below the highest party member get less expe
 |-
 | Puller || Brings enemies to the main tank. If the puller is also the main tank, they bring them to you.
 |}
-The game makes a Paladin the main tank by itself, but a Reaver only if their Agility [[Proficiencies|proficiency]] is higher than their Strength. Otherwise, set the role yourself if you want a Reaver to tank. As the main tank, Reavers use {{AbilityLink|Stance: Taunting}} and, from level 30, {{AbilityLink|Stance: Hateful}}. If another member is the main tank, they use {{AbilityLink|Stance: Aggressive}} and deal much more damage. At level 35, give them the book for {{AbilityLink|Stance: Expert}}, and they use that instead.
+The game makes a Paladin the main tank by itself, but a Reaver only if their [[Proficiencies|proficiency]] in Defense is higher than in Physicality. Otherwise, set the role yourself if you want a Reaver to tank. As the main tank, Reavers use {{AbilityLink|Stance: Taunting}} and, from level 30, {{AbilityLink|Stance: Hateful}}. If another member is the main tank, they use {{AbilityLink|Stance: Aggressive}} and deal much more damage. At level 35, give them the book for {{AbilityLink|Stance: Expert}}, and they use that instead.
+
+If your main tank asks you to check their proficiencies or give them more defense, they aren't set up for tanking. Tanks of level 13 to 34 whisper you this when less than 60% of their [[Proficiencies|proficiency]] points are in Defense. [[Proficiencies#Respeccing|Respec]] them for free at the large tree in [[Fernalla's Revival Plains]] and put the points into Defense, which gives them more armor.
 === Pulling settings ===
 Click '''Roles''', then the '''Pulling''' tab, to set which enemies the puller takes with '''Auto Pull'''. If you have an enemy targeted, the puller takes that one, even if it is outside the level and distance limits. With Auto Pull, the puller also waits before each pull until everyone with the Healing role has the mana you set.
 

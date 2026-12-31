@@ -1,4 +1,4 @@
-{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
+{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Chat windows|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
 You can change most of these keys on the '''Keys''' tab of the options (<code>O</code>). For chat commands, see [[Commands]].
 
 == Move ==
@@ -84,10 +84,29 @@ You can change most of these keys on the '''Keys''' tab of the options (<code>O<
 |-
 | [[File:Button Window lock.png|32px|link=|alt=Padlock]] || Lets you move the windows. Click it again to lock them. If you lose a window, press <code>Esc</code> and click '''Reset UI'''.
 |-
-| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Opens the chat settings
+| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Adds or removes [[#Chat windows|chat windows]]
 |-
 | [[File:Button Menu.png|32px|link=|alt=Door]] or <code>Esc</code> || Opens the menu
 |}
+
+== Chat windows ==
+You start with one window for conversations and one for fights. Move the mouse over a window to see its settings button, a gear in the bottom right corner.
+{| class="wikitable"
+! What you want !! How to do it
+|-
+| Another window || Click the speech bubble [[File:Button Chat settings.png|26px|link=|alt=]] at the top of the screen, then '''Add'''. You can have four.
+|-
+| Another tab || Click the gear, then '''Add Tab'''. Each window can have six. To rename a tab, click it and type a name in the settings.
+|-
+| Choose the messages || Click the tab, then the gear, and tick what it should show. New windows and tabs are empty until you do.
+|-
+| Another size || Drag the small plus in the top right corner of the window.
+|-
+| Another place || Click the padlock at the top of the screen and drag the window by the small blue diamond that appears at its bottom left.
+|-
+| Other colors || Open the options (<code>O</code>) and move the sliders on the '''UI''' tab. Each kind of message has its own.
+|}
+For boss fights, make a tab or window that only shows '''Game & Battle Events''', because that's where bosses announce their attacks. '''Raid''', '''MOB Spell Dmg''' and '''Sim Spell Dmg.''' are off until you turn them on.
 
 == Minimap ==
 The minimap is off by default. Turn it on in the [[Server Admin Panel]] on the login screen. It's black in the places you haven't explored yet.
@@ -196,7 +215,7 @@ Click a key on the '''Keys''' tab of the options (<code>O</code>) and press the 
 If you want to look around without holding a mouse button, set '''Mouse Behavior''' to '''Modern MMORPG''' on the '''Cam''' tab of the options. <code>A</code> and <code>D</code> then step sideways, and the middle button frees the mouse pointer. The middle button also starts autorun unless you give it another function on the '''Mouse''' tab. You can also switch with the chat command <code>/control</code>, which lasts until you log in again.
 
 == Clean up the screen ==
-If the screen gets too busy with a full party, these options (<code>O</code>) help:
+If the screen gets too busy with a full party, these options (<code>O</code>) help. For fewer lines in the chat, see [[#Chat windows|Chat windows]].
 {| class="wikitable"
 ! What you want !! Tab !! Setting
 |-
@@ -207,8 +226,6 @@ If the screen gets too busy with a full party, these options (<code>O</code>) he
 | Make damage numbers smaller || Game || Damage Popup Scaler
 |-
 | Stop the screen from shaking || Game || Screen Shake
-|-
-| Fewer lines in the chat || UI || One switch for each kind of message, such as Other Atk for the attacks of others
 |-
 | Less light from spells || GFX || Spell FX (Player), Spell FX (Others)
 |-
