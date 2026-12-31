@@ -132,7 +132,15 @@ public sealed class GuideConfigTests
                 null,
                 null
             ),
-            new ExpectedBinding("Tracker", "BackgroundOpacity", typeof(float), 0.4f, false, 0f, 1f),
+            new ExpectedBinding(
+                "Tracker",
+                "BackgroundOpacity",
+                typeof(float),
+                0.75f,
+                false,
+                0f,
+                1f
+            ),
             new ExpectedBinding(
                 "_State",
                 "FilterMode",
@@ -152,6 +160,7 @@ public sealed class GuideConfigTests
                 null
             ),
             new ExpectedBinding("_State", "ZoneFilter", typeof(string), "", true, null, null),
+            new ExpectedBinding("_State", "TrackerLook", typeof(int), 0, true, null, null),
         };
 
         Assert.Equal(expected.Length, backend.Bindings.Count);
@@ -190,6 +199,7 @@ public sealed class GuideConfigTests
             config.FilterMode,
             config.SortMode,
             config.ZoneFilter,
+            config.TrackerLook,
         };
         for (var index = 0; index < boundEntries.Length; index++)
             Assert.Equal(backend.Bindings[index].Key, (string)((dynamic)boundEntries[index]).Key);
@@ -246,6 +256,41 @@ public sealed class GuideConfigTests
         using var config = new GuideConfig(new RecordingGuideConfigBackend());
         config.UiScale.Value = value;
         Assert.Equal(expected, config.UiScale.Value);
+    }
+
+    [Theory]
+    [InlineData("0.4", "0.75")]
+    [InlineData("0.6", "0.6")]
+    [InlineData("0", "0")]
+    public void A_background_opacity_from_an_older_version_changes_only_if_it_was_the_default(
+        string saved,
+        string expected
+    )
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            string path = Path.Combine(folder.FullName, "guide.cfg");
+            File.WriteAllText(path, $"[Tracker]\nBackgroundOpacity = {saved}\n");
+            float Read(float? change = null)
+            {
+                using var config = new GuideConfig(
+                    new BepInExConfigBackend(new BepInEx.Configuration.ConfigFile(path, true))
+                );
+                if (change is float value)
+                    config.TrackerBackgroundOpacity.Value = value;
+                return config.TrackerBackgroundOpacity.Value;
+            }
+
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            Assert.Equal(float.Parse(expected, culture), Read());
+            Read(0.4f);
+            Assert.Equal(0.4f, Read());
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
     }
 
     [Fact]
