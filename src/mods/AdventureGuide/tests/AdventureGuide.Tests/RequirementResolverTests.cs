@@ -258,6 +258,35 @@ public sealed class RequirementResolverTests
         Assert.Empty(state.CompletedQuests);
     }
 
+    [Fact]
+    public void An_item_with_thousands_of_ways_resolves_without_a_freeze()
+    {
+        // The mod resolves again on every change in the bag. Weighing the same
+        // requirement for each of the 3000 ways to the Angler's Ring allocated
+        // 300 MB and stopped the game for seconds.
+        var data = GuideData.Load(AdventureGuide.Config.NullModLogger.Instance);
+        var state = new QuestStateTracker(data, new GameSnapshot());
+        state.SyncFromGameData();
+        var resolver = new RequirementResolver(
+            data,
+            state.Gates,
+            new ZoneGraph(data, state.Gates),
+            quest =>
+            {
+                int index = StepProgress.GetCurrentStepIndex(quest, state, data);
+                return index < quest.Steps?.Count ? quest.Steps[index] : null;
+            }
+        );
+        var ring = data.GetByDBName("ANGLERRING")!;
+
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        var result = resolver.Resolve(ring, ring.Steps![0], "Azure");
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        Assert.True(result.CanNavigate);
+        Assert.InRange(allocated, 0, 20_000_000);
+    }
+
     private static (GuideData Data, QuestEntry Quest, QuestStateTracker State) RequirementState(
         GuideWrapper wrapper,
         params (string Item, int Count)[] inventory
