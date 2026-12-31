@@ -2,7 +2,7 @@
     <title source="chest" />
     <data source="openedby"><label>Defeat:</label></data>
     <data source="guaranteeddrops"><label>Guaranteed {{#if:{{{guaranteedrolls|}}}|{{{guaranteedrolls}}}|One}} Of:</label></data>
-    <data source="droprates"><label>Overall Drop Rates:</label></data>
+    <data source="droprates"><label>[[Loot#Chances|Drop Rates per Chest]]:</label></data>
 </infobox></includeonly><noinclude>
 Shows the loot from a reward chest on the pages of the bosses that award it.
 

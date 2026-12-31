@@ -14,6 +14,7 @@ The branch `guide-audit-mod` fixes wrong quest facts, places where nothing spawn
 - For Planar Stone Shards, the Adventure Guide can lead to a fossil that costs 1,000,000 gold and has shards 5% of the time. Putting expensive purchases last sent the arena quests into long detours, so it needs a better rule.
 - *Lost Faith (Quest)* says that a Stardust takes only one Lost Faith until it respawns. The game doesn't enforce that.
 - The Ancient Canine never spawns. Delete its wiki page and publish the sheets, which still list it.
+- The drop rates leave out that a body holds at most 8 items. That changes 11 of 1,569 loot tables slightly, such as the one of Molorai Captain Sigrid. Add it to `LootTableProbabilityCalculator` before the next Unity export.
 - Run a Unity export with the code from `guide-audit-mod`. It corrects the Golden Spirit's chance to 0.01% and exports `CanSpawn`, which replaces seven rules in `mapping.json`.
 - Ask the editors of *Recommended Gear* about its outdated parts.
 - Check which SimPlayer quotes on the zone pages really come from guild chat.

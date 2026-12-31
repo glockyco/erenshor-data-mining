@@ -11,6 +11,8 @@ You have 4 minutes to loot a body. If you leave the zone before that and come ba
 Look out for bodies with blue light. They have a [[Item Quality|Blessed]] item or a special [[#Global drops|global drop]], such as a {{ItemLink|Sivakrux}}, a charm mold or a piece of a [[Treasure Hunting|treasure map]].
 
 == Chances ==
+The drop rates on the pages of enemies and items are the chance to get the item from one kill. They already include all rolls, rarities, limits and guaranteed drops, so you don't have to calculate anything. The rates are for the default loot rate without a blessing.
+
 Most enemies roll for loot several times. These are the chances for each roll:
 {| class="wikitable"
 ! Rarity !! Chance per roll !! With the [[Shrine of Blessings]]
