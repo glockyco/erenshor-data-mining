@@ -73,6 +73,8 @@
             Link="Data/ZoneLineDestinationContext.cs"
         />
         <Compile Include="../../src/State/LootNeeds.cs" Link="State/LootNeeds.cs" />
+        <Compile Include="../../src/Navigation/RandomWays.cs" Link="Navigation/RandomWays.cs" />
+        <Compile Include="../../src/State/LegacySteps.cs" Link="State/LegacySteps.cs" />
         <Compile
             Include="../../src/State/EncounterProjection.cs"
             Link="State/EncounterProjection.cs"
@@ -231,6 +233,10 @@
             Include="../../src/UI/ZoneLineAlternativeLabels.cs"
             Link="UI/ZoneLineAlternativeLabels.cs"
         />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="saved-by-2026.1231.1.cfg" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>

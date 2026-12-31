@@ -75,6 +75,20 @@ internal static class ItemSourcePolicy
             : (source.ChanceMax ?? source.Chance) is < 25;
 
     /// <summary>
+    /// Whether the way is to buy something that only sometimes holds the item.
+    /// The list shows it with its price and chance, but the guide never leads
+    /// there by itself: until the item turns up, the player pays the price many
+    /// times over.
+    /// </summary>
+    public static bool IsGamble(ItemSource source) =>
+        source.Type == "item_use"
+        && (source.ChanceMax ?? source.Chance) is < 100
+        && IsBought(source.Children);
+
+    private static bool IsBought(List<ItemSource>? ways) =>
+        ways?.Exists(way => way.Type == "vendor" || IsBought(way.Children)) == true;
+
+    /// <summary>
     /// The quest reward that is the first way to the item, or null when the
     /// player can get it more directly. Only likely ways with a known place compete.
     /// </summary>

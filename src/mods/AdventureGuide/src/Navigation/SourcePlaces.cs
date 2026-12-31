@@ -106,6 +106,7 @@ internal sealed class SourcePlaces
 
     private bool IsUsable(ItemSource source, List<ItemSource> siblings) =>
         !ItemSourcePolicy.IsRandomSource(source)
+        && !ItemSourcePolicy.IsGamble(source)
         && ItemSourcePolicy.NeedsUsedItem(source, _countItem, siblings)
         && _gates.IsSourceAvailable(source);
 

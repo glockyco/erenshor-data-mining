@@ -165,6 +165,27 @@ public sealed class QuestWalkTests : IDisposable
         Assert.Contains("the game refuses this ending now", walk.Finish(quest));
     }
 
+    [Theory]
+    [InlineData("Azure")]
+    [InlineData("Braxonian")]
+    public void No_quest_leads_to_buying_a_container_for_luck(string scene)
+    {
+        var gambles = new HashSet<string>();
+        foreach (var item in Guide.GateItems.Values)
+        foreach (var source in item.Sources ?? [])
+            if (ItemSourcePolicy.IsGamble(source))
+                gambles.Add(source.SourceKey!);
+        Assert.Equal(["item:gen - braxonian fossil"], gambles);
+        AssertNone(
+            Problems(Quests, (walk, quest) =>
+                walk.PlanFrom(scene, quest) is { CanNavigate: true, Step.TargetKey: { } target }
+                && gambles.Contains(target)
+                    ? "leads to " + target
+                    : null
+            )
+        );
+    }
+
     [Fact]
     public void A_walk_reports_a_quest_that_the_guide_cannot_finish()
     {

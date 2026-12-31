@@ -533,30 +533,31 @@ public static class StepProgress
         return GetCurrentStep(quest, state, data, variant);
     }
 
-    /// <summary>
-    /// A number that changes when a guide update changes the quest's steps.
-    /// Saved step numbers are only good for the steps they were saved with.
-    /// </summary>
-    internal static int Fingerprint(QuestEntry quest)
-    {
-        // FNV-1a, because string.GetHashCode differs between game sessions.
-        uint hash = 2166136261;
-        if (quest.Steps != null)
-            foreach (var step in quest.Steps)
-            {
-                Add(step.Action);
-                Add(step.TargetKey);
-                Add(step.Keyword);
-                Add(step.RequirementVariant);
-            }
-        return unchecked((int)hash);
+    /// <summary>What a step does and to what, so that a saved step is found again after an update.</summary>
+    internal static string Identity(QuestStep step) => step.Action + " " + step.TargetKey;
 
-        void Add(string? text)
-        {
-            if (text != null)
-                foreach (char c in text)
-                    hash = unchecked((hash ^ c) * 16777619);
-            hash = unchecked((hash ^ 0x1F) * 16777619);
-        }
+    /// <summary>
+    /// The step that was saved, or null when the quest no longer has it. An
+    /// update can move a step, so its number only decides between equal steps.
+    /// Version 2026.1231.1 saved the number alone.
+    /// </summary>
+    internal static QuestStep? FindSaved(QuestEntry quest, int order, string identity)
+    {
+        if (quest.Steps == null || order <= 0)
+            return null;
+        string? wanted = identity.Length > 0 ? identity : LegacySteps.Identity(quest, order);
+        QuestStep? found = null;
+        foreach (var step in quest.Steps)
+            if (
+                wanted == null
+                    ? step.Order == order
+                    : Identity(step) == wanted
+                        && (
+                            found == null
+                            || Math.Abs(step.Order - order) < Math.Abs(found.Order - order)
+                        )
+            )
+                found = step;
+        return found;
     }
 }

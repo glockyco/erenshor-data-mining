@@ -11,8 +11,8 @@ public static class CharacterSlotState
     public static readonly Key<string> NavQuest = Register("NavQuest", "");
     public static readonly Key<int> NavStep = Register("NavStep", 0);
 
-    /// <summary>The guide version whose step numbers NavStep uses.</summary>
-    public static readonly Key<int> NavGuide = Register("NavGuide", 0);
+    /// <summary>The action and target of the step that NavStep numbers.</summary>
+    public static readonly Key<string> NavTarget = Register("NavTarget", "");
 
     private static Key<T> Register<T>(string name, T defaultValue)
     {
