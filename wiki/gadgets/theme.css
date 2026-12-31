@@ -775,6 +775,11 @@
   border-top: 1px solid var(--er-rule);
 }
 
+/* A page with several infoboxes gets one link to the directory from each of them. */
+.mw-parser-output > .detail-parent ~ .detail-parent {
+  display: none;
+}
+
 @media (max-width: 719px) {
   .er-nav > .er-nav-end {
     margin-left: 0;
