@@ -10,6 +10,12 @@
 - Fix bodies with a quest item not being marked.
 - Fix the arrow leading to a 1,000,000 gold fossil for a small chance.
 - Fix the step you picked with [NAV] changing after an update.
+- Fix the arrow's label covering the tracker.
+- Make the tracker, the guide window and the markers easier to read, in the game's own font.
+- Make the tracker's background darker, unless you have changed it.
+- Shorten the tracker to what you do next. Hover over a quest for the details.
+- Show the quest you follow with [NAV] first in the tracker.
+- Name the sort buttons, and mark finished, active and open quests with symbols.
 - Add the torch colors for Bellwain Isle.
 - Add where to find the notes that start a quest.
 - Add which enemies or chests can drop an item that has no fixed place.
