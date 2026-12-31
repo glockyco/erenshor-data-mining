@@ -76,9 +76,9 @@ The raid window replaces the party window. These are its main controls:
 |-
 | '''Party task''' || Choose '''Assigned Target''' if the party should attack its own target, '''Assist Group''' if it should help another party and '''Get Adds''' if it should fight all extra enemies (adds). At least one party has to stay on '''Assigned Target'''.
 |-
-| '''Burn''' || Everyone switches to your target, except tanks who are tanking their party's own target. Click it again to stop.
+| '''Burn''' || Click it beside an enemy in the Extended Target Window. Everyone attacks that enemy until it's dead, except tanks who are tanking their party's own target.
 |-
-| '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells. That helps when a boss sends your damage back to you. One slider is for the whole raid, and each party has its own.
+| '''Raid DPS''' || Drag the slider to the left to slow your raid down. All the way to the left, it nearly stops attacking and casts no damage spells. One slider is for the whole raid, and each party has its own.
 |-
 | '''Battle rez''' || Your raid earns one for every 9,000 raid experience and can save up to three. When a raider dies, click the plus sign beside their name. At least one raider has to be alive.
 |-
