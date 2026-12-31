@@ -5,7 +5,8 @@
 - Repeatable quests work again after the first time.
 - The arrow follows living enemies and leads to the nearest place.
 - The arrow no longer leads to places where a creature never appears.
-- Quests that got stuck now lead you through to the end.
+- The guide no longer gets stuck halfway through a quest.
+- Quests that can't be completed in this version of the game say so.
 - Locked targets show what you need first, such as a key or another quest.
 - Many quests have the right level, rewards and name.
 - She Sees You and Bellwain Isle show how to finish them, torch colors included.
