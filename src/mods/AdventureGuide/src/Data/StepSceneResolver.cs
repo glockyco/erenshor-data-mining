@@ -77,6 +77,7 @@ public static class StepSceneResolver
         {
             if (
                 ItemSourcePolicy.IsRandomSource(src)
+                || ItemSourcePolicy.IsGamble(src)
                 || !ItemSourcePolicy.NeedsUsedItem(src, countItem, sources)
             )
                 continue;

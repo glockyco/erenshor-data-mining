@@ -1553,6 +1553,120 @@ public sealed class RequirementResolverTests
         }
     }
 
+    [Theory]
+    [InlineData(5, false, "item:goal")]
+    [InlineData(5, true, "item:fossil")]
+    [InlineData(100, false, "item:fossil")]
+    public void Only_the_player_chooses_to_buy_a_container_that_may_not_hold_the_item(
+        double chance,
+        bool chosen,
+        string target
+    )
+    {
+        var data = Data(
+            [],
+            new()
+            {
+                ["wolf"] = [new SpawnPoint { Scene = "A" }],
+                ["shop"] = [new SpawnPoint { Scene = "A" }],
+            }
+        );
+        var fossil = new ItemSource
+        {
+            Type = "item_use",
+            Name = "Fossil",
+            SourceKey = "item:fossil",
+            Chance = chance,
+            Children =
+            [
+                new()
+                {
+                    Type = "ingredient",
+                    Name = "Fossil",
+                    ItemStableKey = "item:fossil",
+                    Children =
+                    [
+                        new()
+                        {
+                            Type = "vendor",
+                            SourceKey = "shop",
+                            Price = 1_000_000,
+                        },
+                    ],
+                },
+            ],
+        };
+        // The drop is rarer, but it costs nothing.
+        var drop = new ItemSource
+        {
+            Type = "drop",
+            SourceKey = "wolf",
+            Chance = 0.3,
+        };
+        var step = ItemStep(fossil, drop);
+        var result = Resolver(data)
+            .Resolve(
+                Quest("Original", step),
+                step,
+                "A",
+                selectedChoice: chosen ? SourceChoice.FindContaining(step.Sources!, fossil) : null
+            );
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(target, result.Step.TargetKey);
+    }
+
+    [Theory]
+    [InlineData(61, 38, true)]
+    [InlineData(0.1, 38, false)]
+    [InlineData(61, 0, false)]
+    public void Likely_chests_come_before_a_far_place_that_still_needs_something(
+        double chance,
+        int tierOfPlace,
+        bool isRandom
+    )
+    {
+        var data = Data(
+            [
+                [
+                    [Atom(GateAtomKind.KeyHeld, "item:key")],
+                ],
+            ],
+            new()
+            {
+                ["boss"] = [new SpawnPoint { Scene = "A", Condition = 0 }],
+                ["smith"] = [new SpawnPoint { Scene = "A" }],
+            },
+            items: new()
+            {
+                ["item:key"] = new GateItem
+                {
+                    Name = "Key",
+                    GameId = "key",
+                    Sources = [new ItemSource { Type = "vendor", SourceKey = "smith" }],
+                },
+            }
+        );
+        var chest = new ItemSource
+        {
+            Type = "treasure_chest",
+            Name = "Treasure map chest",
+            Chance = chance,
+        };
+        var step = ItemStep(
+            Ranked(new ItemSource { Type = "drop", SourceKey = "boss" }, tierOfPlace),
+            Ranked(chest, 2)
+        );
+        var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+        Assert.True(result.CanNavigate, result.Message);
+        if (isRandom)
+        {
+            Assert.Equal("You can get Goal from treasure map chests (61%).", result.Message);
+            Assert.Same(chest, Assert.Single(result.Step.Sources!));
+        }
+        else
+            Assert.Equal("item:key", result.Step.TargetKey);
+    }
+
     [Fact]
     public void A_way_that_needs_the_quest_itself_gives_way_to_a_longer_one()
     {

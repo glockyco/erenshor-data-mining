@@ -292,11 +292,44 @@ public sealed class RequirementResolver
                     : null;
             if (best?.RewardQuest == null)
                 best = Best(_evaluated, likelyOnly: false);
+            if (
+                sourceChoice == null
+                && best != null
+                && RandomWaysBefore(best, quest, step) is { } random
+            )
+            {
+                if (best.Input != null)
+                {
+                    if (!requirement)
+                        chain.Insert(
+                            0,
+                            new RequirementLink(
+                                step.TargetName ?? step.Description,
+                                Array.Empty<string>()
+                            )
+                        );
+                    step = IngredientStep(step, best.Input, best.InputQuantity);
+                    requirement = true;
+                }
+                if (requirement)
+                    chain.Add(
+                        new RequirementLink(
+                            step.TargetName ?? step.Description,
+                            Array.Empty<string>()
+                        )
+                    );
+                step = SourceStep(
+                    step,
+                    ItemSourcePolicy
+                        .SourcesFor(quest, step)!
+                        .FindAll(ItemSourcePolicy.IsRandomSource)
+                );
+                return Finish(true, random);
+            }
             if (best == null)
             {
                 if (
-                    !requirement
-                    && step.TargetType == "item"
+                    step.TargetType == "item"
                     && HasAvailableRandomSource(
                         ItemSourcePolicy.SourcesFor(quest, step),
                         sourceChoice
@@ -305,7 +338,21 @@ public sealed class RequirementResolver
                 {
                     if (sourceChoice != null)
                         step = SourceStep(step, new List<ItemSource>(sourceChoice.Members));
-                    return Finish(true, null);
+                    if (requirement)
+                        chain.Add(
+                            new RequirementLink(
+                                step.TargetName ?? step.Description,
+                                Array.Empty<string>()
+                            )
+                        );
+                    return Finish(
+                        true,
+                        RandomWays.Describe(
+                            ItemSourcePolicy.SourcesFor(quest, step),
+                            step.TargetName ?? step.Description,
+                            _gates.IsSourceAvailable
+                        )
+                    );
                 }
                 if (requirement)
                     chain.Add(
@@ -672,6 +719,8 @@ public sealed class RequirementResolver
             )
                 continue;
             if (!ItemSourcePolicy.NeedsUsedItem(source, _gates.Facts.ItemCount, sources))
+                continue;
+            if (selectedChoice == null && ItemSourcePolicy.IsGamble(source))
                 continue;
             if (source.Type == "quest_reward" && source.QuestKey != null)
             {
@@ -1158,6 +1207,42 @@ public sealed class RequirementResolver
         return best;
     }
 
+    /// <summary>
+    /// The random ways to the item, such as treasure map chests, when a likely one
+    /// ranks before the best way with a place, which still needs something. Null
+    /// while the place should lead.
+    /// </summary>
+    private string? RandomWaysBefore(Candidate best, QuestEntry quest, QuestStep step)
+    {
+        if (
+            step.TargetType != "item"
+            || best.RewardQuest != null
+            || best.Missing == null
+            || best.Failure is { IsWay: true }
+        )
+            return null;
+        int depth = best.Input == null ? 0 : best.SourceChain.IndexOf(best.Input) + 1;
+        if (depth >= best.SourceChain.Count)
+            return null;
+        var way = best.SourceChain[depth];
+        var siblings =
+            best.Input == null ? ItemSourcePolicy.SourcesFor(quest, step) : best.Input.Children;
+        if (
+            siblings?.Exists(source =>
+                ItemSourcePolicy.IsRandomSource(source)
+                && !ItemSourcePolicy.IsUnlikely(source)
+                && _gates.IsSourceAvailable(source)
+                && ItemSourcePolicy.CompareWays(source, way) < 0
+            ) != true
+        )
+            return null;
+        return RandomWays.Describe(
+            siblings,
+            (best.Input == null ? step.TargetName : best.Input.Name) ?? step.Description,
+            _gates.IsSourceAvailable
+        );
+    }
+
     private bool HasAvailableRandomSource(
         List<ItemSource>? sources,
         SourceChoice? selectedChoice = null
@@ -1297,6 +1382,8 @@ public sealed class RequirementResolver
                 continue;
             if (IsReady(source))
                 return Ready(source, itemKey, itemName);
+            if (ItemSourcePolicy.IsGamble(source))
+                continue;
             if (source.Type is "crafting" or "item_use" or "ingredient")
             {
                 if (!ItemSourcePolicy.NeedsUsedItem(source, _gates.Facts.ItemCount, sources))

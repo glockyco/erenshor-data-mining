@@ -19,6 +19,7 @@ internal sealed class QuestWalk
     private readonly SourcePlaces _places;
     private readonly ILookup<string, ItemSource> _rewards;
     private readonly Dictionary<ItemSource, string> _rewardItems;
+    private readonly HashSet<string> _gambles = [];
 
     public GameSnapshot Game { get; } = new() { PlayerLevel = 35, PlayerClass = "Druid" };
     public QuestStateTracker State { get; }
@@ -29,6 +30,10 @@ internal sealed class QuestWalk
         _data = data;
         _rewardItems = rewardItems;
         _rewards = rewardItems.Keys.ToLookup(source => source.QuestKey!);
+        foreach (var item in data.GateItems.Values)
+        foreach (var source in item.Sources ?? [])
+            if (ItemSourcePolicy.IsGamble(source))
+                _gambles.Add(source.SourceKey!);
         GameData.PlanningUI = new PlanningTableUI();
         State = new QuestStateTracker(data, Game);
         State.OnSceneChanged("Azure");
@@ -202,6 +207,8 @@ internal sealed class QuestWalk
         if (sources == null)
             return "no sources";
         var chosen = Choose(_places, sources, plan, out var place);
+        if (_gambles.Contains(step.TargetKey ?? ""))
+            return $"buys {step.TargetName} for luck";
         if (
             step.TargetKey != null
             && chosen.Count > 0

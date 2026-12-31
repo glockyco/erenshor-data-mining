@@ -492,6 +492,7 @@ public sealed class WorldMarkerSystem
             return;
         if (
             ItemSourcePolicy.IsRandomSource(source)
+            || ItemSourcePolicy.IsGamble(source)
             || !ItemSourcePolicy.NeedsUsedItem(source, _state.CountItemDelegate, siblings)
         )
             return;

@@ -631,7 +631,7 @@ public sealed class NavigationController
                 ? result
                 : NavigationResolutionPolicy.WithMessage(
                     result,
-                    "No reachable navigation target for this requirement."
+                    result.Message ?? "No reachable navigation target for this requirement."
                 );
             if (!navigated)
                 InvalidateCrossZoneCache();

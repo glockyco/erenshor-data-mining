@@ -73,6 +73,7 @@
             Link="Data/ZoneLineDestinationContext.cs"
         />
         <Compile Include="../../src/State/LootNeeds.cs" Link="State/LootNeeds.cs" />
+        <Compile Include="../../src/Navigation/RandomWays.cs" Link="Navigation/RandomWays.cs" />
         <Compile Include="../../src/State/LegacySteps.cs" Link="State/LegacySteps.cs" />
         <Compile
             Include="../../src/State/EncounterProjection.cs"
