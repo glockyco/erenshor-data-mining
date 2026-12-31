@@ -22,6 +22,10 @@ public interface IConfigValue<T> : IDisposable
 /// <summary>Configuration binding operations supplied by a native loader adapter.</summary>
 public interface IGuideConfigBackend : IDisposable
 {
+    /// <summary>
+    /// Read or add an entry. This may not fail when the file can't be written.
+    /// <see cref="Save"/> writes added entries.
+    /// </summary>
     IConfigValue<T> Bind<T>(
         string section,
         string key,
@@ -31,6 +35,9 @@ public interface IGuideConfigBackend : IDisposable
         float? min = null,
         float? max = null
     );
+
+    /// <summary>Write the file. Throws when that fails.</summary>
+    void Save();
 }
 
 internal static class AdventureGuideLog

@@ -45,14 +45,28 @@ internal sealed class BepInExConfigBackend : IGuideConfigBackend
 
         AcceptableValueBase? range = CreateRange<T>(min, max);
         var tag = hidden ? new ConfigurationManagerAttributes { Browsable = false } : null;
-        var entry = _config.Bind(
-            section,
-            key,
-            defaultValue,
-            new ConfigDescription(description, range, tag)
-        );
-        return new BepInExConfigValue<T>(entry);
+        // Bind writes the whole file for every entry while this is on, and
+        // throws when it can't.
+        bool saves = _config.SaveOnConfigSet;
+        _config.SaveOnConfigSet = false;
+        try
+        {
+            return new BepInExConfigValue<T>(
+                _config.Bind(
+                    section,
+                    key,
+                    defaultValue,
+                    new ConfigDescription(description, range, tag)
+                )
+            );
+        }
+        finally
+        {
+            _config.SaveOnConfigSet = saves;
+        }
     }
+
+    public void Save() => _config.Save();
 
     public void Dispose() => _disposed = true;
 

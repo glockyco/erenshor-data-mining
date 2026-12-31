@@ -5,6 +5,23 @@ internal static class ConfigWriteFailure
 {
     private static bool _reported;
 
+    /// <summary>Whether the error only means that the file can't be written.</summary>
+    internal static bool IsExpected(Exception error) =>
+        error is IOException or UnauthorizedAccessException;
+
+    /// <summary>Write to the config file, or report that it can't be written.</summary>
+    internal static void Guard(Action write)
+    {
+        try
+        {
+            write();
+        }
+        catch (Exception error) when (IsExpected(error))
+        {
+            Report(error);
+        }
+    }
+
     internal static void Report(Exception error)
     {
         if (_reported)
@@ -46,7 +63,7 @@ internal sealed class SavedConfigValue<T> : IConfigValue<T>
                 _hasUnsaved = false;
                 _entry.Value = value;
             }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            catch (Exception error) when (ConfigWriteFailure.IsExpected(error))
             {
                 // The loader stops before it tells anyone about the new value.
                 _unsaved = value;

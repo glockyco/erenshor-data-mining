@@ -189,6 +189,8 @@ public sealed class CharacterSlotStateTests
             return new PersistedValue<T>(this, $"{section}.{key}", defaultValue);
         }
 
+        public void Save() { }
+
         public void Dispose() { }
     }
 

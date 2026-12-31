@@ -295,6 +295,92 @@ public sealed class GuideConfigTests
     }
 
     [Fact]
+    public void The_guide_starts_and_binds_a_character_when_nothing_can_be_saved()
+    {
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            using var config = new GuideConfig(
+                new RecordingGuideConfigBackend
+                {
+                    WriteError = new UnauthorizedAccessException("read-only"),
+                }
+            );
+            Assert.Equal(KeyCode.L, config.ToggleKey.Value);
+            Assert.Equal("", config.BindPerCharacter(0, CharacterSlotState.NavQuest).Value);
+            Assert.Equal(1, log.Warnings);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void BepInEx_reads_and_keeps_settings_of_a_file_that_cannot_be_written(bool exists)
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        string path = Path.Combine(folder.FullName, "guide.cfg");
+        // A folder at the path of the file stops every write, too.
+        if (exists)
+        {
+            File.WriteAllText(path, "[General]\nHistoryMaxSize = 250\n");
+            File.SetAttributes(path, FileAttributes.ReadOnly);
+        }
+        else
+            Directory.CreateDirectory(path);
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            var file = new BepInEx.Configuration.ConfigFile(path, saveOnInit: false);
+            Assert.Throws<UnauthorizedAccessException>(() => file.Bind("Other", "Key", 1));
+
+            using var config = new GuideConfig(new BepInExConfigBackend(file));
+            Assert.True(file.SaveOnConfigSet);
+            Assert.Equal(exists ? 250 : 100, config.HistoryMaxSize.Value);
+            var quest = config.BindPerCharacter(0, CharacterSlotState.NavQuest);
+            quest.Value = "FIRST";
+            Assert.Equal("FIRST", quest.Value);
+            Assert.Equal(1, log.Warnings);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+            if (exists)
+                File.SetAttributes(path, FileAttributes.Normal);
+            folder.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public void BepInEx_writes_new_settings_once_the_guide_has_started()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        string path = Path.Combine(folder.FullName, "guide.cfg");
+        try
+        {
+            using var config = new GuideConfig(
+                new BepInExConfigBackend(
+                    new BepInEx.Configuration.ConfigFile(path, saveOnInit: false)
+                )
+            );
+            Assert.Contains("HistoryMaxSize = 100", File.ReadAllText(path));
+            config.BindPerCharacter(0, CharacterSlotState.NavQuest).Value = "FIRST";
+            Assert.Contains("NavQuest_Slot0 = FIRST", File.ReadAllText(path));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
     public void A_failing_patch_never_throws_into_the_game_and_is_reported_once()
     {
         var log = new CountingLogger();
@@ -430,6 +516,12 @@ public sealed class GuideConfigTests
                 new BindingCall(section, key, typeof(T), defaultValue, hidden, min, max, entry)
             );
             return entry;
+        }
+
+        public void Save()
+        {
+            if (WriteError != null)
+                throw WriteError;
         }
 
         public void Dispose() => DisposeCount++;

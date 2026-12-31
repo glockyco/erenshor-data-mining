@@ -311,9 +311,17 @@ public sealed class ImGuiRenderer : IDisposable
             return;
         }
 
-        var directory = Path.GetDirectoryName(IniPath);
-        if (!string.IsNullOrEmpty(directory))
-            Directory.CreateDirectory(directory);
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(IniPath)!);
+        }
+        catch (Exception error) when (ConfigWriteFailure.IsExpected(error))
+        {
+            // Without the folder, window places last until the game closes.
+            ConfigWriteFailure.Report(error);
+            io.NativePtr->IniFilename = null;
+            return;
+        }
 
         var pathBytes = System.Text.Encoding.UTF8.GetBytes(IniPath + "\0");
         _iniPathHandle = GCHandle.Alloc(pathBytes, GCHandleType.Pinned);

@@ -16,11 +16,17 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Newtonsoft.Json" />
+        <!-- Its build target keeps BepInEx.dll out of the output, but tests run it. -->
+        <PackageReference Include="BepInEx.Core" ExcludeAssets="build" />
     </ItemGroup>
 
     <ItemGroup>
         <Compile Include="../../src/Config/LoaderContracts.cs" Link="Config/LoaderContracts.cs" />
         <Compile Include="../../src/Config/GuideConfig.cs" Link="Config/GuideConfig.cs" />
+        <Compile
+            Include="../../src/Adapters/BepInExConfigBackend.cs"
+            Link="Adapters/BepInExConfigBackend.cs"
+        />
         <Compile Include="../../src/Config/SavedConfigValue.cs" Link="Config/SavedConfigValue.cs" />
         <Compile
             Include="../../src/Config/CharacterSlotState.cs"

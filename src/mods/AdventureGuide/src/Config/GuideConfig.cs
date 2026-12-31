@@ -248,6 +248,7 @@ public sealed class GuideConfig : IDisposable
             "Auto-managed by Adventure Guide",
             hidden: true
         );
+        ConfigWriteFailure.Guard(_backend.Save);
     }
 
     /// <summary>Bind a registered hidden entry scoped to a character save slot.</summary>
@@ -265,6 +266,7 @@ public sealed class GuideConfig : IDisposable
             $"Per-character state for slot {slotIndex} (auto-managed)",
             hidden: true
         );
+        ConfigWriteFailure.Guard(_backend.Save);
         _characterEntries.Add(identity, entry);
         return entry;
     }
