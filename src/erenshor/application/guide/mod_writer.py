@@ -96,6 +96,7 @@ def build_mod_guide(
             }
             for route in graph.item_routes
         ],
+        "_planning_table": _planning_table(nodes),
         "_chain_groups": _chain_groups(quests, graph, nodes, db_names),
         "_excluded_quests": _excluded_quests(excluded_quest_db_names, db_names),
         "quests": [
@@ -344,6 +345,20 @@ def _zone_line(line: Node, compiled: CompiledData) -> dict[str, Any]:
         for field in ("destination_zone_key", "destination_display", "landing_x", "landing_y", "landing_z"):
             value.pop(field, None)
     return value
+
+
+def _planning_table(nodes: dict[str, Node]) -> dict[str, Any] | None:
+    """Where the player furnishes rooms and places runes, which no item source has to name."""
+    tables = [node for node in nodes.values() if node.key.startswith("planningtable:")]
+    if not tables:
+        return None
+    (table,) = tables
+    return {
+        "stable_key": table.key,
+        "display_name": table.display_name,
+        "scene": table.scene,
+        **{axis: _required_coordinate(table, axis, getattr(table, axis)) for axis in ("x", "y", "z")},
+    }
 
 
 def _condition_payload(graph: EntityGraph, condition: Condition) -> list[list[dict[str, str | int]]]:

@@ -184,7 +184,11 @@ def test_only_a_dialog_start_is_a_talk_step(quests: dict[str, dict[str, Any]]) -
         assert not silent & talks, quest["stable_key"]
 
 
-def test_claiming_the_reliquary_ends_only_with_the_fiend(quests: dict[str, dict[str, Any]]) -> None:
+def test_claiming_the_reliquary_ends_only_with_the_fiend(
+    guide: dict[str, Any], quests: dict[str, dict[str, Any]]
+) -> None:
+    # The quest names no item of the planning table any more, so the table has a field of its own.
+    assert guide["_planning_table"]["scene"] == "Reliquary"
     (step,) = quests["quest:claimreliquary"]["steps"]
     assert (step["action"], step["target_key"]) == ("kill", "character:reliquary fiend")
     assert step["hint"].startswith("Attack it first.")

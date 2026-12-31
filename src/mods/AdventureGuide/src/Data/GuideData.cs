@@ -43,6 +43,9 @@ public sealed partial class GuideData
     /// <summary>Ways into a zone by using an item, which no zone line shows.</summary>
     public IReadOnlyList<ItemRoute> ItemRoutes { get; private set; } = Array.Empty<ItemRoute>();
 
+    /// <summary>The planning table of the Reliquary, where rooms are furnished and runes placed.</summary>
+    public StepLocation? PlanningTable { get; private set; }
+
     /// <summary>Pre-computed quest chain groups.</summary>
     public IReadOnlyList<ChainGroupEntry> ChainGroups { get; private set; } =
         Array.Empty<ChainGroupEntry>();
@@ -136,6 +139,7 @@ public sealed partial class GuideData
             ?? new Dictionary<string, List<SpawnPoint>>();
         data.ZoneLines = wrapper.ZoneLines ?? new List<ZoneLineEntry>();
         data.ItemRoutes = wrapper.ItemRoutes ?? new List<ItemRoute>();
+        data.PlanningTable = wrapper.PlanningTable;
         data.ChainGroups = wrapper.ChainGroups ?? new List<ChainGroupEntry>();
         data.Conditions = wrapper.Conditions ?? new List<List<List<GateAtom>>>();
         data.GateItems = wrapper.GateItems ?? new Dictionary<string, GateItem>();
@@ -595,6 +599,9 @@ internal sealed partial class GuideWrapper
 
     [JsonProperty("_item_routes")]
     public List<ItemRoute>? ItemRoutes { get; set; }
+
+    [JsonProperty("_planning_table")]
+    public StepLocation? PlanningTable { get; set; }
 
     [JsonProperty("_chain_groups")]
     public List<ChainGroupEntry>? ChainGroups { get; set; }

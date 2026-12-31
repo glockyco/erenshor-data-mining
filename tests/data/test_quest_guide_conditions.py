@@ -206,7 +206,8 @@ def test_public_sources_and_shared_places_are_serialized_once(
         assert entry.get("chance") == source.probability_min
         assert entry.get("chance_max") == source.probability_max
         assert entry.get("quantity") == source.quantity_min
-        assert conditions(entry) == source.conditions
+        # The guide itself adds the worn item that brings a creature into any zone.
+        assert tuple(atom for atom in conditions(entry) if atom.gate_key != "zone_wide_spawn") == source.conditions
         if key in graph.source_ranks:
             tier, depth = graph.source_ranks[key]
             assert entry["rank"] == {"tier": tier, "depth": depth}
