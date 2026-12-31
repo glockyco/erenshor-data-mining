@@ -44,6 +44,8 @@ In a Git worktree, run the bootstrap again. A worktree that builds needs its own
 
 ## Working on it
 
+[ROADMAP.md](ROADMAP.md) lists what to do next.
+
 Run everything through `erenshor`, not through `pnpm`, `wrangler`, or `dotnet` directly. `erenshor --help` lists the command groups.
 
 `erenshor test ci` runs what CI runs. `uv run pytest` alone does not, and the map tests use a fixture database whose schema differs from the real one.
@@ -63,7 +65,7 @@ Nix owns the pnpm version. Keep its toolchain on the patched 10.x line rather th
 - Ask before publishing to the wiki, the map, or the sheets. Do a dry run first.
 - Keep the map's companion interfaces working: `/map` on both hosts with the `layers` and `sel` parameters, and WebSocket ports 18584 and 18585. The clean database is a build input, not a public download.
 - Fix every failing check you come across, including ones that failed before your change.
-- Keep the unfinished work of an OpenSpec change on a `wip/<change>` branch until it is ready to publish, so `main` stays deployable. The change's proposal, design and tasks stay on `main`. Work on the branch in its own worktree, because other work continues in the main checkout.
+- Keep unfinished work on a `wip/<topic>` branch in its own worktree until it is ready to publish, so `main` stays deployable.
 - Bring a finished `wip/` branch into `main` by rebasing it onto `main` and fast-forwarding `main`, so history stays linear.
 
 ## Troubleshooting

@@ -1,6 +1,6 @@
 # Connected article review
 
-Historical review baseline. See the [active roadmap](roadmap.md) for published scope and the next checks.
+Historical review baseline. See the [active roadmap](../../ROADMAP.md) for published scope and the next checks.
 
 Build 27322019, wiki-dev only. Run the scripts below from the repository root in the project environment. Keep private snapshots and browser images outside Git.
 
