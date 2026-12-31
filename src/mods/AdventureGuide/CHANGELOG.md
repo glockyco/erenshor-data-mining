@@ -8,8 +8,11 @@
 - Fix the guide getting stuck in quests, such as Completing the Ritual.
 - Fix the level, rewards or name of many quests.
 - Fix bodies with a quest item not being marked.
+- Fix the arrow leading to a 1,000,000 gold fossil for a small chance.
+- Fix the step you picked with [NAV] changing after an update.
 - Add the torch colors for Bellwain Isle.
 - Add where to find the notes that start a quest.
+- Add which enemies or chests can drop an item that has no fixed place.
 - Add the mold, fuel and ingredients for items you have to craft.
 - Show which quests can't be completed in the current version of the game.
 - Remove the Auction House as a source for items.
