@@ -4,8 +4,8 @@ namespace AdventureGuide.State;
 
 /// <summary>
 /// The items that a corpse or chest can hold for the player's quests: those of
-/// every quest in the journal, and those for another round of a repeatable
-/// quest that the player navigates or tracks.
+/// every quest in the journal, and those of an unfinished quest that the
+/// player navigates or tracks. Some quests never enter the journal.
 /// </summary>
 internal sealed class LootNeeds
 {
@@ -43,7 +43,7 @@ internal sealed class LootNeeds
         _used.Clear();
         foreach (var quest in data.All)
         {
-            if (!state.IsActionable(quest) && !(IsFollowed(quest) && state.CanRepeat(quest)))
+            if (!state.IsActionable(quest) && (state.IsFinished(quest) || !IsFollowed(quest)))
                 continue;
             int index =
                 quest.Steps == null ? -1 : StepProgress.GetCurrentStepIndex(quest, state, data);

@@ -77,6 +77,21 @@ public sealed class LootNeedsTests
     }
 
     [Fact]
+    public void The_first_round_of_a_followed_quest_needs_its_items()
+    {
+        // Such a quest has no start, so it is in the journal only where it ends.
+        var data = TestData.Build(Hunt(repeatable: true));
+        var state = new QuestStateTracker(data, new GameSnapshot());
+        state.OnSceneChanged("Hidden");
+        var needs = new LootNeeds();
+        needs.Fill(data, state);
+        Assert.Equal(0, needs.Count);
+        needs.Follow("MEAT", []);
+        needs.Fill(data, state);
+        Assert.Equal((0, 4), needs.ProgressOf("Wolf Meat"));
+    }
+
+    [Fact]
     public void A_quest_that_is_over_needs_nothing()
     {
         var (needs, data, state) = Completed(repeatable: false);
