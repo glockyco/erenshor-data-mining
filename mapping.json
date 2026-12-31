@@ -367,10 +367,14 @@
       "encounter_tier": "elite"
     },
     "character:ancient canine": {
-      "wiki_page_name": "Ancient Canine",
+      "wiki_page_name": null,
       "display_name": "Ancient Canine",
       "image_name": "Ancient Canine",
-      "reason": "Boss spawned by AstraListener after killing all Wild Ancestral Dogs in AzynthiClear"
+      "mapping_type": "exclude",
+      "reason": "Never spawns. AstraListener creates it once all five Wild Ancestral Dogs in AzynthiClear are dead, but only while its field Astra is empty, and the scene sets that field to the prefab. In game on 2026-12-31, all five dogs were dead and the timer had run out, and nothing appeared.",
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "never_met": true
     },
     "character:annabelle swisher": {
       "wiki_page_name": null,
