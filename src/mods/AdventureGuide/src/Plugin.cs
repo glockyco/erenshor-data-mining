@@ -123,6 +123,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 _lootScanner
             );
             _state.FurnishingsChanged += OnFurnishingsChanged;
+            _state.InventoryChanged += OnInventoryChanged;
             _state.KeyringChanged += OnKeyringChanged;
             _state.PrimitiveStateChanged += OnPrimitiveStateChanged;
             _state.TreasureHuntChanged += OnTreasureHuntChanged;
@@ -179,7 +180,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             QuestFinishPatch.Loot = _lootScanner;
             QuestFinishPatch.TrackerPins = _trackerState;
             InventoryPatch.Tracker = _state;
-            InventoryPatch.Nav = _nav;
             InventoryPatch.Loot = _lootScanner;
             SpawnPatch.Registry = _entities;
             SpawnPatch.Timers = _timers;
@@ -322,6 +322,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         if (_state != null)
         {
             _state.FurnishingsChanged -= OnFurnishingsChanged;
+            _state.InventoryChanged -= OnInventoryChanged;
             _state.KeyringChanged -= OnKeyringChanged;
             _state.PrimitiveStateChanged -= OnPrimitiveStateChanged;
             _state.TreasureHuntChanged -= OnTreasureHuntChanged;
@@ -458,6 +459,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private void OnFurnishingsChanged() => _nav?.OnFurnishingsChanged(_state?.CurrentZone ?? "");
 
+    private void OnInventoryChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
+
     private void OnKeyringChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
 
     private void OnPrimitiveStateChanged()
@@ -559,7 +562,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         QuestFinishPatch.Loot = null;
         QuestFinishPatch.TrackerPins = null;
         InventoryPatch.Tracker = null;
-        InventoryPatch.Nav = null;
         InventoryPatch.Loot = null;
         SpawnPatch.Registry = null;
         SpawnPatch.Timers = null;
