@@ -2,17 +2,17 @@
 
 ## Unreleased
 
-- Repeatable quests work again after the first time.
-- The arrow follows living enemies and leads to the nearest place.
-- The arrow no longer leads to places where a creature never appears.
-- The guide no longer gets stuck halfway through a quest.
-- Quests that can't be completed in this version of the game say so.
-- Locked targets show what you need first, such as a key or another quest.
-- Many quests have the right level, rewards and name.
-- She Sees You and Bellwain Isle show how to finish them, torch colors included.
-- Notes that start a quest show where to find them.
-- The best way to get an item comes first, and the Auction House is gone.
-- Crafted items name their mold, fuel and other ingredients.
+- Fix repeatable quests staying completed after the first time.
+- Fix the arrow staying at the spawn point when an enemy walks away.
+- Fix the arrow leading to spawn points where nothing spawns.
+- Fix the guide getting stuck in quests, such as Completing the Ritual.
+- Fix the level, rewards or name of many quests.
+- Fix bodies with a quest item not being marked.
+- Add the torch colors for Bellwain Isle.
+- Add where to find the notes that start a quest.
+- Add the mold, fuel and ingredients for items you have to craft.
+- Show which quests can't be completed in the current version of the game.
+- Remove the Auction House as a source for items.
 
 ## 2026.1231.1
 
