@@ -82,11 +82,9 @@ public sealed class PlacementRouteTests
         Assert.Equal(new[] { "A", "B" }, placement.Value.Route!.Path);
 
         var step = Step();
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A"
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A");
         Assert.True(result.CanNavigate, result.Message);
         Assert.Same(spawn, result.SelectedSpawn);
         Assert.Same(data.ZoneLines[1], result.EntryLine);
@@ -185,12 +183,9 @@ public sealed class PlacementRouteTests
         };
         var (data, gates, graph) = Build(wrapper);
         var step = Step();
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A",
-            data.ZoneLines[2]
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A", data.ZoneLines[2]);
         Assert.True(result.CanNavigate, result.Message);
         Assert.Same(data.ZoneLines[0], result.EntryLine);
         Assert.Empty(result.Chain);
@@ -218,11 +213,9 @@ public sealed class PlacementRouteTests
             Name = "Available",
         };
         step.Sources = [new() { Type = "drop", SourceKey = "target" }, source];
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A"
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A");
         Assert.True(result.CanNavigate, result.Message);
         Assert.Same(source, Assert.Single(result.Step.Sources!));
         Assert.Same(available, result.SelectedSpawn);
@@ -235,11 +228,9 @@ public sealed class PlacementRouteTests
         var (data, gates, graph) = Build(Wrapper([Line("A", "T")], spawn));
         var step = Step("item");
         step.Sources = [new() { Type = "drop", SourceKey = "target" }];
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A"
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A");
         Assert.True(result.CanNavigate, result.Message);
         Assert.Same(spawn, result.SelectedSpawn);
         Assert.Same(data.ZoneLines[0], result.EntryLine);
@@ -274,11 +265,9 @@ public sealed class PlacementRouteTests
         var (data, gates, graph) = Build(wrapper);
         var step = Step();
         step.TargetKey = "original";
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A"
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A");
         Assert.True(result.CanNavigate, result.Message);
         Assert.Same(nearStep, result.Step);
     }
@@ -309,11 +298,9 @@ public sealed class PlacementRouteTests
             localSource,
         ];
 
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A"
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A");
 
         Assert.True(result.CanNavigate, result.Message);
         Assert.Equal(new[] { restrictedSource, localSource }, result.Step.Sources);
@@ -539,11 +526,9 @@ public sealed class PlacementRouteTests
         };
         var (data, gates, graph) = Build(wrapper);
         var step = Step();
-        var result = new RequirementResolver(data, gates, graph, quest => quest.Steps![0]).Resolve(
-            Quest(step),
-            step,
-            "A"
-        );
+        var result = new RequirementResolver(data, gates, graph, (quest, _) =>
+            quest.Steps![0]
+        ).Resolve(Quest(step), step, "A");
         Assert.True(result.CanNavigate, result.Message);
         Assert.Equal("item:key", result.Step.TargetKey);
         Assert.Same(source, Assert.Single(result.Step.Sources!));

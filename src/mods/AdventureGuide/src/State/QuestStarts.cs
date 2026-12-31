@@ -25,10 +25,23 @@ internal static class QuestStarts
 
     /// <summary>
     /// Whether the talk that starts the quest works right now: the start is
-    /// open, and the giver greets the player's class.
+    /// open, and the giver greets the player's class and hasn't left for good.
     /// </summary>
-    internal static bool IsOffered(QuestEntry quest, QuestStep step, QuestStateTracker state) =>
-        !IsClosed(quest, step, state.Gates) && !IsForOtherClass(step, state);
+    internal static bool IsOffered(
+        QuestEntry quest,
+        QuestStep step,
+        QuestStateTracker state,
+        GuideData data
+    ) =>
+        !IsClosed(quest, step, state.Gates)
+        && !IsForOtherClass(step, state)
+        && (
+            step.TargetType != "character"
+            || step.TargetKey == null
+            || !data.CharacterSpawns.TryGetValue(step.TargetKey, out var spawns)
+            || spawns.Count == 0
+            || spawns.Exists(spawn => state.Gates.CanBecomeAvailable(spawn.Condition))
+        );
 
     internal static bool IsForOtherClass(QuestStep step, QuestStateTracker state) =>
         step.Classes is { Count: > 0 } classes

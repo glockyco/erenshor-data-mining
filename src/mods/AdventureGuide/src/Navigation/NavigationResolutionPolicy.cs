@@ -74,7 +74,10 @@ public static class NavigationResolutionPolicy
             result.SelectedSpawn,
             result.EntryLine,
             result.AvailableSpawns
-        );
+        )
+        {
+            Manual = result.Manual,
+        };
 
     public static IReadOnlyList<RequirementLink> CaptureAdvisories(RequirementResolution? result)
     {
@@ -129,6 +132,7 @@ public static class NavigationResolutionPolicy
             )
             {
                 Activation = result.Activation,
+                Manual = result.Manual,
             };
     }
 

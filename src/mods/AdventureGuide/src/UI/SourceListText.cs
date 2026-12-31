@@ -88,7 +88,7 @@ internal static class SourceListText
     public static string? Detail(ItemSource source)
     {
         string? text = null;
-        if (source.Price is int price)
+        if (source.Price is int price && price > 0)
             Add($"Costs {price.ToString("N0", CultureInfo.InvariantCulture)} gold.");
         if (source.Fuel is { Count: > 0 } fuel)
             Add($"Needs fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}.");

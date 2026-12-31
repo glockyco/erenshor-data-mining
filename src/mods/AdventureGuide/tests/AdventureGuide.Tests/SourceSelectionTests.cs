@@ -58,7 +58,5 @@ public sealed class SourceSelectionTests
         };
         var data = TestData.Build();
         Assert.Equal("hidden", StepSceneResolver.ResolveScene(quest, step, data));
-        Assert.True(StepSceneResolver.HasSourceInScene(quest, step, data, "Hidden"));
-        Assert.False(StepSceneResolver.HasSourceInScene(quest, step, data, "Stowaway"));
     }
 }

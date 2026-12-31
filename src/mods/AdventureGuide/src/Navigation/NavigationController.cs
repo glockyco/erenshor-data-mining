@@ -352,8 +352,14 @@ public sealed class NavigationController
         return ResolveAndNavigate(step, quest, currentScene);
     }
 
-    private QuestStep? CurrentRequirementStep(QuestEntry quest) =>
-        StepProgress.GetRequirementStep(quest, _state, _data, _requirements.BuildAcquisitionStep);
+    private QuestStep? CurrentRequirementStep(QuestEntry quest, string? variant) =>
+        StepProgress.GetRequirementStep(
+            quest,
+            _state,
+            _data,
+            _requirements.BuildAcquisitionStep,
+            variant
+        );
 
     /// <summary>
     /// Follow the live hunt for a step that lists treasure chests. Ordinary
@@ -582,7 +588,11 @@ public sealed class NavigationController
                     result.SelectedSpawn,
                     result.EntryLine,
                     result.AvailableSpawns
-                );
+                )
+                {
+                    Activation = result.Activation,
+                    Manual = result.Manual,
+                };
             }
             if (_navigationOverride is { } navigationOverride)
                 result = NavigationResolutionPolicy.PreserveAdvisories(

@@ -68,7 +68,10 @@ public sealed class SourceNavigationSelectionTests
         );
         var gates = new GateConditions(data, facts ?? new GateTestFacts());
         var graph = new ZoneGraph(data, gates);
-        return (new RequirementResolver(data, gates, graph, q => q.Steps?.FirstOrDefault()), graph);
+        return (
+            new RequirementResolver(data, gates, graph, (q, _) => q.Steps?.FirstOrDefault()),
+            graph
+        );
     }
 
     [Fact]

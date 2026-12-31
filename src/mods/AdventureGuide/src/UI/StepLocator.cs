@@ -19,6 +19,9 @@ internal static class StepLocator
         Vector3 player
     )
     {
+        // Reading works from the bags, wherever the player is.
+        if (StepProgress.IsHeldNote(step, state))
+            return StepDistance.Unknown;
         string here = state.CurrentZone;
         if (step.Location is { } location)
             return IsHere(location.Scene, here)

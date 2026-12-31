@@ -26,6 +26,27 @@
 - Give the colors of the twelve torches on Bellwain Isle.
 - Call the quest Picnic Lunch by its name.
 - Stop calling six quests repeatable that you can do only once, such as Passage off the Island.
+- Guide you through repeatable quests again after you finish them once, and count them as a source for the items they pay.
+- Lead to the nearest place when you can hand in a quest in several, and to the zone with the fewest zone changes when an item comes from several.
+- Lead to an item's best source instead of always to a quest that pays it.
+- Move on to the next open step when you finish a step you picked with [NAV] early.
+- Count items you wear, as the game does, and say that you are wearing them.
+- Notice at once when you store your bags at the bank, use up an item or put one up for sale.
+- Follow living enemies with the arrow instead of pointing at their spawn point.
+- Wait for the right time of day when a fish only bites by day or by night, instead of leading to a stronger enemy.
+- Say when you have everything to craft an item, which mold to use and which fuel works.
+- Say which feed each recipe of Malaroth Food makes, and lead to the one you need.
+- Lead through the Azynthian Riftstone to the dark side of Azynthi's Garden.
+- Say how to leave planes that have no way out, with a Mooring Coin, a Box of Portals or an Arcanist.
+- Find the longer way to a zone when the short one only opens with the quest you are on, such as Vitheo's Rest for A Dying Wish.
+- Put characters who aren't hostile last among the sources, and say that killing them lowers your standing.
+- Show what a vendor asks for an item, how often a rare enemy appears, and which items you get back.
+- Skip a greeting that does nothing for your class.
+- Mark only the enemy a quest needs when another one has the same name.
+- Stop promising that the restored gods and other summoned characters come back when you re-enter the zone.
+- Mark quests as completed that the game completes without a message, such as Meet Shivering Step.
+- Continue at the right step after an update of the guide changed a quest's steps.
+- Keep working when your settings can't be saved, such as with a read-only folder.
 
 ## 2026.1231.0
 

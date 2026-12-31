@@ -77,7 +77,7 @@ public static class StepProgress
                 && !(
                     i == 0
                     && IsAcquisitionStep(quest, steps[i])
-                    && (begun || !QuestStarts.IsOffered(quest, steps[i], state))
+                    && (begun || !QuestStarts.IsOffered(quest, steps[i], state, data))
                 )
             )
                 return i;
@@ -137,7 +137,7 @@ public static class StepProgress
             bool acquisition = IsAcquisitionStep(quest, steps[i]);
             if (acquisition && begun || IsStepComplete(quest, steps[i], state, data))
                 return true;
-            allClosed &= acquisition && !QuestStarts.IsOffered(quest, steps[i], state);
+            allClosed &= acquisition && !QuestStarts.IsOffered(quest, steps[i], state, data);
         }
         return allClosed;
     }
@@ -203,8 +203,11 @@ public static class StepProgress
         for (int i = start; i < end; i++)
         {
             var step = steps[i];
+            // A note in the bags is nearer than any place.
+            if (IsHeldNote(step, state))
+                return i;
             if (
-                IsAcquisitionStep(quest, step) && !QuestStarts.IsOffered(quest, step, state)
+                IsAcquisitionStep(quest, step) && !QuestStarts.IsOffered(quest, step, state, data)
                 || QuestStarts.IsEndingClosed(quest, step, state.Gates)
             )
                 continue;
@@ -217,6 +220,10 @@ public static class StepProgress
         return best < 0 ? end - 1 : best;
     }
 
+    /// <summary>Whether the step only has to read an item that the player holds.</summary>
+    internal static bool IsHeldNote(QuestStep step, QuestStateTracker state) =>
+        step.Action == "read" && step.TargetKey != null && state.CountItem(step.TargetKey) > 0;
+
     private static int RouteCost(QuestStep step, QuestStateTracker state, GuideData data)
     {
         if (step.TargetKey == null)
@@ -228,6 +235,9 @@ public static class StepProgress
                 foreach (var spawn in spawns)
                     if (state.Gates.IsSpawnAvailable(spawn))
                         best = Math.Min(best, state.RouteCost(spawn.Scene));
+                    // Someone who appears later still beats someone who never does.
+                    else if (state.Gates.CanBecomeAvailable(spawn.Condition))
+                        best = Math.Min(best, int.MaxValue - 1);
             return best;
         }
         if (step.TargetType == "zone")
@@ -470,6 +480,7 @@ public static class StepProgress
                 next = data.GetByStableKey(step.TargetKey);
             else if (
                 (step.Action is "collect" or "obtain" or "read")
+                && !IsHeldNote(step, state)
                 && ItemSourcePolicy.FirstRewardWay(
                     ItemSourcePolicy.SourcesFor(quest, step),
                     state,
@@ -511,7 +522,10 @@ public static class StepProgress
         {
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
-                    if (IsAcquisitionStep(quest, step) && QuestStarts.IsOffered(quest, step, state))
+                    if (
+                        IsAcquisitionStep(quest, step)
+                        && QuestStarts.IsOffered(quest, step, state, data)
+                    )
                         return step;
             if (QuestStarts.AnyOpen(quest, state.Gates) && buildStart(quest) is { } start)
                 return start;

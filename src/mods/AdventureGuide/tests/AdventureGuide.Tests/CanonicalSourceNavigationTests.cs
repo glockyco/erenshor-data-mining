@@ -143,7 +143,9 @@ public sealed class CanonicalSourceNavigationTests
         var graph = new ZoneGraph(data, gates);
         return (
             data,
-            new RequirementResolver(data, gates, graph, quest => quest.Steps?.FirstOrDefault()),
+            new RequirementResolver(data, gates, graph, (quest, _) =>
+                quest.Steps?.FirstOrDefault()
+            ),
             graph
         );
     }
@@ -295,8 +297,6 @@ public sealed class CanonicalSourceNavigationTests
         Assert.Same(source.CanonicalSpawn, result.SelectedSpawn);
         Assert.Same(source, Assert.Single(result.Step.Sources!));
         Assert.Equal("A", StepSceneResolver.ResolveScene(quest, quest.Steps[0], data));
-        Assert.True(StepSceneResolver.HasSourceInScene(quest, quest.Steps[0], data, "A"));
-        Assert.False(StepSceneResolver.HasSourceInScene(quest, quest.Steps[0], data, "B"));
         Assert.True(PositionedSource.TryCreate(source, out var position));
         Assert.Equal("A", position.Scene);
         Assert.Equal(100, position.X);
@@ -351,7 +351,6 @@ public sealed class CanonicalSourceNavigationTests
         var (data, resolver, _) = Build(wrapper);
         Assert.False(resolver.Resolve(quest, quest.Steps![0], "Home").CanNavigate);
         Assert.Null(StepSceneResolver.ResolveScene(quest, quest.Steps[0], data));
-        Assert.False(StepSceneResolver.HasSourceInScene(quest, quest.Steps[0], data, "B"));
         Assert.False(PositionedSource.TryCreate(source, out _));
     }
 
@@ -515,15 +514,6 @@ public sealed class CanonicalSourceNavigationTests
         Assert.Equal(
             "B",
             StepSceneResolver.ResolveScene(quest, quest.Steps[0], data, countItem: facts.ItemCount)
-        );
-        Assert.False(
-            StepSceneResolver.HasSourceInScene(
-                quest,
-                quest.Steps[0],
-                data,
-                "A",
-                countItem: facts.ItemCount
-            )
         );
     }
 

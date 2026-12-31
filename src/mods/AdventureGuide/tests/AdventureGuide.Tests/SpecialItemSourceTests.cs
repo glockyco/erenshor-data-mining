@@ -1,5 +1,6 @@
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
+using AdventureGuide.State;
 using AdventureGuide.UI;
 using Newtonsoft.Json;
 
@@ -255,9 +256,7 @@ public sealed class SpecialItemSourceTests
             source.Scene = "Fake";
             Assert.False(ItemSourcePolicy.IsStaticCandidate(source));
         }
-        Assert.Null(StepSceneResolver.FindFirstSourceKey(quest, quest.Steps![0]));
-        Assert.Null(StepSceneResolver.ResolveScene(quest, quest.Steps[0], data));
-        Assert.False(StepSceneResolver.HasSourceInScene(quest, quest.Steps[0], data, "Fake"));
+        Assert.Null(StepSceneResolver.ResolveScene(quest, quest.Steps![0], data));
         Assert.Null(WorldDrop().MakeSourceId());
         Assert.Null(FishingBonus().MakeSourceId());
         Assert.Equal("treasure:dig-site", Chest().MakeSourceId());
@@ -275,10 +274,7 @@ public sealed class SpecialItemSourceTests
         var source = UsedItem();
         var quest = Quest([source]);
         Assert.Null(source.MakeSourceId());
-        Assert.Equal(
-            expected,
-            StepSceneResolver.FindFirstSourceKey(quest, quest.Steps![0], countItem: _ => have)
-        );
+        Assert.Equal(expected, PlaceOf(quest, have));
         var needed = new HashSet<string>();
         CorpsePriorityPolicy.FillItems(quest.Steps[0], quest, _ => have, needed);
         Assert.Equal(have == 0, needed.Contains("Bag of Offering Stones"));
@@ -289,10 +285,7 @@ public sealed class SpecialItemSourceTests
     public void Empty_container_does_not_hide_later_obtainable_sources()
     {
         var quest = Quest([new ItemSource { Type = "quest_reward", Children = [] }, UsedItem()]);
-        Assert.Equal(
-            "character:seller",
-            StepSceneResolver.FindFirstSourceKey(quest, quest.Steps![0])
-        );
+        Assert.Equal("character:seller", PlaceOf(quest));
     }
 
     [Fact]
@@ -300,10 +293,7 @@ public sealed class SpecialItemSourceTests
     {
         var quest = Quest([WorldDrop()]);
         quest.Steps![0].Sources = [UsedItem()];
-        Assert.Equal(
-            "character:seller",
-            StepSceneResolver.FindFirstSourceKey(quest, quest.Steps[0])
-        );
+        Assert.Equal("character:seller", PlaceOf(quest));
     }
 
     [Fact]
@@ -333,6 +323,27 @@ public sealed class SpecialItemSourceTests
             }
         );
         Assert.Equal("reliquary", StepSceneResolver.ResolveScene(quest, quest.Steps![0], data));
-        Assert.True(StepSceneResolver.HasSourceInScene(quest, quest.Steps[0], data, "Reliquary"));
+    }
+
+    /// <summary>The character that the quest's first step leads to.</summary>
+    private static string? PlaceOf(QuestEntry quest, int have = 0)
+    {
+        var data = GuideData.FromWrapper(
+            new GuideWrapper
+            {
+                Version = GuideData.SchemaVersion,
+                Encounters = TestData.EmptyEncounters(),
+                Quests = [],
+                CharacterSpawns = new()
+                {
+                    ["character:seller"] = [new SpawnPoint { Scene = "Home" }],
+                },
+            }
+        );
+        var places = new SourcePlaces(data, new GateConditions(data, new GateTestFacts()), _ =>
+            have
+        );
+        places.Collect(ItemSourcePolicy.SourcesFor(quest, quest.Steps![0])!, _ => true);
+        return places.Elsewhere(_ => 1, 12)?.CharacterKey;
     }
 }

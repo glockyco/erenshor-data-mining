@@ -1,0 +1,348 @@
+using System.Reflection;
+using AdventureGuide.Data;
+using AdventureGuide.Navigation;
+using AdventureGuide.State;
+
+namespace AdventureGuide.Tests;
+
+/// <summary>
+/// A player who does only what the guide says. Each move asks the mod's own
+/// rules for the next step and place, does it as the game would, and stops
+/// when the guide has nothing to say, repeats itself or leads nowhere.
+/// </summary>
+internal sealed class QuestWalk
+{
+    private const int MaxMoves = 400;
+    private readonly GuideData _data;
+    private readonly ZoneGraph _graph;
+    private readonly RequirementResolver _resolver;
+    private readonly SourcePlaces _places;
+    private readonly ILookup<string, ItemSource> _rewards;
+    private readonly Dictionary<ItemSource, string> _rewardItems;
+
+    public GameSnapshot Game { get; } = new() { PlayerLevel = 35, PlayerClass = "Druid" };
+    public QuestStateTracker State { get; }
+    public List<string> Moves { get; } = [];
+
+    public QuestWalk(GuideData data, Dictionary<ItemSource, string> rewardItems)
+    {
+        _data = data;
+        _rewardItems = rewardItems;
+        _rewards = rewardItems.Keys.ToLookup(source => source.QuestKey!);
+        GameData.PlanningUI = new PlanningTableUI();
+        State = new QuestStateTracker(data, Game);
+        State.OnSceneChanged("Azure");
+        _graph = new ZoneGraph(data, State.Gates);
+        State.RouteCost = scene => _graph.RouteCost(State.CurrentZone, scene);
+        _places = new SourcePlaces(data, State.Gates, State.CountItemDelegate);
+        RequirementResolver? resolver = null;
+        _resolver = resolver = new RequirementResolver(
+            data,
+            State.Gates,
+            _graph,
+            (quest, variant) =>
+                StepProgress.GetRequirementStep(
+                    quest,
+                    State,
+                    data,
+                    resolver!.BuildAcquisitionStep,
+                    variant
+                ),
+            _ => true
+        );
+    }
+
+    /// <summary>Every quest reward in the guide with the item it stands for.</summary>
+    public static Dictionary<ItemSource, string> RewardItems(GuideData data)
+    {
+        var rewards = new Dictionary<ItemSource, string>(ReferenceEqualityComparer.Instance);
+        foreach (var quest in data.All)
+        {
+            foreach (var item in quest.RequiredItems ?? [])
+                Read(item.Sources, item.ItemStableKey);
+            foreach (var step in quest.Steps ?? [])
+                if (step.TargetKey != null)
+                    Read(step.Sources, step.TargetKey);
+        }
+        foreach (var (key, item) in data.GateItems)
+            Read(item.Sources, key);
+        return rewards;
+
+        void Read(List<ItemSource>? sources, string key)
+        {
+            foreach (var source in sources ?? [])
+            {
+                if (source is { Type: "quest_reward", QuestKey: not null })
+                    rewards[source] = key;
+                Read(
+                    source.Children,
+                    source.Type == "ingredient" ? source.ItemStableKey ?? key
+                        : source.Type == "item_use" ? source.SourceKey ?? key
+                        : key
+                );
+            }
+        }
+    }
+
+    /// <summary>Follow the guide until the quest is handed in. Returns what went wrong, or null.</summary>
+    public string? Finish(QuestEntry quest)
+    {
+        _finished.Clear();
+        // Another quest can have finished this one on the way.
+        if (State.IsFinished(quest))
+            return null;
+        for (int move = 0; move < MaxMoves; move++)
+        {
+            if (_finished.Contains(quest.DBName))
+                return null;
+            var active = StepProgress.GetActiveStep(quest, State, _data);
+            if (active.Step == null)
+                return "has no next step";
+            var plan = _resolver.Resolve(active.Quest, active.Step, State.CurrentZone);
+            if (plan.Manual is { } manual)
+            {
+                Moves.Add(manual.Text);
+                if (DoManually(plan, manual) is { } trouble)
+                    return $"stops at \"{manual.Text}\": {trouble}";
+                continue;
+            }
+            if (!plan.CanNavigate)
+            {
+                if (_graph.HasExit(State.CurrentZone) || State.CurrentZone == "Azure")
+                    return $"stops at \"{plan.Step.Description}\": {plan.Message} [{string.Join(" > ", plan.Chain.Select(link => link.Label))}] in {State.CurrentZone}";
+                // The guide names the ways out of a zone without an exit.
+                MoveTo("Azure");
+                continue;
+            }
+            string? problem = Do(plan);
+            Moves.Add($"{plan.Quest.DBName} {plan.Step.Order} {plan.Step.Description}");
+            if (problem != null)
+                return $"stops at \"{plan.Step.Description}\": {problem}";
+        }
+        return "never ends: " + string.Join(" / ", Moves.TakeLast(4));
+    }
+
+    private readonly HashSet<string> _finished = new(StringComparer.OrdinalIgnoreCase);
+
+    private string? DoManually(RequirementResolution plan, ManualAction manual)
+    {
+        if (manual.Source == null)
+        {
+            if (plan.Step.Action == "read")
+                return Perform(plan.Quest, plan.Step);
+            Game.Equipped[manual.ItemKey] = Game.Inventory[manual.ItemKey];
+            Give(manual.ItemKey, -Game.Inventory[manual.ItemKey]);
+            return null;
+        }
+        if (manual.Source.Type == "crafting")
+            foreach (var input in manual.Source.Children!)
+                Give(input.ItemStableKey!, -(int)(input.Quantity ?? 1));
+        Give(manual.ItemKey, 1);
+        return null;
+    }
+
+    private string? Do(RequirementResolution plan)
+    {
+        var step = plan.Step;
+        var quest = plan.Quest;
+        if (step.TargetType == "item")
+            return Obtain(quest, step, plan);
+        if (step.Location != null)
+        {
+            MoveTo(step.Location.Scene);
+            return Furnish(plan);
+        }
+        string? scene = PlaceOf(step, plan);
+        if (scene == null)
+            return "no place";
+        MoveTo(scene);
+        return Perform(quest, step);
+    }
+
+    private string? PlaceOf(QuestStep step, RequirementResolution plan)
+    {
+        if (plan.SelectedScene != null)
+            return plan.SelectedScene;
+        if (step.TargetKey == null)
+            return null;
+        if (step.TargetType == "zone")
+            return _data
+                .ZoneLookup.FirstOrDefault(zone => zone.Value.StableKey == step.TargetKey)
+                .Key;
+        return _data.CharacterSpawns.TryGetValue(step.TargetKey, out var spawns)
+            ? spawns
+                .Where(State.Gates.IsSpawnAvailable)
+                .MinBy(spawn => State.RouteCost(spawn.Scene))
+                ?.Scene
+            : null;
+    }
+
+    private string? Obtain(QuestEntry quest, QuestStep step, RequirementResolution plan)
+    {
+        var sources = ItemSourcePolicy.SourcesFor(quest, step);
+        if (sources == null)
+            return "no sources";
+        _places.Collect(sources, spawn =>
+            State.Gates.IsSpawnAvailable(spawn) && plan.AvailableSpawns?.Contains(spawn) != false
+        );
+        if (_places.Count == 0)
+            _places.CollectZones(sources);
+        int hour = State.Gates.Facts.Hour;
+        _places.SelectHere(State.CurrentZone, hour);
+        if (_places.Here.Count == 0)
+        {
+            var place = _places.Elsewhere(State.RouteCost, hour);
+            if (place != null)
+                MoveTo(place.Scene);
+            // World drops have no place. The guide lists them instead.
+            else if (!sources.Exists(HasRandomSource))
+                return "no place";
+        }
+        if (step.Action == "acquire")
+        {
+            // A start that the steps don't list: a character or a zone.
+            Start(quest);
+            return null;
+        }
+        if (step.TargetKey == null)
+            return "no item";
+        int before = State.CountItem(step.TargetKey);
+        int needed = Math.Max(step.Quantity ?? 1, before + 1);
+        Give(step.TargetKey, needed - before);
+        return null;
+    }
+
+    private static bool HasRandomSource(ItemSource source) =>
+        ItemSourcePolicy.IsRandomSource(source) || source.Children?.Exists(HasRandomSource) == true;
+
+    /// <summary>Put the item that the plan asks for into the planning table.</summary>
+    private string? Furnish(RequirementResolution plan)
+    {
+        var atom = plan
+            .Chain.LastOrDefault(link =>
+                link.Atom?.Kind is GateAtomKind.PlanningSlotItem or GateAtomKind.RoomFurnished
+            )
+            ?.Atom;
+        if (atom?.Slot == null)
+            return Perform(plan.Quest, plan.Step);
+        var icon = (ItemIcon)
+            typeof(PlanningTableUI)
+                .GetField(atom.Slot, BindingFlags.Public | BindingFlags.Instance)!
+                .GetValue(GameData.PlanningUI)!;
+        icon.MyItem = new Item { name = atom.Ref["item:".Length..] };
+        State.Update();
+        Refresh();
+        return null;
+    }
+
+    /// <summary>Talk, hand in, kill or enter, and let the game react.</summary>
+    private string? Perform(QuestEntry quest, QuestStep step)
+    {
+        var steps = quest.Steps!;
+        var last = steps[^1];
+        bool ends =
+            !quest.CannotComplete
+            && (step.Order == last.Order || last.OrGroup != null && step.OrGroup == last.OrGroup);
+        bool starts =
+            step.Order == steps[0].Order
+            || step.OrGroup != null && step.OrGroup == steps[0].OrGroup;
+        // One step can do both, such as entering a zone that ends the quest.
+        if (ends)
+        {
+            Complete(quest);
+            return null;
+        }
+        if (!starts || Game.Active.Contains(quest.DBName) || Game.Completed.Contains(quest.DBName))
+            return "the step is done, but the guide can't tell";
+        Start(quest);
+        return null;
+    }
+
+    public void Accept(QuestEntry quest) => Start(quest);
+
+    private void Start(QuestEntry quest)
+    {
+        // GameData.AssignQuest ignores quests the player has or had.
+        if (Game.Completed.Contains(quest.DBName) || !Game.Active.Add(quest.DBName))
+            return;
+        State.OnQuestAssigned(quest.DBName);
+        Refresh();
+    }
+
+    private void Complete(QuestEntry quest)
+    {
+        var sets = TakeItems(quest);
+        Game.Active.Remove(quest.DBName);
+        Game.Completed.Add(quest.DBName);
+        _finished.Add(quest.DBName);
+        State.OnQuestCompleted(quest.DBName);
+        foreach (var reward in _rewards[quest.StableKey])
+            if (reward.VariantKey == null || sets?.Contains(reward.VariantKey) != false)
+                Give(_rewardItems[reward], 1);
+        if (quest.StableKey == "quest:claimreliquary")
+            Game.AccountClaimed = true;
+        State.Update();
+        Refresh();
+        if (quest.Rewards?.NextQuestStableKey is { } next)
+            if (_data.GetByStableKey(next) is { } nextQuest)
+                Start(nextQuest);
+        foreach (string name in quest.Rewards?.AlsoCompletes ?? [])
+        foreach (var other in _data.All)
+            if (
+                (other.DisplayName == name || other.DBName == name)
+                && !Game.Completed.Contains(other.DBName)
+            )
+                Complete(other);
+    }
+
+    /// <summary>
+    /// Hand in the items. When the player holds several sets, one can be part
+    /// of another, and the player picks the one that pays what is needed. The
+    /// walk counts each of them. Returns the sets, or null without items.
+    /// </summary>
+    private HashSet<string?>? TakeItems(QuestEntry quest)
+    {
+        if (quest.RequiredItems is not { Count: > 0 })
+            return null;
+        var sets = quest
+            .RequiredItems.GroupBy(item => item.VariantKey)
+            .Where(set => set.All(item => State.CountItem(item.ItemStableKey) >= item.Quantity))
+            .ToList();
+        bool givesBack = quest.Steps!.Exists(step => step.GivesBack);
+        foreach (
+            var item in givesBack
+                ? []
+                : sets.SelectMany(set => set).DistinctBy(item => item.ItemStableKey)
+        )
+        {
+            int left = item.Quantity;
+            foreach (var slots in new[] { Game.Inventory, Game.Equipped })
+            {
+                int taken = Math.Min(left, slots.GetValueOrDefault(item.ItemStableKey));
+                if (taken == 0)
+                    continue;
+                slots[item.ItemStableKey] -= taken;
+                left -= taken;
+            }
+        }
+        State.OnInventoryChanged();
+        return [.. sets.Select(set => set.Key)];
+    }
+
+    private void Give(string item, int count)
+    {
+        Game.Inventory[item] = Game.Inventory.GetValueOrDefault(item) + count;
+        State.OnInventoryChanged();
+        Refresh();
+    }
+
+    private void MoveTo(string scene)
+    {
+        if (string.Equals(scene, State.CurrentZone, StringComparison.OrdinalIgnoreCase))
+            return;
+        State.OnSceneChanged(scene);
+        Refresh();
+    }
+
+    private void Refresh() => _graph.Rebuild();
+}

@@ -310,4 +310,27 @@ public sealed class QuestProgressTests
         // Another game session must compute the same number.
         Assert.Equal(415047110, saved);
     }
+
+    [Theory]
+    [InlineData("item:gen - malaroth feed", "Malaroth Food")]
+    [InlineData("item:gen - malaroth feed bad", "Malaroth Food Bad")]
+    public void A_needed_feed_leads_to_the_recipe_that_makes_it(string feed, string recipe)
+    {
+        var step = new QuestStep
+        {
+            Action = "obtain",
+            TargetType = "item",
+            TargetKey = feed,
+            Sources = Guide.GateItems[feed].Sources!.FindAll(way => way.Type == "quest_reward"),
+        };
+        var (next, quest) = StepProgress.ResolveActiveStep(
+            step,
+            Quest("quest:bearmeat"),
+            State(),
+            Guide
+        );
+        Assert.Equal("quest:malarothfeedmade", quest.StableKey);
+        Assert.Equal(recipe, next.RequirementVariant);
+        Assert.Equal(Guide.GateItems[feed].Name, next.Makes!.ItemName);
+    }
 }

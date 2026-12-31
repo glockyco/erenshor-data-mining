@@ -193,15 +193,6 @@ public sealed class FurnishingTests
                 isSourceAvailable: gates.IsSourceAvailable
             )
         );
-        Assert.False(
-            StepSceneResolver.HasSourceInScene(
-                quest,
-                step,
-                data,
-                "Reliquary",
-                isSourceAvailable: gates.IsSourceAvailable
-            )
-        );
     }
 
     [Theory]

@@ -308,4 +308,45 @@ public sealed class NavigationResolutionPolicyTests
             entryLine,
             availableSpawns
         );
+
+    [Theory]
+    [InlineData("PlaneOfBrax", false, "No route reaches this requirement.", "Mooring Coin")]
+    [InlineData("Detention", false, "No route reaches this requirement.", "released from prison")]
+    [InlineData("Azure", true, "No route reaches this requirement.", "No route")]
+    [InlineData("PlaneOfBrax", false, "Wear the Pin.", "Wear the Pin.")]
+    public void A_zone_without_an_exit_names_the_way_out(
+        string scene,
+        bool hasExit,
+        string message,
+        string expected
+    )
+    {
+        var step = new QuestStep { Order = 1 };
+        var blocked = new RequirementResolution(new(), step, false, message, [], []);
+        var explained = NavigationResolutionPolicy.ExplainDeadEnd(blocked, scene, hasExit);
+        Assert.Contains(expected, explained.Message);
+        Assert.False(explained.CanNavigate);
+    }
+
+    [Fact]
+    public void The_planes_have_no_exit_and_an_item_leads_to_the_dark_garden()
+    {
+        var guide = GuideData.Load(Config.NullModLogger.Instance);
+        var graph = new ZoneGraph(guide, new GateConditions(guide, new GateTestFacts()));
+        foreach (string plane in new[] { "PlaneOfBrax", "PlaneOfFernalla", "PlaneOfVitheo" })
+            Assert.False(graph.HasExit(plane));
+        Assert.True(graph.HasExit("Azure"));
+
+        var route = Assert.Single(guide.ItemRoutes, route => route.Scene == "AzynthiClear");
+        Assert.Equal(
+            route,
+            graph.FindItemRoute("AzynthiClear", guide.ZoneLookup["Azynthi"].StableKey)
+        );
+        // Without the stone the way is known but closed.
+        Assert.Equal(ZoneGraph.LockedCost + 1, graph.RouteCost("AzynthiClear", "Azynthi"));
+        var facts = new GateTestFacts();
+        facts.Inventory[route.Item] = 1;
+        graph = new ZoneGraph(guide, new GateConditions(guide, facts));
+        Assert.Equal(1, graph.RouteCost("AzynthiClear", "Azynthi"));
+    }
 }
