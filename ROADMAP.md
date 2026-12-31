@@ -6,11 +6,12 @@ What the mods, the wiki, the map and the sheets still need, with the most useful
 
 The branch `guide-audit-mod` fixes wrong quest facts, places where nothing spawns and quests that get stuck. It passed its check in the game. Two steps are missing:
 
-- Finish the second review, and test the final files with both loaders.
+- Check the fixes of the second review in the game, and test the final files with both loaders.
 - Release it after approval, and publish the wiki, the map and the sheets from the same data. Then close issues #298 and #309 if they are solved.
 
 ## 2. Correct what is wrong today
 
+- For Planar Stone Shards, the Adventure Guide can lead to a fossil that costs 1,000,000 gold and has shards 5% of the time. Putting expensive purchases last sent the arena quests into long detours, so it needs a better rule.
 - *Lost Faith (Quest)* says that a Stardust takes only one Lost Faith until it respawns. The game doesn't enforce that.
 - The Ancient Canine never spawns. Delete its wiki page and publish the sheets, which still list it.
 - Run a Unity export with the code from `guide-audit-mod`. It corrects the Golden Spirit's chance to 0.01% and exports `CanSpawn`, which replaces seven rules in `mapping.json`.
