@@ -6,7 +6,8 @@ using UnityEngine;
 
 public class SpawnPointTriggerListener : IAssetScanListener<SpawnPointTrigger>
 {
-    private const float AltSpawnChance = 0.0001f;
+    // In percent. SpawnPointTrigger rolls Random.Range(0, 10000) and spawns Alt on 0.
+    private const float AltSpawnChance = 0.01f;
 
     private readonly SQLiteConnection _db;
     private readonly CharacterStableKeyResolver _characterKeyResolver;

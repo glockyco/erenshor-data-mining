@@ -42,11 +42,10 @@ Every zone page except Bellwain Island is a walk, a guide or a short page of its
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
 - A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 41 pages have one, *Prison* is a short page of its own kind, and *Reliquary Hall* is a guide to the player's own hall. Weak pictures without a better one so far: Gort in Hidden Hills, Vevillo on Stowaway's Step, Ragewhip in Rottenfoot, the ring of stones in The Blight, the volcano in Rockshade Hold and the Spiritist in Old Krakengard. The Bonepits and Lost Cellar need better covers. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
-- Leave very rare spawns out of the level range at the top of a zone page. *Shivering Step* says 5 to 25 because a Golden Spirit replaces a Shiverman once in 10,000 spawns. Leave out summoned helpers too, because *Jaws of Sivakaya* says 4 to 40 on account of the Ward of Siraethe. `build_zone_overview_rows` in `zones.py` ignores the chance.
 - Delete the page *Ancient Canine* and deploy the sheets. `mapping.json` leaves this boss out, because it never spawns.
 - Check where the SimPlayer quotes on the zone pages come from. The pages say "in guild chat", but some lines are shouts or small talk, such as those in `GenericLines` and `ZoneComments`.
-- Correct `AltSpawnChance` in `SpawnPointTriggerListener.cs` before the next export. It is in percent, so 1 in 10,000 is 0.01, not 0.0001.
 - Leave Bellwain Island alone.
+- Publish the generated zone modules, which now leave rare spawns and called helpers out of the level ranges.
 - Settle these facts on the way: six pages disagree with the game about being a dungeon.
 
 ## 4. Enemies, characters and items

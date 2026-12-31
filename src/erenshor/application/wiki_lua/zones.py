@@ -81,6 +81,8 @@ def build_zone_overview_rows(
             continue
         if spawn["tier"] not in {"enemy", "elite", "boss"} or not spawn["damageable"] or spawn["friendly"]:
             continue
+        if spawn["incidental"]:
+            continue
         character = str(spawn["character"])
         if spawn["scales"]:
             scaling[zone].add(character)

@@ -13,6 +13,7 @@ def test_counts_identities_at_possible_levels_only() -> None:
             "levelMod": mod,
             "group": False,
             "scales": False,
+            "incidental": False,
             **changes,
         }
 
@@ -26,6 +27,7 @@ def test_counts_identities_at_possible_levels_only() -> None:
         spawn("object", damageable=False),
         spawn("scaling", scales=True),
         spawn("scaling"),
+        spawn("rare", incidental=True),
     ]
     assert coverage(rows) == {"hill": dict.fromkeys(baseline, 2)}
     high = coverage([spawn("wolf", 20)])["hill"]
