@@ -33,15 +33,15 @@
     const community = [
         {
             icon: line.vault,
-            href: 'https://erenshorvault.app/',
-            title: 'Erenshor Vault',
-            desc: 'Community tools, guides & the mod registry.'
+            href: 'https://thunderstore.io/c/erenshor/',
+            title: 'Thunderstore',
+            desc: 'Erenshor mods for BepInEx.'
         },
         {
             icon: line.lunaris,
             href: 'https://github.com/MizukiBelhi/Lunaris',
             title: 'Lunaris Mod Loader',
-            desc: 'Install & update mods while the game runs.'
+            desc: 'A mod loader made for Erenshor.'
         },
         {
             icon: line.guide,

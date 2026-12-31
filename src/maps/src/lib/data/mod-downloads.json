@@ -1,0 +1,58 @@
+{
+    "interactive-map-companion": {
+        "version": "2026.1231.0",
+        "released": "2026-12-31",
+        "bepinex": {
+            "file": "InteractiveMapCompanion-2026.1231.0-BepInEx.zip",
+            "sha256": "cdab89cdc7489ffc84601395b6d2327736d2ef3bf3f35441e6c91b865802559e",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/interactive-map-companion-v2026.1231.0/InteractiveMapCompanion-2026.1231.0-BepInEx.zip"
+        },
+        "lunaris": {
+            "file": "InteractiveMapCompanion.dll",
+            "sha256": "c1c33c6ce0847127fa800ed44690c5b2348a0f9f5a78e45e0f4439d6b46fb588",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/interactive-map-companion-v2026.1231.0/InteractiveMapCompanion.dll"
+        }
+    },
+    "justice-for-f7": {
+        "version": "2026.1231.0",
+        "released": "2026-12-31",
+        "bepinex": {
+            "file": "JusticeForF7-2026.1231.0-BepInEx.zip",
+            "sha256": "402e1458d067194968d540a6621c29f28d2dbcb3a63b4d23b34de1aaaa749346",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/justice-for-f7-v2026.1231.0/JusticeForF7-2026.1231.0-BepInEx.zip"
+        },
+        "lunaris": {
+            "file": "JusticeForF7.dll",
+            "sha256": "dcf4adb38539731ace873a55e4bac28d8e36fdd955549b9dc2fce8fcb3021dc6",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/justice-for-f7-v2026.1231.0/JusticeForF7.dll"
+        }
+    },
+    "sprint": {
+        "version": "2026.1231.0",
+        "released": "2026-12-31",
+        "bepinex": {
+            "file": "Sprint-2026.1231.0-BepInEx.zip",
+            "sha256": "41c8f9c34bd38b3c22f4a208c7982967d31488237a56a36d3a709b9131f1d733",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/sprint-v2026.1231.0/Sprint-2026.1231.0-BepInEx.zip"
+        },
+        "lunaris": {
+            "file": "Sprint.dll",
+            "sha256": "8bd47172d53213efe81ff8d97d1f85547dbdc399ce223543449ba9a129ab1e57",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/sprint-v2026.1231.0/Sprint.dll"
+        }
+    },
+    "adventure-guide": {
+        "version": "2026.1231.0",
+        "released": "2026-12-31",
+        "bepinex": {
+            "file": "AdventureGuide-2026.1231.0-BepInEx.zip",
+            "sha256": "f56728bbf1a51e8ed678a903b0f47089eee013c43405c1507b55854dfd3ea80e",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/adventure-guide-v2026.1231.0/AdventureGuide-2026.1231.0-BepInEx.zip"
+        },
+        "lunaris": {
+            "file": "AdventureGuide.dll",
+            "sha256": "0e1776c7ace03c069de21c154a82ceb77525b84e09107bdb2760a89231b458f7",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/adventure-guide-v2026.1231.0/AdventureGuide.dll"
+        }
+    }
+}

@@ -102,7 +102,6 @@
         { label: 'Erenshor Discord', href: 'https://discord.gg/erenshor' },
         { label: 'Official Website', href: 'https://erenshor.com/' },
         { label: 'Official Wiki', href: 'https://erenshor.wiki.gg/' },
-        { label: 'Erenshor Vault', href: 'https://erenshorvault.app/' },
         { label: 'Lunaris Mod Loader', href: 'https://github.com/MizukiBelhi/Lunaris' },
         {
             label: 'Steam Guide',

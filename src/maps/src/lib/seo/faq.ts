@@ -69,17 +69,17 @@ export const FAQ_ITEMS: FaqItem[] = [
         question: 'What mods are available for Erenshor?',
         category: 'tools',
         answer: [
-            'There are two main places to get Erenshor mods. ',
+            'You find Erenshor mods on ',
+            { text: 'Discord', href: 'https://discord.gg/erenshor' },
+            ' and on ',
             { text: 'Thunderstore', href: 'https://thunderstore.io/c/erenshor/' },
-            ' is the established, legacy ecosystem for BepInEx mods. ',
-            { text: 'Erenshor Vault', href: 'https://erenshorvault.app/' },
-            ' and ',
+            ', which has mods for the BepInEx mod loader. ',
             { text: 'Lunaris', href: 'https://github.com/MizukiBelhi/Lunaris' },
-            ' are a mod hosting site and mod loader built by the Erenshor community to offer a more seamless modding experience. The ',
+            ' is a mod loader made for Erenshor. The Erenshor Vault, a mod site for Lunaris, is closing. The ',
             { text: 'Adventure Guide', href: '/adventure-guide' },
             ' mod for quest walkthroughs and GPS routing, and the ',
             { text: 'Interactive Map Companion', href: '/mod' },
-            ' mod for live tracking on the world map are available on both platforms.'
+            ' mod for live tracking on the world map are available for both loaders.'
         ]
     },
     {

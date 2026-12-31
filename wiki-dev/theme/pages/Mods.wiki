@@ -29,7 +29,7 @@ Turn your mods off before you report a bug in the game itself.
 == Where to find mods ==
 Most new mods are on [https://discord.gg/erenshor Discord], where each one has a thread with its download in '''#mod-showcase'''. If the download is on GitHub, take the file from '''Releases''', not from the green Code button. You can post ideas for new mods in '''#mod-requests'''.
 
-The list under '''Available''' in the Lunaris window comes from the [https://erenshorvault.app Erenshor Vault], which closes on 30 December 2026.
+The list under '''Available''' in the Lunaris window comes from the Erenshor Vault, a mod site that was due to close on 30 December 2026. It can go offline at any time and has no new versions anymore, so don't rely on the list. If a thread on Discord only links to the Vault, ask there for another download.
 == Other ways to install mods ==
 Most mods run with Lunaris, including many that were made for BepInEx, an older mod loader. Lunaris has not been updated since November 2026, but it runs with version 0.8 of the game.
 

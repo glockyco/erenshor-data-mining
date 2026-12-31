@@ -1,6 +1,9 @@
 <script lang="ts">
     import Seo from '#lib/components/Seo.svelte';
     import { breadcrumbJsonLd } from '#lib/seo/jsonld.ts';
+    import downloads from '#lib/data/mod-downloads.json';
+
+    const release = downloads['adventure-guide'];
 </script>
 
 <Seo
@@ -53,12 +56,10 @@
             href="https://thunderstore.io/c/erenshor/p/WoW_Much/AdventureGuide/"
             class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-slate-600 text-slate-200 hover:border-slate-500 hover:text-white font-semibold rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
         >
-            Thunderstore (BepInEx)
+            Thunderstore
         </a>
     </div>
-    <p class="mt-3 text-sm text-slate-500">
-        Step-by-step Lunaris setup and in-game installation below.
-    </p>
+    <p class="mt-3 text-sm text-slate-400">Version {release.version}</p>
 </div>
 
 <div class="max-w-4xl mx-auto space-y-16">
@@ -136,53 +137,66 @@
     <section id="install" class="scroll-mt-24 bg-slate-800 rounded-xl p-8 border border-slate-700">
         <h3 class="text-2xl font-bold text-white mb-6">Install Adventure Guide</h3>
 
-        <p class="text-slate-300 text-sm mb-6">
-            Lunaris manages Adventure Guide installation and updates while the game runs.
-        </p>
-
         <div class="space-y-6">
             <div>
-                <h4 class="text-lg font-semibold text-white mb-2">Install with Lunaris</h4>
+                <h4 class="text-lg font-semibold text-white mb-2">With r2modman</h4>
                 <ol class="list-decimal list-inside text-slate-300 text-sm space-y-3">
                     <li>
-                        Extract <code
-                            class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200"
-                        >
-                            winhttp.dll
-                        </code>
-                        from the
+                        Install
                         <a
-                            href="https://github.com/MizukiBelhi/Lunaris/releases/latest"
+                            href="https://thunderstore.io/c/erenshor/p/ebkr/r2modman/"
                             class="text-purple-400 hover:text-purple-300 underline"
                         >
-                            latest Lunaris release
-                        </a>
-                        next to
-                        <code class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200">
-                            Erenshor.exe
-                        </code>.
+                            r2modman
+                        </a>, a mod manager that also installs BepInEx for you.
                     </li>
-                    <li>Launch the game.</li>
-                    <li>Open Lunaris from the icon on the main menu.</li>
                     <li>
-                        Find <strong class="text-white">Adventure Guide</strong> in Lunaris, then
-                        select <strong class="text-white">Install</strong>.
+                        Select Erenshor and a profile. Under
+                        <strong class="text-white">Online</strong>, find
+                        <strong class="text-white">AdventureGuide</strong> and choose
+                        <strong class="text-white">Download</strong>.
+                    </li>
+                    <li>
+                        Start the game with <strong class="text-white">Start modded</strong>.
                     </li>
                 </ol>
             </div>
 
             <div>
-                <h4 class="text-lg font-semibold text-white mb-2">Thunderstore (BepInEx)</h4>
+                <h4 class="text-lg font-semibold text-white mb-2">With Lunaris</h4>
                 <p class="text-slate-300 text-sm">
-                    Use the Thunderstore package if you run BepInEx.
+                    If you already use Lunaris, download
                     <a
-                        href="https://thunderstore.io/c/erenshor/p/WoW_Much/AdventureGuide/"
+                        href="/mods/{release.lunaris.file}"
+                        download
                         class="text-purple-400 hover:text-purple-300 underline"
                     >
-                        View on Thunderstore
-                    </a>.
+                        {release.lunaris.file}
+                    </a>
+                    and put it into the folder
+                    <code class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200">
+                        plugins
+                    </code>
+                    next to
+                    <code class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200">
+                        Erenshor.exe
+                    </code>.
+                    <a href="/mod#lunaris" class="text-purple-400 hover:text-purple-300 underline">
+                        All steps for Lunaris
+                    </a>
                 </p>
             </div>
+
+            <p class="text-slate-300 text-sm">
+                You can also download the
+                <a
+                    href="/mods/{release.bepinex.file}"
+                    download
+                    class="text-purple-400 hover:text-purple-300 underline"
+                >
+                    ZIP file for BepInEx
+                </a> and install it yourself.
+            </p>
         </div>
 
         <div class="mt-8 pt-6 border-t border-slate-700">
