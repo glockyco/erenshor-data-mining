@@ -548,6 +548,7 @@ public sealed class TrackerWindow
                 _nav,
                 _state.CurrentZone,
                 row.StepLine,
+                row.Details.Count > 0 ? row.Details[0] : row.StepLine,
                 row.Travels,
                 row.Distance != null
             );

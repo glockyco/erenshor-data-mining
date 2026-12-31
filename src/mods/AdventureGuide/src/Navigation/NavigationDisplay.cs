@@ -34,12 +34,20 @@ internal static class NavigationDisplay
         NavigationController nav,
         string currentScene,
         string stepLine,
+        string step,
         bool travels,
         bool showsDistance
     )
     {
         var requirements = nav.Requirements;
         string? next = nav.NextActionLabel;
+        // Without a target there is nowhere to travel to. The message says why,
+        // such as an item that only drops at random.
+        if (travels && nav.Target == null && !string.IsNullOrEmpty(requirements?.Message))
+        {
+            travels = false;
+            stepLine = step;
+        }
         if (travels || next == null)
             Controls.Text(stepLine, Theme.TextPrimary);
         if (next != null)
