@@ -1,6 +1,9 @@
+extern alias vectors;
+
 using AdventureGuide.Config;
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
+using AdventureGuide.Rendering;
 using AdventureGuide.State;
 using ImGuiNET;
 
@@ -27,8 +30,7 @@ public sealed class QuestDetailPanel
     // Pre-cache closed trees too, so opening a tree does not allocate.
     private readonly Dictionary<QuestEntry, QuestDisplayCache> _questDisplay = new();
     private readonly HashSet<string> _visited = new();
-    private readonly List<string> _acquisitionLines = new();
-    private readonly List<string> _completionLines = new();
+    private readonly List<(string Label, string Value)> _headerLines = new();
     private readonly List<(string Text, bool Secondary)> _rewardLines = new();
     private readonly List<(Prerequisite Prerequisite, string Label)> _prerequisites = new();
     private readonly Dictionary<QuestStep, ZoneLineAlternativeLabels> _zoneLineLabels = new();
@@ -94,57 +96,31 @@ public sealed class QuestDetailPanel
 
     private void DrawHeader(QuestEntry quest)
     {
-        // Track/Untrack button inline before quest name
-        if (_tracker.Enabled)
-        {
-            bool tracked = _tracker.IsTracked(quest.DBName);
-            bool completed = _state.IsCompleted(quest);
-            if (!completed || tracked)
-            {
-                if (tracked)
-                    ImGui.PushStyleColor(ImGuiCol.Button, Theme.Accent);
-                if (ImGui.SmallButton(tracked ? "[Untrack]" : "[Track]"))
-                {
-                    if (tracked)
-                        _tracker.Untrack(quest.DBName);
-                    else
-                        _tracker.Track(quest.DBName);
-                }
-                if (tracked)
-                    ImGui.PopStyleColor();
-                ImGui.SameLine();
-            }
-        }
-
-        // Quest name in header color
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Header);
-        Theme.TextWrapped(quest.DisplayName);
-        ImGui.PopStyleColor();
+        ImGui.PushFont(OutlinedFontAtlas.Heading);
+        Controls.Text(quest.DisplayName, Theme.Gold);
+        ImGui.PopFont();
 
         if (quest.CannotComplete)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
-            Theme.TextWrapped(CannotCompleteText);
-            ImGui.PopStyleColor();
-        }
+            DrawWarning(CannotCompleteText);
 
-        // Level + zone on one line (replaces separate "Zone:" line)
         DrawLevelZoneLine(quest);
-
-        // All acquisition sources (not just dialog)
-        foreach (var line in _acquisitionLines)
+        foreach (var line in _headerLines)
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            ImGui.TextUnformatted(line);
-            ImGui.PopStyleColor();
+            Controls.Text(line.Label, Theme.TextSecondary);
+            ImGui.SameLine(0f, ImGui.GetFontSize() * 0.3f);
+            Theme.TextWrapped(line.Value);
         }
 
-        // Turn-in location
-        foreach (var line in _completionLines)
+        bool tracked = _tracker.IsTracked(quest.DBName);
+        if (_tracker.Enabled && (tracked || !_state.IsCompleted(quest)))
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            ImGui.TextUnformatted(line);
-            ImGui.PopStyleColor();
+            if (ImGui.SmallButton(tracked ? "Remove from tracker" : "Add to tracker"))
+            {
+                if (tracked)
+                    _tracker.Untrack(quest.DBName);
+                else
+                    _tracker.Track(quest.DBName);
+            }
         }
 
         // Description
@@ -159,6 +135,12 @@ public sealed class QuestDetailPanel
         ImGui.Spacing();
     }
 
+    private static void DrawWarning(string text)
+    {
+        Controls.Symbol(StatusSymbol.Warning);
+        Controls.Text(text, Theme.Warning);
+    }
+
     private void DrawLevelZoneLine(QuestEntry quest)
     {
         if (_levelZoneLine == null)
@@ -170,7 +152,7 @@ public sealed class QuestDetailPanel
         // Show step levels without treating alternative completions as mandatory.
         if (ImGui.IsItemHovered() && quest.Steps is { Count: > 0 })
         {
-            ImGui.BeginTooltip();
+            Controls.BeginTooltip();
             ImGui.TextUnformatted("Quest level: easiest complete path");
             ImGui.Separator();
             int? questLvl = quest.LevelEstimate?.Recommended;
@@ -185,7 +167,7 @@ public sealed class QuestDetailPanel
                 ImGui.TextUnformatted($"  {step.Order}. {step.Description}  {lvlStr}{marker}");
                 ImGui.PopStyleColor();
             }
-            ImGui.EndTooltip();
+            Controls.EndTooltip();
         }
 
         ImGui.PopStyleColor();
@@ -205,7 +187,8 @@ public sealed class QuestDetailPanel
             return;
         }
 
-        if (!ImGui.CollapsingHeader("Objectives", ImGuiTreeNodeFlags.DefaultOpen))
+        ImGui.Spacing();
+        if (!Controls.Section("Objectives", true))
             return;
 
         _visited.Clear();
@@ -229,6 +212,9 @@ public sealed class QuestDetailPanel
 
         int currentStepIndex = _questDisplay[quest].CurrentStepIndex;
         string? prevOrGroup = null;
+        bool navColumn = false;
+        foreach (var step in quest.Steps)
+            navColumn |= IsNavigationEnabled && step.TargetKey != null;
 
         for (int i = 0; i < quest.Steps.Count; i++)
         {
@@ -244,9 +230,7 @@ public sealed class QuestDetailPanel
                 )
             )
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-                ImGui.TextUnformatted("  -- OR --");
-                ImGui.PopStyleColor();
+                Controls.Text("or", Theme.TextSecondary);
             }
 
             // The nearest of several alternatives is current. Those listed
@@ -269,7 +253,7 @@ public sealed class QuestDetailPanel
             else
                 state = StepState.Future;
 
-            DrawStep(step, state, quest, visited);
+            DrawStep(step, state, quest, visited, navColumn);
 
             prevOrGroup = step.OrGroup;
         }
@@ -288,61 +272,63 @@ public sealed class QuestDetailPanel
         QuestStep step,
         StepState state,
         QuestEntry quest,
-        HashSet<string> visited
+        HashSet<string> visited,
+        bool navColumn
     )
     {
         ImGui.PushID(step.Order);
-        uint color = state switch
-        {
-            StepState.Completed => Theme.QuestCompleted,
-            StepState.Current => Theme.QuestActive,
-            _ => Theme.TextPrimary,
-        };
         var display = _questDisplay[quest].Steps[step];
 
-        // Collect steps: show have/need count and override color
-        // when items are in hand, regardless of step pointer position.
+        // Items in hand or a finished quest complete a step, whichever step is current.
+        if (StepCountPolicy.ShowsInventoryCount(step) && display.HasRequiredQuantity)
+            state = StepState.Completed;
         if (
-            (step.Action is "collect" or "obtain")
+            step.Action == "complete_quest"
             && step.TargetKey != null
-            && step.Quantity.HasValue
+            && _data.GetByStableKey(step.TargetKey) is { } target
+            && _state.IsCompleted(target)
         )
-        {
-            if (display.HasRequiredQuantity)
-                color = Theme.QuestCompleted;
-        }
+            state = StepState.Completed;
 
-        // Complete-quest steps: override color when target quest is done.
-        if (step.Action == "complete_quest" && step.TargetKey != null)
-        {
-            var target = _data.GetByStableKey(step.TargetKey);
-            if (target != null && _state.IsCompleted(target))
-                color = Theme.QuestCompleted;
-        }
-
-        // Step suffix (zone and level) is cached with the have/need count.
-
-        // [NAV] button first (fixed width), then step text
-        DrawNavButton(step, quest);
-
-        ImGui.PushStyleColor(ImGuiCol.Text, color);
-        Theme.TextWrapped(display.Text);
-        ImGui.PopStyleColor();
-        if (display.Notes.Count > 0)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            foreach (var note in display.Notes)
-                Theme.TextWrapped(note);
-            ImGui.PopStyleColor();
-        }
-
+        if (navColumn)
+            DrawNavButton(step, quest, state == StepState.Completed);
+        Controls.Symbol(
+            state switch
+            {
+                StepState.Completed => StatusSymbol.Done,
+                StepState.Current => StatusSymbol.Current,
+                _ => StatusSymbol.Open,
+            }
+        );
+        ImGui.BeginGroup();
+        Controls.Text(
+            display.Text,
+            state switch
+            {
+                StepState.Completed => Theme.Success,
+                StepState.Current => Theme.Gold,
+                _ => Theme.TextPrimary,
+            }
+        );
+        if (display.Place != null)
+            DrawPlace(display.Place);
+        foreach (var note in display.Notes)
+            Controls.Text(note, Theme.TextSecondary);
         if (NavigationDisplay.IsOrigin(_nav, quest, step))
             NavigationDisplay.DrawRequirements(_nav, _state.CurrentZone);
         else if (!_state.IsFinished(quest))
             DrawGateRequirements(display.Requirements);
+        ImGui.EndGroup();
 
+        // Sources and tips stand below the step's text.
+        float indent =
+            Controls.SymbolWidth
+            + (navColumn ? Controls.NavWidth + ImGui.GetStyle().ItemSpacing.X : 0f)
+            - ImGui.GetStyle().IndentSpacing;
+        ImGui.Indent(indent);
         // Drop/vendor sources and tips for collect steps
         DrawStepSources(step, quest, visited);
+        ImGui.Unindent(indent);
 
         // Sub-quest tree for complete_quest steps: show the target
         // quest's steps inline so the player sees what they need to do.
@@ -360,63 +346,51 @@ public sealed class QuestDetailPanel
 
     private bool IsNavigationEnabled => _config.ShowArrow.Value || _config.ShowGroundPath.Value;
 
-    private void DrawNavButton(QuestStep step, QuestEntry quest)
+    /// <summary>Where a step happens: behind its text if there is room, or else below it.</summary>
+    private static void DrawPlace(string place)
     {
-        if (!IsNavigationEnabled)
-            return;
-        if (step.TargetKey == null)
-            return;
+        float gap = ImGui.GetFontSize() * 0.6f;
+        var text = ImGui.GetItemRectMax();
+        float end =
+            ImGui.GetWindowPos().X
+            + ImGui.GetWindowContentRegionMax().X
+            - CimguiNative.CalcTextSize(place).X;
+        bool oneLine = ImGui.GetItemRectSize().Y < ImGui.GetFontSize() * 1.5f;
+        if (oneLine && text.X + gap <= end)
+            ImGui.SameLine(0f, gap);
+        Controls.Text(place, Theme.TextSecondary);
+    }
 
+    /// <summary>
+    /// The switch in front of a step. A finished step or one without a target
+    /// leaves the column empty, so that the texts stay in line.
+    /// </summary>
+    private void DrawNavButton(QuestStep step, QuestEntry quest, bool completed)
+    {
         // Character targets need spawn data; item targets need at least one
         // available source with spawn data or a scene.
         var display = _questDisplay[quest].Steps[step];
-        bool navigable = display.Navigable;
         bool isActive = _nav.IsNavigating(quest.DBName, step.Order);
-
-        if (!navigable && !isActive)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.4f);
-            ImGui.SmallButton(display.NavLabel);
-            ImGui.PopStyleVar();
-            ImGui.PopStyleColor();
-
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            {
-                ImGui.BeginTooltip();
-                ImGui.TextUnformatted("No known source");
-                ImGui.EndTooltip();
-            }
-
-            ImGui.SameLine();
-            return;
-        }
-
-        if (isActive)
-            ImGui.PushStyleColor(ImGuiCol.Button, Theme.QuestActive);
-
-        if (ImGui.SmallButton(display.NavLabel))
+        if (!isActive && (step.TargetKey == null || (completed && !display.Navigable)))
+            ImGui.Dummy(
+                new vectors::System.Numerics.Vector2(Controls.NavWidth, ImGui.GetFontSize())
+            );
+        else if (
+            Controls.NavButton(
+                "##nav",
+                isActive,
+                isActive || display.Navigable,
+                isActive ? Controls.NavOnTooltip
+                    : display.Navigable ? display.NavTooltip
+                    : Controls.NavOffTooltip
+            )
+        )
         {
             if (isActive)
                 _nav.Clear();
             else
                 _nav.NavigateTo(step, quest, _state.CurrentZone);
         }
-
-        if (isActive)
-            ImGui.PopStyleColor();
-
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.BeginTooltip();
-            if (isActive)
-                ImGui.TextUnformatted("Click to stop navigating");
-            else
-                ImGui.TextUnformatted($"Navigate to {step.TargetName ?? step.Description}");
-            ImGui.EndTooltip();
-        }
-
-        // Keep cursor on same line so the step text follows the button
         ImGui.SameLine();
     }
 
@@ -500,10 +474,7 @@ public sealed class QuestDetailPanel
                 var row = labels.Row(i, destination, distance);
                 if (!isAccessible)
                 {
-                    // Locked zone line: dimmed text
-                    ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.3f);
-                    ImGui.TextUnformatted(row.Text);
-                    ImGui.PopStyleVar();
+                    Controls.Text(row.Text, Theme.TextDisabled);
 
                     if (!_zoneRequirements.TryGetValue(line, out var requirements))
                     {
@@ -517,7 +488,7 @@ public sealed class QuestDetailPanel
                 else
                 {
                     if (isActive)
-                        ImGui.PushStyleColor(ImGuiCol.Text, Theme.QuestActive);
+                        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Gold);
 
                     if (ImGui.Selectable(row.Selectable))
                         _nav.PinZoneLine(line);
@@ -526,11 +497,7 @@ public sealed class QuestDetailPanel
                         ImGui.PopStyleColor();
 
                     if (ImGui.IsItemHovered())
-                    {
-                        ImGui.BeginTooltip();
-                        ImGui.TextUnformatted(row.Tooltip);
-                        ImGui.EndTooltip();
-                    }
+                        Controls.Tooltip(row.Tooltip);
                 }
             }
             ImGui.TreePop();
@@ -569,13 +536,16 @@ public sealed class QuestDetailPanel
         )
         {
             bool activeChoice = chosen || (_nav.ChosenSourceChoice == null && selected);
-            if (activeChoice)
-                ImGui.PushStyleColor(ImGuiCol.Button, Theme.Accent);
-            if (ImGui.SmallButton("[NAV]") && !activeChoice)
+            if (
+                Controls.NavButton(
+                    "##nav",
+                    activeChoice,
+                    true,
+                    activeChoice ? "The way leads here" : "Show the way to this source"
+                ) && !activeChoice
+            )
                 _nav.NavigateToSource(choice, step, quest, _state.CurrentZone);
-            if (activeChoice)
-                ImGui.PopStyleColor();
-            ImGui.SameLine(0, 4f * _config.ResolvedUiScale);
+            ImGui.SameLine();
         }
         ImGui.BeginGroup();
         DrawSourceText(
@@ -652,7 +622,7 @@ public sealed class QuestDetailPanel
             display.KeepLocationWithAction
             || display.InlineWidth <= ImGui.GetContentRegionAvail().X;
         if (!display.Available)
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.SourceDimmed);
+            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextDisabled);
         Theme.TextWrapped(inline ? display.InlineLabel : display.Label);
         if (!inline && display.Location is string location)
             Theme.TextWrapped(location);
@@ -685,10 +655,10 @@ public sealed class QuestDetailPanel
         ImGui.Indent();
 
         // "Open quest" link
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.QuestActive);
-        if (ImGui.Selectable(_questDisplay[quest].Steps[step].SubQuestLabel!))
+        if (ImGui.SmallButton("Open quest"))
             _state.SelectQuest(subQuest);
-        ImGui.PopStyleColor();
+        if (ImGui.IsItemHovered())
+            Controls.Tooltip(subQuest.DisplayName);
 
         // Render the sub-quest's steps inline
         visited.Add(subQuest.StableKey);
@@ -713,7 +683,7 @@ public sealed class QuestDetailPanel
         var flags = ImGuiTreeNodeFlags.None;
 
         if (isCompleted)
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.QuestCompleted);
+            ImGui.PushStyleColor(ImGuiCol.Text, Theme.Success);
 
         bool open = ImGui.TreeNodeEx(display.QuestTreeLabel!, flags);
 
@@ -724,12 +694,10 @@ public sealed class QuestDetailPanel
             return;
 
         // "Open quest" link — jump to the full quest detail page
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.QuestActive);
-        if (ImGui.Selectable(display.OpenQuestLabel!))
-        {
+        if (ImGui.SmallButton("Open quest"))
             _state.SelectQuest(subQuest);
-        }
-        ImGui.PopStyleColor();
+        if (ImGui.IsItemHovered())
+            Controls.Tooltip(subQuest.DisplayName);
 
         // Render the sub-quest's steps inline
         visited.Add(subQuest.StableKey);
@@ -767,18 +735,15 @@ public sealed class QuestDetailPanel
             return;
 
         // Expanded by default — rewards are primary motivation
-        if (!ImGui.CollapsingHeader("Rewards", ImGuiTreeNodeFlags.DefaultOpen))
+        ImGui.Spacing();
+        if (!Controls.Section("Rewards", true))
             return;
 
         ImGui.Indent();
 
         foreach (var line in _rewardLines)
         {
-            if (line.Secondary)
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            ImGui.TextUnformatted(line.Text);
-            if (line.Secondary)
-                ImGui.PopStyleColor();
+            Controls.Text(line.Text, line.Secondary ? Theme.TextSecondary : Theme.TextPrimary);
         }
 
         ImGui.Unindent();
@@ -806,8 +771,8 @@ public sealed class QuestDetailPanel
         if (filtered.Count == 0)
             return;
 
-        var flags = _prerequisitesMet ? ImGuiTreeNodeFlags.None : ImGuiTreeNodeFlags.DefaultOpen;
-        if (!ImGui.CollapsingHeader("Prerequisites", flags))
+        ImGui.Spacing();
+        if (!Controls.Section("Prerequisites", !_prerequisitesMet))
             return;
 
         ImGui.Indent();
@@ -817,13 +782,14 @@ public sealed class QuestDetailPanel
             if (prereq.Prerequisite.Alternative != alternative)
             {
                 ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-                ImGui.TextUnformatted(alternative == null ? "One of:" : "  -- OR --");
+                ImGui.TextUnformatted(alternative == null ? "One of:" : "or");
                 ImGui.PopStyleColor();
                 alternative = prereq.Prerequisite.Alternative;
             }
             bool completed = _isCompleted(prereq.Prerequisite.QuestKey);
-            var color = completed ? Theme.QuestCompleted : Theme.TextPrimary;
+            var color = completed ? Theme.Success : Theme.TextPrimary;
 
+            Controls.Symbol(completed ? StatusSymbol.Done : StatusSymbol.Open);
             ImGui.PushStyleColor(ImGuiCol.Text, color);
             if (ImGui.Selectable(prereq.Label))
             {
@@ -887,11 +853,11 @@ public sealed class QuestDetailPanel
     private sealed class StepDisplayCache
     {
         public string Text = "";
+        public string? Place;
         public List<string> Notes = null!;
-        public string NavLabel = "";
+        public string NavTooltip = "";
         public string TipsLabel = "";
         public ItemSource? PreviewSource;
-        public string? SubQuestLabel;
 
         public List<GateRequirement>? Requirements;
         public bool HasRequiredQuantity;
@@ -928,7 +894,6 @@ public sealed class QuestDetailPanel
         public bool Navigable;
         public bool Available;
         public string? QuestTreeLabel;
-        public string? OpenQuestLabel;
         public List<GateRequirement>? Requirements;
         public bool NeedsInput;
         public IReadOnlyList<SourceChoice> Children = Array.Empty<SourceChoice>();
@@ -965,7 +930,7 @@ public sealed class QuestDetailPanel
     {
         if (requirements == null || requirements.Count == 0)
             return;
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
         for (int i = 0; i < requirements.Count; i++)
         {
             var requirement = requirements[i];
@@ -995,8 +960,7 @@ public sealed class QuestDetailPanel
         _zoneLineLabels.Clear();
         _zoneRequirements.Clear();
         _visited.Clear();
-        _acquisitionLines.Clear();
-        _completionLines.Clear();
+        _headerLines.Clear();
         _rewardLines.Clear();
         _prerequisites.Clear();
         _stepTreeQuestKeys = null;
@@ -1041,7 +1005,7 @@ public sealed class QuestDetailPanel
         bool repeatable = quest.Flags is { Repeatable: true };
         if (level != null || zone != null || repeatable)
         {
-            string meta = level != null ? $"Lv {level}" : "";
+            string meta = level != null ? $"Level {level}" : "";
             if (zone != null)
             {
                 if (meta.Length > 0)
@@ -1074,8 +1038,7 @@ public sealed class QuestDetailPanel
                 if (acq.ZoneName != null && acq.Method == "dialog")
                     line += $" ({acq.ZoneName})";
                 // A giver with two lines still is one giver.
-                if (!_acquisitionLines.Contains(line))
-                    _acquisitionLines.Add(line);
+                AddHeaderLine(line);
             }
         }
 
@@ -1096,9 +1059,18 @@ public sealed class QuestDetailPanel
                     continue;
                 if (comp.ZoneName != null && comp.Method is "item_turnin" or "dialog")
                     line += $" ({comp.ZoneName})";
-                _completionLines.Add(line);
+                AddHeaderLine(line);
             }
         }
+    }
+
+    /// <summary>Split "Given by: Fredrick" so that the page can show the label more quietly.</summary>
+    private void AddHeaderLine(string line)
+    {
+        int end = line.IndexOf(": ", StringComparison.Ordinal) + 1;
+        var parts = (line.Substring(0, end), line.Substring(end).TrimStart());
+        if (!_headerLines.Contains(parts))
+            _headerLines.Add(parts);
     }
 
     private void CacheRewards(RewardInfo? r)
@@ -1233,7 +1205,7 @@ public sealed class QuestDetailPanel
         var display = new StepDisplayCache
         {
             Text = $"{step.Order}. {step.Description}",
-            NavLabel = $"[NAV]##{step.Order}",
+            NavTooltip = $"Show the way to {step.TargetName ?? "this step"}",
             TipsLabel = $"Tips##{step.Order}",
             Notes = StepText.Notes(quest, step, _state),
         };
@@ -1257,15 +1229,15 @@ public sealed class QuestDetailPanel
                     StringComparison.OrdinalIgnoreCase
                 )
             )
-                display.Text += $"  \u00b7  {factors[0].Name}";
+                display.Place = factors[0].Name;
             if (
                 step.Action is "kill"
                 && step.LevelEstimate?.Recommended is int level
                 && level != quest.LevelEstimate?.Recommended
             )
-                display.Text += $" (Lv {level})";
+                display.Text += $" (level {level})";
             if (step.Action == "event")
-                display.Text += $"  \u00b7  {step.TargetName}";
+                display.Place = step.TargetName;
         }
 
         var sources = ItemSourcePolicy.SourcesFor(quest, step);
@@ -1345,13 +1317,6 @@ public sealed class QuestDetailPanel
         if (display.PreviewSource != null)
             display.Navigable |= display.Sources[(display.PreviewSource, 0)].Navigable;
 
-        if (step.Action == "complete_quest" && step.TargetKey != null)
-        {
-            var subQuest = _data.GetByStableKey(step.TargetKey);
-            if (subQuest != null)
-                display.SubQuestLabel =
-                    $"Open quest: {subQuest.DisplayName}##cq_{step.Order}_{step.TargetKey}";
-        }
         return display;
     }
 
@@ -1486,10 +1451,6 @@ public sealed class QuestDetailPanel
         if (src.Type == "quest_reward" && src.QuestKey != null)
         {
             display.QuestTreeLabel = $"Quest steps##sqt_{step.Order}_{src.QuestKey}";
-            var target = _data.GetByStableKey(src.QuestKey);
-            if (target != null)
-                display.OpenQuestLabel =
-                    $"Open quest: {target.DisplayName}##goto_{step.Order}_{src.QuestKey}";
         }
         stepDisplay.Sources.Add((src, depth), display);
         if (src.Children != null)

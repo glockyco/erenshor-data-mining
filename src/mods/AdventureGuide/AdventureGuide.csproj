@@ -60,6 +60,14 @@
             LogicalName="AdventureGuide.Roboto-Regular.ttf"
         />
         <EmbeddedResource
+            Include="resources/LTRenovate-Medium.otf"
+            LogicalName="AdventureGuide.LTRenovate-Medium.otf"
+        />
+        <EmbeddedResource
+            Include="resources/LTRenovate-SemiBold.otf"
+            LogicalName="AdventureGuide.LTRenovate-SemiBold.otf"
+        />
+        <EmbeddedResource
             Include="thunderstore/THIRD-PARTY-LICENSES.txt"
             LogicalName="THIRD-PARTY-LICENSES.txt"
         />

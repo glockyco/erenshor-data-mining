@@ -25,6 +25,7 @@ public sealed class GuideWindow
 
     private bool _visible;
     private LayoutResetState _layoutReset;
+    private DefaultWindowSize _defaultSize = new(780f, 530f);
 
     public bool Visible => _visible;
 
@@ -66,7 +67,8 @@ public sealed class GuideWindow
         var cond = _layoutReset.IsPending(generation) ? ImGuiCond.Always : ImGuiCond.FirstUseEver;
         var scale = _config.ResolvedUiScale;
         var display = Theme.DisplaySize();
-        ImGui.SetNextWindowSize(new Vector2(780f * scale, 530f * scale), cond);
+        var size = new Vector2(900f * scale, 620f * scale);
+        ImGui.SetNextWindowSize(size, cond);
         ImGui.SetNextWindowPos(
             new Vector2(display.X * 0.5f, display.Y * 0.5f),
             cond,
@@ -84,8 +86,9 @@ public sealed class GuideWindow
             );
             windowStarted = true;
             _layoutReset.Applied(generation);
+            _defaultSize.Apply(size, scale);
             if (beginOpen)
-                DrawTabBar();
+                DrawPanels();
 
             Theme.ClampWindowPosition();
         }
@@ -96,45 +99,7 @@ public sealed class GuideWindow
         }
     }
 
-    private void DrawTabBar()
-    {
-        if (ImGui.BeginTabBar("##GuideTabs"))
-        {
-            try
-            {
-                if (ImGui.BeginTabItem("Quests"))
-                {
-                    try
-                    {
-                        DrawQuestsTab();
-                    }
-                    finally
-                    {
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (ImGui.TabItemButton("<"))
-                {
-                    var page = _history.Back();
-                    if (page.HasValue && page.Value.Type == NavigationHistory.PageType.Quest)
-                        _state.SelectedQuestKey = page.Value.Key;
-                }
-                if (ImGui.TabItemButton(">"))
-                {
-                    var page = _history.Forward();
-                    if (page.HasValue && page.Value.Type == NavigationHistory.PageType.Quest)
-                        _state.SelectedQuestKey = page.Value.Key;
-                }
-            }
-            finally
-            {
-                ImGui.EndTabBar();
-            }
-        }
-    }
-
-    private void DrawQuestsTab()
+    private void DrawPanels()
     {
         var contentRegion = ImGui.GetContentRegionAvail();
         float leftWidth = contentRegion.X * Theme.LeftPanelRatio;
@@ -143,7 +108,7 @@ public sealed class GuideWindow
         ImGui.BeginChild("##LeftPanel", new Vector2(leftWidth, 0), true);
         try
         {
-            _listPanel.Draw(leftWidth);
+            _listPanel.Draw();
         }
         finally
         {
@@ -156,11 +121,34 @@ public sealed class GuideWindow
         ImGui.BeginChild("##RightPanel", Vector2.Zero, true);
         try
         {
+            DrawHistoryButtons();
             _detailPanel.Draw();
         }
         finally
         {
             ImGui.EndChild();
         }
+    }
+
+    private void DrawHistoryButtons()
+    {
+        DrawHistoryButton("< Back", _history.CanGoBack, "The quest you looked at before", false);
+        ImGui.SameLine();
+        DrawHistoryButton("Forward >", _history.CanGoForward, "The quest you came back from", true);
+        ImGui.Separator();
+    }
+
+    private void DrawHistoryButton(string label, bool enabled, string tooltip, bool forward)
+    {
+        ImGui.PushStyleColor(ImGuiCol.Text, enabled ? Theme.TextPrimary : Theme.TextDisabled);
+        bool clicked = ImGui.SmallButton(label);
+        ImGui.PopStyleColor();
+        if (enabled && ImGui.IsItemHovered())
+            Controls.Tooltip(tooltip);
+        if (!clicked || !enabled)
+            return;
+        var page = forward ? _history.Forward() : _history.Back();
+        if (page is { Type: NavigationHistory.PageType.Quest } quest)
+            _state.SelectedQuestKey = quest.Key;
     }
 }

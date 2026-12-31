@@ -160,6 +160,10 @@
             Link="Navigation/SourceNavigationSelection.cs"
         />
         <Compile
+            Include="../../src/Navigation/ArrowPlacement.cs"
+            Link="Navigation/ArrowPlacement.cs"
+        />
+        <Compile
             Include="../../src/Navigation/BillboardUpdatePolicy.cs"
             Link="Navigation/BillboardUpdatePolicy.cs"
         />

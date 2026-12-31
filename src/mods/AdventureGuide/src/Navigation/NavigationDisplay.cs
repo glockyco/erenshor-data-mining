@@ -26,25 +26,62 @@ internal static class NavigationDisplay
             )
         );
 
+    /// <summary>
+    /// What to do now and where, for the tracker. Drop chances, prices and the
+    /// enemy's level are on the quest page and in the tracker's tooltip.
+    /// </summary>
+    internal static void DrawNextAction(
+        NavigationController nav,
+        string currentScene,
+        string stepLine,
+        bool travels,
+        bool showsDistance
+    )
+    {
+        var requirements = nav.Requirements;
+        string? next = nav.NextActionLabel;
+        if (travels || next == null)
+            Controls.Text(stepLine, Theme.TextPrimary);
+        if (next != null)
+            Controls.Text(next, Theme.TextPrimary);
+        if (nav.RouteInstruction is string route)
+            Controls.Text(route, Theme.TextPrimary);
+        if (nav.SelectedSourceTiming is string timing)
+            Controls.Text(timing, Theme.Warning);
+        if (!string.IsNullOrEmpty(requirements?.Message))
+            Controls.Text(requirements!.Message!, Theme.TextPrimary);
+        else if (Preparation(nav) is string preparation)
+            Controls.Text(preparation, Theme.TextPrimary);
+        // "Travel to" already names the place, and a distance says it is in this zone.
+        if (!travels && !showsDistance && nav.SelectedItemSource is ItemSource source)
+        {
+            string? place = source.Zone ?? source.Scene;
+            if (place != null)
+                Controls.Text(place, Theme.TextSecondary);
+        }
+        if (nav.ImmediateRequirement is string blocker && blocker != next)
+            Controls.Text(blocker, Theme.TextSecondary);
+        if (!travels && next != null && next != stepLine)
+            Controls.Text(stepLine, Theme.TextSecondary);
+        DrawEncounterChoices(nav, currentScene);
+    }
+
+    private static string? Preparation(NavigationController nav) =>
+        nav.SelectedItemSource is { Type: "drop" } source && nav.Requirements?.Activation == null
+            ? SourceListText.Preparation(source)
+            : null;
+
     internal static void DrawRequirements(NavigationController nav, string currentScene)
     {
         var requirements = nav.Requirements;
         if (requirements == null && nav.SelectedItemSource == null && nav.RouteInstruction == null)
             return;
 
-        ImGui.PushID("navigation-requirements");
         var nextAction = nav.NextActionLabel;
-        if (
-            nav.ImmediateRequirement is string blocker
-            && !string.Equals(blocker, nextAction, StringComparison.Ordinal)
-        )
-        {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            Theme.TextWrapped(blocker);
-            ImGui.PopStyleColor();
-        }
         if (nextAction != null)
-            Theme.TextWrapped(nextAction);
+            Controls.Text(nextAction, Theme.TextPrimary);
+        if (nav.ImmediateRequirement is string blocker && blocker != nextAction)
+            Controls.Text(blocker, Theme.TextPrimary);
         ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
         if (nav.SelectedSourceLocation is string location)
             Theme.TextWrapped(location);
@@ -52,20 +89,22 @@ internal static class NavigationDisplay
             Theme.TextWrapped(odds);
         if (nav.SelectedSourceDetail is string detail)
             Theme.TextWrapped(detail);
-        if (
-            nav.SelectedItemSource is { Type: "drop" } preparedSource
-            && UI.SourceListText.Preparation(preparedSource) is string preparation
-            && requirements?.Activation == null
-        )
+        if (Preparation(nav) is string preparation)
             Theme.TextWrapped(preparation);
-        if (nav.SelectedSourceTiming is string timing)
-            Theme.TextWrapped(timing);
-        if (nav.RouteInstruction is string instruction)
-            Theme.TextWrapped(instruction);
-        if (!string.IsNullOrEmpty(requirements?.Message))
-            Theme.TextWrapped(requirements!.Message!);
         ImGui.PopStyleColor();
+        if (nav.SelectedSourceTiming is string timing)
+            Controls.Text(timing, Theme.Warning);
+        if (nav.RouteInstruction is string instruction)
+            Controls.Text(instruction, Theme.TextPrimary);
+        if (!string.IsNullOrEmpty(requirements?.Message))
+            Controls.Text(requirements!.Message!, Theme.TextPrimary);
+        DrawEncounterChoices(nav, currentScene);
+    }
 
+    private static void DrawEncounterChoices(NavigationController nav, string currentScene)
+    {
+        var requirements = nav.Requirements;
+        ImGui.PushID("navigation-requirements");
         for (int i = 0; requirements != null && i < requirements.Chain.Count; i++)
         {
             var link = requirements.Chain[i];
@@ -78,13 +117,9 @@ internal static class NavigationDisplay
                 continue;
             ImGui.PushID(i);
             bool selected = nav.RequirementCharacterKey == atom.Ref;
-            if (selected)
-                ImGui.PushStyleColor(ImGuiCol.Button, Theme.QuestActive);
-            if (ImGui.SmallButton("[NAV]"))
+            if (Controls.NavButton("##nav", selected, true, "Show the way to this fight"))
                 nav.NavigateToRequirementCharacter(atom.Ref, link.Label, currentScene);
             ImGui.PopID();
-            if (selected)
-                ImGui.PopStyleColor();
             ImGui.SameLine();
             Theme.TextWrapped(link.Label);
         }
