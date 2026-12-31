@@ -51,30 +51,22 @@ If you die but one of your SimPlayers survives, you get back up once the fight i
 
 == More about combat ==
 
-=== Why your damage is low ===
-Check these from top to bottom. The first ones usually cost you the most.
-{| class="wikitable"
-! Question !! Why it matters
-|-
-| Is auto attack on, and does it reach the enemy? || With a weapon, most of your damage comes from auto attacks. The chat says "You can't reach your target from here!" if you're too far away. With a bow or wand, it says "You must be facing your target!" if you look the other way.
-|-
-| Is the enemy above your level? || In melee, you miss more often and your hits are weaker. You lose about a third of your melee damage against an enemy 3 levels above you, and about half at 5 levels. Arrows lose less. Damage spells hit about as hard as before, but [[Status Effects#Why an effect ends early|effects end sooner]].
-|-
-| Are your [[Proficiencies|proficiency points]] in the right place? || A stat does little without points in its proficiency. For weapons, use Strength with Physicality and Dexterity with Finesse. For spells, use Intelligence with Arcanism. The page of your [[Classes|class]] says what to choose.
-|-
-| Is your weapon too weak? || Melee weapons and bows with higher damage make every auto attack stronger. With 20 damage instead of 15, you deal about 30% more.
-|-
-| Are you a Reaver without a damage stance? || In {{AbilityLink|Stance: Aggressive}}, you deal 40% more physical damage. See [[Reaver#Choose a stance|stances]].
-|-
-| Do you have all spells and skills for your level? || SimPlayers learn most of theirs on their own. You learn yours from [[Ability Books|scrolls and books]].
-|}
-
 === Interrupted spells ===
 You also lose a cast when you're stunned. You can move while you cast these:
 * All Bard songs
 * The Paladin's taunts, such as {{AbilityLink|Lunar Madness}}
 * The Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}
 To stop an enemy's cast, use a stun or a skill like {{AbilityLink|Kick}}.
+
+=== Low damage ===
+With a melee weapon or bow, most of your damage comes from auto attacks. Step closer if the chat says "You can't reach your target from here!". Bows and wands only fire at a target in front of you.
+* Upgrade a melee weapon or bow before the rest of your gear. If its damage goes from 15 to 20, you hit about 30% harder. For a wand, Intelligence and Arcanism matter more.
+* In melee, you deal about a third less damage to an enemy 3 levels above you, and half as much at 5 levels. Windblades lose less.
+* Have a look at your [[Proficiencies|proficiency]] points. Strength needs Physicality to do much, and Intelligence needs Arcanism.
+* With enough [[Haste|haste]] from gear and songs, you attack up to two and a half times as often.
+* If you're a Reaver and don't tank, use {{AbilityLink|Stance: Aggressive}}, or {{AbilityLink|Stance: Expert}} from level 35.
+* You learn new spells and skills from [[Ability Books|scrolls and books]]. SimPlayers get most of theirs by themselves, so they can be ahead of you.
+Paladins who tank deal the least damage of all classes.
 
 === Effects on your gear ===
 Many items have a proc, an effect that goes off by chance. The chance is on the item, for example "6% chance on ATTACK".
@@ -89,11 +81,6 @@ Many items have a proc, an effect that goes off by chance. The chance is on the 
 |-
 | Worn Effect || Always active while you wear the item
 |}
-
-=== Damage types in the chat ===
-The chat names the damage type of spells and songs, for example "hits YOU for 120 void damage!". That tells you which [[Stats#Other Stats|resistance]] helps against it. Melee attacks and arrows are listed without a type. They are physical, and your armor reduces them. For damage over time on yourself, the chat only names the spell.
-
-At first, you find these messages in the second chat window. To see more of the spells that hit your party, turn on '''MOB Spell Dmg''' in the [[Controls#Chat windows|settings of the window]]. The chat leaves out most attacks between others if they are more than 10 meters away from you.
 
 === When enemies attack first ===
 Hostile enemies attack if they see you nearby. Most of them ignore you once you are more than 5 levels above them. Other enemies that see the fight may join in, usually those of the same kind.
@@ -114,11 +101,18 @@ Enemies above your level deal extra melee damage for each level they have over y
 | 40 || 24% || 72%
 |}
 
+=== Damage types ===
+The chat names the type of damage for spells and songs, for example "hits YOU for 120 void damage!". Get gear with [[Stats#Other Stats|resistance]] against that type. Melee attacks and arrows are physical, and your armor reduces them. For damage over time on you, it only names the spell.
+
+To see the spells that hit your party, turn on '''MOB Spell Dmg''' in the [[Controls#Chat windows|chat settings]]. It only shows fights within about 10 meters of you.
+
 === Enemies that turn back ===
 Don't pull bosses too far. Some of them, and a few other enemies, go back to their spot and heal fast on the way. Any enemy does the same if it can't reach you.
 
 === Enemies that flee ===
-Enemies run away below 12% health if they have no allies nearby. Undead and most bosses never do. If a fleeing enemy runs past its allies, they can join the fight. The same happens when you [[Status Effects#Fear|fear]] an enemy. To keep it in place, [[Status Effects#Stun|stun]] or [[Status Effects#Root and snare|root]] it. You can turn this off for all enemies in the [[Server Admin Panel]].
+Enemies run away below 12% health if they have no allies nearby. Undead and most bosses never do. You can turn this off for all enemies in the [[Server Admin Panel]].
+
+A fleeing enemy can come back with others, and so can one that you [[Status Effects#Fear|fear]]. To stop it, [[Status Effects#Stun|stun]] or [[Status Effects#Root and snare|root]] it.
 
 === Threat ===
 You get threat for damage and harmful spells, but not for healing. For the same damage, some classes get more than others:

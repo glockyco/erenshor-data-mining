@@ -10,7 +10,7 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Chords affect the whole party or all nearby enemies in the fight. Most notes affect a single target. In a song, chords reach 20 meters and notes reach 30. Chords don't hit enemies behind a wall. You keep attacking with your weapon while you play.
+Chords affect the whole party or all nearby enemies in the fight. Most notes affect a single target. In a song, chords reach 20 meters and notes 30. You keep attacking with your weapon while you play.
 
 Buffs are a big part of what you do for the party. {{AbilityLink|Chord: Enthusiasm}} raises the party's attack speed, {{AbilityLink|Chord: Rapid Thoughts}} restores mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
 
@@ -33,7 +33,7 @@ Dissonance makes damage stronger. For a damage song, combine {{AbilityLink|Chord
 Harmony makes healing and buffs stronger. For a healing song, combine {{AbilityLink|Chord: Healing Ionian}} with {{AbilityLink|Note: Harmonic Minor}} (level 13).
 
 Put the Dissonance or Harmony note at the end of the song, where it works best.}}
-{{AbilityLink|Note: Lullaby Fourth}} puts one enemy to sleep, and {{AbilityLink|Chord: Restful}} puts all nearby enemies in the fight to sleep. Sleep chords only work up to a certain enemy level: Restful up to level 10, {{AbilityLink|Chord: Trance}} up to 21, {{AbilityLink|Chord: Slumber}} up to 33 and {{AbilityLink|Chord: Narcoleptic}} up to 38. Lullaby Fourth and {{AbilityLink|Note: Hypnotic Beat}} work at any level, but many bosses are immune to all sleep songs. Damage chords skip sleeping enemies, but a damage note wakes your target.
+{{AbilityLink|Note: Lullaby Fourth}} puts one enemy to sleep, and {{AbilityLink|Chord: Restful}} puts all nearby enemies in the fight to sleep. Restful works on enemies up to level 10, {{AbilityLink|Chord: Trance}} up to 21, {{AbilityLink|Chord: Slumber}} up to 33 and {{AbilityLink|Chord: Narcoleptic}} up to 38. Many bosses are immune to sleep. Damage chords skip sleeping enemies, but a damage note wakes your target.
 
 == Gear ==
 You start with a {{ItemLink|stablekey=item:music - 1 - basic lute}}, a {{ItemLink|Rusty Dagger}} and {{ItemLink|Tattered Leather Leggings}}. Instruments go into the off hand.
