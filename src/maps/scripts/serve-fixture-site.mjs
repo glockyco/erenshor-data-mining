@@ -5,7 +5,7 @@
  *
  * Usage: node scripts/serve-fixture-site.mjs <port>
  */
-import { mkdtemp, readdir, rm, symlink } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,9 +38,18 @@ try {
     process.env.ERENSHOR_MAPS_DATABASE_PATH = await createMapDatabaseFixture(temporaryDirectory);
     const assetsDirectory = path.join(temporaryDirectory, 'assets');
     for (const entry of await readdir(path.join(mapsDirectory, 'static'), { withFileTypes: true })) {
-        if (entry.name === 'items' || entry.name === 'characters') continue;
+        if (['items', 'characters', 'mods'].includes(entry.name)) continue;
         await symlink(path.join(mapsDirectory, 'static', entry.name), path.join(assetsDirectory, entry.name),
             entry.isDirectory() ? 'dir' : 'file');
+    }
+    // The released mod files are fetched only for a deploy, so give their links something to reach.
+    const downloads = JSON.parse(
+        await readFile(path.join(mapsDirectory, 'src/lib/data/mod-downloads.json'), 'utf8')
+    );
+    await mkdir(path.join(assetsDirectory, 'mods'), { recursive: true });
+    for (const { bepinex, lunaris } of Object.values(downloads)) {
+        await writeFile(path.join(assetsDirectory, 'mods', bepinex.file), '');
+        await writeFile(path.join(assetsDirectory, 'mods', lunaris.file), '');
     }
     process.env.ERENSHOR_MAPS_ASSETS_DIR = assetsDirectory;
     process.env.ERENSHOR_MAPS_PROVENANCE_MANIFEST_PATH = path.join(temporaryDirectory, 'item-provenance-map.json');
