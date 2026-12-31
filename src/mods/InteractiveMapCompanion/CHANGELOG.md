@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.1231.0
+
+- The BepInEx and Lunaris versions now have the same version number. The new Lunaris files are on erenshor.compendiums.org/mod, because the Erenshor Vault is closing.
+
 ## 2026.1121.0
 
 - Show the live map on your phone or another PC on the same network. Choose **Live** on the map, then **Show on another device**, and scan the code or open the address it shows.

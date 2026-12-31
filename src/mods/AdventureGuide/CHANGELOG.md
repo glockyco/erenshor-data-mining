@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.1231.0
+
+- Fix quests that listed a reward you don't get, such as the Loss Stone.
+- Tell quests with the same name apart, such as the parts of The Mathers' Demise.
+- Stop listing the Ancient Canine, which never spawns.
+- The BepInEx and Lunaris versions now have the same version number. The new Lunaris files are on erenshor.compendiums.org/mod, because the Erenshor Vault is closing.
+
 ## 2026.1201.0
 
 - Support Erenshor 0.8 (Verses of Adventure).

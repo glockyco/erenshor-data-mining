@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.1231.0
+
+- The BepInEx and Lunaris versions now have the same version number. The new Lunaris files are on erenshor.compendiums.org/mod, because the Erenshor Vault is closing.
+
 ## 2026.1004.0
 
 - Fixed new damage numbers briefly appearing while Hide UI mode (F7) is active.
