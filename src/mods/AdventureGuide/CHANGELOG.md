@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.1231.1
+
+- Fix the game freezing for seconds when your bag changes while [NAV] leads to an item with many sources, such as the Angler's Ring.
+
 ## 2026.1231.0
 
 - Fix quests that listed a reward you don't get, such as the Loss Stone.
