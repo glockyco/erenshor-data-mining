@@ -176,14 +176,13 @@ function p.bookLevels(frame)
 		.. "</div>"
 end
 
--- Erenshor uses a single gold currency (Item.ItemValue is a flat integer the
--- game prints verbatim); there is no silver/copper. Render the raw value.
+-- An amount of gold as the game prints it, such as "100,000". Gold is the only currency.
 function p.currency(value)
 	local amount = tonumber(value)
 	if amount == nil then
 		return ""
 	end
-	return tostring(math.floor(amount))
+	return mw.getContentLanguage():formatNum(math.floor(amount))
 end
 
 -- A number as the wiki shows it: "4", "1.66", "0.0455". The game stores most values as 32-bit floats,

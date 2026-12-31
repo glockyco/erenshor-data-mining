@@ -87,8 +87,8 @@ function p.run()
 			error("Accepted an invalid class level pair: " .. invalid)
 		end
 	end
-	assertEqual(Format.currency(12345), "12345", "currency renders the raw gold value")
-	assertEqual(Format.currency(50), "50", "currency renders the raw gold value")
+	assertEqual(Format.currency(12345), "12,345", "gold has thousands separators as in the game")
+	assertEqual(Format.currency(50), "50", "a small amount of gold has no separator")
 	assertEqual(Format.signedStat(5), "+5", "positive stat includes sign")
 	assertEqual(Format.signedStat(-3), "-3", "negative stat keeps sign")
 	assertEqual(Format.resistLabel("fire"), "Fire Resist", "resist labels are title-cased")
