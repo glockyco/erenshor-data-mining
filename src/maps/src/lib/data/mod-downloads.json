@@ -28,17 +28,17 @@
         }
     },
     "sprint": {
-        "version": "2026.1231.0",
+        "version": "2026.1231.1",
         "released": "2026-12-31",
         "bepinex": {
-            "file": "Sprint-2026.1231.0-BepInEx.zip",
-            "sha256": "41c8f9c34bd38b3c22f4a208c7982967d31488237a56a36d3a709b9131f1d733",
-            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/sprint-v2026.1231.0/Sprint-2026.1231.0-BepInEx.zip"
+            "file": "Sprint-2026.1231.1-BepInEx.zip",
+            "sha256": "33b522c9b1b6ed476388611c9de166e692baf63019fac0a09b1484a88362efc5",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/sprint-v2026.1231.1/Sprint-2026.1231.1-BepInEx.zip"
         },
         "lunaris": {
             "file": "Sprint.dll",
-            "sha256": "8bd47172d53213efe81ff8d97d1f85547dbdc399ce223543449ba9a129ab1e57",
-            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/sprint-v2026.1231.0/Sprint.dll"
+            "sha256": "bfca4d05cfc1ef506f27fcef801128dad5e3392706f2bfaf0f0073c63725fdac",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/sprint-v2026.1231.1/Sprint.dll"
         }
     },
     "adventure-guide": {
