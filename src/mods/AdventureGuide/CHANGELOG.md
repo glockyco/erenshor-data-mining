@@ -2,7 +2,7 @@
 
 ## 2026.1231.1
 
-- Fix the game freezing for seconds when your bag changes while [NAV] leads to an item with many sources, such as the Angler's Ring.
+- Fix freezes when you loot an item while [NAV] is on.
 
 ## 2026.1231.0
 
