@@ -79,8 +79,11 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
             INSERT INTO items (stable_key, display_name, image_name, lore) VALUES
                 ('item:ledger', 'Ledger', 'Ledger', 'The Mathers family owes the bank.');
             INSERT INTO progression_nodes (stable_key, kind, is_milestone) VALUES
-                ('quest:mathersdemise', 'quest', 0), ('quest:mathersdemise2', 'quest', 0);
-            INSERT INTO progression_prerequisites VALUES ('quest:mathersdemise2', 0, 'quest:mathersdemise');
+                ('quest:mathersdemise', 'quest', 0), ('quest:mathersdemise2', 'quest', 0),
+                ('quest:kio''s papers', 'quest', 0), ('quest:wendyl', 'quest', 0);
+            INSERT INTO progression_prerequisites VALUES ('quest:mathersdemise2', 0, 'quest:mathersdemise'),
+                ('quest:wendyl', 1, 'quest:kio''s papers'),
+                ('quest:wendyl', 2, 'quest:mathersdemise'), ('quest:wendyl', 2, 'quest:mathersdemise2');
             INSERT INTO progression_prerequisite_links VALUES
                 ('quest:mathersdemise2', 'quest:mathersdemise', 'after', 'quest:mathersdemise');
             INSERT INTO progression_quest_chains VALUES
@@ -116,7 +119,7 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
     assert "`dialog`: Corporal Slate (`character:slate`)" in kio
     assert "Stowaway Gate Key (`item:gatekey`)" in kio
     assert "`auction_house (direct)`" in kio
-    assert "- Requires: None recorded\n- Opens: None recorded\n- Chain: None\n" in kio
+    assert "- Requires: None recorded\n- Opens: one of: Wendyl's Registration (`quest:wendyl`)" in kio
     assert "Take this wretched key." in kio
     assert "/fetched/Kio%27s%20Papers.txt`" in kio
     assert (
@@ -128,6 +131,11 @@ def test_quest_facts_combines_routes_sources_and_research_leads(cli_context: CLI
     # Two characters are called Mathers, so the word alone is no lead to Yarren.
     assert "The Mathers family owes the bank." not in mathers
     assert "- Opens: Part Two (`quest:mathersdemise2`) (after The Mathers' Demise (`quest:mathersdemise`))" in mathers
+    wendyl = runner.invoke(wiki.app, ["quest-facts", "quest:wendyl"], obj=cli_context)
+    assert (
+        "- One of: Kio's Papers (`quest:kio's papers`) (); "
+        "or The Mathers' Demise (`quest:mathersdemise`) () and Part Two (`quest:mathersdemise2`) ()\n"
+    ) in wendyl.output
     assert "- Chain: The Mathers' Demise (`quest:mathersdemise`), Part Two (`quest:mathersdemise2`)" in mathers
     assert (
         "### Event texts\n\n"
