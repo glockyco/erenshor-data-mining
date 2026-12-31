@@ -82,6 +82,18 @@ public sealed class RequirementResolver
     private readonly Func<QuestEntry, QuestStep?> _currentStep;
     private readonly Func<string, bool> _isLive;
 
+    // What each requirement, zone change and source takes for the current quest,
+    // within one Resolve. An item can have thousands of ways, and most of them
+    // share these.
+    private readonly Dictionary<
+        (GateAtomKind Kind, string Ref, string? Slot),
+        (int Cost, string? Failure)
+    > _costs = new();
+    private readonly Dictionary<(string From, string To), Choice?> _hops = new();
+    private readonly Dictionary<ItemSource, (string? Failure, List<Choice> Choices)> _sources =
+        new();
+    private QuestEntry? _rememberedOwner;
+
     public RequirementResolver(
         GuideData data,
         GateConditions gates,
@@ -166,12 +178,20 @@ public sealed class RequirementResolver
         var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var routes = _graph.BuildRouteLookup(scene);
         bool requirement = false;
+        _rememberedOwner = null;
         while (true)
         {
             string identity = quest.DBName + ":" + step.Order + ":" + step.TargetKey;
             if (!visited.Add("step:" + identity))
                 return Finish(false, "Requirement cycle prevents navigation.");
 
+            if (!ReferenceEquals(_rememberedOwner, quest))
+            {
+                _costs.Clear();
+                _hops.Clear();
+                _sources.Clear();
+                _rememberedOwner = quest;
+            }
             Candidate? best = null;
             bool gatedAlternative = false;
             List<Candidate>? available = step.TargetType == "item" ? new List<Candidate>() : null;
@@ -347,11 +367,12 @@ public sealed class RequirementResolver
             {
                 var sources = new List<ItemSource>();
                 availableSpawns = new List<AdventureGuide.Data.SpawnPoint>();
+                var seen = new HashSet<object>();
                 foreach (var candidate in available!)
                 {
-                    if (candidate.Source != null && !sources.Contains(candidate.Source))
+                    if (candidate.Source != null && seen.Add(candidate.Source))
                         sources.Add(candidate.Source);
-                    if (candidate.Spawn != null && !availableSpawns.Contains(candidate.Spawn))
+                    if (candidate.Spawn != null && seen.Add(candidate.Spawn))
                         availableSpawns.Add(candidate.Spawn);
                 }
                 step = SourceStep(step, sources);
@@ -695,9 +716,10 @@ public sealed class RequirementResolver
         string scene = routes.Scene;
         foreach (var source in candidate.SourceChain)
         {
-            candidate.Failure ??= _gates.CanonicalSourceFailure(source);
-            foreach (var groups in _gates.SourceRequirements(source))
-                Apply(candidate, SelectGroups(groups, owner, routes));
+            var (failure, choices) = SourceChoices(source, owner, routes);
+            candidate.Failure ??= failure;
+            foreach (var choice in choices)
+                Apply(candidate, choice);
         }
         if (candidate.Spawn != null)
             candidate.Placement ??= routes.GetPlacementRoute(candidate.Spawn);
@@ -777,21 +799,47 @@ public sealed class RequirementResolver
         candidate.Hops = route.Path.Count - 1;
         // The fallback route may have an open first hop and a locked later hop.
         for (int hop = 1; hop < route.Path.Count; hop++)
+            if (HopChoice(route.Path[hop - 1], route.Path[hop], owner, routes) is { } choice)
+                Apply(candidate, choice);
+    }
+
+    private (string? Failure, List<Choice> Choices) SourceChoices(
+        ItemSource source,
+        QuestEntry owner,
+        ZoneGraph.RouteLookup routes
+    )
+    {
+        if (_sources.TryGetValue(source, out var result))
+            return result;
+        result = (_gates.CanonicalSourceFailure(source), new List<Choice>());
+        foreach (var groups in _gates.SourceRequirements(source))
+            result.Choices.Add(SelectGroups(groups, owner, routes));
+        _sources.Add(source, result);
+        return result;
+    }
+
+    /// <summary>What the easiest zone line between two scenes takes.</summary>
+    private Choice? HopChoice(
+        string from,
+        string to,
+        QuestEntry owner,
+        ZoneGraph.RouteLookup routes
+    )
+    {
+        if (_hops.TryGetValue((from, to), out var best))
+            return best;
+        foreach (var line in _graph.LinesForHop(from, to))
         {
-            Choice? best = null;
-            foreach (var line in _graph.LinesForHop(route.Path[hop - 1], route.Path[hop]))
-            {
-                if (!_gates.CanBecomeAvailable(line.Condition))
-                    continue;
-                var choice = line.Condition.HasValue
-                    ? Select(line.Condition.Value, owner, routes)
-                    : new Choice();
-                if (best == null || Better(choice, best))
-                    best = choice;
-            }
-            if (best != null)
-                Apply(candidate, best);
+            if (!_gates.CanBecomeAvailable(line.Condition))
+                continue;
+            var choice = line.Condition.HasValue
+                ? Select(line.Condition.Value, owner, routes)
+                : new Choice();
+            if (best == null || Better(choice, best))
+                best = choice;
         }
+        _hops.Add((from, to), best);
+        return best;
     }
 
     private void Apply(Candidate candidate, Choice choice)
@@ -838,11 +886,7 @@ public sealed class RequirementResolver
                     choice.Failure = "This target is no longer available.";
             }
             if (choice.First != null && choice.Failure == null)
-            {
-                choice.Cost = RequirementCost(choice.First, owner, routes);
-                if (choice.Cost == int.MaxValue)
-                    choice.Failure = NoRequirementSourceMessage(choice.First, owner);
-            }
+                (choice.Cost, choice.Failure) = CachedCost(choice.First, owner, routes);
             if (best == null || Better(choice, best))
                 best = choice;
         }
@@ -895,6 +939,22 @@ public sealed class RequirementResolver
             return (left == null).CompareTo(right == null);
         int tier = left.Tier.CompareTo(right.Tier);
         return tier != 0 ? tier : left.Depth.CompareTo(right.Depth);
+    }
+
+    private (int Cost, string? Failure) CachedCost(
+        GateAtom atom,
+        QuestEntry owner,
+        ZoneGraph.RouteLookup routes
+    )
+    {
+        var key = (atom.Kind, atom.Ref, atom.Slot);
+        if (!_costs.TryGetValue(key, out var result))
+        {
+            int cost = RequirementCost(atom, owner, routes);
+            result = (cost, cost == int.MaxValue ? NoRequirementSourceMessage(atom, owner) : null);
+            _costs.Add(key, result);
+        }
+        return result;
     }
 
     private int RequirementCost(GateAtom atom, QuestEntry owner, ZoneGraph.RouteLookup routes)
