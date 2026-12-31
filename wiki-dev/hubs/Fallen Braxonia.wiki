@@ -1,0 +1,101 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Braxonia
+|alt=Two horned giants, one red and one blue, in front of a stone portal in a cave
+|summary='''Fallen Braxonia''' is the buried city of the god [[Brax, God of Elements|Brax]], a dungeon under the [[Braxonian Desert]]. The halls of its princes are at the top, and a village and deep caves are below them.
+|context=When [[Azynthi]] corrupted [[Sivakaya]] near the city, a black spire rose there and spread the blight. To stop it, Brax [[History of Erenshor#The Sacrifice of Braxonia|burned the land]] and buried his own city and its people under the sand. The Braxonians are still there, and they are hostile.
+|quote=The prized city of Brax, it's said that he graced it with his own presence and blessed it with a portal to his own plane of existence.
+|speaker=[[Braxon Kylith]]
+|map=Dungeon map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Braxonia}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>Most enemies are level 29 to 31, and the bosses are level 32 to 38. The two princes, the Weapon Master and the Historian have a [[Respawns#Rare enemies|placeholder]]. The other bosses always spawn.</p>
+<p>You need the {{ItemLink|Ancient Braxonian Key}} from [[Evadne the Corrupted]], who is in front of the gate [[Braxonian Desert#Evadne|in the desert]]. To hurt her, you first have to make it rain with {{ItemLink|Tempestalia, Ring of Storms}}. The quests for the ring start with [[Orion Mycon's Lost Ring]].</p>
+<p>There is no [[Death#Wishing wells|wishing well]] here or in the desert. The closest ones are in [[Silkengrass Meadowlands]] and on [[Blacksalt Strand]].</p>
+<p>The armor sets from here once belonged to the soldiers and arcanists of Brax.</p>
+{{Said|1=There are class sets of armor for basically everyone there. It's a huge power jump.|2=[[Simulated Players|SimPlayers]] in guild chat}}
+</div>
+</div>
+<h2 id="Halls">The upper halls</h2>
+{{Lead|image=Erenshor Braxonia - The first hall.jpg|alt=A high hall with a chandelier, banners and torches on the pillars|text=
+The [[The Torchbearers of Brax|Braxons]] in the desert are still digging for a way into the city. From the gate, you come down into its first hall, where the [[Braxonian Honor Guard|Honor Guards]] shout "For Braxonia!" and attack you.
+
+The stairs in this hall go down to the library and the village. The door in the east opens to a room with a large statue. From there, one hall is to the north and Prince Ardant's is to the south, and you can take either way to Prince Oslind in the east.
+{{Said|1=There's no doubt that fallen Braxonia lies beneath our feet... the question is: how much of it is still there?|2=[[Braxon Kylith]]}}}}
+<h2 id="Weapon_Master">The Weapon Master</h2>
+{{Lead|image=Erenshor Braxonia - The Weapon Master.jpg|alt=The Weapon Master in red armor with a horned helmet, in the light of a fire|text=
+The [[Braxonian Weapon Master]] is in a room above the halls, with racks of spears around a fire and two crystal axes on the wall. From Prince Ardant's hall, go west, up the stairs and north along the gallery over the first hall.
+
+There is also a shortcut. In the northern hall, the wall in the west with a banner on it is an illusion. You can walk through it, and the stairs behind it lead up to him.
+{{Said|1=Made of Ice older than time|2={{ItemLink|Soulshiver}}, which the Weapon Master drops}}}}
+<h2 id="Ardant">Prince Ardant</h2>
+{{Lead|image=Erenshor Braxonia - Prince Ardant.jpg|alt=Prince Ardant in a dark hall between two torches|text=
+[[Prince Ardant]] is between two statues in the southern hall. He and Prince Oslind often drop the two pages of the {{ItemLink|Braxonian Scripture}}, in which the people of the city tell their side of the story.
+
+They write that they wanted the power of the spire, and that Brax's fire came down on them for it. {{ItemLink|Godless Amarion}}, the book about the fall of Sivakaya, doesn't mention this. It says that Brax was in despair over her and wanted to stop the blight. [[Braxon Elden]] thinks that the choice was easy for Brax because his people had defied him.
+{{Said|1=...and so we reached for the forbidden fruit of the spire and its promises of power, and our god's wrath descended upon us like a torrent of flames.|2={{ItemLink|Braxonian Scripture}}}}}}
+<h2 id="Oslind">Prince Oslind</h2>
+{{Lead|image=Erenshor Braxonia - The pool.jpg|alt=Prince Oslind and two guards in front of a barred gate, seen across a pool|text=
+The largest hall is in the east and has a long pool in the middle. [[Prince Oslind]] is at the far end, in front of the door to the Flame Well.
+{{Said|1=It vibrates against your chest and you feel a sense of power grow inside yourself.|2={{ItemLink|Crest of Braxonia}}, which Oslind drops}}}}
+<h2 id="Flame_Well">The Flame Well</h2>
+{{Lead|image=Erenshor Braxonia - The Flame Well.jpg|alt=A bright flame rises from a well between two statues and orange banners|text=
+Brax's fire still burns in the [[Braxonian Flame Well]]. You can [[Item Quality#Bless an item|bless your gear]] in it.
+
+It's also the place to [[Lighting the Nighthollow Candle|light the Nighthollow Candle]]. Brax lit this candle himself when he gave it to the founder of the [[The Agents of The Wisp|Wisp]], but its flame has gone out. [[Larviso Poltir]] needs it burning again to find out how to restore Sivakaya.
+{{Said|1=Only a flame of Brax will be sufficient - you must find a place where the flames of Brax burn strong, and ignite the candle!|2=[[Larviso Poltir]]}}}}
+<h2 id="Library">The library</h2>
+{{Lead|image=Erenshor Braxonia - The library.jpg|alt=The Historian in an orange tabard on a large red rug, with a bookshelf on the left|text=
+Take the stairs down from the first hall, go north and follow the passage to the left. The [[Historian of Braxonia]] is in the library at its end. He always drops {{ItemLink|Godless Amarion}}, which tells how Azynthi corrupted Sivakaya and why Brax buried this city.
+
+He also has the {{ItemLink|Pupil's Pin}}. Sivakaya and Brax once ran a school of magic on [[The Duskenlight Coast#School|The Duskenlight Coast]], and its pupils wore this pin. If you wear it there at night, the ghosts of the pupils don't attack you, but the teachers still do.
+{{Said|1=Only he who dons a pin shall be welcomed, blessed by Brax or by Sivakaya - it matters not, any Braxonian or Sivakayan historian might gift status to a pupil.|2={{ItemLink|Recovered Text}}}}}}
+<h2 id="Village">The village</h2>
+{{Lead|image=Erenshor Braxonia - The village.jpg|alt=White houses with flat roofs and bare trees in a dark cave|text=
+From the stairs, the way south goes through a door into a cave, and a path winds down to a village deep under the gate. Laundry still hangs between the houses, and some of the trees are burnt.
+
+The [[Braxonian Ascended|Ascended]] and the [[Braxonian Tempest|Tempests]] here shout "For Braxonia!" like the guards, and the [[Braxon Prospect|Prospects]] say "Brax smite you!" On the surface, Braxon Elden has found old writings about underground tunnels.
+{{Said|1=The writings we've uncovered allude to warnings given by Brax, and hint at a network of underground tunnels meant to sustain life.|2=[[Braxon Elden]]}}}}
+<h2 id="Statue">The Statue of Brax</h2>
+{{Lead|image=Erenshor Braxonia - The Statue of Brax.jpg|alt=A giant stone figure in a robe on a pedestal in a cave|text=
+At the northeast end of the village, a path goes east under the halls and then north into the caves. Turn left at the fork and follow the path past the [[Braxonian High Guard|High Guards]]. At its end, a giant [[Statue of Brax]] without a face is on a pedestal between two of them. When you get close, it groans and jerks forward.
+
+The statue is the only source of {{ItemLink|Braxonian Ore}}, which you need to [[Recovering the Nighthollow Candle|restore the Nighthollow Candle]].
+{{Said|1=We curse the name of our god, for in his fury, he sealed our fate and turned his back.|2={{ItemLink|Braxonian Scripture}}}}}}
+<h2 id="Portal"><span id="Planar_Guards"></span>The portal of Brax</h2>
+{{Lead|image=Erenshor Braxonia - The portal.jpg|alt=A small light at the top of stone steps, between orange and blue rocks|text=
+Turn right at the fork to get to the portal that Brax gave to his city. One half of the cave is full of snow and ice, and a fire burns in the other. The [[Braxonian Planar Guard (Fire)]] and the [[Braxonian Planar Guard (Ice)]] protect the portal. In the scripture, the survivors write that they are trying to open a way to Brax to take revenge on him.
+
+You can't go through the portal. Braxon Elden can [[A Lost Portal|join the shards]] that the two guards drop. Later, you bring the rune he makes and an {{ItemLink|Eldrich Crystal}} from the [[Secluded Sanctuary]] to the [[Elemental Energy]], the light at the top of the steps, and get the {{ItemLink|Rune of Elements}}. With it, you can open a portal to [[Brax's Plane of Elements]] in your [[Reliquary Hall]].
+{{Said|1=With ancient knowledge and forbidden magic, we toil tirelessly to open a portal to the realm of the divine, seeking to confront our erstwhile deity and demand justice for our fallen kin.|2={{ItemLink|Braxonian Scripture}}}}}}
+<h2 id="Quests">Quests</h2>
+* [[Braxonian Scripture (Quest)|Braxonian Scripture]]: Bring both pages to Braxon Elden in the desert.
+* [[Lighting the Nighthollow Candle]]: Light the candle at the Flame Well.
+* [[The Loss Stone]]: Wear the pin of the Historian and visit the old school at night.
+* [[A Lost Portal]] and [[A Lost Portal Pt. 2]]: Get the rune for Brax's Plane of Elements.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>In the halls</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Braxonian Honor Guard|Level 30}}
+{{Zone inhabitant|Braxonian Flame Well|Blesses gear}}
+</div>
+<h3>In the village and the caves</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Braxon Prospect|Level 29}}
+{{Zone inhabitant|Braxonian Ascended|Level 29}}
+{{Zone inhabitant|Braxonian Tempest|Level 29}}
+{{Zone inhabitant|Braxonian High Guard|Level 31}}
+{{Zone inhabitant|Elemental Energy|Quest, at the portal}}
+</div>
+</div>
+{{Zone directory|connections=Braxonia}}
+[[Category:Fallen Braxonia]]

@@ -833,6 +833,127 @@
       "zoneline:brake:hidden:366.60:-380.00:782.40"
     ]
   },
+  "Braxonia": {
+    "cover": "Erenshor Braxonia - The Planar Guards.jpg",
+    "pictures": [
+      "Erenshor Braxonia - The first hall.jpg",
+      "Erenshor Braxonia - The Weapon Master.jpg",
+      "Erenshor Braxonia - Prince Ardant.jpg",
+      "Erenshor Braxonia - The pool.jpg",
+      "Erenshor Braxonia - The Flame Well.jpg",
+      "Erenshor Braxonia - The library.jpg",
+      "Erenshor Braxonia - The village.jpg",
+      "Erenshor Braxonia - The Statue of Brax.jpg",
+      "Erenshor Braxonia - The portal.jpg"
+    ],
+    "stops": {
+      "character:braxonian historian": {
+        "placements": [
+          {
+            "height": 45.290321350097656
+          }
+        ],
+        "position": [
+          633.45,
+          443.59
+        ]
+      },
+      "character:braxonian planar guardian fire": {
+        "placements": [
+          {
+            "height": 14.903728485107422
+          }
+        ],
+        "position": [
+          336.1,
+          291.04
+        ]
+      },
+      "character:braxonian planar guardian ice": {
+        "placements": [
+          {
+            "height": 14.140000343322754
+          }
+        ],
+        "position": [
+          327.64,
+          293.3
+        ]
+      },
+      "character:braxonian prince ardant": {
+        "placements": [
+          {
+            "height": 59.47459411621094
+          }
+        ],
+        "position": [
+          353.85,
+          748.78
+        ]
+      },
+      "character:braxonian prince oslind": {
+        "placements": [
+          {
+            "height": 59.47459411621094
+          }
+        ],
+        "position": [
+          145.42,
+          593.7
+        ]
+      },
+      "character:braxonian weapon master": {
+        "placements": [
+          {
+            "height": 74.97460174560547
+          }
+        ],
+        "position": [
+          413.37,
+          488.4
+        ]
+      },
+      "character:elemental energy:braxonia:325.47:27.02:264.04": {
+        "placements": [
+          {
+            "height": 27.020000457763672
+          }
+        ],
+        "position": [
+          325.47,
+          264.04
+        ]
+      },
+      "character:flamewell:braxonia:86.83:59.42:593.95": {
+        "placements": [
+          {
+            "height": 59.424747467041016
+          }
+        ],
+        "position": [
+          86.83,
+          593.95
+        ]
+      },
+      "character:statue of brax": {
+        "placements": [
+          {
+            "height": 2.3842334747314453
+          }
+        ],
+        "position": [
+          659.77,
+          487.78
+        ]
+      },
+      "zoneline:braxonia:braxonian:563.16:83.09:550.87": {
+        "position": [
+          563.16,
+          550.87
+        ]
+      }
+    }
+  },
   "Braxonian": {
     "cover": "Erenshor Braxonian - The whole spire.jpg",
     "pictures": [
@@ -1890,6 +2011,99 @@
       }
     }
   },
+  "PlaneOfBrax": {
+    "cover": "Erenshor PlaneOfBrax - Between ice and fire.jpg",
+    "pictures": [
+      "Erenshor PlaneOfBrax - The statue of Brax.jpg",
+      "Erenshor PlaneOfBrax - Ice and fire.jpg",
+      "Erenshor PlaneOfBrax - The bridge of the giants.jpg",
+      "Erenshor PlaneOfBrax - The Warder of Ice.jpg",
+      "Erenshor PlaneOfBrax - The lava bridge.jpg",
+      "Erenshor PlaneOfBrax - The Chunk of Amarion.jpg",
+      "Erenshor PlaneOfBrax - The city.jpg",
+      "Erenshor PlaneOfBrax - Elementalist Mizuki.jpg",
+      "Erenshor PlaneOfBrax - The throne hall.jpg"
+    ],
+    "stops": {
+      "character:chunk of amarion": {
+        "placements": [
+          {
+            "height": 0.3282603621482849
+          }
+        ],
+        "position": [
+          1704.07,
+          452.72
+        ]
+      },
+      "character:frost": {
+        "placements": [
+          {
+            "height": 35.16410827636719
+          }
+        ],
+        "position": [
+          1249.89,
+          578.56
+        ]
+      },
+      "character:god brax@spawn:planeofbrax:2530.06:75.55:404.02": {
+        "placements": [
+          {
+            "height": 75.55045318603516
+          }
+        ],
+        "position": [
+          2530.06,
+          404.02
+        ]
+      },
+      "character:inferno": {
+        "placements": [
+          {
+            "height": 35.15253829956055
+          }
+        ],
+        "position": [
+          1250.6,
+          327.5
+        ]
+      },
+      "character:mizuki": {
+        "placements": [
+          {
+            "height": 55.14999008178711
+          }
+        ],
+        "position": [
+          2174.67,
+          402.5
+        ]
+      },
+      "character:warder of flame": {
+        "placements": [
+          {
+            "height": 55.86395263671875
+          }
+        ],
+        "position": [
+          258.94,
+          179.99
+        ]
+      },
+      "character:warder of ice": {
+        "placements": [
+          {
+            "height": 59.720001220703125
+          }
+        ],
+        "position": [
+          295.02,
+          775.56
+        ]
+      }
+    }
+  },
   "PlaneOfFernalla": {
     "cover": "Erenshor PlaneOfFernalla - The great willow.jpg",
     "pictures": [
@@ -2217,6 +2431,208 @@
         "position": [
           84.68,
           229.0
+        ]
+      }
+    }
+  },
+  "Ripper": {
+    "cover": "Erenshor Ripper - The keep and the lake.jpg",
+    "pictures": [
+      "Erenshor Ripper - The road to the gate.jpg",
+      "Erenshor Ripper - The Sivakayan camp.jpg",
+      "Erenshor Ripper - The town.jpg",
+      "Erenshor Ripper - The fallen statue.jpg",
+      "Erenshor Ripper - The training ground.jpg",
+      "Erenshor Ripper - Phoebe's back room.jpg",
+      "Erenshor Ripper - The hall of the keep.jpg",
+      "Erenshor Ripper - Ripper DeMerth.jpg",
+      "Erenshor Ripper - The willow.jpg",
+      "Erenshor Ripper - The faeries at the lake.jpg",
+      "Erenshor Ripper - The portal ruins.jpg",
+      "Erenshor Ripper - Snoot.jpg"
+    ],
+    "stops": {
+      "character:adonnale thistlewich": {
+        "placements": [
+          {
+            "height": 62.286415100097656
+          }
+        ],
+        "position": [
+          368.5,
+          337.47
+        ]
+      },
+      "character:alexandra jules": {
+        "placements": [
+          {
+            "height": 61.30253601074219
+          }
+        ],
+        "position": [
+          661.12,
+          449.24
+        ]
+      },
+      "character:comstock retalio": {
+        "placements": [
+          {
+            "height": 52.388362884521484
+          }
+        ],
+        "position": [
+          684.46,
+          374.03
+        ]
+      },
+      "character:goldie retalio": {
+        "placements": [
+          {
+            "height": 61.9283561706543
+          }
+        ],
+        "position": [
+          658.57,
+          328.35
+        ]
+      },
+      "character:halzee": {
+        "placements": [
+          {
+            "height": 62.138362884521484
+          }
+        ],
+        "position": [
+          648.31,
+          431.77
+        ]
+      },
+      "character:jeremie galyard": {
+        "placements": [
+          {
+            "height": 79.87979125976562
+          }
+        ],
+        "position": [
+          483.24,
+          546.06
+        ]
+      },
+      "character:leena halsted": {
+        "placements": [
+          {
+            "height": 50.34000015258789
+          }
+        ],
+        "position": [
+          532.26,
+          247.84
+        ]
+      },
+      "character:ripparian priest:ripper:627.30:62.09:383.16": {
+        "placements": [
+          {
+            "height": 62.08836364746094
+          }
+        ],
+        "position": [
+          627.3,
+          383.16
+        ]
+      },
+      "character:ripper demerth": {
+        "placements": [
+          {
+            "height": 139.96945190429688
+          }
+        ],
+        "position": [
+          549.23,
+          514.98
+        ]
+      },
+      "character:ripper gate guard": {
+        "placements": [
+          {
+            "height": 52.1312370300293
+          }
+        ],
+        "position": [
+          536.89,
+          285.7
+        ]
+      },
+      "character:shady merchant:1": {
+        "placements": [
+          {
+            "height": 58.528358459472656
+          }
+        ],
+        "position": [
+          463.98,
+          329.81
+        ]
+      },
+      "character:sivakayan spymaster": {
+        "placements": [
+          {
+            "height": 52.46137619018555
+          }
+        ],
+        "position": [
+          781.64,
+          582.05
+        ]
+      },
+      "character:sm_prop_brazier_01 (1):ripper:130.15:62.11:294.67": {
+        "placements": [
+          {
+            "height": 62.10900115966797
+          }
+        ],
+        "position": [
+          130.15,
+          294.67
+        ]
+      },
+      "character:soot": {
+        "placements": [
+          {
+            "height": 43.68667984008789
+          }
+        ],
+        "position": [
+          767.82,
+          161.98
+        ]
+      },
+      "character:winkles@spawn:ripper:190.65:56.05:291.02": {
+        "placements": [
+          {
+            "height": 56.0513916015625
+          }
+        ],
+        "position": [
+          190.65,
+          291.02
+        ]
+      },
+      "zoneline:ripper:abyssal:960.25:47.49:684.77": {
+        "position": [
+          960.25,
+          684.77
+        ]
+      },
+      "zoneline:ripper:loomingwood:487.90:47.92:46.54": {
+        "position": [
+          487.9,
+          46.54
+        ]
+      },
+      "zoneline:ripper:ripperportal:122.95:66.72:287.34": {
+        "position": [
+          122.95,
+          287.34
         ]
       }
     }

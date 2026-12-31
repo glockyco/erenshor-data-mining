@@ -1,0 +1,123 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=PlaneOfBrax
+|alt=A road under a stone arch between blue cliffs of ice and red mountains, with a blue and a red elemental on it
+|summary='''Brax's Plane of Elements''' is a land of ice and lava, the home of the god [[Brax, God of Elements|Brax]]. It's one of the four planes where you [[Raids|raid]].
+|context=Brax and [[Sivakaya]] created the world together. Then [[Azynthi]] corrupted her, and Brax buried his own city and went to [[History of Erenshor#The War of the Gods|war against her]].
+|quote=Unable to bear further sight of their crumbling shared creation, Brax turned away, leaving the world to its fate.
+|speaker={{ItemLink|Godless Amarion}}
+|map=Raid map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|PlaneOfBrax}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>You [[Raids|raid]] with 14 SimPlayers from your [[Guild|guild]], in three parties of five. Your own party should be level 35. For the other two parties, level 30 to 34 is enough at first. The enemies are level 42, and Brax is level 43. The regular enemies drop gear for [[Arcanist|Arcanists]].</p>
+<p>The enemies behind [[Frost]] and [[Inferno]] are much harder than the ones before them. Some players go to another plane at that point and come back later. For a good order, see [[Raids#Boss order|Raids]]. For the fights, see the page of each boss.</p>
+<p>To open the portal, go to the table in your [[Reliquary Hall]], put a {{ItemLink|Rune of Elements}} into the corner slot called Elements and press '''Build'''. For the rune, you first need two shards from the [[Braxonian Planar Guard (Fire)]] and the [[Braxonian Planar Guard (Ice)]] in [[Fallen Braxonia]]. The [[Raid Unlocking Walkthrough]] explains how to make one.</p>
+<p>There is no [[Death#Wishing wells|wishing well]] in the plane. If your whole raid dies, you respawn in the Reliquary Hall. There is no portal back, so take your {{ItemLink|Box of Portals}} with you.</p>
+<p>Stay out of the lava where you can. It burns you and your SimPlayers as long as you're in it.</p>
+{{Said|1=If you get stuck, try going another direction or even to a different Raid Zone for a while.|2=The message when you first enter a raid zone}}
+</div>
+</div>
+<h2 id="Statue">The statue of Brax</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The statue of Brax.jpg|alt=A huge statue of Brax with a raised hand, between two pillars and two fires|text=
+You arrive at the eastern end of the plane, in front of a huge statue of Brax. The same statue is on [[The Duskenlight Coast]], in the ruins of the school of magic that Brax and Sivakaya had there.
+
+The two gods were lovers. They made a land where nobody would want for anything. Sivakaya created [[Vitheo the Tactician|Vitheo]] to protect it, and Brax created [[Fernalla, Goddess of Nature|Fernalla]] to make it fertile.
+{{Said|1=Perfection had been achieved at the hand of the lovers, and together, they would be evermore.|2={{ItemLink|Siva-Braxon Teachings (3)}}}}}}
+<h2 id="Valley">Between ice and fire</h2>
+{{Lead|image=Erenshor PlaneOfBrax - Ice and fire.jpg|alt=A dark blue elemental and an orange elemental next to each other on a road|text=
+The road goes west through a long valley. On your left are cliffs of ice, and on your right are black rocks and red mountains. The [[Ice Elemental|Ice Elementals]] are mostly on the icy side and the [[Fire Elemental|Fire Elementals]] on the other.
+
+When the ritual of Azynthi and Sivakaya brought the blight into the world, Brax stopped it with fire. He burned the land, which became the [[Braxonian Desert]], and buried his city Braxonia with its people. Some of them survived and cursed him for it. They tried to open a portal to the realm of the gods, so that they could confront him.
+{{Said|1=We, the survivors of divine wrath, have dared to dream of retribution against the god of fire and ice who condemned us to oblivion.|2={{ItemLink|Braxonian Scripture|stablekey=item:gen - braxonian scripture 1|text=Braxonian Scripture}}}}}}
+<h2 id="Bridge"><span id="Frost"></span><span id="Inferno"></span>The bridge of the giants</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The bridge of the giants.jpg|alt=A stone bridge under an arch, with a blue giant on the icy side and a red giant on the side of the mountains|text=
+In the middle of the plane, the road crosses a long stone bridge that runs from the ice to the fire. The giant [[Frost]] is at its southern end and his brother [[Inferno]] at the northern end. Two beams connect them.
+
+Cliffs close the way behind each giant. They disappear when both brothers are dead, and a [[Braxonian Chest]] with their loot appears on the bridge. Then you can go up to the two Warders, in the order you like.
+{{Said|1=WE FIGHT AS ONE!|2=[[Frost]] and [[Inferno]]}}}}
+<h2 id="Ice">The hall in the ice</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The Warder of Ice.jpg|alt=A dark blue dragon in a hall of ice with a tiled floor|text=
+Behind Frost, a path goes up into the ice and then all the way back east, high above the valley. [[Greater Ice Elemental|Greater Ice Elementals]] and skeletons called [[Tundra Walker|Tundra Walkers]] are on the way.
+
+At the end of the path is a dark hall with pillars of ice and burning braziers. The dragon at its far end is the [[Warder of Ice]].
+{{Said|1=Wielded by those closest to Brax|2={{ItemLink|Warder's Staff}}, which the Warder of Ice can drop}}}}
+<h2 id="Fire">The lake of lava</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The lava bridge.jpg|alt=A stone bridge with pointed towers over a lake of lava below red mountains|text=
+The path behind Inferno goes east too. It passes ruins and crosses a lake of lava on a stone bridge. [[Lava Fiend|Lava Fiends]] and [[Greater Fire Elemental|Greater Fire Elementals]] guard it.
+
+The [[Warder of Flame]], a red dragon, is at the eastern end. He is in a pool of lava between the mountains.
+{{Said|1=Someone swears the dragon was wearing this on one of his claws|2={{ItemLink|Gauntlets of Fiery Strength}}, which the Warder of Flame can drop}}}}
+<h2 id="Chunk"><span id="Ward"></span>The hidden road</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The Chunk of Amarion.jpg|alt=A giant of green and black rock on a path between dark cliffs, with a wall and a palace above it|text=
+West of the bridge, a magical wall blocks the road to the city. It disappears when both Warders are dead. You only have to do this once with each character. On your next visit, the road is open, and you can go straight to the city without fighting the giants and the Warders.
+
+Behind the wall is the [[Chunk of Amarion]], a giant of green and black rock. Amarion is the name of the world that Brax and Sivakaya created. You don't have to kill the Chunk to get to the city.
+{{Said|1=This dagger was forged in the flames of the moment Brax burned his prized city to save Amarion from the Blight.|2={{ItemLink|King's Gambit}}, which the Chunk can drop}}}}
+<h2 id="City">The city</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The city.jpg|alt=Flat houses and a bell tower in front of a stone gate, with a palace and two huge statues above them|text=
+Behind a stone wall is a city with flat roofs and small bell towers, like the houses in [[Fallen Braxonia]]. Two huge statues look down on it, and the one in the south is Brax.
+
+According to [[Braxon Kylith]], people say that Brax visited Braxonia himself and gave the city a portal to his plane. The [[Guardian of Brax|Guardians of Brax]] still fight in the name of the buried city.
+{{Said|1=For Braxonia!|2=[[Guardian of Brax]]}}}}
+<h2 id="Mizuki">The gate of the palace</h2>
+{{Lead|image=Erenshor PlaneOfBrax - Elementalist Mizuki.jpg|alt=Elementalist Mizuki in a black and gold robe in front of a gate with glowing blue bars|text=
+[[Elementalist Mizuki]] guards the gate of the palace, at the western end of the city. The gate opens when she is dead. Behind it, a wide staircase goes up to the palace.
+{{Said|1=Your thoughts ignite with visions of flames|2={{ItemLink|Fiery Thoughts}}, which Mizuki can drop}}}}
+<h2 id="Brax">The palace</h2>
+{{Lead|image=Erenshor PlaneOfBrax - The throne hall.jpg|alt=Brax in a white and red robe in front of a throne, with a huge map on the wall behind it|text=
+The palace is one huge hall. Two groups of three guards stand between you and the throne. [[Brax, God of Elements|Brax]] is in front of his throne at the far end. A huge map covers the wall behind him.
+
+Brax wanted nothing more to do with the world, but Azynthi's darkness has reached him here too.
+{{Said|1=It has touched us all. Fernalla. Vitheo. Brax. Even Soluna bears its mark.|2=[[Shattered Sivakaya]]}}
+{{Spoiler|What happens to Brax|2=
+When you've won, the [[Spirit of Brax]] appears in front of the throne. Talk to him before you leave. He left the world in the hope that Sivakaya and Azynthi would lose interest in it. He says that he and Sivakaya hid the darkness of the world under the ground, where it grew until Azynthi found it. In [[Vitheo's Plane of Valor]], his son Vitheo tells you that Brax was weakened by the terrible things he had to do, and that Sivakaya used this to put the darkness into him.
+
+Brax hopes that Sivakaya can still be saved. If you have the halves of the rune from Vitheo and Fernalla with you, he joins them for you. Together with the {{ItemLink|Celestine Portal}} from [[Soluna]], the rune will bring you to Sivakaya once her plane is in the game.
+{{Said|1=In trying to create a utopia, we built a tragedy.|2=[[Spirit of Brax]]}}
+}}}}
+<h2 id="Quests">Quests</h2>
+* [[Repairing the Sivakayan Rune]]: Bring Brax the two halves of the rune after you've beaten him. You get them from the spirits of Vitheo and Fernalla in their planes.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>In the valley</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Ice Elemental|Level 42}}
+{{Zone inhabitant|Fire Elemental|Level 42}}
+</div>
+<h3>On the way to the Warders</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Greater Ice Elemental|Level 42, ice side}}
+{{Zone inhabitant|Tundra Walker|Level 42, ice side}}
+{{Zone inhabitant|Greater Fire Elemental|Level 42, fire side}}
+{{Zone inhabitant|Lava Fiend|Level 42, fire side}}
+</div>
+<h3>In the city and the palace</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Guardian of Brax|Level 42}}
+{{Zone inhabitant|Braxon Ice Crystal|Level 42, in the palace}}
+{{Zone inhabitant|Elemental Crystal|Level 42, in the palace}}
+</div>
+<h3>Only during boss fights</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Planar Frost Energy|Level 35, with Frost}}
+{{Zone inhabitant|Planar Flame Energy|Level 35, with Inferno}}
+{{Zone inhabitant|Large Ice Elemental|Level 42, with the Warder of Ice}}
+{{Zone inhabitant|Large Fire Elemental|Level 42, with the Warder of Flame}}
+{{Zone inhabitant|Icy Remnant|Level 42, with Mizuki}}
+{{Zone inhabitant|Fiery Remnant|Level 42, with Mizuki}}
+{{Zone inhabitant|Ice Golem|Level 42, with Brax}}
+{{Zone inhabitant|Elemental Construct|Level 42, with Brax}}
+{{Zone inhabitant|Azynthian Corruptor|Level 42, with Brax}}
+{{Zone inhabitant|Growing Void|Level 42, with Brax}}
+</div>
+</div>
+{{Zone directory|connections=PlaneOfBrax}}
+[[Category:Brax's Plane of Elements]]

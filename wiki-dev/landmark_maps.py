@@ -52,6 +52,9 @@ BOUNDS = {
     "StowawayPortal": (-230, -105, 60, 160),
     "PlaneOfVitheo": (370, 90, 860, 600),
     "PlaneOfSoluna": (-685, 587, 65, 1448),
+    "Ripper": (20, -720, 1010, 5),
+    "Braxonia": (-735, 204, -27, 809),
+    "PlaneOfBrax": (-2640, 40, 0, 900),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -92,6 +95,9 @@ ALT = {
     "StowawayPortal": "The round platform with the portal in the north and the bosses in the south",
     "PlaneOfVitheo": "The island with the beach in the northwest, the arena in the middle and the wreck in the east",
     "PlaneOfSoluna": "The floors of the palace, with the arrival platform in the west and long bridges",
+    "Ripper": "The town and the keep inside the wall, the lake in the west and the Sivakayan camp in the northeast",
+    "Braxonia": "The halls of Fallen Braxonia, with the village, the library and the caves",
+    "PlaneOfBrax": "The valley between ice and fire with the bridge in the middle and the walled city in the west",
 }
 
 
@@ -289,6 +295,25 @@ BOSS_STOPS = {
         "character:nadir",
         "character:soluna",
         "character:zenith",
+    },
+    "Ripper": {"character:sivakayan spymaster", "character:soot"},
+    "Braxonia": {
+        "character:braxonian weapon master",
+        "character:braxonian prince ardant",
+        "character:braxonian prince oslind",
+        "character:braxonian historian",
+        "character:statue of brax",
+        "character:braxonian planar guardian fire",
+        "character:braxonian planar guardian ice",
+    },
+    "PlaneOfBrax": {
+        "character:frost",
+        "character:inferno",
+        "character:warder of ice",
+        "character:warder of flame",
+        "character:chunk of amarion",
+        "character:mizuki",
+        "character:god brax@spawn:planeofbrax:2530.06:75.55:404.02",
     },
 }
 
@@ -791,6 +816,47 @@ POINTS = {
         ("Zenith", "character:zenith", "#Twins", ""),
         ("Nadir", "character:nadir", "#Twins", ""),
         ("Soluna", "character:soluna", "#Soluna", ""),
+    ],
+    "Ripper": [
+        ("Leena Halsted", "character:leena halsted", "#Gate", "down"),
+        ("The gate", "character:ripper gate guard", "#Gate", ""),
+        ("The bank", "character:comstock retalio", "#Town", "right"),
+        ("The Auction House", "character:goldie retalio", "#Town", "down"),
+        ("The church", "character:ripparian priest:ripper:627.30:62.09:383.16", "#Church", "left"),
+        ("The tavern", "character:halzee", "#Church", "left"),
+        ("The training ground", "character:alexandra jules", "#Classes", "up right"),
+        ("Phoebe's house", "character:shady merchant:1", "#Phoebe", ""),
+        ("The hall of the keep", "character:jeremie galyard", "#Hall", ""),
+        ("Ripper DeMerth", "character:ripper demerth", "#Ripper", ""),
+        ("The willow", "character:adonnale thistlewich", "#Willow", ""),
+        ("The faeries and Winkles", "character:winkles@spawn:ripper:190.65:56.05:291.02", "#Winkles", "right"),
+        ("The portal ruins", "character:sm_prop_brazier_01 (1):ripper:130.15:62.11:294.67", "#Portal", "up"),
+        ("Sivakayan Spymaster", "character:sivakayan spymaster", "#Camp", ""),
+        ("Snoot", "character:soot", "#Snoot", ""),
+        ("Loomingwood Forest", "zoneline:ripper:loomingwood:487.90:47.92:46.54", "Loomingwood Forest", ""),
+        ("Abyssal Lake", "zoneline:ripper:abyssal:960.25:47.49:684.77", "Abyssal Lake", ""),
+        ("Mysterious Portal", "zoneline:ripper:ripperportal:122.95:66.72:287.34", "Mysterious Portal", "left"),
+    ],
+    "Braxonia": [
+        ("Braxonian Flame Well", "character:flamewell:braxonia:86.83:59.42:593.95", "#Flame_Well", ""),
+        ("Elemental Energy", "character:elemental energy:braxonia:325.47:27.02:264.04", "#Portal", "left"),
+        ("Braxonian Weapon Master", "character:braxonian weapon master", "#Weapon_Master", ""),
+        ("Prince Ardant", "character:braxonian prince ardant", "#Ardant", ""),
+        ("Prince Oslind", "character:braxonian prince oslind", "#Oslind", ""),
+        ("Historian of Braxonia", "character:braxonian historian", "#Library", ""),
+        ("Statue of Brax", "character:statue of brax", "#Statue", ""),
+        ("Planar Guard (Fire)", "character:braxonian planar guardian fire", "#Portal", "down"),
+        ("Planar Guard (Ice)", "character:braxonian planar guardian ice", "#Portal", "up"),
+        ("Braxonian Desert", "zoneline:braxonia:braxonian:563.16:83.09:550.87", "Braxonian Desert", ""),
+    ],
+    "PlaneOfBrax": [
+        ("Frost", "character:frost", "#Bridge", ""),
+        ("Inferno", "character:inferno", "#Bridge", ""),
+        ("Warder of Ice", "character:warder of ice", "#Ice", ""),
+        ("Warder of Flame", "character:warder of flame", "#Fire", ""),
+        ("Chunk of Amarion", "character:chunk of amarion", "#Chunk", ""),
+        ("Elementalist Mizuki", "character:mizuki", "#Mizuki", ""),
+        ("Brax, God of Elements", "character:god brax@spawn:planeofbrax:2530.06:75.55:404.02", "#Brax", ""),
     ],
 }
 

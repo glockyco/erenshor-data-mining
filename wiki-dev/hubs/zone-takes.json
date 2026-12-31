@@ -7400,5 +7400,939 @@
       1800,
       1020
     ]
+  },
+  "Erenshor Ripper - The keep and the lake.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      500,
+      50,
+      120
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-cover 0",
+      "origin": [
+        500,
+        140,
+        20
+      ],
+      "target": [
+        530,
+        185,
+        520
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "e6733b04a7444f76c63492120329daa9c6f8c94d3dbccd6430cabb534d42462f"
+  },
+  "Erenshor Ripper - The road to the gate.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      541,
+      50,
+      240
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-gate 0",
+      "origin": [
+        552,
+        52,
+        205
+      ],
+      "target": [
+        541,
+        63,
+        288
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "ae84756c33370620bad9f0c8bb696b885ffc4fe0d7abc293c9b97bba24c04a2f"
+  },
+  "Erenshor Ripper - The Sivakayan camp.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      790,
+      52,
+      600
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-camp 3",
+      "origin": [
+        810,
+        58,
+        600
+      ],
+      "target": [
+        782,
+        54,
+        578
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "2b7ff9073650dd35d985c89d48dc3b0478611b1abf4dd96ef61a5722f94d1283"
+  },
+  "Erenshor Ripper - The town.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      600,
+      53,
+      340
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-town 3",
+      "origin": [
+        655,
+        110,
+        300
+      ],
+      "target": [
+        550,
+        90,
+        470
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "b728d65a441c451f01124b27dd65a126c56e9855e99a98e910347c265e2cb216"
+  },
+  "Erenshor Ripper - The fallen statue.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      664,
+      60,
+      405
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-statue 2",
+      "origin": [
+        664,
+        66,
+        420
+      ],
+      "target": [
+        675,
+        62.5,
+        417
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "ef680bd23f5a4e36af9209a2baaf9a93b8979d338cd18b6a8bad14fdf082c483"
+  },
+  "Erenshor Ripper - The training ground.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      655,
+      60,
+      452
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-train 3",
+      "origin": [
+        652,
+        64,
+        452
+      ],
+      "target": [
+        670,
+        62,
+        456
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "771565ac47afea6fee67e3b6a2d7cfc95e75ada80d60b329ffc60f13698c19a4"
+  },
+  "Erenshor Ripper - The hall of the keep.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      483,
+      80,
+      535
+    ],
+    "sun": false,
+    "view": {
+      "label": "r-hall 2",
+      "origin": [
+        497,
+        85,
+        528
+      ],
+      "target": [
+        480,
+        86,
+        556
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 1.5
+    },
+    "sha256": "aa4da1d6b09671ef5191d56d9122bc52555d4ac26467b63452cbcb0b7ebcf4f6",
+    "brighten": 0.8
+  },
+  "Erenshor Ripper - Ripper DeMerth.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      549,
+      139,
+      528
+    ],
+    "sun": false,
+    "view": {
+      "label": "r-ripper 2",
+      "origin": [
+        546,
+        142,
+        523
+      ],
+      "target": [
+        549.5,
+        141,
+        515
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 48,
+      "hour": 11,
+      "fillLight": 1.4
+    },
+    "sha256": "05772d3301401755658cb76465a9fa2f2c60a56acf6b7e758e1e5ba386b2d618",
+    "brighten": 0.8
+  },
+  "Erenshor Ripper - The willow.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      541,
+      50,
+      240
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-willow 1",
+      "origin": [
+        300,
+        66,
+        300
+      ],
+      "target": [
+        380,
+        82,
+        340
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "95f7b2911c7de221fb87f3add08c2da77bc0da1c31b9e37b6121fafca7eba21c"
+  },
+  "Erenshor Ripper - The faeries at the lake.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      230,
+      58,
+      270
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-faerie 4",
+      "origin": [
+        190.6,
+        58,
+        286
+      ],
+      "target": [
+        190.6,
+        57.4,
+        292
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "e79125098392a92fd5570bd558d1eeaf6edb3a0134e52f8467374a2a0db68044"
+  },
+  "Erenshor Ripper - The portal ruins.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      145,
+      62,
+      310
+    ],
+    "sun": true,
+    "view": {
+      "label": "r-portal 0",
+      "origin": [
+        152,
+        65,
+        318
+      ],
+      "target": [
+        125,
+        66,
+        289
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0
+    },
+    "sha256": "aae8aa31b9ac4d156cf7d758f571cbd7854f5aa8d92c5673d2b350096b290438"
+  },
+  "Erenshor Ripper - Snoot.jpg": {
+    "scene": "Ripper",
+    "landing": [
+      748,
+      46,
+      156
+    ],
+    "sun": false,
+    "view": {
+      "label": "r-snoot 3",
+      "origin": [
+        755,
+        50,
+        170
+      ],
+      "target": [
+        768,
+        46,
+        161
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 2
+    },
+    "sha256": "58ddd6336d1f348b1a68b3dbf07083ebc923b077d20399a714f67f96d7b052be",
+    "brighten": 0.65
+  },
+  "Erenshor Braxonia - The Planar Guards.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      345,
+      16,
+      330
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-cover 0",
+      "origin": [
+        334,
+        19.5,
+        309
+      ],
+      "target": [
+        331,
+        19,
+        285
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.9
+    },
+    "sha256": "dda2f53c7d5fab522af4303ec13bf1be0c2a93c56e614862c72f132a328e42db"
+  },
+  "Erenshor Braxonia - The first hall.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      503,
+      60,
+      594
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-hall 3",
+      "origin": [
+        470,
+        68,
+        606
+      ],
+      "target": [
+        430,
+        70,
+        585
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "a9e8832cc64abd7f63c2ba5b4a09cac0d767ab500c3c23d24911b436e86d6056"
+  },
+  "Erenshor Braxonia - The Weapon Master.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      425,
+      75,
+      512
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-master 3",
+      "origin": [
+        413,
+        78,
+        503
+      ],
+      "target": [
+        413,
+        76.5,
+        488
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 45,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "6e44e143e04bd19826e4c17f9edbe44d3c79c3853afe5181363c1c869d497a3e"
+  },
+  "Erenshor Braxonia - Prince Ardant.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      354,
+      59,
+      720
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-ardant 1",
+      "origin": [
+        354,
+        62,
+        728
+      ],
+      "target": [
+        354,
+        61.5,
+        749
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "2942f7931527cb5810b8c66e3c591381ed5b61a34a9d25fb62e8c0d9de3a4a69"
+  },
+  "Erenshor Braxonia - The pool.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      180,
+      60,
+      590
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-oslind 2",
+      "origin": [
+        190,
+        64,
+        588
+      ],
+      "target": [
+        146,
+        62,
+        595
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 40,
+      "hour": 11,
+      "fillLight": 1.1
+    },
+    "sha256": "5ce29e29b4e856da9237110a45ede8397a345c15ed5213378efd5652bb361bb2",
+    "brighten": 0.85
+  },
+  "Erenshor Braxonia - The Flame Well.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      120,
+      60,
+      594
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-flame 1",
+      "origin": [
+        112,
+        64,
+        594
+      ],
+      "target": [
+        87,
+        68,
+        594
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "2d7916cfee66f2f4cf27b4ec393b089dbdbfe1a7cdbe008e35f1f0f92bfd40f4"
+  },
+  "Erenshor Braxonia - The library.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      610,
+      46,
+      444
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-library 2",
+      "origin": [
+        618,
+        48,
+        436
+      ],
+      "target": [
+        633,
+        47,
+        446
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "d73e23f00277c8837a2d365d5e8d4eec715f2450a831a4d17b260c5e186e94a8",
+    "brighten": 0.8
+  },
+  "Erenshor Braxonia - The village.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      575,
+      24,
+      560
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-village 0",
+      "origin": [
+        622,
+        42,
+        622
+      ],
+      "target": [
+        578,
+        24,
+        568
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "8e97d6fe0af5d6c459c81717085cd4f89368c8545df7818ef2d444584ec76a0e"
+  },
+  "Erenshor Braxonia - The Statue of Brax.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      655,
+      3,
+      440
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-statue 0",
+      "origin": [
+        655,
+        4,
+        462
+      ],
+      "target": [
+        660,
+        9,
+        488
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 2
+    },
+    "sha256": "e64a154c9a35f7c244198a770c2a88f1f522ea5c09dccab8ecddb85b85e6be6d",
+    "brighten": 0.75
+  },
+  "Erenshor Braxonia - The portal.jpg": {
+    "scene": "Braxonia",
+    "landing": [
+      338,
+      15,
+      300
+    ],
+    "sun": false,
+    "view": {
+      "label": "b-portal 0",
+      "origin": [
+        333,
+        19,
+        284
+      ],
+      "target": [
+        325,
+        25,
+        262
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.8
+    },
+    "sha256": "9994b30dd709f1357780c027c81d4bc7de095f584acb94d2eb11d620a319569a"
+  },
+  "Erenshor PlaneOfBrax - Between ice and fire.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      905,
+      2,
+      468
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-cover 1",
+      "origin": [
+        1000,
+        20,
+        455
+      ],
+      "target": [
+        1250,
+        46,
+        455
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 62,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "c391f6d91e76863940d4206d0b2cac87e1fbfa33e9efb59803a46336381cf5ab"
+  },
+  "Erenshor PlaneOfBrax - The statue of Brax.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      150,
+      1,
+      480
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-statue 1",
+      "origin": [
+        120,
+        5,
+        480
+      ],
+      "target": [
+        35,
+        28,
+        480
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "010911093f040a8a5d5a05d1699f4a2257190757d65b21bcac4099a01c1dd166"
+  },
+  "Erenshor PlaneOfBrax - Ice and fire.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      1022,
+      13,
+      455
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-valley 1",
+      "origin": [
+        1045,
+        18,
+        455
+      ],
+      "target": [
+        1090,
+        20,
+        454
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "08327f2684308eb1e1abd204edff5401fd72ff8d12ef6f5f75a945f05821c06c"
+  },
+  "Erenshor PlaneOfBrax - The bridge of the giants.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      905,
+      2,
+      468
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-cover 5",
+      "origin": [
+        1130,
+        60,
+        455
+      ],
+      "target": [
+        1250,
+        40,
+        455
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 75,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "cab2f6836173409883c12deed4bd17841f4a332f0c7685a4f524d2e6636f5bca"
+  },
+  "Erenshor PlaneOfBrax - The Warder of Ice.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      400,
+      60,
+      776
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-ice 2",
+      "origin": [
+        325,
+        68,
+        790
+      ],
+      "target": [
+        295,
+        68,
+        775
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "e1c2cc1ee4fc7f13921bcab00f661374725acd2737face8111e2c9adc0056312"
+  },
+  "Erenshor PlaneOfBrax - The lava bridge.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      900,
+      75,
+      185
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-lava 2",
+      "origin": [
+        850,
+        80,
+        176
+      ],
+      "target": [
+        690,
+        60,
+        172
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "173f1512bd2c03a9d3ed67ec34be7e889ba6ea3a8dab956ff56636bac7c95939"
+  },
+  "Erenshor PlaneOfBrax - The Chunk of Amarion.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      1640,
+      2,
+      440
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-chunk 2",
+      "origin": [
+        1670,
+        10,
+        452
+      ],
+      "target": [
+        1706,
+        12,
+        453
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "052026bccc3dc387fe4af8dc8ea0babf07bae1ddf57e58641b552b3973a275cd"
+  },
+  "Erenshor PlaneOfBrax - The city.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      1950,
+      30,
+      420
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-city 1",
+      "origin": [
+        1940,
+        90,
+        404
+      ],
+      "target": [
+        2190,
+        85,
+        404
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "b7754303edf0b4161806564dcfea7013a2dd8a49ee5593af856c9a90c142ad85"
+  },
+  "Erenshor PlaneOfBrax - Elementalist Mizuki.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      2130,
+      55,
+      410
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-mizuki 3",
+      "origin": [
+        2160,
+        59,
+        410
+      ],
+      "target": [
+        2175,
+        59.5,
+        402
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 45,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "6c830798e5be7fff8198553729e98172de4015c27d23ed80583f80b8f8b7640c"
+  },
+  "Erenshor PlaneOfBrax - The throne hall.jpg": {
+    "scene": "PlaneOfBrax",
+    "landing": [
+      2400,
+      76,
+      404
+    ],
+    "sun": false,
+    "view": {
+      "label": "e-throne 3",
+      "origin": [
+        2490,
+        84,
+        404
+      ],
+      "target": [
+        2540,
+        90,
+        404
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.5
+    },
+    "sha256": "26e6e2ef1a5b9711980c10569716e9b50278578363cd6185238310ea1202ce5d"
   }
 }

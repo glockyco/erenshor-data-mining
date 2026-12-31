@@ -1,0 +1,168 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Ripper
+|alt=A tall keep with a stone gargoyle on its roof, a walled town in front of it, and a willow beside a lake
+|summary='''Ripper's Keep''' is an ancient fortress in the north, between [[Loomingwood Forest]] and [[Abyssal Lake]]. It belonged to the [[The Children of Sivakaya|Sivakayans]] until [[Ripper DeMerth (Character)|Ripper DeMerth]] and her [[Ripper DeMerth|soldiers]] drove them out a few weeks ago.
+|context=Ripper's soldiers come from [[Port Azure]]. When [[Captain Kilkay]] called all troops back into the city, she refused to give up the settlers in the north. Now there is a small town inside the walls of the keep.
+|quote=Since coming here, I actually feel safe for once. Ripper's going to save this land for us.
+|speaker=[[Daniel Cappo]]
+|map=Keep map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|Ripper}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>The Sivakayans and the faeries outside the walls are level 28. The [[Sivakayan Spymaster]] is level 31 and [[Winkles]] level 33, and both have a [[Respawns#Rare enemies|placeholder]]. The bear [[Snoot]] is level 40 and always up.</p>
+<p>From Loomingwood Forest, the entrance is in the northwest, and you have to leave the lit path at Wardhaven to get there. From Abyssal Lake, you arrive in the northeast, near the [[#Camp|Sivakayan camp]]. The [[Death#Wishing wells|wishing well]] is in the town, behind a [[#Gate|locked gate]]. Until you have the key, the nearest one is in Wardhaven.</p>
+<p>The {{ItemLink|Rune of Ripper's Keep}} takes you straight into the town, even without the key. To leave without the key, go up the stairs east of the gate and jump off the wall.</p>
+<p>The soldiers leave you alone at first. If you kill two of them or do the [[The Azure Guard#Kilkay or Ripper|bounty on Ripper]], Ripper's whole army attacks you, and so do the banker, the auctioneer and some of the traders. If you've done Ripper's bounty on Kilkay before, it takes many more kills.</p>
+{{Said|1=from the map i thought ripper would be a monster or something lmao|2=[[Simulated Players|SimPlayers]] in chat}}
+</div>
+</div>
+<h2 id="Gate">The road to the gate</h2>
+{{Lead|image=Erenshor Ripper - The road to the gate.jpg|alt=Two open tents beside a road that leads to a gate with torches|text=
+[[Leena Halsted]] has her tents by the road. She brings supplies from Port Azure for Ripper, and nobody in the city may know about it. A box that was meant for the burned village of Goodsoil also ends up with her, if you deliver it for [[Hadden Passican]].
+
+The [[Ripper Gate Guard]] doesn't let strangers in, because the Sivakayans had normal humans working for them. Bring the guard a piece of {{ItemLink|Sivakayan Ore}} as proof that you have killed a Sivakayan, and you get the key.
+{{Said|1=Can't trust you just because you don't look like them.|2=[[Ripper Gate Guard]]}}}}
+<h2 id="Camp">The Sivakayan camp</h2>
+{{Lead|image=Erenshor Ripper - The Sivakayan camp.jpg|alt=Tents with dark blue and red stripes on a meadow below cliffs|text=
+The Sivakayans who fled from the keep didn't go far. Their tents are outside the wall in the northeast, on the way to Abyssal Lake. You can walk there from the gate along the outside of the wall.
+
+The [[Sivakayan Spymaster]] has a report about Ripper's army. The Sivakayans are worried because her soldiers fight so well. If all of Port Azure fights like that, they may ask [[Azynthi]] for help through [[Eldoth Molorai]].
+{{Said|1=A sect of non-believers has defected from Port Azure and invaded the North Keep.|2={{ItemLink|Sivakayan Intel}}}}}}
+<h2 id="Town">The town</h2>
+{{Lead|image=Erenshor Ripper - The town.jpg|alt=Stone houses, fir trees and paved streets below a tall keep|text=
+Most people here come from Port Azure and can't go back. [[Dusty McPhenn]] never wanted to be a rebel and still has friends in the city. Smugglers bring goods from there. In the middle of the town, next to the wishing well, is an old teleport platform. [[Evrett Ilsha]] has never seen anyone use it, but you arrive there with the rune.
+
+[[Comstock Retalio]] has the [[Inventory#Bank|bank]] and [[Goldie Retalio]] the [[Auction House]], both in the southeast. The [[Forge]] is on the right behind the gate, next to a gallows and four cages. [[Oscar VanEllis]] has the general store in the southwest. He is waiting to be drafted into the army, and he's afraid that Ripper will start a war with Port Azure.
+{{Said|1=Have you seen a Sivakayan? I hear they're 10 feet tall and have red glowing eyes!|2=[[Elise Cappo]]}}}}
+<h2 id="Church">The church and the tavern</h2>
+{{Lead|image=Erenshor Ripper - The fallen statue.jpg|alt=A large stone statue of a woman on its back beside a pile of rubble|text=
+The church was dedicated to [[Sivakaya]] before Ripper came. The [[Ripparian Priest]] worships all the other gods there. Her statue was removed, which left a hole in the wall. A large statue of her lies in the rubble next to the tavern.
+
+[[Halzee Frange]] sings in the tavern to cheer people up. There are also three [[Baking Oven|ovens]].
+{{Said|1=We've all come from Port Azure at some point, and knowing that we cannot go back takes its toll.|2=[[Halzee Frange]]}}}}
+<h2 id="Classes">The classes</h2>
+{{Lead|image=Erenshor Ripper - The training ground.jpg|alt=Alexandra Jules with red hair and a bow on a lawn, with crates and training dummies behind her|text=
+Every class can buy spells and skills here:
+* [[Paladin]]: [[Gravlo Posser]], in the first house on the right behind the gate.
+* [[Reaver]]: [[Robert Fischer]] and [[Rasterle Raris]], in the southeast, below the Auction House.
+* [[Windblade]]: [[Alexandra Jules]], at the training dummy behind the tavern.
+* [[Stormcaller]]: [[Cara L'roft]], at the targets next to Alexandra.
+* [[Arcanist]]: [[Lasterio Frostwave]], in the library in the northeast.
+* [[Bard]]: [[Halzee Frange]], in the tavern.
+* [[Druid]]: [[Vermic Vineweaver]], at the statue of an angel in the west, below the keep.
+{{Said|1=Ripper has allowed us into the keep, but the people here do not welcome us with open arms.|2=The Reaver [[Rasterle Raris]]}}}}
+<h2 id="Phoebe">Phoebe's house</h2>
+{{Lead|image=Erenshor Ripper - Phoebe's back room.jpg|alt=A stone room with a locked wooden door and a lantern on a table|text=
+[[Phoebe Thistlewick]] collects oddities in a house in the southwest corner of the town. She says that she will soon have something very rare, but her family doesn't believe her. One of the doors in her house is locked.
+
+Her sister [[Elysia Thistlewick]] in Port Azure is worried about her. Say {{Keyword|Phoebe}} to Elysia, and she gives you the key.
+{{Spoiler|Who is behind the door|2=
+Phoebe has locked up the [[Captive Artisan]], a skeleton from a time before the keep was built. The Sivakayans raised it from the dead and left it behind when they fled. Phoebe wants it to tell her old secrets and make things for her. It asks you to put it to rest.
+}}
+{{Said|1=soon I will have something so rare it may change the world!|2=[[Phoebe Thistlewick]]}}}}
+<h2 id="Hall">The hall of the keep</h2>
+{{Lead|image=Erenshor Ripper - The hall of the keep.jpg|alt=A high stone hall with a long red carpet and a huge painting of a woman on the wall|text=
+Go straight north from the gate and up the stairs to get into the keep. Another statue of Sivakaya has been knocked over in the west of the hall. [[Jeremie Galyard]] is near it and tells you that the Sivakayans' writings never mention their goddess, only Azynthi.
+
+[[Celeso the Historian]] wonders about the portraits they left. They don't show Sivakaya, but a man and an unknown woman. Celeso thinks that the man is Azynthi, and that he has taken Sivakaya's power and uses her like a puppet to command her followers.
+
+Jeremie has also found a strange little stone that may have belonged to Azynthi. It's the {{ItemLink|Rune of Ripper's Keep}}, and you get it for three {{ItemLink|Azure Mead}} and a {{ItemLink|Seaspice}}. Jeremie misses the mead from Port Azure.
+{{Said|1=Odd, the portraits on the wall here do not depict Sivakaya...|2=[[Celeso the Historian]]}}}}
+<h2 id="Ripper">Ripper DeMerth</h2>
+{{Lead|image=Erenshor Ripper - Ripper DeMerth.jpg|alt=Ripper DeMerth with red hair and green armor behind a table with a map and small figures|text=
+On the way up, you meet [[Captain Ovid]]. Ovid says that about three dozen Sivakayans were in the keep when Ripper's army arrived. They ran away in the end, and Ripper didn't lose a single soldier.
+
+[[Ripper DeMerth (Character)|Ripper]] is at a war table on the top floor, where her soldiers also sleep. She has nothing against the people of Port Azure, but the [[The Azure Guard|Azure Guard]] is her enemy. Kilkay calls her a traitor and has put a bounty on her head, and she wants his. [[Armorer Nell]], on the same floor, says that they had to kill some of their own comrades to get out of the city.
+
+Her sorcerer [[Ta'Dah, Sorcerer of Ripper|Ta'Dah]] hides from strangers and only appears on Ovid's floor after you've done [[A Bounty on Guard Captain Kilkay|Ripper's bounty on Kilkay]].
+{{Said|1=Softies. We took this place from them without even a scratch on our guys.|2=[[Ripper DeMerth (Character)|Ripper DeMerth]] about the Sivakayans}}}}
+<h2 id="Willow">The willow</h2>
+{{Lead|image=Erenshor Ripper - The willow.jpg|alt=A huge bright green willow between a lake and the wall of the keep|text=
+The great willow outside the western wall grew from a seed of [[Fernalla, Goddess of Nature|Fernalla]]. One of [[Fernalla's Children]] always keeps watch here, and now it's the turn of [[Adonalle Thistlewich]]. Adonalle is glad that the Sivakayans are gone, but doesn't know yet what Ripper is up to.
+
+[[Vermic Vineweaver]] once chased the faeries away from the tree and still has the scars. Vermic would like to be here too, but Ripper insists on having the Druid inside the walls.
+{{Said|1=This Willow is a holy place, and as such it will always be accompanied by one of her faithful children.|2=[[Adonalle Thistlewich]]}}}}
+<h2 id="Winkles">The faeries at the lake</h2>
+{{Lead|image=Erenshor Ripper - The faeries at the lake.jpg|alt=A faerie with blue butterfly wings on the shore of a lake|text=
+The faeries of the [[The Skyfolk|Skyfolk]] are all around the lake, except on the side of the willow, and they attack you on sight. [[Winkles]] is a rare spawn and can appear in place of any of them.
+{{Said|1=It's all good til you run into Winkles lol|2=[[Simulated Players|SimPlayers]] in guild chat}}}}
+<h2 id="Portal">The portal ruins</h2>
+{{Lead|image=Erenshor Ripper - The portal ruins.jpg|alt=A stone platform with stairs, a brazier and an old arch below a cliff|text=
+The ruins southwest of the lake are older than Ripper's town. A stairway goes up to a platform with the last of the three [[Mysterious Portal|Mysterious Portals]]. It takes you into [[Mysterious Portal#Ripper|a nightmare]] with dark halls and a forest. You need a {{ItemLink|Nightmare Crystal}} from there to get into the [[Secluded Sanctuary]].
+
+The portal is closed until you give the [[Ceremonial Brazier]] four things. You find out which ones from a poem that you bring back from the second portal, in [[Fernalla's Revival Plains]].
+{{Said|1=Then add this script to plant fear in bone.|2={{ItemLink|Unborn Phobia}}}}}}
+<h2 id="Snoot">Snoot's cave</h2>
+{{Lead|image=Erenshor Ripper - Snoot.jpg|alt=A huge dark bear in a cave with a skeleton behind it|text=
+When you come from Loomingwood Forest, there is a cave in the cliffs on the right side of the road, behind a tall fir. Skeletons and bones are all over the ground, and the bear [[Snoot]] is at the far end.
+{{Said|1=i feel like there's some secret to find here|2=[[Simulated Players|SimPlayers]] in chat}}}}
+<h2 id="Quests">Quests</h2>
+* [[Hadden's Supplies]]: Bring Leena a box from Fernalla's Revival Plains, and take her receipt back to Hadden for the {{ItemLink|Journeying Boots}}.
+* [[A Key to Ripper's Keep]]: Trade a piece of Sivakayan Ore for the key to the gate.
+* [[A Trade in Ripper's Keep]]: Bring Jeremie three Azure Mead and a {{ItemLink|Seaspice}} for the rune.
+* [[Sivakayan Intel for Ripper]] or [[Sivakayan Intel for Kilkay (1)|for Kilkay]]: Bring one of them the report of the Spymaster.
+* [[A Bounty on Ripper DeMerth]]: Kill Ripper for Kilkay.
+* [[Ripper's Insignia Badges]]: Bring Kilkay the badges of Ripper's soldiers.
+* [[A Bounty on Guard Captain Kilkay]]: Kill Kilkay for Ripper. After that, she sends you after the Sivakayans in Port Azure in [[Ripper's Questline]].
+* [[Ta'Dah's Shadows]]: Bring Ta'Dah three mushroom caps from Abyssal Lake.
+* [[The Captive Artisan]] and [[The Captive Artisan (Ripper)]]: Find out what Phoebe is hiding.
+* [[The Great Willow's Branch]]: Vermic tells you about a lost branch of Fernalla's willow.
+* [[Willow Seeds]]: One of the seeds is under water in the lake, near the willow.
+* [[The Ripper Ritual]]: Open the portal.
+* Portal of Ripper's Keep: Put the {{ItemLink|Rune of Ripper's Keep}} into its slot in the [[Reliquary Hall]] to open a [[Teleportation|portal]] to the town.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>Outside the walls</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Sivakayan Cleric|Level 28}}
+{{Zone inhabitant|Sivakayan Raider|Level 28}}
+{{Zone inhabitant|Sivakayan Reaver|Level 28}}
+{{Zone inhabitant|A Faerie Enchantress|Level 28}}
+{{Zone inhabitant|A Faerie Foliagian|Level 28}}
+{{Zone inhabitant|A Faerie Windchild|Level 28}}
+{{Zone inhabitant|A Mature Grass Spider|Level 4}}
+{{Zone inhabitant|Leena Halsted|Quest}}
+{{Zone inhabitant|Ripper Gate Guard|Quest}}
+{{Zone inhabitant|Adonalle Thistlewich}}
+</div>
+<h3>In the town</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Comstock Retalio|Bank}}
+{{Zone inhabitant|Goldie Retalio|Auction House}}
+{{Zone inhabitant|Oscar VanEllis|General store}}
+{{Zone inhabitant|Phoebe Thistlewick|Oddities, quest}}
+{{Zone inhabitant|Gravlo Posser|Paladin}}
+{{Zone inhabitant|Robert Fischer|Reaver}}
+{{Zone inhabitant|Rasterle Raris|Reaver}}
+{{Zone inhabitant|Alexandra Jules|Windblade}}
+{{Zone inhabitant|Cara L'roft|Stormcaller}}
+{{Zone inhabitant|Lasterio Frostwave|Arcanist}}
+{{Zone inhabitant|Halzee Frange|Bard}}
+{{Zone inhabitant|Vermic Vineweaver|Druid, quest}}
+{{Zone inhabitant|Dusty McPhenn}}
+{{Zone inhabitant|Ripparian Priest}}
+{{Zone inhabitant|Daniel Cappo}}
+{{Zone inhabitant|Elise Cappo}}
+{{Zone inhabitant|Evrett Ilsha}}
+{{Zone inhabitant|Teodor Smart}}
+{{Zone inhabitant|Ripper Soldier}}
+</div>
+<h3>In the keep</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Jeremie Galyard|Quest}}
+{{Zone inhabitant|Ta'Dah, Sorcerer of Ripper|Quest, after the bounty on Kilkay}}
+{{Zone inhabitant|Celeso the Historian}}
+{{Zone inhabitant|Captain Ovid}}
+{{Zone inhabitant|Armorer Nell}}
+</div>
+</div>
+{{Zone directory|connections=Ripper}}
+[[Category:Ripper's Keep]]
