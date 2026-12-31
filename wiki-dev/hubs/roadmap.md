@@ -6,7 +6,7 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 ## 1. Current data everywhere
 
-- Adventure Guide: [share-quest-facts-with-the-guide](../../openspec/changes/share-quest-facts-with-the-guide/proposal.md) corrects the rewards of 28 quests and more. It needs changes to the export and the mod, then a release.
+- Adventure Guide: a full audit on 31 December 2026 found wrong facts, missing sources and quests that stick. `artifacts/reviews/guide-audit/fixes.md` lists every fault with its decision. The next release waits until they are fixed and checked in the game. It includes [share-quest-facts-with-the-guide](../../openspec/changes/share-quest-facts-with-the-guide/proposal.md), which is done on the branch `guide-quest-facts`.
 
 ## 2. Mechanics pages
 
@@ -24,6 +24,7 @@ Every question found until 31 December 2026 has its answer. Search again after a
 ### Statements to correct
 
 - *Recommended Gear* describes an older version in several places, so ask its editors first.
+- *Lost Faith* says that each figure only takes one Stardust until it respawns. The game doesn't enforce that (`TradeWindow.cs` sets `OncePerInstance` and nothing reads it). It is the quest page with this name.
 
 ## 3. Zones
 
