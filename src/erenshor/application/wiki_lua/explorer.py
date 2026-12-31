@@ -20,6 +20,8 @@ def coverage(spawns: list[dict[str, object]]) -> dict[str, dict[str, int]]:
     for spawn in spawns:
         if spawn["tier"] not in {"enemy", "elite", "boss"} or spawn["friendly"] or not spawn["damageable"]:
             continue
+        if spawn["incidental"]:
+            continue
         key = (str(spawn["zone"]), str(spawn["character"]))
         if spawn["scales"]:
             scaling.add(key)

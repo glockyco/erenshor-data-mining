@@ -92,6 +92,56 @@ def test_overview_repository_retains_connection_conditions_of_lines_that_connect
         writer.conn.close()
 
 
+def test_overview_marks_rare_spawns_and_called_helpers_but_not_bosses(tmp_path: Path) -> None:
+    path = tmp_path / "incidental.sqlite"
+    writer = Writer(path)
+    writer.create_schema()
+    writer.conn.execute(
+        "INSERT INTO zones (stable_key, scene_name, zone_name, display_name, wiki_page_name, image_name, zone_type) "
+        "VALUES ('zone:one', 'One', 'One', 'One', 'One', 'One', 'Dungeon')"
+    )
+    writer.conn.executemany(
+        "INSERT INTO characters (stable_key, display_name, image_name, encounter_tier, level, "
+        "is_friendly, invulnerable, can_be_damaged, level_scales_with_player) "
+        "VALUES (?, 'Fixture', 'Fixture', ?, 10, 0, 0, 1, 0)",
+        [
+            ("character:usual", "enemy"),
+            ("character:rare", "enemy"),
+            ("character:helper", "enemy"),
+            ("character:second-boss", "boss"),
+        ],
+    )
+    writer.conn.executemany(
+        "INSERT INTO character_spawns (character_stable_key, spawn_point_stable_key, zone_stable_key, "
+        "is_directly_placed, spawn_chance, source_script) VALUES (?, ?, 'zone:one', 0, ?, ?)",
+        [
+            ("character:usual", "spawn:a", 99.99, None),
+            ("character:rare", "spawn:a", 0.01, None),
+            ("character:helper", "spawn:call", None, "FightEvent"),
+            ("character:helper", "spawn:b", 50, None),
+            ("character:second-boss", "spawn:call", None, "FightEvent"),
+        ],
+    )
+    writer.conn.executemany(
+        "INSERT INTO character_summons VALUES (?, 'spawn:call', 'FightEvent', 'Adds', 'alive', 0, 'character:usual')",
+        [("character:helper",), ("character:second-boss",)],
+    )
+    writer.conn.commit()
+    connection = DatabaseConnection(path, read_only=True)
+    try:
+        rows = ZoneRepository(connection).get_zone_overview_spawns()
+        assert sorted((row["character"], row["incidental"]) for row in rows) == [
+            ("character:helper", 0),
+            ("character:helper", 1),
+            ("character:rare", 1),
+            ("character:second-boss", 0),
+            ("character:usual", 0),
+        ]
+    finally:
+        connection.close()
+        writer.conn.close()
+
+
 def test_explorer_indexes_actual_character_sources_in_their_own_scene(tmp_path: Path) -> None:
     import sqlite3
 

@@ -25,9 +25,7 @@ export default {
             return handleGameVersion();
         }
 
-        // An asset miss. Delegating preserves the deliberate 404 that
-        // `not_found_handling: "none"` produces, rather than inventing a
-        // fallback page.
+        // An asset miss. Delegating answers it with the prerendered `404.html`.
         return env.ASSETS.fetch(request);
     }
 };

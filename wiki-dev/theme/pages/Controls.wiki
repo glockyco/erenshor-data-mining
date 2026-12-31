@@ -1,4 +1,4 @@
-{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
+{{Page links|back=Player Guide|Move|Target and fight|Windows|Buttons at the top|Chat windows|Minimap|Items|Mouse|Controller and Steam Deck|Change the controls|Clean up the screen}}
 You can change most of these keys on the '''Keys''' tab of the options (<code>O</code>). For chat commands, see [[Commands]].
 
 == Move ==
@@ -84,10 +84,17 @@ You can change most of these keys on the '''Keys''' tab of the options (<code>O<
 |-
 | [[File:Button Window lock.png|32px|link=|alt=Padlock]] || Lets you move the windows. Click it again to lock them. If you lose a window, press <code>Esc</code> and click '''Reset UI'''.
 |-
-| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Opens the chat settings
+| [[File:Button Chat settings.png|32px|link=|alt=Speech bubble]] || Adds or removes [[#Chat windows|chat windows]]
 |-
 | [[File:Button Menu.png|32px|link=|alt=Door]] or <code>Esc</code> || Opens the menu
 |}
+
+== Chat windows ==
+At first, you have two chat windows, one for conversations and one for combat. Move the mouse over a window and click the gear in its bottom right corner to choose the messages for it. Untick what you don't want to see. '''Add Tab''' gives the window another tab, up to six. Click the new tab before you choose its messages.
+
+For another window, click the speech bubble [[File:Button Chat settings.png|26px|link=|alt=]] at the top of the screen and then '''Add'''. You can have four. New windows and tabs are empty until you choose their messages. Drag the small plus in the top right corner of a window to resize it. If you want to move it, click the padlock at the top of the screen first and then drag the blue diamond at the bottom left of the window.
+
+Bosses announce their attacks under '''Game & Battle Events'''. Give these messages a window of their own, or they get buried between all the others. '''Raid''', '''MOB Spell Dmg''' and '''Sim Spell Dmg.''' are off at first. To change the colors, open the options (<code>O</code>) and go to the '''UI''' tab.
 
 == Minimap ==
 The minimap is off by default. Turn it on in the [[Server Admin Panel]] on the login screen. It's black in the places you haven't explored yet.
@@ -207,8 +214,6 @@ If the screen gets too busy with a full party, these options (<code>O</code>) he
 | Make damage numbers smaller || Game || Damage Popup Scaler
 |-
 | Stop the screen from shaking || Game || Screen Shake
-|-
-| Fewer lines in the chat || UI || One switch for each kind of message, such as Other Atk for the attacks of others
 |-
 | Less light from spells || GFX || Spell FX (Player), Spell FX (Others)
 |-

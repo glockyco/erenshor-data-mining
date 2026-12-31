@@ -88,7 +88,12 @@ class ZoneRepository(BaseRepository[Zone]):
             raise RepositoryError(f"Failed to retrieve connections for '{scene_name}': {e}") from e
 
     def get_zone_overview_spawns(self) -> list[dict[str, object]]:
-        """Return placed character groups with combat capability and NPC level inputs."""
+        """Return placed character groups with combat capability and NPC level inputs.
+
+        ``incidental`` marks a placement that says nothing about a zone's level: a spawn
+        with a chance below 0.1%, or a helper that an enemy calls during its fight. A boss
+        that joins a fight is not a helper.
+        """
         query = """
             SELECT DISTINCT s.zone_stable_key AS zone,
                    COALESCE(d.group_key, c.stable_key) AS character,
@@ -96,7 +101,14 @@ class ZoneRepository(BaseRepository[Zone]):
                    COALESCE(c.is_friendly, 0) AS friendly,
                    c.level, COALESCE(s.level_mod, 0) AS levelMod,
                    COALESCE(c.group_encounter, 0) AS "group",
-                   COALESCE(c.level_scales_with_player, 0) AS scales
+                   COALESCE(c.level_scales_with_player, 0) AS scales,
+                   (s.spawn_chance > 0 AND s.spawn_chance < 0.1 AND s.source_script IS NULL
+                       AND s.is_directly_placed = 0)
+                   OR (c.encounter_tier <> 'boss' AND EXISTS (
+                       SELECT 1 FROM character_summons h
+                       WHERE h.character_stable_key = c.stable_key
+                         AND h.spawn_point_stable_key = s.spawn_point_stable_key AND h.summon = 'alive'
+                   )) AS incidental
             FROM wiki_character_spawns s
             JOIN characters c ON c.stable_key = s.character_stable_key
             JOIN zones z ON z.stable_key = s.zone_stable_key AND z.wiki_page_name IS NOT NULL

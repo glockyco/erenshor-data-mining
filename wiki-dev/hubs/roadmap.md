@@ -6,7 +6,7 @@ The order follows the questions that players ask on Discord. When a page is fini
 
 ## 1. Current data everywhere
 
-- Adventure Guide: [share-quest-facts-with-the-guide](../../openspec/changes/share-quest-facts-with-the-guide/proposal.md) corrects the rewards of 28 quests and more. It needs changes to the export and the mod, then a release.
+- Adventure Guide: a full audit on 31 December 2026 found wrong facts, missing sources and quests that stick. `artifacts/reviews/guide-audit/fixes.md` lists every fault with its decision. The next release waits until they are fixed and checked in the game. It includes [share-quest-facts-with-the-guide](../../openspec/changes/share-quest-facts-with-the-guide/proposal.md), which is done on the branch `guide-quest-facts`.
 
 ## 2. Mechanics pages
 
@@ -19,21 +19,12 @@ Verify every number in the code or the clean database, put the answer to the com
 
 Compared with all pages on 28 December 2026. Check each fact in the code before you write it. Before you write a page, search Discord again for the questions players ask, such as "how do I get back to Azure", not only for item names, and read the answers and what the developer said. Frequent questions come first.
 
-- *Combat*: that the combat log names the damage type, and that fleeing or feared enemies come back with others.
-- *Simulated Players*: how to call the party off. A main tank of level 13 to 34 whispers you when less than 60% of their points are in Agility.
-- *Player Guide* or *Combat*: why your damage is low.
-- *Status Effects*: how to read your buffs, and why effects end early on enemies above your level.
-- *Controls*: how to set up chat tabs and colors.
-- *Item Quality*, *Planar Stone* and *Planar Stone Shards*: the two characters who turn 10 or 12 shards into a stone. *Sivakrux* and *Planar Stone*: where to get many.
-- *Loot*: when more than one guaranteed drop falls.
-- *Guild*: that players call the Reliquary their guild hall.
-- *Bard*: song range, and the highest enemy level for each sleep song.
-- Pre-raid bosses: resistances and kill order for Siraethe, the Azynthian Keeper, the Shadows and Pamia.
-- Items: *Bag of Offering Stones* never runs out, *Mold: Ethereal Vault* can't be obtained, and *Tempestalia* is needed until Evadne is dead.
+Every question found until 31 December 2026 has its answer. Search again after a game update.
 
 ### Statements to correct
 
 - *Recommended Gear* describes an older version in several places, so ask its editors first.
+- *Lost Faith* says that each figure only takes one Stardust until it respawns. The game doesn't enforce that (`TradeWindow.cs` sets `OncePerInstance` and nothing reads it). It is the quest page with this name.
 
 ## 3. Zones
 
@@ -42,10 +33,8 @@ Every zone page except Bellwain Island is a walk, a guide or a short page of its
 - Fill the missing inhabitants from game data first: [publish-wiki-data-views](../../openspec/changes/publish-wiki-data-views/proposal.md).
 - A zone page is a walk through the zone, as the `wiki-templates` skill describes. Soluna's Landing is the example to follow. 41 pages have one, *Prison* is a short page of its own kind, and *Reliquary Hall* is a guide to the player's own hall. Weak pictures without a better one so far: Gort in Hidden Hills, Vevillo on Stowaway's Step, Ragewhip in Rottenfoot, the ring of stones in The Blight, the volcano in Rockshade Hold and the Spiritist in Old Krakengard. The Bonepits and Lost Cellar need better covers. `zone-takes.json` records the camera of each picture.
 - Add what a zone's enemies are weak to and can be put to sleep by, for the planes.
-- Leave very rare spawns out of the level range at the top of a zone page. *Shivering Step* says 5 to 25 because a Golden Spirit replaces a Shiverman once in 10,000 spawns. Leave out summoned helpers too, because *Jaws of Sivakaya* says 4 to 40 on account of the Ward of Siraethe. `build_zone_overview_rows` in `zones.py` ignores the chance.
 - Delete the page *Ancient Canine* and deploy the sheets. `mapping.json` leaves this boss out, because it never spawns.
 - Check where the SimPlayer quotes on the zone pages come from. The pages say "in guild chat", but some lines are shouts or small talk, such as those in `GenericLines` and `ZoneComments`.
-- Correct `AltSpawnChance` in `SpawnPointTriggerListener.cs` before the next export. It is in percent, so 1 in 10,000 is 0.01, not 0.0001.
 - Leave Bellwain Island alone.
 - Settle these facts on the way: six pages disagree with the game about being a dungeon.
 
@@ -53,7 +42,7 @@ Every zone page except Bellwain Island is a walk, a guide or a short page of its
 
 [read-infoboxes-from-game-data](../../openspec/changes/read-infoboxes-from-game-data/proposal.md) gives every page an infobox that reads the game data. Start with the characters, because 14 of 942 have the new profile and it answers the most questions: where they are, what they drop, what they say. On phones, the first sentence comes before the infobox.
 
-Then write how to fight the bosses whose pages have almost no text, about 99 of 200. Start with the ones before the raids: Aeiros, Vessel Siraethe, Azynthian Keeper, the four Shadows and Pamia the Coward. Soul Linked Spider, Xasxi, Wardwarped Alpha and Elder Guardian also need theirs. Their fights were described on the zone pages until `d97a4a5f2`, which has the old sentences.
+Then write how to fight the bosses whose pages have almost no text, about 87 of 200. The ones before the raids that players asked about on Discord have theirs. Some fights were described on the zone pages until `d97a4a5f2`, which has the old sentences.
 
 On item pages, say what an item is for when the infobox doesn't, such as Sivakrux and Planar Stone. Design a table of item sources for the page body, with the source, zone, chance and conditions.
 

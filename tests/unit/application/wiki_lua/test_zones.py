@@ -20,6 +20,7 @@ def _spawn(**changes: object) -> dict[str, object]:
         "levelMod": 0,
         "group": False,
         "scales": False,
+        "incidental": False,
         **changes,
     }
 
@@ -59,6 +60,12 @@ def test_nonhostiles_and_permanently_undamageable_actors_do_not_create_zero_leve
     ]
     row = build_zone_overview_rows({"zone:lake": "Outdoor"}, spawns, [])["zone:lake"][0]
     assert row == {"type": "summary", "zoneType": "Outdoor", "hostileCount": 0, "scalingCount": 0}
+
+
+def test_incidental_placements_do_not_widen_the_level_range() -> None:
+    spawns = [_spawn(level=30), _spawn(character="character:ward", level=5, incidental=True)]
+    row = build_zone_overview_rows({"zone:lake": "Dungeon"}, spawns, [])["zone:lake"][0]
+    assert (row["hostileCount"], row["levelMin"], row["levelMax"]) == (1, 29, 31)
 
 
 def test_scaling_copy_removes_the_entire_groups_fixed_level_contribution() -> None:
