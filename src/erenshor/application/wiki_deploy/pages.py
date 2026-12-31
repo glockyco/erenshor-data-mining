@@ -154,7 +154,9 @@ def find_drift(
 
     A page drifted when its latest revision is by an account other than
     ``deploy_account`` and its text differs from the source. A page that
-    ``accepted`` names was reviewed, so it is not drift.
+    ``accepted`` names was reviewed, so it is not drift. A page that holds an older
+    version of the source still drifted, because that is what an administrator
+    leaves after reverting a deploy.
 
     Raises:
         ValueError: The deploying account is unknown, or ``accepted`` names a

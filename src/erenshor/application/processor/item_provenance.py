@@ -1634,6 +1634,8 @@ class ProvenanceBuilder:
                 reason = "loot_host_do_not_leave_corpse"
             elif host["IsSimPlayer"]:
                 reason = "non_player_host"
+            # The exported Invulnerable flag can't decide this, because scripts make
+            # some immune characters killable later.
             elif copy in reviewed_unreachable:
                 reason = "reviewed_unexecuted_loot"
             else:

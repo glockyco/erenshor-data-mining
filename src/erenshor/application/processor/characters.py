@@ -411,7 +411,11 @@ def _effective_stats(
 
 @dataclass(frozen=True)
 class _RaidBosses:
-    """The raid scenes and the characters that the game names as their bosses."""
+    """The raid scenes and the characters that the game names as their bosses.
+
+    BossXp, health and fight scripts can't replace these names: bosses and their
+    adds share scripts, and some adds have more health than a boss.
+    """
 
     scenes: frozenset[str]
     characters: frozenset[str]
@@ -708,7 +712,7 @@ def process_characters(
         )
 
     # Kinds on one wiki page that show another model than the page's get their
-    # own image title (design D5 of restore-missing-wiki-images).
+    # own image title.
     model_images = model_image_names(
         PageCharacter(
             stable_key=c.stable_key,
@@ -1130,6 +1134,8 @@ def process_characters(
     scenes_by_char = _spawn_scenes(raw, char_data)
     tier_counts: dict[str, int] = defaultdict(int)
     for members in groups.values():
+        # An update that adds a member with a smaller key changes the key of the
+        # whole group. The live infobox then keeps the old key and has to be replaced.
         group_key = min(m.char.stable_key for m in members)
         for m in members:
             dedup_rows.append(

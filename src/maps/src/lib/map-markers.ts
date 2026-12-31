@@ -57,7 +57,10 @@ export function buildEncounterTierByName(
     return tiers;
 }
 
-/** Use the mod's BossXp classification only when no stored tier matches the name. */
+/**
+ * Use the mod's BossXp classification only when no stored tier matches the name.
+ * The mod can't count an enemy's spawn points, so it reports elites as bosses.
+ */
 export function resolveLiveEncounterTier(
     entity: EntityData,
     tiers: ReadonlyMap<string, EnemyTier>

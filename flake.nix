@@ -105,6 +105,9 @@
         )
       );
 
+      # Nixpkgs builds these runtimes and SDKs from source on Darwin, Swift included,
+      # so each lock update would block entering the shell. Override the whole scope,
+      # because combinePackages takes its members from it.
       dotnetPackages =
         pkgs:
         if pkgs.stdenv.hostPlatform.isDarwin then

@@ -55,7 +55,10 @@ def _historical_notice(fact: LifecyclePage) -> str:
 
 
 def _with_notice(title: str, source: str, notice: str) -> str:
-    """Replace the page's one historical notice, or put the notice on the first line."""
+    """Replace the page's one historical notice, or put the notice on the first line.
+
+    Below the infobox, the notice would push the whole article down past it.
+    """
     parser = TemplateParser()
     code = parser.parse(source)
     existing = parser.find_templates(code, ("Historical Content",))

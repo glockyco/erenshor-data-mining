@@ -52,6 +52,8 @@ SAVE_FOLDER = Path("drive_c/users/crossover/AppData/LocalLow/Burgee Media/Erensh
 HOTREPL_PORT = 18590
 CAPTURE_PORT = 18587
 # Smaller than any display in use, because macOS shrinks a window that does not fit.
+# A picture can have more pixels than this on a display with another scale. Pictures
+# were only taken on the built-in display, so compare sizes before using another one.
 WINDOW = (1600, 900)
 # Some of the game's buttons use Arial, and a new bottle lacks it, so their labels would be blank.
 ARIAL = Path("/System/Library/Fonts/Supplemental/Arial.ttf")

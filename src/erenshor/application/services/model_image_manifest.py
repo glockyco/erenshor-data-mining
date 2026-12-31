@@ -1,14 +1,12 @@
 """The manifest of character models to capture: one entry for each character subject.
 
 A character's subject follows its model, so characters that share a model
-share one subject and one capture (design D5 of the change
-restore-missing-wiki-images). The manifest lists every subject of the clean
+share one subject and one capture. The manifest lists every subject of the clean
 database once, whether or not the wiki has a picture for it, because the picture
 catalog holds a render of every character. Each entry names the pages of its
 characters, the generated ones and those that ``content-lifecycle.json`` marks
 as unused, and one game object to capture: a prefab that ``Resources.Load`` can
-load, a character placed in a scene, or a prefab that a scene references
-(design D3 of that change).
+load, a character placed in a scene, or a prefab that a scene references.
 """
 
 from __future__ import annotations

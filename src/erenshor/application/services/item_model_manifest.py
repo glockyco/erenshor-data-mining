@@ -2,8 +2,7 @@
 
 An item's model is the game object that equipping or building the item turns
 on by its ``EquipmentToActivate``: a part of the player's body, a weapon or
-shield in a hand, a mask, or the furnishing of a Reliquary furniture set
-(design D2 of the change show-item-pictures-by-role). A lamp or the Watcher's
+shield in a hand, a mask, or the furnishing of a Reliquary furniture set. A lamp or the Watcher's
 Lens in a cosmetic slot turns on the player's belt lamp or lens, which the
 capture names by the item's cosmetic effect; the three lamps share one model. A render shows that
 model by itself. The male and the female body hold separate meshes for most

@@ -19,6 +19,10 @@ public enum LogLevel
 /// </summary>
 public interface IModConfig : IBroadcastConfig
 {
+    /// <summary>
+    /// The WebSocket port, 18585 by default. Players who still run the retired
+    /// InteractiveMapsCompanion mod have 18584 in use, so this mod stays off it.
+    /// </summary>
     int Port { get; }
     LogLevel WebSocketLogLevel { get; }
     LogLevel ModLogLevel { get; }

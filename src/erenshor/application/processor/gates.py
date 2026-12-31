@@ -390,6 +390,8 @@ def _scripted_gates(
 
 def _death_trigger_gates(raw: sqlite3.Connection, conn: sqlite3.Connection, source: str, rule: str) -> list[Gate]:
     if rule == "astra_deaths":
+        # Astra spawns only while every Stardust is dead at the same time, so each
+        # placement counts once and repeated kills of one don't add up.
         # code-fact: progression.astra.death_set
         spawns = [
             key
@@ -615,7 +617,11 @@ def _spawn_encounter_groups(
 
 
 def _shiver_event_gates(raw: sqlite3.Connection, conn: sqlite3.Connection) -> list[Gate]:
-    """Apply the event's re-entry phases to the referenced placements."""
+    """Apply the event's re-entry phases to the referenced placements.
+
+    During the event the keepers stay until it gets dark. After re-entry they are
+    gone as soon as their four quests are done, and the gates follow that.
+    """
     # code-fact: guide.gates.shiver_start
     # code-fact: guide.gates.shiver_update
     # code-fact: guide.gates.shiver_init

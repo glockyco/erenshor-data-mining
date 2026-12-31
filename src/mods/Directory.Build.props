@@ -18,6 +18,7 @@
             Condition="'$(ModLoader)' == '' and ('$(MSBuildProjectName)' == 'AdventureGuide' or '$(MSBuildProjectName)' == 'Sprint' or '$(MSBuildProjectName)' == 'JusticeForF7')"
             >lunaris</ModLoader>
         <ModLoader Condition="'$(ModLoader)' == ''">bepinex</ModLoader>
+        <!-- The two loaders need different packages, and one NuGet lock file can't hold both sets. -->
         <NuGetLockFilePath>packages.$(ModLoader).lock.json</NuGetLockFilePath>
         <BaseIntermediateOutputPath>obj/$(ModLoader)/</BaseIntermediateOutputPath>
         <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>

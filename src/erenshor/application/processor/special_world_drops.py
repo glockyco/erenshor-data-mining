@@ -40,6 +40,8 @@ class _Roll:
 # Rows are conditional on the host passing the game's early-return guard.
 # code-fact: loot.host_eligibility
 # Every exported pool and the code fact that holds its chance and level gate.
+# The loot rate and its bonuses scale every roll except the masks, so one factor
+# can't turn these chances into those of another loot rate.
 # code-fact: loot.world_drop.masks_gate
 # code-fact: loot.world_drop.empty2_gate
 _ROLLS: dict[str, _Roll] = {

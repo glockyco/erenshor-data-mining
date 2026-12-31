@@ -300,8 +300,8 @@ class ItemSectionGenerator(SectionGeneratorBase):
         """Return the cast time an item's shown effect really takes.
 
         Clicking an item casts its spell for the item's own cast time (ItemIcon passes
-        SpellCastTime to CastSpell.StartSpell), which the game's details window misstates
-        (design D14). A worn effect is never cast.
+        SpellCastTime to CastSpell.StartSpell). The game's details window shows the
+        spell's charge time instead, which is wrong. A worn effect is never cast.
         """
         style = enriched.proc.proc_style if enriched.proc else ""
         if style == "Worn":
@@ -317,7 +317,7 @@ class ItemSectionGenerator(SectionGeneratorBase):
         context["proc_cast_time"] = self._effect_cast_time(enriched, context["proc_cast_time"])
         context["proc_style"] = safe_str(proc.proc_style) if proc else ""
         context["proc_chance"] = safe_str(proc.proc_chance) if proc else ""
-        # The game hides a worn effect behind an activatable one (design D14).
+        # The game's window hides a worn effect behind an activatable one, although both apply.
         context["worn_spell_name"] = str(proc.worn_link) if proc and proc.worn_link else ""
         return context
 

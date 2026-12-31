@@ -633,6 +633,7 @@ function p.render(args)
 		:addClass("erenshor-progression-graph")
 		:attr("data-erenshor-progression", "1")
 		:attr("aria-label", "Chapter map")
+	-- The payload is text, because MediaWiki limits the size of an attribute.
 	container
 		:tag("pre")
 		:addClass("erenshor-progression-data")

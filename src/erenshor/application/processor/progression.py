@@ -177,7 +177,7 @@ def _minimal(sets: Iterable[frozenset[str]]) -> Alternatives:
 
 @dataclass(frozen=True)
 class _Standings:
-    """The world factions and the standing a new character starts with in each (design D11)."""
+    """The world factions and the standing a new character starts with in each."""
 
     starts: dict[str, float]
     generic: dict[bool, str]
@@ -576,7 +576,8 @@ class ProgressionBuilder:
         """Return, per scene and character, the ways that Vitheo's arena releases it.
 
         A round's coin starts the round and spawns its fighters. The round's award
-        chest follows once every fighter of the round is dead.
+        chest follows once every fighter of the round is dead. The arena also waits for
+        adds that a boss called, but a boss who dies early calls none, so they are no need.
         """
         # code-fact: guide.gates.vitheo_reveal
         rounds = {row["stable_key"]: row for row in self.rows("arena_rounds")}
@@ -911,6 +912,7 @@ class ProgressionBuilder:
             other = row["completed_quest_stable_key"]
             variant = row["quest_variant_resource_name"]
             if other in started and variant in executable:
+                # The trade window completes the other quest only while the player has it.
                 self.add(
                     other,
                     [Need("after", quest_of_variant[variant]), Need("quest active", "quest_start:" + other)],
@@ -960,7 +962,7 @@ class ProgressionBuilder:
         return str(values[0])
 
     def standings(self) -> _Standings:
-        """The rules that decide whether a character talks, read on first use (design D11)."""
+        """The rules that decide whether a character talks, read on first use."""
         if self._standings is not None:
             return self._standings
         # code-fact: faction.hail_silence
@@ -1017,7 +1019,7 @@ class ProgressionBuilder:
         return self.standings().generic[row["my_faction"] in _GENERIC_GOOD_FACTIONS]
 
     def dialog_standing(self, character: str, keywords: str | None) -> list[Need]:
-        """The standing that a hail or a keyword to a character needs (design D11).
+        """The standing that a hail or a keyword to a character needs.
 
         A fighting character answers neither. A character that can aggro turns
         on the player at a standing of zero or less, and one that is hostile by
