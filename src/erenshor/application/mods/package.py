@@ -70,14 +70,24 @@ def thunderstore_manifest(package: Mapping[str, Any], version: str) -> str:
     return json.dumps(manifest, indent=2, ensure_ascii=False)
 
 
-def write_package(path: Path, files: Mapping[str, bytes]) -> None:
-    """Write a ZIP whose bytes depend only on ``files``."""
+def file_time(version: str) -> tuple[int, int, int, int, int, int]:
+    """The date in a version such as 2026.1231.1, with its last number as minutes of that day.
+
+    BepInEx keeps what it read from a plugin until the time of its file changes, so every
+    version needs its own time.
+    """
+    year, day, number = map(int, version.split("."))
+    return year, day // 100, day % 100, number // 60, number % 60, 0
+
+
+def write_package(path: Path, files: Mapping[str, bytes], version: str) -> None:
+    """Write a ZIP whose bytes depend only on ``files`` and ``version``."""
     forbidden = [name for name in files if is_forbidden_runtime_dll(Path(name).name)]
     if forbidden:
         raise ValueError(f"Game and loader DLLs must not ship: {', '.join(forbidden)}")
     with zipfile.ZipFile(path, "w") as archive:
         for name, content in files.items():
-            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=file_time(version))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED)
@@ -131,7 +141,7 @@ def package_release(
     }
     output.mkdir(parents=True, exist_ok=True)
     package_path = output / release.bepinex_file
-    write_package(package_path, files)
+    write_package(package_path, files, release.version)
     # Lunaris loads every DLL in its folder, so a file name with a version would load the mod twice after an update.
     lunaris_path = output / mod.dll_name
     lunaris_path.write_bytes((built["lunaris"] / mod.dll_name).read_bytes())
