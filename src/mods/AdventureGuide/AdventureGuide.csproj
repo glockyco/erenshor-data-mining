@@ -59,7 +59,10 @@
             Include="resources/Roboto-Regular.ttf"
             LogicalName="AdventureGuide.Roboto-Regular.ttf"
         />
-        <EmbeddedResource Include="thunderstore/THIRD-PARTY-LICENSES.txt" LogicalName="THIRD-PARTY-LICENSES.txt" />
+        <EmbeddedResource
+            Include="thunderstore/THIRD-PARTY-LICENSES.txt"
+            LogicalName="THIRD-PARTY-LICENSES.txt"
+        />
     </ItemGroup>
 
     <!-- Lunaris supplies these assemblies at runtime, so the release is a single
