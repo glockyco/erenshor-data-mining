@@ -6900,5 +6900,505 @@
     },
     "sha256": "bbd806e739694232f3d146e149f282016031c5cd06da51a58838b3ad5c90cd27",
     "brighten": 0.8
+  },
+  "Erenshor PlaneOfVitheo - Master of Battle.jpg": {
+    "scene": "PlaneOfVitheo",
+    "landing": [
+      282,
+      14,
+      405
+    ],
+    "sun": false,
+    "view": {
+      "label": "master 13",
+      "origin": [
+        453.29339828220174,
+        31.2,
+        406.49339828220184
+      ],
+      "target": [
+        463.9,
+        30.2,
+        417.1
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "61c1a1211582fe350dfa8a9c637e970f2e59d9072f8c8bd947200502809b1e48",
+    "brighten": 0.85
+  },
+  "Erenshor PlaneOfVitheo - In the arena.jpg": {
+    "scene": "PlaneOfVitheo",
+    "landing": [
+      282,
+      14,
+      405
+    ],
+    "sun": false,
+    "view": {
+      "label": "arena 3",
+      "origin": [
+        490.41049999999996,
+        45,
+        458.68899999999996
+      ],
+      "target": [
+        551.992,
+        27,
+        514.656
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "62db79421cc1411d53873b89bda098d8f85cdf0fd6931d8f21572091b77c7349",
+    "brighten": 0.8
+  },
+  "Erenshor PlaneOfVitheo - Vitheo above the arena.jpg": {
+    "scene": "PlaneOfVitheo",
+    "landing": [
+      282,
+      14,
+      405
+    ],
+    "sun": false,
+    "view": {
+      "label": "arena 5",
+      "origin": [
+        532.3275,
+        27,
+        499.21999999999997
+      ],
+      "target": [
+        569.3457,
+        42,
+        536.9226
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "4ed042e6e170c2355887f0b1e824fa26b80bbecf3fc3aabd568de6d19fd19b63",
+    "brighten": 0.85
+  },
+  "Erenshor PlaneOfVitheo - The Skald.jpg": {
+    "scene": "PlaneOfVitheo",
+    "landing": [
+      282,
+      14,
+      405
+    ],
+    "sun": false,
+    "view": {
+      "label": "skald 14",
+      "origin": [
+        596.0,
+        23.5,
+        621.0
+      ],
+      "target": [
+        596,
+        19.5,
+        638
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "5b1db8a08ac4efe05d23553950d4f8c2c1f04ff1e1e86787fbce2b5394826610",
+    "brighten": 0.75
+  },
+  "Erenshor PlaneOfSoluna - The pavilion.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "pavilion 5",
+      "origin": [
+        575,
+        335,
+        994
+      ],
+      "target": [
+        300,
+        365,
+        994
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 60,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "c06a5119b25fa75c9c3fa8b8b55be3ac8a618d4ee88671a2a41b1d6abb4acf49"
+  },
+  "Erenshor PlaneOfSoluna - Animation of Grace.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "grace 5",
+      "origin": [
+        309.80761184457486,
+        332.1,
+        637.507611844575
+      ],
+      "target": [
+        319,
+        331.1,
+        646.7
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "335f1f11c3da94184d82cb0c55e01db1214de983440086f3d9fc188fad1be498",
+    "brighten": 0.85,
+    "crop": [
+      200,
+      180,
+      1720,
+      1035
+    ]
+  },
+  "Erenshor PlaneOfSoluna - Animation of Faith.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "faith 5",
+      "origin": [
+        308.9076118445749,
+        332.1,
+        1337.507611844575
+      ],
+      "target": [
+        318.1,
+        331.1,
+        1346.7
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "d1d02807189e56ffef8689cc03274e663f2768c63e275ade1bec1aa6192f4b49",
+    "brighten": 0.85,
+    "crop": [
+      200,
+      180,
+      1720,
+      1035
+    ]
+  },
+  "Erenshor PlaneOfSoluna - Khorso.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "khorso 4",
+      "origin": [
+        385,
+        349,
+        1001
+      ],
+      "target": [
+        350,
+        352,
+        993
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "7350ec056c6fb48ecb3798e7a6f31a77ebcf7f0ab4d66094f40a5e73324f4df6"
+  },
+  "Erenshor PlaneOfSoluna - Zenith.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "twins 1",
+      "origin": [
+        112,
+        345,
+        932
+      ],
+      "target": [
+        94,
+        344,
+        920
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "9e399556ab0b9a2f6b0161e6147cfac96878157489c1c6cc7a7e7de5dcb75d9e",
+    "brighten": 0.9
+  },
+  "Erenshor PlaneOfSoluna - Soluna and her throne.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "soluna 5",
+      "origin": [
+        197.50761184457488,
+        420.8,
+        986.6076118445749
+      ],
+      "target": [
+        206.7,
+        420.8,
+        995.8
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "b25d1c4232c1463002ed27e0c5caff4f4cc9b60402a93ff1727f7e7122978125",
+    "brighten": 0.8
+  },
+  "Erenshor PlaneOfSoluna - The upper floor.jpg": {
+    "scene": "PlaneOfSoluna",
+    "landing": [
+      601,
+      318,
+      998
+    ],
+    "sun": false,
+    "view": {
+      "label": "upper2 0",
+      "origin": [
+        75,
+        411,
+        1000
+      ],
+      "target": [
+        110,
+        409.5,
+        996
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "4ccf543fe975ea3680ef2741b9a3256b82cf2369293015243a2bbbe299e5928b",
+    "brighten": 0.85
+  },
+  "Erenshor StowawayPortal - Azynthian Keeper.jpg": {
+    "scene": "StowawayPortal",
+    "landing": [
+      -77,
+      0.6,
+      27
+    ],
+    "sun": false,
+    "view": {
+      "label": "keeper 9",
+      "origin": [
+        -70.44365081389596,
+        9.5,
+        -100.64365081389596
+      ],
+      "target": [
+        -86,
+        7.5,
+        -116.2
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "9d20de85f5fe816ea4090dd2bf946ef5c89b9a12d6feae0d59f87dc0eb80d9eb",
+    "brighten": 0.9,
+    "crop": [
+      200,
+      0,
+      1720,
+      855
+    ]
+  },
+  "Erenshor StowawayPortal - The Shadows.jpg": {
+    "scene": "StowawayPortal",
+    "landing": [
+      -77,
+      0.6,
+      27
+    ],
+    "sun": false,
+    "view": {
+      "label": "shadows2 2",
+      "origin": [
+        -104,
+        3,
+        -99
+      ],
+      "target": [
+        -84,
+        3,
+        -106
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 55,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "062495ccd9a79f90293dee133ec90dfdfb2cd39b405c771ff5a5734be91bcd05"
+  },
+  "Erenshor Detention - The cell.jpg": {
+    "scene": "Detention",
+    "landing": [
+      -7.4,
+      1,
+      7.86
+    ],
+    "sun": false,
+    "view": {
+      "label": "cell2 1",
+      "origin": [
+        -13,
+        3.4,
+        13
+      ],
+      "target": [
+        -2,
+        1,
+        3
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 70,
+      "hour": 11,
+      "fillLight": 1.2
+    },
+    "sha256": "7a29071dc5b3c54517dc3065a1b9c3dfec1d5120dc668965434e9c536943eb66"
+  },
+  "Erenshor Detention - Behind bars.jpg": {
+    "scene": "Detention",
+    "landing": [
+      -7.4,
+      1,
+      7.86
+    ],
+    "sun": false,
+    "view": {
+      "label": "cell 6",
+      "origin": [
+        -7.4,
+        2.4,
+        17.5
+      ],
+      "target": [
+        -7.4,
+        1.2,
+        4
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 65,
+      "hour": 11,
+      "fillLight": 0.5
+    },
+    "sha256": "59f3ebe7e542a58539256beb7310df8c704853e92e86e358c9b9390377fdead0",
+    "brighten": 0.8
+  },
+  "Erenshor StowawayPortal - Shattered Sivakaya.jpg": {
+    "scene": "StowawayPortal",
+    "landing": [
+      -77,
+      0.6,
+      27
+    ],
+    "sun": false,
+    "view": {
+      "label": "siva2 1",
+      "origin": [
+        -78.12182540694798,
+        5.4,
+        -33.82182540694798
+      ],
+      "target": [
+        -85.9,
+        4.9,
+        -41.6
+      ],
+      "height": 0,
+      "approach": 0,
+      "width": 1920,
+      "fov": 50,
+      "hour": 11,
+      "fillLight": 0.35
+    },
+    "sha256": "70bf5c6b5a6b7b2d2cbcf62f98fcc5368c6e25097b9c408c4bf7125a3358c416",
+    "brighten": 0.95,
+    "crop": [
+      200,
+      120,
+      1800,
+      1020
+    ]
   }
 }

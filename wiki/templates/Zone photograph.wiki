@@ -46,5 +46,5 @@
 |planeofbrax=Erenshor PlaneOfBrax - Guard by the ice wall.jpg
 |reliquary=Erenshor Reliquary - The pink willow and the portals.jpg
 |summerevent=Erenshor SummerEvent map.png
-|detention=Erenshor Detention overview.jpg
+|detention=Erenshor Detention - Behind bars.jpg
 }}</includeonly><noinclude>Returns the picture of a zone for its scene key on the interactive map, such as <code>Stowaway</code>. [[Zones]], [[Quests]] and the zone pages all use it, so a zone looks the same everywhere.</noinclude>

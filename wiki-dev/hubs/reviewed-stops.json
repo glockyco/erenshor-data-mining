@@ -1969,6 +1969,172 @@
       }
     }
   },
+  "PlaneOfSoluna": {
+    "cover": "Erenshor PlaneOfSoluna - The palace.jpg",
+    "pictures": [
+      "Erenshor PlaneOfSoluna - The pavilion.jpg",
+      "Erenshor PlaneOfSoluna - Animation of Grace.jpg",
+      "Erenshor PlaneOfSoluna - Animation of Faith.jpg",
+      "Erenshor PlaneOfSoluna - Khorso.jpg",
+      "Erenshor PlaneOfSoluna - Zenith.jpg",
+      "Erenshor PlaneOfSoluna - The upper floor.jpg",
+      "Erenshor PlaneOfSoluna - Soluna and her throne.jpg",
+      "Constellation Bear render.png",
+      "Constellation Snake render.png",
+      "Constellation Nightmare render.png",
+      "Constellation Wolf render.png"
+    ],
+    "stops": {
+      "character:animation of faith": {
+        "placements": [
+          {
+            "height": 327.10345458984375
+          }
+        ],
+        "position": [
+          318.14,
+          1346.67
+        ]
+      },
+      "character:animation of grace": {
+        "placements": [
+          {
+            "height": 327.10345458984375
+          }
+        ],
+        "position": [
+          319.02,
+          646.69
+        ]
+      },
+      "character:khorso": {
+        "placements": [
+          {
+            "height": 345.053466796875
+          }
+        ],
+        "position": [
+          353.14,
+          994.46
+        ]
+      },
+      "character:nadir": {
+        "placements": [
+          {
+            "height": 338.10345458984375
+          }
+        ],
+        "position": [
+          94.54,
+          1077.94
+        ]
+      },
+      "character:soluna": {
+        "placements": [
+          {
+            "height": 415.803466796875
+          }
+        ],
+        "position": [
+          206.66,
+          995.78
+        ]
+      },
+      "character:zenith": {
+        "placements": [
+          {
+            "height": 338.10345458984375
+          }
+        ],
+        "position": [
+          94.54,
+          920.44
+        ]
+      }
+    }
+  },
+  "PlaneOfVitheo": {
+    "cover": "Erenshor PlaneOfVitheo - The arena.jpg",
+    "pictures": [
+      "Vitheos Plane.png",
+      "Erenshor PlaneOfVitheo - Master of Battle.jpg",
+      "Erenshor PlaneOfVitheo - In the arena.jpg",
+      "Erenshor PlaneOfVitheo - Vitheo above the arena.jpg",
+      "Erenshor PlaneOfVitheo - The Skald.jpg"
+    ],
+    "stops": {
+      "character:honsus": {
+        "placements": [
+          {
+            "height": 25.21023178100586,
+            "script": "VithArena"
+          }
+        ],
+        "position": [
+          478.88,
+          441.62
+        ]
+      },
+      "character:master of arms:planeofvitheo:463.87:25.16:417.06": {
+        "placements": [
+          {
+            "height": 25.16020965576172
+          }
+        ],
+        "position": [
+          463.87,
+          417.06
+        ]
+      },
+      "character:opus": {
+        "placements": [
+          {
+            "height": 25.21023178100586,
+            "script": "VithArena"
+          }
+        ],
+        "position": [
+          478.88,
+          441.62
+        ]
+      },
+      "character:skald": {
+        "placements": [
+          {
+            "height": 16.781999588012695
+          }
+        ],
+        "position": [
+          593.03,
+          634.09
+        ]
+      },
+      "character:tojokom": {
+        "placements": [
+          {
+            "height": 25.21023178100586,
+            "script": "VithArena"
+          }
+        ],
+        "position": [
+          478.88,
+          441.62
+        ]
+      },
+      "character:vitheo": {
+        "placements": [
+          {
+            "height": 25.21023178100586,
+            "script": "VithArena"
+          }
+        ],
+        "position": [
+          478.88,
+          441.62
+        ]
+      }
+    }
+  },
   "PrielPlateau": {
     "cover": "Erenshor PrielPlateau - The terraces.jpg",
     "pictures": [
@@ -2849,6 +3015,88 @@
         "position": [
           809.72,
           645.26
+        ]
+      }
+    }
+  },
+  "StowawayPortal": {
+    "cover": "Erenshor StowawayPortal - The portal.jpg",
+    "pictures": [
+      "Erenshor StowawayPortal - Shattered Sivakaya.jpg",
+      "Erenshor StowawayPortal - The Shadows.jpg",
+      "Erenshor StowawayPortal - Azynthian Keeper.jpg"
+    ],
+    "stops": {
+      "character:azynthian keeper": {
+        "placements": [
+          {
+            "height": 1.53202223777771
+          }
+        ],
+        "position": [
+          -86.01,
+          -116.2
+        ]
+      },
+      "character:shadow of brax": {
+        "placements": [
+          {
+            "height": 1.53202223777771
+          }
+        ],
+        "position": [
+          -74.2,
+          -105.54
+        ]
+      },
+      "character:shadow of fernalla": {
+        "placements": [
+          {
+            "height": 1.53202223777771
+          }
+        ],
+        "position": [
+          -97.89,
+          -103.96
+        ]
+      },
+      "character:shadow of soluna": {
+        "placements": [
+          {
+            "height": 1.53202223777771
+          }
+        ],
+        "position": [
+          -89.98,
+          -106.32
+        ]
+      },
+      "character:shadow of vitheo": {
+        "placements": [
+          {
+            "height": 1.53202223777771
+          }
+        ],
+        "position": [
+          -81.69,
+          -106.94
+        ]
+      },
+      "character:shard of sivakaya:stowawayportal:-85.91:0.88:-41.61": {
+        "placements": [
+          {
+            "height": 0.8781919479370117
+          }
+        ],
+        "position": [
+          -85.91,
+          -41.61
+        ]
+      },
+      "zoneline:stowawayportal:stowaway:-76.19:4.56:38.92": {
+        "position": [
+          -76.19,
+          38.92
         ]
       }
     }

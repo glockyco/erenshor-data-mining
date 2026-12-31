@@ -1,0 +1,85 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=PlaneOfVitheo
+|alt=An arena with burning pillars and blue banners behind a beach
+|summary='''Vitheo's Plane of Valor''' is an island with a large arena, the home of the god [[Vitheo]]. It's one of the four planes where you [[Raids|raid]].
+|context=Vitheo is the lord of air and sea. His mother [[Sivakaya]] has fallen to a dark power, and it's spreading to her family. In his arena, he looks for someone who is strong enough to save them.
+|quote=This arena is your audition. Will you enter?
+|speaker=[[Master of Battle]]
+|map=Raid map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|PlaneOfVitheo}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>You [[Raids|raid]] with 14 SimPlayers from your [[Guild|guild]], in three parties of five. Your own party should be level 35. For the other two parties, level 30 to 34 is enough at first. The enemies are level 41 to 42, and Vitheo is level 43.</p>
+<p>To open the portal, put a {{ItemLink|Rune of Honor}} into the corner slot Honor of the table in your [[Reliquary Hall]] and press '''Build'''. The [[Raid Unlocking Walkthrough]] explains how to make one. For the first round in the arena, you also need a {{ItemLink|Planar Stone}}. [[Arbor]] in the [[Plane of the Willow]] and [[Khorso, Soluna's Advisor|Khorso]] in [[Soluna's Celestial Plane]] often drop one.</p>
+<p>There is no [[Death#Wishing wells|wishing well]] in the plane. If your whole raid dies, you respawn in the Reliquary Hall. There is no portal back, so take your {{ItemLink|Box of Portals}} with you.</p>
+<p>The gladiators drop gear for [[Stormcaller|Stormcallers]] and [[Windblade|Windblades]]. For the fights, see the page of each boss.</p>
+</div>
+</div>
+<h2 id="Beach">The beach</h2>
+{{Lead|image=Vitheos Plane.png|alt=A path up to the arena with blue banners and a giant statue of Vitheo|text=
+You arrive on a beach in the northwest. Vitheo's arena is on a hill in the middle of the island, and nobody attacks you on the straight way to its gates. [[Wandering Gladiator|Wandering Gladiators]] walk around in the meadows. Practice on them first, one at a time, because you fight two at once in the first round.
+{{Said|1=His skill with all weapons is legendary, and those who follow him long to be as effective with a weapon as he, though none ever will be.|2=[[Annabelle Swisher]]}}}}
+<h2 id="Master">The gates</h2>
+{{Lead|image=Erenshor PlaneOfVitheo - Master of Battle.jpg|alt=The Master of Battle beside a stone gate with a blue banner|text=
+The [[Master of Battle]] stands at the two gates of the arena. Each round costs a {{ItemLink|Vithean Arena Fee (1)|text=Vithean Arena Fee}} with the number of that round. Give him a Planar Stone, and you get the first one. When you win a round, the fee for the next one is in its chest. You can also catch fees 2 to 5 when you fish here.
+
+If you have a spare fee, you can give it to him. He keeps it, but from then on he sells you fees for that round, so you can go back to it whenever you want. They cost 250,000 gold for the first round and 4,000,000 for the last.
+{{Said|1=None have ever met his challenge. He has not found the one he seeks yet.|2=[[Master of Battle]]}}}}
+<h2 id="Arena"><span id="Tojokom"></span><span id="Opus"></span><span id="Honsus"></span>The arena</h2>
+{{Lead|image=Erenshor PlaneOfVitheo - In the arena.jpg|alt=The sandy ground of the arena between two rows of stone seats|text=
+A round starts as soon as you step onto the platform under Vitheo with a fee in your bags, so get your raid ready first. The gates close, and your enemies appear behind you at the entrance. If you carry several fees, the lowest one is taken.
+
+There are eight rounds, and you can stop after any of them and go on another day. [[Tojokom]] in round 2 is one of the first bosses that new raids beat. [[Opus]] in round 5 and [[Honsus]] in round 7 are much harder, and Vitheo is round 8. The other rounds are against gladiators. For a good order, see [[Raids#Boss order|Raids]]. When you've won, kill the [[Vithean Chest]] in the middle to loot it. Then step off the platform and back on with the next fee.
+
+If your raid dies or you leave during a round, the fee is gone.
+{{Said|1=Sometimes winning a battle is knowing when you leave.|2=[[Master of Battle]]}}}}
+<h2 id="Vitheo">Vitheo's platform</h2>
+{{Lead|image=Erenshor PlaneOfVitheo - Vitheo above the arena.jpg|alt=Vitheo on a high platform between two burning pillars|text=
+[[Vitheo the Tactician|Vitheo]] watches the first seven rounds from above. In the last round he fights you himself, and he brings his army.
+{{Said|1=You call yourself a leader? a tactician? I call you NOTHING!|2=[[Vitheo the Tactician]]}}
+{{Spoiler|What happens to Vitheo|2=
+When you've won, the [[Spirit of Vitheo]] appears in the arena. Talk to it before you leave. Vitheo tells you that Sivakaya reached him through his dead body, which lies in [[Vitheo's Rest]]. He gives you half of a rune that leads to her. [[Fernalla, Goddess of Nature|Fernalla]] has the other half in the [[Plane of the Willow]], and [[Brax, God of Elements|Brax]] can put them together.
+{{Said|1=I pray that she can still know peace as I do in this moment, but I do not know how deep Azynthi's curse has dug into her soul.|2=[[Spirit of Vitheo]]}}
+}}}}
+<h2 id="Skald">The shipwreck</h2>
+{{Lead|image=Erenshor PlaneOfVitheo - The Skald.jpg|alt=The Skald with a feathered hat and his accompanists beside a wrecked ship|text=
+A wrecked ship lies at the eastern tip of the island. [[The Skald]] and his four accompanists play beside it. You don't need a fee for this boss, but some gladiators walk around on the way there. Killed accompanists respawn after a short time, until The Skald is dead.
+{{Said|1=My songs will haunt you!|2=[[The Skald]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[An Arena Token]]: Give the Master of Battle a Planar Stone for the first fee.
+* [[The Lost Soul Pt. 3]]: Fish here for one half of a {{ItemLink|A Strange Artifact|stablekey=item:gen - a strange artifact (vith)|text=strange artifact}}. The other half is in the Plane of the Willow.
+* [[Stop Sivakaya!]] and [[Repairing the Sivakayan Rune]]: Both start after you've beaten Vitheo. Sivakaya's plane isn't in the game yet.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>On the island</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Wandering Gladiator|Level 42}}
+{{Zone inhabitant|Angry Accompanist|Level 41, with The Skald}}
+{{Zone inhabitant|Melancholy Accompanist|Level 41, with The Skald}}
+{{Zone inhabitant|Hypnotic Accompanist|Level 41, with The Skald}}
+{{Zone inhabitant|Revitalizing Accompanist|Level 41, with The Skald}}
+{{Zone inhabitant|Master of Battle|Merchant and quest}}
+</div>
+<h3>In the arena</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Expert Gladiator|Level 42, rounds 4 and 6}}
+{{Zone inhabitant|Mutt|Level 42, with Tojokom}}
+{{Zone inhabitant|Vithean Executioner|Level 42, with Honsus and Vitheo}}
+{{Zone inhabitant|Vithean Conscript|Level 42, with Vitheo}}
+{{Zone inhabitant|Vithean Archer|Level 42, with Vitheo}}
+{{Zone inhabitant|Vithean Myrmidon|Level 42, with Vitheo}}
+{{Zone inhabitant|Vithean Immortal|Level 42, with Vitheo}}
+{{Zone inhabitant|Azynthian Corruptor|Level 42, with Vitheo}}
+{{Zone inhabitant|Growing Void|Level 42, with Vitheo}}
+</div>
+</div>
+{{Zone directory|connections=PlaneOfVitheo}}
+[[Category:Vitheo's Plane of Valor]]

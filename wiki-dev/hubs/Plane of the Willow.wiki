@@ -17,8 +17,8 @@ __NOTOC__
 </div>
 <div class="zg-places">
 <h3 id="Before">Before you go</h3>
-<p>You [[Raids|raid]] with 14 SimPlayers from your [[Guild|guild]], in three parties of five. Your own party should be level 35. For the others, level 30 to 34 is enough at first. The enemies are level 40 to 42, and Fernalla is level 43.</p>
-<p>Put a {{ItemLink|Rune of The Willow}} into the portal in your [[Reliquary Hall]] to get in. The [[Raid Unlocking Walkthrough]] explains how to make one. You arrive in the northeast, near Arbor. There is no [[Death#Wishing wells|wishing well]] in the plane. If your whole raid dies, you respawn in the Reliquary Hall.</p>
+<p>You [[Raids|raid]] with 14 SimPlayers from your [[Guild|guild]], in three parties of five. Your own party should be level 35. For the other two parties, level 30 to 34 is enough at first. The enemies are level 40 to 42, and Fernalla is level 43.</p>
+<p>To open the portal, put a {{ItemLink|Rune of The Willow}} into the corner slot Willow of the table in your [[Reliquary Hall]] and press '''Build'''. The [[Raid Unlocking Walkthrough]] explains how to make one. You arrive in the northeast, near Arbor. There is no [[Death#Wishing wells|wishing well]] in the plane. If your whole raid dies, you respawn in the Reliquary Hall.</p>
 <p>Most of the gear here is for [[Druid|Druids]] and [[Bard|Bards]]. For the fights, see the page of each boss.</p>
 
 </div>

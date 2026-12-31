@@ -49,6 +49,9 @@ BOUNDS = {
     "PrielPlateau": (-525, 56, -44, 563),
     "AzynthiClear": (-844, 218, -238, 815),
     "Azynthi": (-855, 205, -249, 772),
+    "StowawayPortal": (-230, -105, 60, 160),
+    "PlaneOfVitheo": (370, 90, 860, 600),
+    "PlaneOfSoluna": (-685, 587, 65, 1448),
 }
 ALT = {
     "Undercity": "The beetle tunnels and the chambers of the lost castle",
@@ -86,6 +89,9 @@ ALT = {
     "PrielPlateau": "The three levels of Prielian Cascade, with the entrance in the east and Savannah in the southwest",
     "AzynthiClear": "The light side of Azynthi's Garden, with the dock in the southeast and the house in the middle",
     "Azynthi": "The dark side of Azynthi's Garden, with the graveyard in the north and the maze south of the house",
+    "StowawayPortal": "The round platform with the portal in the north and the bosses in the south",
+    "PlaneOfVitheo": "The island with the beach in the northwest, the arena in the middle and the wreck in the east",
+    "PlaneOfSoluna": "The floors of the palace, with the arrival platform in the west and long bridges",
 }
 
 
@@ -267,6 +273,22 @@ BOSS_STOPS = {
         "character:oracle miress",
         "character:oracle tretha",
         "character:vos ashlyn",
+    },
+    "StowawayPortal": {
+        "character:azynthian keeper",
+        "character:shadow of brax",
+        "character:shadow of fernalla",
+        "character:shadow of soluna",
+        "character:shadow of vitheo",
+    },
+    "PlaneOfVitheo": {"character:honsus", "character:opus", "character:skald", "character:tojokom", "character:vitheo"},
+    "PlaneOfSoluna": {
+        "character:animation of faith",
+        "character:animation of grace",
+        "character:khorso",
+        "character:nadir",
+        "character:soluna",
+        "character:zenith",
     },
 }
 
@@ -744,6 +766,31 @@ POINTS = {
         ("Oracle Miress", "character:oracle miress", "#Dark_house", "left"),
         ("Oracle Tretha", "character:oracle tretha", "#Dark_house", "right"),
         ("Vos Ashlyn", "character:vos ashlyn", "#Ashlyn", ""),
+    ],
+    "StowawayPortal": [
+        ("Shattered Sivakaya", "character:shard of sivakaya:stowawayportal:-85.91:0.88:-41.61", "#Sivakaya", ""),
+        ("Shadow of Fernalla", "character:shadow of fernalla", "#Shadows", "left"),
+        ("Shadow of Soluna", "character:shadow of soluna", "#Shadows", "up"),
+        ("Shadow of Vitheo", "character:shadow of vitheo", "#Shadows", "up right"),
+        ("Shadow of Brax", "character:shadow of brax", "#Shadows", "right"),
+        ("Azynthian Keeper", "character:azynthian keeper", "#Keeper", ""),
+        ("Stowaway's Step", "zoneline:stowawayportal:stowaway:-76.19:4.56:38.92", "Stowaway's Step", ""),
+    ],
+    "PlaneOfVitheo": [
+        ("Master of Battle", "character:master of arms:planeofvitheo:463.87:25.16:417.06", "#Master", "left far"),
+        ("Tojokom", "character:tojokom", "#Arena", "up"),
+        ("Opus", "character:opus", "#Arena", "up right"),
+        ("Honsus", "character:honsus", "#Arena", "down"),
+        ("Vitheo the Tactician", "character:vitheo", "#Vitheo", "right far"),
+        ("The Skald", "character:skald", "#Skald", ""),
+    ],
+    "PlaneOfSoluna": [
+        ("Animation of Grace", "character:animation of grace", "#Grace", ""),
+        ("Animation of Faith", "character:animation of faith", "#Faith", ""),
+        ("Khorso", "character:khorso", "#Khorso", ""),
+        ("Zenith", "character:zenith", "#Twins", ""),
+        ("Nadir", "character:nadir", "#Twins", ""),
+        ("Soluna", "character:soluna", "#Soluna", ""),
     ],
 }
 

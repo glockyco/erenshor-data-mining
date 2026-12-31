@@ -1,0 +1,59 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=StowawayPortal
+|alt=A dark portal with horns and a skull, in front of floating rocks
+|summary=The '''Secluded Sanctuary''' is a round platform among floating rocks. The goddess [[Sivakaya]] is hiding here from [[Azynthi]], who stole her power. You get in through a portal on [[Stowaway's Step]].
+|context=You need {{ItemLink|Eldrich Crystal|text=Eldrich Crystals}} from here to [[Raid Unlocking Walkthrough|unlock the raids]], and the main story continues here.
+|quote=I hid this last remnant of myself here. I called to my followers, but few still listen.
+|speaker=[[Shattered Sivakaya]]
+|map=Platform map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|StowawayPortal}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>You fight five bosses here, all level 39 to 41. Everyone in your party should be level 35. You can't bring a [[Raids|raid]], because it's disbanded when you enter.</p>
+<p>To open the portal, bring [[Lucian Revald]] the four items for [[Completing the Ritual]]. The portal then opens beside him, in the northeast of Stowaway's Step, and stays open for the character who did the quest. To get back to the island by boat, finish [[The Angler's Ring]] in [[Port Azure]] first.</p>
+<p>Your first visit moves your respawn point here, also for deaths in other zones. To change it back, use a [[Death#Wishing wells|wishing well]] after you leave. If your whole party dies, you have to start again with the first four bosses.</p>
+<p>The last boss, the [[Azynthian Keeper]], always drops at least two Eldrich Crystals. You need one for each of the four planes, so plan to beat it twice. To fight again, leave through the portal and come back in. {{ItemLink|Time Stone|text=Time Stones}} don't work here.</p>
+</div>
+</div>
+<h2 id="Sivakaya">Shattered Sivakaya</h2>
+{{Lead|image=Erenshor StowawayPortal - Shattered Sivakaya.jpg|alt=Shattered Sivakaya, a woman with turquoise hair, in front of stone pillars|text=
+On your first visit, [[Shattered Sivakaya]] is alone in the middle of the platform. She is only a small part of the goddess. Azynthi took everything else from her, and now something has followed you here.
+
+Before you answer her last line with {{Keyword|again}}, get your party ready. She disappears for good at that word, and the first four bosses spawn a few seconds later. On your next visits, they spawn on their own.
+{{Said|1=We will meet again, but I fear it will not truly be... me... when we do.|2=[[Shattered Sivakaya]]}}}}
+<h2 id="Shadows"><span id="Fernalla"></span><span id="Soluna"></span><span id="Vitheo"></span><span id="Brax"></span>The four Shadows</h2>
+{{Lead|image=Erenshor StowawayPortal - The Shadows.jpg|alt=Four skeletons in a row between stone pillars|text=
+The Shadows of [[Shadow of Fernalla|Fernalla]], [[Shadow of Soluna|Soluna]], [[Shadow of Vitheo|Vitheo]] and [[Shadow of Brax|Brax]] stand in a row in the south. If you attack one, all of them come. Each time one dies, the others get stronger. The last two also hit your whole party at once, so your healer should save mana for the end.
+
+All four come back every time you enter the Sanctuary.
+{{Said|1=It's beginning to manifest itself! You must take from it that which it took from me.|2=[[Shattered Sivakaya]]}}}}
+<h2 id="Keeper">The Azynthian Keeper</h2>
+{{Lead|image=Erenshor StowawayPortal - Azynthian Keeper.jpg|alt=The Azynthian Keeper, a black figure with horns and wide wings|text=
+When the last Shadow is dead, the [[Azynthian Keeper]] spawns in the same place. It calls [[Azynthian Sacrifice|Azynthian Sacrifices]], which appear in a wide circle around you. Kill each one within 10 seconds, or it hits your whole party very hard.
+
+Apart from the crystals, the Keeper drops a locked bag, the {{ItemLink|Secrets of Creation}}. Sivakaya asks you to bring it to the [[The Agents of The Wisp|Wisp]]. Take it to [[Larviso Poltir]] in [[Loomingwood Forest]], who can open it.
+{{Spoiler|What is in the bag|2=
+The bag shows Larviso a vision. Azynthi has taken hold of Vitheo, Fernalla, Soluna and Brax. To free them, you have to go to their planes, which is where the raids begin.
+}}
+{{Said|1=You are treading in places you should not be! It is time to write an ending to your tale.|2=[[Azynthian Keeper]]}}}}
+<h2 id="Quests">Quests</h2>
+* [[Completing the Ritual]]: Opens the portal on Stowaway's Step.
+* [[The Shard of Sivakaya]]: Talk to Sivakaya until she disappears.
+* [[The Secrets of Creation]]: Bring the Keeper's locked bag to Larviso Poltir.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<div class="zg-residents">
+{{Zone inhabitant|Shattered Sivakaya|Only on your first visit}}
+{{Zone inhabitant|Azynthian Sacrifice|Level 37, called by the Keeper}}
+</div>
+</div>
+{{Zone directory|connections=StowawayPortal}}
+[[Category:Secluded Sanctuary]]

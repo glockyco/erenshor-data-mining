@@ -1,0 +1,83 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=PlaneOfSoluna
+|alt=A tall palace with violet arches under a starry sky
+|summary='''Soluna's Celestial Plane''' is a palace among the stars, the home of the goddess [[Soluna]]. It's one of the four planes where you [[Raids|raid]].
+|context=Soluna once landed on Erenshor and created the first [[Paladin|Paladins]]. When the beast [[Astra, Rogue of the Stars|Astra]] came after her, she [[History of Erenshor#Soluna and the stonemen|fled back to the stars]].
+|quote=Her very existence is like that of the universe - shapeless, timeless, and all encompassing.
+|speaker=[[Valao the Holy]]
+|map=Raid map
+|inhabitants=yes
+}}
+<div id="Gallery" class="zg-guide">
+<div class="zg-chart">
+{{Zone landmarks|PlaneOfSoluna}}
+</div>
+<div class="zg-places">
+<h3 id="Before">Before you go</h3>
+<p>You [[Raids|raid]] with 14 SimPlayers from your [[Guild|guild]], in three parties of five. Your own party should be level 35. For the other two parties, level 30 to 34 is enough at first. The enemies are level 40 to 42, and Soluna is level 43.</p>
+<p>This is a good plane for your [[Raids#Your first raid|first raid]], because its regular enemies drop gear for your tanks, [[Paladin|Paladins]] and [[Reaver|Reavers]].</p>
+<p>To open the portal, put a {{ItemLink|Rune of the Celestial}} into the corner slot Celestial of the table in your [[Reliquary Hall]] and press '''Build'''. The [[Raid Unlocking Walkthrough]] explains how to make one. There is no [[Death#Wishing wells|wishing well]] in the plane. If your whole raid dies, you respawn in the Reliquary Hall. There is no portal back, so take your {{ItemLink|Box of Portals}} with you. If you fall off the plane, you land in [[Soluna's Landing]], and your raid ends.</p>
+<p>Start with the two Animations or Khorso. Zenith and Nadir are harder, and Soluna is one of the last bosses you beat. For the fights, see the page of each boss. On the map, the upper floor is lighter.</p>
+</div>
+</div>
+<h2 id="Pavilion">The pavilion</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - The pavilion.jpg|alt=Paladins in red armor between tall golden pillars|text=
+You arrive on a small round platform in the west, in front of an open pavilion with a dome. [[Solunarian Paladin|Solunarian Paladins]] guard it. They are your first enemies here, and they hit hard, so pull them one at a time. From the pavilion, bridges lead to a boss in the north, one in the south and the palace in the east. A [[Solunarian Sunbringer]] patrols the walkways around the pavilion. Let it pass before you pull.}}
+<h2 id="Grace">The north bridge</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - Animation of Grace.jpg|alt=Two white swords floating above a blue floor|text=
+At the end of the north bridge, two swords float above the floor. This is the [[Animation of Grace]]. It doesn't block your way to Soluna, so you only have to fight it if you want its gear. Twice in the fight, it heals completely and two copies of it join in.}}
+<h2 id="Faith">The south bridge</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - Animation of Faith.jpg|alt=A pink shield and a sword floating above a blue floor|text=
+You can also skip the [[Animation of Faith]], a floating shield and sword. It only fights you when you attack it. During the fight, small Faiths walk towards it from all sides. Kill them before they get there, because each one heals it.}}
+<h2 id="Khorso">The bridge to the palace</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - Khorso.jpg|alt=Khorso with a red shield on the bridge to the palace|text=
+[[Khorso, Soluna's Advisor|Khorso]] is Soluna's advisor. He stands on the only bridge into the palace, so you have to beat him first to get to Soluna. When you step into the hall behind him, you hear her for the first time.
+{{Said|1=Mortals! Dare not approach us! We are not what our form portrays!|2=[[Soluna]]}}}}
+<h2 id="Twins"><span id="Zenith"></span><span id="Nadir"></span>The hall of Zenith and Nadir</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - Zenith.jpg|alt=Zenith with a burning sword and a golden shield|text=
+[[Zenith]] and [[Nadir]] fight you together in the great hall. Gather your raid at the entrance and go in together, because it closes when the fight starts. Their loot is in a [[Solunarian Chest]] afterwards.
+
+Damage both evenly. If one has much less health than the other, it's healed back up.
+{{Said|1=The Universe interferes. Zenith and Nadir are eternally linked.|2=The chat during the fight}}}}
+<h2 id="Upper">The upper floor</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - The upper floor.jpg|alt=Three guards in front of the stairs to the throne room|text=
+Two barriers block the way out of the hall. The northern one opens when Zenith dies, and the southern one when Nadir dies. Take the stairs behind either of them. Both bring you to the upper floor in the far east, and from there you walk back west, above the hall. Pull the [[Solunarian Moonkeeper|Moonkeepers]] up here one at a time, because each has as much health as Zenith.
+{{Said|1=Our power is unending, and our will will not break.|2=[[Soluna]]}}}}
+<h2 id="Soluna">The throne room</h2>
+{{Lead|image=Erenshor PlaneOfSoluna - Soluna and her throne.jpg|alt=Soluna in armor with a red sword beside her throne|text=
+[[Soluna]] is waiting in front of her throne at the western end of the upper floor.
+{{Said|1=Our laughter will echo through space and time as we recall the tale of your efforts here!|2=[[Soluna]]}}
+{{Spoiler|What happens to Soluna|2=
+When you've won, the [[Spirit of Soluna]] appears in front of the throne. Talk to her before you leave. She thanks you for saving her and says that the corruption beneath Erenshor crawled into her when she landed. She asks you to stop [[Sivakaya]] and gives you a {{ItemLink|Celestine Portal}} for your Reliquary Hall. With the rune from Vitheo and Fernalla, it will lead to Sivakaya once her plane is in the game.
+{{Said|1=She has been condemned to her cursed plane, left to fester in her own despair.|2=[[Spirit of Soluna]]}}
+}}}}
+<h2 id="Quests">Quests</h2>
+* [[Stop Sivakaya!]]: Starts after you've beaten Soluna. Sivakaya's plane isn't in the game yet.
+{{Quest areas|article=section}}
+<h2 id="Inhabitants">Inhabitants</h2>
+<h3>Guards</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Solunarian Paladin|Level 40}}
+{{Zone inhabitant|Solunarian Sunbringer|Level 42}}
+{{Zone inhabitant|Solunarian Moonkeeper|Level 42, in the palace}}
+</div>
+<h3>Only during boss fights</h3>
+<div class="zg-residents">
+{{Zone inhabitant|Echo of Grace|Level 42, with the Animation of Grace}}
+{{Zone inhabitant|Faith|Level 35, with the Animation of Faith}}
+{{Zone inhabitant|Forming Constellation|Level 40, with Zenith, Nadir and Soluna}}
+{{Zone inhabitant|Constellation: Bear|Level 42, from a Forming Constellation|image=Constellation Bear render.png}}
+{{Zone inhabitant|Constellation: Snake|Level 42, from a Forming Constellation|image=Constellation Snake render.png}}
+{{Zone inhabitant|Constellation: Nightmare|Level 42, from a Forming Constellation|image=Constellation Nightmare render.png}}
+{{Zone inhabitant|Constellation: Wolf|Level 42, from a Forming Constellation|image=Constellation Wolf render.png}}
+{{Zone inhabitant|Syzygy|Level 42, with Zenith and Nadir}}
+{{Zone inhabitant|Azynthian Corruptor|Level 42, with Soluna}}
+{{Zone inhabitant|Growing Void|Level 42, with Soluna}}
+{{Zone inhabitant|Azynthian Shadow|Level 40, with Soluna}}
+</div>
+</div>
+{{Zone directory|connections=PlaneOfSoluna}}
+[[Category:Soluna's Celestial Plane]]

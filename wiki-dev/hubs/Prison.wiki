@@ -1,0 +1,28 @@
+__NOTOC__
+<templatestyles src="Reader navigation/styles.css" />
+<div class="zone-photos">
+{{Zone overview
+|scene=Detention
+|alt=A stone cell with torches and a bed, seen through an iron gate
+|summary=The '''Prison''' is a stone cell where GM-Burgee sends players who break the rules. He isn't a real person, but he whispers to you when you break one.
+|context=Players sometimes get in here on purpose, because there is an achievement for it.
+|quote=If there were a Terms of Service document, I would at this point ask you to read it. Since that doesn't exist and I'm not real, I will simply ask you to play nice.
+|speaker=GM-Burgee
+|quests=
+}}
+<h2 id="How">How to get jailed</h2>
+{{Lead|image=Erenshor Detention - The cell.jpg|alt=A large stone room with a bed, a table and candles|text=
+GM-Burgee warns you three times for each of these two things, and the fourth time you go to jail:
+
+* You swear at SimPlayers with /say, with /shout or in a whisper. Party and guild chat don't count.
+* You fight enemies from a place where they can't reach you. On [[Stowaway's Step]] and in the [[Island Tomb]], you never go to jail for this.
+
+There is also a third way, which the developer keeps secret.
+{{Said|1=You want to say bad words? You're a big old meanie-face. How's it feel? Hurts, doesn't it? Hurts right in the feelings.|2=GM-Burgee, third warning}}}}
+<h2 id="Time">In the cell</h2>
+<p>You go to jail alone. Your party stays behind, and if you were in a [[Raids|raid]], it ends. There are no enemies in the cell. You find a bed, a table, a few books and a rotten apple.</p>
+<p>After 3 minutes you're released in [[Port Azure]], or on Stowaway's Step if you were jailed there or in the Island Tomb. If you don't want to wait, use a {{ItemLink|Mooring Coin}} or a {{ItemLink|Box of Portals}}. The portal back from the [[Reliquary Hall]] leads into the cell again.</p>
+<p>To play without jail, turn off '''GMs will Jail Player''' in the [[Server Admin Panel]] on the login screen.</p>
+</div>
+{{Zone directory|connections=Detention}}
+[[Category:Prison]]

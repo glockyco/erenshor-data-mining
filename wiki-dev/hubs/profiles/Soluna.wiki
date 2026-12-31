@@ -13,7 +13,7 @@ Soluna periodically knocks players away. Magic resistance gives you a chance to 
 {| class="wikitable"
 ! Soluna's HP !! What to watch for
 |-
-| Above 80% || Destroy each Forming Constellation before it turns into a bear, cobra, warrior or wolf. You have about 12–17 seconds.
+| Above 80% || Destroy each Forming Constellation before it turns into a bear, snake, nightmare or wolf. You have about 12–17 seconds.
 |-
 | 80% to 75% || New constellation waves pause. Finish off any stragglers.
 |-
