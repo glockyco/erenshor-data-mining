@@ -111,6 +111,9 @@ public sealed class RequirementResolver
         new();
     private QuestEntry? _rememberedOwner;
 
+    // The ways to the current step, reused because an item can have thousands.
+    private readonly List<Candidate> _evaluated = new();
+
     // The quests on the way to the current requirement. None of them can be
     // what opens the way, because each still waits for this requirement.
     private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
@@ -246,7 +249,8 @@ public sealed class RequirementResolver
             }
             if (ReadyAction(quest, step) is { } ready)
                 return FinishManually(ready);
-            Candidate? best = null;
+            ItemSource? firstReward = null;
+            _evaluated.Clear();
             bool gatedAlternative = false;
             List<Candidate>? available = step.TargetType == "item" ? new List<Candidate>() : null;
             var sourceChoice = SourceNavigationSelection.IsCurrent(
@@ -265,9 +269,29 @@ public sealed class RequirementResolver
                 )
                     available?.Add(candidate);
                 gatedAlternative |= candidate.Missing != null || candidate.Failure != null;
-                if (best == null || Better(candidate, best))
-                    best = candidate;
+                _evaluated.Add(candidate);
+                if (
+                    candidate is { RewardQuest: not null, Failure: null, Source: { } reward }
+                    && (
+                        firstReward == null || ItemSourcePolicy.CompareWays(reward, firstReward) < 0
+                    )
+                )
+                    firstReward = reward;
             }
+            // Unlikely ways drop out when a quest that pays the item leads. A likely
+            // way before it counts even when it still needs something, because the
+            // plan leads to that.
+            var best =
+                firstReward != null
+                && ItemSourcePolicy.LeadsAsReward(
+                    firstReward,
+                    ItemSourcePolicy.SourcesFor(quest, step)!,
+                    _ => true
+                )
+                    ? Best(_evaluated, likelyOnly: true)
+                    : null;
+            if (best?.RewardQuest == null)
+                best = Best(_evaluated, likelyOnly: false);
             if (best == null)
             {
                 if (
@@ -1011,6 +1035,23 @@ public sealed class RequirementResolver
         if (candidate.Missing != best.Missing)
             return candidate.Missing < best.Missing;
         return candidate.Cost < best.Cost;
+    }
+
+    private static Candidate? Best(List<Candidate> candidates, bool likelyOnly)
+    {
+        Candidate? best = null;
+        foreach (var candidate in candidates)
+        {
+            if (
+                likelyOnly
+                && candidate.SourceChain.Count > 0
+                && ItemSourcePolicy.IsUnlikely(candidate.SourceChain[0])
+            )
+                continue;
+            if (best == null || Better(candidate, best))
+                best = candidate;
+        }
+        return best;
     }
 
     private static bool Better(Candidate candidate, Candidate best)

@@ -1495,6 +1495,64 @@ public sealed class RequirementResolverTests
         Assert.Equal(target, result.Step.TargetKey);
     }
 
+    [Theory]
+    [InlineData(10, false, "giver")]
+    [InlineData(10, true, "item:key")]
+    [InlineData(60, false, "item:goal")]
+    public void A_rare_drop_nearby_gives_way_to_a_reward_that_still_needs_something(
+        double chance,
+        bool needsKey,
+        string target
+    )
+    {
+        var rewarding = Quest("Rewarding", Character("giver"));
+        var data = Data(
+            [
+                [
+                    [Atom(GateAtomKind.KeyHeld, "item:key")],
+                ],
+            ],
+            new()
+            {
+                ["wolf"] = [new SpawnPoint { Scene = "A" }],
+                ["giver"] = [new SpawnPoint { Scene = "A" }],
+                ["smith"] = [new SpawnPoint { Scene = "A" }],
+            },
+            items: new()
+            {
+                ["item:key"] = new GateItem
+                {
+                    Name = "Key",
+                    GameId = "key",
+                    Sources = [new ItemSource { Type = "vendor", SourceKey = "smith" }],
+                },
+            },
+            quests: [rewarding]
+        );
+        var drop = new ItemSource
+        {
+            Type = "drop",
+            SourceKey = "wolf",
+            Chance = chance,
+        };
+        var reward = new ItemSource
+        {
+            Type = "quest_reward",
+            QuestKey = rewarding.StableKey,
+            Condition = needsKey ? 0 : null,
+        };
+        foreach (bool dropFirst in new[] { true, false })
+        {
+            var ways = dropFirst
+                ? new[] { Ranked(drop, 1), Ranked(reward, 3) }
+                : [Ranked(reward, 3), Ranked(drop, 1)];
+            var step = ItemStep(ways);
+            var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+            Assert.True(result.CanNavigate, result.Message);
+            Assert.Equal(target, result.Step.TargetKey);
+        }
+    }
+
     [Fact]
     public void A_way_that_needs_the_quest_itself_gives_way_to_a_longer_one()
     {

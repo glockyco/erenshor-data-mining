@@ -86,6 +86,29 @@ public sealed class QuestProgressTests
         Assert.Same(leads ? reward : null, found);
     }
 
+    [Theory]
+    [InlineData(21.0, true)]
+    [InlineData(24.9, true)]
+    [InlineData(25.0, false)]
+    [InlineData(null, false)]
+    public void A_reward_leads_before_a_way_that_rarely_gives_the_item(double? chance, bool leads)
+    {
+        var fossil = new ItemSource
+        {
+            Type = "item_use",
+            Chance = chance,
+            Rank = new SourceRank { Tier = 1, Depth = 8 },
+        };
+        var reward = new ItemSource
+        {
+            Type = "quest_reward",
+            QuestKey = "quest:kio's papers",
+            Rank = new SourceRank { Tier = 3, Depth = 6 },
+        };
+        var found = ItemSourcePolicy.FirstRewardWay([fossil, reward], State(), Guide);
+        Assert.Same(leads ? reward : null, found);
+    }
+
     [Fact]
     public void Killing_a_friendly_character_is_the_last_way()
     {

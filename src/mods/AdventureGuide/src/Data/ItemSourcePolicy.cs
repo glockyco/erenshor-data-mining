@@ -65,8 +65,18 @@ internal static class ItemSourcePolicy
     }
 
     /// <summary>
+    /// Whether the source gives the item less than one time in four. Such a way
+    /// never competes with a quest that pays the item, because it can take the
+    /// player hours or a fortune.
+    /// </summary>
+    public static bool IsUnlikely(ItemSource source) =>
+        source.Type == "fishing"
+            ? Math.Max(source.DayChance ?? 0, source.NightChance ?? 0) < 25
+            : (source.ChanceMax ?? source.Chance) is < 25;
+
+    /// <summary>
     /// The quest reward that is the first way to the item, or null when the
-    /// player can get it more directly. Only ways with a known place compete.
+    /// player can get it more directly. Only likely ways with a known place compete.
     /// </summary>
     public static ItemSource? FirstRewardWay(
         List<ItemSource>? sources,
@@ -86,17 +96,28 @@ internal static class ItemSourcePolicy
                 && !state.IsFinished(quest)
             )
                 reward = source;
-        if (reward == null)
-            return null;
+        return reward != null && LeadsAsReward(reward, sources, state.Gates.IsSourceAvailable)
+            ? reward
+            : null;
+    }
+
+    /// <summary>Whether no likely way to the item with a known place ranks before the reward.</summary>
+    internal static bool LeadsAsReward(
+        ItemSource reward,
+        List<ItemSource> sources,
+        Func<ItemSource, bool> isAvailable
+    )
+    {
         foreach (var source in sources)
             if (
                 source.Type != "quest_reward"
                 && !IsRandomSource(source)
+                && !IsUnlikely(source)
                 && CompareWays(source, reward) <= 0
-                && state.Gates.IsSourceAvailable(source)
+                && isAvailable(source)
             )
-                return null;
-        return reward;
+                return false;
+        return true;
     }
 
     public static bool NeedsUsedItem(

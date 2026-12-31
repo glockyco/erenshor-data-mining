@@ -151,6 +151,11 @@ internal sealed class QuestWalk
         if (manual.Source.Type == "crafting")
             foreach (var input in manual.Source.Children!)
                 Give(input.ItemStableKey!, -(int)(input.Quantity ?? 1));
+        if (IsPoorWay(manual.Source) && SureWay(manual.ItemKey, plan) is { } sure)
+            return $"{sure} is sure";
+        // Opening a container uses it up.
+        if (manual.Source is { Type: "item_use", SourceKey: { } used })
+            Give(used, -1);
         Give(manual.ItemKey, 1);
         return null;
     }
@@ -196,16 +201,16 @@ internal sealed class QuestWalk
         var sources = ItemSourcePolicy.SourcesFor(quest, step);
         if (sources == null)
             return "no sources";
-        _places.Collect(sources, spawn =>
-            State.Gates.IsSpawnAvailable(spawn) && plan.AvailableSpawns?.Contains(spawn) != false
-        );
-        if (_places.Count == 0)
-            _places.CollectZones(sources);
-        int hour = State.Gates.Facts.Hour;
-        _places.SelectHere(State.CurrentZone, hour);
+        var chosen = Choose(_places, sources, plan, out var place);
+        if (
+            step.TargetKey != null
+            && chosen.Count > 0
+            && chosen.TrueForAll(IsPoorWay)
+            && SureWay(step.TargetKey, plan) is { } sure
+        )
+            return $"{chosen[0].Name} rarely gives {step.TargetName}, and {sure} is sure";
         if (_places.Here.Count == 0)
         {
-            var place = _places.Elsewhere(State.RouteCost, hour);
             if (place != null)
                 MoveTo(place.Scene);
             // World drops have no place. The guide lists them instead.
@@ -224,6 +229,64 @@ internal sealed class QuestWalk
         int needed = Math.Max(step.Quantity ?? 1, before + 1);
         Give(step.TargetKey, needed - before);
         return null;
+    }
+
+    private static bool IsPoorWay(ItemSource source) =>
+        (source.ChanceMax ?? source.Chance ?? source.DayChance ?? source.NightChance) is < 25;
+
+    /// <summary>A quest that always pays the item and that the guide can lead through, or null.</summary>
+    private string? SureWay(string item, RequirementResolution plan)
+    {
+        foreach (var (reward, paid) in _rewardItems)
+        {
+            if (
+                paid != item
+                || _data.GetByStableKey(reward.QuestKey) is not { HasSteps: true } quest
+            )
+                continue;
+            if (quest.CannotComplete || State.IsFinished(quest) || quest == plan.Quest)
+                continue;
+            if (StepProgress.GetActiveStep(quest, State, _data) is not { Step: { } step } active)
+                continue;
+            var way = _resolver.Resolve(active.Quest, step, State.CurrentZone);
+            // A quest that leads to something just as rare is no surer.
+            if ((way.CanNavigate || way.Manual != null) && !LeadsToPoorWay(way))
+                return quest.DisplayName;
+        }
+        return null;
+    }
+
+    private bool LeadsToPoorWay(RequirementResolution plan)
+    {
+        if (
+            plan.Step.TargetType != "item"
+            || ItemSourcePolicy.SourcesFor(plan.Quest, plan.Step) is not { } sources
+        )
+            return false;
+        // Its own places, because the walk still needs those of its current step.
+        var places = new SourcePlaces(_data, State.Gates, State.CountItemDelegate);
+        var chosen = Choose(places, sources, plan, out _);
+        return chosen.Count > 0 && chosen.TrueForAll(IsPoorWay);
+    }
+
+    private List<ItemSource> Choose(
+        SourcePlaces places,
+        List<ItemSource> sources,
+        RequirementResolution plan,
+        out SourcePlace? elsewhere
+    )
+    {
+        places.Collect(sources, spawn =>
+            State.Gates.IsSpawnAvailable(spawn) && plan.AvailableSpawns?.Contains(spawn) != false
+        );
+        if (places.Count == 0)
+            places.CollectZones(sources);
+        int hour = State.Gates.Facts.Hour;
+        places.SelectHere(State.CurrentZone, hour);
+        elsewhere = places.Here.Count > 0 ? null : places.Elsewhere(State.RouteCost, hour);
+        return elsewhere != null
+            ? [elsewhere.Source]
+            : [.. places.Here.Select(here => here.Source)];
     }
 
     private static bool HasRandomSource(ItemSource source) =>
