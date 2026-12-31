@@ -83,14 +83,19 @@ jobs:
       - name: Read the version and its changelog
         id: package
         if: steps.page.outputs.file_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           package=$(echo dist/*.zip)
+          # The release title is the mod's name and its version.
+          title=$(gh release view "$GITHUB_REF_NAME" --json name --jq .name)
           mod=$(basename "${package%%-*}")
           version=${GITHUB_REF_NAME##*-v}
           delimiter=$(uuidgen)
           {
             echo "file=$package"
             echo "version=$version"
+            echo "name=${title% *}"
             echo "changelog<<$delimiter"
             # Nexus takes one plain line per entry.
             awk -v heading="## $version" '
@@ -111,6 +116,8 @@ jobs:
           file_id: ${{ steps.page.outputs.file_id }}
           filename: ${{ steps.package.outputs.file }}
           version: ${{ steps.package.outputs.version }}
+          display_name: ${{ steps.package.outputs.name }}
+          description: For BepInEx. Copy the folder inside "plugins" into BepInEx/plugins.
           changelog: ${{ steps.package.outputs.changelog }}
           archive_existing_version: true
           update_mod_version: true
