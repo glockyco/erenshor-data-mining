@@ -27,7 +27,7 @@ Most enemies roll for loot several times. These are the chances for each roll:
 |-
 | Nothing || 30% || 0%
 |}
-If you roll a rarity that the enemy has no items for, you get the next lower one. You can only get a few items above common from the same enemy. Many bosses have guaranteed drops on top of that, usually one item from a list. [[Astra, Rogue of the Stars|Astra]] and most raid bosses drop two. Any weapon or armor can drop in a better [[Item Quality#Quality tiers|quality]].
+If you roll a rarity that the enemy has no items for, you get the next lower one. Most enemies drop at most two items above common, and some up to five. Many bosses have guaranteed drops on top of that, usually one item from a list. [[Astra, Rogue of the Stars|Astra]] and most raid bosses drop two. Any weapon or armor can drop in a better [[Item Quality#Quality tiers|quality]].
 
 You get at most 8 items from a body or chest. If more would drop, the guaranteed drops come first, and you don't get the rest.
 
