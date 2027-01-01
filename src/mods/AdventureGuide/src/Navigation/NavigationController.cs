@@ -301,7 +301,18 @@ public sealed class NavigationController
         _pinnedZoneLine = null;
         _treasureHunt.Drop();
         SelectStep(quest, step);
-        return ResolveAndNavigate(step, quest, currentScene);
+        return ResolveAndLead(step, quest, currentScene);
+    }
+
+    /// <summary>
+    /// For a click, which comes while the windows are drawn. The tracker may be
+    /// drawn after it in the same frame and shows the distance.
+    /// </summary>
+    private bool ResolveAndLead(QuestStep step, QuestEntry quest, string currentScene)
+    {
+        bool navigated = ResolveAndNavigate(step, quest, currentScene);
+        Lead(currentScene);
+        return navigated;
     }
 
     private void SelectStep(QuestEntry quest, QuestStep step)
@@ -326,7 +337,7 @@ public sealed class NavigationController
         _pinnedZoneLine = null;
         _treasureHunt.Drop();
         SelectStep(quest, step);
-        return ResolveAndNavigate(step, quest, currentScene);
+        return ResolveAndLead(step, quest, currentScene);
     }
 
     public bool NavigateToRequirementCharacter(
@@ -349,7 +360,7 @@ public sealed class NavigationController
             TargetName = displayName,
         };
         _navigationOverride = (step, advisoryContext);
-        return ResolveAndNavigate(step, quest, currentScene);
+        return ResolveAndLead(step, quest, currentScene);
     }
 
     private QuestStep? CurrentRequirementStep(QuestEntry quest, string? variant) =>
@@ -377,6 +388,7 @@ public sealed class NavigationController
         _pinnedStep = false;
         SavePerCharacter();
         EngageTreasureHunt(questKey, stepOrder);
+        Lead(_state.CurrentZone);
         return true;
     }
 
@@ -759,6 +771,7 @@ public sealed class NavigationController
         InvalidateCrossZoneCache();
         if (_originQuestKey != null)
             ResolveOrigin(_state.CurrentZone, preserveCrossZoneCache: true);
+        Lead(_state.CurrentZone);
     }
 
     /// <summary>End the navigation session entirely.</summary>
@@ -983,6 +996,12 @@ public sealed class NavigationController
             _planner.RebuildRoutes();
         if (_hasOfferings && _planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
+        Lead(currentScene);
+    }
+
+    /// <summary>Point the arrow from where the player stands now.</summary>
+    private void Lead(string currentScene)
+    {
         if (Target == null)
             return;
 

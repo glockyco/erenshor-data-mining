@@ -108,7 +108,6 @@ internal sealed class GuideWalk : IDisposable
             ]
         ),
         ("markers", [GameChange.Scripted]),
-        ("row", [GameChange.Arrow]),
     ];
 
     private static readonly GameChange[] Kinds = Enum.GetValues<GameChange>();

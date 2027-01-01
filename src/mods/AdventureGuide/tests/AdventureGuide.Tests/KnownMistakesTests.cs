@@ -191,9 +191,7 @@ public sealed class KnownMistakesTests
             guide.Draw();
             guide.Run(60);
 
-            KnownMistake.Shows("| 0 m |", () =>
-                ShowsTheSameAsANewGuide(guide, "row of Alice Hewer's Necklace")
-            );
+            ShowsTheSameAsANewGuide(guide, "row of Alice Hewer's Necklace");
         });
 
     [Fact]
