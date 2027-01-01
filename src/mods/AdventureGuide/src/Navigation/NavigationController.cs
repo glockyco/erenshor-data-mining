@@ -994,10 +994,15 @@ public sealed class NavigationController
     public void OnQuestFinished(string dbName)
     {
         if (
-            !_navigatingTreasure
-            && string.Equals(dbName, _originQuestKey, StringComparison.OrdinalIgnoreCase)
+            !string.Equals(dbName, _originQuestKey, StringComparison.OrdinalIgnoreCase)
+            && !_treasureHunt.HasPausedFor(dbName)
         )
-            Clear();
+            return;
+        bool huntLeads = _navigatingTreasure;
+        Clear();
+        // The hunt goes on, but nothing is left to return to after it.
+        if (huntLeads)
+            EngageTreasureHunt("", 0);
     }
 
     /// <summary>Look for the nearest place in the next frame, because a creature has died.</summary>

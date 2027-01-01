@@ -349,6 +349,27 @@ public sealed class OldAnswersTests
             }
         });
 
+    [Fact]
+    public void A_repeatable_quest_that_is_handed_in_during_a_hunt_is_not_followed_after_it()
+    {
+        var quest = Guide.All.First(quest => quest is { Flags.Repeatable: true, HasSteps: true });
+        Play(Guide, At("Azure", 10), [], (game, guide) =>
+        {
+            guide.Follow(quest.DBName);
+            guide.Run(AWhile);
+            game.Hunt("Brake");
+            guide.Run(AWhile);
+            game.Finish(quest.DBName);
+            guide.Run(AWhile);
+            Assert.Equal("Brake", guide.Nav.Target?.Scene);
+
+            game.Hunt("");
+            guide.Run(AWhile);
+            Assert.Null(guide.Nav.OriginQuest);
+            Assert.Null(guide.Nav.Target);
+        });
+    }
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()
