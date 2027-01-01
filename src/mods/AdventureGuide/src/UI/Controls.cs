@@ -108,6 +108,90 @@ internal static class Controls
         return clicked;
     }
 
+    /// <summary>An arrow that opens and closes what stands below it. Returns whether it was clicked.</summary>
+    internal static bool FoldArrow(string id, bool open)
+    {
+        float line = ImGui.GetFontSize();
+        var start = ImGui.GetCursorScreenPos();
+        bool clicked = ImGui.InvisibleButton(id, new Vector2(SymbolWidth, line));
+        bool hovered = ImGui.IsItemHovered();
+        float x = start.X + line * 0.36f;
+        float y = start.Y + line * 0.5f;
+        float r = line * 0.2f;
+        uint color = Faded(hovered ? Theme.Gold : Theme.TextSecondary);
+        var list = CimguiNative.igGetWindowDrawList();
+        if (open)
+            CimguiNative.ImDrawList_AddTriangleFilled(
+                list,
+                new V2(x - r, y - r * 0.6f),
+                new V2(x + r, y - r * 0.6f),
+                new V2(x, y + r * 0.8f),
+                color
+            );
+        else
+            CimguiNative.ImDrawList_AddTriangleFilled(
+                list,
+                new V2(x - r * 0.6f, y - r),
+                new V2(x + r * 0.8f, y),
+                new V2(x - r * 0.6f, y + r),
+                color
+            );
+        if (hovered)
+            Tooltip(open ? "Hide the details" : "Show the details");
+        return clicked;
+    }
+
+    /// <summary>
+    /// Text with an underlined quest name that opens the quest. If the line is
+    /// too long, the name starts a new one. Returns whether the name was clicked.
+    /// </summary>
+    internal static bool LinkText(
+        string before,
+        string name,
+        string after,
+        uint color,
+        string tooltip = "Open this quest"
+    )
+    {
+        float room =
+            (Theme.TextEdge > 0f ? Theme.TextEdge : ImGui.GetWindowContentRegionMax().X)
+            - ImGui.GetCursorPosX();
+        float lead = CimguiNative.CalcTextSize(before).X;
+        float link = CimguiNative.CalcTextSize(name).X;
+        bool fits = lead + link + CimguiNative.CalcTextSize(after).X <= room;
+
+        ImGui.BeginGroup();
+        ImGui.PushStyleColor(ImGuiCol.Text, color);
+        if (before.Length > 0)
+        {
+            ImGui.TextUnformatted(before);
+            if (fits)
+                ImGui.SameLine(0f, 0f);
+        }
+        Theme.TextWrapped(name);
+        ImGui.PopStyleColor();
+        bool hovered = ImGui.IsItemHovered();
+        var min = ImGui.GetItemRectMin();
+        var max = ImGui.GetItemRectMax();
+        CimguiNative.ImDrawList_AddLine(
+            CimguiNative.igGetWindowDrawList(),
+            new V2(min.X, max.Y - 1f),
+            new V2(max.X, max.Y - 1f),
+            Faded(hovered ? Theme.Gold : color),
+            Math.Max(1f, ImGui.GetFontSize() * 0.05f)
+        );
+        bool clicked = hovered && ImGui.IsMouseClicked(ImGuiMouseButton.Left);
+        if (hovered)
+            Tooltip(tooltip);
+        if (fits && after.Length > 0)
+        {
+            ImGui.SameLine(0f, 0f);
+            Text(after, color);
+        }
+        ImGui.EndGroup();
+        return clicked;
+    }
+
     /// <summary>One of several choices, such as a sort order. The chosen one is underlined in gold.</summary>
     internal static bool Choice(string label, bool chosen, string tooltip)
     {
@@ -243,17 +327,13 @@ internal static class Controls
         );
     }
 
-    /// <summary>A heading that opens and closes the part below it.</summary>
-    internal static bool Section(string label, bool open)
+    /// <summary>A heading with a line below it, set off from the part above.</summary>
+    internal static void Section(string label)
     {
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextPrimary);
-        ImGui.PushStyleColor(ImGuiCol.Header, Theme.Surface);
-        bool isOpen = ImGui.CollapsingHeader(
-            label,
-            open ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None
-        );
-        ImGui.PopStyleColor(2);
-        return isOpen;
+        ImGui.Dummy(new Vector2(1f, ImGui.GetFontSize() * 0.3f));
+        ImGui.TextUnformatted(label);
+        ImGui.Separator();
+        ImGui.Spacing();
     }
 
     internal static void Tooltip(string text)

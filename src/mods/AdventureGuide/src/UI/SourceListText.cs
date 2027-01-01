@@ -67,6 +67,52 @@ internal static class SourceListText
             _ => source.Name ?? source.Type,
         };
 
+    /// <summary>What to do for the item, without its chance.</summary>
+    public static string Name(ItemSource source) => ActionText(source);
+
+    /// <summary>
+    /// The whole action on one line, such as "Defeat A Young Wolf for Wolf Meat".
+    /// </summary>
+    public static string Goal(ItemSource source, string item) =>
+        source.Type switch
+        {
+            "vendor" => $"Buy {item} from {source.Name}",
+            "fishing" or "mining" => ActionText(source, item),
+            "crafting" => $"Craft {item}",
+            "pickup" => $"Find {item}",
+            "quest_reward" => $"Finish {source.Name} for {item}",
+            _ => $"{ActionText(source)} for {item}",
+        };
+
+    /// <summary>The chance or the price: what a player compares first between ways.</summary>
+    public static string? Side(ItemSource source) =>
+        source.Type == "fishing" ? null
+        : source.Price is int price && price > 0
+            ? $"{price.ToString("N0", CultureInfo.InvariantCulture)} gold"
+        : source.Chance is double chance
+        && chance >= 1
+        && (source.ChanceMax ?? chance) == chance
+        && source.Type != "treasure_chest"
+            ? chance.ToString("0", CultureInfo.InvariantCulture) + "%"
+        : OptionOdds(source);
+
+    /// <summary>The zone, and how strong the enemy or how high the area is.</summary>
+    public static string? Place(ItemSource source)
+    {
+        string? zone = source.Zone ?? source.Scene;
+        if (RoomSlot(source) is string slot)
+            zone = zone == null ? $"Room {slot}" : $"{zone}, room {slot}";
+        if (ItemSourcePolicy.IsRandomSource(source) || source.Level is not int level)
+            return zone;
+        string? text =
+            source.Type == "drop" ? $"enemy level {level}"
+            : source.Type is "fishing" or "mining" ? $"area level {level}"
+            : null;
+        return text == null ? zone
+            : zone == null ? text
+            : $"{zone}, {text}";
+    }
+
     public static string? Location(ItemSource source)
     {
         string? zone = source.Zone ?? source.Scene;
@@ -89,9 +135,20 @@ internal static class SourceListText
     {
         string? text = null;
         if (source.Price is int price && price > 0)
-            Add($"Costs {price.ToString("N0", CultureInfo.InvariantCulture)} gold.");
+            text = $"Costs {price.ToString("N0", CultureInfo.InvariantCulture)} gold.";
         if (source.Fuel is { Count: > 0 } fuel)
-            Add($"Needs fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}.");
+            text =
+                (text == null ? "" : text + " ")
+                + $"Needs fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}.";
+        return Remarks(source) is not string remarks ? text
+            : text == null ? remarks
+            : text + " " + remarks;
+    }
+
+    /// <summary>What a kill costs and how rarely the enemy appears.</summary>
+    public static string? Remarks(ItemSource source)
+    {
+        string? text = null;
         if (source.StandingLoss is { Count: > 0 } factions)
             Add($"Not hostile. Killing them lowers your standing with {Join(factions)}.");
         if (source.CanonicalSpawn?.SpawnChance is { } chance)

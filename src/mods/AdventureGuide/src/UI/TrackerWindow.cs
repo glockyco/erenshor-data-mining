@@ -21,6 +21,7 @@ namespace AdventureGuide.UI;
 /// </summary>
 public sealed class TrackerWindow
 {
+    private const float DefaultLeft = 40f;
     private const float DefaultWidth = 380f;
     private const float DefaultHeight = 420f;
     private const float FadeInDuration = 0.3f;
@@ -112,6 +113,9 @@ public sealed class TrackerWindow
         _drawn ? new ScreenBox(_contentMin.X, _contentMin.Y, _contentMax.X, _contentMax.Y) : null;
 
     private bool _drawn;
+
+    /// <summary>Where the space beside a tracker in its default place starts.</summary>
+    internal static float DefaultRight(float scale) => DefaultLeft + (DefaultWidth + 16f) * scale;
 
     public bool Visible => _visible;
 
@@ -246,7 +250,11 @@ public sealed class TrackerWindow
         var display = Theme.DisplaySize();
         var size = new Vector2(DefaultWidth * scale, DefaultHeight * scale);
         ImGui.SetNextWindowSize(size, cond);
-        ImGui.SetNextWindowPos(new Vector2(40f, display.Y * 0.5f), cond, new Vector2(0f, 0.5f));
+        ImGui.SetNextWindowPos(
+            new Vector2(DefaultLeft, display.Y * 0.5f),
+            cond,
+            new Vector2(0f, 0.5f)
+        );
 
         // Compact mode: transparent background and chrome, same layout.
         // Expanded mode: full window with visible title bar and header.
@@ -329,7 +337,7 @@ public sealed class TrackerWindow
                 beginOpen = ImGui.Begin("Quest Tracker###Tracker", ref _visible, flags);
             windowStarted = true;
             _layoutReset.Applied(generation);
-            _defaultSize.Apply(size, scale);
+            _defaultSize.Apply(size, scale, 0f);
 
             if (beginOpen)
             {
@@ -534,23 +542,14 @@ public sealed class TrackerWindow
             new Vector2(ImGui.GetStyle().ItemSpacing.X, LineGap * _config.ResolvedUiScale)
         );
         ImGui.BeginGroup();
-        bool onButton = false;
-        if (_config.ShowArrow.Value || _config.ShowGroundPath.Value)
-        {
-            onButton = DrawNavButton(quest, row);
-            ImGui.SameLine();
-        }
-        DrawQuestName(quest, row, flash);
-
-        ImGui.Indent();
+        bool onButton = DrawNameLine(quest, row, flash);
         if (_nav.OriginQuest?.DBName == quest.DBName && NavigationDisplay.HasGuidance(_nav))
             NavigationDisplay.DrawNextAction(
                 _nav,
                 _state.CurrentZone,
-                row.StepLine,
                 row.Details.Count > 0 ? row.Details[0] : row.StepLine,
-                row.Travels,
-                row.Distance != null
+                row.Count,
+                row.Travels
             );
         else
         {
@@ -562,7 +561,6 @@ public sealed class TrackerWindow
         if (_nav.OriginQuest?.DBName == quest.DBName)
             for (int i = 1; i < row.Details.Count; i++)
                 Controls.Text(row.Details[i], Theme.TextSecondary);
-        ImGui.Unindent();
         ImGui.EndGroup();
         ImGui.PopStyleVar();
         if (!onButton && ImGui.IsItemHovered())
@@ -620,51 +618,66 @@ public sealed class TrackerWindow
 
     // ── Quest name and distance ──────────────────────────────────────
 
-    /// <summary>The name wraps in front of the distance, so that no part of it is cut off.</summary>
-    private void DrawQuestName(QuestEntry quest, TrackerRow row, uint? flash)
+    /// <summary>
+    /// The name, then the distance and [NAV] at the right edge. The name wraps
+    /// in front of them, so that no part of it is cut off. Returns whether the
+    /// mouse is on the button.
+    /// </summary>
+    private bool DrawNameLine(QuestEntry quest, TrackerRow row, uint? flash)
     {
         float fontSize = ImGui.GetFontSize();
-        if (row.FontSize != fontSize)
+        var start = ImGui.GetCursorPos();
+        var screen = ImGui.GetCursorScreenPos();
+        float right = start.X + ImGui.GetContentRegionAvail().X;
+        bool onButton = false;
+        if (_config.ShowArrow.Value || _config.ShowGroundPath.Value)
         {
-            row.FontSize = fontSize;
-            row.DistanceWidth =
-                row.Distance == null ? 0f : CimguiNative.CalcTextSize(row.Distance).X;
-        }
-        float left = ImGui.GetCursorPosX();
-        float right = left + ImGui.GetContentRegionAvail().X;
-        float gap = row.Distance == null ? 0f : row.DistanceWidth + fontSize * 0.5f;
-        var line = ImGui.GetCursorScreenPos();
-
-        ImGui.PushStyleColor(ImGuiCol.Text, flash ?? Theme.GetQuestColor(_state, quest));
-        ImGui.PushTextWrapPos(right - gap);
-        ImGui.TextUnformatted(row.Name);
-        ImGui.PopTextWrapPos();
-        ImGui.PopStyleColor();
-        if (ImGui.IsItemHovered())
-        {
-            var min = ImGui.GetItemRectMin();
-            var max = ImGui.GetItemRectMax();
-            CimguiNative.ImDrawList_AddLine(
-                CimguiNative.igGetWindowDrawList(),
-                new CimguiNative.Vec2(min.X, max.Y),
-                new CimguiNative.Vec2(max.X, max.Y),
-                Theme.Gold,
-                1f
-            );
-            if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
-            {
-                _state.SelectQuest(quest);
-                _guide.Show();
-            }
+            right -= Controls.NavWidth;
+            ImGui.SetCursorPos(new Vector2(right, start.Y));
+            onButton = DrawNavButton(quest, row);
+            right -= fontSize * 0.5f;
         }
         if (row.Distance != null)
+        {
+            if (row.FontSize != fontSize)
+            {
+                row.FontSize = fontSize;
+                row.DistanceWidth = CimguiNative.CalcTextSize(row.Distance).X;
+            }
+            right -= row.DistanceWidth;
             CimguiNative.AddText(
                 CimguiNative.igGetWindowDrawList(),
-                line.X + right - left - row.DistanceWidth,
-                line.Y,
+                screen.X + right - start.X,
+                screen.Y,
                 CimguiNative.igGetColorU32_U32(Theme.TextPrimary),
                 row.Distance
             );
+            right -= fontSize * 0.5f;
+        }
+
+        ImGui.SetCursorPos(start);
+        ImGui.PushStyleColor(ImGuiCol.Text, flash ?? Theme.GetQuestColor(_state, quest));
+        ImGui.PushTextWrapPos(right);
+        ImGui.TextUnformatted(row.Name);
+        ImGui.PopTextWrapPos();
+        ImGui.PopStyleColor();
+        if (!ImGui.IsItemHovered())
+            return onButton;
+        var min = ImGui.GetItemRectMin();
+        var max = ImGui.GetItemRectMax();
+        CimguiNative.ImDrawList_AddLine(
+            CimguiNative.igGetWindowDrawList(),
+            new CimguiNative.Vec2(min.X, max.Y),
+            new CimguiNative.Vec2(max.X, max.Y),
+            Theme.Gold,
+            1f
+        );
+        if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+        {
+            _state.SelectQuest(quest);
+            _guide.Show();
+        }
+        return onButton;
     }
 
     // ── Details on hover ─────────────────────────────────────────────
@@ -697,7 +710,7 @@ public sealed class TrackerWindow
 
     private void DrawPrerequisite(TrackerRow row)
     {
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
         if (ImGui.Selectable(row.PrerequisiteLabel) && row.PrerequisiteQuest != null)
         {
             _state.SelectQuest(row.PrerequisiteQuest);
@@ -738,7 +751,8 @@ public sealed class TrackerWindow
         {
             if (PrerequisitePolicy.Blocking(quest.Prerequisites, _isCompleted) is { } blocking)
             {
-                row.PrerequisiteLabel = $"{blocking.Label}##prereq{blocking.QuestKey}";
+                row.PrerequisiteLabel =
+                    $"{NavigationDisplay.AsNeededFirst(blocking.Label)}##prereq{blocking.QuestKey}";
                 row.PrerequisiteQuest = _data.GetByStableKey(blocking.QuestKey);
             }
         }
@@ -765,6 +779,8 @@ public sealed class TrackerWindow
 
         string line = StepText.Line(active.Quest, step, _state);
         row.Details.Add(line);
+        if (StepCountPolicy.ShowsInventoryCount(step))
+            row.Count = $"({_state.CountItem(step.TargetKey!)}/{step.Quantity!.Value})";
         row.Details.AddRange(StepText.Notes(active.Quest, step, _state));
         // Travel steps already say where to go.
         row.Travels = travelScene != null && step.Action != "travel";
@@ -952,6 +968,9 @@ public sealed class TrackerWindow
         /// <summary>What to do now, or where to travel first.</summary>
         public string StepLine = "";
         public bool Travels;
+
+        /// <summary>How many of the step's item the player has, such as "(0/1)".</summary>
+        public string? Count;
         public bool IsWarning;
 
         /// <summary>The step and everything that helps with it, for the tooltip.</summary>

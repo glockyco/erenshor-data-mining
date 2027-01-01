@@ -6,46 +6,64 @@ using AdventureGuide.Navigation;
 using AdventureGuide.Rendering;
 using AdventureGuide.State;
 using ImGuiNET;
+using Vector2 = vectors::System.Numerics.Vector2;
 
 namespace AdventureGuide.UI;
 
 /// <summary>
-/// Renders the right-side quest detail view using Dear ImGui.
-/// Sections ordered by importance: Header, Objectives, Rewards, Prerequisites, Chain.
+/// The page of the selected quest, and the pages of the items it needs.
+///
+/// Layout rules, for every quest:
+/// - Steps stand in order at the left edge. Everything about a step lines up
+///   with its text. That is the only indent, and nothing goes deeper.
+/// - The current step is open. A finished one is a single line.
+/// - Several ways to do a step are a flat list. An ingredient, a long list of
+///   ways and another quest have their own page, with the path at the top.
+/// - [NAV] stands at the right edge, so that all text starts on the left.
 /// </summary>
 public sealed class QuestDetailPanel
 {
     internal const string CannotCompleteText =
         "This quest can't be completed in the current version of the game.";
 
+    /// <summary>More ways than this go to a page of their own.</summary>
+    private const int MaxListedWays = 5;
+
     private readonly GuideData _data;
     private readonly QuestStateTracker _state;
     private readonly NavigationController _nav;
+    private readonly NavigationHistory _history;
     private readonly TrackerState _tracker;
     private readonly GuideConfig _config;
     private readonly Func<string, bool> _isCompleted;
-    private bool _prerequisitesMet;
 
-    // Rebuilt only when selection or quest/inventory state changes.
-    // Pre-cache closed trees too, so opening a tree does not allocate.
-    private readonly Dictionary<QuestEntry, QuestDisplayCache> _questDisplay = new();
-    private readonly HashSet<string> _visited = new();
+    // Everything below is rebuilt when the selection or the quest and inventory
+    // state changes, so that drawing a frame formats nothing.
+    private DisplayCacheRevision _displayCacheRevision;
+    private readonly Dictionary<QuestStep, StepDisplay> _steps = new();
+    private readonly Dictionary<(SourceChoice Choice, ItemSource Source), Way> _ways = new();
+    private int _currentStep;
     private readonly List<(string Label, string Value)> _headerLines = new();
     private readonly List<(string Text, bool Secondary)> _rewardLines = new();
     private readonly List<(Prerequisite Prerequisite, string Label)> _prerequisites = new();
+    private bool _prerequisitesMet;
     private readonly Dictionary<QuestStep, ZoneLineAlternativeLabels> _zoneLineLabels = new();
     private readonly Dictionary<ZoneLineEntry, List<GateRequirement>> _zoneRequirements = new();
-    private HashSet<string>? _stepTreeQuestKeys;
-    private DisplayCacheRevision _displayCacheRevision;
     private string? _levelZoneLine;
 
-    /// <summary>Max sub-quest nesting depth to prevent runaway recursion.</summary>
-    private const int MaxSubQuestDepth = 5;
+    // Steps that the player opened or closed. Lasts until the window closes.
+    private readonly Dictionary<(string Quest, int Step), bool> _open = new();
+
+    // The item pages opened from the quest's page, the last one on top.
+    private readonly List<ItemPage> _pages = new();
+    private string? _pagesOf;
+    private float? _scrollTo;
 
     public QuestDetailPanel(
         GuideData data,
         QuestStateTracker state,
         NavigationController nav,
+        NavigationHistory history,
         TrackerState tracker,
         GuideConfig config
     )
@@ -53,9 +71,17 @@ public sealed class QuestDetailPanel
         _data = data;
         _state = state;
         _nav = nav;
+        _history = history;
         _tracker = tracker;
         _config = config;
         _isCompleted = key => _data.GetByStableKey(key) is { } quest && _state.IsCompleted(quest);
+    }
+
+    /// <summary>Forget what the player opened. Call when the window closes.</summary>
+    internal void OnClosed()
+    {
+        _open.Clear();
+        _pages.Clear();
     }
 
     public void Draw()
@@ -65,80 +91,180 @@ public sealed class QuestDetailPanel
         if (!_displayCacheRevision.IsCurrent(selectedKey, version))
         {
             _displayCacheRevision.Invalidate();
-            RebuildDisplayCache(selectedKey);
+            Rebuild(selectedKey);
             _displayCacheRevision.Commit(selectedKey, version);
         }
-
-        if (_state.SelectedQuestKey == null)
+        if (_pagesOf != selectedKey)
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            Theme.TextWrapped("Select a quest from the list.");
-            ImGui.PopStyleColor();
-            return;
+            _pagesOf = selectedKey;
+            _pages.Clear();
+            _scrollTo = 0f;
+        }
+        if (_scrollTo is float scroll)
+        {
+            ImGui.SetScrollY(scroll);
+            _scrollTo = null;
         }
 
-        var quest = _data.GetByDBName(_state.SelectedQuestKey);
+        var quest = selectedKey == null ? null : _data.GetByDBName(selectedKey);
+        Theme.TextEdge = 0f;
+        DrawPath(quest);
         if (quest == null)
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            Theme.TextWrapped("Quest not found in guide data.");
-            ImGui.PopStyleColor();
+            Controls.Text("Select a quest from the list.", Theme.TextSecondary);
             return;
         }
 
-        DrawHeader(quest);
-        DrawObjectives(quest);
-        DrawRewards(quest);
-        DrawPrerequisites(quest);
+        if (_pages.Count > 0)
+            DrawItemPage(quest, _pages[_pages.Count - 1]);
+        else
+        {
+            DrawHeader(quest);
+            DrawSteps(quest);
+            DrawRewards();
+            if (_prerequisitesMet)
+                DrawPrerequisites("Finished before");
+        }
+        Theme.TextEdge = 0f;
+    }
+
+    // ── Path ────────────────────────────────────────────────────────
+
+    /// <summary>Back, forward, and on an item's page the way there from the quest.</summary>
+    private void DrawPath(QuestEntry? quest)
+    {
+        bool onItem = _pages.Count > 0;
+        if (
+            DrawPathButton(
+                "< Back",
+                onItem || _history.CanGoBack,
+                onItem ? "The page before" : "The quest you looked at before"
+            )
+        )
+        {
+            if (onItem)
+                ReturnTo(_pages.Count - 1);
+            else if (_history.Back() is { Type: NavigationHistory.PageType.Quest } back)
+                _state.SelectedQuestKey = back.Key;
+        }
+        ImGui.SameLine();
+        if (
+            DrawPathButton("Forward >", _history.CanGoForward, "The quest you came back from")
+            && _history.Forward() is { Type: NavigationHistory.PageType.Quest } next
+        )
+            _state.SelectedQuestKey = next.Key;
+
+        if (onItem && quest != null)
+        {
+            ImGui.SameLine(0f, ImGui.GetFontSize());
+            if (
+                Controls.LinkText(
+                    "",
+                    quest.DisplayName,
+                    "",
+                    Theme.TextSecondary,
+                    "Back to the quest"
+                )
+            )
+            {
+                ReturnTo(0);
+                return;
+            }
+            for (int i = 0; i + 1 < _pages.Count; i++)
+            {
+                ImGui.PushID(i);
+                ImGui.SameLine();
+                bool clicked = Controls.LinkText(
+                    "> ",
+                    _pages[i].Title,
+                    "",
+                    Theme.TextSecondary,
+                    "Back to this item"
+                );
+                ImGui.PopID();
+                if (!clicked)
+                    continue;
+                ReturnTo(i + 1);
+                return;
+            }
+        }
+        ImGui.Separator();
+    }
+
+    private static bool DrawPathButton(string label, bool enabled, string tooltip)
+    {
+        ImGui.PushStyleColor(ImGuiCol.Text, enabled ? Theme.TextPrimary : Theme.TextDisabled);
+        bool clicked = ImGui.SmallButton(label);
+        ImGui.PopStyleColor();
+        if (enabled && ImGui.IsItemHovered())
+            Controls.Tooltip(tooltip);
+        return clicked && enabled;
+    }
+
+    private void OpenPage(ItemPage page)
+    {
+        page.ScrollBefore = ImGui.GetScrollY();
+        _pages.Add(page);
+        _scrollTo = 0f;
+    }
+
+    private void ReturnTo(int depth)
+    {
+        _scrollTo = _pages[depth].ScrollBefore;
+        _pages.RemoveRange(depth, _pages.Count - depth);
     }
 
     // ── Header ──────────────────────────────────────────────────────
 
     private void DrawHeader(QuestEntry quest)
     {
-        ImGui.PushFont(OutlinedFontAtlas.Heading);
-        Controls.Text(quest.DisplayName, Theme.Gold);
-        ImGui.PopFont();
-
-        if (quest.CannotComplete)
-            DrawWarning(CannotCompleteText);
-
+        DrawTitle(quest);
         DrawLevelZoneLine(quest);
         foreach (var line in _headerLines)
         {
             Controls.Text(line.Label, Theme.TextSecondary);
             ImGui.SameLine(0f, ImGui.GetFontSize() * 0.3f);
-            Theme.TextWrapped(line.Value);
+            Controls.Text(line.Value, Theme.TextSecondary);
         }
+        if (!string.IsNullOrWhiteSpace(quest.Description))
+        {
+            ImGui.Spacing();
+            Controls.Text(quest.Description!.Trim(), Theme.TextSecondary);
+        }
+        if (quest.CannotComplete)
+        {
+            ImGui.Spacing();
+            Controls.Text(CannotCompleteText, Theme.Warning);
+        }
+        if (!_prerequisitesMet)
+            DrawPrerequisites("Needed first");
+    }
 
+    /// <summary>The quest's name, with the tracker button at the right edge.</summary>
+    private void DrawTitle(QuestEntry quest)
+    {
         bool tracked = _tracker.IsTracked(quest.DBName);
         if (_tracker.Enabled && (tracked || !_state.IsCompleted(quest)))
         {
-            if (ImGui.SmallButton(tracked ? "Remove from tracker" : "Add to tracker"))
+            string label = tracked ? "Remove from tracker" : "Add to tracker";
+            var start = ImGui.GetCursorPos();
+            float width = CimguiNative.CalcTextSize(label).X + 2f * ImGui.GetStyle().FramePadding.X;
+            float left = ImGui.GetWindowContentRegionMax().X - width;
+            ImGui.SetCursorPos(new Vector2(left, start.Y + ImGui.GetFontSize() * 0.15f));
+            if (ImGui.SmallButton(label))
             {
                 if (tracked)
                     _tracker.Untrack(quest.DBName);
                 else
                     _tracker.Track(quest.DBName);
             }
+            ImGui.SetCursorPos(start);
+            Theme.TextEdge = left - Gap;
         }
-
-        // Description
-        if (quest.Description != null)
-        {
-            ImGui.Spacing();
-            Theme.TextWrapped(quest.Description);
-        }
-
-        ImGui.Spacing();
-        ImGui.Separator();
-        ImGui.Spacing();
-    }
-
-    private static void DrawWarning(string text)
-    {
-        Controls.Symbol(StatusSymbol.Warning);
-        Controls.Text(text, Theme.Warning);
+        ImGui.PushFont(OutlinedFontAtlas.Heading);
+        Controls.Text(quest.DisplayName, Theme.Gold);
+        ImGui.PopFont();
+        Theme.TextEdge = 0f;
     }
 
     private void DrawLevelZoneLine(QuestEntry quest)
@@ -173,55 +299,32 @@ public sealed class QuestDetailPanel
         ImGui.PopStyleColor();
     }
 
-    // ── Objectives ──────────────────────────────────────────────────
+    // ── Steps ───────────────────────────────────────────────────────
 
-    private void DrawObjectives(QuestEntry quest)
+    private bool IsNavigationEnabled => _config.ShowArrow.Value || _config.ShowGroundPath.Value;
+
+    private static float Gap => ImGui.GetFontSize() * 0.5f;
+
+    /// <summary>Where the [NAV] column starts, or the right edge without one.</summary>
+    private float NavLeft =>
+        ImGui.GetWindowContentRegionMax().X - (IsNavigationEnabled ? Controls.NavWidth : 0f);
+
+    private void DrawSteps(QuestEntry quest)
     {
         if (!quest.HasSteps)
         {
-            if (quest.CannotComplete)
-                return;
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            Theme.TextWrapped("No guide data available for this quest.");
-            ImGui.PopStyleColor();
+            if (!quest.CannotComplete)
+                Controls.Text("No guide data available for this quest.", Theme.TextSecondary);
             return;
         }
 
-        ImGui.Spacing();
-        if (!Controls.Section("Objectives", true))
-            return;
-
-        _visited.Clear();
-        _visited.Add(quest.StableKey);
-        ImGui.Indent();
-        DrawSteps(quest, _visited);
-        ImGui.Unindent();
-    }
-
-    /// <summary>
-    /// Render a quest's step list with or-group separators and step state coloring.
-    /// Reused for both top-level objectives and inline sub-quest rendering.
-    /// Caller handles indentation; this method handles PushID scoping.
-    /// </summary>
-    private void DrawSteps(QuestEntry quest, HashSet<string> visited)
-    {
-        if (quest.Steps == null || quest.Steps.Count == 0)
-            return;
-
-        ImGui.PushID(quest.DBName);
-
-        int currentStepIndex = _questDisplay[quest].CurrentStepIndex;
-        string? prevOrGroup = null;
-        bool navColumn = false;
-        foreach (var step in quest.Steps)
-            navColumn |= IsNavigationEnabled && step.TargetKey != null;
-
-        for (int i = 0; i < quest.Steps.Count; i++)
+        Controls.Section("Steps");
+        string? previousGroup = null;
+        for (int i = 0; i < quest.Steps!.Count; i++)
         {
             var step = quest.Steps[i];
-
             if (
-                (step.OrGroup != null && step.OrGroup == prevOrGroup)
+                (step.OrGroup != null && step.OrGroup == previousGroup)
                 || (
                     i > 0
                     && step.RequirementVariant != null
@@ -230,36 +333,21 @@ public sealed class QuestDetailPanel
                 )
             )
             {
+                ImGui.SetCursorPosX(ImGui.GetCursorPosX() + TextLeft);
                 Controls.Text("or", Theme.TextSecondary);
             }
+            previousGroup = step.OrGroup;
 
-            // The nearest of several alternatives is current. Those listed
-            // before it are still open, not done.
-            StepState state;
-            if (i == currentStepIndex)
-                state = StepState.Current;
-            else if (
-                step.RequirementVariant != null
-                    ? currentStepIndex == quest.Steps.Count
-                        || _questDisplay[quest].Steps[step].HasRequiredQuantity
-                    : i < currentStepIndex
-                        && (
-                            step.OrGroup == null
-                            || currentStepIndex == quest.Steps.Count
-                            || step.OrGroup != quest.Steps[currentStepIndex].OrGroup
-                        )
-            )
-                state = StepState.Completed;
-            else
-                state = StepState.Future;
-
-            DrawStep(step, state, quest, visited, navColumn);
-
-            prevOrGroup = step.OrGroup;
+            ImGui.PushID(step.Order);
+            DrawStep(quest, step, GetStepState(quest, i));
+            ImGui.PopID();
         }
-
-        ImGui.PopID();
     }
+
+    private static float NumberWidth => ImGui.GetFontSize() * 1.2f;
+
+    /// <summary>How far a step's text stands from the left edge, and all that belongs to it.</summary>
+    private static float TextLeft => Controls.SymbolWidth + NumberWidth;
 
     private enum StepState
     {
@@ -268,30 +356,73 @@ public sealed class QuestDetailPanel
         Future,
     }
 
-    private void DrawStep(
-        QuestStep step,
-        StepState state,
-        QuestEntry quest,
-        HashSet<string> visited,
-        bool navColumn
-    )
+    private StepState GetStepState(QuestEntry quest, int index)
     {
-        ImGui.PushID(step.Order);
-        var display = _questDisplay[quest].Steps[step];
+        var step = quest.Steps![index];
+        var display = _steps[step];
 
         // Items in hand or a finished quest complete a step, whichever step is current.
         if (StepCountPolicy.ShowsInventoryCount(step) && display.HasRequiredQuantity)
-            state = StepState.Completed;
-        if (
-            step.Action == "complete_quest"
-            && step.TargetKey != null
-            && _data.GetByStableKey(step.TargetKey) is { } target
-            && _state.IsCompleted(target)
-        )
-            state = StepState.Completed;
+            return StepState.Completed;
+        if (display.Quest != null && _state.IsCompleted(display.Quest))
+            return StepState.Completed;
+        if (index == _currentStep)
+            return StepState.Current;
 
-        if (navColumn)
-            DrawNavButton(step, quest, state == StepState.Completed);
+        // The nearest of several alternatives is current. Those listed
+        // before it are still open, not done.
+        bool completed =
+            step.RequirementVariant != null
+                ? _currentStep == quest.Steps.Count || display.HasRequiredQuantity
+                : index < _currentStep
+                    && (
+                        step.OrGroup == null
+                        || _currentStep == quest.Steps.Count
+                        || step.OrGroup != quest.Steps[_currentStep].OrGroup
+                    );
+        return completed ? StepState.Completed : StepState.Future;
+    }
+
+    private void DrawStep(QuestEntry quest, QuestStep step, StepState state)
+    {
+        var display = _steps[step];
+        bool followed = NavigationDisplay.IsOrigin(_nav, quest, step);
+        var key = (quest.DBName, step.Order);
+        bool open =
+            display.HasDetails
+            && (
+                _open.TryGetValue(key, out bool chosen)
+                    ? chosen
+                    : followed || state == StepState.Current
+            );
+        var ways = open ? ListedWays(display) : NoWays;
+        bool leadsToWay = followed && AnyLeadsHere(ways);
+
+        var start = ImGui.GetCursorPos();
+        // The ways of an open step have their own buttons. The step's button
+        // stays while the arrow leads somewhere else first, such as to a key.
+        bool hasButton =
+            IsNavigationEnabled
+            && step.TargetKey != null
+            && (state != StepState.Completed || display.Navigable || followed)
+            && (!HasButtons(ways) || (followed && !leadsToWay));
+        if (hasButton)
+            DrawStepButton(quest, step, display, start);
+        if (display.HasDetails)
+        {
+            ImGui.SetCursorPos(new Vector2(NavLeft - Gap - Controls.SymbolWidth, start.Y));
+            if (Controls.FoldArrow("##details", open))
+                _open[key] = !open;
+        }
+
+        ImGui.SetCursorPos(start);
+        Theme.TextEdge = NavLeft - 2f * Gap - Controls.SymbolWidth;
+        uint ink = state switch
+        {
+            StepState.Completed => Theme.TextSecondary,
+            StepState.Current => Theme.Gold,
+            _ => Theme.TextPrimary,
+        };
         Controls.Symbol(
             state switch
             {
@@ -300,506 +431,477 @@ public sealed class QuestDetailPanel
                 _ => StatusSymbol.Open,
             }
         );
-        ImGui.BeginGroup();
-        Controls.Text(
-            display.Text,
-            state switch
-            {
-                StepState.Completed => Theme.Success,
-                StepState.Current => Theme.Gold,
-                _ => Theme.TextPrimary,
-            }
-        );
-        if (display.Place != null)
-            DrawPlace(display.Place);
-        foreach (var note in display.Notes)
-            Controls.Text(note, Theme.TextSecondary);
-        if (NavigationDisplay.IsOrigin(_nav, quest, step))
-            NavigationDisplay.DrawRequirements(_nav, _state.CurrentZone);
-        else if (!_state.IsFinished(quest))
-            DrawGateRequirements(display.Requirements);
-        ImGui.EndGroup();
+        Controls.Text(display.Number, ink);
 
-        // Sources and tips stand below the step's text.
-        float indent =
-            Controls.SymbolWidth
-            + (navColumn ? Controls.NavWidth + ImGui.GetStyle().ItemSpacing.X : 0f)
-            - ImGui.GetStyle().IndentSpacing;
+        float indent = TextLeft;
         ImGui.Indent(indent);
-        // Drop/vendor sources and tips for collect steps
-        DrawStepSources(step, quest, visited);
-        ImGui.Unindent(indent);
-
-        // Sub-quest tree for complete_quest steps: show the target
-        // quest's steps inline so the player sees what they need to do.
-        DrawSubQuestSteps(step, quest, visited);
-
-        // Show alternative zone lines when cross-zone navigating this step
-        if (_nav.IsNavigating(quest.DBName, step.Order))
-        {
-            var alternatives = _nav.GetAlternativeZoneLines(_state.CurrentZone);
-            if (alternatives.Count > 1)
-                DrawZoneLineAlternatives(alternatives, step);
-        }
-        ImGui.PopID();
-    }
-
-    private bool IsNavigationEnabled => _config.ShowArrow.Value || _config.ShowGroundPath.Value;
-
-    /// <summary>Where a step happens: behind its text if there is room, or else below it.</summary>
-    private static void DrawPlace(string place)
-    {
-        float gap = ImGui.GetFontSize() * 0.6f;
-        var text = ImGui.GetItemRectMax();
-        float end =
-            ImGui.GetWindowPos().X
-            + ImGui.GetWindowContentRegionMax().X
-            - CimguiNative.CalcTextSize(place).X;
-        bool oneLine = ImGui.GetItemRectSize().Y < ImGui.GetFontSize() * 1.5f;
-        if (oneLine && text.X + gap <= end)
-            ImGui.SameLine(0f, gap);
-        Controls.Text(place, Theme.TextSecondary);
-    }
-
-    /// <summary>
-    /// The switch in front of a step. A finished step or one without a target
-    /// leaves the column empty, so that the texts stay in line.
-    /// </summary>
-    private void DrawNavButton(QuestStep step, QuestEntry quest, bool completed)
-    {
-        // Character targets need spawn data; item targets need at least one
-        // available source with spawn data or a scene.
-        var display = _questDisplay[quest].Steps[step];
-        bool isActive = _nav.IsNavigating(quest.DBName, step.Order);
-        if (!isActive && (step.TargetKey == null || (completed && !display.Navigable)))
-            ImGui.Dummy(
-                new vectors::System.Numerics.Vector2(Controls.NavWidth, ImGui.GetFontSize())
-            );
+        ImGui.PushStyleVar(
+            ImGuiStyleVar.ItemSpacing,
+            new Vector2(ImGui.GetStyle().ItemSpacing.X, _config.ResolvedUiScale)
+        );
+        ImGui.SetCursorPos(new Vector2(start.X + TextLeft, start.Y));
+        if (display.Quest == null)
+            Controls.Text(display.Text, ink);
         else if (
-            Controls.NavButton(
+            Controls.LinkText(display.LinkStart, display.Quest.DisplayName, display.LinkEnd, ink)
+        )
+            _state.SelectQuest(display.Quest);
+
+        Theme.TextEdge = NavLeft - Gap;
+        if (state != StepState.Completed)
+        {
+            if (display.Place != null)
+                Controls.Text(display.Place, Theme.TextSecondary);
+            if (display.InnerStep != null)
+                Controls.Text(
+                    display.InnerStep,
+                    state == StepState.Current ? Theme.TextPrimary : Theme.TextSecondary
+                );
+        }
+        if (followed && !leadsToWay)
+        {
+            if (NavigationDisplay.DrawRequirements(_nav, _state.CurrentZone) is { } needed)
+                _state.SelectQuest(needed);
+        }
+        else if (state != StepState.Completed)
+            DrawNeeds(display.Needs);
+        if (open)
+        {
+            foreach (var note in display.Notes)
+                Controls.Text(note, Theme.TextSecondary);
+            if (followed && !leadsToWay && ways.Count > 0)
+            {
+                // The arrow leads to something else first. Set the ways apart from it.
+                ImGui.Dummy(new Vector2(1f, ImGui.GetFontSize() * 0.3f));
+                Controls.Text("Ways to get it:", Theme.TextSecondary);
+            }
+            DrawWays(quest, step, ways, display.Sources, null, followed);
+            if (
+                display.Choices.Count > MaxListedWays
+                && Controls.LinkText("", display.MoreWays, "", Theme.TextSecondary, "Show them all")
+            )
+                OpenPage(new ItemPage(step, step.TargetName ?? step.Description, null));
+        }
+        if (_nav.IsNavigating(quest.DBName, step.Order))
+            DrawZoneLineAlternatives(step);
+        ImGui.PopStyleVar();
+        ImGui.Unindent(indent);
+        Theme.TextEdge = 0f;
+        ImGui.Dummy(new Vector2(1f, ImGui.GetFontSize() * 0.2f));
+    }
+
+    private void DrawStepButton(
+        QuestEntry quest,
+        QuestStep step,
+        StepDisplay display,
+        Vector2 start
+    )
+    {
+        bool active = _nav.IsNavigating(quest.DBName, step.Order);
+        ImGui.SetCursorPos(new Vector2(NavLeft, start.Y));
+        if (
+            !Controls.NavButton(
                 "##nav",
-                isActive,
-                isActive || display.Navigable,
-                isActive ? Controls.NavOnTooltip
+                active,
+                active || display.Navigable,
+                active ? Controls.NavOnTooltip
                     : display.Navigable ? display.NavTooltip
                     : Controls.NavOffTooltip
             )
         )
-        {
-            if (isActive)
-                _nav.Clear();
-            else
-                _nav.NavigateTo(step, quest, _state.CurrentZone);
-        }
-        ImGui.SameLine();
+            return;
+        if (active)
+            _nav.Clear();
+        else
+            _nav.NavigateTo(step, quest, _state.CurrentZone);
     }
 
-    /// <summary>One preview before navigation, with all alternatives behind an explicit picker.</summary>
-    private void DrawStepSources(QuestStep step, QuestEntry quest, HashSet<string> visited)
+    // ── Ways to get an item ─────────────────────────────────────────
+
+    private static readonly IReadOnlyList<SourceChoice> NoWays = Array.Empty<SourceChoice>();
+
+    /// <summary>The ways that an open step lists: all of a few, or the best of many.</summary>
+    private IReadOnlyList<SourceChoice> ListedWays(StepDisplay display)
     {
-        if (
-            (step.Action is not "collect" and not "obtain" and not "read")
-            || step.TargetName == null
-        )
-        {
-            DrawTips(step, quest);
-            return;
-        }
-
-        var display = _questDisplay[quest].Steps[step];
-        var visibleSources = display.VisibleSources;
-        if (visibleSources.Count == 0)
-        {
-            DrawTips(step, quest);
-            return;
-        }
-
-        ImGui.Indent();
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-
-        ImGui.PushID(step.Order);
-        if (visibleSources.Count == 1)
-        {
-            var choice = visibleSources[0];
-            var source = choice.Primary;
-            bool alreadyShown =
-                NavigationDisplay.IsOrigin(_nav, quest, step)
-                && _nav.SelectedItemSource is ItemSource selected
-                && choice.Contains(selected)
-                && source.Children is not { Count: > 0 }
-                && source.Type != "quest_reward";
-            if (!alreadyShown)
-                DrawSource(choice, quest, step, visited);
-        }
-        else if (ImGui.TreeNode("Choose a source"))
-        {
-            foreach (var source in visibleSources)
-                DrawSource(source, quest, step, visited);
-            ImGui.TreePop();
-        }
-        else if (
-            !NavigationDisplay.IsOrigin(_nav, quest, step)
-            && display.PreviewSource is ItemSource preview
-        )
-            DrawSourceText(display.Sources[(preview, 0)]);
-        ImGui.PopID();
-
-        ImGui.PopStyleColor();
-        ImGui.Unindent();
-
-        DrawTips(step, quest);
+        if (display.Choices.Count <= MaxListedWays)
+            return display.Choices;
+        if (_nav.SelectedItemSource is ItemSource selected)
+            foreach (var choice in display.Choices)
+                if (choice.Contains(selected))
+                    return display.Only(choice);
+        return display.Only(display.Best!);
     }
 
-    private void DrawZoneLineAlternatives(
-        List<(ZoneLineEntry line, float distance, bool isSelected, bool isAccessible)> alternatives,
-        QuestStep step
+    private static bool IsPart(SourceChoice choice) => choice.Primary.Type == "ingredient";
+
+    /// <summary>A single way without parts needs no button beside the step's own.</summary>
+    private static bool HasButtons(IReadOnlyList<SourceChoice> ways) =>
+        ways.Count > 1 || (ways.Count == 1 && ways[0].Primary.Children is { Count: > 0 });
+
+    private bool AnyLeadsHere(IReadOnlyList<SourceChoice> ways)
+    {
+        foreach (var choice in ways)
+            if (LeadsHere(choice))
+                return true;
+        return false;
+    }
+
+    /// <summary>Whether the arrow leads to this way, or to one of the parts it needs.</summary>
+    private bool LeadsHere(SourceChoice choice)
+    {
+        if (_nav.SelectedItemSource is not ItemSource selected)
+            return false;
+        var way = GetWay(choice, choice.Primary, null);
+        if (!ReferenceEquals(way.CheckedFor, selected))
+        {
+            way.CheckedFor = selected;
+            way.LeadsHere = choice.Contains(selected);
+            foreach (var member in choice.Members)
+                way.LeadsHere |= SourceChoice.FindContaining(member.Children, selected) != null;
+        }
+        return way.LeadsHere;
+    }
+
+    /// <summary>
+    /// Draw ways and parts as one flat list. A part is an item of its own, so
+    /// its name opens its page.
+    /// </summary>
+    private void DrawWays(
+        QuestEntry quest,
+        QuestStep step,
+        IReadOnlyList<SourceChoice> choices,
+        List<ItemSource>? siblings,
+        ItemPage? page,
+        bool followed
     )
     {
-        ImGui.Indent();
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+        // A page of ways always has buttons. In a step, one way uses the step's.
+        bool buttons = page != null || choices.Count > 1;
+        float bottom = ImGui.GetWindowPos().Y + ImGui.GetWindowHeight();
+        for (int i = 0; i < choices.Count; i++)
+        {
+            var choice = choices[i];
+            var way = GetWay(choice, Representative(choice, siblings), siblings);
 
+            // Rows out of sight only keep their place. A list can have 146.
+            float y = ImGui.GetCursorScreenPos().Y;
+            if (way.Height > 0f && (y > bottom || y + way.Height < ImGui.GetWindowPos().Y))
+            {
+                ImGui.Dummy(new Vector2(1f, way.Height));
+                continue;
+            }
+
+            ImGui.PushID(i);
+            ImGui.BeginGroup();
+            if (IsPart(choice))
+                DrawPart(quest, step, choice, way, page, followed);
+            else
+                DrawWay(quest, step, choice, way, page, followed, buttons);
+            ImGui.EndGroup();
+            ImGui.PopID();
+            way.Height = ImGui.GetItemRectSize().Y;
+        }
+    }
+
+    private void DrawWay(
+        QuestEntry quest,
+        QuestStep step,
+        SourceChoice choice,
+        Way way,
+        ItemPage? page,
+        bool followed,
+        bool button
+    )
+    {
+        var start = ImGui.GetCursorPos();
+        float edge = Theme.TextEdge;
+        bool leadsHere = followed && LeadsHere(choice);
+        // The parts of a recipe have buttons of their own.
+        bool showsParts = page == null && way.Parts.Count > 0;
+        if (button && !showsParts && way.Navigable && IsNavigationEnabled)
+            DrawWayButton(quest, step, choice, leadsHere, start);
+
+        if (way.Side != null)
+        {
+            float width = CimguiNative.CalcTextSize(way.Side).X;
+            ImGui.SetCursorPos(new Vector2(edge - width, start.Y));
+            Controls.Text(way.Side, Theme.TextSecondary);
+            Theme.TextEdge = edge - width - Gap;
+        }
+        ImGui.SetCursorPos(start);
+        if (way.Reward != null)
+        {
+            if (Controls.LinkText("Reward of ", way.Reward.DisplayName, "", Theme.TextPrimary))
+                _state.SelectQuest(way.Reward);
+        }
+        else if (page != null && way.Parts.Count > 0)
+        {
+            if (
+                Controls.LinkText(
+                    "",
+                    way.Action,
+                    "",
+                    Theme.TextPrimary,
+                    "Show what you need for it"
+                )
+            )
+                OpenPage(new ItemPage(step, way.Action, way.Source));
+        }
+        else
+            Controls.Text(way.Action, Theme.TextPrimary);
+        Theme.TextEdge = edge;
+
+        foreach (var fact in way.Facts)
+            Controls.Text(fact, Theme.TextSecondary);
+        if (leadsHere && _nav.SelectedSourceTiming is string timing)
+            Controls.Text(timing, Theme.Warning);
+        DrawNeeds(way.Needs);
+        if (way.Places != null)
+            DrawPlaces(choice, way);
+        if (showsParts)
+            DrawWays(quest, step, way.Parts, way.Source.Children, NoPage, followed);
+        if (way.Fuel != null)
+            Controls.Text(way.Fuel, Theme.TextSecondary);
+        ImGui.Dummy(new Vector2(1f, ImGui.GetFontSize() * 0.2f));
+    }
+
+    private void DrawPart(
+        QuestEntry quest,
+        QuestStep step,
+        SourceChoice choice,
+        Way way,
+        ItemPage? page,
+        bool followed
+    )
+    {
+        var start = ImGui.GetCursorPos();
+        bool leadsHere = followed && LeadsHere(choice);
+        if (way.IsNeeded && way.Navigable && IsNavigationEnabled)
+            DrawWayButton(quest, step, choice, leadsHere, start);
+
+        ImGui.SetCursorPos(start);
+        Controls.Symbol(
+            !way.IsNeeded ? StatusSymbol.Done
+            : leadsHere ? StatusSymbol.Current
+            : StatusSymbol.Open
+        );
+        ImGui.BeginGroup();
+        if (!way.IsNeeded)
+            Controls.Text(way.Action, Theme.TextSecondary);
+        else if (way.Parts.Count == 0)
+            Controls.Text(way.Action, Theme.TextPrimary);
+        else if (
+            Controls.LinkText("", way.Action, "", Theme.TextPrimary, "Show every way to get it")
+        )
+            OpenPage(new ItemPage(step, way.Source.Name ?? way.Action, way.Source));
+        for (int i = 0; i < way.Facts.Count; i++)
+            Controls.Text(i == 0 && leadsHere ? LedTo(way) : way.Facts[i], Theme.TextSecondary);
+        ImGui.EndGroup();
+        ImGui.Dummy(new Vector2(1f, ImGui.GetFontSize() * 0.2f));
+    }
+
+    /// <summary>The way to a part that the arrow leads to, which may not be the best one.</summary>
+    private string LedTo(Way way)
+    {
+        var selected = _nav.SelectedItemSource!;
+        if (!ReferenceEquals(way.LedToSource, selected))
+        {
+            way.LedToSource = selected;
+            way.LedTo = Summary(selected, null);
+        }
+        return way.LedTo;
+    }
+
+    /// <summary>A way on one line, such as "Defeat Lost Soul (45%), Island Tomb, enemy level 4".</summary>
+    private static string Summary(ItemSource source, QuestEntry? reward)
+    {
+        string line =
+            reward != null ? $"Reward of {reward.DisplayName}" : SourceListText.Name(source);
+        if (SourceListText.Side(source) is string side)
+            line += $" ({side})";
+        return SourceListText.Place(source) is string place ? $"{line}, {place}" : line;
+    }
+
+    private void DrawWayButton(
+        QuestEntry quest,
+        QuestStep step,
+        SourceChoice choice,
+        bool active,
+        Vector2 start
+    )
+    {
+        ImGui.SetCursorPos(new Vector2(NavLeft, start.Y));
+        if (
+            !Controls.NavButton(
+                "##way",
+                active,
+                true,
+                active ? Controls.NavOnTooltip : "Show the way there"
+            )
+        )
+            return;
+        if (active)
+            _nav.Clear();
+        else if (ReferenceEquals(_steps[step].Best, choice))
+            // The best way may change later, for example when an enemy dies.
+            _nav.NavigateTo(step, quest, _state.CurrentZone);
+        else
+            _nav.NavigateToSource(choice, step, quest, _state.CurrentZone);
+    }
+
+    /// <summary>All places of an enemy or a node, behind an arrow.</summary>
+    private static void DrawPlaces(SourceChoice choice, Way way)
+    {
+        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+        bool open = ImGui.TreeNodeEx(way.Places!, ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        if (open)
+            foreach (var place in way.PlaceLines)
+                Theme.TextWrapped(place);
+        ImGui.PopStyleColor();
+    }
+
+    // ── Item page ───────────────────────────────────────────────────
+
+    private void DrawItemPage(QuestEntry quest, ItemPage page)
+    {
+        var display = _steps[page.Step];
+        var sources = page.Source == null ? display.Sources : page.Source.Children;
+        var choices = page.Source == null ? display.Choices : PartsOf(page.Source);
+        page.Count ??=
+            choices.Count > 0 && IsPart(choices[0]) ? "What you need"
+            : choices.Count == 1 ? "1 way to get it"
+            : $"{choices.Count} ways to get it";
+
+        ImGui.PushFont(OutlinedFontAtlas.Heading);
+        Controls.Text(page.Title, Theme.Gold);
+        ImGui.PopFont();
+        Controls.Text(page.Count, Theme.TextSecondary);
+        ImGui.Separator();
+        ImGui.Spacing();
+        Theme.TextEdge = NavLeft - Gap;
+        ImGui.PushStyleVar(
+            ImGuiStyleVar.ItemSpacing,
+            new Vector2(ImGui.GetStyle().ItemSpacing.X, _config.ResolvedUiScale)
+        );
+        DrawWays(
+            quest,
+            page.Step,
+            choices,
+            sources,
+            page,
+            NavigationDisplay.IsOrigin(_nav, quest, page.Step)
+        );
+        ImGui.PopStyleVar();
+    }
+
+    private static IReadOnlyList<SourceChoice> PartsOf(ItemSource source) =>
+        source.Children == null ? NoWays : ItemSourcePolicy.PresentationSources(source.Children);
+
+    /// <summary>Marks a list that isn't a step's own, so that its rows have buttons.</summary>
+    private static readonly ItemPage NoPage = new(new QuestStep(), "", null);
+
+    private sealed class ItemPage
+    {
+        public readonly QuestStep Step;
+        public readonly string Title;
+
+        /// <summary>The part or way whose inputs the page lists. Null for the step's own ways.</summary>
+        public readonly ItemSource? Source;
+        public string? Count;
+        public float ScrollBefore;
+
+        public ItemPage(QuestStep step, string title, ItemSource? source)
+        {
+            Step = step;
+            Title = title;
+            Source = source;
+        }
+    }
+
+    // ── Zone connections ────────────────────────────────────────────
+
+    private void DrawZoneLineAlternatives(QuestStep step)
+    {
+        var alternatives = _nav.GetAlternativeZoneLines(_state.CurrentZone);
+        if (alternatives.Count <= 1)
+            return;
         if (!_zoneLineLabels.TryGetValue(step, out var labels))
         {
             labels = new ZoneLineAlternativeLabels(step.Order);
             _zoneLineLabels.Add(step, labels);
         }
-        if (ImGui.TreeNode(labels.Header(alternatives.Count)))
-        {
-            for (int i = 0; i < alternatives.Count; i++)
-            {
-                var (line, distance, isActive, isAccessible) = alternatives[i];
-                var destination = _nav.GetZoneLineDestinationDisplay(line);
-                if (destination == null)
-                    continue;
-                var row = labels.Row(i, destination, distance);
-                if (!isAccessible)
-                {
-                    Controls.Text(row.Text, Theme.TextDisabled);
-
-                    if (!_zoneRequirements.TryGetValue(line, out var requirements))
-                    {
-                        requirements = CacheGateRequirements(_state.Gates.Explain(line.Condition));
-                        _zoneRequirements.Add(line, requirements);
-                    }
-                    ImGui.PushID(i);
-                    DrawGateRequirements(requirements);
-                    ImGui.PopID();
-                }
-                else
-                {
-                    if (isActive)
-                        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Gold);
-
-                    if (ImGui.Selectable(row.Selectable))
-                        _nav.PinZoneLine(line);
-
-                    if (isActive)
-                        ImGui.PopStyleColor();
-
-                    if (ImGui.IsItemHovered())
-                        Controls.Tooltip(row.Tooltip);
-                }
-            }
-            ImGui.TreePop();
-        }
-
-        ImGui.PopStyleColor();
-        ImGui.Unindent();
-    }
-
-    private void DrawSource(
-        SourceChoice choice,
-        QuestEntry quest,
-        QuestStep step,
-        HashSet<string> visited,
-        int depth = 0,
-        bool allowNavigation = true
-    )
-    {
-        var stepDisplay = _questDisplay[quest].Steps[step];
-        var choiceDisplay = stepDisplay.Choices[(choice, depth)];
-        var src =
-            _nav.SelectedItemSource is ItemSource endpoint && choice.Contains(endpoint)
-                ? endpoint
-                : choiceDisplay.Representative;
-        var display = stepDisplay.Sources[(src, depth)];
-        bool isOrigin = NavigationDisplay.IsOrigin(_nav, quest, step);
-        bool chosen = isOrigin && ReferenceEquals(_nav.ChosenSourceChoice, choice);
-        bool selected =
-            isOrigin && _nav.SelectedItemSource is ItemSource current && choice.Contains(current);
-        ImGui.PushID(choiceDisplay.RowId);
-        if (
-            allowNavigation
-            && (depth > 0 || stepDisplay.VisibleSources.Count > 1)
-            && choiceDisplay.Navigable
-            && IsNavigationEnabled
-        )
-        {
-            bool activeChoice = chosen || (_nav.ChosenSourceChoice == null && selected);
-            if (
-                Controls.NavButton(
-                    "##nav",
-                    activeChoice,
-                    true,
-                    activeChoice ? "The way leads here" : "Show the way to this source"
-                ) && !activeChoice
-            )
-                _nav.NavigateToSource(choice, step, quest, _state.CurrentZone);
-            ImGui.SameLine();
-        }
-        ImGui.BeginGroup();
-        DrawSourceText(
-            display,
-            selected
-                && display.Instruction is string sourcePreparation
-                && SourceListText.RepeatsPreparation(sourcePreparation, _nav.Requirements?.Message)
+        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
+        bool open = ImGui.TreeNodeEx(
+            labels.Header(alternatives.Count),
+            ImGuiTreeNodeFlags.NoTreePushOnOpen
         );
-
-        DrawGateRequirements(display.Requirements, isOrigin ? _nav.ImmediateRequirement : null);
-
-        if (choiceDisplay.LocationsLabel is string locations && ImGui.TreeNode(locations))
-        {
-            foreach (var location in choice.Locations)
-            {
-                var locationDisplay = stepDisplay.Sources[(location.Primary, depth)];
-                if (locationDisplay.Label != display.Label)
-                    Theme.TextWrapped(locationDisplay.Label);
-                Theme.TextWrapped(locationDisplay.PlacementLabel);
-                if (locationDisplay.Odds is string odds && odds != display.Odds)
-                    Theme.TextWrapped(odds);
-                if (
-                    locationDisplay.Instruction is string preparation
-                    && preparation != display.Instruction
-                )
-                    Theme.TextWrapped(preparation);
-                DrawGateRequirements(locationDisplay.Requirements);
-            }
-            ImGui.TreePop();
-        }
-
-        bool questTree = false;
-        if (src.Type == "quest_reward" && src.QuestKey != null)
-        {
-            var subQuest = _data.GetByStableKey(src.QuestKey);
-            if (
-                subQuest?.Steps is { Count: > 0 }
-                && visited.Count <= MaxSubQuestDepth
-                && !visited.Contains(subQuest.StableKey)
-            )
-            {
-                DrawQuestRewardTree(subQuest, display, visited);
-                questTree = true;
-            }
-            else if (subQuest != null && ImGui.SmallButton("Open quest"))
-                _state.SelectQuest(subQuest);
-        }
-        if (!questTree && display.Children.Count > 0 && ImGui.TreeNode("Sources and ingredients"))
-        {
-            foreach (var child in display.Children)
-                DrawSource(
-                    child,
-                    quest,
-                    step,
-                    visited,
-                    depth + 1,
-                    allowNavigation && display.NeedsInput
-                );
-            ImGui.TreePop();
-        }
-        ImGui.EndGroup();
-        ImGui.PopID();
-    }
-
-    private static void DrawSourceText(SourceDisplayCache display, bool hidePreparation = false)
-    {
-        float fontSize = ImGui.GetFontSize();
-        if (display.FontSize != fontSize)
-        {
-            display.FontSize = fontSize;
-            display.InlineWidth = ImGui.CalcTextSize(display.InlineLabel).X;
-        }
-        bool inline =
-            display.KeepLocationWithAction
-            || display.InlineWidth <= ImGui.GetContentRegionAvail().X;
-        if (!display.Available)
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextDisabled);
-        Theme.TextWrapped(inline ? display.InlineLabel : display.Label);
-        if (!inline && display.Location is string location)
-            Theme.TextWrapped(location);
-        if (!display.Available)
-            ImGui.PopStyleColor();
-        if (display.Odds is string odds)
-            Theme.TextWrapped(odds);
-        if (display.Detail is string detail)
-            Theme.TextWrapped(detail);
-        if (!hidePreparation && display.Instruction is string preparation)
-            Theme.TextWrapped(preparation);
-    }
-
-    /// <summary>
-    /// For complete_quest steps, render the target quest's steps inline
-    /// as an indented sub-tree. Shows an "Open quest" link and the full
-    /// step list with NAV buttons, sources, and tips.
-    /// </summary>
-    private void DrawSubQuestSteps(QuestStep step, QuestEntry quest, HashSet<string> visited)
-    {
-        if (step.Action != "complete_quest" || step.TargetKey == null)
-            return;
-
-        var subQuest = _data.GetByStableKey(step.TargetKey);
-        if (subQuest?.Steps == null || subQuest.Steps.Count == 0)
-            return;
-        if (visited.Count > MaxSubQuestDepth || visited.Contains(subQuest.StableKey))
-            return;
-
-        ImGui.Indent();
-
-        // "Open quest" link
-        if (ImGui.SmallButton("Open quest"))
-            _state.SelectQuest(subQuest);
-        if (ImGui.IsItemHovered())
-            Controls.Tooltip(subQuest.DisplayName);
-
-        // Render the sub-quest's steps inline
-        visited.Add(subQuest.StableKey);
-        DrawSteps(subQuest, visited);
-        visited.Remove(subQuest.StableKey);
-
-        ImGui.Unindent();
-    }
-
-    /// <summary>
-    /// Render a quest_reward source as an inline sub-quest tree: the TreeNode
-    /// header shows the source label, and the body contains the sub-quest's
-    /// steps with full treatment (NAV buttons, sources, tips).
-    /// </summary>
-    private void DrawQuestRewardTree(
-        QuestEntry subQuest,
-        SourceDisplayCache display,
-        HashSet<string> visited
-    )
-    {
-        bool isCompleted = _state.IsCompleted(subQuest);
-        var flags = ImGuiTreeNodeFlags.None;
-
-        if (isCompleted)
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.Success);
-
-        bool open = ImGui.TreeNodeEx(display.QuestTreeLabel!, flags);
-
-        if (isCompleted)
-            ImGui.PopStyleColor();
-
+        ImGui.PopStyleColor();
         if (!open)
             return;
-
-        // "Open quest" link — jump to the full quest detail page
-        if (ImGui.SmallButton("Open quest"))
-            _state.SelectQuest(subQuest);
-        if (ImGui.IsItemHovered())
-            Controls.Tooltip(subQuest.DisplayName);
-
-        // Render the sub-quest's steps inline
-        visited.Add(subQuest.StableKey);
-        DrawSteps(subQuest, visited);
-        visited.Remove(subQuest.StableKey);
-
-        ImGui.TreePop();
-    }
-
-    private void DrawTips(QuestStep step, QuestEntry quest)
-    {
-        if (step.Tips == null || step.Tips.Count == 0)
-            return;
-
-        ImGui.Indent();
-        if (ImGui.TreeNode(_questDisplay[quest].Steps[step].TipsLabel))
+        for (int i = 0; i < alternatives.Count; i++)
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-            foreach (var tip in step.Tips)
-                Theme.TextWrapped(tip);
-            ImGui.PopStyleColor();
-            ImGui.TreePop();
-        }
-        ImGui.Unindent();
-    }
-
-    // ── Rewards ─────────────────────────────────────────────────────
-
-    private void DrawRewards(QuestEntry quest)
-    {
-        var r = quest.Rewards;
-        if (r == null)
-            return;
-        if (!HasAnyRewards(r))
-            return;
-
-        // Expanded by default — rewards are primary motivation
-        ImGui.Spacing();
-        if (!Controls.Section("Rewards", true))
-            return;
-
-        ImGui.Indent();
-
-        foreach (var line in _rewardLines)
-        {
-            Controls.Text(line.Text, line.Secondary ? Theme.TextSecondary : Theme.TextPrimary);
-        }
-
-        ImGui.Unindent();
-    }
-
-    private static bool HasAnyRewards(RewardInfo r) =>
-        r.XP > 0
-        || r.Gold > 0
-        || r.ItemName != null
-        || r.Items is { Count: > 0 }
-        || r.VendorUnlock != null
-        || r.UnlockedZoneLines is { Count: > 0 }
-        || r.UnlockedCharacters is { Count: > 0 }
-        || r.NextQuestName != null
-        || r.FactionEffects is { Count: > 0 }
-        || r.AlsoCompletes is { Count: > 0 };
-
-    // ── Prerequisites ───────────────────────────────────────────────
-
-    private void DrawPrerequisites(QuestEntry quest)
-    {
-        // Prerequisites already visible in the step tree are filtered at
-        // cache rebuild (quest_reward sources and complete_quest targets).
-        var filtered = _prerequisites;
-        if (filtered.Count == 0)
-            return;
-
-        ImGui.Spacing();
-        if (!Controls.Section("Prerequisites", !_prerequisitesMet))
-            return;
-
-        ImGui.Indent();
-        int? alternative = null;
-        foreach (var prereq in filtered)
-        {
-            if (prereq.Prerequisite.Alternative != alternative)
+            var (line, distance, isActive, isAccessible) = alternatives[i];
+            var destination = _nav.GetZoneLineDestinationDisplay(line);
+            if (destination == null)
+                continue;
+            var row = labels.Row(i, destination, distance);
+            if (isAccessible)
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextSecondary);
-                ImGui.TextUnformatted(alternative == null ? "One of:" : "or");
+                ImGui.PushStyleColor(ImGuiCol.Text, isActive ? Theme.Gold : Theme.TextSecondary);
+                if (ImGui.Selectable(row.Selectable))
+                    _nav.PinZoneLine(line);
                 ImGui.PopStyleColor();
-                alternative = prereq.Prerequisite.Alternative;
+                if (ImGui.IsItemHovered())
+                    Controls.Tooltip(row.Tooltip);
+                continue;
             }
-            bool completed = _isCompleted(prereq.Prerequisite.QuestKey);
-            var color = completed ? Theme.Success : Theme.TextPrimary;
-
-            Controls.Symbol(completed ? StatusSymbol.Done : StatusSymbol.Open);
-            ImGui.PushStyleColor(ImGuiCol.Text, color);
-            if (ImGui.Selectable(prereq.Label))
+            Controls.Text(row.Text, Theme.TextDisabled);
+            if (!_zoneRequirements.TryGetValue(line, out var needs))
             {
-                var target = _data.GetByStableKey(prereq.Prerequisite.QuestKey);
-                if (target != null)
-                    _state.SelectQuest(target);
+                needs = CacheGateRequirements(_state.Gates.Explain(line.Condition));
+                _zoneRequirements.Add(line, needs);
             }
-            ImGui.PopStyleColor();
+            ImGui.PushID(i);
+            DrawNeeds(needs);
+            ImGui.PopID();
         }
-        ImGui.Unindent();
+    }
+
+    // ── Rewards and prerequisites ───────────────────────────────────
+
+    private void DrawRewards()
+    {
+        if (_rewardLines.Count == 0)
+            return;
+        Controls.Section("Rewards");
+        foreach (var line in _rewardLines)
+            Controls.Text(line.Text, line.Secondary ? Theme.TextSecondary : Theme.TextPrimary);
+    }
+
+    private void DrawPrerequisites(string heading)
+    {
+        if (_prerequisites.Count == 0)
+            return;
+        Controls.Section(heading);
+        int? alternative = null;
+        for (int i = 0; i < _prerequisites.Count; i++)
+        {
+            var (prerequisite, label) = _prerequisites[i];
+            if (prerequisite.Alternative != alternative)
+            {
+                Controls.Text(alternative == null ? "One of these:" : "or", Theme.TextSecondary);
+                alternative = prerequisite.Alternative;
+            }
+            bool completed = _isCompleted(prerequisite.QuestKey);
+            ImGui.PushID(i);
+            Controls.Symbol(completed ? StatusSymbol.Done : StatusSymbol.Open);
+            if (
+                Controls.LinkText("", label, "", completed ? Theme.TextSecondary : Theme.Warning)
+                && _data.GetByStableKey(prerequisite.QuestKey) is { } target
+            )
+                _state.SelectQuest(target);
+            ImGui.PopID();
+        }
     }
 
     /// <summary>
@@ -842,61 +944,64 @@ public sealed class QuestDetailPanel
         }
     }
 
-    // ── Display cache ────────────────────────────────────────────────
+    // ── What the page shows ─────────────────────────────────────────
 
-    private sealed class QuestDisplayCache
+    private sealed class StepDisplay
     {
-        public int CurrentStepIndex;
-        public readonly Dictionary<QuestStep, StepDisplayCache> Steps = new();
-    }
-
-    private sealed class StepDisplayCache
-    {
+        public string Number = "";
         public string Text = "";
         public string? Place;
+
+        /// <summary>The quest that the step completes. Its name in the text is a link.</summary>
+        public QuestEntry? Quest;
+        public string LinkStart = "";
+        public string LinkEnd = "";
+
+        /// <summary>What to do now in that quest.</summary>
+        public string? InnerStep;
         public List<string> Notes = null!;
         public string NavTooltip = "";
-        public string TipsLabel = "";
-        public ItemSource? PreviewSource;
-
         public List<GateRequirement>? Requirements;
+        public List<GateRequirement>? Needs => Requirements;
         public bool HasRequiredQuantity;
         public bool Navigable;
-        public readonly List<SourceChoice> VisibleSources = new();
-        public readonly Dictionary<
-            (SourceChoice Choice, int Depth),
-            SourceChoiceDisplayCache
-        > Choices = new();
-        public readonly Dictionary<(ItemSource Source, int Depth), SourceDisplayCache> Sources =
-            new();
+        public List<ItemSource>? Sources;
+        public IReadOnlyList<SourceChoice> Choices = NoWays;
+        public SourceChoice? Best;
+        public string MoreWays = "";
+        public bool HasDetails;
+        private SourceChoice[]? _only;
+
+        /// <summary>A list with one way, reused so that drawing allocates nothing.</summary>
+        public IReadOnlyList<SourceChoice> Only(SourceChoice choice)
+        {
+            _only ??= new SourceChoice[1];
+            _only[0] = choice;
+            return _only;
+        }
     }
 
-    private sealed class SourceChoiceDisplayCache
+    private sealed class Way
     {
-        public int RowId;
-        public ItemSource Representative = null!;
-        public bool Navigable;
-        public string? LocationsLabel;
-    }
+        public ItemSource Source = null!;
+        public string Action = "";
 
-    private sealed class SourceDisplayCache
-    {
-        public string Label = "";
-        public string PlacementLabel = "";
-        public string? Instruction;
-        public string? Odds;
-        public string? Detail;
-        public string? Location;
-        public string InlineLabel = "";
-        public bool KeepLocationWithAction;
-        public float InlineWidth;
-        public float FontSize;
+        /// <summary>The chance or the price, at the right edge.</summary>
+        public string? Side;
+        public readonly List<string> Facts = new();
+        public string? Fuel;
+        public List<GateRequirement> Needs = new();
+        public QuestEntry? Reward;
+        public IReadOnlyList<SourceChoice> Parts = NoWays;
         public bool Navigable;
-        public bool Available;
-        public string? QuestTreeLabel;
-        public List<GateRequirement>? Requirements;
-        public bool NeedsInput;
-        public IReadOnlyList<SourceChoice> Children = Array.Empty<SourceChoice>();
+        public bool IsNeeded;
+        public string? Places;
+        public readonly List<string> PlaceLines = new();
+        public ItemSource? CheckedFor;
+        public bool LeadsHere;
+        public ItemSource? LedToSource;
+        public string LedTo = "";
+        public float Height;
     }
 
     private sealed class GateRequirement
@@ -923,48 +1028,38 @@ public sealed class QuestDetailPanel
         return requirements;
     }
 
-    private void DrawGateRequirements(
-        List<GateRequirement>? requirements,
-        string? alreadyShown = null
-    )
+    /// <summary>What still blocks a step or a way. A quest among it is a link.</summary>
+    private void DrawNeeds(List<GateRequirement>? needs)
     {
-        if (requirements == null || requirements.Count == 0)
+        if (needs == null)
             return;
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
-        for (int i = 0; i < requirements.Count; i++)
+        for (int i = 0; i < needs.Count; i++)
         {
-            var requirement = requirements[i];
-            if (string.Equals(requirement.Text, alreadyShown, StringComparison.Ordinal))
-                continue;
-            if (requirement.Quest is QuestEntry quest)
+            var need = needs[i];
+            if (need.Quest == null)
             {
-                ImGui.PushID(i);
-                if (ImGui.Selectable(requirement.Text))
-                    _state.SelectQuest(quest);
-                ImGui.PopID();
+                Controls.Text(need.Text, Theme.Warning);
+                continue;
             }
-            else
-                Theme.TextWrapped(requirement.Text);
+            ImGui.PushID(i);
+            if (Controls.LinkText("", need.Text, "", Theme.Warning))
+                _state.SelectQuest(need.Quest);
+            ImGui.PopID();
         }
-        ImGui.PopStyleColor();
     }
 
-    /// <summary>
-    /// Rebuild formatted labels and filtered collections for the selected
-    /// quest and all drawable inline sub-quests, including closed trees.
-    /// Nothing is retained across a selection or state-version change.
-    /// </summary>
-    private void RebuildDisplayCache(string? questKey)
+    private void Rebuild(string? questKey)
     {
-        _questDisplay.Clear();
+        _steps.Clear();
+        _ways.Clear();
+        _representatives.Clear();
         _zoneLineLabels.Clear();
         _zoneRequirements.Clear();
-        _visited.Clear();
         _headerLines.Clear();
         _rewardLines.Clear();
         _prerequisites.Clear();
-        _stepTreeQuestKeys = null;
         _levelZoneLine = null;
+        _prerequisitesMet = true;
 
         var quest = questKey == null ? null : _data.GetByDBName(questKey);
         if (quest == null)
@@ -972,30 +1067,32 @@ public sealed class QuestDetailPanel
 
         CacheHeader(quest);
         CacheRewards(quest.Rewards);
-        _stepTreeQuestKeys = CollectStepTreeQuestKeys(quest);
         if (quest.Prerequisites != null)
         {
-            _prerequisitesMet = PrerequisitePolicy.AllMet(quest.Prerequisites, _isCompleted);
-            foreach (var prereq in quest.Prerequisites)
+            _prerequisitesMet =
+                _state.IsFinished(quest)
+                || PrerequisitePolicy.AllMet(quest.Prerequisites, _isCompleted);
+            var inSteps = CollectStepTreeQuestKeys(quest);
+            foreach (var prerequisite in quest.Prerequisites)
             {
                 // An alternative stays, or the others would look required.
-                if (prereq.Alternative == null && _stepTreeQuestKeys.Contains(prereq.QuestKey))
+                if (prerequisite.Alternative == null && inSteps.Contains(prerequisite.QuestKey))
                     continue;
-                string label = PrerequisitePolicy.Label(
-                    prereq,
-                    _prerequisites.Count == 0 ? null : _prerequisites[^1].Prerequisite
-                );
                 _prerequisites.Add(
-                    (prereq, $"{label}##prereq_{prereq.Alternative}_{prereq.QuestKey}")
+                    (
+                        prerequisite,
+                        PrerequisitePolicy.Label(
+                            prerequisite,
+                            _prerequisites.Count == 0 ? null : _prerequisites[^1].Prerequisite
+                        )
+                    )
                 );
             }
         }
-
-        // Use the drawing set here too, warming its capacity for every
-        // possible expanded path before allocation-free frame rendering.
-        _visited.Add(quest.StableKey);
-        CacheStepTree(quest, _visited);
-        _visited.Clear();
+        _currentStep = StepProgress.GetCurrentStepIndex(quest, _state, _data);
+        if (quest.Steps != null)
+            foreach (var step in quest.Steps)
+                _steps.Add(step, CacheStep(quest, step));
     }
 
     private void CacheHeader(QuestEntry quest)
@@ -1018,6 +1115,8 @@ public sealed class QuestDetailPanel
                     meta += "  \u00b7  ";
                 meta += "Repeatable";
             }
+            if (_state.IsCompleted(quest))
+                meta += "  \u00b7  Completed";
             _levelZoneLine = meta;
         }
 
@@ -1038,7 +1137,7 @@ public sealed class QuestDetailPanel
                 if (acq.ZoneName != null && acq.Method == "dialog")
                     line += $" ({acq.ZoneName})";
                 // A giver with two lines still is one giver.
-                AddHeaderLine(line);
+                AddHeaderLine(quest, line, acq.SourceName);
             }
         }
 
@@ -1059,14 +1158,29 @@ public sealed class QuestDetailPanel
                     continue;
                 if (comp.ZoneName != null && comp.Method is "item_turnin" or "dialog")
                     line += $" ({comp.ZoneName})";
-                AddHeaderLine(line);
+                AddHeaderLine(quest, line, comp.SourceName);
             }
         }
     }
 
-    /// <summary>Split "Given by: Fredrick" so that the page can show the label more quietly.</summary>
-    private void AddHeaderLine(string line)
+    /// <summary>
+    /// Split "Given by: Fredrick" so that the page can show the label. A step
+    /// that names the same person or place already says it.
+    /// </summary>
+    private void AddHeaderLine(QuestEntry quest, string line, string? name)
     {
+        if (quest.Steps != null)
+            foreach (var step in quest.Steps)
+                if (
+                    name != null
+                    && (
+                        string.Equals(step.TargetName, name, StringComparison.OrdinalIgnoreCase)
+                        || step.Description.Contains(name, StringComparison.OrdinalIgnoreCase)
+                    )
+                )
+                    return;
+        if (string.Equals(name, quest.ZoneContext, StringComparison.OrdinalIgnoreCase))
+            return;
         int end = line.IndexOf(": ", StringComparison.Ordinal) + 1;
         var parts = (line.Substring(0, end), line.Substring(end).TrimStart());
         if (!_headerLines.Contains(parts))
@@ -1121,7 +1235,7 @@ public sealed class QuestDetailPanel
 
         // Next quest in chain
         if (r.NextQuestName != null)
-            _rewardLines.Add(($"Next: {r.NextQuestName}", true));
+            _rewardLines.Add(($"Next quest: {r.NextQuestName}", true));
         if (r.FactionEffects != null)
         {
             foreach (var fe in r.FactionEffects)
@@ -1134,79 +1248,13 @@ public sealed class QuestDetailPanel
             _rewardLines.Add(($"Also completes: {string.Join(", ", r.AlsoCompletes)}", true));
     }
 
-    private void CacheStepTree(QuestEntry quest, HashSet<string> visited)
+    private StepDisplay CacheStep(QuestEntry quest, QuestStep step)
     {
-        if (!_questDisplay.TryGetValue(quest, out var display))
+        var display = new StepDisplay
         {
-            display = new QuestDisplayCache
-            {
-                CurrentStepIndex = StepProgress.GetCurrentStepIndex(quest, _state, _data),
-            };
-            _questDisplay.Add(quest, display);
-            if (quest.Steps != null)
-            {
-                foreach (var step in quest.Steps)
-                    display.Steps.Add(step, CacheStep(quest, step));
-            }
-        }
-        if (quest.Steps == null)
-            return;
-
-        // Traverse each drawable path even for already cached quests:
-        // cycle/depth fallbacks depend on the current ancestor set.
-        foreach (var step in quest.Steps)
-        {
-            foreach (var choice in display.Steps[step].VisibleSources)
-            foreach (var member in choice.Members)
-                CacheSourceQuestTree(member, visited);
-
-            if (step.Action == "complete_quest" && step.TargetKey != null)
-                CacheInlineQuest(_data.GetByStableKey(step.TargetKey), visited);
-        }
-    }
-
-    private void CacheInlineQuest(QuestEntry? quest, HashSet<string> visited)
-    {
-        if (
-            quest?.Steps is not { Count: > 0 }
-            || visited.Count > MaxSubQuestDepth
-            || visited.Contains(quest.StableKey)
-        )
-            return;
-        visited.Add(quest.StableKey);
-        CacheStepTree(quest, visited);
-        visited.Remove(quest.StableKey);
-    }
-
-    private void CacheSourceQuestTree(ItemSource src, HashSet<string> visited, int depth = 0)
-    {
-        if (src.Type == "quest_reward" && src.QuestKey != null)
-        {
-            var subQuest = _data.GetByStableKey(src.QuestKey);
-            if (
-                subQuest?.Steps is { Count: > 0 }
-                && visited.Count <= MaxSubQuestDepth
-                && !visited.Contains(subQuest.StableKey)
-            )
-            {
-                CacheInlineQuest(subQuest, visited);
-                return;
-            }
-        }
-        if (src.Children != null)
-        {
-            foreach (var child in src.Children)
-                CacheSourceQuestTree(child, visited, depth + 1);
-        }
-    }
-
-    private StepDisplayCache CacheStep(QuestEntry quest, QuestStep step)
-    {
-        var display = new StepDisplayCache
-        {
-            Text = $"{step.Order}. {step.Description}",
+            Number = step.Order.ToString(),
+            Text = step.Description,
             NavTooltip = $"Show the way to {step.TargetName ?? "this step"}",
-            TipsLabel = $"Tips##{step.Order}",
             Notes = StepText.Notes(quest, step, _state),
         };
 
@@ -1217,28 +1265,20 @@ public sealed class QuestDetailPanel
             display.Text += $" ({have}/{step.Quantity})";
             display.HasRequiredQuantity = have >= step.Quantity!.Value;
         }
-
-        // The header carries the quest level. Keep collect rows focused on progress.
-        if (step.Action is not "collect" and not "obtain" and not "read")
-        {
-            if (
-                step.LevelEstimate?.Factors is { Count: > 0 } factors
-                && !string.Equals(
-                    factors[0].Name,
-                    step.TargetName,
-                    StringComparison.OrdinalIgnoreCase
-                )
-            )
-                display.Place = factors[0].Name;
-            if (
-                step.Action is "kill"
-                && step.LevelEstimate?.Recommended is int level
-                && level != quest.LevelEstimate?.Recommended
-            )
-                display.Text += $" (level {level})";
-            if (step.Action == "event")
-                display.Place = step.TargetName;
-        }
+        else if (step.Action == "event")
+            display.Place = step.TargetName;
+        else if (
+            step.Action is not "collect" and not "obtain" and not "read"
+            && step.LevelEstimate?.Factors is { Count: > 0 } factors
+            && !string.Equals(factors[0].Name, step.TargetName, StringComparison.OrdinalIgnoreCase)
+        )
+            display.Place = factors[0].Name;
+        if (
+            step.Action is "kill"
+            && step.LevelEstimate?.Recommended is int level
+            && level != quest.LevelEstimate?.Recommended
+        )
+            display.Text += $" (level {level})";
 
         var sources = ItemSourcePolicy.SourcesFor(quest, step);
         if (step.TargetType == "item" && sources != null)
@@ -1281,137 +1321,166 @@ public sealed class QuestDetailPanel
         if (
             (step.Action is "collect" or "obtain" or "read")
             && step.TargetName != null
-            && sources != null
+            && sources is { Count: > 0 }
         )
         {
-            foreach (var choice in SourceChoice.ForSources(sources))
-            {
-                display.VisibleSources.Add(choice);
-                CacheSourceChoice(choice, step, display);
-            }
+            display.Sources = sources;
+            display.Choices = SourceChoice.ForSources(sources);
+            display.Best = BestWay(display.Choices, sources);
+            display.MoreWays =
+                display.Choices.Count == 2
+                    ? "1 more way"
+                    : $"{display.Choices.Count - 1} more ways";
+            display.Navigable |= GetWay(
+                display.Best!,
+                Representative(display.Best!, sources),
+                sources
+            ).Navigable;
         }
-        foreach (var choice in display.VisibleSources)
-        {
-            var source = display.Choices[(choice, 0)].Representative;
-            if (HasNavigableSource(source))
-            {
-                display.PreviewSource = source;
-                break;
-            }
-        }
-        if (display.PreviewSource == null && display.VisibleSources.Count > 0)
-        {
-            foreach (var choice in display.VisibleSources)
-            {
-                var source = display.Choices[(choice, 0)].Representative;
-                if (IsSourceAvailable(source))
-                {
-                    display.PreviewSource = source;
-                    break;
-                }
-            }
-            display.PreviewSource ??= display
-                .Choices[(display.VisibleSources[0], 0)]
-                .Representative;
-        }
-        if (display.PreviewSource != null)
-            display.Navigable |= display.Sources[(display.PreviewSource, 0)].Navigable;
 
+        if (step.Action == "complete_quest" && step.TargetKey != null)
+        {
+            var target = _data.GetByStableKey(step.TargetKey);
+            int start =
+                target == null
+                    ? -1
+                    : display.Text.IndexOf(target.DisplayName, StringComparison.Ordinal);
+            if (start >= 0)
+            {
+                display.Quest = target;
+                display.LinkStart = display.Text.Substring(0, start);
+                display.LinkEnd = display.Text.Substring(start + target!.DisplayName.Length);
+                var inner = StepProgress.GetActiveStep(target, _state, _data);
+                if (inner.Step != null && !_state.IsCompleted(target))
+                    display.InnerStep = StepText.Line(inner.Quest, inner.Step, _state);
+            }
+        }
+        display.HasDetails = display.Choices.Count > 0 || display.Notes.Count > 0;
         return display;
     }
 
-    private void CacheSourceChoice(
-        SourceChoice choice,
-        QuestStep step,
-        StepDisplayCache stepDisplay,
-        int depth = 0,
-        List<ItemSource>? inputSiblings = null
-    )
+    /// <summary>The first way that the arrow can lead to, or else the first that is open.</summary>
+    private SourceChoice? BestWay(IReadOnlyList<SourceChoice> choices, List<ItemSource>? siblings)
     {
-        if (stepDisplay.Choices.ContainsKey((choice, depth)))
-            return;
-        var display = new SourceChoiceDisplayCache
-        {
-            RowId = stepDisplay.Choices.Count,
-            Representative = choice.Primary,
-            LocationsLabel =
-                choice.Locations.Count > 1 ? $"Locations ({choice.Locations.Count})" : null,
-        };
-        bool available = false;
-        bool reachable = false;
+        foreach (var choice in choices)
         foreach (var member in choice.Members)
-        {
-            CacheSourceLabels(member, step, stepDisplay, depth, inputSiblings);
-            display.Navigable |= CanChooseSource(member, inputSiblings);
-            bool candidate = HasNavigableSource(member, inputSiblings);
-            if (!reachable && candidate)
-                display.Representative = member;
-            else if (!reachable && !available && stepDisplay.Sources[(member, depth)].Available)
-                display.Representative = member;
-            reachable |= candidate;
-            available |= stepDisplay.Sources[(member, depth)].Available;
-        }
-        stepDisplay.Choices.Add((choice, depth), display);
+            if (HasNavigableSource(member, siblings))
+                return choice;
+        foreach (var choice in choices)
+        foreach (var member in choice.Members)
+            if (IsSourceAvailable(member))
+                return choice;
+        return choices.Count > 0 ? choices[0] : null;
     }
 
-    private void CacheSourceLabels(
-        ItemSource src,
-        QuestStep step,
-        StepDisplayCache stepDisplay,
-        int depth = 0,
-        List<ItemSource>? inputSiblings = null
-    )
+    /// <summary>The place to name for a way: where the arrow leads, or else the best one.</summary>
+    private ItemSource Representative(SourceChoice choice, List<ItemSource>? siblings)
     {
-        if (stepDisplay.Sources.ContainsKey((src, depth)))
-            return;
-        double? inputQuantity =
-            src.Type == "ingredient"
-                ? ItemSourcePolicy.RequiredInputQuantity(src, inputSiblings)
-                : null;
-        string label = SourceListText.Action(src, inputQuantity: inputQuantity);
-
-        var display = new SourceDisplayCache
+        if (_nav.SelectedItemSource is ItemSource selected && choice.Contains(selected))
+            return selected;
+        if (choice.Members.Count == 1)
+            return choice.Primary;
+        if (_representatives.TryGetValue(choice, out var known))
+            return known;
+        ItemSource? open = null;
+        foreach (var member in choice.Members)
         {
-            Label = label,
-            Location = SourceListText.Location(src),
-            KeepLocationWithAction = src.Type is "fishing" or "mining",
-            Odds = src.Type == "fishing" ? SourceListText.OptionOdds(src) : null,
-            Detail = SourceListText.Detail(src),
-            Navigable = CanChooseSource(src, inputSiblings),
-            Available = IsSourceAvailable(src),
-            NeedsInput = ItemSourcePolicy.NeedsUsedItem(
-                src,
-                _state.CountItemDelegate,
-                inputSiblings
-            ),
-            Children =
-                src.Children == null
-                    ? Array.Empty<SourceChoice>()
-                    : ItemSourcePolicy.PresentationSources(src.Children),
+            if (HasNavigableSource(member, siblings))
+            {
+                open = member;
+                break;
+            }
+            if (open == null && IsSourceAvailable(member))
+                open = member;
+        }
+        return _representatives[choice] = open ?? choice.Primary;
+    }
+
+    private readonly Dictionary<SourceChoice, ItemSource> _representatives = new();
+
+    /// <summary>What a row shows. Formatted when it is first in sight, then kept until the state changes.</summary>
+    private Way GetWay(SourceChoice choice, ItemSource src, List<ItemSource>? siblings)
+    {
+        if (_ways.TryGetValue((choice, src), out var way))
+            return way;
+        way = new Way
+        {
+            Source = src,
+            IsNeeded = ItemSourcePolicy.NeedsUsedItem(src, _state.CountItemDelegate, siblings),
+            Parts = PartsOf(src),
         };
-        display.InlineLabel =
-            display.Location == null
-                ? label
-                : label + (src.Type is "fishing" or "mining" ? " in " : " · ") + display.Location;
-        display.PlacementLabel =
-            src.X is float x && src.Y is float y && src.Z is float z
-                ? $"{display.Location ?? label} · ({x:0.##}, {y:0.##}, {z:0.##})"
-                : display.InlineLabel;
+        _ways.Add((choice, src), way);
+        foreach (var member in choice.Members)
+            way.Navigable |= CanChooseSource(member, siblings);
+
+        if (src.Type == "ingredient")
+        {
+            double count = ItemSourcePolicy.RequiredInputQuantity(src, siblings);
+            way.Action = count > 1 ? $"{src.Name} x{count:0.##}" : src.Name ?? "";
+            if (!way.IsNeeded)
+                way.Facts.Add("In your bag");
+            else if (BestWay(way.Parts, src.Children) is { } best)
+            {
+                var first = GetWay(best, Representative(best, src.Children), src.Children);
+                way.Facts.Add(Summary(first.Source, first.Reward));
+                if (way.Parts.Count > 1)
+                    way.Facts.Add(
+                        way.Parts.Count == 2 ? "1 more way" : $"{way.Parts.Count - 1} more ways"
+                    );
+            }
+            return way;
+        }
+
+        way.Action = SourceListText.Name(src);
+        way.Side = SourceListText.Side(src);
+        if (src.Type == "quest_reward" && src.QuestKey != null)
+        {
+            way.Reward = _data.GetByStableKey(src.QuestKey);
+            if (way.Reward != null && !_state.IsCompleted(way.Reward))
+            {
+                var inner = StepProgress.GetActiveStep(way.Reward, _state, _data);
+                if (inner.Step != null)
+                    way.Facts.Add(StepText.Line(inner.Quest, inner.Step, _state));
+            }
+            // The reward's quest has its own page with everything it needs.
+            way.Parts = NoWays;
+        }
+        if (SourceListText.Place(src) is string where)
+            way.Facts.Add(where);
+        if (src.Type == "fishing" && SourceListText.OptionOdds(src) is string odds)
+            way.Facts.Add(odds);
+        if (SourceListText.Remarks(src) is string remarks)
+            way.Facts.Add(remarks);
         if (
             src.Type != "vendor"
             && SourceListText.Preparation(src) is string instruction
             && !SourceListText.RepeatsAction(src, instruction)
         )
-            display.Instruction = instruction;
-        display.Requirements = CacheGateRequirements(_state.Gates.Explain(src.Condition));
+            way.Facts.Add(instruction);
+        if (src.Fuel is { Count: > 0 } fuel)
+            way.Fuel = $"Fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}";
+        if (choice.Locations.Count > 1)
+        {
+            way.Places = $"{choice.Locations.Count} places";
+            foreach (var location in choice.Locations)
+            {
+                var spot = location.Primary;
+                string line = SourceListText.Place(spot) ?? SourceListText.Name(spot);
+                if (spot.X is float x && spot.Y is float y && spot.Z is float z)
+                    line += $" ({x:0}, {y:0}, {z:0})";
+                if (SourceListText.Side(spot) is string side && side != way.Side)
+                    line += $", {side}";
+                way.PlaceLines.Add(line);
+            }
+        }
+
+        way.Needs = CacheGateRequirements(_state.Gates.Explain(src.Condition));
         if (src.AcquisitionKey != null)
-            display.Requirements.AddRange(
+            way.Needs.AddRange(
                 CacheGateRequirements(_state.Gates.Explain(src.CanonicalSpawn?.Condition))
             );
         else if (src.SourceKey != null)
-            display.Requirements.AddRange(
-                CacheGateRequirements(_state.Gates.ExplainCharacter(src.SourceKey))
-            );
+            way.Needs.AddRange(CacheGateRequirements(_state.Gates.ExplainCharacter(src.SourceKey)));
         foreach (var family in _state.Gates.SourceRequirements(src))
         {
             List<GateAtom>? best = null;
@@ -1435,9 +1504,9 @@ public sealed class QuestDetailPanel
                 if (_state.Gates.Holds(atom))
                     continue;
                 string text = _state.Gates.Describe(atom);
-                if (display.Requirements.Exists(requirement => requirement.Text == text))
+                if (way.Needs.Exists(requirement => requirement.Text == text))
                     continue;
-                display.Requirements.Add(
+                way.Needs.Add(
                     new GateRequirement
                     {
                         Text = text,
@@ -1448,16 +1517,7 @@ public sealed class QuestDetailPanel
                 );
             }
         }
-        if (src.Type == "quest_reward" && src.QuestKey != null)
-        {
-            display.QuestTreeLabel = $"Quest steps##sqt_{step.Order}_{src.QuestKey}";
-        }
-        stepDisplay.Sources.Add((src, depth), display);
-        if (src.Children != null)
-        {
-            foreach (var child in display.Children)
-                CacheSourceChoice(child, step, stepDisplay, depth + 1, src.Children);
-        }
+        return way;
     }
 
     // ── Helpers ──────────────────────────────────────────────────────

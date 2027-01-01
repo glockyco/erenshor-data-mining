@@ -48,6 +48,9 @@ public static class Theme
     public static readonly uint QuestAvailable = Rgba(0.66f, 0.82f, 1.00f, 1.00f);
 
     // -- Layout --
+    /// <summary>Where wrapped text ends, from the window's left. Zero is the window's edge.</summary>
+    internal static float TextEdge { get; set; }
+
     public const float LeftPanelRatio = 0.38f;
 
     /// <summary>The color at an opacity from the settings.</summary>
@@ -182,7 +185,7 @@ public static class Theme
     // ImGui.TextWrapped is printf-style. Render data such as percentages literally.
     public static void TextWrapped(string text)
     {
-        ImGui.PushTextWrapPos(0f);
+        ImGui.PushTextWrapPos(TextEdge);
         try
         {
             ImGui.TextUnformatted(text);

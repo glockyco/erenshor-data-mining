@@ -35,7 +35,7 @@ internal struct DefaultWindowSize
         && Math.Abs(height - firstHeight * scale) <= 1f;
 
     /// <summary>Call between Begin and End.</summary>
-    public void Apply(Vector2 size, float scale)
+    public void Apply(Vector2 size, float scale, float leftLimit)
     {
         if (_checked)
             return;
@@ -53,7 +53,7 @@ internal struct DefaultWindowSize
         ImGui.SetWindowSize(size);
         ImGui.SetWindowPos(
             new Vector2(
-                Inside(place.X, saved.X, size.X, display.X),
+                Math.Max(Math.Min(place.X, leftLimit), Inside(place.X, saved.X, size.X, display.X)),
                 Inside(place.Y, saved.Y, size.Y, display.Y)
             )
         );

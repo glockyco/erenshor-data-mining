@@ -20,7 +20,6 @@ public sealed class GuideWindow
     private readonly FilterState _filter = new();
     private readonly QuestListPanel _listPanel;
     private readonly QuestDetailPanel _detailPanel;
-    private readonly NavigationHistory _history;
     private readonly GuideConfig _config;
 
     private bool _visible;
@@ -42,10 +41,9 @@ public sealed class GuideWindow
     {
         _data = data;
         _state = state;
-        _history = history;
         _config = config;
         _listPanel = new QuestListPanel(data, state, _filter, tracker);
-        _detailPanel = new QuestDetailPanel(data, state, nav, tracker, config);
+        _detailPanel = new QuestDetailPanel(data, state, nav, history, tracker, config);
     }
 
     public void Toggle() => _visible = !_visible;
@@ -61,7 +59,10 @@ public sealed class GuideWindow
     public void Draw()
     {
         if (!_visible)
+        {
+            _detailPanel.OnClosed();
             return;
+        }
 
         var generation = _config.LayoutResetGeneration;
         var cond = _layoutReset.IsPending(generation) ? ImGuiCond.Always : ImGuiCond.FirstUseEver;
@@ -69,8 +70,14 @@ public sealed class GuideWindow
         var display = Theme.DisplaySize();
         var size = new Vector2(900f * scale, 620f * scale);
         ImGui.SetNextWindowSize(size, cond);
+        // In the middle, or beside the tracker where a small screen has less room.
+        float left = TrackerWindow.DefaultRight(scale);
+        float centerX = Math.Min(
+            Math.Max(display.X * 0.5f, left + size.X * 0.5f),
+            display.X - size.X * 0.5f
+        );
         ImGui.SetNextWindowPos(
-            new Vector2(display.X * 0.5f, display.Y * 0.5f),
+            new Vector2(centerX, display.Y * 0.5f),
             cond,
             new Vector2(0.5f, 0.5f)
         );
@@ -86,7 +93,7 @@ public sealed class GuideWindow
             );
             windowStarted = true;
             _layoutReset.Applied(generation);
-            _defaultSize.Apply(size, scale);
+            _defaultSize.Apply(size, scale, left);
             if (beginOpen)
                 DrawPanels();
 
@@ -121,34 +128,11 @@ public sealed class GuideWindow
         ImGui.BeginChild("##RightPanel", Vector2.Zero, true);
         try
         {
-            DrawHistoryButtons();
             _detailPanel.Draw();
         }
         finally
         {
             ImGui.EndChild();
         }
-    }
-
-    private void DrawHistoryButtons()
-    {
-        DrawHistoryButton("< Back", _history.CanGoBack, "The quest you looked at before", false);
-        ImGui.SameLine();
-        DrawHistoryButton("Forward >", _history.CanGoForward, "The quest you came back from", true);
-        ImGui.Separator();
-    }
-
-    private void DrawHistoryButton(string label, bool enabled, string tooltip, bool forward)
-    {
-        ImGui.PushStyleColor(ImGuiCol.Text, enabled ? Theme.TextPrimary : Theme.TextDisabled);
-        bool clicked = ImGui.SmallButton(label);
-        ImGui.PopStyleColor();
-        if (enabled && ImGui.IsItemHovered())
-            Controls.Tooltip(tooltip);
-        if (!clicked || !enabled)
-            return;
-        var page = forward ? _history.Forward() : _history.Back();
-        if (page is { Type: NavigationHistory.PageType.Quest } quest)
-            _state.SelectedQuestKey = quest.Key;
     }
 }
