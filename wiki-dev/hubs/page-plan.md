@@ -34,7 +34,7 @@ Before you write a page, search Discord for the questions players ask, such as "
 
 ## After a game update
 
-Follow the [refresh workflow](../../.agents/skills/refreshing-game-data/SKILL.md) and publish to the wiki, the map, the sheets and the guide together. Then check the numbers that are written by hand:
+Follow the [game-update skill](../../.agents/skills/game-update/SKILL.md) and publish to the wiki, the map, the sheets and the guide together. Before you publish, check the numbers that are written by hand:
 
 - the item, spell and enemy levels on *Haste* and *Status Effects*
 - the levels in *Where to go next* and `Template:Zone directory`

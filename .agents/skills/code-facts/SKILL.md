@@ -34,4 +34,4 @@ The run lists each script type whose code reads or writes one of the progression
 - If the analyzer refuses a DLL path, use the shipped copy under `Erenshor_Data/Managed/`. Never substitute Unity's `Library/ScriptAssemblies` output.
 - Review decompiler dependency upgrades separately from game updates. A new decompiler rendering can change syntax-bound specs without changing game logic.
 
-Follow `skill://refreshing-game-data` for the full update order.
+Follow `skill://game-update` for the full update order.

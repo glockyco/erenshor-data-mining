@@ -5,7 +5,7 @@ description: Classify new scripted spawn fields after export exit 3, then audit 
 
 # Audit spawn coverage
 
-Run this after `skill://refreshing-game-data` exports a new build. The export gate classifies serialized character-prefab fields. A successful export does not prove that every runtime spawn has a known position.
+Run this after `skill://game-update` exports a new build. The export gate classifies serialized character-prefab fields. A successful export does not prove that every runtime spawn has a known position.
 
 ## Resolve an export gate failure
 
