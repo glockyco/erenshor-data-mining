@@ -683,6 +683,27 @@ public sealed class OldAnswersTests
             Assert.Equal(handsIn ? null : "ShardsToStones1", guide.Nav.OriginQuest?.DBName);
         });
 
+    // The key is in Port Azure, and what it opens lies behind another line.
+    [Fact]
+    public void A_chosen_zone_line_ends_when_the_target_moves_to_another_zone() =>
+        Play(Guide, At("SaltedStrand", 30), [], (game, guide) =>
+        {
+            guide.Follow("CAPTIVEARTISAN");
+            guide.Run(1);
+            Assert.Equal("Azure", guide.Nav.Target!.Scene);
+            var line = guide.Nav.GetAlternativeZoneLines(game.Scene)[0].line;
+            guide.Nav.PinZoneLine(line);
+            game.Enter("Azure");
+            guide.Run(AWhile);
+            game.Loot(guide.Nav.Requirements!.Step.TargetKey!);
+            guide.Run(AWhile);
+
+            game.Enter("SaltedStrand");
+            guide.Run(AWhile);
+            Assert.NotEqual("Azure", guide.Nav.Target!.Scene);
+            Assert.NotEqual(line.X, guide.Nav.ZoneLineWaypoint!.Position.x);
+        });
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()

@@ -45,6 +45,9 @@ public sealed class NavigationController
     // are on the cursor for a moment, and only the player's next choice ends it.
     private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? _chosenCharacter;
     private (ZoneLineEntry Line, string? QuestKey, int StepOrder)? _chosenLine;
+
+    /// <summary>The zone that the chosen line was to lead to. The line ends when the target leaves it.</summary>
+    private string? _chosenLineGoal;
     private readonly SourceNavigationSelection _sourceSelection = new();
 
     public RequirementResolution? Requirements { get; private set; }
@@ -591,6 +594,27 @@ public sealed class NavigationController
         bool preserveCrossZoneCache = false
     )
     {
+        bool navigated = ResolveOnce(step, quest, currentScene, preserveCrossZoneCache);
+        if (
+            _chosenLineGoal == null
+            || Target == null
+            || Target.Scene == _chosenLineGoal
+            || ChosenLineHere(currentScene) == null
+        )
+            return navigated;
+        // It would lead away from the new target, and back here again and again.
+        _chosenLine = null;
+        _chosenLineGoal = null;
+        return ResolveOnce(step, quest, currentScene, preserveCrossZoneCache: false);
+    }
+
+    private bool ResolveOnce(
+        QuestStep step,
+        QuestEntry quest,
+        string currentScene,
+        bool preserveCrossZoneCache
+    )
+    {
         var pinnedLine = ChosenLineHere(currentScene);
         _renewedFor = (_state.Version, currentScene);
         bool sameResolutionScene = string.Equals(
@@ -799,10 +823,12 @@ public sealed class NavigationController
             return;
         _pinnedZoneLine = zoneLine;
         _chosenLine = (zoneLine, _originQuestKey, _originStepOrder);
+        _chosenLineGoal = null;
         Choices++;
         InvalidateCrossZoneCache();
         if (_originQuestKey != null)
             ResolveOrigin(_state.CurrentZone, preserveCrossZoneCache: true);
+        _chosenLineGoal = Target?.Scene;
         Lead(_state.CurrentZone);
     }
 
