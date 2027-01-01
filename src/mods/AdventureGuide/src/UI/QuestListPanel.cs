@@ -19,21 +19,17 @@ public sealed class QuestListPanel
     private readonly TrackerState _tracker;
 
     private string _searchBuf = string.Empty;
-    private readonly List<QuestEntry> _sorted = new();
+    private readonly QuestList _list;
 
     // Row label and ImGui ID per quest. Both derive from static guide data,
     // so each is formatted once instead of on every frame for every row.
     private readonly Dictionary<QuestEntry, RowText> _rowText = new();
 
-    // Dirty-checking: skip re-filter/sort when nothing changed
-    private int _lastFilterVersion = -1;
-    private int _lastStateVersion = -1;
-
     private static readonly string[] FilterNames = { "Active", "Available", "Completed", "All" };
     private int _filterIndex;
 
     // Zone filter: index 0 = "All Zones", 1 = "Current Zone", 2+ = sorted zone names
-    private const string CurrentZoneSentinel = "\x01current";
+    private const string CurrentZoneSentinel = QuestList.CurrentZoneSentinel;
     private readonly string[] _zoneNames;
     private int _zoneIndex;
 
@@ -48,6 +44,7 @@ public sealed class QuestListPanel
         _state = state;
         _filter = filter;
         _tracker = tracker;
+        _list = new QuestList(data, state, filter);
 
         // Build sorted zone list from quest data
         var zones = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -173,168 +170,26 @@ public sealed class QuestListPanel
     /// <summary>Draw filtered, sorted quest list. Returns count of visible quests.</summary>
     private int DrawQuestList()
     {
-        // Rebuild only when filter state or quest state changed
-        bool filterChanged = _filter.Version != _lastFilterVersion;
-        bool stateChanged = _state.Version != _lastStateVersion;
-        if (filterChanged || stateChanged)
-        {
-            _lastFilterVersion = _filter.Version;
-            _lastStateVersion = _state.Version;
-
-            _sorted.Clear();
-            var all = _data.All;
-            for (int i = 0; i < all.Count; i++)
-            {
-                var quest = all[i];
-                if (PassesFilter(quest) && PassesSearch(quest))
-                    _sorted.Add(quest);
-            }
-            _sorted.Sort(CompareQuests);
-        }
+        var sorted = _list.Current();
 
         // Every row has the same height, so only the visible ones are drawn.
         float row = ImGui.GetTextLineHeight() + ImGui.GetStyle().ItemSpacing.Y;
         float top = ImGui.GetCursorPosY();
         int first = Math.Max(0, (int)((ImGui.GetScrollY() - top) / row));
-        int last = Math.Min(_sorted.Count, first + (int)(ImGui.GetWindowHeight() / row) + 2);
+        int last = Math.Min(sorted.Count, first + (int)(ImGui.GetWindowHeight() / row) + 2);
         for (int i = first; i < last; i++)
         {
             ImGui.SetCursorPosY(top + i * row);
-            DrawQuestEntry(_sorted[i]);
+            DrawQuestEntry(sorted[i]);
         }
-        if (last < _sorted.Count)
+        if (last < sorted.Count)
         {
             // Give the list its full height, so that it scrolls to the end.
-            ImGui.SetCursorPosY(top + _sorted.Count * row - ImGui.GetStyle().ItemSpacing.Y);
+            ImGui.SetCursorPosY(top + sorted.Count * row - ImGui.GetStyle().ItemSpacing.Y);
             ImGui.Dummy(new Vector2(1f, 1f));
         }
 
-        return _sorted.Count;
-    }
-
-    private int CompareQuests(QuestEntry a, QuestEntry b)
-    {
-        return _filter.SortMode switch
-        {
-            QuestSortMode.ByLevel => CompareLevels(a, b),
-            QuestSortMode.ByZone => CompareZones(a, b),
-            _ => string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase),
-        };
-    }
-
-    private static int CompareLevels(QuestEntry a, QuestEntry b)
-    {
-        int? la = a.LevelEstimate?.Recommended;
-        int? lb = b.LevelEstimate?.Recommended;
-        if (la == null && lb == null)
-            return string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase);
-        if (la == null)
-            return 1; // null sorts to end
-        if (lb == null)
-            return -1;
-        int cmp = la.Value.CompareTo(lb.Value);
-        return cmp != 0
-            ? cmp
-            : string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static int CompareZones(QuestEntry a, QuestEntry b)
-    {
-        if (a.ZoneContext == null && b.ZoneContext == null)
-            return string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase);
-        if (a.ZoneContext == null)
-            return 1; // null sorts to end
-        if (b.ZoneContext == null)
-            return -1;
-        int cmp = string.Compare(a.ZoneContext, b.ZoneContext, StringComparison.OrdinalIgnoreCase);
-        return cmp != 0
-            ? cmp
-            : string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private bool PassesFilter(QuestEntry quest)
-    {
-        var status = _state.GetStatus(quest);
-        bool statusOk = _filter.FilterMode switch
-        {
-            QuestFilterMode.Active => status
-                is QuestRuntimeStatus.Active
-                    or QuestRuntimeStatus.ImplicitlyActive,
-            QuestFilterMode.Available => status == QuestRuntimeStatus.Available,
-            QuestFilterMode.Completed => status == QuestRuntimeStatus.Completed,
-            QuestFilterMode.All => true,
-            _ => true,
-        };
-        if (!statusOk)
-            return false;
-
-        if (_filter.ZoneFilter != null)
-        {
-            string? targetZone =
-                _filter.ZoneFilter == CurrentZoneSentinel
-                    ? _data.GetZoneDisplayName(_state.CurrentZone)
-                    : _filter.ZoneFilter;
-            if (targetZone == null)
-                return true;
-            return string.Equals(quest.ZoneContext, targetZone, StringComparison.OrdinalIgnoreCase);
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Search matches against quest name, zone, NPC names, and item names.
-    /// </summary>
-    private bool PassesSearch(QuestEntry quest)
-    {
-        if (string.IsNullOrEmpty(_filter.SearchText))
-            return true;
-
-        var term = _filter.SearchText;
-
-        if (quest.DisplayName.Contains(term, StringComparison.OrdinalIgnoreCase))
-            return true;
-
-        if (
-            quest.ZoneContext != null
-            && quest.ZoneContext.Contains(term, StringComparison.OrdinalIgnoreCase)
-        )
-            return true;
-
-        if (quest.Acquisition != null)
-        {
-            foreach (var acq in quest.Acquisition)
-            {
-                if (
-                    acq.SourceName != null
-                    && acq.SourceName.Contains(term, StringComparison.OrdinalIgnoreCase)
-                )
-                    return true;
-            }
-        }
-
-        if (quest.RequiredItems != null)
-        {
-            foreach (var item in quest.RequiredItems)
-            {
-                if (item.ItemName.Contains(term, StringComparison.OrdinalIgnoreCase))
-                    return true;
-            }
-        }
-
-        if (quest.Steps != null)
-        {
-            foreach (var step in quest.Steps)
-            {
-                if (
-                    step.TargetName != null
-                    && step.TargetName.Contains(term, StringComparison.OrdinalIgnoreCase)
-                )
-                    return true;
-            }
-        }
-
-        return false;
+        return sorted.Count;
     }
 
     private void DrawQuestEntry(QuestEntry quest)
