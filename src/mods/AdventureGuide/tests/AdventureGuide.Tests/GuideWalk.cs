@@ -91,24 +91,6 @@ internal sealed class GuideWalk : IDisposable
     /// <summary>The tracker looks at hours and living creatures every 2 s.</summary>
     private const int FramesToLookAround = 20;
 
-    /// <summary>
-    /// What stays old today, see KnownMistakesTests. An entry has to go together
-    /// with its mistake, and the walk then watches over the correction.
-    /// </summary>
-    private static readonly (string Answer, GameChange[] After)[] KnownMistakes =
-    [
-        (
-            "page",
-            [
-                GameChange.Hour,
-                GameChange.Steps,
-                GameChange.Death,
-                GameChange.Respawn,
-                GameChange.MinedNode,
-            ]
-        ),
-    ];
-
     private static readonly GameChange[] Kinds = Enum.GetValues<GameChange>();
     private readonly GuideData _data;
     private readonly Random _random;
@@ -232,7 +214,7 @@ internal sealed class GuideWalk : IDisposable
 
     /// <summary>
     /// Make one change at random and let the guide catch up with it. Returns what
-    /// stayed old and isn't known.
+    /// stayed old.
     /// </summary>
     public List<OldAnswer> Next()
     {
@@ -242,24 +224,8 @@ internal sealed class GuideWalk : IDisposable
         if (OneIn(3))
             Guide.Draw();
         Settle(change);
-        var old = Compare(change, Guide.Answers());
-        if (old.Count == 0)
-            return old;
-        // A report of the bag and another click start everything over today. So a
-        // known mistake ends here, and a new one isn't found twice.
-        Guide.FollowLike(Guide.Nav);
-        Game.OpenBag();
-        Settle(FramesToLookAround);
-        old.RemoveAll(IsKnown);
-        old.AddRange(Compare(GameChange.OpenedBag, Guide.Answers()));
-        return old;
+        return Compare(change, Guide.Answers());
     }
-
-    private static bool IsKnown(OldAnswer old) =>
-        KnownMistakes.Any(known =>
-            old.Answer.StartsWith(known.Answer, StringComparison.Ordinal)
-            && known.After.Contains(old.After)
-        );
 
     /// <summary>
     /// Make one change that the guide doesn't hear of, as if nobody had thought of

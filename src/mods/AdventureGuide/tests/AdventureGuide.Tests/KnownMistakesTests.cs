@@ -178,9 +178,7 @@ public sealed class KnownMistakesTests
             game.StandAt(new Vector3(spawn.X, spawn.Y, spawn.Z));
             guide.Run(AWhile);
 
-            KnownMistake.Shows("right: ", () =>
-                ShowsTheSameAsANewGuide(guide, "page of BreadedIslandFinMade")
-            );
+            ShowsTheSameAsANewGuide(guide, "page of BreadedIslandFinMade");
         });
 
     [Fact]

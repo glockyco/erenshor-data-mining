@@ -29,7 +29,9 @@ public sealed class GuideWalkTests
             foreach (var player in seed == 1 ? Players : TestPlayers.Build(Guide, 7, seed))
             {
                 using var walk = new GuideWalk(Guide, player, seed, PagesOf(player));
-                for (int i = 0; i < ChangesPerWalk; i++)
+                // A mistake can stay, so one of them is enough for a walk.
+                int before = old.Count;
+                for (int i = 0; i < ChangesPerWalk && old.Count == before; i++)
                     old.AddRange(
                         walk.Next().Select(answer => $"Seed {seed}, {player.Name}: {answer}")
                     );

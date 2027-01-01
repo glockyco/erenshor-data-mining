@@ -33,6 +33,14 @@ internal sealed class QuestPage
     /// <summary>The quest that the cached steps and ways belong to.</summary>
     private QuestEntry? _quest;
 
+    // Where the current step led when the page was made. That also rests on the
+    // hour, the player's position, living creatures and ore.
+    private (RequirementResolution? Plan, ItemSource? Source) _planned;
+    private float _lookedAt;
+
+    /// <summary>The tracker looks as often for the same.</summary>
+    private const float SecondsBetweenLooks = 2f;
+
     public static readonly IReadOnlyList<SourceChoice> NoWays = Array.Empty<SourceChoice>();
 
     public QuestPage(GuideData data, QuestStateTracker state, NavigationController nav)
@@ -60,12 +68,37 @@ internal sealed class QuestPage
     {
         // A chest or a character that a script brings can change the planned way.
         int version = _nav.Planner.Revision;
-        if (!_displayCacheRevision.IsCurrent(selectedKey, version))
+        bool isCurrent = _displayCacheRevision.IsCurrent(selectedKey, version);
+        float now = UnityEngine.Time.realtimeSinceStartup;
+        if (isCurrent && now - _lookedAt < SecondsBetweenLooks)
+            return;
+        _lookedAt = now;
+        if (!isCurrent)
         {
             _displayCacheRevision.Invalidate();
             Rebuild(selectedKey);
+            _planned = PlannedNow();
             _displayCacheRevision.Commit(selectedKey, version);
+            return;
         }
+        var planned = PlannedNow();
+        if (planned == _planned)
+            return;
+        _planned = planned;
+        var step = _quest!.Steps![_currentStep];
+        _steps[step] = CacheStep(_quest, step);
+    }
+
+    private (RequirementResolution? Plan, ItemSource? Source) PlannedNow()
+    {
+        if (
+            _quest?.Steps is not { } steps
+            || _currentStep >= steps.Count
+            || _state.IsFinished(_quest)
+        )
+            return default;
+        var plan = _nav.Planner.Plan(_quest, steps[_currentStep]);
+        return (plan.Requirements, plan.Source);
     }
 
     public ZoneLineAlternativeLabels LabelsOf(QuestStep step)
