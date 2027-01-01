@@ -305,6 +305,15 @@
       "date": null,
       "patch_notes_url": null,
       "source": "An editor's screenshot shows it in Fernalla's Revival Plains in 2023. The name is in no asset, scene or knowledge entry of build 27574246, and the Rottenfoot Warrior and Witchdoctor have its level and drops now."
+    },
+    "Ancient Canine": {
+      "stable_key": "character:ancient canine",
+      "state": "unused",
+      "thing": "character",
+      "update": null,
+      "date": null,
+      "patch_notes_url": null,
+      "source": "AstraListener in AzynthiClear would create it after the five Wild Ancestral Dogs die, but only while its field Astra is empty, and the scene sets that field to the prefab. In game on 31 December 2026, all five dogs were dead and nothing appeared."
     }
   },
   "renames": {
@@ -513,6 +522,9 @@
     "Blue items": {
       "source": "Redirect from a word that players search for to Item Quality."
     },
+    "Brax's Plane of Elements": {
+      "source": "Zone page written in the new layout. Its facts come from the data modules, so generation skips it."
+    },
     "Breena Carpenter": {
       "source": "Character page in the profile layout. Editors own its text, and its templates show the game facts."
     },
@@ -711,6 +723,9 @@
     "Priel Rings for Finkle": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
     },
+    "Prison": {
+      "source": "Zone page written in the new layout. Its facts come from the data modules, so generation skips it."
+    },
     "Purple items": {
       "source": "Redirect from a word that players search for to Item Quality."
     },
@@ -776,6 +791,9 @@
     },
     "Soluna's Celestial Blade - Part 3": {
       "source": "Quest article written from a reviewed step-card draft in variants/main/wiki/quest-drafts. Editors own its text, and the quest templates show the game facts."
+    },
+    "Soluna's Celestial Plane": {
+      "source": "Zone page written in the new layout. Its facts come from the data modules, so generation skips it."
     },
     "Songs": {
       "source": "Redirect from a word that players search for to Bard."
@@ -854,6 +872,9 @@
     },
     "Vitheo's Arena VIII": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Vitheo's Plane of Valor": {
+      "source": "Zone page written in the new layout. Its facts come from the data modules, so generation skips it."
     },
     "Where to go next": {
       "source": "Guide written from the spawn data and the dialogues of build 27574246. Editors own its text."
