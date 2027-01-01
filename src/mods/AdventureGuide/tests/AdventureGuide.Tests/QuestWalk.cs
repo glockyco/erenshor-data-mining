@@ -21,12 +21,17 @@ internal sealed class QuestWalk
     private readonly Dictionary<ItemSource, string> _rewardItems;
     private readonly HashSet<string> _gambles = [];
 
-    public GameSnapshot Game { get; } = new() { PlayerLevel = 35, PlayerClass = "Druid" };
+    public GameSnapshot Game { get; }
     public QuestStateTracker State { get; }
     public List<string> Moves { get; } = [];
 
-    public QuestWalk(GuideData data, Dictionary<ItemSource, string> rewardItems)
+    public QuestWalk(
+        GuideData data,
+        Dictionary<ItemSource, string> rewardItems,
+        GameSnapshot? game = null
+    )
     {
+        Game = game ?? new() { PlayerLevel = 35, PlayerClass = "Druid" };
         _data = data;
         _rewardItems = rewardItems;
         _rewards = rewardItems.Keys.ToLookup(source => source.QuestKey!);
@@ -56,6 +61,27 @@ internal sealed class QuestWalk
             _ => true
         );
     }
+
+    /// <summary>The planner that the tracker asks, for a player at the origin of the zone.</summary>
+    public StepPlanner Planner() =>
+        new(
+            _data,
+            State,
+            _resolver,
+            _graph,
+            places =>
+                places.Here.Count == 0
+                    ? null
+                    : places
+                        .Here.Select(place =>
+                            ((SourcePlace, UnityEngine.Vector3)?)(place, place.Position)
+                        )
+                        .MinBy(at => Length(at!.Value.Item2)),
+            () => default
+        );
+
+    private static float Length(UnityEngine.Vector3 at) =>
+        NavigationPolicy.EuclideanDistance(0, 0, 0, at.x, at.y, at.z);
 
     /// <summary>Every quest reward in the guide with the item it stands for.</summary>
     public static Dictionary<ItemSource, string> RewardItems(GuideData data)
@@ -139,6 +165,22 @@ internal sealed class QuestWalk
                 scene,
                 _graph.HasOpenExit(scene)
             );
+    }
+
+    /// <summary>The scene that the guide leads to from another one, or null without a place.</summary>
+    public string? PlaceFrom(string scene, QuestEntry quest)
+    {
+        if (PlanFrom(scene, quest) is not { CanNavigate: true } plan)
+            return null;
+        if (plan.Activation != null)
+            return plan.SelectedSpawn!.Scene;
+        if (
+            plan.Step.TargetType != "item"
+            || ItemSourcePolicy.SourcesFor(plan.Quest, plan.Step) is not { } sources
+        )
+            return plan.Step.Location?.Scene ?? PlaceOf(plan.Step, plan);
+        Choose(_places, sources, plan, out var elsewhere);
+        return _places.Here.Count > 0 ? scene : elsewhere?.Scene;
     }
 
     private readonly HashSet<string> _finished = new(StringComparer.OrdinalIgnoreCase);
@@ -311,7 +353,8 @@ internal sealed class QuestWalk
         // Its own places, because the walk still needs those of its current step.
         var places = new SourcePlaces(_data, State.Gates, State.CountItemDelegate);
         var chosen = Choose(places, sources, plan, out _);
-        return chosen.Count > 0 && chosen.TrueForAll(IsPoorWay);
+        // Without a place, the guide names random ways, which are no surer either.
+        return chosen.TrueForAll(IsPoorWay);
     }
 
     private List<ItemSource> Choose(

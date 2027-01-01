@@ -197,7 +197,8 @@ internal sealed class SourcePlaces
 
     /// <summary>
     /// Pick the places in this scene that compete. A friendly character
-    /// competes only when no other place is left anywhere. Fishing works anywhere
+    /// competes only when no other place is left anywhere, and an enemy far above
+    /// the player's level only when no easier place is open. Fishing works anywhere
     /// along the water, so it needs no walk and beats every other source. When
     /// its fish bites only later in the day, it still beats sources of a higher
     /// level, because waiting is safer than a fight.
@@ -230,6 +231,8 @@ internal sealed class SourcePlaces
                     _here.RemoveAll(IsFriendly);
                     break;
                 }
+        if (_here.Count > 0)
+            LeaveOutFarAbove(routeCost);
         if (water == null)
             return;
         if (
@@ -240,6 +243,30 @@ internal sealed class SourcePlaces
             return;
         _here.Clear();
         _here.Add(water);
+    }
+
+    /// <summary>
+    /// Near enemies far above the player's level don't compete with a way that
+    /// the player can take on, even one in another zone.
+    /// </summary>
+    private void LeaveOutFarAbove(Func<string, int> routeCost)
+    {
+        int reach = ItemSourcePolicy.Reach(
+            _all.ConvertAll(place => place.Source),
+            _gates.Facts.PlayerLevel
+        );
+        if (!_here.Exists(place => place.Source.Level > reach))
+            return;
+        foreach (var place in _all)
+            if (
+                !(place.Source.Level > reach)
+                && !place.Source.Friendly
+                && routeCost(place.Scene) < ZoneGraph.LockedCost
+            )
+            {
+                _here.RemoveAll(here => here.Source.Level > reach);
+                return;
+            }
     }
 
     private static readonly Predicate<SourcePlace> IsFriendly = place => place.Source.Friendly;

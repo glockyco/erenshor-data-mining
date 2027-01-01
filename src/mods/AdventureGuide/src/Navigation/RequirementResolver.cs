@@ -31,6 +31,12 @@ public sealed class RequirementResolution
 
     /// <summary>Allowed placements after source filtering. Null leaves placements unconstrained.</summary>
     public IReadOnlyList<AdventureGuide.Data.SpawnPoint>? AvailableSpawns { get; }
+    private HashSet<AdventureGuide.Data.SpawnPoint>? _availableSpawns;
+
+    /// <summary>Whether <see cref="AvailableSpawns"/> has the spawn point. An item can have thousands.</summary>
+    internal bool IsAvailableSpawn(AdventureGuide.Data.SpawnPoint spawn) =>
+        (_availableSpawns ??= new(AvailableSpawns!)).Contains(spawn);
+
     public string DisplayText { get; }
     internal OfferingEndpoint? Activation { get; set; }
 
@@ -110,6 +116,8 @@ public sealed class RequirementResolver
     private readonly Dictionary<ItemSource, (Failure? Failure, List<Choice> Choices)> _sources =
         new();
     private QuestEntry? _rememberedOwner;
+    private static readonly List<Choice> NoChoices = new();
+    private static readonly List<GateAtom> NoAtoms = new();
 
     // The ways to the current step, reused because an item can have thousands.
     private readonly List<Candidate> _evaluated = new();
@@ -350,7 +358,7 @@ public sealed class RequirementResolver
                         RandomWays.Describe(
                             ItemSourcePolicy.SourcesFor(quest, step),
                             step.TargetName ?? step.Description,
-                            _gates.IsSourceAvailable
+                            IsOpenAtRandom
                         )
                     );
                 }
@@ -365,7 +373,7 @@ public sealed class RequirementResolver
                     ? FinishManually(action)
                     : Finish(false, NoSourceMessage(quest, step));
             }
-            foreach (var atom in best.Advisories)
+            foreach (var atom in best.Advisories ?? NoAtoms)
             {
                 if (
                     advisories.Exists(existing =>
@@ -606,7 +614,7 @@ public sealed class RequirementResolver
         public PlacementRoute? Placement;
         public QuestEntry? RewardQuest;
         public readonly List<int> Conditions = new();
-        public readonly List<GateAtom> Advisories = new();
+        public List<GateAtom>? Advisories;
         public readonly List<ItemSource> SourceChain = new();
         public ItemSource? Input;
         public double InputQuantity;
@@ -969,13 +977,14 @@ public sealed class RequirementResolver
     {
         if (_sources.TryGetValue(source, out var result))
             return result;
+        var requirements = _gates.SourceRequirements(source);
         result = (
             _gates.CanonicalSourceFailure(source) is { } message
                 ? new Failure(message, false)
                 : null,
-            new List<Choice>()
+            requirements.Count == 0 ? NoChoices : new List<Choice>(requirements.Count)
         );
-        foreach (var groups in _gates.SourceRequirements(source))
+        foreach (var groups in requirements)
             result.Choices.Add(SelectGroups(groups, owner, routes));
         _sources.Add(source, result);
         return result;
@@ -1018,7 +1027,7 @@ public sealed class RequirementResolver
         foreach (var group in choice.Groups)
         foreach (var atom in group)
             if (atom.IsAdvisory)
-                candidate.Advisories.Add(atom);
+                (candidate.Advisories ??= new()).Add(atom);
     }
 
     private bool WaitsForPursuedQuest(GateAtom atom) =>
@@ -1209,15 +1218,14 @@ public sealed class RequirementResolver
 
     /// <summary>
     /// The random ways to the item, such as treasure map chests, when a likely one
-    /// ranks before the best way with a place, which still needs something. Null
-    /// while the place should lead.
+    /// ranks before the best way with a place, which still needs something or is
+    /// far above the player's level. Null while the place should lead.
     /// </summary>
     private string? RandomWaysBefore(Candidate best, QuestEntry quest, QuestStep step)
     {
         if (
             step.TargetType != "item"
             || best.RewardQuest != null
-            || best.Missing == null
             || best.Failure is { IsWay: true }
         )
             return null;
@@ -1228,20 +1236,31 @@ public sealed class RequirementResolver
         var siblings =
             best.Input == null ? ItemSourcePolicy.SourcesFor(quest, step) : best.Input.Children;
         if (
-            siblings?.Exists(source =>
+            siblings == null
+            || best.Missing == null
+                && !(way.Level > ItemSourcePolicy.Reach(siblings, _gates.Facts.PlayerLevel))
+        )
+            return null;
+        if (
+            !siblings.Exists(source =>
                 ItemSourcePolicy.IsRandomSource(source)
                 && !ItemSourcePolicy.IsUnlikely(source)
                 && _gates.IsSourceAvailable(source)
                 && ItemSourcePolicy.CompareWays(source, way) < 0
-            ) != true
+            )
         )
             return null;
         return RandomWays.Describe(
             siblings,
             (best.Input == null ? step.TargetName : best.Input.Name) ?? step.Description,
-            _gates.IsSourceAvailable
+            IsOpenAtRandom
         );
     }
+
+    /// <summary>Whether the way is open at the player's level, which decides the chest in the ground.</summary>
+    private bool IsOpenAtRandom(ItemSource source) =>
+        _gates.IsSourceAvailable(source)
+        && ItemSourcePolicy.FitsLevel(source, _gates.Facts.PlayerLevel);
 
     private bool HasAvailableRandomSource(
         List<ItemSource>? sources,

@@ -209,6 +209,45 @@ public static class NavigationResolutionPolicy
         && stepA.Order == stepB.Order
         && string.Equals(stepA.TargetKey, stepB.TargetKey, StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>Whether the plan may lead to this spawn point, which is open now.</summary>
+    internal static bool IsSelectedSpawn(
+        RequirementResolution? plan,
+        AdventureGuide.Data.SpawnPoint spawn,
+        GateConditions gates
+    )
+    {
+        if (!gates.IsSpawnAvailable(spawn))
+            return false;
+        if (plan?.AvailableSpawns != null)
+            return plan.IsAvailableSpawn(spawn);
+        return (
+                plan?.SelectedSpawn == null
+                || (plan.SelectedSpawn.Entries == null && spawn.Entries == null)
+                || ReferenceEquals(plan.SelectedSpawn, spawn)
+            )
+            && (
+                plan?.SelectedScene == null
+                || string.Equals(
+                    plan.SelectedScene,
+                    spawn.Scene,
+                    StringComparison.OrdinalIgnoreCase
+                )
+            );
+    }
+
+    /// <summary>What the plan needs right before its action, or null when nothing stands in the way.</summary>
+    internal static string? ImmediateRequirement(RequirementResolution plan, GuideData data)
+    {
+        for (int i = plan.Chain.Count - 1; i >= 0; i--)
+            if (plan.Chain[i].Atom is { IsAdvisory: false } atom)
+                return
+                    atom.Kind is GateAtomKind.KeyHeld or GateAtomKind.ItemHeld
+                    && data.GateItems.TryGetValue(atom.Ref, out var item)
+                    ? $"Needs {item.Name}"
+                    : plan.Chain[i].Label;
+        return null;
+    }
+
     public static bool CanUseZoneLine(ZoneLineEntry line, GateConditions gates) =>
         gates.CanBecomeAvailable(line.Condition);
 }

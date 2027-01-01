@@ -97,6 +97,82 @@ internal static class ItemSourcePolicy
             ? Math.Max(source.DayChance ?? 0, source.NightChance ?? 0) < 25
             : (source.ChanceMax ?? source.Chance) is < 25;
 
+    private const int ReachMargin = 5;
+
+    /// <summary>
+    /// The highest level among the ways that the player can take on now: a few
+    /// levels above their own, or above the easiest way if that is higher, since
+    /// the player has to grow for that one anyway.
+    /// </summary>
+    public static int Reach(List<ItemSource> ways, int playerLevel)
+    {
+        if (playerLevel <= 0)
+            return int.MaxValue;
+        bool chests = HasLikelyTreasure(ways);
+        int? easiest = null;
+        foreach (var way in ways)
+            if (way.Level is int level && (!IsRandomSource(way) || LeadsAtRandom(way, chests)))
+                easiest = Math.Min(easiest ?? level, level);
+        return Math.Max(playerLevel, easiest ?? 0) + ReachMargin;
+    }
+
+    /// <summary>Whether an unlikely treasure map chest counts, because those of other levels are likely.</summary>
+    private static bool HasLikelyTreasure(List<ItemSource> ways) =>
+        ways.Exists(way => way.Type == "treasure_chest" && !IsUnlikely(way));
+
+    private static bool LeadsAtRandom(ItemSource source, bool chests) =>
+        source.Type == "treasure_chest" ? chests : !IsUnlikely(source);
+
+    /// <summary>Whether the player can dig up this chest at their level. Anything else fits.</summary>
+    public static bool FitsLevel(ItemSource source, int playerLevel) =>
+        source.Type != "treasure_chest"
+        || playerLevel <= 0
+        || (source.Level ?? 0) <= playerLevel && playerLevel <= (source.LevelMax ?? int.MaxValue);
+
+    /// <summary>
+    /// The ways in the order in which the player should read them: first what
+    /// they can take on now, then random ways worth trying, then what is far
+    /// above their level, and last what rarely gives the item. Each group keeps
+    /// the guide's order. Chests that the player has outgrown never come back,
+    /// so they are left out.
+    /// </summary>
+    public static IReadOnlyList<SourceChoice> InReadingOrder(
+        IReadOnlyList<SourceChoice> choices,
+        List<ItemSource> ways,
+        int playerLevel
+    )
+    {
+        if (choices.Count < 2 || playerLevel <= 0 || choices[0].Primary.Type == "ingredient")
+            return choices;
+        int reach = Reach(ways, playerLevel);
+        bool chests = HasLikelyTreasure(ways);
+        var groups = new List<SourceChoice>[4];
+        foreach (var choice in choices)
+        {
+            var way = choice.Primary;
+            bool fits = false;
+            bool outgrown = true;
+            foreach (var member in choice.Members)
+            {
+                fits |= FitsLevel(member, playerLevel);
+                outgrown &= member.Type == "treasure_chest" && member.LevelMax < playerLevel;
+            }
+            if (outgrown)
+                continue;
+            int group =
+                !IsRandomSource(way) ? (way.Level <= reach ? 0 : 2)
+                : !LeadsAtRandom(way, chests) ? 3
+                : way.Level > reach || !fits ? 2
+                : 1;
+            (groups[group] ??= new()).Add(choice);
+        }
+        var ordered = new List<SourceChoice>(choices.Count);
+        foreach (var group in groups)
+            if (group != null)
+                ordered.AddRange(group);
+        return ordered;
+    }
+
     /// <summary>
     /// Whether the way is to buy something that only sometimes holds the item.
     /// The list shows it with its price and chance, but the guide never leads

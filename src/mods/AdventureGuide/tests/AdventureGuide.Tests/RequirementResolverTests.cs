@@ -1667,6 +1667,38 @@ public sealed class RequirementResolverTests
             Assert.Equal("item:key", result.Step.TargetKey);
     }
 
+    [Theory]
+    [InlineData(17, true)]
+    [InlineData(35, false)]
+    public void A_likely_random_way_leads_before_an_enemy_far_above_the_player(
+        int level,
+        bool isRandom
+    )
+    {
+        var data = Data([], new() { ["boss"] = [new SpawnPoint { Scene = "A" }] });
+        var boss = new ItemSource
+        {
+            Type = "drop",
+            SourceKey = "boss",
+            Level = 40,
+        };
+        var chest = new ItemSource
+        {
+            Type = "treasure_chest",
+            Name = "Treasure map chest",
+            Chance = 61,
+            Level = 10,
+        };
+        var step = ItemStep(Ranked(boss, 38), Ranked(chest, 2));
+        var facts = new GateTestFacts { PlayerLevel = level };
+        var result = Resolver(data, facts).Resolve(Quest("Original", step), step, "A");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(
+            isRandom ? "You can get Goal from treasure map chests (61%)." : null,
+            result.Message
+        );
+    }
+
     [Fact]
     public void A_way_that_needs_the_quest_itself_gives_way_to_a_longer_one()
     {

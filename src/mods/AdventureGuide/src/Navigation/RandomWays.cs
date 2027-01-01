@@ -63,6 +63,14 @@ internal static class RandomWays
         : Percent(way.Low) == Percent(way.High) ? $"{way.Name} ({Percent(way.High)})"
         : $"{way.Name} ({Percent(way.Low)} to {Percent(way.High)})";
 
+    /// <summary>
+    /// A point that stays within a line. ImGui may start a new line after a
+    /// full stop, even inside "0.1%". The font draws both alike.
+    /// </summary>
+    internal const char DecimalPoint = '\u2024';
+
     private static string Percent(double chance) =>
-        chance.ToString(chance < 1 ? "0.##" : "0", CultureInfo.InvariantCulture) + "%";
+        chance
+            .ToString(chance < 1 ? "0.##" : "0", CultureInfo.InvariantCulture)
+            .Replace('.', DecimalPoint) + "%";
 }

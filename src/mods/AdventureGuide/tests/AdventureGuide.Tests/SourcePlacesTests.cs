@@ -12,10 +12,11 @@ public sealed class SourcePlacesTests
     private const int Noon = 12;
     private const int Midnight = 0;
     private readonly GuideData _data = Data();
+    private readonly GateTestFacts _facts = new();
     private readonly SourcePlaces _places;
 
     public SourcePlacesTests() =>
-        _places = new SourcePlaces(_data, new GateConditions(_data, new GateTestFacts()), _ => 0);
+        _places = new SourcePlaces(_data, new GateConditions(_data, _facts), _ => 0);
 
     private static GuideData Data() =>
         GuideData.FromWrapper(
@@ -81,6 +82,29 @@ public sealed class SourcePlacesTests
         Assert.Equal(SourcePlaceKind.Character, place.Kind);
         Assert.Equal("character:wolf", place.CharacterKey);
         Assert.Equal(7, place.Position.x);
+    }
+
+    [Theory]
+    [InlineData(5, "character:bear")]
+    [InlineData(30, "character:wolf")]
+    public void An_enemy_far_above_the_player_gives_way_to_an_easier_one_elsewhere(
+        int playerLevel,
+        string target
+    )
+    {
+        _facts.PlayerLevel = playerLevel;
+        Select("Here", Noon, Drop("character:bear", 6), Drop("character:wolf", 30));
+        var source =
+            _places.Here.Count > 0 ? _places.Here[0].Source : _places.Elsewhere(Cost, Noon)!.Source;
+        Assert.Equal(target, source.Name);
+    }
+
+    [Fact]
+    public void An_enemy_far_above_the_player_leads_when_nothing_easier_is_open()
+    {
+        _facts.PlayerLevel = 5;
+        Select("Here", Noon, Drop("character:wolf", 30));
+        Assert.Equal("character:wolf", Assert.Single(_places.Here).Source.Name);
     }
 
     [Fact]

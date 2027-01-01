@@ -59,6 +59,11 @@ public sealed class QuestDetailPanel
     private string? _pagesOf;
     private float? _scrollTo;
 
+    private readonly QuestDependencies _dependencies;
+
+    /// <summary>The quest that the cached steps and ways belong to.</summary>
+    private QuestEntry? _quest;
+
     public QuestDetailPanel(
         GuideData data,
         QuestStateTracker state,
@@ -74,6 +79,7 @@ public sealed class QuestDetailPanel
         _history = history;
         _tracker = tracker;
         _config = config;
+        _dependencies = new QuestDependencies(data, state);
         _isCompleted = key => _data.GetByStableKey(key) is { } quest && _state.IsCompleted(quest);
     }
 
@@ -799,8 +805,22 @@ public sealed class QuestDetailPanel
         ImGui.PopStyleVar();
     }
 
-    private static IReadOnlyList<SourceChoice> PartsOf(ItemSource source) =>
-        source.Children == null ? NoWays : ItemSourcePolicy.PresentationSources(source.Children);
+    private IReadOnlyList<SourceChoice> PartsOf(ItemSource source)
+    {
+        if (source.Children == null)
+            return NoWays;
+        if (!_parts.TryGetValue(source, out var parts))
+        {
+            parts = OpenWays(
+                ItemSourcePolicy.PresentationSources(source.Children),
+                source.Children
+            );
+            _parts.Add(source, parts);
+        }
+        return parts;
+    }
+
+    private readonly Dictionary<ItemSource, IReadOnlyList<SourceChoice>> _parts = new();
 
     /// <summary>Marks a list that isn't a step's own, so that its rows have buttons.</summary>
     private static readonly ItemPage NoPage = new(new QuestStep(), "", null);
@@ -1057,6 +1077,7 @@ public sealed class QuestDetailPanel
     {
         _steps.Clear();
         _ways.Clear();
+        _parts.Clear();
         _representatives.Clear();
         _zoneLineLabels.Clear();
         _zoneRequirements.Clear();
@@ -1066,7 +1087,7 @@ public sealed class QuestDetailPanel
         _levelZoneLine = null;
         _prerequisitesMet = true;
 
-        var quest = questKey == null ? null : _data.GetByDBName(questKey);
+        var quest = _quest = questKey == null ? null : _data.GetByDBName(questKey);
         if (quest == null)
             return;
 
@@ -1330,8 +1351,10 @@ public sealed class QuestDetailPanel
         )
         {
             display.Sources = sources;
-            display.Choices = SourceChoice.ForSources(sources);
-            display.Best = BestWay(display.Choices, sources);
+            display.Choices = OpenWays(SourceChoice.ForSources(sources), sources);
+            display.Best = PlannedWay(quest, step, display.Choices)
+                ?? BestWay(display.Choices, sources);
+            display.Choices = StartingWith(display.Choices, display.Best!);
             display.MoreWays =
                 display.Choices.Count == 2
                     ? "1 more way"
@@ -1364,13 +1387,76 @@ public sealed class QuestDetailPanel
         return display;
     }
 
-    /// <summary>The first way that the arrow can lead to, or else the first that is open.</summary>
+    /// <summary>
+    /// The ways worth reading, in the order in which the player can take them
+    /// on. Ways that open only after the quest itself are left out.
+    /// </summary>
+    private IReadOnlyList<SourceChoice> OpenWays(
+        IReadOnlyList<SourceChoice> choices,
+        List<ItemSource> sources
+    ) =>
+        choices.Count == 0 || IsPart(choices[0])
+            ? choices
+            : ItemSourcePolicy.InReadingOrder(
+                _dependencies.WithoutWaiting(choices, _quest!),
+                sources,
+                _state.PlayerLevel
+            );
+
+    /// <summary>The way that [NAV] would take, or null when the plan leads to none of them directly.</summary>
+    private SourceChoice? PlannedWay(
+        QuestEntry quest,
+        QuestStep step,
+        IReadOnlyList<SourceChoice> choices
+    )
+    {
+        // Only the current step is worth planning on every change.
+        if (choices.Count < 2 || quest.Steps!.IndexOf(step) != _currentStep)
+            return null;
+        var plan = _nav.Planner.Plan(quest, step);
+        if (!plan.Requirements.CanNavigate)
+            return null;
+        foreach (var choice in choices)
+            if (
+                plan.Source != null
+                    ? choice.Contains(plan.Source)
+                        || SourceChoice.FindContaining(choice.Primary.Children, plan.Source) != null
+                    : plan.Requirements.Quest == quest && IsLikelyAtRandom(choice)
+            )
+                return choice;
+        return null;
+    }
+
+    private bool IsLikelyAtRandom(SourceChoice choice) =>
+        ItemSourcePolicy.IsRandomSource(choice.Primary)
+        && !ItemSourcePolicy.IsUnlikely(choice.Primary)
+        && IsSourceAvailable(choice.Primary);
+
+    private static IReadOnlyList<SourceChoice> StartingWith(
+        IReadOnlyList<SourceChoice> choices,
+        SourceChoice first
+    )
+    {
+        if (ReferenceEquals(choices[0], first))
+            return choices;
+        var ordered = new List<SourceChoice>(choices.Count) { first };
+        foreach (var choice in choices)
+            if (!ReferenceEquals(choice, first))
+                ordered.Add(choice);
+        return ordered;
+    }
+
+    /// <summary>The first way that the arrow can lead to or that is likely, or else the first that is open.</summary>
     private SourceChoice? BestWay(IReadOnlyList<SourceChoice> choices, List<ItemSource>? siblings)
     {
         foreach (var choice in choices)
-        foreach (var member in choice.Members)
-            if (HasNavigableSource(member, siblings))
+        {
+            if (IsLikelyAtRandom(choice))
                 return choice;
+            foreach (var member in choice.Members)
+                if (HasNavigableSource(member, siblings))
+                    return choice;
+        }
         foreach (var choice in choices)
         foreach (var member in choice.Members)
             if (IsSourceAvailable(member))
@@ -1437,7 +1523,8 @@ public sealed class QuestDetailPanel
         }
 
         way.Action = SourceListText.Name(src);
-        way.Side = SourceListText.Side(src);
+        bool isTreasure = src.Type == "treasure_chest";
+        way.Side = isTreasure ? SourceListText.TreasureOdds(choice) : SourceListText.Side(src);
         if (src.Type == "quest_reward" && src.QuestKey != null)
         {
             way.Reward = _data.GetByStableKey(src.QuestKey);
@@ -1450,7 +1537,8 @@ public sealed class QuestDetailPanel
             // The reward's quest has its own page with everything it needs.
             way.Parts = NoWays;
         }
-        if (SourceListText.Place(src) is string where)
+        // The map names one of many zones, which are behind the arrow.
+        if (!isTreasure && SourceListText.Place(src) is string where)
             way.Facts.Add(where);
         if (src.Type == "fishing" && SourceListText.OptionOdds(src) is string odds)
             way.Facts.Add(odds);
@@ -1473,7 +1561,7 @@ public sealed class QuestDetailPanel
                 string line = SourceListText.Place(spot) ?? SourceListText.Name(spot);
                 if (spot.X is float x && spot.Y is float y && spot.Z is float z)
                     line += $" ({x:0}, {y:0}, {z:0})";
-                if (SourceListText.Side(spot) is string side && side != way.Side)
+                if (!isTreasure && SourceListText.Side(spot) is string side && side != way.Side)
                     line += $", {side}";
                 way.PlaceLines.Add(line);
             }

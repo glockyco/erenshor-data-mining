@@ -69,7 +69,14 @@ internal static class NavigationDisplay
         QuestEntry? clicked = null;
         if (guidance.NeededQuest != null)
         {
-            if (Controls.LinkText(NeededFirst, guidance.NeededQuest.DisplayName, "", Theme.Warning))
+            if (
+                Controls.LinkText(
+                    Guidance.NeededFirstLabel,
+                    guidance.NeededQuest.DisplayName,
+                    "",
+                    Theme.Warning
+                )
+            )
                 clicked = guidance.NeededQuest;
         }
         else if (guidance.NeededFirst != null)
@@ -102,129 +109,34 @@ internal static class NavigationDisplay
             Controls.Text(preparation, Theme.TextPrimary);
     }
 
-    private const string NeededFirst = "Needed first: ";
     private static Guidance _guidance = new();
+    private static (
+        ItemSource? Source,
+        RequirementResolution? Requirements,
+        string? Origin
+    ) _explained;
 
-    /// <summary>The lines about one target, formatted once and not on every frame.</summary>
-    private sealed class Guidance
-    {
-        public ItemSource? Source;
-        public RequirementResolution? Requirements;
-        public string? Origin;
-
-        /// <summary>Changes with the player's standing, while the source stays the same.</summary>
-        public bool IsPeaceful;
-        public string? Action;
-        public string? NeededFirst;
-        public QuestEntry? NeededQuest;
-        public string? Zone;
-        public string? Place;
-
-        /// <summary>Whether the action says more than the step's own text.</summary>
-        public bool ShowsAction;
-        public bool IsStepItem;
-        private string? _count;
-        private string _withCount = "";
-
-        /// <summary>Progress belongs to the action only if it gives the step's own item.</summary>
-        public string WithCount(string? count)
-        {
-            if (!IsStepItem || count == null)
-                return Action!;
-            if (_count != count)
-            {
-                _count = count;
-                _withCount = $"{Action} {count}";
-            }
-            return _withCount;
-        }
-    }
-
+    /// <summary>The words about the current target, formatted once and not on every frame.</summary>
     private static Guidance Explain(NavigationController nav)
     {
-        var requirements = nav.Requirements;
         var source = nav.SelectedItemSource;
-        string? origin = nav.OriginQuest?.DBName;
-        bool isPeaceful = source is { IsPeaceful: true };
+        var origin = nav.OriginQuest;
         if (
-            ReferenceEquals(_guidance.Source, source)
-            && ReferenceEquals(_guidance.Requirements, requirements)
-            && _guidance.Origin == origin
-            && _guidance.IsPeaceful == isPeaceful
+            ReferenceEquals(_explained.Source, source)
+            && ReferenceEquals(_explained.Requirements, nav.Requirements)
+            && _explained.Origin == origin?.DBName
+            // Changes with the player's standing, while the source stays the same.
+            && _guidance.IsPeaceful == source is { IsPeaceful: true }
         )
             return _guidance;
-
-        var guidance = new Guidance
-        {
-            Source = source,
-            Requirements = requirements,
-            Origin = origin,
-            IsPeaceful = isPeaceful,
-        };
-        _guidance = guidance;
-        if (requirements == null)
-            return guidance;
-
-        string? blocker = nav.ImmediateRequirement;
-        if (source != null)
-        {
-            string? part = PartFrom(
-                ItemSourcePolicy.SourcesFor(requirements.Quest, requirements.Step),
-                source
-            );
-            string item = part ?? requirements.Step.TargetName ?? requirements.Step.Description;
-            guidance.Action = SourceListText.Goal(source, item);
-            guidance.Zone = source.Zone ?? source.Scene;
-            guidance.Place = SourceListText.Place(source);
-            guidance.IsStepItem =
-                part == null && requirements.Step.TargetKey == nav.OriginStep?.TargetKey;
-        }
-        guidance.ShowsAction = source != null || blocker != null;
-        if (blocker == null || blocker == nav.NextActionLabel)
-            return guidance;
-        // The quest that opens the way is easier to follow than what blocks it.
-        if (requirements.Quest.DBName != origin && requirements.Quest.HasSteps)
-        {
-            guidance.NeededQuest = requirements.Quest;
-            guidance.NeededFirst = NeededFirst + requirements.Quest.DisplayName;
-        }
-        else
-        {
-            guidance.NeededFirst = AsNeededFirst(blocker);
-            // The line below already names the item, so the action needn't.
-            if (source != null && blocker == $"Needs {requirements.Step.TargetName}")
-                guidance.Action = SourceListText.Name(source);
-        }
-        return guidance;
-    }
-
-    /// <summary>Say every blocker in the same words: "Needed first: Reliquary Key".</summary>
-    internal static string AsNeededFirst(string blocker)
-    {
-        foreach (string start in new[] { "Needs ", "Requires " })
-            if (blocker.StartsWith(start, StringComparison.Ordinal))
-                return NeededFirst + blocker.Substring(start.Length);
-        return blocker;
-    }
-
-    /// <summary>The ingredient that the source gives, or null if it gives the step's item itself.</summary>
-    private static string? PartFrom(
-        List<ItemSource>? sources,
-        ItemSource selected,
-        string? part = null
-    )
-    {
-        if (sources == null)
-            return null;
-        foreach (var source in sources)
-        {
-            if (ReferenceEquals(source, selected))
-                return part;
-            string? inside = source.Type == "ingredient" ? source.Name : part;
-            if (PartFrom(source.Children, selected, inside) is string found)
-                return found;
-        }
-        return null;
+        _explained = (source, nav.Requirements, origin?.DBName);
+        return _guidance = nav.Explain(
+            nav.Requirements,
+            source,
+            origin,
+            nav.OriginStep,
+            nav.NextActionLabel
+        );
     }
 
     private static void DrawEncounterChoices(NavigationController nav, string currentScene)

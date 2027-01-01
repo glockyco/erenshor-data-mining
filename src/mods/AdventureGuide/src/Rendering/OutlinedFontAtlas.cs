@@ -75,6 +75,7 @@ internal static unsafe class OutlinedFontAtlas
             atlas.Build();
             // The game's font has no middle dot, and Roboto's is too thin to see.
             body.AddRemapChar(MiddleDot, Bullet);
+            body.AddRemapChar(Navigation.RandomWays.DecimalPoint, '.');
 
             atlas.GetTexDataAsRGBA32(out byte* pixels, out width, out height, out int _);
             if (pixels == null || width <= 0 || height <= 0)

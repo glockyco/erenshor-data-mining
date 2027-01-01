@@ -1,7 +1,5 @@
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
-using AdventureGuide.State;
-using UnityEngine;
 
 namespace AdventureGuide.UI;
 
@@ -18,15 +16,14 @@ internal static class TrackerSorter
     public static void ComputeDistances(
         IReadOnlyList<string> quests,
         GuideData data,
-        QuestStateTracker state,
+        string currentScene,
+        Func<QuestEntry, StepDistance> locate,
         NavigationTarget? navigationTarget,
         float navigationDistance,
-        Vector3 playerPos,
         Dictionary<string, StepDistance> output
     )
     {
         output.Clear();
-        string currentScene = state.CurrentZone;
 
         for (int i = 0; i < quests.Count; i++)
         {
@@ -67,11 +64,7 @@ internal static class TrackerSorter
                 continue;
             }
 
-            var active = StepProgress.GetActiveStep(quest, state, data);
-            output[questKey] =
-                active.Step == null
-                    ? StepDistance.Unknown
-                    : StepLocator.Locate(active.Quest, active.Step, state, data, playerPos);
+            output[questKey] = locate(quest);
         }
     }
 

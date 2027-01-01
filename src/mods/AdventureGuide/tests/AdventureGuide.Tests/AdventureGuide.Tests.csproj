@@ -86,6 +86,7 @@
         <Compile Include="../../src/State/TreasureHunt.cs" Link="State/TreasureHunt.cs" />
         <Compile Include="../../src/State/NavigationHistory.cs" Link="State/NavigationHistory.cs" />
         <Compile Include="../../src/State/QuestStarts.cs" Link="State/QuestStarts.cs" />
+        <Compile Include="../../src/State/QuestDependencies.cs" Link="State/QuestDependencies.cs" />
         <Compile
             Include="../../src/State/PrerequisitePolicy.cs"
             Link="State/PrerequisitePolicy.cs"
@@ -152,6 +153,7 @@
             Link="Navigation/CorpsePriorityPolicy.cs"
         />
         <Compile Include="../../src/Navigation/SourcePlaces.cs" Link="Navigation/SourcePlaces.cs" />
+        <Compile Include="../../src/Navigation/StepPlanner.cs" Link="Navigation/StepPlanner.cs" />
         <Compile Include="../../src/Navigation/ZoneLineText.cs" Link="Navigation/ZoneLineText.cs" />
         <Compile Include="../../src/Navigation/ZoneGraph.cs" Link="Navigation/ZoneGraph.cs" />
         <Compile
@@ -222,7 +224,7 @@
         <Compile Include="../../src/UI/TypingFlagSync.cs" Link="UI/TypingFlagSync.cs" />
         <Compile Include="../../src/UI/StepCountPolicy.cs" Link="UI/StepCountPolicy.cs" />
         <Compile Include="../../src/UI/StepDistance.cs" Link="UI/StepDistance.cs" />
-        <Compile Include="../../src/UI/StepLocator.cs" Link="UI/StepLocator.cs" />
+        <Compile Include="../../src/UI/Guidance.cs" Link="UI/Guidance.cs" />
         <Compile Include="../../src/UI/StepText.cs" Link="UI/StepText.cs" />
         <Compile Include="../../src/UI/SourceListText.cs" Link="UI/SourceListText.cs" />
         <Compile Include="../../src/UI/LayoutResetState.cs" Link="UI/LayoutResetState.cs" />

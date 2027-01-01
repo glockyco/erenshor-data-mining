@@ -43,7 +43,6 @@ public sealed class TrackerWindow
     private readonly TrackerState _tracker;
     private readonly GuideWindow _guide;
     private readonly GuideConfig _config;
-    private readonly Func<string, bool> _isCompleted;
     private bool _visible = true;
     private LayoutResetState _layoutReset;
     private DefaultWindowSize _defaultSize = new(340f, 260f);
@@ -65,6 +64,8 @@ public sealed class TrackerWindow
 
     // Sorted working copy — includes both tracked and fading-out entries
     private readonly List<string> _sorted = new();
+    private readonly Dictionary<QuestEntry, StepPlan> _plans = new();
+    private readonly Func<QuestEntry, StepDistance> _locate;
     private readonly Dictionary<string, StepDistance> _distances = new(
         System.StringComparer.OrdinalIgnoreCase
     );
@@ -140,7 +141,14 @@ public sealed class TrackerWindow
         _tracker = tracker;
         _guide = guide;
         _config = config;
-        _isCompleted = key => _data.GetByStableKey(key) is { } quest && _state.IsCompleted(quest);
+        _locate = quest =>
+        {
+            if (StepProgress.GetCurrentStep(quest, _state, _data) is not { } step)
+                return StepDistance.Unknown;
+            var plan = _nav.Planner.PlanInRound(quest, step);
+            _plans[quest] = plan;
+            return plan.Where;
+        };
 
         // Subscribe to TrackerState events for animation triggers
         _tracker.Tracked += OnQuestTracked;
@@ -554,8 +562,8 @@ public sealed class TrackerWindow
         else
         {
             Controls.Text(row.StepLine, row.IsWarning ? Theme.Warning : Theme.TextPrimary);
-            if (row.PrerequisiteLabel != null)
-                DrawPrerequisite(row);
+            if (row.NeededFirst != null)
+                DrawNeededFirst(row);
         }
         // The player follows this quest, so what helps with the step stays in view.
         if (_nav.OriginQuest?.DBName == quest.DBName)
@@ -709,17 +717,24 @@ public sealed class TrackerWindow
         Controls.EndTooltip();
     }
 
-    // ── Prerequisites ────────────────────────────────────────────────
+    // ── Needed first ─────────────────────────────────────────────────
 
-    private void DrawPrerequisite(TrackerRow row)
+    private void DrawNeededFirst(TrackerRow row)
     {
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
-        if (ImGui.Selectable(row.PrerequisiteLabel) && row.PrerequisiteQuest != null)
+        if (row.NeededQuest == null)
+            Controls.Text(row.NeededFirst!, Theme.Warning);
+        else if (
+            Controls.LinkText(
+                Guidance.NeededFirstLabel,
+                row.NeededQuest.DisplayName,
+                "",
+                Theme.Warning
+            )
+        )
         {
-            _state.SelectQuest(row.PrerequisiteQuest);
+            _state.SelectQuest(row.NeededQuest);
             _guide.Show();
         }
-        ImGui.PopStyleColor();
     }
 
     // ── Row cache ────────────────────────────────────────────────────
@@ -749,16 +764,6 @@ public sealed class TrackerWindow
         }
         row.ContextId = "##ctx" + quest.DBName;
         FillStep(row, quest, active, travelScene);
-
-        if (quest.Prerequisites != null)
-        {
-            if (PrerequisitePolicy.Blocking(quest.Prerequisites, _isCompleted) is { } blocking)
-            {
-                row.PrerequisiteLabel =
-                    $"{NavigationDisplay.AsNeededFirst(blocking.Label)}##prereq{blocking.QuestKey}";
-                row.PrerequisiteQuest = _data.GetByStableKey(blocking.QuestKey);
-            }
-        }
         return row;
     }
 
@@ -787,7 +792,35 @@ public sealed class TrackerWindow
         row.Details.AddRange(StepText.Notes(active.Quest, step, _state));
         // Travel steps already say where to go.
         row.Travels = travelScene != null && step.Action != "travel";
-        row.StepLine = row.Travels ? $"Travel to {_data.GetZoneDisplayName(travelScene!)}." : line;
+        row.StepLine = line;
+        // The followed quest shows what the arrow really does.
+        if (_nav.OriginQuest?.DBName != quest.DBName && _plans.TryGetValue(quest, out var plan))
+            FillPlan(row, quest, active.Raw!, plan);
+    }
+
+    /// <summary>What a quest needs now that the player tracks without following it.</summary>
+    private void FillPlan(TrackerRow row, QuestEntry quest, QuestStep step, StepPlan plan)
+    {
+        var guidance = _nav.Explain(plan.Requirements, plan.Source, quest, step, plan.NextAction);
+        row.NeededFirst = guidance.NeededFirst;
+        row.NeededQuest = guidance.NeededQuest;
+        if (guidance.Action != null)
+            row.StepLine = guidance.WithCount(row.Count);
+        else if (!ReferenceEquals(plan.Requirements.Step, row.DisplayStep))
+            row.StepLine = plan.NextAction ?? row.StepLine;
+        if (row.StepLine != row.Details[0])
+            row.Details.Add(row.StepLine);
+        if (guidance.IsPeaceful)
+            row.Details.Add(SourceListText.NotHostile);
+        if (plan.Requirements.Message is string message)
+            row.Details.Add(message);
+        // Travel steps already say where to go.
+        if (
+            !plan.Where.InCurrentZone
+            && plan.Where.Scene is string scene
+            && plan.Requirements.Step.Action != "travel"
+        )
+            row.StepLine = $"Travel to {_data.GetZoneDisplayName(scene)}.";
     }
 
     // ── Animation management ─────────────────────────────────────────
@@ -847,7 +880,10 @@ public sealed class TrackerWindow
 
         // Distances are displayed in all sort modes, so refresh
         // periodically to keep them current as the player moves.
-        bool distancesStale = UnityEngine.Time.realtimeSinceStartup - _lastProximitySort > 2f;
+        // After a change, one quest at a time catches up with its new plan.
+        bool distancesStale =
+            UnityEngine.Time.realtimeSinceStartup - _lastProximitySort
+            > (_nav.Planner.IsBehind ? 0.1f : 2f);
 
         if (trackerDirty || stateDirty || sortModeChanged || distancesStale || navigationChanged)
         {
@@ -880,14 +916,15 @@ public sealed class TrackerWindow
         // DrawQuestNameAndLevel to display distance for same-zone quests.
         if (GameData.PlayerControl != null)
         {
-            var playerPos = GameData.PlayerControl.transform.position;
+            _plans.Clear();
+            _nav.Planner.BeginRound();
             TrackerSorter.ComputeDistances(
                 _sorted,
                 _data,
-                _state,
+                _state.CurrentZone,
+                _locate,
                 _nav.Target,
                 _nav.Distance,
-                playerPos,
                 _distances
             );
         }
@@ -978,7 +1015,7 @@ public sealed class TrackerWindow
 
         /// <summary>The step and everything that helps with it, for the tooltip.</summary>
         public readonly List<string> Details = new();
-        public string? PrerequisiteLabel;
-        public QuestEntry? PrerequisiteQuest;
+        public string? NeededFirst;
+        public QuestEntry? NeededQuest;
     }
 }

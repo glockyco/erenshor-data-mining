@@ -1,0 +1,211 @@
+using AdventureGuide.Config;
+using AdventureGuide.Data;
+using AdventureGuide.Navigation;
+using AdventureGuide.State;
+using AdventureGuide.UI;
+
+namespace AdventureGuide.Tests;
+
+/// <summary>
+/// The plan that navigation, the tracker and the quest page share. The tracker
+/// once chose places by rules of its own and sent the player elsewhere than [NAV].
+/// </summary>
+[Collection("Game state")]
+public sealed class StepPlannerTests
+{
+    private static readonly GuideData Guide = GuideData.Load(NullModLogger.Instance);
+    private static readonly Dictionary<ItemSource, string> Rewards = QuestWalk.RewardItems(Guide);
+    private readonly GameSnapshot _game = new();
+
+    private static (StepPlan Plan, Guidance Words) PlanFor(string dbName, int level)
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        walk.Game.PlayerLevel = level;
+        var quest = Guide.GetByDBName(dbName)!;
+        var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
+        var plan = walk.Planner().Plan(quest, step);
+        return (
+            plan,
+            Guidance.For(plan.Requirements, plan.Source, quest, step, plan.NextAction, Guide)
+        );
+    }
+
+    [Theory]
+    [InlineData(5, 17)]
+    [InlineData(17, 25)]
+    [InlineData(30, 61)]
+    [InlineData(35, 61)]
+    public void Planar_shards_come_from_random_ways_and_send_nobody_to_a_locked_plane(
+        int level,
+        int chance
+    )
+    {
+        var (plan, words) = PlanFor("ShardsToStones1", level);
+        Assert.Null(plan.Where.Scene);
+        Assert.Null(plan.Source);
+        Assert.Null(words.Action);
+        Assert.StartsWith(
+            $"You can get Planar Stone Shards from treasure map chests ({chance}%)",
+            plan.Requirements.Message
+        );
+    }
+
+    [Fact]
+    public void A_locked_quest_names_what_is_needed_first_and_where()
+    {
+        var (plan, words) = PlanFor("VithTokenMOB2", 35);
+        Assert.Equal("Azure", plan.Where.Scene);
+        Assert.Equal("Needed first: Reliquary Key", words.NeededFirst);
+    }
+
+    [Fact]
+    public void The_plan_stands_where_the_guide_leads_from_every_zone()
+    {
+        int compared = 0;
+        var problems = new List<string>();
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        foreach (string scene in new[] { "Azure", "Stowaway", "Braxonian" })
+        foreach (var quest in Guide.All)
+        {
+            if (!quest.HasSteps || quest.CannotComplete)
+                continue;
+            if (walk.PlaceFrom(scene, quest) is not { } place)
+                continue;
+            compared++;
+            var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
+            string? named = planner.Plan(quest, step).Where.Scene;
+            if (!string.Equals(place, named, StringComparison.OrdinalIgnoreCase))
+                problems.Add($"{scene} {quest.DBName}: {named} instead of {place}");
+        }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.True(compared > 400);
+    }
+
+    private StepDistance Locate(string zone, QuestStep step)
+    {
+        var quest = new QuestEntry
+        {
+            StableKey = "quest:cub",
+            DBName = "CUB",
+            DisplayName = "Cub",
+            Steps = [step],
+        };
+        var data = GuideData.FromWrapper(
+            new GuideWrapper
+            {
+                Version = GuideData.SchemaVersion,
+                Encounters = TestData.EmptyEncounters(),
+                Quests = [quest],
+                ZoneLookup = new()
+                {
+                    ["Hidden"] = new ZoneInfo { StableKey = "zone:hidden" },
+                    ["Stowaway"] = new ZoneInfo { StableKey = "zone:stowaway" },
+                    ["Brake"] = new ZoneInfo { StableKey = "zone:brake" },
+                },
+                ZoneLines = [Line("Hidden", "zone:stowaway"), Line("Stowaway", "zone:brake")],
+                CharacterSpawns = new()
+                {
+                    ["character:cub"] =
+                    [
+                        new SpawnPoint { Scene = "Brake" },
+                        new SpawnPoint { Scene = "Stowaway", X = 30 },
+                        new SpawnPoint { Scene = "Stowaway", X = 10 },
+                    ],
+                },
+            }
+        );
+        var walk = new QuestWalk(data, [], _game);
+        walk.State.OnSceneChanged(zone);
+        return walk.Planner().Plan(quest, step).Where;
+    }
+
+    private static ZoneLineEntry Line(string scene, string destination) =>
+        new()
+        {
+            StableKey = $"line:{scene}:{destination}",
+            Scene = scene,
+            DestinationZoneKey = destination,
+        };
+
+    [Fact]
+    public void A_character_and_a_source_are_placed_by_the_same_rule()
+    {
+        var talk = new QuestStep
+        {
+            Order = 1,
+            Action = "talk",
+            Description = "Find the cub.",
+            TargetType = "character",
+            TargetKey = "character:cub",
+        };
+        var collect = new QuestStep
+        {
+            Order = 1,
+            Action = "collect",
+            Description = "Find the cub.",
+            TargetType = "item",
+            TargetKey = "item:pelt",
+            Quantity = 1,
+            Sources = [new ItemSource { Type = "drop", SourceKey = "character:cub" }],
+        };
+        foreach (var step in new[] { talk, collect })
+        {
+            var here = Locate("Stowaway", step);
+            Assert.True(here.InCurrentZone);
+            Assert.Equal(10, here.Meters);
+
+            var away = Locate("Hidden", step);
+            Assert.False(away.InCurrentZone);
+            Assert.False(away.HasDistance);
+            Assert.Equal("Stowaway", away.Scene);
+        }
+    }
+
+    [Fact]
+    public void A_note_in_the_bags_needs_no_journey()
+    {
+        var read = new QuestStep
+        {
+            Order = 1,
+            Action = "read",
+            Description = "Find the cub.",
+            TargetType = "item",
+            TargetKey = "item:note",
+            Sources = [new ItemSource { Type = "drop", SourceKey = "character:cub" }],
+        };
+        Assert.Equal("Stowaway", Locate("Hidden", read).Scene);
+        _game.Inventory["item:note"] = 1;
+        Assert.Null(Locate("Hidden", read).Scene);
+    }
+
+    [Fact]
+    public void A_round_resolves_one_changed_plan_and_catches_up_later()
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        var quests = new[] { "WoflMeat", "VithTokenMOB2", "ANGLERRING" }
+            .Select(name => Guide.GetByDBName(name)!)
+            .ToList();
+        int Rounds()
+        {
+            for (int round = 1; ; round++)
+            {
+                planner.BeginRound();
+                foreach (var quest in quests)
+                    planner.PlanInRound(
+                        quest,
+                        StepProgress.GetCurrentStep(quest, walk.State, Guide)!
+                    );
+                if (!planner.IsBehind)
+                    return round;
+            }
+        }
+        // Nothing can stand in for a plan that was never made.
+        Assert.Equal(1, Rounds());
+        walk.Game.Inventory["item:unrelated"] = 1;
+        walk.State.OnInventoryChanged();
+        Assert.Equal(3, Rounds());
+        Assert.Equal(1, Rounds());
+    }
+}

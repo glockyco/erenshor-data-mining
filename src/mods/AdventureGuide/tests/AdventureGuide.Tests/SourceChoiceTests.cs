@@ -55,6 +55,49 @@ public sealed class SourceChoiceTests
         };
     }
 
+    private static ItemSource Way(
+        string name,
+        int? level,
+        double chance,
+        string type = "drop",
+        int? levelMax = null
+    ) =>
+        new()
+        {
+            Type = type,
+            Name = name,
+            Level = level,
+            LevelMax = levelMax,
+            Chance = chance,
+        };
+
+    [Theory]
+    [InlineData(17, "near,chest 10,far,farther,anyone")]
+    [InlineData(45, "near,far,farther,anyone")]
+    [InlineData(0, "chest 1,chest 10,near,far,farther,anyone")]
+    public void Ways_far_above_the_player_follow_those_within_reach(int level, string expected)
+    {
+        List<ItemSource> ways =
+        [
+            Way("chest 1", 1, 17, "treasure_chest", 9),
+            Way("chest 10", 10, 25, "treasure_chest", 19),
+            Way("near", 20, 6),
+            Way("far", 40, 81),
+            Way("farther", 42, 77),
+            Way("anyone", 16, 0.1, "world_drop"),
+        ];
+        var ordered = ItemSourcePolicy.InReadingOrder(SourceChoice.ForSources(ways), ways, level);
+        Assert.Equal(expected, string.Join(",", ordered.Select(way => way.Primary.Name)));
+    }
+
+    [Fact]
+    public void Ways_stay_in_order_when_all_are_far_above_the_player()
+    {
+        List<ItemSource> ways = [Way("first", 30, 5), Way("second", 34, 90)];
+        var choices = SourceChoice.ForSources(ways);
+        Assert.Equal(choices, ItemSourcePolicy.InReadingOrder(choices, ways, 1));
+    }
+
     private static SourceCondition Atom(string slot = "L2") =>
         new()
         {

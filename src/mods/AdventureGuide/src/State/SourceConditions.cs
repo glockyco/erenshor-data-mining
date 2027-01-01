@@ -18,7 +18,11 @@ public sealed partial class GateConditions
 
     public IReadOnlyList<List<List<GateAtom>>> SourceRequirements(ItemSource source)
     {
-        if (source.CanonicalFact == null)
+        if (
+            source.CanonicalFact == null
+            || source.CanonicalFact.AvailabilityGates.Length == 0
+                && source.CanonicalLocation is not { AvailabilityGates.Length: > 0 }
+        )
             return Array.Empty<List<List<GateAtom>>>();
         var result = new List<List<List<GateAtom>>>();
         Add(source.CanonicalFact.AvailabilityGates);

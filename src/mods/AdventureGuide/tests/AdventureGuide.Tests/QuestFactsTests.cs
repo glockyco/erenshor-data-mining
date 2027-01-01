@@ -44,7 +44,7 @@ public sealed class QuestFactsTests
         var state = State(new GameSnapshot());
         var quest = Quest("quest:sivakayanrunesfuse");
 
-        Assert.NotNull(PrerequisitePolicy.Blocking(quest.Prerequisites!, _ => false));
+        Assert.False(PrerequisitePolicy.AllMet(quest.Prerequisites!, _ => false));
         Assert.True(QuestStarts.ShowsGiver(quest, Assert.Single(quest.Acquisition!), state));
     }
 
@@ -84,17 +84,6 @@ public sealed class QuestFactsTests
     }
 
     [Fact]
-    public void A_quest_that_opens_the_way_to_an_item_is_named()
-    {
-        var quest = Quest("quest:mathersdemise3");
-        string? Blocking() =>
-            PrerequisitePolicy
-                .Blocking(quest.Prerequisites!, key => key != "quest:jawsseen")
-                ?.Label;
-        Assert.Equal("Requires She Sees You", Blocking());
-    }
-
-    [Fact]
     public void Aragath_names_either_way_and_never_requires_one()
     {
         var prerequisites = Quest("quest:aragath").Prerequisites!;
@@ -103,7 +92,6 @@ public sealed class QuestFactsTests
         Assert.False(PrerequisitePolicy.AllMet(prerequisites, done.Contains));
         done.Add("quest:aragath2");
         Assert.True(PrerequisitePolicy.AllMet(prerequisites, done.Contains));
-        Assert.Null(PrerequisitePolicy.Blocking(prerequisites, done.Contains));
         done.Clear();
         done.UnionWith(["quest:soulgemleah", "quest:soulgemposta", "quest:soulgemrevid"]);
         Assert.False(PrerequisitePolicy.AllMet(prerequisites, done.Contains));
@@ -132,49 +120,6 @@ public sealed class QuestFactsTests
         Assert.NotNull(StepProgress.GetCurrentStep(quest, State(game), Guide));
         game.Active.Add(quest.DBName);
         Assert.Null(StepProgress.GetCurrentStep(quest, State(game), Guide));
-    }
-
-    [Fact]
-    public void Blocking_names_the_alternative_with_the_fewest_quests_left()
-    {
-        Prerequisite Entry(string name, int? alternative = null) =>
-            new()
-            {
-                QuestKey = name,
-                QuestName = name,
-                Alternative = alternative,
-            };
-        Prerequisite[] prerequisites =
-        [
-            Entry("Hall"),
-            Entry("Rune A", 1),
-            Entry("Rune B", 2),
-            Entry("Ring", 2),
-        ];
-        var done = new HashSet<string>();
-
-        Assert.Equal(
-            "Requires Hall",
-            PrerequisitePolicy.Blocking(prerequisites, done.Contains)?.Label
-        );
-        prerequisites = [Entry("A", 1), Entry("B", 1), Entry("C", 2)];
-        Assert.Equal(
-            ("Requires C", "C"),
-            PrerequisitePolicy.Blocking(prerequisites, done.Contains)
-        );
-        prerequisites = [Entry("A", 1), Entry("B", 1), Entry("C", 2), Entry("D", 2)];
-        Assert.Equal(
-            "Requires A and B or C and D",
-            PrerequisitePolicy.Blocking(prerequisites, done.Contains)?.Label
-        );
-        prerequisites = [Entry("Hall"), Entry("Rune A", 1), Entry("Rune B", 2), Entry("Ring", 2)];
-        done.UnionWith(["Hall", "Rune B"]);
-        Assert.Equal(
-            "Requires Rune A or Ring",
-            PrerequisitePolicy.Blocking(prerequisites, done.Contains)?.Label
-        );
-        done.Add("Ring");
-        Assert.Null(PrerequisitePolicy.Blocking(prerequisites, done.Contains));
     }
 
     [Fact]

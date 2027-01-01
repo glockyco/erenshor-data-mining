@@ -23,6 +23,7 @@ public sealed class NavigationController
     private readonly LootScanner _lootScanner;
     private readonly ZoneGraph _zoneGraph;
     private readonly RequirementResolver _requirements;
+    private readonly StepPlanner _planner;
     private readonly int[] _offeringLiveIds;
 
     private bool IsOfferingCharacterLive(string key) =>
@@ -43,19 +44,10 @@ public sealed class NavigationController
         private set
         {
             _requirementResult = value;
-            ImmediateRequirement = null;
-            if (value == null)
-                return;
-            for (int i = value.Chain.Count - 1; i >= 0; i--)
-                if (value.Chain[i].Atom is { IsAdvisory: false } atom)
-                {
-                    ImmediateRequirement =
-                        atom.Kind is GateAtomKind.KeyHeld or GateAtomKind.ItemHeld
-                        && _data.GateItems.TryGetValue(atom.Ref, out var item)
-                            ? $"Needs {item.Name}"
-                            : value.Chain[i].Label;
-                    break;
-                }
+            ImmediateRequirement =
+                value == null
+                    ? null
+                    : NavigationResolutionPolicy.ImmediateRequirement(value, _data);
         }
     }
     public string? ImmediateRequirement { get; private set; }
@@ -284,8 +276,22 @@ public sealed class NavigationController
             CurrentRequirementStep,
             IsOfferingCharacterLive
         );
+        _planner = new StepPlanner(data, state, _requirements, _zoneGraph, NearestPlace, () =>
+            GetPlayerPosition() ?? Vector3.zero
+        );
         _offeringLiveIds = new int[data.ActivationCharacters.Count];
     }
+
+    /// <summary>What [NAV] would do for a step that the player doesn't follow.</summary>
+    internal StepPlanner Planner => _planner;
+
+    internal UI.Guidance Explain(
+        RequirementResolution? requirements,
+        ItemSource? source,
+        QuestEntry? origin,
+        QuestStep? originStep,
+        string? nextAction
+    ) => UI.Guidance.For(requirements, source, origin, originStep, nextAction, _data);
 
     /// <summary>
     /// Start a new navigation session from a quest step. Records the
@@ -557,22 +563,15 @@ public sealed class NavigationController
         _lastResolvedScene = currentScene;
         try
         {
-            // A manual source must be resolved before automatic quest-reward unwrapping.
-            var (activeStep, activeQuest) = _sourceSelection.IsFor(quest, step)
-                ? (step, quest)
-                : StepProgress.ResolveActiveStep(step, quest, _state, _data);
-            var result = _sourceSelection.Resolve(
-                _requirements,
-                activeQuest ?? quest,
-                activeStep ?? step,
+            var result = _planner.Resolve(
+                quest,
+                step,
                 currentScene,
-                pinnedLine
+                _sourceSelection,
+                pinnedLine,
+                out var activeStep,
+                out var activeQuest
             );
-            if (activeStep != null && !ReferenceEquals(activeStep, step) && result.Chain.Count > 0)
-                result = NavigationResolutionPolicy.StartingWith(
-                    result,
-                    step.TargetName ?? step.Description
-                );
             if (_navigationOverride is { } navigationOverride)
                 result = NavigationResolutionPolicy.PreserveAdvisories(
                     result,
@@ -593,9 +592,7 @@ public sealed class NavigationController
                     Requirements,
                     result,
                     sameOrigin,
-                    ContainsItemUse(
-                        ItemSourcePolicy.SourcesFor(activeQuest ?? quest, activeStep ?? step)
-                    )
+                    ContainsItemUse(ItemSourcePolicy.SourcesFor(activeQuest, activeStep))
                 )
             )
             {
@@ -619,8 +616,8 @@ public sealed class NavigationController
                 NavigationResolutionPolicy.SameStep(
                     result.Quest,
                     result.Step,
-                    activeQuest ?? quest,
-                    activeStep ?? step
+                    activeQuest,
+                    activeStep
                 )
             )
                 _pinnedZoneLine = pinnedLine;
@@ -1336,16 +1333,12 @@ public sealed class NavigationController
     }
 
     /// <summary>
-    /// Point at the nearest place in this zone, or at the place in another
-    /// zone that <see cref="SourcePlaces.Elsewhere"/> picks. A living enemy
-    /// beats one that has yet to respawn, and a mined ore node waits likewise.
+    /// The nearest of the competing places in this zone, or null without one. A
+    /// living enemy beats one that has yet to respawn, and a mined ore node
+    /// waits likewise.
     /// </summary>
-    private bool LeadToPlace(string currentScene)
+    private (SourcePlace Place, Vector3 Position)? NearestPlace(SourcePlaces places)
     {
-        var step = _resolvedStep;
-        var quest = Requirements?.Quest;
-        if (step == null || quest == null)
-            return false;
         var playerPos = GetPlayerPosition() ?? Vector3.zero;
         SourcePlace? best = null;
         var bestPosition = Vector3.zero;
@@ -1354,7 +1347,7 @@ public sealed class NavigationController
         float bestWait = float.MaxValue;
         string? npcKey = null;
         NPC? npc = null;
-        var here = _places.Here;
+        var here = places.Here;
         for (int i = 0; i < here.Count; i++)
         {
             var place = here[i];
@@ -1400,14 +1393,32 @@ public sealed class NavigationController
             bestWait = wait;
         }
         if (best == null)
-        {
-            best = _places.Elsewhere(_routeCost, _state.Gates.Facts.Hour);
-            if (best == null)
-                return false;
-            bestPosition = best.Position;
-        }
-        else if (bestAbsent && best.CharacterKey != null)
+            return null;
+        if (bestAbsent && best.CharacterKey != null)
             bestPosition = FindShortestRespawnPosition(best.CharacterKey) ?? bestPosition;
+        return (best, bestPosition);
+    }
+
+    /// <summary>
+    /// Point at the nearest place in this zone, or at the place in another
+    /// zone that <see cref="SourcePlaces.Elsewhere"/> picks.
+    /// </summary>
+    private bool LeadToPlace(string currentScene)
+    {
+        var step = _resolvedStep;
+        var quest = Requirements?.Quest;
+        if (step == null || quest == null)
+            return false;
+        SourcePlace best;
+        Vector3 bestPosition;
+        if (NearestPlace(_places) is var (place, position))
+            (best, bestPosition) = (place, position);
+        else
+        {
+            if (_places.Elsewhere(_routeCost, _state.Gates.Facts.Hour) is not { } elsewhere)
+                return false;
+            (best, bestPosition) = (elsewhere, elsewhere.Position);
+        }
 
         _place = best;
         SetSelectedSource(best.Source);
@@ -1725,31 +1736,8 @@ public sealed class NavigationController
         return best;
     }
 
-    private bool IsSelectedSpawnAvailable(Data.SpawnPoint spawn)
-    {
-        if (!_state.Gates.IsSpawnAvailable(spawn))
-            return false;
-        if (Requirements?.AvailableSpawns is { } available)
-        {
-            for (int i = 0; i < available.Count; i++)
-                if (ReferenceEquals(available[i], spawn))
-                    return true;
-            return false;
-        }
-        return (
-                Requirements?.SelectedSpawn == null
-                || (Requirements.SelectedSpawn.Entries == null && spawn.Entries == null)
-                || ReferenceEquals(Requirements.SelectedSpawn, spawn)
-            )
-            && (
-                Requirements?.SelectedScene == null
-                || string.Equals(
-                    Requirements.SelectedScene,
-                    spawn.Scene,
-                    StringComparison.OrdinalIgnoreCase
-                )
-            );
-    }
+    private bool IsSelectedSpawnAvailable(Data.SpawnPoint spawn) =>
+        NavigationResolutionPolicy.IsSelectedSpawn(Requirements, spawn, _state.Gates);
 
     private Data.SpawnPoint? FindTargetPlacement()
     {
