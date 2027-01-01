@@ -41,6 +41,9 @@ public sealed class WorldMarkerSystem
     private readonly GuideConfig _config;
     private readonly LootScanner _lootScanner;
 
+    // The characters and chests that an offering brings.
+    private readonly HashSet<string> _offered = new(System.StringComparer.OrdinalIgnoreCase);
+
     // Cached marker state — rebuilt on dirty
     private readonly List<MarkerEntry> _markers = new();
     private readonly Dictionary<IntentKey, int> _intentIndex = new();
@@ -97,6 +100,8 @@ public sealed class WorldMarkerSystem
         _lootScanner = lootScanner;
         _config = config;
         _pool = new MarkerPool();
+        foreach (string key in data.ActivationCharacters)
+            _offered.Add(CharacterStableKey.Normalize(key));
 
         // Rebuild markers when any marker config changes
         config.ShowAllRespawnTimers.SettingChanged += OnConfigChanged;
@@ -182,6 +187,19 @@ public sealed class WorldMarkerSystem
     {
         _bridge.OnNpcStarted(npc);
         _spawnDirty = true;
+    }
+
+    /// <summary>
+    /// A script has brought an NPC, such as a pet, a SimPlayer or the chest of a won
+    /// arena round. Only what an offering brings has markers.
+    /// </summary>
+    public void OnScriptedNpcStarted(NPC npc)
+    {
+        if (
+            EntityRegistry.DeriveStableKey(npc) is { } key
+            && _offered.Contains(CharacterStableKey.Normalize(key))
+        )
+            _spawnDirty = true;
     }
 
     /// <summary>

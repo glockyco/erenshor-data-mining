@@ -107,7 +107,6 @@ internal sealed class GuideWalk : IDisposable
                 GameChange.MinedNode,
             ]
         ),
-        ("markers", [GameChange.Scripted]),
     ];
 
     private static readonly GameChange[] Kinds = Enum.GetValues<GameChange>();

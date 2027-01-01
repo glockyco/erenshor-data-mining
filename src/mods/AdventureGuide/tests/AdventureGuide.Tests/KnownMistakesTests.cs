@@ -77,14 +77,12 @@ public sealed class KnownMistakesTests
 
     [Fact]
     public void A_character_that_a_script_brings_gets_its_marker_at_once() =>
-        Play(Guide, At("Braxonian", 30, "SivakayanOre"), [], (game, guide) =>
+        Play(Guide, At("Braxonian", 30) with { Active = ["SivakayanOre"] }, [], (game, guide) =>
         {
             game.Appear("character:candlekeeper");
-            guide.Run(AWhile);
+            guide.Run(2);
 
-            KnownMistake.Shows("Not found: \"Candlekeeper\"", () =>
-                Assert.Contains("Candlekeeper", guide.Answers()["markers"])
-            );
+            Assert.Contains("Candlekeeper", guide.Answers()["markers"]);
         });
 
     // FernallaFightEvent and others stop a spawn point while their fight runs.
