@@ -17,9 +17,21 @@ description: Build, verify, deploy, or debug the interactive map. Use when chang
 5. Run `uv run erenshor test maps` for the fixture-backed Playwright smoke test.
    Install Chromium with `pnpm --dir src/maps exec playwright install chromium` if its preflight requests it.
    `pnpm --dir src/maps run test:e2e` runs only that smoke test.
-6. Deploy the fresh build with `uv run erenshor maps deploy`.
-   The canonical service deploys first, then the legacy service.
-   If the second deploy fails, resume with `uv run erenshor maps deploy --target legacy`.
+6. After a change to the database, the tiles or the pictures, run `uv run erenshor maps release-data`
+   and commit `src/maps/published-data.json`. It uploads the data as a public GitHub release, so ask first.
+   Only the variant `main` can be released.
+7. Push `main` and run `uv run erenshor maps deploy`, which needs a signed-in `gh`.
+   GitHub builds the site from the released data in `deploy-maps.yml` and uploads it to the canonical
+   service, then to the legacy one. The command waits and compares every file of the live site with the build.
+   The summary of the run has the way back for each service.
+
+When GitHub doesn't work, `uv run erenshor maps deploy-direct` uploads the build of this computer.
+If its second upload fails, resume with `uv run erenshor maps deploy-direct --target legacy`.
+
+A checkout without the game gets the data of its commit with `uv run erenshor maps install-data`
+and builds the site with `uv run erenshor maps build --finished-pictures`.
+The workflow reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the
+GitHub environment `cloudflare`, which only `main` may use. The token may only edit the two map Workers.
 
 For a coordinated publication, use the prepared `publish` workflow instead of
 chaining wiki, map, and Sheets deploy commands. Select map targets explicitly in
@@ -49,7 +61,7 @@ Use the CLI rather than `pnpm dev` or `pnpm build`.
 It sets `ERENSHOR_MAPS_DATABASE_PATH` to the selected clean database.
 The Node-side `sql.js` repository reads that database during prerender and dev-server loads.
 Browser pages use prerendered data, not a browser database download.
-The clean database stays local to the build and is not published on either host.
+Neither host serves the clean database.
 Remove any `.sqlite` under `src/maps/static/` if `maps dev` or `maps build` rejects a conflicting static file.
 `maps build` fails when a build file exceeds 25 MiB, because Cloudflare serves no larger file.
 Rebuild when `maps preview` or `maps deploy` reports stale inputs.

@@ -317,7 +317,7 @@ def test_deploy_refuses_blank_tile_provenance(tmp_path: Path, monkeypatch: Any) 
     (build_dir / build_info.BUILD_INFO_NAME).write_text('{"code": "abc", "data": "def", "tiles": ""}\n')
 
     with pytest.raises(typer.Exit):
-        maps.deploy(ctx)
+        maps.deploy_direct(ctx)
 
     assert calls == []
 
@@ -327,7 +327,7 @@ def test_deploy_publishes_canonical_before_legacy(tmp_path: Path, monkeypatch: A
     # must run first for the cutover to stay reversible.
     ctx, calls = _ready_to_deploy(tmp_path, monkeypatch)
 
-    maps.deploy(ctx)
+    maps.deploy_direct(ctx)
 
     assert calls == [
         ["pnpm", "exec", "wrangler", "deploy", "--config", "wrangler.jsonc"],
@@ -338,7 +338,7 @@ def test_deploy_publishes_canonical_before_legacy(tmp_path: Path, monkeypatch: A
 def test_deploy_site_target_leaves_the_legacy_service_untouched(tmp_path: Path, monkeypatch: Any) -> None:
     ctx, calls = _ready_to_deploy(tmp_path, monkeypatch)
 
-    maps.deploy(ctx, target=maps.DeployTarget.SITE)
+    maps.deploy_direct(ctx, target=maps.DeployTarget.SITE)
 
     assert calls == [["pnpm", "exec", "wrangler", "deploy", "--config", "wrangler.jsonc"]]
 
@@ -346,7 +346,7 @@ def test_deploy_site_target_leaves_the_legacy_service_untouched(tmp_path: Path, 
 def test_deploy_legacy_target_leaves_the_canonical_service_untouched(tmp_path: Path, monkeypatch: Any) -> None:
     ctx, calls = _ready_to_deploy(tmp_path, monkeypatch)
 
-    maps.deploy(ctx, target=maps.DeployTarget.LEGACY)
+    maps.deploy_direct(ctx, target=maps.DeployTarget.LEGACY)
 
     assert calls == [["pnpm", "exec", "wrangler", "deploy", "--config", "wrangler.legacy.jsonc"]]
 
@@ -361,7 +361,7 @@ def test_deploy_stops_before_the_legacy_service_when_the_canonical_one_fails(tmp
     monkeypatch.setattr("erenshor.cli.commands.maps.subprocess.run", failing_run)
 
     with pytest.raises(typer.Exit):
-        maps.deploy(ctx)
+        maps.deploy_direct(ctx)
 
     assert calls == [["pnpm", "exec", "wrangler", "deploy", "--config", "wrangler.jsonc"]]
 
@@ -379,12 +379,12 @@ def test_deploy_names_a_resumable_command_when_only_the_legacy_service_fails(
     monkeypatch.setattr("erenshor.cli.commands.maps.subprocess.run", fail_second)
 
     with pytest.raises(typer.Exit):
-        maps.deploy(ctx)
+        maps.deploy_direct(ctx)
 
     assert len(calls) == 2
     # The canonical service is already serving the custom domain at this point,
     # so the operator needs the resume command rather than a rerun of both.
-    assert "maps deploy --target legacy" in capsys.readouterr().out
+    assert "maps deploy-direct --target legacy" in capsys.readouterr().out
 
 
 def test_deploy_dry_run_reports_both_services_without_invoking_deploy(
@@ -392,7 +392,7 @@ def test_deploy_dry_run_reports_both_services_without_invoking_deploy(
 ) -> None:
     ctx, calls = _ready_to_deploy(tmp_path, monkeypatch, dry_run=True)
 
-    maps.deploy(ctx)
+    maps.deploy_direct(ctx)
 
     assert calls == []
     output = capsys.readouterr().out
@@ -503,7 +503,7 @@ def test_deploy_uses_shared_destination_authority_before_any_upload(
 
     monkeypatch.setattr(publication, "destination", destination)
     with pytest.raises(typer.Exit):
-        maps.deploy(ctx)
+        maps.deploy_direct(ctx)
     assert targets == ["canonical", "legacy"]
     assert calls == []
 
@@ -518,6 +518,6 @@ def test_deploy_rechecks_shared_destination_at_each_actual_target(tmp_path: Path
         return {"url": target}
 
     monkeypatch.setattr(publication, "destination", destination)
-    maps.deploy(ctx)
+    maps.deploy_direct(ctx)
     assert targets == ["canonical", "legacy", "canonical", "legacy"]
     assert len(calls) == 2

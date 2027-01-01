@@ -1,0 +1,60 @@
+name: Build the maps site
+
+# Builds the site from the data that src/maps/published-data.json names. CI and Deploy Maps both use this.
+on:
+  workflow_call:
+    inputs:
+      keep:
+        description: Whether to keep the packed site for Deploy Maps
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Without it, a file in Git LFS is published as its placeholder.
+          lfs: true
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
+
+      - name: Install map dependencies
+        run: nix develop --command pnpm install --frozen-lockfile
+
+      - name: Download the published data
+        run: nix develop --command erenshor maps install-data
+
+      - name: Check and build the site
+        run: nix develop --command erenshor maps build --finished-pictures
+
+      - name: Pack the site
+        if: inputs.keep
+        run: nix develop --command erenshor maps pack "$RUNNER_TEMP/packed"
+
+      - name: Upload the site
+        if: inputs.keep
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/packed/site.tar
+          compression-level: 1
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Upload the checksums
+        if: inputs.keep
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hashes
+          path: ${{ runner.temp }}/packed/hashes.json
+          if-no-files-found: error

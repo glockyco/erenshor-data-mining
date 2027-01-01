@@ -107,9 +107,9 @@ These steps are for `main`.
 
 ## 6. Show one card
 
-Commit everything first, because the plan pins the source tree. For `main`, prepare one plan for wiki, map and sheets, so that one approval covers them:
+Commit everything first, because the plan pins the source tree. For `main`, prepare one plan for wiki and sheets. The map goes up through GitHub and isn't in the plan, but the same approval covers it:
 
-1. Write a selection file with the exact page titles, both map targets and the sheet tabs. `src/erenshor/application/publish/models.py` has its schema. Select changed templates, link data and regenerated pages together, because pages keep their old parameters until they are written. Readers saw "Unresolved item link" in between.
+1. Write a selection file with the exact page titles and the sheet tabs. `src/erenshor/application/publish/models.py` has its schema. Select changed templates, link data and regenerated pages together, because pages keep their old parameters until they are written. Readers saw "Unresolved item link" in between.
 2. Run `uv run erenshor -V main publish prepare --selection <file> --output <folder>`. The folder has to be a new one in `variants/main/`, outside the pictures, the backups and the Unity project.
 3. Run `uv run erenshor -V main --dry-run publish apply <folder>/plan.json` and read all payloads and diffs. `skill://wiki-templates` and `skill://interactive-map` describe what to look at.
 
@@ -117,6 +117,7 @@ The plan doesn't contain pictures, retired pages and mods. Put their dry runs on
 
 - the output of `uv run erenshor --dry-run images publish`
 - the output of `uv run erenshor --dry-run wiki apply-retired-pages`
+- the release of the map data, which anyone can download from then on, and the map deployment
 - the tag and the changelog of each mod that gets a release, and the map deployment after it
 
 Put the digest of the plan on the card. Only a person may approve it. For `playtest` and `demo`, the card has only the dry run of the variant's spreadsheet.
@@ -126,12 +127,13 @@ Put the digest of the plan on the card. Only a person may approve it. For `playt
 For `main`, publish in this order:
 
 1. Publish the pictures, because the pages name the new files. Follow [Pictures](references/pictures.md#preview-and-publish).
-2. Run `uv run erenshor -V main publish apply <folder>/plan.json --approval <digest>`. It writes templates and data, then pages, then the map and then the sheets. Commit nothing under `src/` until it is finished, because a commit stops the run at its next write.
+2. Run `uv run erenshor -V main publish apply <folder>/plan.json --approval <digest>`. It writes templates and data, then pages and then the sheets. Commit nothing under `src/` until it is finished, because a commit stops the run at its next write.
    - After a failure, run `uv run erenshor -V main publish status <folder>/plan.json` and settle uncertain writes. Then continue with `uv run erenshor -V main publish resume <folder>/plan.json --approval <digest>`.
    - A change of the sources or of a live page needs a new plan and a new approval.
-3. Run `uv run erenshor wiki apply-retired-pages`. Its redirects lead to pages that the plan writes.
-4. Release each mod whose code or texts changed, as `skill://mod-pipeline` describes. AdventureGuide also needs a release when `quest_guides/quest-guide.json` changed. The website offers the new files only after `uv run erenshor mod downloads` and another map deployment.
-5. Open [the map's start page](https://erenshor.compendiums.org) and read the footer. It compares the published build with Steam's builds and has to say "up to date". It says how many patches the site is behind if the game was updated in between.
+3. Run `uv run erenshor -V main maps release-data`, commit `src/maps/published-data.json`, push and run `uv run erenshor -V main maps deploy`.
+4. Run `uv run erenshor wiki apply-retired-pages`. Its redirects lead to pages that the plan writes.
+5. Release each mod whose code or texts changed, as `skill://mod-pipeline` describes. AdventureGuide also needs a release when `quest_guides/quest-guide.json` changed. The website offers the new files only after `uv run erenshor mod downloads` and another map deployment.
+6. Open [the map's start page](https://erenshor.compendiums.org) and read the footer. It compares the published build with Steam's builds and has to say "up to date". It says how many patches the site is behind if the game was updated in between.
 
 For an update that touches only one target, use its own command after approval:
 
@@ -139,4 +141,4 @@ For an update that touches only one target, use its own command after approval:
 | --- | --- |
 | Sheets of any variant | `uv run erenshor -V {v} sheets deploy --all-sheets` |
 | Wiki | `wiki deploy` and `wiki deploy-repo-pages`, as `skill://wiki-templates` describes |
-| Map, on both Workers | `uv run erenshor -V main maps deploy`. If the canonical Worker succeeds and the legacy one fails, continue with `uv run erenshor -V main maps deploy --target legacy`. |
+| Map, on both Workers | `uv run erenshor -V main maps release-data`, commit `src/maps/published-data.json`, push and run `uv run erenshor -V main maps deploy`. |

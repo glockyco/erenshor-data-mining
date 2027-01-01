@@ -63,7 +63,7 @@ Nix owns the pnpm version. Keep its toolchain on the patched 10.x line rather th
 - Fix missing or wrong data where it comes from: the export, the code facts, or a reviewed file such as `mapping.json` or `barriers.toml`. Do not patch it in one consumer.
 - Use the public APIs of direct dependencies in tests. Transitive dependencies can disappear during lock file maintenance.
 - Ask before publishing to the wiki, the map, or the sheets. Do a dry run first.
-- Keep the map's companion interfaces working: `/map` on both hosts with the `layers` and `sel` parameters, and WebSocket ports 18584 and 18585. The clean database is a build input, not a public download.
+- Keep the map's companion interfaces working: `/map` on both hosts with the `layers` and `sel` parameters, and WebSocket ports 18584 and 18585.
 - Fix every failing check you come across, including ones that failed before your change.
 - Keep unfinished work on a `wip/<topic>` branch in its own worktree until it is ready to publish, so `main` stays deployable.
 - Bring a finished `wip/` branch into `main` by rebasing it onto `main` and fast-forwarding `main`, so history stays linear.

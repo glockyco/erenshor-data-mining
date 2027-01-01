@@ -173,6 +173,10 @@ jobs:
             artifacts/test-reports/native/mods/*.trx
           if-no-files-found: error
 
+  maps-site:
+    name: Maps Site
+    uses: ./.github/workflows/build-maps.yml
+
   # Unity export and the dynamic-spawn gate remain explicit post-update workflows.
 
   # Checks what Renovate cannot: release-age gates for lock file maintenance and
@@ -186,7 +190,7 @@ jobs:
     name: CI Success
     runs-on: ubuntu-latest
     needs:
-      [dependency-state, renovate-policy, static, security, test-unit, test-contract, test-maps, test-mods]
+      [dependency-state, renovate-policy, static, security, test-unit, test-contract, test-maps, test-mods, maps-site]
     if: always()
     steps:
       - name: Check all jobs status
@@ -198,6 +202,7 @@ jobs:
              [[ "${{ needs.test-unit.result }}" != "success" ]] || \
              [[ "${{ needs.test-contract.result }}" != "success" ]] || \
              [[ "${{ needs.test-maps.result }}" != "success" ]] || \
+             [[ "${{ needs.maps-site.result }}" != "success" ]] || \
              [[ "${{ needs.test-mods.result }}" != "success" ]]; then
             echo "One or more jobs failed"
             exit 1

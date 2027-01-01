@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import shutil
 import signal
+import sqlite3
 import subprocess
 from enum import StrEnum
 from pathlib import Path
@@ -21,7 +22,7 @@ from loguru import logger
 from rich.console import Console
 from rich.panel import Panel
 
-from erenshor.application.maps import build_info, publication
+from erenshor.application.maps import build_info, github_deploy, publication, published_data
 from erenshor.application.maps.catalog_images import build_character_portraits, build_item_icons
 from erenshor.application.mods.downloads import ensure_downloads
 from erenshor.cli.preconditions import require_preconditions
@@ -308,6 +309,13 @@ def build(
             hidden=True,
         ),
     ] = False,
+    finished_pictures: Annotated[
+        bool,
+        typer.Option(
+            "--finished-pictures",
+            help="Use the icons and portraits that `maps install-data` put here, without the image catalog.",
+        ),
+    ] = False,
 ) -> None:
     """Build the production site from the selected variant database.
 
@@ -362,7 +370,8 @@ def build(
 
         logger.info("Running maps prebuild steps")
         _run(["node", "scripts/generate-og-image.mjs"], maps_dir)
-        _build_catalog_images(cli_ctx, maps_dir, db_path)
+        if not finished_pictures:
+            _build_catalog_images(cli_ctx, maps_dir, db_path)
 
         logger.info("Running Vite build")
         _run(["pnpm", "exec", "vite", "build"], maps_dir, env=site_env)
@@ -375,7 +384,7 @@ def build(
         console.print()
         console.print("Next steps:")
         console.print(f"  erenshor -V {cli_ctx.variant} maps preview  # Preview locally")
-        console.print(f"  erenshor -V {cli_ctx.variant} maps deploy   # Deploy to Cloudflare")
+        console.print("  erenshor maps release-data, commit, push, erenshor maps deploy   # Publish")
         console.print()
 
     except KeyboardInterrupt:
@@ -388,7 +397,100 @@ def build(
         raise typer.Exit(1) from e
 
 
+def _fail(error: Exception) -> typer.Exit:
+    console.print(f"[red]Error: {error}[/red]")
+    return typer.Exit(1)
+
+
 @app.command()
+@require_preconditions(program_available("gh"), required_path("maps_source_dir", kind="directory"))
+def deploy(ctx: typer.Context) -> None:
+    """Let GitHub build and upload the newest commit of main, then check the live site.
+
+    The data comes from the releases that published-data.json names. Both
+    Worker services are uploaded, the canonical one first.
+    """
+    cli_ctx: CLIContext = ctx.obj
+    maps = cli_ctx.config.variants[cli_ctx.variant].maps
+    if cli_ctx.variant != published_data.PUBLIC_VARIANT:
+        raise _fail(ValueError(f"Only the variant {published_data.PUBLIC_VARIANT} is published"))
+    try:
+        commit = github_deploy.releasable_commit(cli_ctx.repo_root)
+        database = _get_database_path(cli_ctx)
+        if database.exists():
+            published_data.assert_recorded(maps.resolved_source_dir(cli_ctx.repo_root), database)
+        if cli_ctx.dry_run:
+            console.print(f"[yellow]DRY RUN: Would deploy {commit}[/yellow]")
+            return
+        address, hashes = github_deploy.run_workflow(cli_ctx.repo_root, commit)
+        problems = github_deploy.check_live(maps.base_url, hashes)
+        # Every request to the legacy host runs its Worker, and a day has a limit of those. Its pages show enough.
+        pages = {file: checksum for file, checksum in hashes.items() if file in {"index.html", "map.html"}}
+        problems += github_deploy.check_live(maps.legacy_base_url, pages)
+    except (ValueError, subprocess.CalledProcessError) as error:
+        raise _fail(error) from error
+    if problems:
+        shown = "\n".join(problems[:40])
+        raise _fail(
+            ValueError(f"{len(problems)} files are wrong:\n{shown}\nThe summary of {address} has the way back.")
+        )
+    console.print(f"[green]All {len(hashes)} files of {maps.base_url} match the build.[/green]")
+
+
+@app.command("release-data")
+@require_preconditions(
+    build_exists,
+    build_matches_inputs,
+    program_available("gh"),
+    required_path("maps_source_dir", kind="directory"),
+)
+def release_data(ctx: typer.Context) -> None:
+    """Upload the data of the current build as a public GitHub release."""
+    cli_ctx: CLIContext = ctx.obj
+    maps_dir = cli_ctx.config.variants[cli_ctx.variant].maps.resolved_source_dir(cli_ctx.repo_root)
+    database = _get_database_path(cli_ctx)
+    with sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True) as connection:
+        (build_id,) = connection.execute("SELECT game_build_id FROM code_facts_meta").fetchone()
+    if cli_ctx.dry_run:
+        console.print(f"[yellow]DRY RUN: Would release the map data of build {build_id}[/yellow]")
+        return
+    try:
+        changed = published_data.release(maps_dir, database, cli_ctx.variant, str(build_id))
+    except (ValueError, subprocess.CalledProcessError) as error:
+        raise _fail(error) from error
+    if changed:
+        console.print(f"[green]Uploaded {', '.join(changed)}. Commit {maps_dir / published_data.RECORD_NAME}.[/green]")
+    else:
+        console.print("This data is already in a release.")
+
+
+@app.command("install-data")
+@require_preconditions(required_path("maps_source_dir", kind="directory"))
+def install_data(ctx: typer.Context) -> None:
+    """Download the data of this commit into a checkout without the game."""
+    cli_ctx: CLIContext = ctx.obj
+    maps_dir = cli_ctx.config.variants[cli_ctx.variant].maps.resolved_source_dir(cli_ctx.repo_root)
+    if cli_ctx.variant != published_data.PUBLIC_VARIANT:
+        raise _fail(ValueError(f"Only the variant {published_data.PUBLIC_VARIANT} has public data"))
+    try:
+        published_data.install(maps_dir, _get_database_path(cli_ctx))
+    except (OSError, ValueError) as error:
+        raise _fail(error) from error
+    console.print("[green]Installed. Build with `erenshor maps build --finished-pictures`.[/green]")
+
+
+@app.command(hidden=True)
+@require_preconditions(build_exists, build_matches_inputs, program_available("pnpm"))
+def pack(ctx: typer.Context, output: Path) -> None:
+    """Pack the build for the deploy workflow."""
+    cli_ctx: CLIContext = ctx.obj
+    maps = cli_ctx.config.variants[cli_ctx.variant].maps
+    github_deploy.pack(
+        maps.resolved_source_dir(cli_ctx.repo_root), maps.resolved_build_dir(cli_ctx.repo_root), output.resolve()
+    )
+
+
+@app.command("deploy-direct")
 @require_preconditions(
     build_exists,
     build_matches_inputs,
@@ -397,7 +499,7 @@ def build(
     required_path("maps_source_dir", kind="directory"),
     required_path("maps_source_dir", "node_modules", kind="directory"),
 )
-def deploy(
+def deploy_direct(
     ctx: typer.Context,
     target: Annotated[
         DeployTarget,
@@ -407,7 +509,7 @@ def deploy(
         ),
     ] = DeployTarget.ALL,
 ) -> None:
-    """Deploy to Cloudflare.
+    """Deploy the build of this computer, for a day on which GitHub doesn't work.
 
     Deploys the built site to Cloudflare using wrangler. Requires valid
     Cloudflare credentials. Build must exist before deploying.
@@ -468,7 +570,7 @@ def deploy(
             if position > 0:
                 console.print()
                 console.print(f"[yellow]{DEPLOY_CONFIGS[targets[0]]} is already live. Resume with:[/yellow]")
-                console.print(f"  erenshor -V {cli_ctx.variant} maps deploy --target {name}")
+                console.print(f"  erenshor -V {cli_ctx.variant} maps deploy-direct --target {name}")
                 console.print()
             raise
         except Exception as e:

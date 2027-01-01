@@ -1,0 +1,46 @@
+name: Deploy Maps
+
+# Builds main and uploads it to both Workers. `erenshor maps deploy` starts this and checks the live site afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full hash of the newest commit on main
+        type: string
+        required: true
+
+run-name: Deploy Maps ${{ inputs.commit }}
+
+permissions:
+  contents: read
+
+# A second deployment waits instead of ending the first one halfway.
+concurrency:
+  group: deploy-maps
+
+jobs:
+  # A push between the approval and the start must not go live unseen.
+  commit:
+    name: Check the commit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare with main
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: test "$COMMIT" = "$GITHUB_SHA"
+
+  build:
+    needs: commit
+    uses: ./.github/workflows/build-maps.yml
+    with:
+      keep: true
+
+  upload:
+    needs: build
+    uses: glockyco/compendiums.org/.github/workflows/upload-site.yml@c2ff2f9ccc523390df66f529cc0e798c15279467
+    with:
+      message: ${{ inputs.commit }}
+      # The canonical Worker first, so a failure leaves the legacy one on its old version.
+      configs: wrangler.jsonc wrangler.legacy.jsonc
+    secrets: inherit
