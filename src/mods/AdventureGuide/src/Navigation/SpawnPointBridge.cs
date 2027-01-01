@@ -128,6 +128,9 @@ public sealed class SpawnPointBridge
     // Destroyed NPCs become Unity-null and are filtered at lookup time.
     private readonly Dictionary<string, List<NPC>> _npcByName = new();
 
+    // Placed NPCs that a script has switched off, among those asked for.
+    private readonly List<NPC> _switchedOff = new();
+
     /// <summary>Live SpawnPoints of the indexed scene.</summary>
     public IReadOnlyList<SpawnPoint> SpawnPoints => _spawnPoints;
 
@@ -156,6 +159,7 @@ public sealed class SpawnPointBridge
         _targets.Clear();
         _prefabKeys.Clear();
         _npcByName.Clear();
+        _switchedOff.Clear();
         _indexedRegistrations = 0;
     }
 
@@ -561,16 +565,33 @@ public sealed class SpawnPointBridge
         foreach (var npc in candidates)
         {
             // Unity fake-null: destroyed since Rebuild
-            if (npc == null)
-                continue;
             if (
-                DirectPlacementPolicy.IsSamePlacement(
+                npc == null
+                || !DirectPlacementPolicy.IsSamePlacement(
                     (npc.transform.position - target).sqrMagnitude
-                ) && (npc.GetComponent<MiningNode>() != null || IsAlive(npc))
+                )
+                || npc.GetComponent<MiningNode>() == null && !IsAlive(npc)
             )
+                continue;
+            if (npc.gameObject.activeInHierarchy)
                 return npc;
+            if (!_switchedOff.Contains(npc))
+                _switchedOff.Add(npc);
         }
         return null;
+    }
+
+    /// <summary>Whether a script has switched a character on again that was off when asked for.</summary>
+    public bool HasReturned()
+    {
+        for (int i = 0; i < _switchedOff.Count; i++)
+        {
+            if (_switchedOff[i] != null && !_switchedOff[i].gameObject.activeInHierarchy)
+                continue;
+            _switchedOff.RemoveAt(i);
+            return true;
+        }
+        return false;
     }
 
     private static bool IsAlive(NPC npc)

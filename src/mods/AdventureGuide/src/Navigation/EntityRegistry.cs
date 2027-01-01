@@ -246,7 +246,7 @@ public sealed class EntityRegistry
                 list.RemoveAt(i);
                 continue;
             }
-            if (scriptedOnly && IsSpawnPointNpc(entry.Npc))
+            if (!IsSwitchedOn(entry) || scriptedOnly && IsSpawnPointNpc(entry.Npc))
                 continue;
 
             float dist = Vector3.Distance(position, entry.Npc.transform.position);
@@ -281,7 +281,7 @@ public sealed class EntityRegistry
         {
             if (!IsAlive(list[i]))
                 list.RemoveAt(i);
-            else
+            else if (IsSwitchedOn(list[i]))
                 alive++;
         }
 
@@ -340,7 +340,7 @@ public sealed class EntityRegistry
                 list.RemoveAt(i);
                 continue;
             }
-            if (scriptedOnly && IsSpawnPointNpc(placed.Entry.Npc))
+            if (!IsSwitchedOn(placed.Entry) || scriptedOnly && IsSpawnPointNpc(placed.Entry.Npc))
                 continue;
             if (!string.Equals(placed.Scene, key.Scene, System.StringComparison.OrdinalIgnoreCase))
                 continue;
@@ -431,4 +431,8 @@ public sealed class EntityRegistry
             && entry.Character != null
             && entry.Character.Alive;
     }
+
+    // A script can switch a character off and on again, as ShiverEvent does with Kio,
+    // so the entry stays.
+    private static bool IsSwitchedOn(in Entry entry) => entry.Npc.gameObject.activeInHierarchy;
 }

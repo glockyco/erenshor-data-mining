@@ -145,9 +145,26 @@ public sealed class KnownMistakesTests
             nearest.gameObject.activeInHierarchy = false;
             guide.Run(AWhile);
 
-            KnownMistake.Shows("Assert.NotEqual() Failure", () =>
-                Assert.NotEqual(nearest.transform.position, guide.Nav.Target!.Position)
-            );
+            Assert.NotEqual(nearest.transform.position, guide.Nav.Target!.Position);
+        });
+
+    [Fact]
+    public void A_character_that_a_script_switches_off_has_no_marker_until_it_is_back() =>
+        Play(Guide, At("Azure", 10), [], (_, guide) =>
+        {
+            const string marker = "QuestGiver | Shady Fisherman |";
+            var giver = UnityEngine
+                .Object.FindObjectsOfType<NPC>()
+                .First(npc => npc.NPCName == "Shady Fisherman");
+            Assert.Contains(marker, guide.Answers()["markers"]);
+
+            giver.gameObject.activeInHierarchy = false;
+            guide.Run(2);
+            Assert.DoesNotContain(marker, guide.Answers()["markers"]);
+
+            giver.gameObject.activeInHierarchy = true;
+            guide.Run(2);
+            Assert.Contains(marker, guide.Answers()["markers"]);
         });
 
     [Fact]

@@ -132,6 +132,7 @@ public sealed class WorldMarkerSystem
         bool resetReady = SpawnMarkerPolicy.ResetReady(_spawnResetFrame, Time.frameCount);
         bool needsRebuild =
             sceneChanged
+            || _bridge.HasReturned()
             || spawnPointsChanged
             || hourChanged
             || stateChanged
@@ -718,8 +719,10 @@ public sealed class WorldMarkerSystem
                 CharacterKey = stableKey,
                 LiveSpawnPoint = info.LiveSpawnPoint,
                 TrackedNPC = info.LiveNPC,
-                OfferingCharacter =
-                    sp.Activations == null ? null : info.LiveNPC?.GetComponent<Character>(),
+                LiveCharacter =
+                    info.LiveSpawnPoint == null && info.LiveMiningNode == null
+                        ? info.LiveNPC?.GetComponent<Character>()
+                        : null,
                 LiveMiningNode = info.LiveMiningNode,
                 Target = info.Target,
                 QuestType = questType,
@@ -885,12 +888,18 @@ public sealed class WorldMarkerSystem
                 instance.SetActive(false);
                 continue;
             }
+            // Nobody tells when a script takes a character away or switches it off.
             if (
-                !ReferenceEquals(m.OfferingCharacter, null)
-                && (m.OfferingCharacter == null || !m.OfferingCharacter.Alive)
+                !ReferenceEquals(m.LiveCharacter, null)
+                && (
+                    m.LiveCharacter == null
+                    || !m.LiveCharacter.Alive
+                    || !m.LiveCharacter.gameObject.activeInHierarchy
+                )
             )
             {
                 instance.SetActive(false);
+                _spawnDirty = true;
                 continue;
             }
             // Track live positions before deciding whether sub-text is visible.
@@ -1284,7 +1293,8 @@ public struct MarkerEntry
     /// <summary>Live NPC for position tracking on directly-placed NPCs (no SpawnPoint).</summary>
     public NPC? TrackedNPC;
 
-    public Character? OfferingCharacter;
+    /// <summary>A character without a spawn point, such as a placed one or one that a script brings.</summary>
+    public Character? LiveCharacter;
 
     /// <summary>Live MiningNode for per-frame mined state and timer updates.</summary>
     public MiningNode? LiveMiningNode;
