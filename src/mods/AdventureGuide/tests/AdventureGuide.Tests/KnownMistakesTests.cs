@@ -234,8 +234,8 @@ public sealed class KnownMistakesTests
         });
     }
 
-    // Nothing in today's data shows this. The start of a quest can rest on the
-    // planning table, keys or routes, and the needed loot isn't told about those.
+    // Nothing in today's data shows this, but the start of a quest can rest on the
+    // planning table, keys or routes.
     [Fact]
     public void Needed_loot_follows_a_start_that_opens_with_the_planning_table()
     {
@@ -280,9 +280,7 @@ public sealed class KnownMistakesTests
             game.Furnish("Rune1", "item:rune");
             guide.Run(AWhile);
 
-            KnownMistake.Shows("Relic", () =>
-                Assert.DoesNotContain("Relic", guide.Answers()["needed loot"])
-            );
+            Assert.DoesNotContain("Relic", guide.Answers()["needed loot"]);
         });
     }
 

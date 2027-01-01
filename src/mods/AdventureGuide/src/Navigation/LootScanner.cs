@@ -50,6 +50,7 @@ public sealed class LootScanner
     private readonly LootNeeds _needs = new();
     private readonly List<LootContainer> _containers = new();
     private bool _dirty = true;
+    private int _stateVersion = -1;
 
     // RotChests cached after restoration — pruned when destroyed.
     private readonly List<RotChest> _rotChests = new();
@@ -82,6 +83,10 @@ public sealed class LootScanner
     {
         _dirty |= PruneDestroyed();
         _dirty |= _needs.Follow(navigated, tracked);
+        // What is needed rests on the current step of each quest, and that on
+        // everything that the state covers.
+        _dirty |= state.Version != _stateVersion;
+        _stateVersion = state.Version;
 
         if (!_dirty)
             return;
