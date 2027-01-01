@@ -6,6 +6,7 @@
 - Fix the arrow leading to the same enemies after you gain levels.
 - Fix the arrow leaving the way that you chose on the quest page.
 - Fix the arrow returning to a quest that you hand in during a treasure hunt.
+- Fix the arrow asking you to win a fight that you have already won.
 - Fix the distance showing 0 m after you click [NAV].
 - Fix the last quests in the tracker showing an old way while you loot.
 - Fix the quest page showing an old way after you walk somewhere else.
