@@ -324,6 +324,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         _harmony = null;
         _tracker?.Dispose();
         _nav?.SavePerCharacter();
+        _trackerState?.PersistTracked();
         _nav?.SuspendForMenu();
         _state?.TreasureHunt.Clear();
         _imgui?.Dispose();

@@ -11,7 +11,7 @@ namespace AdventureGuide.State;
 /// to events.
 ///
 /// Tracked quests are stored per character in an owner-checked save slot and
-/// written whenever they change, so a crash loses nothing. Global preferences
+/// written in the next quiet frame after a change. Global preferences
 /// (auto-track, sort mode) live in their config entries, which settings UIs
 /// can change at any time.
 /// </summary>
@@ -61,6 +61,9 @@ public sealed class TrackerState
     /// <summary>Current tracked quest DB names in insertion order.</summary>
     public IReadOnlyList<string> TrackedQuests => _orderedList;
 
+    /// <summary>Changes when the list of another character is loaded.</summary>
+    public int LoadedCharacters { get; private set; }
+
     public bool IsTracked(string dbName) => _tracked.Contains(dbName);
 
     // ── Events ───────────────────────────────────────────────────────
@@ -85,7 +88,7 @@ public sealed class TrackerState
             return;
         _orderedList.Add(dbName);
         _dirty = true;
-        PersistTracked();
+        HasUnsavedList = true;
         Tracked?.Invoke(dbName);
     }
 
@@ -95,7 +98,7 @@ public sealed class TrackerState
             return;
         _orderedList.Remove(dbName);
         _dirty = true;
-        PersistTracked();
+        HasUnsavedList = true;
         Untracked?.Invoke(dbName);
     }
 
@@ -166,6 +169,8 @@ public sealed class TrackerState
         if (slot.index == _boundSlotIndex)
             return;
 
+        PersistTracked();
+        LoadedCharacters++;
         _boundSlotIndex = slot.index;
         _trackedEntry = _config.BindPerCharacter(slot.index, CharacterSlotState.TrackedQuests);
 
@@ -195,8 +200,13 @@ public sealed class TrackerState
         _dirty = true;
     }
 
-    private void PersistTracked()
+    /// <summary>Whether the list differs from the one that was last saved.</summary>
+    public bool HasUnsavedList { get; private set; }
+
+    /// <summary>Write the list to the config file, which takes a millisecond or more.</summary>
+    public void PersistTracked()
     {
+        HasUnsavedList = false;
         if (_trackedEntry != null)
             _trackedEntry.Value = string.Join(";", _orderedList);
     }

@@ -19,7 +19,8 @@ internal sealed class TestGuide : IDisposable
 {
     private readonly GuideData _data;
     private readonly TestGame _game;
-    private readonly GuideConfig _config = new(new MemoryBackend());
+    private readonly MemoryBackend _saved = new();
+    private readonly GuideConfig _config;
     private readonly EntityRegistry _entities = new();
     private readonly SpawnTimerTracker _timers = new();
     private readonly MiningNodeTracker _mining = new();
@@ -36,6 +37,9 @@ internal sealed class TestGuide : IDisposable
     public WorldMarkerSystem Markers { get; }
     public TrackerState Tracker { get; } = new();
     public TrackerRows Rows { get; }
+
+    /// <summary>How often a setting was written to the config file.</summary>
+    public int Writes => _saved.Writes;
     public IEnumerable<QuestEntry> Tracked =>
         Tracker.TrackedQuests.Select(name => _data.GetByDBName(name)!);
 
@@ -43,6 +47,8 @@ internal sealed class TestGuide : IDisposable
     {
         _data = data;
         _game = game;
+        _config = new GuideConfig(_saved);
+        Tracker.LoadFromConfig(_config);
         State = new QuestStateTracker(data);
         Nav = new NavigationController(data, _entities, State, _timers, _mining, _loot, _pickups);
         Markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _pickups, _config)
@@ -409,6 +415,8 @@ internal sealed class TestGuide : IDisposable
     /// <summary>Settings that nobody saves.</summary>
     private sealed class MemoryBackend : IGuideConfigBackend
     {
+        public int Writes { get; private set; }
+
         public IConfigValue<T> Bind<T>(
             string section,
             string key,
@@ -417,7 +425,12 @@ internal sealed class TestGuide : IDisposable
             bool hidden = false,
             float? min = null,
             float? max = null
-        ) => new MemoryValue<T>(key, defaultValue);
+        )
+        {
+            var value = new MemoryValue<T>(key, defaultValue);
+            value.SettingChanged += (_, _) => Writes++;
+            return value;
+        }
 
         public void Save() { }
 
@@ -434,6 +447,8 @@ internal sealed class TestGuide : IDisposable
             get => _value;
             set
             {
+                if (EqualityComparer<T>.Default.Equals(_value, value))
+                    return;
                 _value = value;
                 SettingChanged?.Invoke(this, EventArgs.Empty);
             }

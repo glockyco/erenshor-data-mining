@@ -32,10 +32,10 @@ public sealed class OldAnswersTests
     {
         using var game = new TestGame(data, player);
         using var guide = new TestGuide(data, game, pages.Select(name => data.GetByDBName(name)!));
-        foreach (string name in player.Tracked)
-            guide.Tracker.Track(name);
         guide.Connect();
         game.Enter(player.Scene);
+        foreach (string name in player.Tracked)
+            guide.Tracker.Track(name);
         guide.Run(AWhile);
         test(game, guide);
     }

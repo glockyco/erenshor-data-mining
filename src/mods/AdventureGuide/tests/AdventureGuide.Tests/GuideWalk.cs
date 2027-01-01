@@ -159,10 +159,10 @@ internal sealed class GuideWalk : IDisposable
 
         Game = new TestGame(data, player);
         Guide = new TestGuide(data, Game, pages);
-        foreach (string name in player.Tracked)
-            Guide.Tracker.Track(name);
         Guide.Connect();
         Game.Enter(player.Scene);
+        foreach (string name in player.Tracked)
+            Guide.Tracker.Track(name);
         if (player.Tracked.Length > 0)
             Guide.Follow(player.Tracked[0]);
         Settle(FramesToLookAround);

@@ -101,6 +101,24 @@ internal sealed class GuideUpdates
             _nav.OnTreasureHuntChanged(_state.TreasureHunt.Change);
         _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
         _nav.Update(currentZone);
+        SaveChoices();
+    }
+
+    /// <summary>
+    /// Each of them writes a file, so it takes a frame of its own. A change of the
+    /// character, the menu and the end of the mod save at once.
+    /// </summary>
+    private void SaveChoices()
+    {
+        if (_nav.Planner.IsBusy)
+            return;
+        if (_nav.HasUnsavedChoice)
+            _nav.SavePerCharacter();
+        else if (_trackerState.HasUnsavedList)
+            _trackerState.PersistTracked();
+        else
+            return;
+        _nav.Planner.Occupy();
     }
 
     public void OnSceneLoaded(string scene)

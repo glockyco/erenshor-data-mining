@@ -33,7 +33,7 @@ internal sealed class TestGame : IDisposable
     private readonly Dictionary<string, Item> _items = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, GameObject> _prefabs = new();
     private readonly List<(PositionedSource Place, string Name)> _objects = [];
-    private readonly Inventory _inventory = new();
+    private Inventory _inventory = new();
     private readonly TreasureHunting _hunt;
     private int _deaths;
 
@@ -83,41 +83,52 @@ internal sealed class TestGame : IDisposable
 
         // The same time for each game, so that no test depends on those before it.
         Time.realtimeSinceStartup = 100f;
-        GameData.PlanningUI = new PlanningTableUI();
-        GameData.PlayerInv = _inventory;
-        GameData.AccountClaimedReliquary = player.Claimed;
-        GameData.ReliqDest = null;
-        GameData.ReliqLanding = default;
-        GameData.HasQuest = [.. player.Active];
-        GameData.CompletedQuests = [.. player.Completed];
-        GameData.Keyring = [];
         GameData.PlayerControl = new Component();
         GameData.GameCamPos = new GameObject().transform;
         GameData.GameCamPos.gameObject.Add(new Camera());
-        GameData.PlayerStats = new Stats
-        {
-            Level = player.Level,
-            CharacterClass = new Class { ClassName = "Druid" },
-        };
+        GameData.PlayerStats = new Stats();
         GameData.Time = new GameClock();
         var manager = new GameObject();
         GameData.GM = manager.Add(new GameManager());
         _hunt = manager.Add(new TreasureHunting());
         GlobalFactionManager.AllFactions =
         [
-            .. _newStandings.Select(faction => new NPCFaction
-            {
-                REFNAME = faction.Key,
-                Value = faction.Value ? 1f : -1f,
-            }),
+            .. _newStandings.Select(faction => new NPCFaction { REFNAME = faction.Key }),
         ];
-        foreach (var (slot, item) in player.Table)
-            Slot(slot).MyItem = ItemOf("item:" + item);
+        Become(player, slot: 0);
+        PlaceScene(player.Scene);
+    }
+
+    /// <summary>What the character selection reads from the save of a slot.</summary>
+    private void Become(TestPlayer player, int slot)
+    {
+        GameData.CurrentCharacterSlot = new CharacterSlot { index = slot, CharName = player.Name };
+        GameData.PlanningUI = new PlanningTableUI();
+        GameData.PlayerInv = _inventory = new Inventory();
+        GameData.AccountClaimedReliquary = player.Claimed;
+        GameData.ReliqDest = null;
+        GameData.ReliqLanding = default;
+        GameData.HasQuest = [.. player.Active];
+        GameData.CompletedQuests = [.. player.Completed];
+        GameData.Keyring = [];
+        GameData.PlayerStats!.Level = player.Level;
+        GameData.PlayerStats.CharacterClass = new Class { ClassName = "Druid" };
+        foreach (var faction in GlobalFactionManager.AllFactions)
+            faction.Value = _newStandings[faction.REFNAME] ? 1f : -1f;
+        foreach (var (place, item) in player.Table)
+            Slot(place).MyItem = ItemOf("item:" + item);
         foreach (var (key, count) in player.Bags)
             SetCount(key, count);
         foreach (var (key, _) in player.Worn)
             _inventory.EquipmentSlots.Add(Icon(key, 1));
-        PlaceScene(player.Scene);
+    }
+
+    public void LogOut() => Enter("Menu");
+
+    public void LogIn(TestPlayer player, int slot)
+    {
+        Become(player, slot);
+        Enter(player.Scene);
     }
 
     public void Dispose()
@@ -125,6 +136,7 @@ internal sealed class TestGame : IDisposable
         ClearScene();
         GameData.PlanningUI = null;
         GameData.PlayerInv = null;
+        GameData.CurrentCharacterSlot = null;
         GameData.AccountClaimedReliquary = false;
         GameData.ReliqDest = null;
         GameData.ReliqLanding = default;

@@ -324,7 +324,7 @@ public sealed class NavigationController
         _originQuestKey = quest.DBName;
         _originStepOrder = step.Order;
         _pinnedStep = StepProgress.GetCurrentStep(quest, _state, _data)?.Order != step.Order;
-        SavePerCharacter();
+        HasUnsavedChoice = true;
     }
 
     /// <summary>Choose an acquisition while allowing its actual placements to be resolved.</summary>
@@ -390,7 +390,7 @@ public sealed class NavigationController
         _originQuestKey = questKey;
         _originStepOrder = stepOrder;
         _pinnedStep = false;
-        SavePerCharacter();
+        HasUnsavedChoice = true;
         EngageTreasureHunt(questKey, stepOrder);
         Lead(_state.CurrentZone);
         return true;
@@ -508,7 +508,7 @@ public sealed class NavigationController
         _originStepOrder = order;
         _navigationOverride = null;
         _sourceSelection.Clear();
-        SavePerCharacter();
+        HasUnsavedChoice = true;
     }
 
     private void SetTreasureTarget(string questKey, int stepOrder)
@@ -788,13 +788,14 @@ public sealed class NavigationController
         _originQuestKey = null;
         _originStepOrder = 0;
         _pinnedStep = false;
-        SavePerCharacter();
+        HasUnsavedChoice = true;
     }
 
     /// <summary>Hide navigation without erasing the outgoing character's save.</summary>
     public void SuspendForMenu()
     {
         SavePerCharacter();
+        _planner.Forget();
         _treasureHunt.Drop();
         _sourceSelection.Clear();
         ResetTargetState();
@@ -875,12 +876,17 @@ public sealed class NavigationController
         return false;
     }
 
+    /// <summary>Whether the player's choice differs from the one that was last saved.</summary>
+    public bool HasUnsavedChoice { get; private set; }
+
     /// <summary>
     /// Write the selected step to the per-character config, or the step a
-    /// treasure hunt paused. Called on mod destroy and before character switch.
+    /// treasure hunt paused. That writes a file, so it waits for a frame without a
+    /// search, but never longer than the character stays.
     /// </summary>
     public void SavePerCharacter()
     {
+        HasUnsavedChoice = false;
         if (_navQuestEntry == null)
             return;
         var (questKey, stepOrder) = _treasureHunt.Saved(_originQuestKey, _originStepOrder);

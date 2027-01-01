@@ -44,7 +44,7 @@ internal sealed class StepPlanner
         (RequirementResolution Requirements, int Revision)
     > _plans = new();
     private string? _scene;
-    private int _searchedIn = -1;
+    private int _busyIn = -1;
     private int _revision;
     private int _stateVersion;
 
@@ -75,8 +75,13 @@ internal sealed class StepPlanner
         _liveIds = new int[data.ActivationCharacters.Count];
     }
 
-    /// <summary>Whether this frame has searched already, for the arrow, a page or a row.</summary>
-    public bool HasSearched => _searchedIn == Time.frameCount;
+    /// <summary>
+    /// Whether this frame has already done something that takes milliseconds, such as a
+    /// search for the arrow, a page or a row. What can wait takes another one.
+    /// </summary>
+    public bool IsBusy => _busyIn == Time.frameCount;
+
+    public void Occupy() => _busyIn = Time.frameCount;
 
     /// <summary>Changes when a plan can come out differently than before.</summary>
     public int Revision
@@ -122,7 +127,7 @@ internal sealed class StepPlanner
     /// <summary>
     /// The plans for a list of quests. A search can take milliseconds, so only one
     /// plan from before the last change is searched again, and none in a frame that
-    /// has searched already. The one that has waited longest comes first, so each has
+    /// is busy already. The one that has waited longest comes first, so each has
     /// its turn even when the next change comes before all are done.
     /// </summary>
     public void PlanRound(
@@ -146,7 +151,7 @@ internal sealed class StepPlanner
                     (oldest, oldestRevision) = (wanted[i], known.Revision);
             }
         }
-        if (behind > 0 && !HasSearched)
+        if (behind > 0 && !IsBusy)
         {
             Search(oldest);
             behind--;
@@ -178,6 +183,9 @@ internal sealed class StepPlanner
         );
     }
 
+    /// <summary>Another character may come, whose rows must not show the plans of this one.</summary>
+    public void Forget() => _plans.Clear();
+
     private void KeepPlansOf(string scene)
     {
         if (_scene == scene)
@@ -206,7 +214,7 @@ internal sealed class StepPlanner
         out QuestEntry activeQuest
     )
     {
-        _searchedIn = Time.frameCount;
+        Occupy();
         // A manual source must be resolved before automatic quest-reward unwrapping.
         (activeStep, activeQuest) =
             selection?.IsFor(quest, step) == true

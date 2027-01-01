@@ -32,7 +32,8 @@ internal sealed class TrackerRows
     private string? _lastNavigationQuestKey;
     private int _lastNavigationStepOrder;
 
-    // Per-quest cached step index for detecting step advances
+    // Per-quest cached step index for detecting step advances of one character
+    private int _character;
     private readonly Dictionary<string, int> _cachedStepIndex = new(
         System.StringComparer.OrdinalIgnoreCase
     );
@@ -298,6 +299,11 @@ internal sealed class TrackerRows
     /// </summary>
     private void DetectStepAdvances()
     {
+        if (_character != _tracker.LoadedCharacters)
+        {
+            _character = _tracker.LoadedCharacters;
+            _cachedStepIndex.Clear();
+        }
         foreach (var questKey in _tracker.TrackedQuests)
         {
             var quest = _data.GetByDBName(questKey);
