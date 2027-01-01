@@ -512,6 +512,16 @@ public sealed class OldAnswersTests
                 guide.Tick();
                 Assert.Equal(0f, guide.Nav.Distance, 1f);
             }
+
+            // Each choice searches a path to every place, so it waits for 10 m.
+            guide.Tick();
+            int before = UnityEngine.AI.NavMesh.Paths;
+            for (int meter = 1; meter <= 50; meter++)
+            {
+                game.StandAt(places[^1] + new Vector3(meter, 0f, 0f));
+                guide.Tick();
+            }
+            Assert.InRange(UnityEngine.AI.NavMesh.Paths - before, places.Count, 5 * places.Count);
         });
     }
 

@@ -228,6 +228,9 @@ namespace UnityEngine.AI
             return true;
         }
 
+        /// <summary>How often the mod searched a path, which takes long in the game.</summary>
+        public static int Paths;
+
         public static bool CalculatePath(
             Vector3 source,
             Vector3 target,
@@ -235,6 +238,7 @@ namespace UnityEngine.AI
             NavMeshPath path
         )
         {
+            Paths++;
             path.status = NavMeshPathStatus.PathComplete;
             return true;
         }
