@@ -469,6 +469,50 @@ public sealed class OldAnswersTests
         });
     }
 
+    [Fact]
+    public void The_marker_of_needed_loot_goes_with_the_body() =>
+        Play(Guide, At("Stowaway", 10, "BearMeat"), [], (game, guide) =>
+        {
+            guide.Run(AWhile);
+            var npc = NPCTable.LiveNPCs[0];
+            game.Kill(npc, Guide.GetByDBName("BearMeat")!.Steps![0].TargetKey!);
+            guide.Run(2);
+            string[] with = guide.Answers()["markers"].Split('\n');
+            npc.rotTimer = 1f;
+            guide.Run(3);
+            string[] without = guide.Answers()["markers"].Split('\n');
+            Assert.Single(with.Except(without), line => line.Contains("Loot"));
+        });
+
+    // Writing the file takes a millisecond or more, and so does the arrow's search.
+    [Fact]
+    public void An_accepted_quest_is_saved_in_a_frame_without_a_search() =>
+        Play(Guide, At("Stowaway", 10), [], (game, guide) =>
+        {
+            guide.Follow("BearMeat");
+            guide.Run(AWhile);
+            int writes = guide.Writes;
+            game.Accept("LUNCHBAG");
+            guide.Tick();
+            Assert.Contains("LUNCHBAG", guide.Tracker.TrackedQuests);
+            Assert.Equal(writes, guide.Writes);
+            guide.Run(AWhile);
+            Assert.True(guide.Writes > writes);
+        });
+
+    [Fact]
+    public void A_click_on_the_treasure_hunt_shows_its_distance_at_once() =>
+        Play(Guide, At("Stowaway", 10), [], (game, guide) =>
+        {
+            game.Hunt("Stowaway", new Vector3(30f, 0f, 40f));
+            guide.Run(AWhile);
+            guide.Follow("BearMeat");
+            guide.Run(AWhile);
+            game.StandAt(Vector3.zero);
+            guide.Nav.NavigateToTreasureHunt("", 0);
+            Assert.Equal(50f, guide.Nav.Distance, 0.1f);
+        });
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()
