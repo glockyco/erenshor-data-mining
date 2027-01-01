@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2027.101.0
 
 - Make the tracker, the guide window and the markers easier to read.
 - Show a quest as a plain list of steps, with the current step open.
