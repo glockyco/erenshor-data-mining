@@ -145,6 +145,9 @@ Only a human may approve the reviewed digest for live apply or resume. Changed s
    A dry run reads the live pages, counts the planned changes, and names each such page. Review each one.
    Copy live text that the repository should keep into the source file. Pass `--accept-drift <title>` for a page to overwrite.
 
+   After a correction in `mapping.json`, the processor or a module, publish the generated data and the modules too, not only the pages you changed. Otherwise the map shows the correction and the wiki keeps the old facts. Put the titles of all files under `variants/<variant>/wiki/lua/` into a pages file, and a dry run lists the ones that differ. Publish modules before data that needs their new wording. When an entity disappears, publish the lists that name it before `Data/Links`.
+   Then run `uv run python wiki-dev/check_script_errors.py <changed modules>`. It purges the articles that use them and lists those with a script error.
+
 4. Keep the deploy manifest and its rollback sidecars. Each deploy writes them to a new `repo-page-deploys/<UTC time>-<id>/` directory in the selected variant's wiki directory.
    Pass that run's `manifest.json` to `wiki rollback-repo-pages --manifest` to undo the deploy. `--manifest-output` chooses another path.
    Deployment checks source hashes, saves old text, and guards edits with live revisions.

@@ -6,9 +6,9 @@ What the mods, the wiki, the map and the sheets still need, with the most useful
 
 Every change makes the mod work out everything again, so looting one item with 12 tracked quests costs about a dozen slow frames. While a player loots about once a second, some tracked quests also keep an old step. Three releases fix this:
 
-1. Start over only if a fact that some rule has read is different, and let all tracked quests take turns.
+1. Correct 13 mistakes that the audit found, start over only if a fact that matters is different, and let all tracked quests take turns.
 2. Search kinds of places instead of every place, and let the markers check the zone first.
-3. Let arrow, tracker, quest page and loot list share one answer, with one piece of work per frame.
+3. Let tracker and quest page share their plans, with one piece of work per frame. Decide this after measuring the second release.
 
 Each release has to give the same answers as before for every quest, also after random events, and has to be faster when measured in the game. Change the plan if a finding warrants it.
 
@@ -16,13 +16,10 @@ The new text for Thunderstore comes with the first of these releases.
 
 ## 2. Correct what is wrong today
 
-- *Lost Faith (Quest)* says that a Stardust takes only one Lost Faith until it respawns. The game doesn't enforce that.
-- The Ancient Canine never spawns. Delete its wiki page and publish the sheets, which still list it.
 - The drop rates leave out that a body holds at most 8 items. That changes 11 of 1,569 loot tables slightly, such as the one of Molorai Captain Sigrid. Add it to `LootTableProbabilityCalculator` before the next Unity export.
 - Run a Unity export from `main`. It corrects the Golden Spirit's chance to 0.01% and exports `CanSpawn`, which replaces seven rules in `mapping.json`.
 - Ask the editors of *Recommended Gear* about its outdated parts.
 - Check which SimPlayer quotes on the zone pages really come from guild chat.
-- Correct the category *Dungeons*. Six dungeons lack it, such as Old Krakengard, and Lost Cellar has it by mistake.
 
 ## 3. Better pages for enemies and items
 
