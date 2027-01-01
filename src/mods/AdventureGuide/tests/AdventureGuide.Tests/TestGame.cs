@@ -298,6 +298,8 @@ internal sealed class TestGame : IDisposable
             npc = Create(prefab.name + "(Clone)", "", point.transform.position);
             npc.NPCName = prefab.GetComponent<NPC>()!.NPCName;
             npc.InitNewNPC(point);
+            if (point.SpawnedNPC != null)
+                Dead.Remove(point.SpawnedNPC);
             point.SpawnedNPC = npc;
             point.MyNPCAlive = true;
             point.SpawnIteration++;
@@ -323,7 +325,8 @@ internal sealed class TestGame : IDisposable
         PatchedCalls.Run(typeof(SpawnPoint), "ResetSpawnPoint", point, [], () =>
         {
             point.MyNPCAlive = false;
-            point.actualSpawnDelay = 600f * 60f;
+            // No two die at the same moment, so each waits a little longer than the last.
+            point.actualSpawnDelay = 600f * 60f + ++_deaths;
         });
     }
 
