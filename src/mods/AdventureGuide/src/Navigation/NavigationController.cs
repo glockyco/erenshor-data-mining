@@ -33,7 +33,8 @@ public sealed class NavigationController
     private bool IsOfferingCharacterLive(string key) =>
         _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero) != null;
 
-    private int _lastResolvedStateVersion = int.MinValue;
+    /// <summary>The state and the zone that the target was last resolved for.</summary>
+    private (int Version, string? Scene) _renewedFor;
     private string? _lastResolvedScene;
     private readonly HashSet<string> _reportedResolutionErrors = new(
         StringComparer.OrdinalIgnoreCase
@@ -566,7 +567,7 @@ public sealed class NavigationController
         var pinnedLine = _pinnedZoneLine;
         if (pinnedLine != null && !CanUseZoneLine(pinnedLine))
             pinnedLine = _pinnedZoneLine = null;
-        _lastResolvedStateVersion = _state.Version;
+        _renewedFor = (_state.Version, currentScene);
         bool sameResolutionScene = string.Equals(
             _lastResolvedScene,
             currentScene,
@@ -926,19 +927,28 @@ public sealed class NavigationController
         RouteInstruction = null;
     }
 
-    private bool ObserveScene(string currentScene)
+    /// <summary>
+    /// Resolve the target again after a change of the state or the zone. Moves on to
+    /// the quest's current step once the selected one is done.
+    /// </summary>
+    private void Renew(string currentScene)
     {
-        if (!CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
-            return false;
-        _navigationScene = currentScene;
-        _hasOfferings = HasOfferings(currentScene);
-        InvalidateCrossZoneCache();
-        if (!_navigatingTreasure)
+        if (CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
+        {
+            _navigationScene = currentScene;
+            _hasOfferings = HasOfferings(currentScene);
+            InvalidateCrossZoneCache();
+        }
+        if (_renewedFor == (_state.Version, currentScene))
+            return;
+        _renewedFor = (_state.Version, currentScene);
+        if (_navigatingTreasure)
+            RevalidateCrossZoneCache(currentScene);
+        else
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-        return true;
     }
 
-    // Apart from ObserveScene, which would otherwise create the lambda's object in every frame.
+    // Apart from Renew, which would otherwise create the lambda's object in every frame.
     private bool HasOfferings(string scene) =>
         _data.Activations.Values.Any(activation =>
             string.Equals(activation.Scene, scene, StringComparison.OrdinalIgnoreCase)
@@ -948,41 +958,20 @@ public sealed class NavigationController
     public bool IsManualSourceOverride => _sourceSelection.IsActive;
 
     /// <summary>
-    /// Called when game state changes (quest assigned, inventory changed, NPC
-    /// killed). Moves on to the quest's current step once the selected one is
-    /// done, and resolves the target again.
-    /// </summary>
-    public void OnGameStateChanged(string currentScene)
-    {
-        if (ObserveScene(currentScene))
-            return;
-        RefreshForState(currentScene);
-    }
-
-    /// <summary>
     /// Called when a quest was handed in. Its navigation ends, also for a
     /// repeatable quest, whose next round starts when the player selects it.
     /// </summary>
-    public void OnQuestFinished(string dbName, string currentScene)
+    public void OnQuestFinished(string dbName)
     {
         if (
             !_navigatingTreasure
             && string.Equals(dbName, _originQuestKey, StringComparison.OrdinalIgnoreCase)
         )
             Clear();
-        OnGameStateChanged(currentScene);
     }
 
-    private void RefreshForState(string currentScene)
-    {
-        if (_navigatingTreasure)
-            RevalidateCrossZoneCache(currentScene);
-        else
-            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-    }
-
-    /// <summary>Refresh sources, target requirements, and route gates when room contents change.</summary>
-    public void OnFurnishingsChanged(string currentScene) => RefreshForState(currentScene);
+    /// <summary>Look for the nearest place in the next frame, because a creature has died.</summary>
+    public void LookAgain() => _sourceRescanTimer = SourceRescanInterval;
 
     /// <summary>
     /// Call each frame. Updates distance/direction to the active target.
@@ -991,7 +980,7 @@ public sealed class NavigationController
     /// </summary>
     public void Update(string currentScene)
     {
-        ObserveScene(currentScene);
+        Renew(currentScene);
         if (_hasOfferings && _planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
         Lead(currentScene);
@@ -1059,9 +1048,7 @@ public sealed class NavigationController
                 if (_sourceRescanTimer >= SourceRescanInterval)
                 {
                     _sourceRescanTimer = 0f;
-                    UpdateNearestPlace(currentScene);
-                    if (Target == null)
-                        return;
+                    LeadToPlace(currentScene);
                     if (Target.IsCrossZone(currentScene))
                     {
                         UpdateCrossZoneRouting(currentScene, playerPos.Value);
@@ -1183,20 +1170,6 @@ public sealed class NavigationController
             }
         );
         return result;
-    }
-
-    /// <summary>Re-pick the nearest place without rebuilding unchanged requirement guidance.</summary>
-    private void UpdateNearestPlace(string currentScene)
-    {
-        if (
-            NavigationResolutionPolicy.ShouldResolveRequirements(
-                _state.Version,
-                _lastResolvedStateVersion
-            )
-        )
-            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-        if (_places.Count > 0)
-            LeadToPlace(currentScene);
     }
 
     /// <summary>Per-frame: follow the living character the arrow leads to.</summary>

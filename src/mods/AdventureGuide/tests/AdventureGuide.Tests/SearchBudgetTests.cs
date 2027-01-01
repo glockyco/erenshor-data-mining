@@ -31,11 +31,11 @@ public sealed class SearchBudgetTests
     private const int Frames = 119;
 
     [Theory]
-    [InlineData(GameChange.OtherItem, SearchesPerChange)]
-    [InlineData(GameChange.OpenedBag, SearchesPerChange)]
+    [InlineData(GameChange.OtherItem, 0)]
+    [InlineData(GameChange.SortedBag, 0)]
     [InlineData(GameChange.NeededItem, SearchesPerChange)]
     [InlineData(GameChange.Level, SearchesPerChange)]
-    [InlineData(GameChange.Death, SearchesPerDeath)]
+    [InlineData(GameChange.Death, 0)]
     internal void A_change_starts_few_searches(GameChange change, int most)
     {
         foreach (var player in Players)
@@ -48,8 +48,8 @@ public sealed class SearchBudgetTests
                 case GameChange.OtherItem:
                     walk.Game.Loot("item:cloth scrap");
                     break;
-                case GameChange.OpenedBag:
-                    walk.Game.OpenBag();
+                case GameChange.SortedBag:
+                    walk.Game.SortBag();
                     break;
                 case GameChange.NeededItem:
                     walk.Game.Loot(walk.Game.Mentioned[0]);

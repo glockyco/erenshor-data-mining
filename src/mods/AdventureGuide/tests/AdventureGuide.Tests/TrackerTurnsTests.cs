@@ -19,21 +19,27 @@ public sealed class TrackerTurnsTests
     [Fact]
     public void Every_row_has_its_turn_after_a_change() => ClaimWhile((_, _) => { });
 
-    // Farming brings an item every second or faster, and each one starts again at the
-    // first quest. The quests that are tracked last never have their turn.
-    [Theory]
-    [InlineData("item:cloth scrap", false)]
-    [InlineData("item:gen - luminstone", true)]
-    public void Every_row_has_its_turn_while_the_player_loots(string item, bool isNeeded) =>
+    // Farming brings an item every second or faster.
+    [Fact]
+    public void Every_row_has_its_turn_while_the_player_loots_what_no_quest_needs() =>
+        ClaimWhileLooting("item:cloth scrap", isNeeded: false);
+
+    // Each of them starts again at the first quest. The quests that are tracked last
+    // never have their turn.
+    [Fact]
+    public void Every_row_has_its_turn_while_the_player_loots_what_a_quest_needs() =>
         KnownMistake.Shows("rows are behind, all at the end", () =>
-            ClaimWhile(
-                (game, frame) =>
-                {
-                    Assert.Equal(isNeeded, game.Mentioned.Contains(item));
-                    if (frame % 45 == 0)
-                        game.Loot(item);
-                }
-            )
+            ClaimWhileLooting("item:gen - luminstone", isNeeded: true)
+        );
+
+    private static void ClaimWhileLooting(string item, bool isNeeded) =>
+        ClaimWhile(
+            (game, frame) =>
+            {
+                Assert.Equal(isNeeded, game.Mentioned.Contains(item));
+                if (frame % 45 == 0)
+                    game.Loot(item);
+            }
         );
 
     /// <summary>

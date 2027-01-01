@@ -90,16 +90,8 @@ internal sealed class TestGuide : IDisposable
     /// <summary>Let the game's changes reach this guide, as AdventureGuideRuntime.Start does.</summary>
     public void Connect()
     {
-        QuestAssignPatch.Tracker = State;
-        QuestAssignPatch.Nav = Nav;
-        QuestAssignPatch.Loot = _loot;
-        QuestAssignPatch.TrackerPins = Tracker;
-        QuestFinishPatch.Tracker = State;
-        QuestFinishPatch.Nav = Nav;
-        QuestFinishPatch.Loot = _loot;
-        QuestFinishPatch.TrackerPins = Tracker;
-        InventoryPatch.Tracker = State;
-        InventoryPatch.Loot = _loot;
+        QuestAssignPatch.Updates = _updates;
+        QuestFinishPatch.Updates = _updates;
         SpawnPatch.Registry = _entities;
         SpawnPatch.Timers = _timers;
         SpawnPatch.Markers = _markers;
@@ -111,7 +103,6 @@ internal sealed class TestGuide : IDisposable
         DeathPatch.Timers = _timers;
         DeathPatch.Markers = _markers;
         DeathPatch.Loot = _loot;
-        DeathPatch.Tracker = State;
         DeathPatch.Nav = Nav;
         _game.SceneLoaded += _updates.OnSceneLoaded;
         // The tracker's window takes a finished quest off the list after a moment.
@@ -125,20 +116,16 @@ internal sealed class TestGuide : IDisposable
     public void Dispose()
     {
         _game.SceneLoaded -= _updates.OnSceneLoaded;
-        if (ReferenceEquals(QuestAssignPatch.Tracker, State))
+        if (ReferenceEquals(QuestAssignPatch.Updates, _updates))
         {
-            QuestAssignPatch.Tracker = QuestFinishPatch.Tracker = null;
-            InventoryPatch.Tracker = DeathPatch.Tracker = null;
-            QuestAssignPatch.Nav = QuestFinishPatch.Nav = DeathPatch.Nav = null;
-            QuestAssignPatch.Loot = QuestFinishPatch.Loot = null;
-            InventoryPatch.Loot = SpawnPatch.Loot = DeathPatch.Loot = null;
-            QuestAssignPatch.TrackerPins = QuestFinishPatch.TrackerPins = null;
+            QuestAssignPatch.Updates = QuestFinishPatch.Updates = null;
+            DeathPatch.Nav = null;
+            SpawnPatch.Loot = DeathPatch.Loot = null;
             SpawnPatch.Registry = NpcStartPatch.Entities = DeathPatch.Registry = null;
             SpawnPatch.Timers = DeathPatch.Timers = null;
             SpawnPatch.Markers = SpawnResetPatch.Markers = null;
             NpcStartPatch.Markers = DeathPatch.Markers = null;
         }
-        _updates.Dispose();
         _markers.Destroy();
         _config.Dispose();
     }

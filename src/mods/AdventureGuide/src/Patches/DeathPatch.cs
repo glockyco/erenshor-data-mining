@@ -1,5 +1,4 @@
 using AdventureGuide.Navigation;
-using AdventureGuide.State;
 using HarmonyLib;
 
 namespace AdventureGuide.Patches;
@@ -17,7 +16,6 @@ internal static class DeathPatch
     internal static SpawnTimerTracker? Timers;
     internal static WorldMarkerSystem? Markers;
     internal static LootScanner? Loot;
-    internal static QuestStateTracker? Tracker;
     internal static NavigationController? Nav;
 
     [HarmonyPostfix]
@@ -37,6 +35,6 @@ internal static class DeathPatch
         Timers?.OnNPCDeath(npc);
         Markers?.MarkSpawnDirty();
         Loot?.MarkDirty();
-        Nav?.OnGameStateChanged(Tracker?.CurrentZone ?? "");
+        Nav?.LookAgain();
     }
 }

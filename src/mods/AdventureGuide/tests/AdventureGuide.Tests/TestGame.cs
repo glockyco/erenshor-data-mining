@@ -116,7 +116,7 @@ internal sealed class TestGame : IDisposable
         foreach (var (key, count) in player.Bags)
             SetCount(key, count);
         foreach (var (key, _) in player.Worn)
-            _inventory.EquipmentSlots = [.. _inventory.EquipmentSlots, Icon(key, 1)];
+            _inventory.EquipmentSlots.Add(Icon(key, 1));
         PlaceScene(player.Scene);
     }
 
@@ -382,43 +382,31 @@ internal sealed class TestGame : IDisposable
 
     private void SetCount(string key, int count)
     {
-        var slots = _inventory.StoredSlots.ToList();
-        slots.RemoveAll(slot => slot.MyItem == ItemOf(key));
+        _inventory.StoredSlots.RemoveAll(slot => slot.MyItem == ItemOf(key));
         if (count > 0)
-            slots.Add(Icon(key, count));
-        _inventory.StoredSlots = [.. slots];
+            _inventory.StoredSlots.Add(Icon(key, count));
     }
 
     public int CountOf(string key) =>
-        _inventory.StoredSlots.FirstOrDefault(slot => slot.MyItem == ItemOf(key))?.Quantity ?? 0;
+        _inventory.StoredSlots.Find(slot => slot.MyItem == ItemOf(key))?.Quantity ?? 0;
 
-    /// <summary>Loot with the bag closed, which the game reports to nobody.</summary>
-    public void Loot(string key, int count = 1) =>
-        PatchedCalls.Run(typeof(Inventory), "AddItemToInv", _inventory, [ItemOf(key)], () =>
-            SetCount(key, CountOf(key) + count)
-        );
+    public void Loot(string key, int count = 1) => SetCount(key, CountOf(key) + count);
 
-    public void Lose(string key) => Refresh(() => SetCount(key, 0));
+    public void Lose(string key) => SetCount(key, 0);
 
-    private void Refresh(Action? play = null) =>
-        PatchedCalls.Run(typeof(Inventory), "UpdatePlayerInventory", _inventory, [], play);
-
-    /// <summary>The bag reports itself although nothing in it changed.</summary>
-    public void OpenBag() => Refresh();
+    /// <summary>The player moves items to other slots, which changes no count.</summary>
+    public void SortBag() => _inventory.StoredSlots.Reverse();
 
     /// <summary>Put an item on, or take it off when it is worn.</summary>
-    public void Wear(string key) =>
-        Refresh(() =>
-        {
-            var worn = _inventory.EquipmentSlots.ToList();
-            if (worn.RemoveAll(slot => KeyOf(slot) == key) == 0)
-                worn.Add(Icon(key, 1));
-            _inventory.EquipmentSlots = [.. worn];
-        });
+    public void Wear(string key)
+    {
+        if (_inventory.EquipmentSlots.RemoveAll(slot => KeyOf(slot) == key) == 0)
+            _inventory.EquipmentSlots.Add(Icon(key, 1));
+    }
 
     /// <summary>The same for the charm slot, which the game's item checks leave out.</summary>
     public void Charm(string key) =>
-        Refresh(() => _inventory.CharmSlot = _inventory.CharmSlot == null ? Icon(key, 1) : null);
+        _inventory.CharmSlot = _inventory.CharmSlot == null ? Icon(key, 1) : null;
 
     private static ItemIcon Slot(string name) =>
         (ItemIcon)typeof(PlanningTableUI).GetField(name)!.GetValue(GameData.PlanningUI)!;
@@ -435,20 +423,30 @@ internal sealed class TestGame : IDisposable
     public void Accept(string dbName) =>
         PatchedCalls.Run(typeof(GameData), "AssignQuest", null, [dbName], () =>
         {
-            if (!GameData.CompletedQuests!.Contains(dbName))
-                GameData.HasQuest!.Add(dbName);
+            if (!GameData.HasQuest!.Contains(dbName) && !GameData.CompletedQuests!.Contains(dbName))
+                GameData.HasQuest.Add(dbName);
         });
 
+    /// <summary>Hand a quest in. The game can hand out the next one before the call ends.</summary>
     public void Finish(string dbName) =>
         PatchedCalls.Run(typeof(GameData), "FinishQuest", null, [dbName], () =>
-            FinishByScript(dbName)
-        );
+        {
+            if (GameData.CompletedQuests!.Contains(dbName))
+                return;
+            FinishByScript(dbName);
+            if (
+                _data.GetByDBName(dbName)?.Rewards?.NextQuestStableKey is { } key
+                && _data.GetByStableKey(key) is { } next
+            )
+                Accept(next.DBName);
+        });
 
     /// <summary>GameData.CloseQuestline and some events write to the lists themselves.</summary>
     public void FinishByScript(string dbName)
     {
         GameData.HasQuest!.Remove(dbName);
-        GameData.CompletedQuests!.Add(dbName);
+        if (!GameData.CompletedQuests!.Contains(dbName))
+            GameData.CompletedQuests.Add(dbName);
     }
 
     public void SetStanding(string faction, float value) =>

@@ -20,14 +20,6 @@ public sealed class ItemIcon
 {
     public Item? MyItem;
     public int Quantity;
-
-    public void UseConsumable() { }
-
-    private void QuickBank() { }
-
-    private void QuickTrade() { }
-
-    private void QuickSmith() { }
 }
 
 public sealed class PlanningTableUI
@@ -55,31 +47,11 @@ public sealed class PlanningTableUI
 public sealed class Inventory
 {
     public Item Empty = new();
-    public ItemIcon[] StoredSlots = [];
-    public ItemIcon[] EquipmentSlots = [];
+    public List<ItemIcon> StoredSlots = [];
+    public List<ItemIcon> EquipmentSlots = [];
     public ItemIcon? AuraSlot;
     public ItemIcon? CharmSlot;
-    public ItemIcon[] CosmeticSlots = [];
-
-    public void UpdatePlayerInventory() { }
-
-    public void AddItemToInv(Item item) { }
-
-    public void AddItemToInv(Item item, int quality) { }
-
-    public void ForceItemToInv(Item item) { }
-
-    public void ForceItemToInv(Item item, int quality) { }
-}
-
-public sealed class GlobalBank
-{
-    public void DumpInventory() { }
-}
-
-public sealed class AuctionHouseUI
-{
-    public void CommitItem() { }
+    public List<ItemIcon> CosmeticSlots = [];
 }
 
 public static class OutOfZoneProgression
@@ -95,8 +67,8 @@ public static class GameData
     public static bool AccountClaimedReliquary;
     public static string? ReliqDest;
     public static Vector3 ReliqLanding;
-    public static HashSet<string>? HasQuest;
-    public static HashSet<string>? CompletedQuests;
+    public static List<string>? HasQuest;
+    public static List<string>? CompletedQuests;
     public static List<string>? Keyring;
     public static Component? PlayerControl;
     public static Transform? GameCamPos;

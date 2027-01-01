@@ -35,7 +35,7 @@ public sealed class EncounterProjectionTests : IDisposable
         if (completed)
             game.Completed.Add("CLAIM");
         var state = new QuestStateTracker(data, game);
-        state.SyncFromGameData();
+        state.Update();
         var quest = data.GetByStableKey(ClaimQuest)!;
 
         Assert.Equal(status, state.GetStatus(quest));
@@ -76,7 +76,7 @@ public sealed class EncounterProjectionTests : IDisposable
         Assert.DoesNotContain("CLAIM", state.CompletedQuests);
         game.Active.Remove("CLAIM");
         game.AccountClaimed = false;
-        state.SyncFromGameData();
+        state.Update();
         Assert.Equal(
             QuestRuntimeStatus.ImplicitlyActive,
             state.GetStatus(data.GetByDBName("CLAIM")!)
@@ -250,70 +250,50 @@ public sealed class EncounterProjectionTests : IDisposable
     }
 
     [Fact]
-    public void Primitive_changes_invalidate_once_and_expose_current_typed_reads()
+    public void Everything_that_changes_in_one_tick_counts_once()
     {
         var game = new GameSnapshot();
-        var state = new QuestStateTracker(Data(), game);
-        int events = 0;
-        int eventVersion = -1;
-        state.PrimitiveStateChanged += () =>
-        {
-            events++;
-            eventVersion = state.Version;
-        };
-        int before = state.Version;
-        game.AccountClaimed = true;
-        game.ReturnZone = "ZoneA";
-        game.ReturnLanding = new Vector3(1, 2, 3);
-        game.PlayerLevel = 12;
-        state.Update();
-
-        Assert.Equal(before + 1, state.Version);
-        Assert.Equal(state.Version, eventVersion);
-        Assert.Equal(1, events);
-        Assert.True(state.Gates.Facts.ReadAccountState(EncounterStateKeys.ReliquaryClaimed));
-        Assert.Equal(
-            "ZoneA",
-            state.Gates.Facts.ReadCharacterZoneState(EncounterStateKeys.ReturnZone)
-        );
-        Assert.Equal(
-            3,
-            state.Gates.Facts.ReadCharacterPositionState(EncounterStateKeys.ReturnLanding)!.Value.z
-        );
-        Assert.Equal(12, state.Gates.Facts.PlayerLevel);
-        state.Update();
-        Assert.Equal(before + 1, state.Version);
-        Assert.Equal(1, events);
-        game.PlayerLevel = 13;
-        state.Update();
-        Assert.Equal(before + 2, state.Version);
-        Assert.Equal(2, events);
-    }
-
-    [Fact]
-    public void Character_load_changes_projection_and_return_state_with_one_invalidation()
-    {
-        var game = new GameSnapshot { ReturnZone = "ZoneA", ReturnLanding = new Vector3(1, 2, 3) };
         game.Completed.Add("CLAIM");
         var data = Data();
         var state = new QuestStateTracker(data, game);
-        state.OnCharacterLoaded();
         Assert.True(state.IsCompleted(data.GetByDBName("CLAIM")!));
-        int events = 0;
-        state.PrimitiveStateChanged += () => events++;
-        int version = state.Version;
+        Assert.Equal(0, state.CountItem("item:key"));
+        int before = state.Version;
         game.Completed.Clear();
-        game.ReturnZone = "ZoneB";
-        game.ReturnLanding = new Vector3(4, 5, 6);
-        state.OnCharacterLoaded();
-
-        Assert.Equal(version + 1, state.Version);
-        Assert.Equal(1, events);
-        Assert.False(state.IsCompleted(data.GetByDBName("CLAIM")!));
-        Assert.Equal("ZoneB", state.ReadCharacterZoneState(EncounterStateKeys.ReturnZone));
-        Assert.Empty(state.CompletedQuests);
+        game.Inventory["item:key"] = 2;
+        game.ReturnZone = "ZoneA";
+        game.ReturnLanding = new Vector3(1, 2, 3);
+        game.PlayerLevel = 12;
+        game.PlayerClass = "Druid";
+        // Until the tick, everybody sees the same old state.
+        Assert.True(state.IsCompleted(data.GetByDBName("CLAIM")!));
+        Assert.Equal(0, state.CountItem("item:key"));
         state.Update();
-        Assert.Equal(1, events);
+
+        Assert.Equal(before + 1, state.Version);
+        var facts = state.Gates.Facts;
+        Assert.False(state.IsCompleted(data.GetByDBName("CLAIM")!));
+        Assert.Equal(2, state.CountItem("item:key"));
+        Assert.Equal("ZoneA", facts.ReadCharacterZoneState(EncounterStateKeys.ReturnZone));
+        Assert.Equal(
+            3,
+            facts.ReadCharacterPositionState(EncounterStateKeys.ReturnLanding)!.Value.z
+        );
+        Assert.Equal(12, facts.PlayerLevel);
+        Assert.Equal("Druid", state.PlayerClass);
+        state.Update();
+        Assert.Equal(before + 1, state.Version);
+        game.AccountClaimed = true;
+        state.Update();
+        Assert.Equal(before + 2, state.Version);
+        Assert.True(facts.ReadAccountState(EncounterStateKeys.ReliquaryClaimed));
+        Assert.Throws<ArgumentException>(() => facts.ReadAccountState("account_state:absent"));
+        Assert.Throws<ArgumentException>(() =>
+            facts.ReadCharacterZoneState("character_state:absent")
+        );
+        Assert.Throws<ArgumentException>(() =>
+            facts.ReadCharacterPositionState("character_state:absent")
+        );
     }
 
     [Fact]
@@ -341,18 +321,11 @@ public sealed class EncounterProjectionTests : IDisposable
         GameData.ReliqDest = "ZoneA";
         GameData.ReliqLanding = new Vector3(4, 5, 6);
         GameData.PlayerStats = new Stats { Level = 17 };
-        var live = LiveQuestGameState.Instance;
-        Assert.True(live.ReadAccountState(EncounterStateKeys.ReliquaryClaimed));
-        Assert.Equal("ZoneA", live.ReadCharacterZoneState(EncounterStateKeys.ReturnZone));
-        Assert.Equal(6, live.ReadCharacterPositionState(EncounterStateKeys.ReturnLanding)!.Value.z);
+        var live = new LiveQuestGameState();
+        Assert.True(live.ReliquaryClaimed);
+        Assert.Equal("ZoneA", live.ReturnZone);
+        Assert.Equal(6, live.ReturnLanding!.Value.z);
         Assert.Equal(17, live.PlayerLevel);
-        Assert.Throws<ArgumentException>(() => live.ReadAccountState("account_state:absent"));
-        Assert.Throws<ArgumentException>(() =>
-            live.ReadCharacterZoneState("character_state:absent")
-        );
-        Assert.Throws<ArgumentException>(() =>
-            live.ReadCharacterPositionState("character_state:absent")
-        );
     }
 
     [Fact]
@@ -374,7 +347,7 @@ public sealed class EncounterProjectionTests : IDisposable
         };
         var data = Data();
         var state = new QuestStateTracker(data);
-        state.SyncFromGameData();
+        state.Update();
 
         Assert.True(state.IsCompleted(data.GetByDBName("CLAIM")!));
         Assert.True(state.IsGameQuestActive("CLAIM"));

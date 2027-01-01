@@ -103,7 +103,7 @@ public sealed class GuideWalkTests
 
     [Theory]
     [InlineData(GameChange.OtherItem)]
-    [InlineData(GameChange.OpenedBag)]
+    [InlineData(GameChange.SortedBag)]
     internal void Nothing_that_the_guide_shows_rests_on_this(GameChange change)
     {
         foreach (var player in Players)

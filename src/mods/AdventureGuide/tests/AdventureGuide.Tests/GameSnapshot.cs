@@ -22,27 +22,30 @@ internal sealed class GameSnapshot : IQuestGameState
     public int MaxLevel => 35;
     public string? PlayerClass { get; set; }
 
-    public (int Active, int Completed) QuestListLengths => (Active.Count, Completed.Count);
+    public bool ReliquaryClaimed => AccountClaimed;
 
-    public void CopyActiveQuestsTo(HashSet<string> destination) => destination.UnionWith(Active);
-
-    public void CopyCompletedQuestsTo(HashSet<string> destination) =>
-        destination.UnionWith(Completed);
-
-    public void CopyInventoryCountsTo(Dictionary<string, int> destination)
+    public bool ReadQuests(HashSet<string> active, HashSet<string> completed)
     {
+        if (active.SetEquals(Active) && completed.SetEquals(Completed))
+            return false;
+        active.Clear();
+        active.UnionWith(Active);
+        completed.Clear();
+        completed.UnionWith(Completed);
+        return true;
+    }
+
+    public bool ReadItems(HeldItems items)
+    {
+        items.BeginCount();
         foreach (var (key, count) in Inventory)
-            destination[key] = count;
-    }
-
-    public void CopyEquippedCountsTo(Dictionary<string, int> destination)
-    {
+            items.AddBagged(key, count);
         foreach (var (key, count) in Equipped)
-            destination[key] = count;
+            items.AddEquipped(key, count);
+        foreach (string key in OtherWorn)
+            items.AddWornElsewhere(key);
+        return items.EndCount();
     }
-
-    public void CopyOtherWornItemsTo(HashSet<string> destination) =>
-        destination.UnionWith(OtherWorn);
 
     public bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings)
     {
@@ -51,19 +54,4 @@ internal sealed class GameSnapshot : IQuestGameState
             changed |= standings[faction].Update(value);
         return changed;
     }
-
-    public bool ReadAccountState(string key) =>
-        key == EncounterStateKeys.ReliquaryClaimed
-            ? AccountClaimed
-            : throw new ArgumentException(key, nameof(key));
-
-    public string? ReadCharacterZoneState(string key) =>
-        key == EncounterStateKeys.ReturnZone
-            ? ReturnZone
-            : throw new ArgumentException(key, nameof(key));
-
-    public Vector3? ReadCharacterPositionState(string key) =>
-        key == EncounterStateKeys.ReturnLanding
-            ? ReturnLanding
-            : throw new ArgumentException(key, nameof(key));
 }

@@ -3,6 +3,7 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+[Collection("Game state")]
 public sealed class FactionStandingTests
 {
     [Fact]
@@ -21,20 +22,19 @@ public sealed class FactionStandingTests
         var cultist = new ItemSource { Type = "drop", Standing = data.Standings["Molarai"] };
         var game = new GameSnapshot();
         var state = new QuestStateTracker(data, game);
-        int changes = 0;
-        state.PrimitiveStateChanged += () => changes++;
+        int version = state.Version;
         Assert.Equal((true, false), (guard.Friendly, cultist.Friendly));
 
         game.Standings["Guard"] = 5;
         state.Update();
-        Assert.Equal(0, changes);
+        Assert.Equal(version, state.Version);
 
         // The game's characters attack at zero too.
         game.Standings["Guard"] = 0;
         game.Standings["Molarai"] = 1;
         state.Update();
         state.Update();
-        Assert.Equal(1, changes);
+        Assert.Equal(version + 1, state.Version);
         Assert.Equal((false, true), (guard.Friendly, cultist.Friendly));
     }
 }

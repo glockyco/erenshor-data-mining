@@ -460,7 +460,7 @@ internal sealed class QuestWalk
         // GameData.AssignQuest ignores quests the player has or had.
         if (Game.Completed.Contains(quest.DBName) || !Game.Active.Add(quest.DBName))
             return;
-        State.OnQuestAssigned(quest.DBName);
+        State.Update();
     }
 
     private void Complete(QuestEntry quest)
@@ -469,7 +469,7 @@ internal sealed class QuestWalk
         Game.Active.Remove(quest.DBName);
         Game.Completed.Add(quest.DBName);
         _finished.Add(quest.DBName);
-        State.OnQuestCompleted(quest.DBName);
+        State.Update();
         foreach (var reward in _rewards[quest.StableKey])
             if (reward.VariantKey == null || sets?.Contains(reward.VariantKey) != false)
                 Give(_rewardItems[reward], 1);
@@ -518,14 +518,14 @@ internal sealed class QuestWalk
                 left -= taken;
             }
         }
-        State.OnInventoryChanged();
+        State.Update();
         return [.. sets.Select(set => set.Key)];
     }
 
     private void Give(string item, int count)
     {
         Game.Inventory[item] = Game.Inventory.GetValueOrDefault(item) + count;
-        State.OnInventoryChanged();
+        State.Update();
     }
 
     private void MoveTo(string scene)

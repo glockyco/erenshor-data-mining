@@ -18,8 +18,8 @@ internal enum GameChange
     /// <summary>An item that opens a way between two zones comes or goes.</summary>
     WayItem,
 
-    /// <summary>The bag reports itself although nothing in it changed.</summary>
-    OpenedBag,
+    /// <summary>Items change their places in the bag, but not their number.</summary>
+    SortedBag,
     QuestAccepted,
     QuestFinished,
 
@@ -299,8 +299,8 @@ internal sealed class GuideWalk : IDisposable
             case GameChange.Charm:
                 Game.Charm(Pick(_worn));
                 break;
-            case GameChange.OpenedBag:
-                Game.OpenBag();
+            case GameChange.SortedBag:
+                Game.SortBag();
                 break;
             case GameChange.QuestAccepted:
                 Game.Accept(Pick(Open()).DBName);

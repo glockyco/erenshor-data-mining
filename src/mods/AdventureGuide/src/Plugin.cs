@@ -184,16 +184,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             DebugAPI.GroundPath = _groundPath;
             DebugAPI.Markers = _markers;
 
-            QuestAssignPatch.Tracker = _state;
-            QuestAssignPatch.Nav = _nav;
-            QuestAssignPatch.Loot = _lootScanner;
-            QuestAssignPatch.TrackerPins = _trackerState;
-            QuestFinishPatch.Tracker = _state;
-            QuestFinishPatch.Nav = _nav;
-            QuestFinishPatch.Loot = _lootScanner;
-            QuestFinishPatch.TrackerPins = _trackerState;
-            InventoryPatch.Tracker = _state;
-            InventoryPatch.Loot = _lootScanner;
+            QuestAssignPatch.Updates = _updates;
+            QuestFinishPatch.Updates = _updates;
             SpawnPatch.Registry = _entities;
             SpawnPatch.Timers = _timers;
             SpawnPatch.Markers = _markers;
@@ -205,7 +197,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             DeathPatch.Timers = _timers;
             DeathPatch.Markers = _markers;
             DeathPatch.Loot = _lootScanner;
-            DeathPatch.Tracker = _state;
             DeathPatch.Nav = _nav;
             QuestMarkerPatch.SetSuppression(_config.ShowWorldMarkers.Value);
             PointerOverUIPatch.WantsMouse = () => _wantsMouseCapture;
@@ -226,7 +217,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             pickups.OnSceneLoaded();
             _updates.LoadCharacterState(SceneManager.GetActiveScene().name);
             var currentScene = SceneManager.GetActiveScene().name;
-            _inGameplay = currentScene != "Menu" && currentScene != "LoadScene";
+            _inGameplay = GuideUpdates.IsZone(currentScene);
 
             int withSteps = 0;
             foreach (var q in _data.All)
@@ -327,7 +318,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _config.UiScale.SettingChanged -= OnUiScaleChanged;
             _config.ResetWindowLayout.SettingChanged -= OnResetWindowLayout;
         }
-        _updates?.Dispose();
 
         QuestMarkerPatch.SetSuppression(false);
         _harmony?.UnpatchSelf();
@@ -358,17 +348,14 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (_config!.UiScale.Value < 0f && scene.name != "Menu" && scene.name != "LoadScene")
+        if (_config!.UiScale.Value < 0f && GuideUpdates.IsZone(scene.name))
             OnUiScaleChanged(this, EventArgs.Empty);
         CameraCache.Invalidate();
         GameWindowOverlap.Reset();
-        _inGameplay = scene.name != "Menu" && scene.name != "LoadScene";
+        _inGameplay = GuideUpdates.IsZone(scene.name);
         if (!_inGameplay)
         {
             _window?.Hide();
-            _nav?.SuspendForMenu();
-            _trackerState?.SuspendForMenu();
-            _config?.SuspendCharacter();
             ClearImGuiCaptureState();
         }
         _updates?.OnSceneLoaded(scene.name);
@@ -500,16 +487,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
     {
         PatchGuard.Reset();
         ConfigWriteFailure.Reset();
-        QuestAssignPatch.Tracker = null;
-        QuestAssignPatch.Nav = null;
-        QuestAssignPatch.Loot = null;
-        QuestAssignPatch.TrackerPins = null;
-        QuestFinishPatch.Tracker = null;
-        QuestFinishPatch.Nav = null;
-        QuestFinishPatch.Loot = null;
-        QuestFinishPatch.TrackerPins = null;
-        InventoryPatch.Tracker = null;
-        InventoryPatch.Loot = null;
+        QuestAssignPatch.Updates = null;
+        QuestFinishPatch.Updates = null;
         SpawnPatch.Registry = null;
         SpawnPatch.Timers = null;
         SpawnPatch.Markers = null;
@@ -521,7 +500,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         DeathPatch.Timers = null;
         DeathPatch.Markers = null;
         DeathPatch.Loot = null;
-        DeathPatch.Tracker = null;
         DeathPatch.Nav = null;
         QuestMarkerPatch.SuppressGameMarkers = false;
         PointerOverUIPatch.WantsMouse = null;

@@ -1,6 +1,6 @@
 namespace AdventureGuide.State;
 
-/// <summary>Reads raw tracker primitives, quest and inventory mirrors, stored slots and the live keyring.</summary>
+/// <summary>Reads what the tracker has read from the game, and the live hour.</summary>
 public sealed class GameGateFacts : IGateFacts
 {
     private readonly QuestStateTracker _state;
@@ -26,8 +26,7 @@ public sealed class GameGateFacts : IGateFacts
 
     public bool IsWorn(string itemStableKey) => _state.IsWorn(itemStableKey);
 
-    public bool IsOnKeyring(string gameId) =>
-        GameData.Keyring != null && GameData.Keyring.Contains(gameId);
+    public bool IsOnKeyring(string gameId) => _state.IsOnKeyring(gameId);
 
     public string? StoredItemIn(string slot) => _state.Furnishings.ItemKeyIn(slot);
 }

@@ -10,7 +10,7 @@ namespace AdventureGuide.Core;
 /// frame and at each scene load. It needs neither Harmony nor the windows, so
 /// the tests run the same order of updates as the mod.
 /// </summary>
-internal sealed class GuideUpdates : IDisposable
+internal sealed class GuideUpdates
 {
     private readonly GuideData _data;
     private readonly GuideConfig _config;
@@ -23,7 +23,8 @@ internal sealed class GuideUpdates : IDisposable
     private readonly NavigationController _nav;
     private readonly WorldMarkerSystem _markers;
     private readonly TrackerState _trackerState;
-    private bool _refreshingSceneState;
+    private readonly List<string> _assigned = new();
+    private readonly List<string> _finished = new();
     private bool _knowsGameQuests;
 
     public GuideUpdates(
@@ -51,22 +52,36 @@ internal sealed class GuideUpdates : IDisposable
         _nav = nav;
         _markers = markers;
         _trackerState = trackerState;
-        _state.FurnishingsChanged += OnFurnishingsChanged;
-        _state.InventoryChanged += OnInventoryChanged;
-        _state.KeyringChanged += OnKeyringChanged;
-        _state.QuestListsChanged += OnQuestListsChanged;
-        _state.PrimitiveStateChanged += OnPrimitiveStateChanged;
-        _state.TreasureHuntChanged += OnTreasureHuntChanged;
     }
 
-    public void Dispose()
+    /// <summary>Whether the scene is a zone and not the menu or the loading screen.</summary>
+    public static bool IsZone(string scene) => scene != "Menu" && scene != "LoadScene";
+
+    // The game calls these in the middle of its own work, when it has changed only a
+    // part of what it will change. So they wait for the next tick.
+    public void OnQuestAssigned(string dbName) => _assigned.Add(dbName);
+
+    public void OnQuestFinished(string dbName) => _finished.Add(dbName);
+
+    /// <summary>For a quest that was done before. Only a repeatable one has another round.</summary>
+    public void OnQuestFinishedAgain(string dbName)
     {
-        _state.FurnishingsChanged -= OnFurnishingsChanged;
-        _state.InventoryChanged -= OnInventoryChanged;
-        _state.KeyringChanged -= OnKeyringChanged;
-        _state.QuestListsChanged -= OnQuestListsChanged;
-        _state.PrimitiveStateChanged -= OnPrimitiveStateChanged;
-        _state.TreasureHuntChanged -= OnTreasureHuntChanged;
+        if (_data.GetByDBName(dbName)?.Flags is { Repeatable: true })
+            _finished.Add(dbName);
+    }
+
+    private void TellQuestCalls()
+    {
+        if (_trackerState is { Enabled: true, AutoTrackEnabled: true })
+            foreach (string dbName in _assigned)
+                _trackerState.Track(dbName);
+        _assigned.Clear();
+        foreach (string dbName in _finished)
+        {
+            _nav.OnQuestFinished(dbName);
+            _trackerState.OnQuestCompleted(dbName);
+        }
+        _finished.Clear();
     }
 
     /// <summary>Call each frame, before the ground path, the markers and the windows.</summary>
@@ -81,64 +96,43 @@ internal sealed class GuideUpdates : IDisposable
                 _state.OnQuestsAdded();
         }
         _state.Update();
+        TellQuestCalls();
+        if (_state.TreasureHunt.Change != TreasureHuntChange.None)
+            _nav.OnTreasureHuntChanged(_state.TreasureHunt.Change);
         _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
         _nav.Update(currentZone);
     }
 
     public void OnSceneLoaded(string scene)
     {
+        // They belong to the character that is leaving.
+        TellQuestCalls();
+        if (!IsZone(scene))
+        {
+            _nav.SuspendForMenu();
+            _trackerState.SuspendForMenu();
+            _config.SuspendCharacter();
+        }
         _markers.OnSceneLoaded();
         _entities.Clear();
         _timers.Clear();
         _miningTracker.Rescan();
         _lootScanner.OnSceneLoaded();
         _pickups.OnSceneLoaded();
-        _refreshingSceneState = true;
-        try
-        {
-            _state.OnSceneChanged(scene);
-            LoadCharacterState(scene);
-        }
-        finally
-        {
-            _refreshingSceneState = false;
-        }
-        _nav.OnGameStateChanged(scene);
+        _state.OnSceneChanged(scene);
+        LoadCharacterState(scene);
     }
 
     public void LoadCharacterState(string scene)
     {
-        if (scene == "Menu" || scene == "LoadScene")
+        if (!IsZone(scene))
             return;
         var slot = GameData.CurrentCharacterSlot;
         if (slot == null || string.IsNullOrEmpty(slot.CharName))
             return;
         _config.PrepareCharacter(slot.index, slot.CharName);
         _trackerState.OnCharacterLoaded();
-        _state.OnCharacterLoaded();
         _trackerState.PruneCompleted(_state, _data);
         _nav.LoadPerCharacter(_config, scene);
     }
-
-    private void OnFurnishingsChanged() => _nav.OnFurnishingsChanged(_state.CurrentZone);
-
-    private void OnInventoryChanged() => _nav.OnGameStateChanged(_state.CurrentZone);
-
-    private void OnKeyringChanged() => _nav.OnGameStateChanged(_state.CurrentZone);
-
-    private void OnQuestListsChanged()
-    {
-        _nav.OnGameStateChanged(_state.CurrentZone);
-        _lootScanner.MarkDirty();
-    }
-
-    private void OnPrimitiveStateChanged()
-    {
-        // Scene loading already rebuilds navigation after character state is loaded.
-        if (!_refreshingSceneState)
-            _nav.OnGameStateChanged(_state.CurrentZone);
-    }
-
-    private void OnTreasureHuntChanged(TreasureHuntChange change) =>
-        _nav.OnTreasureHuntChanged(change);
 }

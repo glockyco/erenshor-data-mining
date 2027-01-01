@@ -43,21 +43,17 @@ public sealed class SavedReturnRouteTests
 
         public string? PlayerClass => null;
 
-        public (int Active, int Completed) QuestListLengths => (0, 0);
+        public bool ReliquaryClaimed => false;
+        public string? ReturnZone => ReturnScene;
+        Vector3? IQuestGameState.ReturnLanding => ReturnLanding;
 
-        public void CopyEquippedCountsTo(Dictionary<string, int> destination) { }
+        public bool ReadQuests(HashSet<string> active, HashSet<string> completed) => false;
 
-        public void CopyOtherWornItemsTo(HashSet<string> destination) { }
+        public bool ReadItems(HeldItems items) => false;
 
         public bool IsOnKeyring(string gameId) => false;
 
         public string? StoredItemIn(string slot) => null;
-
-        public void CopyActiveQuestsTo(HashSet<string> destination) { }
-
-        public void CopyCompletedQuestsTo(HashSet<string> destination) { }
-
-        public void CopyInventoryCountsTo(Dictionary<string, int> destination) { }
     }
 
     private static GuideWrapper Wrapper(bool locked = false) =>
@@ -292,38 +288,31 @@ public sealed class SavedReturnRouteTests
     }
 
     [Fact]
-    public void Primitive_observation_rebuilds_once_per_change_and_not_for_unchanged_saved_state()
+    public void The_routes_follow_the_saved_way_back()
     {
         var data = GuideData.FromWrapper(Wrapper());
         var facts = new Facts();
         var tracker = new QuestStateTracker(data, facts);
         tracker.OnSceneChanged("Home");
-        var graph = new ZoneGraph(data, tracker.Gates);
-        int rebuilds = 0;
-        tracker.PrimitiveStateChanged += () =>
-        {
-            rebuilds++;
-            graph.Rebuild();
-        };
+        var graph = new ZoneGraph(data, tracker.Gates, () => tracker.Version);
+        Assert.NotNull(graph.FindRoute("Home", "A"));
         int version = tracker.Version;
         tracker.Update();
         Assert.Equal(version, tracker.Version);
-        Assert.Equal(0, rebuilds);
+
         facts.ReturnScene = "B";
         facts.ReturnLanding = new Vector3(31, 32, 33);
         tracker.Update();
         Assert.Equal(version + 1, tracker.Version);
-        Assert.Equal(1, rebuilds);
         Assert.Null(graph.FindRoute("Home", "A"));
         Assert.NotNull(graph.FindRoute("Home", "B"));
-        tracker.Update();
-        Assert.Equal(1, rebuilds);
+
         facts.ReturnLanding = new Vector3(float.NaN, 32, 33);
         tracker.Update();
-        Assert.Equal(2, rebuilds);
+        Assert.Equal(version + 2, tracker.Version);
         Assert.Null(graph.FindRoute("Home", "B"));
         tracker.Update();
-        Assert.Equal(2, rebuilds);
+        Assert.Equal(version + 2, tracker.Version);
     }
 
     [Theory]

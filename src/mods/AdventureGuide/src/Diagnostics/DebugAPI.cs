@@ -395,8 +395,8 @@ public static class DebugAPI
 
     /// <summary>
     /// Remove a quest from the player's active and completed lists so it
-    /// can be accepted again. Accepts DB name or display name. Syncs the
-    /// mod's cached state after modification.
+    /// can be accepted again. Accepts DB name or display name. The guide
+    /// notices it in the next frame.
     /// </summary>
     public static string ResetQuest(string name)
     {
@@ -409,9 +409,6 @@ public static class DebugAPI
 
         bool wasActive = GameData.HasQuest.Remove(q.DBName);
         bool wasCompleted = GameData.CompletedQuests.Remove(q.DBName);
-
-        State.SyncFromGameData();
-        Nav?.OnGameStateChanged(State.CurrentZone);
 
         string prev =
             wasActive ? "active"

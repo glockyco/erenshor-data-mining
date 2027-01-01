@@ -1,16 +1,17 @@
-using AdventureGuide.Navigation;
-using AdventureGuide.State;
+using AdventureGuide.Core;
 using HarmonyLib;
 
 namespace AdventureGuide.Patches;
 
+/// <summary>
+/// Notes which quests the game hands out, so that the tracker can follow them. The
+/// journal itself is read in each tick. The game ignores the call for a quest that
+/// the player has or had.
+/// </summary>
 [HarmonyPatch(typeof(GameData), nameof(GameData.AssignQuest))]
 internal static class QuestAssignPatch
 {
-    internal static QuestStateTracker? Tracker;
-    internal static NavigationController? Nav;
-    internal static LootScanner? Loot;
-    internal static TrackerState? TrackerPins;
+    internal static GuideUpdates? Updates;
 
     [HarmonyPrefix]
     private static void Prefix(string _questName, out bool __state) =>
@@ -19,18 +20,7 @@ internal static class QuestAssignPatch
     [HarmonyPostfix]
     private static void Postfix(string _questName, bool __state)
     {
-        if (!QuestMirrorPolicy.WasAdded(__state, GameData.HasQuest.Contains(_questName)))
-            return;
-        PatchGuard.Run(nameof(QuestAssignPatch), _questName, OnAssigned);
-    }
-
-    private static void OnAssigned(string questName)
-    {
-        Tracker?.OnQuestAssigned(questName);
-        Nav?.OnGameStateChanged(Tracker?.CurrentZone ?? "");
-        Loot?.MarkDirty();
-
-        if (TrackerPins is { Enabled: true, AutoTrackEnabled: true })
-            TrackerPins.Track(questName);
+        if (!__state && GameData.HasQuest.Contains(_questName))
+            Updates?.OnQuestAssigned(_questName);
     }
 }

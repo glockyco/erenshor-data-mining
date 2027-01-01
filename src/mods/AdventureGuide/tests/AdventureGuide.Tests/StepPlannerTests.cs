@@ -23,6 +23,7 @@ public sealed class StepPlannerTests
     {
         var walk = new QuestWalk(Guide, Rewards);
         walk.Game.PlayerLevel = level;
+        walk.State.Update();
         var quest = Guide.GetByDBName(dbName)!;
         var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
         var plan = walk.Planner().Plan(quest, step);
@@ -69,7 +70,7 @@ public sealed class StepPlannerTests
         walk.Game.PlayerLevel = 1;
         walk.State.OnSceneChanged(scene);
         prepare(walk);
-        walk.State.SyncFromGameData();
+        walk.State.Update();
         var planner = walk.Planner();
         var quest = Guide.GetByDBName("LEAVESTOWAWAY")!;
         var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
@@ -298,7 +299,7 @@ public sealed class StepPlannerTests
         Assert.True(NeedsKey());
 
         walk.Game.Inventory["item:key -  ancient braxonian key"] = 1;
-        walk.State.OnInventoryChanged();
+        walk.State.Update();
         Assert.False(NeedsKey());
     }
 
@@ -326,8 +327,8 @@ public sealed class StepPlannerTests
         }
         // Nothing can stand in for a plan that was never made.
         Assert.Equal(1, Rounds());
-        walk.Game.Inventory["item:unrelated"] = 1;
-        walk.State.OnInventoryChanged();
+        walk.Game.PlayerLevel--;
+        walk.State.Update();
         Assert.Equal(3, Rounds());
         Assert.Equal(1, Rounds());
     }

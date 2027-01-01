@@ -269,7 +269,7 @@ public sealed class RequirementResolverTests
         // 300 MB and stopped the game for seconds.
         var data = GuideData.Load(AdventureGuide.Config.NullModLogger.Instance);
         var state = new QuestStateTracker(data, new GameSnapshot());
-        state.SyncFromGameData();
+        state.Update();
         var resolver = new RequirementResolver(
             data,
             state.Gates,
@@ -300,7 +300,7 @@ public sealed class RequirementResolverTests
         foreach (var (item, count) in inventory)
             snapshot.Inventory[item] = count;
         var state = new QuestStateTracker(data, snapshot);
-        state.SyncFromGameData();
+        state.Update();
         return (data, wrapper.Quests![0], state);
     }
 

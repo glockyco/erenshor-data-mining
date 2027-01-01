@@ -25,7 +25,7 @@ public sealed class QuestFactsTests
         Assert.Equal(0, StepProgress.GetCurrentStepIndex(quest, state, Guide));
 
         game.Inventory[Papers] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.False(QuestStarts.ShowsGiver(quest, start, state));
         // The turn-in works without accepting the quest, so the guide leads there.
         int current = StepProgress.GetCurrentStepIndex(quest, state, Guide);
@@ -34,7 +34,7 @@ public sealed class QuestFactsTests
         Assert.Equal("You already have Kio's Leave Order", state.Gates.Describe(atom));
 
         game.Inventory.Clear();
-        state.OnInventoryChanged();
+        state.Update();
         Assert.True(QuestStarts.ShowsGiver(quest, start, state));
     }
 
@@ -73,7 +73,7 @@ public sealed class QuestFactsTests
 
         Assert.Equal("Elwio", Keyword());
         game.Inventory[TraitorsKey] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Equal("sadness", Keyword());
         Assert.Equal(
             ["sadness"],
@@ -135,7 +135,7 @@ public sealed class QuestFactsTests
         var talk = quest.Steps!.Single(step => step.Action == "talk");
         Assert.False(QuestStarts.IsEndingClosed(quest, talk, state.Gates));
         game.Inventory["item:gen - beta test note"] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.True(QuestStarts.IsEndingClosed(quest, talk, state.Gates));
         Assert.Equal("travel", Current());
     }
@@ -174,7 +174,7 @@ public sealed class QuestFactsTests
     private static QuestStateTracker State(GameSnapshot game)
     {
         var state = new QuestStateTracker(Guide, game);
-        state.SyncFromGameData();
+        state.Update();
         return state;
     }
 }

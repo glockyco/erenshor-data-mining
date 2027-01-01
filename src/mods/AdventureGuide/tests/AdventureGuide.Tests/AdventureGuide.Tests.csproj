@@ -81,6 +81,8 @@
             Link="State/EncounterProjection.cs"
         />
         <Compile Include="../../src/State/QuestGameState.cs" Link="State/QuestGameState.cs" />
+        <Compile Include="../../src/State/HeldItems.cs" Link="State/HeldItems.cs" />
+        <Compile Include="../../src/State/KeptList.cs" Link="State/KeptList.cs" />
         <Compile Include="../../src/State/QuestStateTracker.cs" Link="State/QuestStateTracker.cs" />
         <Compile Include="../../src/State/GameGateFacts.cs" Link="State/GameGateFacts.cs" />
         <Compile Include="../../src/State/TreasureHunt.cs" Link="State/TreasureHunt.cs" />
@@ -114,7 +116,6 @@
             Include="../../src/State/InventoryCountPolicy.cs"
             Link="State/InventoryCountPolicy.cs"
         />
-        <Compile Include="../../src/State/QuestMirrorPolicy.cs" Link="State/QuestMirrorPolicy.cs" />
         <Compile Include="../../src/Patches/PatchGuard.cs" Link="Patches/PatchGuard.cs" />
         <Compile
             Include="../../src/Patches/DeathObservationPolicy.cs"
@@ -290,11 +291,6 @@
         />
         <Compile Include="../../src/Patches/DeathPatch.cs" Link="Patches/DeathPatch.cs" />
         <Compile
-            Include="../../src/Patches/InventoryGrantPatch.cs"
-            Link="Patches/InventoryGrantPatch.cs"
-        />
-        <Compile Include="../../src/Patches/InventoryPatch.cs" Link="Patches/InventoryPatch.cs" />
-        <Compile
             Include="../../src/Patches/LootReturnedPatch.cs"
             Link="Patches/LootReturnedPatch.cs"
         />
@@ -309,10 +305,6 @@
         />
         <Compile Include="../../src/Patches/SpawnPatch.cs" Link="Patches/SpawnPatch.cs" />
         <Compile Include="../../src/Patches/SpawnResetPatch.cs" Link="Patches/SpawnResetPatch.cs" />
-        <Compile
-            Include="../../src/Patches/UnrefreshedItemPatch.cs"
-            Link="Patches/UnrefreshedItemPatch.cs"
-        />
     </ItemGroup>
 
     <ItemGroup>
