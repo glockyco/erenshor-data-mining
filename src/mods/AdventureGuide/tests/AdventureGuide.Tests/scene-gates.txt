@@ -1,9 +1,7 @@
 # What holds characters back in the scenes, which the guide data says only in part.
-# Made from erenshor-main-raw.sqlite. Renew it after a game update with these queries:
-#   off     select StableKey from SpawnPoints where IsEnabled = 0
-#   starts  select StableKey, SpawnUponQuestCompleteStableKey from SpawnPoints where SpawnUponQuestCompleteStableKey is not null
-#   stops   select SpawnPointStableKey, QuestStableKey from SpawnPointStopQuests
-# "off" is switched off until a script or the planning table switches it on.
+# Written by: uv run python src/mods/AdventureGuide/tests/AdventureGuide.Tests/write_scene_gates.py
+# off|<spawn> is switched off until a script or the planning table switches it on.
+# starts|<spawn>|<quest> and stops|<spawn>|<quest> hold or end a spawn point.
 off|spawn:azynthiclear:514.76:67.44:263.69
 off|spawn:azynthiclear:797.65:46.43:562.68
 off|spawn:bloomingsepulcher:679.18:259.76:871.73

@@ -93,7 +93,7 @@ These steps are for `main`.
 
 These steps are for `main`.
 
-1. Run `uv run erenshor -V main guide export-mod` after the last `extract build`. It replaces `quest_guides/quest-guide.json`, which AdventureGuide embeds. Commit the file before you build the mod.
+1. Run `uv run erenshor -V main guide export-mod` after the last `extract build`. It replaces `quest_guides/quest-guide.json`, which AdventureGuide embeds. Then run `uv run python src/mods/AdventureGuide/tests/AdventureGuide.Tests/write_scene_gates.py`, which writes what the scenes hold back for the mod's tests. Commit both files before you build the mod.
 2. Mark each change with `diffodil done <name> --note "..."` and commit `diffodil.done.json`. Diffodil keeps comparing with the old build until all changes are done and the data was compared too.
 
 ## 5. Check the result
