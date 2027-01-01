@@ -29,7 +29,8 @@ internal static class DeathPatch
             return;
 
         var npc = character.GetComponent<NPC>();
-        if (npc == null)
+        // A SimPlayer has no marker, and the game keeps no loot for its body.
+        if (npc == null || character.GetComponent<SimPlayer>() != null)
             return;
 
         Registry?.Unregister(npc);

@@ -1,6 +1,7 @@
 using AdventureGuide.Config;
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
+using AdventureGuide.Patches;
 using AdventureGuide.State;
 using AdventureGuide.UI;
 using UnityEngine;
@@ -742,6 +743,30 @@ public sealed class OldAnswersTests
             game.Kill(astra);
             guide.Run(AWhile);
             Assert.Contains(Fight, guide.Answers()["arrow"]);
+        });
+
+    // They come and go all the time, and the guide never shows one.
+    [Fact]
+    public void A_SimPlayer_causes_no_work_and_is_never_taken_for_a_character() =>
+        Play(Guide, At("Azure", 10), [], (game, guide) =>
+        {
+            var placed = Guide.CharacterSpawns.First(known =>
+                known.Value.Exists(spawn => spawn is { Scene: "Azure", IsDirectlyPlaced: true })
+            );
+            Assert.True(CharacterStableKey.TryParsePlaced(placed.Key, out var key));
+            foreach (var npc in game.Placed.ToList())
+                game.Vanish(npc);
+            guide.Run(2);
+            int rebuilds = guide.Markers.Rebuilds;
+            var entities = new EntityRegistry();
+            NpcStartPatch.Entities = DeathPatch.Registry = entities;
+
+            var sim = game.ArriveSimPlayer(key.ObjectName, new Vector3(key.X, key.Y, key.Z));
+            guide.Run(2);
+            Assert.Equal(0, entities.CountAlive(placed.Key));
+            game.Kill(sim);
+            guide.Run(2);
+            Assert.Equal(rebuilds, guide.Markers.Rebuilds);
         });
 
     // The zone line that the player picks on the page is a choice like the source.

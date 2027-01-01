@@ -120,6 +120,9 @@ public sealed class NPC : Component
     private void Start() { }
 }
 
+/// <summary>A character that the game plays like another player.</summary>
+public sealed class SimPlayer : Component { }
+
 public static class NPCTable
 {
     public static List<NPC> LiveNPCs = [];

@@ -630,6 +630,16 @@ internal sealed class TestGame : IDisposable
             point.actualSpawnDelay = 600f * 60f + ++_deaths
         );
 
+    /// <summary>SimPlayerTracking.SpawnMeInGame. The clone has its own name before it starts.</summary>
+    public NPC ArriveSimPlayer(string name, Vector3 at)
+    {
+        var npc = Create(name + "(Clone)", "", at);
+        npc.gameObject.Add(new SimPlayer());
+        npc.gameObject.name = npc.NPCName = name;
+        StartWaiting();
+        return npc;
+    }
+
     /// <summary>
     /// A script creates a character or chest, such as an arena fighter. The game keeps
     /// these out of its table of living characters.
