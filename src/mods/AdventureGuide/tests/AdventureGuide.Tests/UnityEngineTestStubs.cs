@@ -99,6 +99,9 @@ namespace UnityEngine
         {
             target._destroyed = true;
             SceneObjects.Remove(target);
+            if (target is GameObject body)
+                foreach (var component in body.Components.Values)
+                    Destroy(component);
         }
 
         public static bool operator ==(Object? a, Object? b) =>

@@ -361,7 +361,7 @@ internal sealed class TestGame : IDisposable
     {
         NPCTable.LiveNPCs.Remove(npc);
         Scripted.Remove(npc);
-        UnityEngine.Object.Destroy(npc);
+        UnityEngine.Object.Destroy(npc.gameObject);
     }
 
     /// <summary>Take an item out of the chest, as the loot window does when it closes.</summary>
