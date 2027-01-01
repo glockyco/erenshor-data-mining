@@ -549,7 +549,8 @@ public sealed class SpawnPointBridge
     /// <summary>
     /// Find a live NPC matching the expected name within proximity of the
     /// static spawn position. Uses the name cache built during Rebuild.
-    /// Destroyed NPCs (Unity-null) are skipped.
+    /// Destroyed NPCs (Unity-null) and bodies are skipped. An ore node stays,
+    /// because it has its own state.
     /// </summary>
     private NPC? FindDirectlyPlacedNPC(float x, float y, float z, string expectedName)
     {
@@ -565,11 +566,17 @@ public sealed class SpawnPointBridge
             if (
                 DirectPlacementPolicy.IsSamePlacement(
                     (npc.transform.position - target).sqrMagnitude
-                )
+                ) && (npc.GetComponent<MiningNode>() != null || IsAlive(npc))
             )
                 return npc;
         }
         return null;
+    }
+
+    private static bool IsAlive(NPC npc)
+    {
+        var character = npc.GetComponent<Character>();
+        return character == null || character.Alive;
     }
 
     // ── Mining node helpers ─────────────────────────────────────────

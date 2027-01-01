@@ -130,9 +130,7 @@ public sealed class KnownMistakesTests
                     .First(npc => npc.transform.position == at)
             );
 
-            KnownMistake.Shows("Actual:   Alive", () =>
-                Assert.Equal(SpawnPointBridge.SpawnState.DirectlyPlacedDead, Now())
-            );
+            Assert.Equal(SpawnPointBridge.SpawnState.DirectlyPlacedDead, Now());
         });
 
     [Fact]
