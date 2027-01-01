@@ -212,12 +212,11 @@ public sealed class KnownMistakesTests
     public void A_quest_that_the_game_adds_appears_in_the_list()
     {
         var data = TestData.Build(Quest("KNOWN"));
-        Play(data, At("Vault", 1), [], (_, _) =>
+        Play(data, At("Vault", 1), [], (_, guide) =>
         {
-            var state = new QuestStateTracker(data);
             var list = new QuestList(
                 data,
-                state,
+                guide.State,
                 new FilterState { FilterMode = QuestFilterMode.All }
             );
             Assert.Single(list.Current());
@@ -225,12 +224,10 @@ public sealed class KnownMistakesTests
             {
                 QuestDatabase = [new Quest { DBName = "NEW", QuestName = "New" }],
             };
-            data.MergeUnknownQuests();
+            guide.Run(1);
             GameData.QuestDB = null;
 
-            KnownMistake.Shows("Item not found in collection", () =>
-                Assert.Contains("NEW", list.Current().Select(quest => quest.DBName))
-            );
+            Assert.Contains("NEW", list.Current().Select(quest => quest.DBName));
         });
     }
 

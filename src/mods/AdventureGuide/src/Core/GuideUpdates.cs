@@ -23,6 +23,7 @@ internal sealed class GuideUpdates : IDisposable
     private readonly WorldMarkerSystem _markers;
     private readonly TrackerState _trackerState;
     private bool _refreshingSceneState;
+    private bool _knowsGameQuests;
 
     public GuideUpdates(
         GuideData data,
@@ -69,6 +70,13 @@ internal sealed class GuideUpdates : IDisposable
     public void Tick()
     {
         string currentZone = _state.CurrentZone;
+        // The game loads its quests some time after the mod has started.
+        if (!_knowsGameQuests && _data.MergeUnknownQuests() is >= 0 and var added)
+        {
+            _knowsGameQuests = true;
+            if (added > 0)
+                _state.OnQuestsAdded();
+        }
         _state.Update();
         _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
         _nav.Update(currentZone);

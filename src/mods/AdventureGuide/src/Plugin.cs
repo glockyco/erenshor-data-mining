@@ -49,7 +49,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
     private bool _wasTextInputActive;
     private bool _gameUIVisible = true;
     private bool _inGameplay;
-    private bool _discoveryDone;
     private bool _wasEditUIMode;
     private bool _wantsMouseCapture;
     private bool _wantsTextInput;
@@ -288,9 +287,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _wasTextInputActive = textActive;
         }
 
-        if (!_discoveryDone)
-            TryMergeUnknownQuests();
-
         var currentZone = _state?.CurrentZone ?? "";
         _updates?.Tick();
         _groundPath?.Update(currentZone);
@@ -353,16 +349,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         ClearDebugApi();
         AdventureGuideLog.Reset();
         Log = NullModLogger.Instance;
-    }
-
-    private void TryMergeUnknownQuests()
-    {
-        if (_discoveryDone || _data == null)
-            return;
-        int result = _data.MergeUnknownQuests();
-        if (result < 0)
-            return;
-        _discoveryDone = true;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

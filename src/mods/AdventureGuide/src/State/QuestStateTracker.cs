@@ -217,6 +217,9 @@ public sealed class QuestStateTracker
         Version++;
     }
 
+    /// <summary>The guide has more quests than before, which the list has to show.</summary>
+    public void OnQuestsAdded() => Version++;
+
     public void Update()
     {
         if (_gameState.QuestListLengths != _questListLengths)
