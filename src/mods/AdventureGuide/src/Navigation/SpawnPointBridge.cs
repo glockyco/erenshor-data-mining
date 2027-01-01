@@ -129,8 +129,8 @@ public sealed class SpawnPointBridge
     // Directly-placed NPC cache: trimmed lowercase NPCName and scene object
     // name → NPC references. Built per Rebuild from FindObjectsOfType and
     // extended by NPCs that start later (scene objects switched on by events).
-    // Destroyed NPCs become Unity-null and are filtered at lookup time.
-    private readonly Dictionary<string, List<NPC>> _npcByName = new();
+    // Each keeps where it stood then, because a body that is gone can't say it.
+    private readonly Dictionary<string, List<(NPC Npc, Vector3 Place)>> _npcByName = new();
 
     // Placed NPCs that a script has switched off, among those asked for.
     private readonly List<NPC> _switchedOff = new();
@@ -250,11 +250,11 @@ public sealed class SpawnPointBridge
         var nameKey = name.Trim().ToLowerInvariant();
         if (!_npcByName.TryGetValue(nameKey, out var list))
         {
-            list = new List<NPC>();
+            list = new List<(NPC, Vector3)>();
             _npcByName[nameKey] = list;
         }
-        if (!list.Contains(npc))
-            list.Add(npc);
+        if (!list.Exists(known => known.Npc == npc))
+            list.Add((npc, npc.transform.position));
     }
 
     /// <summary>Index SpawnPoints that registered since the last call.</summary>
@@ -325,12 +325,14 @@ public sealed class SpawnPointBridge
         // The scene object name in the key identifies the NPC even when the
         // guide's display name differs from its NPCName.
         bool switchedOff = false;
+        bool died = false;
         var npc = (
             Data.CharacterStableKey.TryParsePlaced(stableKey, out var placedKey)
-                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName, ref switchedOff)
+                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName, ref switchedOff, ref died)
                 : null
-        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName, ref switchedOff);
-        if (npc == null && switchedOff)
+        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName, ref switchedOff, ref died);
+        // A twin that waits for its quest doesn't bring back the one that died.
+        if (npc == null && switchedOff && !died)
             return new SpawnInfo(SpawnState.Withheld);
         if (npc != null)
         {
@@ -587,7 +589,7 @@ public sealed class SpawnPointBridge
     /// <summary>
     /// Find a live NPC matching the expected name within proximity of the
     /// static spawn position. Uses the name cache built during Rebuild.
-    /// Destroyed NPCs (Unity-null) and bodies are skipped. An ore node stays,
+    /// Destroyed NPCs (Unity-null) and bodies count as died. An ore node stays,
     /// because it has its own state.
     /// </summary>
     private NPC? FindDirectlyPlacedNPC(
@@ -595,24 +597,26 @@ public sealed class SpawnPointBridge
         float y,
         float z,
         string expectedName,
-        ref bool switchedOff
+        ref bool switchedOff,
+        ref bool died
     )
     {
         if (!_npcByName.TryGetValue(expectedName.Trim().ToLowerInvariant(), out var candidates))
             return null;
 
         var target = new Vector3(x, y, z);
-        foreach (var npc in candidates)
+        foreach (var (npc, place) in candidates)
         {
             // Unity fake-null: destroyed since Rebuild
-            if (
-                npc == null
-                || !DirectPlacementPolicy.IsSamePlacement(
-                    (npc.transform.position - target).sqrMagnitude
-                )
-                || npc.GetComponent<MiningNode>() == null && !IsAlive(npc)
-            )
+            bool isGone = npc == null;
+            var position = isGone ? place : npc!.transform.position;
+            if (!DirectPlacementPolicy.IsSamePlacement((position - target).sqrMagnitude))
                 continue;
+            if (isGone || npc!.GetComponent<MiningNode>() == null && !IsAlive(npc))
+            {
+                died = true;
+                continue;
+            }
             if (npc.gameObject.activeInHierarchy)
                 return npc;
             switchedOff = true;

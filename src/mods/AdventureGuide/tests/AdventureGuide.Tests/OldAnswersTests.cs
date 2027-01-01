@@ -599,6 +599,47 @@ public sealed class OldAnswersTests
             Assert.NotEqual(step, guide.Nav.OriginStep);
         });
 
+    // Each has a twin at the same place that waits for a quest, switched off.
+    [Theory]
+    [InlineData("Lucian Revald")]
+    [InlineData("Revan Gavault")]
+    public void A_dead_character_is_not_taken_for_its_twin(string name) =>
+        Play(
+            Guide,
+            At("Stowaway", 30) with
+            {
+                Active = ["Voldance", "ELDRICHCRYSTALINFO", "Wyland's Note"],
+            },
+            [],
+            (game, guide) =>
+            {
+                var twins = game.Placed.Where(npc => npc.NPCName == name).ToList();
+                Assert.Equal(2, twins.Count);
+                var visible = Assert.Single(twins, npc => npc.gameObject.activeInHierarchy);
+                int alive = Count(guide, name);
+                Assert.True(alive > 0);
+                bool WaitsForEntry() =>
+                    guide.Answers()["markers"].Contains($"ZoneReentry | {name}");
+
+                game.Kill(visible);
+                guide.Run(2);
+                Assert.True(WaitsForEntry());
+
+                // The body is gone when something else renews the markers.
+                visible.rotTimer = 1f;
+                guide.Run(3);
+                game.Kill(NPCTable.LiveNPCs[0]);
+                guide.Run(2);
+                Assert.True(WaitsForEntry());
+
+                // The quest brings the other one.
+                game.Switch(twins.Find(npc => npc != visible)!.gameObject, true);
+                guide.Run(2);
+                Assert.False(WaitsForEntry());
+                Assert.Equal(alive, Count(guide, name));
+            }
+        );
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()
