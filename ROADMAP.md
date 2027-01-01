@@ -4,9 +4,15 @@ What the mods, the wiki, the map and the sheets still need, with the most useful
 
 ## 1. Make the Adventure Guide fast
 
-It is right now, but looting and new quests can still hold up the game for a moment. An audit measures where the time goes and compares designs. Each step has to give the same answers as before for every quest, which the comparison of all targets proves.
+Every change makes the mod work out everything again, so looting one item with 12 tracked quests costs about a dozen slow frames. While a player loots about once a second, some tracked quests also keep an old step. Three releases fix this:
 
-The pictures and texts of the mod on the site, on Nexus Mods and on Thunderstore still show the look before version 2027.101.0. New ones are being made on the branch `guide-pages`.
+1. Start over only if a fact that some rule has read is different, and let all tracked quests take turns.
+2. Search kinds of places instead of every place, and let the markers check the zone first.
+3. Let arrow, tracker, quest page and loot list share one answer, with one piece of work per frame.
+
+Each release has to give the same answers as before for every quest, also after random events, and has to be faster when measured in the game. Change the plan if a finding warrants it.
+
+The new text for Thunderstore comes with the first of these releases.
 
 ## 2. Correct what is wrong today
 
@@ -43,6 +49,7 @@ The template with every step to a raid is live, but no page uses it. It says to 
 
 ## 7. Less work by hand
 
+- Keep the descriptions of the mods on Nexus Mods in the repo and let the release workflow update them through the API. Pictures still need the browser.
 - Generate the [lists that are written by hand](wiki-dev/hubs/page-plan.md#after-a-game-update), and the faction standings from `wiki-dev/standing.py`.
 - Fill or remove *Category:Lore Items*, and replace *Erenshor Wiki:Wiki rules*, a Fandom template.
 - Replace the `thumb` pictures on the last nine pages.
