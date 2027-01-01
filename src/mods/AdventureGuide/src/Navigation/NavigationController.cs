@@ -909,15 +909,19 @@ public sealed class NavigationController
         if (!CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
             return false;
         _navigationScene = currentScene;
-        _hasOfferings = _data.Activations.Values.Any(activation =>
-            string.Equals(activation.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
-        );
+        _hasOfferings = HasOfferings(currentScene);
         _planner.RebuildRoutes();
         InvalidateCrossZoneCache();
         if (!_navigatingTreasure)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
         return true;
     }
+
+    // Apart from ObserveScene, which would otherwise create the lambda's object in every frame.
+    private bool HasOfferings(string scene) =>
+        _data.Activations.Values.Any(activation =>
+            string.Equals(activation.Scene, scene, StringComparison.OrdinalIgnoreCase)
+        );
 
     /// <summary>Whether navigation retains an explicit source choice.</summary>
     public bool IsManualSourceOverride => _sourceSelection.IsActive;

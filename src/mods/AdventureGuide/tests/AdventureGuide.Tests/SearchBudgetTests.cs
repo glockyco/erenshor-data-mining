@@ -26,7 +26,6 @@ public sealed class SearchBudgetTests
 
     /// <summary>In all frames together. Four times a second the arrow looks for the nearest place.</summary>
     private const long BytesWithoutAChange = 150_000;
-    private const long BytesPerFrame = 64;
 
     /// <summary>Just under the two seconds after which the tracker looks at everything again.</summary>
     private const int Frames = 119;
@@ -73,7 +72,7 @@ public sealed class SearchBudgetTests
     }
 
     [Fact]
-    public void Without_a_change_nothing_is_searched_and_frames_need_hardly_any_memory()
+    public void Without_a_change_nothing_is_searched_and_most_frames_need_no_memory()
     {
         foreach (var player in Players)
         {
@@ -85,7 +84,7 @@ public sealed class SearchBudgetTests
 
             Assert.Equal(searches, walk.Guide.Nav.Resolver.Searches);
             Assert.InRange(bytes.Sum(), 0, BytesWithoutAChange);
-            Assert.InRange(bytes.Count(count => count > BytesPerFrame), 0, Frames / 10);
+            Assert.InRange(bytes.Count(count => count > 0), 0, Frames / 10);
         }
     }
 
