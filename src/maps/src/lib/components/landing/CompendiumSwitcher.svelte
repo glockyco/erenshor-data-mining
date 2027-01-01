@@ -6,7 +6,12 @@
 -->
 <script lang="ts">
     import { afterNavigate } from '$app/navigation';
-    import { COMPENDIUMS, THIS_COMPENDIUM, compendiumIconUrl } from '#lib/compendiums.ts';
+    import {
+        ALL_COMPENDIUMS_URL,
+        COMPENDIUMS,
+        THIS_COMPENDIUM,
+        compendiumIconUrl
+    } from '#lib/compendiums.ts';
 
     let open = $state(false);
     let root = $state<HTMLElement>();
@@ -62,7 +67,12 @@
         <p
             class="m-0 px-4 pt-3.5 pb-2 font-mono text-[0.7rem] tracking-[0.14em] text-muted uppercase"
         >
-            Game Compendiums
+            <a
+                href={ALL_COMPENDIUMS_URL}
+                class="text-inherit no-underline transition-colors hover:text-accent"
+            >
+                Game Compendiums
+            </a>
         </p>
         <ul class="m-0 grid list-none gap-0.5 px-2 pb-2">
             {#each COMPENDIUMS as compendium (compendium.icon)}

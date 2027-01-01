@@ -4,12 +4,12 @@
   width, and as rows on phones.
 -->
 <script lang="ts">
-    import { OTHER_COMPENDIUMS, compendiumIconUrl } from '#lib/compendiums.ts';
+    import { ALL_COMPENDIUMS_URL, OTHER_COMPENDIUMS, compendiumIconUrl } from '#lib/compendiums.ts';
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 <section id="more-compendiums" aria-labelledby="more-compendiums-title">
-    <h2 id="more-compendiums-title">More Compendiums</h2>
+    <h2 id="more-compendiums-title"><a href={ALL_COMPENDIUMS_URL}>More Compendiums</a></h2>
     <ul>
         {#each OTHER_COMPENDIUMS as compendium (compendium.icon)}
             <li>
@@ -55,7 +55,14 @@
     ul li:nth-child(n + 4) {
         grid-column: span 3;
     }
-    a {
+    h2 a {
+        color: inherit;
+        text-decoration: none;
+    }
+    h2 a:hover {
+        color: var(--color-accent);
+    }
+    ul a {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -70,7 +77,7 @@
         text-decoration: none;
         transition: border-color 0.15s;
     }
-    a:hover {
+    ul a:hover {
         border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
     }
     img {
@@ -85,7 +92,7 @@
         ul li:nth-child(n) {
             grid-column: auto;
         }
-        a {
+        ul a {
             flex-direction: row;
             gap: 1rem;
             padding: 1rem;

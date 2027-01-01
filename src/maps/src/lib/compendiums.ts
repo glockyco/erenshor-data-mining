@@ -25,5 +25,8 @@ export const THIS_COMPENDIUM = 'erenshor';
 /** The compendiums for the other games. */
 export const OTHER_COMPENDIUMS = COMPENDIUMS.filter(({ icon }) => icon !== THIS_COMPENDIUM);
 
+/** The page that lists every compendium. */
+export const ALL_COMPENDIUMS_URL = 'https://compendiums.org/';
+
 export const compendiumIconUrl = (compendium: Compendium): string =>
     `https://compendiums.org/icons/${compendium.icon}.webp`;
