@@ -43,13 +43,13 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
     private GuideWindow? _window;
     private TrackerState? _trackerState;
     private TrackerWindow? _tracker;
+    private GuideUpdates? _updates;
     private ImGuiRenderer? _imgui;
 
     private bool _wasTextInputActive;
     private bool _gameUIVisible = true;
     private bool _inGameplay;
     private bool _discoveryDone;
-    private bool _refreshingSceneState;
     private bool _wasEditUIMode;
     private bool _wantsMouseCapture;
     private bool _wantsTextInput;
@@ -122,12 +122,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 _miningTracker,
                 _lootScanner
             );
-            _state.FurnishingsChanged += OnFurnishingsChanged;
-            _state.InventoryChanged += OnInventoryChanged;
-            _state.KeyringChanged += OnKeyringChanged;
-            _state.QuestListsChanged += OnQuestListsChanged;
-            _state.PrimitiveStateChanged += OnPrimitiveStateChanged;
-            _state.TreasureHuntChanged += OnTreasureHuntChanged;
             _groundPath = new GroundPathRenderer(_nav) { Enabled = _config.ShowGroundPath.Value };
             _config.ShowGroundPath.SettingChanged += OnShowGroundPathChanged;
             _markers = new WorldMarkerSystem(
@@ -141,6 +135,18 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             {
                 Enabled = _config.ShowWorldMarkers.Value,
             };
+            _updates = new GuideUpdates(
+                _data,
+                _config,
+                _state,
+                _entities,
+                _timers,
+                _miningTracker,
+                _lootScanner,
+                _nav,
+                _markers,
+                _trackerState
+            );
             _config.ShowWorldMarkers.SettingChanged += OnShowWorldMarkersChanged;
             _config.TrackerEnabled.SettingChanged += OnTrackerEnabledChanged;
             _config.ReplaceQuestLog.SettingChanged += OnReplaceQuestLogChanged;
@@ -214,7 +220,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _entities.SyncFromLiveNPCs();
             _miningTracker.Rescan();
             _lootScanner.OnSceneLoaded();
-            LoadCharacterState(SceneManager.GetActiveScene().name);
+            _updates.LoadCharacterState(SceneManager.GetActiveScene().name);
             var currentScene = SceneManager.GetActiveScene().name;
             _inGameplay = currentScene != "Menu" && currentScene != "LoadScene";
 
@@ -286,15 +292,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             TryMergeUnknownQuests();
 
         var currentZone = _state?.CurrentZone ?? "";
-        _state?.Update();
-        if (_data != null && _state != null && _trackerState != null)
-            _lootScanner?.Update(
-                _data,
-                _state,
-                _nav?.OriginQuest?.DBName,
-                _trackerState.TrackedQuests
-            );
-        _nav?.Update(currentZone);
+        _updates?.Tick();
         _groundPath?.Update(currentZone);
         _markers?.Update(currentZone);
 
@@ -328,15 +326,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _config.UiScale.SettingChanged -= OnUiScaleChanged;
             _config.ResetWindowLayout.SettingChanged -= OnResetWindowLayout;
         }
-        if (_state != null)
-        {
-            _state.FurnishingsChanged -= OnFurnishingsChanged;
-            _state.InventoryChanged -= OnInventoryChanged;
-            _state.KeyringChanged -= OnKeyringChanged;
-            _state.QuestListsChanged -= OnQuestListsChanged;
-            _state.PrimitiveStateChanged -= OnPrimitiveStateChanged;
-            _state.TreasureHuntChanged -= OnTreasureHuntChanged;
-        }
+        _updates?.Dispose();
 
         QuestMarkerPatch.SetSuppression(false);
         _harmony?.UnpatchSelf();
@@ -390,37 +380,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _config?.SuspendCharacter();
             ClearImGuiCaptureState();
         }
-        _markers?.OnSceneLoaded();
-        _entities?.Clear();
-        _timers?.Clear();
-        _miningTracker?.Rescan();
-        _lootScanner?.OnSceneLoaded();
-        _refreshingSceneState = true;
-        try
-        {
-            _state?.OnSceneChanged(scene.name);
-            LoadCharacterState(scene.name);
-        }
-        finally
-        {
-            _refreshingSceneState = false;
-        }
-        _nav?.OnGameStateChanged(scene.name);
-    }
-
-    private void LoadCharacterState(string scene)
-    {
-        if (scene == "Menu" || scene == "LoadScene")
-            return;
-        var slot = GameData.CurrentCharacterSlot;
-        if (slot == null || string.IsNullOrEmpty(slot.CharName))
-            return;
-        _config!.PrepareCharacter(slot.index, slot.CharName);
-        _trackerState?.OnCharacterLoaded();
-        _state?.OnCharacterLoaded();
-        if (_trackerState != null && _state != null && _data != null)
-            _trackerState.PruneCompleted(_state, _data);
-        _nav?.LoadPerCharacter(_config, scene);
+        _updates?.OnSceneLoaded(scene.name);
     }
 
     private void OnShowArrowChanged(object sender, EventArgs e) => SyncVisibility();
@@ -466,28 +426,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _window?.Show();
         }
     }
-
-    private void OnFurnishingsChanged() => _nav?.OnFurnishingsChanged(_state?.CurrentZone ?? "");
-
-    private void OnInventoryChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
-
-    private void OnKeyringChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
-
-    private void OnQuestListsChanged()
-    {
-        _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
-        _lootScanner?.MarkDirty();
-    }
-
-    private void OnPrimitiveStateChanged()
-    {
-        // Scene loading already rebuilds navigation after character state is loaded.
-        if (!_refreshingSceneState)
-            _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
-    }
-
-    private void OnTreasureHuntChanged(TreasureHuntChange change) =>
-        _nav?.OnTreasureHuntChanged(change);
 
     private void SyncVisibility()
     {
