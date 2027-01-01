@@ -20,7 +20,7 @@ internal enum TreasureHuntEndAction
 /// Reading a treasure map points the arrow at the dig site. A selected step
 /// whose only sources are treasure chests leads there itself and stays
 /// selected. Any other selection is paused and comes back once the player
-/// digs. Choosing or clearing navigation during the hunt drops the paused
+/// digs, together with the way that the player chose. Choosing or clearing navigation during the hunt drops the paused
 /// step. The paused step is what gets saved, so it also survives a relog or
 /// a character switch during the hunt.
 /// </summary>

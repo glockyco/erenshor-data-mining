@@ -57,6 +57,7 @@ public sealed class GuideWalkTests
     [Theory]
     [InlineData(GameChange.NeededItem, "plan", "row", "needed loot", "markers")]
     [InlineData(GameChange.LostItem, "plan", "row", "page", "needed loot", "markers")]
+    [InlineData(GameChange.Cursor, "plan", "row")]
     [InlineData(GameChange.WornItem, "plan", "row")]
     [InlineData(GameChange.Charm, "plan", "row")]
     [InlineData(GameChange.WayItem, "plan", "row")]

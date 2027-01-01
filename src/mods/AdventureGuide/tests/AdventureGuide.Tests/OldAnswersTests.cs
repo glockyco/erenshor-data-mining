@@ -253,6 +253,141 @@ public sealed class OldAnswersTests
             ShowsTheSameAsANewGuide(guide, "row of Alice Hewer's Necklace");
         });
 
+    // The row stood at the old way until the tracker's next look after 2 s.
+    [Fact]
+    public void After_a_click_on_another_way_of_the_same_step_the_row_follows_at_once() =>
+        Play(Guide, At("Stowaway", 10, "BearMeat"), [], (game, guide) =>
+        {
+            guide.Follow("BearMeat");
+            guide.Run(AWhile);
+            var (quest, step) = (guide.Nav.OriginQuest!, guide.Nav.OriginStep!);
+            int rows = 0;
+            foreach (var way in SourceChoice.ForSources(ItemSourcePolicy.SourcesFor(quest, step)!))
+            {
+                guide.Tick();
+                Assert.True(guide.Nav.NavigateToSource(way, step, quest, game.Scene));
+                guide.Draw();
+                string? shown = guide.Rows.RowOf(quest, quest.DBName).Distance;
+                guide.Run(AWhile);
+                Assert.Equal(guide.Rows.RowOf(quest, quest.DBName).Distance, shown);
+                rows++;
+            }
+            Assert.True(rows > 1);
+        });
+
+    // Moving the thorn in the bag makes its step the current one for a moment.
+    [Fact]
+    public void A_chosen_way_survives_an_item_on_the_cursor()
+    {
+        static int WithWays(List<QuestStep> steps, QuestEntry quest) =>
+            steps.FindIndex(1, step =>
+                step.TargetType == "item"
+                && SourceChoice.ForSources(ItemSourcePolicy.SourcesFor(quest, step) ?? []).Count > 1
+            );
+        var ownWays = 0;
+        foreach (
+            var quest in Guide.All.Where(quest =>
+                quest is { Flags: not { Repeatable: true }, Steps.Count: > 1 }
+                && WithWays(quest.Steps, quest) is var found and > 0
+                && quest.Steps.Take(found).All(step => step.TargetType == "item")
+            )
+        )
+        {
+            var steps = quest.Steps!;
+            int at = WithWays(steps, quest);
+            var player = At("Azure", 30) with
+            {
+                Active = [quest.DBName],
+                Bags = steps
+                    .Take(at)
+                    .DistinctBy(step => step.TargetKey)
+                    .ToDictionary(step => step.TargetKey!, step => step.Quantity ?? 1),
+            };
+            Play(Guide, player, [], (game, guide) =>
+            {
+                guide.Follow(quest.DBName);
+                guide.Run(AWhile);
+                if (guide.Nav.OriginStep!.Order != steps[at].Order)
+                    return;
+                string guides = guide.Answers()["arrow"];
+                var sources = ItemSourcePolicy.SourcesFor(quest, steps[at])!;
+                foreach (var way in SourceChoice.ForSources(sources).Take(3))
+                {
+                    Assert.True(guide.Nav.NavigateToSource(way, steps[at], quest, game.Scene));
+                    guide.Run(AWhile);
+                    string chosen = guide.Answers()["arrow"];
+                    ownWays += chosen == guides ? 0 : 1;
+
+                    game.Move(steps[0].TargetKey!);
+                    guide.Run(AWhile);
+                    game.Move(steps[0].TargetKey!);
+                    guide.Run(AWhile);
+                    Assert.Equal(chosen, guide.Answers()["arrow"]);
+                }
+            });
+        }
+        Assert.True(ownWays > 0);
+    }
+
+    [Fact]
+    public void A_chosen_way_survives_a_treasure_hunt() =>
+        Play(Guide, At("Stowaway", 10), [], (game, guide) =>
+        {
+            guide.Follow("BearMeat");
+            var (quest, step) = (guide.Nav.OriginQuest!, guide.Nav.OriginStep!);
+            foreach (var way in SourceChoice.ForSources(ItemSourcePolicy.SourcesFor(quest, step)!))
+            {
+                Assert.True(guide.Nav.NavigateToSource(way, step, quest, game.Scene));
+                guide.Run(AWhile);
+                string chosen = guide.Answers()["arrow"];
+                game.Hunt("Brake");
+                guide.Run(AWhile);
+                Assert.Null(guide.Nav.OriginQuest);
+                game.Hunt("");
+                guide.Run(AWhile);
+                Assert.Equal(chosen, guide.Answers()["arrow"]);
+            }
+        });
+
+    // The zone line that the player picks on the page is a choice like the source.
+    [Fact]
+    public void A_chosen_zone_line_survives_a_treasure_hunt()
+    {
+        var lines = Guide
+            .ZoneLines.Where(line => line.Condition == null)
+            .GroupBy(line => (line.Scene, line.DestinationZoneKey))
+            .First(lines => lines.Count() > 1)
+            .ToList();
+        Play(Guide, At(lines[0].Scene, 10), [], (game, guide) =>
+        {
+            var line = Guide
+                .All.Where(quest => quest.HasSteps)
+                .Select(quest =>
+                {
+                    if (StepProgress.GetCurrentStep(quest, guide.State, Guide) is null)
+                        return null;
+                    guide.Follow(quest.DBName);
+                    guide.Run(1);
+                    return guide
+                        .Nav.GetAlternativeZoneLines(game.Scene)
+                        .Where(other => !other.isActive && lines.Contains(other.line))
+                        .Select(other => other.line)
+                        .FirstOrDefault();
+                })
+                .First(line => line != null);
+            guide.Nav.PinZoneLine(line!);
+            guide.Run(AWhile);
+            string chosen = guide.Answers()["arrow"];
+            Assert.Equal(line!.X, guide.Nav.ZoneLineWaypoint!.Position.x);
+
+            game.Hunt("Brake");
+            guide.Run(AWhile);
+            game.Hunt("");
+            guide.Run(AWhile);
+            Assert.Equal(chosen, guide.Answers()["arrow"]);
+        });
+    }
+
     [Fact]
     public void A_quest_that_the_game_adds_appears_in_the_list()
     {

@@ -18,6 +18,12 @@ internal enum GameChange
     /// <summary>An item that opens a way between two zones comes or goes.</summary>
     WayItem,
 
+    /// <summary>The player takes an item onto the cursor, or puts it back into the bag.</summary>
+    Cursor,
+
+    /// <summary>The player takes something from the ground, which puts it on the cursor.</summary>
+    PickedUp,
+
     /// <summary>Items change their places in the bag, but not their number.</summary>
     SortedBag,
     QuestAccepted,
@@ -115,6 +121,15 @@ internal sealed class GuideWalk : IDisposable
     private readonly string[] _factions;
     private int _number;
 
+    /// <summary>What the player last chose to follow. Only the player or the end of the quest ends it.</summary>
+    private sealed record Click(QuestEntry Quest, int StepOrder, SourceChoice? Way, bool IsPinned);
+
+    private Click? _click;
+
+    /// <summary>Whether a treasure hunt began after that.</summary>
+    private bool _huntLeads;
+    private string _huntZone = "";
+
     public TestGame Game { get; }
     public TestGuide Guide { get; }
 
@@ -175,7 +190,7 @@ internal sealed class GuideWalk : IDisposable
         foreach (string name in player.Tracked)
             Guide.Tracker.Track(name);
         if (player.Tracked.Length > 0)
-            Guide.Follow(player.Tracked[0]);
+            Choose(data.GetByDBName(player.Tracked[0])!, null);
         Settle(FramesToFill);
     }
 
@@ -273,7 +288,7 @@ internal sealed class GuideWalk : IDisposable
         // All guides share the standings, and only the first one to look would see a change.
         var standings = _data.Standings.Values.Select(known => known.IsPeaceful).ToList();
         Dictionary<string, string> right;
-        using (var fresh = Guide.Fresh())
+        using (var fresh = Guide.Fresh(ChooseAgain, _huntLeads))
             right = fresh.Answers();
         foreach (var (standing, peaceful) in _data.Standings.Values.Zip(standings))
             standing.Update(peaceful ? 1f : -1f);
@@ -306,6 +321,14 @@ internal sealed class GuideWalk : IDisposable
                 if (Game.Held.ToList() is { Count: > 0 } held)
                     Game.Lose(Pick(held));
                 break;
+            case GameChange.Cursor:
+                if (Game.OnCursor != null || Game.Held.Any())
+                    Game.Move(Game.OnCursor?.Key ?? Pick(Game.Held.ToList()));
+                break;
+            case GameChange.PickedUp:
+                if (Game.Pickups.Count > 0)
+                    Game.PickUp(Pick(Game.Pickups.ToList()));
+                break;
             case GameChange.WayItem:
                 string opener = Pick(_wayItems);
                 if (Game.CountOf(opener) > 0)
@@ -326,7 +349,14 @@ internal sealed class GuideWalk : IDisposable
                 Game.Accept(Pick(Open()).DBName);
                 break;
             case GameChange.QuestFinished:
-                Game.Finish(Pick(OneIn(3) ? _wayQuests : Open()).DBName);
+                // The player hands in what the arrow leads to more often than another quest.
+                var finished =
+                    OneIn(4) && _click != null
+                        ? _click.Quest
+                        : Pick(OneIn(3) ? _wayQuests : Open());
+                Game.Finish(finished.DBName);
+                if (finished == _click?.Quest)
+                    _click = null;
                 break;
             case GameChange.QuestByScript:
                 Game.FinishByScript(Pick(OneIn(3) ? _wayQuests : Open()).DBName);
@@ -390,10 +420,7 @@ internal sealed class GuideWalk : IDisposable
                 }
                 break;
             case GameChange.TreasureHunt:
-                if (OneIn(3))
-                    Game.Hunt("");
-                else
-                    PlayHunt(Pick(_scenes));
+                PlayHunt(OneIn(3) ? "" : Pick(_scenes));
                 break;
             case GameChange.Death:
                 var target = Guide.Nav.Target?.Position ?? Vector3.zero;
@@ -475,11 +502,15 @@ internal sealed class GuideWalk : IDisposable
     }
 
     /// <summary>The place to dig is known only in the zone itself.</summary>
-    private void PlayHunt(string scene) =>
+    private void PlayHunt(string scene)
+    {
         Game.Hunt(
             scene,
             scene == Game.Scene ? new Vector3(_random.Next(1, 3), 0f, 0f) : Vector3.zero
         );
+        _huntLeads = scene.Length > 0 && (_huntLeads || scene != _huntZone);
+        _huntZone = scene;
+    }
 
     private void PlayScript()
     {
@@ -507,28 +538,67 @@ internal sealed class GuideWalk : IDisposable
         );
     }
 
+    /// <summary>
+    /// What a player would click now to get what the last click leads to. It doesn't ask
+    /// the running guide, so a choice that the guide has lost shows.
+    /// </summary>
+    private void ChooseAgain(TestGuide guide)
+    {
+        if (_click is not { } click)
+        {
+            guide.Nav.Clear();
+            return;
+        }
+        bool pinned = click.IsPinned;
+        int order = NavigationResolutionPolicy.SelectOriginStepOrder(
+            click.Quest,
+            click.StepOrder,
+            ref pinned,
+            guide.State,
+            _data
+        );
+        if (order == 0 || guide.State.IsFinished(click.Quest))
+        {
+            _click = null;
+            guide.Nav.Clear();
+            return;
+        }
+        _click = click with { IsPinned = pinned };
+        var step = click.Quest.Steps!.Find(step => step.Order == order)!;
+        if (click.Way == null || order != click.StepOrder)
+            guide.Nav.NavigateTo(step, click.Quest, Game.Scene);
+        else
+            guide.Nav.NavigateToSource(click.Way, step, click.Quest, Game.Scene);
+    }
+
+    private void Choose(QuestEntry quest, SourceChoice? way)
+    {
+        if (StepProgress.GetCurrentStep(quest, Guide.State, _data) is not { } step)
+            return;
+        if (way == null)
+            Guide.Nav.NavigateTo(step, quest, Game.Scene);
+        else if (!Guide.Nav.NavigateToSource(way, step, quest, Game.Scene))
+            return;
+        _click = new Click(quest, step.Order, way, IsPinned: false);
+        _huntLeads = false;
+    }
+
     private void FollowAnother()
     {
         if (OneIn(6))
         {
             Guide.Nav.Clear();
+            _click = null;
+            _huntLeads = false;
             return;
         }
         var quest = Pick(Open());
         if (StepProgress.GetCurrentStep(quest, Guide.State, _data) is not { } step)
             return;
         // Half of the time a way of the player's own choice.
-        if (
-            OneIn(2)
-            && ItemSourcePolicy.SourcesFor(quest, step) is { Count: > 0 } sources
-            && Guide.Nav.NavigateToSource(
-                Pick(SourceChoice.ForSources(sources)),
-                step,
-                quest,
-                Game.Scene
-            )
-        )
-            return;
-        Guide.Nav.NavigateTo(step, quest, Game.Scene);
+        if (OneIn(2) && ItemSourcePolicy.SourcesFor(quest, step) is { Count: > 0 } sources)
+            Choose(quest, Pick(SourceChoice.ForSources(sources)));
+        else
+            Choose(quest, null);
     }
 }

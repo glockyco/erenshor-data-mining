@@ -51,24 +51,17 @@ internal sealed class SourceNavigationSelection
         ZoneLineEntry? pinnedLine = null
     )
     {
-        if (
-            IsFor(quest, step)
-            && _inputParent != null
-            && _inputSiblings != null
-            && !resolver.NeedsInput(_choice!.Primary, _inputSiblings)
-        )
-        {
-            _choice = _inputParent;
-            _inputParent = null;
-            _inputSiblings = null;
-        }
-        return resolver.Resolve(
-            quest,
-            step,
-            scene,
-            pinnedLine,
-            IsFor(quest, step) ? _choice : null
-        );
+        SourceChoice? choice = null;
+        if (IsFor(quest, step))
+            // With the ingredient in the bag, the way goes on to the recipe. The choice
+            // stays, because the player can lose the ingredient again.
+            choice =
+                _inputParent != null
+                && _inputSiblings != null
+                && !resolver.NeedsInput(_choice!.Primary, _inputSiblings)
+                    ? _inputParent
+                    : _choice;
+        return resolver.Resolve(quest, step, scene, pinnedLine, choice);
     }
 
     private static bool FindInputParent(

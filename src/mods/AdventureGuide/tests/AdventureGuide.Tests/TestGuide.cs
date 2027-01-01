@@ -140,14 +140,22 @@ internal sealed class TestGuide : IDisposable
     /// A guide that starts now and has nothing to remember, for the same game and
     /// the same choices of the player.
     /// </summary>
-    public TestGuide Fresh()
+    public TestGuide Fresh() => Fresh(fresh => fresh.FollowLike(Nav), huntLeads: false);
+
+    /// <summary>
+    /// The same with the player's last choice, which "follow" makes again. A treasure
+    /// hunt that began after that choice leads the arrow by itself.
+    /// </summary>
+    public TestGuide Fresh(Action<TestGuide> follow, bool huntLeads)
     {
         var fresh = new TestGuide(_data, _game, _pages.Keys);
         foreach (string name in Tracker.TrackedQuests)
             fresh.Tracker.Track(name);
-        // A treasure hunt leads the arrow by itself, until the player chooses something else.
+        if (huntLeads)
+            follow(fresh);
         fresh.Tick();
-        fresh.FollowLike(Nav);
+        if (!huntLeads)
+            follow(fresh);
         fresh.Frame();
         return fresh;
     }

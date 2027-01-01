@@ -39,11 +39,18 @@ public sealed class NavigationController
     private readonly HashSet<string> _reportedResolutionErrors = new(
         StringComparer.OrdinalIgnoreCase
     );
-    private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? _navigationOverride;
+
+    // What the player has chosen for a step: a character that it needs, a source or a
+    // zone line. A choice rests while another step is current, such as when its items
+    // are on the cursor for a moment, and only the player's next choice ends it.
+    private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? _chosenCharacter;
+    private (ZoneLineEntry Line, string? QuestKey, int StepOrder)? _chosenLine;
     private readonly SourceNavigationSelection _sourceSelection = new();
 
     public RequirementResolution? Requirements { get; private set; }
-    public string? RequirementCharacterKey => _navigationOverride?.Step.TargetKey;
+    private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? NavigationOverride =>
+        _chosenCharacter?.Step.Order == _originStepOrder ? _chosenCharacter : null;
+    public string? RequirementCharacterKey => NavigationOverride?.Step.TargetKey;
     public string? NextActionLabel =>
         SelectedSourceSummary ?? (Target == null ? null : _resolvedStep?.Description);
     public ZoneLineEntry? ChosenEntryLine => _chosenEntryLine ?? Requirements?.EntryLine;
@@ -300,13 +307,14 @@ public sealed class NavigationController
     /// </summary>
     public bool NavigateTo(QuestStep step, QuestEntry quest, string currentScene)
     {
-        _navigationOverride = null;
-        _sourceSelection.Clear();
-        _pinnedZoneLine = null;
+        ForgetChoices();
         _treasureHunt.Drop();
         SelectStep(quest, step);
         return ResolveAndLead(step, quest, currentScene);
     }
+
+    /// <summary>How often the player has chosen where to go. The tracker then looks again.</summary>
+    public int Choices { get; private set; }
 
     /// <summary>
     /// For a click, which comes while the windows are drawn. The tracker may be
@@ -314,6 +322,7 @@ public sealed class NavigationController
     /// </summary>
     private bool ResolveAndLead(QuestStep step, QuestEntry quest, string currentScene)
     {
+        Choices++;
         bool navigated = ResolveAndNavigate(step, quest, currentScene);
         Lead(currentScene);
         return navigated;
@@ -337,8 +346,8 @@ public sealed class NavigationController
     {
         if (!_sourceSelection.Select(choice, step, quest))
             return false;
-        _navigationOverride = null;
-        _pinnedZoneLine = null;
+        _chosenCharacter = null;
+        _chosenLine = null;
         _treasureHunt.Drop();
         SelectStep(quest, step);
         return ResolveAndLead(step, quest, currentScene);
@@ -363,7 +372,7 @@ public sealed class NavigationController
             TargetKey = characterKey,
             TargetName = displayName,
         };
-        _navigationOverride = (step, advisoryContext);
+        _chosenCharacter = (step, advisoryContext);
         return ResolveAndLead(step, quest, currentScene);
     }
 
@@ -384,14 +393,14 @@ public sealed class NavigationController
     {
         if (!_state.TreasureHunt.State.Active)
             return false;
-        _navigationOverride = null;
-        _sourceSelection.Clear();
+        ForgetChoices();
         _treasureHunt.Drop();
         _originQuestKey = questKey;
         _originStepOrder = stepOrder;
         _pinnedStep = false;
         HasUnsavedChoice = true;
         EngageTreasureHunt(questKey, stepOrder);
+        Choices++;
         Lead(_state.CurrentZone);
         return true;
     }
@@ -432,9 +441,10 @@ public sealed class NavigationController
         {
             case TreasureHuntEndAction.RestorePaused:
                 _treasureHunt.TryTakePaused(out var questKey, out int stepOrder);
-                if (!TryNavigateToSaved(questKey, stepOrder, scene))
-                    Clear();
-                return;
+                _originQuestKey = questKey;
+                _originStepOrder = stepOrder;
+                HasUnsavedChoice = true;
+                goto case TreasureHuntEndAction.ResolveSelection;
             case TreasureHuntEndAction.ResolveSelection:
                 // First, because resolving can end with an explanation instead of a target.
                 ResetTargetState();
@@ -486,7 +496,7 @@ public sealed class NavigationController
             return false;
         }
         SetOriginStepOrder(order);
-        if (_navigationOverride is { } navigationOverride)
+        if (NavigationOverride is { } navigationOverride)
             return ResolveAndNavigate(
                 navigationOverride.Step,
                 quest,
@@ -506,8 +516,6 @@ public sealed class NavigationController
         if (_originStepOrder == order)
             return;
         _originStepOrder = order;
-        _navigationOverride = null;
-        _sourceSelection.Clear();
         HasUnsavedChoice = true;
     }
 
@@ -564,9 +572,7 @@ public sealed class NavigationController
         bool preserveCrossZoneCache = false
     )
     {
-        var pinnedLine = _pinnedZoneLine;
-        if (pinnedLine != null && !CanUseZoneLine(pinnedLine))
-            pinnedLine = _pinnedZoneLine = null;
+        var pinnedLine = ChosenLineHere(currentScene);
         _renewedFor = (_state.Version, currentScene);
         bool sameResolutionScene = string.Equals(
             _lastResolvedScene,
@@ -585,7 +591,7 @@ public sealed class NavigationController
                 out var activeStep,
                 out var activeQuest
             );
-            if (_navigationOverride is { } navigationOverride)
+            if (NavigationOverride is { } navigationOverride)
                 result = NavigationResolutionPolicy.PreserveAdvisories(
                     result,
                     navigationOverride.Advisories
@@ -772,19 +778,36 @@ public sealed class NavigationController
         if (!CanUseZoneLine(zoneLine))
             return;
         _pinnedZoneLine = zoneLine;
+        _chosenLine = (zoneLine, _originQuestKey, _originStepOrder);
+        Choices++;
         InvalidateCrossZoneCache();
         if (_originQuestKey != null)
             ResolveOrigin(_state.CurrentZone, preserveCrossZoneCache: true);
         Lead(_state.CurrentZone);
     }
 
+    private ZoneLineEntry? ChosenLineHere(string scene) =>
+        _chosenLine is var (line, questKey, stepOrder)
+        && questKey == _originQuestKey
+        && stepOrder == _originStepOrder
+        && string.Equals(line.Scene, scene, StringComparison.OrdinalIgnoreCase)
+        && CanUseZoneLine(line)
+            ? line
+            : null;
+
+    private void ForgetChoices()
+    {
+        _chosenCharacter = null;
+        _chosenLine = null;
+        _sourceSelection.Clear();
+    }
+
     /// <summary>End the navigation session entirely.</summary>
     public void Clear()
     {
         _treasureHunt.Drop();
-        _sourceSelection.Clear();
+        ForgetChoices();
         ResetTargetState();
-        _navigationOverride = null;
         _originQuestKey = null;
         _originStepOrder = 0;
         _pinnedStep = false;
@@ -797,9 +820,8 @@ public sealed class NavigationController
         SavePerCharacter();
         _planner.Forget();
         _treasureHunt.Drop();
-        _sourceSelection.Clear();
+        ForgetChoices();
         ResetTargetState();
-        _navigationOverride = null;
         _originQuestKey = null;
         _originStepOrder = 0;
         _pinnedStep = false;
@@ -833,7 +855,7 @@ public sealed class NavigationController
         // Switching characters: save outgoing state before rebinding
         SavePerCharacter();
         _treasureHunt.Drop();
-        _sourceSelection.Clear();
+        ForgetChoices();
         ResetTargetState();
         _originQuestKey = null;
         _originStepOrder = 0;

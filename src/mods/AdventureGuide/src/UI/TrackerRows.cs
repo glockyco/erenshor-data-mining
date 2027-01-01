@@ -31,6 +31,7 @@ internal sealed class TrackerRows
     private TrackerSortMode _lastSortMode;
     private string? _lastNavigationQuestKey;
     private int _lastNavigationStepOrder;
+    private int _lastChoices;
 
     // Per-quest cached step index for detecting step advances of one character
     private int _character;
@@ -197,7 +198,8 @@ internal sealed class TrackerRows
         int navigationStep = _nav.OriginStep?.Order ?? 0;
         bool navigationChanged =
             navigationQuest != _lastNavigationQuestKey
-            || navigationStep != _lastNavigationStepOrder;
+            || navigationStep != _lastNavigationStepOrder
+            || _nav.Choices != _lastChoices;
 
         // Distances are displayed in all sort modes, so refresh
         // periodically to keep them current as the player moves.
@@ -212,6 +214,7 @@ internal sealed class TrackerRows
                 _lastStateVersion = _state.Version;
             _lastNavigationQuestKey = navigationQuest;
             _lastNavigationStepOrder = navigationStep;
+            _lastChoices = _nav.Choices;
             RebuildSortedList();
         }
     }
