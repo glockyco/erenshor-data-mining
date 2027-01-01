@@ -294,6 +294,29 @@ internal sealed class StageController(
                 yield return StageFight.PlaceEnemies("", 0, 0, false);
                 yield return StageFishing.Cast();
                 break;
+            case "assign":
+                foreach (string title in step.Items)
+                    GameData.AssignQuest(StageActions.Quest(title).DBName);
+                yield return new WaitForSecondsRealtime(0.5f);
+                break;
+            case "spawn":
+                StageFight.SpawnAtHome(step.Who);
+                yield return new WaitForSecondsRealtime(1f);
+                break;
+            case "kill":
+                yield return StageFight.Kill(step.Who);
+                break;
+            case "screen":
+                Screen.SetResolution(step.Size![0], step.Size[1], false);
+                StagePicture.Scale = 1;
+                yield return new WaitForSecondsRealtime(2f);
+                if (Screen.width != step.Size[0] || Screen.height != step.Size[1])
+                    throw new StageException($"The window is {Screen.width} x {Screen.height}.");
+                break;
+            case "guide":
+                StageGuide.Show(step);
+                yield return new WaitForSecondsRealtime(2f);
+                break;
             case "close":
                 StageWindows.CloseAll();
                 yield return new WaitForSecondsRealtime(0.3f);

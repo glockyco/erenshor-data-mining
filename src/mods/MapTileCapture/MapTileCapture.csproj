@@ -144,6 +144,10 @@
 
     <!-- Loader-provided references (names only, made by erenshor mod setup) -->
     <ItemGroup Condition="'$(ModLoader)' == 'lunaris'">
+        <Reference Include="0Harmony">
+            <HintPath>../references/lunaris/0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <Reference Include="Lunaris">
             <HintPath>../references/lunaris/Lunaris.dll</HintPath>
             <Private>false</Private>

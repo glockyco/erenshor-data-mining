@@ -18,7 +18,10 @@ import re
 import shutil
 import socket
 import subprocess
-from collections.abc import Callable, Sequence
+import tempfile
+import zipfile
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,6 +41,7 @@ __all__ = [
     "busy_ports",
     "end_background_processes",
     "launch_command",
+    "mod_installed",
     "ready",
     "remove",
     "set_up",
@@ -57,6 +61,8 @@ CAPTURE_PORT = 18587
 WINDOW = (1600, 900)
 # Some of the game's buttons use Arial, and a new bottle lacks it, so their labels would be blank.
 ARIAL = Path("/System/Library/Fonts/Supplemental/Arial.ttf")
+# The line of CrossOver's Mac settings that the one for sharp windows follows.
+_MAC_DRIVER = '"AllowSetGamma"=dword:00000000'
 # How ps shows a program that runs in Wine.
 WINDOWS_COMMAND = re.compile(r"[A-Za-z]:\\")
 
@@ -279,3 +285,45 @@ def launch_command(game: CaptureGame) -> tuple[str, ...]:
         "-screen-height",
         str(height),
     )
+
+
+@contextmanager
+def mod_installed(game: CaptureGame, package: Path, config_names: Sequence[str]) -> Iterator[None]:
+    """Put a mod with its default settings into the capture copy for the block, and remove it afterwards.
+
+    The window also gets the display's full number of pixels. Without that, macOS
+    limits it to about 1800 x 1000, and a mod's text would be too coarse for a picture.
+    """
+    bepinex = game.path / "BepInEx"
+    registry = game.bottle_dir / "user.reg"
+    before = registry.read_text(encoding="utf-8")
+    sharp = before.replace(_MAC_DRIVER, f'{_MAC_DRIVER}\n"RetinaMode"="y"', 1)
+    if sharp == before:
+        raise CaptureGameError(f"{registry} has no setting {_MAC_DRIVER}.")
+    with zipfile.ZipFile(package) as archive:
+        members = [name for name in archive.namelist() if name.startswith("plugins/") and not name.endswith("/")]
+        folders = {name.split("/")[1] for name in members}
+        if not members or any((bepinex / "plugins" / folder).exists() for folder in folders):
+            raise CaptureGameError(f"{package.name} has no plugins, or the capture copy still has the mod.")
+        with tempfile.TemporaryDirectory() as kept:
+            shutil.copytree(bepinex / "config", kept, dirs_exist_ok=True)
+            try:
+                for name in config_names:
+                    _delete(bepinex / "config" / name)
+                archive.extractall(bepinex, members)
+                registry.write_text(sharp, encoding="utf-8")
+                yield
+            finally:
+                for folder in folders:
+                    _delete(bepinex / "plugins" / folder)
+                shutil.rmtree(bepinex / "config")
+                shutil.copytree(kept, bepinex / "config")
+                after = registry.read_text(encoding="utf-8")
+                registry.write_text(after.replace('"RetinaMode"="y"\n', ""), encoding="utf-8")
+
+
+def _delete(path: Path) -> None:
+    if path.is_dir():
+        shutil.rmtree(path)
+    else:
+        path.unlink(missing_ok=True)

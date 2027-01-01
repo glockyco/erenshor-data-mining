@@ -18,6 +18,7 @@ from erenshor.application.capture.article_pictures import (
     load_recipes,
     unmet,
 )
+from erenshor.application.capture.mod_pictures import load_mod_recipe
 
 REPO = Path(__file__).parents[4]
 HEAD = 'pages = ["A"]\n[character]\nname = "New"\nclass = "Arcanist"\n'
@@ -52,7 +53,9 @@ def test_the_mod_knows_every_step_and_window_of_the_recipes() -> None:
     protocol = (REPO / "src/mods/MapTileCapture/src/Protocol/StageMessages.cs").read_text(encoding="utf-8")
     kinds = protocol.split("> Kinds = new()", 1)[1].split("\n    };", 1)[0]
     names = protocol.split("class StageWindow\n", 1)[1].split("\n    };", 1)[0]
-    steps = [step for recipe in load_recipes(REPO / "wiki" / "pictures") for step in recipe.request.get("steps", [])]
+    recipes = load_recipes(REPO / "wiki" / "pictures")
+    recipes += [load_mod_recipe(path).recipe for path in (REPO / "src/mods").glob("*/pictures.toml")]
+    steps = [step for recipe in recipes for step in recipe.request.get("steps", [])]
     windows = {window["name"] for step in steps for window in step.get("windows", [])}
     assert {step["do"] for step in steps} - set(re.findall(r'\["([a-z]+)"\] =', kinds)) == set()
     assert windows - set(re.findall(r'"([a-z ]+)"', names)) == set()
@@ -66,6 +69,11 @@ def test_the_mod_receives_only_what_it_performs(tmp_path: Path) -> None:
     assert recipe.request["steps"] == [
         {"do": "picture", "locate": ["button:Give Items", "player"], "camera": {"lookUp": 1.2}}
     ]
+
+
+def test_the_size_of_the_window_reaches_the_mod(tmp_path: Path) -> None:
+    recipe = load_recipe(write(tmp_path, HEAD + '[[step]]\ndo = "screen"\nsize = [1920, 1080]\n' + SHOT))
+    assert recipe.request["steps"][0] == {"do": "screen", "size": [1920, 1080]}
 
 
 @pytest.mark.parametrize(
@@ -122,6 +130,13 @@ def test_a_part_shows_only_that_part_of_its_subjects() -> None:
     crop = {"around": ["window:song"], "margin": 0, "part": [0, 0, 1, 0.5]}
     result = compose(shot, picture(crop=crop), (1600, 900), {"window:song": [200.0, 0.0, 520.0, 585.0]})
     assert result.getpixel((5, 5)) == result.getpixel((1030, 575)) == (255, 0, 0)
+
+
+def test_a_part_of_the_screen_needs_no_subject() -> None:
+    shot = Image.new("RGB", (1600, 900))
+    shot.paste((255, 0, 0), (0, 0, 800, 450))
+    result = compose(shot, picture(crop={"part": [0, 0, 0.5, 0.5]}, size=(800, 450)), (1600, 900), {})
+    assert result.getpixel((795, 445)) == (255, 0, 0)
 
 
 def test_a_mark_frames_its_button_and_must_be_on_the_screen() -> None:

@@ -202,6 +202,14 @@ public sealed class StageStep
         ["guardians"] = s =>
             s.Distance is >= 1 and <= 10 ? null : "guardians stand 1 to 10 metres from the chest.",
         ["fish"] = s => Point(s.At, "fish"),
+        ["assign"] = s => s.Items.Length > 0 ? null : "assign names quests.",
+        ["spawn"] = s => Named(s.Who, "spawn", "a creature"),
+        ["kill"] = s => Named(s.Who, "kill", "a creature"),
+        ["screen"] = s =>
+            s.Size is { Length: 2 } && s.Size.All(v => v is >= 600 and <= 3200)
+                ? null
+                : "screen needs a width and a height from 600 to 3200 pixels.",
+        ["guide"] = _ => null,
         ["close"] = _ => null,
         ["light"] = s => s.Hour is >= 0 and <= 23 ? null : "light needs an hour from 0 to 23.",
         ["wait"] = s => s.Seconds is > 0 and <= 60 ? null : "wait takes up to 60 seconds.",
@@ -242,6 +250,20 @@ public sealed class StageStep
 
     /// <summary>stand: degrees that the player turns away from the person or place.</summary>
     public float Turn { get; set; }
+
+    /// <summary>screen: the width and height of the game's window in pixels.</summary>
+    public int[]? Size { get; set; }
+
+    /// <summary>guide: the quests in the tracker of Adventure Guide.</summary>
+    public string[] Track { get; set; } = Array.Empty<string>();
+
+    /// <summary>guide: the quest whose step the arrow leads to, and the number of the step.</summary>
+    public string Follow { get; set; } = "";
+    public int Number { get; set; } = 1;
+
+    /// <summary>guide: whether the line on the ground shows, and the quest that is open in the window.</summary>
+    public bool Path { get; set; }
+    public string Page { get; set; } = "";
 
     public int Hour { get; set; } = 11;
     public float SunAngle { get; set; } = 25f;

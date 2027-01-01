@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using MapTileCapture.Protocol;
 using UnityEngine;
 using UnityEngine.AI;
@@ -297,5 +298,62 @@ internal static class StageFight
             throw new StageException($"The character has no animation {pose.Animation}.");
         body.SetTrigger(pose.Animation);
         yield return PlayFor(pose.At);
+    }
+
+    /// <summary>
+    /// Let the nearest spawn point that knows the creature create it now. The game waits for a while
+    /// and picks one of the point's creatures at random.
+    /// </summary>
+    public static void SpawnAtHome(string name)
+    {
+        var player = GameData.PlayerControl.transform.position;
+        var point = Object
+            .FindObjectsOfType<SpawnPoint>()
+            .Where(p => Creature(p) != null)
+            .OrderBy(p => Vector3.Distance(p.transform.position, player))
+            .FirstOrDefault()
+            ?? throw new StageException($"No {name} lives in this zone.");
+        if (point.SpawnedNPC != null)
+        {
+            NPCTable.LiveNPCs.Remove(point.SpawnedNPC);
+            Object.DestroyImmediate(point.SpawnedNPC.gameObject);
+        }
+        var (common, rare) = (point.CommonSpawns, point.RareSpawns);
+        point.CommonSpawns = new List<GameObject> { Creature(point)! };
+        point.RareSpawns = new List<GameObject>();
+        typeof(SpawnPoint)
+            .GetMethod("SpawnNPC", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(point, new object[] { false });
+        (point.CommonSpawns, point.RareSpawns) = (common, rare);
+
+        GameObject? Creature(SpawnPoint place) =>
+            place
+                .CommonSpawns.Concat(place.RareSpawns)
+                .FirstOrDefault(c => c != null && c.GetComponent<NPC>().NPCName == name);
+    }
+
+    /// <summary>Kill the nearest creature of that name, without its body, which would hide the place.</summary>
+    public static IEnumerator Kill(string name)
+    {
+        var victim = StageActions.Person(name);
+        victim.Invulnerable = false;
+        // The step "hold" switches it off.
+        victim.MyNPC.enabled = true;
+        for (int hit = 0; hit < 40 && victim.Alive; hit++)
+            victim.DamageMe(
+                9999999,
+                true,
+                GameData.DamageType.Physical,
+                GameData.PlayerControl.Myself,
+                false,
+                false
+            );
+        // The game notices the death in a later frame, and then spawn points and mods do.
+        yield return new WaitForSecondsRealtime(3f);
+        if (victim != null && victim.Alive)
+            throw new StageException($"{name} survived.");
+        if (victim != null)
+            UnityEngine.Object.Destroy(victim.gameObject);
+        yield return new WaitForSecondsRealtime(1f);
     }
 }

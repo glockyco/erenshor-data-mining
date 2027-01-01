@@ -12,8 +12,11 @@ namespace MapTileCapture.Capture;
 /// </summary>
 internal static class StagePicture
 {
-    /// <summary>Twice the window's size, so that text stays sharp after the crop.</summary>
-    private const int Scale = 2;
+    /// <summary>
+    /// Twice the window's size, so that text stays sharp after the crop. A mod draws its text for the
+    /// window's size, so the step "screen" makes a larger window instead and sets this to 1.
+    /// </summary>
+    public static int Scale { get; set; } = 2;
 
     public static IEnumerator Take(StageStep step, Action<object> done)
     {

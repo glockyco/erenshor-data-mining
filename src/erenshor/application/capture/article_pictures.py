@@ -73,6 +73,11 @@ _STEP_KEYS: dict[str, set[str]] = {
     "dig": set(),
     "guardians": {"items", "distance"},
     "fish": {"at", "bearing"},
+    "assign": {"items"},
+    "spawn": {"who"},
+    "kill": {"who"},
+    "screen": {"size"},
+    "guide": {"track", "follow", "number", "path", "page"},
     "close": set(),
     "light": {"hour", "sun_angle"},
     "wait": {"seconds"},
@@ -134,7 +139,10 @@ def load_recipes(directory: Path) -> list[Recipe]:
 
 
 def load_recipe(path: Path) -> Recipe:
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    return parse_recipe(path, tomllib.loads(path.read_text(encoding="utf-8")))
+
+
+def parse_recipe(path: Path, data: Mapping[str, Any]) -> Recipe:
     _known(data, {"pages", "character", "step", "textures", "view"}, path.stem)
     if len({"textures", "view", "step"} & set(data)) > 1:
         raise RecipeError(f"{path.stem}: a recipe has either steps, textures or views")
@@ -151,8 +159,9 @@ def load_recipe(path: Path) -> Recipe:
         kind = step.get("do")
         if kind not in _STEP_KEYS:
             raise RecipeError(f"{where}: unknown step {kind}")
-        _known(step, {"do"} | _STEP_KEYS[kind] | (_LOCAL_KEYS if kind == "picture" else set()), where)
-        wire = {_camel(key): value for key, value in step.items() if key not in _LOCAL_KEYS}
+        local = _LOCAL_KEYS if kind == "picture" else set()
+        _known(step, {"do"} | _STEP_KEYS[kind] | local, where)
+        wire = {_camel(key): value for key, value in step.items() if key not in local}
         if kind == "picture":
             made_by = json.dumps([character, data["step"][:number]], sort_keys=True)
             picture = _picture(step, number, where, hashlib.sha256(made_by.encode()).hexdigest())
@@ -332,7 +341,9 @@ def _crop_box(
         left, right = left + part[0] * width, left + part[2] * width
         top, bottom = top + part[1] * height, top + part[3] * height
     else:
-        left, top, right, bottom = 0, 0, shot[0], shot[1]
+        part = picture.crop.get("part", (0, 0, 1, 1))
+        left, right = part[0] * shot[0], part[2] * shot[0]
+        top, bottom = part[1] * shot[1], part[3] * shot[1]
     if right <= left or bottom <= top:
         raise PictureError(f"{picture.file}: its subjects are outside the screen")
     # Without subjects the picture is the largest box of its shape, with subjects the smallest around them.

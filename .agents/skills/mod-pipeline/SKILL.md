@@ -59,6 +59,16 @@ The two store jobs are independent. Rerun a failed one alone with `gh run rerun 
 
 Look at the mod's page on Nexus Mods before you rerun its job. The changelog is sent last, so a job that failed there has already uploaded the file, and a rerun uploads it a second time. Add the missing changelog by hand instead.
 
+### Update the pictures of a mod
+
+`src/mods/<mod>/pictures.toml` makes the pictures for the mod's page on our website and on Nexus Mods. It is a recipe as in the `wiki-pictures` skill, so the character, the light, the camera and the crop are the same every time, and the game's own interface is hidden. Only Adventure Guide has one so far.
+
+1. Run `uv run erenshor capture setup` after a change to `src/mods/MapTileCapture`.
+2. Move the mouse out of the way and run `uv run erenshor mod pictures --mod adventure-guide`. It installs the release that `mod-downloads.json` names in the capture copy, takes the pictures and removes the mod again.
+3. Look at each file in `variants/main/images/mod-pictures/<mod>/`. Copy the `.webp` files and the `og-` picture to `src/maps/static/`, and upload the `.png` files to Nexus Mods by hand after approval.
+
+Each `output` in the recipe builds one file from one picture or from a grid of pictures, with an optional `size`, `title` and `text`. The step `guide` sets what Adventure Guide shows: `track` names the quests in the tracker, `follow` and `number` the quest and step that the arrow leads to, `path` the line on the ground and `page` the quest in the window. Put `screen` with a `size` before it, because a mod draws its text for the size of the window.
+
 ### Add a mod to Nexus Mods
 
 The upload can only add a version to a file that exists. Until a mod has an entry in `src/mods/nexus.json`, its Nexus job ends with a notice.

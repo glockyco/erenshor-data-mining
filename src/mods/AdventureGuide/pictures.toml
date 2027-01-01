@@ -1,0 +1,292 @@
+# The pictures of Adventure Guide on our website, on Thunderstore and on Nexus Mods.
+# `erenshor mod pictures --mod adventure-guide` takes them with the released mod.
+pages = ["/adventure-guide", "/mod"]
+config = ["wow-much.adventure-guide.cfg", "adventureguide"]
+
+[character]
+name = "Much"
+class = "Windblade"
+hair = "Chr_Hair_29"
+hair_color = 3
+skin_color = 1
+
+[[step]]
+do = "screen"
+size = [2560, 1440]
+
+[[step]]
+do = "travel"
+scene = "Stowaway"
+at = [760, 21, 560]
+
+[[step]]
+do = "light"
+hour = 11
+sun_angle = 25
+
+[[step]]
+do = "assign"
+items = ["Kio's Papers", "Alice Hewer's Necklace", "Percy's Seaspice", "Stowaway Registration", "The Angler's Ring"]
+
+[[step]]
+do = "carry"
+items = ["Kio's Leave Order"]
+
+# The tracker shows how far away it is.
+[[step]]
+do = "spawn"
+who = "A Brackish Croc Whelp"
+
+[[step]]
+do = "hold"
+who = "A Brackish Croc Whelp"
+
+# The lighthouse from the south-west, on the rock beside the path.
+[[step]]
+do = "stand"
+at = [799, 21, 586]
+distance = 35.4
+bearing = 222.7
+
+[[step]]
+do = "guide"
+track = ["Kio's Papers", "Alice Hewer's Necklace", "Percy's Seaspice", "Stowaway Registration"]
+follow = "Kio's Papers"
+number = 3
+path = true
+
+[[step]]
+do = "picture"
+file = "nav.png"
+camera = { forward = -5.5, side = 2, up = 2.6, look_forward = 8, look_up = 1.2, fov = 60 }
+alone = true
+names = ["Kio the Light Keeper"]
+size = [1600, 900]
+crop = { part = [0, 0.25, 0.625, 0.875] }
+expect = { scene = "Stowaway", quests = ["Kio's Papers"], items = ["Kio's Leave Order"] }
+
+[[step]]
+do = "guide"
+track = ["The Angler's Ring"]
+follow = "The Angler's Ring"
+page = "The Angler's Ring"
+
+[[step]]
+do = "picture"
+file = "window.png"
+camera = { forward = -5.5, side = 2, up = 2.6, look_forward = 8, look_up = 1.2, fov = 60 }
+alone = true
+size = [1536, 864]
+crop = { part = [0.215, 0.195, 0.815, 0.795] }
+expect = { quests = ["ANGLERRING"] }
+
+# The open quest alone is as wide as a phone.
+[[step]]
+do = "picture"
+file = "window-phone.png"
+alone = true
+size = [729, 772]
+crop = { part = [0.4457, 0.2458, 0.7305, 0.7819] }
+expect = { quests = ["ANGLERRING"] }
+
+# A narrow window, so that the tracker stands beside the player.
+[[step]]
+do = "screen"
+size = [1080, 1350]
+
+[[step]]
+do = "guide"
+track = ["Kio's Papers", "Alice Hewer's Necklace", "Percy's Seaspice", "Stowaway Registration"]
+follow = "Kio's Papers"
+number = 3
+path = true
+
+[[step]]
+do = "picture"
+file = "nav-phone.png"
+camera = { forward = -5.5, side = 0.9, up = 2.6, look_forward = 8, look_up = 2.7, fov = 60 }
+alone = true
+names = ["Kio the Light Keeper"]
+size = [900, 850]
+crop = { part = [0, 0.244, 1, 1] }
+expect = { scene = "Stowaway", items = ["Kio's Leave Order"] }
+
+# The markers, each in the middle of its picture.
+[[step]]
+do = "screen"
+size = [1920, 1080]
+
+[[step]]
+do = "guide"
+track = ["Alice Hewer's Necklace"]
+
+[[step]]
+do = "spawn"
+who = "A Brackish Croc Whelp"
+
+[[step]]
+do = "hold"
+who = "A Brackish Croc Whelp"
+
+[[step]]
+do = "stand"
+who = "A Brackish Croc Whelp"
+distance = 7
+
+[[step]]
+do = "picture"
+file = "marker-enemy.png"
+camera = { forward = 0.8, up = 2.4, look_forward = 7, look_up = 1.9, fov = 60 }
+alone = true
+names = ["A Brackish Croc Whelp"]
+size = [560, 500]
+crop = { part = [0.22, 0, 0.78, 0.92] }
+expect = { quests = ["Alice Hewer's Necklace"], no_items = ["Plain Necklace"] }
+
+[[step]]
+do = "kill"
+who = "A Brackish Croc Whelp"
+
+[[step]]
+do = "picture"
+file = "marker-countdown.png"
+camera = { forward = 0.8, up = 2.4, look_forward = 7, look_up = 3, fov = 60 }
+alone = true
+size = [560, 500]
+crop = { part = [0.27, 0.195, 0.73, 0.925] }
+expect = { quests = ["Alice Hewer's Necklace"] }
+
+[[step]]
+do = "travel"
+scene = "Stowaway"
+at = [700, 22, 500]
+
+[[step]]
+do = "light"
+
+[[step]]
+do = "stand"
+who = "Controller Wendyl"
+distance = 6
+
+[[step]]
+do = "picture"
+file = "marker-items-missing.png"
+camera = { forward = 0.8, up = 2.4, look_forward = 6, look_up = 3.2, fov = 60 }
+alone = true
+names = ["Controller Wendyl"]
+size = [560, 500]
+crop = { part = [0.325, 0.285, 0.675, 0.84] }
+expect = { no_items = ["Dock Pass"] }
+
+[[step]]
+do = "carry"
+items = ["Dock Pass"]
+
+[[step]]
+do = "wait"
+seconds = 2
+
+[[step]]
+do = "picture"
+file = "marker-items-ready.png"
+camera = { forward = 0.8, up = 2.4, look_forward = 6, look_up = 3.2, fov = 60 }
+alone = true
+names = ["Controller Wendyl"]
+size = [560, 500]
+crop = { part = [0.325, 0.285, 0.675, 0.84] }
+expect = { items = ["Dock Pass"] }
+
+[[step]]
+do = "travel"
+scene = "Stowaway"
+at = [573, 71, 540]
+
+[[step]]
+do = "light"
+
+[[step]]
+do = "stand"
+who = "Wally Waldorf"
+distance = 7
+
+[[step]]
+do = "picture"
+file = "marker-quest.png"
+camera = { forward = 0.8, up = 2.4, look_forward = 7, look_up = 3.2, fov = 60 }
+alone = true
+names = ["Wally Waldorf"]
+size = [560, 500]
+crop = { part = [0.32, 0.12, 0.68, 0.692] }
+expect = { no_quests = ["Wally's Moongill"] }
+
+[[step]]
+do = "travel"
+scene = "Stowaway"
+at = [202, 54, 349]
+
+[[step]]
+do = "light"
+
+[[step]]
+do = "stand"
+at = [202, 53, 345]
+distance = 3.6
+bearing = 16
+
+[[step]]
+do = "picture"
+file = "marker-night.png"
+camera = { forward = 0.6, up = 2.4, look_forward = 3.6, look_up = 2.5, fov = 95 }
+alone = true
+size = [560, 500]
+crop = { part = [0.22, 0.14, 0.77, 1] }
+expect = { scene = "Stowaway" }
+
+[[output]]
+file = "adventure-guide-nav.webp"
+pictures = ["nav.png"]
+
+[[output]]
+file = "adventure-guide-nav-phone.webp"
+pictures = ["nav-phone.png"]
+
+[[output]]
+file = "adventure-guide-window.webp"
+pictures = ["window.png"]
+
+[[output]]
+file = "adventure-guide-window-phone.webp"
+pictures = ["window-phone.png"]
+
+[[output]]
+file = "adventure-guide-markers.webp"
+pictures = ["marker-quest.png", "marker-items-missing.png", "marker-items-ready.png", "marker-enemy.png", "marker-countdown.png", "marker-night.png"]
+columns = 3
+
+[[output]]
+file = "adventure-guide-markers-phone.webp"
+pictures = ["marker-quest.png", "marker-items-missing.png", "marker-items-ready.png", "marker-enemy.png", "marker-countdown.png", "marker-night.png"]
+columns = 2
+size = [900, 1209]
+
+# The preview that Discord and search engines show beside a link.
+[[output]]
+file = "og-adventure-guide.png"
+pictures = ["nav.png"]
+size = [1200, 630]
+title = "Adventure Guide"
+text = "A mod that leads you through your quests in Erenshor"
+
+[[output]]
+file = "adventure-guide-nav.png"
+pictures = ["nav.png"]
+
+[[output]]
+file = "adventure-guide-window.png"
+pictures = ["window.png"]
+
+[[output]]
+file = "adventure-guide-markers.png"
+pictures = ["marker-quest.png", "marker-items-missing.png", "marker-items-ready.png", "marker-enemy.png", "marker-countdown.png", "marker-night.png"]
+columns = 3

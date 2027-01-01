@@ -62,6 +62,9 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `treasure`, `dig`, `guardians` | `at`, `items`, `distance` | Reveals the treasure spot at a place of the zone, digs up the chest within 5 meters, strikes the chest and stands its guardians at a distance behind it. `items` names the guardians, which the game otherwise picks at random. The window `treasure` shows the coordinates beside the compass. |
 | `fish` | `at`, `bearing` | Finds the shore nearest to a place at the height of the water, up to 150 meters away, with the shore in this direction from the water. Stands there, faces the water and casts the pole in the hand. The picture has about seven seconds until the bobber is pulled in. |
 | `song` | `items` | Opens a Bard song with room for the notes and chords and adds them: Simple Song for up to two, Tavern Song for three, Medley for four and Elrehon's Cacophony for five. |
+| `assign` | `items` | Gives quests without a talk. |
+| `spawn`, `kill` | `who` | Lets the nearest spawn point create this creature instead of a random one of its list, kills the nearest creature and removes its body. Use `hold` after `spawn`, or the creature walks away. |
+| `screen`, `guide` | `size`; `track`, `follow`, `number`, `path`, `page` | For pictures of mods, see `mod-pipeline`. |
 | `hold`, `wait` | `who`, `seconds` | Keeps a person still, waits. |
 | `picture` | see below | Takes a picture. |
 

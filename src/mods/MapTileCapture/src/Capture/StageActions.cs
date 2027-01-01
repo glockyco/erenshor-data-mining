@@ -131,12 +131,11 @@ internal static class StageActions
     }
 
     /// <summary>Complete a quest whose steps the pictures do not show, for the people who appear after it.</summary>
-    public static void FinishQuest(string title)
-    {
-        var quest = GameData.QuestDB.QuestDatabase.FirstOrDefault(q => q.QuestName == title)
-            ?? throw new StageException($"No quest is called {title}.");
-        GameData.FinishQuest(quest.DBName);
-    }
+    public static void FinishQuest(string title) => GameData.FinishQuest(Quest(title).DBName);
+
+    public static Quest Quest(string title) =>
+        GameData.QuestDB.QuestDatabase.FirstOrDefault(q => q.QuestName == title)
+        ?? throw new StageException($"No quest is called {title}.");
 
     /// <summary>
     /// Put runes into their places on the planning table of the Reliquary Hall and build the plan, as

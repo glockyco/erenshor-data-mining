@@ -28,6 +28,7 @@ from erenshor.application.mods.artifacts import format_artifact_issues
 from erenshor.application.mods.catalog import LoaderName, lookup_mod
 from erenshor.application.process_session import read_process_identity
 from erenshor.cli.preconditions import require_preconditions
+from erenshor.cli.preconditions.checks.capture import capture_copy
 from erenshor.cli.preconditions.checks.inputs import game_installation, program_available, required_path
 from erenshor.cli.preconditions.checks.mod import (
     dev_tools_configured,
@@ -353,6 +354,56 @@ def downloads(ctx: typer.Context) -> None:
         raise typer.Exit(1) from exc
     for mod_id, entry in recorded.items():
         console.print(f"[green]✓[/green] {mod_id} {entry['version']} ({entry['released']})")
+
+
+@app.command()
+@require_preconditions(capture_copy, required_path("maps_source_dir", kind="directory"))
+def pictures(
+    ctx: typer.Context,
+    mod: Annotated[str, typer.Option("--mod", help="Mod with a pictures.toml, such as adventure-guide")],
+) -> None:
+    """Take the pictures of a mod's pages in the capture copy of the game.
+
+    Performs src/mods/<mod>/pictures.toml with the release that the website
+    offers, then removes the mod from the copy. Writes the finished files to
+    images/mod-pictures/<mod>/ of the variant. Copy them to the pages after a
+    review. With the root --dry-run option, lists the files and writes nothing.
+
+    Examples:
+        erenshor mod pictures --mod adventure-guide
+    """
+    import json
+    import shutil
+
+    from erenshor.application.capture.article_pictures import PictureError, capture_recipe
+    from erenshor.application.capture.isolated_game import busy_ports, mod_installed, ready
+    from erenshor.application.capture.mod_pictures import load_mod_recipe, write_outputs
+    from erenshor.cli.commands.capture import running_game
+
+    cli_ctx: CLIContext = ctx.obj
+    variant = cli_ctx.config.variants[cli_ctx.variant]
+    maps_dir = variant.maps.resolved_source_dir(cli_ctx.repo_root)
+    try:
+        definition = lookup_mod(mod)
+        recipe = load_mod_recipe(cli_ctx.repo_root / definition.directory / "pictures.toml")
+        if cli_ctx.dry_run:
+            console.print(f"[yellow]Dry run: would make {', '.join(o['file'] for o in recipe.outputs)}.[/yellow]")
+            return
+        if busy_ports():
+            raise RuntimeError("Another game runs with the capture ports. Close it first.")
+        mod_downloads.ensure_downloads(maps_dir)
+        released = json.loads((maps_dir / mod_downloads.METADATA_PATH).read_text(encoding="utf-8"))[definition.mod_id]
+        package = maps_dir / mod_downloads.FILES_PATH / released["bepinex"]["file"]
+        game = ready(local_workflow.get_game_installation(cli_ctx), cli_ctx.variant)
+        output = variant.resolved_images_output(cli_ctx.repo_root) / "mod-pictures" / definition.mod_id
+        shutil.rmtree(output, ignore_errors=True)
+        with mod_installed(game, package, recipe.config), running_game(cli_ctx):
+            capture_recipe(recipe.recipe, output / "pictures", lambda file: console.print(f"  {file}"))
+        written = write_outputs(recipe, output / "pictures", output)
+    except (PictureError, OSError, RuntimeError, ValueError) as exc:
+        console.print(f"[red]Error: {exc}[/red]")
+        raise typer.Exit(1) from exc
+    console.print(f"[green]✓[/green] {definition.display_name} {released['version']}: {len(written)} files in {output}")
 
 
 @app.command()
