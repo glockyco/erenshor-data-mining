@@ -280,7 +280,8 @@ public sealed class StepPlannerTests
         var planner = walk.Planner();
         Assert.True(planner.ObserveScripted(_ => 1));
         int before = planner.Revision;
-        Assert.True(planner.ObserveScripted(_ => 2));
+        // The arrow follows the nearest of two arena fighters without a search.
+        Assert.False(planner.ObserveScripted(_ => 2));
         Assert.Equal(before, planner.Revision);
     }
 

@@ -101,18 +101,16 @@ internal sealed class StepPlanner
     /// Look for characters and chests that a script brings or takes away, such
     /// as the chest after an arena round. Nothing else in the state changes with
     /// them. "liveId" names the closest living one, or 0 without one. Returns
-    /// whether any of these changed.
+    /// whether one came or went. Which of several is the closest changes no plan.
     /// </summary>
     public bool ObserveScripted(Func<string, int> liveId)
     {
-        bool changed = false;
         bool cameOrWent = false;
         for (int i = 0; i < _liveIds.Length; i++)
         {
             int id = liveId(_data.ActivationCharacters[i]);
             if (_liveIds[i] == id)
                 continue;
-            changed = true;
             cameOrWent |= _liveIds[i] == 0 || id == 0;
             _liveIds[i] = id;
         }
@@ -121,7 +119,7 @@ internal sealed class StepPlanner
             _revision++;
             IsBehind = true;
         }
-        return changed;
+        return cameOrWent;
     }
 
     /// <summary>
