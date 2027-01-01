@@ -215,6 +215,12 @@ public sealed class NavigationController
     private bool _pinnedStep;
     private QuestStep? _resolvedStep;
     private bool _navigatingTreasure;
+
+    /// <summary>
+    /// Whether the hunt leads because the step has no other source. Then it ends with the
+    /// step. A hunt that leads by itself or by a click has no requirements.
+    /// </summary>
+    private bool HuntServesStep => _navigatingTreasure && Requirements != null;
     private readonly TreasureHuntNavigation _treasureHunt = new();
 
     // ── Per-character config persistence ──────────────────────────
@@ -611,6 +617,7 @@ public sealed class NavigationController
                 );
             if (
                 preserveCrossZoneCache
+                && !_navigatingTreasure
                 && NavigationResolutionPolicy.CanReuseEndpoint(
                     Requirements,
                     result,
@@ -977,7 +984,7 @@ public sealed class NavigationController
         if (!scripted && _renewedFor == (_state.Version, currentScene))
             return;
         _renewedFor = (_state.Version, currentScene);
-        if (_navigatingTreasure)
+        if (_navigatingTreasure && !HuntServesStep)
             RevalidateCrossZoneCache(currentScene);
         else
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
@@ -1068,6 +1075,21 @@ public sealed class NavigationController
         // Priority: corpse/chest with quest loot > alive NPC > shortest respawn
         if (Target.TargetKind == NavigationTarget.Kind.Character || _place != null)
         {
+            // The nearest of all places also names what to do next while a body leads.
+            if (_place != null)
+            {
+                _sourceRescanTimer += UnityEngine.Time.deltaTime;
+                if (_sourceRescanTimer >= SourceRescanInterval)
+                {
+                    _sourceRescanTimer = 0f;
+                    LeadToPlace(currentScene);
+                    if (Target.IsCrossZone(currentScene))
+                    {
+                        UpdateCrossZoneRouting(currentScene, playerPos.Value);
+                        return;
+                    }
+                }
+            }
             var neededItems = BuildNeededItems(Target.QuestKey);
             var corpse =
                 neededItems.Count > 0
@@ -1080,20 +1102,6 @@ public sealed class NavigationController
             }
             else if (_place != null)
             {
-                // Multi-source: periodically re-resolve closest among all
-                // active sources, then track the winner's NPC each frame.
-                _sourceRescanTimer += UnityEngine.Time.deltaTime;
-                if (_sourceRescanTimer >= SourceRescanInterval)
-                {
-                    _sourceRescanTimer = 0f;
-                    LeadToPlace(currentScene);
-                    if (Target.IsCrossZone(currentScene))
-                    {
-                        UpdateCrossZoneRouting(currentScene, playerPos.Value);
-                        return;
-                    }
-                }
-                // Per-frame: track the current winner's live position
                 TrackPlace(playerPos.Value);
             }
             else

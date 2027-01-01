@@ -513,6 +513,46 @@ public sealed class OldAnswersTests
             Assert.Equal(50f, guide.Nav.Distance, 0.1f);
         });
 
+    // The arrow leads to the body, but it still names the nearest enemy for the next item.
+    [Fact]
+    public void Needed_loot_keeps_the_nearest_enemy_up_to_date() =>
+        Play(Guide, At("Rottenfoot", 13) with { Active = ["RottenfootSash"] }, [], (game, guide) =>
+        {
+            guide.Follow("RottenfootSash");
+            guide.Run(AWhile);
+            game.Kill(NPCTable.LiveNPCs[0], "item:belt - 10 - rottenfoot sash");
+            foreach (string name in new[] { "Rottenfoot Mauler", "Rottenfoot Witchdoctor" })
+            {
+                var enemy = NPCTable.LiveNPCs.First(npc => npc.NPCName == name);
+                game.StandAt(enemy.transform.position);
+                guide.Run(AWhile);
+                Assert.Contains(name, guide.Nav.NextActionLabel);
+            }
+        });
+
+    // The step leads to the hunt itself, so the hunt doesn't pause it.
+    [Fact]
+    public void A_step_that_leads_to_the_treasure_hunt_still_follows_the_player() =>
+        Play(Guide, At("Windwashed", 10) with { Active = ["ShardsToStones1"] }, [], (game, guide) =>
+        {
+            guide.Follow("ShardsToStones1");
+            game.Hunt("Jaws");
+            guide.Run(AWhile);
+            Assert.Equal("ShardsToStones1", guide.Nav.OriginQuest?.DBName);
+            Assert.Equal("Jaws", guide.Nav.Target!.Scene);
+            string before = guide.Answers()["arrow"];
+
+            GameData.PlayerStats!.Level = 35;
+            guide.Run(AWhile);
+            ShowsTheSameAsANewGuide(guide, "arrow");
+            Assert.NotEqual(before, guide.Answers()["arrow"]);
+
+            var step = guide.Nav.OriginStep!;
+            game.Loot(step.TargetKey!, step.Quantity ?? 1);
+            guide.Run(AWhile);
+            Assert.NotEqual(step, guide.Nav.OriginStep);
+        });
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()
