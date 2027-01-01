@@ -224,6 +224,12 @@
         <Compile Include="../../src/UI/TypingFlagSync.cs" Link="UI/TypingFlagSync.cs" />
         <Compile Include="../../src/UI/StepCountPolicy.cs" Link="UI/StepCountPolicy.cs" />
         <Compile Include="../../src/UI/StepDistance.cs" Link="UI/StepDistance.cs" />
+        <Compile
+            Include="../../src/Navigation/NavigationTarget.cs"
+            Link="Navigation/NavigationTarget.cs"
+        />
+        <Compile Include="../../src/UI/TrackerSortMode.cs" Link="UI/TrackerSortMode.cs" />
+        <Compile Include="../../src/UI/TrackerSorter.cs" Link="UI/TrackerSorter.cs" />
         <Compile Include="../../src/UI/Guidance.cs" Link="UI/Guidance.cs" />
         <Compile Include="../../src/UI/StepText.cs" Link="UI/StepText.cs" />
         <Compile Include="../../src/UI/SourceListText.cs" Link="UI/SourceListText.cs" />
