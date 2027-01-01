@@ -21,6 +21,9 @@ internal static unsafe class OutlinedFontAtlas
     private const char MiddleDot = '\u00b7';
     private const char Bullet = '\u2022';
 
+    /// <summary>Quest names in the tracker, as large as its text. Valid like <see cref="Heading"/>.</summary>
+    internal static ImFontPtr Name { get; private set; }
+
     /// <summary>Quest names on the quest page. Valid while the guide's context is current.</summary>
     internal static ImFontPtr Heading { get; private set; }
 
@@ -65,6 +68,7 @@ internal static unsafe class OutlinedFontAtlas
             var body = Add(atlas, "LTRenovate-Medium.otf", BodySize * scale, ranges.Data, false);
             // For letters that the game's font lacks.
             Add(atlas, "Roboto-Regular.ttf", BodySize * scale * 1.1f, ranges.Data, true);
+            var name = Add(atlas, "LTRenovate-SemiBold.otf", BodySize * scale, ranges.Data, false);
             var heading = Add(
                 atlas,
                 "LTRenovate-SemiBold.otf",
@@ -87,9 +91,12 @@ internal static unsafe class OutlinedFontAtlas
                 face[i] = pixels[i * 4 + 3];
 
             Outline(body, face, pixels, width, height, outline, radiusX, radiusY);
+            Outline(name, face, pixels, width, height, outline, radiusX, radiusY);
             Outline(heading, face, pixels, width, height, outline, radiusX, radiusY);
             SetLineHeight(body, (float)Math.Round(BodyLine * scale));
+            SetLineHeight(name, (float)Math.Round(BodyLine * scale));
             SetLineHeight(heading, (float)Math.Round(HeadingLine * scale));
+            Name = name;
             Heading = heading;
             return pixels;
         }
@@ -100,7 +107,7 @@ internal static unsafe class OutlinedFontAtlas
         }
     }
 
-    internal static void Clear() => Heading = default;
+    internal static void Clear() => Name = Heading = default;
 
     private static ImFontPtr Add(
         ImFontAtlasPtr atlas,
