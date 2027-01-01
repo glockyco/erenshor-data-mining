@@ -10,8 +10,10 @@ It takes longer if you have fewer than four [[Simulated Players|SimPlayers]] wit
 
 == <span id="Shared spawns"></span>Rare enemies ==
 {{Lead|image=Erenshor SaltedStrand - Acceptor.jpg|alt=Acceptor on the steps by the statue|text=
-As in EverQuest, a rare enemy often has a '''placeholder''', a common enemy that spawns in the same spot. Keep killing the placeholder until the rare one shows up. For [[Acceptor]] in [[Blacksalt Strand]], that's the [[Acolyte]] or [[Prioress]] on the church steps. He has a 20% chance each time.}}
-Many other enemies work the same way, and some are much rarer. [[Winkles]] in [[Ripper's Keep]] only has a 3% chance, and the [[Albino Kodiak]] in [[Silkengrass Meadowlands]] 2%. You can look up the chance on the enemy's page.
+As in EverQuest, a rare enemy often has a '''placeholder''', a common enemy that spawns in the same spot. Keep killing the placeholder until the rare one shows up. For [[Acceptor]] in [[Blacksalt Strand]], that's the [[Acolyte]] or [[Prioress]] on the church steps. He has a {{Spawn chance|character:acceptor}} chance each time.}}
+Many other enemies work the same way, and some are much rarer. [[Winkles]] in [[Ripper's Keep]] only has a {{Spawn chance|character:winkles}} chance, and the [[Albino Kodiak]] in [[Silkengrass Meadowlands]] {{Spawn chance|character:albino kodiak}}. You can look up the chance on the enemy's page.
+
+If you don't want to wait for the respawn, leave the zone while the placeholder is alive and come back. The game then rolls again which enemy spawns there. The {{ItemLink|Box of Portals}} works well for this, because the blue portal in your [[Reliquary Hall]] brings you back to the same spot.
 
 == Night ==
 These only spawn between 11 PM and 4 AM, and they're gone at 7 AM. Type <code>/time</code> to see what time it is in the game. A full day takes 24 real minutes.

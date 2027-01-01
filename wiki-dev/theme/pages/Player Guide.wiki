@@ -1,4 +1,4 @@
-{{Page links|Make a character|Leave the docks|Explore the island|Reach the mainland|Save and restore|Read next}}
+{{Page links|Make a character|Leave the docks|Explore the island|Reach the mainland|Save and restore|If the game crashes|Read next}}
 {{Lead|image=Erenshor Stowaway - Lighthouse at dusk.jpg|alt=The lighthouse and docks of Stowaway's Step at dusk|text='''Erenshor''' is a single-player game that plays like an online role-playing game. The other players in your world are simulated players, or [[Simulated Players|SimPlayers]], who are controlled by the computer. This guide takes you from your first character to the mainland.}}
 
 == Make a character ==
@@ -20,7 +20,7 @@ Choose the class that sounds like the most fun. SimPlayers can fill the other ro
 |-
 | style="white-space:nowrap" | [[File:Class-icon-windblade.png|30px|link=Windblade|alt=]] [[Windblade]] || Melee damage with two weapons. Its attacks can heal it. || 1 of 5
 |}
-The difficulty is the game's own rating. Windblade is a common recommendation for a first character. For more about each class, see [[Classes]]. You have room for five characters, and for 12 after one of them has reached level 10.
+The difficulty is the game's own rating. Windblade is a common recommendation for a first character. For more about each class, see [[Classes]]. You start with five character slots. The other seven say "Play to Unlock" and open once one of your characters reaches level 10.
 
 The game then asks how your journey begins. Choose [[Stowaway's Step]] for your first character. It is an island with a tutorial of two to three hours. The other start, [[Willowwatch Ridge]], has no tutorial.
 
@@ -61,7 +61,15 @@ You can go back to any of the last 10 times you quit or logged out. On the login
 
 If you play on two computers, turn on Steam Cloud for the game on both. Quit the game on the first one and let Steam finish uploading before you start it on the other.
 
-You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, but you can paste the path into the address bar of Windows Explorer. To restore it, copy the folder back.
+You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, but you can paste the path into the address bar of Windows Explorer. To restore it, copy the folder back. On Linux and Steam Deck, the same folder is in your Steam library under <code>steamapps/compatdata/2382520/pfx/drive_c/users/steamuser/AppData/LocalLow/Burgee Media/Erenshor</code>.
+
+Your progress from the demo carries over to the full game. Back up your saves before you switch, and turn off Steam Cloud for the demo.
+
+== If the game crashes ==
+* On Windows, open the '''Properties''' of the game in Steam and type <code>-force-d3d12</code> into the launch options to start the game with DirectX 12.
+* On a Steam Deck, open the '''Properties''' of the game in Steam, then '''Compatibility''', and choose Proton 9. On other Linux systems, try both Proton 9 and the newest version.
+* If you use [[Mods|mods]], turn them off.
+If the game still crashes, tell the developer on [https://discord.gg/erenshor Discord]. Attach the files <code>Player.log</code> and <code>Player-prev.log</code>, which are in the same folder as your saves.
 
 == Read next ==
 <div class="er-tiles">

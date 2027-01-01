@@ -18,7 +18,7 @@ Press <code>Enter</code> to open the chat, type a command and press <code>Enter<
 |}
 To answer the last whisper, press <code>R</code>.
 == Your party ==
-Write <code>/party</code> and a message with one of these words, for example <code>/party guard here please</code>. Attack, pull, guard and follow are also buttons under Group Commands, and '''Flee!''' is the button for run. Hold <code>Shift</code> and press <code>1</code> to <code>8</code> for the first eight buttons.
+Write <code>/party</code> and a message with one of these words, for example <code>/party guard here please</code>. Attack, pull, guard and follow are also buttons under Group Commands, and '''Flee!''' is the button for run. The buttons have [[Controls#Target and fight|keys]] too.
 {| class="wikitable er-keys"
 ! Word !! Order
 |-

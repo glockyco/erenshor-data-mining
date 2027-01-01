@@ -2,7 +2,7 @@
 {{Lead|image=Auction House Thella.png|alt=Thella Steepleton behind her counter in Port Azure|text=
 At the '''auction house''', you sell gear to [[Simulated Players|SimPlayers]] and buy what they have found. They pay several times more than a vendor.
 
-Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Ripper's Keep]]. You can also place a {{ItemLink|Wood Auction Set}} or {{ItemLink|Stone Auction Set}} in your [[Reliquary Hall]].}}
+Talk to [[Thella Steepleton]] in [[Port Azure]] or [[Goldie Retalio]] in [[Ripper's Keep]]. You can also place a {{ItemLink|Wood Auction Set}} or {{ItemLink|Stone Auction Set}} in your [[Reliquary Hall]]. With the {{ItemLink|Pirate's Ledger}}, you can open the auction house from anywhere.}}
 == Sell your items ==
 <div class="er-steps">
 {{Step|text=Click '''Your Listings''', open your inventory with <code>I</code> and click an item in your bags. You can sell weapons, armor, charms and auras. SimPlayers don't buy anything else.|image=Auction House listing.png|alt=The listings window with a price for a Copper Sword}}

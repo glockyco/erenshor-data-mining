@@ -56,7 +56,7 @@ You also lose a cast when you're stunned. You can move while you cast these:
 * All Bard songs
 * The Paladin's taunts, such as {{AbilityLink|Lunar Madness}}
 * The Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}
-To stop an enemy's cast, use a stun or a skill like {{AbilityLink|Kick}}.
+To stop an enemy's cast, use a stun or a skill like {{AbilityLink|Kick}}. The blue bar in the Extended Target Window tells you who is casting and which spell it is.
 
 === Effects on your gear ===
 Many items have a proc, an effect that goes off by chance. The chance is on the item, for example "6% chance on ATTACK".
@@ -75,7 +75,7 @@ Many items have a proc, an effect that goes off by chance. The chance is on the 
 === When enemies attack first ===
 Hostile enemies attack if they see you nearby. Most of them ignore you once you are more than 5 levels above them. Other enemies that see the fight may join in, usually those of the same kind.
 
-Most bosses and many other enemies see through invisibility. Consider them while you're invisible to find out. If the chat says "UNAWARE of your presence", they can't see you.
+Most bosses see through invisibility, and so do some other enemies, even if the next one of the same kind doesn't. Consider each of them while you're invisible. If the chat says "UNAWARE of your presence", that enemy can't see you. It can still attack your SimPlayers, because they stay visible.
 
 === Enemies above your level ===
 Enemies above your level deal extra melee damage for each level they have over you, and the bonus per level is bigger for high-level enemies. If they are only 1 or 2 levels above you, the bonus is halved.

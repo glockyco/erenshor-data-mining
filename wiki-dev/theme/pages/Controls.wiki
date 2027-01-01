@@ -36,7 +36,21 @@ You can change most of these keys on the '''Keys''' tab of the options (<code>O<
 |-
 | <code>Alt</code> and <code>1</code> to <code>0</code> || Use the second hotbar
 |-
-| <code>Shift</code> and <code>1</code> to <code>8</code> || Give your party an order from Group Commands
+| <code>Shift</code> and <code>1</code> || Attack: your party attacks your target
+|-
+| <code>Shift</code> and <code>2</code> || Assist MA: you target the enemy that your party's Main Assist is fighting
+|-
+| <code>Shift</code> and <code>3</code> || Follow: your party follows you
+|-
+| <code>Shift</code> and <code>4</code> || Pull Targ.: the puller brings your target to the party
+|-
+| <code>Shift</code> and <code>5</code> || Auto Pull: the puller brings one enemy after another until you press it again
+|-
+| <code>Shift</code> and <code>6</code> || Guard: your party comes to you and stays there
+|-
+| <code>Shift</code> and <code>7</code> || Flee!: your party runs to the nearest zone exit
+|-
+| <code>Shift</code> and <code>8</code> || Invis: an Arcanist of level 10 or higher makes you invisible
 |-
 | <code>T</code> || Put your weapon away or draw it
 |-
@@ -44,6 +58,7 @@ You can change most of these keys on the '''Keys''' tab of the options (<code>O<
 |-
 | <code>E</code> || Loot the nearest body within reach. Press it again to take everything.
 |}
+In a [[Raids|raid]], only Attack, Assist MA and Pull Targ. have a key. Assist MA then targets the enemy of the first party's main tank.
 
 == Windows ==
 {| class="wikitable er-keys"
@@ -154,7 +169,7 @@ The dots are red for hostile enemies, white for other creatures and light blue f
 |}
 
 == Controller and Steam Deck ==
-Press any button on your controller at the login screen to turn it on. It's always on if you play on a Steam Deck. The buttons here have the names of an Xbox controller. <code>LB</code> and <code>RB</code> are L1 and R1 on a Steam Deck, <code>LT</code> and <code>RT</code> are L2 and R2. You can only change the buttons in Steam, not in the game.
+Press any button on your controller at the login screen to turn it on. It's always on if you play on a Steam Deck. The buttons here have the names of an Xbox controller. <code>LB</code> and <code>RB</code> are L1 and R1 on a Steam Deck, <code>LT</code> and <code>RT</code> are L2 and R2. You can only change the buttons in Steam, not in the game. If the game crashes on your Steam Deck, [[Player Guide#If the game crashes|try Proton 9]].
 {| class="wikitable er-keys"
 ! Button !! What it does
 |-

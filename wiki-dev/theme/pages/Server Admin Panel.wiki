@@ -72,7 +72,13 @@ Click one of the four buttons at the top to set everything except the population
 With a high XP Modifier, you level faster than your party finds gear. To see your settings in the game, type <code>/ruleset</code>.
 
 == More SimPlayers ==
-Raise the '''Server Population''' to get new SimPlayers. You can also do this if you rarely meet a class, such as Bards in a save that is older than the class. A very high number can slow the game down. If you lower the number, some SimPlayers go offline.
+Raise the '''Server Population''' if you want more SimPlayers or rarely meet one of the classes, for example after an update has added a new one. Each new SimPlayer gets the class that the fewest others have.
+
+Raise the number a little, log in and look for the class in the [[Simulated Players#Invite them|Group Builder]]. If you don't find more of them, the game has probably only brought back SimPlayers who were offline, and you have to raise it again. If the slider is already at its maximum, replace a SimPlayer you don't need with [[#Start over|Reset Selected]].
+
+Most new SimPlayers start at a low level. They catch up with you faster if you [[Simulated Players#Friends and levels|add them as friends]].
+
+With more SimPlayers, every zone gets busier and logging in takes longer. If you lower the number again, the game picks who goes offline. Your friends always stay, so add everyone you want to keep before you do that.
 
 == Start over ==
 The '''Reset''' button on the login screen has three options. You have to tick a box for each, but then '''the reset starts with one click and doesn't ask again'''. Only use them right after starting the game, before you log in.

@@ -3,7 +3,7 @@ You start at level 1, and the highest level is 35. For zones at your level, see 
 
 == Gain experience ==
 You get experience for killing [[Enemies|enemies]] and for finishing [[Quests|quests]].
-* Enemies above your level give more. Green enemies are 5 or more levels below you and give nothing. [[Consider]] shows the color of your target.
+* Enemies above your level give more. Green enemies are 5 or more levels below you and give nothing, not even to SimPlayers with a lower level. [[Consider]] shows the color of your target.
 * In a party, everyone gets a [[Simulated Players#Shared experience|smaller share]] of each kill, but you still get the full experience from quests.
 * When you gain a level, you start again at zero. Experience that you had left over is lost.
 * <code>/explock</code> stops you and your party from gaining experience, until you type it again.

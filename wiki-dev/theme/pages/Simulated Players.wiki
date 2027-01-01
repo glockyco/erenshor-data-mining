@@ -9,7 +9,10 @@ The number next to each name in the Group Builder is their level. You can't invi
 
 To change what they wear, right-click their name in the party window and click a slot. Then choose one of their items and click '''Equip Item'''.
 
-SimPlayers may swap your gear for something they found while they were away from you. If you don't want that, tick '''No auto-upgrades for gear''' on the '''Loadouts''' tab at the top of the window.}}
+SimPlayers may swap your gear for something they found while they were away from you. If you don't want that, tick '''No auto-upgrades for gear''' on the '''Loadouts''' tab at the top of the window. Give them [[Raids|raid]] gear yourself, because they rarely find any on their own.}}
+To see who in your party can use an item, click '''Loot Dist.''' under Group Commands and put the item into the slot. You also see what each of them wears now. Click the button beside a name to choose who gets it. For rings, bracers and one-handed weapons, then click '''Slot 1''' or '''Slot 2'''.
+
+SimPlayers put their weapons away after a fight. If you want to see the weapons all the time, untick '''SimPlayers Sheathe Weapons''' on the '''Game''' tab of the options (<code>O</code>).
 == Give them roles ==
 {{Step|image=SimPlayers roles.png|alt=The Assign Roles window with one row for each role and a diamond for each party member|text=A good party has a [[Combat#Aggro|tank]] (Paladin or Reaver), a healer (Druid), an Arcanist for crowd control (CC) and two damage dealers. You are one of the five.
 
@@ -53,7 +56,7 @@ SimPlayers who are 6 or more levels below the highest party member get less expe
 |-
 | Main Tank || Holds [[Combat#Aggro|aggro]]
 |-
-| Main Assist || Everyone attacks this member's target
+| Main Assist || Everyone attacks this member's target. Give this role to your main tank, or take it yourself if you want to choose the targets.
 |-
 | Healing || Heals the party. In the '''Healing''' tab, you set how low someone's health has to be before each healer starts.
 |-
@@ -62,12 +65,19 @@ SimPlayers who are 6 or more levels below the highest party member get less expe
 | Puller || Brings enemies to the main tank. If the puller is also the main tank, they bring them to you.
 |}
 The game makes a Paladin the main tank by itself, but a Reaver only if their Defense [[Proficiencies|proficiency]] is higher than their Physicality. Otherwise, set the role yourself if you want a Reaver to tank. As the main tank, Reavers use {{AbilityLink|Stance: Taunting}} and, from level 30, {{AbilityLink|Stance: Hateful}}. If another member is the main tank, they use {{AbilityLink|Stance: Aggressive}} and deal much more damage. At level 35, give them the book for {{AbilityLink|Stance: Expert}}, and they use that instead.
+
+If your tank dies too fast, check their [[Proficiencies|proficiencies]]. Most of the points should be in Defense. To move them, go with your tank to the large tree in [[Fernalla's Revival Plains]], open their gear window and click '''Respec'''. It's free. Put the points into Defense before you leave the tree, or your tank will spend them without you.
 === Pulling settings ===
 Click '''Roles''', then the '''Pulling''' tab, to set which enemies the puller takes with '''Auto Pull'''. If you have an enemy targeted, the puller takes that one, even if it is outside the level and distance limits. With Auto Pull, the puller also waits before each pull until everyone with the Healing role has the mana you set.
 
 The level limits count from the puller's level. The lower limit itself doesn't count, so with a level 20 puller and -3, you get enemies from level 18.
 
 The distance is in meters, in a straight line. The puller first takes the enemy with the shortest way to walk.
+=== Songs of SimPlayer Bards ===
+[[Bard|Bards]] choose and play their songs on their own. To change what a song is for, click '''Roles''' and then the '''Bard''' tab. For raids, see [[Raids#The raid window|The raid window]].
+
+If your damage dealers have more haste than the limit of 60% allows, give your Bard the scroll for {{AbilityLink|Chord: Inspiring Melody}} at level 35 to raise the [[Haste#The 60% limit|limit]]. Enter another zone, so that the Bard can use the chord. Then set '''Hum Song''' to '''Haste Cap+''' on the '''Bard''' tab. Hum no longer heals with this setting.
+
 === Several sets of gear ===
 {{Step|image=SimPlayers loadouts.png|alt=The gear of a SimPlayer with the Loadouts tab open beside it|text=SimPlayers keep their old gear. You can give a Reaver one set for tanking and one for dealing damage, save both and switch between them.
 
@@ -92,7 +102,7 @@ All your characters share the same world. SimPlayers have the same level and gea
 
 A SimPlayer can only be friends with one of your characters. If you add them as a friend on a second character, they are no longer friends with the first one.
 
-To bring a second character into your guild, log in with them, whisper a SimPlayer from the guild and ask to join.
+To bring a second character into your guild, see [[Guild#Inviting SimPlayers|Guild]].
 === Names ===
 <div class="mw-collapsible mw-collapsed">Twelve SimPlayers are the same in every game.
 <div class="mw-collapsible-content">
@@ -152,7 +162,7 @@ To bring a second character into your guild, log in with them, whisper a SimPlay
 </div></div>
 The members of the guild Friend's Club are also the same in every game. They start at level 21 to 27, never join your party and decline your friend requests.
 
-<div class="mw-collapsible mw-collapsed">Everyone else gets a random class and personality in each game, and one of these 250 names.
+<div class="mw-collapsible mw-collapsed">Everyone else gets a random personality in each game, and one of these 250 names.
 <div class="mw-collapsible-content">
 Aethaya, Aiyamon, Aldric, Amara, Archavio, Aria, Ariadne, Aric, Arty, Astra, Astraea, Astrid, Athena, Avelinee, Axle, Balk, Beerbones, Benth, Birdie, Bjorn, Blake, Blanche, Boiii, Brasken, Brindleya, Brixa, Brogg, Buckleup, Bumknee, Bunionette, Burlap, Calista, Cedric, Celestia, Celestine, Cerys, Cillian, Cinderel, Clodd, Coffee, Coralcolors, Crissa, Crumb, Crumpetta, Cyrus, Dagler, Daie, Darian, Delrathi, Dervishgirl, Devlin, Dimitri, Dizzyprincess, Doddle, Doggymom, Dornic, Dovet, Drakkal, Draven, Dreggick, Dullin, Dumplina, Eamon, Eiri, Eirlys, Elara, Elden, Elfwind, Elowen, Elysia, Elysiana, Ember, Embera, Emilian, Eowyn, Erick, Erinsure, Evaleigh, Evelia, Fabio, Farrowick, Finley, Fiora, Fiorana, Flechard, Freesia, Freya, Freyja, Froglog, Fugs, Furrow, Furytail, Garret, Goldengurl, Gordo, Grimm, Grubwick, Gruella, Gubbin, Hahlala, Hallowyn, Harold, Haskel, Hobbler, Holl, Hoopdunk, Hurn, Idris, Iliad, Infernus, Kael, Kessa, Kett, Kiee, Killstreat, Kira, Kirana, Kitten, Kittypaws, Krel, Landon, Larpenstina, Larson, Lazaro, Lazydays, Leario, Leif, Livia, Lollerskater, Lubber, Lucien, Lumi, Lumina, Lunastra, Lyra, Lyrica, Malabetha, Manners, Maven, Mavena, Maximus, Mildew, Mirage, Mirana, Misora, Mopsy, Mossenna, Muck, Mudrick, Naida, Neiro, Nerys, Nettles, Nolan, Norl, Nova, Novara, Nymeria, Nyxe, Odessa, Oreeoh, Orel, Orla, Osric, Paula, Pella, Percival, Pibbs, Picky, Pitchcatch, Pleesosaur, Plow, Polynio, Popcorntoots, Poppen, Porr, Preiam, Puddlejump, Quern, Quince, Quincesoft, Rasklo, Ravenna, Revian, Reynold, Rhys, Riddlemaker, Rilla, Rindle, Ronan, Rosegarden, Ruluvian, Rylan, Scrag, Sedge, Selena, Selene, Seraphima, Seraphina, Seren, Serenity, Silas, Skippern, Slane, Slopford, Smudgey, Snerl, Solara, Solaria, Soot, Sowme, Spatch, Spaxea, Sylva, Tallow, Teecup, Tetcher, Thadd, Thalia, Thane, Thora, Thordin, Tobias, Tolliver, Torin, Urchan, Vaelora, Valkyrie, Vallen, Vanya, Varr, Vaska, Velus, Vesper, Vesta, Viktor, Virai, Vivio, Vorn, Vortexius, Wern, Wheezy, Wimbert, Wrenna, Wrix, Yarri, Zara, Zarina, Zephyra, Zephyrion
 </div></div>

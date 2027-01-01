@@ -10,7 +10,7 @@
 The [[Player Guide]] shows how to fight, cast spells and find a party.
 
 == How it plays ==
-Chords affect the whole party or all nearby enemies in the fight. Most notes affect a single target. Chords reach 20 meters and notes 30. You keep attacking with your weapon while you play.
+Chords affect the whole party or all nearby enemies in the fight. Most notes affect a single target. Chords reach 20 meters and notes 30. Out of range, a song does nothing but still costs mana. You keep attacking with your weapon while you play. Songs don't heal or buff pets.
 
 Buffs are a big part of what you do for the party. {{AbilityLink|Chord: Enthusiasm}} raises the party's attack speed, {{AbilityLink|Chord: Rapid Thoughts}} restores mana and {{AbilityLink|Chord: Percussive Eighth}} adds armor.
 
@@ -22,17 +22,38 @@ In easier fights, a Bard can replace a [[Druid]] as the healer if the tank has g
 Put {{AbilityLink|stablekey=skill:song - simple song}} on your hotbar and press its key to open the song. Add {{AbilityLink|Chord: Sonic Wave}} and {{AbilityLink|Note: Unsetting Sustain}}, then press the key again to play. The scrolls for both are in your inventory from the start. Sonic Wave damages all enemies in the fight, and Unsetting Sustain deals damage over time to your target.
 
 You can put more notes and chords into later songs, up to five in {{AbilityLink|stablekey=skill:song - elrehonsong}} at level 35. {{ItemLink|stablekey=item:book - songwriting}} in your inventory also tells you how songs work.}}
-You can use the same note or chord twice in a song. If you put the same ones next to each other, they play faster.
+You can use the same note or chord more than once in a song. Its damage or healing then counts each time, but damage over time, buffs and debuffs only count once. If you put the same ones next to each other, they also play faster.
+
+To play a song with one key press, tick '''One-touch Play Song''' in its window. If you want to change the song later, wait until it's ready and right-click it on the hotbar to open the window. Tick the box again when you're done.
+
+When the chat says "Your song RESONATES!", you have 3 seconds to play one note or chord from your hotbar without mana. The chance for this is your [[Resonance]] in percent.
 
 {{AbilityLink|Hum}} repeats one healing or support note or chord every 10 seconds and costs no mana. {{AbilityLink|Caesura}} restores 50% of your mana, but puts all your abilities on a 4-second cooldown.
 
 == Heal, support or deal damage ==
-{{Step|image=Bard song.png|alt=A song for damage with Sonic Wave and then Dissonant Minor|text=
-Dissonance makes damage stronger. For a damage song, combine {{AbilityLink|Chord: Sonic Wave}} with {{AbilityLink|Note: Dissonant Minor}} (level 12).
+{{Step|image=Bard song.png|alt=Tavern Song with Chord: Sonic Dirge twice and then Note: Dissonant Major|text=
+In most songs for damage or healing, use your strongest chord twice. Fill the other places with {{AbilityLink|Note: Dissonant Major}} for damage or {{AbilityLink|Note: Harmonic Major}} for healing, because they make the whole song stronger. You can learn both at level 24. Before that, use {{AbilityLink|Note: Dissonant Minor}} (level 12) and {{AbilityLink|Note: Harmonic Minor}} (level 13). If you have neither yet, fill the whole song with your chord.
 
-Harmony makes healing and buffs stronger. For a healing song, combine {{AbilityLink|Chord: Healing Ionian}} with {{AbilityLink|Note: Harmonic Minor}} (level 13).
+Put these notes at the end of the song, so that they also multiply the bonus from your lute and your other gear.}}
+{| class="wikitable"
+! What you want to do !! What to put into the song
+|-
+| Heal the party || Your best healing chord twice, then Harmonic Major. {{AbilityLink|Chord: Healing Mixolydian}} (level 28) heals almost as much as {{AbilityLink|Chord: Healing Aeolian}} for a sixth of the mana.
+|-
+| Damage several enemies || Your strongest damage chord twice, then Dissonant Major
+|-
+| Damage one enemy, up to level 10 || Your strongest damage note or chord and {{AbilityLink|Note: Unsetting Sustain}}, each once
+|-
+| Damage one enemy, level 11 to 19 || {{AbilityLink|Note: Assaulting Pitch}} twice, then Dissonant Minor from level 12
+|-
+| Damage one strong enemy, from level 20 || {{AbilityLink|Note: Piercing Sustain}} once, or {{AbilityLink|Note: Torturous Sustain}} from level 33, then Dissonant Major. The damage lasts 18 seconds, so play your other songs in the meantime.
+|}
+The same notes deal almost twice as much damage in {{AbilityLink|Chant of Battle}} (level 16) as in {{AbilityLink|Tavern Song}}, and heal almost twice as much in {{AbilityLink|Interlude of Faith}} (level 12).
 
-Put the Dissonance or Harmony note at the end of the song, where it works best.}}
+From level 24, you can save mana if you use the chord only once and add one more Major note. The song then costs about half as much and gets 15 to 20% weaker, or more with raid gear.
+
+With [[Raids|raid]] gear that adds Dissonance, use your damage chord at least three times in {{AbilityLink|stablekey=skill:song - elrehonsong}}.
+
 {{AbilityLink|Note: Lullaby Fourth}} puts one enemy to sleep, and {{AbilityLink|Chord: Restful}} puts all nearby enemies in the fight to sleep. Restful works on enemies up to level 10, {{AbilityLink|Chord: Trance}} up to 21, {{AbilityLink|Chord: Slumber}} up to 33 and {{AbilityLink|Chord: Narcoleptic}} up to 38. Many bosses are immune to sleep. Damage chords skip sleeping enemies, but a damage note wakes your target.
 
 == Gear ==
@@ -79,7 +100,7 @@ Persuasion sets how much of your Charisma counts toward the song bonus. The bonu
 : '''Charisma multiplier''' (''C'') = 1 + 1.5 × clamp(''x'' ÷ 500, 0, 1)<sup>1.1</sup>
 : When ''x'' exceeds 500, add 0.1 × ln(1 + (''x'' − 500) ÷ 200) to ''C''.
 
-Here, clamp limits a value to the given range and ln is the natural logarithm. At 100 Persuasion, 500 Charisma gives a multiplier of 2.5. At 700 Charisma, it rises to about 2.57.
+Here, clamp limits a value to the given range and ln is the natural logarithm. At 40 Persuasion, the most you can have, 1,250 Charisma gives a multiplier of 2.5.
 
 For direct damage and healing, the game applies ''C'' twice. It rounds each part after the first multiplication, adds the parts, then multiplies the total again. It keeps single-target and group effects separate.
 
@@ -87,6 +108,8 @@ For direct damage and healing, the game applies ''C'' twice. It rounds each part
 : '''Volume bonus''' = 1 + 0.1 × Volume Increase rank
 : '''Direct damage before mitigation''' = round(base damage × ''C'' × Dissonance × critical multiplier)
 : '''Direct healing''' = round(base healing × ''C'' × Harmony × critical multiplier)
+
+The song itself can't deal more direct damage to an enemy than 15 times the base amount. Effects such as Amplified Pain still add to that.
 
 The critical multiplier is 1.33 on a critical performance and 1 otherwise. With 500 effective Charisma and no Volume Increase ranks, Chord: Sonic Wave's 10 base damage contributes round(10 × 2.5) = 25. In the 1.71 Dissonance song above, that comes to round(25 × 2.5 × 1.71) = 107 damage before mitigation on a noncritical performance.
 

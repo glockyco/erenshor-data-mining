@@ -636,11 +636,17 @@
     "Installing mods with r2modman": {
       "source": "Guide written from the reviewed drafts of 24 December 2026. Editors own its text."
     },
+    "Jboots": {
+      "source": "Redirect from a word that players search for to Journeying Boots."
+    },
     "Joan Jetty": {
       "source": "Character page in the profile layout. Editors own its text, and its templates show the game facts."
     },
     "Journeyman: Shards to Stones": {
       "source": "Quest article written from the checked 0.8 quest draft. Editors own its text, and Template:Quest data shows the game facts."
+    },
+    "Jukebox": {
+      "source": "Redirect from a word that players search for to Statue: The Living Bard."
     },
     "Keybinds": {
       "source": "Redirect from a word that players search for to Controls."
@@ -696,6 +702,9 @@
     "Plane of the Willow": {
       "source": "Zone article. Editors own its text, and its templates show the game facts."
     },
+    "Play to unlock": {
+      "source": "Redirect from a word that players search for to Player Guide."
+    },
     "Portals": {
       "source": "Redirect from a word that players search for to Teleportation."
     },
@@ -710,6 +719,9 @@
     },
     "Rare drops": {
       "source": "Redirect from a word that players search for to Global drops."
+    },
+    "Remote auction house": {
+      "source": "Redirect from a word that players search for to Pirate's Ledger."
     },
     "Reputation": {
       "source": "Redirect from a word that players search for to Factions."
