@@ -244,7 +244,7 @@ public sealed class QuestDetailPanel
             Controls.Text(CannotCompleteText, Theme.Warning);
         }
         if (!_prerequisitesMet)
-            DrawPrerequisites("Needed first");
+            DrawPrerequisites("Earlier quests");
     }
 
     /// <summary>The quest's name, with the tracker button at the right edge.</summary>
@@ -404,6 +404,9 @@ public sealed class QuestDetailPanel
             );
         var ways = open ? ListedWays(display) : NoWays;
         bool leadsToWay = followed && AnyLeadsHere(ways);
+        var guidance = followed
+            ? (leadsToWay ? null : NavigationDisplay.Explain(_nav))
+            : display.Detour;
 
         var start = ImGui.GetCursorPos();
         // The ways of an open step have their own buttons. The step's button
@@ -459,27 +462,31 @@ public sealed class QuestDetailPanel
         {
             if (display.Place != null)
                 Controls.Text(display.Place, Theme.TextSecondary);
-            if (display.InnerStep != null)
+            if (
+                display.InnerStep != null
+                && (guidance?.Action == null || !display.InnerStep.StartsWith(guidance.Action))
+            )
                 // White is what the player can do now, so a step that waits for something is gray.
                 Controls.Text(
                     display.InnerStep,
-                    state == StepState.Current && !(followed && _nav.ImmediateRequirement != null)
+                    state == StepState.Current && guidance?.Action == null
                         ? Theme.TextPrimary
                         : Theme.TextSecondary
                 );
         }
-        if (followed && !leadsToWay)
-        {
-            if (NavigationDisplay.DrawRequirements(_nav, _state.CurrentZone) is { } needed)
-                _state.SelectQuest(needed);
-        }
-        else if (state != StepState.Completed)
-            DrawNeeds(display.Needs);
+        var clicked =
+            followed && !leadsToWay ? NavigationDisplay.DrawBelowStep(_nav, _state.CurrentZone)
+            : guidance != null ? NavigationDisplay.DrawPlanned(guidance)
+            : null;
+        if (clicked != null)
+            _state.SelectQuest(clicked);
+        if (guidance == null && !followed && state != StepState.Completed)
+            DrawNeeds(display.Requirements);
         if (open)
         {
             foreach (var note in display.Notes)
                 Controls.Text(note, Theme.TextSecondary);
-            if (followed && !leadsToWay && ways.Count > 0)
+            if (guidance != null && ways.Count > 0)
             {
                 // The arrow leads to something else first. Set the ways apart from it.
                 ImGui.Dummy(new Vector2(1f, ImGui.GetFontSize() * 0.3f));
@@ -988,7 +995,9 @@ public sealed class QuestDetailPanel
         public List<string> Notes = null!;
         public string NavTooltip = "";
         public List<GateRequirement>? Requirements;
-        public List<GateRequirement>? Needs => Requirements;
+
+        /// <summary>What comes now when that isn't the step itself. Only the current step has it.</summary>
+        public Guidance? Detour;
         public bool HasRequiredQuantity;
         public bool Navigable;
         public List<ItemSource>? Sources;
@@ -1034,25 +1043,28 @@ public sealed class QuestDetailPanel
     {
         public string Text = "";
         public QuestEntry? Quest;
+
+        /// <summary>Whether [NAV] leads to it by itself, so that it is no task for the player.</summary>
+        public bool IsLedTo;
     }
 
     private List<GateRequirement> CacheGateRequirements(IReadOnlyList<GateAtom> atoms)
     {
         var requirements = new List<GateRequirement>(atoms.Count);
         foreach (var atom in atoms)
-        {
-            requirements.Add(
-                new GateRequirement
-                {
-                    Text = _state.Gates.Describe(atom),
-                    Quest = atom.Kind is GateAtomKind.QuestDone or GateAtomKind.QuestNotDone
-                        ? _data.GetByDBName(atom.Ref)
-                        : null,
-                }
-            );
-        }
+            requirements.Add(RequirementOf(atom));
         return requirements;
     }
+
+    private GateRequirement RequirementOf(GateAtom atom) =>
+        new()
+        {
+            Text = _state.Gates.Describe(atom),
+            Quest = atom.Kind is GateAtomKind.QuestDone or GateAtomKind.QuestNotDone
+                ? _data.GetByDBName(atom.Ref)
+                : null,
+            IsLedTo = NavigationResolutionPolicy.LeadsTo(atom, _data),
+        };
 
     /// <summary>What still blocks a step or a way. A quest among it is a link.</summary>
     private void DrawNeeds(List<GateRequirement>? needs)
@@ -1062,13 +1074,14 @@ public sealed class QuestDetailPanel
         for (int i = 0; i < needs.Count; i++)
         {
             var need = needs[i];
+            uint color = need.IsLedTo ? Theme.TextSecondary : Theme.Warning;
             if (need.Quest == null)
             {
-                Controls.Text(need.Text, Theme.Warning);
+                Controls.Text(need.Text, color);
                 continue;
             }
             ImGui.PushID(i);
-            if (Controls.LinkText("", need.Text, "", Theme.Warning))
+            if (Controls.LinkText("", need.Text, "", color))
                 _state.SelectQuest(need.Quest);
             ImGui.PopID();
         }
@@ -1385,6 +1398,13 @@ public sealed class QuestDetailPanel
             }
         }
         display.HasDetails = display.Choices.Count > 0 || display.Notes.Count > 0;
+        if (quest.Steps!.IndexOf(step) == _currentStep && !_state.IsFinished(quest))
+        {
+            var plan = _nav.Planner.Plan(quest, step);
+            var guidance = _nav.Explain(plan.Requirements, plan.Source, quest, step);
+            if (guidance.IsDetour)
+                display.Detour = guidance;
+        }
         return display;
     }
 
@@ -1597,18 +1617,9 @@ public sealed class QuestDetailPanel
             {
                 if (_state.Gates.Holds(atom))
                     continue;
-                string text = _state.Gates.Describe(atom);
-                if (way.Needs.Exists(requirement => requirement.Text == text))
-                    continue;
-                way.Needs.Add(
-                    new GateRequirement
-                    {
-                        Text = text,
-                        Quest = atom.Kind is GateAtomKind.QuestDone or GateAtomKind.QuestNotDone
-                            ? _data.GetByDBName(atom.Ref)
-                            : null,
-                    }
-                );
+                var need = RequirementOf(atom);
+                if (!way.Needs.Exists(requirement => requirement.Text == need.Text))
+                    way.Needs.Add(need);
             }
         }
         return way;

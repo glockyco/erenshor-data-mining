@@ -576,19 +576,26 @@ public sealed class TrackerWindow
         bool onButton = DrawNameLine(quest, row, flash);
         float indent = EntryIndent * ImGui.GetFontSize();
         ImGui.Indent(indent);
+        QuestEntry? clicked;
         if (_nav.OriginQuest?.DBName == quest.DBName && NavigationDisplay.HasGuidance(_nav))
-            NavigationDisplay.DrawNextAction(
+            clicked = NavigationDisplay.DrawNextAction(
                 _nav,
                 _state.CurrentZone,
                 row.Details.Count > 0 ? row.Details[0] : row.StepLine,
                 row.Count,
                 row.Travels
             );
-        else
+        else if (row.IsWarning)
         {
-            Controls.Text(row.StepLine, row.IsWarning ? Theme.Warning : Theme.TextPrimary);
-            if (row.NeededFirst != null)
-                DrawNeededFirst(row);
+            clicked = null;
+            Controls.Text(row.StepLine, Theme.Warning);
+        }
+        else
+            clicked = NavigationDisplay.DrawWords(row.StepLine, row.Purpose, null, false, row.Task);
+        if (clicked != null)
+        {
+            _state.SelectQuest(clicked);
+            _guide.Show();
         }
         // The player follows this quest, so what helps with the step stays in view.
         if (_nav.OriginQuest?.DBName == quest.DBName)
@@ -724,7 +731,12 @@ public sealed class TrackerWindow
         if (row.Level != null)
             Controls.TooltipText(row.Level, Theme.TextSecondary);
         foreach (string detail in row.Details)
-            ImGui.TextUnformatted(detail);
+            Controls.TooltipText(
+                detail,
+                ReferenceEquals(detail, row.WhatFor) ? Theme.TextSecondary : Theme.TextPrimary
+            );
+        if (row.Task != null)
+            Controls.TooltipText(row.Task, Theme.Warning);
         if (_nav.OriginQuest?.DBName == quest.DBName)
         {
             if (_nav.SelectedSourceLocation is string location)
@@ -742,26 +754,6 @@ public sealed class TrackerWindow
             Theme.TextSecondary
         );
         Controls.EndTooltip();
-    }
-
-    // ── Needed first ─────────────────────────────────────────────────
-
-    private void DrawNeededFirst(TrackerRow row)
-    {
-        if (row.NeededQuest == null)
-            Controls.Text(row.NeededFirst!, Theme.Warning);
-        else if (
-            Controls.LinkText(
-                Guidance.NeededFirstLabel,
-                row.NeededQuest.DisplayName,
-                "",
-                Theme.Warning
-            )
-        )
-        {
-            _state.SelectQuest(row.NeededQuest);
-            _guide.Show();
-        }
     }
 
     // ── Row cache ────────────────────────────────────────────────────
@@ -828,26 +820,31 @@ public sealed class TrackerWindow
     /// <summary>What a quest needs now that the player tracks without following it.</summary>
     private void FillPlan(TrackerRow row, QuestEntry quest, QuestStep step, StepPlan plan)
     {
-        var guidance = _nav.Explain(plan.Requirements, plan.Source, quest, step, plan.NextAction);
-        row.NeededFirst = guidance.NeededFirst;
-        row.NeededQuest = guidance.NeededQuest;
+        var guidance = _nav.Explain(plan.Requirements, plan.Source, quest, step);
+        row.Task = guidance.Task;
+        row.Purpose = guidance.Purpose;
         if (guidance.Action != null)
+        {
             row.StepLine = guidance.WithCount(row.Count);
-        else if (!ReferenceEquals(plan.Requirements.Step, row.DisplayStep))
-            row.StepLine = plan.NextAction ?? row.StepLine;
-        if (row.StepLine != row.Details[0])
             row.Details.Add(row.StepLine);
+            row.WhatFor = guidance.Purpose?.Text;
+            if (row.WhatFor != null)
+                row.Details.Add(row.WhatFor);
+        }
         if (guidance.IsPeaceful)
             row.Details.Add(SourceListText.NotHostile);
-        if (plan.Requirements.Message is string message)
-            row.Details.Add(message);
+        if (guidance.Notice != null)
+            row.Details.Add(guidance.Notice);
         // Travel steps already say where to go.
         if (
-            !plan.Where.InCurrentZone
-            && plan.Where.Scene is string scene
-            && plan.Requirements.Step.Action != "travel"
+            plan.Where.InCurrentZone
+            || plan.Where.Scene is not string scene
+            || plan.Requirements.Step.Action == "travel"
         )
-            row.StepLine = $"Travel to {_data.GetZoneDisplayName(scene)}.";
+            return;
+        string travel = $"Travel to {_data.GetZoneDisplayName(scene)}";
+        row.Purpose = guidance.PurposeOf(travel);
+        row.StepLine = row.Purpose == null ? travel + "." : travel;
     }
 
     // ── Animation management ─────────────────────────────────────────
@@ -1042,7 +1039,14 @@ public sealed class TrackerWindow
 
         /// <summary>The step and everything that helps with it, for the tooltip.</summary>
         public readonly List<string> Details = new();
-        public string? NeededFirst;
-        public QuestEntry? NeededQuest;
+
+        /// <summary>The detail that says what the action is for, or null.</summary>
+        public string? WhatFor;
+
+        /// <summary>What the step line is for.</summary>
+        public Purpose? Purpose;
+
+        /// <summary>What the player has to do alone before the guide can lead on.</summary>
+        public string? Task;
     }
 }

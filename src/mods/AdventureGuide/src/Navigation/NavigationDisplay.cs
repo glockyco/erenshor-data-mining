@@ -27,12 +27,11 @@ internal static class NavigationDisplay
         );
 
     /// <summary>
-    /// What the followed quest shows in the tracker. Mostly that is one line
-    /// with the action. When something is locked, one more line names what the
-    /// player needs first, however long the way there is. The quest's page has
-    /// the rest.
+    /// What the followed quest shows in the tracker: what to do now, what that is
+    /// for, and what the player has to do alone first. The quest's page has the
+    /// rest. Returns the quest in it when the player clicked its name.
     /// </summary>
-    internal static void DrawNextAction(
+    internal static QuestEntry? DrawNextAction(
         NavigationController nav,
         string currentScene,
         string step,
@@ -41,66 +40,81 @@ internal static class NavigationDisplay
     )
     {
         var guidance = Explain(nav);
-        string? message = nav.Requirements?.Message;
-        if (guidance.Action != null)
-            Controls.Text(guidance.WithCount(count), Theme.TextPrimary);
-        else
-            Controls.Text(
-                nav.Target == null ? step : nav.NextActionLabel ?? step,
-                Theme.TextPrimary
-            );
-        if (isElsewhere && nav.Target != null && guidance.Zone != null)
-            Controls.Text(guidance.Zone, Theme.TextSecondary);
-        if (guidance.IsPeaceful)
-            Controls.Text(SourceListText.NotHostile, Theme.TextSecondary);
-        if (guidance.NeededFirst != null)
-            Controls.Text(guidance.NeededFirst, Theme.Warning);
-        DrawConditions(nav, message);
-        DrawEncounterChoices(nav, currentScene);
-    }
-
-    /// <summary>
-    /// The same on the quest's page, where the quest that the player needs first
-    /// is a link. Returns that quest when the player clicked it.
-    /// </summary>
-    internal static QuestEntry? DrawRequirements(NavigationController nav, string currentScene)
-    {
-        var guidance = Explain(nav);
-        QuestEntry? clicked = null;
-        if (guidance.NeededQuest != null)
-        {
-            if (
-                Controls.LinkText(
-                    Guidance.NeededFirstLabel,
-                    guidance.NeededQuest.DisplayName,
-                    "",
-                    Theme.Warning
-                )
-            )
-                clicked = guidance.NeededQuest;
-        }
-        else if (guidance.NeededFirst != null)
-            Controls.Text(guidance.NeededFirst, Theme.Warning);
-        if ((guidance.Action ?? nav.NextActionLabel) is string action && guidance.ShowsAction)
-            Controls.Text(action, Theme.TextPrimary);
-        if (guidance.Place != null)
-            Controls.Text(guidance.Place, Theme.TextSecondary);
-        if (guidance.IsPeaceful)
-            Controls.Text(SourceListText.NotHostile, Theme.TextSecondary);
-        DrawConditions(nav, nav.Requirements?.Message);
+        var clicked = DrawWords(
+            guidance.Action == null ? step : guidance.WithCount(count),
+            guidance.Purpose,
+            isElsewhere && nav.Target != null ? guidance.Zone : null,
+            guidance.IsPeaceful,
+            guidance.Task
+        );
+        DrawConditions(nav, guidance.Notice);
         DrawEncounterChoices(nav, currentScene);
         return clicked;
     }
 
+    /// <summary>The same on the quest's page, below the step.</summary>
+    internal static QuestEntry? DrawBelowStep(NavigationController nav, string currentScene)
+    {
+        var clicked = DrawBelowStep(Explain(nav));
+        DrawConditions(nav, Explain(nav).Notice);
+        DrawEncounterChoices(nav, currentScene);
+        return clicked;
+    }
+
+    private static QuestEntry? DrawBelowStep(Guidance guidance) =>
+        DrawWords(
+            guidance.Action,
+            guidance.PurposeBelowStep,
+            guidance.Place,
+            guidance.IsPeaceful,
+            guidance.Task
+        );
+
+    /// <summary>The same for a step that the player doesn't follow.</summary>
+    internal static QuestEntry? DrawPlanned(Guidance guidance)
+    {
+        var clicked = DrawBelowStep(guidance);
+        if (guidance.Notice != null)
+            Controls.Text(guidance.Notice, Theme.TextPrimary);
+        return clicked;
+    }
+
+    internal static QuestEntry? DrawWords(
+        string? action,
+        Purpose? purpose,
+        string? place,
+        bool isPeaceful,
+        string? task
+    )
+    {
+        QuestEntry? clicked = null;
+        if (action != null)
+            Controls.Text(action, Theme.TextPrimary);
+        if (purpose is { Quest: null })
+            Controls.Text(purpose.Text, Theme.TextSecondary);
+        else if (
+            purpose != null
+            && Controls.LinkText(purpose.Lead, purpose.Name, "", Theme.TextSecondary)
+        )
+            clicked = purpose.Quest;
+        if (place != null)
+            Controls.Text(place, Theme.TextSecondary);
+        if (isPeaceful)
+            Controls.Text(SourceListText.NotHostile, Theme.TextSecondary);
+        if (task != null)
+            Controls.Text(task, Theme.Warning);
+        return clicked;
+    }
+
     /// <summary>What can stand between the player and the action, each of it rare.</summary>
-    private static void DrawConditions(NavigationController nav, string? message)
+    private static void DrawConditions(NavigationController nav, string? notice)
     {
         if (nav.SelectedSourceTiming is string timing)
             Controls.Text(timing, Theme.Warning);
         if (nav.RouteInstruction is string route)
             Controls.Text(route, Theme.TextPrimary);
-        if (!string.IsNullOrEmpty(message))
-            Controls.Text(message!, Theme.TextPrimary);
+        if (!string.IsNullOrEmpty(notice))
+            Controls.Text(notice!, Theme.TextPrimary);
         else if (
             nav.SelectedItemSource is { Type: "drop" } source
             && nav.Requirements?.Activation == null
@@ -117,7 +131,7 @@ internal static class NavigationDisplay
     ) _explained;
 
     /// <summary>The words about the current target, formatted once and not on every frame.</summary>
-    private static Guidance Explain(NavigationController nav)
+    internal static Guidance Explain(NavigationController nav)
     {
         var source = nav.SelectedItemSource;
         var origin = nav.OriginQuest;
@@ -130,13 +144,7 @@ internal static class NavigationDisplay
         )
             return _guidance;
         _explained = (source, nav.Requirements, origin?.DBName);
-        return _guidance = nav.Explain(
-            nav.Requirements,
-            source,
-            origin,
-            nav.OriginStep,
-            nav.NextActionLabel
-        );
+        return _guidance = nav.Explain(nav.Requirements, source, origin, nav.OriginStep);
     }
 
     private static void DrawEncounterChoices(NavigationController nav, string currentScene)

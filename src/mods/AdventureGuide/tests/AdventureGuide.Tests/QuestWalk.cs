@@ -25,6 +25,9 @@ internal sealed class QuestWalk
     public QuestStateTracker State { get; }
     public List<string> Moves { get; } = [];
 
+    /// <summary>Called before each move, when the guide says what to do next.</summary>
+    public Action BeforeMove { get; set; } = () => { };
+
     /// <summary>Whether a script has brought the character or chest into the zone.</summary>
     public Func<string, bool> IsLive { get; set; } = _ => true;
 
@@ -129,6 +132,7 @@ internal sealed class QuestWalk
         {
             if (_finished.Contains(quest.DBName))
                 return null;
+            BeforeMove();
             var active = StepProgress.GetActiveStep(quest, State, _data);
             if (active.Step == null)
                 return "has no next step";

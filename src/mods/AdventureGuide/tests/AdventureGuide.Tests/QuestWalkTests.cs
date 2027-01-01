@@ -228,6 +228,6 @@ public sealed class QuestWalkTests : IDisposable
             ],
         };
         var problem = new QuestWalk(TestData.Build(quest), []).Finish(quest);
-        Assert.Contains("No reachable source is known for Nothing.", problem);
+        Assert.Contains("The guide knows no way to get Nothing.", problem);
     }
 }

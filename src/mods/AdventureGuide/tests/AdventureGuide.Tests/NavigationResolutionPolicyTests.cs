@@ -359,7 +359,7 @@ public sealed class NavigationResolutionPolicyTests
             var plan = walk.PlanFrom(scene, quest);
             if (plan is not { CanNavigate: false, Manual: null })
                 continue;
-            Assert.Contains("No path leads out of this zone.", plan.Message);
+            Assert.Contains("no path leads out of it.", plan.Message);
             explained++;
         }
         Assert.True(explained > 100, $"{explained} quests");

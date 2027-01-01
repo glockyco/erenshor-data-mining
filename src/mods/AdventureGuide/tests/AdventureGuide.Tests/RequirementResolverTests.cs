@@ -550,12 +550,12 @@ public sealed class RequirementResolverTests
     [InlineData(
         GateAtomKind.KeyHeld,
         "Ghostly Key",
-        "No reachable source is known for Ghostly Key."
+        "You need Ghostly Key first. The guide knows no way to get it."
     )]
     [InlineData(
         GateAtomKind.QuestDone,
         "Missing Quest",
-        "Missing Quest cannot be started from a known source."
+        "You need to finish Missing Quest first. The guide knows no way to start it."
     )]
     public void Missing_requirement_messages_use_bare_names(
         GateAtomKind kind,
@@ -912,7 +912,7 @@ public sealed class RequirementResolverTests
         );
         var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
         Assert.False(result.CanNavigate);
-        Assert.Contains("cycle", result.Message);
+        Assert.Contains("The guide knows no way there.", result.Message);
     }
 
     [Fact]
@@ -1311,7 +1311,7 @@ public sealed class RequirementResolverTests
         Assert.False(result.CanNavigate);
         Assert.Same(step, result.Step);
         Assert.Empty(result.Chain);
-        Assert.Equal("No reachable source is known for Nighthollow Candle.", result.Message);
+        Assert.Equal("The guide knows no way to get Nighthollow Candle.", result.Message);
     }
 
     [Fact]

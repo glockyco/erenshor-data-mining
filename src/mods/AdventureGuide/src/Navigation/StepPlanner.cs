@@ -14,9 +14,6 @@ internal sealed class StepPlan
     public readonly ItemSource? Source;
     public readonly StepDistance Where;
 
-    /// <summary>What to do at the place in the step's own words, or null without a place.</summary>
-    public string? NextAction => Where.Scene == null ? null : Requirements.Step.Description;
-
     public StepPlan(RequirementResolution requirements, ItemSource? source, StepDistance where)
     {
         Requirements = requirements;
