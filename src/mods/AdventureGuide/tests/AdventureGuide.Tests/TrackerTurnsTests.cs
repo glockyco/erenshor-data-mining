@@ -39,11 +39,23 @@ public sealed class TrackerTurnsTests
             }
         );
 
+    // The arrow searches first after each change, so the rows find each of those frames busy.
+    [Fact]
+    public void Every_row_has_its_turn_while_something_changes_all_the_time() =>
+        ClaimWhile(
+            (game, frame) =>
+            {
+                if (frame % 3 == 0)
+                    game.Loot("item:gen - luminstone");
+            },
+            followed: "BearMeat"
+        );
+
     /// <summary>
     /// Claim the Reliquary, which opens other ways for all of the tracked quests.
     /// Every row has to know it in time, while "play" changes the game.
     /// </summary>
-    private static void ClaimWhile(Action<TestGame, int> play)
+    private static void ClaimWhile(Action<TestGame, int> play, string? followed = null)
     {
         var player = new TestPlayer("player", 30, "Azure", [], [], [], [], [], false, []);
         using var game = new TestGame(Guide, player);
@@ -54,6 +66,8 @@ public sealed class TrackerTurnsTests
         Assert.Equal(12, tracked.Length);
         foreach (string name in tracked)
             guide.Tracker.Track(name);
+        if (followed != null)
+            guide.Follow(followed);
         guide.Run(300);
 
         GameData.AccountClaimedReliquary = true;

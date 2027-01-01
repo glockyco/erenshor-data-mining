@@ -234,7 +234,7 @@ internal sealed class TrackerRows
                 _sorted.Add(dbName);
         }
         _lastSortMode = _tracker.SortMode;
-        _lastProximitySort = UnityEngine.Time.realtimeSinceStartup;
+        bool isBusy = _nav.Planner.IsBusy;
 
         // Compute distances once — used by proximity sort and by
         // DrawQuestNameAndLevel to display distance for same-zone quests.
@@ -255,6 +255,11 @@ internal sealed class TrackerRows
         {
             _distances.Clear();
         }
+
+        // A busy frame gave no row its turn, so the next one tries again. Changes that come
+        // faster than the rows would otherwise push the turn away each time.
+        if (!isBusy || !_nav.Planner.IsBehind)
+            _lastProximitySort = UnityEngine.Time.realtimeSinceStartup;
 
         TrackerSorter.Sort(
             _sorted,
