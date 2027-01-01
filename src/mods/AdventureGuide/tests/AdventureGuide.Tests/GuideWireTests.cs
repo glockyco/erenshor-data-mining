@@ -10,7 +10,7 @@ public sealed class GuideWireTests
     private static JObject Payload() =>
         JObject.Parse(
             """
-            {"_version":13,
+            {"_version":14,
              "_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "_sources":{},"_place_sets":{},"_item_uses":{},"_quest_state_keys":{},"_zone_line_destination_contexts":{},"quests":[]}
             """
@@ -46,7 +46,7 @@ public sealed class GuideWireTests
     {
         const string json = """
             {"_strings":["_version","_sources","source:test","item:test","kind","auction_house","name","~literal","_place_sets"],
-             "~0":13,"~1":{"~2":{"type":"auction_house","~4":"~5","item_stable_key":"~3","~6":"~7"}},
+             "~0":14,"~1":{"~2":{"type":"auction_house","~4":"~5","item_stable_key":"~3","~6":"~7"}},
              "~8":{},"_item_uses":{},"_quest_state_keys":{},"_zone_line_destination_contexts":{},
              "_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "quests":[]}
@@ -116,7 +116,7 @@ public sealed class GuideWireTests
     {
         const string json = """
             {"_strings":["source:test","item:test","acquisition_key","gate_key","gate","predicate","actor_level","actor","player","phase","availability"],
-             "_version":13,
+             "_version":14,
              "_sources":{"~0":{"type":"auction_house","kind":"auction_house","item_stable_key":"~1",
                "conditions":{"$id":"~conditions","$values":[{"$id":"~condition","~3":"~4","~5":"~6","~7":"~8","minimum":10,"maximum":20,"minimum_inclusive":false,"maximum_inclusive":false,"~9":"~10"}]}}},
              "_place_sets":{},"_item_uses":{"use:test":{"use_key":"use:test","item_stable_key":"~1","conditions":[{"$ref":"~condition"}]}},"_quest_state_keys":{},"_zone_line_destination_contexts":{},

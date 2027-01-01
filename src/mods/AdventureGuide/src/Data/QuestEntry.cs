@@ -302,15 +302,27 @@ public class ItemSource
     [JsonProperty("output_quality")]
     public string? OutputQuality { get; set; }
 
+    /// <summary>The faction whose standing decides whether the enemy attacks the player.</summary>
+    [JsonProperty("faction")]
+    public string? FactionKey { get; set; }
+
+    [JsonIgnore]
+    public FactionStanding? Standing { get; internal set; }
+
+    /// <summary>Whether the source is a character that leaves the player alone now.</summary>
+    [JsonIgnore]
+    public bool IsPeaceful => Standing is { IsPeaceful: true };
+
     /// <summary>
     /// The factions that think less of the player after the kill of a character
-    /// who doesn't attack. Null when nothing speaks against the kill.
+    /// who starts out peaceful. Null when the kill costs no standing.
     /// </summary>
     [JsonProperty("standing_loss")]
     public List<string>? StandingLoss { get; set; }
 
+    /// <summary>Whether the kill is the last way to the item.</summary>
     [JsonIgnore]
-    public bool Friendly => StandingLoss is { Count: > 0 };
+    public bool Friendly => IsPeaceful || StandingLoss is { Count: > 0 };
 
     /// <summary>What a vendor asks for one, in gold.</summary>
     [JsonProperty("price")]
@@ -403,6 +415,8 @@ public class ItemSource
         OperationContext = source.OperationContext;
         Quantity = source.Quantity;
         OutputQuality = source.OutputQuality;
+        FactionKey = source.FactionKey;
+        Standing = source.Standing;
         StandingLoss = source.StandingLoss;
         Price = source.Price;
         VariantKey = source.VariantKey;

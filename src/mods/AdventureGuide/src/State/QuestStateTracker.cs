@@ -8,6 +8,7 @@ namespace AdventureGuide.State;
 public sealed class QuestStateTracker
 {
     private readonly IQuestGameState _gameState;
+    private readonly IReadOnlyDictionary<string, FactionStanding> _standings;
     private readonly HashSet<string> _activeQuests = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _completedQuests = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<ImplicitQuest> _implicitQuests = new();
@@ -82,6 +83,7 @@ public sealed class QuestStateTracker
     {
         CountItemDelegate = CountItem;
         _gameState = gameState;
+        _standings = data.Standings;
         Furnishings = new ReliquaryFurnishings();
         Gates = new GateConditions(data, new GameGateFacts(this));
         _keyringCount = GameData.Keyring?.Count ?? 0;
@@ -282,7 +284,8 @@ public sealed class QuestStateTracker
         var landing = ReadCharacterPositionState(EncounterStateKeys.ReturnLanding);
         int level = PlayerLevel;
         bool changed =
-            claimed != _accountClaimed
+            _gameState.UpdateStandings(_standings)
+            || claimed != _accountClaimed
             || level != _playerLevel
             || !string.Equals(zone, _returnZone, StringComparison.Ordinal)
             || !SamePosition(landing, _returnLanding);

@@ -157,7 +157,7 @@ public sealed class CanonicalSourceConditionsTests
     public void Public_JSON_resolves_references_in_quests_gate_items_and_nested_children()
     {
         const string json = """
-            {"_version":13,"_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
+            {"_version":14,"_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "_sources":{"source:test":{"type":"auction_house","kind":"auction_house","name":"Auction House","item_stable_key":"item:result","place_set_key":"places:test","conditions":[],"rank":{"tier":2,"depth":3}}},
              "_place_sets":{"places:test":[{"place_key":"place:test","relation":"fixed","scene":"A","zone":"A zone","marker_stable_key":"spawn:test","x":1,"y":2,"z":3,"conditions":[],"entry_zone_line_keys":[]}]},
              "_item_uses":{},"_quest_state_keys":{},"_zone_line_destination_contexts":{},

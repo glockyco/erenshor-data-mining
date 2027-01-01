@@ -152,19 +152,33 @@ def _describe_characters(conn: sqlite3.Connection, graph: EntityGraph) -> None:
         if (node := graph.get_node(key)) is not None:
             node.preparation = text
     _describe_zone_wide_spawns(conn, graph)
-    for key, factions in conn.execute(
-        # A character without a world faction of its own takes one of the generic ones.
-        "SELECT c.stable_key,"
-        " (SELECT group_concat(name, char(10)) FROM"
-        "  (SELECT l.display_name AS name FROM character_faction_modifiers m"
-        "   JOIN factions l ON l.stable_key = m.faction_stable_key"
-        "   WHERE m.character_stable_key = c.stable_key AND m.modifier_value < 0"
-        "   ORDER BY m.modifier_value, l.display_name))"
+    graph.standings = dict(conn.execute("SELECT refname, default_value FROM factions ORDER BY refname").fetchall())
+    # A character without a world faction of its own takes one of the generic ones.
+    faction = (
         " FROM characters c"
         " JOIN factions f ON f.stable_key = c.my_world_faction_stable_key"
         "  OR (c.my_world_faction_stable_key IS NULL"
         f"   AND f.resource_name = CASE WHEN c.my_faction IN ({', '.join('?' * len(GENERIC_GOOD_FACTIONS))})"
         "    THEN 'Generic Good' ELSE 'Generic Evil' END)"
+    )
+    for key, name in conn.execute(
+        # code-fact: faction.aggro_standing
+        # code-fact: faction.aggression_lifted
+        # The standing alone decides who attacks: a positive one also calms a
+        # character that is hostile by nature. The player's own side has none.
+        f"SELECT c.stable_key, f.refname{faction}"
+        " WHERE c.encounter_tier <> 'chest' AND c.my_faction NOT IN ('PC', 'Player')",
+        tuple(sorted(GENERIC_GOOD_FACTIONS)),
+    ).fetchall():
+        if (node := graph.get_node(key)) is not None:
+            node.temper_faction = name
+    for key, factions in conn.execute(
+        "SELECT c.stable_key,"
+        " (SELECT group_concat(name, char(10)) FROM"
+        "  (SELECT l.display_name AS name FROM character_faction_modifiers m"
+        "   JOIN factions l ON l.stable_key = m.faction_stable_key"
+        "   WHERE m.character_stable_key = c.stable_key AND m.modifier_value < 0"
+        f"   ORDER BY m.modifier_value, l.display_name)){faction}"
         " WHERE ', ' || COALESCE(c.aggressive_towards, '') || ',' NOT LIKE '%, Player,%'"
         "  AND (c.never_aggro = 1 OR f.default_value > 0)"
         # A kill that wins more standing than it costs is no reason to leave them alone.

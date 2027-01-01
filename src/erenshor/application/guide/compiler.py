@@ -186,6 +186,7 @@ class CompiledData:
     source_places: dict[str, tuple[PublicPlace, ...]] = field(default_factory=dict)
     source_ranks: dict[str, tuple[int, int]] = field(default_factory=dict)
     source_uses: dict[str, list[PublicUse]] = field(default_factory=dict)
+    standings: dict[str, float] = field(default_factory=dict)
     quest_uses: dict[tuple[str, str], list[PublicUse]] = field(default_factory=dict)
     # Quests that take one of several sets of items.
     choice_quests: frozenset[str] = frozenset()
@@ -222,6 +223,7 @@ def compile_graph(graph: EntityGraph) -> CompiledData:
     compiled.source_facts = graph.source_facts
     compiled.source_places = graph.source_places
     compiled.source_ranks = graph.source_ranks
+    compiled.standings = graph.standings
     compiled.source_uses = graph.source_uses
     compiled.quest_uses = graph.quest_uses
     variants: dict[str, set[str | None]] = defaultdict(set)

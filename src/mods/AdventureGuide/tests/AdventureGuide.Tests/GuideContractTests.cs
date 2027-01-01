@@ -136,7 +136,7 @@ public sealed class GuideContractTests
     {
         const string json = """
             {
-              "_version": 13,
+              "_version": 14,
               "_encounters": {"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
               "_sources": {}, "_place_sets": {}, "_item_uses": {}, "_quest_state_keys": {},
               "_conditions": [

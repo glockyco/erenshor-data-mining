@@ -377,6 +377,9 @@ class Node:
     # The factions that a kill angers most, for a character who leaves the player
     # alone and whose death costs at least as much standing as it wins.
     standing_loss: tuple[str, ...] = ()
+    # The game's name of the faction whose standing decides whether the
+    # character attacks the player, including the generic one that fills in.
+    temper_faction: str | None = None
     # What the player does so that the character appears, and so that it can be hurt.
     arrival: str | None = None
     preparation: str | None = None

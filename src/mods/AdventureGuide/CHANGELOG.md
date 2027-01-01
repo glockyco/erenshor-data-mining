@@ -8,6 +8,7 @@
 - Fix the guide getting stuck in quests, such as Completing the Ritual.
 - Fix the level, rewards or name of many quests.
 - Fix bodies with a quest item not being marked.
+- Fix the arrow leading to peaceful characters, such as Thella Steepleton, when something else gives the item.
 - Fix the arrow leading to a 1,000,000 gold fossil for a small chance.
 - Fix the step you picked with [NAV] changing after an update.
 - Add the torch colors for Bellwain Isle.

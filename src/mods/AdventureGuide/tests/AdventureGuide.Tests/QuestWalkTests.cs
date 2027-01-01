@@ -187,6 +187,25 @@ public sealed class QuestWalkTests : IDisposable
     }
 
     [Fact]
+    public void No_quest_leads_to_a_needless_kill_from_any_zone()
+    {
+        int plans = 0;
+        var walk = new QuestWalk(Guide, Rewards);
+        var problems = new SortedSet<string>();
+        foreach (string scene in Guide.ZoneLookup.Keys)
+        foreach (var quest in Quests)
+        {
+            if (walk.PlanFrom(scene, quest) is not { Step.TargetType: "item" } plan)
+                continue;
+            plans++;
+            if (walk.NeedlessKill(plan) is { } problem)
+                problems.Add($"{quest.StableKey} {problem}");
+        }
+        AssertNone([.. problems]);
+        Assert.True(plans > 1000);
+    }
+
+    [Fact]
     public void A_walk_reports_a_quest_that_the_guide_cannot_finish()
     {
         var quest = new QuestEntry

@@ -1334,7 +1334,7 @@ public sealed class NavigationController
     {
         int hour = _state.Gates.Facts.Hour;
         _placesByDay = ItemSourcePolicy.IsFishingDay(hour);
-        _places.SelectHere(currentScene, hour);
+        _places.SelectHere(currentScene, hour, _routeCost);
     }
 
     /// <summary>

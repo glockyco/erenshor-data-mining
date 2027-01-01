@@ -13,6 +13,9 @@ internal sealed class GameSnapshot : IQuestGameState
     public Dictionary<string, int> Equipped { get; } = new(StringComparer.OrdinalIgnoreCase);
     public HashSet<string> OtherWorn { get; } = new(StringComparer.OrdinalIgnoreCase);
     public bool AccountClaimed { get; set; }
+
+    /// <summary>Standings that differ from a new character's, by faction.</summary>
+    public Dictionary<string, float> Standings { get; } = [];
     public string? ReturnZone { get; set; }
     public Vector3? ReturnLanding { get; set; }
     public int PlayerLevel { get; set; } = 1;
@@ -39,6 +42,14 @@ internal sealed class GameSnapshot : IQuestGameState
 
     public void CopyOtherWornItemsTo(HashSet<string> destination) =>
         destination.UnionWith(OtherWorn);
+
+    public bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings)
+    {
+        bool changed = false;
+        foreach (var (faction, value) in Standings)
+            changed |= standings[faction].Update(value);
+        return changed;
+    }
 
     public bool ReadAccountState(string key) =>
         key == EncounterStateKeys.ReliquaryClaimed

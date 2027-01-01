@@ -9,7 +9,7 @@ public sealed class SourceListTextTests
     {
         var data = GuideData.Parse(
             $$"""
-            {"_version":13,
+            {"_version":14,
              "_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "_zone_line_destination_contexts":{},
              "_sources":{}, "_place_sets":{}, "_item_uses":{}, "_quest_state_keys":{}, "quests":[{
