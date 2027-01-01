@@ -1,0 +1,364 @@
+using AdventureGuide.Config;
+using AdventureGuide.Data;
+using AdventureGuide.Navigation;
+using AdventureGuide.State;
+using AdventureGuide.UI;
+using UnityEngine;
+
+namespace AdventureGuide.Tests;
+
+/// <summary>
+/// One test for each known mistake of the mod, written as it should be. The
+/// walk of GuideWalkTests has to let these pass until they are corrected.
+/// </summary>
+[Collection("Game state")]
+public sealed class KnownMistakesTests
+{
+    private static readonly GuideData Guide = GuideData.Load(NullModLogger.Instance);
+
+    private static TestPlayer At(string scene, int level, params string[] tracked) =>
+        new("player", level, scene, [], [], [], [], [], false, tracked);
+
+    /// <summary>Two seconds, after which the tracker has looked at everything again.</summary>
+    private const int AWhile = 130;
+
+    private static void Play(
+        GuideData data,
+        TestPlayer player,
+        string[] pages,
+        Action<TestGame, TestGuide> test
+    )
+    {
+        using var game = new TestGame(data, player);
+        using var guide = new TestGuide(data, game, pages.Select(name => data.GetByDBName(name)!));
+        foreach (string name in player.Tracked)
+            guide.Tracker.Track(name);
+        guide.Connect();
+        game.Enter(player.Scene);
+        guide.Run(AWhile);
+        test(game, guide);
+    }
+
+    private static void ShowsTheSameAsANewGuide(TestGuide guide, string answer)
+    {
+        using var fresh = guide.Fresh();
+        string kept = guide.Answers()[answer];
+        string right = fresh.Answers()[answer];
+        Assert.True(kept == right, $"kept: {kept}\nright: {right}");
+    }
+
+    // The places of the arrow also rest on the level, which changes without
+    // changing the plan. The same goes for standings and routes.
+    [Fact]
+    public void After_a_level_up_the_arrow_leads_to_enemies_in_reach() =>
+        Play(Guide, At("Abyssal", 5), [], (_, guide) =>
+        {
+            guide.Follow("ANGLERRING");
+            guide.Run(AWhile);
+            GameData.PlayerStats!.Level = 34;
+            guide.Run(AWhile);
+
+            using var fresh = guide.Fresh();
+            string right = fresh.Nav.Target!.DisplayName;
+            KnownMistake.Shows("Autmis the Lost", () =>
+                Assert.Equal(right, guide.Nav.Target!.DisplayName)
+            );
+        });
+
+    [Fact]
+    public void A_locked_way_names_only_what_is_still_missing() =>
+        Play(Guide, At("BloomingSepulcher", 30), [], (game, guide) =>
+        {
+            game.Hunt("VitheosEnd");
+            guide.Run(AWhile);
+            game.Finish("PORTALTOVITHEOSREST");
+            guide.Run(AWhile);
+
+            string finished = Guide.GetByDBName("PORTALTOVITHEOSREST")!.DisplayName;
+            KnownMistake.Shows("Sub-string found", () =>
+                Assert.DoesNotContain(finished, guide.Nav.ZoneLineWaypoint!.DisplayName)
+            );
+        });
+
+    [Fact]
+    public void A_character_that_a_script_brings_gets_its_marker_at_once() =>
+        Play(Guide, At("Braxonian", 30, "SivakayanOre"), [], (game, guide) =>
+        {
+            game.Appear("character:candlekeeper");
+            guide.Run(AWhile);
+
+            KnownMistake.Shows("Not found: \"Candlekeeper\"", () =>
+                Assert.Contains("Candlekeeper", guide.Answers()["markers"])
+            );
+        });
+
+    // FernallaFightEvent and others stop a spawn point while their fight runs.
+    [Fact]
+    public void A_spawn_point_that_a_script_stops_shows_no_respawn() =>
+        Play(
+            Guide,
+            At("Ripper", 30, "RipperBadges") with
+            {
+                Active = ["RipperBadges"],
+            },
+            [],
+            (game, guide) =>
+            {
+                var soldier = NPCTable.LiveNPCs.First(npc => npc.NPCName == "Ripper Soldier");
+                var point = game.Points.First(point => point.SpawnedNPC == soldier);
+                game.Kill(soldier);
+                guide.Run(AWhile);
+                Assert.Contains("DeadSpawn", guide.Answers()["markers"]);
+                point.canSpawn = false;
+                guide.Run(AWhile);
+
+                KnownMistake.Shows("DeadSpawn", () => ShowsTheSameAsANewGuide(guide, "markers"));
+            }
+        );
+
+    [Fact]
+    public void A_corpse_of_a_placed_character_counts_as_dead() =>
+        Play(Guide, At("Azure", 10), [], (game, guide) =>
+        {
+            const string key = "character:isaac salaman:azure:124.92:26.25:350.89";
+            var spawn = Guide.CharacterSpawns[key][0];
+            var bridge = new SpawnPointBridge();
+            bridge.Rebuild();
+            SpawnPointBridge.SpawnState Now() =>
+                bridge.GetState(spawn.X, spawn.Y, spawn.Z, key, "Isaac Salaman").State;
+            Assert.Equal(SpawnPointBridge.SpawnState.Alive, Now());
+
+            var at = new Vector3(spawn.X, spawn.Y, spawn.Z);
+            game.Kill(
+                UnityEngine
+                    .Object.FindObjectsOfType<NPC>()
+                    .First(npc => npc.transform.position == at)
+            );
+
+            KnownMistake.Shows("Actual:   Alive", () =>
+                Assert.Equal(SpawnPointBridge.SpawnState.DirectlyPlacedDead, Now())
+            );
+        });
+
+    [Fact]
+    public void The_arrow_passes_over_a_character_that_is_switched_off() =>
+        Play(Guide, At("Ripper", 30), [], (_, guide) =>
+        {
+            guide.Follow("RipperBadges");
+            guide.Run(AWhile);
+            var nearest = NPCTable.LiveNPCs.First(npc =>
+                npc.transform.position == guide.Nav.Target!.Position
+            );
+            nearest.gameObject.activeInHierarchy = false;
+            guide.Run(AWhile);
+
+            KnownMistake.Shows("Assert.NotEqual() Failure", () =>
+                Assert.NotEqual(nearest.transform.position, guide.Nav.Target!.Position)
+            );
+        });
+
+    [Fact]
+    public void The_page_shows_the_way_that_is_nearest_now() =>
+        Play(Guide, At("Azure", 10), ["BreadedIslandFinMade"], (game, guide) =>
+        {
+            var spawn = Guide.CharacterSpawns["character:isaac salaman:azure:124.92:26.25:350.89"][
+                0
+            ];
+            game.StandAt(new Vector3(spawn.X, spawn.Y, spawn.Z));
+            guide.Run(AWhile);
+
+            KnownMistake.Shows("right: ", () =>
+                ShowsTheSameAsANewGuide(guide, "page of BreadedIslandFinMade")
+            );
+        });
+
+    // ResetTargetState also forgets the explanation that the same call had just found.
+    [Fact]
+    public void After_a_treasure_hunt_the_arrow_explains_the_step_again() =>
+        Play(Guide, At("Azure", 30), [], (game, guide) =>
+        {
+            guide.Follow("ShardsToStones1");
+            game.Hunt("Brake");
+            guide.Run(AWhile);
+            game.Hunt("");
+            guide.Run(AWhile);
+
+            KnownMistake.Shows("right: ", () => ShowsTheSameAsANewGuide(guide, "arrow"));
+        });
+
+    // The quest page is drawn before the tracker, so a click there comes between
+    // the guide's update and the tracker.
+    [Fact]
+    public void After_a_click_on_NAV_the_tracker_shows_the_distance_soon() =>
+        Play(Guide, At("Stowaway", 1, "Alice Hewer's Necklace"), [], (_, guide) =>
+        {
+            guide.Tick();
+            guide.Follow("Alice Hewer's Necklace");
+            guide.Draw();
+            guide.Run(60);
+
+            KnownMistake.Shows("| 0 m |", () =>
+                ShowsTheSameAsANewGuide(guide, "row of Alice Hewer's Necklace")
+            );
+        });
+
+    [Fact]
+    public void A_quest_that_the_game_adds_appears_in_the_list()
+    {
+        var data = TestData.Build(Quest("KNOWN"));
+        Play(data, At("Vault", 1), [], (_, _) =>
+        {
+            var state = new QuestStateTracker(data);
+            var list = new QuestList(
+                data,
+                state,
+                new FilterState { FilterMode = QuestFilterMode.All }
+            );
+            Assert.Single(list.Current());
+            GameData.QuestDB = new QuestDB
+            {
+                QuestDatabase = [new Quest { DBName = "NEW", QuestName = "New" }],
+            };
+            data.MergeUnknownQuests();
+            GameData.QuestDB = null;
+
+            KnownMistake.Shows("Item not found in collection", () =>
+                Assert.Contains("NEW", list.Current().Select(quest => quest.DBName))
+            );
+        });
+    }
+
+    // Nothing in today's data shows this. The start of a quest can rest on the
+    // planning table, keys or routes, and the needed loot isn't told about those.
+    [Fact]
+    public void Needed_loot_follows_a_start_that_opens_with_the_planning_table()
+    {
+        var quest = Quest("LOOT");
+        quest.Acquisition =
+        [
+            new AcquisitionSource
+            {
+                Method = "dialog",
+                SourceType = "character",
+                SourceStableKey = "character:giver",
+                SourceName = "Giver",
+                Condition = 0,
+            },
+        ];
+        quest.Steps =
+        [
+            new QuestStep
+            {
+                Order = 1,
+                Action = "talk",
+                TargetType = "character",
+                TargetKey = "character:giver",
+                TargetName = "Giver",
+                Description = "Talk to Giver.",
+            },
+            Collect(2, 1, Pickup(10)),
+        ];
+        var data = Vault(
+            quest,
+            new GateAtom
+            {
+                Kind = GateAtomKind.PlanningSlotItem,
+                Slot = "Rune1",
+                Ref = "item:rune",
+                Instruction = "Put the Rune into the first slot.",
+            }
+        );
+        Play(data, At("Vault", 1, "LOOT"), [], (game, guide) =>
+        {
+            Assert.Contains("Relic", guide.Answers()["needed loot"]);
+            game.Furnish("Rune1", "item:rune");
+            guide.Run(AWhile);
+
+            KnownMistake.Shows("Relic", () =>
+                Assert.DoesNotContain("Relic", guide.Answers()["needed loot"])
+            );
+        });
+    }
+
+    // No step of today's data wants more than one of an item that lies on the ground.
+    [Fact]
+    public void The_arrow_leaves_a_pickup_that_was_taken()
+    {
+        var quest = Quest("PICKUP");
+        quest.Steps = [Collect(1, 2, Pickup(10), Pickup(50))];
+        var data = Vault(quest);
+        Play(data, At("Vault", 1), [], (game, guide) =>
+        {
+            game.Chest.ActualDrops.Clear();
+            guide.Follow("PICKUP");
+            guide.Run(AWhile);
+            Assert.Equal(10f, guide.Nav.Target!.Position.x);
+            UnityEngine.Object.Destroy(
+                UnityEngine
+                    .Object.FindObjectsOfType<ItemBag>()
+                    .First(bag => bag.transform.position.x == 10f)
+            );
+            game.Loot("item:relic");
+            guide.Run(AWhile);
+
+            KnownMistake.Shows("Expected: 50", () =>
+                Assert.Equal(50f, guide.Nav.Target!.Position.x)
+            );
+        });
+    }
+
+    private static QuestEntry Quest(string name) =>
+        new()
+        {
+            StableKey = "quest:" + name,
+            DBName = name,
+            DisplayName = name,
+            Steps = [],
+        };
+
+    private static QuestStep Collect(int order, int quantity, params ItemSource[] sources) =>
+        new()
+        {
+            Order = order,
+            Action = "collect",
+            TargetType = "item",
+            TargetKey = "item:relic",
+            TargetName = "Relic",
+            Quantity = quantity,
+            Description = "Collect Relic.",
+            Sources = [.. sources],
+        };
+
+    private static ItemSource Pickup(int x) =>
+        new()
+        {
+            Type = "pickup",
+            SourceKey = $"itembag:Vault:{x}:0:0",
+            Scene = "Vault",
+        };
+
+    /// <summary>A guide with one zone, whose chest holds the quest's item.</summary>
+    private static GuideData Vault(QuestEntry quest, params GateAtom[] condition) =>
+        GuideData.FromWrapper(
+            new GuideWrapper
+            {
+                Version = GuideData.SchemaVersion,
+                Encounters = TestData.EmptyEncounters(),
+                Quests = [quest],
+                Conditions =
+                [
+                    [
+                        [.. condition],
+                    ],
+                ],
+                GateItems = condition.ToDictionary(
+                    atom => atom.Ref,
+                    _ => new GateItem { Name = "Rune" }
+                ),
+                ZoneLookup = new()
+                {
+                    ["Vault"] = new ZoneInfo { StableKey = "zone:vault", DisplayName = "Vault" },
+                },
+            }
+        );
+}
