@@ -81,7 +81,7 @@ internal static class StepLocator
         places.Collect(sources, state.Gates.IsSpawnAvailable);
         if (places.Count == 0)
             places.CollectZones(sources);
-        places.SelectHere(here, hour);
+        places.SelectHere(here, hour, state.RouteCost);
         if (places.Here.Count == 0)
             return places.Elsewhere(state.RouteCost, hour) is { } elsewhere
                 ? StepDistance.Elsewhere(elsewhere.Scene)

@@ -173,7 +173,7 @@ def test_canonical_families_keep_actual_location_and_normalize_facts_once(tmp_pa
     assert not {"acquisition_key", "location_key", "scene", "x", "y", "z", "children"}.intersection(
         payload["_sources"]["actual"]
     )
-    assert payload["_version"] == 13
+    assert payload["_version"] == 14
     assert "_source_facts" not in payload
     assert payload["_item_uses"]["required"]["material_slot"] == 3
 

@@ -32,6 +32,9 @@ internal interface IQuestGameState
     /// <summary>Items in the aura, charm and cosmetic slots, which those checks leave out.</summary>
     void CopyOtherWornItemsTo(HashSet<string> destination);
 
+    /// <summary>Returns whether a faction began or ceased to attack the player.</summary>
+    bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings);
+
     bool ReadAccountState(string key);
 
     string? ReadCharacterZoneState(string key);
@@ -65,6 +68,16 @@ internal sealed class LiveQuestGameState : IQuestGameState
 
     public (int Active, int Completed) QuestListLengths =>
         (GameData.HasQuest?.Count ?? 0, GameData.CompletedQuests?.Count ?? 0);
+
+    public bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings)
+    {
+        bool changed = false;
+        var factions = GlobalFactionManager.AllFactions;
+        for (int i = 0; i < factions.Count; i++)
+            if (standings.TryGetValue(factions[i].REFNAME, out var standing))
+                changed |= standing.Update(factions[i].Value);
+        return changed;
+    }
 
     public bool ReadAccountState(string key) =>
         key switch

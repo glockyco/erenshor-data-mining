@@ -300,6 +300,10 @@ public sealed partial class GuideData
         foreach (var source in Sources.Values)
         {
             source.AvailabilityGates = CompileSourceConditions(source.Conditions);
+            if (source.FactionKey != null)
+                source.Standing = Standings.TryGetValue(source.FactionKey, out var standing)
+                    ? standing
+                    : throw new InvalidDataException($"Unknown faction: {source.FactionKey}");
             source.Locations =
                 source.PlaceSetKey == null
                     ? Array.Empty<SourceLocation>()

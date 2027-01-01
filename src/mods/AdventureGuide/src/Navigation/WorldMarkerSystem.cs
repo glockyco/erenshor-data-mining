@@ -494,6 +494,7 @@ public sealed class WorldMarkerSystem
             ItemSourcePolicy.IsRandomSource(source)
             || ItemSourcePolicy.IsGamble(source)
             || !ItemSourcePolicy.NeedsUsedItem(source, _state.CountItemDelegate, siblings)
+            || ItemSourcePolicy.IsNeedlessKill(source, siblings, _state.Gates)
         )
             return;
 

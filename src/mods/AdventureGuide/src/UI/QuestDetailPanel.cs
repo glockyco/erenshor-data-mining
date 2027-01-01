@@ -719,7 +719,9 @@ public sealed class QuestDetailPanel
             reward != null ? $"Reward of {reward.DisplayName}" : SourceListText.Name(source);
         if (SourceListText.Side(source) is string side)
             line += $" ({side})";
-        return SourceListText.Place(source) is string place ? $"{line}, {place}" : line;
+        if (SourceListText.Place(source) is string place)
+            line += $", {place}";
+        return source.IsPeaceful ? line + ", not hostile" : line;
     }
 
     private void DrawWayButton(

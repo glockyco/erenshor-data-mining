@@ -53,6 +53,10 @@ public sealed partial class GuideData
     public IReadOnlyList<List<List<GateAtom>>> Conditions { get; private set; } =
         Array.Empty<List<List<GateAtom>>>();
 
+    /// <summary>The player's standing with each faction, by the game's name for it.</summary>
+    public IReadOnlyDictionary<string, FactionStanding> Standings { get; private set; } =
+        new Dictionary<string, FactionStanding>();
+
     public IReadOnlyDictionary<string, GateItem> GateItems { get; private set; } =
         new Dictionary<string, GateItem>();
 
@@ -143,6 +147,11 @@ public sealed partial class GuideData
         data.ChainGroups = wrapper.ChainGroups ?? new List<ChainGroupEntry>();
         data.Conditions = wrapper.Conditions ?? new List<List<List<GateAtom>>>();
         data.GateItems = wrapper.GateItems ?? new Dictionary<string, GateItem>();
+        var standings = new Dictionary<string, FactionStanding>(StringComparer.Ordinal);
+        if (wrapper.Standings != null)
+            foreach (var (faction, value) in wrapper.Standings)
+                standings[faction] = new FactionStanding(value);
+        data.Standings = standings;
         var furnitureSetNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         if (wrapper.FurnitureSets != null)
         {
@@ -183,7 +192,7 @@ public sealed partial class GuideData
         !_byDBName.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
-    internal const int SchemaVersion = 13;
+    internal const int SchemaVersion = 14;
 
     internal static void ValidateWrapper(GuideWrapper wrapper)
     {
@@ -593,6 +602,9 @@ internal sealed partial class GuideWrapper
 
     [JsonProperty("_encounter_tiers")]
     public Dictionary<string, string>? EncounterTiers { get; set; }
+
+    [JsonProperty("_standings")]
+    public Dictionary<string, float>? Standings { get; set; }
 
     [JsonProperty("_zone_lines")]
     public List<ZoneLineEntry>? ZoneLines { get; set; }

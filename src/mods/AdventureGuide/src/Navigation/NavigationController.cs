@@ -86,7 +86,6 @@ public sealed class NavigationController
     public string? SelectedSourceSummary { get; private set; }
     public string? SelectedSourceLocation { get; private set; }
     public string? SelectedSourceOdds { get; private set; }
-    public string? SelectedSourceDetail { get; private set; }
     public string? SelectedSourceTiming =>
         SelectedItemSource == null
             ? null
@@ -108,7 +107,6 @@ public sealed class NavigationController
         SelectedSourceLocation = source == null ? null : UI.SourceListText.Location(source);
         SelectedSourceOdds =
             source?.Type == "fishing" ? UI.SourceListText.OptionOdds(source) : null;
-        SelectedSourceDetail = source == null ? null : UI.SourceListText.Detail(source);
     }
 
     public string CurrentScene => _state.CurrentZone;
@@ -1334,7 +1332,7 @@ public sealed class NavigationController
     {
         int hour = _state.Gates.Facts.Hour;
         _placesByDay = ItemSourcePolicy.IsFishingDay(hour);
-        _places.SelectHere(currentScene, hour);
+        _places.SelectHere(currentScene, hour, _routeCost);
     }
 
     /// <summary>

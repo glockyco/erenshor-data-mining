@@ -207,6 +207,8 @@ internal sealed class QuestWalk
         if (sources == null)
             return "no sources";
         var chosen = Choose(_places, sources, plan, out var place);
+        if (NeedlessKill(sources, chosen) is { } kill)
+            return kill;
         if (_gambles.Contains(step.TargetKey ?? ""))
             return $"buys {step.TargetName} for luck";
         if (
@@ -237,6 +239,42 @@ internal sealed class QuestWalk
         Give(step.TargetKey, needed - before);
         return null;
     }
+
+    /// <summary>The friendly character that the plan leads to although the item has another way.</summary>
+    public string? NeedlessKill(RequirementResolution plan)
+    {
+        if (
+            !plan.CanNavigate
+            || plan.Step.TargetType != "item"
+            || ItemSourcePolicy.SourcesFor(plan.Quest, plan.Step) is not { } sources
+        )
+            return null;
+        return NeedlessKill(sources, Choose(_places, sources, plan, out _));
+    }
+
+    private string? NeedlessKill(List<ItemSource> sources, List<ItemSource> chosen)
+    {
+        if (chosen.Find(IsFriendlyKill) is not { } victim)
+            return null;
+        var other = sources.Find(source =>
+            !IsFriendlyKill(source)
+            && !ItemSourcePolicy.IsGamble(source)
+            && State.Gates.CanBecomeAvailable(source.Condition)
+            && (
+                source.QuestKey == null
+                || _data.GetByStableKey(source.QuestKey)
+                    is { HasSteps: true, CannotComplete: false } quest
+                    && !State.IsFinished(quest)
+            )
+        );
+        return other == null
+            ? null
+            : $"leads to killing {victim.Name} instead of {other.Type} {other.Name}";
+    }
+
+    /// <summary>The facts themselves, so that a mistake in the mod's own rule shows.</summary>
+    private static bool IsFriendlyKill(ItemSource source) =>
+        source.IsPeaceful || source.StandingLoss is { Count: > 0 };
 
     private static bool IsPoorWay(ItemSource source) =>
         (source.ChanceMax ?? source.Chance ?? source.DayChance ?? source.NightChance) is < 25;
@@ -289,7 +327,7 @@ internal sealed class QuestWalk
         if (places.Count == 0)
             places.CollectZones(sources);
         int hour = State.Gates.Facts.Hour;
-        places.SelectHere(State.CurrentZone, hour);
+        places.SelectHere(State.CurrentZone, hour, State.RouteCost);
         elsewhere = places.Here.Count > 0 ? null : places.Elsewhere(State.RouteCost, hour);
         return elsewhere != null
             ? [elsewhere.Source]

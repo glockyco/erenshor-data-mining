@@ -50,8 +50,8 @@ internal static class ItemSourcePolicy
             : false;
 
     /// <summary>
-    /// Order of two ways to an item. Characters who don't attack the player
-    /// come last, because killing them costs standing. The others follow the
+    /// Order of two ways to an item. Characters who leave the player alone or
+    /// whose death costs standing come last. The others follow the
     /// progression build's rank, and a way without a rank follows them.
     /// </summary>
     public static int CompareWays(ItemSource left, ItemSource right)
@@ -62,6 +62,29 @@ internal static class ItemSourcePolicy
             return (left.Rank == null).CompareTo(right.Rank == null);
         int tier = left.Rank.Tier.CompareTo(right.Rank.Tier);
         return tier != 0 ? tier : left.Rank.Depth.CompareTo(right.Rank.Depth);
+    }
+
+    /// <summary>
+    /// Whether the source is a friendly character although the item has another
+    /// way with a place, even one that still needs something.
+    /// </summary>
+    internal static bool IsNeedlessKill(
+        ItemSource source,
+        List<ItemSource> ways,
+        GateConditions gates
+    )
+    {
+        if (!source.Friendly)
+            return false;
+        foreach (var way in ways)
+            if (
+                !way.Friendly
+                && !IsRandomSource(way)
+                && !IsGamble(way)
+                && gates.CanBecomeAvailable(way.Condition)
+            )
+                return true;
+        return false;
     }
 
     /// <summary>

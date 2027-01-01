@@ -51,6 +51,8 @@ internal static class NavigationDisplay
             );
         if (isElsewhere && nav.Target != null && guidance.Zone != null)
             Controls.Text(guidance.Zone, Theme.TextSecondary);
+        if (guidance.IsPeaceful)
+            Controls.Text(SourceListText.NotHostile, Theme.TextSecondary);
         if (guidance.NeededFirst != null)
             Controls.Text(guidance.NeededFirst, Theme.Warning);
         DrawConditions(nav, message);
@@ -76,6 +78,8 @@ internal static class NavigationDisplay
             Controls.Text(action, Theme.TextPrimary);
         if (guidance.Place != null)
             Controls.Text(guidance.Place, Theme.TextSecondary);
+        if (guidance.IsPeaceful)
+            Controls.Text(SourceListText.NotHostile, Theme.TextSecondary);
         DrawConditions(nav, nav.Requirements?.Message);
         DrawEncounterChoices(nav, currentScene);
         return clicked;
@@ -107,6 +111,9 @@ internal static class NavigationDisplay
         public ItemSource? Source;
         public RequirementResolution? Requirements;
         public string? Origin;
+
+        /// <summary>Changes with the player's standing, while the source stays the same.</summary>
+        public bool IsPeaceful;
         public string? Action;
         public string? NeededFirst;
         public QuestEntry? NeededQuest;
@@ -138,10 +145,12 @@ internal static class NavigationDisplay
         var requirements = nav.Requirements;
         var source = nav.SelectedItemSource;
         string? origin = nav.OriginQuest?.DBName;
+        bool isPeaceful = source is { IsPeaceful: true };
         if (
             ReferenceEquals(_guidance.Source, source)
             && ReferenceEquals(_guidance.Requirements, requirements)
             && _guidance.Origin == origin
+            && _guidance.IsPeaceful == isPeaceful
         )
             return _guidance;
 
@@ -150,6 +159,7 @@ internal static class NavigationDisplay
             Source = source,
             Requirements = requirements,
             Origin = origin,
+            IsPeaceful = isPeaceful,
         };
         _guidance = guidance;
         if (requirements == null)

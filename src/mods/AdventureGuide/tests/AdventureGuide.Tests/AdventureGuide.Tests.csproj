@@ -56,6 +56,7 @@
         <Compile Include="../../src/Data/GuideData.cs" Link="Data/GuideData.cs" />
         <Compile Include="../../src/Data/GuideJsonReader.cs" Link="Data/GuideJsonReader.cs" />
         <Compile Include="../../src/Data/QuestEntry.cs" Link="Data/QuestEntry.cs" />
+        <Compile Include="../../src/Data/FactionStanding.cs" Link="Data/FactionStanding.cs" />
         <Compile Include="../../src/Data/CharacterStableKey.cs" Link="Data/CharacterStableKey.cs" />
         <Compile Include="../../src/Data/FurnishingPolicy.cs" Link="Data/FurnishingPolicy.cs" />
         <Compile Include="../../src/Data/GateAtom.cs" Link="Data/GateAtom.cs" />

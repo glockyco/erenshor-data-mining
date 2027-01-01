@@ -696,7 +696,10 @@ public sealed class TrackerWindow
                 Controls.TooltipText(location, Theme.TextSecondary);
             if (_nav.SelectedSourceOdds is string odds)
                 Controls.TooltipText(odds, Theme.TextSecondary);
-            if (_nav.SelectedSourceDetail is string detail)
+            if (
+                _nav.SelectedItemSource is { } source
+                && SourceListText.Detail(source) is string detail
+            )
                 Controls.TooltipText(detail, Theme.TextSecondary);
         }
         Controls.TooltipText(

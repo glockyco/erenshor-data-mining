@@ -196,17 +196,17 @@ internal sealed class SourcePlaces
     }
 
     /// <summary>
-    /// Pick the places in this scene that compete. Fishing works anywhere
+    /// Pick the places in this scene that compete. A friendly character
+    /// competes only when no other place is left anywhere. Fishing works anywhere
     /// along the water, so it needs no walk and beats every other source. When
     /// its fish bites only later in the day, it still beats sources of a higher
     /// level, because waiting is safer than a fight.
     /// </summary>
-    public void SelectHere(string scene, int hour)
+    public void SelectHere(string scene, int hour, Func<string, int> routeCost)
     {
         _here.Clear();
         SourcePlace? water = null;
         bool waits = false;
-        bool friendlyOnly = true;
         foreach (var place in _all)
         {
             if (!string.Equals(place.Scene, scene, StringComparison.OrdinalIgnoreCase))
@@ -221,11 +221,15 @@ internal sealed class SourcePlaces
                 }
                 continue;
             }
-            friendlyOnly &= place.Source.Friendly;
             _here.Add(place);
         }
-        if (!friendlyOnly)
-            _here.RemoveAll(IsFriendly);
+        if (_here.Exists(IsFriendly))
+            foreach (var place in _all)
+                if (!place.Source.Friendly && routeCost(place.Scene) < int.MaxValue)
+                {
+                    _here.RemoveAll(IsFriendly);
+                    break;
+                }
         if (water == null)
             return;
         if (
@@ -279,14 +283,13 @@ internal sealed class SourcePlaces
         return best;
     }
 
-    /// <summary>Open before locked before unreachable, and friendly characters after all others.</summary>
+    /// <summary>Open before locked, then friendly characters, and unreachable places last.</summary>
     private static int Access(SourcePlace place, Func<string, int> routeCost)
     {
         int cost = routeCost(place.Scene);
-        int access =
-            cost < ZoneGraph.LockedCost ? 0
-            : cost < int.MaxValue ? 1
-            : 2;
-        return place.Source.Friendly ? access + 3 : access;
+        if (cost == int.MaxValue)
+            return 4;
+        int access = cost < ZoneGraph.LockedCost ? 0 : 1;
+        return place.Source.Friendly ? access + 2 : access;
     }
 }

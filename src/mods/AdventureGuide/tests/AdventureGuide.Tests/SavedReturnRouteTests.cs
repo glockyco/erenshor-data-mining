@@ -31,6 +31,9 @@ public sealed class SavedReturnRouteTests
                 ? ReturnLanding
                 : throw new ArgumentException(key);
 
+        public bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings) =>
+            false;
+
         public int ItemCount(string itemStableKey) => 0;
 
         public bool IsWorn(string itemStableKey) => false;

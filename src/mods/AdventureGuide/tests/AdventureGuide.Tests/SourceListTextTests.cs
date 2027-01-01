@@ -9,7 +9,7 @@ public sealed class SourceListTextTests
     {
         var data = GuideData.Parse(
             $$"""
-            {"_version":13,
+            {"_version":14,
              "_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "_zone_line_destination_contexts":{},
              "_sources":{}, "_place_sets":{}, "_item_uses":{}, "_quest_state_keys":{}, "quests":[{
@@ -82,6 +82,18 @@ public sealed class SourceListTextTests
                     Type = "drop",
                     Zone = "Island Tomb",
                     Level = 6,
+                }
+            )
+        );
+        Assert.Equal(
+            "Port Azure, level 10",
+            SourceListText.Place(
+                new ItemSource
+                {
+                    Type = "drop",
+                    Zone = "Port Azure",
+                    Level = 10,
+                    Standing = new FactionStanding(100),
                 }
             )
         );

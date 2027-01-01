@@ -67,7 +67,7 @@ def build_mod_guide(
     zone_lines = _ordered_zone_lines(nodes)
     line_index = {line.key: index for index, line in enumerate(zone_lines)}
     result: dict[str, Any] = {
-        "_version": 13,
+        "_version": 14,
         "_zone_lookup": _zone_lookup(nodes),
         "_conditions": [_condition_payload(graph, condition) for condition in compiled.conditions],
         "_gate_items": _gate_items(graph, nodes, compiled, compiled_nodes, reward_by_item),
@@ -79,6 +79,8 @@ def build_mod_guide(
             for node in sorted(nodes.values(), key=lambda node: node.key)
             if node.type == NodeType.CHARACTER and node.encounter_tier in ("boss", "elite")
         },
+        # The game's standings replace these as soon as a character is loaded.
+        "_standings": compiled.standings,
         "_furniture_sets": {
             key: {"display_name": nodes[key].display_name}
             for key in sorted({node.furniture_item_key for node in nodes.values() if node.furniture_item_key})
@@ -1510,8 +1512,10 @@ def _canonical_item_sources(
             if fact.kind == "character_drop" and (lowest := min((level or 0 for level in brackets), default=0)) > 1:
                 # A treasure chest of level 1 lies there only for players from the map's level on.
                 value["level"] = max(int(lowest), value.get("level", 0))
-            if fact.kind == "character_drop" and source.standing_loss:
-                value["standing_loss"] = list(source.standing_loss)
+            if fact.kind == "character_drop":
+                _put_if(value, "faction", source.temper_faction)
+                if source.standing_loss:
+                    value["standing_loss"] = list(source.standing_loss)
         if metadata is not None:
             _put_if(value, "keyword", metadata.keyword)
             _put_if(value, "instruction", metadata.note)

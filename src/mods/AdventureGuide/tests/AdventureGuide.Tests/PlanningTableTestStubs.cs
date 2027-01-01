@@ -106,3 +106,14 @@ public sealed class Stats
     public int Level = 1;
     public Class? CharacterClass;
 }
+
+public sealed class NPCFaction
+{
+    public string REFNAME = "";
+    public float Value;
+}
+
+public static class GlobalFactionManager
+{
+    public static List<NPCFaction> AllFactions = [];
+}

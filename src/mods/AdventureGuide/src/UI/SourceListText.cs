@@ -96,7 +96,10 @@ internal static class SourceListText
             ? chance.ToString("0", CultureInfo.InvariantCulture) + "%"
         : OptionOdds(source);
 
-    /// <summary>The zone, and how strong the enemy or how high the area is.</summary>
+    /// <summary>
+    /// The zone, and how strong the enemy or how high the area is. A character
+    /// that leaves the player alone is no enemy.
+    /// </summary>
     public static string? Place(ItemSource source)
     {
         string? zone = source.Zone ?? source.Scene;
@@ -105,7 +108,7 @@ internal static class SourceListText
         if (ItemSourcePolicy.IsRandomSource(source) || source.Level is not int level)
             return zone;
         string? text =
-            source.Type == "drop" ? $"enemy level {level}"
+            source.Type == "drop" ? (source.IsPeaceful ? $"level {level}" : $"enemy level {level}")
             : source.Type is "fishing" or "mining" ? $"area level {level}"
             : null;
         return text == null ? zone
@@ -145,12 +148,16 @@ internal static class SourceListText
             : text + " " + remarks;
     }
 
+    public const string NotHostile = "Not hostile.";
+
     /// <summary>What a kill costs and how rarely the enemy appears.</summary>
     public static string? Remarks(ItemSource source)
     {
         string? text = null;
+        if (source.IsPeaceful)
+            Add(NotHostile);
         if (source.StandingLoss is { Count: > 0 } factions)
-            Add($"Not hostile. Killing them lowers your standing with {Join(factions)}.");
+            Add($"Killing them lowers your standing with {Join(factions)}.");
         if (source.CanonicalSpawn?.SpawnChance is { } chance)
             Add($"Appears here {Percent(chance)} of the time.");
         return text;

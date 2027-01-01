@@ -42,7 +42,7 @@ public sealed class SourcePlacesTests
             Name = key,
             SourceKey = key,
             Level = level,
-            StandingLoss = friendly ? ["The Azure Guard"] : null,
+            Standing = new FactionStanding(friendly ? 100 : -200),
         };
 
     private static ItemSource Fish(string scene, int level, string? time) =>
@@ -70,7 +70,7 @@ public sealed class SourcePlacesTests
     private void Select(string scene, int hour, params ItemSource[] sources)
     {
         _places.Collect([.. sources], _ => true);
-        _places.SelectHere(scene, hour);
+        _places.SelectHere(scene, hour, Cost);
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public sealed class SourcePlacesTests
             places.Collect(item.Sources, _ => true);
             foreach (var scene in guide.ZoneLookup.Keys)
             {
-                places.SelectHere(scene, Noon);
+                places.SelectHere(scene, Noon, _ => 0);
                 foreach (var place in places.Here)
                     if (place.Source.Type is "drop" or "vendor")
                     {
@@ -194,6 +194,14 @@ public sealed class SourcePlacesTests
         Assert.Same(wolf, Assert.Single(_places.Here).Source);
         Select("Elsewhere", Noon, friendly, wolf);
         Assert.Same(wolf, _places.Elsewhere(Cost, Noon)!.Source);
+        // Near or far, the other way leads.
+        var far = Drop("character:bear", 9);
+        Select("Here", Noon, friendly, far);
+        Assert.Empty(_places.Here);
+        Assert.Same(far, _places.Elsewhere(Cost, Noon)!.Source);
+        // A place that nothing leads to is no way.
+        _places.SelectHere("Here", Noon, scene => scene == "Here" ? 0 : int.MaxValue);
+        Assert.Same(friendly, Assert.Single(_places.Here).Source);
         Select("Here", Noon, friendly);
         Assert.Same(friendly, Assert.Single(_places.Here).Source);
     }

@@ -53,6 +53,7 @@ class EntityGraph:
         "source_places",
         "source_ranks",
         "source_uses",
+        "standings",
         "zone_line_destination_contexts",
     )
 
@@ -73,6 +74,8 @@ class EntityGraph:
         # The lowest progression rank (tier, depth) of each acquisition's ways to its item.
         self.source_ranks: dict[str, tuple[int, int]] = {}
         self.source_uses: dict[str, list[PublicUse]] = {}
+        # The standing a new character starts with in each faction, by the game's name.
+        self.standings: dict[str, float] = {}
         self.quest_uses: dict[tuple[str, str], list[PublicUse]] = {}
         self.encounters: dict[str, list[dict[str, object]]] = {
             family: []

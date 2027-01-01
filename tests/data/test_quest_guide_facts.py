@@ -388,6 +388,23 @@ def test_characters_whose_death_costs_standing_say_with_whom(guide: dict[str, An
     assert 20 < marked < len(losses) / 4
 
 
+def test_enemies_name_the_faction_that_decides_whether_they_attack(guide: dict[str, Any]) -> None:
+    drops = {source["source_key"]: source for source in guide["_sources"].values() if source["type"] == "drop"}
+
+    def peaceful(key: str) -> bool:
+        return "faction" in drops[key] and guide["_standings"][drops[key]["faction"]] > 0
+
+    # A kill that costs no standing doesn't make a townsperson an enemy.
+    for key in ("thella steepleton:azure:242.54:27.97:315.61", "arbant sparrow", "lexant crowsilk", "malthor sageleaf"):
+        assert peaceful(f"character:{key}"), key
+    # A good faction calms a character that is hostile by nature, and a bad one sets a human on the player.
+    assert peaceful("character:crypt keeper")
+    for name in ("spark beetle hatchling", "wolf grey", "warder of flame"):
+        assert not peaceful(f"character:{name}"), name
+    # Nobody who costs standing starts out as an enemy.
+    assert all(peaceful(key) for key, source in drops.items() if source.get("standing_loss"))
+
+
 def _dead_spawn_points(scene: Path) -> set[str]:
     """Read the spawn points that nothing ever switches on from the scene file itself."""
     text = scene.read_text(encoding="utf-8", errors="replace")
