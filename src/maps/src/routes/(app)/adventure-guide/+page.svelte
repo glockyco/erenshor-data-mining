@@ -137,7 +137,7 @@
                 When you accept a quest, it appears in the tracker with what you have to do next.
                 Click <strong class="text-white">NAV</strong> beside it, and an arrow leads you there,
                 also into other zones. If you have to get a key or finish another quest first, the arrow
-                shows you the way for that.
+                leads you to that first.
             </p>
             <p>
                 Press P if you also want to see a line on the ground. Point at a quest in the

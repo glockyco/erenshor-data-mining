@@ -6,7 +6,7 @@ Adventure Guide tells you what to do next in your quests and leads you there.
 
 ## Follow your quests
 
-When you accept a quest, it appears in the tracker with what you have to do next. Click NAV beside it, and an arrow leads you there, also into other zones. If you have to get a key or finish another quest first, the arrow shows you the way for that.
+When you accept a quest, it appears in the tracker with what you have to do next. Click NAV beside it, and an arrow leads you there, also into other zones. If you have to get a key or finish another quest first, the arrow leads you to that first.
 
 Press P if you also want to see a line on the ground. Point at a quest in the tracker to read more about it.
 
