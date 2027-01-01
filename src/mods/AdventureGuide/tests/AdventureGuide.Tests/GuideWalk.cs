@@ -577,8 +577,8 @@ internal sealed class GuideWalk : IDisposable
             return;
         if (way == null)
             Guide.Nav.NavigateTo(step, quest, Game.Scene);
-        else if (!Guide.Nav.NavigateToSource(way, step, quest, Game.Scene))
-            return;
+        else
+            Guide.Nav.NavigateToSource(way, step, quest, Game.Scene);
         _click = new Click(quest, step.Order, way, IsPinned: false);
         _huntLeads = false;
     }

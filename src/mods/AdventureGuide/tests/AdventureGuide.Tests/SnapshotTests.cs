@@ -96,14 +96,15 @@ public sealed class SnapshotTests
         Assert.Null(walk.Guide.Nav.OriginQuest);
         Assert.Equal(1, completed);
 
-        // The game ignores another hand-in of any other quest.
+        // Any other quest ends once, whether a script or the player finishes it.
         var other = Guide.All.First(quest => quest is { Flags: not { Repeatable: true } });
         walk.Guide.Tracker.Track(other.DBName);
         walk.Game.FinishByScript(other.DBName);
         walk.Guide.Frame();
+        Assert.Equal(2, completed);
         walk.Game.Finish(other.DBName);
         walk.Guide.Frame();
-        Assert.Equal(1, completed);
+        Assert.Equal(2, completed);
     }
 
     [Fact]

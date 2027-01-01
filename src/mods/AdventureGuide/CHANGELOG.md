@@ -10,7 +10,7 @@
 - Fix the last quests in the tracker showing an old way while you loot.
 - Fix the quest page showing an old way after you walk somewhere else.
 - Fix markers staying on characters that have died or left.
-- Fix missing markers on bosses and chests that appear after offerings or fights.
+- Fix missing markers on bosses and chests that appear in fights or events.
 - Fix respawn times at places where nothing can respawn for now.
 - Fix the tracker not saying what to do after you dig up a treasure.
 
