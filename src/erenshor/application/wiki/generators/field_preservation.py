@@ -115,8 +115,10 @@ ROOT_COMPANIONS: Mapping[str, frozenset[str]] = MappingProxyType(
 
 
 # Article layouts that read their facts from the data modules. Generation has
-# nothing to write on a page that uses one.
-DATA_LAYOUT_TEMPLATES = frozenset({"Character profile", "Item profile", "Zone overview"})
+# nothing to write on a page that uses one. Every zone page ends with Zone
+# directory. Mysterious Portal and Reliquary Hall write their own opening
+# instead of using Zone overview.
+DATA_LAYOUT_TEMPLATES = frozenset({"Character profile", "Item profile", "Zone directory"})
 
 
 def uses_data_layout(wikitext: str) -> bool:

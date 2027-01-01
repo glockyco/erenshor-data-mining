@@ -18,7 +18,7 @@ Keep standalone generated-article, repository-page, and interface-gadget command
 - Declare each dataset in `wiki_lua/schema.py` and read it through `Module:Erenshor/GameData`, never with `mw.loadData`. A dataset's title carries its format version. Wording belongs to the module that renders it.
 - The legacy templates `Item`, `Character`, `Ability`, `Stance`, `Quest`, `Zone`, and `MapLink` render only their parameters. They call no module. Do not add a Lua branch or a `lua=1` switch. `stablekey` is an identity, never a switch.
 - An infobox that reads game data gets a template of its own, such as `Character profile`. Do not change the legacy templates for it.
-- Generation skips a page whose live text uses `Character profile`, `Item profile` or `Zone overview`, and names it in a warning. Those layouts read the data modules.
+- Generation skips a page whose live text uses `Character profile`, `Item profile` or `Zone directory`, and names it in a warning. Those layouts read the data modules.
 - Generated data lives only on the bot-owned `Module:Erenshor/Data/*` pages. A list that spans entities, such as a vendor's stock, is a view: a generated data module keyed by the page's entity, a repository module, and a template. The wiki stores no Cargo data, so no page under `wiki/` declares, stores, or queries it.
 - A fact the export misses goes into code facts or the export. A correction of how the export is read goes into `mapping.json` with a reason. An editor's fact goes into the pipeline after a report on the talk page of `Erenshor Wiki:Game Data`. Article parameters only present fields that people own.
 - Do not change the structure of a live data module in place. Publish the new structure under a new title, move the readers, then remove the old page.
