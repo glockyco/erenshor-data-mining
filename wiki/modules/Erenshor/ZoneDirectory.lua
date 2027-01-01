@@ -184,7 +184,11 @@ function p.facts(frame)
 			if count > 0 then
 				table.insert(parts, count .. (count == 1 and " boss" or " bosses"))
 			end
-			return table.concat(parts, " · ")
+			local category = ""
+			if s.zoneType == "Dungeon" and mw.title.getCurrentTitle().namespace == 0 then
+				category = "[[Category:Dungeons]]"
+			end
+			return table.concat(parts, " · ") .. category
 		end
 	end
 	error("Unknown scene " .. key)
