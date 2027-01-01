@@ -40,7 +40,7 @@ Copy `config.local.toml.example` to `.erenshor/config.local.toml` and fill in th
 
 The dev shell must never build a toolchain from source. If entering it starts a compiler, stop it and run `nix build --dry-run 'path:.#devShells.aarch64-darwin.default'`. The plan must not contain `swift`, `dotnet-vmr`, or `dotnet-stage0`.
 
-In a Git worktree, run the bootstrap again. A worktree that builds needs its own databases, images, and backups. Never symlink them to another checkout, because a build overwrites them. Copy them with `/bin/cp -c` (or `-cR`) and point the `images_output` and `backups` overrides in `.erenshor/config.local.toml` at the copies. To export, the worktree also needs its own copy of the Unity project, with its `Assets/Editor` link pointed at the worktree's `src/Assets/Editor`.
+In a Git worktree, run the bootstrap again. Never link its `node_modules` to another checkout. A worktree that builds needs its own databases, images, and backups. Never symlink them to another checkout, because a build overwrites them. Copy them with `/bin/cp -c` (or `-cR`) and point the `images_output` and `backups` overrides in `.erenshor/config.local.toml` at the copies. To export, the worktree also needs its own copy of the Unity project, with its `Assets/Editor` link pointed at the worktree's `src/Assets/Editor`.
 
 ## Working on it
 
