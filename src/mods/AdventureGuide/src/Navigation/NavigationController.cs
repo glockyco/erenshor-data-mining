@@ -420,8 +420,9 @@ public sealed class NavigationController
                     Clear();
                 return;
             case TreasureHuntEndAction.ResolveSelection:
-                if (!ResolveOrigin(scene))
-                    ResetTargetState();
+                // First, because resolving can end with an explanation instead of a target.
+                ResetTargetState();
+                ResolveOrigin(scene);
                 return;
             case TreasureHuntEndAction.Clear:
                 Clear();

@@ -167,7 +167,6 @@ public sealed class KnownMistakesTests
             );
         });
 
-    // ResetTargetState also forgets the explanation that the same call had just found.
     [Fact]
     public void After_a_treasure_hunt_the_arrow_explains_the_step_again() =>
         Play(Guide, At("Azure", 30), [], (game, guide) =>
@@ -178,7 +177,7 @@ public sealed class KnownMistakesTests
             game.Hunt("");
             guide.Run(AWhile);
 
-            KnownMistake.Shows("right: ", () => ShowsTheSameAsANewGuide(guide, "arrow"));
+            ShowsTheSameAsANewGuide(guide, "arrow");
         });
 
     // The quest page is drawn before the tracker, so a click there comes between
