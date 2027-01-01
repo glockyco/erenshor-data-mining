@@ -244,7 +244,7 @@ public sealed class QuestDetailPanel
             Controls.Text(CannotCompleteText, Theme.Warning);
         }
         if (!_prerequisitesMet)
-            DrawPrerequisites("Quests to finish first");
+            DrawPrerequisites("Earlier quests");
     }
 
     /// <summary>The quest's name, with the tracker button at the right edge.</summary>
