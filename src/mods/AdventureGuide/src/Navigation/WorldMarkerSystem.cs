@@ -130,9 +130,10 @@ public sealed class WorldMarkerSystem
         bool stateChanged = _state.Version != _lastStateVersion;
         bool lootChanged = _lootScanner.Version != _lastLootVersion;
         bool resetReady = SpawnMarkerPolicy.ResetReady(_spawnResetFrame, Time.frameCount);
+        bool scriptChanged = _bridge.ObservePermissions() | _bridge.HasReturned();
         bool needsRebuild =
             sceneChanged
-            || _bridge.HasReturned()
+            || scriptChanged
             || spawnPointsChanged
             || hourChanged
             || stateChanged

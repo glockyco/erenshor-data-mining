@@ -97,6 +97,9 @@ public sealed class SpawnPointBridge
 
     private readonly Dictionary<PosKey, SpawnPoint> _index = new();
     private readonly List<SpawnPoint> _spawnPoints = new();
+
+    // Whether each of them could spawn when last looked at.
+    private readonly List<bool> _maySpawn = new();
     private int _indexedRegistrations = -1;
 
     // SpawnPoint IDs the game saved with a running respawn timer when the
@@ -152,6 +155,7 @@ public sealed class SpawnPointBridge
     {
         _index.Clear();
         _spawnPoints.Clear();
+        _maySpawn.Clear();
         _restoredRespawns.Clear();
         _lastSpawnedNames.Clear();
         _spawnTableNames.Clear();
@@ -179,6 +183,7 @@ public sealed class SpawnPointBridge
     {
         _index.Clear();
         _spawnPoints.Clear();
+        _maySpawn.Clear();
         _spawnTableNames.Clear();
         _spawnTiers.Clear();
         _targets.Clear();
@@ -273,8 +278,32 @@ public sealed class SpawnPointBridge
             return;
         var pos = sp.transform.position;
         // First SpawnPoint at a position wins (collisions not expected)
-        if (_index.TryAdd(new PosKey(pos.x, pos.y, pos.z), sp))
-            _spawnPoints.Add(sp);
+        if (!_index.TryAdd(new PosKey(pos.x, pos.y, pos.z), sp))
+            return;
+        _spawnPoints.Add(sp);
+        _maySpawn.Add(MaySpawn(sp));
+    }
+
+    // The game switches canSpawn of a point back and forth when one quest brings
+    // its character and another that ends it is done as well.
+    private static bool MaySpawn(SpawnPoint sp) => sp.canSpawn && !IsStopQuestCompleted(sp);
+
+    /// <summary>
+    /// Whether a script has stopped a spawn point or let it spawn again since the
+    /// last call, as FernallaFightEvent does for its fight. Nothing reports that.
+    /// </summary>
+    public bool ObservePermissions()
+    {
+        bool changed = false;
+        for (int i = 0; i < _spawnPoints.Count; i++)
+        {
+            bool maySpawn = MaySpawn(_spawnPoints[i]);
+            if (_maySpawn[i] == maySpawn)
+                continue;
+            _maySpawn[i] = maySpawn;
+            changed = true;
+        }
+        return changed;
     }
 
     /// <summary>

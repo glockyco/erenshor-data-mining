@@ -105,9 +105,12 @@ public sealed class KnownMistakesTests
                 guide.Run(AWhile);
                 Assert.Contains("DeadSpawn", guide.Answers()["markers"]);
                 point.canSpawn = false;
-                guide.Run(AWhile);
+                guide.Run(2);
+                Assert.DoesNotContain("DeadSpawn", guide.Answers()["markers"]);
 
-                KnownMistake.Shows("DeadSpawn", () => ShowsTheSameAsANewGuide(guide, "markers"));
+                point.canSpawn = true;
+                guide.Run(2);
+                Assert.Contains("DeadSpawn", guide.Answers()["markers"]);
             }
         );
 
