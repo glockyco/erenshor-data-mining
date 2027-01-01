@@ -132,15 +132,7 @@ public sealed class GuideConfigTests
                 null,
                 null
             ),
-            new ExpectedBinding(
-                "Tracker",
-                "BackgroundOpacity",
-                typeof(float),
-                0.75f,
-                false,
-                0f,
-                1f
-            ),
+            new ExpectedBinding("Tracker", "BackgroundOpacity", typeof(float), 0.8f, false, 0f, 1f),
             new ExpectedBinding(
                 "_State",
                 "FilterMode",
@@ -259,7 +251,7 @@ public sealed class GuideConfigTests
     }
 
     [Theory]
-    [InlineData("0.4", "0.75")]
+    [InlineData("0.4", "0.8")]
     [InlineData("0.6", "0.6")]
     [InlineData("0", "0")]
     public void A_background_opacity_from_an_older_version_changes_only_if_it_was_the_default(

@@ -222,7 +222,7 @@ public sealed class GuideConfig : IDisposable
         TrackerBackgroundOpacity = Bind(
             "Tracker",
             "BackgroundOpacity",
-            0.75f,
+            0.80f,
             "Opacity of the tracker background when not hovered (0 = fully transparent, 1 = opaque)",
             min: 0f,
             max: 1f
@@ -271,7 +271,7 @@ public sealed class GuideConfig : IDisposable
         if (TrackerLook.Value > 0)
             return;
         if (TrackerBackgroundOpacity.Value == FirstBackgroundOpacity)
-            TrackerBackgroundOpacity.Value = 0.75f;
+            TrackerBackgroundOpacity.Value = 0.80f;
         TrackerLook.Value = 1;
     }
 
