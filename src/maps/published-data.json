@@ -1,0 +1,14 @@
+{
+    "map-tiles.tar.gz": {
+        "release": "map-data-27574246-dba8624fef5b",
+        "bytes": 52399034,
+        "sha256": "70fe16bc55781f5992792a8353291a2a1895cc88517fb90d03fdadcaa686e636",
+        "contents": "48a3495d7d505e87edea55909c9e6958cf806a59a2ead29bcc116012548d0949"
+    },
+    "map-data.tar.gz": {
+        "release": "map-data-27574246-dba8624fef5b",
+        "bytes": 18048199,
+        "sha256": "79728a4cc27ae92635d6862296ef5fe8ebe1d2178f9165255257daf0773f0ac3",
+        "contents": "cdc57c87be5df5a72d31186fbbdc310cd84cdfc0e9b7553234e9b67db0c89318"
+    }
+}
