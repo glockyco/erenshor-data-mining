@@ -1,0 +1,134 @@
+using AdventureGuide.Config;
+using AdventureGuide.Data;
+using AdventureGuide.State;
+
+namespace AdventureGuide.Tests;
+
+/// <summary>
+/// How much the guide may work, in numbers that are the same on every computer.
+/// Each limit is a little above what the mod does today. Lower it with each
+/// release that needs less, and raise it only when new guide data needs more.
+/// </summary>
+[Collection("Game state")]
+public sealed class SearchBudgetTests
+{
+    private static readonly GuideData Guide = GuideData.Load(NullModLogger.Instance);
+    private static readonly List<TestPlayer> Players = TestPlayers.Build(Guide, 7, 1);
+
+    /// <summary>One for each tracked quest, and one for an arrow whose way the tracker can't share.</summary>
+    private const int SearchesPerChange = 13;
+    private const int SearchesPerDeath = 1;
+
+    /// <summary>The arrow, one row and the quest page.</summary>
+    private const int SearchesPerFrame = 3;
+    private const int WaysPerSearch = 4_000;
+    private const long BytesPerSearch = 6_500_000;
+
+    /// <summary>In all frames together. Four times a second the arrow looks for the nearest place.</summary>
+    private const long BytesWithoutAChange = 150_000;
+    private const long BytesPerFrame = 64;
+
+    /// <summary>Just under the two seconds after which the tracker looks at everything again.</summary>
+    private const int Frames = 119;
+
+    [Theory]
+    [InlineData(GameChange.OtherItem, SearchesPerChange)]
+    [InlineData(GameChange.OpenedBag, SearchesPerChange)]
+    [InlineData(GameChange.NeededItem, SearchesPerChange)]
+    [InlineData(GameChange.Level, SearchesPerChange)]
+    [InlineData(GameChange.Death, SearchesPerDeath)]
+    internal void A_change_starts_few_searches(GameChange change, int most)
+    {
+        foreach (var player in Players)
+        {
+            using var walk = Settled(player);
+            var resolver = walk.Guide.Nav.Resolver;
+            int before = resolver.Searches;
+            switch (change)
+            {
+                case GameChange.OtherItem:
+                    walk.Game.Loot("item:cloth scrap");
+                    break;
+                case GameChange.OpenedBag:
+                    walk.Game.OpenBag();
+                    break;
+                case GameChange.NeededItem:
+                    walk.Game.Loot(walk.Game.Mentioned[0]);
+                    break;
+                case GameChange.Level:
+                    GameData.PlayerStats!.Level++;
+                    break;
+                case GameChange.Death:
+                    walk.Game.Kill(NPCTable.LiveNPCs[^1]);
+                    break;
+            }
+            for (int frame = 0; frame < Frames; frame++)
+            {
+                int soFar = resolver.Searches;
+                walk.Guide.Run(1);
+                Assert.InRange(resolver.Searches - soFar, 0, SearchesPerFrame);
+            }
+            Assert.InRange(resolver.Searches - before, 0, most);
+        }
+    }
+
+    [Fact]
+    public void Without_a_change_nothing_is_searched_and_frames_need_hardly_any_memory()
+    {
+        foreach (var player in Players)
+        {
+            using var walk = Settled(player);
+            int searches = walk.Guide.Nav.Resolver.Searches;
+            var bytes = new long[Frames];
+            for (int frame = 0; frame < Frames; frame++)
+                bytes[frame] = Allocated(() => walk.Guide.Run(1));
+
+            Assert.Equal(searches, walk.Guide.Nav.Resolver.Searches);
+            Assert.InRange(bytes.Sum(), 0, BytesWithoutAChange);
+            Assert.InRange(bytes.Count(count => count > BytesPerFrame), 0, Frames / 10);
+        }
+    }
+
+    // Each quest as its own start and as a quest in the journal, from zones in
+    // different parts of the world.
+    [Theory]
+    [InlineData("Azure", false)]
+    [InlineData("Azure", true)]
+    [InlineData("Reliquary", true)]
+    [InlineData("ShiveringStep", true)]
+    public void A_single_search_stays_small(string scene, bool active)
+    {
+        string[] quests = active ? [.. Guide.All.Select(quest => quest.DBName)] : [];
+        var player = new TestPlayer("player", 20, scene, quests, [], [], [], [], false, []);
+        using var walk = new GuideWalk(Guide, player, 1, []);
+        var nav = walk.Guide.Nav;
+        foreach (var quest in Guide.All)
+        {
+            if (StepProgress.GetCurrentStep(quest, walk.Guide.State, Guide) is not { } step)
+                continue;
+            void Search() => nav.Planner.Resolve(quest, step, scene, null, null, out _, out _);
+
+            Search();
+            int ways = nav.Resolver.WaysLookedAt;
+            long bytes = Allocated(Search);
+            ways = nav.Resolver.WaysLookedAt - ways;
+            Assert.True(ways <= WaysPerSearch, $"{quest.DBName} looks at {ways} ways");
+            Assert.True(bytes <= BytesPerSearch, $"{quest.DBName} needs {bytes} bytes");
+        }
+    }
+
+    private static long Allocated(Action action)
+    {
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        action();
+        return GC.GetAllocatedBytesForCurrentThread() - before;
+    }
+
+    private static GuideWalk Settled(TestPlayer player)
+    {
+        var page = Guide.GetByDBName(player.Tracked[1])!;
+        var walk = new GuideWalk(Guide, player, 1, [page]);
+        walk.Guide.Run(2 * Frames);
+        return walk;
+    }
+}

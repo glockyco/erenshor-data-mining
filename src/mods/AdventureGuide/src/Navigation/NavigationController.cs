@@ -239,6 +239,8 @@ public sealed class NavigationController
     /// <summary>What to do when the way on is no zone line, such as using an item.</summary>
     public string? RouteInstruction { get; private set; }
 
+    internal RequirementResolver Resolver => _requirements;
+
     public NavigationController(
         GuideData data,
         EntityRegistry entities,

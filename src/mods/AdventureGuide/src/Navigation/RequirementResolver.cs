@@ -132,6 +132,13 @@ public sealed class RequirementResolver
     // what opens the way, because each still waits for this requirement.
     private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// How many searches have run, and how many ways they looked at. A search is
+    /// what costs the most, so the tests set limits for both.
+    /// </summary>
+    internal int Searches { get; private set; }
+    internal int WaysLookedAt { get; private set; }
+
     public RequirementResolver(
         GuideData data,
         GateConditions gates,
@@ -218,6 +225,7 @@ public sealed class RequirementResolver
         var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var routes = default(ZoneGraph.RouteLookup)!;
         bool requirement = false;
+        Searches++;
         _rememberedOwner = null;
         _pursued.Clear();
         while (true)
@@ -300,6 +308,7 @@ public sealed class RequirementResolver
                     available?.Add(candidate);
                 gatedAlternative |= candidate.Missing != null || candidate.Failure != null;
                 _evaluated.Add(candidate);
+                WaysLookedAt++;
                 if (
                     candidate is { RewardQuest: not null, Failure: null, Source: { } reward }
                     && (
