@@ -181,12 +181,13 @@ public sealed class QuestStateTracker
     public void OnSceneChanged(string sceneName)
     {
         CurrentZone = sceneName;
+        // First, because the zone is new even if the look at the rest fails.
+        Version++;
         bool missed = !_isWhole;
         _isWhole = false;
         Read(everything: missed);
         RebuildImplicitQuests();
         _isWhole = true;
-        Version++;
     }
 
     private bool Read(bool everything = false)

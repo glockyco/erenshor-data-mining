@@ -1,4 +1,5 @@
 using System.Reflection;
+using AdventureGuide.Core;
 using AdventureGuide.Patches;
 using HarmonyLib;
 
@@ -19,7 +20,7 @@ internal static class PatchedCalls
         | BindingFlags.DeclaredOnly;
 
     private static readonly ILookup<MethodBase, Type> Patches = (
-        from patch in typeof(PatchGuard).Assembly.GetTypes()
+        from patch in typeof(FailureGuard).Assembly.GetTypes()
         where patch.IsDefined(typeof(HarmonyPatch), inherit: false)
         from target in TargetsOf(patch)
         select (target, patch)

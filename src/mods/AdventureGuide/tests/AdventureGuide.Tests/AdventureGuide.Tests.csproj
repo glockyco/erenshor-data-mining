@@ -116,7 +116,7 @@
             Include="../../src/State/InventoryCountPolicy.cs"
             Link="State/InventoryCountPolicy.cs"
         />
-        <Compile Include="../../src/Patches/PatchGuard.cs" Link="Patches/PatchGuard.cs" />
+        <Compile Include="../../src/Core/FailureGuard.cs" Link="Patches/PatchGuard.cs" />
         <Compile
             Include="../../src/Patches/DeathObservationPolicy.cs"
             Link="Patches/DeathObservationPolicy.cs"

@@ -118,27 +118,43 @@ internal sealed class GuideUpdates
         return first;
     }
 
-    /// <summary>Call each frame, before the ground path, the markers and the windows.</summary>
+    /// <summary>
+    /// Call each frame, before the ground path, the markers and the windows. Each part
+    /// rests on what the others left in the last frame, so one that fails costs only itself.
+    /// </summary>
     public void Tick()
     {
-        string currentZone = _state.CurrentZone;
+        FailureGuard.Run("Adding the game's quests", this, updates => updates.AddGameQuests());
+        FailureGuard.Run("Looking at the game", this, updates => updates.LookAtGame());
+        FailureGuard.Run("Telling quest calls", this, updates => updates.TellQuestCalls());
+        FailureGuard.Run("Telling finished quests", this, updates => updates.TellFinishedQuests());
+        FailureGuard.Run("Looking for loot", this, updates => updates.LookForLoot());
+        FailureGuard.Run("Leading the arrow", this, updates => updates.LeadArrow());
+        FailureGuard.Run("Saving choices", this, updates => updates.SaveChoices());
+    }
+
+    private void AddGameQuests()
+    {
         // The game loads its quests some time after the mod has started.
-        if (!_knowsGameQuests && _data.MergeUnknownQuests() is >= 0 and var added)
-        {
-            _knowsGameQuests = true;
-            if (added > 0)
-                _state.OnQuestsAdded();
-        }
+        if (_knowsGameQuests || _data.MergeUnknownQuests() is not (>= 0 and var added))
+            return;
+        _knowsGameQuests = true;
+        if (added > 0)
+            _state.OnQuestsAdded();
+    }
+
+    private void LookAtGame()
+    {
         _state.Update();
-        // The next tick no longer knows of it, so it comes before the calls, which wait.
+        // Only this look knows of it. After one that failed, the last change is an old one.
         if (_state.TreasureHunt.Change != TreasureHuntChange.None)
             _nav.OnTreasureHuntChanged(_state.TreasureHunt.Change);
-        TellQuestCalls();
-        TellFinishedQuests();
-        _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
-        _nav.Update(currentZone);
-        SaveChoices();
     }
+
+    private void LookForLoot() =>
+        _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
+
+    private void LeadArrow() => _nav.Update(_state.CurrentZone);
 
     /// <summary>
     /// Each of them writes a file, so it takes a frame of its own. A change of the
@@ -157,16 +173,31 @@ internal sealed class GuideUpdates
         _nav.Planner.Occupy();
     }
 
+    /// <summary>
+    /// A zone or the menu has loaded. Its parts are kept apart as in <see cref="Tick"/>,
+    /// so that the guide knows its zone and its character whatever else fails.
+    /// </summary>
     public void OnSceneLoaded(string scene)
     {
         // They belong to the character that is leaving.
-        TellQuestCalls();
+        FailureGuard.Run("Telling quest calls", this, updates => updates.TellQuestCalls());
         if (!IsZone(scene))
         {
-            _nav.SuspendForMenu();
-            _trackerState.SuspendForMenu();
+            FailureGuard.Run("Leaving the arrow", _nav, nav => nav.SuspendForMenu());
+            FailureGuard.Run("Leaving the tracker", _trackerState, list => list.SuspendForMenu());
             _config.SuspendCharacter();
         }
+        FailureGuard.Run("Looking through the zone", this, updates => updates.ForgetScene());
+        FailureGuard.Run("Looking at the game", (_state, scene), at =>
+            at._state.OnSceneChanged(at.scene)
+        );
+        FailureGuard.Run("Loading the character", (this, scene), at =>
+            at.Item1.LoadCharacterState(at.scene)
+        );
+    }
+
+    private void ForgetScene()
+    {
         _toldFinished.Clear();
         _markers.OnSceneLoaded();
         _entities.Clear();
@@ -174,8 +205,6 @@ internal sealed class GuideUpdates
         _miningTracker.Rescan();
         _lootScanner.OnSceneLoaded();
         _pickups.OnSceneLoaded();
-        _state.OnSceneChanged(scene);
-        LoadCharacterState(scene);
     }
 
     public void LoadCharacterState(string scene)

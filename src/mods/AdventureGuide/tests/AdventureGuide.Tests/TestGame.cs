@@ -1,3 +1,4 @@
+using AdventureGuide.Config;
 using AdventureGuide.Core;
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
@@ -84,6 +85,8 @@ internal sealed class TestGame : IDisposable
     public TestGame(GuideData data, TestPlayer player)
     {
         _data = data;
+        FailureGuard.Reset();
+        AdventureGuideLog.Current = new StrictLog();
         _newStandings = data.Standings.ToDictionary(
             known => known.Key,
             known => known.Value.IsPeaceful
@@ -160,8 +163,39 @@ internal sealed class TestGame : IDisposable
         Enter(player.Scene);
     }
 
+    /// <summary>
+    /// Run what is meant to fail. Returns how often the mod reported it. Everywhere else
+    /// a failure that the mod catches fails the test.
+    /// </summary>
+    public int Failures(Action run)
+    {
+        var strict = AdventureGuideLog.Current;
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        run();
+        AdventureGuideLog.Current = strict;
+        FailureGuard.Reset();
+        return log.Errors;
+    }
+
+    private sealed class StrictLog : IModLogger
+    {
+        public void LogDebug(string message) { }
+
+        public void LogInfo(string message) { }
+
+        public void LogWarning(string message) { }
+
+        public void LogError(string message) => throw new InvalidOperationException(message);
+
+        public void LogError(string message, Exception exception) =>
+            throw new InvalidOperationException(message, exception);
+    }
+
     public void Dispose()
     {
+        FailureGuard.Reset();
+        AdventureGuideLog.Reset();
         ClearScene();
         SpawnPointManager.AllSavePoints.Clear();
         CorpseDataManager.AllCorpseData.Clear();

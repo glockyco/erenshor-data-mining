@@ -1,3 +1,4 @@
+using AdventureGuide.Core;
 using AdventureGuide.Navigation;
 using HarmonyLib;
 
@@ -20,7 +21,7 @@ internal static class DeathPatch
 
     [HarmonyPostfix]
     private static void Postfix(Character __instance) =>
-        PatchGuard.Run(nameof(DeathPatch), __instance, OnDeath);
+        FailureGuard.Run(nameof(DeathPatch), __instance, OnDeath);
 
     private static void OnDeath(Character character)
     {

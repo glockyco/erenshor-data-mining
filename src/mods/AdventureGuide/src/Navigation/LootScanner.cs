@@ -1,3 +1,4 @@
+using AdventureGuide.Core;
 using AdventureGuide.Data;
 using AdventureGuide.State;
 using UnityEngine;
@@ -91,21 +92,18 @@ public sealed class LootScanner
     {
         // What is needed rests on the current step of each quest, and that on
         // everything that the state covers.
-        if (_needs.Follow(navigated, tracked))
-            _stateVersion = -1;
-        if (state.Version != _stateVersion)
+        if (_needs.Follow(navigated, tracked) | state.Version != _stateVersion)
         {
-            _needs.Fill(data, state);
             _stateVersion = state.Version;
             _dirty = true;
+            _needs.Fill(data, state);
         }
         if (PruneDestroyed())
             Version++;
         if (!_dirty)
             return;
-        // A body can be destroyed or lack its loot. If the search throws, it is made again.
-        Search();
         _dirty = false;
+        Search();
         if (!IsSame(_found, _containers))
             Version++;
         (_containers, _found) = (_found, _containers);
@@ -183,28 +181,32 @@ public sealed class LootScanner
         // Dead NPCs via CorpseDataManager
         // AllCorpseData entries with non-null MyNPC are fresh kills in the
         // current scene — the NPC body is still present with its LootTable.
-        foreach (var cd in CorpseDataManager.AllCorpseData)
-        {
-            if (cd.MyNPC == null)
-                continue;
-            var loot = cd.MyNPC.GetComponent<LootTable>();
-            if (loot == null)
-                continue;
-            if (FindNeededItems(loot) is { } items)
-                _found.Add(new LootContainer(cd.MyNPC, cd.MyNPC.NPCName, items));
-        }
+        // One that can't be read is passed over until the next search.
+        foreach (var corpse in CorpseDataManager.AllCorpseData)
+            FailureGuard.Run("Reading a body", (this, corpse), body => body.Item1.Add(body.corpse));
 
         // RotChests cached at scene load
         foreach (var chest in _rotChests)
-        {
-            if (chest == null)
-                continue;
-            var loot = chest.GetComponent<LootTable>();
-            if (loot == null)
-                continue;
-            if (FindNeededItems(loot) is { } items)
-                _found.Add(new LootContainer(chest, "Loot Chest", items));
-        }
+            FailureGuard.Run("Reading a chest", (this, chest), box => box.Item1.Add(box.chest));
+    }
+
+    private void Add(CorpseData corpse)
+    {
+        if (corpse.MyNPC != null)
+            Add(corpse.MyNPC, corpse.MyNPC.NPCName);
+    }
+
+    private void Add(RotChest chest)
+    {
+        if (chest != null)
+            Add(chest, "Loot Chest");
+    }
+
+    private void Add(Component source, string name)
+    {
+        var loot = source.GetComponent<LootTable>();
+        if (loot != null && FindNeededItems(loot) is { } items)
+            _found.Add(new LootContainer(source, name, items));
     }
 
     private Dictionary<string, (int Have, int Need)>? FindNeededItems(LootTable loot)

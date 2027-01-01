@@ -248,8 +248,23 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     void IRuntimeLifecycleEffects.TickActive()
     {
-        _tracker?.Update();
+        FailureGuard.Run("Updating the tracker", this, guide => guide._tracker?.Update());
+        FailureGuard.Run("Reading the input", this, guide => guide.ReadInput());
+        _updates?.Tick();
+        FailureGuard.Run("Drawing the ground path", this, guide =>
+            guide._groundPath?.Update(guide._state?.CurrentZone ?? "")
+        );
+        FailureGuard.Run("Updating the markers", this, guide =>
+            guide._markers?.Update(guide._state?.CurrentZone ?? "")
+        );
 
+        if (_config == null || _window == null || !_inGameplay)
+            return;
+        HandleKeyboardShortcuts();
+    }
+
+    private void ReadInput()
+    {
         bool gameUIVisible = GameUIVisibility.IsVisible;
         if (gameUIVisible != _gameUIVisible)
         {
@@ -282,17 +297,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 GameData.PlayerTyping = typing.Value;
             _wasTextInputActive = textActive;
         }
-
-        var currentZone = _state?.CurrentZone ?? "";
-        _updates?.Tick();
-        _groundPath?.Update(currentZone);
-        _markers?.Update(currentZone);
-
-        if (_config == null || _window == null || !_inGameplay)
-            return;
-        HandleKeyboardShortcuts();
-        if (_wantsMouseCapture || GameData.PlayerTyping)
-            return;
     }
 
     public void Draw() => _lifecycle.Draw(_gameUIVisible);
@@ -489,7 +493,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private static void ClearPatchStatics()
     {
-        PatchGuard.Reset();
+        FailureGuard.Reset();
         ConfigWriteFailure.Reset();
         QuestAssignPatch.Updates = null;
         QuestFinishPatch.Updates = null;

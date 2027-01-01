@@ -382,7 +382,7 @@ public sealed class OldAnswersTests
             string item = guide.Nav.OriginStep!.TargetKey!;
             game.Loot(item, guide.Nav.OriginStep.Quantity ?? 1);
             GlobalFactionManager.AllFactions = null!;
-            Assert.Throws<NullReferenceException>(guide.Tick);
+            Assert.Equal(1, game.Failures(guide.Tick));
 
             GlobalFactionManager.AllFactions = factions;
             guide.Run(AWhile);
@@ -406,25 +406,71 @@ public sealed class OldAnswersTests
             };
             game.Finish("BearMeat");
             game.Finish("WoflMeat");
-            Assert.Throws<InvalidOperationException>(guide.Tick);
+            Assert.Equal(1, game.Failures(guide.Tick));
             guide.Run(AWhile);
             Assert.Equal(["BearMeat", "WoflMeat"], told);
         });
 
     [Fact]
-    public void A_search_for_loot_that_fails_is_made_again() =>
+    public void A_body_that_cannot_be_read_costs_only_itself() =>
         Play(Guide, At("Stowaway", 10, "BearMeat"), [], (game, guide) =>
         {
-            var npc = NPCTable.LiveNPCs[0];
-            game.Kill(npc, Guide.GetByDBName("BearMeat")!.Steps![0].TargetKey!);
-            var loot = npc.GetComponent<LootTable>()!;
+            guide.Follow("BearMeat");
+            string meat = guide.Nav.OriginStep!.TargetKey!;
+            var (unreadable, other, last) = (
+                NPCTable.LiveNPCs[0],
+                NPCTable.LiveNPCs[1],
+                NPCTable.LiveNPCs[2]
+            );
+            unreadable.NPCName = "Unreadable";
+            other.NPCName = "Other";
+            game.Kill(unreadable, meat);
+            game.Kill(other, meat);
+            var loot = unreadable.GetComponent<LootTable>()!;
             var drops = loot.ActualDrops;
             loot.ActualDrops = null!;
-            Assert.Throws<NullReferenceException>(guide.Tick);
+            Assert.Equal(1, game.Failures(() => guide.Run(AWhile)));
+            Assert.Contains("Other", guide.Answers()["needed loot"]);
+            Assert.DoesNotContain("Unreadable", guide.Answers()["needed loot"]);
 
+            // It isn't tried again in every frame, but with the next search.
             loot.ActualDrops = drops;
-            guide.Tick();
-            Assert.Contains(npc.NPCName, guide.Answers()["needed loot"]);
+            guide.Run(2);
+            Assert.DoesNotContain("Unreadable", guide.Answers()["needed loot"]);
+            game.Kill(last);
+            guide.Run(2);
+            Assert.Contains("Unreadable", guide.Answers()["needed loot"]);
+        });
+
+    // An update of the game can make a part fail in every frame.
+    [Fact]
+    public void While_the_look_at_the_game_fails_the_rest_goes_on() =>
+        Play(Guide, At("Stowaway", 10, "BearMeat"), [], (game, guide) =>
+        {
+            guide.Follow("BearMeat");
+            guide.Run(AWhile);
+            GlobalFactionManager.AllFactions = null!;
+            int failures = game.Failures(() =>
+            {
+                game.Accept("LUNCHBAG");
+                game.StandAt(guide.Nav.Target!.Position);
+                guide.Run(AWhile);
+                Assert.Equal(0f, guide.Nav.Distance, 0.1f);
+                Assert.Contains("LUNCHBAG", guide.Tracker.TrackedQuests);
+
+                int writes = guide.Writes;
+                guide.Follow("ANGLERRING");
+                guide.Run(AWhile);
+                Assert.True(guide.Writes > writes);
+
+                guide.Follow("BearMeat");
+                game.Enter("Hidden");
+                guide.Run(AWhile);
+                Assert.Equal("Hidden", guide.State.CurrentZone);
+                // The way starts in the new zone.
+                Assert.Equal("Hidden", guide.Nav.ZoneLineWaypoint?.Scene);
+            });
+            Assert.Equal(1, failures);
         });
 
     // ShiverEvent writes to the list of completed quests itself.
