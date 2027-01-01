@@ -40,20 +40,7 @@ public sealed class NavigationController
     private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? _navigationOverride;
     private readonly SourceNavigationSelection _sourceSelection = new();
 
-    private RequirementResolution? _requirementResult;
-    public RequirementResolution? Requirements
-    {
-        get => _requirementResult;
-        private set
-        {
-            _requirementResult = value;
-            ImmediateRequirement =
-                value == null
-                    ? null
-                    : NavigationResolutionPolicy.ImmediateRequirement(value, _data);
-        }
-    }
-    public string? ImmediateRequirement { get; private set; }
+    public RequirementResolution? Requirements { get; private set; }
     public string? RequirementCharacterKey => _navigationOverride?.Step.TargetKey;
     public string? NextActionLabel =>
         SelectedSourceSummary ?? (Target == null ? null : _resolvedStep?.Description);
@@ -296,9 +283,8 @@ public sealed class NavigationController
         RequirementResolution? requirements,
         ItemSource? source,
         QuestEntry? origin,
-        QuestStep? originStep,
-        string? nextAction
-    ) => UI.Guidance.For(requirements, source, origin, originStep, nextAction, _data);
+        QuestStep? originStep
+    ) => UI.Guidance.For(requirements, source, origin, originStep, _data);
 
     /// <summary>
     /// Start a new navigation session from a quest step. Records the
@@ -633,7 +619,7 @@ public sealed class NavigationController
                 ? result
                 : NavigationResolutionPolicy.WithMessage(
                     result,
-                    result.Message ?? "No reachable navigation target for this requirement."
+                    result.Message ?? "The guide knows no open way there yet."
                 );
             if (!navigated)
                 InvalidateCrossZoneCache();

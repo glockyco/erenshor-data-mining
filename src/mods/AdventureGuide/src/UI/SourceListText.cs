@@ -84,6 +84,17 @@ internal static class SourceListText
             _ => $"{ActionText(source)} for {item}",
         };
 
+    /// <summary>The action for an item that the line below names, so it names the item only where it must.</summary>
+    public static string Obtain(ItemSource source, string item) =>
+        source.Type is "drop" or "dialog_give" ? ActionText(source) : Goal(source, item);
+
+    /// <summary>How to start a quest whose giver is not among its steps: a character or a zone.</summary>
+    public static string Start(ItemSource source) =>
+        source.Type != "pickup" ? ActionText(source)
+        : source.SourceKey?.StartsWith("character:", StringComparison.Ordinal) == true
+            ? $"Talk to {source.Name}"
+        : $"Travel to {source.Zone ?? source.Name}";
+
     /// <summary>The chance or the price: what a player compares first between ways.</summary>
     public static string? Side(ItemSource source) =>
         source.Type == "fishing" ? null

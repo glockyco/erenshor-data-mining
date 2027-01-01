@@ -43,6 +43,9 @@ public sealed class RequirementResolution
     /// <summary>What to do where no arrow can lead, such as crafting with what is in the bags.</summary>
     internal ManualAction? Manual { get; set; }
 
+    /// <summary>Whether the message names ways without a place, such as a drop from any enemy.</summary>
+    internal bool IsRandom { get; set; }
+
     /// <summary>
     /// Whether the plan failed because no way leads there: no route, or only one
     /// that waits for the quest itself. Leaving the zone can then help.
@@ -332,7 +335,7 @@ public sealed class RequirementResolver
                         .SourcesFor(quest, step)!
                         .FindAll(ItemSourcePolicy.IsRandomSource)
                 );
-                return Finish(true, random);
+                return FinishAtRandom(random);
             }
             if (best == null)
             {
@@ -353,8 +356,7 @@ public sealed class RequirementResolver
                                 Array.Empty<string>()
                             )
                         );
-                    return Finish(
-                        true,
+                    return FinishAtRandom(
                         RandomWays.Describe(
                             ItemSourcePolicy.SourcesFor(quest, step),
                             step.TargetName ?? step.Description,
@@ -371,7 +373,10 @@ public sealed class RequirementResolver
                     );
                 return NestedAction(ItemSourcePolicy.SourcesFor(quest, step), step) is { } action
                     ? FinishManually(action)
-                    : Finish(false, NoSourceMessage(quest, step));
+                    : Finish(
+                        false,
+                        requirement ? NoWayToNeeded(quest, step) : NoSourceMessage(quest, step)
+                    );
             }
             foreach (var atom in best.Advisories ?? NoAtoms)
             {
@@ -459,7 +464,7 @@ public sealed class RequirementResolver
                 if (nextStep == null)
                     return Finish(
                         false,
-                        "No current step is available for " + best.RewardQuest.DisplayName + "."
+                        $"You need to finish {best.RewardQuest.DisplayName} first. The guide knows no next step for it."
                     );
                 var atom = new GateAtom
                 {
@@ -546,6 +551,13 @@ public sealed class RequirementResolver
             return result;
         }
 
+        RequirementResolution FinishAtRandom(string? ways)
+        {
+            var result = Finish(true, ways);
+            result.IsRandom = true;
+            return result;
+        }
+
         RequirementResolution Fail(Failure failure)
         {
             var result = Finish(false, failure.Message);
@@ -584,13 +596,13 @@ public sealed class RequirementResolver
     /// <summary>Why something can't be reached. "IsWay" says that only the way there is missing.</summary>
     private sealed class Failure(string message, bool isWay)
     {
-        public static readonly Failure NoRoute = new("No route reaches this requirement.", true);
-        public static readonly Failure Cycle = new("Requirement cycle prevents navigation.", true);
-        public static readonly Failure Gone = new("This target is no longer available.", false);
-        public static readonly Failure NoGroup = new(
-            "This target has no available condition group.",
-            false
+        public static readonly Failure NoRoute = new(
+            "The guide knows no open way there yet.",
+            true
         );
+        public static readonly Failure Cycle = new("The guide knows no way there.", true);
+        public static readonly Failure Gone = new("This is no longer available.", false);
+        public static readonly Failure NoGroup = new("The guide knows no way there.", false);
 
         public string Message { get; } = message;
         public bool IsWay { get; } = isWay;
@@ -1299,13 +1311,18 @@ public sealed class RequirementResolver
     private string NoRequirementSourceMessage(GateAtom atom, QuestEntry owner)
     {
         if (TryRequirement(atom, owner, out var quest, out var step))
-            return NoSourceMessage(quest, step);
+            return NoWayToNeeded(quest, step);
         if (atom.Kind == GateAtomKind.ItemWorn)
             return _gates.Describe(atom) + ".";
         string name = RequirementName(atom);
-        return atom.Kind == GateAtomKind.QuestDone
-            ? name + " cannot be started from a known source."
-            : "No reachable source is known for " + name + ".";
+        return atom.Kind switch
+        {
+            GateAtomKind.QuestDone =>
+                $"You need to finish {name} first. The guide knows no way to start it.",
+            GateAtomKind.ItemNotHeld => _gates.Describe(atom) + ".",
+            GateAtomKind.AccountState => "You need to claim your Reliquary first.",
+            _ => $"You need {name} first. The guide knows no way to get it.",
+        };
     }
 
     private string NoSourceMessage(QuestEntry quest, QuestStep step)
@@ -1313,9 +1330,15 @@ public sealed class RequirementResolver
         string name = step.TargetName ?? quest.DisplayName;
         var crafting = FindCraftingSource(ItemSourcePolicy.SourcesFor(quest, step));
         return crafting != null
-            ? $"{name} is crafted ({crafting.Name}) and has no source the guide can navigate to."
-            : "No reachable source is known for " + name + ".";
+            ? $"{name} is crafted ({crafting.Name}). The guide knows no way to what it is made of."
+            : $"The guide knows no way to get {name}.";
     }
+
+    /// <summary>The same for something that another step needs.</summary>
+    private string NoWayToNeeded(QuestEntry quest, QuestStep step) =>
+        FindCraftingSource(ItemSourcePolicy.SourcesFor(quest, step)) != null
+            ? NoSourceMessage(quest, step)
+            : $"You need {step.TargetName ?? quest.DisplayName} first. The guide knows no way to get it.";
 
     /// <summary>
     /// The quest that has to be done before the step's character finishes this
@@ -1494,7 +1517,7 @@ public sealed class RequirementResolver
         return false;
     }
 
-    private static QuestStep PlanningStep(StepLocation table, GateAtom atom) =>
+    private QuestStep PlanningStep(StepLocation table, GateAtom atom) =>
         new()
         {
             Action = "go_to",
@@ -1507,7 +1530,7 @@ public sealed class RequirementResolver
                         ?? throw new InvalidOperationException(
                             "Planning slot atom has no instruction"
                         )
-                    : "Furnish the Reliquary room at the planning table.",
+                    : $"Put the {RequirementName(atom)} in a Reliquary room at the planning table.",
             Location = table,
         };
 

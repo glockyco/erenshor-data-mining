@@ -24,10 +24,7 @@ public sealed class StepPlannerTests
         var quest = Guide.GetByDBName(dbName)!;
         var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
         var plan = walk.Planner().Plan(quest, step);
-        return (
-            plan,
-            Guidance.For(plan.Requirements, plan.Source, quest, step, plan.NextAction, Guide)
-        );
+        return (plan, Guidance.For(plan.Requirements, plan.Source, quest, step, Guide));
     }
 
     [Theory]
@@ -43,19 +40,21 @@ public sealed class StepPlannerTests
         var (plan, words) = PlanFor("ShardsToStones1", level);
         Assert.Null(plan.Where.Scene);
         Assert.Null(plan.Source);
-        Assert.Null(words.Action);
+        Assert.Null(words.Task);
         Assert.StartsWith(
             $"You can get Planar Stone Shards from treasure map chests ({chance}%)",
-            plan.Requirements.Message
+            words.Action
         );
     }
 
     [Fact]
-    public void A_locked_quest_names_what_is_needed_first_and_where()
+    public void A_locked_quest_says_what_the_action_is_for()
     {
         var (plan, words) = PlanFor("VithTokenMOB2", 35);
         Assert.Equal("Azure", plan.Where.Scene);
-        Assert.Equal("Needed first: Reliquary Key", words.NeededFirst);
+        Assert.Equal("Say \"enter\" to Reliquary Guard", words.Action);
+        Assert.Equal("to get Reliquary Key", words.Purpose?.Text);
+        Assert.Null(words.Task);
     }
 
     [Fact]

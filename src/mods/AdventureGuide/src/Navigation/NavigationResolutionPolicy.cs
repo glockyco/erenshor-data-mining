@@ -55,8 +55,8 @@ public static class NavigationResolutionPolicy
             : WithMessage(
                 result,
                 scene == PrisonScene
-                    ? "The way continues once you are released from prison."
-                    : "No path leads out of this zone. Use a Mooring Coin or a Box of Portals, or have an Arcanist cast Returning Wish or Portal to Reliquary."
+                    ? "You need to be released from prison first."
+                    : "You need to leave this zone first, and no path leads out of it. Use a Mooring Coin or a Box of Portals, or have an Arcanist cast Returning Wish or Portal to Reliquary."
             );
 
     /// <summary>The same plan, but navigation is impossible for the given reason.</summary>
@@ -75,6 +75,7 @@ public static class NavigationResolutionPolicy
         )
         {
             Manual = result.Manual,
+            IsRandom = result.IsRandom,
         };
 
     /// <summary>The same plan for a step that led to another quest first.</summary>
@@ -108,6 +109,7 @@ public static class NavigationResolutionPolicy
         {
             Activation = result.Activation,
             Manual = result.Manual,
+            IsRandom = result.IsRandom,
             IsWayBlocked = result.IsWayBlocked,
         };
 
@@ -235,18 +237,30 @@ public static class NavigationResolutionPolicy
             );
     }
 
-    /// <summary>What the plan needs right before its action, or null when nothing stands in the way.</summary>
-    internal static string? ImmediateRequirement(RequirementResolution plan, GuideData data)
+    /// <summary>What the plan goes for right before its action, or null when nothing is missing.</summary>
+    internal static GateAtom? LastRequirement(RequirementResolution plan)
     {
         for (int i = plan.Chain.Count - 1; i >= 0; i--)
             if (plan.Chain[i].Atom is { IsAdvisory: false } atom)
-                return
-                    atom.Kind is GateAtomKind.KeyHeld or GateAtomKind.ItemHeld
-                    && data.GateItems.TryGetValue(atom.Ref, out var item)
-                    ? $"Needs {item.Name}"
-                    : plan.Chain[i].Label;
+                return atom;
         return null;
     }
+
+    /// <summary>
+    /// Whether the guide leads to what the requirement asks for. What is left is
+    /// a task for the player, or can no longer be met.
+    /// </summary>
+    internal static bool LeadsTo(GateAtom requirement, GuideData data) =>
+        requirement.Kind switch
+        {
+            GateAtomKind.QuestDone => data.GetByDBName(requirement.Ref)
+                is { HasSteps: true, CannotComplete: false },
+            GateAtomKind.ItemHeld
+            or GateAtomKind.KeyHeld
+            or GateAtomKind.PlanningSlotItem
+            or GateAtomKind.RoomFurnished => data.GateItems.ContainsKey(requirement.Ref),
+            _ => false,
+        };
 
     public static bool CanUseZoneLine(ZoneLineEntry line, GateConditions gates) =>
         gates.CanBecomeAvailable(line.Condition);

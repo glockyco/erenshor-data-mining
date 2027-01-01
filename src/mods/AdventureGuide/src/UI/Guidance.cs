@@ -3,77 +3,161 @@ using AdventureGuide.Navigation;
 
 namespace AdventureGuide.UI;
 
+/// <summary>What an action is for, such as "to finish Octorunners". It continues the action's sentence.</summary>
+internal sealed class Purpose
+{
+    public readonly string Lead;
+    public readonly string Name;
+
+    /// <summary>The quest to finish or start, whose name is a link, or null for an item or a place.</summary>
+    public readonly QuestEntry? Quest;
+    public readonly string Text;
+
+    public Purpose(string lead, string name, QuestEntry? quest = null)
+    {
+        Lead = lead;
+        Name = name;
+        Quest = quest;
+        Text = lead + name;
+    }
+}
+
 /// <summary>
-/// The words for a plan: what to do now, and what is needed first. The tracker
-/// and the quest page show the same words, whether the player follows the quest
-/// or not.
+/// The words for a plan. The guide leads to most of what is missing by itself,
+/// so they say what to do now and what that is for. What the guide can't lead
+/// to is a task for the player. The tracker and the quest page show the same
+/// words, whether the player follows the quest or not.
 /// </summary>
 internal sealed class Guidance
 {
-    internal const string NeededFirstLabel = "Needed first: ";
-
-    /// <summary>The whole action, such as "Defeat A Young Wolf for Wolf Meat", or null without a source.</summary>
+    /// <summary>
+    /// What to do now, such as "Defeat A Young Wolf for Wolf Meat", or null when
+    /// the quest's step already says it. Without a full stop before a purpose.
+    /// </summary>
     public string? Action { get; private set; }
-    public string? NeededFirst { get; private set; }
 
-    /// <summary>The quest that <see cref="NeededFirst"/> names, when it is one.</summary>
-    public QuestEntry? NeededQuest { get; private set; }
+    /// <summary>What the action is for, or null when it is the quest's own step or says so itself.</summary>
+    public Purpose? Purpose { get; private set; }
+
+    /// <summary>The same for the quest page, where the step stands right above the action.</summary>
+    public Purpose? PurposeBelowStep { get; private set; }
+
+    /// <summary>What the player has to do alone before the guide can lead on.</summary>
+    public string? Task { get; private set; }
+
+    /// <summary>What else helps with the action.</summary>
+    public string? Notice { get; private set; }
     public string? Zone { get; private set; }
     public string? Place { get; private set; }
 
     /// <summary>Whether the way leads to a character that leaves the player alone.</summary>
     public bool IsPeaceful { get; private set; }
 
-    /// <summary>Whether the action says more than the step's own text.</summary>
-    public bool ShowsAction { get; private set; }
+    /// <summary>Whether something other than the step itself comes now.</summary>
+    public bool IsDetour { get; private set; }
+    private readonly List<Purpose> _purposes = new();
     private bool _isStepItem;
     private string? _count;
     private string _withCount = "";
 
     public static Guidance For(
-        RequirementResolution? requirements,
+        RequirementResolution? plan,
         ItemSource? source,
         QuestEntry? origin,
         QuestStep? originStep,
-        string? nextAction,
         GuideData data
     )
     {
         var guidance = new Guidance { IsPeaceful = source is { IsPeaceful: true } };
-        if (requirements == null)
+        if (plan == null)
             return guidance;
-        string? blocker = NavigationResolutionPolicy.ImmediateRequirement(requirements, data);
+        var step = plan.Step;
+        var requirement = NavigationResolutionPolicy.LastRequirement(plan);
+        bool isOtherQuest = plan.Quest.DBName != origin?.DBName;
+        string? part =
+            source == null ? null : PartFrom(ItemSourcePolicy.SourcesFor(plan.Quest, step), source);
+        guidance._isStepItem = part == null && step.TargetKey == originStep?.TargetKey;
+        bool isOwnStep = guidance._isStepItem && !isOtherQuest;
+        string? wanted =
+            !isOtherQuest
+            && !isOwnStep
+            && step.TargetType == "item"
+            && requirement != null
+            && data.GateItems.TryGetValue(requirement.Ref, out var item)
+                ? item.Name
+                : null;
+
+        bool mustWear =
+            requirement is { Kind: GateAtomKind.ItemWorn }
+            && plan.Manual?.ItemKey == requirement.Ref
+            && plan.Manual?.Source == null;
+        if (mustWear)
+            guidance.Task = WithoutStop(plan.Message!) + " first.";
+        else if (source == null && (plan.Manual != null || plan.IsRandom))
+            guidance.Action = plan.Message;
+        else if (!plan.CanNavigate)
+            guidance.Task = plan.Message;
+        else
+            guidance.Notice = plan.Message;
+
         if (source != null)
         {
-            string? part = PartFrom(
-                ItemSourcePolicy.SourcesFor(requirements.Quest, requirements.Step),
-                source
-            );
-            string item = part ?? requirements.Step.TargetName ?? requirements.Step.Description;
-            guidance.Action = SourceListText.Goal(source, item);
+            string name = part ?? step.TargetName ?? step.Description;
+            guidance.Action =
+                step.Action == "acquire" ? SourceListText.Start(source)
+                // The purpose names the item, so the action needn't.
+                : name == wanted ? SourceListText.Obtain(source, name)
+                : SourceListText.Goal(source, name);
             guidance.Zone = source.Zone ?? source.Scene;
             guidance.Place = SourceListText.Place(source);
-            guidance._isStepItem =
-                part == null && requirements.Step.TargetKey == originStep?.TargetKey;
         }
-        guidance.ShowsAction = source != null || blocker != null;
-        if (blocker == null || blocker == nextAction)
-            return guidance;
-        // The quest that opens the way is easier to follow than what blocks it.
-        if (requirements.Quest.DBName != origin?.DBName && requirements.Quest.HasSteps)
+        else if (!isOwnStep)
+            guidance.Action ??= step.Description;
+        guidance.IsDetour =
+            isOtherQuest || requirement != null || guidance.Task != null || plan.Manual != null;
+
+        if (isOtherQuest)
+            guidance._purposes.Add(
+                new Purpose(
+                    step.Action == "acquire" ? "to start " : "to finish ",
+                    plan.Quest.DisplayName,
+                    plan.Quest
+                )
+            );
+        else if (!isOwnStep)
         {
-            guidance.NeededQuest = requirements.Quest;
-            guidance.NeededFirst = NeededFirstLabel + requirements.Quest.DisplayName;
+            if (wanted != null)
+                guidance._purposes.Add(new Purpose("to get ", wanted));
+            if (originStep?.TargetName is string goal)
+                guidance._purposes.Add(
+                    new Purpose(originStep.TargetType == "item" ? "to get " : "to reach ", goal)
+                );
         }
-        else
+        if (guidance.Action is string action)
         {
-            guidance.NeededFirst = AsNeededFirst(blocker);
-            // The line below already names the item, so the action needn't.
-            if (source != null && blocker == $"Needs {requirements.Step.TargetName}")
-                guidance.Action = SourceListText.Name(source);
+            guidance.Purpose = guidance.PurposeOf(action);
+            guidance.PurposeBelowStep = guidance.PurposeOf(action, originStep?.Description);
+            if (guidance.Purpose != null)
+                guidance.Action = WithoutStop(action);
         }
         return guidance;
     }
+
+    /// <summary>The first purpose that neither the line nor the heading above it names already.</summary>
+    public Purpose? PurposeOf(string line, string? heading = null)
+    {
+        foreach (var purpose in _purposes)
+            if (!Names(line, purpose.Name) && !(heading != null && Names(heading, purpose.Name)))
+                return purpose;
+        return null;
+    }
+
+    private static bool Names(string line, string name) =>
+        line.Contains(name, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The line as the start of a sentence that a purpose ends.</summary>
+    public static string WithoutStop(string line) =>
+        line.EndsWith(".", StringComparison.Ordinal) ? line.Substring(0, line.Length - 1) : line;
 
     /// <summary>The action with the progress, which belongs to it only if it gives the step's own item.</summary>
     public string WithCount(string? count)
@@ -86,15 +170,6 @@ internal sealed class Guidance
             _withCount = $"{Action} {count}";
         }
         return _withCount;
-    }
-
-    /// <summary>Say every blocker in the same words: "Needed first: Reliquary Key".</summary>
-    private static string AsNeededFirst(string blocker)
-    {
-        foreach (string start in new[] { "Needs ", "Requires " })
-            if (blocker.StartsWith(start, StringComparison.Ordinal))
-                return NeededFirstLabel + blocker.Substring(start.Length);
-        return blocker;
     }
 
     /// <summary>The ingredient that the source gives, or null if it gives the step's item itself.</summary>

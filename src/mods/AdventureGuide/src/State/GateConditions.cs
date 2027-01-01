@@ -319,8 +319,8 @@ public sealed partial class GateConditions
                 ? "Only before claiming your Reliquary"
                 : "Requires a claimed Reliquary",
             GateAtomKind.EncounterWon => atom.Quantity > 1
-                ? "Requires defeating all " + atom.Quantity + " " + name
-                : "Requires defeating " + name,
+                ? $"Defeat all {atom.Quantity} {name} first"
+                : $"Defeat {name} first",
             _ => throw new InvalidOperationException($"Unknown gate atom kind '{atom.Kind}'"),
         };
     }

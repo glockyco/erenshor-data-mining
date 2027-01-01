@@ -328,7 +328,7 @@ public sealed class CanonicalSourceNavigationTests
         Assert.NotNull(graph.FindRoute("Home", "A"));
         var result = resolver.Resolve(quest, quest.Steps![0], "Home");
         Assert.False(result.CanNavigate);
-        Assert.Equal("No route reaches this requirement.", result.Message);
+        Assert.Equal("The guide knows no open way there yet.", result.Message);
     }
 
     [Theory]
