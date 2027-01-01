@@ -35,6 +35,11 @@ public sealed class TrackerWindow
     private const float CompactPadLeft = 8f;
     private const float CompactPadRight = 6f;
     private const float LineGap = 1f;
+
+    // In lines of text. The names stand out at the left edge, and a line runs
+    // between the quests, so that the start of each shows at a glance.
+    private const float EntryGap = 0.4f;
+    private const float EntryIndent = 0.5f;
     private const int DrawFlagsRoundCornersAll = 240;
 
     private readonly GuideData _data;
@@ -444,18 +449,23 @@ public sealed class TrackerWindow
             float visibleBottom = childPos.Y + ImGui.GetWindowHeight();
             var contentBottom = ImGui.GetCursorScreenPos();
             int hidden = 0;
+            bool isFirst = true;
+            float gap = EntryGap * ImGui.GetFontSize();
 
             for (int i = 0; i < _sorted.Count; i++)
             {
                 var questKey = _sorted[i];
                 var quest = _data.GetByDBName(questKey);
-                if (quest == null)
+                float alpha = quest == null ? 0f : EntryAlpha(questKey);
+                if (alpha <= 0f)
                     continue;
 
+                if (!isFirst)
+                    ImGui.SetCursorPosY(ImGui.GetCursorPosY() + gap);
                 float top = ImGui.GetCursorScreenPos().Y;
                 if (
                     _compact
-                    && i > 0
+                    && !isFirst
                     && _heights.TryGetValue(questKey, out float height)
                     && top + height > visibleBottom
                 )
@@ -465,25 +475,25 @@ public sealed class TrackerWindow
                     hidden++;
                     continue;
                 }
-                DrawQuestEntry(quest, questKey);
+                if (!isFirst)
+                    DrawRule(top - (gap + ImGui.GetStyle().ItemSpacing.Y) * 0.5f, alpha);
+                DrawQuestEntry(quest!, questKey, alpha);
+                isFirst = false;
                 contentBottom = ImGui.GetCursorScreenPos();
-                if (contentBottom.Y > top)
-                    _heights[questKey] = contentBottom.Y - top - ImGui.GetStyle().ItemSpacing.Y;
+                _heights[questKey] = contentBottom.Y - top - ImGui.GetStyle().ItemSpacing.Y;
             }
             _hidden = hidden;
 
             // Record bounds for next frame's backdrop with per-side padding
             // tuned so the visual gap looks even despite ImGui's internal
             // window padding and trailing item spacing.
-            float itemSpacing = ImGui.GetStyle().ItemSpacing.Y;
             // Clamp bottom to visible child bounds so off-screen scrolled
             // entries don't extend the backdrop past the window edge.
-            // When content fits, subtract trailing item spacing; when
-            // scrolling, use the child's visible bottom edge directly.
+            // When scrolling, use the child's visible bottom edge directly.
             float scale = _config.ResolvedUiScale;
             float bottomY =
                 contentBottom.Y <= visibleBottom
-                    ? contentBottom.Y - itemSpacing + CompactPadBottom * scale
+                    ? contentBottom.Y + CompactPadBottom * scale
                     : visibleBottom + CompactPadBottom * scale;
             if (hidden > 0)
                 bottomY += ImGui.GetFontSize();
@@ -499,31 +509,44 @@ public sealed class TrackerWindow
         }
     }
 
-    private void DrawQuestEntry(QuestEntry quest, string questKey)
+    /// <summary>How far an entry has faded in or out. Zero when it isn't drawn.</summary>
+    private float EntryAlpha(string questKey)
+    {
+        float now = UnityEngine.Time.realtimeSinceStartup;
+        bool navigationOrigin = questKey == _lastNavigationQuestKey;
+        if (!navigationOrigin && _fadingOut.TryGetValue(questKey, out float fadeStart))
+            return UnityEngine.Mathf.Clamp01(1f - (now - fadeStart) / FadeOutDuration);
+        if (!navigationOrigin && !_tracker.IsTracked(questKey))
+            return 0f;
+        float addedAt = GetOrDefaultAnim(questKey).AddedAt;
+        // The first frame shows a little, because zero means that nothing is there.
+        return addedAt > 0
+            ? UnityEngine.Mathf.Clamp((now - addedAt) / FadeInDuration, 0.01f, 1f)
+            : 1f;
+    }
+
+    /// <summary>A thin line between two quests.</summary>
+    private static void DrawRule(float y, float alpha)
+    {
+        float left = ImGui.GetCursorScreenPos().X;
+        float thickness = Math.Max(1f, (float)Math.Round(ImGui.GetFontSize() * 0.05f));
+        CimguiNative.ImDrawList_AddRectFilled(
+            CimguiNative.igGetWindowDrawList(),
+            new CimguiNative.Vec2(left, (float)Math.Round(y)),
+            new CimguiNative.Vec2(
+                left + ImGui.GetContentRegionAvail().X,
+                (float)Math.Round(y) + thickness
+            ),
+            Theme.WithAlpha(Theme.BorderDim, alpha),
+            0f,
+            0
+        );
+    }
+
+    private void DrawQuestEntry(QuestEntry quest, string questKey, float entryAlpha)
     {
         var anim = GetOrDefaultAnim(questKey);
         float now = UnityEngine.Time.realtimeSinceStartup;
-        bool navigationOrigin = questKey == _lastNavigationQuestKey;
-        float fadeStart = 0f;
-        bool isFadingOut = !navigationOrigin && _fadingOut.TryGetValue(questKey, out fadeStart);
-
-        if (!navigationOrigin && !isFadingOut && !_tracker.IsTracked(questKey))
-            return;
-        // Compute entry alpha for fade-in or fade-out
-        float entryAlpha = 1f;
-        if (isFadingOut)
-        {
-            float elapsed = now - fadeStart;
-            entryAlpha = UnityEngine.Mathf.Clamp01(1f - elapsed / FadeOutDuration);
-            if (entryAlpha <= 0f)
-                return;
-        }
-        else if (anim.AddedAt > 0)
-        {
-            float elapsed = now - anim.AddedAt;
-            if (elapsed < FadeInDuration)
-                entryAlpha = elapsed / FadeInDuration;
-        }
 
         ImGui.PushID(questKey);
 
@@ -551,6 +574,8 @@ public sealed class TrackerWindow
         );
         ImGui.BeginGroup();
         bool onButton = DrawNameLine(quest, row, flash);
+        float indent = EntryIndent * ImGui.GetFontSize();
+        ImGui.Indent(indent);
         if (_nav.OriginQuest?.DBName == quest.DBName && NavigationDisplay.HasGuidance(_nav))
             NavigationDisplay.DrawNextAction(
                 _nav,
@@ -569,8 +594,10 @@ public sealed class TrackerWindow
         if (_nav.OriginQuest?.DBName == quest.DBName)
             for (int i = 1; i < row.Details.Count; i++)
                 Controls.Text(row.Details[i], Theme.TextSecondary);
-        ImGui.EndGroup();
+        ImGui.Unindent(indent);
+        // The entry keeps the usual room below it, which its height counts on.
         ImGui.PopStyleVar();
+        ImGui.EndGroup();
         if (!onButton && ImGui.IsItemHovered())
             DrawEntryTooltip(quest, row);
 
@@ -586,8 +613,6 @@ public sealed class TrackerWindow
             }
             ImGui.EndPopup();
         }
-
-        ImGui.Spacing();
 
         if (entryAlpha < 1f)
             ImGui.PopStyleVar();
@@ -666,7 +691,9 @@ public sealed class TrackerWindow
         ImGui.SetCursorPos(start);
         ImGui.PushStyleColor(ImGuiCol.Text, flash ?? Theme.GetQuestColor(_state, quest));
         ImGui.PushTextWrapPos(right);
+        ImGui.PushFont(OutlinedFontAtlas.Name);
         ImGui.TextUnformatted(row.Name);
+        ImGui.PopFont();
         ImGui.PopTextWrapPos();
         ImGui.PopStyleColor();
         if (!ImGui.IsItemHovered())
