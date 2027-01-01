@@ -255,8 +255,7 @@ public sealed class StepPlannerTests
         var quest = Guide.GetByDBName("VithTokenMOB2")!;
         string? Source()
         {
-            planner.BeginRound();
-            return planner.PlanInRound(quest, quest.Steps![0]).Source?.Name;
+            return Round(planner, [(quest, quest.Steps![0])])[quest].Source?.Name;
         }
         bool Observe() => planner.ObserveScripted(key => walk.IsLive(key) ? 7 : 0);
 
@@ -315,12 +314,14 @@ public sealed class StepPlannerTests
         {
             for (int round = 1; ; round++)
             {
-                planner.BeginRound();
-                foreach (var quest in quests)
-                    planner.PlanInRound(
-                        quest,
-                        StepProgress.GetCurrentStep(quest, walk.State, Guide)!
-                    );
+                Round(
+                    planner,
+                    [
+                        .. quests.Select(quest =>
+                            (quest, StepProgress.GetCurrentStep(quest, walk.State, Guide)!)
+                        ),
+                    ]
+                );
                 if (!planner.IsBehind)
                     return round;
             }
@@ -331,5 +332,62 @@ public sealed class StepPlannerTests
         walk.State.Update();
         Assert.Equal(3, Rounds());
         Assert.Equal(1, Rounds());
+    }
+
+    [Fact]
+    public void The_plan_that_has_waited_longest_is_next_whatever_changes_meanwhile()
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        (QuestEntry Quest, QuestStep)[] wanted =
+        [
+            .. new[] { "WoflMeat", "VithTokenMOB2", "ANGLERRING" }
+                .Select(name => Guide.GetByDBName(name)!)
+                .Select(quest => (quest, StepProgress.GetCurrentStep(quest, walk.State, Guide)!)),
+        ];
+        var before = Round(planner, wanted);
+        for (int turn = 0; turn < wanted.Length; turn++)
+        {
+            walk.Game.PlayerLevel--;
+            walk.State.Update();
+            var after = Round(planner, wanted);
+            Assert.All(wanted.Select((want, at) => (want.Quest, at)), row =>
+                Assert.Equal(
+                    row.at != turn,
+                    ReferenceEquals(before[row.Quest].Requirements, after[row.Quest].Requirements)
+                )
+            );
+            before = after;
+        }
+    }
+
+    [Fact]
+    public void A_round_waits_while_something_else_searches()
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        var quest = Guide.GetByDBName("WoflMeat")!;
+        var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
+        Round(planner, [(quest, step)]);
+        walk.Game.PlayerLevel--;
+        walk.State.Update();
+
+        UnityEngine.Time.frameCount++;
+        planner.Resolve(quest, step, "Azure", null, null, out _, out _);
+        planner.PlanRound([(quest, step)], []);
+        Assert.True(planner.IsBehind);
+        Round(planner, [(quest, step)]);
+        Assert.False(planner.IsBehind);
+    }
+
+    private static Dictionary<QuestEntry, StepPlan> Round(
+        StepPlanner planner,
+        IReadOnlyList<(QuestEntry, QuestStep)> wanted
+    )
+    {
+        UnityEngine.Time.frameCount++;
+        var plans = new Dictionary<QuestEntry, StepPlan>();
+        planner.PlanRound(wanted, plans);
+        return plans;
     }
 }

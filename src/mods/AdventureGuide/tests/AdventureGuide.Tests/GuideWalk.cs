@@ -87,8 +87,11 @@ internal sealed class GuideWalk : IDisposable
     /// <summary>The tracker checks one row every 0.1 s, so a frame takes a bit longer here.</summary>
     private const float FrameTime = 0.11f;
 
-    /// <summary>The arrow looks for the nearest place every 0.25 s.</summary>
-    private const int FramesToSettle = 3;
+    /// <summary>
+    /// The arrow looks for the nearest place every 0.25 s, and each of three pages
+    /// waits for a frame in which nothing else searches.
+    /// </summary>
+    private const int FramesToSettle = 6;
 
     /// <summary>The tracker looks at hours and living creatures every 2 s.</summary>
     private const int FramesToLookAround = 20;

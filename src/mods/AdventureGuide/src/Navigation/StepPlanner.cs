@@ -44,7 +44,7 @@ internal sealed class StepPlanner
         (RequirementResolution Requirements, int Revision)
     > _plans = new();
     private string? _scene;
-    private bool _hasResolved;
+    private int _searchedIn = -1;
     private int _revision;
     private int _stateVersion;
 
@@ -74,6 +74,9 @@ internal sealed class StepPlanner
         _stateVersion = state.Version;
         _liveIds = new int[data.ActivationCharacters.Count];
     }
+
+    /// <summary>Whether this frame has searched already, for the arrow, a page or a row.</summary>
+    public bool HasSearched => _searchedIn == Time.frameCount;
 
     /// <summary>Changes when a plan can come out differently than before.</summary>
     public int Revision
@@ -117,46 +120,62 @@ internal sealed class StepPlanner
     }
 
     /// <summary>
-    /// Start planning a list of quests. One changed plan is resolved per round,
-    /// so that picking up an item never holds up a frame for all of them.
+    /// The plans for a list of quests. A search can take milliseconds, so only one
+    /// plan from before the last change is searched again, and none in a frame that
+    /// has searched already. The one that has waited longest comes first, so each has
+    /// its turn even when the next change comes before all are done.
     /// </summary>
-    public void BeginRound() => IsBehind = _hasResolved = false;
-
-    /// <summary>The plan for a quest of the list, which may be from before the last change.</summary>
-    public StepPlan PlanInRound(QuestEntry quest, QuestStep step)
+    public void PlanRound(
+        IReadOnlyList<(QuestEntry Quest, QuestStep Step)> wanted,
+        Dictionary<QuestEntry, StepPlan> plans
+    )
     {
         KeepPlansOf(_state.CurrentZone);
-        if (
-            _hasResolved
-            && _plans.TryGetValue((quest, step), out var known)
-            && known.Revision != Revision
-        )
+        int behind = 0;
+        (QuestEntry, QuestStep) oldest = default;
+        int oldestRevision = int.MaxValue;
+        for (int i = 0; i < wanted.Count; i++)
         {
-            IsBehind = true;
-            return WithPlace(known.Requirements);
+            // Nothing can stand in for a plan that was never made.
+            if (!_plans.TryGetValue(wanted[i], out var known))
+                Search(wanted[i]);
+            else if (known.Revision != Revision)
+            {
+                behind++;
+                if (known.Revision < oldestRevision)
+                    (oldest, oldestRevision) = (wanted[i], known.Revision);
+            }
         }
-        return Plan(quest, step);
+        if (behind > 0 && !HasSearched)
+        {
+            Search(oldest);
+            behind--;
+        }
+        IsBehind = behind > 0;
+        for (int i = 0; i < wanted.Count; i++)
+            plans[wanted[i].Quest] = WithPlace(_plans[wanted[i]].Requirements);
     }
 
     /// <summary>The plan for a step that the player doesn't follow, with its place.</summary>
     public StepPlan Plan(QuestEntry quest, QuestStep step)
     {
-        string scene = _state.CurrentZone;
-        KeepPlansOf(scene);
+        KeepPlansOf(_state.CurrentZone);
         if (!_plans.TryGetValue((quest, step), out var plan) || plan.Revision != Revision)
-        {
-            _hasResolved = true;
-            plan = (
-                NavigationResolutionPolicy.ExplainDeadEnd(
-                    Resolve(quest, step, scene, null, null, out _, out _),
-                    scene,
-                    _graph.HasOpenExit(scene)
-                ),
-                Revision
-            );
-            _plans[(quest, step)] = plan;
-        }
-        return WithPlace(plan.Requirements);
+            Search((quest, step));
+        return WithPlace(_plans[(quest, step)].Requirements);
+    }
+
+    private void Search((QuestEntry Quest, QuestStep Step) wanted)
+    {
+        string scene = _state.CurrentZone;
+        _plans[wanted] = (
+            NavigationResolutionPolicy.ExplainDeadEnd(
+                Resolve(wanted.Quest, wanted.Step, scene, null, null, out _, out _),
+                scene,
+                _graph.HasOpenExit(scene)
+            ),
+            Revision
+        );
     }
 
     private void KeepPlansOf(string scene)
@@ -187,6 +206,7 @@ internal sealed class StepPlanner
         out QuestEntry activeQuest
     )
     {
+        _searchedIn = Time.frameCount;
         // A manual source must be resolved before automatic quest-reward unwrapping.
         (activeStep, activeQuest) =
             selection?.IsFor(quest, step) == true

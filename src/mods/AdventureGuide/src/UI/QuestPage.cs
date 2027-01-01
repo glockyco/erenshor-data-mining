@@ -72,6 +72,10 @@ internal sealed class QuestPage
         float now = UnityEngine.Time.realtimeSinceStartup;
         if (isCurrent && now - _lookedAt < SecondsBetweenLooks)
             return;
+        // The arrow has just searched for the same change. One frame later is soon
+        // enough for a page that is open already.
+        if (!isCurrent && _quest?.DBName == selectedKey && _nav.Planner.HasSearched)
+            return;
         _lookedAt = now;
         if (!isCurrent)
         {

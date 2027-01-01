@@ -24,13 +24,10 @@ public sealed class TrackerTurnsTests
     public void Every_row_has_its_turn_while_the_player_loots_what_no_quest_needs() =>
         ClaimWhileLooting("item:cloth scrap", isNeeded: false);
 
-    // Each of them starts again at the first quest. The quests that are tracked last
-    // never have their turn.
+    // Each of them makes all plans old again, before the last row has had its turn.
     [Fact]
     public void Every_row_has_its_turn_while_the_player_loots_what_a_quest_needs() =>
-        KnownMistake.Shows("rows are behind, all at the end", () =>
-            ClaimWhileLooting("item:gen - luminstone", isNeeded: true)
-        );
+        ClaimWhileLooting("item:gen - luminstone", isNeeded: true);
 
     private static void ClaimWhileLooting(string item, bool isNeeded) =>
         ClaimWhile(
@@ -72,14 +69,7 @@ public sealed class TrackerTurnsTests
             .Range(0, tracked.Length)
             .Where(at => Row(fresh, tracked[at]) != kept[at])
             .ToList();
-        bool atTheEnd = behind.SequenceEqual(
-            Enumerable.Range(tracked.Length - behind.Count, behind.Count)
-        );
-        Assert.True(
-            behind.Count == 0,
-            $"{behind.Count} rows are behind, "
-                + (atTheEnd ? "all at the end" : string.Join(", ", behind))
-        );
+        Assert.True(behind.Count == 0, $"Rows {string.Join(", ", behind)} are behind");
     }
 
     private static string Row(TestGuide guide, string name)

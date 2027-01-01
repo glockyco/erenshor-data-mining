@@ -194,9 +194,9 @@ internal sealed class TestGuide : IDisposable
 
     public void Draw()
     {
-        Rows.RebuildIfNeeded();
         foreach (var (quest, page) in _pages)
             page.Show(quest.DBName);
+        Rows.RebuildIfNeeded();
     }
 
     // ── What it shows ───────────────────────────────────────────────

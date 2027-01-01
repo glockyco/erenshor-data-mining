@@ -21,8 +21,7 @@ public sealed class SearchBudgetTests
     /// <summary>One as the creature dies, and one when its place begins to wait.</summary>
     private const int MarkersPerDeath = 2;
 
-    /// <summary>The arrow, one row and the quest page.</summary>
-    private const int SearchesPerFrame = 3;
+    private const int SearchesPerFrame = 1;
     private const int WaysPerSearch = 4_000;
     private const long BytesPerSearch = 6_500_000;
 

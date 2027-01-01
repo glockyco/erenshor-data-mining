@@ -20,6 +20,7 @@ internal sealed class TrackerRows
 
     // Sorted working copy — includes both tracked and fading-out entries
     private readonly List<string> _sorted = new();
+    private readonly List<(QuestEntry Quest, QuestStep Step)> _wanted = new();
     private readonly Dictionary<QuestEntry, StepPlan> _plans = new();
     private readonly Func<QuestEntry, StepDistance> _locate;
     private readonly Dictionary<string, StepDistance> _distances = new(
@@ -57,13 +58,7 @@ internal sealed class TrackerRows
         _tracker = tracker;
         _fadingOut = fadingOut;
         _locate = quest =>
-        {
-            if (StepProgress.GetCurrentStep(quest, _state, _data) is not { } step)
-                return StepDistance.Unknown;
-            var plan = _nav.Planner.PlanInRound(quest, step);
-            _plans[quest] = plan;
-            return plan.Where;
-        };
+            _plans.TryGetValue(quest, out var plan) ? plan.Where : StepDistance.Unknown;
     }
 
     /// <summary>The DB names of the listed quests, in the order of the tracker.</summary>
@@ -241,8 +236,7 @@ internal sealed class TrackerRows
         // DrawQuestNameAndLevel to display distance for same-zone quests.
         if (GameData.PlayerControl != null)
         {
-            _plans.Clear();
-            _nav.Planner.BeginRound();
+            PlanRows();
             TrackerSorter.ComputeDistances(
                 _sorted,
                 _data,
@@ -279,6 +273,20 @@ internal sealed class TrackerRows
             if (quest != null)
                 _rows[questKey] = BuildRow(quest);
         }
+    }
+
+    private void PlanRows()
+    {
+        _wanted.Clear();
+        foreach (string questKey in _sorted)
+            if (
+                !TrackerSorter.IsMeasuredByTheArrow(questKey, _nav.Target)
+                && _data.GetByDBName(questKey) is { } quest
+                && StepProgress.GetCurrentStep(quest, _state, _data) is { } step
+            )
+                _wanted.Add((quest, step));
+        _plans.Clear();
+        _nav.Planner.PlanRound(_wanted, _plans);
     }
 
     // ── Step advance detection ───────────────────────────────────────
