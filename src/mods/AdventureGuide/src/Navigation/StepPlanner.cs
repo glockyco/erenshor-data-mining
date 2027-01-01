@@ -48,10 +48,7 @@ internal sealed class StepPlanner
     private int _revision;
     private int _stateVersion;
 
-    // The state that the routes were last built for. The player can pick up a
-    // key after navigation updated, and the tracker draws before its next update.
-    private int _routesVersion;
-    private bool _plannedOnOldRoutes;
+    // Which scripted characters and chests are in the zone.
     private readonly int[] _liveIds;
 
     /// <summary>Whether the last round still used a plan from before the last change.</summary>
@@ -74,7 +71,7 @@ internal sealed class StepPlanner
         _nearest = nearest;
         _player = player;
         _places = new SourcePlaces(data, state.Gates, state.CountItemDelegate);
-        _stateVersion = _routesVersion = state.Version;
+        _stateVersion = state.Version;
         _liveIds = new int[data.ActivationCharacters.Count];
     }
 
@@ -90,20 +87,6 @@ internal sealed class StepPlanner
             }
             return _revision;
         }
-    }
-
-    /// <summary>Whether the routes know the player's current state.</summary>
-    public bool HasCurrentRoutes => _routesVersion == _state.Version;
-
-    /// <summary>Build the routes for the current state. Plans on the old ones no longer count.</summary>
-    public void RebuildRoutes()
-    {
-        _graph.Rebuild();
-        _routesVersion = _state.Version;
-        if (!_plannedOnOldRoutes)
-            return;
-        _plannedOnOldRoutes = false;
-        _revision++;
     }
 
     /// <summary>
@@ -144,7 +127,7 @@ internal sealed class StepPlanner
     {
         KeepPlansOf(_state.CurrentZone);
         if (
-            (_hasResolved || !HasCurrentRoutes)
+            _hasResolved
             && _plans.TryGetValue((quest, step), out var known)
             && known.Revision != Revision
         )
@@ -163,8 +146,6 @@ internal sealed class StepPlanner
         if (!_plans.TryGetValue((quest, step), out var plan) || plan.Revision != Revision)
         {
             _hasResolved = true;
-            if (!HasCurrentRoutes)
-                _plannedOnOldRoutes = IsBehind = true;
             plan = (
                 NavigationResolutionPolicy.ExplainDeadEnd(
                     Resolve(quest, step, scene, null, null, out _, out _),

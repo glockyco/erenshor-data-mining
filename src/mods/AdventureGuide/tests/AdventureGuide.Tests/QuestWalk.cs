@@ -48,7 +48,7 @@ internal sealed class QuestWalk
         GameData.PlanningUI = new PlanningTableUI();
         State = new QuestStateTracker(data, Game);
         State.OnSceneChanged("Azure");
-        _graph = new ZoneGraph(data, State.Gates);
+        _graph = new ZoneGraph(data, State.Gates, () => State.Version);
         State.RouteCost = scene => _graph.RouteCost(State.CurrentZone, scene);
         _places = new SourcePlaces(data, State.Gates, State.CountItemDelegate);
         RequirementResolver? resolver = null;
@@ -404,7 +404,6 @@ internal sealed class QuestWalk
                 .GetValue(GameData.PlanningUI)!;
         icon.MyItem = new Item { name = atom.Ref["item:".Length..] };
         State.Update();
-        Refresh();
         return null;
     }
 
@@ -462,7 +461,6 @@ internal sealed class QuestWalk
         if (Game.Completed.Contains(quest.DBName) || !Game.Active.Add(quest.DBName))
             return;
         State.OnQuestAssigned(quest.DBName);
-        Refresh();
     }
 
     private void Complete(QuestEntry quest)
@@ -478,7 +476,6 @@ internal sealed class QuestWalk
         if (quest.StableKey == "quest:claimreliquary")
             Game.AccountClaimed = true;
         State.Update();
-        Refresh();
         if (quest.Rewards?.NextQuestStableKey is { } next)
             if (_data.GetByStableKey(next) is { } nextQuest)
                 Start(nextQuest);
@@ -529,7 +526,6 @@ internal sealed class QuestWalk
     {
         Game.Inventory[item] = Game.Inventory.GetValueOrDefault(item) + count;
         State.OnInventoryChanged();
-        Refresh();
     }
 
     private void MoveTo(string scene)
@@ -537,8 +533,5 @@ internal sealed class QuestWalk
         if (string.Equals(scene, State.CurrentZone, StringComparison.OrdinalIgnoreCase))
             return;
         State.OnSceneChanged(scene);
-        Refresh();
     }
-
-    private void Refresh() => _graph.Rebuild();
 }

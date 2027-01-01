@@ -40,6 +40,18 @@ public sealed class GuideWalkTests
         Assert.True(old.Count == 0, $"{old.Count} old answers\n{string.Join('\n', old.Take(10))}");
     }
 
+    // Many plans look right on old routes, so chance alone wouldn't show them.
+    [Fact]
+    public void A_way_between_zones_that_opens_or_closes_reaches_every_answer()
+    {
+        foreach (var player in Players)
+        {
+            using var walk = new GuideWalk(Guide, player, 1, PagesOf(player));
+            for (int i = 0; i < 8; i++)
+                Assert.Empty(walk.Next(GameChange.WayItem));
+        }
+    }
+
     // Any of these could be forgotten when less is recalculated. So the walk has
     // to see it wherever the change can show.
     [Theory]
@@ -47,6 +59,7 @@ public sealed class GuideWalkTests
     [InlineData(GameChange.LostItem, "plan", "row", "page", "needed loot", "markers")]
     [InlineData(GameChange.WornItem, "plan", "row")]
     [InlineData(GameChange.Charm, "plan", "row")]
+    [InlineData(GameChange.WayItem, "plan", "row")]
     [InlineData(GameChange.QuestAccepted, "plan", "row", "needed loot", "markers", "quest list")]
     [InlineData(GameChange.QuestFinished, "plan", "row", "needed loot", "markers", "quest list")]
     [InlineData(GameChange.QuestByScript, "plan", "row", "needed loot", "markers", "quest list")]
@@ -99,28 +112,6 @@ public sealed class GuideWalkTests
             for (int i = 0; i < 6; i++)
                 Assert.Empty(walk.NextUnheard(change));
         }
-    }
-
-    [Fact]
-    public void A_plan_from_before_the_new_routes_is_made_again()
-    {
-        int old = 0;
-        foreach (bool forgotten in new[] { false, true })
-        foreach (var player in Players)
-        {
-            var pages = player.Tracked.Select(name => Guide.GetByDBName(name)!);
-            using var walk = new GuideWalk(Guide, player, 1, pages);
-            for (int i = 0; i < 8; i++)
-            {
-                var answers = walk.NextBeforeRoutes(forgotten);
-                if (forgotten)
-                    old += answers.Count;
-                else
-                    Assert.Empty(answers);
-            }
-        }
-
-        Assert.True(old > 0, "The walk doesn't see a plan on old routes.");
     }
 
     /// <summary>Some changes show only in one situation, which the players rarely meet.</summary>

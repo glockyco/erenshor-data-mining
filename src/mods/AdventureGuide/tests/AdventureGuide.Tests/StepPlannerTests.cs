@@ -71,7 +71,6 @@ public sealed class StepPlannerTests
         prepare(walk);
         walk.State.SyncFromGameData();
         var planner = walk.Planner();
-        planner.RebuildRoutes();
         var quest = Guide.GetByDBName("LEAVESTOWAWAY")!;
         var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
         var plan = planner.Plan(quest, step);
@@ -285,44 +284,22 @@ public sealed class StepPlannerTests
         Assert.Equal(before, planner.Revision);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void A_key_that_is_picked_up_before_the_routes_are_rebuilt_counts(bool hadPlan)
+    [Fact]
+    public void A_key_opens_its_way_in_the_next_plan()
     {
         var walk = new QuestWalk(Guide, Rewards);
         var planner = walk.Planner();
         var quest = Guide.GetByDBName("BraxRune")!;
         // Without the Ancient Braxonian Key, the only way leads through the Reliquary.
-        bool NeedsKey()
-        {
-            planner.BeginRound();
-            return planner
-                .PlanInRound(quest, quest.Steps![0])
+        bool NeedsKey() =>
+            planner
+                .Plan(quest, quest.Steps![0])
                 .Requirements.Chain.Any(link => link.Label.Contains("Reliquary Key"));
-        }
-        planner.RebuildRoutes();
-        if (hadPlan)
-            Assert.True(NeedsKey());
+        Assert.True(NeedsKey());
 
         walk.Game.Inventory["item:key -  ancient braxonian key"] = 1;
         walk.State.OnInventoryChanged();
-        NeedsKey();
-        Assert.True(planner.IsBehind);
-        planner.RebuildRoutes();
         Assert.False(NeedsKey());
-        Assert.False(planner.IsBehind);
-    }
-
-    [Fact]
-    public void Rebuilt_routes_alone_keep_the_plans()
-    {
-        // Every death in the zone rebuilds them.
-        var walk = new QuestWalk(Guide, Rewards);
-        var planner = walk.Planner();
-        int before = planner.Revision;
-        planner.RebuildRoutes();
-        Assert.Equal(before, planner.Revision);
     }
 
     [Fact]
@@ -351,7 +328,6 @@ public sealed class StepPlannerTests
         Assert.Equal(1, Rounds());
         walk.Game.Inventory["item:unrelated"] = 1;
         walk.State.OnInventoryChanged();
-        planner.RebuildRoutes();
         Assert.Equal(3, Rounds());
         Assert.Equal(1, Rounds());
     }

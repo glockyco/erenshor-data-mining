@@ -1,4 +1,3 @@
-using System.Reflection;
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
 using AdventureGuide.State;
@@ -15,6 +14,9 @@ internal enum GameChange
     LostItem,
     WornItem,
     Charm,
+
+    /// <summary>An item that opens a way between two zones comes or goes.</summary>
+    WayItem,
 
     /// <summary>The bag reports itself although nothing in it changed.</summary>
     OpenedBag,
@@ -213,12 +215,12 @@ internal sealed class GuideWalk : IDisposable
         );
 
     /// <summary>
-    /// Make one change at random and let the guide catch up with it. Returns what
-    /// stayed old.
+    /// Make one change, at random if none is asked for, and let the guide catch up
+    /// with it. Returns what stayed old.
     /// </summary>
-    public List<OldAnswer> Next()
+    public List<OldAnswer> Next(GameChange? asked = null)
     {
-        var change = Pick(Kinds);
+        var change = asked ?? Pick(Kinds);
         Play(change);
         // The game can change between the guide's update and its drawing.
         if (OneIn(3))
@@ -243,26 +245,6 @@ internal sealed class GuideWalk : IDisposable
         var old = Compare(change, kept);
         Settle(change);
         return old;
-    }
-
-    /// <summary>
-    /// Take or lose an item that opens a way, and draw before the guide has new routes.
-    /// "forgotten" leaves out the note that plans were made on the old ones.
-    /// </summary>
-    public List<OldAnswer> NextBeforeRoutes(bool forgotten)
-    {
-        string item = Pick(_wayItems);
-        if (Game.CountOf(item) > 0)
-            Game.Lose(item);
-        else
-            Game.Loot(item);
-        Guide.Draw();
-        if (forgotten)
-            typeof(StepPlanner)
-                .GetField("_plannedOnOldRoutes", BindingFlags.Instance | BindingFlags.NonPublic)!
-                .SetValue(Guide.Nav.Planner, false);
-        Settle(FramesToSettle);
-        return Compare(GameChange.NeededItem, Guide.Answers());
     }
 
     private List<OldAnswer> Compare(GameChange change, Dictionary<string, string> kept)
@@ -298,11 +280,18 @@ internal sealed class GuideWalk : IDisposable
                 Game.Loot("item:cloth scrap " + _random.Next(9), _random.Next(1, 4));
                 break;
             case GameChange.NeededItem:
-                Game.Loot(Pick(OneIn(3) ? _wayItems : Game.Mentioned), _random.Next(1, 4));
+                Game.Loot(Pick(Game.Mentioned), _random.Next(1, 4));
                 break;
             case GameChange.LostItem:
                 if (Game.Held.ToList() is { Count: > 0 } held)
                     Game.Lose(Pick(held));
+                break;
+            case GameChange.WayItem:
+                string opener = Pick(_wayItems);
+                if (Game.CountOf(opener) > 0)
+                    Game.Lose(opener);
+                else
+                    Game.Loot(opener);
                 break;
             case GameChange.WornItem:
                 Game.Wear(Pick(OneIn(2) ? _worn : Game.Mentioned));

@@ -93,6 +93,7 @@ public sealed class ZoneGraph
 
         internal RouteLookup(ZoneGraph graph, string scene, Func<int?, bool>? canOpen = null)
         {
+            graph.Renew();
             _graph = graph;
             _canOpen = canOpen;
             Scene = scene;
@@ -175,6 +176,14 @@ public sealed class ZoneGraph
     internal RouteLookup BuildRouteLookup(string scene, Func<int?, bool> canOpen) =>
         new(this, scene, canOpen);
 
+    // Each question about routes starts here, so that nobody has to rebuild them in
+    // time and nobody sees old ones.
+    private void Renew()
+    {
+        if (_version != null && _version() != _builtFor)
+            Rebuild();
+    }
+
     /// <summary>Added to the cost of a route that needs something first.</summary>
     internal const int LockedCost = 1000;
 
@@ -186,6 +195,7 @@ public sealed class ZoneGraph
     /// </summary>
     internal int RouteCost(string from, string to)
     {
+        Renew();
         if (!string.Equals(_currentRoutes?.Scene, from, StringComparison.OrdinalIgnoreCase))
             _currentRoutes = new RouteLookup(this, from);
         return _currentRoutes!.Cost(to);
@@ -195,8 +205,11 @@ public sealed class ZoneGraph
         zoneKey != null && _zoneKeyToScene.TryGetValue(zoneKey, out var scene) ? scene : null;
 
     /// <summary>Whether the player can leave the scene right now.</summary>
-    internal bool HasOpenExit(string scene) =>
-        _adj.TryGetValue(scene, out var edges) && edges.Exists(edge => edge.accessible);
+    internal bool HasOpenExit(string scene)
+    {
+        Renew();
+        return _adj.TryGetValue(scene, out var edges) && edges.Exists(edge => edge.accessible);
+    }
 
     /// <summary>The item that takes the player to the zone, or null when none does.</summary>
     internal ItemRoute? FindItemRoute(string scene, string destinationZoneKey)
@@ -233,10 +246,18 @@ public sealed class ZoneGraph
         StringComparer.OrdinalIgnoreCase
     );
 
-    public ZoneGraph(GuideData data, GateConditions gates)
+    private readonly Func<int>? _version;
+    private int _builtFor;
+
+    /// <summary>
+    /// "version" changes with everything that can open or close a way. Without it,
+    /// as in tests of the graph alone, the caller rebuilds.
+    /// </summary>
+    public ZoneGraph(GuideData data, GateConditions gates, Func<int>? version = null)
     {
         _data = data;
         _gates = gates;
+        _version = version;
 
         foreach (var kvp in data.ZoneLookup)
             _zoneKeyToScene[kvp.Value.StableKey] = kvp.Key;
@@ -279,13 +300,12 @@ public sealed class ZoneGraph
     private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
 
     /// <summary>
-    /// Rebuild the adjacency graph from current zone line data and gate facts.
-    /// Call when guide state changes.
-    /// Every NPC death and inventory change calls it, so it refills the edge
-    /// lists in place instead of allocating a new graph.
+    /// Read which zone lines and item routes are open now. It refills the lists in
+    /// place, so that a change of the state allocates no new graph.
     /// </summary>
     public void Rebuild()
     {
+        _builtFor = _version?.Invoke() ?? 0;
         _currentRoutes = null;
         foreach (var existing in _adj.Values)
             existing.Clear();
@@ -359,6 +379,7 @@ public sealed class ZoneGraph
     /// </summary>
     public Route? FindRoute(string currentScene, string targetScene)
     {
+        Renew();
         if (string.Equals(currentScene, targetScene, StringComparison.OrdinalIgnoreCase))
             return null; // same zone, no routing needed
 

@@ -260,7 +260,7 @@ public sealed class NavigationController
         _miningTracker = miningTracker;
         _lootScanner = lootScanner;
         _pickups = pickups;
-        _zoneGraph = new ZoneGraph(data, state.Gates);
+        _zoneGraph = new ZoneGraph(data, state.Gates, () => state.Version);
         _routeCost = scene => _zoneGraph.RouteCost(_state.CurrentZone, scene);
         state.RouteCost = _routeCost;
         _places = new SourcePlaces(data, state.Gates, _countItem);
@@ -932,7 +932,6 @@ public sealed class NavigationController
             return false;
         _navigationScene = currentScene;
         _hasOfferings = HasOfferings(currentScene);
-        _planner.RebuildRoutes();
         InvalidateCrossZoneCache();
         if (!_navigatingTreasure)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
@@ -976,7 +975,6 @@ public sealed class NavigationController
 
     private void RefreshForState(string currentScene)
     {
-        _planner.RebuildRoutes();
         if (_navigatingTreasure)
             RevalidateCrossZoneCache(currentScene);
         else
@@ -994,9 +992,6 @@ public sealed class NavigationController
     public void Update(string currentScene)
     {
         ObserveScene(currentScene);
-        // Not every change of the state refreshes navigation itself.
-        if (!_planner.HasCurrentRoutes)
-            _planner.RebuildRoutes();
         if (_hasOfferings && _planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
         Lead(currentScene);
