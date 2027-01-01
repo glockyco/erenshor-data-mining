@@ -61,7 +61,7 @@ If a picture can't come from the game, list the file in `wiki/pictures/other-sou
 | `fight` | | Lets the party and the target fight each other. |
 | `treasure`, `dig`, `guardians` | `at`, `items`, `distance` | Reveals the treasure spot at a place of the zone, digs up the chest within 5 meters, strikes the chest and stands its guardians at a distance behind it. `items` names the guardians, which the game otherwise picks at random. The window `treasure` shows the coordinates beside the compass. |
 | `fish` | `at`, `bearing` | Finds the shore nearest to a place at the height of the water, up to 150 meters away, with the shore in this direction from the water. Stands there, faces the water and casts the pole in the hand. The picture has about seven seconds until the bobber is pulled in. |
-| `song` | `items` | Adds notes and chords to the Bard's Simple Song. |
+| `song` | `items` | Opens a Bard song with room for the notes and chords and adds them: Simple Song for up to two, Tavern Song for three, Medley for four and Elrehon's Cacophony for five. |
 | `hold`, `wait` | `who`, `seconds` | Keeps a person still, waits. |
 | `picture` | see below | Takes a picture. |
 

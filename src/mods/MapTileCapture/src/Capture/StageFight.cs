@@ -256,12 +256,18 @@ internal static class StageFight
             throw new StageException($"The game did not start {name}.");
     }
 
-    /// <summary>Start the Bard's Simple Song and add these notes and chords to it.</summary>
+    /// <summary>Start the Bard's first song with room for these notes and chords and add them to it.</summary>
     public static IEnumerator Song(string[] notes)
     {
         var skills = GameData.PlayerControl.Myself.MySkills;
         var window = Object.FindObjectOfType<SongMngr>();
-        skills.CurrentBardSong = skills.SimpleSong;
+        skills.CurrentBardSong = notes.Length switch
+        {
+            <= 2 => skills.SimpleSong,
+            3 => skills.TavernSong,
+            4 => skills.Medely,
+            _ => skills.ElrehonSong,
+        };
         yield return StageCharacter.Until(
             () => window.SongWindow.activeSelf,
             5f,

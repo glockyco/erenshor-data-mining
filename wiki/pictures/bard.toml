@@ -64,7 +64,7 @@ expect = { class = "Bard", level = 35, target = "A Brittle Skeleton" }
 
 [[step]]
 do = "song"
-items = ["Chord: Sonic Wave", "Note: Dissonant Minor"]
+items = ["Chord: Sonic Dirge", "Chord: Sonic Dirge", "Note: Dissonant Major"]
 
 [[step]]
 do = "picture"

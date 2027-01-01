@@ -72,9 +72,9 @@
   {
     "file": "Bard song.png",
     "recipe": "bard",
-    "steps_sha256": "c5e40b53fbaf93fb4e4889db2bd958ac5f3a48a13aae3eb03274afc7672da57b",
+    "steps_sha256": "ab9c305cda4fffc571b3c22aed709b3df4b4b1b1dffa0a94fe5b4d606831f48f",
     "game_build": "27574246",
-    "sha256": "5937595833ae1c5c64317d29d54f4fb515c9fb33fad2459d1986af331c32b706"
+    "sha256": "5ea4b4215387512e4523de0de906d33afb7493a1168b787d4e65915e31d541d9"
   },
   {
     "file": "Bard.png",
