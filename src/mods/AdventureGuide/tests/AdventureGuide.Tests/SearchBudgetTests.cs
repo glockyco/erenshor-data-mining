@@ -17,7 +17,9 @@ public sealed class SearchBudgetTests
 
     /// <summary>One for each tracked quest, and one for an arrow whose way the tracker can't share.</summary>
     private const int SearchesPerChange = 13;
-    private const int SearchesPerDeath = 1;
+
+    /// <summary>One as the creature dies, and one when its place begins to wait.</summary>
+    private const int MarkersPerDeath = 2;
 
     /// <summary>The arrow, one row and the quest page.</summary>
     private const int SearchesPerFrame = 3;
@@ -31,18 +33,19 @@ public sealed class SearchBudgetTests
     private const int Frames = 119;
 
     [Theory]
-    [InlineData(GameChange.OtherItem, 0)]
-    [InlineData(GameChange.SortedBag, 0)]
-    [InlineData(GameChange.NeededItem, SearchesPerChange)]
-    [InlineData(GameChange.Level, SearchesPerChange)]
-    [InlineData(GameChange.Death, 0)]
-    internal void A_change_starts_few_searches(GameChange change, int most)
+    [InlineData(GameChange.OtherItem, 0, 0)]
+    [InlineData(GameChange.SortedBag, 0, 0)]
+    [InlineData(GameChange.NeededItem, SearchesPerChange, 1)]
+    [InlineData(GameChange.Level, SearchesPerChange, 1)]
+    [InlineData(GameChange.Death, 0, MarkersPerDeath)]
+    internal void A_change_starts_few_searches(GameChange change, int most, int mostMarkers)
     {
         foreach (var player in Players)
         {
             using var walk = Settled(player);
             var resolver = walk.Guide.Nav.Resolver;
             int before = resolver.Searches;
+            int markers = walk.Guide.Markers.Rebuilds;
             switch (change)
             {
                 case GameChange.OtherItem:
@@ -68,6 +71,7 @@ public sealed class SearchBudgetTests
                 Assert.InRange(resolver.Searches - soFar, 0, SearchesPerFrame);
             }
             Assert.InRange(resolver.Searches - before, 0, most);
+            Assert.InRange(walk.Guide.Markers.Rebuilds - markers, 0, mostMarkers);
         }
     }
 

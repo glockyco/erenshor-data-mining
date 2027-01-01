@@ -939,7 +939,9 @@ public sealed class NavigationController
             _hasOfferings = HasOfferings(currentScene);
             InvalidateCrossZoneCache();
         }
-        if (_renewedFor == (_state.Version, currentScene))
+        // A script brings or takes a character without a change of the state.
+        bool scripted = _hasOfferings && _planner.ObserveScripted(_scriptedLiveId);
+        if (!scripted && _renewedFor == (_state.Version, currentScene))
             return;
         _renewedFor = (_state.Version, currentScene);
         if (_navigatingTreasure)
@@ -981,8 +983,6 @@ public sealed class NavigationController
     public void Update(string currentScene)
     {
         Renew(currentScene);
-        if (_hasOfferings && _planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
-            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
         Lead(currentScene);
     }
 
@@ -1036,9 +1036,9 @@ public sealed class NavigationController
                     ? _lootScanner.FindClosestWithAnyItem(neededItems, playerPos.Value)
                     : null;
 
-            if (corpse.HasValue)
+            if (corpse != null)
             {
-                Target.Position = corpse.Value.Position;
+                Target.Position = corpse.Position;
             }
             else if (_place != null)
             {

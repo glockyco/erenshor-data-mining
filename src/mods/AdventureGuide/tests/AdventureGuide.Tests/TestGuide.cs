@@ -26,7 +26,6 @@ internal sealed class TestGuide : IDisposable
     private readonly SpawnPointBridge _bridge = new();
     private readonly LootScanner _loot = new();
     private readonly GroundPickups _pickups = new();
-    private readonly WorldMarkerSystem _markers;
     private readonly GuideUpdates _updates;
     private readonly FilterState _filter = new();
     private readonly QuestList _list;
@@ -34,6 +33,7 @@ internal sealed class TestGuide : IDisposable
 
     public QuestStateTracker State { get; }
     public NavigationController Nav { get; }
+    public WorldMarkerSystem Markers { get; }
     public TrackerState Tracker { get; } = new();
     public TrackerRows Rows { get; }
     public IEnumerable<QuestEntry> Tracked =>
@@ -45,7 +45,7 @@ internal sealed class TestGuide : IDisposable
         _game = game;
         State = new QuestStateTracker(data);
         Nav = new NavigationController(data, _entities, State, _timers, _mining, _loot, _pickups);
-        _markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _pickups, _config)
+        Markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _pickups, _config)
         {
             Enabled = true,
         };
@@ -59,7 +59,7 @@ internal sealed class TestGuide : IDisposable
             _loot,
             _pickups,
             Nav,
-            _markers,
+            Markers,
             Tracker
         );
         Rows = new TrackerRows(data, State, Nav, Tracker, []);
@@ -94,14 +94,14 @@ internal sealed class TestGuide : IDisposable
         QuestFinishPatch.Updates = _updates;
         SpawnPatch.Registry = _entities;
         SpawnPatch.Timers = _timers;
-        SpawnPatch.Markers = _markers;
+        SpawnPatch.Markers = Markers;
         SpawnPatch.Loot = _loot;
-        SpawnResetPatch.Markers = _markers;
-        NpcStartPatch.Markers = _markers;
+        SpawnResetPatch.Markers = Markers;
+        NpcStartPatch.Markers = Markers;
         NpcStartPatch.Entities = _entities;
         DeathPatch.Registry = _entities;
         DeathPatch.Timers = _timers;
-        DeathPatch.Markers = _markers;
+        DeathPatch.Markers = Markers;
         DeathPatch.Loot = _loot;
         DeathPatch.Nav = Nav;
         _game.SceneLoaded += _updates.OnSceneLoaded;
@@ -126,7 +126,7 @@ internal sealed class TestGuide : IDisposable
             SpawnPatch.Markers = SpawnResetPatch.Markers = null;
             NpcStartPatch.Markers = DeathPatch.Markers = null;
         }
-        _markers.Destroy();
+        Markers.Destroy();
         _config.Dispose();
     }
 
@@ -189,7 +189,7 @@ internal sealed class TestGuide : IDisposable
     {
         string zone = State.CurrentZone;
         _updates.Tick();
-        _markers.Update(zone);
+        Markers.Update(zone);
     }
 
     public void Draw()
@@ -225,8 +225,8 @@ internal sealed class TestGuide : IDisposable
                 + string.Join(
                     ", ",
                     container
-                        .MatchingItems.Order(StringComparer.Ordinal)
-                        .Select(item => item + _loot.ProgressOf(item))
+                        .Items.OrderBy(item => item.Key, StringComparer.Ordinal)
+                        .Select(item => item.Key + item.Value)
                 )
             )
         );
@@ -321,7 +321,7 @@ internal sealed class TestGuide : IDisposable
     private string ShowMarkers() =>
         string.Join(
             "\n",
-            _markers
+            Markers
                 .Describe()
                 .Split('\n')
                 .Skip(1)

@@ -67,6 +67,9 @@ public sealed class WorldMarkerSystem
     private int _lastStateVersion = -1;
     private int _lastLootVersion = -1;
 
+    /// <summary>How often all markers were worked out, which the tests limit.</summary>
+    internal int Rebuilds { get; private set; }
+
     public bool Enabled
     {
         get => _enabled;
@@ -125,8 +128,7 @@ public sealed class WorldMarkerSystem
             return;
         // LootScanner is updated by Plugin.Update before this method,
         // ensuring fresh corpse/chest data regardless of marker visibility.
-        // Loot markers come only from rebuilds, so every rescan rebuilds,
-        // such as after a loot window returns a corpse's remaining drops.
+        // Loot markers come only from rebuilds.
 
         int hour = GameData.Time.hour;
         bool sceneChanged = _sceneLoaded || currentScene != _lastScene;
@@ -264,6 +266,7 @@ public sealed class WorldMarkerSystem
 
     private void RebuildMarkers(string currentScene)
     {
+        Rebuilds++;
         _markers.Clear();
         _intentIndex.Clear();
         _questSpawnPoints.Clear();
@@ -859,13 +862,12 @@ public sealed class WorldMarkerSystem
     {
         // "Loot: 0/1 Dragon Scale", with a count of further matching items.
         string? firstLine = null;
-        foreach (var itemName in container.MatchingItems)
+        foreach (var (itemName, (have, need)) in container.Items)
         {
-            var (have, need) = _lootScanner.ProgressOf(itemName);
             firstLine = $"Loot: {have}/{need} {itemName}";
             break;
         }
-        int count = container.MatchingItems.Count;
+        int count = container.Items.Count;
         if (count > 1)
             firstLine += $" (+{count - 1} more)";
         return firstLine ?? container.DisplayName;
