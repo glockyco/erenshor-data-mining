@@ -62,7 +62,7 @@ export const FAQ_ITEMS: FaqItem[] = [
             { text: 'companion mod', href: '/mod' },
             ' adds the live view, and the ',
             { text: 'Adventure Guide', href: '/adventure-guide' },
-            ' adds in-game quest guidance.'
+            ' tells you in the game what to do next in your quests.'
         ]
     },
     {
@@ -77,9 +77,9 @@ export const FAQ_ITEMS: FaqItem[] = [
             { text: 'Lunaris', href: 'https://github.com/MizukiBelhi/Lunaris' },
             ' is a mod loader made for Erenshor. The Erenshor Vault, a mod site for Lunaris, is closing. The ',
             { text: 'Adventure Guide', href: '/adventure-guide' },
-            ' mod for quest walkthroughs and GPS routing, and the ',
+            ' mod, which leads you through your quests, and the ',
             { text: 'Interactive Map Companion', href: '/mod' },
-            ' mod for live tracking on the world map are available for both loaders.'
+            ' mod, which shows everyone live on the world map, are available for both loaders.'
         ]
     },
     {
@@ -99,9 +99,9 @@ export const FAQ_ITEMS: FaqItem[] = [
         answer: [
             'Yes. Erenshor has a world map, a minimap, and optional quest markers. This site adds a ',
             { text: 'searchable map', href: '/map' },
-            ' of every enemy, vendor, resource node, and treasure location, and the ',
+            ' of every enemy, vendor, resource node, and treasure location. The ',
             { text: 'Adventure Guide', href: '/adventure-guide' },
-            ' adds full step-by-step quest routing on top of the in-game markers.'
+            ' mod tells you what to do next in a quest and leads you there with an arrow.'
         ]
     },
     {

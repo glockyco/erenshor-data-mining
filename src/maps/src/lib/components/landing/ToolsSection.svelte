@@ -5,9 +5,9 @@
         {
             href: '/adventure-guide',
             img: '/adventure-guide-window.webp',
-            alt: 'Adventure Guide quest window',
+            alt: 'A quest in the Adventure Guide window',
             title: 'Adventure Guide',
-            desc: 'Quest walkthroughs, item-source lookup, world markers and navigation for Erenshor.'
+            desc: 'A mod that tells you what to do next in your quests, shows where to get each item and leads you there.'
         },
         {
             href: '/mod',

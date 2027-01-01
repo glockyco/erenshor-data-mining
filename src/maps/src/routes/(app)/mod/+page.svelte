@@ -22,13 +22,13 @@
             id: 'adventure-guide',
             name: 'Adventure Guide',
             description:
-                'Quest walkthroughs, item-source lookup, world markers and navigation for Erenshor. Follow objectives and track your next action without leaving the game.',
+                'Tells you what to do next in your quests, shows where to get each item and leads you there with an arrow. It also marks the characters and enemies you need.',
             thunderstoreUrl: 'https://thunderstore.io/c/erenshor/p/WoW_Much/AdventureGuide/',
             image: {
                 src: '/adventure-guide-window.webp',
-                alt: 'Adventure Guide quest window showing walkthroughs, item sources, and navigation controls',
-                width: 1868,
-                height: 1404
+                alt: 'A quest in the Adventure Guide window',
+                width: 1536,
+                height: 864
             }
         },
         {

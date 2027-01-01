@@ -4,16 +4,71 @@
     import downloads from '#lib/data/mod-downloads.json';
 
     const release = downloads['adventure-guide'];
+
+    const keys = [
+        ['L', 'Open or close the guide'],
+        ['K', 'Show or hide the tracker'],
+        ['P', 'Show or hide the line on the ground']
+    ];
+
+    // Names and defaults as in the file that the mod writes (GuideConfig.cs).
+    const settings = [
+        {
+            section: 'General',
+            rows: [
+                ['ReplaceQuestLog', 'false', "J opens the guide instead of the game's quest log."],
+                [
+                    'UiScale',
+                    '-1',
+                    'Size of the windows and their text, from 0.5 to 4. With -1, it fits your screen.'
+                ]
+            ]
+        },
+        {
+            section: 'Navigation',
+            rows: [
+                ['ShowArrow', 'true', 'Show the arrow.'],
+                ['ShowGroundPath', 'false', 'Show the line on the ground.']
+            ]
+        },
+        {
+            section: 'World Markers',
+            rows: [
+                ['Enabled', 'true', 'Show the markers.'],
+                ['Scale', '1', 'Size of the markers, from 0.05 to 2.'],
+                [
+                    'ShowAllRespawnTimers',
+                    'false',
+                    'Show when enemies come back, also those you need for no quest.'
+                ],
+                ['ShowBossRespawnTimers', 'false', 'The same, but only for bosses.'],
+                ['ShowEliteRespawnTimers', 'false', 'The same, but only for elites.']
+            ]
+        },
+        {
+            section: 'Tracker',
+            rows: [
+                ['Enabled', 'true', 'Turn the tracker on or off.'],
+                ['AutoTrack', 'true', 'Add each quest you accept to the tracker.'],
+                ['SortMode', 'Proximity', 'Order of the quests: Proximity, Level or Alphabetical.'],
+                [
+                    'BackgroundOpacity',
+                    '0.8',
+                    'How dark the background is, from 0 to 1. With 0, there is none.'
+                ]
+            ]
+        }
+    ];
 </script>
 
 <Seo
     path="/adventure-guide"
-    title="Erenshor Adventure Guide - Quest Companion Mod"
-    description="Adventure Guide adds quest walkthroughs, item-source lookup and navigation to Erenshor. Follow quest objectives and find missing items without leaving the game."
+    title="Adventure Guide - Quest Mod for Erenshor"
+    description="Adventure Guide is a mod for Erenshor that tells you what to do next in your quests, shows where to get each item and leads you there with an arrow."
     image="/og-adventure-guide.png"
-    imageAlt="Adventure Guide quest walkthroughs, item sources and navigation"
-    imageWidth={1731}
-    imageHeight={909}
+    imageAlt="A player follows a line on the ground to the next quest target, with the quest tracker on the left"
+    imageWidth={1200}
+    imageHeight={630}
     jsonLd={breadcrumbJsonLd([
         { name: 'Home', path: '/' },
         { name: 'Adventure Guide', path: '/adventure-guide' }
@@ -24,12 +79,8 @@
 <div class="text-center mb-12">
     <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Adventure Guide</h1>
     <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
-    <p class="text-slate-300 mt-4 text-lg">
-        Quest walkthroughs, item-source lookup and navigation for Erenshor.
-    </p>
-    <p class="text-slate-400 mt-2 max-w-2xl mx-auto">
-        Follow quest objectives, find missing items and track your next action without leaving the
-        game.
+    <p class="text-slate-300 mt-4 text-lg max-w-2xl mx-auto">
+        This mod for Erenshor tells you what to do next in your quests and leads you there.
     </p>
     <div class="flex flex-wrap justify-center gap-3 mt-6">
         <a
@@ -63,83 +114,108 @@
 </div>
 
 <div class="max-w-4xl mx-auto space-y-16">
-    <!-- Navigate to an objective or item source -->
     <section>
-        <h3 class="text-2xl font-bold text-white mb-4">Navigate to an objective or item source</h3>
-        <img
-            src="/adventure-guide-window.webp"
-            alt="Quest window with walkthroughs and navigation buttons"
-            class="rounded-xl border border-slate-700 mb-6 w-full"
-            width="1868"
-            height="1404"
-            loading="lazy"
-        />
+        <h2 class="text-2xl font-bold text-white mb-4">Follow your quests</h2>
+        <picture>
+            <source
+                media="(max-width: 640px)"
+                srcset="/adventure-guide-nav-phone.webp"
+                width="900"
+                height="850"
+            />
+            <img
+                src="/adventure-guide-nav.webp"
+                alt="The quest tracker on the left and a line on the ground that leads to the next quest target"
+                class="rounded-xl border border-slate-700 mb-6 w-full h-auto"
+                width="1600"
+                height="900"
+                loading="lazy"
+            />
+        </picture>
         <div class="text-slate-300 space-y-3">
             <p>
-                Click an objective's <span class="font-semibold text-white">[NAV]</span> button to follow
-                a source. The arrow guides you across zone connections to the target.
+                When you accept a quest, it appears in the tracker with what you have to do next.
+                Click <strong class="text-white">NAV</strong> beside it, and an arrow leads you there,
+                also into other zones. If you have to get a key or finish another quest first, the arrow
+                shows you the way for that.
             </p>
             <p>
-                Use "Choose a source" to select another way to obtain an item or follow missing
-                crafting materials. Sources include drops, vendors, mining, fishing, crafting, quest
-                rewards and items obtained by using another item. A quest reward can open its
-                walkthrough inline. Locked sources show the requirements you still need.
-            </p>
-            <p>
-                Rare world drops and treasure map chests have no fixed source location. After you
-                read a treasure map, navigation can lead you to its dig site.
+                Press P if you also want to see a line on the ground. Point at a quest in the
+                tracker to read more about it.
             </p>
         </div>
     </section>
 
-    <!-- Find quest NPCs and check respawn times -->
     <section>
-        <h3 class="text-2xl font-bold text-white mb-4">Find quest NPCs and check respawn times</h3>
-        <img
-            src="/adventure-guide-markers.webp"
-            alt="World markers above NPCs showing quest state and respawn timers"
-            class="rounded-xl border border-slate-700 mb-6 w-full"
-            width="2058"
-            height="600"
-            loading="lazy"
-        />
+        <h2 class="text-2xl font-bold text-white mb-4">Find out where to get an item</h2>
+        <picture>
+            <source
+                media="(max-width: 640px)"
+                srcset="/adventure-guide-window-phone.webp"
+                width="729"
+                height="772"
+            />
+            <img
+                src="/adventure-guide-window.webp"
+                alt="The steps of The Angler's Ring in the guide, with a way to get each part of the ring"
+                class="rounded-xl border border-slate-700 mb-6 w-full h-auto"
+                width="1536"
+                height="864"
+                loading="lazy"
+            />
+        </picture>
         <div class="text-slate-300 space-y-3">
             <p>
-                World markers identify quest givers, turn-in targets and enemies needed for
-                objectives. A quest target's marker shows its respawn timer after it dies.
-                Night-only spawns show their spawn window and the current game time.
+                Press L to open the guide and pick a quest. You see who to talk to, what to say and
+                which items to bring. For an item, you also see who drops or sells it, where you can
+                mine or fish it, or how to craft it. Click
+                <strong class="text-white">NAV</strong> beside one of them, and the arrow leads you there.
+            </p>
+            <p>
+                Some items drop from random enemies, so there is no place the arrow could lead you
+                to. Others are in treasure chests. Read a treasure map, and the arrow leads you to
+                the place where you have to dig.
             </p>
         </div>
     </section>
 
-    <!-- Follow quest objectives -->
     <section>
-        <h3 class="text-2xl font-bold text-white mb-4">Follow quest objectives</h3>
-        <img
-            src="/adventure-guide-nav.webp"
-            alt="Navigation arrow and ground path guiding to target"
-            class="rounded-xl border border-slate-700 mb-6 w-full"
-            width="1552"
-            height="1086"
-            loading="lazy"
-        />
+        <h2 class="text-2xl font-bold text-white mb-4">Spot who you need</h2>
+        <picture>
+            <source
+                media="(max-width: 640px)"
+                srcset="/adventure-guide-markers-phone.webp"
+                width="900"
+                height="1209"
+            />
+            <img
+                src="/adventure-guide-markers.webp"
+                alt="Six markers: a star, a white and a yellow question mark, an orange circle, a clock with a countdown and a moon with the hours of the night"
+                class="rounded-xl border border-slate-700 mb-6 w-full h-auto"
+                width="1696"
+                height="1008"
+                loading="lazy"
+            />
+        </picture>
         <div class="text-slate-300 space-y-3">
             <p>
-                Select a quest to read who to talk to, what to say and which items to collect. Item
-                counts update from your inventory. Level estimates on quests and steps help you
-                choose what to attempt next. Browsing another quest does not change the action you
-                are tracking. Guide state is saved per character.
+                A star marks a character who has a quest for you. A white question mark is above
+                someone who wants items from you, and it turns gold or blue when you have them all.
+                Enemies you need for a quest have an orange circle.
+            </p>
+            <p>
+                After you kill an enemy you need, its marker counts down until the enemy is back. If
+                it only comes at night, the marker tells you when.
             </p>
         </div>
     </section>
 
-    <!-- Installation -->
     <section id="install" class="scroll-mt-24 bg-slate-800 rounded-xl p-8 border border-slate-700">
-        <h3 class="text-2xl font-bold text-white mb-6">Install Adventure Guide</h3>
+        <h2 class="text-2xl font-bold text-white mb-6">Install Adventure Guide</h2>
 
         <div class="space-y-6">
             <div>
-                <h4 class="text-lg font-semibold text-white mb-2">With r2modman</h4>
+                <h3 class="text-lg font-semibold text-white mb-2">With r2modman</h3>
                 <ol class="list-decimal list-inside text-slate-300 text-sm space-y-3">
                     <li>
                         Install
@@ -163,7 +239,7 @@
             </div>
 
             <div>
-                <h4 class="text-lg font-semibold text-white mb-2">With Lunaris</h4>
+                <h3 class="text-lg font-semibold text-white mb-2">With Lunaris</h3>
                 <p class="text-slate-300 text-sm">
                     If you already use Lunaris, download
                     <a
@@ -200,122 +276,68 @@
         </div>
 
         <div class="mt-8 pt-6 border-t border-slate-700">
-            <h4 class="text-lg font-semibold text-white mb-2">Keyboard shortcuts</h4>
+            <h3 class="text-lg font-semibold text-white mb-2">Keys</h3>
             <div class="text-slate-300 text-sm space-y-1">
-                <p>
-                    <kbd
-                        class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
-                    >
-                        L
-                    </kbd>
-                    Open the Adventure Guide
-                </p>
-                <p>
-                    <kbd
-                        class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
-                    >
-                        K
-                    </kbd>
-                    Open the quest tracker
-                </p>
-                <p>
-                    <kbd
-                        class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
-                    >
-                        P
-                    </kbd>
-                    Toggle ground path overlay
-                </p>
+                {#each keys as [key, effect] (key)}
+                    <p>
+                        <kbd
+                            class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 font-mono"
+                        >
+                            {key}
+                        </kbd>
+                        {effect}
+                    </p>
+                {/each}
             </div>
         </div>
 
         <div class="mt-6 pt-6 border-t border-slate-700">
-            <h4 class="text-lg font-semibold text-white mb-3">Configuration</h4>
+            <h3 class="text-lg font-semibold text-white mb-3">Settings</h3>
             <p class="text-slate-300 text-sm mb-4">
-                These settings control Adventure Guide behavior and are listed with their defaults
-                below.
+                With BepInEx, close the game and open
+                <code class="bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-200 break-all">
+                    BepInEx/config/wow-much.adventure-guide.cfg
+                </code>
+                in a text editor. The file appears after the first start. With Lunaris, you change the
+                settings in its window in the game. You can choose other keys there too.
             </p>
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[600px] text-sm text-left">
-                    <thead>
-                        <tr class="text-slate-400 border-b border-slate-700">
-                            <th class="py-2 pr-4">Setting</th>
-                            <th class="py-2 pr-4">Default</th>
-                            <th class="py-2">Description</th>
-                        </tr>
-                    </thead>
+            <table class="w-full text-sm text-left">
+                <thead class="sr-only sm:not-sr-only sm:table-header-group">
+                    <tr class="text-slate-400">
+                        <th class="py-2 pr-4">Setting</th>
+                        <th class="py-2 pr-4">Default</th>
+                        <th class="py-2">What it does</th>
+                    </tr>
+                </thead>
+                {#each settings as group (group.section)}
                     <tbody class="text-slate-300">
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">ShowArrow</td>
-                            <td class="py-2 pr-4">on</td>
-                            <td class="py-2">GPS arrow pointing to navigation target</td>
+                        <tr class="block border-t border-slate-700 sm:table-row">
+                            <th
+                                colspan="3"
+                                scope="rowgroup"
+                                class="block pt-3 pb-1 font-semibold text-white sm:table-cell"
+                            >
+                                {group.section}
+                            </th>
                         </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                ShowGroundPath
-                            </td>
-                            <td class="py-2 pr-4">off</td>
-                            <td class="py-2">Ground path line using NavMesh pathfinding</td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                ShowWorldMarkers
-                            </td>
-                            <td class="py-2 pr-4">on</td>
-                            <td class="py-2">Floating quest icons above NPCs</td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                TrackerEnabled
-                            </td>
-                            <td class="py-2 pr-4">on</td>
-                            <td class="py-2">Quest tracker overlay</td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                TrackerAutoTrack
-                            </td>
-                            <td class="py-2 pr-4">on</td>
-                            <td class="py-2">Auto-track newly accepted quests</td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                ReplaceQuestLog
-                            </td>
-                            <td class="py-2 pr-4">off</td>
-                            <td class="py-2">
-                                J opens Adventure Guide instead of the game's quest log
-                            </td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">UiScale</td>
-                            <td class="py-2 pr-4">auto</td>
-                            <td class="py-2">UI size factor (-1 = auto-detect from resolution)</td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                TrackerBackgroundOpacity
-                            </td>
-                            <td class="py-2 pr-4">0.40</td>
-                            <td class="py-2">Tracker overlay transparency</td>
-                        </tr>
-                        <tr class="border-b border-slate-700/50">
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">
-                                TrackerSortMode
-                            </td>
-                            <td class="py-2 pr-4">Proximity</td>
-                            <td class="py-2">
-                                Sort tracked quests: Proximity, Level, or Alphabetical
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="py-2 pr-4 font-mono text-xs text-slate-200">MarkerScale</td>
-                            <td class="py-2 pr-4">1.0</td>
-                            <td class="py-2">World marker size multiplier</td>
-                        </tr>
+                        {#each group.rows as [name, value, effect] (name)}
+                            <tr class="block py-2 sm:table-row">
+                                <td
+                                    class="inline-block pr-3 font-mono text-xs text-slate-200 sm:table-cell sm:py-1.5 sm:pr-4"
+                                >
+                                    {name}
+                                </td>
+                                <td
+                                    class="inline-block font-mono text-xs text-slate-400 sm:table-cell sm:py-1.5 sm:pr-4"
+                                >
+                                    {value}
+                                </td>
+                                <td class="block sm:table-cell sm:py-1.5">{effect}</td>
+                            </tr>
+                        {/each}
                     </tbody>
-                </table>
-            </div>
+                {/each}
+            </table>
         </div>
     </section>
 </div>
