@@ -35,7 +35,8 @@ public sealed class SpawnPointBridge
 
         /// <summary>
         /// The SpawnPoint cannot spawn: a quest gate, an encounter script, or a
-        /// completed stop quest holds it.
+        /// completed stop quest holds it. Or a script has switched off a
+        /// directly-placed NPC and may bring it back at any time.
         /// </summary>
         Withheld,
 
@@ -213,7 +214,8 @@ public sealed class SpawnPointBridge
 
         _npcByName.Clear();
         // One FindObjectsOfType call per scene load, reused for all GetState calls.
-        foreach (var npc in UnityEngine.Object.FindObjectsOfType<NPC>())
+        // It also finds the ones that are switched off, which are not dead.
+        foreach (var npc in UnityEngine.Object.FindObjectsOfType<NPC>(true))
             AddDirectlyPlacedCandidate(npc);
     }
 
@@ -322,11 +324,14 @@ public sealed class SpawnPointBridge
         // often aren't in NPCTable.LiveNPCs and can drift from placed position.
         // The scene object name in the key identifies the NPC even when the
         // guide's display name differs from its NPCName.
+        bool switchedOff = false;
         var npc = (
             Data.CharacterStableKey.TryParsePlaced(stableKey, out var placedKey)
-                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName)
+                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName, ref switchedOff)
                 : null
-        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName);
+        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName, ref switchedOff);
+        if (npc == null && switchedOff)
+            return new SpawnInfo(SpawnState.Withheld);
         if (npc != null)
         {
             // Mining nodes stay "alive" when mined — the NPC persists with
@@ -585,7 +590,13 @@ public sealed class SpawnPointBridge
     /// Destroyed NPCs (Unity-null) and bodies are skipped. An ore node stays,
     /// because it has its own state.
     /// </summary>
-    private NPC? FindDirectlyPlacedNPC(float x, float y, float z, string expectedName)
+    private NPC? FindDirectlyPlacedNPC(
+        float x,
+        float y,
+        float z,
+        string expectedName,
+        ref bool switchedOff
+    )
     {
         if (!_npcByName.TryGetValue(expectedName.Trim().ToLowerInvariant(), out var candidates))
             return null;
@@ -604,6 +615,7 @@ public sealed class SpawnPointBridge
                 continue;
             if (npc.gameObject.activeInHierarchy)
                 return npc;
+            switchedOff = true;
             if (!_switchedOff.Contains(npc))
                 _switchedOff.Add(npc);
         }

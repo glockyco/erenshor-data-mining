@@ -39,6 +39,9 @@ internal enum GameChange
 
     /// <summary>A script brings a character or chest into the zone, or takes it away.</summary>
     Scripted,
+
+    /// <summary>A script switches a character of the scene on or off, or stops a spawn point.</summary>
+    Switched,
     TreasureHunt,
     Death,
     Respawn,
@@ -123,7 +126,12 @@ internal sealed class GuideWalk : IDisposable
         _scenes = [.. data.ZoneLookup.Keys.Order(StringComparer.Ordinal)];
         _eventScenes =
         [
-            .. data.Activations.Values.Select(activation => activation.Scene).Distinct().Order(),
+            .. data
+                .CharacterSpawns.Values.SelectMany(spawns => spawns)
+                .Where(spawn => spawn.IsBroughtByScript)
+                .Select(spawn => spawn.Scene)
+                .Distinct()
+                .Order(StringComparer.Ordinal),
         ];
         // Blind choices rarely meet what the guide asks for, so most aim at it.
         var atoms = data
@@ -214,6 +222,7 @@ internal sealed class GuideWalk : IDisposable
                 or GameChange.Zone
                 or GameChange.Class
                 or GameChange.Scripted
+                or GameChange.Switched
                 or GameChange.QuestFinished
                 or GameChange.QuestByScript
                 or GameChange.Furnishing => FramesToFill,
@@ -366,6 +375,20 @@ internal sealed class GuideWalk : IDisposable
             case GameChange.Scripted:
                 PlayScript();
                 break;
+            case GameChange.Switched:
+                if (
+                    OneIn(2) && Game.Placed.Where(npc => npc != null).ToList() is { Count: > 0 } all
+                )
+                {
+                    var body = Pick(all).gameObject;
+                    Game.Switch(body, !body.activeInHierarchy);
+                }
+                else if (Game.Points.ToList() is { Count: > 0 } points)
+                {
+                    var point = Pick(points);
+                    point.canSpawn = !point.canSpawn;
+                }
+                break;
             case GameChange.TreasureHunt:
                 if (OneIn(3))
                     Game.Hunt("");
@@ -388,7 +411,18 @@ internal sealed class GuideWalk : IDisposable
                     Game.Spawn(Pick(empty));
                 break;
             case GameChange.LootedChest:
-                if (Game.Chest != null && Game.Chest.ActualDrops.Count > 0)
+                if (
+                    OneIn(2)
+                    && Game.Bodies.Find(body =>
+                        body.GetComponent<LootTable>() is { ActualDrops.Count: > 0 }
+                    )
+                        is { } corpse
+                )
+                {
+                    var loot = corpse.GetComponent<LootTable>()!;
+                    Game.Take(loot, "item:" + loot.ActualDrops[0].name);
+                }
+                else if (Game.Chest != null && Game.Chest.ActualDrops.Count > 0)
                     Game.Take(Game.Chest, "item:" + Pick(Game.Chest.ActualDrops).name);
                 break;
             case GameChange.MinedNode:
@@ -462,9 +496,13 @@ internal sealed class GuideWalk : IDisposable
         }
         Game.Appear(
             Pick<string>([
-                .. _data.ActivationCharacters.Where(key =>
-                    _data.CharacterSpawns[key].Exists(spawn => spawn.Scene == Game.Scene)
-                ),
+                .. _data
+                    .CharacterSpawns.Where(known =>
+                        known.Value.Exists(spawn =>
+                            spawn.Scene == Game.Scene && spawn.IsBroughtByScript
+                        )
+                    )
+                    .Select(known => known.Key),
             ])
         );
     }

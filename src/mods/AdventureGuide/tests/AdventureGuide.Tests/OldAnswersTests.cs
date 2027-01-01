@@ -189,21 +189,28 @@ public sealed class OldAnswersTests
 
     [Fact]
     public void A_character_that_a_script_switches_off_has_no_marker_until_it_is_back() =>
-        Play(Guide, At("Azure", 10), [], (_, guide) =>
+        Play(Guide, At("Azure", 10), [], (game, guide) =>
         {
             const string marker = "QuestGiver | Shady Fisherman |";
+            const string respawn = "Re-enter zone to respawn";
             var giver = UnityEngine
                 .Object.FindObjectsOfType<NPC>()
                 .First(npc => npc.NPCName == "Shady Fisherman");
             Assert.Contains(marker, guide.Answers()["markers"]);
 
-            giver.gameObject.activeInHierarchy = false;
+            // It isn't dead, so entering the zone again wouldn't bring it back.
+            game.Switch(giver.gameObject, on: false);
             guide.Run(2);
-            Assert.DoesNotContain(marker, guide.Answers()["markers"]);
+            Assert.DoesNotContain("Shady Fisherman", guide.Answers()["markers"]);
+            ShowsTheSameAsANewGuide(guide, "markers");
 
-            giver.gameObject.activeInHierarchy = true;
+            game.Switch(giver.gameObject, on: true);
             guide.Run(2);
             Assert.Contains(marker, guide.Answers()["markers"]);
+
+            game.Kill(giver);
+            guide.Run(2);
+            Assert.Contains(respawn, guide.Answers()["markers"]);
         });
 
     [Fact]

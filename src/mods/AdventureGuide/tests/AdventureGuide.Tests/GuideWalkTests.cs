@@ -73,6 +73,7 @@ public sealed class GuideWalkTests
     [InlineData(GameChange.Hour, "place", "row", "page")]
     [InlineData(GameChange.Zone, "plan", "row", "page", "arrow", "needed loot", "markers")]
     [InlineData(GameChange.Scripted, "plan", "row", "needed loot", "markers")]
+    [InlineData(GameChange.Switched, "markers")]
     [InlineData(GameChange.TreasureHunt, "arrow")]
     [InlineData(GameChange.Death, "needed loot", "markers", "arrow")]
     [InlineData(GameChange.Respawn, "markers")]
