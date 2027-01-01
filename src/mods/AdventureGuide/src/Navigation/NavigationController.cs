@@ -26,6 +26,9 @@ public sealed class NavigationController
     private readonly StepPlanner _planner;
     private readonly Func<string, int> _scriptedLiveId;
 
+    /// <summary>Whether offerings bring characters or chests into this zone. Few zones have any.</summary>
+    private bool _hasOfferings;
+
     private bool IsOfferingCharacterLive(string key) =>
         _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero) != null;
 
@@ -917,6 +920,9 @@ public sealed class NavigationController
         if (!CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
             return false;
         _navigationScene = currentScene;
+        _hasOfferings = _data.Activations.Values.Any(activation =>
+            string.Equals(activation.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
+        );
         _planner.RebuildRoutes();
         InvalidateCrossZoneCache();
         if (!_navigatingTreasure)
@@ -976,7 +982,7 @@ public sealed class NavigationController
         // Not every change of the state refreshes navigation itself.
         if (!_planner.HasCurrentRoutes)
             _planner.RebuildRoutes();
-        if (_planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
+        if (_hasOfferings && _planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
         if (Target == null)
             return;
