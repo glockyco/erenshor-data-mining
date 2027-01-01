@@ -35,20 +35,15 @@ internal static class TrackerSorter
                 continue;
             }
 
-            // When actively navigating this quest, use live nav distance.
+            // The arrow measures the quest that the player follows. Another tracked
+            // quest that it leads through still needs a plan of its own, which
+            // names its next action.
             if (
                 navigationTarget != null
-                && (
-                    string.Equals(
-                        navigationTarget.OriginQuestKey,
-                        questKey,
-                        System.StringComparison.OrdinalIgnoreCase
-                    )
-                    || string.Equals(
-                        navigationTarget.QuestKey,
-                        questKey,
-                        System.StringComparison.OrdinalIgnoreCase
-                    )
+                && string.Equals(
+                    navigationTarget.OriginQuestKey,
+                    questKey,
+                    System.StringComparison.OrdinalIgnoreCase
                 )
             )
             {

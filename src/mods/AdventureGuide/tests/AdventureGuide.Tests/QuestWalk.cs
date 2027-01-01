@@ -64,7 +64,8 @@ internal sealed class QuestWalk
                     resolver!.BuildAcquisitionStep,
                     variant
                 ),
-            key => IsLive(key)
+            key => IsLive(key),
+            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, State, data)
         );
     }
 

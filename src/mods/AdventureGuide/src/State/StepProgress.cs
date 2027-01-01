@@ -504,6 +504,49 @@ public static class StepProgress
     }
 
     /// <summary>
+    /// The quest to follow in place of a needed one that starts with a note the
+    /// player still has to find. Its giver sends the player after that note, so
+    /// without it nothing says what the search is for. The game itself doesn't
+    /// ask for the giver. Null when no open quest is about the note.
+    /// </summary>
+    internal static QuestEntry? QuestThatAsksFor(
+        QuestEntry needed,
+        QuestStep step,
+        QuestStateTracker state,
+        GuideData data
+    )
+    {
+        if (
+            step.Action != "read"
+            || IsHeldNote(step, state)
+            || HasBegun(needed, state)
+            || !IsAcquisitionStep(needed, step)
+        )
+            return null;
+        foreach (var quest in data.All)
+            if (
+                quest != needed
+                && quest.Completion != null
+                && quest.Completion.Exists(ending =>
+                    ending.Method == "read" && ending.SourceStableKey == step.TargetKey
+                )
+                && !state.IsFinished(quest)
+                && (HasBegun(quest, state) || IsStartOpen(quest, state, data))
+            )
+                return quest;
+        return null;
+    }
+
+    /// <summary>Whether a giver offers the quest now and the way there is open.</summary>
+    private static bool IsStartOpen(QuestEntry quest, QuestStateTracker state, GuideData data) =>
+        quest.Steps != null
+        && quest.Steps.Exists(step =>
+            IsAcquisitionStep(quest, step)
+            && QuestStarts.IsOffered(quest, step, state, data)
+            && RouteCost(step, state, data) < Navigation.ZoneGraph.LockedCost
+        );
+
+    /// <summary>
     /// The step that brings a quest forward which something else needs. A quest
     /// that has not begun leads to an open start, even when its steps don't
     /// list one.

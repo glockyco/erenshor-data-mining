@@ -264,7 +264,8 @@ public sealed class NavigationController
             state.Gates,
             _zoneGraph,
             CurrentRequirementStep,
-            IsOfferingCharacterLive
+            IsOfferingCharacterLive,
+            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, _state, _data)
         );
         _planner = new StepPlanner(data, state, _requirements, _zoneGraph, NearestPlace, () =>
             GetPlayerPosition() ?? Vector3.zero

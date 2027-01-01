@@ -108,6 +108,9 @@ public sealed class RequirementResolver
     private readonly Func<QuestEntry, string?, QuestStep?> _currentStep;
     private readonly Func<string, bool> _isLive;
 
+    // The quest to follow in place of a needed one, see StepProgress.QuestThatAsksFor.
+    private readonly Func<QuestEntry, QuestStep, QuestEntry?> _askedBy;
+
     // What each requirement, zone change and source takes for the current quest,
     // within one Resolve. An item can have thousands of ways, and most of them
     // share these.
@@ -134,7 +137,8 @@ public sealed class RequirementResolver
         GateConditions gates,
         ZoneGraph graph,
         Func<QuestEntry, string?, QuestStep?> currentStep,
-        Func<string, bool>? isLive = null
+        Func<string, bool>? isLive = null,
+        Func<QuestEntry, QuestStep, QuestEntry?>? askedBy = null
     )
     {
         _data = data;
@@ -142,6 +146,7 @@ public sealed class RequirementResolver
         _graph = graph;
         _currentStep = currentStep;
         _isLive = isLive ?? (_ => false);
+        _askedBy = askedBy ?? ((_, _) => null);
     }
 
     internal bool NeedsInput(ItemSource source, List<ItemSource> siblings) =>
@@ -229,6 +234,20 @@ public sealed class RequirementResolver
                 _rememberedOwner = quest;
                 _pursued.Add(quest.DBName);
                 routes = _graph.BuildRouteLookup(scene, CanOpen);
+            }
+            if (
+                requirement
+                && _askedBy(quest, step) is { } asking
+                && !_pursued.Contains(asking.DBName)
+                && _currentStep(asking, null) is { } askingStep
+            )
+            {
+                chain.Add(
+                    new RequirementLink("Requires " + asking.DisplayName, Array.Empty<string>())
+                );
+                quest = asking;
+                step = askingStep;
+                continue;
             }
             if (
                 step.Action == "complete_quest"
