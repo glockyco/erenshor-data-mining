@@ -427,6 +427,35 @@ public sealed class OldAnswersTests
             Assert.Contains(npc.NPCName, guide.Answers()["needed loot"]);
         });
 
+    // Nobody saw these deaths, so no respawn time leads the arrow.
+    [Fact]
+    public void The_arrow_finds_the_nearest_place_of_a_character_that_is_nowhere_alive()
+    {
+        var quest = Guide.GetByDBName("LostFaith")!;
+        var step = quest.Steps!.Find(step => step.TargetType == "character")!;
+        var places = Guide
+            .CharacterSpawns[step.TargetKey!]
+            .Where(spawn => spawn.Scene == "Soluna")
+            .Select(spawn => new Vector3(spawn.X, spawn.Y, spawn.Z))
+            .ToList();
+        Assert.True(places.Count > 1);
+        Play(Guide, At("Soluna", 30), [], (game, guide) =>
+        {
+            foreach (var npc in NPCTable.LiveNPCs.ToList())
+                game.Kill(npc);
+            // The game saves how long each place still waits.
+            game.Enter("Stowaway");
+            game.Enter("Soluna");
+            guide.Nav.NavigateTo(step, quest, game.Scene);
+            foreach (var place in places)
+            {
+                game.StandAt(place);
+                guide.Tick();
+                Assert.Equal(0f, guide.Nav.Distance, 1f);
+            }
+        });
+    }
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()
@@ -454,6 +483,14 @@ public sealed class OldAnswersTests
                 })
                 .First(line => line != null);
             guide.Nav.PinZoneLine(line!);
+            Assert.Equal(
+                (
+                    new Vector3(line!.X, line.Y, line.Z)
+                    - GameData.PlayerControl!.transform.position
+                ).magnitude,
+                guide.Nav.Distance,
+                0.1f
+            );
             guide.Run(AWhile);
             string chosen = guide.Answers()["arrow"];
             Assert.Equal(line!.X, guide.Nav.ZoneLineWaypoint!.Position.x);

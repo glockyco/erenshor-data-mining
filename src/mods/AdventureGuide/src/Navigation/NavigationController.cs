@@ -227,6 +227,10 @@ public sealed class NavigationController
     private float _sourceRescanTimer;
     private const float SourceRescanInterval = 0.25f;
 
+    /// <summary>Where the player stood when the nearest spawn point was last chosen, which searches paths.</summary>
+    private Vector3? _spawnPickedAt;
+    private const float SpawnPickDistance = 10f;
+
     // Scratch path for reachability checks — avoids allocation per candidate
     private readonly NavMeshPath _scratchPath = new();
 
@@ -934,6 +938,7 @@ public sealed class NavigationController
         _pinnedZoneLine = null;
         _places.Clear();
         _place = null;
+        _spawnPickedAt = null;
         _sourceRescanTimer = 0f;
         Distance = 0f;
         Direction = Vector3.zero;
@@ -1104,6 +1109,8 @@ public sealed class NavigationController
                     var bestRespawn = FindShortestRespawnPosition(Target.SourceId);
                     if (bestRespawn.HasValue)
                         Target.Position = bestRespawn.Value;
+                    else if (HasWalkedSincePick(playerPos.Value))
+                        LeadToNearestSpawn(currentScene);
                 }
             }
         }
@@ -1230,6 +1237,21 @@ public sealed class NavigationController
     }
 
     // ── Target resolution ──────────────────────────────────────────
+
+    /// <summary>Another place can be the nearest one now, and nobody alive shows the way.</summary>
+    private bool HasWalkedSincePick(Vector3 playerPos) =>
+        _spawnPickedAt is not { } pickedAt
+        || (pickedAt - playerPos).sqrMagnitude > SpawnPickDistance * SpawnPickDistance;
+
+    private void LeadToNearestSpawn(string currentScene)
+    {
+        if (
+            _data.CharacterSpawns.TryGetValue(Target!.SourceId!, out var spawns)
+            && PickBestSpawn(spawns, currentScene) is { } spawn
+            && string.Equals(spawn.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
+        )
+            Target.Position = new Vector3(spawn.X, spawn.Y, spawn.Z);
+    }
 
     private bool ResolveCharacterTarget(QuestStep step, QuestEntry quest, string currentScene)
     {
@@ -1696,6 +1718,7 @@ public sealed class NavigationController
     private Data.SpawnPoint? PickBestSpawn(List<Data.SpawnPoint> spawns, string currentScene)
     {
         var playerPos = GetPlayerPosition();
+        _spawnPickedAt = playerPos;
         Data.SpawnPoint? bestComplete = null;
         float bestCompDist = float.MaxValue;
         Data.SpawnPoint? bestPartial = null;
