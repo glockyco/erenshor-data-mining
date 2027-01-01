@@ -427,13 +427,7 @@ public sealed class NavigationController
                     RetargetTreasureHunt();
                     return;
                 }
-                // A step whose only sources are treasure chests leads to the hunt itself.
-                if (_originQuestKey != null && ResolveOrigin(scene) && _navigatingTreasure)
-                    return;
-                _treasureHunt.Pause(_originQuestKey, _originStepOrder);
-                _originQuestKey = null;
-                _originStepOrder = 0;
-                EngageTreasureHunt("", 0);
+                LeadToHunt(scene);
                 return;
             case TreasureHuntChange.Updated:
                 if (_navigatingTreasure)
@@ -443,6 +437,21 @@ public sealed class NavigationController
                 EndTreasureHunt(scene);
                 return;
         }
+    }
+
+    /// <summary>Lead to the hunt that the player began last, for the followed step or beside it.</summary>
+    private void LeadToHunt(string scene)
+    {
+        // A step whose only sources are treasure chests leads to the hunt itself.
+        bool serves = _originQuestKey != null && ResolveOrigin(scene) && _navigatingTreasure;
+        if (!serves)
+        {
+            _treasureHunt.Pause(_originQuestKey, _originStepOrder);
+            _originQuestKey = null;
+            _originStepOrder = 0;
+            EngageTreasureHunt("", 0);
+        }
+        _treasureHunt.Begin();
     }
 
     private void EndTreasureHunt(string scene)
@@ -986,6 +995,8 @@ public sealed class NavigationController
         _renewedFor = (_state.Version, currentScene);
         if (_navigatingTreasure && !HuntServesStep)
             RevalidateCrossZoneCache(currentScene);
+        else if (_navigatingTreasure && _treasureHunt.IsLastChoice)
+            LeadToHunt(currentScene);
         else
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
     }
@@ -1010,11 +1021,11 @@ public sealed class NavigationController
             && !_treasureHunt.HasPausedFor(dbName)
         )
             return;
-        bool huntLeads = _navigatingTreasure;
+        bool huntLeads = _navigatingTreasure && _treasureHunt.IsLastChoice;
         Clear();
         // The hunt goes on, but nothing is left to return to after it.
         if (huntLeads)
-            EngageTreasureHunt("", 0);
+            LeadToHunt(_state.CurrentZone);
     }
 
     /// <summary>Look for the nearest place in the next frame, because a creature has died.</summary>

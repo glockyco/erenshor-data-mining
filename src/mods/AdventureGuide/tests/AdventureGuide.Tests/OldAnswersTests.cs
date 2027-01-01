@@ -581,8 +581,9 @@ public sealed class OldAnswersTests
     public void A_step_that_leads_to_the_treasure_hunt_still_follows_the_player() =>
         Play(Guide, At("Windwashed", 10) with { Active = ["ShardsToStones1"] }, [], (game, guide) =>
         {
-            guide.Follow("ShardsToStones1");
             game.Hunt("Jaws");
+            guide.Run(AWhile);
+            guide.Follow("ShardsToStones1");
             guide.Run(AWhile);
             Assert.Equal("ShardsToStones1", guide.Nav.OriginQuest?.DBName);
             Assert.Equal("Jaws", guide.Nav.Target!.Scene);
@@ -639,6 +640,48 @@ public sealed class OldAnswersTests
                 Assert.Equal(alive, Count(guide, name));
             }
         );
+
+    // The player cleared the hunt by following the quest, whose step then led to it.
+    [Fact]
+    public void A_hunt_that_only_served_the_quest_ends_with_it() =>
+        Play(Guide, At("Windwashed", 10) with { Active = ["ShardsToStones1"] }, [], (game, guide) =>
+        {
+            game.Hunt("Jaws");
+            guide.Run(AWhile);
+            guide.Follow("ShardsToStones1");
+            guide.Run(AWhile);
+            Assert.Equal("Jaws", guide.Nav.Target?.Scene);
+
+            game.Finish("ShardsToStones1");
+            guide.Run(AWhile);
+            Assert.Null(guide.Nav.Target);
+        });
+
+    // A new map is the last thing that the player chose.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_hunt_that_began_later_goes_on_without_the_quest(bool handsIn) =>
+        Play(Guide, At("Windwashed", 10) with { Active = ["ShardsToStones1"] }, [], (game, guide) =>
+        {
+            guide.Follow("ShardsToStones1");
+            var step = guide.Nav.OriginStep!;
+            game.Hunt("Jaws");
+            guide.Run(AWhile);
+            Assert.Same(step, guide.Nav.OriginStep);
+
+            if (handsIn)
+                game.Finish("ShardsToStones1");
+            else
+                game.Loot(step.TargetKey!, step.Quantity ?? 1);
+            guide.Run(AWhile);
+            Assert.Null(guide.Nav.OriginQuest);
+            Assert.Equal("Jaws", guide.Nav.Target?.Scene);
+
+            game.Hunt("");
+            guide.Run(AWhile);
+            Assert.Equal(handsIn ? null : "ShardsToStones1", guide.Nav.OriginQuest?.DBName);
+        });
 
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
