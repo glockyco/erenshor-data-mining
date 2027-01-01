@@ -180,8 +180,8 @@ public sealed class StepPlannerTests
     }
 
     [Theory]
-    [InlineData("ShardsToStones1", "PlaneOfSoluna")]
-    [InlineData("TheRipperRitual", "PlaneOfSoluna")]
+    [InlineData("ShardsToStones1", "PlaneOfBrax")]
+    [InlineData("ShardsToStones1", "PlaneOfVitheo")]
     public void In_a_plane_the_strongest_player_is_led_to_its_enemies(string dbName, string scene)
     {
         var walk = new QuestWalk(Guide, Rewards);
@@ -241,7 +241,8 @@ public sealed class StepPlannerTests
     {
         var walk = new QuestWalk(Guide, Rewards);
         var planner = walk.Planner();
-        var quest = Guide.GetByDBName("VithTokenMOB2")!;
+        var quest = Guide.GetByDBName("BraxRune")!;
+        // Without the Ancient Braxonian Key, the only way leads through the Reliquary.
         bool NeedsKey()
         {
             planner.BeginRound();
@@ -253,7 +254,7 @@ public sealed class StepPlannerTests
         if (hadPlan)
             Assert.True(NeedsKey());
 
-        walk.Game.Inventory["item:key - reliquary key"] = 1;
+        walk.Game.Inventory["item:key -  ancient braxonian key"] = 1;
         walk.State.OnInventoryChanged();
         NeedsKey();
         Assert.True(planner.IsBehind);
