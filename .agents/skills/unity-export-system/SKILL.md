@@ -5,7 +5,7 @@ description: Add or repair a Unity asset export listener and its raw SQLite reco
 
 # Change a Unity export
 
-The Unity batch export scans ripped assets and writes raw SQLite tables. Follow `skill://refreshing-game-data` for the complete update order.
+The Unity batch export scans ripped assets and writes raw SQLite tables. Follow `skill://game-update` for the complete update order.
 
 ## Add or change an exported field
 
