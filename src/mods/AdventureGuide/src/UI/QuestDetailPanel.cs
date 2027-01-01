@@ -93,7 +93,8 @@ public sealed class QuestDetailPanel
     public void Draw()
     {
         var selectedKey = _state.SelectedQuestKey;
-        var version = _state.Version;
+        // A chest or a character that a script brings can change the planned way.
+        int version = _nav.Planner.Revision;
         if (!_displayCacheRevision.IsCurrent(selectedKey, version))
         {
             _displayCacheRevision.Invalidate();
@@ -1400,7 +1401,7 @@ public sealed class QuestDetailPanel
             : ItemSourcePolicy.InReadingOrder(
                 _dependencies.WithoutWaiting(choices, _quest!),
                 sources,
-                _state.PlayerLevel
+                _state.Gates.Facts
             );
 
     /// <summary>The way that [NAV] would take, or null when the plan leads to none of them directly.</summary>

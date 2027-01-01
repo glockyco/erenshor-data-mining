@@ -9,6 +9,9 @@ public interface IGateFacts
     string? ReadCharacterZoneState(string key);
     UnityEngine.Vector3? ReadCharacterPositionState(string key);
     int PlayerLevel { get; }
+
+    /// <summary>The level at which the game's levels end.</summary>
+    int MaxLevel { get; }
     int Hour { get; }
 
     /// <summary>Items in the bags and equipment slots, as the game's item checks count.</summary>

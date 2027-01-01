@@ -179,6 +179,100 @@ public sealed class StepPlannerTests
         Assert.Null(Locate("Hidden", read).Scene);
     }
 
+    [Theory]
+    [InlineData("ShardsToStones1", "PlaneOfSoluna")]
+    [InlineData("TheRipperRitual", "PlaneOfSoluna")]
+    public void In_a_plane_the_strongest_player_is_led_to_its_enemies(string dbName, string scene)
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        walk.State.OnSceneChanged(scene);
+        var quest = Guide.GetByDBName(dbName)!;
+        var step = quest.Steps!.Find(step =>
+            step.TargetName is "Planar Stone Shards" or "Planar Shard"
+        )!;
+        var plan = walk.Planner().Plan(quest, step);
+        Assert.Equal(scene, plan.Where.Scene);
+        Assert.Equal("drop", plan.Source!.Type);
+    }
+
+    [Fact]
+    public void A_chest_that_appears_after_a_round_changes_the_plan()
+    {
+        var walk = new QuestWalk(Guide, Rewards) { IsLive = _ => false };
+        walk.State.OnSceneChanged("PlaneOfVitheo");
+        var planner = walk.Planner();
+        var quest = Guide.GetByDBName("VithTokenMOB2")!;
+        string? Source()
+        {
+            planner.BeginRound();
+            return planner.PlanInRound(quest, quest.Steps![0]).Source?.Name;
+        }
+        bool Observe() => planner.ObserveScripted(key => walk.IsLive(key) ? 7 : 0);
+
+        Assert.Equal("Fishing", Source());
+        Assert.False(Observe());
+        walk.IsLive = key => key == "character:arenachest 1";
+        int before = planner.Revision;
+        Assert.True(Observe());
+        Assert.True(planner.IsBehind);
+        Assert.NotEqual(before, planner.Revision);
+        Assert.Equal("Vithean Chest (Round 1)", Source());
+
+        walk.IsLive = _ => false;
+        Assert.True(Observe());
+        Assert.Equal("Fishing", Source());
+    }
+
+    [Fact]
+    public void Another_living_one_of_a_kind_leaves_the_plans()
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        Assert.True(planner.ObserveScripted(_ => 1));
+        int before = planner.Revision;
+        Assert.True(planner.ObserveScripted(_ => 2));
+        Assert.Equal(before, planner.Revision);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_key_that_is_picked_up_before_the_routes_are_rebuilt_counts(bool hadPlan)
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        var quest = Guide.GetByDBName("VithTokenMOB2")!;
+        bool NeedsKey()
+        {
+            planner.BeginRound();
+            return planner
+                .PlanInRound(quest, quest.Steps![0])
+                .Requirements.Chain.Any(link => link.Label.Contains("Reliquary Key"));
+        }
+        planner.RebuildRoutes();
+        if (hadPlan)
+            Assert.True(NeedsKey());
+
+        walk.Game.Inventory["item:key - reliquary key"] = 1;
+        walk.State.OnInventoryChanged();
+        NeedsKey();
+        Assert.True(planner.IsBehind);
+        planner.RebuildRoutes();
+        Assert.False(NeedsKey());
+        Assert.False(planner.IsBehind);
+    }
+
+    [Fact]
+    public void Rebuilt_routes_alone_keep_the_plans()
+    {
+        // Every death in the zone rebuilds them.
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        int before = planner.Revision;
+        planner.RebuildRoutes();
+        Assert.Equal(before, planner.Revision);
+    }
+
     [Fact]
     public void A_round_resolves_one_changed_plan_and_catches_up_later()
     {
@@ -205,6 +299,7 @@ public sealed class StepPlannerTests
         Assert.Equal(1, Rounds());
         walk.Game.Inventory["item:unrelated"] = 1;
         walk.State.OnInventoryChanged();
+        planner.RebuildRoutes();
         Assert.Equal(3, Rounds());
         Assert.Equal(1, Rounds());
     }

@@ -15,6 +15,7 @@ internal sealed class GateTestFacts : IGateFacts
     public string? ReturnZone { get; set; }
     public UnityEngine.Vector3? ReturnLanding { get; set; }
     public int PlayerLevel { get; set; }
+    public int MaxLevel => 35;
 
     public bool IsQuestCompleted(string questDbName) => Quests.Contains(questDbName);
 

@@ -19,6 +19,7 @@ internal sealed class GameSnapshot : IQuestGameState
     public string? ReturnZone { get; set; }
     public Vector3? ReturnLanding { get; set; }
     public int PlayerLevel { get; set; } = 1;
+    public int MaxLevel => 35;
     public string? PlayerClass { get; set; }
 
     public (int Active, int Completed) QuestListLengths => (Active.Count, Completed.Count);

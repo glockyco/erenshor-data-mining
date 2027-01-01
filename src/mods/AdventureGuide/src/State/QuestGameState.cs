@@ -43,6 +43,9 @@ internal interface IQuestGameState
 
     int PlayerLevel { get; }
 
+    /// <summary>The level at which the game's levels end.</summary>
+    int MaxLevel { get; }
+
     /// <summary>The class as the game's data names it, such as "Duelist" for a Windblade.</summary>
     string? PlayerClass { get; }
 }
@@ -54,6 +57,9 @@ internal sealed class LiveQuestGameState : IQuestGameState
     private LiveQuestGameState() { }
 
     public int PlayerLevel => GameData.PlayerStats != null ? GameData.PlayerStats.Level : 0;
+
+    // Stats.EarnedXP has the same limit for the player, but only inside its code.
+    public int MaxLevel => OutOfZoneProgression.MaxLevel;
 
     public string? PlayerClass
     {

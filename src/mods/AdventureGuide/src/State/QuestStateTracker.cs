@@ -175,6 +175,8 @@ public sealed class QuestStateTracker
 
     public int PlayerLevel => _gameState.PlayerLevel;
 
+    public int MaxLevel => _gameState.MaxLevel;
+
     public string? PlayerClass => _gameState.PlayerClass;
 
     public void SyncFromGameData()

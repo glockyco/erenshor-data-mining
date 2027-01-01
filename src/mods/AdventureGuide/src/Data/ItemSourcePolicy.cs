@@ -102,11 +102,13 @@ internal static class ItemSourcePolicy
     /// <summary>
     /// The highest level among the ways that the player can take on now: a few
     /// levels above their own, or above the easiest way if that is higher, since
-    /// the player has to grow for that one anyway.
+    /// the player has to grow for that one anyway. Nothing is too strong for a
+    /// player who can't grow any further.
     /// </summary>
-    public static int Reach(List<ItemSource> ways, int playerLevel)
+    public static int Reach(List<ItemSource> ways, IGateFacts facts)
     {
-        if (playerLevel <= 0)
+        int playerLevel = facts.PlayerLevel;
+        if (playerLevel <= 0 || playerLevel >= facts.MaxLevel)
             return int.MaxValue;
         bool chests = HasLikelyTreasure(ways);
         int? easiest = null;
@@ -139,12 +141,13 @@ internal static class ItemSourcePolicy
     public static IReadOnlyList<SourceChoice> InReadingOrder(
         IReadOnlyList<SourceChoice> choices,
         List<ItemSource> ways,
-        int playerLevel
+        IGateFacts facts
     )
     {
+        int playerLevel = facts.PlayerLevel;
         if (choices.Count < 2 || playerLevel <= 0 || choices[0].Primary.Type == "ingredient")
             return choices;
-        int reach = Reach(ways, playerLevel);
+        int reach = Reach(ways, facts);
         bool chests = HasLikelyTreasure(ways);
         var groups = new List<SourceChoice>[4];
         foreach (var choice in choices)

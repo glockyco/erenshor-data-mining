@@ -24,7 +24,7 @@ public sealed class NavigationController
     private readonly ZoneGraph _zoneGraph;
     private readonly RequirementResolver _requirements;
     private readonly StepPlanner _planner;
-    private readonly int[] _offeringLiveIds;
+    private readonly Func<string, int> _scriptedLiveId;
 
     private bool IsOfferingCharacterLive(string key) =>
         _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero) != null;
@@ -279,7 +279,11 @@ public sealed class NavigationController
         _planner = new StepPlanner(data, state, _requirements, _zoneGraph, NearestPlace, () =>
             GetPlayerPosition() ?? Vector3.zero
         );
-        _offeringLiveIds = new int[data.ActivationCharacters.Count];
+        _scriptedLiveId = key =>
+        {
+            var npc = _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero);
+            return npc != null ? npc.GetInstanceID() : 0;
+        };
     }
 
     /// <summary>What [NAV] would do for a step that the player doesn't follow.</summary>
@@ -913,7 +917,7 @@ public sealed class NavigationController
         if (!CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
             return false;
         _navigationScene = currentScene;
-        _zoneGraph.Rebuild();
+        _planner.RebuildRoutes();
         InvalidateCrossZoneCache();
         if (!_navigatingTreasure)
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
@@ -951,7 +955,7 @@ public sealed class NavigationController
 
     private void RefreshForState(string currentScene)
     {
-        _zoneGraph.Rebuild();
+        _planner.RebuildRoutes();
         if (_navigatingTreasure)
             RevalidateCrossZoneCache(currentScene);
         else
@@ -969,20 +973,11 @@ public sealed class NavigationController
     public void Update(string currentScene)
     {
         ObserveScene(currentScene);
-        if (_originQuestKey != null && _data.ActivationCharacters.Count > 0)
-        {
-            bool changed = false;
-            var position = GetPlayerPosition() ?? Vector3.zero;
-            for (int i = 0; i < _offeringLiveIds.Length; i++)
-            {
-                var npc = _entities.FindClosestScripted(_data.ActivationCharacters[i], position);
-                int id = npc != null ? npc.GetInstanceID() : 0;
-                changed |= _offeringLiveIds[i] != id;
-                _offeringLiveIds[i] = id;
-            }
-            if (changed)
-                ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-        }
+        // Not every change of the state refreshes navigation itself.
+        if (!_planner.HasCurrentRoutes)
+            _planner.RebuildRoutes();
+        if (_planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
+            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
         if (Target == null)
             return;
 

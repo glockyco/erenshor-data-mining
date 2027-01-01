@@ -1237,8 +1237,7 @@ public sealed class RequirementResolver
             best.Input == null ? ItemSourcePolicy.SourcesFor(quest, step) : best.Input.Children;
         if (
             siblings == null
-            || best.Missing == null
-                && !(way.Level > ItemSourcePolicy.Reach(siblings, _gates.Facts.PlayerLevel))
+            || best.Missing == null && !(way.Level > ItemSourcePolicy.Reach(siblings, _gates.Facts))
         )
             return null;
         if (

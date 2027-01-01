@@ -50,6 +50,11 @@ public sealed class PlanningInventory
     public ItemIcon[] CosmeticSlots = [];
 }
 
+public static class OutOfZoneProgression
+{
+    public static int MaxLevel = 35;
+}
+
 public static class GameData
 {
     public static PlanningTableUI? PlanningUI;

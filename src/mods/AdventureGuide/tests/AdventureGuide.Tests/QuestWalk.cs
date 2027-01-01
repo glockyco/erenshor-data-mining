@@ -25,6 +25,9 @@ internal sealed class QuestWalk
     public QuestStateTracker State { get; }
     public List<string> Moves { get; } = [];
 
+    /// <summary>Whether a script has brought the character or chest into the zone.</summary>
+    public Func<string, bool> IsLive { get; set; } = _ => true;
+
     public QuestWalk(
         GuideData data,
         Dictionary<ItemSource, string> rewardItems,
@@ -58,7 +61,7 @@ internal sealed class QuestWalk
                     resolver!.BuildAcquisitionStep,
                     variant
                 ),
-            _ => true
+            key => IsLive(key)
         );
     }
 

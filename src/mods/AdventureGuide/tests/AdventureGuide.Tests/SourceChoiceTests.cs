@@ -86,7 +86,11 @@ public sealed class SourceChoiceTests
             Way("farther", 42, 77),
             Way("anyone", 16, 0.1, "world_drop"),
         ];
-        var ordered = ItemSourcePolicy.InReadingOrder(SourceChoice.ForSources(ways), ways, level);
+        var ordered = ItemSourcePolicy.InReadingOrder(
+            SourceChoice.ForSources(ways),
+            ways,
+            new GateTestFacts { PlayerLevel = level }
+        );
         Assert.Equal(expected, string.Join(",", ordered.Select(way => way.Primary.Name)));
     }
 
@@ -95,7 +99,10 @@ public sealed class SourceChoiceTests
     {
         List<ItemSource> ways = [Way("first", 30, 5), Way("second", 34, 90)];
         var choices = SourceChoice.ForSources(ways);
-        Assert.Equal(choices, ItemSourcePolicy.InReadingOrder(choices, ways, 1));
+        Assert.Equal(
+            choices,
+            ItemSourcePolicy.InReadingOrder(choices, ways, new GateTestFacts { PlayerLevel = 1 })
+        );
     }
 
     private static SourceCondition Atom(string slot = "L2") =>

@@ -251,10 +251,7 @@ internal sealed class SourcePlaces
     /// </summary>
     private void LeaveOutFarAbove(Func<string, int> routeCost)
     {
-        int reach = ItemSourcePolicy.Reach(
-            _all.ConvertAll(place => place.Source),
-            _gates.Facts.PlayerLevel
-        );
+        int reach = ItemSourcePolicy.Reach(_all.ConvertAll(place => place.Source), _gates.Facts);
         if (!_here.Exists(place => place.Source.Level > reach))
             return;
         foreach (var place in _all)

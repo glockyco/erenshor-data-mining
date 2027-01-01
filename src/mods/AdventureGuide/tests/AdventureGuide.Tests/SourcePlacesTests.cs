@@ -99,6 +99,21 @@ public sealed class SourcePlacesTests
         Assert.Equal(target, source.Name);
     }
 
+    [Theory]
+    [InlineData(34, "character:bear")]
+    [InlineData(35, "character:wolf")]
+    public void Nothing_is_too_strong_for_a_player_who_cannot_grow_any_further(
+        int playerLevel,
+        string target
+    )
+    {
+        _facts.PlayerLevel = playerLevel;
+        Select("Here", Noon, Drop("character:bear", 20), Drop("character:wolf", 42));
+        var source =
+            _places.Here.Count > 0 ? _places.Here[0].Source : _places.Elsewhere(Cost, Noon)!.Source;
+        Assert.Equal(target, source.Name);
+    }
+
     [Fact]
     public void An_enemy_far_above_the_player_leads_when_nothing_easier_is_open()
     {
