@@ -61,7 +61,7 @@ You can go back to any of the last 10 times you quit or logged out. On the login
 
 If you play on two computers, turn on Steam Cloud for the game on both. Quit the game on the first one and let Steam finish uploading before you start it on the other.
 
-You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, but you can paste the path into the address bar of Windows Explorer. To restore it, copy the folder back. On Linux and Steam Deck, the same folder is in your Steam library under <code>steamapps/compatdata/2382520/pfx/drive_c/users/steamuser/AppData/LocalLow/Burgee Media/Erenshor</code>.
+You can also back up your saves by hand. Close the game and copy the folder <code>%USERPROFILE%\AppData\LocalLow\Burgee Media\Erenshor</code> to a safe place. The folder is hidden, but you can paste the path into the address bar of Windows Explorer. To restore it, copy the folder back. On Linux and Steam Deck, the same folder is in your Steam library under <code>steamapps/<wbr>compatdata/<wbr>2382520/<wbr>pfx/<wbr>drive_c/<wbr>users/<wbr>steamuser/<wbr>AppData/<wbr>LocalLow/<wbr>Burgee Media/<wbr>Erenshor</code>.
 
 Your progress from the demo carries over to the full game. Back up your saves before you switch, and turn off Steam Cloud for the demo.
 
