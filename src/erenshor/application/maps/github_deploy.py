@@ -10,17 +10,21 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.parse import quote
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from threading import local
+from urllib.parse import quote, urlsplit
 
 from . import publication
 
 HASHES_NAME = "hashes.json"
 _MISSING = "/an-address-without-a-page"
-# Cloudflare adds its bot check to pages.
-_BOT_CHECK = re.compile(rb"<script>(?:(?!</script>).)*cdn-cgi/challenge-platform.*?</script>", re.DOTALL)
+# Cloudflare adds its visitor counter and its bot check to the end of each page.
+_ADDED = re.compile(
+    rb'<script type="module" src="https://static\.cloudflareinsights\.com/[^>]*></script>\n'
+    rb"|<script>(?:(?!</script>).)*cdn-cgi/challenge-platform.*?</script>",
+    re.DOTALL,
+)
 # Cloudflare reads these and serves none of them.
 _NOT_SERVED = {"_headers", "_redirects"}
 
@@ -82,9 +86,19 @@ def run_workflow(repo_root: Path, commit: str) -> tuple[str, dict[str, str]]:
     return match[0], hashes
 
 
-class _NoRedirects(HTTPRedirectHandler):
-    def redirect_request(self, *_args: object) -> None:
-        return None
+# A site has thousands of files, so each thread keeps its connection.
+_connections = local()
+
+
+def _get(origin: str, address: str) -> tuple[int, bytes]:
+    connections: dict[str, HTTPSConnection] = _connections.__dict__.setdefault("open", {})
+    host = urlsplit(origin).netloc
+    connection = connections.pop(host, None) or HTTPSConnection(host, timeout=60)
+    connection.request("GET", address, headers={"User-Agent": "erenshor-cli", "Cache-Control": "no-cache"})
+    response = connection.getresponse()
+    body = response.read()
+    connections[host] = connection
+    return response.status, body
 
 
 def address_of(file: str) -> str:
@@ -96,18 +110,14 @@ def address_of(file: str) -> str:
 
 def _problem(origin: str, file: str, expected: str) -> str:
     address = address_of(file)
-    request = Request(origin + address, headers={"User-Agent": "erenshor-cli", "Cache-Control": "no-cache"})
     try:
-        with build_opener(_NoRedirects).open(request, timeout=60) as response:
-            status, body = response.status, response.read()
-    except HTTPError as error:
-        status, body = error.code, error.read()
-    except (URLError, TimeoutError) as error:
+        status, body = _get(origin, address)
+    except (HTTPException, OSError) as error:
         return f"{address} can't be read: {error}"
     if status != (404 if address == _MISSING else 200):
         return f"{address} answers {status}"
     if file.endswith(".html"):
-        body = _BOT_CHECK.sub(b"", body)
+        body = _ADDED.sub(b"", body)
     return "" if sha256(body).hexdigest() == expected else f"{address} differs from the build"
 
 

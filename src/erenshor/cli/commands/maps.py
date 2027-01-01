@@ -424,8 +424,8 @@ def deploy(ctx: typer.Context) -> None:
             return
         address, hashes = github_deploy.run_workflow(cli_ctx.repo_root, commit)
         problems = github_deploy.check_live(maps.base_url, hashes)
-        # Every request to the legacy host runs its Worker, and a day has a limit of those. Its pages show enough.
-        pages = {file: checksum for file, checksum in hashes.items() if file in {"index.html", "map.html"}}
+        # The companion mods open only the map at the legacy host, which redirects its other pages.
+        pages = {file: checksum for file, checksum in hashes.items() if file == "map.html"}
         problems += github_deploy.check_live(maps.legacy_base_url, pages)
     except (ValueError, subprocess.CalledProcessError) as error:
         raise _fail(error) from error
