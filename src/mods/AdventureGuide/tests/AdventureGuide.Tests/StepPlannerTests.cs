@@ -57,6 +57,56 @@ public sealed class StepPlannerTests
         Assert.Null(words.Task);
     }
 
+    /// <summary>What the tracker says for a quest that needs Wyland's Note.</summary>
+    private static (string? Action, string? Purpose) LeavingTheIsland(
+        string scene,
+        Action<QuestWalk> prepare
+    )
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        walk.Game.PlayerLevel = 1;
+        walk.State.OnSceneChanged(scene);
+        prepare(walk);
+        walk.State.SyncFromGameData();
+        var planner = walk.Planner();
+        planner.RebuildRoutes();
+        var quest = Guide.GetByDBName("LEAVESTOWAWAY")!;
+        var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
+        var plan = planner.Plan(quest, step);
+        var words = Guidance.For(plan.Requirements, plan.Source, quest, step, Guide);
+        return (words.Action, words.Purpose?.Text);
+    }
+
+    [Theory]
+    [InlineData("Stowaway")]
+    [InlineData("Tutorial")]
+    public void A_new_player_hears_of_Wyland_before_searching_for_his_note(string scene) =>
+        Assert.Equal(
+            ("Speak to Revan Gavault", "to finish Whispers of Wyland"),
+            LeavingTheIsland(scene, _ => { })
+        );
+
+    [Fact]
+    public void The_search_belongs_to_the_quest_in_the_journal() =>
+        Assert.Equal(
+            ("Mine Chunk of Iron Ore", "to finish Whispers of Wyland"),
+            LeavingTheIsland("Stowaway", walk => walk.Accept(Guide.GetByDBName("WheresWyland")!))
+        );
+
+    [Fact]
+    public void A_note_in_the_bags_needs_nobody_who_asks_for_it() =>
+        Assert.Equal(
+            ("You have Torn Note. Read it from your bags", "to finish Wyland's Note"),
+            LeavingTheIsland("Stowaway", walk => walk.Game.Inventory["item:gen - a torn note"] = 1)
+        );
+
+    [Fact]
+    public void A_giver_who_no_longer_asks_is_left_out() =>
+        Assert.Equal(
+            ("Mine Chunk of Iron Ore", "to finish Wyland's Note"),
+            LeavingTheIsland("Stowaway", walk => walk.Game.Completed.Add("MEETBASSLE"))
+        );
+
     [Fact]
     public void The_plan_stands_where_the_guide_leads_from_every_zone()
     {
