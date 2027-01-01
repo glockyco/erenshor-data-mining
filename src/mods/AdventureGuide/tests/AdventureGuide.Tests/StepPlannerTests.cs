@@ -6,6 +6,8 @@ using AdventureGuide.UI;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 /// <summary>
 /// The plan that navigation, the tracker and the quest page share. The tracker
 /// once chose places by rules of its own and sent the player elsewhere than [NAV].

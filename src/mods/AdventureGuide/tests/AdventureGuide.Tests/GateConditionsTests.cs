@@ -3,6 +3,8 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 internal sealed class GateTestFacts : IGateFacts
 {
     public HashSet<string> Quests { get; } = new(StringComparer.OrdinalIgnoreCase);

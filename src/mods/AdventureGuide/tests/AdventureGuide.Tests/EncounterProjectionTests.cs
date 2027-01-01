@@ -361,7 +361,7 @@ public sealed class EncounterProjectionTests : IDisposable
         GameData.AccountClaimedReliquary = true;
         GameData.HasQuest = ["CLAIM"];
         GameData.CompletedQuests = ["OTHER"];
-        GameData.PlayerInv = new PlanningInventory
+        GameData.PlayerInv = new Inventory
         {
             StoredSlots =
             [

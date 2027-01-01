@@ -5,6 +5,8 @@ using Newtonsoft.Json.Linq;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 public sealed class GuideWireTests
 {
     private static JObject Payload() =>

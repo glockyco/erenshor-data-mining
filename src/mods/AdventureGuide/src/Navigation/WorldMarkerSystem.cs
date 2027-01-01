@@ -164,7 +164,7 @@ public sealed class WorldMarkerSystem
         UpdateLiveState();
     }
 
-    private void OnConfigChanged(object sender, System.EventArgs e) => _configDirty = true;
+    private void OnConfigChanged(object? sender, System.EventArgs e) => _configDirty = true;
 
     /// <summary>Signal that an NPC died. Triggers marker rebuild next frame.</summary>
     public void MarkSpawnDirty() => _spawnDirty = true;
