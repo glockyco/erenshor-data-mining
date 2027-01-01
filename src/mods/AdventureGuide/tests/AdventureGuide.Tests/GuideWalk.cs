@@ -96,6 +96,9 @@ internal sealed class GuideWalk : IDisposable
     /// <summary>The tracker looks at hours and living creatures every 2 s.</summary>
     private const int FramesToLookAround = 20;
 
+    /// <summary>The spawn points of a new zone wait up to 2 s before that.</summary>
+    private const int FramesToFill = 2 * FramesToLookAround;
+
     private static readonly GameChange[] Kinds = Enum.GetValues<GameChange>();
     private readonly GuideData _data;
     private readonly Random _random;
@@ -165,7 +168,7 @@ internal sealed class GuideWalk : IDisposable
             Guide.Tracker.Track(name);
         if (player.Tracked.Length > 0)
             Guide.Follow(player.Tracked[0]);
-        Settle(FramesToLookAround);
+        Settle(FramesToFill);
     }
 
     private static string[] Distinct(
@@ -197,24 +200,29 @@ internal sealed class GuideWalk : IDisposable
         int most = frames + MostTracked + 2;
         for (int frame = 0; frame < frames || Guide.Nav.Planner.IsBehind && frame < most; frame++)
         {
-            TestGame.Wait(FrameTime);
+            Game.Wait(FrameTime);
             Guide.Frame();
         }
     }
 
     private void Settle(GameChange change) =>
         Settle(
-            change
-                is GameChange.Hour
-                    or GameChange.Zone
-                    or GameChange.Class
-                    or GameChange.Scripted
-                    or GameChange.Death
-                    or GameChange.Respawn
-                    or GameChange.MinedNode
-                    or GameChange.Steps
-                ? FramesToLookAround
-                : FramesToSettle
+            change switch
+            {
+                // Night spawns come and go with the hour, and others with their quest.
+                GameChange.Hour
+                or GameChange.Zone
+                or GameChange.Class
+                or GameChange.Scripted
+                or GameChange.QuestFinished
+                or GameChange.QuestByScript
+                or GameChange.Furnishing => FramesToFill,
+                GameChange.Death
+                or GameChange.Respawn
+                or GameChange.MinedNode
+                or GameChange.Steps => FramesToLookAround,
+                _ => FramesToSettle,
+            }
         );
 
     /// <summary>
@@ -362,7 +370,7 @@ internal sealed class GuideWalk : IDisposable
                 if (OneIn(3))
                     Game.Hunt("");
                 else
-                    Game.Hunt(Pick(_scenes), new Vector3(_random.Next(3), 0f, 0f));
+                    PlayHunt(Pick(_scenes));
                 break;
             case GameChange.Death:
                 var target = Guide.Nav.Target?.Position ?? Vector3.zero;
@@ -380,8 +388,8 @@ internal sealed class GuideWalk : IDisposable
                     Game.Spawn(Pick(empty));
                 break;
             case GameChange.LootedChest:
-                if (Game.Chest.ActualDrops.Count > 0)
-                    Game.TakeFromChest("item:" + Pick(Game.Chest.ActualDrops).name);
+                if (Game.Chest != null && Game.Chest.ActualDrops.Count > 0)
+                    Game.Take(Game.Chest, "item:" + Pick(Game.Chest.ActualDrops).name);
                 break;
             case GameChange.MinedNode:
                 if (Game.Nodes.Count > 0)
@@ -431,6 +439,13 @@ internal sealed class GuideWalk : IDisposable
         if (Game.Points.ToList() is { Count: > 0 } points)
             Game.StandAt(Pick(points).transform.position + new Vector3(3f, 0f, 1f));
     }
+
+    /// <summary>The place to dig is known only in the zone itself.</summary>
+    private void PlayHunt(string scene) =>
+        Game.Hunt(
+            scene,
+            scene == Game.Scene ? new Vector3(_random.Next(1, 3), 0f, 0f) : Vector3.zero
+        );
 
     private void PlayScript()
     {

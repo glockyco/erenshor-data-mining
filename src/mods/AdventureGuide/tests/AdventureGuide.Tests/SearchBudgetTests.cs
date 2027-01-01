@@ -83,7 +83,10 @@ public sealed class SearchBudgetTests
             int searches = walk.Guide.Nav.Resolver.Searches;
             var bytes = new long[Frames];
             for (int frame = 0; frame < Frames; frame++)
-                bytes[frame] = Allocated(() => walk.Guide.Run(1));
+            {
+                walk.Game.Wait(1f / 60f);
+                bytes[frame] = Allocated(walk.Guide.Frame);
+            }
 
             Assert.Equal(searches, walk.Guide.Nav.Resolver.Searches);
             Assert.InRange(bytes.Sum(), 0, BytesWithoutAChange);

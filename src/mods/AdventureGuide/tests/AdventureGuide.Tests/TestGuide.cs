@@ -84,7 +84,7 @@ internal sealed class TestGuide : IDisposable
         foreach (var npc in UnityEngine.Object.FindObjectsOfType<NPC>())
             if (NpcOrigins.PlacedName(npc) != null)
                 _entities.RegisterPlaced(npc);
-            else
+            else if (!_entities.IsSpawnPointNpc(npc))
                 _entities.Register(npc);
         foreach (var npc in game.Dead)
             _timers.OnNPCDeath(npc);
@@ -179,7 +179,7 @@ internal sealed class TestGuide : IDisposable
     {
         for (int frame = 0; frame < frames; frame++)
         {
-            TestGame.Wait(each);
+            _game.Wait(each);
             Frame();
         }
     }

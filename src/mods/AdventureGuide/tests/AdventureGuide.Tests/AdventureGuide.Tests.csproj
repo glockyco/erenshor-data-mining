@@ -309,6 +309,7 @@
 
     <ItemGroup>
         <None Include="saved-by-2026.1231.1.cfg" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="scene-gates.txt" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>

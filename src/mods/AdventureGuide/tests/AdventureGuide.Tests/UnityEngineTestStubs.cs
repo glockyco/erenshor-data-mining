@@ -85,7 +85,7 @@ namespace UnityEngine
         private readonly int _id = Interlocked.Increment(ref _nextId);
         private bool _destroyed;
 
-        /// <summary>What <see cref="FindObjectsOfType{T}"/> finds.</summary>
+        /// <summary>Everything in the scene, also what is switched off.</summary>
         public static List<Object> SceneObjects { get; } = [];
 
         public virtual string name { get; set; } = "";
@@ -93,12 +93,23 @@ namespace UnityEngine
         public int GetInstanceID() => _id;
 
         public static T[] FindObjectsOfType<T>()
-            where T : Object => SceneObjects.OfType<T>().ToArray();
+            where T : Object => FindObjectsOfType<T>(includeInactive: false);
+
+        public static T[] FindObjectsOfType<T>(bool includeInactive)
+            where T : Object =>
+            SceneObjects
+                .OfType<T>()
+                .Where(found =>
+                    includeInactive
+                    || found is not Component { gameObject.activeInHierarchy: false }
+                )
+                .ToArray();
 
         public static void Destroy(Object target)
         {
+            if (!target._destroyed)
+                SceneObjects.Remove(target);
             target._destroyed = true;
-            SceneObjects.Remove(target);
             if (target is GameObject body)
                 foreach (var component in body.Components.Values)
                     Destroy(component);

@@ -112,6 +112,7 @@ public sealed class Character : Component
 public sealed class NPC : Component
 {
     public string NPCName = "";
+    public float rotTimer = 14400f;
     private SpawnPoint? MySpawnPoint;
 
     public void InitNewNPC(SpawnPoint point) => MySpawnPoint = point;
@@ -145,6 +146,7 @@ public sealed class SpawnPoint : Component
     public bool MyNPCAlive;
     public float actualSpawnDelay = 1f;
     public bool canSpawn = true;
+    public Quest? SpawnUponQuestComplete;
     public bool NightSpawn;
     public List<Quest> StopIfQuestComplete = [];
     public int SpawnIteration;
@@ -159,6 +161,7 @@ public sealed class SpawnPointSaveData
 {
     public string? Identifier;
     public float RespawnTimer;
+    public float LastSeen;
 }
 
 public static class SpawnPointManager
@@ -191,11 +194,17 @@ public sealed class LootTable : Component
     public void ReturnLoot() { }
 }
 
-public sealed class RotChest : Component;
+public sealed class RotChest : Component
+{
+    public float rotTimer = 14400f;
+}
 
 public sealed class CorpseData
 {
     public NPC? MyNPC;
+    public string zone = "";
+    public Vector3 pos;
+    public List<Item> Loot = [];
 }
 
 public static class CorpseDataManager
