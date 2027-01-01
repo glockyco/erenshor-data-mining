@@ -70,18 +70,27 @@ internal sealed class GuideUpdates
             _finished.Add(dbName);
     }
 
+    // Each call leaves its list first. What follows it searches and plays animations, and
+    // if that throws, the same call must not throw again in every frame.
     private void TellQuestCalls()
     {
-        if (_trackerState is { Enabled: true, AutoTrackEnabled: true })
-            foreach (string dbName in _assigned)
+        while (TakeFirst(_assigned) is { } dbName)
+            if (_trackerState is { Enabled: true, AutoTrackEnabled: true })
                 _trackerState.Track(dbName);
-        _assigned.Clear();
-        foreach (string dbName in _finished)
+        while (TakeFirst(_finished) is { } dbName)
         {
             _nav.OnQuestFinished(dbName);
             _trackerState.OnQuestCompleted(dbName);
         }
-        _finished.Clear();
+    }
+
+    private static string? TakeFirst(List<string> calls)
+    {
+        if (calls.Count == 0)
+            return null;
+        string first = calls[0];
+        calls.RemoveAt(0);
+        return first;
     }
 
     /// <summary>Call each frame, before the ground path, the markers and the windows.</summary>
@@ -96,9 +105,10 @@ internal sealed class GuideUpdates
                 _state.OnQuestsAdded();
         }
         _state.Update();
-        TellQuestCalls();
+        // The next tick no longer knows of it, so it comes before the calls, which wait.
         if (_state.TreasureHunt.Change != TreasureHuntChange.None)
             _nav.OnTreasureHuntChanged(_state.TreasureHunt.Change);
+        TellQuestCalls();
         _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
         _nav.Update(currentZone);
         SaveChoices();

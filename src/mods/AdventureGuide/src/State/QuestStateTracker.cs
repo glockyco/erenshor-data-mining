@@ -28,6 +28,13 @@ public sealed class QuestStateTracker
     private int _playerLevel;
     private string? _playerClass;
 
+    /// <summary>
+    /// Whether the last look got through. The game creates its objects one by one, and an
+    /// update can change them, so a look can throw after it has taken over a part. Nobody
+    /// hears of that part, so the next look that gets through counts as a change.
+    /// </summary>
+    private bool _isWhole;
+
     /// <summary>Moves once in each tick in which anything changed that an answer can rest on.</summary>
     public int Version { get; private set; }
     public string CurrentZone { get; private set; } = "";
@@ -69,6 +76,7 @@ public sealed class QuestStateTracker
             _implicitQuests.Add(new ImplicitQuest(quest.DBName, EndingScenes(quest, data)));
         }
         Read();
+        _isWhole = true;
     }
 
     public void SetHistory(NavigationHistory history) => _history = history;
@@ -157,8 +165,12 @@ public sealed class QuestStateTracker
     /// <summary>Read the game. Call once in each frame before anything asks.</summary>
     public void Update()
     {
-        // Each of them has to look, so none may be skipped.
-        if (Read() | TreasureHunt.Poll(CurrentZone))
+        bool changed = !_isWhole;
+        _isWhole = false;
+        changed |= Read(everything: changed);
+        changed |= TreasureHunt.Poll(CurrentZone);
+        _isWhole = true;
+        if (changed)
             Version++;
     }
 
@@ -169,17 +181,20 @@ public sealed class QuestStateTracker
     public void OnSceneChanged(string sceneName)
     {
         CurrentZone = sceneName;
-        Read();
+        bool missed = !_isWhole;
+        _isWhole = false;
+        Read(everything: missed);
         RebuildImplicitQuests();
+        _isWhole = true;
         Version++;
     }
 
-    private bool Read()
+    private bool Read(bool everything = false)
     {
-        bool changed = _gameState.ReadQuests(_activeQuests, _completedQuests);
+        bool changed = _gameState.ReadQuests(_activeQuests, _completedQuests, everything);
         if (changed)
             RebuildImplicitQuests();
-        changed |= _gameState.ReadItems(_items);
+        changed |= _gameState.ReadItems(_items, everything);
         changed |= _keyring.Update(GameData.Keyring);
         // A furnishing appears or vanishes with its room's set, which changes
         // which sources, targets and markers exist.

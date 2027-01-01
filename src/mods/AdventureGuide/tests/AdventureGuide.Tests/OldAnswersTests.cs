@@ -370,6 +370,63 @@ public sealed class OldAnswersTests
         });
     }
 
+    // The factions are read after the quests and the items, and the game creates them
+    // later than the player.
+    [Fact]
+    public void A_look_that_fails_halfway_loses_no_change() =>
+        Play(Guide, At("Stowaway", 10, "BearMeat"), ["BearMeat"], (game, guide) =>
+        {
+            guide.Follow("BearMeat");
+            guide.Run(AWhile);
+            var factions = GlobalFactionManager.AllFactions;
+            string item = guide.Nav.OriginStep!.TargetKey!;
+            game.Loot(item, guide.Nav.OriginStep.Quantity ?? 1);
+            GlobalFactionManager.AllFactions = null!;
+            Assert.Throws<NullReferenceException>(guide.Tick);
+
+            GlobalFactionManager.AllFactions = factions;
+            guide.Run(AWhile);
+            using var fresh = guide.Fresh();
+            Assert.Equal(fresh.State.CountItem(item), guide.State.CountItem(item));
+            Assert.Equal(fresh.Nav.OriginStep?.Order, guide.Nav.OriginStep?.Order);
+            ShowsTheSameAsANewGuide(guide, "page of BearMeat");
+            ShowsTheSameAsANewGuide(guide, "row of BearMeat");
+        });
+
+    [Fact]
+    public void A_note_that_fails_is_told_once_and_the_next_one_still() =>
+        Play(Guide, At("Stowaway", 10, "BearMeat", "WoflMeat"), [], (game, guide) =>
+        {
+            var told = new List<string>();
+            guide.Tracker.QuestCompleted += name =>
+            {
+                told.Add(name);
+                if (told.Count == 1)
+                    throw new InvalidOperationException();
+            };
+            game.Finish("BearMeat");
+            game.Finish("WoflMeat");
+            Assert.Throws<InvalidOperationException>(guide.Tick);
+            guide.Run(AWhile);
+            Assert.Equal(["BearMeat", "WoflMeat"], told);
+        });
+
+    [Fact]
+    public void A_search_for_loot_that_fails_is_made_again() =>
+        Play(Guide, At("Stowaway", 10, "BearMeat"), [], (game, guide) =>
+        {
+            var npc = NPCTable.LiveNPCs[0];
+            game.Kill(npc, Guide.GetByDBName("BearMeat")!.Steps![0].TargetKey!);
+            var loot = npc.GetComponent<LootTable>()!;
+            var drops = loot.ActualDrops;
+            loot.ActualDrops = null!;
+            Assert.Throws<NullReferenceException>(guide.Tick);
+
+            loot.ActualDrops = drops;
+            guide.Tick();
+            Assert.Contains(npc.NPCName, guide.Answers()["needed loot"]);
+        });
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()

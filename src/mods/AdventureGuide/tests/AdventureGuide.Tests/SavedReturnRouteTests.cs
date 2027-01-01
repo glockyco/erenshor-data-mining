@@ -47,9 +47,13 @@ public sealed class SavedReturnRouteTests
         public string? ReturnZone => ReturnScene;
         Vector3? IQuestGameState.ReturnLanding => ReturnLanding;
 
-        public bool ReadQuests(HashSet<string> active, HashSet<string> completed) => false;
+        public bool ReadQuests(
+            HashSet<string> active,
+            HashSet<string> completed,
+            bool everything
+        ) => false;
 
-        public bool ReadItems(HeldItems items) => false;
+        public bool ReadItems(HeldItems items, bool everything) => false;
 
         public bool IsOnKeyring(string gameId) => false;
 

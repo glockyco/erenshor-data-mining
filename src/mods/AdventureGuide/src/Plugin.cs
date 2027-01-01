@@ -303,6 +303,11 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     void IRuntimeLifecycleEffects.StopActive()
     {
+        // The choices come first. The rest touches the game's objects, which may be gone
+        // when the game ends, and what throws there must not cost the player's choices.
+        _nav?.SavePerCharacter();
+        _trackerState?.PersistTracked();
+
         SceneManager.sceneLoaded -= OnSceneLoaded;
         if (_wasTextInputActive && !ChatInputActive())
             GameData.PlayerTyping = false;
@@ -323,8 +328,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         _harmony?.UnpatchSelf();
         _harmony = null;
         _tracker?.Dispose();
-        _nav?.SavePerCharacter();
-        _trackerState?.PersistTracked();
         _nav?.SuspendForMenu();
         _state?.TreasureHunt.Clear();
         _imgui?.Dispose();

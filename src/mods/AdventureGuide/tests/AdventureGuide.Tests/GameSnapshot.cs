@@ -24,9 +24,9 @@ internal sealed class GameSnapshot : IQuestGameState
 
     public bool ReliquaryClaimed => AccountClaimed;
 
-    public bool ReadQuests(HashSet<string> active, HashSet<string> completed)
+    public bool ReadQuests(HashSet<string> active, HashSet<string> completed, bool everything)
     {
-        if (active.SetEquals(Active) && completed.SetEquals(Completed))
+        if (!everything && active.SetEquals(Active) && completed.SetEquals(Completed))
             return false;
         active.Clear();
         active.UnionWith(Active);
@@ -35,7 +35,7 @@ internal sealed class GameSnapshot : IQuestGameState
         return true;
     }
 
-    public bool ReadItems(HeldItems items)
+    public bool ReadItems(HeldItems items, bool everything)
     {
         items.BeginCount();
         foreach (var (key, count) in Inventory)

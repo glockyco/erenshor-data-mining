@@ -91,22 +91,24 @@ public sealed class LootScanner
     {
         // What is needed rests on the current step of each quest, and that on
         // everything that the state covers.
-        if (_needs.Follow(navigated, tracked) | state.Version != _stateVersion)
+        if (_needs.Follow(navigated, tracked))
+            _stateVersion = -1;
+        if (state.Version != _stateVersion)
         {
-            _stateVersion = state.Version;
             _needs.Fill(data, state);
+            _stateVersion = state.Version;
             _dirty = true;
         }
-        bool changed = PruneDestroyed();
-        if (_dirty)
-        {
-            _dirty = false;
-            Search();
-            changed |= !IsSame(_found, _containers);
-            (_containers, _found) = (_found, _containers);
-        }
-        if (changed)
+        if (PruneDestroyed())
             Version++;
+        if (!_dirty)
+            return;
+        // A body can be destroyed or lack its loot. If the search throws, it is made again.
+        Search();
+        _dirty = false;
+        if (!IsSame(_found, _containers))
+            Version++;
+        (_containers, _found) = (_found, _containers);
     }
 
     private static bool IsSame(List<LootContainer> left, List<LootContainer> right)

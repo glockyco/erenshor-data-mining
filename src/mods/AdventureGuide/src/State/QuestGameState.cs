@@ -13,15 +13,16 @@ internal interface IQuestGameState
 {
     /// <summary>
     /// Fill in the quests of the journal and the completed ones. Returns whether
-    /// they differ from the last call.
+    /// they differ from the last call. "everything" fills them in even if they don't,
+    /// because the last call may have stopped halfway.
     /// </summary>
-    bool ReadQuests(HashSet<string> active, HashSet<string> completed);
+    bool ReadQuests(HashSet<string> active, HashSet<string> completed, bool everything);
 
     /// <summary>
     /// Count what the player holds and wears. Returns whether an item changed
-    /// that somebody asked for.
+    /// that somebody asked for. "everything" counts also when no slot changed.
     /// </summary>
-    bool ReadItems(HeldItems items);
+    bool ReadItems(HeldItems items, bool everything);
 
     /// <summary>Returns whether a faction began or ceased to attack the player.</summary>
     bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings);
@@ -93,11 +94,11 @@ internal sealed class LiveQuestGameState : IQuestGameState
         return changed;
     }
 
-    public bool ReadQuests(HashSet<string> active, HashSet<string> completed)
+    public bool ReadQuests(HashSet<string> active, HashSet<string> completed, bool everything)
     {
         bool changed = _active.Update(GameData.HasQuest);
         changed |= _completed.Update(GameData.CompletedQuests);
-        if (!changed)
+        if (!changed && !everything)
             return false;
         active.Clear();
         active.UnionWith(_active.Items);
@@ -106,7 +107,7 @@ internal sealed class LiveQuestGameState : IQuestGameState
         return true;
     }
 
-    public bool ReadItems(HeldItems items)
+    public bool ReadItems(HeldItems items, bool everything)
     {
         var inventory = GameData.PlayerInv;
         bool exists = inventory != null;
@@ -115,7 +116,7 @@ internal sealed class LiveQuestGameState : IQuestGameState
         changed |= _cosmetics.Update(exists ? inventory!.CosmeticSlots : null);
         changed |= _aura.Update(exists ? inventory!.AuraSlot : null);
         changed |= _charm.Update(exists ? inventory!.CharmSlot : null);
-        if (!changed)
+        if (!changed && !everything)
             return false;
 
         items.BeginCount();
