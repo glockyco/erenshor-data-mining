@@ -330,7 +330,7 @@ internal sealed class TestGame : IDisposable
         foreach (var spawn in spawns)
         {
             // Scripts create these, or the player does by walking up to them.
-            if (spawn.Scene != scene || IsBrought(spawn))
+            if (spawn.Scene != scene || spawn.IsBroughtByScript)
                 continue;
             var at = new Vector3(spawn.X, spawn.Y, spawn.Z);
             if (spawn.IsDirectlyPlaced)
@@ -381,10 +381,6 @@ internal sealed class TestGame : IDisposable
                 }
             );
     }
-
-    /// <summary>Whether the character is no part of the scene, but a script creates it.</summary>
-    public static bool IsBrought(Data.SpawnPoint spawn) =>
-        spawn.Activations != null || spawn is { Appears: not null, IsDirectlyPlaced: false };
 
     private void Place(string key, Data.SpawnPoint spawn, Vector3 at)
     {
@@ -608,7 +604,7 @@ internal sealed class TestGame : IDisposable
     {
         var spawn = _data
             .CharacterSpawns[key]
-            .Find(spawn => spawn.Scene == Scene && IsBrought(spawn))!;
+            .Find(spawn => spawn.Scene == Scene && spawn.IsBroughtByScript)!;
         var npc = Create(
             PrefabOf(key).name + "(Clone)",
             key,

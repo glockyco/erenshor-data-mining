@@ -23,17 +23,6 @@ public sealed class OfferingActivationTests
             AdventureGuide.UI.SourceListText.RepeatsPreparation(preparation, guidance)
         );
 
-    [Theory]
-    [InlineData(false, false, true)]
-    [InlineData(false, true, true)]
-    [InlineData(true, false, false)]
-    [InlineData(true, true, true)]
-    public void Offering_placements_have_markers_only_while_the_target_is_alive(
-        bool offering,
-        bool alive,
-        bool expected
-    ) => Assert.Equal(expected, SpawnMarkerPolicy.ShowsPlacement(offering, alive));
-
     [Fact]
     public void Shared_wire_spawns_keep_activation_character_bindings_distinct()
     {

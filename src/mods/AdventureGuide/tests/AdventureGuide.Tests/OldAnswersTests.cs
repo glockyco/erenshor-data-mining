@@ -76,15 +76,52 @@ public sealed class OldAnswersTests
             Assert.DoesNotContain(finished, guide.Nav.ZoneLineWaypoint!.DisplayName);
         });
 
-    [Fact]
-    public void A_character_that_a_script_brings_gets_its_marker_at_once() =>
-        Play(Guide, At("Braxonian", 30) with { Active = ["SivakayanOre"] }, [], (game, guide) =>
-        {
-            game.Appear("character:candlekeeper");
-            guide.Run(2);
+    // An offering brings the first one, a won fight and events the others. All of them
+    // can walk away from where they appear.
+    [Theory]
+    [InlineData("SivakayanOre", "Braxonian", "character:candlekeeper", "Candlekeeper")]
+    [InlineData("ArenaToken", "PlaneOfSoluna", "character:zenithchest", "Solunarian Chest")]
+    [InlineData("ArenaToken", "PlaneOfBrax", "character:braxbridgechest", "Braxonian Chest")]
+    [InlineData(null, "Soluna", "character:freed spirit of raval", "Freed Spirit")]
+    public void A_character_that_a_script_brings_has_a_marker_while_it_lives(
+        string? quest,
+        string scene,
+        string key,
+        string name
+    ) =>
+        Play(
+            Guide,
+            At(scene, 30) with
+            {
+                Active = quest == null ? [] : [quest],
+                Completed = ["CLAIMRELIQUARY"],
+                Claimed = true,
+            },
+            [],
+            (game, guide) =>
+            {
+                foreach (var gate in Guide.GateItems.Values)
+                    if (gate.GameId != null)
+                        GameData.Keyring!.Add(gate.GameId);
+                guide.Run(AWhile);
+                int before = Count(guide, name);
+                var npc = game.Appear(key);
+                guide.Run(2);
+                Assert.Equal(before + 1, Count(guide, name));
 
-            Assert.Contains("Candlekeeper", guide.Answers()["markers"]);
-        });
+                npc.transform.position = new Vector3(5f, 0f, 5f);
+                game.Kill(NPCTable.LiveNPCs[0]);
+                guide.Run(2);
+                Assert.Equal(before + 1, Count(guide, name));
+
+                game.Vanish(npc);
+                guide.Run(2);
+                Assert.Equal(before, Count(guide, name));
+            }
+        );
+
+    private static int Count(TestGuide guide, string name) =>
+        guide.Answers()["markers"].Split('\n').Count(line => line.Contains(name));
 
     // FernallaFightEvent and others stop a spawn point while their fight runs.
     [Fact]

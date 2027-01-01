@@ -742,6 +742,12 @@ public sealed class SpawnPoint
     [JsonProperty("appears")]
     public string? Appears { get; set; }
 
+    /// <summary>
+    /// Whether a script creates the character here. Neither a spawn point nor the
+    /// scene holds it, so nothing waits for it and it can stand anywhere later.
+    /// </summary>
+    internal bool IsBroughtByScript => Activations != null || Appears != null && !IsDirectlyPlaced;
+
     /// <summary>Percent of the spawns here that are this character. Null means always.</summary>
     [JsonProperty("spawn_chance")]
     public float? SpawnChance { get; set; }

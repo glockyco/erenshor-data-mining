@@ -224,6 +224,18 @@ public sealed class EntityRegistry
     public NPC? FindClosestScripted(string? stableKey, Vector3 position) =>
         FindClosest(stableKey, position, scriptedOnly: true);
 
+    /// <summary>Every living one that a script has created.</summary>
+    internal IEnumerable<NPC> AllScripted(string stableKey)
+    {
+        if (
+            TryGetPlacedKey(stableKey, out _, out var key) || !_byKey.TryGetValue(key, out var list)
+        )
+            yield break;
+        foreach (var entry in list)
+            if (IsAlive(entry) && IsSwitchedOn(entry) && !IsSpawnPointNpc(entry.Npc))
+                yield return entry.Npc;
+    }
+
     private NPC? FindClosest(string? stableKey, Vector3 position, bool scriptedOnly)
     {
         if (stableKey == null)
