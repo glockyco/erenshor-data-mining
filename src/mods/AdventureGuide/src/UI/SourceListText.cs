@@ -44,7 +44,7 @@ internal static class SourceListText
     ) =>
         source.Type switch
         {
-            "drop" => $"Defeat {source.Name}",
+            "drop" => source.IsChest ? $"Open {source.Name}" : $"Defeat {source.Name}",
             "world_drop" or "common_world_item" => source.Name ?? "World drops",
             "fishing_bonus" => $"Fishing: {source.Name}",
             "treasure_chest" => "Open a treasure map chest",
@@ -105,7 +105,11 @@ internal static class SourceListText
         string? zone = source.Zone ?? source.Scene;
         if (RoomSlot(source) is string slot)
             zone = zone == null ? $"Room {slot}" : $"{zone}, room {slot}";
-        if (ItemSourcePolicy.IsRandomSource(source) || source.Level is not int level)
+        if (
+            ItemSourcePolicy.IsRandomSource(source)
+            || source.IsChest
+            || source.Level is not int level
+        )
             return zone;
         string? text =
             source.Type == "drop" ? (source.IsPeaceful ? $"level {level}" : $"enemy level {level}")
@@ -194,7 +198,11 @@ internal static class SourceListText
 
     public static string? AreaLabel(ItemSource source)
     {
-        if (ItemSourcePolicy.IsRandomSource(source) || source.Level is not int level)
+        if (
+            ItemSourcePolicy.IsRandomSource(source)
+            || source.IsChest
+            || source.Level is not int level
+        )
             return null;
         return source.Type is "fishing" or "mining" ? $"Area Lv{level}"
             : source.Type is "drop" or "vendor" or "dialog_give" ? $"NPC Lv{level}"
@@ -221,11 +229,28 @@ internal static class SourceListText
                 : Percent(chance);
         if (source.Type != "treasure_chest")
             return odds;
-        string level = source.LevelMax is int maximumLevel
-            ? $"{source.Level}–{maximumLevel}"
-            : $"{source.Level} or higher";
-        return $"{odds} · Dig at level {level}";
+        return $"{odds} · {DigLevels(source.Level, source.LevelMax)}";
     }
+
+    /// <summary>A treasure map chest with the levels of all its places together.</summary>
+    public static string TreasureOdds(SourceChoice choice)
+    {
+        int? low = null;
+        int? high = 0;
+        foreach (var place in choice.Members)
+        {
+            low = Math.Min(low ?? int.MaxValue, place.Level ?? 0);
+            high =
+                high == null || place.LevelMax == null
+                    ? null
+                    : Math.Max(high.Value, place.LevelMax.Value);
+        }
+        string chance = (choice.Primary.Chance ?? 0).ToString("0", CultureInfo.InvariantCulture);
+        return $"{chance}% · {DigLevels(low, high)}";
+    }
+
+    private static string DigLevels(int? low, int? high) =>
+        high == null ? $"Dig at level {low} or higher" : $"Dig at level {low} to {high}";
 
     private static string Percent(double chance) =>
         chance > 0 && chance < 0.01

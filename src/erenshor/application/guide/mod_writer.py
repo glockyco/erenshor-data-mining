@@ -73,11 +73,12 @@ def build_mod_guide(
         "_gate_items": _gate_items(graph, nodes, compiled, compiled_nodes, reward_by_item),
         "_activations": {key: asdict(value) for key, value in sorted(compiled.activations.items())},
         "_character_spawns": _character_spawns(graph, nodes, compiled, line_index),
-        # Respawn timers can be limited to spawn points that can spawn a boss or an elite.
+        # Respawn timers can be limited to spawn points that can spawn a boss or an elite,
+        # and the player opens a chest where others are fought.
         "_encounter_tiers": {
             node.key: node.encounter_tier
             for node in sorted(nodes.values(), key=lambda node: node.key)
-            if node.type == NodeType.CHARACTER and node.encounter_tier in ("boss", "elite")
+            if node.type == NodeType.CHARACTER and node.encounter_tier in ("boss", "elite", "chest")
         },
         # The game's standings replace these as soon as a character is loaded.
         "_standings": compiled.standings,

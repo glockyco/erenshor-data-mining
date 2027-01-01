@@ -309,6 +309,10 @@ public class ItemSource
     [JsonIgnore]
     public FactionStanding? Standing { get; internal set; }
 
+    /// <summary>Whether the dropping character is a chest. Its level says nothing about a fight.</summary>
+    [JsonIgnore]
+    public bool IsChest { get; internal set; }
+
     /// <summary>Whether the source is a character that leaves the player alone now.</summary>
     [JsonIgnore]
     public bool IsPeaceful => Standing is { IsPeaceful: true };
@@ -417,6 +421,7 @@ public class ItemSource
         OutputQuality = source.OutputQuality;
         FactionKey = source.FactionKey;
         Standing = source.Standing;
+        IsChest = source.IsChest;
         StandingLoss = source.StandingLoss;
         Price = source.Price;
         VariantKey = source.VariantKey;

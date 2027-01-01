@@ -1,3 +1,4 @@
+using AdventureGuide.Config;
 using AdventureGuide.Data;
 using AdventureGuide.UI;
 
@@ -70,6 +71,23 @@ public sealed class SourceListTextTests
                 }
             )
         );
+
+    [Fact]
+    public void A_chest_is_opened_and_has_no_enemy_level()
+    {
+        var guide = GuideData.Load(NullModLogger.Instance);
+        var quest = guide.GetByDBName("VithTokenMOB2")!;
+        var chest = ItemSourcePolicy
+            .SourcesFor(quest, quest.Steps![0])!
+            .Find(source => source.Name == "Vithean Chest (Round 1)")!;
+        Assert.Equal("Open Vithean Chest (Round 1)", SourceListText.Name(chest));
+        Assert.Equal(
+            "Open Vithean Chest (Round 1) for Vithean Arena Fee (2)",
+            SourceListText.Goal(chest, "Vithean Arena Fee (2)")
+        );
+        Assert.Equal("Vitheo's Plane of Valor", SourceListText.Place(chest));
+        Assert.Equal("Vitheo's Plane of Valor", SourceListText.Location(chest));
+    }
 
     [Fact]
     public void A_place_names_the_level_of_an_enemy_but_not_of_a_merchant()

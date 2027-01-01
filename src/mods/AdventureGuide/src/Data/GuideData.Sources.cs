@@ -300,6 +300,7 @@ public sealed partial class GuideData
         foreach (var source in Sources.Values)
         {
             source.AvailabilityGates = CompileSourceConditions(source.Conditions);
+            source.IsChest = source.SourceKey != null && _chests.Contains(source.SourceKey);
             if (source.FactionKey != null)
                 source.Standing = Standings.TryGetValue(source.FactionKey, out var standing)
                     ? standing

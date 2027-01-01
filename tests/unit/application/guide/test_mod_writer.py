@@ -250,7 +250,7 @@ def test_build_mod_guide_lists_excluded_quests_and_rejects_guide_quests() -> Non
         build_mod_guide(graph, compiled, ["MAIN"])
 
 
-def test_build_mod_guide_maps_only_boss_and_elite_characters_to_their_tier() -> None:
+def test_build_mod_guide_maps_only_bosses_elites_and_chests_to_their_tier() -> None:
     tiers = {"boss": "character:boss", "elite": "character:elite", "enemy": "character:grunt"}
     graph = build_graph(
         quest_node("quest:main", "MAIN"),
@@ -260,6 +260,7 @@ def test_build_mod_guide_maps_only_boss_and_elite_characters_to_their_tier() -> 
     )
     assert build_mod_guide(graph, compile_graph(graph))["_encounter_tiers"] == {
         "character:boss": "boss",
+        "character:chest": "chest",
         "character:elite": "elite",
     }
 

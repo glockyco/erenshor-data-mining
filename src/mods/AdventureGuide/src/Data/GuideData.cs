@@ -71,6 +71,9 @@ public sealed partial class GuideData
         StringComparer.OrdinalIgnoreCase
     );
 
+    /// <summary>Characters in the game's data that the player opens instead of fighting them.</summary>
+    private readonly HashSet<string> _chests = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The character's tier when the pipeline classifies it as a boss or an elite.</summary>
     internal Navigation.SpawnTiers EncounterTierOf(string characterStableKey) =>
         _encounterTiers.TryGetValue(characterStableKey, out var tier)
@@ -165,6 +168,11 @@ public sealed partial class GuideData
         {
             foreach (var (key, tier) in wrapper.EncounterTiers)
             {
+                if (tier == "chest")
+                {
+                    data._chests.Add(key);
+                    continue;
+                }
                 data._encounterTiers[key] = tier switch
                 {
                     "boss" => Navigation.SpawnTiers.Boss,
