@@ -1512,7 +1512,7 @@ public sealed class NavigationController
 
     private void RevalidateCrossZoneCache(string currentScene)
     {
-        if (_cachedZoneLine == null || ZoneLineWaypoint == null)
+        if (_cachedZoneLine is not { } line || ZoneLineWaypoint is not { } waypoint)
         {
             InvalidateCrossZoneCache();
             return;
@@ -1536,8 +1536,8 @@ public sealed class NavigationController
         );
         if (
             !CrossZoneWaypointPolicy.ShouldKeepOnStateChange(
-                _cachedZoneLine != null,
-                ZoneLineWaypoint != null,
+                hasLine: true,
+                hasWaypoint: true,
                 targetUnchanged,
                 nextHopUnchanged,
                 ReferenceEquals(_cachedEntryLine, approach.EntryLine),
@@ -1548,9 +1548,18 @@ public sealed class NavigationController
                     ),
                 _cachedRouteLocked == approach.IsLocked
             )
+            // One of several requirements can be met while the way stays locked.
+            || waypoint.DisplayName != TextOf(line, _cachedRouteLocked)
         )
             InvalidateCrossZoneCache();
     }
+
+    private string TextOf(ZoneLineEntry line, bool isLocked) =>
+        ZoneLineText.Format(
+            GetZoneLineDestinationDisplay(line)!,
+            isLocked,
+            isLocked ? GetZoneLineLockReason(line) : null
+        );
 
     private void UpdateCrossZoneRouting(string currentScene, Vector3 playerPos)
     {
@@ -1621,15 +1630,10 @@ public sealed class NavigationController
                 _cachedRouteLocked = routeIsLocked;
                 if (bestLine != null)
                 {
-                    string displayText = ZoneLineText.Format(
-                        GetZoneLineDestinationDisplay(bestLine)!,
-                        routeIsLocked,
-                        routeIsLocked ? GetZoneLineLockReason(bestLine) : null
-                    );
                     ZoneLineWaypoint = MakeTarget(
                         NavigationTarget.Kind.ZoneLine,
                         new Vector3(bestLine.X, bestLine.Y, bestLine.Z),
-                        displayText,
+                        TextOf(bestLine, routeIsLocked),
                         currentScene,
                         Target!.QuestKey,
                         Target.StepOrder

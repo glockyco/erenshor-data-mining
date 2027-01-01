@@ -72,9 +72,7 @@ public sealed class KnownMistakesTests
             guide.Run(AWhile);
 
             string finished = Guide.GetByDBName("PORTALTOVITHEOSREST")!.DisplayName;
-            KnownMistake.Shows("Sub-string found", () =>
-                Assert.DoesNotContain(finished, guide.Nav.ZoneLineWaypoint!.DisplayName)
-            );
+            Assert.DoesNotContain(finished, guide.Nav.ZoneLineWaypoint!.DisplayName);
         });
 
     [Fact]
