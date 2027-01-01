@@ -59,10 +59,7 @@ public sealed class KnownMistakesTests
             guide.Run(AWhile);
 
             using var fresh = guide.Fresh();
-            string right = fresh.Nav.Target!.DisplayName;
-            KnownMistake.Shows("Autmis the Lost", () =>
-                Assert.Equal(right, guide.Nav.Target!.DisplayName)
-            );
+            Assert.Equal(fresh.Nav.Target!.DisplayName, guide.Nav.Target!.DisplayName);
         });
 
     [Fact]

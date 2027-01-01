@@ -594,7 +594,12 @@ public sealed class NavigationController
             {
                 Requirements = result;
                 _resolvedStep = result.Step;
-                return true;
+                // Which places compete also rests on level, standings and routes.
+                if (
+                    _places.Count == 0
+                    || ResolveItemTarget(result.Step, result.Quest, currentScene)
+                )
+                    return true;
             }
             ResetTargetState(preserveCrossZoneCache);
             Requirements = result;

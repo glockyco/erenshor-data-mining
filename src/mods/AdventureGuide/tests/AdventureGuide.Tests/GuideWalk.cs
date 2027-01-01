@@ -108,10 +108,8 @@ internal sealed class GuideWalk : IDisposable
             ]
         ),
         ("markers", [GameChange.Scripted]),
-        // The row of the followed quest shows the distance of the arrow.
-        ("row", [GameChange.Arrow, GameChange.Level]),
-        ("order of the tracker", [GameChange.Level]),
-        ("arrow", [GameChange.Level, GameChange.TreasureHunt]),
+        ("row", [GameChange.Arrow]),
+        ("arrow", [GameChange.TreasureHunt]),
     ];
 
     private static readonly GameChange[] Kinds = Enum.GetValues<GameChange>();
