@@ -453,9 +453,12 @@ public sealed class QuestDetailPanel
             if (display.Place != null)
                 Controls.Text(display.Place, Theme.TextSecondary);
             if (display.InnerStep != null)
+                // White is what the player can do now, so a step that waits for something is gray.
                 Controls.Text(
                     display.InnerStep,
-                    state == StepState.Current ? Theme.TextPrimary : Theme.TextSecondary
+                    state == StepState.Current && !(followed && _nav.ImmediateRequirement != null)
+                        ? Theme.TextPrimary
+                        : Theme.TextSecondary
                 );
         }
         if (followed && !leadsToWay)
