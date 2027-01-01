@@ -2,25 +2,20 @@
 
 ## Unreleased
 
+- Make the tracker, the guide window and the markers easier to read.
+- Show a quest as a plain list of steps, with the current step open.
+- Shorten the tracker to what you do next. Hover over a quest for the details.
+- Make the tracker's background darker, unless you have changed it.
 - Fix repeatable quests staying completed after the first time.
+- Fix the guide getting stuck in quests, such as Completing the Ritual.
 - Fix the arrow staying at the spawn point when an enemy walks away.
 - Fix the arrow leading to spawn points where nothing spawns.
-- Fix the guide getting stuck in quests, such as Completing the Ritual.
+- Fix the arrow leading to peaceful characters when enemies drop the item too.
+- Fix the arrow leading to a 1,000,000 gold fossil for a small chance.
 - Fix the level, rewards or name of many quests.
 - Fix bodies with a quest item not being marked.
-- Fix the arrow leading to peaceful characters, such as Thella Steepleton, when something else gives the item.
-- Fix the arrow leading to a 1,000,000 gold fossil for a small chance.
-- Fix the step you picked with [NAV] changing after an update.
-- Fix the arrow's label covering the tracker.
-- Make the tracker, the guide window and the markers easier to read, in the game's own font.
-- Make the tracker's background darker, unless you have changed it.
-- Shorten the tracker to what you do next. Hover over a quest for the details.
-- Show the quest you follow with [NAV] first in the tracker.
-- Show a quest as a plain list of steps, with the current step open.
-- Name the sort buttons, and mark finished, active and open quests with symbols.
 - Add the torch colors for Bellwain Isle.
 - Add where to find the notes that start a quest.
-- Add which enemies or chests can drop an item that has no fixed place.
 - Add the mold, fuel and ingredients for items you have to craft.
 - Show which quests can't be completed in the current version of the game.
 - Remove the Auction House as a source for items.
