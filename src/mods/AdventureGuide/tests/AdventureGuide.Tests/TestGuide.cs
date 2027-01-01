@@ -25,6 +25,7 @@ internal sealed class TestGuide : IDisposable
     private readonly MiningNodeTracker _mining = new();
     private readonly SpawnPointBridge _bridge = new();
     private readonly LootScanner _loot = new();
+    private readonly GroundPickups _pickups = new();
     private readonly WorldMarkerSystem _markers;
     private readonly GuideUpdates _updates;
     private readonly FilterState _filter = new();
@@ -43,8 +44,8 @@ internal sealed class TestGuide : IDisposable
         _data = data;
         _game = game;
         State = new QuestStateTracker(data);
-        Nav = new NavigationController(data, _entities, State, _timers, _mining, _loot);
-        _markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _config)
+        Nav = new NavigationController(data, _entities, State, _timers, _mining, _loot, _pickups);
+        _markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _pickups, _config)
         {
             Enabled = true,
         };
@@ -56,6 +57,7 @@ internal sealed class TestGuide : IDisposable
             _timers,
             _mining,
             _loot,
+            _pickups,
             Nav,
             _markers,
             Tracker
@@ -82,6 +84,7 @@ internal sealed class TestGuide : IDisposable
             _timers.OnNPCDeath(npc);
         _mining.Rescan();
         _loot.OnSceneLoaded();
+        _pickups.OnSceneLoaded();
     }
 
     /// <summary>Let the game's changes reach this guide, as AdventureGuideRuntime.Start does.</summary>

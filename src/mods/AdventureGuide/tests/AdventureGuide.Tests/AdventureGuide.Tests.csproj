@@ -258,6 +258,10 @@
             Include="../../src/Navigation/EntityRegistry.cs"
             Link="Navigation/EntityRegistry.cs"
         />
+        <Compile
+            Include="../../src/Navigation/GroundPickups.cs"
+            Link="Navigation/GroundPickups.cs"
+        />
         <Compile Include="../../src/Navigation/LootScanner.cs" Link="Navigation/LootScanner.cs" />
         <Compile
             Include="../../src/Navigation/MiningNodeTracker.cs"

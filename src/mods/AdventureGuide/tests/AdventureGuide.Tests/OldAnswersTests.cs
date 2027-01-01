@@ -8,11 +8,12 @@ using UnityEngine;
 namespace AdventureGuide.Tests;
 
 /// <summary>
-/// One test for each known mistake of the mod, written as it should be. The
-/// walk of GuideWalkTests has to let these pass until they are corrected.
+/// Changes after which the guide once kept an old answer. The random changes of
+/// GuideWalkTests meet some of them rarely or never, such as a script that
+/// switches a character off, or need quests that today's data doesn't have.
 /// </summary>
 [Collection("Game state")]
-public sealed class KnownMistakesTests
+public sealed class OldAnswersTests
 {
     private static readonly GuideData Guide = GuideData.Load(NullModLogger.Instance);
 
@@ -302,9 +303,7 @@ public sealed class KnownMistakesTests
             game.Loot("item:relic");
             guide.Run(AWhile);
 
-            KnownMistake.Shows("Expected: 50", () =>
-                Assert.Equal(50f, guide.Nav.Target!.Position.x)
-            );
+            Assert.Equal(50f, guide.Nav.Target!.Position.x);
         });
     }
 

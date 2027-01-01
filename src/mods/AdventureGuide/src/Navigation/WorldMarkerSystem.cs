@@ -40,6 +40,7 @@ public sealed class WorldMarkerSystem
     private readonly MarkerPool _pool;
     private readonly GuideConfig _config;
     private readonly LootScanner _lootScanner;
+    private readonly GroundPickups _pickups;
 
     // The characters and chests that an offering brings.
     private readonly HashSet<string> _offered = new(System.StringComparer.OrdinalIgnoreCase);
@@ -52,9 +53,6 @@ public sealed class WorldMarkerSystem
     // instance ID. Respawn timers skip them.
     private readonly HashSet<int> _questSpawnPoints = new();
 
-    // Ground pickups present in the scene, found once per rebuild when a
-    // quest item has an itembag source. A pickup is destroyed when taken.
-    private ItemBag[]? _itemBags;
     private string _lastScene = "";
 
     // Set by every scene load, including a reload of the scene already shown
@@ -90,6 +88,7 @@ public sealed class WorldMarkerSystem
         SpawnPointBridge bridge,
         EntityRegistry entities,
         LootScanner lootScanner,
+        GroundPickups pickups,
         GuideConfig config
     )
     {
@@ -98,6 +97,7 @@ public sealed class WorldMarkerSystem
         _bridge = bridge;
         _entities = entities;
         _lootScanner = lootScanner;
+        _pickups = pickups;
         _config = config;
         _pool = new MarkerPool();
         foreach (string key in data.ActivationCharacters)
@@ -267,7 +267,6 @@ public sealed class WorldMarkerSystem
         _markers.Clear();
         _intentIndex.Clear();
         _questSpawnPoints.Clear();
-        _itemBags = null;
 
         foreach (var quest in _data.All)
         {
@@ -637,7 +636,7 @@ public sealed class WorldMarkerSystem
             return;
         }
 
-        var bag = FindItemBag(position);
+        var bag = _pickups.FindAt(position);
         if (bag == null)
             return;
         TryAddMarker(
@@ -653,19 +652,6 @@ public sealed class WorldMarkerSystem
                 TrackedPickup = bag,
             }
         );
-    }
-
-    /// <summary>The ground pickup at an exported position, if it is still there.</summary>
-    private ItemBag? FindItemBag(Vector3 position)
-    {
-        _itemBags ??= UnityEngine.Object.FindObjectsOfType<ItemBag>();
-        foreach (var bag in _itemBags)
-        {
-            // Exported coordinates are rounded to centimeters.
-            if (bag != null && (bag.transform.position - position).sqrMagnitude <= 0.01f)
-                return bag;
-        }
-        return null;
     }
 
     // ── Per-spawn-point marker emission ──────────────────────────

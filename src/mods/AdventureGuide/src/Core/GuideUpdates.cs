@@ -19,6 +19,7 @@ internal sealed class GuideUpdates : IDisposable
     private readonly SpawnTimerTracker _timers;
     private readonly MiningNodeTracker _miningTracker;
     private readonly LootScanner _lootScanner;
+    private readonly GroundPickups _pickups;
     private readonly NavigationController _nav;
     private readonly WorldMarkerSystem _markers;
     private readonly TrackerState _trackerState;
@@ -33,6 +34,7 @@ internal sealed class GuideUpdates : IDisposable
         SpawnTimerTracker timers,
         MiningNodeTracker miningTracker,
         LootScanner lootScanner,
+        GroundPickups pickups,
         NavigationController nav,
         WorldMarkerSystem markers,
         TrackerState trackerState
@@ -45,6 +47,7 @@ internal sealed class GuideUpdates : IDisposable
         _timers = timers;
         _miningTracker = miningTracker;
         _lootScanner = lootScanner;
+        _pickups = pickups;
         _nav = nav;
         _markers = markers;
         _trackerState = trackerState;
@@ -89,6 +92,7 @@ internal sealed class GuideUpdates : IDisposable
         _timers.Clear();
         _miningTracker.Rescan();
         _lootScanner.OnSceneLoaded();
+        _pickups.OnSceneLoaded();
         _refreshingSceneState = true;
         try
         {

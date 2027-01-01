@@ -21,6 +21,7 @@ public sealed class NavigationController
     private readonly SpawnTimerTracker _timers;
     private readonly MiningNodeTracker _miningTracker;
     private readonly LootScanner _lootScanner;
+    private readonly GroundPickups _pickups;
     private readonly ZoneGraph _zoneGraph;
     private readonly RequirementResolver _requirements;
     private readonly StepPlanner _planner;
@@ -247,7 +248,8 @@ public sealed class NavigationController
         QuestStateTracker state,
         SpawnTimerTracker timers,
         MiningNodeTracker miningTracker,
-        LootScanner lootScanner
+        LootScanner lootScanner,
+        GroundPickups pickups
     )
     {
         _data = data;
@@ -257,6 +259,7 @@ public sealed class NavigationController
         _timers = timers;
         _miningTracker = miningTracker;
         _lootScanner = lootScanner;
+        _pickups = pickups;
         _zoneGraph = new ZoneGraph(data, state.Gates);
         _routeCost = scene => _zoneGraph.RouteCost(_state.CurrentZone, scene);
         state.RouteCost = _routeCost;
@@ -1391,6 +1394,11 @@ public sealed class NavigationController
                 absent = MiningNodeTracker.IsMined(node);
                 wait = MiningNodeTracker.GetRemainingSeconds(node) ?? float.MaxValue;
                 position = node.transform.position;
+            }
+            else if (place.Source.Type == "pickup" && !_pickups.IsThere(position))
+            {
+                absent = true;
+                wait = float.MaxValue;
             }
             float distance = (position - playerPos).sqrMagnitude;
             if (

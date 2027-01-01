@@ -112,6 +112,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _miningTracker = new MiningNodeTracker();
             var bridge = new SpawnPointBridge();
             _lootScanner = new LootScanner();
+            var pickups = new GroundPickups();
 
             _nav = new NavigationController(
                 _data,
@@ -119,7 +120,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 _state,
                 _timers,
                 _miningTracker,
-                _lootScanner
+                _lootScanner,
+                pickups
             );
             _groundPath = new GroundPathRenderer(_nav) { Enabled = _config.ShowGroundPath.Value };
             _config.ShowGroundPath.SettingChanged += OnShowGroundPathChanged;
@@ -129,6 +131,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 bridge,
                 _entities,
                 _lootScanner,
+                pickups,
                 _config
             )
             {
@@ -142,6 +145,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 _timers,
                 _miningTracker,
                 _lootScanner,
+                pickups,
                 _nav,
                 _markers,
                 _trackerState
@@ -219,6 +223,7 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _entities.SyncFromLiveNPCs();
             _miningTracker.Rescan();
             _lootScanner.OnSceneLoaded();
+            pickups.OnSceneLoaded();
             _updates.LoadCharacterState(SceneManager.GetActiveScene().name);
             var currentScene = SceneManager.GetActiveScene().name;
             _inGameplay = currentScene != "Menu" && currentScene != "LoadScene";
