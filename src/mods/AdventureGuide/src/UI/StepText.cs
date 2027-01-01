@@ -6,6 +6,9 @@ namespace AdventureGuide.UI;
 /// <summary>What the tracker and the quest page say about a step.</summary>
 internal static class StepText
 {
+    public const string CannotComplete =
+        "This quest can't be completed in the current version of the game.";
+
     /// <summary>The step with its progress, and why its talk does nothing right now.</summary>
     public static string Line(QuestEntry quest, QuestStep step, QuestStateTracker state)
     {
