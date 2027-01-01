@@ -1,6 +1,5 @@
 extern alias vectors;
 
-using System.Reflection;
 using System.Runtime.InteropServices;
 using AdventureGuide.Config;
 using ImGuiNET;
@@ -20,16 +19,25 @@ namespace AdventureGuide.Rendering;
 /// </summary>
 public sealed class ImGuiRenderer : IDisposable
 {
-    private const float BaseFontSize = 16f;
-
     private readonly IModLogger _log;
     private readonly Dictionary<IntPtr, Texture> _textures = new();
     private readonly List<Mesh> _meshPool = new();
-    private readonly List<Vector3> _verts = new();
-    private readonly List<UnityEngine.Vector2> _uvs = new();
-    private readonly List<Color32> _colors = new();
-    private readonly List<int> _indices = new();
+    private Vector3[] _verts = new Vector3[4096];
+    private UnityEngine.Vector2[] _uvs = new UnityEngine.Vector2[4096];
+    private Color32[] _colors = new Color32[4096];
+    private int[] _indices = new int[8192];
     private readonly MaterialPropertyBlock _mpb = new();
+
+    /// <summary>ImGui's vertex, with a color that Unity can take as it is.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Vertex
+    {
+        public float X;
+        public float Y;
+        public float U;
+        public float V;
+        public Color32 Color;
+    }
 
     private IntPtr _context;
     private Texture2D? _fontTexture;
@@ -88,7 +96,7 @@ public sealed class ImGuiRenderer : IDisposable
     }
 
     /// <summary>
-    /// Initialize the private ImGui context, embedded Roboto atlas, and Unity material.
+    /// Initialize the private ImGui context, embedded font atlas, and Unity material.
     /// </summary>
     public bool Init()
     {
@@ -301,6 +309,7 @@ public sealed class ImGuiRenderer : IDisposable
         _commandBuffer?.Dispose();
         _commandBuffer = null;
         _textures.Clear();
+        OutlinedFontAtlas.Clear();
     }
 
     private unsafe void ConfigureIni(ImGuiIOPtr io)
@@ -311,9 +320,17 @@ public sealed class ImGuiRenderer : IDisposable
             return;
         }
 
-        var directory = Path.GetDirectoryName(IniPath);
-        if (!string.IsNullOrEmpty(directory))
-            Directory.CreateDirectory(directory);
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(IniPath)!);
+        }
+        catch (Exception error) when (ConfigWriteFailure.IsExpected(error))
+        {
+            // Without the folder, window places last until the game closes.
+            ConfigWriteFailure.Report(error);
+            io.NativePtr->IniFilename = null;
+            return;
+        }
 
         var pathBytes = System.Text.Encoding.UTF8.GetBytes(IniPath + "\0");
         _iniPathHandle = GCHandle.Alloc(pathBytes, GCHandleType.Pinned);
@@ -322,69 +339,7 @@ public sealed class ImGuiRenderer : IDisposable
 
     private unsafe void BuildFontAtlas()
     {
-        var io = ImGui.GetIO();
-        var asm = Assembly.GetExecutingAssembly();
-
-        IntPtr rangesData = IntPtr.Zero;
-        try
-        {
-            using var fontStream = asm.GetManifestResourceStream(
-                "AdventureGuide.Roboto-Regular.ttf"
-            );
-            if (fontStream != null)
-            {
-                var fontBytes = new byte[fontStream.Length];
-                fontStream.Read(fontBytes, 0, fontBytes.Length);
-
-                var fontPtr = ImGui.MemAlloc((uint)fontBytes.Length);
-                Marshal.Copy(fontBytes, 0, fontPtr, fontBytes.Length);
-
-                var builder = new ImFontGlyphRangesBuilderPtr(
-                    ImGuiNative.ImFontGlyphRangesBuilder_ImFontGlyphRangesBuilder()
-                );
-                builder.AddRanges(io.Fonts.GetGlyphRangesDefault());
-                builder.AddChar('\u2713');
-                builder.AddChar('\u25cb');
-                builder.BuildRanges(out ImVector ranges);
-                rangesData = ranges.Data;
-
-                var configPtr = ImGuiNative.ImFontConfig_ImFontConfig();
-                configPtr->OversampleH = 2;
-                configPtr->OversampleV = 1;
-
-                io.Fonts.AddFontFromMemoryTTF(
-                    fontPtr,
-                    fontBytes.Length,
-                    BaseFontSize * _uiScale,
-                    (ImFontConfigPtr)configPtr,
-                    ranges.Data
-                );
-
-                // AddFont copies the config into the atlas.
-                ImGuiNative.ImFontConfig_destroy(configPtr);
-                builder.Destroy();
-            }
-            else
-            {
-                _log.LogWarning(
-                    "AdventureGuide.Roboto-Regular.ttf not found; using ImGui default font."
-                );
-                io.Fonts.AddFontDefault();
-            }
-
-            io.Fonts.Build();
-        }
-        finally
-        {
-            // The atlas retains GlyphRanges until Build has consumed them.
-            if (rangesData != IntPtr.Zero)
-                ImGui.MemFree(rangesData);
-        }
-        io.Fonts.GetTexDataAsRGBA32(out byte* pixels, out int width, out int height, out int _);
-        if (pixels == null || width <= 0 || height <= 0)
-            throw new InvalidOperationException(
-                "Adventure Guide font atlas built with no texture data."
-            );
+        var pixels = OutlinedFontAtlas.Build(_uiScale, out int width, out int height);
 
         // Upload straight from ImGui's buffer, then drop both CPU copies:
         // Unity's readable copy and ImGui's own pixels. Only the GPU texture
@@ -393,8 +348,9 @@ public sealed class ImGuiRenderer : IDisposable
         _fontTexture.LoadRawTextureData((IntPtr)pixels, width * height * 4);
         _fontTexture.Apply(false, true);
 
-        io.Fonts.SetTexID(_fontTexture.GetNativeTexturePtr());
-        io.Fonts.ClearTexData();
+        var fonts = ImGui.GetIO().Fonts;
+        fonts.SetTexID(_fontTexture.GetNativeTexturePtr());
+        fonts.ClearTexData();
     }
 
     private unsafe void ApplyScale(float newScale)
@@ -546,40 +502,42 @@ public sealed class ImGuiRenderer : IDisposable
             var idxBuffer = cmdList.IdxBuffer;
             var cmdBuffer = cmdList.CmdBuffer;
 
-            _verts.Clear();
-            _uvs.Clear();
-            _colors.Clear();
-
-            for (int v = 0; v < vtxBuffer.Size; v++)
+            // Read the buffers through pointers. ImGui.NET's wrappers cost more
+            // per vertex than everything else in here.
+            int count = vtxBuffer.Size;
+            if (count > _verts.Length)
             {
-                var vtx = vtxBuffer[v];
-                _verts.Add(new Vector3(vtx.pos.X - offsetX, vtx.pos.Y - offsetY, 0f));
-                _uvs.Add(new UnityEngine.Vector2(vtx.uv.X, vtx.uv.Y));
-                uint color = vtx.col;
-                _colors.Add(
-                    new Color32(
-                        (byte)(color & 0xFF),
-                        (byte)((color >> 8) & 0xFF),
-                        (byte)((color >> 16) & 0xFF),
-                        (byte)((color >> 24) & 0xFF)
-                    )
-                );
+                int size = Mathf.NextPowerOfTwo(count);
+                _verts = new Vector3[size];
+                _uvs = new UnityEngine.Vector2[size];
+                _colors = new Color32[size];
+            }
+            var vertices = (Vertex*)vtxBuffer.Data;
+            for (int v = 0; v < count; v++)
+            {
+                ref var vertex = ref vertices[v];
+                _verts[v] = new Vector3(vertex.X - offsetX, vertex.Y - offsetY, 0f);
+                _uvs[v] = new UnityEngine.Vector2(vertex.U, vertex.V);
+                _colors[v] = vertex.Color;
             }
 
             var mesh = _meshPool[n];
             mesh.Clear();
-            mesh.SetVertices(_verts);
-            mesh.SetUVs(0, _uvs);
-            mesh.SetColors(_colors);
+            mesh.SetVertices(_verts, 0, count);
+            mesh.SetUVs(0, _uvs, 0, count);
+            mesh.SetColors(_colors, 0, count);
             mesh.subMeshCount = cmdBuffer.Size;
 
             for (int cmd = 0; cmd < cmdBuffer.Size; cmd++)
             {
                 var drawCmd = cmdBuffer[cmd];
-                _indices.Clear();
-                for (int i = 0; i < (int)drawCmd.ElemCount; i++)
-                    _indices.Add(idxBuffer[(int)drawCmd.IdxOffset + i] + (int)drawCmd.VtxOffset);
-                mesh.SetTriangles(_indices, cmd);
+                int length = (int)drawCmd.ElemCount;
+                if (length > _indices.Length)
+                    _indices = new int[Mathf.NextPowerOfTwo(length)];
+                var indices = (ushort*)idxBuffer.Data + drawCmd.IdxOffset;
+                for (int i = 0; i < length; i++)
+                    _indices[i] = indices[i] + (int)drawCmd.VtxOffset;
+                mesh.SetTriangles(_indices, 0, length, cmd);
             }
             mesh.UploadMeshData(false);
 

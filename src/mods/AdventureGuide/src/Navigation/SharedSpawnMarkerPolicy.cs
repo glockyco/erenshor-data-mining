@@ -6,20 +6,18 @@ internal static class SharedSpawnMarkerPolicy
         type == MarkerType.DeadSpawn || type == MarkerType.NightSpawn ? spawnPointId : null;
 }
 
+/// <summary>The names on one marker. Different kinds of a creature can share a name.</summary>
 internal sealed class SharedSpawnMarkerNames
 {
-    private readonly Dictionary<string, string> _names = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
+    private readonly List<string> _names = new();
 
-    internal SharedSpawnMarkerNames(string characterKey, string displayName) =>
-        Add(characterKey, displayName);
+    internal SharedSpawnMarkerNames(string displayName) => Add(displayName);
 
-    internal void Add(string characterKey, string displayName)
+    internal void Add(string displayName)
     {
-        if (!_names.ContainsKey(characterKey))
-            _names.Add(characterKey, displayName);
+        if (!_names.Contains(displayName))
+            _names.Add(displayName);
     }
 
-    internal string DisplayName => string.Join(" / ", _names.Values);
+    internal string DisplayName => string.Join(" / ", _names);
 }

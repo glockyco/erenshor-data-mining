@@ -55,6 +55,8 @@ internal sealed class LunarisConfigBackend : IGuideConfigBackend
         );
     }
 
+    public void Save() => _config.Save();
+
     public void Dispose() => _disposed = true;
 }
 
@@ -92,7 +94,9 @@ internal sealed class LunarisConfigValue<T> : IConfigValue<T>
             _value = ParseEnumOrDefault(config.Read(_key, defaultValue!.ToString()), defaultValue);
             // Lunaris saves the object it holds, which may still be an enum typed
             // by an earlier load even when it reads back as the right name.
-            config.Write(_key, _value!.ToString());
+            // Write also saves the file, which throws when it can't be written.
+            string name = _value!.ToString();
+            ConfigWriteFailure.Guard(() => config.Write(_key, name));
         }
         else
             _value = config.Read(_key, defaultValue);
@@ -112,18 +116,26 @@ internal sealed class LunarisConfigValue<T> : IConfigValue<T>
         {
             if (EqualityComparer<T>.Default.Equals(_value, value))
                 return;
-            if (StoredByName)
-                _config.Write(_key, value!.ToString());
-            else
-                _config.Write(_key, value);
+            try
+            {
+                if (StoredByName)
+                    _config.Write(_key, value!.ToString());
+                else
+                    _config.Write(_key, value);
+            }
+            catch (Exception error) when (ConfigWriteFailure.IsExpected(error))
+            {
+                // Lunaris holds the value before it saves the file, but tells
+                // nobody about it when that fails.
+                _value = value;
+                throw;
+            }
         }
     }
 
     public string Key => _key;
 
     public event EventHandler? SettingChanged;
-
-    public void SetSerializedValue(string value) => Value = Deserialize(value);
 
     public void Dispose()
     {
@@ -149,13 +161,6 @@ internal sealed class LunarisConfigValue<T> : IConfigValue<T>
         return (T)Enum.Parse(typeof(T), name);
     }
 
-    private static T Deserialize(string value)
-    {
-        if (typeof(T).IsEnum)
-            return (T)Enum.Parse(typeof(T), value);
-        return (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
-    }
-
     private static T ConvertValue(object value)
     {
         if (value is T typed)
@@ -171,9 +176,18 @@ internal sealed class LunarisConfigValue<T> : IConfigValue<T>
 
     private static void HideFromOptions(IConfig config, string key)
     {
-        config
+        var hide = config
             .GetType()
-            .GetMethod("HideKey", BindingFlags.Instance | BindingFlags.NonPublic)
-            ?.Invoke(config, new object[] { key });
+            .GetMethod("HideKey", BindingFlags.Instance | BindingFlags.NonPublic);
+        try
+        {
+            hide?.Invoke(config, new object[] { key });
+        }
+        catch (TargetInvocationException error)
+            when (error.InnerException is { } cause && ConfigWriteFailure.IsExpected(cause))
+        {
+            // The key is hidden before Lunaris saves the file.
+            ConfigWriteFailure.Report(cause);
+        }
     }
 }

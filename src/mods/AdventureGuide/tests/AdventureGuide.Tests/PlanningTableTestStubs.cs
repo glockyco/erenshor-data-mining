@@ -44,6 +44,15 @@ public sealed class PlanningInventory
 {
     public Item Empty = new();
     public ItemIcon[] StoredSlots = [];
+    public ItemIcon[] EquipmentSlots = [];
+    public ItemIcon? AuraSlot;
+    public ItemIcon? CharmSlot;
+    public ItemIcon[] CosmeticSlots = [];
+}
+
+public static class OutOfZoneProgression
+{
+    public static int MaxLevel = 35;
 }
 
 public static class GameData
@@ -92,7 +101,24 @@ public sealed class TreasureHunting : UnityEngine.Component
     public UnityEngine.Vector3 TreasureLoc;
 }
 
+public sealed class Class
+{
+    public string ClassName = "";
+}
+
 public sealed class Stats
 {
     public int Level = 1;
+    public Class? CharacterClass;
+}
+
+public sealed class NPCFaction
+{
+    public string REFNAME = "";
+    public float Value;
+}
+
+public static class GlobalFactionManager
+{
+    public static List<NPCFaction> AllFactions = [];
 }

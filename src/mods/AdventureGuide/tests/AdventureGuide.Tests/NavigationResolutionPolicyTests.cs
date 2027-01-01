@@ -6,63 +6,6 @@ namespace AdventureGuide.Tests;
 
 public sealed class NavigationResolutionPolicyTests
 {
-    [Fact]
-    public void Completed_first_step_stays_advanced_across_source_repicks_and_state_changes()
-    {
-        QuestStep[] steps =
-        [
-            new() { Order = 1, TargetKey = "item:first" },
-            new() { Order = 2, TargetKey = "item:second" },
-        ];
-        int selectedOrder = NavigationResolutionPolicy.SelectOriginStepOrder(steps, 1, 1);
-        Assert.Equal(2, selectedOrder);
-
-        int resolutionVersion = 10;
-        foreach (int stateVersion in new[] { 10, 10, 11, 11, 12 })
-        {
-            if (
-                NavigationResolutionPolicy.ShouldResolveRequirements(
-                    stateVersion,
-                    resolutionVersion
-                )
-            )
-                resolutionVersion = stateVersion;
-            selectedOrder = NavigationResolutionPolicy.SelectOriginStepOrder(
-                steps,
-                selectedOrder,
-                1
-            );
-            Assert.Equal(2, selectedOrder);
-        }
-    }
-
-    [Fact]
-    public void Explicit_future_selection_does_not_move_back_to_current_step()
-    {
-        QuestStep[] steps =
-        [
-            new() { Order = 10, TargetKey = "item:first" },
-            new() { Order = 20, TargetKey = "item:second" },
-            new() { Order = 30, TargetKey = "item:third" },
-        ];
-        Assert.Equal(30, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 30, 1));
-    }
-
-    [Fact]
-    public void Advancement_skips_non_navigable_steps_and_accepts_locations()
-    {
-        QuestStep[] steps =
-        [
-            new() { Order = 1, TargetKey = "item:first" },
-            new() { Order = 2 },
-            new() { Order = 3, Location = new StepLocation() },
-        ];
-        Assert.Equal(3, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 1, 1));
-        Assert.Equal(0, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 1, 3));
-        Assert.Equal(0, NavigationResolutionPolicy.SelectOriginStepOrder(steps, 99, 0));
-        Assert.Equal(0, NavigationResolutionPolicy.SelectOriginStepOrder([], 1, 0));
-    }
-
     [Theory]
     [InlineData(10, 10, false)]
     [InlineData(11, 10, true)]
@@ -151,14 +94,6 @@ public sealed class NavigationResolutionPolicyTests
         Assert.False(gates.IsAvailable(1));
         Assert.True(NavigationResolutionPolicy.CanUseZoneLine(new() { Condition = 1 }, gates));
         Assert.True(NavigationResolutionPolicy.CanUseZoneLine(new(), gates));
-    }
-
-    [Theory]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    public void Completed_quests_cannot_be_resolved_again(bool completed, bool expected)
-    {
-        Assert.Equal(expected, NavigationResolutionPolicy.CanResolveQuest(completed));
     }
 
     [Theory]
@@ -373,4 +308,84 @@ public sealed class NavigationResolutionPolicyTests
             entryLine,
             availableSpawns
         );
+
+    [Theory]
+    [InlineData("PlaneOfBrax", false, true, "Mooring Coin")]
+    [InlineData("Detention", false, true, "released from prison")]
+    [InlineData("Azure", true, true, "The reason.")]
+    [InlineData("PlaneOfBrax", false, false, "The reason.")]
+    public void A_zone_without_an_open_exit_names_the_way_out(
+        string scene,
+        bool hasOpenExit,
+        bool isWayBlocked,
+        string expected
+    )
+    {
+        var blocked = new RequirementResolution(
+            new(),
+            new QuestStep { Order = 1 },
+            false,
+            "The reason.",
+            [],
+            []
+        )
+        {
+            IsWayBlocked = isWayBlocked,
+        };
+        // The same holds when the step needs another quest first.
+        var explained = NavigationResolutionPolicy.ExplainDeadEnd(
+            NavigationResolutionPolicy.StartingWith(blocked, "Other quest"),
+            scene,
+            hasOpenExit
+        );
+        Assert.Equal("Other quest", Assert.Single(explained.Chain).Label);
+        Assert.Contains(expected, explained.Message);
+        Assert.False(explained.CanNavigate);
+    }
+
+    [Theory]
+    [InlineData("PlaneOfBrax")]
+    [InlineData("Azynthi")]
+    public void No_quest_elsewhere_leaves_the_player_without_a_way_out(string scene)
+    {
+        var guide = GuideData.Load(Config.NullModLogger.Instance);
+        var rewards = QuestWalk.RewardItems(guide);
+        int explained = 0;
+        foreach (var quest in guide.All)
+        {
+            if (quest is not { HasSteps: true, CannotComplete: false })
+                continue;
+            var walk = new QuestWalk(guide, rewards);
+            var plan = walk.PlanFrom(scene, quest);
+            if (plan is not { CanNavigate: false, Manual: null })
+                continue;
+            Assert.Contains("No path leads out of this zone.", plan.Message);
+            explained++;
+        }
+        Assert.True(explained > 100, $"{explained} quests");
+    }
+
+    [Fact]
+    public void The_planes_have_no_open_exit_and_an_item_leads_to_the_dark_garden()
+    {
+        var guide = GuideData.Load(Config.NullModLogger.Instance);
+        var graph = new ZoneGraph(guide, new GateConditions(guide, new GateTestFacts()));
+        foreach (string plane in new[] { "PlaneOfBrax", "PlaneOfFernalla", "PlaneOfVitheo" })
+            Assert.False(graph.HasOpenExit(plane));
+        Assert.True(graph.HasOpenExit("Azure"));
+
+        var route = Assert.Single(guide.ItemRoutes, route => route.Scene == "AzynthiClear");
+        Assert.Equal(
+            route,
+            graph.FindItemRoute("AzynthiClear", guide.ZoneLookup["Azynthi"].StableKey)
+        );
+        // Without the stone the way is known but closed.
+        Assert.False(graph.HasOpenExit("Azynthi"));
+        Assert.Equal(ZoneGraph.LockedCost + 1, graph.RouteCost("AzynthiClear", "Azynthi"));
+        var facts = new GateTestFacts();
+        facts.Inventory[route.Item] = 1;
+        graph = new ZoneGraph(guide, new GateConditions(guide, facts));
+        Assert.Equal(1, graph.RouteCost("AzynthiClear", "Azynthi"));
+        Assert.True(graph.HasOpenExit("Azynthi"));
+    }
 }

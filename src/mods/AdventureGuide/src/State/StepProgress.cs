@@ -3,156 +3,277 @@ using AdventureGuide.Data;
 namespace AdventureGuide.State;
 
 /// <summary>
-/// Determines the current step index for a quest based on game state.
-/// Pure function of (quest data, tracker state) — no UI dependency.
-///
-/// Used by both QuestDetailPanel (to highlight the current step) and
-/// NavigationController (to detect step completion for auto-advance).
+/// Decides which step of a quest the player does next. The tracker, the quest
+/// page, the markers and the navigation all ask here, so they always agree.
+/// Pure function of quest data and tracker state, without any UI.
 /// </summary>
 public static class StepProgress
 {
+    /// <summary>The step to do now, or null when none is left.</summary>
+    public static QuestStep? GetCurrentStep(
+        QuestEntry quest,
+        QuestStateTracker state,
+        GuideData data,
+        string? variant = null
+    )
+    {
+        int index = GetCurrentStepIndex(quest, state, data, variant);
+        return quest.Steps != null && index < quest.Steps.Count ? quest.Steps[index] : null;
+    }
+
     /// <summary>
-    /// Returns the index of the first incomplete step, or Steps.Count if all
-    /// verifiable steps are done. Conservative: only advances past steps we
-    /// can verify. Non-verifiable steps (talk, kill, shout, turn_in) stop
-    /// the pointer.
+    /// Index of the first step that is not done, or Steps.Count when nothing is
+    /// left. Only items in hand and finished quests can be verified, so any
+    /// other step stays current until the quest ends.
     ///
-    /// Verifiable step types:
-    ///   - collect: checks inventory count against required quantity
-    ///   - complete_quest: checks whether the target quest is completed
-    ///
-    /// Step 0 is auto-completed for active quests when it matches the
-    /// acquisition action (talk to quest giver, read trigger item, enter zone).
-    /// For non-active quests, collect steps are still verified so the UI
-    /// reflects actual inventory state.
+    /// A quest that has begun skips its start. So does one whose giver offers
+    /// nothing now or not to this class, because handing over the items works
+    /// without accepting the quest. Of several alternatives, the item set with
+    /// the fewest missing items and the ending with the shortest way lead. A
+    /// variant names the set to follow when only that one gives what is needed.
     /// </summary>
-    public static int GetCurrentStepIndex(QuestEntry quest, QuestStateTracker state, GuideData data)
+    public static int GetCurrentStepIndex(
+        QuestEntry quest,
+        QuestStateTracker state,
+        GuideData data,
+        string? variant = null
+    )
     {
         if (quest.Steps == null || quest.Steps.Count == 0)
             return 0;
-
-        if (state.IsCompleted(quest))
+        if (state.IsFinished(quest))
             return quest.Steps.Count;
 
         var steps = quest.Steps;
-        bool actionable = state.IsActionable(quest);
+        bool begun = HasBegun(quest, state);
+        // The steps of a quest without an ending only start it.
+        if (quest.CannotComplete && begun)
+            return steps.Count;
 
-        // Acquisition step is only auto-completed for active quests —
-        // the player has already done it. For available quests, verify
-        // all steps from the beginning.
-        int start = actionable && IsAcquisitionStep(quest, steps[0]) ? 1 : 0;
-
-        for (int i = start; i < steps.Count; )
+        for (int i = 0; i < steps.Count; )
         {
-            var step = steps[i];
-            if (step.RequirementVariant != null)
+            int end = i + 1;
+            if (steps[i].RequirementVariant != null)
             {
-                int end = i;
                 while (end < steps.Count && steps[end].RequirementVariant != null)
                     end++;
-                bool satisfied = false;
-                for (int bundle = i; bundle < end; )
-                {
-                    string variant = steps[bundle].RequirementVariant!;
-                    bool complete = true;
-                    do
-                    {
-                        complete &= IsStepComplete(steps[bundle], state, data);
-                        bundle++;
-                    } while (bundle < end && steps[bundle].RequirementVariant == variant);
-                    satisfied |= complete;
-                }
-                if (satisfied)
-                {
-                    i = end;
-                    continue;
-                }
-                string firstVariant = step.RequirementVariant;
-                while (
-                    i < end
-                    && steps[i].RequirementVariant == firstVariant
-                    && IsStepComplete(steps[i], state, data)
-                )
-                    i++;
-                return i;
+                int missing = MissingInVariants(quest, steps, i, end, variant, state, data);
+                if (missing >= 0)
+                    return missing;
             }
-            string? group = step.OrGroup;
-            if (group != null)
+            else if (steps[i].OrGroup is { } group)
             {
-                // Or-group alternatives are satisfied as a unit. A completed
-                // alternative means the player chose that path, so skip all
-                // members of the group as iteration proceeds.
-                if (!IsOrGroupSatisfied(quest, steps, group, state, data, actionable))
-                    return i;
-
-                i++;
                 while (
-                    i < steps.Count
-                    && string.Equals(steps[i].OrGroup, group, System.StringComparison.Ordinal)
+                    end < steps.Count
+                    && string.Equals(steps[end].OrGroup, group, StringComparison.Ordinal)
                 )
-                    i++;
-                continue;
+                    end++;
+                if (!IsAnyDone(quest, steps, i, end, begun, state, data))
+                    return ShortestAlternative(quest, steps, i, end, state, data);
             }
-
-            if (!IsStepComplete(step, state, data))
+            else if (
+                !IsStepComplete(quest, steps[i], state, data)
+                // Only the first step can be the start. A later talk to the giver is another one.
+                && !(
+                    i == 0
+                    && IsAcquisitionStep(quest, steps[i])
+                    && (begun || !QuestStarts.IsOffered(quest, steps[i], state, data))
+                )
+            )
                 return i;
-
-            i++;
+            i = end;
         }
 
-        // All verifiable steps done — point to last step
+        // Everything that can be verified is done, so the last step is left.
         return steps.Count - 1;
     }
 
-    private static bool IsOrGroupSatisfied(
+    /// <summary>
+    /// Whether a step the player picked is still worth following. It is not
+    /// once it is done or the quest has moved past it. Alternatives of the
+    /// current step stay open, whichever comes first in the list.
+    /// </summary>
+    internal static bool IsStillToDo(
         QuestEntry quest,
-        List<QuestStep> steps,
-        string group,
+        int index,
+        int current,
         QuestStateTracker state,
-        GuideData data,
-        bool actionable
+        GuideData data
     )
     {
-        for (int i = 0; i < steps.Count; i++)
-        {
-            var candidate = steps[i];
-            if (!string.Equals(candidate.OrGroup, group, System.StringComparison.Ordinal))
-                continue;
-
-            // For an actionable quest, reaching any acquisition alternative
-            // proves that the acquisition group has been satisfied.
-            if (actionable && IsAcquisitionStep(quest, candidate))
-                return true;
-
-            if (IsStepComplete(candidate, state, data))
-                return true;
-        }
-
-        return false;
+        var step = quest.Steps![index];
+        if (IsStepComplete(quest, step, state, data))
+            return false;
+        if (index >= current)
+            return true;
+        if (current >= quest.Steps.Count)
+            return false;
+        var now = quest.Steps[current];
+        return step.OrGroup != null && step.OrGroup == now.OrGroup
+            || step.RequirementVariant != null && now.RequirementVariant != null;
     }
 
-    internal static bool IsStepComplete(QuestStep step, QuestStateTracker state, GuideData data)
+    /// <summary>
+    /// Whether the start is behind the player: the quest is in the journal, or
+    /// it was completed before and its hand-in works again without accepting.
+    /// </summary>
+    private static bool HasBegun(QuestEntry quest, QuestStateTracker state) =>
+        state.IsActionable(quest) || state.CanRepeat(quest);
+
+    private static bool IsAnyDone(
+        QuestEntry quest,
+        List<QuestStep> steps,
+        int start,
+        int end,
+        bool begun,
+        QuestStateTracker state,
+        GuideData data
+    )
     {
-        if (
-            string.Equals(step.Action, "collect", System.StringComparison.Ordinal)
-            && step.TargetKey != null
-            && step.Quantity.HasValue
-        )
-            return state.CountItem(step.TargetKey) >= step.Quantity.Value;
-
-        if (
-            string.Equals(step.Action, "complete_quest", System.StringComparison.Ordinal)
-            && step.TargetKey != null
-        )
+        // A closed start is no way in, but it doesn't make an open one done.
+        bool allClosed = true;
+        for (int i = start; i < end; i++)
         {
-            // Resolve the target quest's DB name from its stable key
-            // and check completion state.
-            var target = data.GetByStableKey(step.TargetKey);
-            return target != null && state.IsCompleted(target);
+            bool acquisition = IsAcquisitionStep(quest, steps[i]);
+            if (acquisition && begun || IsStepComplete(quest, steps[i], state, data))
+                return true;
+            allClosed &= acquisition && !QuestStarts.IsOffered(quest, steps[i], state, data);
         }
+        return allClosed;
+    }
 
-        // Can't verify: treat as current (conservative).
-        return false;
+    /// <summary>
+    /// The first missing item of the set with the fewest missing items, or -1
+    /// when one set is complete.
+    /// </summary>
+    private static int MissingInVariants(
+        QuestEntry quest,
+        List<QuestStep> steps,
+        int start,
+        int end,
+        string? wanted,
+        QuestStateTracker state,
+        GuideData data
+    )
+    {
+        bool offersWanted = false;
+        for (int i = start; i < end && !offersWanted; i++)
+            offersWanted = wanted != null && steps[i].RequirementVariant == wanted;
+
+        int best = -1;
+        int fewest = int.MaxValue;
+        for (int i = start; i < end; )
+        {
+            string set = steps[i].RequirementVariant!;
+            int first = -1;
+            int missing = 0;
+            for (; i < end && steps[i].RequirementVariant == set; i++)
+            {
+                if (IsStepComplete(quest, steps[i], state, data))
+                    continue;
+                missing++;
+                if (first < 0)
+                    first = i;
+            }
+            if (offersWanted && set != wanted)
+                continue;
+            if (missing == 0)
+                return -1;
+            if (missing < fewest)
+            {
+                best = first;
+                fewest = missing;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>The open alternative with the fewest zone crossings. Earlier ones win ties.</summary>
+    private static int ShortestAlternative(
+        QuestEntry quest,
+        List<QuestStep> steps,
+        int start,
+        int end,
+        QuestStateTracker state,
+        GuideData data
+    )
+    {
+        int best = -1;
+        int bestCost = int.MaxValue;
+        for (int i = start; i < end; i++)
+        {
+            var step = steps[i];
+            // A note in the bags is nearer than any place.
+            if (IsHeldNote(step, state))
+                return i;
+            if (
+                IsAcquisitionStep(quest, step) && !QuestStarts.IsOffered(quest, step, state, data)
+                || QuestStarts.IsEndingClosed(quest, step, state.Gates)
+            )
+                continue;
+            int cost = RouteCost(step, state, data);
+            if (best >= 0 && cost >= bestCost)
+                continue;
+            best = i;
+            bestCost = cost;
+        }
+        return best < 0 ? end - 1 : best;
+    }
+
+    /// <summary>Whether the step only has to read an item that the player holds.</summary>
+    internal static bool IsHeldNote(QuestStep step, QuestStateTracker state) =>
+        step.Action == "read" && step.TargetKey != null && state.CountItem(step.TargetKey) > 0;
+
+    private static int RouteCost(QuestStep step, QuestStateTracker state, GuideData data)
+    {
+        if (step.TargetKey == null)
+            return int.MaxValue;
+        if (step.TargetType == "character")
+        {
+            int best = int.MaxValue;
+            if (data.CharacterSpawns.TryGetValue(step.TargetKey, out var spawns))
+                foreach (var spawn in spawns)
+                    if (state.Gates.IsSpawnAvailable(spawn))
+                        best = Math.Min(best, state.RouteCost(spawn.Scene));
+                    // Someone who appears later still beats someone who never does.
+                    else if (state.Gates.CanBecomeAvailable(spawn.Condition))
+                        best = Math.Min(best, int.MaxValue - 1);
+            return best;
+        }
+        if (step.TargetType == "zone")
+            foreach (var zone in data.ZoneLookup)
+                if (
+                    string.Equals(
+                        zone.Value.StableKey,
+                        step.TargetKey,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                )
+                    return state.RouteCost(zone.Key);
+        return int.MaxValue;
+    }
+
+    internal static bool IsStepComplete(
+        QuestEntry quest,
+        QuestStep step,
+        QuestStateTracker state,
+        GuideData data
+    )
+    {
+        if (step.TargetKey == null)
+            return false;
+        if (step.Action == "collect" && step.Quantity.HasValue)
+            return state.CountItem(step.TargetKey) >= step.Quantity.Value;
+        if (step.Action != "complete_quest")
+            return false;
+        // The other quest ends this one only while this one is in the journal.
+        // While this one is still open, that hand-in is therefore still to do.
+        if (quest.Completion != null)
+            foreach (var ending in quest.Completion)
+                if (ending.Method == "chain" && ending.SourceStableKey == step.TargetKey)
+                    return false;
+        var target = data.GetByStableKey(step.TargetKey);
+        return target != null && state.IsCompleted(target);
     }
 
     internal static bool HasRequiredItems(QuestEntry quest, Func<string, int> countItem)
@@ -280,7 +401,7 @@ public static class StepProgress
                 && string.Equals(
                     step.TargetName,
                     acq.SourceName,
-                    System.StringComparison.OrdinalIgnoreCase
+                    StringComparison.OrdinalIgnoreCase
                 )
             )
                 return true;
@@ -291,7 +412,7 @@ public static class StepProgress
                 && string.Equals(
                     step.TargetName,
                     acq.SourceName,
-                    System.StringComparison.OrdinalIgnoreCase
+                    StringComparison.OrdinalIgnoreCase
                 )
             )
                 return true;
@@ -304,98 +425,139 @@ public static class StepProgress
     }
 
     /// <summary>
-    /// Unwrap a step into the actual step the player should work on.
-    /// Handles two patterns:
-    ///   1. complete_quest steps → resolve into the sub-quest's current step
-    ///   2. collect steps where the item comes from a quest_reward →
-    ///      resolve into the prerequisite quest's current step
-    /// Recurses through chains (depth-limited).
-    ///
-    /// Returns the resolved (step, quest) pair unchanged if no
-    /// sub-quest resolution applies.
+    /// The current step as the player has to do it now. Raw belongs to the
+    /// quest itself, Step to Quest, which is another quest when the current step
+    /// needs one first.
     /// </summary>
-    public static (QuestStep? Step, QuestEntry? Quest) ResolveActiveStep(
-        QuestStep step,
+    public readonly struct ActiveStep
+    {
+        public readonly QuestStep? Raw;
+        public readonly QuestStep? Step;
+        public readonly QuestEntry Quest;
+
+        public ActiveStep(QuestStep? raw, QuestStep? step, QuestEntry quest)
+        {
+            Raw = raw;
+            Step = step;
+            Quest = quest;
+        }
+    }
+
+    /// <summary>The current step, or the one the player chose instead of it.</summary>
+    public static ActiveStep GetActiveStep(
         QuestEntry quest,
         QuestStateTracker state,
         GuideData data,
-        int maxDepth = 8
+        QuestStep? chosen = null
     )
     {
-        var currentStep = step;
-        var currentQuest = quest;
-
-        for (int depth = 0; depth < maxDepth; depth++)
-        {
-            // Pattern 1: complete_quest → resolve sub-quest
-            if (currentStep.Action == "complete_quest" && currentStep.TargetKey != null)
-            {
-                var subQuest = data.GetByStableKey(currentStep.TargetKey);
-                if (subQuest?.Steps == null || subQuest.Steps.Count == 0)
-                    return (currentStep, currentQuest);
-                if (state.IsCompleted(subQuest))
-                    return (currentStep, currentQuest);
-
-                int idx = GetCurrentStepIndex(subQuest, state, data);
-                if (idx < 0 || idx >= subQuest.Steps.Count)
-                    return (currentStep, currentQuest);
-
-                currentStep = subQuest.Steps[idx];
-                currentQuest = subQuest;
-                continue;
-            }
-
-            // Pattern 2: collect step with quest_reward source → resolve
-            // into the prerequisite quest if it's incomplete.
-            if ((currentStep.Action is "collect" or "obtain") && currentStep.TargetName != null)
-            {
-                var subQuest = FindQuestRewardPrereq(currentQuest, currentStep, state, data);
-                if (subQuest != null)
-                {
-                    int idx = GetCurrentStepIndex(subQuest, state, data);
-                    if (idx >= 0 && idx < subQuest.Steps!.Count)
-                    {
-                        currentStep = subQuest.Steps[idx];
-                        currentQuest = subQuest;
-                        continue;
-                    }
-                }
-            }
-
-            return (currentStep, currentQuest);
-        }
-
-        return (currentStep, currentQuest);
+        var raw = chosen ?? GetCurrentStep(quest, state, data);
+        if (raw == null)
+            return new ActiveStep(null, null, quest);
+        var (step, owner) = ResolveActiveStep(raw, quest, state, data);
+        return new ActiveStep(raw, step, owner);
     }
 
     /// <summary>
-    /// For a collect step, find an incomplete prerequisite quest if the
-    /// item's source is a quest_reward. Returns null if no such prereq exists
-    /// or the prereq is already completed.
+    /// Follow a step into the quest it needs first: the target of a
+    /// complete_quest step, or the quest whose reward is the first way to a
+    /// needed item. Stops before a quest it already passed.
     /// </summary>
-    private static QuestEntry? FindQuestRewardPrereq(
-        QuestEntry quest,
+    public static (QuestStep Step, QuestEntry Quest) ResolveActiveStep(
         QuestStep step,
+        QuestEntry quest,
         QuestStateTracker state,
         GuideData data
     )
     {
-        var sources = ItemSourcePolicy.SourcesFor(quest, step);
-        if (sources == null)
-            return null;
-
-        foreach (var src in sources)
+        const int maxDepth = 8;
+        List<QuestEntry>? passed = null;
+        while (passed == null || passed.Count < maxDepth)
         {
-            if (src.Type != "quest_reward" || src.QuestKey == null)
-                continue;
-            var subQuest = data.GetByStableKey(src.QuestKey);
-            if (subQuest?.Steps == null || subQuest.Steps.Count == 0)
-                continue;
-            if (state.IsCompleted(subQuest))
-                continue;
-            return subQuest;
+            QuestEntry? next = null;
+            string? variant = null;
+            if (step.Action == "complete_quest" && step.TargetKey != null)
+                next = data.GetByStableKey(step.TargetKey);
+            else if (
+                (step.Action is "collect" or "obtain" or "read")
+                && !IsHeldNote(step, state)
+                && ItemSourcePolicy.FirstRewardWay(
+                    ItemSourcePolicy.SourcesFor(quest, step),
+                    state,
+                    data
+                )
+                    is { } reward
+            )
+            {
+                next = data.GetByStableKey(reward.QuestKey!);
+                variant = reward.VariantKey;
+            }
+            if (next == null || next == quest || passed?.Contains(next) == true)
+                return (step, quest);
+            if (GetCurrentStep(next, state, data, variant) is not { } nextStep)
+                return (step, quest);
+            (passed ??= new List<QuestEntry>()).Add(quest);
+            step = nextStep;
+            quest = next;
         }
+        return (step, quest);
+    }
 
-        return null;
+    /// <summary>
+    /// The step that brings a quest forward which something else needs. A quest
+    /// that has not begun leads to an open start, even when its steps don't
+    /// list one.
+    /// </summary>
+    internal static QuestStep? GetRequirementStep(
+        QuestEntry quest,
+        QuestStateTracker state,
+        GuideData data,
+        Func<QuestEntry, QuestStep?> buildStart,
+        string? variant = null
+    )
+    {
+        if (state.IsFinished(quest))
+            return null;
+        if (!HasBegun(quest, state) && quest.Acquisition is { Count: > 0 })
+        {
+            if (quest.Steps != null)
+                foreach (var step in quest.Steps)
+                    if (
+                        IsAcquisitionStep(quest, step)
+                        && QuestStarts.IsOffered(quest, step, state, data)
+                    )
+                        return step;
+            if (QuestStarts.AnyOpen(quest, state.Gates) && buildStart(quest) is { } start)
+                return start;
+        }
+        return GetCurrentStep(quest, state, data, variant);
+    }
+
+    /// <summary>What a step does and to what, so that a saved step is found again after an update.</summary>
+    internal static string Identity(QuestStep step) => step.Action + " " + step.TargetKey;
+
+    /// <summary>
+    /// The step that was saved, or null when the quest no longer has it. An
+    /// update can move a step, so its number only decides between equal steps.
+    /// Version 2026.1231.1 saved the number alone.
+    /// </summary>
+    internal static QuestStep? FindSaved(QuestEntry quest, int order, string identity)
+    {
+        if (quest.Steps == null || order <= 0)
+            return null;
+        string? wanted = identity.Length > 0 ? identity : LegacySteps.Identity(quest, order);
+        QuestStep? found = null;
+        foreach (var step in quest.Steps)
+            if (
+                wanted == null
+                    ? step.Order == order
+                    : Identity(step) == wanted
+                        && (
+                            found == null
+                            || Math.Abs(step.Order - order) < Math.Abs(found.Order - order)
+                        )
+            )
+                found = step;
+        return found;
     }
 }

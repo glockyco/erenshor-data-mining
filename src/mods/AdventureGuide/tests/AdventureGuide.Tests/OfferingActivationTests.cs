@@ -157,7 +157,7 @@ public sealed class OfferingActivationTests
         var step = new QuestStep { TargetType = "character", TargetKey = "character:chest" };
         var facts = new GateTestFacts();
         var gates = new GateConditions(data, facts);
-        var result = new RequirementResolver(data, gates, new ZoneGraph(data, gates), _ =>
+        var result = new RequirementResolver(data, gates, new ZoneGraph(data, gates), (__, _) =>
             null
         ).Resolve(quest, step, "A");
         Assert.True(result.CanNavigate);
@@ -185,7 +185,7 @@ public sealed class OfferingActivationTests
             data,
             gates,
             new ZoneGraph(data, gates),
-            q => q.Steps?.FirstOrDefault(),
+            (q, _) => q.Steps?.FirstOrDefault(),
             live.Contains
         );
         RequirementResolution Resolve() =>
@@ -270,7 +270,7 @@ public sealed class OfferingActivationTests
             data,
             gates,
             new ZoneGraph(data, gates),
-            q => q.Steps?.FirstOrDefault(),
+            (q, _) => q.Steps?.FirstOrDefault(),
             live.Contains
         );
         RequirementResolution Resolve() =>

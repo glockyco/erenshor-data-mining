@@ -14,7 +14,7 @@ def databases(tmp_path):
     raw.row_factory = sqlite3.Row
     raw.executescript(
         """
-        CREATE TABLE Characters (StableKey TEXT PRIMARY KEY, Invulnerable INTEGER);
+        CREATE TABLE Characters (StableKey TEXT PRIMARY KEY, Invulnerable INTEGER, ComponentIsEnabled INTEGER);
         CREATE TABLE CharacterDamageReleaseRules (
             RuleKey TEXT PRIMARY KEY, CharacterStableKey TEXT, Mechanism TEXT,
             SourceStableKey TEXT, ConditionKind TEXT, ConditionStableKey TEXT,
@@ -51,7 +51,7 @@ def databases(tmp_path):
 
 def _character(databases, key, *, immune=True):
     raw, writer = databases
-    raw.execute("INSERT INTO Characters VALUES (?, ?)", (key, int(immune)))
+    raw.execute("INSERT INTO Characters VALUES (?, ?, 1)", (key, int(immune)))
     writer.insert_characters(
         [
             {
@@ -409,3 +409,13 @@ def test_inconsistent_script_evidence_group_fails(databases):
 
     with pytest.raises(ValueError, match="Inconsistent damage release group"):
         process_combat_eligibility(*databases)
+
+
+def test_a_creature_with_its_character_component_off_cannot_be_damaged(databases):
+    raw, writer = databases
+    _character(databases, "character:scenery", immune=False)
+    _character(databases, "character:creature", immune=False)
+    raw.execute("UPDATE Characters SET ComponentIsEnabled = 0 WHERE StableKey = 'character:scenery'")
+    process_combat_eligibility(raw, writer)
+    damageable = dict(writer.conn.execute("SELECT stable_key, can_be_damaged FROM characters"))
+    assert damageable == {"character:scenery": 0, "character:creature": 1}

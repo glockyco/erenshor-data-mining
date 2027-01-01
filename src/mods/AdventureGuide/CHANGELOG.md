@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- Make the tracker, the guide window and the markers easier to read.
+- Show a quest as a plain list of steps, with the current step open.
+- Shorten the tracker to what you do next. Hover over a quest for the details.
+- Make the tracker's background darker, unless you have changed it.
+- Fix repeatable quests staying completed after the first time.
+- Fix the guide getting stuck in quests, such as Completing the Ritual.
+- Fix the arrow staying at the spawn point when an enemy walks away.
+- Fix the arrow leading to spawn points where nothing spawns.
+- Fix the arrow leading to peaceful characters when enemies drop the item too.
+- Fix the arrow leading to a 1,000,000 gold fossil for a small chance.
+- Fix the level, rewards or name of many quests.
+- Fix bodies with a quest item not being marked.
+- Add the torch colors for Bellwain Isle.
+- Add where to find the notes that start a quest.
+- Add the mold, fuel and ingredients for items you have to craft.
+- Show which quests can't be completed in the current version of the game.
+- Remove the Auction House as a source for items.
+
 ## 2026.1231.1
 
 - Fix freezes when you loot an item while [NAV] is on.

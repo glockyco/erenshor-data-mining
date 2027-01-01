@@ -259,6 +259,7 @@ def test_graph_builder_spawn_nodes_preserve_source_script() -> None:
                 furniture_item_stable_key TEXT,
                 furniture_slot TEXT
             );
+            CREATE TABLE gate_conditions (subject_stable_key TEXT);
             """
         )
         conn.execute("INSERT INTO zones VALUES (?, ?)", ("zone:arena", "Arena"))
@@ -325,259 +326,6 @@ def test_graph_builder_omits_zone_lines_that_players_cannot_use(tmp_path: Path) 
         assert [node.key for node in graph.nodes_of_type(NodeType.ZONE_LINE)] == ["zoneline:inactive"]
     finally:
         writer.conn.close()
-
-
-def test_graph_builder_completion_edges_keep_talk_keywords() -> None:
-    from erenshor.application.guide.edge_builder import _add_quest_completion_edges
-
-    conn = sqlite3.connect(":memory:")
-    conn.row_factory = sqlite3.Row
-    try:
-        conn.executescript(
-            """
-            CREATE TABLE quest_completion_sources (
-                quest_stable_key TEXT,
-                method TEXT,
-                source_type TEXT,
-                source_stable_key TEXT,
-                note TEXT
-            );
-            CREATE TABLE character_dialogs (
-                character_stable_key TEXT,
-                complete_quest_stable_key TEXT,
-                keywords TEXT
-            );
-            """
-        )
-        conn.execute(
-            "INSERT INTO quest_completion_sources VALUES (?, ?, ?, ?, ?)",
-            ("quest:meetbassle", "talk", "character", "char:bassle", None),
-        )
-        conn.execute(
-            "INSERT INTO character_dialogs VALUES (?, ?, ?)",
-            ("char:bassle", "quest:meetbassle", "taking"),
-        )
-
-        graph = build_graph(
-            quest_node("quest:meetbassle", db_name="ROOT"),
-            _char("char:bassle"),
-        )
-        _add_quest_completion_edges(conn, graph)
-        graph.build_indexes()
-
-        edge = graph.out_edges("quest:meetbassle", EdgeType.COMPLETED_BY)[0]
-        assert edge.keyword == "taking"
-    finally:
-        conn.close()
-
-
-def test_graph_builder_groups_distinct_acquisition_sources() -> None:
-    from erenshor.application.guide.edge_builder import _add_quest_acquisition_edges
-
-    conn = sqlite3.connect(":memory:")
-    conn.row_factory = sqlite3.Row
-    try:
-        conn.executescript(
-            """
-            CREATE TABLE quest_acquisition_sources (
-                quest_stable_key TEXT,
-                method TEXT,
-                source_type TEXT,
-                source_stable_key TEXT,
-                note TEXT
-            );
-            CREATE TABLE quest_character_roles (
-                quest_stable_key TEXT,
-                character_stable_key TEXT,
-                role TEXT
-            );
-            """
-        )
-        conn.executemany(
-            "INSERT INTO quest_acquisition_sources VALUES (?, ?, ?, ?, ?)",
-            [
-                ("quest:single", "item_read", "item", "item:single", None),
-                ("quest:items", "item_read", "item", "item:a", None),
-                ("quest:items", "item_read", "item", "item:b", None),
-                ("quest:items", "item_read", "item", "item:a", None),
-            ],
-        )
-        graph = build_graph(
-            quest_node("quest:single"),
-            quest_node("quest:items"),
-            item_node("item:single"),
-            item_node("item:a"),
-            item_node("item:b"),
-        )
-
-        _add_quest_acquisition_edges(conn, graph)
-        graph.build_indexes()
-
-        single = graph.out_edges("quest:single", EdgeType.ASSIGNED_BY)
-        alternatives = graph.out_edges("quest:items", EdgeType.ASSIGNED_BY)
-        assert len(single) == 1
-        assert single[0].group is None
-        assert len(alternatives) == 2
-        assert {edge.target for edge in alternatives} == {"item:a", "item:b"}
-        assert len({edge.group for edge in alternatives}) == 1
-        assert next(iter(alternatives)).group is not None
-    finally:
-        conn.close()
-
-
-def test_graph_builder_groups_completion_sources_and_matching_steps() -> None:
-    from erenshor.application.guide.edge_builder import (
-        _add_quest_completion_edges,
-        _add_quest_step_edges,
-    )
-
-    conn = sqlite3.connect(":memory:")
-    conn.row_factory = sqlite3.Row
-    try:
-        conn.executescript(
-            """
-            CREATE TABLE quest_completion_sources (
-                quest_stable_key TEXT,
-                method TEXT,
-                source_type TEXT,
-                source_stable_key TEXT,
-                note TEXT
-            );
-            CREATE TABLE character_dialogs (
-                character_stable_key TEXT,
-                complete_quest_stable_key TEXT,
-                keywords TEXT
-            );
-            CREATE TABLE zones (
-                stable_key TEXT,
-                complete_quest_on_enter_stable_key TEXT,
-                complete_second_quest_on_enter_stable_key TEXT
-            );
-            CREATE TABLE items (
-                stable_key TEXT,
-                complete_on_read_stable_key TEXT
-            );
-            CREATE TABLE characters (
-                stable_key TEXT,
-                quest_complete_on_death TEXT,
-                shout_trigger_quest_stable_key TEXT,
-                shout_trigger_keyword TEXT
-            );
-            """
-        )
-        conn.executemany(
-            "INSERT INTO quest_completion_sources VALUES (?, ?, ?, ?, ?)",
-            [
-                ("quest:single", "talk", "character", "char:single", None),
-                ("quest:talkzone", "talk", "character", "char:talk", None),
-                ("quest:talkzone", "zone", "zone", "zone:talk", None),
-                ("quest:deathread", "death", "character", "char:death", None),
-                ("quest:deathread", "read", "item", "item:read", None),
-                ("quest:twozone", "zone", "zone", "zone:a", None),
-                ("quest:twozone", "zone", "zone", "zone:b", None),
-                ("quest:twozone", "zone", "zone", "zone:a", None),
-            ],
-        )
-        conn.execute(
-            "INSERT INTO character_dialogs VALUES (?, ?, ?)",
-            ("char:talk", "quest:talkzone", "finish"),
-        )
-        conn.executemany(
-            "INSERT INTO zones VALUES (?, ?, ?)",
-            [
-                ("zone:talk", "quest:talkzone", None),
-                ("zone:deathread", None, None),
-                ("zone:a", "quest:twozone", None),
-                ("zone:b", None, "quest:twozone"),
-                ("zone:killonly", None, None),
-            ],
-        )
-        conn.executemany(
-            "INSERT INTO items VALUES (?, ?)",
-            [
-                ("item:read", "quest:deathread"),
-            ],
-        )
-        conn.executemany(
-            "INSERT INTO characters (stable_key, quest_complete_on_death) VALUES (?, ?)",
-            [
-                ("char:single", None),
-                ("char:talk", None),
-                ("char:death", "quest:deathread"),
-                ("char:kill:a", "quest:killonly"),
-                ("char:kill:b", "quest:killonly"),
-            ],
-        )
-        graph = build_graph(
-            *[
-                quest_node(key)
-                for key in (
-                    "quest:single",
-                    "quest:talkzone",
-                    "quest:deathread",
-                    "quest:twozone",
-                    "quest:killonly",
-                )
-            ],
-            _char("char:single"),
-            _char("char:talk"),
-            _char("char:death"),
-            _char("char:kill:a"),
-            _char("char:kill:b"),
-            item_node("item:read"),
-            *[
-                Node(key=key, type=NodeType.ZONE, display_name=key)
-                for key in ("zone:talk", "zone:a", "zone:b", "zone:killonly")
-            ],
-        )
-
-        _add_quest_completion_edges(conn, graph)
-        _add_quest_step_edges(conn, graph)
-        graph.build_indexes()
-
-        single = graph.out_edges("quest:single", EdgeType.COMPLETED_BY)
-        assert len(single) == 1
-        assert single[0].group is None
-
-        talkzone_group = {
-            edge.group for edge in graph.out_edges("quest:talkzone") if edge.target in {"char:talk", "zone:talk"}
-        }
-        assert len(talkzone_group) == 1
-        assert next(iter(talkzone_group)) is not None
-        completion_edges = graph.out_edges("quest:talkzone", EdgeType.COMPLETED_BY)
-        assert len(completion_edges) == 2
-        assert {edge.group for edge in completion_edges} == talkzone_group
-        for edge_type in (EdgeType.STEP_TALK, EdgeType.STEP_TRAVEL):
-            edges = graph.out_edges("quest:talkzone", edge_type)
-            assert len(edges) == 1
-            assert edges[0].group == next(iter(talkzone_group))
-
-        deathread_group = {
-            edge.group for edge in graph.out_edges("quest:deathread") if edge.target in {"char:death", "item:read"}
-        }
-        assert len(deathread_group) == 1
-        assert next(iter(deathread_group)) is not None
-        completion_edges = graph.out_edges("quest:deathread", EdgeType.COMPLETED_BY)
-        assert len(completion_edges) == 2
-        assert {edge.group for edge in completion_edges} == deathread_group
-        for edge_type in (EdgeType.STEP_KILL, EdgeType.STEP_READ):
-            edges = graph.out_edges("quest:deathread", edge_type)
-            assert len(edges) == 1
-            assert edges[0].group == next(iter(deathread_group))
-
-        twozone_groups = {edge.group for edge in graph.out_edges("quest:twozone", EdgeType.COMPLETED_BY)}
-        assert len(twozone_groups) == 1
-        assert next(iter(twozone_groups)) is not None
-        for edge_type in (EdgeType.COMPLETED_BY, EdgeType.STEP_TRAVEL):
-            edges = graph.out_edges("quest:twozone", edge_type)
-            assert len(edges) == 2
-            assert {edge.group for edge in edges} == twozone_groups
-
-        kill_steps = graph.out_edges("quest:killonly", EdgeType.STEP_KILL)
-        assert len(kill_steps) == 2
-        assert all(edge.group is None for edge in kill_steps)
-    finally:
-        conn.close()
 
 
 def test_compile_graph_preserves_runtime_metadata() -> None:
@@ -672,6 +420,7 @@ def test_build_graph_closes_connection_when_node_build_fails(monkeypatch: pytest
     writer = Writer(path)
     writer.create_schema()
     connection = writer.conn
+    monkeypatch.setattr(graph_builder.QuestFacts, "read", lambda _: None)
     monkeypatch.setattr(graph_builder.sqlite3, "connect", lambda *args, **kwargs: connection)
     monkeypatch.setattr(graph_builder, "_build_scene_to_zone", lambda _: {})
 
@@ -708,6 +457,12 @@ def _level_db(characters: str, spawns: str, stop_quests: str = "") -> sqlite3.Co
         """
     )
     conn.execute("ALTER TABLE characters ADD COLUMN can_be_damaged INTEGER NOT NULL DEFAULT 1")
+    conn.executescript("""
+        ALTER TABLE character_spawns ADD COLUMN is_map_visible INTEGER DEFAULT 1;
+        ALTER TABLE character_spawns ADD COLUMN spawn_chance REAL DEFAULT 100;
+        ALTER TABLE character_spawns ADD COLUMN source_script TEXT;
+        ALTER TABLE character_spawns ADD COLUMN is_directly_placed INTEGER DEFAULT 0;
+    """)
     return conn
 
 
@@ -882,7 +637,7 @@ def test_item_use_unknown_source_and_cycle_have_no_obtainability_level() -> None
 def test_quest_levels_preserve_required_steps_and_explicit_alternatives(
     action: EdgeType, groups: tuple[str | None, str | None], common_level: int | None, expected: int
 ) -> None:
-    from erenshor.application.guide.graph_validation import _estimate_quest_level
+    from erenshor.application.guide.graph_validation import _estimate_quest_level, _LevelContext
 
     quest = quest_node("quest:choices", "CHOICES")
     zones = [Node(f"zone:{name}", NodeType.ZONE, name) for name in ("easy", "hard", "common")]
@@ -908,9 +663,47 @@ def test_quest_levels_preserve_required_steps_and_explicit_alternatives(
     character_levels = {"character:easy": 4, "character:hard": 24, "character:common": common_level or 1}
     character_zones = {character.key: zone.key for character, zone in zip(characters, zones, strict=True)}
 
-    assert (
-        _estimate_quest_level(
-            quest, graph, zone_levels, character_levels, character_zones, quest_levels={}, item_cache={}
-        )
-        == expected
+    ctx = _LevelContext(graph, zone_levels, character_levels, character_zones, {}, item_cache={})
+    assert _estimate_quest_level(quest, ctx) == expected
+
+
+def test_quest_levels_count_what_comes_before_and_never_what_follows() -> None:
+    from erenshor.application.guide.graph_validation import _denormalize_quest_metadata
+
+    conn = _level_db(
+        "('character:mob', 4, 0, 1, 'enemy', NULL), ('character:guard', 38, 1, 1, 'npc', NULL),"
+        " ('character:boss', 42, 0, 1, 'boss', NULL)",
+        "('character:mob', 'spawn:m', 'zone:town'), ('character:guard', 'spawn:g', 'zone:town'),"
+        " ('character:boss', 'spawn:b', 'zone:keep')",
     )
+    try:
+        # The order of the quests must not matter, so each comes before the quest it needs.
+        graph = build_graph(
+            *(quest_node(f"quest:{name}", name.upper()) for name in ("completed", "middle", "first", "last")),
+            Node("character:mob", NodeType.CHARACTER, "Mob"),
+            Node("character:guard", NodeType.CHARACTER, "Guard", is_friendly=True),
+            Node("character:boss", NodeType.CHARACTER, "Boss"),
+            edges=[
+                # Killing a friendly guard is as hard as the guard, but talking to one is not.
+                Edge("quest:first", "character:guard", EdgeType.STEP_KILL),
+                Edge("quest:first", "quest:middle", EdgeType.CHAINS_TO),
+                Edge("quest:middle", "quest:first", EdgeType.ASSIGNED_BY, method="quest_chain"),
+                Edge("quest:middle", "character:guard", EdgeType.COMPLETED_BY, method="item_turnin"),
+                Edge("quest:middle", "quest:last", EdgeType.CHAINS_TO),
+                Edge("quest:last", "character:boss", EdgeType.STEP_KILL),
+                Edge("quest:completed", "character:guard", EdgeType.ASSIGNED_BY, method="dialog"),
+                Edge("quest:completed", "quest:last", EdgeType.COMPLETED_BY, method="chain"),
+            ],
+        )
+        _denormalize_quest_metadata(conn, graph)
+    finally:
+        conn.close()
+
+    assert {node.key.removeprefix("quest:"): node.level for node in graph.nodes_of_type(NodeType.QUEST)} == {
+        "first": 38,
+        "middle": 38,
+        "last": 42,
+        "completed": 42,
+    }
+    # A creature of a spawn point takes the zone of its spawns.
+    assert graph.get_node("character:guard").zone_key == "zone:town"

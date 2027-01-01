@@ -123,11 +123,11 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
                 _lootScanner
             );
             _state.FurnishingsChanged += OnFurnishingsChanged;
+            _state.InventoryChanged += OnInventoryChanged;
             _state.KeyringChanged += OnKeyringChanged;
+            _state.QuestListsChanged += OnQuestListsChanged;
             _state.PrimitiveStateChanged += OnPrimitiveStateChanged;
             _state.TreasureHuntChanged += OnTreasureHuntChanged;
-            _arrow = new ArrowRenderer(_nav) { Enabled = _config.ShowArrow.Value };
-            _config.ShowArrow.SettingChanged += OnShowArrowChanged;
             _groundPath = new GroundPathRenderer(_nav) { Enabled = _config.ShowGroundPath.Value };
             _config.ShowGroundPath.SettingChanged += OnShowGroundPathChanged;
             _markers = new WorldMarkerSystem(
@@ -152,6 +152,11 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _state.SetHistory(history);
             _window.Filter.LoadFrom(_config);
             _tracker = new TrackerWindow(_data, _state, _nav, _trackerState, _window, _config);
+            _arrow = new ArrowRenderer(_nav, _config, _tracker)
+            {
+                Enabled = _config.ShowArrow.Value,
+            };
+            _config.ShowArrow.SettingChanged += OnShowArrowChanged;
             Action guideDraw = _window.Draw;
             Action trackerDraw = () => _tracker!.Draw(_inGameplay);
             Action arrowDraw = _arrow.Draw;
@@ -179,7 +184,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             QuestFinishPatch.Loot = _lootScanner;
             QuestFinishPatch.TrackerPins = _trackerState;
             InventoryPatch.Tracker = _state;
-            InventoryPatch.Nav = _nav;
             InventoryPatch.Loot = _lootScanner;
             SpawnPatch.Registry = _entities;
             SpawnPatch.Timers = _timers;
@@ -283,8 +287,13 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
         var currentZone = _state?.CurrentZone ?? "";
         _state?.Update();
-        if (_data != null && _state != null)
-            _lootScanner?.Update(_data, _state);
+        if (_data != null && _state != null && _trackerState != null)
+            _lootScanner?.Update(
+                _data,
+                _state,
+                _nav?.OriginQuest?.DBName,
+                _trackerState.TrackedQuests
+            );
         _nav?.Update(currentZone);
         _groundPath?.Update(currentZone);
         _markers?.Update(currentZone);
@@ -322,7 +331,9 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         if (_state != null)
         {
             _state.FurnishingsChanged -= OnFurnishingsChanged;
+            _state.InventoryChanged -= OnInventoryChanged;
             _state.KeyringChanged -= OnKeyringChanged;
+            _state.QuestListsChanged -= OnQuestListsChanged;
             _state.PrimitiveStateChanged -= OnPrimitiveStateChanged;
             _state.TreasureHuntChanged -= OnTreasureHuntChanged;
         }
@@ -458,7 +469,15 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private void OnFurnishingsChanged() => _nav?.OnFurnishingsChanged(_state?.CurrentZone ?? "");
 
+    private void OnInventoryChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
+
     private void OnKeyringChanged() => _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
+
+    private void OnQuestListsChanged()
+    {
+        _nav?.OnGameStateChanged(_state?.CurrentZone ?? "");
+        _lootScanner?.MarkDirty();
+    }
 
     private void OnPrimitiveStateChanged()
     {
@@ -550,6 +569,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private static void ClearPatchStatics()
     {
+        PatchGuard.Reset();
+        ConfigWriteFailure.Reset();
         QuestAssignPatch.Tracker = null;
         QuestAssignPatch.Nav = null;
         QuestAssignPatch.Loot = null;
@@ -559,7 +580,6 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
         QuestFinishPatch.Loot = null;
         QuestFinishPatch.TrackerPins = null;
         InventoryPatch.Tracker = null;
-        InventoryPatch.Nav = null;
         InventoryPatch.Loot = null;
         SpawnPatch.Registry = null;
         SpawnPatch.Timers = null;

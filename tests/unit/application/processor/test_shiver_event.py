@@ -10,19 +10,16 @@ import pytest
 from tests.unit.application.guide.wire import decode_mod_guide
 
 from erenshor.application.guide.compiler import compile_graph
-from erenshor.application.guide.edge_builder import (
-    _add_quest_acquisition_edges,
-    _add_quest_chain_edges,
-    _add_quest_completion_edges,
-    _add_quest_dialog_prerequisite_edges,
-    _add_quest_step_edges,
-)
 from erenshor.application.guide.graph import EntityGraph
 from erenshor.application.guide.mod_writer import serialize_mod_guide
 from erenshor.application.guide.node_builder import _add_quest_nodes
+from erenshor.application.guide.quest_edges import QuestFacts, build_quest_edges
 from erenshor.application.guide.schema import EdgeType, Node, NodeType
 from erenshor.application.processor.gates import SHIVER_KEEPER_QUESTS, SHIVER_MEET_ALL, process_gates
+from erenshor.application.processor.quest_routes import process_quest_routes
 from erenshor.application.processor.writer import Writer
+from erenshor.domain.value_objects.progression import PROGRESSION_SCHEMA_VERSION
+from erenshor.infrastructure.database.connection import DatabaseConnection
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -231,19 +228,23 @@ def test_phantom_requires_glasses_independently_of_other_phases(event: Writer) -
     assert _available(event, "character", "character:phantom-copy", {_GLASSES})
 
 
-def test_serialized_parent_keeps_four_conversation_subquests_as_completion_steps(event: Writer) -> None:
+def test_serialized_parent_keeps_four_conversation_subquests_as_completion_steps(event: Writer, tmp_path: Path) -> None:
     conn = event.conn
+    conn.execute(
+        "INSERT INTO character_deduplications (group_key, member_stable_key, is_wiki_generated)"
+        " SELECT stable_key, stable_key, 1 FROM characters"
+    )
+    conn.execute("INSERT INTO progression_meta VALUES (?, 'fixture')", (PROGRESSION_SCHEMA_VERSION,))
+    process_quest_routes(conn, ())
     conn.row_factory = sqlite3.Row
     graph = EntityGraph()
-    _add_quest_nodes(conn, graph)
-    for row in conn.execute("SELECT stable_key, display_name FROM characters"):
-        graph.add_node(Node(row["stable_key"], NodeType.CHARACTER, row["display_name"]))
-    graph.add_node(Node("zone:event", NodeType.ZONE, "Shivering Step", scene="EventScene"))
-    _add_quest_acquisition_edges(conn, graph)
-    _add_quest_completion_edges(conn, graph)
-    _add_quest_step_edges(conn, graph)
-    _add_quest_dialog_prerequisite_edges(conn, graph)
-    _add_quest_chain_edges(conn, graph)
+    with DatabaseConnection(tmp_path / "clean.sqlite", read_only=True) as database:
+        facts = QuestFacts.read(database)
+        _add_quest_nodes(conn, graph, facts)
+        for row in conn.execute("SELECT stable_key, display_name FROM characters"):
+            graph.add_node(Node(row["stable_key"], NodeType.CHARACTER, row["display_name"]))
+        graph.add_node(Node("zone:event", NodeType.ZONE, "Shivering Step", scene="EventScene"))
+        build_quest_edges(conn, graph, facts)
     graph.build_indexes()
     assert not graph.out_edges(SHIVER_MEET_ALL, EdgeType.REQUIRES_QUEST)
     payload = decode_mod_guide(serialize_mod_guide(graph, compile_graph(graph)))
@@ -261,8 +262,9 @@ def test_serialized_parent_keeps_four_conversation_subquests_as_completion_steps
     assert {step["target_key"] for step in parent["steps"]} == set(SHIVER_KEEPER_QUESTS)
     assert len(parent["steps"]) == 4
     assert all(step["action"] == "complete_quest" and "or_group" not in step for step in parent["steps"])
-    assert {source["source_stable_key"] for source in parent["completion"]} == set(SHIVER_KEEPER_QUESTS)
-    assert all("or_group" not in source for source in parent["completion"])
+    assert [(source["method"], source["source_stable_key"]) for source in parent["completion"]] == [
+        ("scripted", "zone:event")
+    ]
     for quest, character in zip(SHIVER_KEEPER_QUESTS, _KEEPERS, strict=True):
         assert [(step["action"], step["target_key"], step["keyword"]) for step in entries[quest]["steps"]] == [
             ("talk", character, "HELLO")

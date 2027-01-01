@@ -5,7 +5,7 @@ namespace AdventureGuide.Tests;
 public sealed class UiScalePolicyTests
 {
     [Theory]
-    [InlineData(270f, 0.5f)]
+    [InlineData(800f, 0.85f)]
     [InlineData(1080f, 1f)]
     [InlineData(2160f, 2f)]
     [InlineData(8640f, 4f)]

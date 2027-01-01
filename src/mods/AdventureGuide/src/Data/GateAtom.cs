@@ -14,6 +14,10 @@ public enum GateAtomKind
     PlanningSlotItem,
     AccountState,
     SpokenWord,
+    ItemNotHeld,
+
+    /// <summary>Worn as equipment or in a cosmetic slot.</summary>
+    ItemWorn,
 }
 
 internal sealed class GateAtomKindConverter : JsonConverter
@@ -31,6 +35,8 @@ internal sealed class GateAtomKindConverter : JsonConverter
             "quest_done" => GateAtomKind.QuestDone,
             "quest_not_done" => GateAtomKind.QuestNotDone,
             "item_held" => GateAtomKind.ItemHeld,
+            "item_not_held" => GateAtomKind.ItemNotHeld,
+            "item_worn" => GateAtomKind.ItemWorn,
             "key_held" => GateAtomKind.KeyHeld,
             "room_furnished" => GateAtomKind.RoomFurnished,
             "planning_slot_item" => GateAtomKind.PlanningSlotItem,
@@ -47,6 +53,8 @@ internal sealed class GateAtomKindConverter : JsonConverter
             GateAtomKind.QuestDone => "quest_done",
             GateAtomKind.QuestNotDone => "quest_not_done",
             GateAtomKind.ItemHeld => "item_held",
+            GateAtomKind.ItemNotHeld => "item_not_held",
+            GateAtomKind.ItemWorn => "item_worn",
             GateAtomKind.KeyHeld => "key_held",
             GateAtomKind.RoomFurnished => "room_furnished",
             GateAtomKind.PlanningSlotItem => "planning_slot_item",

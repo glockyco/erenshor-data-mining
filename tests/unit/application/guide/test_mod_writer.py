@@ -160,7 +160,11 @@ def _fixture() -> tuple[EntityGraph, dict[str, object]]:
         Edge(source="quest:main", target="item:beta", type=EdgeType.REQUIRES_ITEM, quantity=1, group="path-b"),
         Edge(source="quest:main", target="char:giver", type=EdgeType.ASSIGNED_BY, keyword="BEGIN"),
         Edge(
-            source="quest:main", target="char:completer", type=EdgeType.COMPLETED_BY, keyword="DONE", note="item_turnin"
+            source="quest:main",
+            target="char:completer",
+            type=EdgeType.COMPLETED_BY,
+            keyword="DONE",
+            method="item_turnin",
         ),
         Edge(source="quest:main", target="item:reward", type=EdgeType.REWARDS_ITEM),
         Edge(source="quest:main", target="quest:also", type=EdgeType.ALSO_COMPLETES),
@@ -246,7 +250,7 @@ def test_build_mod_guide_lists_excluded_quests_and_rejects_guide_quests() -> Non
         build_mod_guide(graph, compiled, ["MAIN"])
 
 
-def test_build_mod_guide_maps_only_boss_and_elite_characters_to_their_tier() -> None:
+def test_build_mod_guide_maps_only_bosses_elites_and_chests_to_their_tier() -> None:
     tiers = {"boss": "character:boss", "elite": "character:elite", "enemy": "character:grunt"}
     graph = build_graph(
         quest_node("quest:main", "MAIN"),
@@ -256,6 +260,7 @@ def test_build_mod_guide_maps_only_boss_and_elite_characters_to_their_tier() -> 
     )
     assert build_mod_guide(graph, compile_graph(graph))["_encounter_tiers"] == {
         "character:boss": "boss",
+        "character:chest": "chest",
         "character:elite": "elite",
     }
 
@@ -282,7 +287,6 @@ def test_build_mod_guide_emits_acquisition_completion_and_ordered_steps() -> Non
             "source_stable_key": "char:completer",
             "zone_name": "Ashen Vale",
             "keyword": "SPEAK",
-            "note": "item_turnin",
         }
     ]
     steps = main["steps"]
@@ -290,13 +294,12 @@ def test_build_mod_guide_emits_acquisition_completion_and_ordered_steps() -> Non
         (1, "talk", "char:giver"),
         (2, "collect", "item:alpha"),
         (3, "collect", "item:beta"),
-        (4, "collect", "item:read"),
-        (5, "talk", "char:completer"),
-        (6, "kill", "char:mob"),
-        (7, "read", "item:read"),
-        (8, "travel", "zone:travel"),
-        (9, "shout", "char:mob"),
-        (10, "turn_in", "char:completer"),
+        (4, "talk", "char:completer"),
+        (5, "kill", "char:mob"),
+        (6, "read", "item:read"),
+        (7, "travel", "zone:travel"),
+        (8, "shout", "char:mob"),
+        (9, "turn_in", "char:completer"),
     ]
     assert (
         next(step for step in steps if step["target_key"] == "char:mob" and step["action"] == "kill")["or_group"]
@@ -344,7 +347,7 @@ def test_build_mod_guide_emits_rewards_chain_and_flags() -> None:
     assert main["rewards"]["gold"] == 45
     assert main["rewards"]["item_name"] == "Reward Relic"
     assert main["rewards"]["item_stable_key"] == "item:reward"
-    assert "ALSO" in main["rewards"]["also_completes"]
+    assert "Also Quest" in main["rewards"]["also_completes"]
     assert main["chain"] == [
         {"quest_name": "Second Quest", "quest_stable_key": "quest:second", "relationship": "next"},
         {"quest_name": "Previous Quest", "quest_stable_key": "quest:previous", "relationship": "previous"},
@@ -598,10 +601,33 @@ def test_build_mod_guide_synthesizes_deduped_item_requirements_from_item_steps()
             ],
         }
     ]
-    assert [(step["action"], step["target_key"]) for step in main["steps"]] == [
-        ("collect", "item:item-step"),
-        ("read", "item:item-step"),
-    ]
+    # Reading is all the player does with it, so one step names the item and where to get it.
+    (step,) = main["steps"]
+    assert (step["action"], step["target_key"]) == ("read", "item:item-step")
+    assert step["sources"] == main["required_items"][0]["sources"]
+
+
+def test_a_quest_that_starts_with_a_hand_in_has_no_talk_step() -> None:
+    quest, giver, item = (
+        quest_node("quest:ritual", "RITUAL"),
+        character_node("char:giver", "Lucian"),
+        item_node("item:a"),
+    )
+    graph = build_graph(
+        quest,
+        giver,
+        item,
+        edges=[
+            Edge(quest.key, giver.key, EdgeType.ASSIGNED_BY, method="partial_turnin"),
+            Edge(quest.key, item.key, EdgeType.REQUIRES_ITEM),
+            Edge(quest.key, giver.key, EdgeType.COMPLETED_BY, method="item_turnin"),
+        ],
+    )
+
+    steps = _main_entry(build_mod_guide(graph, compile_graph(graph)), quest.key)["steps"]
+
+    assert [step["action"] for step in steps] == ["collect", "turn_in"]
+    assert "Lucian" in steps[0]["hint"]
 
 
 def _level_step_graph() -> EntityGraph:
@@ -703,64 +729,47 @@ def test_sources_put_vendors_givers_and_pickups_first_within_five_levels() -> No
     ]
 
 
-def _acquisition_item_graph(*, mixed_source: bool = False, required: bool = False) -> EntityGraph:
-    prior = quest_node("quest:prior", "PRIOR", display_name="Prior Quest")
-    current = quest_node("quest:current", "CURRENT", display_name="Duskenlight Quest")
-    item = item_node("item:duskenlight", "Duskenlight")
-    nodes: list[Node] = [prior, current, item]
-    edges = [
-        Edge(source=prior.key, target=item.key, type=EdgeType.REWARDS_ITEM),
-        Edge(source=current.key, target=item.key, type=EdgeType.ASSIGNED_BY),
+def test_sources_within_reach_come_by_chance_and_the_rest_by_level() -> None:
+    from erenshor.application.guide.mod_writer import _sort_sources
+
+    values = [
+        {"type": "drop", "name": "Night Terror", "level": 13, "chance": 4.5},
+        {"type": "drop", "name": "Elder", "level": 40, "chance": 100},
+        {"type": "drop", "name": "Restless Thoughts", "level": 15, "chance": 79},
+        {"type": "fishing", "name": "Fishing", "level": 14, "day_chance": 60, "night_chance": 0},
+        {"type": "drop", "name": "Champion", "level": 30, "chance": 1},
     ]
-    if required:
-        edges.extend(
-            [
-                Edge(source=current.key, target=prior.key, type=EdgeType.REQUIRES_QUEST),
-                Edge(source=current.key, target=item.key, type=EdgeType.REQUIRES_ITEM),
-            ]
-        )
-    if mixed_source:
-        source = character_node("char:duskenlight-source", "Duskenlight Source")
-        nodes.append(source)
-        edges.append(Edge(source=source.key, target=item.key, type=EdgeType.DROPS_ITEM))
-    return build_graph(*nodes, edges=edges)
+    _sort_sources(values)
+
+    assert [value["name"] for value in values] == ["Restless Thoughts", "Fishing", "Night Terror", "Champion", "Elder"]
 
 
-def test_build_mod_guide_emits_item_bearing_prerequisite_for_quest_rewarded_acquisitionitem_node() -> None:
-    graph = _acquisition_item_graph()
+def test_build_mod_guide_separates_required_prerequisites_from_alternatives() -> None:
+    names = ("current", "needed", "letter", "gem_a", "gem_b")
+    current, needed, letter, gem_a, gem_b = (
+        quest_node(f"quest:{name}", name.upper(), display_name=name.title()) for name in names
+    )
+    graph = build_graph(
+        current,
+        needed,
+        letter,
+        gem_a,
+        gem_b,
+        edges=[
+            Edge(source=current.key, target=gem_b.key, type=EdgeType.REQUIRES_QUEST, group="2", note="Gem B"),
+            Edge(source=current.key, target=gem_a.key, type=EdgeType.REQUIRES_QUEST, group="2", note="Gem A"),
+            Edge(source=current.key, target=letter.key, type=EdgeType.REQUIRES_QUEST, group="1"),
+            Edge(source=current.key, target=needed.key, type=EdgeType.REQUIRES_QUEST),
+        ],
+    )
 
-    current = _main_entry(build_mod_guide(graph, compile_graph(graph)), "quest:current")
+    entry = _main_entry(build_mod_guide(graph, compile_graph(graph)), "quest:current")
 
-    assert current["prerequisites"] == [
-        {
-            "type": "quest",
-            "quest_key": "quest:prior",
-            "quest_name": "Prior Quest",
-            "item": "Duskenlight",
-        }
-    ]
-
-
-def test_build_mod_guide_does_not_hide_prerequisite_for_mixed_source_acquisitionitem_node() -> None:
-    graph = _acquisition_item_graph(mixed_source=True)
-
-    current = _main_entry(build_mod_guide(graph, compile_graph(graph)), "quest:current")
-
-    assert current.get("prerequisites", []) == []
-
-
-def test_build_mod_guide_dedupes_direct_and_item_reward_prerequisites() -> None:
-    graph = _acquisition_item_graph(required=True)
-
-    current = _main_entry(build_mod_guide(graph, compile_graph(graph)), "quest:current")
-
-    assert current["prerequisites"] == [
-        {
-            "type": "quest",
-            "quest_key": "quest:prior",
-            "quest_name": "Prior Quest",
-            "item": "Duskenlight",
-        }
+    assert entry["prerequisites"] == [
+        {"type": "quest", "quest_key": "quest:needed", "quest_name": "Needed"},
+        {"type": "quest", "quest_key": "quest:letter", "quest_name": "Letter", "alternative": 1},
+        {"type": "quest", "quest_key": "quest:gem_a", "quest_name": "Gem_A", "item": "Gem A", "alternative": 2},
+        {"type": "quest", "quest_key": "quest:gem_b", "quest_name": "Gem_B", "item": "Gem B", "alternative": 2},
     ]
 
 
@@ -814,7 +823,7 @@ def _arena_step_graph() -> EntityGraph:
         enemy,
         edges=[
             Edge(source=quest.key, target=token.key, type=EdgeType.REQUIRES_ITEM, quantity=1),
-            Edge(source=quest.key, target=completer.key, type=EdgeType.COMPLETED_BY, note="item_turnin"),
+            Edge(source=quest.key, target=completer.key, type=EdgeType.COMPLETED_BY, method="item_turnin"),
             Edge(source=quest.key, target=completer.key, type=EdgeType.STEP_TURN_IN, ordinal=20),
             Edge(source=quest.key, target=fee.key, type=EdgeType.STEP_BUY, ordinal=25, quantity=1),
             Edge(source=quest.key, target=enemy.key, type=EdgeType.STEP_KILL, ordinal=30, quantity=3),
@@ -832,7 +841,6 @@ def test_build_mod_guide_emits_arena_steps_in_ordinal_order_and_dedupes_turn_in(
             "source_name": "Arena Master",
             "source_type": "character",
             "source_stable_key": "char:arena-master",
-            "note": "item_turnin",
         }
     ]
     steps = main["steps"]
@@ -1104,7 +1112,7 @@ def test_wire_decoder_expands_pooled_names_values_native_references_and_masked_r
 
     encoded = {
         "_strings": ["~literal", "pooled-property", "pooled-value"],
-        "_version": 11,
+        "_version": 13,
         "~1": "~2",
         "literal": "~0",
         "object": {"$id": "1", "name": "~2"},
@@ -1126,9 +1134,9 @@ def test_wire_decoder_expands_pooled_names_values_native_references_and_masked_r
     assert "_strings" not in decoded
 
 
-def test_wire_decoder_accepts_unpooled_schema_eleven_object_rows() -> None:
+def test_wire_decoder_accepts_unpooled_object_rows() -> None:
     guide = {
-        "_version": 11,
+        "_version": 13,
         "_spawn_points": [{"stable_key": "spawn:one", "scene": "Town", "x": 1, "y": 2, "z": 3}],
         "_character_spawns": {"character:one": [0]},
         "_place_sets": {"places:one": [{"place_key": "0", "relation": "fixed", "scene": "Town"}]},
@@ -1196,7 +1204,7 @@ def test_wire_does_not_share_equal_shaped_unrelated_dtos_or_empty_lists() -> Non
     from erenshor.application.guide.wire import encode_guide
 
     guide = {
-        "_version": 11,
+        "_version": 13,
         "_character_spawns": {},
         "_place_sets": {},
         "_zone_lookup": {"Town": {"display_name": "Shared name"}},

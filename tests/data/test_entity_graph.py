@@ -81,7 +81,6 @@ _NOT_FROM_DB: frozenset[EdgeType] = frozenset(
     {
         EdgeType.ENABLES_INTERACTION,
         EdgeType.REMOVES_INVULNERABILITY,
-        EdgeType.REQUIRES_QUEST,
         EdgeType.STEP_BUY,
         EdgeType.STEP_TURN_IN,
         EdgeType.PROTECTS,
@@ -95,8 +94,6 @@ class TestEdgeTypeCoverage:
 
     # Edge types not produced by build_graph alone:
     # - ENABLES_INTERACTION, REMOVES_INVULNERABILITY: manual overrides only
-    # - REQUIRES_QUEST: no prerequisite table in DB; the C# mod derives
-    #   quest prerequisites by traversing item/character unlock chains
     # - STEP_BUY, STEP_TURN_IN: projection actions synthesized by mod_writer;
     #   they are not graph relationships in the clean database
     # - PROTECTS: no protector data in clean DB; comes from overrides
@@ -111,7 +108,6 @@ class TestEdgeTypeCoverage:
         assert {
             EdgeType.ENABLES_INTERACTION,
             EdgeType.REMOVES_INVULNERABILITY,
-            EdgeType.REQUIRES_QUEST,
             EdgeType.STEP_BUY,
             EdgeType.STEP_TURN_IN,
             EdgeType.PROTECTS,
@@ -264,13 +260,13 @@ class TestAcquisitionMethods:
         assert len(edges) > 0
 
     def test_quest_chain_acquisition(self, graph: EntityGraph) -> None:
-        """Quest chain auto-assignment has ASSIGNED_BY with quest_chain note."""
-        assigned = [e for e in graph.all_edges() if e.type == EdgeType.ASSIGNED_BY and e.note == "quest_chain"]
+        """Quest chain auto-assignment has ASSIGNED_BY with the quest_chain method."""
+        assigned = [e for e in graph.all_edges() if e.type == EdgeType.ASSIGNED_BY and e.method == "quest_chain"]
         assert len(assigned) >= 20, f"Expected 20+ quest_chain assignments, got {len(assigned)}"
 
     def test_item_read_acquisition(self, graph: EntityGraph) -> None:
         """Item-read quest assignment."""
-        assigned = [e for e in graph.all_edges() if e.type == EdgeType.ASSIGNED_BY and e.note == "item_read"]
+        assigned = [e for e in graph.all_edges() if e.type == EdgeType.ASSIGNED_BY and e.method == "item_read"]
         assert len(assigned) >= 10, f"Expected 10+ item_read assignments, got {len(assigned)}"
 
 

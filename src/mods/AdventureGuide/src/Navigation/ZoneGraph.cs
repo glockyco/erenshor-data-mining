@@ -83,6 +83,7 @@ public sealed class ZoneGraph
         }
 
         private readonly ZoneGraph _graph;
+        private readonly Func<int?, bool>? _canOpen;
         private readonly Dictionary<string, Node> _accessible = new(
             StringComparer.OrdinalIgnoreCase
         );
@@ -90,9 +91,10 @@ public sealed class ZoneGraph
 
         public string Scene { get; }
 
-        internal RouteLookup(ZoneGraph graph, string scene)
+        internal RouteLookup(ZoneGraph graph, string scene, Func<int?, bool>? canOpen = null)
         {
             _graph = graph;
+            _canOpen = canOpen;
             Scene = scene;
             var root = new Node(scene, null, "", false);
             _accessible.Add(scene, root);
@@ -110,6 +112,8 @@ public sealed class ZoneGraph
                 {
                     if ((accessibleOnly && !accessible) || visited.ContainsKey(destination))
                         continue;
+                    if (!accessible && !CanOpen(node.Scene, destination))
+                        continue;
                     var next = new Node(
                         destination,
                         node,
@@ -122,12 +126,30 @@ public sealed class ZoneGraph
             }
         }
 
+        internal bool CanOpen(int? condition) => _canOpen == null || _canOpen(condition);
+
+        private bool CanOpen(string from, string to)
+        {
+            if (_canOpen == null)
+                return true;
+            foreach (var condition in _graph.ConditionsForHop(from, to))
+                if (_canOpen(condition))
+                    return true;
+            return false;
+        }
+
         private Node? FindNode(string scene) =>
             _accessible.TryGetValue(scene, out var accessible) ? accessible
             : _full.TryGetValue(scene, out var full) ? full
             : null;
 
         public int HopCount(string scene) => FindNode(scene)?.Hops ?? int.MaxValue;
+
+        /// <summary>See <see cref="ZoneGraph.RouteCost"/>.</summary>
+        internal int Cost(string scene) =>
+            _accessible.TryGetValue(scene, out var accessible) ? accessible.Hops
+            : _full.TryGetValue(scene, out var full) ? LockedCost + full.Hops
+            : int.MaxValue;
 
         public Route? FindRoute(string scene)
         {
@@ -149,6 +171,49 @@ public sealed class ZoneGraph
 
     public RouteLookup BuildRouteLookup(string scene) => new(this, scene);
 
+    /// <summary>Routes that leave out locked ways which "canOpen" rules out.</summary>
+    internal RouteLookup BuildRouteLookup(string scene, Func<int?, bool> canOpen) =>
+        new(this, scene, canOpen);
+
+    /// <summary>Added to the cost of a route that needs something first.</summary>
+    internal const int LockedCost = 1000;
+
+    private RouteLookup? _currentRoutes;
+
+    /// <summary>
+    /// Zone crossings from one scene to another. A locked route costs more than
+    /// any open one, and no route costs int.MaxValue.
+    /// </summary>
+    internal int RouteCost(string from, string to)
+    {
+        if (!string.Equals(_currentRoutes?.Scene, from, StringComparison.OrdinalIgnoreCase))
+            _currentRoutes = new RouteLookup(this, from);
+        return _currentRoutes!.Cost(to);
+    }
+
+    internal string? SceneOf(string? zoneKey) =>
+        zoneKey != null && _zoneKeyToScene.TryGetValue(zoneKey, out var scene) ? scene : null;
+
+    /// <summary>Whether the player can leave the scene right now.</summary>
+    internal bool HasOpenExit(string scene) =>
+        _adj.TryGetValue(scene, out var edges) && edges.Exists(edge => edge.accessible);
+
+    /// <summary>The item that takes the player to the zone, or null when none does.</summary>
+    internal ItemRoute? FindItemRoute(string scene, string destinationZoneKey)
+    {
+        foreach (var route in _data.ItemRoutes)
+            if (
+                string.Equals(route.Scene, scene, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(
+                    route.DestinationZoneKey,
+                    destinationZoneKey,
+                    StringComparison.OrdinalIgnoreCase
+                )
+            )
+                return route;
+        return null;
+    }
+
     private readonly GuideData _data;
     private readonly GateConditions _gates;
 
@@ -157,6 +222,11 @@ public sealed class ZoneGraph
         string,
         List<(string destScene, string destZoneKey, bool accessible)>
     > _adj = new();
+
+    // scene -> what each single way out of it requires, closed ones included
+    private readonly Dictionary<string, List<(string destScene, int? condition)>> _ways = new(
+        StringComparer.OrdinalIgnoreCase
+    );
 
     // zone_key -> scene name
     private readonly Dictionary<string, string> _zoneKeyToScene = new(
@@ -216,7 +286,10 @@ public sealed class ZoneGraph
     /// </summary>
     public void Rebuild()
     {
+        _currentRoutes = null;
         foreach (var existing in _adj.Values)
+            existing.Clear();
+        foreach (var existing in _ways.Values)
             existing.Clear();
 
         var zoneLines = _data.ZoneLines;
@@ -226,39 +299,58 @@ public sealed class ZoneGraph
             var destination = ResolveDestination(zl);
             if (!destination.HasValue)
                 continue;
+            AddWay(zl.Scene, destination.Value.Scene, zl.Condition);
             if (!_gates.CanBecomeAvailable(zl.Condition))
                 continue;
 
-            var destScene = destination.Value.Scene;
-            var destZoneKey = destination.Value.ZoneKey;
-
-            bool accessible = IsZoneLineAccessible(zl);
-
-            if (!_adj.TryGetValue(zl.Scene, out var edges))
-            {
-                edges = new List<(string, string, bool)>();
-                _adj[zl.Scene] = edges;
-            }
-
-            // Avoid duplicate edges (multiple zone lines to same destination)
-            bool found = false;
-            for (int i = 0; i < edges.Count; i++)
-            {
-                if (
-                    string.Equals(edges[i].destScene, destScene, StringComparison.OrdinalIgnoreCase)
-                )
-                {
-                    // Keep the most permissive: if any zone line to this dest is accessible, the edge is accessible
-                    if (accessible && !edges[i].accessible)
-                        edges[i] = (destScene, destZoneKey, true);
-                    found = true;
-                    break;
-                }
-            }
-
-            if (!found)
-                edges.Add((destScene, destZoneKey, accessible));
+            AddEdge(
+                zl.Scene,
+                destination.Value.Scene,
+                destination.Value.ZoneKey,
+                IsZoneLineAccessible(zl)
+            );
         }
+        foreach (var route in _data.ItemRoutes)
+            if (_zoneKeyToScene.TryGetValue(route.DestinationZoneKey, out var destination))
+            {
+                AddWay(route.Scene, destination, route.Condition);
+                AddEdge(
+                    route.Scene,
+                    destination,
+                    route.DestinationZoneKey,
+                    _gates.IsAvailable(route.Condition)
+                );
+            }
+    }
+
+    private void AddWay(string scene, string destScene, int? condition)
+    {
+        if (!_ways.TryGetValue(scene, out var ways))
+        {
+            ways = new List<(string, int?)>();
+            _ways[scene] = ways;
+        }
+        ways.Add((destScene, condition));
+    }
+
+    private void AddEdge(string scene, string destScene, string destZoneKey, bool accessible)
+    {
+        if (!_adj.TryGetValue(scene, out var edges))
+        {
+            edges = new List<(string, string, bool)>();
+            _adj[scene] = edges;
+        }
+
+        // Several zone lines can lead to one zone. One open line opens the way.
+        for (int i = 0; i < edges.Count; i++)
+        {
+            if (!string.Equals(edges[i].destScene, destScene, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (accessible && !edges[i].accessible)
+                edges[i] = (destScene, destZoneKey, true);
+            return;
+        }
+        edges.Add((destScene, destZoneKey, accessible));
     }
 
     /// <summary>
@@ -328,7 +420,10 @@ public sealed class ZoneGraph
                 )
             )
                 continue;
-            if (!_gates.CanBecomeAvailable(entry.Condition))
+            if (
+                !_gates.CanBecomeAvailable(entry.Condition)
+                || routes?.CanOpen(entry.Condition) == false
+            )
                 continue;
             bool sameScene = string.Equals(scene, entry.Scene, StringComparison.OrdinalIgnoreCase);
             var route = routes == null && !sameScene ? FindRoute(scene, entry.Scene) : null;
@@ -349,23 +444,14 @@ public sealed class ZoneGraph
         return new PlacementRoute(approach, bestEntry);
     }
 
-    /// <summary>All physical lines for a route hop, preserving guide order.</summary>
-    internal IEnumerable<ZoneLineEntry> LinesForHop(string fromScene, string toScene)
+    /// <summary>What each way from one scene to the next requires, preserving guide order.</summary>
+    internal IEnumerable<int?> ConditionsForHop(string fromScene, string toScene)
     {
-        foreach (var line in _data.ZoneLines)
-        {
-            var destination = ResolveDestination(line);
-            if (
-                string.Equals(line.Scene, fromScene, StringComparison.OrdinalIgnoreCase)
-                && destination.HasValue
-                && string.Equals(
-                    destination.Value.Scene,
-                    toScene,
-                    StringComparison.OrdinalIgnoreCase
-                )
-            )
-                yield return line;
-        }
+        if (!_ways.TryGetValue(fromScene, out var ways))
+            yield break;
+        foreach (var (destination, condition) in ways)
+            if (string.Equals(destination, toScene, StringComparison.OrdinalIgnoreCase))
+                yield return condition;
     }
 
     private List<string>? BFS(string start, string goal, bool accessibleOnly)

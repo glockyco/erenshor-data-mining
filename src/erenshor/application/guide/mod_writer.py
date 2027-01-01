@@ -15,8 +15,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 from erenshor.domain.value_objects.item_public_view import PublicCondition, PublicSource, PublicUse
 
-from .compiler import CompiledData, Condition, edge_type_byte, node_type_byte
-from .schema import AtomKind, Edge, EdgeType, GateAtom, Node, NodeType, SubjectKind
+from .compiler import CompiledData, Condition, combine_gates, edge_type_byte, node_type_byte
+from .schema import SOURCED_ITEM_ATOMS, AtomKind, Edge, EdgeType, GateAtom, Node, NodeType, SubjectKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -28,6 +28,8 @@ _COMBAT_ACTIONS = frozenset({"kill"})
 _BACKGROUND_SOURCE_TYPES = frozenset({"world_drop", "common_world_item", "fishing_bonus", "treasure_chest"})
 # Sources whose character is only reached, never fought; see _interaction_level.
 _INTERACTION_SOURCE_TYPES = frozenset({"vendor", "dialog_give"})
+# What a reward names when the quest alone opens nothing.
+_NAMED_NEEDS = SOURCED_ITEM_ATOMS | {AtomKind.QUEST_DONE, AtomKind.ENCOUNTER_WON}
 # Buying an item, being handed it or picking it up beats a random drop unless
 # it takes more than this many levels more than the easiest other source.
 _GUARANTEED_SOURCE_TYPES = frozenset({"vendor", "dialog_give", "pickup"})
@@ -65,23 +67,39 @@ def build_mod_guide(
     zone_lines = _ordered_zone_lines(nodes)
     line_index = {line.key: index for index, line in enumerate(zone_lines)}
     result: dict[str, Any] = {
-        "_version": 11,
+        "_version": 14,
         "_zone_lookup": _zone_lookup(nodes),
         "_conditions": [_condition_payload(graph, condition) for condition in compiled.conditions],
         "_gate_items": _gate_items(graph, nodes, compiled, compiled_nodes, reward_by_item),
         "_activations": {key: asdict(value) for key, value in sorted(compiled.activations.items())},
         "_character_spawns": _character_spawns(graph, nodes, compiled, line_index),
-        # Respawn timers can be limited to spawn points that can spawn a boss or an elite.
+        # Respawn timers can be limited to spawn points that can spawn a boss or an elite,
+        # and the player opens a chest where others are fought.
         "_encounter_tiers": {
             node.key: node.encounter_tier
             for node in sorted(nodes.values(), key=lambda node: node.key)
-            if node.type == NodeType.CHARACTER and node.encounter_tier in ("boss", "elite")
+            if node.type == NodeType.CHARACTER and node.encounter_tier in ("boss", "elite", "chest")
         },
+        # The game's standings replace these as soon as a character is loaded.
+        "_standings": compiled.standings,
         "_furniture_sets": {
             key: {"display_name": nodes[key].display_name}
             for key in sorted({node.furniture_item_key for node in nodes.values() if node.furniture_item_key})
         },
         "_zone_lines": [_zone_line(line, compiled) for line in zone_lines],
+        "_item_routes": [
+            {
+                "stable_key": route.key,
+                "scene": nodes[route.zone_key].scene,
+                "destination_zone_key": route.destination_zone_key,
+                "destination_display": nodes[route.destination_zone_key].display_name,
+                "item": route.item_key,
+                "item_name": nodes[route.item_key].display_name,
+                "condition": compiled.condition_by_subject[(SubjectKind.ITEM_ROUTE, route.key, None)],
+            }
+            for route in graph.item_routes
+        ],
+        "_planning_table": _planning_table(nodes),
         "_chain_groups": _chain_groups(quests, graph, nodes, db_names),
         "_excluded_quests": _excluded_quests(excluded_quest_db_names, db_names),
         "quests": [
@@ -272,6 +290,9 @@ def _character_spawns(
                 "is_directly_placed": bool(spawn.is_directly_placed),
             }
             _put_if(value, "source_script", spawn.source_script)
+            _put_if(value, "appears", spawn.appears)
+            if edge.chance is not None and edge.chance < 100 and spawn.source_script is None:
+                value["spawn_chance"] = round(edge.chance, 4)
             if refs := compiled.placement_activations.get(spawn.key):
                 value["activations"] = [asdict(ref) for ref in refs]
             _put_if(
@@ -329,6 +350,20 @@ def _zone_line(line: Node, compiled: CompiledData) -> dict[str, Any]:
     return value
 
 
+def _planning_table(nodes: dict[str, Node]) -> dict[str, Any] | None:
+    """Where the player furnishes rooms and places runes, which no item source has to name."""
+    tables = [node for node in nodes.values() if node.key.startswith("planningtable:")]
+    if not tables:
+        return None
+    (table,) = tables
+    return {
+        "stable_key": table.key,
+        "display_name": table.display_name,
+        "scene": table.scene,
+        **{axis: _required_coordinate(table, axis, getattr(table, axis)) for axis in ("x", "y", "z")},
+    }
+
+
 def _condition_payload(graph: EntityGraph, condition: Condition) -> list[list[dict[str, str | int]]]:
     """A condition as groups of atoms. A quest atom names the quest's DB name,
     which the game's quest state uses, and every other atom a stable key."""
@@ -381,13 +416,7 @@ def _gate_items(
             for condition in compiled.conditions
             for group in condition
             for atom in group
-            if atom.kind
-            in (
-                AtomKind.ITEM_HELD,
-                AtomKind.KEY_HELD,
-                AtomKind.ROOM_FURNISHED,
-                AtomKind.PLANNING_SLOT_ITEM,
-            )
+            if atom.kind in SOURCED_ITEM_ATOMS
         }
     )
     keys = sorted(
@@ -403,7 +432,7 @@ def _gate_items(
                     for atom in place.conditions
                 ),
             )
-            if atom.predicate in {"item_held", "key_held", "room_furnished"} and atom.reference_stable_key is not None
+            if atom.predicate in SOURCED_ITEM_ATOMS and atom.reference_stable_key is not None
         }
         | {
             offering.item_stable_key
@@ -424,7 +453,8 @@ def _gate_items(
                 if atom.kind == AtomKind.KEY_HELD and zone is not None:
                     door_zones[atom.ref].add(zone)
     result: dict[str, dict[str, Any]] = {}
-    for key in keys:
+    not_held = _not_held_items(compiled)
+    for key in sorted({*keys, *not_held}):
         item = nodes.get(key)
         if item is None or item.type != NodeType.ITEM or not item.game_id:
             raise ValueError(
@@ -433,6 +463,10 @@ def _gate_items(
         value: dict[str, Any] = {"name": item.display_name, "game_id": item.game_id}
         if door_zones.get(key):
             value["door_zones"] = sorted(door_zones[key])
+        if key not in keys:
+            # Nobody has to find an item that closes a start, so its name is enough.
+            result[key] = value
+            continue
         sources = _item_sources_with_rewards(
             compiled, _compiled_id(compiled, key), compiled_nodes, reward_by_item, "", graph=graph, nodes=nodes
         )
@@ -440,6 +474,17 @@ def _gate_items(
             value["sources"] = sources
         result[key] = value
     return result
+
+
+def _not_held_items(compiled: CompiledData) -> set[str]:
+    """Items that close a quest start while the player carries them."""
+    return {
+        atom.ref
+        for condition in compiled.conditions
+        for group in condition
+        for atom in group
+        if atom.kind == AtomKind.ITEM_NOT_HELD
+    }
 
 
 def _chain_groups(
@@ -500,22 +545,23 @@ def _quest_entry(
         zone = _infer_zone(graph, quest, nodes)
     _put_if(result, "zone_context", zone)
 
-    acquisition = _acquisition(graph, quest, nodes)
+    acquisition = _acquisition(graph, quest, nodes, compiled)
     required_items = _required_items(graph, quest, nodes, compiled, compiled_nodes, reward_by_item=reward_by_item)
     prerequisites = _prerequisites(graph, quest, nodes)
-    prerequisites.extend(_implicit_item_prerequisites(quest, required_items, nodes))
-    prerequisites.extend(
-        _implicit_acquisition_item_prerequisites(
-            graph, quest, nodes, compiled, compiled_nodes, reward_by_item=reward_by_item
-        )
+    completion = _completion(graph, quest, nodes, required_items, compiled)
+    steps = _steps(
+        graph,
+        quest,
+        nodes,
+        required_items,
+        completion,
+        compiled=compiled,
+        compiled_nodes=compiled_nodes,
+        reward_by_item=reward_by_item,
     )
-    prerequisites.extend(_implicit_character_prerequisites(graph, quest, nodes))
-    prerequisites = _dedupe_prerequisites(prerequisites)
-    completion = _completion(graph, quest, nodes, required_items)
-    steps = _steps(graph, quest, nodes, required_items, completion, compiled=compiled, compiled_nodes=compiled_nodes)
     rewards = _rewards(quest, graph, nodes)
     chain = _chain(graph, quest, nodes, incoming_chain, db_names)
-    flags = _flags(quest)
+    flags = _flags(quest, nodes, compiled)
     for key, value in (
         ("acquisition", acquisition),
         ("prerequisites", prerequisites),
@@ -528,29 +574,27 @@ def _quest_entry(
     ):
         if value or key in {"rewards", "flags"}:
             result[key] = value
+    if quest.cannot_complete:
+        result["cannot_complete"] = True
     if quest.level is not None:
         result["level_estimate"] = {"recommended": quest.level}
     return result
 
 
-def _acquisition(graph: EntityGraph, quest: Node, nodes: dict[str, Node]) -> list[dict[str, Any]]:
+def _acquisition(
+    graph: EntityGraph, quest: Node, nodes: dict[str, Node], compiled: CompiledData
+) -> list[dict[str, Any]]:
     result: list[tuple[int, str, dict[str, Any]]] = []
     for edge in graph.out_edges(quest.key, EdgeType.ASSIGNED_BY):
         target = nodes.get(edge.target)
         if target is None:
             continue
-        method = (
-            edge.note
-            if edge.note in {"dialog", "item_read", "zone_entry", "quest_chain", "partial_turnin", "scripted"}
-            else None
-        )
-        if method is None:
-            method = {
-                NodeType.CHARACTER: "dialog",
-                NodeType.ITEM: "item_read",
-                NodeType.ZONE: "zone_entry",
-                NodeType.QUEST: "quest_chain",
-            }.get(target.type, "scripted")
+        method = edge.method or {
+            NodeType.CHARACTER: "dialog",
+            NodeType.ITEM: "item_read",
+            NodeType.ZONE: "zone_entry",
+            NodeType.QUEST: "quest_chain",
+        }.get(target.type, "scripted")
         value: dict[str, Any] = {
             "method": method,
             "source_name": target.display_name,
@@ -559,129 +603,26 @@ def _acquisition(graph: EntityGraph, quest: Node, nodes: dict[str, Node]) -> lis
         }
         _put_if(value, "zone_name", target.zone)
         _put_if(value, "keyword", edge.keyword)
-        _put_if(value, "note", edge.note if edge.note and edge.note != method else None)
+        _put_if(value, "note", edge.note)
+        if edge.route_key is not None:
+            value["condition"] = compiled.condition_by_subject[(SubjectKind.QUEST_ROUTE, edge.route_key, None)]
         result.append((edge.ordinal if edge.ordinal is not None else 2**31, target.key, value))
     result.sort(key=lambda item: (item[0], item[1]))
     return [value for _, _, value in result]
 
 
 def _prerequisites(graph: EntityGraph, quest: Node, nodes: dict[str, Node]) -> list[dict[str, Any]]:
+    """The quests that come first. Those with an ``alternative`` are needed only if no other alternative is done."""
     result = []
     for edge in graph.out_edges(quest.key, EdgeType.REQUIRES_QUEST):
         target = nodes.get(edge.target)
         if target is None or not target.db_name:
             continue
-        result.append({"type": "quest", "quest_key": target.key, "quest_name": target.display_name})
-    result.sort(key=lambda item: (item["quest_key"], item["quest_name"]))
-    return result
-
-
-def _implicit_item_prerequisites(
-    quest: Node, required_items: list[dict[str, Any]], nodes: dict[str, Node]
-) -> list[dict[str, Any]]:
-    result: list[dict[str, Any]] = []
-    for required in required_items:
-        result.extend(_item_reward_prerequisites(quest, required["item_name"], required.get("sources", []), nodes))
-    return result
-
-
-def _implicit_acquisition_item_prerequisites(
-    graph: EntityGraph,
-    quest: Node,
-    nodes: dict[str, Node],
-    compiled: CompiledData,
-    compiled_nodes: dict[int, Any],
-    *,
-    reward_by_item: dict[int, list[Any]],
-) -> list[dict[str, Any]]:
-    result: list[dict[str, Any]] = []
-    acquisition_edges = sorted(
-        graph.out_edges(quest.key, EdgeType.ASSIGNED_BY),
-        key=lambda edge: (
-            edge.ordinal if edge.ordinal is not None else 2**31,
-            edge.target,
-            edge.group or "",
-            edge.keyword or "",
-            edge.note or "",
-        ),
-    )
-    for edge in acquisition_edges:
-        item = nodes.get(edge.target)
-        if item is None or item.type != NodeType.ITEM:
-            continue
-        item_id = _compiled_id(compiled, item.key)
-        if item_id not in compiled_nodes:
-            raise ValueError(f"dangling compiled node id for key: {item.key!r}")
-        sources = _item_sources_with_rewards(
-            compiled, item_id, compiled_nodes, reward_by_item, quest.key, graph=graph, nodes=nodes
-        )
-        result.extend(_item_reward_prerequisites(quest, item.display_name, sources, nodes))
-    return result
-
-
-def _item_reward_prerequisites(
-    quest: Node, item_name: str, sources: list[dict[str, Any]], nodes: dict[str, Node]
-) -> list[dict[str, Any]]:
-    reward_sources = [source for source in sources if source.get("type") == "quest_reward"]
-    if not reward_sources or len(reward_sources) != len(sources):
-        return []
-    result: list[dict[str, Any]] = []
-    for source in reward_sources:
-        key = source.get("quest_key")
-        rewarding = nodes.get(key) if isinstance(key, str) else None
-        if rewarding is None or rewarding.key == quest.key or not rewarding.db_name:
-            continue
-        result.append(
-            {
-                "type": "quest",
-                "quest_key": rewarding.key,
-                "quest_name": rewarding.display_name,
-                "item": item_name,
-            }
-        )
-    return result
-
-
-def _dedupe_prerequisites(prerequisites: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    deduped: dict[str, dict[str, Any]] = {}
-    for prerequisite in prerequisites:
-        key = prerequisite["quest_key"]
-        current = deduped.get(key)
-        if current is None:
-            deduped[key] = prerequisite
-        elif "item" not in current and "item" in prerequisite:
-            current["item"] = prerequisite["item"]
-    return [deduped[key] for key in sorted(deduped)]
-
-
-def _implicit_character_prerequisites(graph: EntityGraph, quest: Node, nodes: dict[str, Node]) -> list[dict[str, Any]]:
-    """Quests that make a giver or turn-in character appear, from the easiest group of each gate."""
-    result: list[dict[str, Any]] = []
-    targets: list[Node] = []
-    for edge_type in (EdgeType.ASSIGNED_BY, EdgeType.COMPLETED_BY):
-        for edge in graph.out_edges(quest.key, edge_type):
-            target = nodes.get(edge.target)
-            if target is not None and target.type == NodeType.CHARACTER:
-                targets.append(target)
-    for character in targets:
-        for gate in graph.gates_for(SubjectKind.CHARACTER, character.key):
-            quest_groups = [
-                sorted(atom.ref for atom in group if atom.kind == AtomKind.QUEST_DONE) for group in gate.groups
-            ]
-            if not quest_groups or not all(quest_groups):
-                continue
-            for quest_key in min(quest_groups, key=lambda keys: (len(keys), keys)):
-                prerequisite = nodes.get(quest_key)
-                if prerequisite is None or prerequisite.key == quest.key or not prerequisite.db_name:
-                    continue
-                result.append(
-                    {
-                        "type": "quest",
-                        "quest_key": prerequisite.key,
-                        "quest_name": prerequisite.display_name,
-                        "note": f"{character.display_name} spawns after quest completion",
-                    }
-                )
+        value: dict[str, Any] = {"type": "quest", "quest_key": target.key, "quest_name": target.display_name}
+        _put_if(value, "item", edge.note)
+        _put_if(value, "alternative", int(edge.group) if edge.group is not None else None)
+        result.append(value)
+    result.sort(key=lambda item: (item.get("alternative", 0), item["quest_key"]))
     return result
 
 
@@ -858,12 +799,13 @@ def _item_sources_with_rewards(
 
 
 def _sort_sources(sources: list[dict[str, Any]]) -> None:
-    """Order sources by level, guaranteed ones first when within reach.
+    """Order sources by how soon the player likely has the item, random pools and chests last.
 
     The first source is where navigation goes when no source is in the
     player's zone. A vendor, giver or pickup comes before random drops
     unless it takes more than _GUARANTEED_LEVEL_MARGIN levels more than the
-    easiest other source. Random pools and chests always come last.
+    easiest other source. Among the others within that margin, a source with
+    at least about twice the chance comes first.
     """
     other_levels = [
         source["level"]
@@ -874,22 +816,22 @@ def _sort_sources(sources: list[dict[str, Any]]) -> None:
     ]
     reach = min(other_levels) + _GUARANTEED_LEVEL_MARGIN if other_levels else None
 
-    def key(source: dict[str, Any]) -> tuple[bool, bool, bool, int, str, str, str, float, float, float, str, str]:
+    def key(source: dict[str, Any]) -> tuple[bool, bool, bool, bool, int, int, str, str, str, float, str, str]:
         level = source.get("level")
-        preferred = (
-            source.get("type") in _GUARANTEED_SOURCE_TYPES and level is not None and (reach is None or level <= reach)
-        )
+        near = level is not None and (reach is None or level <= reach)
+        chance = _best_chance(source)
         return (
             source.get("type") in _BACKGROUND_SOURCE_TYPES,
-            not preferred,
+            not (near and source.get("type") in _GUARANTEED_SOURCE_TYPES),
             level is None,
+            not near,
+            # Halving the chance is one step.
+            -math.floor(math.log2(chance)) if near else 0,
             level or 0,
             source.get("type", ""),
             source.get("name", ""),
             source.get("source_key", ""),
-            source.get("chance", -1),
-            source.get("day_chance", -1),
-            source.get("night_chance", -1),
+            -chance,
             source.get("time_restriction", ""),
             source.get("keyword", ""),
         )
@@ -897,8 +839,18 @@ def _sort_sources(sources: list[dict[str, Any]]) -> None:
     sources.sort(key=key)
 
 
+def _best_chance(source: dict[str, Any]) -> float:
+    """The chance of a source in percent at the better time of day, or 100 for a source without one."""
+    chances = [source[field] for field in ("chance", "day_chance", "night_chance") if source.get(field)]
+    return max(chances) if chances else 100.0
+
+
 def _completion(
-    graph: EntityGraph, quest: Node, nodes: dict[str, Node], required_items: list[dict[str, Any]]
+    graph: EntityGraph,
+    quest: Node,
+    nodes: dict[str, Node],
+    required_items: list[dict[str, Any]],
+    compiled: CompiledData,
 ) -> list[dict[str, Any]]:
     result: list[tuple[str, dict[str, Any]]] = []
     step_kill = {edge.target for edge in graph.out_edges(quest.key, EdgeType.STEP_KILL)}
@@ -908,8 +860,8 @@ def _completion(
         target = nodes.get(edge.target)
         if target is None:
             continue
-        if edge.note in {"item_turnin", "talk", "zone", "read", "shout", "death", "scripted", "chain"}:
-            method = edge.note
+        if edge.method is not None:
+            method = edge.method
         elif target.key in step_kill:
             method = "death"
         elif target.key in step_shout:
@@ -935,6 +887,8 @@ def _completion(
         _put_if(value, "keyword", source_edge.keyword if source_edge else edge.keyword)
         _put_if(value, "note", edge.note)
         _put_if(value, "or_group", edge.group)
+        if edge.route_key is not None:
+            value["condition"] = compiled.condition_by_subject[(SubjectKind.QUEST_ROUTE, edge.route_key, None)]
         result.append((target.key, value))
     result.sort(key=lambda item: (graph.is_furnishing_character(item[0]), item[0]))
     return [value for _, value in result]
@@ -949,11 +903,24 @@ def _steps(
     *,
     compiled: CompiledData,
     compiled_nodes: dict[int, Any],
+    reward_by_item: dict[int, list[Any]],
 ) -> list[dict[str, Any]]:
     entries: list[tuple[int, int, dict[str, Any]]] = []
     sequence = 0
     required_by_key = {item["item_stable_key"]: item for item in required_items}
     source_cache: dict[str, list[dict[str, Any]]] = {}
+
+    def sources_of(item_key: str) -> list[dict[str, Any]]:
+        if item_key in required_by_key:
+            return cast("list[dict[str, Any]]", required_by_key[item_key].get("sources", []))
+        if item_key not in source_cache:
+            item_id = _compiled_id(compiled, item_key)
+            if item_id not in compiled_nodes:
+                raise ValueError(f"dangling compiled node id for key: {item_key!r}")
+            source_cache[item_key] = _item_sources_with_rewards(
+                compiled, item_id, compiled_nodes, reward_by_item, quest.key, graph=graph, nodes=nodes
+            )
+        return source_cache[item_key]
 
     def level_for(target: Node, action: str) -> dict[str, Any] | None:
         if target.type in {NodeType.CHARACTER, NodeType.ZONE}:
@@ -972,29 +939,47 @@ def _steps(
             }
         if target.type != NodeType.ITEM or action not in {"collect", "read"}:
             return None
-        item = required_by_key.get(target.key)
-        sources = item.get("sources", []) if item is not None else source_cache.get(target.key)
-        if sources is None:
-            item_id = _compiled_id(compiled, target.key)
-            if item_id not in compiled_nodes:
-                raise ValueError(f"dangling compiled node id for key: {target.key!r}")
-            sources = _item_sources_with_rewards(
-                compiled, item_id, compiled_nodes, {}, quest.key, graph=graph, nodes=nodes
-            )
-            source_cache[target.key] = sources
-        return _item_level_estimate(sources)
+        return _item_level_estimate(sources_of(target.key))
 
+    def detail(step: dict[str, Any], target: Node) -> None:
+        """Add what the player needs besides the description: sources of a note, and how to meet a character."""
+        action = step["action"]
+        if target.type == NodeType.ITEM:
+            sources = sources_of(target.key)
+            if action == "read" and sources:
+                step["sources"] = sources
+            _put_if(step, "hint", _shared_arrival(sources, nodes))
+        elif target.type == NodeType.CHARACTER:
+            _put_if(step, "hint", graph.preparation(target.key) if action == "kill" else target.arrival)
+        _put_if(step, "level_estimate", level_for(target, action))
+
+    handed_first: Node | None = None
     for edge in graph.out_edges(quest.key, EdgeType.ASSIGNED_BY):
         target = nodes.get(edge.target)
         if target is None or target.type not in {NodeType.CHARACTER, NodeType.ITEM}:
             continue
+        if edge.method == "partial_turnin":
+            # Talking starts nothing here. Handing over the first item does.
+            handed_first = target
+            continue
         action = "talk" if target.type == NodeType.CHARACTER else "read"
         step = _step_value(action, target, edge.keyword, edge.group, edge.quantity)
-        _put_if(step, "level_estimate", level_for(target, action))
+        if edge.method == "dialog" and edge.keyword is None and target.greeting_classes:
+            step["classes"] = list(target.greeting_classes)
+        detail(step, target)
         entries.append((edge.ordinal if edge.ordinal is not None else -1000000, sequence, step))
         sequence += 1
     acquisition_step_count = sequence
+    read_items = {
+        edge.target
+        for edge_type in (EdgeType.STEP_READ, EdgeType.COMPLETED_BY)
+        for edge in graph.out_edges(quest.key, edge_type)
+    }
+    made = _made_items(graph, quest, compiled)
     for item in required_items:
+        if "use_keys" not in item and item["item_stable_key"] in read_items:
+            # Its read step has the sources, and nothing else needs the item.
+            continue
         step = {
             "action": "collect",
             "description": f"Collect {item['quantity']}x {item['item_name']}."
@@ -1008,10 +993,16 @@ def _steps(
         _put_if(step, "or_group", item.get("or_group"))
         _put_if(step, "requirement_variant", item.get("variant_key"))
         _put_if(step, "output_quality", item.get("output_quality"))
-        _put_if(step, "level_estimate", level_for(nodes[item["item_stable_key"]], "collect"))
+        if (product := nodes.get(made.get(item.get("variant_key"), ""))) is not None:
+            step["makes"] = {"item_stable_key": product.key, "item_name": product.display_name}
+        if handed_first is not None:
+            step["hint"] = f"Hand any one of the items to {handed_first.display_name} to start the quest."
+            handed_first = None
+        detail(step, nodes[item["item_stable_key"]])
         entries.append((-500000, sequence, step))
         sequence += 1
     step_types = {
+        EdgeType.STEP_COMPLETE_QUEST: "complete_quest",
         EdgeType.STEP_TALK: "talk",
         EdgeType.STEP_TURN_IN: "turn_in",
         EdgeType.STEP_BUY: "buy",
@@ -1019,16 +1010,24 @@ def _steps(
         EdgeType.STEP_TRAVEL: "travel",
         EdgeType.STEP_SHOUT: "shout",
         EdgeType.STEP_READ: "read",
+        EdgeType.STEP_EVENT: "event",
     }
     for edge_type, action in step_types.items():
-        for edge in graph.out_edges(quest.key, edge_type):
+        edges = graph.out_edges(quest.key, edge_type)
+        if edge_type == EdgeType.STEP_TRAVEL:
+            # The mod leads to the first of several places, so the easiest one comes first.
+            edges = sorted(edges, key=lambda edge: (nodes[edge.target].level or math.inf, edge.target))
+        for edge in edges:
             target = nodes.get(edge.target)
             if target is None:
                 continue
             if any(entry[2].get("target_key") == target.key and entry[2].get("action") == action for entry in entries):
                 continue
             step = _step_value(action, target, edge.keyword, edge.group, edge.quantity)
-            _put_if(step, "level_estimate", level_for(target, action))
+            if action == "event":
+                step["description"] = f"{edge.note}."
+                _put_if(step, "hint", quest.event_hint)
+            detail(step, target)
             entries.append((edge.ordinal if edge.ordinal is not None else 0, sequence, step))
             sequence += 1
     for item in completion:
@@ -1052,9 +1051,13 @@ def _steps(
             )
         ):
             step = _step_value(completion_action, target, item.get("keyword"), item.get("or_group"))
-            _put_if(step, "level_estimate", level_for(target, completion_action))
+            detail(step, target)
             entries.append((1000000, sequence, step))
             sequence += 1
+    if quest.gives_back:
+        for _, _, step in entries:
+            if step["action"] == "turn_in":
+                step["gives_back"] = True
     entries.sort(key=lambda entry: (entry[0], entry[1]))
     result: list[dict[str, Any]] = []
     step_note = quest.step_note
@@ -1066,6 +1069,27 @@ def _steps(
         ordered_step = {"order": step_payload.pop("order"), **step_payload}
         result.append(ordered_step)
     return result
+
+
+def _shared_arrival(sources: list[dict[str, Any]], nodes: dict[str, Node]) -> str | None:
+    """How the creature that drops an item appears, if the player gets the item in no other way."""
+    texts = {
+        node.arrival if source.get("type") == "drop" and (node := nodes.get(source.get("source_key", ""))) else None
+        for source in sources
+        if source.get("type") not in _BACKGROUND_SOURCE_TYPES
+    }
+    return texts.pop() if len(texts) == 1 else None
+
+
+def _made_items(graph: EntityGraph, quest: Node, compiled: CompiledData) -> dict[str | None, str]:
+    """The reward of each set of required items, if the sets pay differently."""
+    made = {
+        fact.variant_key: fact.item_stable_key
+        for edge in graph.out_edges(quest.key, EdgeType.REWARDS_ITEM)
+        if edge.provenance_key is not None
+        and isinstance(fact := compiled.source_facts[edge.provenance_key], PublicSource)
+    }
+    return made if len(set(made.values())) > 1 else {}
 
 
 def _item_level_estimate(sources: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -1147,11 +1171,11 @@ def _rewards(quest: Node, graph: EntityGraph, nodes: dict[str, Node]) -> dict[st
         value["item_stable_key"] = reward_item.key
     elif rewards:
         value["items"] = [{"item_stable_key": key, "item_name": nodes[key].display_name} for key in rewards]
-    # What completing the quest opens: the groups of the gates that need it.
+    # What completing the quest opens: the gates that need it.
     done = GateAtom(AtomKind.QUEST_DONE, quest.key)
-    opened = [(gate, group) for gate in graph.all_gates() for group in gate.groups if done in group]
+    opened = [gate for gate in graph.all_gates() if any(done in group for group in gate.groups)]
     vendor_unlocks: dict[tuple[str, str], dict[str, str]] = {}
-    for gate, _ in opened:
+    for gate in opened:
         if gate.subject_kind != SubjectKind.VENDOR_ITEM or gate.item_key is None:
             continue
         item = nodes.get(gate.item_key)
@@ -1169,44 +1193,41 @@ def _rewards(quest: Node, graph: EntityGraph, nodes: dict[str, Node]) -> dict[st
         value["next_quest_name"] = chains[0].display_name
         value["next_quest_stable_key"] = chains[0].key
     also = sorted(
-        (
-            nodes[e.target].db_name
-            for e in graph.out_edges(quest.key, EdgeType.ALSO_COMPLETES)
-            if e.target in nodes and nodes[e.target].db_name
-        ),
-        key=str,
+        {nodes[e.target].display_name for e in graph.out_edges(quest.key, EdgeType.ALSO_COMPLETES) if e.target in nodes}
     )
     if also:
         value["also_completes"] = also
-    unlocked_lines = []
-    unlocked_chars = []
-    for gate, group in opened:
-        target = nodes.get(gate.subject_key)
-        if target is None:
+    unlocked: dict[SubjectKind, dict[str, dict[str, Any]]] = {SubjectKind.ZONE_LINE: {}, SubjectKind.CHARACTER: {}}
+    for kind, key in sorted({(gate.subject_kind, gate.subject_key) for gate in opened}):
+        target = nodes.get(key)
+        if kind not in unlocked or target is None:
             continue
-        if gate.subject_kind == SubjectKind.ZONE_LINE:
+        others = _other_needs(done, combine_gates(graph.gates_for(kind, key)), graph, nodes)
+        if others is None:
+            continue
+        if kind == SubjectKind.ZONE_LINE:
             entry: dict[str, Any] = {
                 "from_zone": target.zone or "",
                 "to_zone": target.destination_display or target.destination_zone_key or "",
             }
-            others = sorted(
-                {graph.quest_db_name(atom.ref) for atom in group if atom.kind == AtomKind.QUEST_DONE and atom != done}
-            )
-            if others:
-                entry["co_requirements"] = others
-            unlocked_lines.append(entry)
-        elif gate.subject_kind == SubjectKind.CHARACTER:
+        else:
             entry = {"name": target.display_name}
             _put_if(entry, "zone", target.zone)
-            unlocked_chars.append(entry)
-    if unlocked_lines:
-        unlocked_lines.sort(
-            key=lambda item: (item["from_zone"], item["to_zone"], tuple(item.get("co_requirements", [])))
+        if others:
+            entry["co_requirements"] = others
+        # Several lines and copies look the same to the player, who takes the one with the fewest needs.
+        identity = json.dumps({name: text for name, text in entry.items() if name != "co_requirements"}, sort_keys=True)
+        known = unlocked[kind].get(identity)
+        if known is None or len(others) < len(known.get("co_requirements", [])):
+            unlocked[kind][identity] = entry
+    if lines := unlocked[SubjectKind.ZONE_LINE]:
+        value["unlocked_zone_lines"] = sorted(
+            lines.values(), key=lambda item: (item["from_zone"], item["to_zone"], item.get("co_requirements", []))
         )
-        value["unlocked_zone_lines"] = unlocked_lines
-    if unlocked_chars:
-        unlocked_chars.sort(key=lambda item: (item["name"], item.get("zone", "")))
-        value["unlocked_characters"] = unlocked_chars
+    if characters := unlocked[SubjectKind.CHARACTER]:
+        value["unlocked_characters"] = sorted(
+            characters.values(), key=lambda item: (item["name"], item.get("zone", ""), item.get("co_requirements", []))
+        )
     faction: list[dict[str, Any]] = []
     for edge in graph.out_edges(quest.key, EdgeType.AFFECTS_FACTION):
         target = nodes.get(edge.target)
@@ -1218,6 +1239,33 @@ def _rewards(quest: Node, graph: EntityGraph, nodes: dict[str, Node]) -> dict[st
         faction.sort(key=lambda item: item["faction_stable_key"])
         value["faction_effects"] = faction
     return value
+
+
+def _other_needs(
+    done: GateAtom, condition: Condition | None, graph: EntityGraph, nodes: dict[str, Node]
+) -> list[str] | None:
+    """What else a subject needs besides a finished quest, or None if the quest never opens it.
+
+    A portal of the planning table needs its rune, which has nothing to do with the quest that brings the table.
+    """
+    ways = [
+        group
+        for group in condition or ()
+        if done in group and not any(atom.kind == AtomKind.PLANNING_SLOT_ITEM for atom in group)
+    ]
+    if not ways:
+        return None
+    needs = [
+        sorted(
+            {
+                nodes[atom.ref].display_name if atom.ref in nodes else graph.quest_db_name(atom.ref)
+                for atom in group
+                if atom != done and atom.kind in _NAMED_NEEDS
+            }
+        )
+        for group in ways
+    ]
+    return min(needs, key=lambda names: (len(names), names))
 
 
 def _chain(
@@ -1243,9 +1291,21 @@ def _chain(
     return result
 
 
-def _flags(quest: Node) -> dict[str, Any]:
+def _is_repeatable(reward: PublicSource, nodes: dict[str, Node]) -> bool:
+    quest = nodes.get(reward.source_stable_key or "")
+    return quest is not None and quest.repeatable
+
+
+def _flags(quest: Node, nodes: dict[str, Node], compiled: CompiledData) -> dict[str, Any]:
+    # An item that only quests hand out once can be handed in only once.
+    needs_single_item = any(
+        facts and all(fact.kind == "quest_reward" and not _is_repeatable(fact, nodes) for fact in facts)
+        for quest_key, item in compiled.quest_uses
+        if quest_key == quest.key
+        for facts in (compiled.acquisitions_by_item.get(item, []),)
+    )
     value = {
-        "repeatable": bool(quest.repeatable),
+        "repeatable": quest.repeatable and not needs_single_item,
         "disabled": bool(quest.disabled),
         "kill_turn_in_holder": bool(quest.kill_turn_in_holder),
         "destroy_turn_in_holder": bool(quest.destroy_turn_in_holder),
@@ -1266,6 +1326,8 @@ def _quest_type(graph: EntityGraph, quest: Node, nodes: dict[str, Node]) -> str 
         (EdgeType.STEP_TRAVEL, "zone_trigger"),
         (EdgeType.STEP_SHOUT, "shout"),
         (EdgeType.STEP_READ, "item_read"),
+        (EdgeType.STEP_COMPLETE_QUEST, "chain"),
+        (EdgeType.STEP_EVENT, "scripted"),
     ):
         if graph.out_edges(quest.key, edge_type):
             methods.append(method)
@@ -1379,7 +1441,6 @@ def _canonical_item_sources(
         "fishing_bonus": "fishing_bonus",
         "starting_class": "starting_class",
         "ui_grant": "ui_grant",
-        "auction_house": "auction_house",
     }
     names = {
         "common_world_item": "Any enemy with common drops",
@@ -1387,7 +1448,6 @@ def _canonical_item_sources(
         "fishing_bonus": "Any fishing catch",
         "starting_class": "Starting equipment",
         "ui_grant": "Native interface",
-        "auction_house": "Auction House",
     }
     for fact in sorted(compiled.acquisitions_by_item.get(item_key, ()), key=lambda fact: fact.source_key):
         if fact.kind not in types:
@@ -1434,16 +1494,35 @@ def _canonical_item_sources(
             _put_if(value, "level", minimum)
         if fact.kind == "quest_reward":
             value["quest_key"] = fact.source_stable_key
+            if fact.source_stable_key in compiled.choice_quests:
+                _put_if(value, "variant_key", fact.variant_key)
         if fact.kind == "crafting" and fact.mechanic != "remove_blessing":
             value["recipe_key"] = f"recipe:{fact.source_stable_key}"
+            if compiled.fuel:
+                value["fuel"] = [
+                    {"item_stable_key": node.key, "item_name": node.display_name} for node in compiled.fuel
+                ]
         if source is not None:
-            level = _interaction_level(source) if value["type"] in _INTERACTION_SOURCE_TYPES else source.level
+            if fact.kind == "quest_reward":
+                # The player hands something in here, so the quest decides and not the character's own level.
+                level = nodes[fact.source_stable_key].level if fact.source_stable_key in nodes else None
+            else:
+                level = _interaction_level(source) if value["type"] in _INTERACTION_SOURCE_TYPES else source.level
             _put_if(value, "level", level if level is not None and level > 0 else None)
+            brackets = [place.player_level_min for place in compiled.source_places.get(fact.place_set_key or "", ())]
+            if fact.kind == "character_drop" and (lowest := min((level or 0 for level in brackets), default=0)) > 1:
+                # A treasure chest of level 1 lies there only for players from the map's level on.
+                value["level"] = max(int(lowest), value.get("level", 0))
+            if fact.kind == "character_drop":
+                _put_if(value, "faction", source.temper_faction)
+                if source.standing_loss:
+                    value["standing_loss"] = list(source.standing_loss)
         if metadata is not None:
             _put_if(value, "keyword", metadata.keyword)
             _put_if(value, "instruction", metadata.note)
         if fact.kind == "vendor":
             value["instruction"] = f"Buy {nodes[item_key].display_name}."
+            _put_if(value, "price", nodes[item_key].value)
         if fact.kind in {"item_drop", "spell_created", "item_conversion"}:
             value["instruction"] = f"Use {name}."
         if fact.kind == "crafting" and fact.mechanic == "remove_blessing":
@@ -1523,7 +1602,7 @@ def _normalize_source_tables(result: dict[str, Any], compiled: CompiledData, nod
         for condition in compiled.conditions
         for group in condition
         for atom in group
-        if atom.kind in {AtomKind.ITEM_HELD, AtomKind.KEY_HELD, AtomKind.ROOM_FURNISHED, AtomKind.PLANNING_SLOT_ITEM}
+        if atom.kind in SOURCED_ITEM_ATOMS
     }
     gate_keys.update(
         offering.item_stable_key for activation in compiled.activations.values() for offering in activation.offerings
@@ -1551,11 +1630,11 @@ def _normalize_source_tables(result: dict[str, Any], compiled: CompiledData, nod
         gate_keys.update(
             atom.reference_stable_key
             for atom in conditions
-            if atom.predicate in {"item_held", "key_held", "room_furnished"} and atom.reference_stable_key is not None
+            if atom.predicate in SOURCED_ITEM_ATOMS and atom.reference_stable_key is not None
         )
         if gate_keys == visited_gates:
             break
-    result["_gate_items"] = {key: result["_gate_items"][key] for key in sorted(gate_keys)}
+    result["_gate_items"] = {key: result["_gate_items"][key] for key in sorted(gate_keys | _not_held_items(compiled))}
 
     def normalize(value: Any) -> None:
         if isinstance(value, dict):

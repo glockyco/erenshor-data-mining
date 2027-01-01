@@ -1,6 +1,7 @@
 """Quest repository for specialized quest queries."""
 
 from collections import defaultdict
+from typing import Any
 
 from loguru import logger
 
@@ -75,6 +76,39 @@ class QuestRepository(BaseRepository[Quest]):
         except Exception as e:
             raise RepositoryError(f"Failed to retrieve quest faction changes: {e}") from e
 
+    def get_quest_routes(self) -> list[dict[str, Any]]:
+        """Every way the game starts or finishes a quest, starts first."""
+        return [
+            dict(row)
+            for row in self._execute_raw(
+                "SELECT * FROM quest_routes ORDER BY phase DESC, quest_stable_key, method, "
+                "source_stable_key, note, variant_resource_name, dialog_index",
+                (),
+            )
+        ]
+
+    def get_quest_route_conditions(self) -> dict[str, list[dict[str, Any]]]:
+        """The conditions of each route that has any, all of which must hold."""
+        conditions: dict[str, list[dict[str, Any]]] = {}
+        for row in self._execute_raw(
+            "SELECT * FROM quest_route_conditions ORDER BY route_key, gate_key, group_index, atom_index", ()
+        ):
+            if row["group_index"] != 0:
+                raise RepositoryError(f"Quest route has alternative conditions: {dict(row)}")
+            conditions.setdefault(str(row["route_key"]), []).append(dict(row))
+        return conditions
+
+    def get_variant_items(self) -> list[tuple[str, str, str]]:
+        """The resource, quest and item of each quest resource with a reward item, paid or not."""
+        return [
+            (str(row["resource_name"]), str(row["quest_stable_key"]), str(row["item_on_complete_stable_key"]))
+            for row in self._execute_raw(
+                "SELECT resource_name, quest_stable_key, item_on_complete_stable_key FROM quest_variants"
+                " WHERE item_on_complete_stable_key IS NOT NULL ORDER BY resource_name",
+                (),
+            )
+        ]
+
     def get_quest_panel_rows(self) -> dict[str, list[dict[str, object]]]:
         """Present canonical quest routes and their item grants as wiki panel rows."""
         try:
@@ -82,14 +116,7 @@ class QuestRepository(BaseRepository[Quest]):
                 "SELECT stable_key FROM quests WHERE wiki_page_name IS NOT NULL ORDER BY stable_key", ()
             )
             panels: dict[str, list[dict[str, object]]] = {str(row["stable_key"]): [] for row in quests}
-            routes = [
-                dict(row)
-                for row in self._execute_raw(
-                    "SELECT * FROM quest_routes ORDER BY phase DESC, quest_stable_key, method, "
-                    "source_stable_key, note, variant_resource_name, dialog_index",
-                    (),
-                )
-            ]
+            routes = self.get_quest_routes()
             reward_routes = {
                 (row["quest_stable_key"], row["variant_resource_name"], row["source_stable_key"])
                 for row in routes
@@ -345,10 +372,8 @@ class QuestRepository(BaseRepository[Quest]):
             "item_not_owned": "notOwnedItem",
             "item_held": "requiredItem",
         }
-        for atom in self._execute_raw(
-            "SELECT * FROM quest_route_conditions ORDER BY route_key, gate_key, group_index, atom_index", ()
-        ):
-            if atom["atom_kind"] not in fields or atom["group_index"] != 0:
+        for atom in (atom for atoms in self.get_quest_route_conditions().values() for atom in atoms):
+            if atom["atom_kind"] not in fields:
                 raise RepositoryError(f"Cannot present quest route condition {dict(atom)}")
             target = conditions.setdefault(str(atom["route_key"]), {})
             field = fields[atom["atom_kind"]]

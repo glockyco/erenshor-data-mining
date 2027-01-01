@@ -75,6 +75,8 @@ class EdgeType(StrEnum):
     STEP_TRAVEL = "step_travel"
     STEP_SHOUT = "step_shout"
     STEP_READ = "step_read"
+    STEP_COMPLETE_QUEST = "step_complete_quest"
+    STEP_EVENT = "step_event"
     COMPLETED_BY = "completed_by"
     ASSIGNED_BY = "assigned_by"
     REWARDS_ITEM = "rewards_item"
@@ -122,6 +124,21 @@ class EdgeType(StrEnum):
     CREATES_ITEM = "creates_item"
 
 
+# The edges from what yields an item to the item.
+ITEM_SOURCE_EDGES = frozenset(
+    {
+        EdgeType.DROPS_ITEM,
+        EdgeType.SELLS_ITEM,
+        EdgeType.GIVES_ITEM,
+        EdgeType.YIELDS_ITEM,
+        EdgeType.REWARDS_ITEM,
+        EdgeType.PRODUCES,
+        EdgeType.CREATES_ITEM,
+        EdgeType.CONTAINS,
+    }
+)
+
+
 # ---------------------------------------------------------------------------
 # Gates — when a subject is available (see processor.gates)
 # ---------------------------------------------------------------------------
@@ -137,6 +154,8 @@ class SubjectKind(StrEnum):
     ITEM_BAG = "item_bag"
     UI_ITEM_ACCESS_TARGET = "ui_item_access_target"
     DOOR = "door"
+    QUEST_ROUTE = "quest_route"
+    ITEM_ROUTE = "item_route"
 
 
 class AtomKind(StrEnum):
@@ -145,7 +164,11 @@ class AtomKind(StrEnum):
     QUEST_DONE = "quest_done"
     QUEST_NOT_DONE = "quest_not_done"
     ITEM_HELD = "item_held"
+    # A giver who hands over an item starts nothing while the player carries that item.
+    ITEM_NOT_HELD = "item_not_held"
     KEY_HELD = "key_held"
+    # Worn as equipment or cosmetic, as the game checks it.
+    ITEM_WORN = "item_worn"
     ROOM_FURNISHED = "room_furnished"
     PLANNING_SLOT_ITEM = "planning_slot_item"
     ACCOUNT_STATE = "account_state"
@@ -191,6 +214,22 @@ class Gate:
     gate: str
     groups: tuple[tuple[GateAtom, ...], ...]
     item_key: str | None = None
+
+
+# The atoms whose item the player has to find, so the guide lists its sources.
+SOURCED_ITEM_ATOMS = frozenset(
+    {AtomKind.ITEM_HELD, AtomKind.KEY_HELD, AtomKind.ITEM_WORN, AtomKind.ROOM_FURNISHED, AtomKind.PLANNING_SLOT_ITEM}
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ItemRoute:
+    """A way into another zone that opens by using an item anywhere in its own zone."""
+
+    key: str
+    zone_key: str
+    destination_zone_key: str
+    item_key: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -298,6 +337,10 @@ class Node:
 
     # Quest-specific
     step_note: str | None = None
+    # The trade returns an item that the player hands in.
+    gives_back: bool = False
+    # How to do the quest's scripted event.
+    event_hint: str | None = None
     xp_reward: int | None = None
     gold_reward: int | None = None
     reward_item_key: str | None = None
@@ -305,6 +348,7 @@ class Node:
     disabled: bool = False
     disabled_text: str | None = None
     implicit: bool = False  # completable without formal acceptance
+    cannot_complete: bool = False  # the game has no usable way to finish it
     kill_turn_in_holder: bool = False
     destroy_turn_in_holder: bool = False
     drop_invuln_on_holder: bool = False
@@ -319,12 +363,26 @@ class Node:
     template: bool = False  # crafting recipe template item
     background_sources: list[BackgroundSource] = field(default_factory=list)
     obtainability_level: int | None = None
+    # What a vendor asks for it, in gold.
+    value: int | None = None
+    is_fuel: bool = False
 
     # Character-specific
     is_vendor: bool = False
     is_friendly: bool = False
     invulnerable: bool = False
     faction_key: str | None = None
+    # The classes that the greeting serves. It turns every other class away.
+    greeting_classes: tuple[str, ...] = ()
+    # The factions that a kill angers most, for a character who leaves the player
+    # alone and whose death costs at least as much standing as it wins.
+    standing_loss: tuple[str, ...] = ()
+    # The game's name of the faction whose standing decides whether the
+    # character attacks the player, including the generic one that fills in.
+    temper_faction: str | None = None
+    # What the player does so that the character appears, and so that it can be hurt.
+    arrival: str | None = None
+    preparation: str | None = None
     # The clean database's npc, chest, boss, elite or enemy classification. A
     # chest is a TreasureChest-faction container: its level of 1 is no combat
     # level, so reaching it means reaching its zone.
@@ -339,7 +397,8 @@ class Node:
     is_rare: bool = False
     is_directly_placed: bool = False
     source_script: str | None = None
-    is_trigger_spawn: bool = False
+    # "trigger" when walking into a trigger creates the character, "script" when an event does.
+    appears: str | None = None
     respawn_delay: float | None = None
     furniture_item_key: str | None = None
     furniture_slot: str | None = None
@@ -408,6 +467,10 @@ class Edge:
     chance: float | None = None
     amount: int | None = None
     slot: int | None = None
+    # How a quest route starts or finishes the quest, such as "dialog" or "item_turnin".
+    method: str | None = None
+    # The quest route whose gate decides when this start or ending is open.
+    route_key: str | None = None
     time_restriction: str | None = None  # "day" or "night"; None = always
     # Fishing percentages per successful catch, not per cast.
     day_chance: float | None = None

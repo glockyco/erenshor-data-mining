@@ -12,7 +12,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-from erenshor.application.mods.changelog import latest_release
+from erenshor.application.mods.changelog import latest_release, without_unreleased
 
 # The game assemblies that mods compile against. ``mod setup`` makes the names-only copies.
 REQUIRED_DLLS = (
@@ -309,7 +309,7 @@ def _run_static_package(spec: ModArtifactSpec, directory: Path) -> tuple[Artifac
     try:
         changelog = directory / "CHANGELOG.md"
         _regular_file(changelog, "changelog")
-        latest_release(changelog.read_text(encoding="utf-8"))
+        latest_release(without_unreleased(changelog.read_text(encoding="utf-8")))
     except (OSError, ValueError) as exc:
         issues.append(_issue(spec, "changelog", str(exc)))
 

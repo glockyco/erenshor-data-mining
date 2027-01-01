@@ -47,7 +47,7 @@ public sealed class LootScanner
     }
 
     // Rebuilt when dirty (quest/inventory/scene/death change)
-    private readonly HashSet<string> _neededItems = new(System.StringComparer.OrdinalIgnoreCase);
+    private readonly LootNeeds _needs = new();
     private readonly List<LootContainer> _containers = new();
     private bool _dirty = true;
 
@@ -60,6 +60,9 @@ public sealed class LootScanner
     /// <summary>Changes each time <see cref="Containers"/> is rebuilt.</summary>
     public int Version { get; private set; }
 
+    /// <summary>How many of an item a quest needs, and how many of those the player has.</summary>
+    internal (int Have, int Need) ProgressOf(string itemName) => _needs.ProgressOf(itemName);
+
     /// <summary>Whether the scanner found any containers on last rebuild.</summary>
     public bool HasContainers => _containers.Count > 0;
 
@@ -70,11 +73,15 @@ public sealed class LootScanner
     /// Call each frame before marker/nav queries. Prunes destroyed containers
     /// and rebuilds the container list when dirty.
     /// </summary>
-    public void Update(GuideData data, QuestStateTracker state)
+    public void Update(
+        GuideData data,
+        QuestStateTracker state,
+        string? navigated,
+        IReadOnlyList<string> tracked
+    )
     {
-        bool pruned = PruneDestroyed();
-        if (pruned)
-            _dirty = true;
+        _dirty |= PruneDestroyed();
+        _dirty |= _needs.Follow(navigated, tracked);
 
         if (!_dirty)
             return;
@@ -135,44 +142,11 @@ public sealed class LootScanner
     private void Rebuild(GuideData data, QuestStateTracker state)
     {
         Version++;
-        _neededItems.Clear();
         _containers.Clear();
 
-        // 1. Build needed items from all active quests
-        foreach (var quest in data.All)
-        {
-            if (!state.IsActionable(quest))
-                continue;
-            if (quest.Steps != null)
-            {
-                int index = StepProgress.GetCurrentStepIndex(quest, state, data);
-                if (index >= 0 && index < quest.Steps.Count)
-                {
-                    var step = quest.Steps[index];
-                    if (
-                        step.TargetType == "item"
-                        && step.TargetKey != null
-                        && step.TargetName != null
-                        && step.Sources != null
-                        && state.CountItem(step.TargetKey) < (step.Quantity ?? 1)
-                    )
-                    {
-                        _neededItems.Add(step.TargetName);
-                        ItemSourcePolicy.AddUsedItems(
-                            step.Sources,
-                            state.CountItemDelegate,
-                            _neededItems
-                        );
-                    }
-                }
-            }
-            foreach (var ri in StepProgress.MissingRequirements(quest, state.CountItemDelegate))
-            {
-                _neededItems.Add(ri.ItemName);
-                ItemSourcePolicy.AddUsedItems(ri.Sources, state.CountItemDelegate, _neededItems);
-            }
-        }
-        if (_neededItems.Count == 0)
+        // 1. The items that quests still need
+        _needs.Fill(data, state);
+        if (_needs.Count == 0)
             return;
 
         // 2. Scan dead NPCs via CorpseDataManager
@@ -232,7 +206,7 @@ public sealed class LootScanner
             if (
                 item != null
                 && !string.IsNullOrEmpty(item.ItemName)
-                && _neededItems.Contains(item.ItemName)
+                && _needs.Contains(item.ItemName)
             )
             {
                 result ??= new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);

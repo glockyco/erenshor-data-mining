@@ -16,6 +16,7 @@ public sealed class SavedReturnRouteTests
         public string? ReturnScene = "A";
         public Vector3? ReturnLanding = new Vector3(11, 12, 13);
         public int PlayerLevel => 1;
+        public int MaxLevel => 35;
         public int Hour => 12;
 
         public bool IsQuestCompleted(string questDbName) => false;
@@ -31,7 +32,20 @@ public sealed class SavedReturnRouteTests
                 ? ReturnLanding
                 : throw new ArgumentException(key);
 
+        public bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings) =>
+            false;
+
         public int ItemCount(string itemStableKey) => 0;
+
+        public bool IsWorn(string itemStableKey) => false;
+
+        public string? PlayerClass => null;
+
+        public (int Active, int Completed) QuestListLengths => (0, 0);
+
+        public void CopyEquippedCountsTo(Dictionary<string, int> destination) { }
+
+        public void CopyOtherWornItemsTo(HashSet<string> destination) { }
 
         public bool IsOnKeyring(string gameId) => false;
 
@@ -184,7 +198,7 @@ public sealed class SavedReturnRouteTests
         Assert.Equal("zone:a", graph.FindRoute("Home", "A")!.NextHopZoneKey);
         Assert.Equal("zone:a", graph.BuildRouteLookup("Home").FindRoute("A")!.NextHopZoneKey);
         Assert.Null(graph.FindRoute("Home", "Hidden"));
-        Assert.Same(line, Assert.Single(graph.LinesForHop("Home", "A")));
+        Assert.Equal(line.Condition, Assert.Single(graph.ConditionsForHop("Home", "A")));
         Assert.Equal(ReturnLine, line.StableKey);
         Assert.Equal((3f, 4f, 5f), (line.X, line.Y, line.Z));
         Assert.Equal("zone:hidden", line.DestinationZoneKey);
@@ -214,7 +228,7 @@ public sealed class SavedReturnRouteTests
             data.ZoneLines[0],
             graph.GetPlacementRoute(placementB, "Home")!.Value.EntryLine
         );
-        Assert.Empty(graph.LinesForHop("Home", "A"));
+        Assert.Empty(graph.ConditionsForHop("Home", "A"));
         Assert.Equal("zone:static", graph.FindRoute("Home", "Static")!.NextHopZoneKey);
         Assert.Equal("zone:hidden", graph.FindRoute("Other", "Hidden")!.NextHopZoneKey);
     }
@@ -249,7 +263,7 @@ public sealed class SavedReturnRouteTests
         Assert.Null(graph.FindRoute("Home", "Hidden"));
         Assert.Null(graph.BuildRouteLookup("Home").FindRoute("A"));
         Assert.Null(graph.GetPlacementRoute(new SpawnPoint { Scene = "A", Entries = [0] }, "Home"));
-        Assert.Empty(graph.LinesForHop("Home", "A"));
+        Assert.Empty(graph.ConditionsForHop("Home", "A"));
         Assert.NotNull(graph.FindRoute("Home", "Static"));
         Assert.NotNull(graph.FindRoute("Other", "Hidden"));
     }

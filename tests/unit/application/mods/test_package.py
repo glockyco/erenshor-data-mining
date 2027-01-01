@@ -13,7 +13,7 @@ import pytest
 from erenshor.application.mods import local_workflow
 from erenshor.application.mods.artifacts import REQUIRED_DLLS
 from erenshor.application.mods.catalog import lookup_mod
-from erenshor.application.mods.package import package_release, plan_release, write_package
+from erenshor.application.mods.package import file_time, package_release, plan_release, write_package
 
 _TAG = "interactive-map-companion-v2027.104.0"
 
@@ -112,12 +112,24 @@ def test_same_files_give_the_same_package_bytes(tmp_path: Path) -> None:
     first, second = tmp_path / "first.zip", tmp_path / "second.zip"
     files = {"README.md": b"text" * 100, "plugins/Sprint/Sprint.dll": b"dll"}
 
-    write_package(first, files)
-    write_package(second, files)
+    write_package(first, files, "2026.1231.1")
+    write_package(second, files, "2026.1231.1")
 
     assert first.read_bytes() == second.read_bytes()
     with zipfile.ZipFile(first) as archive:
-        assert {info.date_time for info in archive.infolist()} == {(1980, 1, 1, 0, 0, 0)}
+        assert {info.date_time for info in archive.infolist()} == {(2026, 12, 31, 0, 1, 0)}
+
+
+def test_every_version_gives_its_files_another_time() -> None:
+    # BepInEx reads a plugin again only when the time of its file changed.
+    versions = ["2026.1231.0", "2026.1231.1", "2027.104.0", "2027.104.61"]
+
+    assert [file_time(version) for version in versions] == [
+        (2026, 12, 31, 0, 0, 0),
+        (2026, 12, 31, 0, 1, 0),
+        (2027, 1, 4, 0, 0, 0),
+        (2027, 1, 4, 1, 1, 0),
+    ]
 
 
 @pytest.mark.parametrize("name", ["Assembly-CSharp.dll", "bepinex.dll", "Lunaris.dll", "0Harmony.dll"])
@@ -125,7 +137,7 @@ def test_package_rejects_game_and_loader_dlls(tmp_path: Path, name: str) -> None
     package = tmp_path / "package.zip"
 
     with pytest.raises(ValueError, match=name):
-        write_package(package, {f"plugins/Sprint/{name}": b"runtime"})
+        write_package(package, {f"plugins/Sprint/{name}": b"runtime"}, "2027.104.0")
 
     assert not package.exists()
 

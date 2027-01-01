@@ -157,7 +157,7 @@ public sealed class CanonicalSourceConditionsTests
     public void Public_JSON_resolves_references_in_quests_gate_items_and_nested_children()
     {
         const string json = """
-            {"_version":11,"_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
+            {"_version":14,"_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "_sources":{"source:test":{"type":"auction_house","kind":"auction_house","name":"Auction House","item_stable_key":"item:result","place_set_key":"places:test","conditions":[],"rank":{"tier":2,"depth":3}}},
              "_place_sets":{"places:test":[{"place_key":"place:test","relation":"fixed","scene":"A","zone":"A zone","marker_stable_key":"spawn:test","x":1,"y":2,"z":3,"conditions":[],"entry_zone_line_keys":[]}]},
              "_item_uses":{},"_quest_state_keys":{},"_zone_line_destination_contexts":{},
@@ -204,10 +204,7 @@ public sealed class CanonicalSourceConditionsTests
     [InlineData(6, true)]
     [InlineData(21, true)]
     [InlineData(22, false)]
-    public void Public_fishing_time_conditions_use_the_live_operation_window(
-        int hour,
-        bool available
-    )
+    public void Fishing_waits_outside_its_hours_but_stays_a_source(int hour, bool bites)
     {
         var condition = Condition("time_of_day", phase: "operation_input");
         condition.Value = "day";
@@ -223,9 +220,9 @@ public sealed class CanonicalSourceConditionsTests
         var source = Source(data);
         Assert.Equal(5, source.Chance);
         Assert.Equal(7, source.ChanceMax);
-        Assert.Equal(available ? 5d : 0d, ItemSourcePolicy.FishingChance(source, hour));
-        Assert.Equal(
-            available,
+        Assert.Equal(bites ? 5d : 0d, ItemSourcePolicy.FishingChance(source, hour));
+        Assert.Equal(!bites, ItemSourcePolicy.WaitsForHour(source, hour));
+        Assert.True(
             new GateConditions(data, new GateTestFacts { Hour = hour }).IsSourceAvailable(source)
         );
         Assert.Null(source.CanonicalSpawn);

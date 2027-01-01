@@ -61,6 +61,10 @@ public sealed class QuestEntry
     [JsonProperty("acceptance")]
     public string? Acceptance { get; set; }
 
+    /// <summary>The current version of the game has no way to finish this quest.</summary>
+    [JsonProperty("cannot_complete")]
+    public bool CannotComplete { get; set; }
+
     /// <summary>
     /// True when the quest is classified as implicit — no acquisition NPC,
     /// becomes active when the player enters the completion zone.
@@ -121,8 +125,35 @@ public sealed class QuestStep
     [JsonProperty("location")]
     public StepLocation? Location { get; set; }
 
+    /// <summary>Where to get the item of a collect or read step.</summary>
     [JsonProperty("sources")]
     public List<ItemSource>? Sources { get; set; }
+
+    /// <summary>One sentence for the player that the description doesn't say.</summary>
+    [JsonProperty("hint")]
+    public string? Hint { get; set; }
+
+    /// <summary>Class names that the greeting works for. Null means every class.</summary>
+    [JsonProperty("classes")]
+    public List<string>? Classes { get; set; }
+
+    /// <summary>The character hands the item back after the turn-in.</summary>
+    [JsonProperty("gives_back")]
+    public bool GivesBack { get; set; }
+
+    /// <summary>What the player gets for this set of items, when the sets of a quest pay differently.</summary>
+    [JsonProperty("makes")]
+    public ItemReference? Makes { get; set; }
+}
+
+/// <summary>An item by stable key and display name.</summary>
+public sealed class ItemReference
+{
+    [JsonProperty("item_stable_key"), JsonRequired]
+    public string ItemStableKey { get; set; } = "";
+
+    [JsonProperty("item_name"), JsonRequired]
+    public string ItemName { get; set; } = "";
 }
 
 public sealed class AcquisitionSource
@@ -147,6 +178,10 @@ public sealed class AcquisitionSource
 
     [JsonProperty("note")]
     public string? Note { get; set; }
+
+    /// <summary>When this start is open. Null means always.</summary>
+    [JsonProperty("condition")]
+    public int? Condition { get; set; }
 }
 
 public sealed class CompletionSource
@@ -171,6 +206,10 @@ public sealed class CompletionSource
 
     [JsonProperty("note")]
     public string? Note { get; set; }
+
+    /// <summary>When this ending works. Null means always.</summary>
+    [JsonProperty("condition")]
+    public int? Condition { get; set; }
 }
 
 /// <summary>A resolved per-place source or a path-specific ingredient requirement.</summary>
@@ -263,6 +302,47 @@ public class ItemSource
     [JsonProperty("output_quality")]
     public string? OutputQuality { get; set; }
 
+    /// <summary>The faction whose standing decides whether the enemy attacks the player.</summary>
+    [JsonProperty("faction")]
+    public string? FactionKey { get; set; }
+
+    [JsonIgnore]
+    public FactionStanding? Standing { get; internal set; }
+
+    /// <summary>Whether the dropping character is a chest. Its level says nothing about a fight.</summary>
+    [JsonIgnore]
+    public bool IsChest { get; internal set; }
+
+    /// <summary>Whether the source is a character that leaves the player alone now.</summary>
+    [JsonIgnore]
+    public bool IsPeaceful => Standing is { IsPeaceful: true };
+
+    /// <summary>
+    /// The factions that think less of the player after the kill of a character
+    /// who starts out peaceful. Null when the kill costs no standing.
+    /// </summary>
+    [JsonProperty("standing_loss")]
+    public List<string>? StandingLoss { get; set; }
+
+    /// <summary>Whether the kill is the last way to the item.</summary>
+    [JsonIgnore]
+    public bool Friendly => IsPeaceful || StandingLoss is { Count: > 0 };
+
+    /// <summary>What a vendor asks for one, in gold.</summary>
+    [JsonProperty("price")]
+    public int? Price { get; set; }
+
+    /// <summary>
+    /// The set of items that a quest reward needs, as
+    /// <see cref="QuestStep.RequirementVariant"/>. Null when every set pays it.
+    /// </summary>
+    [JsonProperty("variant_key")]
+    public string? VariantKey { get; set; }
+
+    /// <summary>Fuels for a recipe. Any one of them is enough.</summary>
+    [JsonProperty("fuel")]
+    public List<ItemReference>? Fuel { get; set; }
+
     [JsonProperty("x")]
     public float? X { get; set; }
 
@@ -339,6 +419,13 @@ public class ItemSource
         OperationContext = source.OperationContext;
         Quantity = source.Quantity;
         OutputQuality = source.OutputQuality;
+        FactionKey = source.FactionKey;
+        Standing = source.Standing;
+        IsChest = source.IsChest;
+        StandingLoss = source.StandingLoss;
+        Price = source.Price;
+        VariantKey = source.VariantKey;
+        Fuel = source.Fuel;
     }
 
     /// <summary>Identity for fixed sources and the active treasure dig site.</summary>
@@ -396,8 +483,16 @@ public sealed class Prerequisite
     [JsonProperty("quest_name")]
     public string QuestName { get; set; } = "";
 
+    /// <summary>Set when the earlier quest is needed only for this item.</summary>
     [JsonProperty("item")]
     public string? Item { get; set; }
+
+    /// <summary>
+    /// Null when the quest is always needed. Quests with the same number form
+    /// one alternative, and one alternative is enough.
+    /// </summary>
+    [JsonProperty("alternative")]
+    public int? Alternative { get; set; }
 }
 
 public sealed class LevelEstimate
@@ -431,6 +526,10 @@ public sealed class RewardInfo
 
     [JsonProperty("item_name")]
     public string? ItemName { get; set; }
+
+    /// <summary>The items of a quest whose sets pay differently.</summary>
+    [JsonProperty("items")]
+    public List<ItemReference>? Items { get; set; }
 
     [JsonProperty("next_quest_name")]
     public string? NextQuestName { get; set; }
@@ -485,6 +584,9 @@ public sealed class UnlockedCharacter
 
     [JsonProperty("zone")]
     public string? Zone { get; set; }
+
+    [JsonProperty("co_requirements")]
+    public List<string>? CoRequirements { get; set; }
 }
 
 public sealed class FactionEffect

@@ -40,12 +40,22 @@ public sealed partial class GuideData
     public IReadOnlyList<ZoneLineEntry> ZoneLines { get; private set; } =
         Array.Empty<ZoneLineEntry>();
 
+    /// <summary>Ways into a zone by using an item, which no zone line shows.</summary>
+    public IReadOnlyList<ItemRoute> ItemRoutes { get; private set; } = Array.Empty<ItemRoute>();
+
+    /// <summary>The planning table of the Reliquary, where rooms are furnished and runes placed.</summary>
+    public StepLocation? PlanningTable { get; private set; }
+
     /// <summary>Pre-computed quest chain groups.</summary>
     public IReadOnlyList<ChainGroupEntry> ChainGroups { get; private set; } =
         Array.Empty<ChainGroupEntry>();
 
     public IReadOnlyList<List<List<GateAtom>>> Conditions { get; private set; } =
         Array.Empty<List<List<GateAtom>>>();
+
+    /// <summary>The player's standing with each faction, by the game's name for it.</summary>
+    public IReadOnlyDictionary<string, FactionStanding> Standings { get; private set; } =
+        new Dictionary<string, FactionStanding>();
 
     public IReadOnlyDictionary<string, GateItem> GateItems { get; private set; } =
         new Dictionary<string, GateItem>();
@@ -60,6 +70,9 @@ public sealed partial class GuideData
     private readonly Dictionary<string, Navigation.SpawnTiers> _encounterTiers = new(
         StringComparer.OrdinalIgnoreCase
     );
+
+    /// <summary>Characters in the game's data that the player opens instead of fighting them.</summary>
+    private readonly HashSet<string> _chests = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The character's tier when the pipeline classifies it as a boss or an elite.</summary>
     internal Navigation.SpawnTiers EncounterTierOf(string characterStableKey) =>
@@ -132,9 +145,16 @@ public sealed partial class GuideData
         data.CharacterSpawns = wrapper.CharacterSpawns
             ?? new Dictionary<string, List<SpawnPoint>>();
         data.ZoneLines = wrapper.ZoneLines ?? new List<ZoneLineEntry>();
+        data.ItemRoutes = wrapper.ItemRoutes ?? new List<ItemRoute>();
+        data.PlanningTable = wrapper.PlanningTable;
         data.ChainGroups = wrapper.ChainGroups ?? new List<ChainGroupEntry>();
         data.Conditions = wrapper.Conditions ?? new List<List<List<GateAtom>>>();
         data.GateItems = wrapper.GateItems ?? new Dictionary<string, GateItem>();
+        var standings = new Dictionary<string, FactionStanding>(StringComparer.Ordinal);
+        if (wrapper.Standings != null)
+            foreach (var (faction, value) in wrapper.Standings)
+                standings[faction] = new FactionStanding(value);
+        data.Standings = standings;
         var furnitureSetNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         if (wrapper.FurnitureSets != null)
         {
@@ -148,6 +168,11 @@ public sealed partial class GuideData
         {
             foreach (var (key, tier) in wrapper.EncounterTiers)
             {
+                if (tier == "chest")
+                {
+                    data._chests.Add(key);
+                    continue;
+                }
                 data._encounterTiers[key] = tier switch
                 {
                     "boss" => Navigation.SpawnTiers.Boss,
@@ -175,7 +200,7 @@ public sealed partial class GuideData
         !_byDBName.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
-    internal const int SchemaVersion = 11;
+    internal const int SchemaVersion = 14;
 
     internal static void ValidateWrapper(GuideWrapper wrapper)
     {
@@ -273,6 +298,8 @@ public sealed partial class GuideData
                                 );
                             break;
                         case GateAtomKind.ItemHeld:
+                        case GateAtomKind.ItemNotHeld:
+                        case GateAtomKind.ItemWorn:
                         case GateAtomKind.KeyHeld:
                         case GateAtomKind.RoomFurnished:
                         case GateAtomKind.PlanningSlotItem:
@@ -343,6 +370,9 @@ public sealed partial class GuideData
         if (wrapper.ZoneLines != null)
             foreach (var line in wrapper.ZoneLines)
                 ValidateIndex(line.Condition);
+        if (wrapper.ItemRoutes != null)
+            foreach (var route in wrapper.ItemRoutes)
+                ValidateIndex(route.Condition);
         if (wrapper.CharacterSpawns != null)
             foreach (var spawns in wrapper.CharacterSpawns.Values)
             foreach (var spawn in spawns)
@@ -387,6 +417,12 @@ public sealed partial class GuideData
             }
         foreach (var quest in wrapper.Quests!)
         {
+            if (quest.Acquisition != null)
+                foreach (var start in quest.Acquisition)
+                    ValidateIndex(start.Condition);
+            if (quest.Completion != null)
+                foreach (var ending in quest.Completion)
+                    ValidateIndex(ending.Condition);
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
                     ValidateSourceConditions(step.Sources);
@@ -575,8 +611,17 @@ internal sealed partial class GuideWrapper
     [JsonProperty("_encounter_tiers")]
     public Dictionary<string, string>? EncounterTiers { get; set; }
 
+    [JsonProperty("_standings")]
+    public Dictionary<string, float>? Standings { get; set; }
+
     [JsonProperty("_zone_lines")]
     public List<ZoneLineEntry>? ZoneLines { get; set; }
+
+    [JsonProperty("_item_routes")]
+    public List<ItemRoute>? ItemRoutes { get; set; }
+
+    [JsonProperty("_planning_table")]
+    public StepLocation? PlanningTable { get; set; }
 
     [JsonProperty("_chain_groups")]
     public List<ChainGroupEntry>? ChainGroups { get; set; }
@@ -690,6 +735,17 @@ public sealed class SpawnPoint
     [JsonProperty("activations")]
     public List<ActivationReference>? Activations { get; set; }
 
+    /// <summary>
+    /// How a character appears that no spawn timer brings: "trigger" when the
+    /// player walks up, "script" during an event. Null for every other placement.
+    /// </summary>
+    [JsonProperty("appears")]
+    public string? Appears { get; set; }
+
+    /// <summary>Percent of the spawns here that are this character. Null means always.</summary>
+    [JsonProperty("spawn_chance")]
+    public float? SpawnChance { get; set; }
+
     internal SpawnPoint Copy() => (SpawnPoint)MemberwiseClone();
 }
 
@@ -726,6 +782,33 @@ public sealed class ZoneLineEntry
     [JsonProperty("landing_z")]
     public float? LandingZ { get; set; }
 
+    [JsonProperty("condition")]
+    public int? Condition { get; set; }
+}
+
+/// <summary>Using an item in one zone takes the player to another.</summary>
+public sealed class ItemRoute
+{
+    [JsonProperty("stable_key"), JsonRequired]
+    public string StableKey { get; set; } = "";
+
+    [JsonProperty("scene"), JsonRequired]
+    public string Scene { get; set; } = "";
+
+    [JsonProperty("destination_zone_key"), JsonRequired]
+    public string DestinationZoneKey { get; set; } = "";
+
+    [JsonProperty("destination_display"), JsonRequired]
+    public string DestinationDisplay { get; set; } = "";
+
+    /// <summary>The item to use, whose sources the guide's gate items hold.</summary>
+    [JsonProperty("item"), JsonRequired]
+    public string Item { get; set; } = "";
+
+    [JsonProperty("item_name"), JsonRequired]
+    public string ItemName { get; set; } = "";
+
+    /// <summary>Requires the item, so a missing one leads to its sources.</summary>
     [JsonProperty("condition")]
     public int? Condition { get; set; }
 }

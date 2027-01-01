@@ -59,6 +59,22 @@ internal readonly struct SpawnPointFacts
     }
 }
 
+/// <summary>The character a marker waits for at a SpawnPoint.</summary>
+internal readonly struct SpawnTarget
+{
+    /// <summary>Stable key of the prefab, or null when the spawn table has no such prefab.</summary>
+    public readonly string? PrefabKey;
+
+    /// <summary>The NPCName the character spawns with.</summary>
+    public readonly string Name;
+
+    public SpawnTarget(string? prefabKey, string name)
+    {
+        PrefabKey = prefabKey;
+        Name = name;
+    }
+}
+
 /// <summary>
 /// Mirrors SpawnPoint.Update without Unity so every precedence boundary is
 /// testable. A live NPC wins over every spawn rule: encounter scripts clear
@@ -83,6 +99,16 @@ internal static class SpawnPointPolicy
             .AsSpan()
             .Trim()
             .Equals(expectedName.AsSpan().Trim(), System.StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether the spawned NPC is the one the marker is for. Enemies of
+    /// different kinds can share a name, so the prefab decides. The name only
+    /// helps when the prefab of either is unknown, such as after a hot reload.
+    /// </summary>
+    public static bool IsTarget(string? spawnedKey, string? npcName, in SpawnTarget target) =>
+        spawnedKey != null && target.PrefabKey != null
+            ? string.Equals(spawnedKey, target.PrefabKey, System.StringComparison.OrdinalIgnoreCase)
+            : IsTargetName(npcName, target.Name);
 
     public static SpawnPointPhase Classify(in SpawnPointFacts facts)
     {

@@ -6,7 +6,7 @@ namespace AdventureGuide.Navigation;
 /// <summary>
 /// Manages a pool of reusable billboard marker GameObjects. Each marker
 /// uses two TextMeshPro (world-space 3D) components: a Font Awesome icon
-/// glyph and a Roboto sub-text label. SDF rendering provides anti-aliased
+/// glyph and a sub-text label. SDF rendering provides anti-aliased
 /// edges with a dark outline for contrast, and depth occlusion via the
 /// standard Distance Field shader.
 /// </summary>
@@ -92,7 +92,7 @@ public sealed class MarkerPool
         // ready yet when the pool pre-creates markers.
         iconObj.transform.localScale = new Vector3(-1f, 1f, 1f);
 
-        // Sub-text: Roboto label below icon
+        // Sub-text: label below icon
         var subObj = new GameObject("SubText");
         subObj.transform.SetParent(obj.transform);
         var sub = subObj.AddComponent<TextMeshPro>();
@@ -125,12 +125,16 @@ public sealed class MarkerInstance
     private static readonly Color Gold = new(1.0f, 0.85f, 0.3f, 1f);
     private static readonly Color Blue = new(0.4f, 0.65f, 1.0f, 1f);
     private static readonly Color Orange = new(1.0f, 0.6f, 0.25f, 1f);
-    private static readonly Color Grey = new(0.5f, 0.5f, 0.5f, 1f);
-    private static readonly Color MutedRed = new(0.65f, 0.35f, 0.35f, 1f);
-    private static readonly Color PaleBlue = new(0.55f, 0.6f, 0.8f, 1f);
+    private static readonly Color Grey = new(0.78f, 0.80f, 0.85f, 1f);
+    private static readonly Color MutedRed = new(0.95f, 0.50f, 0.45f, 1f);
+    private static readonly Color PaleBlue = new(0.70f, 0.76f, 1.0f, 1f);
 
     // ── Sub-text defaults ──────────────────────────────────────────────────
-    internal static readonly Color SubTextColor = new(0.92f, 0.92f, 0.92f, 1f);
+    internal static readonly Color SubTextColor = new(1f, 1f, 1f, 1f);
+
+    // The game's font is larger at the same size than the Roboto that the
+    // setting was made for.
+    private const float SubTextScale = 0.8f;
 
     // ── Distance fade ───────────────────────────────────────────
     // Icon fades 100-150m. Sub-text fades earlier: 60-80m.
@@ -201,7 +205,7 @@ public sealed class MarkerInstance
         _iconAlpha = -1f;
         _icon.transform.localPosition = new Vector3(0f, iconYOffset, 0f);
 
-        _subText.fontSize = subTextSize;
+        _subText.fontSize = subTextSize * SubTextScale;
         _subText.transform.localPosition = new Vector3(0f, subTextYOffset, 0f);
 
         if (!string.IsNullOrEmpty(subText))

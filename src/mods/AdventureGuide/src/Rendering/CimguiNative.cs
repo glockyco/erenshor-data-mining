@@ -147,6 +147,39 @@ public static unsafe class CimguiNative
         uint col
     );
 
+    [DllImport("cimgui", CallingConvention = CallingConvention.Cdecl)]
+    public static extern void ImDrawList_AddRect(
+        IntPtr self,
+        Vec2 pMin,
+        Vec2 pMax,
+        uint col,
+        float rounding,
+        int flags,
+        float thickness
+    );
+
+    [DllImport("cimgui", CallingConvention = CallingConvention.Cdecl)]
+    public static extern void ImDrawList_PathArcTo(
+        IntPtr self,
+        Vec2 center,
+        float radius,
+        float aMin,
+        float aMax,
+        int numSegments
+    );
+
+    [DllImport("cimgui", CallingConvention = CallingConvention.Cdecl)]
+    public static extern void ImDrawList_PathStroke(
+        IntPtr self,
+        uint col,
+        int flags,
+        float thickness
+    );
+
+    /// <summary>The color with the current style's opacity applied, as widgets draw it.</summary>
+    [DllImport("cimgui", CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint igGetColorU32_U32(uint col);
+
     // ── Text measurement ───────────────────────────────────────
 
     [DllImport("cimgui", CallingConvention = CallingConvention.Cdecl)]
@@ -154,7 +187,7 @@ public static unsafe class CimguiNative
         Vec2* pOut,
         byte* text,
         byte* textEnd,
-        byte wrapWidth,
+        byte hideTextAfterDoubleHash,
         float maxWidth
     );
 
@@ -173,8 +206,10 @@ public static unsafe class CimguiNative
         return System.Text.Encoding.UTF8.GetBytes(text, 0, text.Length, _utf8Buf, 0);
     }
 
-    /// <summary>Measure text size using ImGui's current font.</summary>
-    public static Vec2 CalcTextSize(string text)
+    /// <summary>
+    /// Measure text size using ImGui's current font. A positive width wraps the text.
+    /// </summary>
+    public static Vec2 CalcTextSize(string text, float wrapWidth = -1f)
     {
         if (string.IsNullOrEmpty(text))
             return new Vec2(0, 0);
@@ -183,7 +218,7 @@ public static unsafe class CimguiNative
         Vec2 result;
         fixed (byte* p = _utf8Buf)
         {
-            igCalcTextSize(&result, p, p + len, 0, -1f);
+            igCalcTextSize(&result, p, p + len, 0, wrapWidth);
         }
         return result;
     }

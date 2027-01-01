@@ -173,18 +173,19 @@ def test_canonical_families_keep_actual_location_and_normalize_facts_once(tmp_pa
     assert not {"acquisition_key", "location_key", "scene", "x", "y", "z", "children"}.intersection(
         payload["_sources"]["actual"]
     )
-    assert payload["_version"] == 11
+    assert payload["_version"] == 14
     assert "_source_facts" not in payload
     assert payload["_item_uses"]["required"]["material_slot"] == 3
 
 
-def test_public_auction_house_is_a_guide_source(tmp_path):
+def test_the_auction_house_is_no_guide_source(tmp_path):
     graph = _graph()
     fact = ItemAcquisition("listed", "item:result", "auction_house", "mechanic:auction_house")
     load_canonical_sources(tmp_path, graph, [fact], [_required()])
-    [source] = _sources(_payload(graph))
-    assert source["type"] == "auction_house"
-    assert source["source_key"] == "mechanic:auction_house"
+    payload = _payload(graph)
+    assert "sources" not in payload["quests"][0]["required_items"][0]
+    assert not payload["_sources"]
+    assert graph.source_exclusions["listed"] == "auction_house_random_stock"
 
 
 def test_repeated_recipe_slots_mold_and_requested_output_quality_are_traversable(tmp_path):

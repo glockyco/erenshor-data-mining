@@ -1,6 +1,6 @@
 from erenshor.application.guide.compiler import compile_graph
 from erenshor.application.guide.graph import EntityGraph
-from erenshor.application.guide.graph_validation import _best_interaction_zone_key, _estimate_quest_level
+from erenshor.application.guide.graph_validation import _best_interaction_zone_key, _estimate_quest_level, _LevelContext
 from erenshor.application.guide.mod_writer import build_mod_guide
 from erenshor.application.guide.schema import AtomKind, Edge, EdgeType, Gate, GateAtom, Node, NodeType, SubjectKind
 
@@ -71,7 +71,7 @@ def test_ungated_zone_level_and_completion_preferred_and_furnishing_condition_em
     zones = {"character:golem": "zone:reliquary", "character:world": "zone:world"}
     medians = {"zone:reliquary": 1, "zone:world": 20}
     assert _best_interaction_zone_key(["character:golem", "character:world"], graph, zones, medians) == "zone:world"
-    assert _estimate_quest_level(quest, graph, medians, {}, zones, quest_levels={}, item_cache={}) == 20
+    assert _estimate_quest_level(quest, _LevelContext(graph, medians, {}, zones, {}, item_cache={})) == 20
     guide = build_mod_guide(graph, compile_graph(graph))
     assert guide["_furniture_sets"] == {"item:smithy": {"display_name": "Smithy Set"}}
     spawn = character_spawns(guide, "character:golem")[0]

@@ -328,8 +328,13 @@ class QuestFacts:
         requires, opens = self._progression.requires(key), self._progression.opens(key)
         lines.extend(("", "### Before and after", ""))
         lines.append("- Requires: " + ("; ".join(entry(e) for e in requires if not e.alternative) or "None recorded"))
-        for number in sorted({e.alternative for e in requires if e.alternative}):
-            lines.append("- One of: " + "; ".join(entry(e) for e in requires if e.alternative == number))
+        # Entries with the same number are needed together, and one number is enough.
+        options = [
+            " and ".join(entry(e) for e in requires if e.alternative == number)
+            for number in sorted({e.alternative for e in requires if e.alternative})
+        ]
+        if options:
+            lines.append("- One of: " + "; or ".join(options))
         lines.append(
             "- Opens: "
             + ("; ".join(("one of: " if e.alternative else "") + entry(e) for e in opens) or "None recorded")

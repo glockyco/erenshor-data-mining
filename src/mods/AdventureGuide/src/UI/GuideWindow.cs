@@ -20,11 +20,11 @@ public sealed class GuideWindow
     private readonly FilterState _filter = new();
     private readonly QuestListPanel _listPanel;
     private readonly QuestDetailPanel _detailPanel;
-    private readonly NavigationHistory _history;
     private readonly GuideConfig _config;
 
     private bool _visible;
     private LayoutResetState _layoutReset;
+    private DefaultWindowSize _defaultSize = new(780f, 530f);
 
     public bool Visible => _visible;
 
@@ -41,10 +41,9 @@ public sealed class GuideWindow
     {
         _data = data;
         _state = state;
-        _history = history;
         _config = config;
         _listPanel = new QuestListPanel(data, state, _filter, tracker);
-        _detailPanel = new QuestDetailPanel(data, state, nav, tracker, config);
+        _detailPanel = new QuestDetailPanel(data, state, nav, history, tracker, config);
     }
 
     public void Toggle() => _visible = !_visible;
@@ -60,15 +59,25 @@ public sealed class GuideWindow
     public void Draw()
     {
         if (!_visible)
+        {
+            _detailPanel.OnClosed();
             return;
+        }
 
         var generation = _config.LayoutResetGeneration;
         var cond = _layoutReset.IsPending(generation) ? ImGuiCond.Always : ImGuiCond.FirstUseEver;
         var scale = _config.ResolvedUiScale;
         var display = Theme.DisplaySize();
-        ImGui.SetNextWindowSize(new Vector2(780f * scale, 530f * scale), cond);
+        var size = new Vector2(900f * scale, 620f * scale);
+        ImGui.SetNextWindowSize(size, cond);
+        // In the middle, or beside the tracker where a small screen has less room.
+        float left = TrackerWindow.DefaultRight(scale);
+        float centerX = Math.Min(
+            Math.Max(display.X * 0.5f, left + size.X * 0.5f),
+            display.X - size.X * 0.5f
+        );
         ImGui.SetNextWindowPos(
-            new Vector2(display.X * 0.5f, display.Y * 0.5f),
+            new Vector2(centerX, display.Y * 0.5f),
             cond,
             new Vector2(0.5f, 0.5f)
         );
@@ -84,8 +93,9 @@ public sealed class GuideWindow
             );
             windowStarted = true;
             _layoutReset.Applied(generation);
+            _defaultSize.Apply(size, scale, left);
             if (beginOpen)
-                DrawTabBar();
+                DrawPanels();
 
             Theme.ClampWindowPosition();
         }
@@ -96,45 +106,7 @@ public sealed class GuideWindow
         }
     }
 
-    private void DrawTabBar()
-    {
-        if (ImGui.BeginTabBar("##GuideTabs"))
-        {
-            try
-            {
-                if (ImGui.BeginTabItem("Quests"))
-                {
-                    try
-                    {
-                        DrawQuestsTab();
-                    }
-                    finally
-                    {
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (ImGui.TabItemButton("<"))
-                {
-                    var page = _history.Back();
-                    if (page.HasValue && page.Value.Type == NavigationHistory.PageType.Quest)
-                        _state.SelectedQuestKey = page.Value.Key;
-                }
-                if (ImGui.TabItemButton(">"))
-                {
-                    var page = _history.Forward();
-                    if (page.HasValue && page.Value.Type == NavigationHistory.PageType.Quest)
-                        _state.SelectedQuestKey = page.Value.Key;
-                }
-            }
-            finally
-            {
-                ImGui.EndTabBar();
-            }
-        }
-    }
-
-    private void DrawQuestsTab()
+    private void DrawPanels()
     {
         var contentRegion = ImGui.GetContentRegionAvail();
         float leftWidth = contentRegion.X * Theme.LeftPanelRatio;
@@ -143,7 +115,7 @@ public sealed class GuideWindow
         ImGui.BeginChild("##LeftPanel", new Vector2(leftWidth, 0), true);
         try
         {
-            _listPanel.Draw(leftWidth);
+            _listPanel.Draw();
         }
         finally
         {

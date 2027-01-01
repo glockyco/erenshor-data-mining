@@ -28,13 +28,13 @@ public sealed class SharedSpawnMarkerPolicyTests
     }
 
     [Fact]
-    public void Multiple_quests_for_one_character_do_not_repeat_its_name_in_a_shared_marker()
+    public void A_shared_marker_names_each_creature_once()
     {
-        var names = new SharedSpawnMarkerNames("character:brittle skeleton", "Brittle Skeleton");
-        names.Add("character:sturdy skeleton", "Sturdy Skeleton");
-        names.Add("CHARACTER:BRITTLE SKELETON", "Brittle Skeleton");
-        names.Add("character:gort", "Gort");
-        names.Add("character:sturdy skeleton", "Sturdy Skeleton");
+        var names = new SharedSpawnMarkerNames("Brittle Skeleton");
+        names.Add("Sturdy Skeleton");
+        names.Add("Brittle Skeleton");
+        names.Add("Gort");
+        names.Add("Sturdy Skeleton");
         Assert.Equal("Brittle Skeleton / Sturdy Skeleton / Gort", names.DisplayName);
         Assert.Contains(
             "~1:00",

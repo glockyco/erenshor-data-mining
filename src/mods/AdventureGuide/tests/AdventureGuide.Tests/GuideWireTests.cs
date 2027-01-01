@@ -10,7 +10,7 @@ public sealed class GuideWireTests
     private static JObject Payload() =>
         JObject.Parse(
             """
-            {"_version":11,
+            {"_version":14,
              "_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "_sources":{},"_place_sets":{},"_item_uses":{},"_quest_state_keys":{},"_zone_line_destination_contexts":{},"quests":[]}
             """
@@ -22,7 +22,7 @@ public sealed class GuideWireTests
         payload["_zone_lookup"] = JObject.Parse(
             """{"A":{"display_name":"A zone","stable_key":"zone:a"}}"""
         );
-        payload["_spawn_points"] = JArray.Parse("""[[1952,"A","spawn:test",1,2,3]]""");
+        payload["_spawn_points"] = JArray.Parse("""[[7744,"A","spawn:test",1,2,3]]""");
         payload["_character_spawns"] = JObject.Parse(
             """{"character:first":[0],"character:second":[0]}"""
         );
@@ -46,7 +46,7 @@ public sealed class GuideWireTests
     {
         const string json = """
             {"_strings":["_version","_sources","source:test","item:test","kind","auction_house","name","~literal","_place_sets"],
-             "~0":11,"~1":{"~2":{"type":"auction_house","~4":"~5","item_stable_key":"~3","~6":"~7"}},
+             "~0":14,"~1":{"~2":{"type":"auction_house","~4":"~5","item_stable_key":"~3","~6":"~7"}},
              "~8":{},"_item_uses":{},"_quest_state_keys":{},"_zone_line_destination_contexts":{},
              "_encounters":{"encounter_placements":[],"encounter_conditions":[],"encounter_completions":[],"encounter_event_conditions":[]},
              "quests":[]}
@@ -116,7 +116,7 @@ public sealed class GuideWireTests
     {
         const string json = """
             {"_strings":["source:test","item:test","acquisition_key","gate_key","gate","predicate","actor_level","actor","player","phase","availability"],
-             "_version":11,
+             "_version":14,
              "_sources":{"~0":{"type":"auction_house","kind":"auction_house","item_stable_key":"~1",
                "conditions":{"$id":"~conditions","$values":[{"$id":"~condition","~3":"~4","~5":"~6","~7":"~8","minimum":10,"maximum":20,"minimum_inclusive":false,"maximum_inclusive":false,"~9":"~10"}]}}},
              "_place_sets":{},"_item_uses":{"use:test":{"use_key":"use:test","item_stable_key":"~1","conditions":[{"$ref":"~condition"}]}},"_quest_state_keys":{},"_zone_line_destination_contexts":{},
@@ -206,10 +206,12 @@ public sealed class GuideWireTests
         Assert.Null(defaults.Entries);
         Assert.Null(defaults.Activations);
         Assert.Null(defaults.SourceScript);
+        Assert.Null(defaults.Appears);
+        Assert.Null(defaults.SpawnChance);
         Assert.Equal("", defaults.Scene);
         Assert.Equal(0, defaults.X);
         var spawn = JsonConvert.DeserializeObject<SpawnPoint>(
-            """[2047,[],0,[0],true,true,"A","SpawnPoint","spawn:test",1,2,3]"""
+            """[8191,[],"trigger",0,[0],true,true,"A","SpawnPoint",12.5,"spawn:test",1,2,3]"""
         )!;
         Assert.Empty(spawn.Activations!);
         Assert.Equal(0, spawn.Condition);
@@ -218,6 +220,8 @@ public sealed class GuideWireTests
         Assert.True(spawn.NightSpawn);
         Assert.Equal("A", spawn.Scene);
         Assert.Equal("SpawnPoint", spawn.SourceScript);
+        Assert.Equal("trigger", spawn.Appears);
+        Assert.Equal(12.5f, spawn.SpawnChance);
         Assert.Equal("spawn:test", spawn.StableKey);
         Assert.Equal((1f, 2f, 3f), (spawn.X, spawn.Y, spawn.Z));
     }
@@ -252,7 +256,7 @@ public sealed class GuideWireTests
     public void Row_list_values_support_native_reference_metadata()
     {
         var spawns = JsonConvert.DeserializeObject<List<SpawnPoint>>(
-            """[[4,{"$id":"entries","$values":[0]}],[4,{"$ref":"entries"}]]"""
+            """[[8,{"$id":"entries","$values":[0]}],[8,{"$ref":"entries"}]]"""
         )!;
         Assert.Same(spawns[0].Entries, spawns[1].Entries);
         var locations = JsonConvert.DeserializeObject<List<SourceLocation>>(
@@ -266,19 +270,19 @@ public sealed class GuideWireTests
     [Theory]
     [InlineData("[]")]
     [InlineData("[-1]")]
-    [InlineData("[2048]")]
+    [InlineData("[8192]")]
     [InlineData("[2147483648]")]
     [InlineData("[1.5]")]
     [InlineData("[\"1\"]")]
     [InlineData("[null]")]
     [InlineData("[0,1]")]
-    [InlineData("[32]")]
-    [InlineData("[32,null]")]
-    [InlineData("[32,10]")]
-    [InlineData("[8,\"true\"]")]
-    [InlineData("[2,1.5]")]
-    [InlineData("[256,\"1\"]")]
-    [InlineData("[4,0]")]
+    [InlineData("[64]")]
+    [InlineData("[64,null]")]
+    [InlineData("[64,10]")]
+    [InlineData("[16,\"true\"]")]
+    [InlineData("[4,1.5]")]
+    [InlineData("[1024,\"1\"]")]
+    [InlineData("[8,0]")]
     public void Spawn_rows_reject_invalid_masks_types_and_lengths(string json) =>
         Assert.Throws<JsonSerializationException>(() =>
             JsonConvert.DeserializeObject<SpawnPoint>(json)
@@ -321,7 +325,7 @@ public sealed class GuideWireTests
     {
         var payload = MarkerPayload();
         payload.AddFirst(new JProperty("_strings", new JArray("A", "spawn:test", "fixed")));
-        payload["_spawn_points"] = JArray.Parse("""[[1952,"~0","~1",1,2,3]]""");
+        payload["_spawn_points"] = JArray.Parse("""[[7744,"~0","~1",1,2,3]]""");
         payload["_place_sets"] = JObject.Parse("""{"places:test":[[76,"~1","0","~2"]]}""");
         var data = GuideData.Parse(payload.ToString());
         Assert.NotSame(
@@ -372,7 +376,7 @@ public sealed class GuideWireTests
         var payload = MarkerPayload();
         payload["_conditions"] = JArray.Parse("[[],[]]");
         payload["_spawn_points"] = JArray.Parse(
-            """[[1954,0,"A","spawn:test",1,2,3],[1958,1,[],"A","spawn:test",1,2,3]]"""
+            """[[7748,0,"A","spawn:test",1,2,3],[7756,1,[],"A","spawn:test",1,2,3]]"""
         );
         payload["_character_spawns"] = JObject.Parse(
             """{"character:first":[0],"character:second":[1]}"""

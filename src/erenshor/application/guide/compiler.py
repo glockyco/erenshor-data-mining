@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from erenshor.domain.value_objects.item_public_view import PublicPlace, PublicSource, PublicUse
 
 from .schema import (
+    SOURCED_ITEM_ATOMS,
     Activation,
     ActivationRef,
     AtomKind,
@@ -149,7 +150,7 @@ MAX_GROUP_ATOMS = 8
 
 @dataclass(slots=True)
 class SubjectCondition:
-    """Where a condition applies: a zone line, a placement, an item bag, or a vendor item."""
+    """Where a condition applies: a zone line, a placement, an item bag, a vendor item, or a quest route."""
 
     kind: SubjectKind
     key: str
@@ -185,7 +186,12 @@ class CompiledData:
     source_places: dict[str, tuple[PublicPlace, ...]] = field(default_factory=dict)
     source_ranks: dict[str, tuple[int, int]] = field(default_factory=dict)
     source_uses: dict[str, list[PublicUse]] = field(default_factory=dict)
+    standings: dict[str, float] = field(default_factory=dict)
     quest_uses: dict[tuple[str, str], list[PublicUse]] = field(default_factory=dict)
+    # Quests that take one of several sets of items.
+    choice_quests: frozenset[str] = frozenset()
+    # The items that light a forge, any one of which is enough.
+    fuel: tuple[Node, ...] = ()
     encounters: dict[str, list[dict[str, object]]] = field(default_factory=dict)
     zone_line_destination_contexts: dict[str, dict[str, object]] = field(default_factory=dict)
     acquisitions_by_item: dict[str, list[PublicSource]] = field(default_factory=dict)
@@ -217,8 +223,16 @@ def compile_graph(graph: EntityGraph) -> CompiledData:
     compiled.source_facts = graph.source_facts
     compiled.source_places = graph.source_places
     compiled.source_ranks = graph.source_ranks
+    compiled.standings = graph.standings
     compiled.source_uses = graph.source_uses
     compiled.quest_uses = graph.quest_uses
+    variants: dict[str, set[str | None]] = defaultdict(set)
+    for (quest, _), uses in graph.quest_uses.items():
+        variants[quest].update(use.variant_key for use in uses)
+    compiled.choice_quests = frozenset(quest for quest, keys in variants.items() if len(keys) > 1)
+    compiled.fuel = tuple(
+        sorted((node for node in graph.nodes_of_type(NodeType.ITEM) if node.is_fuel), key=lambda node: node.key)
+    )
     compiled.encounters = graph.encounters
     compiled.zone_line_destination_contexts = graph.zone_line_destination_contexts
     for key, fact in graph.source_facts.items():
@@ -339,7 +353,7 @@ def _node_flags(node: Node) -> int:
         flags |= NodeFlags.INVULNERABLE
     if node.is_rare:
         flags |= NodeFlags.IS_RARE
-    if node.is_trigger_spawn:
+    if node.appears == "trigger":
         flags |= NodeFlags.IS_TRIGGER_SPAWN
     return flags
 
@@ -528,7 +542,7 @@ def _atom_order(atom: GateAtom) -> tuple[str, ...]:
 
 
 def _compile_conditions(graph: EntityGraph, compiled: CompiledData) -> None:
-    """Combine the gates of every zone line, placement, item bag, and vendor item."""
+    """Combine the gates of every zone line, placement, item bag, vendor item, and quest route."""
     index: dict[Condition, int] = {}
 
     def add(kind: SubjectKind, key: str, condition: Condition | None, detail: str | None = None) -> None:
@@ -566,6 +580,13 @@ def _compile_conditions(graph: EntityGraph, compiled: CompiledData) -> None:
         add(
             SubjectKind.VENDOR_ITEM, vendor, combine_gates(graph.gates_for(SubjectKind.VENDOR_ITEM, vendor, item)), item
         )
+    for route in sorted(
+        {gate.subject_key for gate in graph.all_gates() if gate.subject_kind == SubjectKind.QUEST_ROUTE}
+    ):
+        add(SubjectKind.QUEST_ROUTE, route, combine_gates(graph.gates_for(SubjectKind.QUEST_ROUTE, route)))
+    for item_route in graph.item_routes:
+        holds_item: Condition = ((GateAtom(AtomKind.ITEM_HELD, item_route.item_key),),)
+        add(SubjectKind.ITEM_ROUTE, item_route.key, holds_item)
 
 
 # A requirement chain longer than this ends the search as satisfiable.
@@ -614,10 +635,7 @@ def _check_requirement_cycles(compiled: CompiledData) -> None:
         return any(
             all(
                 atom not in banned
-                and (
-                    atom.kind not in (AtomKind.ITEM_HELD, AtomKind.KEY_HELD, AtomKind.PLANNING_SLOT_ITEM)
-                    or obtainable(atom, banned, depth)
-                )
+                and (atom.kind not in SOURCED_ITEM_ATOMS - {AtomKind.ROOM_FURNISHED} or obtainable(atom, banned, depth))
                 for atom in group
             )
             for group in condition

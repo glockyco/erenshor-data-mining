@@ -1,4 +1,4 @@
-"""Schema 11 wire encoding for the embedded guide.
+"""Wire encoding for the embedded guide.
 
 Rows omit property names for the two large placement tables. Json.NET reference
 metadata shares identical paths, and the streaming reader expands pooled strings
@@ -14,12 +14,14 @@ from typing import Any
 
 SPAWN_FIELDS = (
     "activations",
+    "appears",
     "condition",
     "entries",
     "is_directly_placed",
     "night_spawn",
     "scene",
     "source_script",
+    "spawn_chance",
     "stable_key",
     "x",
     "y",
@@ -76,6 +78,7 @@ def encode_guide(guide: dict[str, Any]) -> dict[str, Any]:
                         "drop_invuln_on_holder",
                         "once_per_spawn_instance",
                         "random",
+                        "gives_back",
                     }
                     and member is False
                 )

@@ -6,8 +6,8 @@ namespace AdventureGuide.Navigation;
 
 /// <summary>
 /// Lazily creates and caches TMP_FontAsset objects for world markers.
-/// Two font assets: one for Font Awesome icon glyphs, one for Roboto
-/// sub-text labels. Both use the depth-occluded Distance Field shader
+/// Two font assets: one for Font Awesome icon glyphs, one for the game's
+/// name-plate font. Both use the depth-occluded Distance Field shader
 /// with a dark outline for contrast against any world background.
 /// </summary>
 internal static class MarkerFonts
@@ -31,8 +31,11 @@ internal static class MarkerFonts
     };
 
     // Outline settings — dark border for contrast on any background
-    private static readonly Color OutlineColor = new(0.04f, 0.03f, 0.02f, 0.85f);
-    private const float OutlineWidth = 0.18f;
+    private static readonly Color OutlineColor = new(0f, 0f, 0f, 0.9f);
+    private const float OutlineWidth = 0.2f;
+
+    // The outline grows inward too. A bolder face gives the letters back their width.
+    private const float FaceDilate = 0.08f;
 
     private static TMP_FontAsset? _iconFont;
     private static TMP_FontAsset? _subTextFont;
@@ -50,7 +53,7 @@ internal static class MarkerFonts
         }
     }
 
-    /// <summary>Font asset for Roboto sub-text labels. Null until ready.</summary>
+    /// <summary>Font asset for sub-text labels. Null until ready.</summary>
     public static TMP_FontAsset? SubTextFont
     {
         get
@@ -97,15 +100,17 @@ internal static class MarkerFonts
 
         var sdfShader = Shader.Find("TextMeshPro/Distance Field");
         var faFont = GameData.Misc?.FontAwesome;
-        var roboto = FindFont("Roboto-Regular");
-        if (sdfShader == null || faFont == null || roboto == null)
+        // The font of the game's own name plates, but lighter, so that a
+        // marker doesn't outshout them.
+        var labelFont = FindFont("LTRenovate-SemiBold") ?? FindFont("Roboto-Regular");
+        if (sdfShader == null || faFont == null || labelFont == null)
         {
             // Shader or font sources not loaded yet — retry later
             return;
         }
 
         _iconFont = CreateIconFont(faFont, sdfShader);
-        _subTextFont = CreateSubTextFont(roboto, sdfShader);
+        _subTextFont = CreateSubTextFont(labelFont, sdfShader);
 
         if (_iconFont == null || _subTextFont == null)
         {
@@ -183,21 +188,21 @@ internal static class MarkerFonts
         return asset;
     }
 
-    private static TMP_FontAsset? CreateSubTextFont(Font roboto, Shader sdfShader)
+    private static TMP_FontAsset? CreateSubTextFont(Font font, Shader sdfShader)
     {
-        var asset = TMP_FontAsset.CreateFontAsset(roboto);
+        var asset = TMP_FontAsset.CreateFontAsset(font);
         if (asset == null)
         {
             AdventureGuideLog.Current.LogError(
-                "MarkerFonts: Failed to create TMP_FontAsset from Roboto"
+                "MarkerFonts: Failed to create TMP_FontAsset from " + font.name + ""
             );
             return null;
         }
 
-        asset.name = "MarkerSubText-Roboto";
+        asset.name = "MarkerSubText";
         ConfigureMaterial(asset.material, sdfShader);
 
-        AdventureGuideLog.Current.LogInfo("MarkerFonts: Sub-text font created (Roboto SDF)");
+        AdventureGuideLog.Current.LogInfo($"MarkerFonts: Sub-text font created ({font.name} SDF)");
         return asset;
     }
 
@@ -209,6 +214,7 @@ internal static class MarkerFonts
 
         material.SetColor("_OutlineColor", OutlineColor);
         material.SetFloat("_OutlineWidth", OutlineWidth);
+        material.SetFloat("_FaceDilate", FaceDilate);
         material.EnableKeyword("OUTLINE_ON");
     }
 

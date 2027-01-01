@@ -8,31 +8,31 @@ from __future__ import annotations
 
 import sqlite3
 from collections import defaultdict
+from itertools import product
 from typing import TYPE_CHECKING
 
-from erenshor.application.processor.gates import SHIVER_MEET_ALL
-
-from .schema import AtomKind, Edge, EdgeType, Gate, GateAtom, NodeType, SubjectKind
+from .node_builder import POSSIBLE_PLACEMENT
+from .quest_edges import build_quest_edges
+from .schema import AtomKind, Edge, EdgeType, Gate, GateAtom, ItemRoute, NodeType, SubjectKind
 
 if TYPE_CHECKING:
     from .graph import EntityGraph
+    from .quest_edges import QuestFacts
 
 
 def build_edges(
     conn: sqlite3.Connection,
     graph: EntityGraph,
     scene_to_zone: dict[str, str],
+    facts: QuestFacts,
 ) -> None:
     """Add every relationship edge in the established deterministic order."""
-    _add_quest_acquisition_edges(conn, graph)
-    _add_quest_completion_edges(conn, graph)
-    _add_quest_chain_edges(conn, graph)
-    _add_quest_also_completes_edges(conn, graph)
-    _add_quest_faction_edges(conn, graph)
+    build_quest_edges(conn, graph, facts)
     _add_gates(conn, graph)
+    _add_summon_gates(conn, graph)
+    _add_worn_item_gates(conn, graph)
+    _add_item_routes(conn, graph)
     _add_target_entries(conn, graph)
-    _add_quest_step_edges(conn, graph)
-    _add_quest_dialog_prerequisite_edges(conn, graph)
     _add_character_spawn_edges(conn, graph)
     _add_character_faction_edges(conn, graph)
     _add_spawn_point_protector_edges(conn, graph)
@@ -41,188 +41,6 @@ def build_edges(
     _add_zone_contain_edges(conn, graph, scene_to_zone)
     _add_item_quest_edges(conn, graph)
     _add_item_spell_edges(conn, graph)
-
-
-def _add_quest_acquisition_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """quest → source (ASSIGNED_BY) from quest_acquisition_sources + quest_character_roles.
-
-    Handles all 6 acquisition methods:
-    - dialog: NPC gives quest via conversation (keyword)
-    - item_read: reading an item assigns the quest
-    - zone_entry: entering a zone assigns the quest
-    - quest_chain: completing another quest assigns this one
-    - partial_turnin: partial item turn-in assigns the quest
-    - scripted: hardcoded game event assigns the quest
-
-    Quests with no acquisition source are implicitly completable:
-    the player can walk up and complete them without formal acceptance.
-    """
-    alternative_groups = _quest_source_alternative_groups(conn, graph, acquisition=True)
-    rows = conn.execute("""
-        SELECT quest_stable_key, method, source_type, source_stable_key, note
-        FROM quest_acquisition_sources
-    """)
-    seen: set[tuple[str, str | None]] = set()
-    for r in rows:
-        quest_key = r["quest_stable_key"]
-        target_key = r["source_stable_key"]
-        method = r["method"]
-
-        # Skip if nodes don't exist in graph
-        if not graph.has_node(quest_key):
-            continue
-        if target_key and not graph.has_node(target_key):
-            continue
-
-        pair = (quest_key, target_key)
-        if pair in seen:
-            continue
-        seen.add(pair)
-
-        # Determine keyword for dialog-based assignments
-        keyword = None
-        if method == "dialog" and target_key:
-            keyword = _find_dialog_keyword(conn, target_key, quest_key, "assign")
-
-        if target_key:
-            # For non-dialog methods, store the method as note so the C#
-            # side knows the assignment mechanism (quest_chain, partial_turnin, etc.)
-            note = r["note"]
-            if not note and method != "dialog":
-                note = method
-            graph.add_edge(
-                Edge(
-                    source=quest_key,
-                    target=target_key,
-                    type=EdgeType.ASSIGNED_BY,
-                    keyword=keyword,
-                    group=alternative_groups.get((quest_key, target_key)),
-                    note=note,
-                )
-            )
-
-    # Giver role fallback: quest_character_roles 'giver' entries that
-    # don't already have an acquisition source edge.
-    rows = conn.execute("""
-        SELECT quest_stable_key, character_stable_key
-        FROM quest_character_roles
-        WHERE role = 'giver'
-    """)
-    for r in rows:
-        quest_key = r["quest_stable_key"]
-        char_key = r["character_stable_key"]
-        pair = (quest_key, char_key)
-        if pair in seen:
-            continue
-        seen.add(pair)
-        if not graph.has_node(quest_key) or not graph.has_node(char_key):
-            continue
-        keyword = _find_dialog_keyword(conn, char_key, quest_key, "assign")
-        graph.add_edge(
-            Edge(
-                source=quest_key,
-                target=char_key,
-                type=EdgeType.ASSIGNED_BY,
-                group=alternative_groups.get((quest_key, char_key)),
-                keyword=keyword,
-            )
-        )
-
-
-def _add_quest_completion_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """quest → character/zone/item (COMPLETED_BY) from quest_completion_sources."""
-    alternative_groups = _quest_source_alternative_groups(conn, graph, acquisition=False)
-    rows = conn.execute("""
-        SELECT DISTINCT quest_stable_key, method, source_type, source_stable_key, note
-        FROM quest_completion_sources
-    """)
-    for r in rows:
-        quest_key = r["quest_stable_key"]
-        target = r["source_stable_key"]
-        if not quest_key or not target:
-            continue
-        pair = (quest_key, target)
-        if not graph.has_node(quest_key) or not graph.has_node(target):
-            continue
-        keyword = None
-        if r["source_type"] == "character" and r["method"] in {"item_turnin", "talk"}:
-            keyword = _find_dialog_keyword(conn, target, quest_key, "complete")
-
-        graph.add_edge(
-            Edge(
-                source=quest_key,
-                target=target,
-                type=EdgeType.COMPLETED_BY,
-                group=alternative_groups.get(pair),
-                keyword=keyword,
-                note=r["note"],
-            )
-        )
-
-
-def _add_quest_chain_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """Quest chains from completion grants and canonical scripted acquisitions."""
-    rows = conn.execute("""
-        SELECT quest_stable_key, assign_new_quest_on_complete_stable_key
-        FROM quest_variants
-        WHERE assign_new_quest_on_complete_stable_key IS NOT NULL
-        UNION
-        SELECT source_stable_key AS quest_stable_key,
-               quest_stable_key AS assign_new_quest_on_complete_stable_key
-        FROM quest_acquisition_sources
-        WHERE method = 'quest_chain' AND source_type = 'quest' AND source_stable_key IS NOT NULL
-    """)
-    for r in rows:
-        src = r["quest_stable_key"]
-        tgt = r["assign_new_quest_on_complete_stable_key"]
-        if not graph.has_node(src) or not graph.has_node(tgt):
-            continue
-        graph.add_edge(Edge(source=src, target=tgt, type=EdgeType.CHAINS_TO))
-
-
-def _add_quest_also_completes_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """quest → quest (ALSO_COMPLETES) from quest_complete_other_quests."""
-    rows = conn.execute("""
-        SELECT qv.quest_stable_key, qcoq.completed_quest_stable_key
-        FROM quest_complete_other_quests qcoq
-        JOIN quest_variants qv ON qv.resource_name = qcoq.quest_variant_resource_name
-    """)
-    for r in rows:
-        src = r["quest_stable_key"]
-        tgt = r["completed_quest_stable_key"]
-        if not graph.has_node(src) or not graph.has_node(tgt):
-            continue
-        graph.add_edge(Edge(source=src, target=tgt, type=EdgeType.ALSO_COMPLETES))
-
-
-def _add_quest_faction_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """quest → faction (AFFECTS_FACTION) from quest_faction_affects.
-
-    Deduplicated across variants: same (quest, faction) only emits once.
-    """
-    rows = conn.execute("""
-        SELECT DISTINCT qv.quest_stable_key, qfa.faction_stable_key, qfa.modifier_value
-        FROM quest_faction_affects qfa
-        JOIN quest_variants qv ON qv.resource_name = qfa.quest_variant_resource_name
-    """)
-    seen: set[tuple[str, str]] = set()
-    for r in rows:
-        src = r["quest_stable_key"]
-        tgt = r["faction_stable_key"]
-        pair = (src, tgt)
-        if pair in seen:
-            continue
-        seen.add(pair)
-        if not graph.has_node(src) or not graph.has_node(tgt):
-            continue
-        graph.add_edge(
-            Edge(
-                source=src,
-                target=tgt,
-                type=EdgeType.AFFECTS_FACTION,
-                amount=r["modifier_value"],
-            )
-        )
 
 
 def _add_target_entries(conn: sqlite3.Connection, graph: EntityGraph) -> None:
@@ -262,6 +80,9 @@ def _add_gates(conn: sqlite3.Connection, graph: EntityGraph) -> None:
         subject = (r["subject_kind"], r["subject_stable_key"], r["item_stable_key"], r["gate"])
         groups[subject][r["group_index"]].append(atom)
     for (kind, subject_key, item_key, gate), by_index in groups.items():
+        if kind == SubjectKind.SPAWN_POINT and gate.startswith("damage_release:"):
+            # The Reliquary Fiend stands there before its wards appear, so they only prepare its defeat.
+            continue
         graph.add_gate(
             Gate(
                 subject_kind=SubjectKind(kind),
@@ -276,6 +97,117 @@ def _add_gates(conn: sqlite3.Connection, graph: EntityGraph) -> None:
         if key not in db_names:
             raise ValueError(f"gate names quest {key!r}, which has no DB name")
         graph.add_quest_db_name(key, db_names[key])
+
+
+def _add_summon_gates(conn: sqlite3.Connection, graph: EntityGraph) -> None:
+    """What the player does before a character appears that only a death or a talk brings.
+
+    Characters that join a running fight have no gate, because the fight is the way to meet them.
+    """
+    placements = dict(
+        conn.execute(
+            "SELECT character_stable_key, COUNT(DISTINCT spawn_point_stable_key) FROM character_spawns GROUP BY 1"
+        )
+    )
+    summons: dict[str, dict[tuple[str, str], dict[int, set[str]]]] = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(set))
+    )
+    kinds: dict[str, set[str]] = defaultdict(set)
+    for r in conn.execute("""
+        SELECT character_stable_key, spawn_point_stable_key, source_field, summon, summoner_index, summoner_stable_key
+        FROM character_summons ORDER BY 1, 2, 3, 5, 6
+    """):
+        kinds[r["character_stable_key"]].add(r["summon"])
+        summons[r["character_stable_key"]][r["spawn_point_stable_key"], r["source_field"]][r["summoner_index"]].add(
+            r["summoner_stable_key"]
+        )
+    for key, ways in summons.items():
+        node = graph.get_node(key)
+        if node is None or placements.get(key) != len({spawn for spawn, _ in ways}):
+            continue
+        if kinds[key] == {"defeated"}:
+            # One death of each summoner of a field brings the character.
+            deaths = [[sorted(way[index]) for index in sorted(way)] for way in ways.values()]
+            groups = dict.fromkeys(
+                tuple(GateAtom(AtomKind.ENCOUNTER_WON, summoner) for summoner in chosen)
+                for death in deaths
+                for chosen in product(*death)
+            )
+            graph.add_gate(Gate(SubjectKind.CHARACTER, key, "summon:defeated", tuple(groups)))
+            names = dict.fromkeys(
+                " and ".join(dict.fromkeys(_display_name(conn, atom.ref) for atom in group)) for group in groups
+            )
+            node.arrival = f"First defeat {' or '.join(names)}. {node.display_name} appears afterwards."
+        elif kinds[key] == {"dialog"}:
+            rows = conn.execute(
+                """
+                SELECT DISTINCT d.character_stable_key AS host, d.keywords, d.required_quest_stable_key AS quest
+                FROM character_dialogs d
+                JOIN character_summons s ON s.summoner_stable_key = d.character_stable_key
+                    AND s.character_stable_key = d.spawn_character_stable_key
+                WHERE d.spawn_character_stable_key = ?
+                """,
+                (key,),
+            ).fetchall()
+            if len(rows) != 1 or not rows[0]["keywords"]:
+                raise ValueError(f"Expected one keyword that brings {key}")
+            ((host, keywords, quest),) = rows
+            keyword = keywords.split(",", maxsplit=1)[0].strip()
+            node.arrival = f'Say "{keyword}" to {_display_name(conn, host)}. {node.display_name} appears afterwards.'
+            if quest:
+                atom = GateAtom(AtomKind.QUEST_DONE, quest)
+                graph.add_gate(Gate(SubjectKind.CHARACTER, key, "summon:dialog", ((atom,),)))
+
+
+def _display_name(conn: sqlite3.Connection, character: str) -> str:
+    row = conn.execute("SELECT display_name FROM characters WHERE stable_key = ?", (character,)).fetchone()
+    if row is None:
+        raise ValueError(f"Missing character {character}")
+    return str(row[0])
+
+
+def _add_worn_item_gates(conn: sqlite3.Connection, graph: EntityGraph) -> None:
+    """Characters who deal with the player only while an item is worn, from their needed standing."""
+    rows = conn.execute("""
+        SELECT DISTINCT dealing.need_stable_key AS character, worn.need_stable_key AS item
+        FROM progression_needs standing
+        JOIN progression_needs dealing USING (node_stable_key, way_key)
+        JOIN progression_needs worn ON worn.node_stable_key = standing.need_stable_key
+        WHERE standing.relation = 'standing'
+            AND dealing.relation IN ('talk to', 'gives', 'sells', 'turn in to')
+            AND worn.relation = 'equipped'
+            AND NOT EXISTS (
+                SELECT 1 FROM progression_needs other
+                WHERE other.node_stable_key = standing.need_stable_key AND other.relation <> 'equipped'
+            )
+        ORDER BY 1, 2
+    """).fetchall()
+    items: dict[str, list[str]] = defaultdict(list)
+    for r in rows:
+        items[r["character"]].append(r["item"])
+    for character, worn in items.items():
+        if graph.has_node(character):
+            groups = tuple((GateAtom(AtomKind.ITEM_WORN, item),) for item in worn)
+            graph.add_gate(Gate(SubjectKind.CHARACTER, character, "standing:worn", groups))
+
+
+def _add_item_routes(conn: sqlite3.Connection, graph: EntityGraph) -> None:
+    """Ways between zones that a click on an item opens, such as the Azynthian Riftstone.
+
+    Only spells with a zone of their own count. A portal spell works anywhere, so it is no way
+    from one zone to the next.
+    """
+    for r in conn.execute("""
+        SELECT t.route_key, t.from_zone_stable_key, t.to_zone_stable_key, i.stable_key AS item
+        FROM travel_routes t
+        JOIN items i ON i.item_effect_on_click_stable_key = t.source_stable_key
+        WHERE t.mechanism = 'spell' AND t.from_zone_stable_key IS NOT NULL AND t.to_zone_stable_key IS NOT NULL
+        ORDER BY t.route_key, i.stable_key
+    """):
+        if graph.has_node(r["from_zone_stable_key"]) and graph.has_node(r["to_zone_stable_key"]):
+            graph.item_routes.append(
+                ItemRoute(r["route_key"], r["from_zone_stable_key"], r["to_zone_stable_key"], r["item"])
+            )
 
 
 def _planning_slot_instruction(conn: sqlite3.Connection, line: str, slot: str, item: str) -> str:
@@ -300,141 +232,6 @@ def _planning_slot_instruction(conn: sqlite3.Connection, line: str, slot: str, i
     raise ValueError(f"Unknown planning-slot role {row['slot_kind']!r} for {line}.{slot}")
 
 
-def _add_quest_step_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """Build step edges from various game data sources.
-
-    Step edges encode the quest walkthrough: talk to NPC, kill NPC,
-    travel to zone, shout at NPC, read item.  Sources:
-    - Kill: characters.quest_complete_on_death
-    - Travel: zones.complete_quest_on_enter_stable_key
-    - Read: items.complete_on_read_stable_key
-    - Talk: quest_completion_sources (method='talk')
-    - Shout: characters.shout_trigger_quest_stable_key
-    """
-    completion_groups = _quest_source_alternative_groups(conn, graph, acquisition=False)
-
-    # Travel steps from zone-triggered quests
-    rows = conn.execute("""
-        SELECT stable_key, complete_quest_on_enter_stable_key,
-               complete_second_quest_on_enter_stable_key
-        FROM zones
-        WHERE complete_quest_on_enter_stable_key IS NOT NULL
-           OR complete_second_quest_on_enter_stable_key IS NOT NULL
-    """)
-    for r in rows:
-        zone_key = r["stable_key"]
-        for col in ("complete_quest_on_enter_stable_key", "complete_second_quest_on_enter_stable_key"):
-            quest_key = r[col]
-            if quest_key and graph.has_node(quest_key) and graph.has_node(zone_key):
-                graph.add_edge(
-                    Edge(
-                        source=quest_key,
-                        target=zone_key,
-                        type=EdgeType.STEP_TRAVEL,
-                        group=completion_groups.get((quest_key, zone_key)),
-                    )
-                )
-
-    # Read steps from items that complete quests
-    rows = conn.execute("""
-        SELECT stable_key, complete_on_read_stable_key
-        FROM items
-        WHERE complete_on_read_stable_key IS NOT NULL
-    """)
-    for r in rows:
-        item_key = r["stable_key"]
-        quest_key = r["complete_on_read_stable_key"]
-        if graph.has_node(item_key) and graph.has_node(quest_key):
-            graph.add_edge(
-                Edge(
-                    source=quest_key,
-                    target=item_key,
-                    group=completion_groups.get((quest_key, item_key)),
-                    type=EdgeType.STEP_READ,
-                )
-            )
-
-    # Kill steps from characters.quest_complete_on_death
-    rows = conn.execute("""
-        SELECT stable_key, quest_complete_on_death
-        FROM characters
-        WHERE quest_complete_on_death IS NOT NULL
-    """)
-    for r in rows:
-        char_key = r["stable_key"]
-        quest_key = r["quest_complete_on_death"]
-        if graph.has_node(char_key) and graph.has_node(quest_key):
-            graph.add_edge(
-                Edge(
-                    source=quest_key,
-                    target=char_key,
-                    group=completion_groups.get((quest_key, char_key)),
-                    type=EdgeType.STEP_KILL,
-                )
-            )
-
-    # Talk steps from quest_completion_sources where method is 'talk'
-    rows = conn.execute("""
-        SELECT quest_stable_key, source_stable_key
-        FROM quest_completion_sources
-        WHERE method = 'talk' AND source_type = 'character'
-    """)
-    for r in rows:
-        quest_key = r["quest_stable_key"]
-        char_key = r["source_stable_key"]
-        if not quest_key or not char_key:
-            continue
-        if graph.has_node(quest_key) and graph.has_node(char_key):
-            keyword = _find_dialog_keyword(conn, char_key, quest_key, "complete")
-            graph.add_edge(
-                Edge(
-                    source=quest_key,
-                    target=char_key,
-                    type=EdgeType.STEP_TALK,
-                    keyword=keyword,
-                    group=completion_groups.get((quest_key, char_key)),
-                )
-            )
-
-    # Shout steps from characters with shout_trigger_quest_stable_key
-    rows = conn.execute("""
-        SELECT stable_key, shout_trigger_quest_stable_key, shout_trigger_keyword
-        FROM characters
-        WHERE shout_trigger_quest_stable_key IS NOT NULL
-              AND shout_trigger_quest_stable_key != ''
-    """)
-    for r in rows:
-        char_key = r["stable_key"]
-        quest_key = r["shout_trigger_quest_stable_key"]
-        if graph.has_node(char_key) and graph.has_node(quest_key):
-            graph.add_edge(
-                Edge(
-                    source=quest_key,
-                    target=char_key,
-                    type=EdgeType.STEP_SHOUT,
-                    keyword=r["shout_trigger_keyword"],
-                )
-            )
-
-
-def _add_quest_dialog_prerequisite_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """quest → quest (REQUIRES_QUEST) from character_dialogs.required_quest_stable_key."""
-    rows = conn.execute("""
-        SELECT required_quest_stable_key, complete_quest_stable_key
-        FROM character_dialogs
-        WHERE required_quest_stable_key IS NOT NULL
-          AND complete_quest_stable_key IS NOT NULL
-    """)
-    for r in rows:
-        src = r["complete_quest_stable_key"]
-        tgt = r["required_quest_stable_key"]
-        if src == tgt:
-            continue
-        if not graph.has_node(src) or not graph.has_node(tgt):
-            continue
-        graph.add_edge(Edge(source=src, target=tgt, type=EdgeType.REQUIRES_QUEST))
-
-
 def _add_character_spawn_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
     """character ↔ spawn_point edges.
 
@@ -442,11 +239,11 @@ def _add_character_spawn_edges(conn: sqlite3.Connection, graph: EntityGraph) -> 
     spawn_point → character (SPAWNS_CHARACTER)
     character → zone (SPAWNS_IN) — one edge per distinct zone
     """
-    rows = conn.execute("""
-        SELECT character_stable_key, spawn_point_stable_key,
-               zone_stable_key, spawn_chance, is_rare
-        FROM character_spawns
-        WHERE COALESCE(is_map_visible, 1) = 1 AND spawn_point_stable_key IS NOT NULL
+    rows = conn.execute(f"""
+        SELECT cs.character_stable_key, cs.spawn_point_stable_key,
+               cs.zone_stable_key, cs.spawn_chance, cs.is_rare
+        FROM character_spawns cs
+        WHERE {POSSIBLE_PLACEMENT}
     """)
     char_zones: dict[str, set[str]] = {}
     for r in rows:
@@ -460,6 +257,7 @@ def _add_character_spawn_edges(conn: sqlite3.Connection, graph: EntityGraph) -> 
                     source=char_key,
                     target=sp_key,
                     type=EdgeType.HAS_SPAWN,
+                    chance=r["spawn_chance"],
                 )
             )
             graph.add_edge(
@@ -659,83 +457,3 @@ def _add_item_spell_edges(conn: sqlite3.Connection, graph: EntityGraph) -> None:
 # ---------------------------------------------------------------------------
 # Internal helpers
 # ---------------------------------------------------------------------------
-
-
-def _quest_source_alternative_groups(
-    conn: sqlite3.Connection,
-    graph: EntityGraph,
-    *,
-    acquisition: bool,
-) -> dict[tuple[str, str], str]:
-    """Index grouped alternatives among valid quest source targets.
-
-    Source rows are deduplicated by ``(quest, target)`` before counting, and
-    rows whose quest or target node is absent are ignored.  The returned index
-    contains only quests with multiple distinct valid targets, so a missing
-    lookup means the edge should remain ungrouped.
-    """
-    table = "quest_acquisition_sources" if acquisition else "quest_completion_sources"
-    targets_by_quest: dict[str, set[str]] = {}
-    rows = conn.execute(f"""
-        SELECT quest_stable_key, source_stable_key
-        FROM {table}
-    """)
-    for row in rows:
-        quest_key = row["quest_stable_key"]
-        target_key = row["source_stable_key"]
-        if not quest_key or not target_key or not graph.has_node(quest_key) or not graph.has_node(target_key):
-            continue
-        targets_by_quest.setdefault(quest_key, set()).add(target_key)
-
-    if acquisition:
-        rows = conn.execute("""
-            SELECT quest_stable_key, character_stable_key
-            FROM quest_character_roles
-            WHERE role = 'giver'
-        """)
-        for row in rows:
-            quest_key = row["quest_stable_key"]
-            target_key = row["character_stable_key"]
-            if quest_key and target_key and graph.has_node(quest_key) and graph.has_node(target_key):
-                targets_by_quest.setdefault(quest_key, set()).add(target_key)
-
-    prefix = "acquisition" if acquisition else "completion"
-    groups: dict[tuple[str, str], str] = {}
-    for quest_key, targets in targets_by_quest.items():
-        # The event finishes only after every keeper conversation.
-        if not acquisition and quest_key == SHIVER_MEET_ALL:
-            continue
-        if len(targets) > 1:
-            group = f"{prefix}:{quest_key}"
-            for target_key in targets:
-                groups[(quest_key, target_key)] = group
-    return groups
-
-
-def _find_dialog_keyword(
-    conn: sqlite3.Connection,
-    character_key: str,
-    quest_key: str,
-    role: str,
-) -> str | None:
-    """Find the dialog keyword a player says to trigger quest assign/complete.
-
-    Searches character_dialogs for a dialog entry that references the quest.
-    """
-    if role == "assign":
-        row = conn.execute(
-            "SELECT keywords FROM character_dialogs WHERE character_stable_key = ? AND assign_quest_stable_key = ?",
-            (character_key, quest_key),
-        ).fetchone()
-    elif role == "complete":
-        row = conn.execute(
-            "SELECT keywords FROM character_dialogs WHERE character_stable_key = ? AND complete_quest_stable_key = ?",
-            (character_key, quest_key),
-        ).fetchone()
-    else:
-        return None
-
-    if row and row["keywords"]:
-        keywords: str = row["keywords"]
-        return keywords.split(",", maxsplit=1)[0].strip()
-    return None

@@ -21,12 +21,16 @@ internal static class QuestAssignPatch
     {
         if (!QuestMirrorPolicy.WasAdded(__state, GameData.HasQuest.Contains(_questName)))
             return;
+        PatchGuard.Run(nameof(QuestAssignPatch), _questName, OnAssigned);
+    }
 
-        Tracker?.OnQuestAssigned(_questName);
+    private static void OnAssigned(string questName)
+    {
+        Tracker?.OnQuestAssigned(questName);
         Nav?.OnGameStateChanged(Tracker?.CurrentZone ?? "");
         Loot?.MarkDirty();
 
         if (TrackerPins is { Enabled: true, AutoTrackEnabled: true })
-            TrackerPins.Track(_questName);
+            TrackerPins.Track(questName);
     }
 }

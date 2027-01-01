@@ -12,12 +12,12 @@ public sealed class ThemeMetricsTests
     public void Window_metrics_scale_with_fonts(float scale)
     {
         var m = ThemeMetrics.For(scale);
-        Assert.Equal(4f * scale, m.FramePaddingX);
+        Assert.Equal(6f * scale, m.FramePaddingX);
         Assert.Equal(3f * scale, m.FramePaddingY);
         Assert.Equal(8f * scale, m.ItemSpacingX);
-        Assert.Equal(4f * scale, m.ItemSpacingY);
+        Assert.Equal(5f * scale, m.ItemSpacingY);
         Assert.Equal(16f * scale, m.IndentSpacing);
-        Assert.Equal(4f * scale, m.TabRounding);
-        Assert.Equal(scale, m.ChildBorderSize);
+        Assert.Equal(8f * scale, m.WindowPadding);
+        Assert.Equal(Math.Max(1f, scale), m.ChildBorderSize);
     }
 }

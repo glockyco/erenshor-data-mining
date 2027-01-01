@@ -109,6 +109,9 @@ def test_every_database_gate_reaches_the_guide(main_clean_db: Path, graph: Entit
     checked = 0
     missing: list[str] = []
     for (kind, subject, item, gate), gate_groups in sorted(gates.items(), key=lambda pair: str(pair[0])):
+        if kind == "spawn_point" and gate.startswith("damage_release:"):
+            # The creature stands there before the fight, so this only prepares its defeat.
+            continue
         for condition in conditions.get((kind, subject, item), []):
             checked += 1
             if condition is None or not all(any(g <= group for g in gate_groups) for group in condition):
@@ -132,7 +135,11 @@ def test_public_sources_and_shared_places_are_serialized_once(
         path = Path(__file__).resolve().parents[2] / "quest_guides" / "quest-guide.json"
         guide = decode_mod_guide(path.read_text())
 
-    item_keys = set(guide["_gate_items"])
+    # An item that only closes a quest start needs its name, not its sources.
+    atoms = [atom for condition in guide["_conditions"] for group in condition for atom in group]
+    named_only = {atom["ref"] for atom in atoms if atom["kind"] == "item_not_held"}
+    named_only -= {atom["ref"] for atom in atoms if atom["kind"] != "item_not_held"}
+    item_keys = {key for key, item in guide["_gate_items"].items() if key not in named_only or "sources" in item}
     use_keys: set[str] = set()
     acquisition_keys: set[str] = set()
 
@@ -163,7 +170,11 @@ def test_public_sources_and_shared_places_are_serialized_once(
     with DatabaseConnection(main_clean_db, read_only=True) as database:
         repository = ItemPublicViewRepository(database)
         sources = repository.sources()
-        expected = {source.source_key: source for source in sources if source.item_stable_key in item_keys}
+        expected = {
+            source.source_key: source
+            for source in sources
+            if source.item_stable_key in item_keys and source.kind != "auction_house"
+        }
         place_sets = {source.place_set_key for source in expected.values() if source.place_set_key is not None}
         place_sets.update(
             use["place_set_key"] for use in guide["_item_uses"].values() if use.get("place_set_key") is not None
@@ -174,7 +185,7 @@ def test_public_sources_and_shared_places_are_serialized_once(
     assert len(guide["_sources"]) == len(expected)
     assert set(guide["_sources"]) == set(expected)
     assert acquisition_keys <= expected.keys()
-    assert guide["_version"] == 11
+    assert guide["_version"] == 14
     assert "_source_facts" not in guide
     assert "_source_ranks" not in guide
     assert set(guide["_place_sets"]) == place_sets
@@ -195,7 +206,8 @@ def test_public_sources_and_shared_places_are_serialized_once(
         assert entry.get("chance") == source.probability_min
         assert entry.get("chance_max") == source.probability_max
         assert entry.get("quantity") == source.quantity_min
-        assert conditions(entry) == source.conditions
+        # The guide itself adds the worn item that brings a creature into any zone.
+        assert tuple(atom for atom in conditions(entry) if atom.gate_key != "zone_wide_spawn") == source.conditions
         if key in graph.source_ranks:
             tier, depth = graph.source_ranks[key]
             assert entry["rank"] == {"tier": tier, "depth": depth}

@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from erenshor.domain.value_objects.item_public_view import PublicPlace, PublicSource, PublicUse
 
-    from .schema import Edge, EdgeType, Gate, Node, NodeType, SubjectKind
+    from .schema import Edge, EdgeType, Gate, ItemRoute, Node, NodeType, SubjectKind
 
 
 class EntityGraph:
@@ -46,12 +46,14 @@ class EntityGraph:
         "_out",
         "_quest_db_names",
         "encounters",
+        "item_routes",
         "quest_uses",
         "source_exclusions",
         "source_facts",
         "source_places",
         "source_ranks",
         "source_uses",
+        "standings",
         "zone_line_destination_contexts",
     )
 
@@ -72,6 +74,8 @@ class EntityGraph:
         # The lowest progression rank (tier, depth) of each acquisition's ways to its item.
         self.source_ranks: dict[str, tuple[int, int]] = {}
         self.source_uses: dict[str, list[PublicUse]] = {}
+        # The standing a new character starts with in each faction, by the game's name.
+        self.standings: dict[str, float] = {}
         self.quest_uses: dict[tuple[str, str], list[PublicUse]] = {}
         self.encounters: dict[str, list[dict[str, object]]] = {
             family: []
@@ -83,6 +87,7 @@ class EntityGraph:
             )
         }
         self.zone_line_destination_contexts: dict[str, dict[str, object]] = {}
+        self.item_routes: list[ItemRoute] = []
 
     # -- Mutation (build phase) --
 
@@ -95,6 +100,11 @@ class EntityGraph:
     def add_edge(self, edge: Edge) -> None:
         """Append an edge.  Nodes need not exist yet."""
         self._edges.append(edge)
+
+    def remove_edges(self, edges: Iterable[Edge]) -> None:
+        """Remove edges. Rebuild the indexes afterwards."""
+        removed = {id(edge) for edge in edges}
+        self._edges = [edge for edge in self._edges if id(edge) not in removed]
 
     def add_gate(self, gate: Gate) -> None:
         """Add a gate. Gates on one subject combine with AND."""
@@ -239,6 +249,11 @@ class EntityGraph:
 
     def gates_for(self, kind: SubjectKind, key: str, item_key: str | None = None) -> list[Gate]:
         return self._gates_by_subject.get((kind, key, item_key), [])
+
+    def preparation(self, character: str) -> str | None:
+        """What the player does so that a character appears or can be hurt."""
+        node = self._nodes.get(character)
+        return " ".join(filter(None, (node.arrival, node.preparation))) or None if node is not None else None
 
     def quest_db_name(self, quest_key: str) -> str:
         """DB name of a quest that a gate names, which the game's state is keyed by."""

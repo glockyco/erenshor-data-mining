@@ -18,7 +18,11 @@ public sealed partial class GateConditions
 
     public IReadOnlyList<List<List<GateAtom>>> SourceRequirements(ItemSource source)
     {
-        if (source.CanonicalFact == null)
+        if (
+            source.CanonicalFact == null
+            || source.CanonicalFact.AvailabilityGates.Length == 0
+                && source.CanonicalLocation is not { AvailabilityGates.Length: > 0 }
+        )
             return Array.Empty<List<List<GateAtom>>>();
         var result = new List<List<List<GateAtom>>>();
         Add(source.CanonicalFact.AvailabilityGates);
@@ -126,6 +130,7 @@ public sealed partial class GateConditions
             ),
             "item_held" => Facts.ItemCount(atom.ReferenceStableKey!) > 0,
             "item_not_owned" => Facts.ItemCount(atom.ReferenceStableKey!) == 0,
+            "item_worn" => Facts.IsWorn(atom.ReferenceStableKey!),
             "key_held" => Facts.ItemCount(atom.ReferenceStableKey!) > 0
                 || atom.GameId != null && Facts.IsOnKeyring(atom.GameId),
             "room_furnished" or "planning_slot_item" => string.Equals(
@@ -139,14 +144,16 @@ public sealed partial class GateConditions
             ) == (atom.Value == "true"),
             "actor_level" when atom.Actor == "player" => Within(Facts.PlayerLevel, atom),
             // These describe the selected action, source actor or requested quality.
+            // The hour comes around by itself, so it never closes a source. The
+            // guide says to wait for it instead (ItemSourcePolicy.WaitsForHour).
             "actor_level"
             or "actor_class"
             or "encounter_won"
             or "spoken_word"
             or "quality"
             or "route"
-            or "zone_use" => true,
-            "time_of_day" => ItemSourcePolicy.IsFishingDay(Facts.Hour) == (atom.Value == "day"),
+            or "zone_use"
+            or "time_of_day" => true,
             _ => throw new InvalidOperationException(
                 $"Unsupported canonical availability predicate: {atom.Predicate}"
             ),

@@ -29,7 +29,7 @@ public sealed class CharacterSlotStateTests
             .ToArray();
         Assert.Equal(declared, CharacterSlotState.All);
         Assert.Equal(
-            new[] { "Owner", "TrackedQuests", "NavQuest", "NavStep" },
+            new[] { "Owner", "TrackedQuests", "NavQuest", "NavStep", "NavTarget" },
             CharacterSlotState.All.Select(key => key.Name)
         );
         Assert.Equal(
@@ -189,6 +189,8 @@ public sealed class CharacterSlotStateTests
             return new PersistedValue<T>(this, $"{section}.{key}", defaultValue);
         }
 
+        public void Save() { }
+
         public void Dispose() { }
     }
 
@@ -216,8 +218,6 @@ public sealed class CharacterSlotStateTests
             }
         }
         public event EventHandler? SettingChanged;
-
-        public void SetSerializedValue(string value) => throw new NotSupportedException();
 
         public void Dispose() { }
     }

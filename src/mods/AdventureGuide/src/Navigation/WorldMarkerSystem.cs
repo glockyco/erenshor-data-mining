@@ -252,14 +252,19 @@ public sealed class WorldMarkerSystem
         foreach (var quest in _data.All)
         {
             bool isActive = _state.IsActionable(quest);
-            bool isCompleted = _state.IsCompleted(quest);
             bool isRepeatable = quest.Flags is { Repeatable: true };
 
-            // Quest givers: available quests (not active, not completed, or repeatable+completed)
-            if (!isActive && (!isCompleted || isRepeatable))
-                CollectQuestGiverMarkers(quest, currentScene, isRepeatable);
-
             if (!isActive)
+            {
+                CollectQuestGiverMarkers(quest, currentScene, isRepeatable);
+                // Another round has no journal entry, so only items in hand show
+                // that the player wants to hand it in.
+                if (_state.CanRepeat(quest) && HasAllRequiredItems(quest))
+                    CollectTurnInMarkers(quest, currentScene, isRepeatable);
+                continue;
+            }
+            // Its only steps start it, and the player has done that.
+            if (quest.CannotComplete)
                 continue;
 
             // Turn-in markers and objectives: only for active quests
@@ -304,34 +309,19 @@ public sealed class WorldMarkerSystem
 
     /// <summary>
     /// Quest giver markers: ! over NPCs that can assign quests the player
-    /// hasn't started (or repeatable quests they've completed).
+    /// hasn't started (or repeatable quests they've completed), while the
+    /// start is open. Of several starts of one NPC, the first open one shows.
     /// </summary>
     private void CollectQuestGiverMarkers(QuestEntry quest, string scene, bool repeatable)
     {
         if (quest.Acquisition == null)
             return;
 
-        // Check chain prerequisites — skip if any isn't completed.
-        // Prerequisites with an Item field are item-acquisition chains (needed
-        // to complete the quest, not to start it) and don't gate availability.
-        if (quest.Prerequisites != null)
-        {
-            foreach (var prereq in quest.Prerequisites)
-            {
-                if (prereq.Item != null)
-                    continue;
-                var prereqQuest = _data.GetByStableKey(prereq.QuestKey);
-                if (prereqQuest == null || !_state.IsCompleted(prereqQuest))
-                    return;
-            }
-        }
-
         foreach (var acq in quest.Acquisition)
         {
             if (
-                acq.SourceType != "character"
-                || acq.SourceStableKey == null
-                || !HasSpawnInScene(acq.SourceStableKey, scene)
+                !QuestStarts.ShowsGiver(quest, acq, _state)
+                || !HasSpawnInScene(acq.SourceStableKey!, scene)
             )
                 continue;
 
@@ -339,7 +329,7 @@ public sealed class WorldMarkerSystem
             string? subText = acq.Keyword != null ? $"Say '{acq.Keyword}'" : "Talk to";
             string displayName = acq.SourceName ?? quest.DisplayName;
 
-            EmitPerSpawnMarkers(acq.SourceStableKey, scene, displayName, questType, subText);
+            EmitPerSpawnMarkers(acq.SourceStableKey!, scene, displayName, questType, subText);
         }
     }
 
@@ -359,6 +349,7 @@ public sealed class WorldMarkerSystem
             if (
                 comp.SourceType != "character"
                 || comp.SourceStableKey == null
+                || !_state.Gates.IsAvailable(comp.Condition)
                 || !HasSpawnInScene(comp.SourceStableKey, scene)
             )
                 continue;
@@ -394,8 +385,9 @@ public sealed class WorldMarkerSystem
         bool hasSubQuest = resolved != step && resolvedQuest != null;
 
         // Current step target (or resolved sub-quest step target)
-        EmitStepTargetMarker(step, scene);
-        if (hasSubQuest)
+        if (!QuestStarts.IsEndingClosed(quest, step, _state.Gates))
+            EmitStepTargetMarker(step, scene);
+        if (hasSubQuest && !QuestStarts.IsEndingClosed(resolvedQuest!, resolved!, _state.Gates))
             EmitStepTargetMarker(resolved!, scene);
 
         // NPC sources for ALL uncollected required items (not just current step)
@@ -500,7 +492,9 @@ public sealed class WorldMarkerSystem
             return;
         if (
             ItemSourcePolicy.IsRandomSource(source)
+            || ItemSourcePolicy.IsGamble(source)
             || !ItemSourcePolicy.NeedsUsedItem(source, _state.CountItemDelegate, siblings)
+            || ItemSourcePolicy.IsNeedlessKill(source, siblings, _state.Gates)
         )
             return;
 
@@ -727,7 +721,7 @@ public sealed class WorldMarkerSystem
                 OfferingCharacter =
                     sp.Activations == null ? null : info.LiveNPC?.GetComponent<Character>(),
                 LiveMiningNode = info.LiveMiningNode,
-                TargetNpcName = info.TargetName,
+                Target = info.Target,
                 QuestType = questType,
                 QuestSubText = questSubText,
             };
@@ -757,12 +751,7 @@ public sealed class WorldMarkerSystem
                     break;
 
                 case SpawnPointBridge.SpawnState.DirectlyPlacedDead:
-                    // Available conditions do not make script-managed or unbuilt
-                    // furnishings respawn when the player re-enters the zone.
-                    if (
-                        !string.IsNullOrEmpty(sp.SourceScript)
-                        || _state.Gates.UsesFurnishings(sp.Condition)
-                    )
+                    if (!SpawnMarkerPolicy.RespawnsOnEntry(sp, _state.Gates))
                         break;
 
                     TryAddMarker(
@@ -813,7 +802,7 @@ public sealed class WorldMarkerSystem
             if (!RespawnTimerPolicy.Shows(showAll, showBosses, showElites, tiers))
                 continue;
 
-            var phase = _bridge.GetPhase(sp, targetName: null);
+            var phase = _bridge.GetPhase(sp, target: null);
             bool show =
                 phase == SpawnPointPhase.Respawning
                 || (phase == SpawnPointPhase.NightLocked && _bridge.HasRespawnHistory(sp));
@@ -860,43 +849,15 @@ public sealed class WorldMarkerSystem
 
     private string FormatLootContainerText(LootScanner.LootContainer container)
     {
-        // Show progress for each matching item: "Loot: 0/1 Dragon Scale"
-        // If multiple items match, show first with count hint.
+        // "Loot: 0/1 Dragon Scale", with a count of further matching items.
         string? firstLine = null;
-        int count = 0;
         foreach (var itemName in container.MatchingItems)
         {
-            count++;
-            if (firstLine == null)
-            {
-                int have = 0;
-                // Find the required quantity from active quests
-                int need = 1;
-                foreach (var quest in _data.All)
-                {
-                    if (!_state.IsActionable(quest))
-                        continue;
-                    var missing = StepProgress.MissingRequirements(quest, _state.CountItemDelegate);
-                    while (missing.MoveNext())
-                    {
-                        var ri = missing.Current;
-                        if (
-                            string.Equals(
-                                ri.ItemName,
-                                itemName,
-                                System.StringComparison.OrdinalIgnoreCase
-                            )
-                        )
-                        {
-                            have = missing.Have;
-                            need = ri.Quantity;
-                            break;
-                        }
-                    }
-                }
-                firstLine = $"Loot: {have}/{need} {itemName}";
-            }
+            var (have, need) = _lootScanner.ProgressOf(itemName);
+            firstLine = $"Loot: {have}/{need} {itemName}";
+            break;
         }
+        int count = container.MatchingItems.Count;
         if (count > 1)
             firstLine += $" (+{count - 1} more)";
         return firstLine ?? container.DisplayName;
@@ -1008,7 +969,8 @@ public sealed class WorldMarkerSystem
     {
         var sp = m.LiveSpawnPoint!;
 
-        bool isAlive = SpawnPointBridge.IsTargetAlive(sp, m.TargetNpcName ?? m.DisplayName);
+        var target = m.Target ?? new SpawnTarget(null, m.DisplayName);
+        bool isAlive = _bridge.IsTargetAlive(sp, target);
 
         if (isAlive && m.Type != m.QuestType)
         {
@@ -1024,9 +986,7 @@ public sealed class WorldMarkerSystem
         {
             // Lost target: the spawn phase decides clock, moon, or no marker.
             m.TargetKey = null;
-            var type = SpawnMarkerPolicy.TypeWhenTargetLost(
-                _bridge.GetPhase(sp, m.TargetNpcName ?? m.DisplayName)
-            );
+            var type = SpawnMarkerPolicy.TypeWhenTargetLost(_bridge.GetPhase(sp, target));
             if (type == null)
             {
                 instance.SetActive(false);
@@ -1204,13 +1164,10 @@ public sealed class WorldMarkerSystem
                     )
                 )
                 {
-                    existing.SharedNames ??= new SharedSpawnMarkerNames(
-                        existing.CharacterKey,
-                        existing.DisplayName
-                    );
-                    existing.SharedNames.Add(entry.CharacterKey, entry.DisplayName);
+                    existing.SharedNames ??= new SharedSpawnMarkerNames(existing.DisplayName);
+                    existing.SharedNames.Add(entry.DisplayName);
                     existing.DisplayName = existing.SharedNames.DisplayName;
-                    existing.TargetNpcName = null;
+                    existing.Target = null;
                 }
                 if (MarkerDecision.ShouldReplace(existing.QuestType, entry.QuestType))
                 {
@@ -1341,11 +1298,8 @@ public struct MarkerEntry
     /// <summary>Quest sub-text to restore when NPC respawns.</summary>
     public string? QuestSubText;
 
-    /// <summary>
-    /// NPCName the quest target spawns with at <see cref="LiveSpawnPoint"/>;
-    /// it can differ from <see cref="DisplayName"/>.
-    /// </summary>
-    public string? TargetNpcName;
+    /// <summary>The character the marker waits for at <see cref="LiveSpawnPoint"/>.</summary>
+    internal SpawnTarget? Target;
 
     /// <summary>
     /// Respawn timer without a quest target (ShowAllRespawnTimers). It has

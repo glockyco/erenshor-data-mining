@@ -1,4 +1,3 @@
-using System.Globalization;
 using AdventureGuide.Config;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -45,14 +44,28 @@ internal sealed class BepInExConfigBackend : IGuideConfigBackend
 
         AcceptableValueBase? range = CreateRange<T>(min, max);
         var tag = hidden ? new ConfigurationManagerAttributes { Browsable = false } : null;
-        var entry = _config.Bind(
-            section,
-            key,
-            defaultValue,
-            new ConfigDescription(description, range, tag)
-        );
-        return new BepInExConfigValue<T>(entry);
+        // Bind writes the whole file for every entry while this is on, and
+        // throws when it can't.
+        bool saves = _config.SaveOnConfigSet;
+        _config.SaveOnConfigSet = false;
+        try
+        {
+            return new BepInExConfigValue<T>(
+                _config.Bind(
+                    section,
+                    key,
+                    defaultValue,
+                    new ConfigDescription(description, range, tag)
+                )
+            );
+        }
+        finally
+        {
+            _config.SaveOnConfigSet = saves;
+        }
     }
+
+    public void Save() => _config.Save();
 
     public void Dispose() => _disposed = true;
 
@@ -94,8 +107,6 @@ internal sealed class BepInExConfigValue<T> : IConfigValue<T>
 
     public event EventHandler? SettingChanged;
 
-    public void SetSerializedValue(string value) => Value = Deserialize(value);
-
     public void Dispose()
     {
         if (_disposed)
@@ -109,12 +120,5 @@ internal sealed class BepInExConfigValue<T> : IConfigValue<T>
     {
         if (!_disposed)
             SettingChanged?.Invoke(this, args);
-    }
-
-    private static T Deserialize(string value)
-    {
-        if (typeof(T).IsEnum)
-            return (T)Enum.Parse(typeof(T), value);
-        return (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
     }
 }

@@ -3678,10 +3678,10 @@
     },
     "quest:breadedislandfinmade": {
       "wiki_page_name": "The Mystery of Bellwain Island",
-      "display_name": "The Mystery of Bellwain Island",
+      "display_name": "Picnic Lunch",
       "image_name": "The Mystery of Bellwain Island",
       "mapping_type": "custom",
-      "reason": "Map to main quest page"
+      "reason": "Map to main quest page. The journal calls this quest Picnic Lunch."
     },
     "quest:clearbonepits": {
       "wiki_page_name": "Clearing the Bonepits",
@@ -4234,6 +4234,66 @@
       "wiki_page_name": "Normal",
       "display_name": "Normal"
     },
+    "spawn:braxonian:725.82:28.52:1191.13": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2475.93:75.76:335.52": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2476.39:75.76:473.10": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2540.41:75.76:472.43": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeofbrax:2541.17:75.76:334.05": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeoffernalla:309.15:31.25:1239.43": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeoffernalla:321.19:31.25:1227.78": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeoffernalla:534.24:31.91:1190.17": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeoffernalla:545.36:31.91:1201.67": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeoffernalla:81.29:22.85:270.15": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:planeoffernalla:83.14:24.71:170.06": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
+    "spawn:rockshade:452.90:85.15:875.30": {
+      "is_wiki_generated": 0,
+      "is_map_visible": 0,
+      "reason": "canSpawn is off in the scene, the point names no quest that switches it on, and no script refers to it, so nothing ever spawns here."
+    },
     "spawn:ripperportal:301.20:0.05:433.77": {
       "is_wiki_generated": 0,
       "is_map_visible": 0,
@@ -4333,6 +4393,10 @@
       "is_wiki_generated": 0,
       "is_map_visible": 0,
       "reason": "Disabled SpawnPoint component retains Dire Wolf and Dire Huntress placeholders. PhantomFightEvent uses this WardTotemSpawn position to summon Wardlight instead, represented by a separate enabled scripted spawn."
+    },
+    "zoneline:brake:hidden:366.60:-380.00:782.40": {
+      "is_usable": 0,
+      "reason": "A net below the map that catches a player who fell through the ground and puts them into Hidden Hills. No walk reaches it."
     },
     "zoneline:shiveringstep:tutorial:808.08:14.08:592.64": {
       "is_usable": 0,

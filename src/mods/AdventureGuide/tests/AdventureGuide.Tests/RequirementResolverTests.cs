@@ -1,3 +1,4 @@
+using AdventureGuide.Config;
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
 using AdventureGuide.State;
@@ -68,7 +69,7 @@ public sealed class RequirementResolverTests
             a == 1 || b == 1,
             StepProgress.HasRequiredItems(quest, state.CountItemDelegate)
         );
-        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest.Steps![0], state, data));
+        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest, quest.Steps![0], state, data));
     }
 
     [Theory]
@@ -101,7 +102,7 @@ public sealed class RequirementResolverTests
 
         Assert.Equal(current, StepProgress.GetCurrentStepIndex(quest, state, data));
         Assert.Equal(current == 4, StepProgress.HasRequiredItems(quest, state.CountItemDelegate));
-        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest.Steps![0], state, data));
+        Assert.Equal(a == 1, StepProgress.IsStepComplete(quest, quest.Steps![0], state, data));
     }
 
     [Theory]
@@ -265,13 +266,13 @@ public sealed class RequirementResolverTests
         // requirement for each of the 3000 ways to the Angler's Ring allocated
         // 300 MB and stopped the game for seconds.
         var data = GuideData.Load(AdventureGuide.Config.NullModLogger.Instance);
-        var state = new QuestStateTracker(data, new RequirementSnapshot());
+        var state = new QuestStateTracker(data, new GameSnapshot());
         state.SyncFromGameData();
         var resolver = new RequirementResolver(
             data,
             state.Gates,
             new ZoneGraph(data, state.Gates),
-            quest =>
+            (quest, _) =>
             {
                 int index = StepProgress.GetCurrentStepIndex(quest, state, data);
                 return index < quest.Steps?.Count ? quest.Steps[index] : null;
@@ -293,35 +294,12 @@ public sealed class RequirementResolverTests
     )
     {
         var data = GuideData.FromWrapper(wrapper);
-        var snapshot = new RequirementSnapshot();
+        var snapshot = new GameSnapshot();
         foreach (var (item, count) in inventory)
             snapshot.Inventory[item] = count;
         var state = new QuestStateTracker(data, snapshot);
         state.SyncFromGameData();
         return (data, wrapper.Quests![0], state);
-    }
-
-    private sealed class RequirementSnapshot : IQuestGameState
-    {
-        public Dictionary<string, int> Inventory { get; } = new(StringComparer.OrdinalIgnoreCase);
-
-        public void CopyActiveQuestsTo(HashSet<string> destination) { }
-
-        public void CopyCompletedQuestsTo(HashSet<string> destination) { }
-
-        public void CopyInventoryCountsTo(Dictionary<string, int> destination)
-        {
-            foreach (var pair in Inventory)
-                destination.Add(pair.Key, pair.Value);
-        }
-
-        public bool ReadAccountState(string key) => false;
-
-        public string? ReadCharacterZoneState(string key) => null;
-
-        public UnityEngine.Vector3? ReadCharacterPositionState(string key) => null;
-
-        public int PlayerLevel => 1;
     }
 
     private static QuestEntry Quest(string name, QuestStep step) =>
@@ -347,18 +325,30 @@ public sealed class RequirementResolverTests
     private static GateAtom Atom(GateAtomKind kind, string reference) =>
         new() { Kind = kind, Ref = reference };
 
+    private static readonly StepLocation PlanningTable = new()
+    {
+        StableKey = "planningtable:a:12:3:45",
+        DisplayName = "Planning Table",
+        Scene = "A",
+        X = 12,
+        Y = 3,
+        Z = 45,
+    };
+
     private static GuideData Data(
         List<List<List<GateAtom>>> conditions,
         Dictionary<string, List<SpawnPoint>> spawns,
         List<QuestEntry>? quests = null,
         Dictionary<string, GateItem>? items = null,
-        List<ZoneLineEntry>? lines = null
+        List<ZoneLineEntry>? lines = null,
+        StepLocation? table = null
     ) =>
         GuideData.FromWrapper(
             new GuideWrapper
             {
                 Version = GuideData.SchemaVersion,
                 Encounters = TestData.EmptyEncounters(),
+                PlanningTable = table,
                 Quests = quests ?? [],
                 Conditions = conditions,
                 CharacterSpawns = spawns,
@@ -376,7 +366,7 @@ public sealed class RequirementResolverTests
     private static RequirementResolver Resolver(GuideData data, GateTestFacts? facts = null)
     {
         var gates = new GateConditions(data, facts ?? new GateTestFacts());
-        return new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
+        return new RequirementResolver(data, gates, new ZoneGraph(data, gates), (quest, _) =>
             quest.Steps?.FirstOrDefault()
         );
     }
@@ -444,7 +434,7 @@ public sealed class RequirementResolverTests
         facts.Keyring.Add(key.Value.GameId);
         var gates = new GateConditions(data, facts);
         var graph = new ZoneGraph(data, gates);
-        var resolver = new RequirementResolver(data, gates, graph, entry =>
+        var resolver = new RequirementResolver(data, gates, graph, (entry, _) =>
             entry.Steps?.FirstOrDefault()
         );
 
@@ -546,7 +536,7 @@ public sealed class RequirementResolverTests
         );
         var gates = new GateConditions(data, new GateTestFacts());
         RequirementResolver? resolver = null;
-        resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
+        resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), (quest, _) =>
             resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
         );
         var result = resolver.Resolve(Quest("Original", original), original, "A");
@@ -966,23 +956,6 @@ public sealed class RequirementResolverTests
         atom.Instruction = slot.StartsWith("Rune", StringComparison.Ordinal)
             ? "Place Portal stone in a rune slot on your planning table."
             : "Place Portal stone in the planning-table slot for Fernalla.";
-        var planning = new ItemSource
-        {
-            Type = "pickup",
-            Name = "Planning Table",
-            SourceKey = "planningtable:a:12:3:45",
-            Scene = "A",
-        };
-        var planningQuest = Quest("Planning", Character("planner"));
-        planningQuest.RequiredItems =
-        [
-            new RequiredItemInfo
-            {
-                ItemStableKey = "item:portals",
-                ItemName = "Box of Portals",
-                Sources = [planning],
-            },
-        ];
         var data = Data(
             [
                 [
@@ -994,7 +967,7 @@ public sealed class RequirementResolverTests
                 ["target"] = [new SpawnPoint { Scene = "A", Condition = 0 }],
                 ["merchant"] = [new SpawnPoint { Scene = "A" }],
             },
-            quests: [planningQuest],
+            table: PlanningTable,
             items: new()
             {
                 ["item:stone"] = new GateItem
@@ -1020,7 +993,7 @@ public sealed class RequirementResolverTests
         var quest = Quest("Original", step);
         var result = resolver.Resolve(quest, step, "A");
         Assert.True(result.CanNavigate, result.Message);
-        Assert.Equal(hasStone ? planning.SourceKey : "item:stone", result.Step.TargetKey);
+        Assert.Equal(hasStone ? PlanningTable.StableKey : "item:stone", result.Step.TargetKey);
         Assert.Equal(hasStone ? atom.Instruction : "Obtain Portal stone.", result.Step.Description);
         facts.Rooms[slot] = "item:stone";
         var installed = resolver.Resolve(quest, step, "A");
@@ -1033,23 +1006,6 @@ public sealed class RequirementResolverTests
         var step = Character("vendor");
         var room = Atom(GateAtomKind.RoomFurnished, "item:furniture");
         room.Slot = "L1";
-        var planning = new ItemSource
-        {
-            Type = "pickup",
-            Name = "Planning Table",
-            SourceKey = "planningtable:a:12:3:45",
-            Scene = "A",
-        };
-        var planningQuest = Quest("Planning", Character("planner"));
-        planningQuest.RequiredItems =
-        [
-            new RequiredItemInfo
-            {
-                ItemStableKey = "item:portals",
-                ItemName = "Box of Portals",
-                Sources = [planning],
-            },
-        ];
         var data = Data(
             [
                 [
@@ -1057,15 +1013,17 @@ public sealed class RequirementResolverTests
                 ],
             ],
             new() { ["vendor"] = [new SpawnPoint { Scene = "A", Condition = 0 }] },
-            quests: [planningQuest],
+            table: PlanningTable,
             items: new()
             {
                 ["item:furniture"] = new GateItem { Name = "Wood Vendor Set", GameId = "1" },
             }
         );
-        var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+        var facts = new GateTestFacts();
+        facts.Inventory["item:furniture"] = 1;
+        var result = Resolver(data, facts).Resolve(Quest("Original", step), step, "A");
         Assert.True(result.CanNavigate, result.Message);
-        Assert.Equal(planning.SourceKey, result.Step.TargetKey);
+        Assert.Equal(PlanningTable.StableKey, result.Step.TargetKey);
         Assert.Equal(12f, result.Step.Location!.X);
         Assert.Equal(3f, result.Step.Location.Y);
         Assert.Equal(45f, result.Step.Location.Z);
@@ -1341,8 +1299,8 @@ public sealed class RequirementResolverTests
         facts.Quests.Add(completed.DBName);
         var gates = new GateConditions(data, facts);
         RequirementResolver? resolver = null;
-        resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), quest =>
-            !NavigationResolutionPolicy.CanResolveQuest(facts.IsQuestCompleted(quest.DBName))
+        resolver = new RequirementResolver(data, gates, new ZoneGraph(data, gates), (quest, _) =>
+            facts.IsQuestCompleted(quest.DBName)
                 ? null
                 : resolver!.BuildAcquisitionStep(quest) ?? quest.Steps?.FirstOrDefault()
         );
@@ -1484,5 +1442,368 @@ public sealed class RequirementResolverTests
         Assert.Same(step, result.Step);
         Assert.Null(result.SelectedScene);
         Assert.Empty(result.Chain);
+    }
+
+    private static QuestStep ItemStep(params ItemSource[] sources) =>
+        new()
+        {
+            Order = 1,
+            Action = "collect",
+            Description = "Collect Goal.",
+            TargetType = "item",
+            TargetKey = "item:goal",
+            TargetName = "Goal",
+            Quantity = 1,
+            Sources = [.. sources],
+        };
+
+    private static ItemSource Ranked(ItemSource source, int tier)
+    {
+        source.Rank = new SourceRank { Tier = tier, Depth = 0 };
+        return source;
+    }
+
+    [Theory]
+    [InlineData(1, 3, "item:goal")]
+    [InlineData(3, 1, "giver")]
+    [InlineData(2, 2, "item:goal")]
+    public void A_reward_leads_only_when_it_ranks_before_the_direct_source(
+        int direct,
+        int reward,
+        string target
+    )
+    {
+        var rewarding = Quest("Rewarding", Character("giver"));
+        var data = Data(
+            [],
+            new()
+            {
+                ["wolf"] = [new SpawnPoint { Scene = "A" }],
+                ["giver"] = [new SpawnPoint { Scene = "A" }],
+            },
+            quests: [rewarding]
+        );
+        var step = ItemStep(
+            Ranked(
+                new ItemSource { Type = "quest_reward", QuestKey = rewarding.StableKey },
+                reward
+            ),
+            Ranked(new ItemSource { Type = "drop", SourceKey = "wolf" }, direct)
+        );
+        var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(target, result.Step.TargetKey);
+    }
+
+    [Theory]
+    [InlineData(10, false, "giver")]
+    [InlineData(10, true, "item:key")]
+    [InlineData(60, false, "item:goal")]
+    public void A_rare_drop_nearby_gives_way_to_a_reward_that_still_needs_something(
+        double chance,
+        bool needsKey,
+        string target
+    )
+    {
+        var rewarding = Quest("Rewarding", Character("giver"));
+        var data = Data(
+            [
+                [
+                    [Atom(GateAtomKind.KeyHeld, "item:key")],
+                ],
+            ],
+            new()
+            {
+                ["wolf"] = [new SpawnPoint { Scene = "A" }],
+                ["giver"] = [new SpawnPoint { Scene = "A" }],
+                ["smith"] = [new SpawnPoint { Scene = "A" }],
+            },
+            items: new()
+            {
+                ["item:key"] = new GateItem
+                {
+                    Name = "Key",
+                    GameId = "key",
+                    Sources = [new ItemSource { Type = "vendor", SourceKey = "smith" }],
+                },
+            },
+            quests: [rewarding]
+        );
+        var drop = new ItemSource
+        {
+            Type = "drop",
+            SourceKey = "wolf",
+            Chance = chance,
+        };
+        var reward = new ItemSource
+        {
+            Type = "quest_reward",
+            QuestKey = rewarding.StableKey,
+            Condition = needsKey ? 0 : null,
+        };
+        foreach (bool dropFirst in new[] { true, false })
+        {
+            var ways = dropFirst
+                ? new[] { Ranked(drop, 1), Ranked(reward, 3) }
+                : [Ranked(reward, 3), Ranked(drop, 1)];
+            var step = ItemStep(ways);
+            var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+            Assert.True(result.CanNavigate, result.Message);
+            Assert.Equal(target, result.Step.TargetKey);
+        }
+    }
+
+    [Theory]
+    [InlineData(5, false, "item:goal")]
+    [InlineData(5, true, "item:fossil")]
+    [InlineData(100, false, "item:fossil")]
+    public void Only_the_player_chooses_to_buy_a_container_that_may_not_hold_the_item(
+        double chance,
+        bool chosen,
+        string target
+    )
+    {
+        var data = Data(
+            [],
+            new()
+            {
+                ["wolf"] = [new SpawnPoint { Scene = "A" }],
+                ["shop"] = [new SpawnPoint { Scene = "A" }],
+            }
+        );
+        var fossil = new ItemSource
+        {
+            Type = "item_use",
+            Name = "Fossil",
+            SourceKey = "item:fossil",
+            Chance = chance,
+            Children =
+            [
+                new()
+                {
+                    Type = "ingredient",
+                    Name = "Fossil",
+                    ItemStableKey = "item:fossil",
+                    Children =
+                    [
+                        new()
+                        {
+                            Type = "vendor",
+                            SourceKey = "shop",
+                            Price = 1_000_000,
+                        },
+                    ],
+                },
+            ],
+        };
+        // The drop is rarer, but it costs nothing.
+        var drop = new ItemSource
+        {
+            Type = "drop",
+            SourceKey = "wolf",
+            Chance = 0.3,
+        };
+        var step = ItemStep(fossil, drop);
+        var result = Resolver(data)
+            .Resolve(
+                Quest("Original", step),
+                step,
+                "A",
+                selectedChoice: chosen ? SourceChoice.FindContaining(step.Sources!, fossil) : null
+            );
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(target, result.Step.TargetKey);
+    }
+
+    [Theory]
+    [InlineData(61, 38, true)]
+    [InlineData(0.1, 38, false)]
+    [InlineData(61, 0, false)]
+    public void Likely_chests_come_before_a_far_place_that_still_needs_something(
+        double chance,
+        int tierOfPlace,
+        bool isRandom
+    )
+    {
+        var data = Data(
+            [
+                [
+                    [Atom(GateAtomKind.KeyHeld, "item:key")],
+                ],
+            ],
+            new()
+            {
+                ["boss"] = [new SpawnPoint { Scene = "A", Condition = 0 }],
+                ["smith"] = [new SpawnPoint { Scene = "A" }],
+            },
+            items: new()
+            {
+                ["item:key"] = new GateItem
+                {
+                    Name = "Key",
+                    GameId = "key",
+                    Sources = [new ItemSource { Type = "vendor", SourceKey = "smith" }],
+                },
+            }
+        );
+        var chest = new ItemSource
+        {
+            Type = "treasure_chest",
+            Name = "Treasure map chest",
+            Chance = chance,
+        };
+        var step = ItemStep(
+            Ranked(new ItemSource { Type = "drop", SourceKey = "boss" }, tierOfPlace),
+            Ranked(chest, 2)
+        );
+        var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+        Assert.True(result.CanNavigate, result.Message);
+        if (isRandom)
+        {
+            Assert.Equal("You can get Goal from treasure map chests (61%).", result.Message);
+            Assert.Same(chest, Assert.Single(result.Step.Sources!));
+        }
+        else
+            Assert.Equal("item:key", result.Step.TargetKey);
+    }
+
+    [Theory]
+    [InlineData(17, true)]
+    [InlineData(35, false)]
+    public void A_likely_random_way_leads_before_an_enemy_far_above_the_player(
+        int level,
+        bool isRandom
+    )
+    {
+        var data = Data([], new() { ["boss"] = [new SpawnPoint { Scene = "A" }] });
+        var boss = new ItemSource
+        {
+            Type = "drop",
+            SourceKey = "boss",
+            Level = 40,
+        };
+        var chest = new ItemSource
+        {
+            Type = "treasure_chest",
+            Name = "Treasure map chest",
+            Chance = 61,
+            Level = 10,
+        };
+        var step = ItemStep(Ranked(boss, 38), Ranked(chest, 2));
+        var facts = new GateTestFacts { PlayerLevel = level };
+        var result = Resolver(data, facts).Resolve(Quest("Original", step), step, "A");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(
+            isRandom ? "You can get Goal from treasure map chests (61%)." : null,
+            result.Message
+        );
+    }
+
+    [Fact]
+    public void A_way_that_needs_the_quest_itself_gives_way_to_a_longer_one()
+    {
+        // The short line opens with the quest whose item lies behind it.
+        var lines = new List<ZoneLineEntry>
+        {
+            Line("A", "zone:b", 0),
+            Line("A", "zone:c", null),
+            Line("C", "zone:b", 1),
+        };
+        var data = Data(
+            [
+                [
+                    [Atom(GateAtomKind.QuestDone, "Original")],
+                ],
+                [
+                    [Atom(GateAtomKind.KeyHeld, "item:key")],
+                ],
+            ],
+            new()
+            {
+                ["wolf"] = [new SpawnPoint { Scene = "B" }],
+                ["smith"] = [new SpawnPoint { Scene = "A" }],
+            },
+            items: new()
+            {
+                ["item:key"] = new GateItem
+                {
+                    Name = "Key",
+                    GameId = "key",
+                    Sources = [new ItemSource { Type = "vendor", SourceKey = "smith" }],
+                },
+            },
+            lines: lines
+        );
+        var step = ItemStep(new ItemSource { Type = "drop", SourceKey = "wolf" });
+        var result = Resolver(data).Resolve(Quest("Original", step), step, "A");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal("item:key", result.Step.TargetKey);
+    }
+
+    private static ZoneLineEntry Line(string scene, string destination, int? condition) =>
+        new()
+        {
+            StableKey = scene + destination,
+            Scene = scene,
+            DestinationZoneKey = destination,
+            Condition = condition,
+        };
+
+    [Fact]
+    public void Materials_in_the_bags_are_crafted_instead_of_searched()
+    {
+        var recipe = new ItemSource
+        {
+            Type = "crafting",
+            Name = "Mold: Goal",
+            Fuel = [new() { ItemStableKey = "item:coal", ItemName = "Coal" }],
+            Children =
+            [
+                new()
+                {
+                    Type = "ingredient",
+                    Name = "Ore",
+                    ItemStableKey = "item:ore",
+                    Quantity = 1,
+                    Children = [new() { Type = "drop", SourceKey = "wolf" }],
+                },
+            ],
+        };
+        var data = Data([], new() { ["wolf"] = [new SpawnPoint { Scene = "A" }] });
+        var facts = new GateTestFacts();
+        var step = ItemStep(recipe);
+        var resolver = Resolver(data, facts);
+        Assert.Equal(
+            "item:ore",
+            resolver.Resolve(Quest("Original", step), step, "A").Step.TargetKey
+        );
+
+        facts.Inventory["item:ore"] = 1;
+        var ready = resolver.Resolve(Quest("Original", step), step, "A");
+        Assert.False(ready.CanNavigate);
+        Assert.Equal(
+            "You have the materials for Goal. Craft it at a forge with Mold: Goal, and add fuel: Coal.",
+            ready.Message
+        );
+    }
+
+    [Fact]
+    public void An_enemy_without_a_place_still_leads_somewhere()
+    {
+        const string lens = "item:gen - watcher's lens";
+        var data = GuideData.Load(NullModLogger.Instance);
+        var spectre = data.GateItems["item:gen - sivakayan codex encryption"].Sources![0];
+        var facts = new GateTestFacts();
+        var step = ItemStep(spectre);
+        var resolver = Resolver(data, facts);
+        RequirementResolution Plan() => resolver.Resolve(Quest("Original", step), step, "Azure");
+
+        // First the lens, then wearing it, then what the guide knows of the enemy.
+        Assert.Contains("Wear the Watcher's Lens", Plan().DisplayText);
+        facts.Inventory[lens] = 1;
+        Assert.Equal("Wear the Watcher's Lens.", Plan().Message);
+        facts.Worn.Add(lens);
+        Assert.NotNull(spectre.Instruction);
+        Assert.Equal(spectre.Instruction, Plan().Message);
     }
 }

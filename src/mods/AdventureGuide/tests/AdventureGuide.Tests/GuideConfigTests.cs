@@ -1,5 +1,6 @@
 using AdventureGuide.Config;
 using AdventureGuide.UI;
+using Lunaris.Config;
 using UnityEngine;
 
 namespace AdventureGuide.Tests;
@@ -131,7 +132,7 @@ public sealed class GuideConfigTests
                 null,
                 null
             ),
-            new ExpectedBinding("Tracker", "BackgroundOpacity", typeof(float), 0.4f, false, 0f, 1f),
+            new ExpectedBinding("Tracker", "BackgroundOpacity", typeof(float), 0.8f, false, 0f, 1f),
             new ExpectedBinding(
                 "_State",
                 "FilterMode",
@@ -151,6 +152,7 @@ public sealed class GuideConfigTests
                 null
             ),
             new ExpectedBinding("_State", "ZoneFilter", typeof(string), "", true, null, null),
+            new ExpectedBinding("_State", "TrackerLook", typeof(int), 0, true, null, null),
         };
 
         Assert.Equal(expected.Length, backend.Bindings.Count);
@@ -189,9 +191,10 @@ public sealed class GuideConfigTests
             config.FilterMode,
             config.SortMode,
             config.ZoneFilter,
+            config.TrackerLook,
         };
         for (var index = 0; index < boundEntries.Length; index++)
-            Assert.Same(boundEntries[index], backend.Bindings[index].Entry);
+            Assert.Equal(backend.Bindings[index].Key, (string)((dynamic)boundEntries[index]).Key);
 
         Assert.Equal(KeyCode.L, config.ToggleKey.Value);
         Assert.Equal(KeyCode.K, config.TrackerToggleKey.Value);
@@ -247,6 +250,41 @@ public sealed class GuideConfigTests
         Assert.Equal(expected, config.UiScale.Value);
     }
 
+    [Theory]
+    [InlineData("0.4", "0.8")]
+    [InlineData("0.6", "0.6")]
+    [InlineData("0", "0")]
+    public void A_background_opacity_from_an_older_version_changes_only_if_it_was_the_default(
+        string saved,
+        string expected
+    )
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            string path = Path.Combine(folder.FullName, "guide.cfg");
+            File.WriteAllText(path, $"[Tracker]\nBackgroundOpacity = {saved}\n");
+            float Read(float? change = null)
+            {
+                using var config = new GuideConfig(
+                    new BepInExConfigBackend(new BepInEx.Configuration.ConfigFile(path, true))
+                );
+                if (change is float value)
+                    config.TrackerBackgroundOpacity.Value = value;
+                return config.TrackerBackgroundOpacity.Value;
+            }
+
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            Assert.Equal(float.Parse(expected, culture), Read());
+            Read(0.4f);
+            Assert.Equal(0.4f, Read());
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
     [Fact]
     public void Dispose_releases_every_entry_and_backend_exactly_once()
     {
@@ -258,6 +296,213 @@ public sealed class GuideConfigTests
 
         Assert.Equal(1, backend.DisposeCount);
         Assert.All(backend.Bindings, binding => Assert.Equal(1, binding.Entry.DisposeCount));
+    }
+
+    [Fact]
+    public void A_value_that_cannot_be_saved_lasts_for_the_session_and_is_reported_once()
+    {
+        var backend = new RecordingGuideConfigBackend();
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            using var config = new GuideConfig(backend);
+            var quest = config.BindPerCharacter(0, CharacterSlotState.NavQuest);
+            var step = config.BindPerCharacter(0, CharacterSlotState.NavStep);
+            int changes = 0;
+            quest.SettingChanged += (_, _) => changes++;
+
+            quest.Value = "FIRST";
+            backend.WriteError = new UnauthorizedAccessException("read-only");
+            quest.Value = "SECOND";
+            step.Value = 4;
+            Assert.Equal("SECOND", quest.Value);
+            Assert.Equal(4, step.Value);
+            Assert.Equal(2, changes);
+            Assert.Equal(1, log.Warnings);
+
+            backend.WriteError = null;
+            quest.Value = "THIRD";
+            Assert.Equal("THIRD", quest.Value);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    [Fact]
+    public void The_guide_starts_and_binds_a_character_when_nothing_can_be_saved()
+    {
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            using var config = new GuideConfig(
+                new RecordingGuideConfigBackend
+                {
+                    WriteError = new UnauthorizedAccessException("read-only"),
+                }
+            );
+            Assert.Equal(KeyCode.L, config.ToggleKey.Value);
+            Assert.Equal("", config.BindPerCharacter(0, CharacterSlotState.NavQuest).Value);
+            Assert.Equal(1, log.Warnings);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void BepInEx_reads_and_keeps_settings_of_a_file_that_cannot_be_written(bool exists)
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        string path = Path.Combine(folder.FullName, "guide.cfg");
+        // A folder at the path of the file stops every write, too.
+        if (exists)
+        {
+            File.WriteAllText(path, "[General]\nHistoryMaxSize = 250\n");
+            File.SetAttributes(path, FileAttributes.ReadOnly);
+        }
+        else
+            Directory.CreateDirectory(path);
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            var file = new BepInEx.Configuration.ConfigFile(path, saveOnInit: false);
+            Assert.Throws<UnauthorizedAccessException>(() => file.Bind("Other", "Key", 1));
+
+            using var config = new GuideConfig(new BepInExConfigBackend(file));
+            Assert.True(file.SaveOnConfigSet);
+            Assert.Equal(exists ? 250 : 100, config.HistoryMaxSize.Value);
+            var quest = config.BindPerCharacter(0, CharacterSlotState.NavQuest);
+            quest.Value = "FIRST";
+            Assert.Equal("FIRST", quest.Value);
+            Assert.Equal(1, log.Warnings);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+            if (exists)
+                File.SetAttributes(path, FileAttributes.Normal);
+            folder.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public void Lunaris_tells_of_every_change_when_nothing_can_be_saved()
+    {
+        var file = new ReadOnlyLunarisConfig();
+        AdventureGuideLog.Current = new CountingLogger();
+        try
+        {
+            using var config = new GuideConfig(new LunarisConfigBackend(file));
+            bool shown = config.ShowGroundPath.Value;
+            config.ShowGroundPath.SettingChanged += (_, _) => shown = config.ShowGroundPath.Value;
+            for (int press = 1; press <= 4; press++)
+            {
+                config.ShowGroundPath.Value = !config.ShowGroundPath.Value;
+                Assert.Equal(press % 2 == 1, shown);
+                Assert.Equal(shown, file.Values["Navigation.ShowGroundPath"]);
+            }
+            config.FilterMode.Value = QuestFilterMode.All;
+            Assert.Equal(QuestFilterMode.All, config.FilterMode.Value);
+        }
+        finally
+        {
+            ConfigWriteFailure.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    /// <summary>Like Lunaris: Write holds the value, saves the file and then tells of the change.</summary>
+    private sealed class ReadOnlyLunarisConfig : IConfig
+    {
+        public Dictionary<string, object> Values { get; } = new();
+
+        public T Read<T>(string key, T defaultValue) =>
+            Values.TryGetValue(key, out var value) ? (T)value : defaultValue;
+
+        public void Write<T>(string key, T value)
+        {
+            Values[key] = value!;
+            Save();
+        }
+
+        public void Save() => throw new UnauthorizedAccessException("read-only");
+
+        public void SetDesc(string key, string description) { }
+
+        public void SetRange(string key, float min, float max) { }
+
+        public void SetSection(string key, string section) { }
+
+        public void OnChanged(string key, Action<object> callback) { }
+    }
+
+    [Fact]
+    public void BepInEx_writes_new_settings_once_the_guide_has_started()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        string path = Path.Combine(folder.FullName, "guide.cfg");
+        try
+        {
+            using var config = new GuideConfig(
+                new BepInExConfigBackend(
+                    new BepInEx.Configuration.ConfigFile(path, saveOnInit: false)
+                )
+            );
+            Assert.Contains("HistoryMaxSize = 100", File.ReadAllText(path));
+            config.BindPerCharacter(0, CharacterSlotState.NavQuest).Value = "FIRST";
+            Assert.Contains("NavQuest_Slot0 = FIRST", File.ReadAllText(path));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public void A_failing_patch_never_throws_into_the_game_and_is_reported_once()
+    {
+        var log = new CountingLogger();
+        AdventureGuideLog.Current = log;
+        try
+        {
+            for (int i = 0; i < 3; i++)
+                Patches.PatchGuard.Run<string>("Patch", "quest", _ =>
+                    throw new InvalidOperationException()
+                );
+            Assert.Equal(1, log.Errors);
+        }
+        finally
+        {
+            Patches.PatchGuard.Reset();
+            AdventureGuideLog.Reset();
+        }
+    }
+
+    private sealed class CountingLogger : IModLogger
+    {
+        public int Warnings { get; private set; }
+        public int Errors { get; private set; }
+
+        public void LogDebug(string message) { }
+
+        public void LogInfo(string message) { }
+
+        public void LogWarning(string message) => Warnings++;
+
+        public void LogError(string message) => Errors++;
+
+        public void LogError(string message, Exception exception) => Errors++;
     }
 
     private static void AssertBinding(ExpectedBinding expected, BindingCall actual)
@@ -343,6 +588,7 @@ public sealed class GuideConfigTests
     {
         public List<BindingCall> Bindings { get; } = new();
         public int DisposeCount { get; private set; }
+        public Exception? WriteError { get; set; }
 
         public IConfigValue<T> Bind<T>(
             string section,
@@ -354,11 +600,17 @@ public sealed class GuideConfigTests
             float? max = null
         )
         {
-            var entry = new RecordingConfigValue<T>(key, defaultValue);
+            var entry = new RecordingConfigValue<T>(this, key, defaultValue);
             Bindings.Add(
                 new BindingCall(section, key, typeof(T), defaultValue, hidden, min, max, entry)
             );
             return entry;
+        }
+
+        public void Save()
+        {
+            if (WriteError != null)
+                throw WriteError;
         }
 
         public void Dispose() => DisposeCount++;
@@ -366,10 +618,12 @@ public sealed class GuideConfigTests
 
     private sealed class RecordingConfigValue<T> : IConfigValue<T>, IRecordingConfigValue
     {
+        private readonly RecordingGuideConfigBackend _backend;
         private T _value;
 
-        public RecordingConfigValue(string key, T defaultValue)
+        public RecordingConfigValue(RecordingGuideConfigBackend backend, string key, T defaultValue)
         {
+            _backend = backend;
             Key = key;
             _value = defaultValue;
         }
@@ -380,6 +634,8 @@ public sealed class GuideConfigTests
             set
             {
                 _value = value;
+                if (_backend.WriteError != null)
+                    throw _backend.WriteError;
                 SettingChanged?.Invoke(this, EventArgs.Empty);
             }
         }
@@ -387,8 +643,6 @@ public sealed class GuideConfigTests
         public string Key { get; }
         public int DisposeCount { get; private set; }
         public event EventHandler? SettingChanged;
-
-        public void SetSerializedValue(string value) { }
 
         public void Dispose() => DisposeCount++;
     }

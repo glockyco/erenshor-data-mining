@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from erenshor.domain.value_objects.item_public_view import PublicSource, PublicUse
+from erenshor.application.processor.progression import GENERIC_GOOD_FACTIONS
+from erenshor.domain.value_objects.item_public_view import PublicCondition, PublicSource, PublicUse
 
 from .combat_guidance import combat_preparations
-from .schema import Edge, EdgeType, Node, NodeType
+from .schema import SOURCED_ITEM_ATOMS, Edge, EdgeType, Node, NodeType
 
 if TYPE_CHECKING:
     import sqlite3
@@ -37,7 +40,6 @@ EXPLANATORY_KINDS = frozenset(
         "fishing_bonus",
         "starting_class",
         "ui_grant",
-        "auction_house",
     }
 )
 
@@ -83,15 +85,120 @@ def _require_item(conn: sqlite3.Connection, graph: EntityGraph, key: str) -> Non
     graph.add_node(Node(key, NodeType.ITEM, row["display_name"], game_id=row["id"], item_level=row["item_level"]))
 
 
+def _with_zone_wide_needs(conn: sqlite3.Connection, sources: tuple[PublicSource, ...]) -> tuple[PublicSource, ...]:
+    """Add the worn item that lets a creature appear in any zone, such as the Watcher's Lens."""
+    worn = dict(
+        conn.execute(
+            "SELECT c.character_stable_key, r.required_cosmetic_item_stable_key"
+            " FROM zone_wide_spawn_candidates c JOIN zone_wide_spawn_rules r USING (rule_id)"
+        ).fetchall()
+    )
+    return tuple(
+        replace(
+            fact,
+            conditions=(
+                *fact.conditions,
+                PublicCondition(
+                    1 + max((atom.gate_index for atom in fact.conditions), default=-1),
+                    0,
+                    0,
+                    gate_key="zone_wide_spawn",
+                    predicate="item_worn",
+                    reference_stable_key=worn[fact.source_stable_key],
+                    phase="availability",
+                ),
+            ),
+        )
+        if fact.kind == "character_drop" and fact.source_stable_key in worn
+        else fact
+        for fact in sources
+    )
+
+
+def _describe_zone_wide_spawns(conn: sqlite3.Connection, graph: EntityGraph) -> None:
+    """Say how to meet the creatures that a worn item brings into most zones, and where it never does."""
+    without: dict[str, list[str]] = {}
+    for rule, zone in conn.execute(
+        "SELECT r.rule_id, z.display_name FROM zone_wide_spawn_rules r CROSS JOIN zones z"
+        " WHERE z.stable_key NOT IN (SELECT zone_stable_key FROM zone_wide_spawn_zones WHERE rule_id = r.rule_id)"
+        "  AND EXISTS (SELECT 1 FROM character_spawns s WHERE s.zone_stable_key = z.stable_key)"
+        " ORDER BY z.display_name"
+    ).fetchall():
+        # The guide's other texts tell zones of one name apart by their number.
+        name = re.sub(r" \(\d+\)$", "", zone)
+        if name not in without.setdefault(rule, []):
+            without[rule].append(name)
+    for key, name, item, rule, probability in conn.execute(
+        "SELECT c.stable_key, c.display_name, i.display_name, r.rule_id, r.attempt_probability"
+        " FROM zone_wide_spawn_candidates z"
+        " JOIN zone_wide_spawn_rules r USING (rule_id) JOIN characters c ON c.stable_key = z.character_stable_key"
+        " JOIN items i ON i.stable_key = r.required_cosmetic_item_stable_key"
+    ).fetchall():
+        if (node := graph.get_node(key)) is None:
+            continue
+        node.arrival = (
+            f"Wear the {item} in a cosmetic slot and enter different zones."
+            f" About 1 time in {round(1 / probability)}, a {name} appears."
+        )
+        if zones := without.get(rule):
+            *most, last = zones
+            listed = f"{', '.join(most)} and {last}" if most else last
+            node.arrival += f" That never happens in {listed}."
+
+
+def _describe_characters(conn: sqlite3.Connection, graph: EntityGraph) -> None:
+    """Record how each character is met or hurt, and who leaves the player alone."""
+    for key, text in combat_preparations(conn).items():
+        if (node := graph.get_node(key)) is not None:
+            node.preparation = text
+    _describe_zone_wide_spawns(conn, graph)
+    graph.standings = dict(conn.execute("SELECT refname, default_value FROM factions ORDER BY refname").fetchall())
+    # A character without a world faction of its own takes one of the generic ones.
+    faction = (
+        " FROM characters c"
+        " JOIN factions f ON f.stable_key = c.my_world_faction_stable_key"
+        "  OR (c.my_world_faction_stable_key IS NULL"
+        f"   AND f.resource_name = CASE WHEN c.my_faction IN ({', '.join('?' * len(GENERIC_GOOD_FACTIONS))})"
+        "    THEN 'Generic Good' ELSE 'Generic Evil' END)"
+    )
+    for key, name in conn.execute(
+        # code-fact: faction.aggro_standing
+        # code-fact: faction.aggression_lifted
+        # The standing alone decides who attacks: a positive one also calms a
+        # character that is hostile by nature. The player's own side has none.
+        f"SELECT c.stable_key, f.refname{faction}"
+        " WHERE c.encounter_tier <> 'chest' AND c.my_faction NOT IN ('PC', 'Player')",
+        tuple(sorted(GENERIC_GOOD_FACTIONS)),
+    ).fetchall():
+        if (node := graph.get_node(key)) is not None:
+            node.temper_faction = name
+    for key, factions in conn.execute(
+        "SELECT c.stable_key,"
+        " (SELECT group_concat(name, char(10)) FROM"
+        "  (SELECT l.display_name AS name FROM character_faction_modifiers m"
+        "   JOIN factions l ON l.stable_key = m.faction_stable_key"
+        "   WHERE m.character_stable_key = c.stable_key AND m.modifier_value < 0"
+        f"   ORDER BY m.modifier_value, l.display_name)){faction}"
+        " WHERE ', ' || COALESCE(c.aggressive_towards, '') || ',' NOT LIKE '%, Player,%'"
+        "  AND (c.never_aggro = 1 OR f.default_value > 0)"
+        # A kill that wins more standing than it costs is no reason to leave them alone.
+        "  AND (SELECT min(m.modifier_value) < 0 AND sum(m.modifier_value) <= 0"
+        "   FROM character_faction_modifiers m WHERE m.character_stable_key = c.stable_key)",
+        tuple(sorted(GENERIC_GOOD_FACTIONS)),
+    ).fetchall():
+        if (node := graph.get_node(key)) is not None:
+            node.standing_loss = tuple(factions.split("\n"))
+
+
 def add_canonical_sources(repository: ItemPublicViewRepository, conn: sqlite3.Connection, graph: EntityGraph) -> None:
     """Retain public identities, including operation inputs and repeated slots."""
-    acquisitions = repository.sources()
+    acquisitions = _with_zone_wide_needs(conn, repository.sources())
     uses = repository.uses()
     facts: tuple[PublicSource | PublicUse, ...] = (*acquisitions, *uses)
     graph.source_places = {
         fact.place_set_key: repository.places(fact.place_set_key) for fact in facts if fact.place_set_key is not None
     }
-    preparations = combat_preparations(conn)
+    _describe_characters(conn, graph)
     required_items = {
         use.item_stable_key
         for use in uses
@@ -118,7 +225,7 @@ def add_canonical_sources(repository: ItemPublicViewRepository, conn: sqlite3.Co
             *fact.conditions,
             *(atom for place in repository.places(fact.place_set_key) for atom in place.conditions),
         )
-        if atom.predicate in {"item_held", "key_held", "room_furnished"} and atom.reference_stable_key is not None
+        if atom.predicate in SOURCED_ITEM_ATOMS and atom.reference_stable_key is not None
     )
     for key in sorted(required_items):
         _require_item(conn, graph, key)
@@ -138,6 +245,10 @@ def add_canonical_sources(repository: ItemPublicViewRepository, conn: sqlite3.Co
         if key not in graph.source_ranks or rank < graph.source_ranks[key]:
             graph.source_ranks[key] = rank
     for fact in acquisitions:
+        if fact.kind == "auction_house":
+            # Simulated players list random stock, so nobody can count on finding an item there.
+            graph.source_exclusions[fact.source_key] = "auction_house_random_stock"
+            continue
         if fact.kind not in _SOURCE_EDGES and fact.kind not in EXPLANATORY_KINDS:
             raise ValueError(f"unsupported canonical acquisition kind: {fact.kind}")
         if not graph.has_node(fact.item_stable_key):
@@ -191,7 +302,7 @@ def add_canonical_sources(repository: ItemPublicViewRepository, conn: sqlite3.Co
                 chance=fact.probability_min,
                 time_restriction=period,
                 keyword=dialog_keyword(conn, fact) if fact.kind == "dialog" else None,
-                note=preparations.get(source) if fact.kind == "character_drop" else None,
+                note=graph.preparation(source) if fact.kind == "character_drop" else None,
                 provenance_key=fact.source_key,
             )
         )

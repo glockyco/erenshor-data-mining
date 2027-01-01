@@ -1,16 +1,16 @@
 namespace AdventureGuide.UI;
 
 /// <summary>
-/// Distance from the player to a tracked quest's current step target.
-/// Separates two independent concerns: whether the step is in the
-/// player's zone (for sort grouping and "Travel to" display) and
-/// whether a meaningful distance in meters is available (for display
-/// and distance-based ordering).
+/// Where a tracked quest's current step takes place: the zone, and within the
+/// player's zone the distance or a label such as "Fishing".
 /// </summary>
 public readonly struct StepDistance
 {
     /// <summary>Whether the current step's target is in the player's zone.</summary>
     public readonly bool InCurrentZone;
+
+    /// <summary>The scene of the target, or null when the guide knows none.</summary>
+    public readonly string? Scene;
 
     /// <summary>
     /// Distance in meters to the target. Only meaningful when
@@ -18,23 +18,29 @@ public readonly struct StepDistance
     /// </summary>
     public readonly float Meters;
 
-    /// <summary>
-    /// Optional label shown instead of distance (e.g. "Fishing").
-    /// When set, the tracker displays this label in parentheses
-    /// instead of a meter value.
-    /// </summary>
+    /// <summary>Shown in parentheses instead of a meter value.</summary>
     public readonly string? Label;
 
     /// <summary>Whether a displayable distance is available.</summary>
-    public bool HasDistance => Meters < float.MaxValue;
+    public bool HasDistance => InCurrentZone && Meters < float.MaxValue;
 
     /// <summary>Whether to show a label instead of distance.</summary>
     public bool HasLabel => Label != null;
 
-    public StepDistance(bool inCurrentZone, float meters, string? label = null)
+    public static StepDistance Unknown => default;
+
+    /// <summary>A target in the player's zone.</summary>
+    public StepDistance(string scene, float meters, string? label = null)
+        : this(true, scene, meters, label) { }
+
+    private StepDistance(bool inCurrentZone, string? scene, float meters, string? label)
     {
         InCurrentZone = inCurrentZone;
+        Scene = scene;
         Meters = meters;
         Label = label;
     }
+
+    /// <summary>A target in another zone.</summary>
+    public static StepDistance Elsewhere(string scene) => new(false, scene, float.MaxValue, null);
 }

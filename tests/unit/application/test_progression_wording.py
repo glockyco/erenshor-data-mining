@@ -258,6 +258,19 @@ def test_levels_above_one_are_named():
     )
 
 
+def test_a_standing_rises_by_a_worn_item_or_a_finished_quest():
+    key = "faction_standing:elders:positive"
+    sentences = graph(
+        {key: [[need("equipped", "item:ring")], [need("quest done", "quest:first")]]},
+        {key: ("faction_standing", "Positive standing with The Elders")},
+    )
+
+    assert sentences.sentences(key) == (
+        "Wear {item:ring} to raise your standing with The Elders above zero.",
+        "Finish {quest:first} to raise your standing with The Elders above zero.",
+    )
+
+
 def test_a_way_without_needs_needs_nothing():
     assert graph({"item:key": [[]]}).sentences("item:key") == ("Nothing is needed.",)
 

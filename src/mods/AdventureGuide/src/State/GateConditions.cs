@@ -9,8 +9,16 @@ public interface IGateFacts
     string? ReadCharacterZoneState(string key);
     UnityEngine.Vector3? ReadCharacterPositionState(string key);
     int PlayerLevel { get; }
+
+    /// <summary>The level at which the game's levels end.</summary>
+    int MaxLevel { get; }
     int Hour { get; }
+
+    /// <summary>Items in the bags and equipment slots, as the game's item checks count.</summary>
     int ItemCount(string itemStableKey);
+
+    /// <summary>Whether the item is in an equipment, aura, charm or cosmetic slot.</summary>
+    bool IsWorn(string itemStableKey);
     bool IsOnKeyring(string gameId);
     string? StoredItemIn(string slot);
 }
@@ -73,6 +81,8 @@ public sealed partial class GateConditions
             GateAtomKind.AccountState => _data.EncounterProjection.ReadAccountState(atom.Ref, Facts)
                 == (atom.Value == "true"),
             GateAtomKind.ItemHeld => Facts.ItemCount(atom.Ref) > 0,
+            GateAtomKind.ItemNotHeld => Facts.ItemCount(atom.Ref) == 0,
+            GateAtomKind.ItemWorn => Facts.IsWorn(atom.Ref),
             GateAtomKind.KeyHeld => Facts.ItemCount(atom.Ref) > 0
                 || (atom.GameId != null && Facts.IsOnKeyring(atom.GameId)),
             GateAtomKind.RoomFurnished or GateAtomKind.PlanningSlotItem => atom.Slot != null
@@ -152,14 +162,19 @@ public sealed partial class GateConditions
                 : source.SourceKey == null || IsCharacterAvailable(source.SourceKey)
         );
 
-    public bool UsesFurnishings(int? condition)
+    public bool UsesFurnishings(int? condition) => Mentions(condition, GateAtomKind.RoomFurnished);
+
+    /// <summary>Whether a won fight brings the character, who then is gone until the next one.</summary>
+    internal bool FollowsFight(int? condition) => Mentions(condition, GateAtomKind.EncounterWon);
+
+    private bool Mentions(int? condition, GateAtomKind kind)
     {
         if (!condition.HasValue)
             return false;
         var groups = _data.Conditions[condition.Value];
         for (int i = 0; i < groups.Count; i++)
         for (int j = 0; j < groups[i].Count; j++)
-            if (groups[i][j].Kind == GateAtomKind.RoomFurnished)
+            if (groups[i][j].Kind == kind)
                 return true;
         return false;
     }
@@ -256,6 +271,27 @@ public sealed partial class GateConditions
         return Explain(best);
     }
 
+    /// <summary>All of the requirements in one phrase: "Requires A and B".</summary>
+    public string DescribeAll(IEnumerable<GateAtom> atoms)
+    {
+        const string prefix = "Requires ";
+        string result = "";
+        foreach (var atom in atoms)
+        {
+            string label = Describe(atom);
+            if (result.Length == 0)
+                result = label;
+            else if (
+                result.StartsWith(prefix, StringComparison.Ordinal)
+                && label.StartsWith(prefix, StringComparison.Ordinal)
+            )
+                result += " and " + label.Substring(prefix.Length);
+            else
+                result += " and " + label;
+        }
+        return result;
+    }
+
     public string Describe(GateAtom atom)
     {
         if (atom.Kind == GateAtomKind.PlanningSlotItem)
@@ -275,6 +311,8 @@ public sealed partial class GateConditions
             GateAtomKind.QuestDone => "Requires " + name,
             GateAtomKind.QuestNotDone => "Only before " + name,
             GateAtomKind.ItemHeld => DescribeItemRequirement(atom.Ref, name),
+            GateAtomKind.ItemNotHeld => "You already have " + name,
+            GateAtomKind.ItemWorn => "Wear the " + name,
             GateAtomKind.KeyHeld => DescribeItemRequirement(atom.Ref, name),
             GateAtomKind.RoomFurnished => "Requires the " + name + " in a Reliquary room",
             GateAtomKind.AccountState => atom.Value == "false"

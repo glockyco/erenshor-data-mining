@@ -44,7 +44,7 @@ internal static class SourceListText
     ) =>
         source.Type switch
         {
-            "drop" => $"Defeat {source.Name}",
+            "drop" => source.IsChest ? $"Open {source.Name}" : $"Defeat {source.Name}",
             "world_drop" or "common_world_item" => source.Name ?? "World drops",
             "fishing_bonus" => $"Fishing: {source.Name}",
             "treasure_chest" => "Open a treasure map chest",
@@ -67,6 +67,59 @@ internal static class SourceListText
             _ => source.Name ?? source.Type,
         };
 
+    /// <summary>What to do for the item, without its chance.</summary>
+    public static string Name(ItemSource source) => ActionText(source);
+
+    /// <summary>
+    /// The whole action on one line, such as "Defeat A Young Wolf for Wolf Meat".
+    /// </summary>
+    public static string Goal(ItemSource source, string item) =>
+        source.Type switch
+        {
+            "vendor" => $"Buy {item} from {source.Name}",
+            "fishing" or "mining" => ActionText(source, item),
+            "crafting" => $"Craft {item}",
+            "pickup" => $"Find {item}",
+            "quest_reward" => $"Finish {source.Name} for {item}",
+            _ => $"{ActionText(source)} for {item}",
+        };
+
+    /// <summary>The chance or the price: what a player compares first between ways.</summary>
+    public static string? Side(ItemSource source) =>
+        source.Type == "fishing" ? null
+        : source.Price is int price && price > 0
+            ? $"{price.ToString("N0", CultureInfo.InvariantCulture)} gold"
+        : source.Chance is double chance
+        && chance >= 1
+        && (source.ChanceMax ?? chance) == chance
+        && source.Type != "treasure_chest"
+            ? chance.ToString("0", CultureInfo.InvariantCulture) + "%"
+        : OptionOdds(source);
+
+    /// <summary>
+    /// The zone, and how strong the enemy or how high the area is. A character
+    /// that leaves the player alone is no enemy.
+    /// </summary>
+    public static string? Place(ItemSource source)
+    {
+        string? zone = source.Zone ?? source.Scene;
+        if (RoomSlot(source) is string slot)
+            zone = zone == null ? $"Room {slot}" : $"{zone}, room {slot}";
+        if (
+            ItemSourcePolicy.IsRandomSource(source)
+            || source.IsChest
+            || source.Level is not int level
+        )
+            return zone;
+        string? text =
+            source.Type == "drop" ? (source.IsPeaceful ? $"level {level}" : $"enemy level {level}")
+            : source.Type is "fishing" or "mining" ? $"area level {level}"
+            : null;
+        return text == null ? zone
+            : zone == null ? text
+            : $"{zone}, {text}";
+    }
+
     public static string? Location(ItemSource source)
     {
         string? zone = source.Zone ?? source.Scene;
@@ -79,6 +132,52 @@ internal static class SourceListText
         return slot == null ? location
             : location == null ? $"Room {slot}"
             : $"{location} · Room {slot}";
+    }
+
+    /// <summary>
+    /// What the player should know before choosing the source: its price, the
+    /// fuel for a recipe, what a kill costs and how rarely the enemy appears.
+    /// </summary>
+    public static string? Detail(ItemSource source)
+    {
+        string? text = null;
+        if (source.Price is int price && price > 0)
+            text = $"Costs {price.ToString("N0", CultureInfo.InvariantCulture)} gold.";
+        if (source.Fuel is { Count: > 0 } fuel)
+            text =
+                (text == null ? "" : text + " ")
+                + $"Needs fuel: {string.Join(" or ", fuel.ConvertAll(item => item.ItemName))}.";
+        return Remarks(source) is not string remarks ? text
+            : text == null ? remarks
+            : text + " " + remarks;
+    }
+
+    public const string NotHostile = "Not hostile.";
+
+    /// <summary>What a kill costs and how rarely the enemy appears.</summary>
+    public static string? Remarks(ItemSource source)
+    {
+        string? text = null;
+        if (source.IsPeaceful)
+            Add(NotHostile);
+        if (source.StandingLoss is { Count: > 0 } factions)
+            Add($"Killing them lowers your standing with {Join(factions)}.");
+        if (source.CanonicalSpawn?.SpawnChance is { } chance)
+            Add($"Appears here {Percent(chance)} of the time.");
+        return text;
+
+        void Add(string sentence) => text = text == null ? sentence : text + " " + sentence;
+    }
+
+    private static string Join(List<string> factions)
+    {
+        var names = factions.ConvertAll(name =>
+            name.StartsWith("The ", StringComparison.Ordinal) ? "the " + name.Substring(4) : name
+        );
+        int last = names.Count - 1;
+        return last == 0
+            ? names[0]
+            : string.Join(", ", names.GetRange(0, last)) + " and " + names[last];
     }
 
     private static string? RoomSlot(ItemSource source)
@@ -99,7 +198,11 @@ internal static class SourceListText
 
     public static string? AreaLabel(ItemSource source)
     {
-        if (ItemSourcePolicy.IsRandomSource(source) || source.Level is not int level)
+        if (
+            ItemSourcePolicy.IsRandomSource(source)
+            || source.IsChest
+            || source.Level is not int level
+        )
             return null;
         return source.Type is "fishing" or "mining" ? $"Area Lv{level}"
             : source.Type is "drop" or "vendor" or "dialog_give" ? $"NPC Lv{level}"
@@ -126,11 +229,28 @@ internal static class SourceListText
                 : Percent(chance);
         if (source.Type != "treasure_chest")
             return odds;
-        string level = source.LevelMax is int maximumLevel
-            ? $"{source.Level}–{maximumLevel}"
-            : $"{source.Level} or higher";
-        return $"{odds} · Dig at level {level}";
+        return $"{odds} · {DigLevels(source.Level, source.LevelMax)}";
     }
+
+    /// <summary>A treasure map chest with the levels of all its places together.</summary>
+    public static string TreasureOdds(SourceChoice choice)
+    {
+        int? low = null;
+        int? high = 0;
+        foreach (var place in choice.Members)
+        {
+            low = Math.Min(low ?? int.MaxValue, place.Level ?? 0);
+            high =
+                high == null || place.LevelMax == null
+                    ? null
+                    : Math.Max(high.Value, place.LevelMax.Value);
+        }
+        string chance = (choice.Primary.Chance ?? 0).ToString("0", CultureInfo.InvariantCulture);
+        return $"{chance}% · {DigLevels(low, high)}";
+    }
+
+    private static string DigLevels(int? low, int? high) =>
+        high == null ? $"Dig at level {low} or higher" : $"Dig at level {low} to {high}";
 
     private static string Percent(double chance) =>
         chance > 0 && chance < 0.01

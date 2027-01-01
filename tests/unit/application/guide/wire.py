@@ -1,4 +1,4 @@
-"""Test-side decoding of the schema 11 guide wire contract."""
+"""Test-side decoding of the guide wire contract."""
 
 from __future__ import annotations
 
@@ -8,12 +8,14 @@ from typing import Any
 
 SPAWN_FIELDS = (
     "activations",
+    "appears",
     "condition",
     "entries",
     "is_directly_placed",
     "night_spawn",
     "scene",
     "source_script",
+    "spawn_chance",
     "stable_key",
     "x",
     "y",

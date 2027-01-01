@@ -16,11 +16,22 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Newtonsoft.Json" />
+        <!-- Its build target keeps BepInEx.dll out of the output, but tests run it. -->
+        <PackageReference Include="BepInEx.Core" ExcludeAssets="build" />
     </ItemGroup>
 
     <ItemGroup>
         <Compile Include="../../src/Config/LoaderContracts.cs" Link="Config/LoaderContracts.cs" />
         <Compile Include="../../src/Config/GuideConfig.cs" Link="Config/GuideConfig.cs" />
+        <Compile
+            Include="../../src/Adapters/BepInExConfigBackend.cs"
+            Link="Adapters/BepInExConfigBackend.cs"
+        />
+        <Compile
+            Include="../../src/Adapters/LunarisConfigBackend.cs"
+            Link="Adapters/LunarisConfigBackend.cs"
+        />
+        <Compile Include="../../src/Config/SavedConfigValue.cs" Link="Config/SavedConfigValue.cs" />
         <Compile
             Include="../../src/Config/CharacterSlotState.cs"
             Link="Config/CharacterSlotState.cs"
@@ -45,6 +56,7 @@
         <Compile Include="../../src/Data/GuideData.cs" Link="Data/GuideData.cs" />
         <Compile Include="../../src/Data/GuideJsonReader.cs" Link="Data/GuideJsonReader.cs" />
         <Compile Include="../../src/Data/QuestEntry.cs" Link="Data/QuestEntry.cs" />
+        <Compile Include="../../src/Data/FactionStanding.cs" Link="Data/FactionStanding.cs" />
         <Compile Include="../../src/Data/CharacterStableKey.cs" Link="Data/CharacterStableKey.cs" />
         <Compile Include="../../src/Data/FurnishingPolicy.cs" Link="Data/FurnishingPolicy.cs" />
         <Compile Include="../../src/Data/GateAtom.cs" Link="Data/GateAtom.cs" />
@@ -61,6 +73,9 @@
             Include="../../src/Data/ZoneLineDestinationContext.cs"
             Link="Data/ZoneLineDestinationContext.cs"
         />
+        <Compile Include="../../src/State/LootNeeds.cs" Link="State/LootNeeds.cs" />
+        <Compile Include="../../src/Navigation/RandomWays.cs" Link="Navigation/RandomWays.cs" />
+        <Compile Include="../../src/State/LegacySteps.cs" Link="State/LegacySteps.cs" />
         <Compile
             Include="../../src/State/EncounterProjection.cs"
             Link="State/EncounterProjection.cs"
@@ -70,6 +85,12 @@
         <Compile Include="../../src/State/GameGateFacts.cs" Link="State/GameGateFacts.cs" />
         <Compile Include="../../src/State/TreasureHunt.cs" Link="State/TreasureHunt.cs" />
         <Compile Include="../../src/State/NavigationHistory.cs" Link="State/NavigationHistory.cs" />
+        <Compile Include="../../src/State/QuestStarts.cs" Link="State/QuestStarts.cs" />
+        <Compile Include="../../src/State/QuestDependencies.cs" Link="State/QuestDependencies.cs" />
+        <Compile
+            Include="../../src/State/PrerequisitePolicy.cs"
+            Link="State/PrerequisitePolicy.cs"
+        />
         <Compile Include="../../src/State/StepProgress.cs" Link="State/StepProgress.cs" />
         <Compile Include="../../src/State/GateConditions.cs" Link="State/GateConditions.cs" />
         <Compile Include="../../src/State/SourceConditions.cs" Link="State/SourceConditions.cs" />
@@ -94,6 +115,7 @@
             Link="State/InventoryCountPolicy.cs"
         />
         <Compile Include="../../src/State/QuestMirrorPolicy.cs" Link="State/QuestMirrorPolicy.cs" />
+        <Compile Include="../../src/Patches/PatchGuard.cs" Link="Patches/PatchGuard.cs" />
         <Compile
             Include="../../src/Patches/DeathObservationPolicy.cs"
             Link="Patches/DeathObservationPolicy.cs"
@@ -130,10 +152,8 @@
             Include="../../src/Navigation/CorpsePriorityPolicy.cs"
             Link="Navigation/CorpsePriorityPolicy.cs"
         />
-        <Compile
-            Include="../../src/Navigation/NavigationCompletionPolicy.cs"
-            Link="Navigation/NavigationCompletionPolicy.cs"
-        />
+        <Compile Include="../../src/Navigation/SourcePlaces.cs" Link="Navigation/SourcePlaces.cs" />
+        <Compile Include="../../src/Navigation/StepPlanner.cs" Link="Navigation/StepPlanner.cs" />
         <Compile Include="../../src/Navigation/ZoneLineText.cs" Link="Navigation/ZoneLineText.cs" />
         <Compile Include="../../src/Navigation/ZoneGraph.cs" Link="Navigation/ZoneGraph.cs" />
         <Compile
@@ -143,6 +163,10 @@
         <Compile
             Include="../../src/Navigation/SourceNavigationSelection.cs"
             Link="Navigation/SourceNavigationSelection.cs"
+        />
+        <Compile
+            Include="../../src/Navigation/ArrowPlacement.cs"
+            Link="Navigation/ArrowPlacement.cs"
         />
         <Compile
             Include="../../src/Navigation/BillboardUpdatePolicy.cs"
@@ -199,6 +223,9 @@
         />
         <Compile Include="../../src/UI/TypingFlagSync.cs" Link="UI/TypingFlagSync.cs" />
         <Compile Include="../../src/UI/StepCountPolicy.cs" Link="UI/StepCountPolicy.cs" />
+        <Compile Include="../../src/UI/StepDistance.cs" Link="UI/StepDistance.cs" />
+        <Compile Include="../../src/UI/Guidance.cs" Link="UI/Guidance.cs" />
+        <Compile Include="../../src/UI/StepText.cs" Link="UI/StepText.cs" />
         <Compile Include="../../src/UI/SourceListText.cs" Link="UI/SourceListText.cs" />
         <Compile Include="../../src/UI/LayoutResetState.cs" Link="UI/LayoutResetState.cs" />
         <Compile Include="../../src/UI/ThemeMetrics.cs" Link="UI/ThemeMetrics.cs" />
@@ -209,6 +236,10 @@
             Include="../../src/UI/ZoneLineAlternativeLabels.cs"
             Link="UI/ZoneLineAlternativeLabels.cs"
         />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="saved-by-2026.1231.1.cfg" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>

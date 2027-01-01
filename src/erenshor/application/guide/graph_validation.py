@@ -9,90 +9,69 @@ from __future__ import annotations
 import sqlite3
 from typing import TYPE_CHECKING
 
-from .node_builder import _zone_display
-from .schema import AtomKind, Edge, EdgeType, GateAtom, Node, NodeType, SubjectKind
+from .node_builder import POSSIBLE_PLACEMENT, _zone_display
+from .schema import AtomKind, Edge, EdgeType, Gate, GateAtom, Node, NodeType, SubjectKind
 
 if TYPE_CHECKING:
     from .graph import EntityGraph
 
 
 def _denormalize_quest_metadata(conn: sqlite3.Connection, graph: EntityGraph) -> None:
-    """Backfill zone, zone_key, and level on quest nodes, and place_level on
-    character nodes.
+    """Backfill the zone and level of quests, and the zone and place level of characters.
 
-    Runs after all nodes and edges are built.  Uses graph edges to infer
-    the quest's primary zone (from its giver or completer NPC) and
-    estimates a recommended level from mob levels and zone medians.
+    A quest's level is the level of the hardest thing that the player cannot avoid on the way from
+    accepting the quest to finishing it, where of several alternatives the easiest one counts.
 
-    Level estimation considers the full dependency tree:
-    - Kill targets: character accessibility (combat level + unlock requirements)
-    - NPC interactions: zone median of the NPC's zone
-    - Read targets: item obtainability (OR — any item completes)
-    - Required items: item obtainability through crafting chains
-    - Turn-in targets: min accessibility across alternatives
-    - Quest chains: prerequisite quest levels propagated via topological sort
-    - Assignment sources: min zone/item level across alternative givers
+    A quest that another quest starts or finishes, or whose item another quest pays, is at least as hard as that
+    quest. A follow-up quest never counts.
     """
     zone_displays = _zone_display(conn)
     zone_medians = _build_zone_medians(conn)
     char_levels = _build_char_levels(conn)
-    char_zones = _build_char_zone_keys(conn)
+    char_zones = _build_char_zone_keys(conn, zone_medians)
 
-    # Shared caches across all quest estimations
-    item_cache: dict[str, int | None] = {}  # item_key → obtainability level
-    quest_levels: dict[str, int] = {}  # quest_key → estimated level
+    for character in graph.nodes_of_type(NodeType.CHARACTER):
+        # A creature that spawn points create has no place of its own, only those of its spawns.
+        if character.zone_key is None and (zone_key := char_zones.get(character.key)) is not None:
+            character.zone_key = zone_key
+            character.zone = zone_displays.get(zone_key, zone_key)
 
-    # First pass: zone + direct level factors (no quest-chain propagation)
-    for quest in graph.nodes_of_type(NodeType.QUEST):
+    quests = list(graph.nodes_of_type(NodeType.QUEST))
+    for quest in quests:
         _fill_quest_zone(quest, graph, char_zones, zone_displays, zone_medians)
-        level = _estimate_quest_level(
-            quest,
-            graph,
-            zone_medians,
-            char_levels,
-            char_zones,
-            quest_levels=quest_levels,
-            item_cache=item_cache,
-        )
-        if level is not None:
-            quest.level = level
-            quest_levels[quest.key] = level
 
-    # Second pass: propagate through quest chains (chains_to / rewards_item)
-    # Process in topological order so prerequisite levels are available.
-    topo = _quest_topological_order(graph)
-    for quest_key in topo:
-        quest_node = graph.get_node(quest_key)
-        if quest_node is None:
-            continue
-        level = _estimate_quest_level(
-            quest_node,
-            graph,
-            zone_medians,
-            char_levels,
-            char_zones,
-            quest_levels=quest_levels,
-            item_cache=item_cache,
-        )
-        if level is not None:
-            quest_node.level = level
-            quest_levels[quest_node.key] = level
+    # Quests need the levels of other quests in any order, so repeat until no level changes.
+    quest_levels: dict[str, int] = {}
+    for _ in range(len(quests) + 2):
+        ctx = _LevelContext(graph, zone_medians, char_levels, char_zones, quest_levels, item_cache={})
+        found = {quest.key: _estimate_quest_level(quest, ctx) for quest in quests}
+        levels = {key: level for key, level in found.items() if level is not None}
+        if levels == quest_levels:
+            break
+        quest_levels = levels
+    else:
+        raise ValueError("Quest levels do not settle")
+    for quest in quests:
+        quest.level = quest_levels.get(quest.key)
 
     # The level of reaching each character, for interactions whose target's
     # own level means nothing (see mod_writer).
-    ctx = _LevelContext(graph, zone_medians, char_levels, char_zones, quest_levels, item_cache=item_cache)
     for node in graph.nodes_of_type(NodeType.CHARACTER):
-        node.place_level = _place_level(node.key, ctx)
+        node.place_level = _place_level(node.key, ctx, set())
 
     for item in graph.nodes_of_type(NodeType.ITEM):
         item.obtainability_level = _item_obtainability_level(item.key, ctx, set())
 
 
-def _place_level(char_key: str, ctx: _LevelContext) -> int | None:
+def _place_level(char_key: str, ctx: _LevelContext, visiting: set[str]) -> int | None:
     """Level of reaching a character: its zone's level, raised by its unlocks."""
     zone_key = _target_zone_key(char_key, ctx.graph, ctx.char_zones)
     zone_level = ctx.zone_medians.get(zone_key) if zone_key else None
-    unlock = _unlock_requirement_level(char_key, ctx, set())
+    if char_key in visiting:
+        return zone_level
+    visiting.add(char_key)
+    unlock = _unlock_requirement_level(char_key, ctx, visiting)
+    visiting.discard(char_key)
     if zone_level is not None and unlock is not None:
         return max(zone_level, unlock)
     return zone_level if zone_level is not None else unlock
@@ -112,7 +91,9 @@ def _target_zone_key(
     if zone_key is not None:
         return zone_key
     target = graph.get_node(target_key)
-    return target.zone_key if target is not None else None
+    if target is None:
+        return None
+    return target.key if target.type == NodeType.ZONE else target.zone_key
 
 
 def _best_interaction_zone_key(
@@ -169,94 +150,42 @@ def _fill_quest_zone(
 # ---------------------------------------------------------------------------
 
 
-def _estimate_quest_level(
-    quest: Node,
-    graph: EntityGraph,
-    zone_medians: dict[str, int],
-    char_levels: dict[str, int],
-    char_zones: dict[str, str],
-    *,
-    quest_levels: dict[str, int],
-    item_cache: dict[str, int | None],
-) -> int | None:
-    """Estimate recommended level for a quest.
-
-    Returns the max across all step/requirement level factors,
-    or None if no level data is available.  Each factor category
-    uses the correct aggregation (OR for alternatives, AND for
-    requirements that must all be met).
-    """
+def _estimate_quest_level(quest: Node, ctx: _LevelContext) -> int | None:
+    """The level of the hardest part of a quest (see ``_denormalize_quest_metadata``), or None without data."""
+    graph = ctx.graph
     factors: list[int] = []
-    ctx = _LevelContext(graph, zone_medians, char_levels, char_zones, quest_levels, item_cache=item_cache)
-
     _add_step_level_factors(quest.key, ctx, factors)
+    _add_required_item_factors(quest.key, graph, ctx, factors)
 
-    # Turn-in targets (OR — any alternative): min accessibility
-    completion_levels: list[int] = []
-    completion_targets = graph.prefer_ungated_targets(
-        [edge.target for edge in graph.out_edges(quest.key, EdgeType.COMPLETED_BY)]
-    )
-    for target_key in completion_targets:
-        target = graph.get_node(target_key)
-        if target is None:
-            continue
-        if target.type == NodeType.CHARACTER:
-            lvl = _character_accessibility_level(target_key, ctx, set())
-        else:
-            zone_key = _target_zone_key(target_key, graph, char_zones)
-            lvl = zone_medians.get(zone_key) if zone_key else None
-        if lvl is not None:
-            completion_levels.append(lvl)
-    if completion_levels:
-        factors.append(min(completion_levels))
-
-    # Required items — with variant group support (OR-of-AND)
-    _add_required_item_factors(
-        quest.key,
-        graph,
-        ctx,
-        factors,
-    )
-
-    # Quest chain prerequisites (AND): prerequisite quest levels
-    for edge in graph.out_edges(quest.key, EdgeType.CHAINS_TO):
-        prereq_level = quest_levels.get(edge.target)
-        if prereq_level is not None:
-            factors.append(prereq_level)
-
-    # Assignment sources (OR — only need one giver): min across alternatives
-    assign_levels: list[int] = []
-    assign_targets = set(
-        graph.prefer_ungated_targets([edge.target for edge in graph.out_edges(quest.key, EdgeType.ASSIGNED_BY)])
-    )
-    for edge in graph.out_edges(quest.key, EdgeType.ASSIGNED_BY):
-        if edge.target not in assign_targets:
-            continue
-        if edge.note == "quest_chain":
-            # Already handled via CHAINS_TO — skip to avoid double-counting
-            continue
-        target = graph.get_node(edge.target)
-        if target is None:
-            continue
-        if target.type == NodeType.CHARACTER:
-            zone_key = char_zones.get(edge.target)
-            lvl = zone_medians.get(zone_key) if zone_key else None
-        elif target.type == NodeType.ITEM:
-            lvl = _item_obtainability_level(edge.target, ctx, set())
-        else:
-            lvl = zone_medians.get(target.zone_key) if target.zone_key else None
-        if lvl is not None:
-            assign_levels.append(lvl)
-    if assign_levels:
-        factors.append(min(assign_levels))
+    for edge_type in (EdgeType.COMPLETED_BY, EdgeType.ASSIGNED_BY):
+        edges = graph.out_edges(quest.key, edge_type)
+        targets = set(graph.prefer_ungated_targets([edge.target for edge in edges]))
+        levels = [_route_level(edge, ctx) for edge in edges if edge.target in targets]
+        known = [level for level in levels if level is not None]
+        if known:
+            factors.append(min(known))
 
     if not factors:
         # Fallback: quest giver zone median (for quests with no edges at all)
-        if quest.zone_key and quest.zone_key in zone_medians:
-            return zone_medians[quest.zone_key]
-        return None
-
+        return ctx.zone_medians.get(quest.zone_key) if quest.zone_key else None
     return max(factors)
+
+
+def _route_level(edge: Edge, ctx: _LevelContext) -> int | None:
+    """Level of one way to start or finish a quest."""
+    target = ctx.graph.get_node(edge.target)
+    if target is None:
+        return None
+    if target.type == NodeType.QUEST:
+        return ctx.quest_levels.get(target.key)
+    if target.type == NodeType.ITEM:
+        return _item_obtainability_level(target.key, ctx, set())
+    if target.type == NodeType.CHARACTER:
+        if edge.method == "death":
+            return _character_accessibility_level(target.key, ctx, set())
+        return _place_level(target.key, ctx, set())
+    zone_key = _target_zone_key(target.key, ctx.graph, ctx.char_zones)
+    return ctx.zone_medians.get(zone_key) if zone_key else None
 
 
 def _add_step_level_factors(quest_key: str, ctx: _LevelContext, factors: list[int]) -> None:
@@ -267,9 +196,10 @@ def _add_step_level_factors(quest_key: str, ctx: _LevelContext, factors: list[in
         if edge.type == EdgeType.STEP_KILL:
             level = _character_accessibility_level(edge.target, ctx, set())
         elif edge.type in (EdgeType.STEP_TALK, EdgeType.STEP_SHOUT):
-            zone_key = ctx.char_zones.get(edge.target)
-            level = ctx.zone_medians.get(zone_key) if zone_key else None
-        elif edge.type == EdgeType.STEP_TRAVEL:
+            level = _place_level(edge.target, ctx, set())
+        elif edge.type == EdgeType.STEP_COMPLETE_QUEST:
+            level = ctx.quest_levels.get(edge.target)
+        elif edge.type in (EdgeType.STEP_TRAVEL, EdgeType.STEP_EVENT):
             target = ctx.graph.get_node(edge.target)
             if target is None:
                 continue
@@ -388,10 +318,15 @@ def _item_obtainability_level(
                 source_levels.append(lvl)
 
         elif edge.type in (EdgeType.SELLS_ITEM, EdgeType.GIVES_ITEM):
-            # Visit the vendor/NPC: zone median
-            zone_key = ctx.char_zones.get(edge.source)
-            if zone_key and zone_key in ctx.zone_medians:
-                source_levels.append(ctx.zone_medians[zone_key])
+            # Reach the vendor or giver, and unlock the ware.
+            gates = ctx.graph.gates_for(SubjectKind.VENDOR_ITEM, edge.source, item_key)
+            known = [
+                level
+                for level in (_place_level(edge.source, ctx, visiting), _gates_level(gates, ctx, visiting))
+                if level is not None
+            ]
+            if known:
+                source_levels.append(max(known))
 
         elif edge.type == EdgeType.YIELDS_ITEM:
             # Gather from water/mining node: zone median
@@ -424,10 +359,8 @@ def _item_obtainability_level(
 
     visiting.discard(item_key)
     result = min(source_levels) if source_levels else None
-    # Only cache definitive results.  None means "no sources found yet" and
-    # may become resolvable in the second pass once more quest levels are known
-    # (e.g., an item is only obtainable as a quest reward).
-    if result is not None:
+    # A level found while another item is open can lack the ways through that item.
+    if result is not None and not visiting:
         ctx.item_cache[item_key] = result
     return result
 
@@ -476,13 +409,18 @@ def _unlock_requirement_level(
     ctx: _LevelContext,
     visiting: set[str],
 ) -> int | None:
-    """Level to satisfy the gates on a character.
+    """Level to satisfy the gates on a character."""
+    return _gates_level(ctx.graph.gates_for(SubjectKind.CHARACTER, target_key), ctx, visiting)
+
+
+def _gates_level(gates: list[Gate], ctx: _LevelContext, visiting: set[str]) -> int | None:
+    """Level to satisfy gates.
 
     A gate holds through its easiest group, whose level is that of its hardest
     atom. Every gate must hold, so the hardest gate sets the level.
     """
     gate_levels: list[int] = []
-    for gate in ctx.graph.gates_for(SubjectKind.CHARACTER, target_key):
+    for gate in gates:
         group_levels: list[int] = []
         for group in gate.groups:
             atom_levels = [level for atom in group if (level := _atom_level(atom, ctx, visiting)) is not None]
@@ -494,9 +432,11 @@ def _unlock_requirement_level(
 
 
 def _atom_level(atom: GateAtom, ctx: _LevelContext, visiting: set[str]) -> int | None:
-    """Level of satisfying one atom: obtaining its item or completing its quest."""
-    if atom.kind in (AtomKind.ITEM_HELD, AtomKind.KEY_HELD):
+    """Level of satisfying one atom: obtaining its item, winning its fight or completing its quest."""
+    if atom.kind in (AtomKind.ITEM_HELD, AtomKind.KEY_HELD, AtomKind.ITEM_WORN):
         return _item_obtainability_level(atom.ref, ctx, visiting)
+    if atom.kind == AtomKind.ENCOUNTER_WON and ctx.graph.has_node(atom.ref):
+        return _character_accessibility_level(atom.ref, ctx, visiting)
     if atom.kind == AtomKind.QUEST_DONE:
         return ctx.quest_levels.get(atom.ref)
     return None
@@ -516,55 +456,6 @@ def _character_level_factor(
     if char_level is not None and zone_med is not None:
         return max(char_level, zone_med)
     return char_level or zone_med
-
-
-def _quest_topological_order(graph: EntityGraph) -> list[str]:
-    """Topologically sort quests by chains_to and quest-reward dependencies.
-
-    A quest depends on another when:
-    - It has a chains_to edge to the other quest
-    - A required item has a rewards_item edge from another quest
-    """
-    from collections import deque
-
-    quest_keys = [n.key for n in graph.nodes_of_type(NodeType.QUEST)]
-    quest_set = set(quest_keys)
-    in_degree: dict[str, int] = dict.fromkeys(quest_keys, 0)
-    dependents: dict[str, list[str]] = {k: [] for k in quest_keys}
-
-    for qk in quest_keys:
-        seen: set[str] = set()
-        # chains_to dependencies
-        for edge in graph.out_edges(qk, EdgeType.CHAINS_TO):
-            if edge.target in quest_set and edge.target not in seen:
-                seen.add(edge.target)
-                in_degree[qk] += 1
-                dependents[edge.target].append(qk)
-
-        # Quest-reward item dependencies: if a required item is only
-        # obtainable via quest reward, that quest is a dependency.
-        for req_edge in graph.out_edges(qk, EdgeType.REQUIRES_ITEM):
-            for src_edge in graph.in_edges(req_edge.target, EdgeType.REWARDS_ITEM):
-                if src_edge.source in quest_set and src_edge.source not in seen:
-                    seen.add(src_edge.source)
-                    in_degree[qk] += 1
-                    dependents[src_edge.source].append(qk)
-
-    queue: deque[str] = deque(k for k, d in in_degree.items() if d == 0)
-    result: list[str] = []
-    while queue:
-        k = queue.popleft()
-        result.append(k)
-        for dep in dependents[k]:
-            in_degree[dep] -= 1
-            if in_degree[dep] == 0:
-                queue.append(dep)
-
-    # Append any cyclic quests at the end
-    if len(result) < len(quest_keys):
-        result.extend(k for k in quest_keys if k not in set(result))
-
-    return result
 
 
 def _denormalize_zone_and_source_levels(conn: sqlite3.Connection, graph: EntityGraph) -> None:
@@ -592,7 +483,7 @@ def _denormalize_zone_and_source_levels(conn: sqlite3.Connection, graph: EntityG
 
     # A chest's level of 1 says nothing about reaching it; its zone does.
     # Encounter scripts spawn some chests, so take the zone of their spawns.
-    char_zones = _build_char_zone_keys(conn)
+    char_zones = _build_char_zone_keys(conn, zone_medians)
     for node in graph.nodes_of_type(NodeType.CHARACTER):
         if node.encounter_tier != "chest":
             continue
@@ -669,29 +560,29 @@ def _zone_guardian_levels(conn: sqlite3.Connection) -> dict[str, int]:
 
 
 def _build_char_levels(conn: sqlite3.Connection) -> dict[str, int]:
-    """Return combat levels from the shared damageability producer."""
+    """Return combat levels from the shared damageability producer.
+
+    They include friendly characters, because some quests want them dead.
+    """
     rows = conn.execute(
-        "SELECT stable_key, level FROM characters"
-        " WHERE level > 0 AND is_friendly = 0 AND is_map_visible = 1 AND can_be_damaged = 1"
+        "SELECT stable_key, level FROM characters WHERE level > 0 AND is_map_visible = 1 AND can_be_damaged = 1"
     ).fetchall()
     return {r["stable_key"]: r["level"] for r in rows}
 
 
-def _build_char_zone_keys(conn: sqlite3.Connection) -> dict[str, str]:
-    """Return {character_key → zone_key} picking the first spawn's zone.
+def _build_char_zone_keys(conn: sqlite3.Connection, zone_medians: dict[str, int]) -> dict[str, str]:
+    """Return {character_key → zone_key} with the easiest zone that a character can appear in.
 
-    Includes all characters (friendly and hostile) — quest givers are friendly.
+    Includes all characters (friendly and hostile), because quest givers are friendly.
     """
-    rows = conn.execute("""
-        SELECT cs.character_stable_key, cs.zone_stable_key
+    zones: dict[str, set[str]] = {}
+    for character, zone in conn.execute(f"""
+        SELECT DISTINCT cs.character_stable_key, cs.zone_stable_key
         FROM character_spawns cs
-        WHERE cs.zone_stable_key IS NOT NULL
-            AND cs.spawn_point_stable_key IS NOT NULL
-        GROUP BY cs.character_stable_key
-    """).fetchall()
-    return {r["character_stable_key"]: r["zone_stable_key"] for r in rows}
-
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+        WHERE cs.zone_stable_key IS NOT NULL AND {POSSIBLE_PLACEMENT}
+    """):
+        zones.setdefault(character, set()).add(zone)
+    return {
+        character: min(keys, key=lambda key: (key not in zone_medians, zone_medians.get(key, 0), key))
+        for character, keys in zones.items()
+    }

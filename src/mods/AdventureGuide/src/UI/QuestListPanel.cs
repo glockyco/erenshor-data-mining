@@ -1,6 +1,7 @@
 extern alias vectors;
 
 using AdventureGuide.Data;
+using AdventureGuide.Rendering;
 using AdventureGuide.State;
 using ImGuiNET;
 using Vector2 = vectors::System.Numerics.Vector2;
@@ -29,25 +30,12 @@ public sealed class QuestListPanel
     private int _lastStateVersion = -1;
 
     private static readonly string[] FilterNames = { "Active", "Available", "Completed", "All" };
-    private const string QuestTrackedMarker = "\u00b7";
     private int _filterIndex;
 
     // Zone filter: index 0 = "All Zones", 1 = "Current Zone", 2+ = sorted zone names
     private const string CurrentZoneSentinel = "\x01current";
     private readonly string[] _zoneNames;
     private int _zoneIndex;
-
-    private static float QuestListMarkerStartX(float contentStartX)
-    {
-        var style = ImGui.GetStyle();
-        return contentStartX + style.FramePadding.X;
-    }
-
-    private static float QuestListMarkerColumnWidth()
-    {
-        var style = ImGui.GetStyle();
-        return ImGui.CalcTextSize(QuestTrackedMarker).X + style.ItemInnerSpacing.X;
-    }
 
     public QuestListPanel(
         GuideData data,
@@ -74,12 +62,13 @@ public sealed class QuestListPanel
             _zoneNames[idx++] = z;
     }
 
-    public void Draw(float width)
+    public void Draw()
     {
         // Fixed header: filter + sort + zone + search (not scrollable)
-        DrawFilterRow(width);
+        DrawFilter();
         DrawZoneFilter();
         DrawSearchBar();
+        DrawSortRow();
 
         ImGui.Separator();
 
@@ -103,43 +92,32 @@ public sealed class QuestListPanel
         ImGui.EndChild();
     }
 
-    private void DrawFilterRow(float width)
+    private void DrawFilter()
     {
         _filterIndex = (int)_filter.FilterMode;
-
-        // Filter combo takes ~55% of panel width, sort buttons fill the rest
-        ImGui.SetNextItemWidth(width * 0.55f);
+        ImGui.SetNextItemWidth(-1);
         if (ImGui.Combo("##Filter", ref _filterIndex, FilterNames, FilterNames.Length))
             _filter.FilterMode = (QuestFilterMode)_filterIndex;
+        if (ImGui.IsItemHovered())
+            Controls.Tooltip("Which quests to list");
+    }
 
+    private void DrawSortRow()
+    {
+        float gap = ImGui.GetStyle().ItemSpacing.X * 0.5f;
+        ImGui.TextUnformatted("Sort:");
         ImGui.SameLine();
-        DrawSortButton("Az##sort", QuestSortMode.Alphabetical, "Sort alphabetically");
-        ImGui.SameLine(0, ImGui.GetStyle().ItemSpacing.X * 0.25f);
-        DrawSortButton("Lv##sort", QuestSortMode.ByLevel, "Sort by level");
-        ImGui.SameLine(0, ImGui.GetStyle().ItemSpacing.X * 0.25f);
-        DrawSortButton("Zn##sort", QuestSortMode.ByZone, "Sort by zone");
-
-        ImGui.Spacing();
+        DrawSortButton("Level##sort", QuestSortMode.ByLevel, "Lowest level first");
+        ImGui.SameLine(0, gap);
+        DrawSortButton("Name##sort", QuestSortMode.Alphabetical, "From A to Z");
+        ImGui.SameLine(0, gap);
+        DrawSortButton("Zone##sort", QuestSortMode.ByZone, "By zone, from A to Z");
     }
 
     private void DrawSortButton(string label, QuestSortMode mode, string tooltip)
     {
-        bool active = _filter.SortMode == mode;
-        if (active)
-            ImGui.PushStyleColor(ImGuiCol.Button, Theme.Accent);
-
-        if (ImGui.SmallButton(label))
+        if (Controls.Choice(label, _filter.SortMode == mode, tooltip))
             _filter.SortMode = mode;
-
-        if (active)
-            ImGui.PopStyleColor();
-
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.BeginTooltip();
-            ImGui.TextUnformatted(tooltip);
-            ImGui.EndTooltip();
-        }
     }
 
     private void DrawZoneFilter()
@@ -179,8 +157,6 @@ public sealed class QuestListPanel
                 _ => _zoneNames[_zoneIndex],
             };
         }
-
-        ImGui.Spacing();
     }
 
     private void DrawSearchBar()
@@ -192,8 +168,6 @@ public sealed class QuestListPanel
 
         if (ImGui.InputTextWithHint("##QuestSearch", "Search quests...", ref _searchBuf, 256))
             _filter.SearchText = _searchBuf;
-
-        ImGui.Spacing();
     }
 
     /// <summary>Draw filtered, sorted quest list. Returns count of visible quests.</summary>
@@ -218,9 +192,22 @@ public sealed class QuestListPanel
             _sorted.Sort(CompareQuests);
         }
 
-        float markerWidth = QuestListMarkerColumnWidth();
-        foreach (var quest in _sorted)
-            DrawQuestEntry(quest, markerWidth);
+        // Every row has the same height, so only the visible ones are drawn.
+        float row = ImGui.GetTextLineHeight() + ImGui.GetStyle().ItemSpacing.Y;
+        float top = ImGui.GetCursorPosY();
+        int first = Math.Max(0, (int)((ImGui.GetScrollY() - top) / row));
+        int last = Math.Min(_sorted.Count, first + (int)(ImGui.GetWindowHeight() / row) + 2);
+        for (int i = first; i < last; i++)
+        {
+            ImGui.SetCursorPosY(top + i * row);
+            DrawQuestEntry(_sorted[i]);
+        }
+        if (last < _sorted.Count)
+        {
+            // Give the list its full height, so that it scrolls to the end.
+            ImGui.SetCursorPosY(top + _sorted.Count * row - ImGui.GetStyle().ItemSpacing.Y);
+            ImGui.Dummy(new Vector2(1f, 1f));
+        }
 
         return _sorted.Count;
     }
@@ -350,94 +337,141 @@ public sealed class QuestListPanel
         return false;
     }
 
-    private void DrawQuestEntry(QuestEntry quest, float markerWidth)
+    private void DrawQuestEntry(QuestEntry quest)
     {
         bool isSelected = string.Equals(
             quest.DBName,
             _state.SelectedQuestKey,
             StringComparison.OrdinalIgnoreCase
         );
-        uint statusColor = GetQuestColor(quest);
-
-        if (isSelected)
-            ImGui.PushStyleColor(ImGuiCol.Button, Theme.Accent);
-
         bool isTracked = _tracker.Enabled && _tracker.IsTracked(quest.DBName);
+        bool isRepeatable = quest.Flags is { Repeatable: true };
+        var status = _state.GetStatus(quest);
+
+        float line = ImGui.GetTextLineHeight();
+        float width = ImGui.GetContentRegionAvail().X;
+        var start = ImGui.GetCursorScreenPos();
         var text = GetRowText(quest);
-
-        ImGui.PushStyleColor(ImGuiCol.Text, statusColor);
-
-        var contentStart = ImGui.GetCursorPos();
-        var rowAfter = contentStart;
-        var rowSize = new Vector2(
-            ImGui.GetContentRegionAvail().X + contentStart.X,
-            ImGui.GetTextLineHeight()
-        );
-        ImGui.SetCursorPos(new Vector2(0f, contentStart.Y));
-        bool clicked = ImGui.Selectable(text.Id, isSelected, ImGuiSelectableFlags.None, rowSize);
-        bool rowHovered = ImGui.IsItemHovered();
-        rowAfter = ImGui.GetCursorPos();
-
-        if (clicked)
+        if (
+            ImGui.Selectable(
+                text.Id,
+                isSelected,
+                ImGuiSelectableFlags.None,
+                new Vector2(width, line)
+            )
+        )
             _state.SelectQuest(quest);
+        bool hovered = ImGui.IsItemHovered();
 
-        var markerStart = QuestListMarkerStartX(contentStart.X);
+        var list = CimguiNative.igGetWindowDrawList();
         if (isTracked)
-        {
-            ImGui.SetCursorPos(new Vector2(markerStart, contentStart.Y));
-            ImGui.TextUnformatted(QuestTrackedMarker);
-        }
-        ImGui.SetCursorPos(new Vector2(markerStart + markerWidth, contentStart.Y));
-        ImGui.TextUnformatted(text.Label);
-        ImGui.SetCursorPos(rowAfter);
+            CimguiNative.ImDrawList_AddRectFilled(
+                list,
+                new CimguiNative.Vec2(start.X, start.Y),
+                new CimguiNative.Vec2(start.X + line * 0.15f, start.Y + line),
+                Theme.Gold,
+                0f,
+                0
+            );
+        float x = start.X + line * 0.3f;
+        Controls.DrawSymbol(Symbol(status), x, start.Y);
+        x += Controls.SymbolWidth;
+        if (text.Level != null)
+            CimguiNative.AddText(
+                list,
+                x + line * 1.15f - CimguiNative.CalcTextSize(text.Level).X,
+                start.Y,
+                Theme.TextSecondary,
+                text.Level
+            );
+        x += line * 1.5f;
 
-        // Tooltip on hover: zone + status + level
-        if (rowHovered)
+        float right = start.X + width;
+        if (isRepeatable)
         {
-            ImGui.BeginTooltip();
-            if (quest.ZoneContext != null)
-                ImGui.TextUnformatted(quest.ZoneContext);
-            string status = _state.GetStatus(quest) switch
+            right -= Controls.SymbolWidth;
+            Controls.DrawRepeatSymbol(right, start.Y);
+        }
+        CimguiNative.AddText(
+            list,
+            x,
+            start.Y,
+            Theme.GetQuestColor(_state, quest),
+            text.Fit(quest.DisplayName, right - x, line)
+        );
+
+        if (!hovered)
+            return;
+        Controls.BeginTooltip();
+        Controls.TooltipText(quest.DisplayName, Theme.Gold);
+        if (quest.LevelEstimate?.Recommended is int level)
+            ImGui.TextUnformatted($"Level {level}");
+        if (quest.ZoneContext != null)
+            ImGui.TextUnformatted(quest.ZoneContext);
+        ImGui.TextUnformatted(
+            status switch
             {
                 QuestRuntimeStatus.Completed => "Completed",
                 QuestRuntimeStatus.ImplicitlyActive => "Completable here",
                 QuestRuntimeStatus.Active => "Active",
                 _ => "Available",
-            };
-            ImGui.TextUnformatted(status);
-            if (quest.LevelEstimate?.Recommended is int tipLvl)
-                ImGui.TextUnformatted($"Level {tipLvl}");
-            ImGui.EndTooltip();
-        }
-
-        ImGui.PopStyleColor(isSelected ? 2 : 1);
+            }
+        );
+        if (isRepeatable)
+            ImGui.TextUnformatted("Repeatable");
+        if (isTracked)
+            ImGui.TextUnformatted("On your tracker");
+        Controls.EndTooltip();
     }
 
-    private uint GetQuestColor(QuestEntry quest) => Theme.GetQuestColor(_state, quest);
+    private static StatusSymbol Symbol(QuestRuntimeStatus status) =>
+        status switch
+        {
+            QuestRuntimeStatus.Completed => StatusSymbol.Done,
+            QuestRuntimeStatus.ImplicitlyActive => StatusSymbol.Ready,
+            QuestRuntimeStatus.Active => StatusSymbol.Current,
+            _ => StatusSymbol.Open,
+        };
 
     private RowText GetRowText(QuestEntry quest)
     {
-        if (_rowText.TryGetValue(quest, out var text))
-            return text;
-
-        string suffix = quest.Flags is { Repeatable: true } ? " [R]" : "";
-        string label = quest.LevelEstimate?.Recommended is int lvl
-            ? $"{lvl, 2}  {quest.DisplayName}{suffix}"
-            : $"    {quest.DisplayName}{suffix}";
-        text = new RowText(label, "##" + quest.DBName);
-        _rowText[quest] = text;
+        if (!_rowText.TryGetValue(quest, out var text))
+        {
+            text = new RowText(quest);
+            _rowText[quest] = text;
+        }
         return text;
     }
 
-    private readonly struct RowText
+    private sealed class RowText
     {
-        public readonly string Label;
         public readonly string Id;
+        public readonly string? Level;
+        private string _fitted = "";
+        private float _width = -1f;
+        private float _line;
 
-        public RowText(string label, string id)
+        public RowText(QuestEntry quest)
         {
-            Label = label;
-            Id = id;
+            Id = "##" + quest.DBName;
+            Level = quest.LevelEstimate?.Recommended?.ToString();
+        }
+
+        /// <summary>The name, shortened when it is wider than the row. The tooltip has it in full.</summary>
+        public string Fit(string name, float width, float line)
+        {
+            if (width == _width && line == _line)
+                return _fitted;
+            _width = width;
+            _line = line;
+            _fitted = name;
+            for (
+                int length = name.Length - 1;
+                length > 0 && CimguiNative.CalcTextSize(_fitted).X > width;
+                length--
+            )
+                _fitted = name.Substring(0, length).TrimEnd() + "...";
+            return _fitted;
         }
     }
 }

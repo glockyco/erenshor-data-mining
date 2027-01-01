@@ -58,6 +58,16 @@ You also lose a cast when you're stunned. You can move while you cast these:
 * The Reaver's {{AbilityLink|Void Bolt}}, {{AbilityLink|Void Surge}}, {{AbilityLink|Void Rend}} and {{AbilityLink|Void Chaos}}
 To stop an enemy's cast, use a stun or a skill like {{AbilityLink|Kick}}.
 
+=== Low damage ===
+With a melee weapon or bow, most of your damage comes from auto attacks. Step closer if the chat says "You can't reach your target from here!". Bows and wands only fire at a target in front of you.
+* Upgrade a melee weapon or bow before the rest of your gear. If its damage goes from 15 to 20, you hit about 30% harder. For a wand, Intelligence and Arcanism matter more.
+* In melee, you deal about a third less damage to an enemy 3 levels above you, and half as much at 5 levels. Windblades lose less.
+* Have a look at your [[Proficiencies|proficiency]] points. Strength needs Physicality to do much, and Intelligence needs Arcanism.
+* With enough [[Haste|haste]] from gear and songs, you attack up to two and a half times as often.
+* If you're a Reaver and don't tank, use {{AbilityLink|Stance: Aggressive}}, or {{AbilityLink|Stance: Expert}} from level 35.
+* You learn new spells and skills from [[Ability Books|scrolls and books]]. SimPlayers get most of theirs by themselves, so they can be ahead of you.
+Paladins who tank deal the least damage of all classes.
+
 === Effects on your gear ===
 Many items have a proc, an effect that goes off by chance. The chance is on the item, for example "6% chance on ATTACK".
 {| class="wikitable"
@@ -91,11 +101,18 @@ Enemies above your level deal extra melee damage for each level they have over y
 | 40 || 24% || 72%
 |}
 
+=== Damage types ===
+The chat names the type of damage for spells and songs, for example "hits YOU for 120 void damage!". Get gear with [[Stats#Other Stats|resistance]] against that type. Melee attacks and arrows are physical, and your armor reduces them. For damage over time on you, it only names the spell.
+
+To see the spells that hit your party, turn on '''MOB Spell Dmg''' in the [[Controls#Chat windows|chat settings]]. It only shows fights within about 10 meters of you.
+
 === Enemies that turn back ===
 Don't pull bosses too far. Some of them, and a few other enemies, go back to their spot and heal fast on the way. Any enemy does the same if it can't reach you.
 
 === Enemies that flee ===
 Enemies run away below 12% health if they have no allies nearby. Undead and most bosses never do. You can turn this off for all enemies in the [[Server Admin Panel]].
+
+A fleeing enemy can come back with others, and so can one that you [[Status Effects#Fear|fear]]. To stop it, [[Status Effects#Stun|stun]] or [[Status Effects#Root and snare|root]] it.
 
 === Threat ===
 You get threat for damage and harmful spells, but not for healing. For the same damage, some classes get more than others:

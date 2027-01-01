@@ -659,8 +659,10 @@ class ProgressionSentences:
 
     def _faction_standing(self, node: ProgressionNode, taken: Needs) -> str:
         name, required = self._faction(node.stable_key)
-        item = _ref(self._need(taken, "equipped").need_stable_key)
-        return f"wear {item} to raise your standing with {name} {_STANDING_LEVELS[required]}"
+        goal = f"to raise your standing with {name} {_STANDING_LEVELS[required]}"
+        if "quest done" in taken:
+            return f"finish {_join([_ref(need.need_stable_key) for need in self._take(taken, 'quest done')])} {goal}"
+        return f"wear {_ref(self._need(taken, 'equipped').need_stable_key)} {goal}"
 
     def _account_state(self, node: ProgressionNode, taken: Needs) -> str:
         goal = _ACCOUNT_GOALS.get(node.stable_key)

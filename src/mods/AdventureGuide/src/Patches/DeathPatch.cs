@@ -21,12 +21,15 @@ internal static class DeathPatch
     internal static NavigationController? Nav;
 
     [HarmonyPostfix]
-    private static void Postfix(Character __instance)
+    private static void Postfix(Character __instance) =>
+        PatchGuard.Run(nameof(DeathPatch), __instance, OnDeath);
+
+    private static void OnDeath(Character character)
     {
-        if (!DeathObservationPolicy.ShouldObserve(__instance.Alive))
+        if (!DeathObservationPolicy.ShouldObserve(character.Alive))
             return;
 
-        var npc = __instance.GetComponent<NPC>();
+        var npc = character.GetComponent<NPC>();
         if (npc == null)
             return;
 

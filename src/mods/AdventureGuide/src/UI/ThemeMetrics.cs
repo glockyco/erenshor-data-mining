@@ -8,11 +8,11 @@ internal readonly struct ThemeMetrics
 
     public static ThemeMetrics For(float scale) => new(scale);
 
-    public float FramePaddingX => 4f * _scale;
+    public float FramePaddingX => 6f * _scale;
     public float FramePaddingY => 3f * _scale;
     public float ItemSpacingX => 8f * _scale;
-    public float ItemSpacingY => 4f * _scale;
+    public float ItemSpacingY => 5f * _scale;
     public float IndentSpacing => 16f * _scale;
-    public float TabRounding => 4f * _scale;
-    public float ChildBorderSize => _scale;
+    public float WindowPadding => 8f * _scale;
+    public float ChildBorderSize => Math.Max(1f, _scale);
 }

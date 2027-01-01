@@ -1,4 +1,6 @@
+using AdventureGuide.Data;
 using AdventureGuide.Navigation;
+using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
@@ -54,5 +56,75 @@ public sealed class SpawnMarkerPolicyTests
     )
     {
         Assert.Equal(expected, SpawnMarkerPolicy.ResetReady(resetFrame, currentFrame));
+    }
+
+    [Theory]
+    [InlineData(null, null, null, true)]
+    [InlineData("NPCFightEvent", null, null, false)]
+    [InlineData(null, "trigger", null, false)]
+    [InlineData(null, "script", null, false)]
+    [InlineData(null, null, GateAtomKind.QuestDone, true)]
+    [InlineData(null, null, GateAtomKind.EncounterWon, false)]
+    [InlineData(null, null, GateAtomKind.RoomFurnished, false)]
+    public void Only_characters_the_scene_holds_come_back_on_entry(
+        string? script,
+        string? appears,
+        object? gate,
+        bool comesBack
+    )
+    {
+        var data = GuideData.FromWrapper(
+            new GuideWrapper
+            {
+                Version = GuideData.SchemaVersion,
+                Encounters = TestData.EmptyEncounters(),
+                Quests = [],
+                GateItems = new()
+                {
+                    ["x"] = new GateItem { Name = "X", GameId = "1" },
+                },
+                Conditions = gate is GateAtomKind kind
+                    ?
+                    [
+                        [
+                            [
+                                new GateAtom
+                                {
+                                    Kind = kind,
+                                    Ref = "x",
+                                    Slot = "L1",
+                                },
+                            ],
+                        ],
+                    ]
+                    : [],
+            }
+        );
+        var spawn = new SpawnPoint
+        {
+            IsDirectlyPlaced = true,
+            SourceScript = script,
+            Appears = appears,
+            Condition = gate == null ? null : 0,
+        };
+        var gates = new GateConditions(data, new GateTestFacts());
+        Assert.Equal(comesBack, SpawnMarkerPolicy.RespawnsOnEntry(spawn, gates));
+        spawn.IsDirectlyPlaced = false;
+        Assert.False(SpawnMarkerPolicy.RespawnsOnEntry(spawn, gates));
+    }
+
+    [Fact]
+    public void The_restored_gods_do_not_promise_to_come_back_on_entry()
+    {
+        var guide = GuideData.Load(Config.NullModLogger.Instance);
+        var gates = new GateConditions(guide, new GateTestFacts());
+        int afterFights = 0;
+        foreach (var spawn in guide.CharacterSpawns.Values.SelectMany(spawns => spawns))
+            if (spawn.IsDirectlyPlaced && gates.FollowsFight(spawn.Condition))
+            {
+                afterFights++;
+                Assert.False(SpawnMarkerPolicy.RespawnsOnEntry(spawn, gates));
+            }
+        Assert.True(afterFights >= 4);
     }
 }

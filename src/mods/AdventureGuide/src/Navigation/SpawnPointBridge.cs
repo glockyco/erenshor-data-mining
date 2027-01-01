@@ -52,20 +52,16 @@ public sealed class SpawnPointBridge
         public readonly MiningNode? LiveMiningNode;
         public readonly float RespawnSeconds;
 
-        /// <summary>
-        /// NPCName the target spawns with at <see cref="LiveSpawnPoint"/>: the
-        /// matching spawn-table prefab's NPCName, else the guide's display
-        /// name. Null without a SpawnPoint.
-        /// </summary>
-        public readonly string? TargetName;
+        /// <summary>The character looked for at <see cref="LiveSpawnPoint"/>.</summary>
+        internal readonly SpawnTarget? Target;
 
-        public SpawnInfo(
+        internal SpawnInfo(
             SpawnState state,
             SpawnPoint? liveSP = null,
             NPC? liveNPC = null,
             MiningNode? miningNode = null,
             float respawnSeconds = 0f,
-            string? targetName = null
+            SpawnTarget? target = null
         )
         {
             State = state;
@@ -73,7 +69,7 @@ public sealed class SpawnPointBridge
             LiveNPC = liveNPC;
             LiveMiningNode = miningNode;
             RespawnSeconds = respawnSeconds;
-            TargetName = targetName;
+            Target = target;
         }
     }
 
@@ -115,10 +111,12 @@ public sealed class SpawnPointBridge
     // null when the table names several NPCs.
     private readonly Dictionary<int, string?> _spawnTableNames = new();
 
-    // (SpawnPoint instance ID, character stable key) → the NPCName that
-    // character's prefab spawns with at the point, or null when the point's
-    // spawn table has no such prefab.
-    private readonly Dictionary<(int SpawnPoint, string StableKey), string?> _targetNames = new();
+    // (SpawnPoint instance ID, character stable key) → that character as the
+    // point spawns it, or null when its spawn table has no such prefab.
+    private readonly Dictionary<(int SpawnPoint, string StableKey), SpawnTarget?> _targets = new();
+
+    // NPC instance ID → stable key of its prefab, or null when unknown.
+    private readonly Dictionary<int, string?> _prefabKeys = new();
 
     // SpawnPoint instance ID → the boss and elite tiers its common or rare
     // spawn table holds.
@@ -155,7 +153,8 @@ public sealed class SpawnPointBridge
         _lastSpawnedNames.Clear();
         _spawnTableNames.Clear();
         _spawnTiers.Clear();
-        _targetNames.Clear();
+        _targets.Clear();
+        _prefabKeys.Clear();
         _npcByName.Clear();
         _indexedRegistrations = 0;
     }
@@ -178,7 +177,7 @@ public sealed class SpawnPointBridge
         _spawnPoints.Clear();
         _spawnTableNames.Clear();
         _spawnTiers.Clear();
-        _targetNames.Clear();
+        _targets.Clear();
 
         // A SpawnPoint registers with SpawnPointManager only in its Start.
         // Index the active components directly, so the index holds every point
@@ -283,7 +282,7 @@ public sealed class SpawnPointBridge
         var key = new PosKey(x, y, z);
 
         if (_index.TryGetValue(key, out var sp))
-            return ClassifySpawnPoint(sp, ResolveTargetName(sp, stableKey, expectedNPCName));
+            return ClassifySpawnPoint(sp, ResolveTarget(sp, stableKey, expectedNPCName));
 
         // No SpawnPoint at this position — directly-placed NPC.
         // Search active NPCs by name + proximity since directly-placed NPCs
@@ -323,13 +322,13 @@ public sealed class SpawnPointBridge
     }
 
     /// <summary>
-    /// Respawn phase of a live SpawnPoint. A null target name accepts any
+    /// Respawn phase of a live SpawnPoint. No target accepts any
     /// living NPC from the spawn table.
     /// </summary>
-    internal SpawnPointPhase GetPhase(SpawnPoint sp, string? targetName)
+    internal SpawnPointPhase GetPhase(SpawnPoint sp, SpawnTarget? target)
     {
         bool anyAlive = sp.MyNPCAlive && sp.SpawnedNPC != null;
-        bool targetAlive = anyAlive && (targetName == null || IsTargetAlive(sp, targetName));
+        bool targetAlive = anyAlive && (target is not { } wanted || IsTargetAlive(sp, wanted));
         var facts = new SpawnPointFacts(
             anyAlive,
             targetAlive,
@@ -395,35 +394,49 @@ public sealed class SpawnPointBridge
     }
 
     /// <summary>
-    /// Check if a specific NPC name is alive at a SpawnPoint, accounting for
-    /// rare/common spawn variants. Returns true when the spawned NPC's name
-    /// matches the expected quest target.
+    /// Whether the character a marker waits for is alive at the SpawnPoint,
+    /// and not another kind of enemy from its spawn table.
     /// </summary>
-    public static bool IsTargetAlive(SpawnPoint sp, string expectedName)
+    internal bool IsTargetAlive(SpawnPoint sp, in SpawnTarget target)
     {
+        var npc = sp.SpawnedNPC;
         return sp.MyNPCAlive
-            && sp.SpawnedNPC != null
-            && SpawnPointPolicy.IsTargetName(sp.SpawnedNPC.NPCName, expectedName);
+            && npc != null
+            && SpawnPointPolicy.IsTarget(PrefabKeyOf(npc), npc.NPCName, target);
+    }
+
+    /// <summary>Stable key of the prefab an NPC was cloned from. Markers ask every frame.</summary>
+    private string? PrefabKeyOf(NPC npc)
+    {
+        int id = npc.GetInstanceID();
+        if (!_prefabKeys.TryGetValue(id, out var key))
+        {
+            var prefab = NpcOrigins.PrefabName(npc);
+            key = prefab == null ? null : Data.CharacterStableKey.FromObjectName(prefab);
+            _prefabKeys[id] = key;
+        }
+        return key;
     }
 
     /// <summary>
-    /// NPCName a character spawns with at a SpawnPoint. Guide data names
+    /// What a character looks like at a SpawnPoint. Guide data names
     /// characters by display name, which can differ from the NPCName the game
-    /// gives the spawned NPC ("Gloopa (Quarter)" spawns as "Gloopa"), so the
-    /// name comes from the prefab in the point's spawn table whose stable key
+    /// gives the spawned NPC ("Gloopa (Quarter)" spawns as "Gloopa"), so both
+    /// come from the prefab in the point's spawn table whose stable key
     /// matches. Falls back to the display name when no prefab matches.
     /// </summary>
-    private string ResolveTargetName(SpawnPoint sp, string stableKey, string displayName)
+    private SpawnTarget ResolveTarget(SpawnPoint sp, string stableKey, string displayName)
     {
         var key = (sp.GetInstanceID(), stableKey);
-        if (!_targetNames.TryGetValue(key, out var name))
+        if (!_targets.TryGetValue(key, out var target))
         {
             var normalized = Data.CharacterStableKey.Normalize(stableKey);
-            name = FindPrefabNpcName(sp.CommonSpawns, normalized)
+            var name = FindPrefabNpcName(sp.CommonSpawns, normalized)
                 ?? FindPrefabNpcName(sp.RareSpawns, normalized);
-            _targetNames[key] = name;
+            target = name == null ? null : new SpawnTarget(normalized, name);
+            _targets[key] = target;
         }
-        return name ?? displayName;
+        return target ?? new SpawnTarget(null, displayName);
     }
 
     /// <summary>
@@ -458,41 +471,29 @@ public sealed class SpawnPointBridge
         return tickRate > 0f ? sp.actualSpawnDelay / tickRate : 0f;
     }
 
-    private SpawnInfo ClassifySpawnPoint(SpawnPoint sp, string targetName)
+    private SpawnInfo ClassifySpawnPoint(SpawnPoint sp, in SpawnTarget target)
     {
-        return GetPhase(sp, targetName) switch
+        return GetPhase(sp, target) switch
         {
             SpawnPointPhase.TargetAlive => new SpawnInfo(
                 SpawnState.Alive,
                 sp,
                 sp.SpawnedNPC,
-                targetName: targetName
+                target: target
             ),
-            SpawnPointPhase.OtherAlive => new SpawnInfo(
-                SpawnState.OtherAlive,
-                sp,
-                targetName: targetName
-            ),
-            SpawnPointPhase.Withheld => new SpawnInfo(
-                SpawnState.Withheld,
-                sp,
-                targetName: targetName
-            ),
+            SpawnPointPhase.OtherAlive => new SpawnInfo(SpawnState.OtherAlive, sp, target: target),
+            SpawnPointPhase.Withheld => new SpawnInfo(SpawnState.Withheld, sp, target: target),
             SpawnPointPhase.NightLocked => new SpawnInfo(
                 SpawnState.NightLocked,
                 sp,
-                targetName: targetName
+                target: target
             ),
-            SpawnPointPhase.Populating => new SpawnInfo(
-                SpawnState.Populating,
-                sp,
-                targetName: targetName
-            ),
+            SpawnPointPhase.Populating => new SpawnInfo(SpawnState.Populating, sp, target: target),
             _ => new SpawnInfo(
                 SpawnState.Dead,
                 sp,
                 respawnSeconds: GetRespawnSeconds(sp),
-                targetName: targetName
+                target: target
             ),
         };
     }

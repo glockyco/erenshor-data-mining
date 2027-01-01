@@ -31,8 +31,23 @@ public sealed class RequirementResolution
 
     /// <summary>Allowed placements after source filtering. Null leaves placements unconstrained.</summary>
     public IReadOnlyList<AdventureGuide.Data.SpawnPoint>? AvailableSpawns { get; }
+    private HashSet<AdventureGuide.Data.SpawnPoint>? _availableSpawns;
+
+    /// <summary>Whether <see cref="AvailableSpawns"/> has the spawn point. An item can have thousands.</summary>
+    internal bool IsAvailableSpawn(AdventureGuide.Data.SpawnPoint spawn) =>
+        (_availableSpawns ??= new(AvailableSpawns!)).Contains(spawn);
+
     public string DisplayText { get; }
     internal OfferingEndpoint? Activation { get; set; }
+
+    /// <summary>What to do where no arrow can lead, such as crafting with what is in the bags.</summary>
+    internal ManualAction? Manual { get; set; }
+
+    /// <summary>
+    /// Whether the plan failed because no way leads there: no route, or only one
+    /// that waits for the quest itself. Leaving the zone can then help.
+    /// </summary>
+    internal bool IsWayBlocked { get; set; }
 
     public RequirementResolution(
         QuestEntry quest,
@@ -73,13 +88,21 @@ public sealed class RequirementResolution
     }
 }
 
+/// <summary>
+/// A way to an item that has no place: craft it, use another item, read it, or
+/// defeat an enemy whose spawn points the guide doesn't know.
+/// </summary>
+internal record struct ManualAction(string ItemKey, ItemSource? Source, string Text);
+
 /// <summary>Follows one requirement chain. Route-cost ties never expand dependency chains.</summary>
 public sealed class RequirementResolver
 {
     private readonly GuideData _data;
     private readonly GateConditions _gates;
     private readonly ZoneGraph _graph;
-    private readonly Func<QuestEntry, QuestStep?> _currentStep;
+
+    // The step that brings a quest forward, given the item set that pays what is needed.
+    private readonly Func<QuestEntry, string?, QuestStep?> _currentStep;
     private readonly Func<string, bool> _isLive;
 
     // What each requirement, zone change and source takes for the current quest,
@@ -87,18 +110,27 @@ public sealed class RequirementResolver
     // share these.
     private readonly Dictionary<
         (GateAtomKind Kind, string Ref, string? Slot),
-        (int Cost, string? Failure)
+        (int Cost, Failure? Failure)
     > _costs = new();
     private readonly Dictionary<(string From, string To), Choice?> _hops = new();
-    private readonly Dictionary<ItemSource, (string? Failure, List<Choice> Choices)> _sources =
+    private readonly Dictionary<ItemSource, (Failure? Failure, List<Choice> Choices)> _sources =
         new();
     private QuestEntry? _rememberedOwner;
+    private static readonly List<Choice> NoChoices = new();
+    private static readonly List<GateAtom> NoAtoms = new();
+
+    // The ways to the current step, reused because an item can have thousands.
+    private readonly List<Candidate> _evaluated = new();
+
+    // The quests on the way to the current requirement. None of them can be
+    // what opens the way, because each still waits for this requirement.
+    private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
 
     public RequirementResolver(
         GuideData data,
         GateConditions gates,
         ZoneGraph graph,
-        Func<QuestEntry, QuestStep?> currentStep,
+        Func<QuestEntry, string?, QuestStep?> currentStep,
         Func<string, bool>? isLive = null
     )
     {
@@ -143,8 +175,8 @@ public sealed class RequirementResolver
                                 ? acquisition.SourceStableKey
                                 : null,
                         Scene =
-                            acquisition.Method == "zone_entry" && acquisition.ZoneName != null
-                                ? _data.GetSceneName(acquisition.ZoneName)
+                            acquisition.Method == "zone_entry"
+                                ? _graph.SceneOf(acquisition.SourceStableKey)
                                 : null,
                         Zone = acquisition.ZoneName,
                     }
@@ -176,14 +208,15 @@ public sealed class RequirementResolver
         var advisories = new List<GateAtom>();
         List<string>? preparationWarnings = null;
         var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var routes = _graph.BuildRouteLookup(scene);
+        var routes = default(ZoneGraph.RouteLookup)!;
         bool requirement = false;
         _rememberedOwner = null;
+        _pursued.Clear();
         while (true)
         {
             string identity = quest.DBName + ":" + step.Order + ":" + step.TargetKey;
             if (!visited.Add("step:" + identity))
-                return Finish(false, "Requirement cycle prevents navigation.");
+                return Fail(Failure.Cycle);
 
             if (!ReferenceEquals(_rememberedOwner, quest))
             {
@@ -191,8 +224,41 @@ public sealed class RequirementResolver
                 _hops.Clear();
                 _sources.Clear();
                 _rememberedOwner = quest;
+                _pursued.Add(quest.DBName);
+                routes = _graph.BuildRouteLookup(scene, CanOpen);
             }
-            Candidate? best = null;
+            if (
+                step.Action == "complete_quest"
+                && step.TargetKey != null
+                && _data.GetByStableKey(step.TargetKey) is { } inner
+                && _currentStep(inner, null) is { } innerStep
+            )
+            {
+                chain.Add(
+                    new RequirementLink("Requires " + inner.DisplayName, Array.Empty<string>())
+                );
+                quest = inner;
+                step = innerStep;
+                requirement = true;
+                continue;
+            }
+            if (
+                QuestBeforeEnding(quest, step) is { } first
+                && _currentStep(first, null) is { } firstStep
+            )
+            {
+                chain.Add(
+                    new RequirementLink("Requires " + first.DisplayName, Array.Empty<string>())
+                );
+                quest = first;
+                step = firstStep;
+                requirement = true;
+                continue;
+            }
+            if (ReadyAction(quest, step) is { } ready)
+                return FinishManually(ready);
+            ItemSource? firstReward = null;
+            _evaluated.Clear();
             bool gatedAlternative = false;
             List<Candidate>? available = step.TargetType == "item" ? new List<Candidate>() : null;
             var sourceChoice = SourceNavigationSelection.IsCurrent(
@@ -211,23 +277,47 @@ public sealed class RequirementResolver
                 )
                     available?.Add(candidate);
                 gatedAlternative |= candidate.Missing != null || candidate.Failure != null;
-                if (best == null || Better(candidate, best))
-                    best = candidate;
-            }
-            if (best == null)
-            {
+                _evaluated.Add(candidate);
                 if (
-                    !requirement
-                    && step.TargetType == "item"
-                    && HasAvailableRandomSource(
-                        ItemSourcePolicy.SourcesFor(quest, step),
-                        sourceChoice
+                    candidate is { RewardQuest: not null, Failure: null, Source: { } reward }
+                    && (
+                        firstReward == null || ItemSourcePolicy.CompareWays(reward, firstReward) < 0
                     )
                 )
+                    firstReward = reward;
+            }
+            // Unlikely ways drop out when a quest that pays the item leads. A likely
+            // way before it counts even when it still needs something, because the
+            // plan leads to that.
+            var best =
+                firstReward != null
+                && ItemSourcePolicy.LeadsAsReward(
+                    firstReward,
+                    ItemSourcePolicy.SourcesFor(quest, step)!,
+                    _ => true
+                )
+                    ? Best(_evaluated, likelyOnly: true)
+                    : null;
+            if (best?.RewardQuest == null)
+                best = Best(_evaluated, likelyOnly: false);
+            if (
+                sourceChoice == null
+                && best != null
+                && RandomWaysBefore(best, quest, step) is { } random
+            )
+            {
+                if (best.Input != null)
                 {
-                    if (sourceChoice != null)
-                        step = SourceStep(step, new List<ItemSource>(sourceChoice.Members));
-                    return Finish(true, null);
+                    if (!requirement)
+                        chain.Insert(
+                            0,
+                            new RequirementLink(
+                                step.TargetName ?? step.Description,
+                                Array.Empty<string>()
+                            )
+                        );
+                    step = IngredientStep(step, best.Input, best.InputQuantity);
+                    requirement = true;
                 }
                 if (requirement)
                     chain.Add(
@@ -236,9 +326,54 @@ public sealed class RequirementResolver
                             Array.Empty<string>()
                         )
                     );
-                return Finish(false, NoSourceMessage(quest, step));
+                step = SourceStep(
+                    step,
+                    ItemSourcePolicy
+                        .SourcesFor(quest, step)!
+                        .FindAll(ItemSourcePolicy.IsRandomSource)
+                );
+                return Finish(true, random);
             }
-            foreach (var atom in best.Advisories)
+            if (best == null)
+            {
+                if (
+                    step.TargetType == "item"
+                    && HasAvailableRandomSource(
+                        ItemSourcePolicy.SourcesFor(quest, step),
+                        sourceChoice
+                    )
+                )
+                {
+                    if (sourceChoice != null)
+                        step = SourceStep(step, new List<ItemSource>(sourceChoice.Members));
+                    if (requirement)
+                        chain.Add(
+                            new RequirementLink(
+                                step.TargetName ?? step.Description,
+                                Array.Empty<string>()
+                            )
+                        );
+                    return Finish(
+                        true,
+                        RandomWays.Describe(
+                            ItemSourcePolicy.SourcesFor(quest, step),
+                            step.TargetName ?? step.Description,
+                            IsOpenAtRandom
+                        )
+                    );
+                }
+                if (requirement)
+                    chain.Add(
+                        new RequirementLink(
+                            step.TargetName ?? step.Description,
+                            Array.Empty<string>()
+                        )
+                    );
+                return NestedAction(ItemSourcePolicy.SourcesFor(quest, step), step) is { } action
+                    ? FinishManually(action)
+                    : Finish(false, NoSourceMessage(quest, step));
+            }
+            foreach (var atom in best.Advisories ?? NoAtoms)
             {
                 if (
                     advisories.Exists(existing =>
@@ -274,7 +409,7 @@ public sealed class RequirementResolver
                         )
                     );
                 }
-                return Finish(false, best.Failure);
+                return Fail(best.Failure);
             }
             if (best.Missing != null)
             {
@@ -289,7 +424,7 @@ public sealed class RequirementResolver
                 var choice = best.Missing;
                 var atom = choice.First!;
                 if (!visited.Add("atom:" + atom.Kind + ":" + atom.Ref + ":" + atom.Slot))
-                    return Finish(false, "Requirement cycle prevents navigation.");
+                    return Fail(Failure.Cycle);
                 chain.Add(
                     new RequirementLink(DescribeGroup(choice.Group!), Alternatives(choice), atom)
                 );
@@ -300,7 +435,11 @@ public sealed class RequirementResolver
                         preparationWarnings.Add(offeringWarning);
                 }
                 if (!TryRequirement(atom, quest, out var nextQuest, out var nextStep))
-                    return Finish(false, NoRequirementSourceMessage(atom, quest));
+                    return atom.Kind == GateAtomKind.ItemWorn
+                        ? FinishManually(
+                            new ManualAction(atom.Ref, null, _gates.Describe(atom) + ".")
+                        )
+                        : Finish(false, NoRequirementSourceMessage(atom, quest));
                 quest = nextQuest;
                 step = nextStep;
                 requirement = true;
@@ -316,7 +455,7 @@ public sealed class RequirementResolver
                             Array.Empty<string>()
                         )
                     );
-                var nextStep = _currentStep(best.RewardQuest);
+                var nextStep = _currentStep(best.RewardQuest, best.Source?.VariantKey);
                 if (nextStep == null)
                     return Finish(
                         false,
@@ -400,6 +539,20 @@ public sealed class RequirementResolver
             return result;
         }
 
+        RequirementResolution FinishManually(ManualAction action)
+        {
+            var result = Finish(false, action.Text);
+            result.Manual = action;
+            return result;
+        }
+
+        RequirementResolution Fail(Failure failure)
+        {
+            var result = Finish(false, failure.Message);
+            result.IsWayBlocked = failure.IsWay;
+            return result;
+        }
+
         RequirementResolution Finish(
             bool canNavigate,
             string? message,
@@ -428,6 +581,21 @@ public sealed class RequirementResolver
         }
     }
 
+    /// <summary>Why something can't be reached. "IsWay" says that only the way there is missing.</summary>
+    private sealed class Failure(string message, bool isWay)
+    {
+        public static readonly Failure NoRoute = new("No route reaches this requirement.", true);
+        public static readonly Failure Cycle = new("Requirement cycle prevents navigation.", true);
+        public static readonly Failure Gone = new("This target is no longer available.", false);
+        public static readonly Failure NoGroup = new(
+            "This target has no available condition group.",
+            false
+        );
+
+        public string Message { get; } = message;
+        public bool IsWay { get; } = isWay;
+    }
+
     private sealed class Choice
     {
         public List<GateAtom>? Group;
@@ -435,7 +603,7 @@ public sealed class RequirementResolver
         public IReadOnlyList<List<GateAtom>>? Groups;
         public int Missing;
         public int Cost = int.MaxValue;
-        public string? Failure;
+        public Failure? Failure;
     }
 
     private sealed class Candidate
@@ -446,13 +614,14 @@ public sealed class RequirementResolver
         public PlacementRoute? Placement;
         public QuestEntry? RewardQuest;
         public readonly List<int> Conditions = new();
-        public readonly List<GateAtom> Advisories = new();
+        public List<GateAtom>? Advisories;
         public readonly List<ItemSource> SourceChain = new();
         public ItemSource? Input;
         public double InputQuantity;
         public Choice? Missing;
-        public string? Failure;
+        public Failure? Failure;
         public int Hops;
+        public bool Friendly => SourceChain.Exists(source => source.Friendly);
         public bool HadGatedAlternative;
         public ActivationReference? ActivationReference;
         public OfferingEndpoint? Activation;
@@ -535,18 +704,7 @@ public sealed class RequirementResolver
         }
         string? destinationScene = step.ZoneName == null ? null : _data.GetSceneName(step.ZoneName);
         if (destinationScene == null && step.TargetType == "zone")
-            foreach (var zone in _data.ZoneLookup)
-                if (
-                    string.Equals(
-                        zone.Value.StableKey,
-                        step.TargetKey,
-                        StringComparison.OrdinalIgnoreCase
-                    )
-                )
-                {
-                    destinationScene = zone.Key;
-                    break;
-                }
+            destinationScene = _graph.SceneOf(step.TargetKey);
         if (destinationScene != null)
             yield return new Candidate { Scene = destinationScene };
     }
@@ -570,10 +728,12 @@ public sealed class RequirementResolver
                 continue;
             if (!ItemSourcePolicy.NeedsUsedItem(source, _gates.Facts.ItemCount, sources))
                 continue;
+            if (selectedChoice == null && ItemSourcePolicy.IsGamble(source))
+                continue;
             if (source.Type == "quest_reward" && source.QuestKey != null)
             {
                 var quest = _data.GetByStableKey(source.QuestKey);
-                var step = quest == null ? null : _currentStep(quest);
+                var step = quest == null ? null : _currentStep(quest, source.VariantKey);
                 string? rewardScene =
                     step == null ? null : StepSceneResolver.ResolveScene(quest!, step, _data);
                 if (step != null)
@@ -626,7 +786,13 @@ public sealed class RequirementResolver
             if (source.AcquisitionKey != null)
             {
                 var location = source.CanonicalLocation;
-                if (location?.Scene != null && location.Relation != "unlocated")
+                if (location?.Scene == null || location.Relation == "unlocated")
+                {
+                    // Without a place, only what the source requires can lead anywhere.
+                    if (!_gates.IsSourceAvailable(source))
+                        yield return new Candidate { Source = source, SourceChain = { source } };
+                }
+                else
                 {
                     var spawn = source.CanonicalSpawn;
                     var candidate = new Candidate
@@ -725,7 +891,7 @@ public sealed class RequirementResolver
             candidate.Placement ??= routes.GetPlacementRoute(candidate.Spawn);
         if (candidate.Spawn != null && candidate.Placement == null)
         {
-            candidate.Failure = "No route reaches this requirement.";
+            candidate.Failure = Failure.NoRoute;
             return;
         }
         if (
@@ -769,7 +935,7 @@ public sealed class RequirementResolver
                 );
             }
         }
-        if (candidate.RewardQuest != null && candidate.Scene.Length == 0)
+        if (candidate.Scene.Length == 0)
         {
             candidate.Hops = int.MaxValue;
             return;
@@ -793,7 +959,7 @@ public sealed class RequirementResolver
             if (candidate.RewardQuest != null)
                 candidate.Hops = int.MaxValue;
             else
-                candidate.Failure ??= "No route reaches this requirement.";
+                candidate.Failure ??= Failure.NoRoute;
             return;
         }
         candidate.Hops = route.Path.Count - 1;
@@ -803,7 +969,7 @@ public sealed class RequirementResolver
                 Apply(candidate, choice);
     }
 
-    private (string? Failure, List<Choice> Choices) SourceChoices(
+    private (Failure? Failure, List<Choice> Choices) SourceChoices(
         ItemSource source,
         QuestEntry owner,
         ZoneGraph.RouteLookup routes
@@ -811,8 +977,14 @@ public sealed class RequirementResolver
     {
         if (_sources.TryGetValue(source, out var result))
             return result;
-        result = (_gates.CanonicalSourceFailure(source), new List<Choice>());
-        foreach (var groups in _gates.SourceRequirements(source))
+        var requirements = _gates.SourceRequirements(source);
+        result = (
+            _gates.CanonicalSourceFailure(source) is { } message
+                ? new Failure(message, false)
+                : null,
+            requirements.Count == 0 ? NoChoices : new List<Choice>(requirements.Count)
+        );
+        foreach (var groups in requirements)
             result.Choices.Add(SelectGroups(groups, owner, routes));
         _sources.Add(source, result);
         return result;
@@ -828,13 +1000,11 @@ public sealed class RequirementResolver
     {
         if (_hops.TryGetValue((from, to), out var best))
             return best;
-        foreach (var line in _graph.LinesForHop(from, to))
+        foreach (var condition in _graph.ConditionsForHop(from, to))
         {
-            if (!_gates.CanBecomeAvailable(line.Condition))
+            if (!_gates.CanBecomeAvailable(condition))
                 continue;
-            var choice = line.Condition.HasValue
-                ? Select(line.Condition.Value, owner, routes)
-                : new Choice();
+            var choice = condition.HasValue ? Select(condition.Value, owner, routes) : new Choice();
             if (best == null || Better(choice, best))
                 best = choice;
         }
@@ -857,7 +1027,22 @@ public sealed class RequirementResolver
         foreach (var group in choice.Groups)
         foreach (var atom in group)
             if (atom.IsAdvisory)
-                candidate.Advisories.Add(atom);
+                (candidate.Advisories ??= new()).Add(atom);
+    }
+
+    private bool WaitsForPursuedQuest(GateAtom atom) =>
+        atom.Kind == GateAtomKind.QuestDone && _pursued.Contains(atom.Ref) && !_gates.Holds(atom);
+
+    private bool CanOpen(int? condition)
+    {
+        if (!_gates.CanBecomeAvailable(condition))
+            return false;
+        if (!condition.HasValue)
+            return true;
+        foreach (var group in _data.Conditions[condition.Value])
+            if (!group.Exists(WaitsForPursuedQuest))
+                return true;
+        return false;
     }
 
     private Choice Select(int condition, QuestEntry owner, ZoneGraph.RouteLookup routes) =>
@@ -883,19 +1068,22 @@ public sealed class RequirementResolver
                     atom.Kind == GateAtomKind.QuestNotDone
                     || atom.Kind == GateAtomKind.AccountState && atom.Value == "false"
                 )
-                    choice.Failure = "This target is no longer available.";
+                    choice.Failure = Failure.Gone;
+                else if (WaitsForPursuedQuest(atom))
+                    choice.Failure ??= Failure.Cycle;
             }
-            if (choice.First != null && choice.Failure == null)
+            // An item that only has to be put on needs no way to it.
+            if (
+                choice.First is { Kind: GateAtomKind.ItemWorn } worn
+                && _gates.Facts.ItemCount(worn.Ref) > 0
+            )
+                choice.Cost = 0;
+            else if (choice.First != null && choice.Failure == null)
                 (choice.Cost, choice.Failure) = CachedCost(choice.First, owner, routes);
             if (best == null || Better(choice, best))
                 best = choice;
         }
-        return best
-            ?? new Choice
-            {
-                Groups = groups,
-                Failure = "This target has no available condition group.",
-            };
+        return best ?? new Choice { Groups = groups, Failure = Failure.NoGroup };
     }
 
     private static bool Better(Choice candidate, Choice best)
@@ -907,18 +1095,52 @@ public sealed class RequirementResolver
         return candidate.Cost < best.Cost;
     }
 
+    private static Candidate? Best(List<Candidate> candidates, bool likelyOnly)
+    {
+        Candidate? best = null;
+        foreach (var candidate in candidates)
+        {
+            if (
+                likelyOnly
+                && candidate.SourceChain.Count > 0
+                && ItemSourcePolicy.IsUnlikely(candidate.SourceChain[0])
+            )
+                continue;
+            if (best == null || Better(candidate, best))
+                best = candidate;
+        }
+        return best;
+    }
+
     private static bool Better(Candidate candidate, Candidate best)
     {
         if ((candidate.Failure == null) != (best.Failure == null))
             return candidate.Failure == null;
+        // Killing a friendly character is the last way, however near they are.
+        if (candidate.Friendly != best.Friendly)
+            return best.Friendly;
         if ((candidate.Missing == null) != (best.Missing == null))
             return candidate.Missing == null;
+        // A quest reward competes by rank. The nearest place says nothing about
+        // it, because the quest leads on to other places.
+        if (
+            (candidate.RewardQuest == null) != (best.RewardQuest == null)
+            && candidate.SourceChain.Count > 0
+            && best.SourceChain.Count > 0
+        )
+        {
+            int way = ItemSourcePolicy.CompareWays(candidate.SourceChain[0], best.SourceChain[0]);
+            return way != 0 ? way < 0 : candidate.RewardQuest == null;
+        }
         if (candidate.Missing != null && best.Missing != null)
         {
             // The progression build orders ways that still need something, so a
             // way that comes later, such as a buy-back after the quest that takes
             // the item, never leads before an earlier one.
-            int order = CompareRank(WayRank(candidate), WayRank(best));
+            int order =
+                candidate.SourceChain.Count == 0 || best.SourceChain.Count == 0
+                    ? 0
+                    : ItemSourcePolicy.CompareWays(candidate.SourceChain[0], best.SourceChain[0]);
             if (order != 0)
                 return order < 0;
             if (candidate.Missing.Missing != best.Missing.Missing)
@@ -929,19 +1151,7 @@ public sealed class RequirementResolver
         return candidate.Hops < best.Hops;
     }
 
-    private static SourceRank? WayRank(Candidate candidate) =>
-        candidate.SourceChain.Count > 0 ? candidate.SourceChain[0].Rank : null;
-
-    /// <summary>Orders ranked ways by tier, then depth, and after them unranked ways.</summary>
-    private static int CompareRank(SourceRank? left, SourceRank? right)
-    {
-        if (left == null || right == null)
-            return (left == null).CompareTo(right == null);
-        int tier = left.Tier.CompareTo(right.Tier);
-        return tier != 0 ? tier : left.Depth.CompareTo(right.Depth);
-    }
-
-    private (int Cost, string? Failure) CachedCost(
+    private (int Cost, Failure? Failure) CachedCost(
         GateAtom atom,
         QuestEntry owner,
         ZoneGraph.RouteLookup routes
@@ -950,25 +1160,35 @@ public sealed class RequirementResolver
         var key = (atom.Kind, atom.Ref, atom.Slot);
         if (!_costs.TryGetValue(key, out var result))
         {
-            int cost = RequirementCost(atom, owner, routes);
-            result = (cost, cost == int.MaxValue ? NoRequirementSourceMessage(atom, owner) : null);
+            int cost = RequirementCost(atom, owner, routes, out bool hasCandidate);
+            result = (
+                cost,
+                cost == int.MaxValue
+                    ? new Failure(NoRequirementSourceMessage(atom, owner), hasCandidate)
+                    : null
+            );
             _costs.Add(key, result);
         }
         return result;
     }
 
-    private int RequirementCost(GateAtom atom, QuestEntry owner, ZoneGraph.RouteLookup routes)
+    private int RequirementCost(
+        GateAtom atom,
+        QuestEntry owner,
+        ZoneGraph.RouteLookup routes,
+        out bool hasCandidate
+    )
     {
+        hasCandidate = false;
         if (!TryRequirement(atom, owner, out var quest, out var step))
             return int.MaxValue;
         int best = int.MaxValue;
-        bool hasCandidate = false;
         foreach (var candidate in Candidates(quest, step, routes, null))
         {
             hasCandidate = true;
             // A reward's current step can name another reward. Follow it only
             // in Resolve, rather than expanding its dependency tree to rank it.
-            if (candidate.RewardQuest != null && candidate.Scene.Length == 0)
+            if (candidate.Scene.Length == 0)
             {
                 best = Math.Min(best, int.MaxValue - 1);
                 continue;
@@ -984,10 +1204,62 @@ public sealed class RequirementResolver
         }
         // A known quest step can explain a non-spatial source such as crafting.
         // Follow it before stopping so the endpoint remains the quest's current step.
-        if (!hasCandidate && atom.Kind == GateAtomKind.QuestDone)
+        if (
+            !hasCandidate
+            && (
+                atom.Kind == GateAtomKind.QuestDone
+                || ReadyAction(quest, step) != null
+                || NestedAction(ItemSourcePolicy.SourcesFor(quest, step), step) != null
+            )
+        )
             return int.MaxValue - 1;
         return best;
     }
+
+    /// <summary>
+    /// The random ways to the item, such as treasure map chests, when a likely one
+    /// ranks before the best way with a place, which still needs something or is
+    /// far above the player's level. Null while the place should lead.
+    /// </summary>
+    private string? RandomWaysBefore(Candidate best, QuestEntry quest, QuestStep step)
+    {
+        if (
+            step.TargetType != "item"
+            || best.RewardQuest != null
+            || best.Failure is { IsWay: true }
+        )
+            return null;
+        int depth = best.Input == null ? 0 : best.SourceChain.IndexOf(best.Input) + 1;
+        if (depth >= best.SourceChain.Count)
+            return null;
+        var way = best.SourceChain[depth];
+        var siblings =
+            best.Input == null ? ItemSourcePolicy.SourcesFor(quest, step) : best.Input.Children;
+        if (
+            siblings == null
+            || best.Missing == null && !(way.Level > ItemSourcePolicy.Reach(siblings, _gates.Facts))
+        )
+            return null;
+        if (
+            !siblings.Exists(source =>
+                ItemSourcePolicy.IsRandomSource(source)
+                && !ItemSourcePolicy.IsUnlikely(source)
+                && _gates.IsSourceAvailable(source)
+                && ItemSourcePolicy.CompareWays(source, way) < 0
+            )
+        )
+            return null;
+        return RandomWays.Describe(
+            siblings,
+            (best.Input == null ? step.TargetName : best.Input.Name) ?? step.Description,
+            IsOpenAtRandom
+        );
+    }
+
+    /// <summary>Whether the way is open at the player's level, which decides the chest in the ground.</summary>
+    private bool IsOpenAtRandom(ItemSource source) =>
+        _gates.IsSourceAvailable(source)
+        && ItemSourcePolicy.FitsLevel(source, _gates.Facts.PlayerLevel);
 
     private bool HasAvailableRandomSource(
         List<ItemSource>? sources,
@@ -1028,6 +1300,8 @@ public sealed class RequirementResolver
     {
         if (TryRequirement(atom, owner, out var quest, out var step))
             return NoSourceMessage(quest, step);
+        if (atom.Kind == GateAtomKind.ItemWorn)
+            return _gates.Describe(atom) + ".";
         string name = RequirementName(atom);
         return atom.Kind == GateAtomKind.QuestDone
             ? name + " cannot be started from a known source."
@@ -1041,6 +1315,117 @@ public sealed class RequirementResolver
         return crafting != null
             ? $"{name} is crafted ({crafting.Name}) and has no source the guide can navigate to."
             : "No reachable source is known for " + name + ".";
+    }
+
+    /// <summary>
+    /// The quest that has to be done before the step's character finishes this
+    /// one, or null when none is missing.
+    /// </summary>
+    private QuestEntry? QuestBeforeEnding(QuestEntry quest, QuestStep step)
+    {
+        if (
+            QuestStarts.EndingConditionOf(quest, step) is not int condition
+            || !CanOpen(condition)
+            || _gates.IsAvailable(condition)
+        )
+            return null;
+        foreach (var group in _data.Conditions[condition])
+        foreach (var atom in group)
+            if (
+                atom.Kind == GateAtomKind.QuestDone
+                && !_gates.Holds(atom)
+                && !WaitsForPursuedQuest(atom)
+            )
+                return _data.GetByDBName(atom.Ref);
+        return null;
+    }
+
+    /// <summary>What the player can do right now with what is in the bags.</summary>
+    private ManualAction? ReadyAction(QuestEntry quest, QuestStep step)
+    {
+        if (step.TargetType != "item" || step.TargetKey == null)
+            return null;
+        if (step.Action == "read" && _gates.Facts.ItemCount(step.TargetKey) > 0)
+            return new ManualAction(
+                step.TargetKey,
+                null,
+                $"You have {step.TargetName}. Read it from your bags."
+            );
+        var sources = ItemSourcePolicy.SourcesFor(quest, step);
+        if (sources != null)
+            foreach (var source in sources)
+                if (IsReady(source))
+                    return Ready(source, step.TargetKey, step.TargetName ?? quest.DisplayName);
+        return null;
+    }
+
+    private bool IsReady(ItemSource source) =>
+        source.Children is { Count: > 0 }
+        && _gates.IsSourceAvailable(source)
+        && (
+            source.Type == "crafting"
+                ? !ItemSourcePolicy.HasPendingChildren(source, _gates.Facts.ItemCount)
+                : source.Type == "item_use"
+                    && !ItemSourcePolicy.NeedsUsedItem(source, _gates.Facts.ItemCount)
+        );
+
+    private static ManualAction Ready(ItemSource source, string itemKey, string itemName)
+    {
+        if (source.Type == "item_use")
+            return new ManualAction(itemKey, source, $"Use {source.Name} to get {itemName}.");
+        string text =
+            $"You have the materials for {itemName}. Craft it at a forge with {source.Name}";
+        if (source.Fuel is { Count: > 0 } fuel)
+            text +=
+                ", and add fuel: " + string.Join(" or ", fuel.ConvertAll(item => item.ItemName));
+        return new ManualAction(itemKey, source, text + ".");
+    }
+
+    /// <summary>
+    /// The first action without a place among the sources and their inputs:
+    /// one that is ready, or an enemy who appears anywhere in a zone.
+    /// </summary>
+    private ManualAction? NestedAction(List<ItemSource>? sources, QuestStep step) =>
+        step.TargetKey == null
+            ? null
+            : NestedAction(sources, step.TargetKey, step.TargetName ?? step.Description);
+
+    private ManualAction? NestedAction(List<ItemSource>? sources, string itemKey, string itemName)
+    {
+        if (sources == null)
+            return null;
+        foreach (var source in sources)
+        {
+            if (!_gates.IsSourceAvailable(source))
+                continue;
+            if (IsReady(source))
+                return Ready(source, itemKey, itemName);
+            if (ItemSourcePolicy.IsGamble(source))
+                continue;
+            if (source.Type is "crafting" or "item_use" or "ingredient")
+            {
+                if (!ItemSourcePolicy.NeedsUsedItem(source, _gates.Facts.ItemCount, sources))
+                    continue;
+                bool isInput = source.Type == "ingredient" && source.ItemStableKey != null;
+                if (
+                    NestedAction(
+                        source.Children,
+                        isInput ? source.ItemStableKey! : itemKey,
+                        isInput ? source.Name ?? itemName : itemName
+                    ) is
+                    { } nested
+                )
+                    return nested;
+            }
+            else if (source.Type is "drop" or "vendor" or "dialog_give")
+                return new ManualAction(
+                    itemKey,
+                    source,
+                    source.Instruction
+                        ?? $"{UI.SourceListText.Action(source)} to get {itemName}. The guide knows no exact place."
+                );
+        }
+        return null;
     }
 
     private ItemSource? FindCraftingSource(List<ItemSource>? sources)
@@ -1071,7 +1456,7 @@ public sealed class RequirementResolver
         if (atom.Kind == GateAtomKind.QuestDone)
         {
             var requiredQuest = _data.GetByDBName(atom.Ref) ?? _data.GetByStableKey(atom.Ref);
-            if (requiredQuest == null || _currentStep(requiredQuest) is not { } current)
+            if (requiredQuest == null || _currentStep(requiredQuest, null) is not { } current)
                 return false;
             quest = requiredQuest;
             step = current;
@@ -1080,7 +1465,10 @@ public sealed class RequirementResolver
         if (
             (
                 atom.Kind is GateAtomKind.ItemHeld or GateAtomKind.KeyHeld
-                || atom.Kind == GateAtomKind.PlanningSlotItem
+                || atom.Kind
+                    is GateAtomKind.PlanningSlotItem
+                        or GateAtomKind.RoomFurnished
+                        or GateAtomKind.ItemWorn
                     && _gates.Facts.ItemCount(atom.Ref) <= 0
             ) && _data.GateItems.TryGetValue(atom.Ref, out var item)
         )
@@ -1098,53 +1486,21 @@ public sealed class RequirementResolver
         }
         if (atom.Kind is GateAtomKind.RoomFurnished or GateAtomKind.PlanningSlotItem)
         {
-            foreach (var entry in _data.All)
-            {
-                if (entry.RequiredItems != null)
-                    foreach (var required in entry.RequiredItems)
-                        if (FindPlanningTable(required.Sources) is { } source)
-                        {
-                            step = PlanningStep(source, atom);
-                            return true;
-                        }
-                if (entry.Steps != null)
-                    foreach (var entryStep in entry.Steps)
-                        if (FindPlanningTable(entryStep.Sources) is { } source)
-                        {
-                            step = PlanningStep(source, atom);
-                            return true;
-                        }
-            }
+            if (_data.PlanningTable is not { } table)
+                return false;
+            step = PlanningStep(table, atom);
+            return true;
         }
         return false;
     }
 
-    private static ItemSource? FindPlanningTable(List<ItemSource>? sources)
-    {
-        if (sources == null)
-            return null;
-        foreach (var source in sources)
-        {
-            if (
-                PositionedSource.TryParse(source.SourceKey, out var position)
-                && position.Kind == "planningtable"
-            )
-                return source;
-            if (FindPlanningTable(source.Children) is { } child)
-                return child;
-        }
-        return null;
-    }
-
-    private static QuestStep PlanningStep(ItemSource source, GateAtom atom)
-    {
-        PositionedSource.TryParse(source.SourceKey, out var position);
-        return new QuestStep
+    private static QuestStep PlanningStep(StepLocation table, GateAtom atom) =>
+        new()
         {
             Action = "go_to",
             TargetType = "location",
-            TargetKey = source.SourceKey,
-            TargetName = source.Name,
+            TargetKey = table.StableKey,
+            TargetName = table.DisplayName,
             Description =
                 atom.Kind == GateAtomKind.PlanningSlotItem
                     ? atom.Instruction
@@ -1152,17 +1508,8 @@ public sealed class RequirementResolver
                             "Planning slot atom has no instruction"
                         )
                     : "Furnish the Reliquary room at the planning table.",
-            Location = new StepLocation
-            {
-                StableKey = source.SourceKey!,
-                DisplayName = source.Name ?? "Planning Table",
-                Scene = position.Scene,
-                X = position.X,
-                Y = position.Y,
-                Z = position.Z,
-            },
+            Location = table,
         };
-    }
 
     private static QuestStep IngredientStep(
         QuestStep original,
@@ -1201,14 +1548,8 @@ public sealed class RequirementResolver
             Sources = sources,
         };
 
-    private string DescribeGroup(List<GateAtom> group)
-    {
-        var labels = new List<string>();
-        foreach (var atom in group)
-            if (!atom.IsAdvisory && !_gates.Holds(atom))
-                labels.Add(_gates.Describe(atom));
-        return string.Join(" and ", labels);
-    }
+    private string DescribeGroup(List<GateAtom> group) =>
+        _gates.DescribeAll(group.FindAll(atom => !atom.IsAdvisory && !_gates.Holds(atom)));
 
     private IReadOnlyList<string> Alternatives(Choice choice)
     {

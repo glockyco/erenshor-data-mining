@@ -13,6 +13,7 @@ public sealed class GuideConfig : IDisposable
     private readonly List<IDisposable> _entries = new();
     private readonly Dictionary<(int Slot, CharacterSlotState.Key Key), object> _characterEntries =
         new();
+    private const float FirstBackgroundOpacity = 0.40f;
     private int _preparedSlotIndex = -1;
     private string? _preparedOwner;
 
@@ -63,6 +64,7 @@ public sealed class GuideConfig : IDisposable
     public IConfigValue<QuestFilterMode> FilterMode { get; }
     public IConfigValue<QuestSortMode> SortMode { get; }
     public IConfigValue<string> ZoneFilter { get; }
+    public IConfigValue<int> TrackerLook { get; }
 
     public GuideConfig(IGuideConfigBackend backend)
     {
@@ -220,7 +222,7 @@ public sealed class GuideConfig : IDisposable
         TrackerBackgroundOpacity = Bind(
             "Tracker",
             "BackgroundOpacity",
-            0.40f,
+            0.80f,
             "Opacity of the tracker background when not hovered (0 = fully transparent, 1 = opaque)",
             min: 0f,
             max: 1f
@@ -248,6 +250,29 @@ public sealed class GuideConfig : IDisposable
             "Auto-managed by Adventure Guide",
             hidden: true
         );
+        TrackerLook = Bind(
+            "_State",
+            "TrackerLook",
+            0,
+            "Auto-managed by Adventure Guide",
+            hidden: true
+        );
+        ConfigWriteFailure.Guard(_backend.Save);
+        RaiseFirstBackgroundOpacity();
+    }
+
+    /// <summary>
+    /// The file holds the default of the version that wrote it. Text was hard to
+    /// read on the first one, so replace it once. A player who sets the same
+    /// value afterwards keeps it.
+    /// </summary>
+    private void RaiseFirstBackgroundOpacity()
+    {
+        if (TrackerLook.Value > 0)
+            return;
+        if (TrackerBackgroundOpacity.Value == FirstBackgroundOpacity)
+            TrackerBackgroundOpacity.Value = 0.80f;
+        TrackerLook.Value = 1;
     }
 
     /// <summary>Bind a registered hidden entry scoped to a character save slot.</summary>
@@ -265,6 +290,7 @@ public sealed class GuideConfig : IDisposable
             $"Per-character state for slot {slotIndex} (auto-managed)",
             hidden: true
         );
+        ConfigWriteFailure.Guard(_backend.Save);
         _characterEntries.Add(identity, entry);
         return entry;
     }
@@ -327,7 +353,9 @@ public sealed class GuideConfig : IDisposable
         float? max = null
     )
     {
-        var entry = _backend.Bind(section, key, defaultValue, description, hidden, min, max);
+        var entry = new SavedConfigValue<T>(
+            _backend.Bind(section, key, defaultValue, description, hidden, min, max)
+        );
         _entries.Add(entry);
         return entry;
     }

@@ -300,6 +300,11 @@ public sealed partial class GuideData
         foreach (var source in Sources.Values)
         {
             source.AvailabilityGates = CompileSourceConditions(source.Conditions);
+            source.IsChest = source.SourceKey != null && _chests.Contains(source.SourceKey);
+            if (source.FactionKey != null)
+                source.Standing = Standings.TryGetValue(source.FactionKey, out var standing)
+                    ? standing
+                    : throw new InvalidDataException($"Unknown faction: {source.FactionKey}");
             source.Locations =
                 source.PlaceSetKey == null
                     ? Array.Empty<SourceLocation>()
@@ -456,6 +461,7 @@ public sealed partial class GuideData
             "quest_done" => GateAtomKind.QuestDone,
             "quest_not_done" => GateAtomKind.QuestNotDone,
             "item_held" => GateAtomKind.ItemHeld,
+            "item_worn" => GateAtomKind.ItemWorn,
             "key_held" => GateAtomKind.KeyHeld,
             "room_furnished" => GateAtomKind.RoomFurnished,
             "account_state" => GateAtomKind.AccountState,
@@ -530,6 +536,7 @@ public sealed partial class GuideData
                 or "key_held"
                 or "item_held"
                 or "item_not_owned"
+                or "item_worn"
                 or "encounter_won"
                 or "spoken_word"
                 or "actor_level"
@@ -553,6 +560,7 @@ public sealed partial class GuideData
                 or "key_held"
                 or "item_held"
                 or "item_not_owned"
+                or "item_worn"
                 or "encounter_won"
                 or "spoken_word"
                 or "actor_class"
