@@ -1,6 +1,6 @@
 # Adventure Guide
 
-Adventure Guide adds quest walkthroughs, item-source lookup and navigation to Erenshor. Use it to follow quest objectives, find missing items and track your next action without leaving the game.
+Adventure Guide is a mod for Erenshor players. It tells them what to do next in their quests and leads them there.
 
 [Read about Adventure Guide](https://erenshor.compendiums.org/adventure-guide).
 
@@ -11,9 +11,9 @@ Choose the release for your loader:
 - [BepInEx installation and settings](thunderstore/README.md).
 - [Lunaris installation](https://erenshor.compendiums.org/mod#lunaris). Change the settings in the Lunaris config UI in the game.
 
-Press L to open the guide, K to show or hide the tracker, and P to toggle the ground path with the initial key settings. Select a quest, then use NAV to follow an objective or "Choose a source" to inspect alternative item sources. Browsing quests does not change your tracked action.
+Press L to open the guide, K to show or hide the tracker, and P to show or hide the line on the ground. Select a quest, then click NAV beside a step or beside one of the ways to get an item. Looking at another quest doesn't change where the arrow leads.
 
-The guide evaluates requirements from live quest, inventory and world state. Locked sources show what you still need. It saves settings and per-character guide state in the loader configuration, and saves window layout separately. The loader-specific instructions above explain where to change settings.
+The guide reads quests, items and the world from the running game. If a step needs something else first, NAV leads to that. It saves settings and per-character guide state in the loader configuration, and saves window layout separately. The loader-specific instructions above explain where to change settings.
 
 ## Build and deploy
 
