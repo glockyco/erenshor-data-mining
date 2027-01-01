@@ -2,20 +2,18 @@
 
 What the mods, the wiki, the map and the sheets still need, with the most useful work for players first. Remove an entry when players have it. Ideas for new mod and live map features are [GitHub issues](https://github.com/glockyco/erenshor-data-mining/issues), and the [page plan](wiki-dev/hubs/page-plan.md) says what a wiki page is for.
 
-## 1. Release the corrected Adventure Guide
+## 1. Make the Adventure Guide fast
 
-The branch `guide-audit-mod` fixes wrong quest facts, places where nothing spawns and quests that get stuck. It passed its check in the game. Two steps are missing:
+It is right now, but looting and new quests can still hold up the game for a moment. An audit measures where the time goes and compares designs. Each step has to give the same answers as before for every quest, which the comparison of all targets proves.
 
-- Check the fixes of the second review in the game, and test the final files with both loaders.
-- Release it after approval, and publish the wiki, the map and the sheets from the same data. Then close issues #298 and #309 if they are solved.
+The pictures and texts of the mod on the site, on Nexus Mods and on Thunderstore still show the look before version 2027.101.0. New ones are being made on the branch `guide-pages`.
 
 ## 2. Correct what is wrong today
 
-- For Planar Stone Shards, the Adventure Guide can lead to a fossil that costs 1,000,000 gold and has shards 5% of the time. Putting expensive purchases last sent the arena quests into long detours, so it needs a better rule.
 - *Lost Faith (Quest)* says that a Stardust takes only one Lost Faith until it respawns. The game doesn't enforce that.
 - The Ancient Canine never spawns. Delete its wiki page and publish the sheets, which still list it.
 - The drop rates leave out that a body holds at most 8 items. That changes 11 of 1,569 loot tables slightly, such as the one of Molorai Captain Sigrid. Add it to `LootTableProbabilityCalculator` before the next Unity export.
-- Run a Unity export with the code from `guide-audit-mod`. It corrects the Golden Spirit's chance to 0.01% and exports `CanSpawn`, which replaces seven rules in `mapping.json`.
+- Run a Unity export from `main`. It corrects the Golden Spirit's chance to 0.01% and exports `CanSpawn`, which replaces seven rules in `mapping.json`.
 - Ask the editors of *Recommended Gear* about its outdated parts.
 - Check which SimPlayer quotes on the zone pages really come from guild chat.
 - Correct the category *Dungeons*. Six dungeons lack it, such as Old Krakengard, and Lost Cellar has it by mistake.
