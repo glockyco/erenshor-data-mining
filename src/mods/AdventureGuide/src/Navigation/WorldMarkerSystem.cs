@@ -193,8 +193,7 @@ public sealed class WorldMarkerSystem
     }
 
     /// <summary>
-    /// A script has created an NPC. Most are pets and SimPlayers, which the guide
-    /// never marks.
+    /// A script has created an NPC. Most are pets, which the guide never marks.
     /// </summary>
     public void OnScriptedNpcStarted(NPC npc)
     {

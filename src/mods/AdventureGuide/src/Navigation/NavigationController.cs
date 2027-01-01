@@ -227,7 +227,8 @@ public sealed class NavigationController
 
     /// <summary>
     /// Whether the hunt leads because the step has no other source. Then it ends with the
-    /// step. A hunt that leads by itself or by a click has no requirements.
+    /// step, unless the player began the hunt last. A hunt that leads by itself or by a
+    /// click has no requirements.
     /// </summary>
     private bool HuntServesStep => _navigatingTreasure && Requirements != null;
     private readonly TreasureHuntNavigation _treasureHunt = new();
