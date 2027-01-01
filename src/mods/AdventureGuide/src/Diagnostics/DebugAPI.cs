@@ -147,7 +147,7 @@ public static class DebugAPI
                 System.StringComparison.OrdinalIgnoreCase
             )
                 ? displayName
-                : CharacterStableKey.FromObjectName(displayName);
+                : CharacterStableKey.FromPrefabName(displayName);
             int count = Entities.CountAlive(key);
             return $"{key}: {count} alive";
         }

@@ -496,7 +496,7 @@ internal sealed class TestGame : IDisposable
     {
         if (_prefabs.TryGetValue(key, out var prefab))
             return prefab;
-        string name = CharacterStableKey.Normalize(key)["character:".Length..];
+        string name = SceneGates.NameOf(CharacterStableKey.Normalize(key));
         prefab = new GameObject { name = name };
         prefab.Add(new NPC { NPCName = _characterNames.GetValueOrDefault(key, name) });
         return _prefabs[key] = prefab;

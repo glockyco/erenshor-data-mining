@@ -2,6 +2,8 @@ namespace AdventureGuide.Data;
 
 internal static class CharacterStableKey
 {
+    private static readonly char[] ReplacedInFileNames = { ',', ':', '/', '[', ']' };
+
     /// <summary>
     /// Collapse export variant keys such as character:foo:1 onto the runtime
     /// prefab identity character:foo. Keys without a numeric variant suffix
@@ -27,11 +29,20 @@ internal static class CharacterStableKey
     }
 
     /// <summary>
-    /// Stable key for a character prefab or scene object name, in the export
-    /// pipeline's character:{name} format: trimmed and lowercased.
+    /// The key that the export gives a character's prefab, from the name that it has in
+    /// the running game. Unity names a prefab after its file in the exported project, and
+    /// AssetRipper replaces what a file name may not hold there
+    /// (FileSystem.FixInvalidFileNameCharacters). So "Astral, Guardian of Stars" has the
+    /// key "character:astral_ guardian of stars". Scene objects and items keep their names.
     /// </summary>
-    public static string FromObjectName(string objectName) =>
-        "character:" + objectName.Trim().ToLowerInvariant();
+    public static string FromPrefabName(string prefabName)
+    {
+        string name = prefabName.Trim().ToLowerInvariant();
+        if (name.IndexOfAny(ReplacedInFileNames) >= 0)
+            foreach (char replaced in ReplacedInFileNames)
+                name = name.Replace(replaced, '_');
+        return "character:" + name;
+    }
 
     /// <summary>
     /// Parse the key of a character placed in a scene,

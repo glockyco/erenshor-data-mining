@@ -27,8 +27,14 @@ public sealed class NavigationController
     private readonly StepPlanner _planner;
     private readonly Func<string, int> _scriptedLiveId;
 
-    /// <summary>Whether offerings bring characters or chests into this zone. Few zones have any.</summary>
-    private bool _hasOfferings;
+    /// <summary>
+    /// Whether offerings, won fights or spoken words bring characters or chests into this
+    /// zone. Few zones have any.
+    /// </summary>
+    private bool _hasScripted;
+
+    private bool IsThere(string key) =>
+        _entities.FindClosest(key, GetPlayerPosition() ?? Vector3.zero) != null;
 
     private bool IsOfferingCharacterLive(string key) =>
         _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero) != null;
@@ -291,14 +297,18 @@ public sealed class NavigationController
             _zoneGraph,
             CurrentRequirementStep,
             IsOfferingCharacterLive,
-            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, _state, _data)
+            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, _state, _data),
+            IsThere
         );
         _planner = new StepPlanner(data, state, _requirements, _zoneGraph, NearestPlace, () =>
             GetPlayerPosition() ?? Vector3.zero
         );
         _scriptedLiveId = key =>
         {
-            var npc = _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero);
+            var at = GetPlayerPosition() ?? Vector3.zero;
+            var npc = data.AwaitedCharacters.Contains(key)
+                ? _entities.FindClosest(key, at)
+                : _entities.FindClosestScripted(key, at);
             return npc != null ? npc.GetInstanceID() : 0;
         };
     }
@@ -1011,11 +1021,11 @@ public sealed class NavigationController
         if (CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
         {
             _navigationScene = currentScene;
-            _hasOfferings = HasOfferings(currentScene);
+            _hasScripted = HasScripted(currentScene);
             InvalidateCrossZoneCache();
         }
         // A script brings or takes a character without a change of the state.
-        bool scripted = _hasOfferings && _planner.ObserveScripted(_scriptedLiveId);
+        bool scripted = _hasScripted && _planner.ObserveScripted(_scriptedLiveId);
         if (!scripted && _renewedFor == (_state.Version, currentScene))
             return;
         _renewedFor = (_state.Version, currentScene);
@@ -1028,9 +1038,16 @@ public sealed class NavigationController
     }
 
     // Apart from Renew, which would otherwise create the lambda's object in every frame.
-    private bool HasOfferings(string scene) =>
+    private bool HasScripted(string scene) =>
         _data.Activations.Values.Any(activation =>
             string.Equals(activation.Scene, scene, StringComparison.OrdinalIgnoreCase)
+        )
+        || _data.AwaitedCharacters.Any(key =>
+            _data
+                .CharacterSpawns[key]
+                .Exists(spawn =>
+                    string.Equals(spawn.Scene, scene, StringComparison.OrdinalIgnoreCase)
+                )
         );
 
     /// <summary>Whether navigation retains an explicit source choice.</summary>
@@ -2051,6 +2068,13 @@ public sealed class NavigationController
         if (targetKey == null)
             return displayName;
         var atoms = _state.Gates.ExplainCharacter(targetKey);
+        // Nobody has to win the fight again that has brought the character.
+        if (atoms.Any(atom => atom.IsAdvisory) && IsThere(targetKey))
+        {
+            atoms = atoms.Where(atom => !atom.IsAdvisory).ToList();
+            if (atoms.Count == 0)
+                return displayName;
+        }
         if (atoms.Count == 0)
             return _state.Gates.IsCharacterAvailable(targetKey)
                 ? displayName

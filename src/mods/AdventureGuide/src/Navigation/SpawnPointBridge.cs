@@ -428,7 +428,7 @@ public sealed class SpawnPointBridge
         foreach (var prefab in spawns)
         {
             if (prefab != null)
-                tiers |= data.EncounterTierOf(Data.CharacterStableKey.FromObjectName(prefab.name));
+                tiers |= data.EncounterTierOf(Data.CharacterStableKey.FromPrefabName(prefab.name));
         }
         return tiers;
     }
@@ -452,7 +452,7 @@ public sealed class SpawnPointBridge
         if (!_prefabKeys.TryGetValue(id, out var key))
         {
             var prefab = NpcOrigins.PrefabName(npc);
-            key = prefab == null ? null : Data.CharacterStableKey.FromObjectName(prefab);
+            key = prefab == null ? null : Data.CharacterStableKey.FromPrefabName(prefab);
             _prefabKeys[id] = key;
         }
         return key;
@@ -491,7 +491,7 @@ public sealed class SpawnPointBridge
         {
             if (prefab == null)
                 continue;
-            var prefabKey = Data.CharacterStableKey.FromObjectName(prefab.name);
+            var prefabKey = Data.CharacterStableKey.FromPrefabName(prefab.name);
             if (!string.Equals(prefabKey, stableKey, System.StringComparison.OrdinalIgnoreCase))
                 continue;
             var npc = prefab.GetComponent<NPC>();

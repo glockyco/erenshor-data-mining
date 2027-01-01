@@ -114,6 +114,19 @@ public sealed partial class GuideData
     internal IReadOnlyList<string> ActivationCharacters { get; private set; } =
         Array.Empty<string>();
     private readonly Dictionary<SpawnPoint, string> _activationCharacterKeys = new();
+
+    /// <summary>
+    /// The characters that a won fight or a spoken word brings. Once one of them is there,
+    /// the player has done that.
+    /// </summary>
+    internal IReadOnlyCollection<string> AwaitedCharacters { get; private set; } =
+        Array.Empty<string>();
+
+    /// <summary>Whether the spawn appears only after a won fight or a spoken word.</summary>
+    internal bool IsAwaited(SpawnPoint spawn) =>
+        spawn.Condition is { } condition
+        && Conditions[condition].Exists(group => group.Exists(atom => atom.IsAdvisory));
+
     private readonly Dictionary<string, HashSet<(int X, int Y, int Z)>> _offeringPositions = new(
         StringComparer.OrdinalIgnoreCase
     );
@@ -268,6 +281,12 @@ public sealed partial class GuideData
                 }
             }
         ActivationCharacters = characters.ToArray();
+        AwaitedCharacters = new HashSet<string>(
+            CharacterSpawns
+                .Where(spawns => spawns.Value.Exists(IsAwaited))
+                .Select(spawns => spawns.Key)
+                .Except(ActivationCharacters)
+        );
         void Prepare(List<ItemSource>? sources)
         {
             if (sources == null)

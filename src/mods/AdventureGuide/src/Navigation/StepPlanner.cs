@@ -48,6 +48,8 @@ internal sealed class StepPlanner
     private int _revision;
     private int _stateVersion;
 
+    private readonly string[] _observed;
+
     // Which scripted characters and chests are in the zone.
     private readonly int[] _liveIds;
 
@@ -72,7 +74,8 @@ internal sealed class StepPlanner
         _player = player;
         _places = new SourcePlaces(data, state.Gates, state.CountItemDelegate);
         _stateVersion = state.Version;
-        _liveIds = new int[data.ActivationCharacters.Count];
+        _observed = data.ActivationCharacters.Concat(data.AwaitedCharacters).ToArray();
+        _liveIds = new int[_observed.Length];
     }
 
     /// <summary>
@@ -108,7 +111,7 @@ internal sealed class StepPlanner
         bool cameOrWent = false;
         for (int i = 0; i < _liveIds.Length; i++)
         {
-            int id = liveId(_data.ActivationCharacters[i]);
+            int id = liveId(_observed[i]);
             if (_liveIds[i] == id)
                 continue;
             cameOrWent |= _liveIds[i] == 0 || id == 0;

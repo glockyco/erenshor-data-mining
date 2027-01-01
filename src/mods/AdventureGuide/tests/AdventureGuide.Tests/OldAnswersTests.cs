@@ -714,6 +714,36 @@ public sealed class OldAnswersTests
             Assert.NotEqual(line.X, guide.Nav.ZoneLineWaypoint!.Position.x);
         });
 
+    // Her object has a comma in its name, which the key of the export has lost.
+    [Fact]
+    public void Astra_is_found_and_marked_while_she_lives() =>
+        Play(Guide, At("Soluna", 35, "RavalWish"), ["RavalWish"], (game, guide) =>
+        {
+            const string Name = "Astra, Rogue of the Stars";
+            const string Fight = "Defeat all 9 Stardust first";
+            game.Accept("RavalWish");
+            var quest = Guide.GetByDBName("RavalWish")!;
+            var step = quest.Steps!.Find(step => step.TargetKey == "item:gen - heart of astra")!;
+            guide.Nav.NavigateTo(step, quest, game.Scene);
+            guide.Run(AWhile);
+            Assert.Contains(Fight, guide.Answers()["arrow"]);
+
+            var astra = game.Appear("character:astral_ guardian of stars");
+            Assert.Equal("Astral, Guardian of Stars", NpcOrigins.PrefabName(astra));
+            game.StandAt(Vector3.zero);
+            astra.transform.position = new Vector3(3f, 0f, 4f);
+            guide.Run(AWhile);
+            Assert.Equal(5f, guide.Nav.Distance, 0.1f);
+            Assert.Equal(1, Count(guide, Name));
+            Assert.DoesNotContain(Fight, guide.Answers()["arrow"]);
+            Assert.DoesNotContain(Fight, guide.Answers()["row of RavalWish"]);
+
+            // She comes back only after another fight.
+            game.Kill(astra);
+            guide.Run(AWhile);
+            Assert.Contains(Fight, guide.Answers()["arrow"]);
+        });
+
     // The zone line that the player picks on the page is a choice like the source.
     [Fact]
     public void A_chosen_zone_line_survives_a_treasure_hunt()

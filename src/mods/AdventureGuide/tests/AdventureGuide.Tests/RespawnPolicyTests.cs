@@ -147,19 +147,21 @@ public sealed class RespawnPolicyTests
         Assert.False(SpawnPointPolicy.IsTargetName(null, "Gloopa"));
     }
 
+    // The export names prefabs after their files, in which some characters are replaced.
     [Fact]
-    public void Object_names_map_to_export_stable_keys()
+    public void Real_names_lead_to_the_keys_of_the_export()
     {
-        // StableKeyGenerator.ForCharacter trims and lowercases object names.
-        Assert.Equal(
-            "character:braxonian planar guardian fire",
-            CharacterStableKey.FromObjectName(" Braxonian Planar Guardian Fire ")
-        );
-        Assert.Equal(
-            "character:arenachest 1",
-            CharacterStableKey.Normalize(CharacterStableKey.FromObjectName("ArenaChest 1"))
-        );
+        Assert.Contains("character:astral_ guardian of stars", SceneGates.Names.Keys);
+        foreach (var (key, name) in SceneGates.Names)
+            Assert.Equal(key, CharacterStableKey.FromPrefabName(name));
     }
+
+    [Theory]
+    [InlineData(" Braxonian Planar Guardian Fire ", "character:braxonian planar guardian fire")]
+    [InlineData("ArenaChest 1", "character:arenachest 1")]
+    [InlineData("A/B:C[1]", "character:a_b_c_1_")]
+    public void Names_are_trimmed_lowercased_and_kept_valid_for_a_file(string name, string key) =>
+        Assert.Equal(key, CharacterStableKey.FromPrefabName(name));
 
     [Theory]
     [InlineData(

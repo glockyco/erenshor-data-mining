@@ -177,6 +177,7 @@ public static class NavigationResolutionPolicy
         )
         && ReferenceEquals(previous.SelectedSpawn, current.SelectedSpawn)
         && ReferenceEquals(previous.EntryLine, current.EntryLine)
+        && SameReferences(previous.Advisories, current.Advisories)
         && SameReferences(previous.AvailableSpawns, current.AvailableSpawns)
         && SameReferences(
             ItemSourcePolicy.SourcesFor(previous.Quest, previous.Step),

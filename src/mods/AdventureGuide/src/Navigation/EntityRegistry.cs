@@ -388,7 +388,7 @@ public sealed class EntityRegistry
     {
         var clonedFrom = NpcOrigins.PrefabName(npc);
         if (clonedFrom != null)
-            return CharacterStableKey.FromObjectName(clonedFrom);
+            return CharacterStableKey.FromPrefabName(clonedFrom);
 
         if (spawnPoint != null)
         {
@@ -396,14 +396,14 @@ public sealed class EntityRegistry
             var prefabName = FindPrefabName(spawnPoint.CommonSpawns, npc.NPCName)
                 ?? FindPrefabName(spawnPoint.RareSpawns, npc.NPCName);
             if (prefabName != null)
-                return CharacterStableKey.FromObjectName(prefabName);
+                return CharacterStableKey.FromPrefabName(prefabName);
         }
 
-        // Directly placed NPC — use GameObject name
+        // A directly placed NPC keeps the name of its scene object in the key.
         var objName = npc.gameObject.name;
         if (string.IsNullOrEmpty(objName))
             return null;
-        return CharacterStableKey.FromObjectName(objName);
+        return "character:" + objName.Trim().ToLowerInvariant();
     }
 
     /// <summary>

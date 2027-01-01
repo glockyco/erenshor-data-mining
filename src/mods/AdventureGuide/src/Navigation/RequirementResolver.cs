@@ -107,6 +107,7 @@ public sealed class RequirementResolver
     // The step that brings a quest forward, given the item set that pays what is needed.
     private readonly Func<QuestEntry, string?, QuestStep?> _currentStep;
     private readonly Func<string, bool> _isLive;
+    private readonly Func<string, bool> _isThere;
 
     // The quest to follow in place of a needed one, see StepProgress.QuestThatAsksFor.
     private readonly Func<QuestEntry, QuestStep, QuestEntry?> _askedBy;
@@ -145,7 +146,8 @@ public sealed class RequirementResolver
         ZoneGraph graph,
         Func<QuestEntry, string?, QuestStep?> currentStep,
         Func<string, bool>? isLive = null,
-        Func<QuestEntry, QuestStep, QuestEntry?>? askedBy = null
+        Func<QuestEntry, QuestStep, QuestEntry?>? askedBy = null,
+        Func<string, bool>? isThere = null
     )
     {
         _data = data;
@@ -153,6 +155,7 @@ public sealed class RequirementResolver
         _graph = graph;
         _currentStep = currentStep;
         _isLive = isLive ?? (_ => false);
+        _isThere = isThere ?? (_ => false);
         _askedBy = askedBy ?? ((_, _) => null);
     }
 
@@ -299,7 +302,7 @@ public sealed class RequirementResolver
                 : null;
             foreach (var candidate in Candidates(quest, step, routes, sourceChoice))
             {
-                Evaluate(candidate, quest, routes, requirement ? null : pinnedLine);
+                Evaluate(candidate, step, quest, routes, requirement ? null : pinnedLine);
                 if (
                     candidate.Missing == null
                     && candidate.Failure == null
@@ -914,6 +917,7 @@ public sealed class RequirementResolver
 
     private void Evaluate(
         Candidate candidate,
+        QuestStep step,
         QuestEntry owner,
         ZoneGraph.RouteLookup routes,
         ZoneLineEntry? pinnedLine
@@ -975,6 +979,16 @@ public sealed class RequirementResolver
                 );
             }
         }
+        // The fight that brings the character is won when it is there.
+        if (
+            candidate.Advisories != null
+            && candidate.Spawn is { } awaited
+            && _data.IsAwaited(awaited)
+            && string.Equals(awaited.Scene, scene, StringComparison.OrdinalIgnoreCase)
+            && (candidate.Source == null ? step.TargetKey : candidate.Source.SourceKey) is { } there
+            && _isThere(there)
+        )
+            candidate.Advisories = null;
         if (candidate.Scene.Length == 0)
         {
             candidate.Hops = int.MaxValue;

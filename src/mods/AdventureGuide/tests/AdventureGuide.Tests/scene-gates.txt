@@ -1,7 +1,8 @@
-# What holds characters back in the scenes, which the guide data says only in part.
+# What holds characters back in the scenes, and real names, which the guide data says only in part.
 # Written by: uv run python src/mods/AdventureGuide/tests/AdventureGuide.Tests/write_scene_gates.py
 # off|<spawn> is switched off until a script or the planning table switches it on.
 # starts|<spawn>|<quest> and stops|<spawn>|<quest> hold or end a spawn point.
+# named|<key>|<name> is a character prefab whose name in the game isn't the one in its key.
 off|spawn:azynthiclear:514.76:67.44:263.69
 off|spawn:azynthiclear:797.65:46.43:562.68
 off|spawn:bloomingsepulcher:679.18:259.76:871.73
@@ -362,3 +363,4 @@ stops|spawn:tutorial:164.98:-8.85:166.77|quest:soulgemstalzo
 stops|spawn:tutorial:166.17:-8.85:164.06|quest:aragath
 stops|spawn:tutorial:166.17:-8.85:164.06|quest:aragath2
 stops|spawn:tutorial:166.17:-8.85:164.06|quest:soulgemleah
+named|character:astral_ guardian of stars|Astral, Guardian of Stars
