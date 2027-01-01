@@ -427,6 +427,19 @@ public sealed class OldAnswersTests
             Assert.Contains(npc.NPCName, guide.Answers()["needed loot"]);
         });
 
+    // ShiverEvent writes to the list of completed quests itself.
+    [Fact]
+    public void A_quest_that_a_script_finishes_leaves_the_tracker() =>
+        Play(Guide, At("Stowaway", 10, "LUNCHBAG", "BearMeat", "WoflMeat"), [], (game, guide) =>
+        {
+            int told = 0;
+            guide.Tracker.QuestCompleted += _ => told++;
+            game.FinishByScript("LUNCHBAG");
+            guide.Run(AWhile);
+            Assert.Equal(["BearMeat", "WoflMeat"], guide.Tracker.TrackedQuests);
+            Assert.Equal(1, told);
+        });
+
     // Nobody saw these deaths, so no respawn time leads the arrow.
     [Fact]
     public void The_arrow_finds_the_nearest_place_of_a_character_that_is_nowhere_alive()

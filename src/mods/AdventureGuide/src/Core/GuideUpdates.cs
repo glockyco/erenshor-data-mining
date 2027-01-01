@@ -27,6 +27,10 @@ internal sealed class GuideUpdates
     private readonly List<string> _finished = new();
     private bool _knowsGameQuests;
 
+    /// <summary>The tracked quests of this zone that the tracker knows to be finished.</summary>
+    private readonly HashSet<string> _toldFinished = new(StringComparer.OrdinalIgnoreCase);
+    private int _toldVersion = -1;
+
     public GuideUpdates(
         GuideData data,
         GuideConfig config,
@@ -80,8 +84,29 @@ internal sealed class GuideUpdates
         while (TakeFirst(_finished) is { } dbName)
         {
             _nav.OnQuestFinished(dbName);
-            _trackerState.OnQuestCompleted(dbName);
+            if (_data.GetByDBName(dbName)?.Flags is { Repeatable: true })
+                _trackerState.OnQuestCompleted(dbName);
         }
+    }
+
+    // Some events write to the game's list themselves, so the state decides and not a call.
+    private void TellFinishedQuests()
+    {
+        if (_toldVersion == _state.Version)
+            return;
+        // Who hears of it can take the quest off the list.
+        var tracked = _trackerState.TrackedQuests;
+        for (int i = tracked.Count - 1; i >= 0; i--)
+        {
+            string dbName = tracked[i];
+            if (
+                _data.GetByDBName(dbName) is { } quest
+                && _state.IsFinished(quest)
+                && _toldFinished.Add(dbName)
+            )
+                _trackerState.OnQuestCompleted(dbName);
+        }
+        _toldVersion = _state.Version;
     }
 
     private static string? TakeFirst(List<string> calls)
@@ -109,6 +134,7 @@ internal sealed class GuideUpdates
         if (_state.TreasureHunt.Change != TreasureHuntChange.None)
             _nav.OnTreasureHuntChanged(_state.TreasureHunt.Change);
         TellQuestCalls();
+        TellFinishedQuests();
         _lootScanner.Update(_data, _state, _nav.OriginQuest?.DBName, _trackerState.TrackedQuests);
         _nav.Update(currentZone);
         SaveChoices();
@@ -141,6 +167,7 @@ internal sealed class GuideUpdates
             _trackerState.SuspendForMenu();
             _config.SuspendCharacter();
         }
+        _toldFinished.Clear();
         _markers.OnSceneLoaded();
         _entities.Clear();
         _timers.Clear();
