@@ -510,6 +510,13 @@ public sealed class WorldMarkerSystem
         ref string? progress
     )
     {
+        // One place marks all spawn points of its character in this zone.
+        if (source.IsRepeatedPlace)
+            return;
+        // Most places of an item are in other zones, and nothing else here is as quick to
+        // tell. What the source is made of can still be in this zone.
+        if (source.Children == null && source.Scene != null && source.Scene != scene)
+            return;
         if (!_state.Gates.IsSourceAvailable(source))
             return;
         if (
