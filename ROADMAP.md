@@ -19,6 +19,7 @@ The guide also never shows how likely an enemy is to appear at a source, and two
 - Run a Unity export from `main`. It corrects the Golden Spirit's chance to 0.01% and exports `CanSpawn`, which replaces seven rules in `mapping.json`.
 - Ask the editors of *Recommended Gear* about its outdated parts.
 - Check which SimPlayer quotes on the zone pages really come from guild chat.
+- Thunderstore has hidden Interactive Map Companion since 31 December 2026. A new review was requested on 2 January 2027 in the post "Package rejected: InteractiveMapCompanion (again)" on its Discord. After the approval, delete the last paragraph of the first post in mod-showcase, which says that the approval is pending.
 
 ## 3. Better pages for enemies and items
 
