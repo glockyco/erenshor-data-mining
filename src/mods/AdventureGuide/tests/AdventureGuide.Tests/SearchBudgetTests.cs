@@ -1,6 +1,7 @@
 using AdventureGuide.Config;
 using AdventureGuide.Data;
 using AdventureGuide.State;
+using AdventureGuide.UI;
 
 namespace AdventureGuide.Tests;
 
@@ -24,6 +25,7 @@ public sealed class SearchBudgetTests
     private const int SearchesPerFrame = 1;
     private const int WaysPerSearch = 1_500;
     private const long BytesPerSearch = 1_000_000;
+    private const long BytesPerPage = 300_000;
 
     /// <summary>In all frames together. Four times a second the arrow looks for the nearest place.</summary>
     private const long BytesWithoutAChange = 150_000;
@@ -119,6 +121,24 @@ public sealed class SearchBudgetTests
             ways = nav.Resolver.WaysLookedAt - ways;
             Assert.True(ways <= WaysPerSearch, $"{quest.DBName} looks at {ways} ways");
             Assert.True(bytes <= BytesPerSearch, $"{quest.DBName} needs {bytes} bytes");
+        }
+    }
+
+    [Fact]
+    public void A_page_stays_small()
+    {
+        foreach (var player in Players)
+        {
+            using var walk = new GuideWalk(Guide, player, 1, []);
+            foreach (var quest in Guide.All)
+            {
+                void Show() =>
+                    new QuestPage(Guide, walk.Guide.State, walk.Guide.Nav).Show(quest.DBName);
+
+                Show();
+                long bytes = Allocated(Show);
+                Assert.True(bytes <= BytesPerPage, $"{quest.DBName} needs {bytes} bytes");
+            }
         }
     }
 
