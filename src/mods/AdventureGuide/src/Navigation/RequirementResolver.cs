@@ -136,8 +136,8 @@ public sealed class RequirementResolver
     private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// How many searches have run, and how many ways they looked at. A search is
-    /// what costs the most, so the tests set limits for both.
+    /// How many searches have run, and how many ways they looked at, also those to what
+    /// a way needs first. A search is what costs the most, so the tests set limits for both.
     /// </summary>
     internal int Searches { get; private set; }
     internal int WaysLookedAt { get; private set; }
@@ -313,7 +313,6 @@ public sealed class RequirementResolver
                     available?.Add(candidate);
                 gatedAlternative |= candidate.Missing != null || candidate.Failure != null;
                 _evaluated.Add(candidate);
-                WaysLookedAt++;
                 if (
                     candidate is { RewardQuest: not null, Failure: null, Source: { } reward }
                     && (
@@ -683,6 +682,7 @@ public sealed class RequirementResolver
         {
             if (candidate.Spawn?.Activations == null)
             {
+                WaysLookedAt++;
                 yield return candidate;
                 continue;
             }
@@ -702,6 +702,7 @@ public sealed class RequirementResolver
                 };
                 offered.Conditions.AddRange(candidate.Conditions);
                 offered.SourceChain.AddRange(candidate.SourceChain);
+                WaysLookedAt++;
                 yield return offered;
             }
         }

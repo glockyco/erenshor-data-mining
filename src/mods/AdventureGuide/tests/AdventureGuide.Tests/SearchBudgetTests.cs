@@ -22,7 +22,7 @@ public sealed class SearchBudgetTests
     private const int MarkersPerDeath = 2;
 
     private const int SearchesPerFrame = 1;
-    private const int WaysPerSearch = 4_000;
+    private const int WaysPerSearch = 15_000;
     private const long BytesPerSearch = 6_500_000;
 
     /// <summary>In all frames together. Four times a second the arrow looks for the nearest place.</summary>
