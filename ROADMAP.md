@@ -4,12 +4,9 @@ What the mods, the wiki, the map and the sheets still need, with the most useful
 
 ## 1. Make the Adventure Guide fast
 
-The first release, 2027.102.0, works out its answers again only when a fact that they read has changed. Two are left:
+2027.102.0 and 2027.102.1 brought most of it. After a quest item or a level up, the longest frame takes 10 to 13 ms instead of 25 to 30. One small step is built and reviewed on the branch `guide-speed-3`: each row of the tracker keeps the places it has collected. Measure it in the game, start it with both loaders and let it come with the next update.
 
-1. Search kinds of places instead of every place, and let the markers check the zone first.
-2. Let tracker and quest page share their plans, with one piece of work per frame. Decide this after measuring the second release.
-
-Each release has to give the same answers as before for every quest, also after random events, and has to be faster when measured in the game. Change the plan if a finding warrants it.
+Every change has to give the same answers as before for every quest, also after random events. `compare-answers.sh` in the tests of the mod checks that.
 
 The guide also never shows how likely an enemy is to appear at a source, and two of those places use the wrong condition. This changes what players see, so correct it as its own step.
 
