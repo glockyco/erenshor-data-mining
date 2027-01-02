@@ -112,9 +112,13 @@ public sealed class QuestDependenciesTests
     }
 
     // No quest in the guide has such a circle today, so the comparison of two versions can't
-    // see it. First and Second need each other, and First needs the relic too.
-    [Fact]
-    public void A_circle_that_another_way_met_first_hides_nothing()
+    // see it. First needs the relic too, and it asks the others while it waits for an answer.
+    [Theory]
+    [InlineData("First")]
+    [InlineData("Third")]
+    [InlineData("Third", "First")]
+    [InlineData("First", "Third")]
+    public void A_circle_that_another_way_met_first_hides_nothing(params string[] secondNeeds)
     {
         static QuestEntry Quest(string name, params string[] first) =>
             new()
@@ -140,7 +144,13 @@ public sealed class QuestDependenciesTests
             {
                 Version = GuideData.SchemaVersion,
                 Encounters = TestData.EmptyEncounters(),
-                Quests = [relic, Quest("First", "Second", "Relic"), Quest("Second", "First")],
+                Quests =
+                [
+                    relic,
+                    Quest("First", "Second", "Relic"),
+                    Quest("Second", secondNeeds),
+                    Quest("Third", "First", "Second"),
+                ],
                 Conditions = [Done("First"), Done("Second")],
             }
         );
