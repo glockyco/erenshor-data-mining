@@ -252,6 +252,7 @@
     <!-- These work with the game's own objects, which GameTestStubs.cs stands in for. -->
     <ItemGroup>
         <Compile Include="../../src/Data/GuideData.Game.cs" Link="Data/GuideData.Game.cs" />
+        <Compile Include="../../src/Data/GuideData.Spelling.cs" Link="Data/GuideData.Spelling.cs" />
         <Compile Include="../../src/Core/GuideUpdates.cs" Link="Core/GuideUpdates.cs" />
         <Compile Include="../../src/State/TrackerState.cs" Link="State/TrackerState.cs" />
         <Compile Include="../../src/Navigation/CameraCache.cs" Link="Navigation/CameraCache.cs" />

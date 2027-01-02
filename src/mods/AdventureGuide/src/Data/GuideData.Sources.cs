@@ -226,7 +226,7 @@ public sealed partial class GuideData
             if (placements.TryGetValue(spawn.StableKey, out var previous))
             {
                 if (
-                    !string.Equals(previous.Scene, spawn.Scene, StringComparison.OrdinalIgnoreCase)
+                    !string.Equals(previous.Scene, spawn.Scene, StringComparison.Ordinal)
                     || previous.X != spawn.X
                     || previous.Y != spawn.Y
                     || previous.Z != spawn.Z
@@ -330,7 +330,7 @@ public sealed partial class GuideData
     {
         if (
             location.Scene != null
-                && !string.Equals(location.Scene, spawn.Scene, StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(location.Scene, spawn.Scene, StringComparison.Ordinal)
             || location.X.HasValue && location.X != spawn.X
             || location.Y.HasValue && location.Y != spawn.Y
             || location.Z.HasValue && location.Z != spawn.Z

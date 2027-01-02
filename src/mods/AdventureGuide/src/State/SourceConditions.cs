@@ -136,7 +136,7 @@ public sealed partial class GateConditions
             "room_furnished" or "planning_slot_item" => string.Equals(
                 Facts.StoredItemIn(atom.ReferenceSlot!),
                 atom.ReferenceStableKey,
-                StringComparison.OrdinalIgnoreCase
+                StringComparison.Ordinal
             ),
             "account_state" => _data.EncounterProjection.ReadAccountState(
                 atom.ReferenceStableKey!,

@@ -1,5 +1,3 @@
-using AdventureGuide.Navigation;
-
 namespace AdventureGuide.Data;
 
 /// <summary>
@@ -54,7 +52,7 @@ public static class StepSceneResolver
         var sourceKey = source?.SourceKey;
         if (sourceKey != null)
         {
-            if (PositionedSource.TryParse(sourceKey, out var positioned))
+            if (data.TryPlace(sourceKey, out var positioned))
                 return positioned.Scene;
 
             if (

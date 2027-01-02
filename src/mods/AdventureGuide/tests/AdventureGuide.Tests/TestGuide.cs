@@ -20,7 +20,6 @@ internal sealed class TestGuide : IDisposable
     private readonly GuideData _data;
     private readonly TestGame _game;
     private readonly MemoryBackend _saved = new();
-    private readonly GuideConfig _config;
     private readonly EntityRegistry _entities = new();
     private readonly SpawnTimerTracker _timers = new();
     private readonly MiningNodeTracker _mining = new();
@@ -34,6 +33,7 @@ internal sealed class TestGuide : IDisposable
     public QuestStateTracker State { get; }
     public NavigationController Nav { get; }
     public WorldMarkerSystem Markers { get; }
+    public GuideConfig Config { get; }
     public TrackerState Tracker { get; } = new();
     public TrackerRows Rows { get; }
     public FilterState Filter { get; } = new();
@@ -47,17 +47,17 @@ internal sealed class TestGuide : IDisposable
     {
         _data = data;
         _game = game;
-        _config = new GuideConfig(_saved);
-        Tracker.LoadFromConfig(_config);
+        Config = new GuideConfig(_saved);
+        Tracker.LoadFromConfig(Config);
         State = new QuestStateTracker(data);
         Nav = new NavigationController(data, _entities, State, _timers, _mining, _loot, _pickups);
-        Markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _pickups, _config)
+        Markers = new WorldMarkerSystem(data, State, _bridge, _entities, _loot, _pickups, Config)
         {
             Enabled = true,
         };
         _updates = new GuideUpdates(
             data,
-            _config,
+            Config,
             State,
             _entities,
             _timers,
@@ -133,7 +133,7 @@ internal sealed class TestGuide : IDisposable
             NpcStartPatch.Markers = DeathPatch.Markers = null;
         }
         Markers.Destroy();
-        _config.Dispose();
+        Config.Dispose();
     }
 
     /// <summary>

@@ -7,8 +7,8 @@ public sealed class UnroutableRoute
     private string? _to;
 
     public bool Matches(string from, string to) =>
-        string.Equals(_from, from, StringComparison.OrdinalIgnoreCase)
-        && string.Equals(_to, to, StringComparison.OrdinalIgnoreCase);
+        string.Equals(_from, from, StringComparison.Ordinal)
+        && string.Equals(_to, to, StringComparison.Ordinal);
 
     public void Remember(string from, string to)
     {

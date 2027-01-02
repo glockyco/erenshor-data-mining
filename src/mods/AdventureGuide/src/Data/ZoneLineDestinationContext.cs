@@ -72,7 +72,7 @@ public sealed partial class GuideData
                 || string.IsNullOrWhiteSpace(context.SourceKey)
                 || wrapper.ZoneLookup == null
                 || !wrapper.ZoneLookup.Keys.Any(scene =>
-                    string.Equals(scene, line.Scene, StringComparison.OrdinalIgnoreCase)
+                    string.Equals(scene, line.Scene, StringComparison.Ordinal)
                 )
             )
                 throw new InvalidDataException($"Unsupported destination context binding: {key}");

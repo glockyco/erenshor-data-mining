@@ -143,14 +143,9 @@ public sealed class CrossZoneWaypointTests
     [Theory]
     [InlineData(null, "Hidden", true)]
     [InlineData("Hidden", "Hidden", false)]
-    [InlineData("Hidden", "hidden", false)]
     [InlineData("Hidden", "Stowaway", true)]
     [InlineData("Stowaway", "Hidden", true)]
-    public void Scene_changes_preserve_case_insensitive_comparison(
-        string? previous,
-        string current,
-        bool expected
-    )
+    public void Another_scene_is_a_change(string? previous, string current, bool expected)
     {
         Assert.Equal(expected, CrossZoneWaypointPolicy.SceneChanged(previous, current));
     }
@@ -170,7 +165,6 @@ public sealed class CrossZoneWaypointTests
         Assert.True(CrossZoneWaypointPolicy.SceneChanged("Hidden", "Stowaway"));
         Assert.True(CrossZoneWaypointPolicy.SceneChanged("Stowaway", "Hidden"));
         Assert.True(CrossZoneWaypointPolicy.ShouldRebuild(false, false, false, false));
-        Assert.False(CrossZoneWaypointPolicy.SceneChanged("Hidden", "hidden"));
     }
 
     [Fact]

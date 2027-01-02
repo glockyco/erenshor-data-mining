@@ -6,6 +6,7 @@ namespace AdventureGuide.Tests;
 
 using SpawnPoint = AdventureGuide.Data.SpawnPoint;
 
+[Collection("Game state")]
 public sealed class NavigationResolutionPolicyTests
 {
     [Fact]
@@ -105,15 +106,15 @@ public sealed class NavigationResolutionPolicyTests
             availableSpawns: spawns
         );
         var current = EndpointResolution(
-            new() { DBName = "QUEST" },
+            new() { DBName = "Quest" },
             new()
             {
                 Order = 1,
-                TargetKey = "ITEM:TARGET",
+                TargetKey = "item:target",
                 Sources = newLists ? new List<ItemSource>(sources) : sources,
                 Location = location,
             },
-            selectedScene: "SCENE",
+            selectedScene: "Scene",
             selectedSpawn: spawns[0],
             entryLine: line,
             availableSpawns: newLists ? new List<SpawnPoint>(spawns) : spawns

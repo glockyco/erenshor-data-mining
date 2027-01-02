@@ -86,11 +86,7 @@ public sealed partial class GateConditions
             GateAtomKind.KeyHeld => Facts.ItemCount(atom.Ref) > 0
                 || (atom.GameId != null && Facts.IsOnKeyring(atom.GameId)),
             GateAtomKind.RoomFurnished or GateAtomKind.PlanningSlotItem => atom.Slot != null
-                && string.Equals(
-                    Facts.StoredItemIn(atom.Slot),
-                    atom.Ref,
-                    StringComparison.OrdinalIgnoreCase
-                ),
+                && string.Equals(Facts.StoredItemIn(atom.Slot), atom.Ref, StringComparison.Ordinal),
             GateAtomKind.EncounterWon or GateAtomKind.SpokenWord => true,
             _ => throw new InvalidOperationException($"Unknown gate atom kind '{atom.Kind}'"),
         };

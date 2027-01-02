@@ -242,13 +242,7 @@ public static class StepProgress
         }
         if (step.TargetType == "zone")
             foreach (var zone in data.ZoneLookup)
-                if (
-                    string.Equals(
-                        zone.Value.StableKey,
-                        step.TargetKey,
-                        StringComparison.OrdinalIgnoreCase
-                    )
-                )
+                if (string.Equals(zone.Value.StableKey, step.TargetKey, StringComparison.Ordinal))
                     return state.RouteCost(zone.Key);
         return int.MaxValue;
     }

@@ -10,14 +10,13 @@ namespace AdventureGuide.State;
 /// </summary>
 public sealed class QuestStateTracker
 {
+    private readonly GuideData _data;
     private readonly IQuestGameState _gameState;
     private readonly IReadOnlyDictionary<string, FactionStanding> _standings;
-    private readonly HashSet<string> _activeQuests = new(StringComparer.OrdinalIgnoreCase);
-    private readonly HashSet<string> _completedQuests = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _activeQuests = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _completedQuests = new(StringComparer.Ordinal);
     private readonly List<ImplicitQuest> _implicitQuests = new();
-    private readonly HashSet<string> _implicitlyActiveQuests = new(
-        StringComparer.OrdinalIgnoreCase
-    );
+    private readonly HashSet<string> _implicitlyActiveQuests = new(StringComparer.Ordinal);
 
     private readonly HeldItems _items = new();
     private readonly KeptList _keyring = new();
@@ -44,7 +43,7 @@ public sealed class QuestStateTracker
     public ReliquaryFurnishings Furnishings { get; }
     public GateConditions Gates { get; }
 
-    internal TreasureHunt TreasureHunt { get; } = new();
+    internal TreasureHunt TreasureHunt { get; }
 
     /// <summary>
     /// <see cref="CountItem"/> as a delegate created once. Converting the
@@ -65,7 +64,9 @@ public sealed class QuestStateTracker
     internal QuestStateTracker(GuideData data, IQuestGameState gameState)
     {
         CountItemDelegate = CountItem;
+        _data = data;
         _gameState = gameState;
+        TreasureHunt = new TreasureHunt(data);
         _standings = data.Standings;
         Furnishings = new ReliquaryFurnishings();
         Gates = new GateConditions(data, new GameGateFacts(this));
@@ -83,7 +84,7 @@ public sealed class QuestStateTracker
 
     public void SelectQuest(QuestEntry quest)
     {
-        if (string.Equals(quest.DBName, SelectedQuestKey, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(quest.DBName, SelectedQuestKey, StringComparison.Ordinal))
             return;
         _history?.Navigate(
             new NavigationHistory.PageRef(NavigationHistory.PageType.Quest, quest.DBName)
@@ -145,7 +146,9 @@ public sealed class QuestStateTracker
 
     public string? ReadCharacterZoneState(string key) =>
         key == EncounterStateKeys.ReturnZone
-            ? _returnZone
+            ? _returnZone is { } zone
+                ? _data.SpellScene(zone)
+                : null
             : throw new ArgumentException($"Unknown character zone state {key}", nameof(key));
 
     public UnityEngine.Vector3? ReadCharacterPositionState(string key) =>
@@ -160,7 +163,12 @@ public sealed class QuestStateTracker
     public string? PlayerClass => _playerClass;
 
     /// <summary>The guide has more quests than before, which the list has to show.</summary>
-    public void OnQuestsAdded() => Version++;
+    public void OnQuestsAdded()
+    {
+        Respell(_activeQuests);
+        Respell(_completedQuests);
+        Version++;
+    }
 
     /// <summary>Read the game. Call once in each frame before anything asks.</summary>
     public void Update()
@@ -180,7 +188,7 @@ public sealed class QuestStateTracker
     /// </summary>
     public void OnSceneChanged(string sceneName)
     {
-        CurrentZone = sceneName;
+        CurrentZone = _data.SpellScene(sceneName);
         // First, because the zone is new even if the look at the rest fails.
         Version++;
         bool missed = !_isWhole;
@@ -194,7 +202,11 @@ public sealed class QuestStateTracker
     {
         bool changed = _gameState.ReadQuests(_activeQuests, _completedQuests, everything);
         if (changed)
+        {
+            Respell(_activeQuests);
+            Respell(_completedQuests);
             RebuildImplicitQuests();
+        }
         changed |= _gameState.ReadItems(_items, everything);
         changed |= _keyring.Update(GameData.Keyring);
         // A furnishing appears or vanishes with its room's set, which changes
@@ -202,6 +214,22 @@ public sealed class QuestStateTracker
         changed |= Furnishings.Poll();
         changed |= ReadCharacter();
         return changed;
+    }
+
+    /// <summary>Give the quests that the game spells differently the guide's names.</summary>
+    private void Respell(HashSet<string> quests)
+    {
+        List<string>? others = null;
+        foreach (string name in quests)
+            if (_data.SpellQuest(name) != name)
+                (others ??= new()).Add(name);
+        if (others == null)
+            return;
+        foreach (string name in others)
+        {
+            quests.Remove(name);
+            quests.Add(_data.SpellQuest(name));
+        }
     }
 
     public int CountItem(string itemStableKey) => _items.Count(itemStableKey);
@@ -263,7 +291,7 @@ public sealed class QuestStateTracker
     /// <summary>Every scene with a place that ends the quest.</summary>
     private static HashSet<string> EndingScenes(QuestEntry quest, GuideData data)
     {
-        var scenes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var scenes = new HashSet<string>(StringComparer.Ordinal);
         var last = quest.Steps![^1];
         for (int i = quest.Steps.Count - 1; i >= 0; i--)
         {

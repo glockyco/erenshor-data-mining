@@ -47,9 +47,7 @@ public sealed class NavigationController
     /// <summary>The state and the zone that the target was last resolved for.</summary>
     private (int Version, string? Scene) _renewedFor;
     private string? _lastResolvedScene;
-    private readonly HashSet<string> _reportedResolutionErrors = new(
-        StringComparer.OrdinalIgnoreCase
-    );
+    private readonly HashSet<string> _reportedResolutionErrors = new(StringComparer.Ordinal);
 
     // What the player has chosen for a step: a character that it needs, a source or a
     // zone line. A choice rests while another step is current, such as when its items
@@ -173,10 +171,10 @@ public sealed class NavigationController
             && _position == target.Position
             && _step == target.StepOrder
             && _originStep == target.OriginStepOrder
-            && string.Equals(_scene, target.Scene, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(_source, target.SourceId, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(_quest, target.QuestKey, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(_origin, target.OriginQuestKey, StringComparison.OrdinalIgnoreCase);
+            && string.Equals(_scene, target.Scene, StringComparison.Ordinal)
+            && string.Equals(_source, target.SourceId, StringComparison.Ordinal)
+            && string.Equals(_quest, target.QuestKey, StringComparison.Ordinal)
+            && string.Equals(_origin, target.OriginQuestKey, StringComparison.Ordinal);
     }
 
     private readonly struct CrossZoneApproach
@@ -638,7 +636,7 @@ public sealed class NavigationController
         bool sameResolutionScene = string.Equals(
             _lastResolvedScene,
             currentScene,
-            StringComparison.OrdinalIgnoreCase
+            StringComparison.Ordinal
         );
         _lastResolvedScene = currentScene;
         try
@@ -794,11 +792,7 @@ public sealed class NavigationController
             && _state.Gates.IsCharacterAvailable(step.TargetKey)
             && (
                 Requirements?.SelectedScene == null
-                || string.Equals(
-                    Requirements.SelectedScene,
-                    currentScene,
-                    StringComparison.OrdinalIgnoreCase
-                )
+                || string.Equals(Requirements.SelectedScene, currentScene, StringComparison.Ordinal)
             )
         )
         {
@@ -854,7 +848,7 @@ public sealed class NavigationController
         _chosenLine is var (line, questKey, stepOrder)
         && questKey == _originQuestKey
         && stepOrder == _originStepOrder
-        && string.Equals(line.Scene, scene, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(line.Scene, scene, StringComparison.Ordinal)
         && CanUseZoneLine(line)
             ? line
             : null;
@@ -929,7 +923,8 @@ public sealed class NavigationController
         _navQuestEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavQuest);
         _navStepEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavStep);
         _navTargetEntry = config.BindPerCharacter(slot.index, CharacterSlotState.NavTarget);
-        var quest = _data.GetByDBName(_navQuestEntry.Value);
+        string savedQuest = _data.SpellQuest(_navQuestEntry.Value);
+        var quest = _data.GetByDBName(savedQuest);
         int order = _navStepEntry.Value;
         if (quest != null && order > 0)
             order = (
@@ -937,7 +932,7 @@ public sealed class NavigationController
                 ?? StepProgress.GetCurrentStep(quest, _state, _data)
             )?.Order
                 ?? 0;
-        TryNavigateToSaved(_navQuestEntry.Value, order, currentScene);
+        TryNavigateToSaved(savedQuest, order, currentScene);
     }
 
     /// <summary>
@@ -1048,14 +1043,12 @@ public sealed class NavigationController
     // Apart from Renew, which would otherwise create the lambda's object in every frame.
     private bool HasScripted(string scene) =>
         _data.Activations.Values.Any(activation =>
-            string.Equals(activation.Scene, scene, StringComparison.OrdinalIgnoreCase)
+            string.Equals(activation.Scene, scene, StringComparison.Ordinal)
         )
         || _data.AwaitedCharacters.Any(key =>
             _data
                 .CharacterSpawns[key]
-                .Exists(spawn =>
-                    string.Equals(spawn.Scene, scene, StringComparison.OrdinalIgnoreCase)
-                )
+                .Exists(spawn => string.Equals(spawn.Scene, scene, StringComparison.Ordinal))
         );
 
     /// <summary>Whether navigation retains an explicit source choice.</summary>
@@ -1068,7 +1061,7 @@ public sealed class NavigationController
     public void OnQuestFinished(string dbName)
     {
         if (
-            !string.Equals(dbName, _originQuestKey, StringComparison.OrdinalIgnoreCase)
+            !string.Equals(dbName, _originQuestKey, StringComparison.Ordinal)
             && !_treasureHunt.HasPausedFor(dbName)
         )
             return;
@@ -1208,7 +1201,7 @@ public sealed class NavigationController
         );
 
     private static bool IsMatch(string aQuest, int aStep, string bQuest, int bStep) =>
-        string.Equals(aQuest, bQuest, System.StringComparison.OrdinalIgnoreCase) && aStep == bStep;
+        string.Equals(aQuest, bQuest, System.StringComparison.Ordinal) && aStep == bStep;
 
     /// <summary>
     /// Get all zone lines from the current scene to the navigation target's zone.
@@ -1233,7 +1226,7 @@ public sealed class NavigationController
 
         if (
             ChosenEntryLine is { } entry
-            && string.Equals(entry.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(entry.Scene, currentScene, StringComparison.Ordinal)
         )
         {
             if (CanUseZoneLine(entry))
@@ -1251,13 +1244,13 @@ public sealed class NavigationController
         {
             if (!CanUseZoneLine(zl))
                 continue;
-            if (!string.Equals(zl.Scene, currentScene, System.StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(zl.Scene, currentScene, System.StringComparison.Ordinal))
                 continue;
             if (
                 !string.Equals(
                     ResolveDestination(zl)?.ZoneKey,
                     targetZoneKey,
-                    System.StringComparison.OrdinalIgnoreCase
+                    System.StringComparison.Ordinal
                 )
             )
                 continue;
@@ -1318,7 +1311,7 @@ public sealed class NavigationController
         if (
             _data.CharacterSpawns.TryGetValue(Target!.SourceId!, out var spawns)
             && PickBestSpawn(spawns, currentScene) is { } spawn
-            && string.Equals(spawn.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(spawn.Scene, currentScene, StringComparison.Ordinal)
         )
             Target.Position = new Vector3(spawn.X, spawn.Y, spawn.Z);
     }
@@ -1353,7 +1346,7 @@ public sealed class NavigationController
         if (
             destZoneKey != null
             && !_data.ZoneLookup.Values.Any(z =>
-                string.Equals(z.StableKey, destZoneKey, System.StringComparison.OrdinalIgnoreCase)
+                string.Equals(z.StableKey, destZoneKey, System.StringComparison.Ordinal)
             )
         )
         {
@@ -1367,13 +1360,7 @@ public sealed class NavigationController
         string? destScene = null;
         foreach (var kvp in _data.ZoneLookup)
         {
-            if (
-                string.Equals(
-                    kvp.Value.StableKey,
-                    destZoneKey,
-                    System.StringComparison.OrdinalIgnoreCase
-                )
-            )
+            if (string.Equals(kvp.Value.StableKey, destZoneKey, System.StringComparison.Ordinal))
             {
                 destScene = kvp.Key;
                 break;
@@ -1581,10 +1568,7 @@ public sealed class NavigationController
         if (spawn != null && !placement.HasValue)
             return new CrossZoneApproach(null, null, null, false, placementUnreachable: true);
         var entry = placement?.EntryLine;
-        if (
-            entry != null
-            && string.Equals(entry.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
-        )
+        if (entry != null && string.Equals(entry.Scene, currentScene, StringComparison.Ordinal))
             return new CrossZoneApproach(
                 ResolveDestination(entry)?.ZoneKey,
                 entry,
@@ -1594,11 +1578,7 @@ public sealed class NavigationController
         if (
             _pinnedZoneLine != null
             && CanUseZoneLine(_pinnedZoneLine)
-            && string.Equals(
-                _pinnedZoneLine.Scene,
-                currentScene,
-                StringComparison.OrdinalIgnoreCase
-            )
+            && string.Equals(_pinnedZoneLine.Scene, currentScene, StringComparison.Ordinal)
             && (
                 entry == null
                 || ResolveDestination(_pinnedZoneLine)?.ZoneKey == placement?.Route?.NextHopZoneKey
@@ -1625,11 +1605,11 @@ public sealed class NavigationController
         _cachedHopAccess.Clear();
         foreach (var line in _data.ZoneLines)
             if (
-                string.Equals(line.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
+                string.Equals(line.Scene, currentScene, StringComparison.Ordinal)
                 && string.Equals(
                     ResolveDestination(line)?.ZoneKey,
                     approach.NextHopZoneKey,
-                    StringComparison.OrdinalIgnoreCase
+                    StringComparison.Ordinal
                 )
             )
                 _cachedHopAccess.Add(new ZoneLineAccess(line, _state.Gates));
@@ -1647,7 +1627,7 @@ public sealed class NavigationController
             && Target.IsCrossZone(currentScene)
             && _cachedWaypointTarget.HasValue
             && _cachedWaypointTarget.Value.Matches(Target)
-            && string.Equals(_cachedHopScene, currentScene, StringComparison.OrdinalIgnoreCase);
+            && string.Equals(_cachedHopScene, currentScene, StringComparison.Ordinal);
         if (!targetUnchanged)
         {
             InvalidateCrossZoneCache();
@@ -1657,7 +1637,7 @@ public sealed class NavigationController
         bool nextHopUnchanged = string.Equals(
             _cachedNextHopZoneKey,
             approach.NextHopZoneKey,
-            StringComparison.OrdinalIgnoreCase
+            StringComparison.Ordinal
         );
         if (
             !CrossZoneWaypointPolicy.ShouldKeepOnStateChange(
@@ -1803,7 +1783,7 @@ public sealed class NavigationController
         foreach (var sp in spawns)
         {
             if (
-                !string.Equals(sp.Scene, currentScene, System.StringComparison.OrdinalIgnoreCase)
+                !string.Equals(sp.Scene, currentScene, System.StringComparison.Ordinal)
                 || !IsSelectedSpawnAvailable(sp)
             )
                 continue;
@@ -1882,7 +1862,7 @@ public sealed class NavigationController
         foreach (var spawn in spawns)
         {
             if (
-                !string.Equals(spawn.Scene, Target.Scene, StringComparison.OrdinalIgnoreCase)
+                !string.Equals(spawn.Scene, Target.Scene, StringComparison.Ordinal)
                 || !IsSelectedSpawnAvailable(spawn)
             )
                 continue;
@@ -1930,13 +1910,13 @@ public sealed class NavigationController
 
         foreach (var zl in _data.ZoneLines)
         {
-            if (!string.Equals(zl.Scene, currentScene, System.StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(zl.Scene, currentScene, System.StringComparison.Ordinal))
                 continue;
             if (
                 !string.Equals(
                     ResolveDestination(zl)?.ZoneKey,
                     destinationZoneKey,
-                    System.StringComparison.OrdinalIgnoreCase
+                    System.StringComparison.Ordinal
                 )
             )
                 continue;
@@ -1993,13 +1973,13 @@ public sealed class NavigationController
         {
             if (!CanUseZoneLine(zl))
                 continue;
-            if (!string.Equals(zl.Scene, currentScene, System.StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(zl.Scene, currentScene, System.StringComparison.Ordinal))
                 continue;
             if (
                 !string.Equals(
                     ResolveDestination(zl)?.ZoneKey,
                     destinationZoneKey,
-                    System.StringComparison.OrdinalIgnoreCase
+                    System.StringComparison.Ordinal
                 )
             )
                 continue;

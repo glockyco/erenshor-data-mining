@@ -297,7 +297,7 @@ public sealed class WorldMarkerSystem
         var hunt = _state.TreasureHunt.State;
         if (
             hunt.HasLocation
-            && string.Equals(hunt.Scene, currentScene, System.StringComparison.OrdinalIgnoreCase)
+            && string.Equals(hunt.Scene, currentScene, System.StringComparison.Ordinal)
         )
             TryAddMarker(
                 new IntentKey(TreasureHuntState.SourceId),
@@ -422,7 +422,7 @@ public sealed class WorldMarkerSystem
     {
         if (
             step.Location != null
-            && string.Equals(step.Location.Scene, scene, System.StringComparison.OrdinalIgnoreCase)
+            && string.Equals(step.Location.Scene, scene, System.StringComparison.Ordinal)
         )
         {
             TryAddMarker(
@@ -525,19 +525,15 @@ public sealed class WorldMarkerSystem
             && source.SourceKey != null
             && (
                 source.Scene == null
-                || string.Equals(source.Scene, scene, System.StringComparison.OrdinalIgnoreCase)
+                || string.Equals(source.Scene, scene, System.StringComparison.Ordinal)
             )
         )
         {
-            if (PositionedSource.TryParse(source.SourceKey, out var positioned))
+            if (_data.TryPlace(source.SourceKey, out var positioned))
             {
                 if (
                     !positioned.IsZoneWide
-                    && string.Equals(
-                        positioned.Scene,
-                        scene,
-                        System.StringComparison.OrdinalIgnoreCase
-                    )
+                    && string.Equals(positioned.Scene, scene, System.StringComparison.Ordinal)
                 )
                 {
                     progress ??= $"{have}/{quantity} {itemName}";
@@ -593,7 +589,7 @@ public sealed class WorldMarkerSystem
     {
         if (
             source.IsZoneWide
-            || !string.Equals(source.Scene, scene, System.StringComparison.OrdinalIgnoreCase)
+            || !string.Equals(source.Scene, scene, System.StringComparison.Ordinal)
         )
             return;
 
@@ -664,7 +660,7 @@ public sealed class WorldMarkerSystem
         if (!_data.CharacterSpawns.TryGetValue(stableKey, out var spawns))
             return false;
         foreach (var spawn in spawns)
-            if (string.Equals(spawn.Scene, scene, System.StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(spawn.Scene, scene, System.StringComparison.Ordinal))
                 return true;
         return false;
     }
@@ -692,7 +688,7 @@ public sealed class WorldMarkerSystem
         foreach (var sp in spawns)
         {
             if (
-                !string.Equals(sp.Scene, scene, System.StringComparison.OrdinalIgnoreCase)
+                !string.Equals(sp.Scene, scene, System.StringComparison.Ordinal)
                 || !_state.Gates.IsSpawnAvailable(sp)
             )
                 continue;
@@ -1195,7 +1191,7 @@ public sealed class WorldMarkerSystem
                     || !string.Equals(
                         existing.CharacterKey,
                         entry.CharacterKey,
-                        System.StringComparison.OrdinalIgnoreCase
+                        System.StringComparison.Ordinal
                     )
                 )
                 {
@@ -1290,12 +1286,12 @@ public sealed class WorldMarkerSystem
             && _x == other._x
             && _y == other._y
             && _z == other._z
-            && string.Equals(_key, other._key, System.StringComparison.OrdinalIgnoreCase);
+            && string.Equals(_key, other._key, System.StringComparison.Ordinal);
 
         public override bool Equals(object? obj) => obj is IntentKey other && Equals(other);
 
         public override int GetHashCode() =>
-            System.StringComparer.OrdinalIgnoreCase.GetHashCode(_key)
+            System.StringComparer.Ordinal.GetHashCode(_key)
             ^ _spawnPointId
             ^ (_x * 397)
             ^ (_y * 17)

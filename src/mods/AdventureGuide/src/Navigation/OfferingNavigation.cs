@@ -47,11 +47,7 @@ internal static class OfferingNavigation
     {
         var activation = data.Activations[reference.Key];
         var offering = activation.Offerings[reference.Offering];
-        bool here = string.Equals(
-            activation.Scene,
-            currentScene,
-            StringComparison.OrdinalIgnoreCase
-        );
+        bool here = string.Equals(activation.Scene, currentScene, StringComparison.Ordinal);
         if (here && isLive(character))
             return new OfferingEndpoint(character, null, null, spawn.X, spawn.Y, spawn.Z);
         if (here && reference.Role == "reward")

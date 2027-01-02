@@ -17,7 +17,7 @@ namespace AdventureGuide.State;
 /// </summary>
 public sealed class TrackerState
 {
-    private readonly HashSet<string> _tracked = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _tracked = new(StringComparer.Ordinal);
     private readonly List<string> _orderedList = new();
     private GuideConfig? _config;
     private IConfigValue<string>? _trackedEntry;
@@ -157,7 +157,7 @@ public sealed class TrackerState
     /// On subsequent calls for the same character (zone transitions),
     /// the in-memory state is authoritative and no reload occurs.
     /// </summary>
-    public void OnCharacterLoaded()
+    public void OnCharacterLoaded(GuideData data)
     {
         if (_config == null)
             return;
@@ -181,7 +181,7 @@ public sealed class TrackerState
         {
             foreach (var db in raw.Split(';'))
             {
-                var trimmed = db.Trim();
+                var trimmed = data.SpellQuest(db.Trim());
                 if (trimmed.Length > 0 && _tracked.Add(trimmed))
                     _orderedList.Add(trimmed);
             }

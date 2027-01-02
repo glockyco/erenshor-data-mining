@@ -40,7 +40,7 @@ internal sealed class TreasureHuntNavigation
     public bool HasPaused => _pausedQuestKey != null;
 
     public bool HasPausedFor(string questKey) =>
-        string.Equals(questKey, _pausedQuestKey, StringComparison.OrdinalIgnoreCase);
+        string.Equals(questKey, _pausedQuestKey, StringComparison.Ordinal);
 
     /// <summary>Pause the selection; without one there is nothing to return to.</summary>
     public void Pause(string? questKey, int stepOrder)

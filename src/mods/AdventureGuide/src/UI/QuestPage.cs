@@ -301,7 +301,7 @@ internal sealed class QuestPage
     /// </summary>
     private static HashSet<string> CollectStepTreeQuestKeys(QuestEntry quest)
     {
-        var keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var keys = new HashSet<string>(StringComparer.Ordinal);
         if (quest.Steps != null)
         {
             foreach (var step in quest.Steps)

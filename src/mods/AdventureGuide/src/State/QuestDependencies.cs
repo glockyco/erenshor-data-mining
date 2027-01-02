@@ -15,7 +15,7 @@ internal sealed class QuestDependencies
 
     // Requirements on the way to the current one. A circle that doesn't lead
     // through the quest itself proves nothing about the quest.
-    private readonly HashSet<string> _passed = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _passed = new(StringComparer.Ordinal);
 
     public QuestDependencies(GuideData data, QuestStateTracker state)
     {

@@ -10,12 +10,8 @@ namespace AdventureGuide.Data;
 /// </summary>
 public sealed partial class GuideData
 {
-    private readonly Dictionary<string, QuestEntry> _byDBName = new(
-        StringComparer.OrdinalIgnoreCase
-    );
-    private readonly Dictionary<string, QuestEntry> _byStableKey = new(
-        StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, QuestEntry> _byDBName = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, QuestEntry> _byStableKey = new(StringComparer.Ordinal);
     private readonly List<QuestEntry> _all = new();
     private readonly Dictionary<string, string> _displayToScene = new(
         StringComparer.OrdinalIgnoreCase
@@ -131,17 +127,19 @@ public sealed partial class GuideData
         {
             data._all.Add(entry);
             data._byDBName.Add(entry.DBName, entry);
+            data._dbNames.Add(entry.DBName, entry.DBName);
             data._byStableKey.Add(entry.StableKey, entry);
         }
 
-        // Positioned source keys (mining:/water:/itembag:) carry lowercased
-        // scene names, and scene comparisons elsewhere ignore case.
         data.ZoneLookup = new Dictionary<string, ZoneInfo>(
             wrapper.ZoneLookup ?? new Dictionary<string, ZoneInfo>(),
-            StringComparer.OrdinalIgnoreCase
+            StringComparer.Ordinal
         );
         foreach (var (scene, info) in data.ZoneLookup)
+        {
             data._displayToScene[info.DisplayName] = scene;
+            data._scenes[scene] = scene;
+        }
         data.CharacterSpawns = wrapper.CharacterSpawns
             ?? new Dictionary<string, List<SpawnPoint>>();
         data.ZoneLines = wrapper.ZoneLines ?? new List<ZoneLineEntry>();
@@ -197,7 +195,7 @@ public sealed partial class GuideData
     /// guide (a quest a game update added) and not deliberately excluded.
     /// </summary>
     internal bool ShouldStubUnknownQuest(string dbName) =>
-        !_byDBName.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
+        !_dbNames.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
     internal const int SchemaVersion = 14;
@@ -248,6 +246,7 @@ public sealed partial class GuideData
                     ValidateSources(item.Sources, item.ItemName, quest.StableKey);
         }
 
+        ValidateSpelling(wrapper);
         ValidateConditions(wrapper);
         if (wrapper.Encounters == null)
             throw new InvalidDataException("Quest guide has no encounter payload");
@@ -383,9 +382,7 @@ public sealed partial class GuideData
                 string? destinationKey = null;
                 if (wrapper.ZoneLookup != null)
                     foreach (var zone in wrapper.ZoneLookup)
-                        if (
-                            string.Equals(zone.Key, spawn.Scene, StringComparison.OrdinalIgnoreCase)
-                        )
+                        if (string.Equals(zone.Key, spawn.Scene, StringComparison.Ordinal))
                         {
                             destinationKey = zone.Value.StableKey;
                             break;
@@ -407,7 +404,7 @@ public sealed partial class GuideData
                         || !string.Equals(
                             wrapper.ZoneLines[entry].DestinationZoneKey,
                             destinationKey,
-                            StringComparison.OrdinalIgnoreCase
+                            StringComparison.Ordinal
                         )
                     )
                         throw new InvalidDataException(

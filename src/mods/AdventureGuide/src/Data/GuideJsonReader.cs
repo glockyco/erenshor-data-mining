@@ -6,6 +6,7 @@ namespace AdventureGuide.Data;
 internal sealed class GuideJsonReader : JsonReader
 {
     private readonly JsonTextReader _reader;
+    private readonly KeySpelling _keys = new();
     private List<string>? _strings;
     private bool _rootPropertySeen;
     private bool _referenceMetadata;
@@ -64,7 +65,9 @@ internal sealed class GuideJsonReader : JsonReader
                 return;
             if (_reader.TokenType != JsonToken.String)
                 throw new JsonSerializationException("The guide string pool must contain strings");
-            _strings.Add((string)_reader.Value!);
+            string text = (string)_reader.Value!;
+            _keys.Check(text);
+            _strings.Add(text);
         }
         throw new JsonSerializationException("Unterminated guide string pool");
     }
@@ -72,7 +75,10 @@ internal sealed class GuideJsonReader : JsonReader
     private string Expand(string value)
     {
         if (!value.StartsWith("~", StringComparison.Ordinal))
+        {
+            _keys.Check(value);
             return value;
+        }
         if (
             _strings == null
             || !int.TryParse(

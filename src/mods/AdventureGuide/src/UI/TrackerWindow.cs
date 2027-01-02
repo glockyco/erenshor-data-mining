@@ -54,17 +54,15 @@ public sealed class TrackerWindow
 
     // Animation state — owned by this window, not TrackerState
     private readonly Dictionary<string, EntryAnimation> _animations = new(
-        System.StringComparer.OrdinalIgnoreCase
+        System.StringComparer.Ordinal
     );
 
     // Entries being faded out (already removed from TrackerState)
-    private readonly Dictionary<string, float> _fadingOut = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, float> _fadingOut = new(System.StringComparer.Ordinal);
 
     // Completed quests pending auto-untrack after flash duration
     private readonly Dictionary<string, float> _completionTimers = new(
-        System.StringComparer.OrdinalIgnoreCase
+        System.StringComparer.Ordinal
     );
 
     private readonly TrackerRows _rows;
@@ -84,9 +82,7 @@ public sealed class TrackerWindow
 
     // Height of each entry when it was last drawn. The compact tracker leaves
     // out entries that would be cut off and says how many there are.
-    private readonly Dictionary<string, float> _heights = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, float> _heights = new(System.StringComparer.Ordinal);
     private int _hidden;
     private int _hiddenLabelCount;
     private string _hiddenLabel = "";

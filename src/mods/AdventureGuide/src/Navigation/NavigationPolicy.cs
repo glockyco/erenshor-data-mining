@@ -25,7 +25,7 @@ public static class NavigationPolicy
 {
     /// <summary>Zone travel ends at the destination, not the departure line.</summary>
     public static bool IsCrossZone(string destinationScene, string currentScene) =>
-        !string.Equals(destinationScene, currentScene, StringComparison.OrdinalIgnoreCase);
+        !string.Equals(destinationScene, currentScene, StringComparison.Ordinal);
 
     public static bool ShouldLoadCharacter(string scene, int boundSlot, int? currentSlot) =>
         scene != "Menu"

@@ -38,7 +38,7 @@ public static class CrossZoneWaypointPolicy
     }
 
     public static bool SceneChanged(string? previous, string current) =>
-        !string.Equals(previous, current, StringComparison.OrdinalIgnoreCase);
+        !string.Equals(previous, current, StringComparison.Ordinal);
 
     public static bool ShouldKeepOnStateChange(
         bool hasLine,

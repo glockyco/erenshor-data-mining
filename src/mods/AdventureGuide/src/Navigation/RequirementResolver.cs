@@ -133,7 +133,7 @@ public sealed class RequirementResolver
 
     // The quests on the way to the current requirement. None of them can be
     // what opens the way, because each still waits for this requirement.
-    private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _pursued = new(StringComparer.Ordinal);
 
     /// <summary>
     /// How many searches have run, and how many ways they looked at, also those to what
@@ -227,7 +227,7 @@ public sealed class RequirementResolver
         var chain = new List<RequirementLink>();
         var advisories = new List<GateAtom>();
         List<string>? preparationWarnings = null;
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var visited = new HashSet<string>(StringComparer.Ordinal);
         var routes = default(ZoneGraph.RouteLookup)!;
         bool requirement = false;
         Searches++;
@@ -886,7 +886,7 @@ public sealed class RequirementResolver
                 continue;
             }
             string? sourceScene = source.Scene;
-            if (PositionedSource.TryParse(source.SourceKey, out var position))
+            if (_data.TryPlace(source.SourceKey, out var position))
                 sourceScene = position.Scene;
             sourceScene ??= source.Zone == null ? null : _data.GetSceneName(source.Zone);
             if (sourceScene != null)
@@ -944,9 +944,9 @@ public sealed class RequirementResolver
         if (
             candidate.Spawn?.Entries == null
             && pinnedLine?.Condition is int pinnedCondition
-            && string.Equals(scene, pinnedLine.Scene, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(scene, pinnedLine.Scene, StringComparison.Ordinal)
             && _graph.ResolveDestination(pinnedLine).HasValue
-            && !string.Equals(scene, candidate.Scene, StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(scene, candidate.Scene, StringComparison.Ordinal)
         )
             Apply(candidate, Select(pinnedCondition, owner, routes));
         foreach (int condition in candidate.Conditions)
@@ -987,7 +987,7 @@ public sealed class RequirementResolver
             candidate.Advisories != null
             && candidate.Spawn is { } awaited
             && _data.IsAwaited(awaited)
-            && string.Equals(awaited.Scene, scene, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(awaited.Scene, scene, StringComparison.Ordinal)
             && (candidate.Source == null ? step.TargetKey : candidate.Source.SourceKey) is { } there
             && _isThere(there, step.TargetType == "item" ? step.TargetName : null)
         )
@@ -1005,7 +1005,7 @@ public sealed class RequirementResolver
             route == null
             && (
                 candidate.Spawn != null
-                || string.Equals(scene, candidate.Scene, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(scene, candidate.Scene, StringComparison.Ordinal)
             )
         )
             return;

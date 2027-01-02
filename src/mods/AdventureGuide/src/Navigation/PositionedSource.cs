@@ -29,6 +29,8 @@ public readonly struct PositionedSource
         Z = z;
     }
 
+    internal PositionedSource In(string scene) => new(Kind, scene, X, Y, Z);
+
     public static bool TryCreate(AdventureGuide.Data.ItemSource item, out PositionedSource source)
     {
         source = default;

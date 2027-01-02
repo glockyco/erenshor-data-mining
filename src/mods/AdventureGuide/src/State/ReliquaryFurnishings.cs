@@ -57,7 +57,7 @@ public sealed class ReliquaryFurnishings : IFurnitureSlots
     {
         if (item == null || (GameData.PlayerInv != null && item == GameData.PlayerInv.Empty))
             return null;
-        return "item:" + item.name.Trim().ToLowerInvariant();
+        return GuideData.ItemKey(item.name);
     }
 
     // RoomSlots followed by PlanarSlots and RuneSlots.

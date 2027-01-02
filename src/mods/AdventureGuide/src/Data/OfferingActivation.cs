@@ -131,7 +131,7 @@ public sealed partial class GuideData
         && Conditions[condition].Exists(group => group.Exists(atom => atom.IsAdvisory));
 
     private readonly Dictionary<string, HashSet<(int X, int Y, int Z)>> _offeringPositions = new(
-        StringComparer.OrdinalIgnoreCase
+        StringComparer.Ordinal
     );
 
     internal string ActivationCharacter(SpawnPoint spawn) => _activationCharacterKeys[spawn];
@@ -237,11 +237,7 @@ public sealed partial class GuideData
                     !Activations.TryGetValue(reference.Key, out var activation)
                     || reference.Offering < 0
                     || reference.Offering >= activation.Offerings.Count
-                    || !string.Equals(
-                        spawn.Scene,
-                        activation.Scene,
-                        StringComparison.OrdinalIgnoreCase
-                    )
+                    || !string.Equals(spawn.Scene, activation.Scene, StringComparison.Ordinal)
                 )
                     throw new InvalidDataException(
                         $"Invalid placement activation {reference.Key}/{reference.Offering}"

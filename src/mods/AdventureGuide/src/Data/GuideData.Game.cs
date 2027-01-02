@@ -33,6 +33,7 @@ public sealed partial class GuideData
             };
             _all.Add(stub);
             _byDBName[stub.DBName] = stub;
+            _dbNames[stub.DBName] = stub.DBName;
             count++;
         }
         return count;

@@ -10,7 +10,6 @@ public sealed class ZoneArrivalTests
         const string destination = "Hidden";
         Assert.True(NavigationPolicy.IsCrossZone(destination, "Stowaway"));
         Assert.False(NavigationPolicy.IsCrossZone(destination, "Hidden"));
-        Assert.False(NavigationPolicy.IsCrossZone(destination, "hidden"));
         Assert.True(NavigationPolicy.IsCrossZone(destination, "Stowaway"));
     }
 }
