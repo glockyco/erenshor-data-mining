@@ -3,6 +3,7 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+[Collection("Game state")]
 public sealed class LootNeedsTests
 {
     private static QuestEntry Hunt(bool repeatable) =>
