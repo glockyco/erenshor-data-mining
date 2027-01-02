@@ -1,5 +1,5 @@
+using AdventureGuide.Core;
 using AdventureGuide.Navigation;
-using AdventureGuide.State;
 using HarmonyLib;
 
 namespace AdventureGuide.Patches;
@@ -17,12 +17,11 @@ internal static class DeathPatch
     internal static SpawnTimerTracker? Timers;
     internal static WorldMarkerSystem? Markers;
     internal static LootScanner? Loot;
-    internal static QuestStateTracker? Tracker;
     internal static NavigationController? Nav;
 
     [HarmonyPostfix]
     private static void Postfix(Character __instance) =>
-        PatchGuard.Run(nameof(DeathPatch), __instance, OnDeath);
+        FailureGuard.Run(nameof(DeathPatch), __instance, OnDeath);
 
     private static void OnDeath(Character character)
     {
@@ -30,13 +29,14 @@ internal static class DeathPatch
             return;
 
         var npc = character.GetComponent<NPC>();
-        if (npc == null)
+        // A SimPlayer has no marker, and the game keeps no loot for its body.
+        if (npc == null || character.GetComponent<SimPlayer>() != null)
             return;
 
         Registry?.Unregister(npc);
         Timers?.OnNPCDeath(npc);
         Markers?.MarkSpawnDirty();
         Loot?.MarkDirty();
-        Nav?.OnGameStateChanged(Tracker?.CurrentZone ?? "");
+        Nav?.LookAgain();
     }
 }

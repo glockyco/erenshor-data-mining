@@ -224,6 +224,18 @@ public sealed class EntityRegistry
     public NPC? FindClosestScripted(string? stableKey, Vector3 position) =>
         FindClosest(stableKey, position, scriptedOnly: true);
 
+    /// <summary>Every living one that a script has created.</summary>
+    internal IEnumerable<NPC> AllScripted(string stableKey)
+    {
+        if (
+            TryGetPlacedKey(stableKey, out _, out var key) || !_byKey.TryGetValue(key, out var list)
+        )
+            yield break;
+        foreach (var entry in list)
+            if (IsAlive(entry) && IsSwitchedOn(entry) && !IsSpawnPointNpc(entry.Npc))
+                yield return entry.Npc;
+    }
+
     private NPC? FindClosest(string? stableKey, Vector3 position, bool scriptedOnly)
     {
         if (stableKey == null)
@@ -246,7 +258,7 @@ public sealed class EntityRegistry
                 list.RemoveAt(i);
                 continue;
             }
-            if (scriptedOnly && IsSpawnPointNpc(entry.Npc))
+            if (!IsSwitchedOn(entry) || scriptedOnly && IsSpawnPointNpc(entry.Npc))
                 continue;
 
             float dist = Vector3.Distance(position, entry.Npc.transform.position);
@@ -281,7 +293,7 @@ public sealed class EntityRegistry
         {
             if (!IsAlive(list[i]))
                 list.RemoveAt(i);
-            else
+            else if (IsSwitchedOn(list[i]))
                 alive++;
         }
 
@@ -340,7 +352,7 @@ public sealed class EntityRegistry
                 list.RemoveAt(i);
                 continue;
             }
-            if (scriptedOnly && IsSpawnPointNpc(placed.Entry.Npc))
+            if (!IsSwitchedOn(placed.Entry) || scriptedOnly && IsSpawnPointNpc(placed.Entry.Npc))
                 continue;
             if (!string.Equals(placed.Scene, key.Scene, System.StringComparison.OrdinalIgnoreCase))
                 continue;
@@ -376,7 +388,7 @@ public sealed class EntityRegistry
     {
         var clonedFrom = NpcOrigins.PrefabName(npc);
         if (clonedFrom != null)
-            return CharacterStableKey.FromObjectName(clonedFrom);
+            return CharacterStableKey.FromPrefabName(clonedFrom);
 
         if (spawnPoint != null)
         {
@@ -384,14 +396,14 @@ public sealed class EntityRegistry
             var prefabName = FindPrefabName(spawnPoint.CommonSpawns, npc.NPCName)
                 ?? FindPrefabName(spawnPoint.RareSpawns, npc.NPCName);
             if (prefabName != null)
-                return CharacterStableKey.FromObjectName(prefabName);
+                return CharacterStableKey.FromPrefabName(prefabName);
         }
 
-        // Directly placed NPC — use GameObject name
+        // A directly placed NPC keeps the name of its scene object in the key.
         var objName = npc.gameObject.name;
         if (string.IsNullOrEmpty(objName))
             return null;
-        return CharacterStableKey.FromObjectName(objName);
+        return "character:" + objName.Trim().ToLowerInvariant();
     }
 
     /// <summary>
@@ -431,4 +443,8 @@ public sealed class EntityRegistry
             && entry.Character != null
             && entry.Character.Alive;
     }
+
+    // A script can switch a character off and on again, as ShiverEvent does with Kio,
+    // so the entry stays.
+    private static bool IsSwitchedOn(in Entry entry) => entry.Npc.gameObject.activeInHierarchy;
 }

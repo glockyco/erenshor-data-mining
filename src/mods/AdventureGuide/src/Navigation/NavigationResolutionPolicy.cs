@@ -153,9 +153,6 @@ public static class NavigationResolutionPolicy
         return chain == null ? result : WithChain(result, chain, advisories!);
     }
 
-    public static bool ShouldResolveRequirements(int stateVersion, int resolutionVersion) =>
-        stateVersion != resolutionVersion;
-
     /// <summary>Keeps an existing endpoint only when re-resolution preserves its effective plan.</summary>
     public static bool CanReuseEndpoint(
         RequirementResolution? previous,
@@ -180,6 +177,7 @@ public static class NavigationResolutionPolicy
         )
         && ReferenceEquals(previous.SelectedSpawn, current.SelectedSpawn)
         && ReferenceEquals(previous.EntryLine, current.EntryLine)
+        && SameReferences(previous.Advisories, current.Advisories)
         && SameReferences(previous.AvailableSpawns, current.AvailableSpawns)
         && SameReferences(
             ItemSourcePolicy.SourcesFor(previous.Quest, previous.Step),

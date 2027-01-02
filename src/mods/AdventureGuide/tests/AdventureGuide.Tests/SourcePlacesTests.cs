@@ -6,6 +6,8 @@ using AdventureGuide.UI;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 /// <summary>Which place of an item's sources the arrow leads to.</summary>
 public sealed class SourcePlacesTests
 {

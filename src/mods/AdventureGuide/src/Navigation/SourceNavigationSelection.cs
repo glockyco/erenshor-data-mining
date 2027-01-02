@@ -8,10 +8,13 @@ internal sealed class SourceNavigationSelection
     private string? _questKey;
     private int _stepOrder;
     private SourceChoice? _choice;
+
+    /// <summary>The choice, or its recipe while the chosen ingredient is in the bag.</summary>
+    private SourceChoice? _followed;
     private SourceChoice? _inputParent;
     private List<ItemSource>? _inputSiblings;
     internal bool IsActive => _choice != null;
-    internal SourceChoice? Choice => _choice;
+    internal SourceChoice? Choice => _followed;
 
     internal bool Select(SourceChoice choice, QuestStep step, QuestEntry quest)
     {
@@ -19,7 +22,7 @@ internal sealed class SourceNavigationSelection
             return false;
         _questKey = quest.DBName;
         _stepOrder = step.Order;
-        _choice = choice;
+        _choice = _followed = choice;
         _inputParent = null;
         _inputSiblings = null;
         if (choice.Primary.Type == "ingredient")
@@ -35,7 +38,7 @@ internal sealed class SourceNavigationSelection
     internal void Clear()
     {
         _questKey = null;
-        _choice = null;
+        _choice = _followed = null;
         _inputParent = null;
         _inputSiblings = null;
     }
@@ -51,24 +54,16 @@ internal sealed class SourceNavigationSelection
         ZoneLineEntry? pinnedLine = null
     )
     {
-        if (
-            IsFor(quest, step)
-            && _inputParent != null
+        if (!IsFor(quest, step))
+            return resolver.Resolve(quest, step, scene, pinnedLine);
+        // The choice stays, because the player can lose the ingredient again.
+        _followed =
+            _inputParent != null
             && _inputSiblings != null
             && !resolver.NeedsInput(_choice!.Primary, _inputSiblings)
-        )
-        {
-            _choice = _inputParent;
-            _inputParent = null;
-            _inputSiblings = null;
-        }
-        return resolver.Resolve(
-            quest,
-            step,
-            scene,
-            pinnedLine,
-            IsFor(quest, step) ? _choice : null
-        );
+                ? _inputParent
+                : _choice;
+        return resolver.Resolve(quest, step, scene, pinnedLine, _followed);
     }
 
     private static bool FindInputParent(

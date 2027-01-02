@@ -40,6 +40,10 @@ public sealed class WorldMarkerSystem
     private readonly MarkerPool _pool;
     private readonly GuideConfig _config;
     private readonly LootScanner _lootScanner;
+    private readonly GroundPickups _pickups;
+
+    // The characters and chests that a script creates, such as the chest of a won fight.
+    private readonly HashSet<string> _brought = new(System.StringComparer.OrdinalIgnoreCase);
 
     // Cached marker state — rebuilt on dirty
     private readonly List<MarkerEntry> _markers = new();
@@ -49,9 +53,6 @@ public sealed class WorldMarkerSystem
     // instance ID. Respawn timers skip them.
     private readonly HashSet<int> _questSpawnPoints = new();
 
-    // Ground pickups present in the scene, found once per rebuild when a
-    // quest item has an itembag source. A pickup is destroyed when taken.
-    private ItemBag[]? _itemBags;
     private string _lastScene = "";
 
     // Set by every scene load, including a reload of the scene already shown
@@ -65,6 +66,9 @@ public sealed class WorldMarkerSystem
     private int _lastHour = -1;
     private int _lastStateVersion = -1;
     private int _lastLootVersion = -1;
+
+    /// <summary>How often all markers were worked out, which the tests limit.</summary>
+    internal int Rebuilds { get; private set; }
 
     public bool Enabled
     {
@@ -87,6 +91,7 @@ public sealed class WorldMarkerSystem
         SpawnPointBridge bridge,
         EntityRegistry entities,
         LootScanner lootScanner,
+        GroundPickups pickups,
         GuideConfig config
     )
     {
@@ -95,8 +100,12 @@ public sealed class WorldMarkerSystem
         _bridge = bridge;
         _entities = entities;
         _lootScanner = lootScanner;
+        _pickups = pickups;
         _config = config;
         _pool = new MarkerPool();
+        foreach (var (key, spawns) in data.CharacterSpawns)
+            if (spawns.Exists(spawn => spawn.IsBroughtByScript))
+                _brought.Add(CharacterStableKey.Normalize(key));
 
         // Rebuild markers when any marker config changes
         config.ShowAllRespawnTimers.SettingChanged += OnConfigChanged;
@@ -120,8 +129,7 @@ public sealed class WorldMarkerSystem
             return;
         // LootScanner is updated by Plugin.Update before this method,
         // ensuring fresh corpse/chest data regardless of marker visibility.
-        // Loot markers come only from rebuilds, so every rescan rebuilds,
-        // such as after a loot window returns a corpse's remaining drops.
+        // Loot markers come only from rebuilds.
 
         int hour = GameData.Time.hour;
         bool sceneChanged = _sceneLoaded || currentScene != _lastScene;
@@ -130,8 +138,10 @@ public sealed class WorldMarkerSystem
         bool stateChanged = _state.Version != _lastStateVersion;
         bool lootChanged = _lootScanner.Version != _lastLootVersion;
         bool resetReady = SpawnMarkerPolicy.ResetReady(_spawnResetFrame, Time.frameCount);
+        bool scriptChanged = _bridge.ObservePermissions() | _bridge.HasReturned();
         bool needsRebuild =
             sceneChanged
+            || scriptChanged
             || spawnPointsChanged
             || hourChanged
             || stateChanged
@@ -164,7 +174,7 @@ public sealed class WorldMarkerSystem
         UpdateLiveState();
     }
 
-    private void OnConfigChanged(object sender, System.EventArgs e) => _configDirty = true;
+    private void OnConfigChanged(object? sender, System.EventArgs e) => _configDirty = true;
 
     /// <summary>Signal that an NPC died. Triggers marker rebuild next frame.</summary>
     public void MarkSpawnDirty() => _spawnDirty = true;
@@ -180,6 +190,18 @@ public sealed class WorldMarkerSystem
     {
         _bridge.OnNpcStarted(npc);
         _spawnDirty = true;
+    }
+
+    /// <summary>
+    /// A script has created an NPC. Most are pets, which the guide never marks.
+    /// </summary>
+    public void OnScriptedNpcStarted(NPC npc)
+    {
+        if (
+            EntityRegistry.DeriveStableKey(npc) is { } key
+            && _brought.Contains(CharacterStableKey.Normalize(key))
+        )
+            _spawnDirty = true;
     }
 
     /// <summary>
@@ -244,10 +266,10 @@ public sealed class WorldMarkerSystem
 
     private void RebuildMarkers(string currentScene)
     {
+        Rebuilds++;
         _markers.Clear();
         _intentIndex.Clear();
         _questSpawnPoints.Clear();
-        _itemBags = null;
 
         foreach (var quest in _data.All)
         {
@@ -617,7 +639,7 @@ public sealed class WorldMarkerSystem
             return;
         }
 
-        var bag = FindItemBag(position);
+        var bag = _pickups.FindAt(position);
         if (bag == null)
             return;
         TryAddMarker(
@@ -633,19 +655,6 @@ public sealed class WorldMarkerSystem
                 TrackedPickup = bag,
             }
         );
-    }
-
-    /// <summary>The ground pickup at an exported position, if it is still there.</summary>
-    private ItemBag? FindItemBag(Vector3 position)
-    {
-        _itemBags ??= UnityEngine.Object.FindObjectsOfType<ItemBag>();
-        foreach (var bag in _itemBags)
-        {
-            // Exported coordinates are rounded to centimeters.
-            if (bag != null && (bag.transform.position - position).sqrMagnitude <= 0.01f)
-                return bag;
-        }
-        return null;
     }
 
     // ── Per-spawn-point marker emission ──────────────────────────
@@ -679,6 +688,7 @@ public sealed class WorldMarkerSystem
         )
             return;
 
+        bool brought = false;
         foreach (var sp in spawns)
         {
             if (
@@ -686,28 +696,19 @@ public sealed class WorldMarkerSystem
                 || !_state.Gates.IsSpawnAvailable(sp)
             )
                 continue;
+            if (sp.IsBroughtByScript)
+            {
+                // Each of them is marked once, however many places it can appear at.
+                if (!brought)
+                    EmitScriptedMarkers(stableKey, displayName, questType, questSubText);
+                brought = true;
+                continue;
+            }
 
             var staticPos = new Vector3(sp.X, sp.Y, sp.Z) + Vector3.up * StaticHeightOffset;
             var key = new IntentKey(stableKey, sp.X, sp.Y, sp.Z);
 
-            var scripted =
-                sp.Activations == null ? null : _entities.FindClosestScripted(stableKey, staticPos);
-            var info =
-                sp.Activations == null
-                    ? _bridge.GetState(sp.X, sp.Y, sp.Z, stableKey, displayName)
-                    : new SpawnPointBridge.SpawnInfo(
-                        scripted != null
-                            ? SpawnPointBridge.SpawnState.Alive
-                            : SpawnPointBridge.SpawnState.Withheld,
-                        liveNPC: scripted
-                    );
-            if (
-                !SpawnMarkerPolicy.ShowsPlacement(
-                    sp.Activations != null,
-                    info.State == SpawnPointBridge.SpawnState.Alive && info.LiveNPC != null
-                )
-            )
-                continue;
+            var info = _bridge.GetState(sp.X, sp.Y, sp.Z, stableKey, displayName);
 
             // Use live NPC position when available (NPCs drift from placed position)
             var pos = info.LiveNPC != null ? GetMarkerPosition(info.LiveNPC) : staticPos;
@@ -718,8 +719,10 @@ public sealed class WorldMarkerSystem
                 CharacterKey = stableKey,
                 LiveSpawnPoint = info.LiveSpawnPoint,
                 TrackedNPC = info.LiveNPC,
-                OfferingCharacter =
-                    sp.Activations == null ? null : info.LiveNPC?.GetComponent<Character>(),
+                LiveCharacter =
+                    info.LiveSpawnPoint == null && info.LiveMiningNode == null
+                        ? info.LiveNPC?.GetComponent<Character>()
+                        : null,
                 LiveMiningNode = info.LiveMiningNode,
                 Target = info.Target,
                 QuestType = questType,
@@ -771,6 +774,33 @@ public sealed class WorldMarkerSystem
                 // OtherAlive, Populating, Withheld: no marker
             }
         }
+    }
+
+    /// <summary>Mark what a script has created while it lives, wherever it has walked to.</summary>
+    private void EmitScriptedMarkers(
+        string stableKey,
+        string displayName,
+        MarkerType questType,
+        string? questSubText
+    )
+    {
+        foreach (var npc in _entities.AllScripted(stableKey))
+            TryAddMarker(
+                new IntentKey(npc),
+                new MarkerEntry
+                {
+                    Position = GetMarkerPosition(npc),
+                    Type = questType,
+                    DisplayName = displayName,
+                    SubText = questSubText,
+                    TargetKey = stableKey,
+                    CharacterKey = stableKey,
+                    TrackedNPC = npc,
+                    LiveCharacter = npc.GetComponent<Character>(),
+                    QuestType = questType,
+                    QuestSubText = questSubText,
+                }
+            );
     }
 
     // ── Respawn timers without a quest target ─────────────────────
@@ -851,13 +881,12 @@ public sealed class WorldMarkerSystem
     {
         // "Loot: 0/1 Dragon Scale", with a count of further matching items.
         string? firstLine = null;
-        foreach (var itemName in container.MatchingItems)
+        foreach (var (itemName, (have, need)) in container.Items)
         {
-            var (have, need) = _lootScanner.ProgressOf(itemName);
             firstLine = $"Loot: {have}/{need} {itemName}";
             break;
         }
-        int count = container.MatchingItems.Count;
+        int count = container.Items.Count;
         if (count > 1)
             firstLine += $" (+{count - 1} more)";
         return firstLine ?? container.DisplayName;
@@ -885,12 +914,18 @@ public sealed class WorldMarkerSystem
                 instance.SetActive(false);
                 continue;
             }
+            // Nobody tells when a script takes a character away or switches it off.
             if (
-                !ReferenceEquals(m.OfferingCharacter, null)
-                && (m.OfferingCharacter == null || !m.OfferingCharacter.Alive)
+                !ReferenceEquals(m.LiveCharacter, null)
+                && (
+                    m.LiveCharacter == null
+                    || !m.LiveCharacter.Alive
+                    || !m.LiveCharacter.gameObject.activeInHierarchy
+                )
             )
             {
                 instance.SetActive(false);
+                _spawnDirty = true;
                 continue;
             }
             // Track live positions before deciding whether sub-text is visible.
@@ -1235,6 +1270,12 @@ public sealed class WorldMarkerSystem
             _spawnPointId = spawnPointId;
         }
 
+        public IntentKey(NPC npc)
+            : this("npc", 0f, 0f, 0f)
+        {
+            _spawnPointId = npc.GetInstanceID();
+        }
+
         public IntentKey(string key, float x, float y, float z)
         {
             _key = key;
@@ -1284,7 +1325,8 @@ public struct MarkerEntry
     /// <summary>Live NPC for position tracking on directly-placed NPCs (no SpawnPoint).</summary>
     public NPC? TrackedNPC;
 
-    public Character? OfferingCharacter;
+    /// <summary>A character without a spawn point, such as a placed one or one that a script brings.</summary>
+    public Character? LiveCharacter;
 
     /// <summary>Live MiningNode for per-frame mined state and timer updates.</summary>
     public MiningNode? LiveMiningNode;

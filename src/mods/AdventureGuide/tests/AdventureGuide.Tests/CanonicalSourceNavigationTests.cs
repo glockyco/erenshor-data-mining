@@ -707,7 +707,7 @@ public sealed class CanonicalSourceNavigationTests
         Assert.True(usedOre.CanNavigate, usedOre.Message);
         Assert.Equal("item:ore", usedOre.Step.TargetKey);
         Assert.Equal(8, usedOre.Step.Quantity);
-        Assert.Same(recipe, selection.Choice.Primary);
+        Assert.Same(row, selection.Choice);
     }
 
     [Fact]

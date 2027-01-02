@@ -4,6 +4,8 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 public sealed class SpawnMarkerPolicyTests
 {
     [Theory]

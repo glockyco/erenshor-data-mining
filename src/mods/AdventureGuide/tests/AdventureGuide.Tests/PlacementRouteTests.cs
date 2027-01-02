@@ -4,6 +4,8 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 public sealed class PlacementRouteTests
 {
     private static ZoneLineEntry Line(string scene, string destination, int? condition = null) =>

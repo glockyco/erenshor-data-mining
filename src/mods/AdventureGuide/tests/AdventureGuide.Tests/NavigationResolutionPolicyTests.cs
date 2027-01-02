@@ -4,24 +4,10 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 public sealed class NavigationResolutionPolicyTests
 {
-    [Theory]
-    [InlineData(10, 10, false)]
-    [InlineData(11, 10, true)]
-    [InlineData(9, 10, true)]
-    public void Requirements_resolve_only_for_changed_versions(
-        int state,
-        int resolution,
-        bool expected
-    )
-    {
-        Assert.Equal(
-            expected,
-            NavigationResolutionPolicy.ShouldResolveRequirements(state, resolution)
-        );
-    }
-
     [Fact]
     public void Copied_quest_and_narrowed_step_retain_pin_identity()
     {

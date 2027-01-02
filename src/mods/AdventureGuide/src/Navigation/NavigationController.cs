@@ -21,27 +21,50 @@ public sealed class NavigationController
     private readonly SpawnTimerTracker _timers;
     private readonly MiningNodeTracker _miningTracker;
     private readonly LootScanner _lootScanner;
+    private readonly GroundPickups _pickups;
     private readonly ZoneGraph _zoneGraph;
     private readonly RequirementResolver _requirements;
     private readonly StepPlanner _planner;
     private readonly Func<string, int> _scriptedLiveId;
 
-    /// <summary>Whether offerings bring characters or chests into this zone. Few zones have any.</summary>
-    private bool _hasOfferings;
+    /// <summary>
+    /// Whether offerings, won fights or spoken words bring characters or chests into this
+    /// zone. Few zones have any.
+    /// </summary>
+    private bool _hasScripted;
+
+    /// <summary>
+    /// Whether the character lives in this zone, or the item that the step needs from it
+    /// lies here in a body or a chest. Nobody has to win a fight for it then.
+    /// </summary>
+    private bool IsThere(string character, string? item) =>
+        _entities.FindClosest(character, GetPlayerPosition() ?? Vector3.zero) != null
+        || item != null && _lootScanner.Holds(item);
 
     private bool IsOfferingCharacterLive(string key) =>
         _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero) != null;
 
-    private int _lastResolvedStateVersion = int.MinValue;
+    /// <summary>The state and the zone that the target was last resolved for.</summary>
+    private (int Version, string? Scene) _renewedFor;
     private string? _lastResolvedScene;
     private readonly HashSet<string> _reportedResolutionErrors = new(
         StringComparer.OrdinalIgnoreCase
     );
-    private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? _navigationOverride;
+
+    // What the player has chosen for a step: a character that it needs, a source or a
+    // zone line. A choice rests while another step is current, such as when its items
+    // are on the cursor for a moment, and only the player's next choice ends it.
+    private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? _chosenCharacter;
+    private (ZoneLineEntry Line, string? QuestKey, int StepOrder)? _chosenLine;
+
+    /// <summary>The zone that the chosen line was to lead to. The line ends when the target leaves it.</summary>
+    private string? _chosenLineGoal;
     private readonly SourceNavigationSelection _sourceSelection = new();
 
     public RequirementResolution? Requirements { get; private set; }
-    public string? RequirementCharacterKey => _navigationOverride?.Step.TargetKey;
+    private (QuestStep Step, IReadOnlyList<RequirementLink> Advisories)? NavigationOverride =>
+        _chosenCharacter?.Step.Order == _originStepOrder ? _chosenCharacter : null;
+    public string? RequirementCharacterKey => NavigationOverride?.Step.TargetKey;
     public string? NextActionLabel =>
         SelectedSourceSummary ?? (Target == null ? null : _resolvedStep?.Description);
     public ZoneLineEntry? ChosenEntryLine => _chosenEntryLine ?? Requirements?.EntryLine;
@@ -206,6 +229,13 @@ public sealed class NavigationController
     private bool _pinnedStep;
     private QuestStep? _resolvedStep;
     private bool _navigatingTreasure;
+
+    /// <summary>
+    /// Whether the hunt leads because the step has no other source. Then it ends with the
+    /// step, unless the player began the hunt last. A hunt that leads by itself or by a
+    /// click has no requirements.
+    /// </summary>
+    private bool HuntServesStep => _navigatingTreasure && Requirements != null;
     private readonly TreasureHuntNavigation _treasureHunt = new();
 
     // ── Per-character config persistence ──────────────────────────
@@ -217,6 +247,10 @@ public sealed class NavigationController
     /// <summary>Throttle for multi-source closest-spawn resolution.</summary>
     private float _sourceRescanTimer;
     private const float SourceRescanInterval = 0.25f;
+
+    /// <summary>Where the player stood when the nearest spawn point was last chosen, which searches paths.</summary>
+    private Vector3? _spawnPickedAt;
+    private const float SpawnPickDistance = 10f;
 
     // Scratch path for reachability checks — avoids allocation per candidate
     private readonly NavMeshPath _scratchPath = new();
@@ -239,13 +273,16 @@ public sealed class NavigationController
     /// <summary>What to do when the way on is no zone line, such as using an item.</summary>
     public string? RouteInstruction { get; private set; }
 
+    internal RequirementResolver Resolver => _requirements;
+
     public NavigationController(
         GuideData data,
         EntityRegistry entities,
         QuestStateTracker state,
         SpawnTimerTracker timers,
         MiningNodeTracker miningTracker,
-        LootScanner lootScanner
+        LootScanner lootScanner,
+        GroundPickups pickups
     )
     {
         _data = data;
@@ -255,7 +292,8 @@ public sealed class NavigationController
         _timers = timers;
         _miningTracker = miningTracker;
         _lootScanner = lootScanner;
-        _zoneGraph = new ZoneGraph(data, state.Gates);
+        _pickups = pickups;
+        _zoneGraph = new ZoneGraph(data, state.Gates, () => state.Version);
         _routeCost = scene => _zoneGraph.RouteCost(_state.CurrentZone, scene);
         state.RouteCost = _routeCost;
         _places = new SourcePlaces(data, state.Gates, _countItem);
@@ -265,14 +303,20 @@ public sealed class NavigationController
             _zoneGraph,
             CurrentRequirementStep,
             IsOfferingCharacterLive,
-            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, _state, _data)
+            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, _state, _data),
+            IsThere
         );
         _planner = new StepPlanner(data, state, _requirements, _zoneGraph, NearestPlace, () =>
             GetPlayerPosition() ?? Vector3.zero
         );
         _scriptedLiveId = key =>
         {
-            var npc = _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero);
+            if (data.AwaitedItems.Contains(key))
+                return lootScanner.Holds(key) ? 1 : 0;
+            var at = GetPlayerPosition() ?? Vector3.zero;
+            var npc = data.AwaitedCharacters.Contains(key)
+                ? _entities.FindClosest(key, at)
+                : _entities.FindClosestScripted(key, at);
             return npc != null ? npc.GetInstanceID() : 0;
         };
     }
@@ -294,12 +338,25 @@ public sealed class NavigationController
     /// </summary>
     public bool NavigateTo(QuestStep step, QuestEntry quest, string currentScene)
     {
-        _navigationOverride = null;
-        _sourceSelection.Clear();
-        _pinnedZoneLine = null;
+        ForgetChoices();
         _treasureHunt.Drop();
         SelectStep(quest, step);
-        return ResolveAndNavigate(step, quest, currentScene);
+        return ResolveAndLead(step, quest, currentScene);
+    }
+
+    /// <summary>How often the player has chosen where to go. The tracker then looks again.</summary>
+    public int Choices { get; private set; }
+
+    /// <summary>
+    /// For a click, which comes while the windows are drawn. The tracker may be
+    /// drawn after it in the same frame and shows the distance.
+    /// </summary>
+    private bool ResolveAndLead(QuestStep step, QuestEntry quest, string currentScene)
+    {
+        Choices++;
+        bool navigated = ResolveAndNavigate(step, quest, currentScene);
+        Lead(currentScene);
+        return navigated;
     }
 
     private void SelectStep(QuestEntry quest, QuestStep step)
@@ -307,7 +364,7 @@ public sealed class NavigationController
         _originQuestKey = quest.DBName;
         _originStepOrder = step.Order;
         _pinnedStep = StepProgress.GetCurrentStep(quest, _state, _data)?.Order != step.Order;
-        SavePerCharacter();
+        HasUnsavedChoice = true;
     }
 
     /// <summary>Choose an acquisition while allowing its actual placements to be resolved.</summary>
@@ -320,11 +377,11 @@ public sealed class NavigationController
     {
         if (!_sourceSelection.Select(choice, step, quest))
             return false;
-        _navigationOverride = null;
-        _pinnedZoneLine = null;
+        _chosenCharacter = null;
+        _chosenLine = null;
         _treasureHunt.Drop();
         SelectStep(quest, step);
-        return ResolveAndNavigate(step, quest, currentScene);
+        return ResolveAndLead(step, quest, currentScene);
     }
 
     public bool NavigateToRequirementCharacter(
@@ -346,8 +403,8 @@ public sealed class NavigationController
             TargetKey = characterKey,
             TargetName = displayName,
         };
-        _navigationOverride = (step, advisoryContext);
-        return ResolveAndNavigate(step, quest, currentScene);
+        _chosenCharacter = (step, advisoryContext);
+        return ResolveAndLead(step, quest, currentScene);
     }
 
     private QuestStep? CurrentRequirementStep(QuestEntry quest, string? variant) =>
@@ -367,14 +424,15 @@ public sealed class NavigationController
     {
         if (!_state.TreasureHunt.State.Active)
             return false;
-        _navigationOverride = null;
-        _sourceSelection.Clear();
+        ForgetChoices();
         _treasureHunt.Drop();
         _originQuestKey = questKey;
         _originStepOrder = stepOrder;
         _pinnedStep = false;
-        SavePerCharacter();
+        HasUnsavedChoice = true;
         EngageTreasureHunt(questKey, stepOrder);
+        Choices++;
+        Lead(_state.CurrentZone);
         return true;
     }
 
@@ -390,13 +448,7 @@ public sealed class NavigationController
                     RetargetTreasureHunt();
                     return;
                 }
-                // A step whose only sources are treasure chests leads to the hunt itself.
-                if (_originQuestKey != null && ResolveOrigin(scene) && _navigatingTreasure)
-                    return;
-                _treasureHunt.Pause(_originQuestKey, _originStepOrder);
-                _originQuestKey = null;
-                _originStepOrder = 0;
-                EngageTreasureHunt("", 0);
+                LeadToHunt(scene);
                 return;
             case TreasureHuntChange.Updated:
                 if (_navigatingTreasure)
@@ -408,18 +460,35 @@ public sealed class NavigationController
         }
     }
 
+    /// <summary>Lead to the hunt that the player began last, for the followed step or beside it.</summary>
+    private void LeadToHunt(string scene)
+    {
+        // A step whose only sources are treasure chests leads to the hunt itself.
+        bool serves = _originQuestKey != null && ResolveOrigin(scene) && _navigatingTreasure;
+        if (!serves)
+        {
+            _treasureHunt.Pause(_originQuestKey, _originStepOrder);
+            _originQuestKey = null;
+            _originStepOrder = 0;
+            EngageTreasureHunt("", 0);
+        }
+        _treasureHunt.Begin();
+    }
+
     private void EndTreasureHunt(string scene)
     {
         switch (_treasureHunt.OnEnded(_navigatingTreasure, _originQuestKey != null))
         {
             case TreasureHuntEndAction.RestorePaused:
                 _treasureHunt.TryTakePaused(out var questKey, out int stepOrder);
-                if (!TryNavigateToSaved(questKey, stepOrder, scene))
-                    Clear();
-                return;
+                _originQuestKey = questKey;
+                _originStepOrder = stepOrder;
+                HasUnsavedChoice = true;
+                goto case TreasureHuntEndAction.ResolveSelection;
             case TreasureHuntEndAction.ResolveSelection:
-                if (!ResolveOrigin(scene))
-                    ResetTargetState();
+                // First, because resolving can end with an explanation instead of a target.
+                ResetTargetState();
+                ResolveOrigin(scene);
                 return;
             case TreasureHuntEndAction.Clear:
                 Clear();
@@ -467,7 +536,7 @@ public sealed class NavigationController
             return false;
         }
         SetOriginStepOrder(order);
-        if (_navigationOverride is { } navigationOverride)
+        if (NavigationOverride is { } navigationOverride)
             return ResolveAndNavigate(
                 navigationOverride.Step,
                 quest,
@@ -487,9 +556,7 @@ public sealed class NavigationController
         if (_originStepOrder == order)
             return;
         _originStepOrder = order;
-        _navigationOverride = null;
-        _sourceSelection.Clear();
-        SavePerCharacter();
+        HasUnsavedChoice = true;
     }
 
     private void SetTreasureTarget(string questKey, int stepOrder)
@@ -545,10 +612,29 @@ public sealed class NavigationController
         bool preserveCrossZoneCache = false
     )
     {
-        var pinnedLine = _pinnedZoneLine;
-        if (pinnedLine != null && !CanUseZoneLine(pinnedLine))
-            pinnedLine = _pinnedZoneLine = null;
-        _lastResolvedStateVersion = _state.Version;
+        bool navigated = ResolveOnce(step, quest, currentScene, preserveCrossZoneCache);
+        if (
+            _chosenLineGoal == null
+            || Target == null
+            || Target.Scene == _chosenLineGoal
+            || ChosenLineHere(currentScene) == null
+        )
+            return navigated;
+        // It would lead away from the new target, and back here again and again.
+        _chosenLine = null;
+        _chosenLineGoal = null;
+        return ResolveOnce(step, quest, currentScene, preserveCrossZoneCache: false);
+    }
+
+    private bool ResolveOnce(
+        QuestStep step,
+        QuestEntry quest,
+        string currentScene,
+        bool preserveCrossZoneCache
+    )
+    {
+        var pinnedLine = ChosenLineHere(currentScene);
+        _renewedFor = (_state.Version, currentScene);
         bool sameResolutionScene = string.Equals(
             _lastResolvedScene,
             currentScene,
@@ -566,7 +652,7 @@ public sealed class NavigationController
                 out var activeStep,
                 out var activeQuest
             );
-            if (_navigationOverride is { } navigationOverride)
+            if (NavigationOverride is { } navigationOverride)
                 result = NavigationResolutionPolicy.PreserveAdvisories(
                     result,
                     navigationOverride.Advisories
@@ -582,6 +668,7 @@ public sealed class NavigationController
                 );
             if (
                 preserveCrossZoneCache
+                && !_navigatingTreasure
                 && NavigationResolutionPolicy.CanReuseEndpoint(
                     Requirements,
                     result,
@@ -592,7 +679,12 @@ public sealed class NavigationController
             {
                 Requirements = result;
                 _resolvedStep = result.Step;
-                return true;
+                // Which places compete also rests on level, standings and routes.
+                if (
+                    _places.Count == 0
+                    || ResolveItemTarget(result.Step, result.Quest, currentScene)
+                )
+                    return true;
             }
             ResetTargetState(preserveCrossZoneCache);
             Requirements = result;
@@ -748,32 +840,52 @@ public sealed class NavigationController
         if (!CanUseZoneLine(zoneLine))
             return;
         _pinnedZoneLine = zoneLine;
+        _chosenLine = (zoneLine, _originQuestKey, _originStepOrder);
+        _chosenLineGoal = null;
+        Choices++;
         InvalidateCrossZoneCache();
         if (_originQuestKey != null)
             ResolveOrigin(_state.CurrentZone, preserveCrossZoneCache: true);
+        _chosenLineGoal = Target?.Scene;
+        Lead(_state.CurrentZone);
+    }
+
+    private ZoneLineEntry? ChosenLineHere(string scene) =>
+        _chosenLine is var (line, questKey, stepOrder)
+        && questKey == _originQuestKey
+        && stepOrder == _originStepOrder
+        && string.Equals(line.Scene, scene, StringComparison.OrdinalIgnoreCase)
+        && CanUseZoneLine(line)
+            ? line
+            : null;
+
+    private void ForgetChoices()
+    {
+        _chosenCharacter = null;
+        _chosenLine = null;
+        _sourceSelection.Clear();
     }
 
     /// <summary>End the navigation session entirely.</summary>
     public void Clear()
     {
         _treasureHunt.Drop();
-        _sourceSelection.Clear();
+        ForgetChoices();
         ResetTargetState();
-        _navigationOverride = null;
         _originQuestKey = null;
         _originStepOrder = 0;
         _pinnedStep = false;
-        SavePerCharacter();
+        HasUnsavedChoice = true;
     }
 
     /// <summary>Hide navigation without erasing the outgoing character's save.</summary>
     public void SuspendForMenu()
     {
         SavePerCharacter();
+        _planner.Forget();
         _treasureHunt.Drop();
-        _sourceSelection.Clear();
+        ForgetChoices();
         ResetTargetState();
-        _navigationOverride = null;
         _originQuestKey = null;
         _originStepOrder = 0;
         _pinnedStep = false;
@@ -807,7 +919,7 @@ public sealed class NavigationController
         // Switching characters: save outgoing state before rebinding
         SavePerCharacter();
         _treasureHunt.Drop();
-        _sourceSelection.Clear();
+        ForgetChoices();
         ResetTargetState();
         _originQuestKey = null;
         _originStepOrder = 0;
@@ -850,12 +962,17 @@ public sealed class NavigationController
         return false;
     }
 
+    /// <summary>Whether the player's choice differs from the one that was last saved.</summary>
+    public bool HasUnsavedChoice { get; private set; }
+
     /// <summary>
     /// Write the selected step to the per-character config, or the step a
-    /// treasure hunt paused. Called on mod destroy and before character switch.
+    /// treasure hunt paused. That writes a file, so it waits for a frame without a
+    /// search, but never longer than the character stays.
     /// </summary>
     public void SavePerCharacter()
     {
+        HasUnsavedChoice = false;
         if (_navQuestEntry == null)
             return;
         var (questKey, stepOrder) = _treasureHunt.Saved(_originQuestKey, _originStepOrder);
@@ -881,6 +998,7 @@ public sealed class NavigationController
         _pinnedZoneLine = null;
         _places.Clear();
         _place = null;
+        _spawnPickedAt = null;
         _sourceRescanTimer = 0f;
         Distance = 0f;
         Direction = Vector3.zero;
@@ -902,61 +1020,67 @@ public sealed class NavigationController
         RouteInstruction = null;
     }
 
-    private bool ObserveScene(string currentScene)
+    /// <summary>
+    /// Resolve the target again after a change of the state or the zone. Moves on to
+    /// the quest's current step once the selected one is done.
+    /// </summary>
+    private void Renew(string currentScene)
     {
-        if (!CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
-            return false;
-        _navigationScene = currentScene;
-        _hasOfferings = _data.Activations.Values.Any(activation =>
-            string.Equals(activation.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
-        );
-        _planner.RebuildRoutes();
-        InvalidateCrossZoneCache();
-        if (!_navigatingTreasure)
+        if (CrossZoneWaypointPolicy.SceneChanged(_navigationScene, currentScene))
+        {
+            _navigationScene = currentScene;
+            _hasScripted = HasScripted(currentScene);
+            InvalidateCrossZoneCache();
+        }
+        // A script brings or takes a character without a change of the state.
+        bool scripted = _hasScripted && _planner.ObserveScripted(_scriptedLiveId);
+        if (!scripted && _renewedFor == (_state.Version, currentScene))
+            return;
+        _renewedFor = (_state.Version, currentScene);
+        if (_navigatingTreasure && !HuntServesStep)
+            RevalidateCrossZoneCache(currentScene);
+        else if (_navigatingTreasure && _treasureHunt.IsLastChoice)
+            LeadToHunt(currentScene);
+        else
             ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-        return true;
     }
+
+    // Apart from Renew, which would otherwise create the lambda's object in every frame.
+    private bool HasScripted(string scene) =>
+        _data.Activations.Values.Any(activation =>
+            string.Equals(activation.Scene, scene, StringComparison.OrdinalIgnoreCase)
+        )
+        || _data.AwaitedCharacters.Any(key =>
+            _data
+                .CharacterSpawns[key]
+                .Exists(spawn =>
+                    string.Equals(spawn.Scene, scene, StringComparison.OrdinalIgnoreCase)
+                )
+        );
 
     /// <summary>Whether navigation retains an explicit source choice.</summary>
     public bool IsManualSourceOverride => _sourceSelection.IsActive;
 
     /// <summary>
-    /// Called when game state changes (quest assigned, inventory changed, NPC
-    /// killed). Moves on to the quest's current step once the selected one is
-    /// done, and resolves the target again.
-    /// </summary>
-    public void OnGameStateChanged(string currentScene)
-    {
-        if (ObserveScene(currentScene))
-            return;
-        RefreshForState(currentScene);
-    }
-
-    /// <summary>
     /// Called when a quest was handed in. Its navigation ends, also for a
     /// repeatable quest, whose next round starts when the player selects it.
     /// </summary>
-    public void OnQuestFinished(string dbName, string currentScene)
+    public void OnQuestFinished(string dbName)
     {
         if (
-            !_navigatingTreasure
-            && string.Equals(dbName, _originQuestKey, StringComparison.OrdinalIgnoreCase)
+            !string.Equals(dbName, _originQuestKey, StringComparison.OrdinalIgnoreCase)
+            && !_treasureHunt.HasPausedFor(dbName)
         )
-            Clear();
-        OnGameStateChanged(currentScene);
+            return;
+        bool huntLeads = _navigatingTreasure && _treasureHunt.IsLastChoice;
+        Clear();
+        // The hunt goes on, but nothing is left to return to after it.
+        if (huntLeads)
+            LeadToHunt(_state.CurrentZone);
     }
 
-    private void RefreshForState(string currentScene)
-    {
-        _planner.RebuildRoutes();
-        if (_navigatingTreasure)
-            RevalidateCrossZoneCache(currentScene);
-        else
-            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-    }
-
-    /// <summary>Refresh sources, target requirements, and route gates when room contents change.</summary>
-    public void OnFurnishingsChanged(string currentScene) => RefreshForState(currentScene);
+    /// <summary>Look for the nearest place in the next frame, because a creature has died.</summary>
+    public void LookAgain() => _sourceRescanTimer = SourceRescanInterval;
 
     /// <summary>
     /// Call each frame. Updates distance/direction to the active target.
@@ -965,12 +1089,13 @@ public sealed class NavigationController
     /// </summary>
     public void Update(string currentScene)
     {
-        ObserveScene(currentScene);
-        // Not every change of the state refreshes navigation itself.
-        if (!_planner.HasCurrentRoutes)
-            _planner.RebuildRoutes();
-        if (_hasOfferings && _planner.ObserveScripted(_scriptedLiveId) && _originQuestKey != null)
-            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
+        Renew(currentScene);
+        Lead(currentScene);
+    }
+
+    /// <summary>Point the arrow from where the player stands now.</summary>
+    private void Lead(string currentScene)
+    {
         if (Target == null)
             return;
 
@@ -1012,34 +1137,33 @@ public sealed class NavigationController
         // Priority: corpse/chest with quest loot > alive NPC > shortest respawn
         if (Target.TargetKind == NavigationTarget.Kind.Character || _place != null)
         {
-            var neededItems = BuildNeededItems(Target.QuestKey);
-            var corpse =
-                neededItems.Count > 0
-                    ? _lootScanner.FindClosestWithAnyItem(neededItems, playerPos.Value)
-                    : null;
-
-            if (corpse.HasValue)
+            // The nearest of all places also names what to do next while a body leads.
+            if (_place != null)
             {
-                Target.Position = corpse.Value.Position;
-            }
-            else if (_place != null)
-            {
-                // Multi-source: periodically re-resolve closest among all
-                // active sources, then track the winner's NPC each frame.
                 _sourceRescanTimer += UnityEngine.Time.deltaTime;
                 if (_sourceRescanTimer >= SourceRescanInterval)
                 {
                     _sourceRescanTimer = 0f;
-                    UpdateNearestPlace(currentScene);
-                    if (Target == null)
-                        return;
+                    LeadToPlace(currentScene);
                     if (Target.IsCrossZone(currentScene))
                     {
                         UpdateCrossZoneRouting(currentScene, playerPos.Value);
                         return;
                     }
                 }
-                // Per-frame: track the current winner's live position
+            }
+            var neededItems = BuildNeededItems(Target.QuestKey);
+            var corpse =
+                neededItems.Count > 0
+                    ? _lootScanner.FindClosestWithAnyItem(neededItems, playerPos.Value)
+                    : null;
+
+            if (corpse != null)
+            {
+                Target.Position = corpse.Position;
+            }
+            else if (_place != null)
+            {
                 TrackPlace(playerPos.Value);
             }
             else
@@ -1055,6 +1179,8 @@ public sealed class NavigationController
                     var bestRespawn = FindShortestRespawnPosition(Target.SourceId);
                     if (bestRespawn.HasValue)
                         Target.Position = bestRespawn.Value;
+                    else if (HasWalkedSincePick(playerPos.Value))
+                        LeadToNearestSpawn(currentScene);
                 }
             }
         }
@@ -1156,20 +1282,6 @@ public sealed class NavigationController
         return result;
     }
 
-    /// <summary>Re-pick the nearest place without rebuilding unchanged requirement guidance.</summary>
-    private void UpdateNearestPlace(string currentScene)
-    {
-        if (
-            NavigationResolutionPolicy.ShouldResolveRequirements(
-                _state.Version,
-                _lastResolvedStateVersion
-            )
-        )
-            ResolveOrigin(currentScene, preserveCrossZoneCache: true);
-        if (_places.Count > 0)
-            LeadToPlace(currentScene);
-    }
-
     /// <summary>Per-frame: follow the living character the arrow leads to.</summary>
     private void TrackPlace(Vector3 playerPos)
     {
@@ -1195,6 +1307,21 @@ public sealed class NavigationController
     }
 
     // ── Target resolution ──────────────────────────────────────────
+
+    /// <summary>Another place can be the nearest one now, and nobody alive shows the way.</summary>
+    private bool HasWalkedSincePick(Vector3 playerPos) =>
+        _spawnPickedAt is not { } pickedAt
+        || (pickedAt - playerPos).sqrMagnitude > SpawnPickDistance * SpawnPickDistance;
+
+    private void LeadToNearestSpawn(string currentScene)
+    {
+        if (
+            _data.CharacterSpawns.TryGetValue(Target!.SourceId!, out var spawns)
+            && PickBestSpawn(spawns, currentScene) is { } spawn
+            && string.Equals(spawn.Scene, currentScene, StringComparison.OrdinalIgnoreCase)
+        )
+            Target.Position = new Vector3(spawn.X, spawn.Y, spawn.Z);
+    }
 
     private bool ResolveCharacterTarget(QuestStep step, QuestEntry quest, string currentScene)
     {
@@ -1361,6 +1488,11 @@ public sealed class NavigationController
                 wait = MiningNodeTracker.GetRemainingSeconds(node) ?? float.MaxValue;
                 position = node.transform.position;
             }
+            else if (place.Source.Type == "pickup" && !_pickups.IsThere(position))
+            {
+                absent = true;
+                wait = float.MaxValue;
+            }
             float distance = (position - playerPos).sqrMagnitude;
             if (
                 best != null
@@ -1425,7 +1557,11 @@ public sealed class NavigationController
         Target = MakeTarget(
             kind,
             bestPosition,
-            WithCharacterUnlockText(best.Source.Name ?? best.Id, best.CharacterKey),
+            WithCharacterUnlockText(
+                best.Source.Name ?? best.Id,
+                best.CharacterKey,
+                step.TargetName
+            ),
             best.Scene,
             quest.DBName,
             step.Order,
@@ -1501,7 +1637,7 @@ public sealed class NavigationController
 
     private void RevalidateCrossZoneCache(string currentScene)
     {
-        if (_cachedZoneLine == null || ZoneLineWaypoint == null)
+        if (_cachedZoneLine is not { } line || ZoneLineWaypoint is not { } waypoint)
         {
             InvalidateCrossZoneCache();
             return;
@@ -1525,8 +1661,8 @@ public sealed class NavigationController
         );
         if (
             !CrossZoneWaypointPolicy.ShouldKeepOnStateChange(
-                _cachedZoneLine != null,
-                ZoneLineWaypoint != null,
+                hasLine: true,
+                hasWaypoint: true,
                 targetUnchanged,
                 nextHopUnchanged,
                 ReferenceEquals(_cachedEntryLine, approach.EntryLine),
@@ -1537,9 +1673,18 @@ public sealed class NavigationController
                     ),
                 _cachedRouteLocked == approach.IsLocked
             )
+            // One of several requirements can be met while the way stays locked.
+            || waypoint.DisplayName != TextOf(line, _cachedRouteLocked)
         )
             InvalidateCrossZoneCache();
     }
+
+    private string TextOf(ZoneLineEntry line, bool isLocked) =>
+        ZoneLineText.Format(
+            GetZoneLineDestinationDisplay(line)!,
+            isLocked,
+            isLocked ? GetZoneLineLockReason(line) : null
+        );
 
     private void UpdateCrossZoneRouting(string currentScene, Vector3 playerPos)
     {
@@ -1610,15 +1755,10 @@ public sealed class NavigationController
                 _cachedRouteLocked = routeIsLocked;
                 if (bestLine != null)
                 {
-                    string displayText = ZoneLineText.Format(
-                        GetZoneLineDestinationDisplay(bestLine)!,
-                        routeIsLocked,
-                        routeIsLocked ? GetZoneLineLockReason(bestLine) : null
-                    );
                     ZoneLineWaypoint = MakeTarget(
                         NavigationTarget.Kind.ZoneLine,
                         new Vector3(bestLine.X, bestLine.Y, bestLine.Z),
-                        displayText,
+                        TextOf(bestLine, routeIsLocked),
                         currentScene,
                         Target!.QuestKey,
                         Target.StepOrder
@@ -1652,6 +1792,7 @@ public sealed class NavigationController
     private Data.SpawnPoint? PickBestSpawn(List<Data.SpawnPoint> spawns, string currentScene)
     {
         var playerPos = GetPlayerPosition();
+        _spawnPickedAt = playerPos;
         Data.SpawnPoint? bestComplete = null;
         float bestCompDist = float.MaxValue;
         Data.SpawnPoint? bestPartial = null;
@@ -1934,11 +2075,22 @@ public sealed class NavigationController
     }
 
     /// <summary>Append gate requirements and advisory guidance to the target name.</summary>
-    private string WithCharacterUnlockText(string displayName, string? targetKey)
+    private string WithCharacterUnlockText(
+        string displayName,
+        string? targetKey,
+        string? item = null
+    )
     {
         if (targetKey == null)
             return displayName;
         var atoms = _state.Gates.ExplainCharacter(targetKey);
+        // Nobody has to win the fight again that has brought the character.
+        if (atoms.Any(atom => atom.IsAdvisory) && IsThere(targetKey, item))
+        {
+            atoms = atoms.Where(atom => !atom.IsAdvisory).ToList();
+            if (atoms.Count == 0)
+                return displayName;
+        }
         if (atoms.Count == 0)
             return _state.Gates.IsCharacterAvailable(targetKey)
                 ? displayName

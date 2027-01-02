@@ -16,9 +16,7 @@ public sealed class QuestProgressTests
 
     private QuestStateTracker State()
     {
-        var state = new QuestStateTracker(Guide, _game);
-        state.SyncFromGameData();
-        return state;
+        return new QuestStateTracker(Guide, _game);
     }
 
     private static int Current(QuestEntry quest, QuestStateTracker state) =>
@@ -154,14 +152,14 @@ public sealed class QuestProgressTests
         Assert.Equal("collect", quest.Steps![Current(quest, state)].Action);
 
         _game.Equipped[ring] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Equal("turn_in", quest.Steps[Current(quest, state)].Action);
         Assert.True(state.IsWorn(ring));
 
         // The game doesn't look into the aura, charm and cosmetic slots.
         _game.Equipped.Clear();
         _game.OtherWorn.Add(ring);
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Equal("collect", quest.Steps[Current(quest, state)].Action);
         Assert.True(state.IsWorn(ring));
     }
@@ -181,17 +179,16 @@ public sealed class QuestProgressTests
         var quest = Quest("quest:kio's papers");
         _game.Active.Add(quest.DBName);
         var state = State();
-        int raised = 0;
-        state.QuestListsChanged += () => raised++;
+        int version = state.Version;
         state.Update();
-        Assert.Equal(0, raised);
+        Assert.Equal(version, state.Version);
 
         _game.Completed.Add(quest.DBName);
         state.Update();
-        Assert.Equal(1, raised);
+        Assert.Equal(version + 1, state.Version);
         Assert.True(state.IsCompleted(quest));
         state.Update();
-        Assert.Equal(1, raised);
+        Assert.Equal(version + 1, state.Version);
     }
 
     private static readonly string Chain = "quest:mathersdemise2";
@@ -210,7 +207,7 @@ public sealed class QuestProgressTests
         Assert.True(pinned);
 
         _game.Inventory[picked.TargetKey!] = picked.Quantity!.Value;
-        state.OnInventoryChanged();
+        state.Update();
         // Finished before the first passage, which is still missing.
         Assert.Equal(quest.Steps[0].Order, Select(quest, picked.Order, ref pinned, state));
         Assert.False(pinned);
@@ -224,12 +221,12 @@ public sealed class QuestProgressTests
         bool pinned = false;
         foreach (var item in quest.RequiredItems!)
             _game.Inventory[item.ItemStableKey] = item.Quantity;
-        state.OnInventoryChanged();
+        state.Update();
         int order = Select(quest, quest.Steps![0].Order, ref pinned, state);
         Assert.Equal("turn_in", quest.Steps.Single(step => step.Order == order).Action);
 
         _game.Inventory.Remove(quest.Steps[1].TargetKey!);
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Equal(quest.Steps[1].Order, Select(quest, order, ref pinned, state));
     }
 
@@ -284,8 +281,10 @@ public sealed class QuestProgressTests
 
         Assert.Same(talk, StepProgress.GetCurrentStep(quest, state, data));
         _game.PlayerClass = "Druid";
+        state.Update();
         Assert.Same(talk, StepProgress.GetCurrentStep(quest, state, data));
         _game.PlayerClass = "Paladin";
+        state.Update();
         Assert.Same(collect, StepProgress.GetCurrentStep(quest, state, data));
     }
 
@@ -301,7 +300,7 @@ public sealed class QuestProgressTests
         Assert.Equal("item:b", StepProgress.GetCurrentStep(quest, state, data, "Bad")!.TargetKey);
         // Items for the wrong set don't finish the wanted one.
         _game.Inventory["item:a"] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Equal("item:b", StepProgress.GetCurrentStep(quest, state, data, "Bad")!.TargetKey);
         Assert.Equal("turn_in", StepProgress.GetCurrentStep(quest, state, data)!.Action);
     }

@@ -44,14 +44,13 @@ internal sealed class StepPlanner
         (RequirementResolution Requirements, int Revision)
     > _plans = new();
     private string? _scene;
-    private bool _hasResolved;
+    private int _busyIn = -1;
     private int _revision;
     private int _stateVersion;
 
-    // The state that the routes were last built for. The player can pick up a
-    // key after navigation updated, and the tracker draws before its next update.
-    private int _routesVersion;
-    private bool _plannedOnOldRoutes;
+    private readonly string[] _observed;
+
+    // Which scripted characters, chests and items that they leave are in the zone.
     private readonly int[] _liveIds;
 
     /// <summary>Whether the last round still used a plan from before the last change.</summary>
@@ -74,9 +73,21 @@ internal sealed class StepPlanner
         _nearest = nearest;
         _player = player;
         _places = new SourcePlaces(data, state.Gates, state.CountItemDelegate);
-        _stateVersion = _routesVersion = state.Version;
-        _liveIds = new int[data.ActivationCharacters.Count];
+        _stateVersion = state.Version;
+        _observed = data
+            .ActivationCharacters.Concat(data.AwaitedCharacters)
+            .Concat(data.AwaitedItems)
+            .ToArray();
+        _liveIds = new int[_observed.Length];
     }
+
+    /// <summary>
+    /// Whether this frame has already done something that takes milliseconds, such as a
+    /// search for the arrow, a page or a row. What can wait takes another one.
+    /// </summary>
+    public bool IsBusy => _busyIn == Time.frameCount;
+
+    public void Occupy() => _busyIn = Time.frameCount;
 
     /// <summary>Changes when a plan can come out differently than before.</summary>
     public int Revision
@@ -92,36 +103,20 @@ internal sealed class StepPlanner
         }
     }
 
-    /// <summary>Whether the routes know the player's current state.</summary>
-    public bool HasCurrentRoutes => _routesVersion == _state.Version;
-
-    /// <summary>Build the routes for the current state. Plans on the old ones no longer count.</summary>
-    public void RebuildRoutes()
-    {
-        _graph.Rebuild();
-        _routesVersion = _state.Version;
-        if (!_plannedOnOldRoutes)
-            return;
-        _plannedOnOldRoutes = false;
-        _revision++;
-    }
-
     /// <summary>
     /// Look for characters and chests that a script brings or takes away, such
-    /// as the chest after an arena round. Nothing else in the state changes with
+    /// as the chest after an arena round, and for the items in their bodies. Nothing else in the state changes with
     /// them. "liveId" names the closest living one, or 0 without one. Returns
-    /// whether any of these changed.
+    /// whether one came or went. Which of several is the closest changes no plan.
     /// </summary>
     public bool ObserveScripted(Func<string, int> liveId)
     {
-        bool changed = false;
         bool cameOrWent = false;
         for (int i = 0; i < _liveIds.Length; i++)
         {
-            int id = liveId(_data.ActivationCharacters[i]);
+            int id = liveId(_observed[i]);
             if (_liveIds[i] == id)
                 continue;
-            changed = true;
             cameOrWent |= _liveIds[i] == 0 || id == 0;
             _liveIds[i] = id;
         }
@@ -130,53 +125,70 @@ internal sealed class StepPlanner
             _revision++;
             IsBehind = true;
         }
-        return changed;
+        return cameOrWent;
     }
 
     /// <summary>
-    /// Start planning a list of quests. One changed plan is resolved per round,
-    /// so that picking up an item never holds up a frame for all of them.
+    /// The plans for a list of quests. A search can take milliseconds, so only one
+    /// plan from before the last change is searched again, and none in a frame that
+    /// is busy already. The one that has waited longest comes first, so each has
+    /// its turn even when the next change comes before all are done.
     /// </summary>
-    public void BeginRound() => IsBehind = _hasResolved = false;
-
-    /// <summary>The plan for a quest of the list, which may be from before the last change.</summary>
-    public StepPlan PlanInRound(QuestEntry quest, QuestStep step)
+    public void PlanRound(
+        IReadOnlyList<(QuestEntry Quest, QuestStep Step)> wanted,
+        Dictionary<QuestEntry, StepPlan> plans
+    )
     {
         KeepPlansOf(_state.CurrentZone);
-        if (
-            (_hasResolved || !HasCurrentRoutes)
-            && _plans.TryGetValue((quest, step), out var known)
-            && known.Revision != Revision
-        )
+        int behind = 0;
+        (QuestEntry, QuestStep) oldest = default;
+        int oldestRevision = int.MaxValue;
+        for (int i = 0; i < wanted.Count; i++)
         {
-            IsBehind = true;
-            return WithPlace(known.Requirements);
+            // Nothing can stand in for a plan that was never made.
+            if (!_plans.TryGetValue(wanted[i], out var known))
+                Search(wanted[i]);
+            else if (known.Revision != Revision)
+            {
+                behind++;
+                if (known.Revision < oldestRevision)
+                    (oldest, oldestRevision) = (wanted[i], known.Revision);
+            }
         }
-        return Plan(quest, step);
+        if (behind > 0 && !IsBusy)
+        {
+            Search(oldest);
+            behind--;
+        }
+        IsBehind = behind > 0;
+        for (int i = 0; i < wanted.Count; i++)
+            plans[wanted[i].Quest] = WithPlace(_plans[wanted[i]].Requirements);
     }
 
     /// <summary>The plan for a step that the player doesn't follow, with its place.</summary>
     public StepPlan Plan(QuestEntry quest, QuestStep step)
     {
-        string scene = _state.CurrentZone;
-        KeepPlansOf(scene);
+        KeepPlansOf(_state.CurrentZone);
         if (!_plans.TryGetValue((quest, step), out var plan) || plan.Revision != Revision)
-        {
-            _hasResolved = true;
-            if (!HasCurrentRoutes)
-                _plannedOnOldRoutes = IsBehind = true;
-            plan = (
-                NavigationResolutionPolicy.ExplainDeadEnd(
-                    Resolve(quest, step, scene, null, null, out _, out _),
-                    scene,
-                    _graph.HasOpenExit(scene)
-                ),
-                Revision
-            );
-            _plans[(quest, step)] = plan;
-        }
-        return WithPlace(plan.Requirements);
+            Search((quest, step));
+        return WithPlace(_plans[(quest, step)].Requirements);
     }
+
+    private void Search((QuestEntry Quest, QuestStep Step) wanted)
+    {
+        string scene = _state.CurrentZone;
+        _plans[wanted] = (
+            NavigationResolutionPolicy.ExplainDeadEnd(
+                Resolve(wanted.Quest, wanted.Step, scene, null, null, out _, out _),
+                scene,
+                _graph.HasOpenExit(scene)
+            ),
+            Revision
+        );
+    }
+
+    /// <summary>Another character may come, whose rows must not show the plans of this one.</summary>
+    public void Forget() => _plans.Clear();
 
     private void KeepPlansOf(string scene)
     {
@@ -206,6 +218,7 @@ internal sealed class StepPlanner
         out QuestEntry activeQuest
     )
     {
+        Occupy();
         // A manual source must be resolved before automatic quest-reward unwrapping.
         (activeStep, activeQuest) =
             selection?.IsFor(quest, step) == true

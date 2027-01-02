@@ -18,11 +18,16 @@ internal static class NpcStartPatch
     [HarmonyPrefix]
     private static void Prefix(NPC __instance)
     {
+        // The game has named a SimPlayer already, so it would count as placed in the scene.
+        if (__instance.GetComponent<SimPlayer>() != null)
+            return;
         NpcOrigins.Record(__instance);
         if (NpcOrigins.PlacedName(__instance) == null)
         {
-            if (Entities != null && !Entities.IsSpawnPointNpc(__instance))
-                Entities.Register(__instance);
+            if (Entities == null || Entities.IsSpawnPointNpc(__instance))
+                return;
+            Entities.Register(__instance);
+            Markers?.OnScriptedNpcStarted(__instance);
             return;
         }
         Entities?.RegisterPlaced(__instance);

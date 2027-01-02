@@ -3,7 +3,10 @@ using AdventureGuide.Data;
 namespace AdventureGuide.State;
 
 /// <summary>
-/// Tracks native quest state and projects completion through common encounter bindings.
+/// What the game says about the player's quests, items and character, as it was at
+/// the last tick. <see cref="Update"/> reads everything at once and compares it, so
+/// nobody has to know what a change affects, and nobody sees half of one. Only the
+/// hour is read live.
 /// </summary>
 public sealed class QuestStateTracker
 {
@@ -16,23 +19,23 @@ public sealed class QuestStateTracker
         StringComparer.OrdinalIgnoreCase
     );
 
-    // Bags and equipment slots together, as the game's own item checks count.
-    private readonly Dictionary<string, int> _inventoryCache = new(
-        StringComparer.OrdinalIgnoreCase
-    );
-    private readonly Dictionary<string, int> _equippedCache = new(StringComparer.OrdinalIgnoreCase);
-    private readonly HashSet<string> _repeatableQuests = new(StringComparer.OrdinalIgnoreCase);
-    private readonly HashSet<string> _otherWornItems = new(StringComparer.OrdinalIgnoreCase);
-    private (int Active, int Completed) _questListLengths;
-    private bool _dirty = true;
-    private bool _inventoryChanged;
+    private readonly HeldItems _items = new();
+    private readonly KeptList _keyring = new();
     private NavigationHistory? _history;
-    private int _keyringCount;
     private bool _accountClaimed;
     private string? _returnZone;
     private UnityEngine.Vector3? _returnLanding;
     private int _playerLevel;
+    private string? _playerClass;
 
+    /// <summary>
+    /// Whether the last look got through. The game creates its objects one by one, and an
+    /// update can change them, so a look can throw after it has taken over a part. Nobody
+    /// hears of that part, so the next look that gets through counts as a change.
+    /// </summary>
+    private bool _isWhole;
+
+    /// <summary>Moves once in each tick in which anything changed that an answer can rest on.</summary>
     public int Version { get; private set; }
     public string CurrentZone { get; private set; } = "";
     public string? SelectedQuestKey { get; set; }
@@ -42,32 +45,12 @@ public sealed class QuestStateTracker
     public GateConditions Gates { get; }
 
     internal TreasureHunt TreasureHunt { get; } = new();
-    internal event Action<TreasureHuntChange>? TreasureHuntChanged;
 
     /// <summary>
     /// <see cref="CountItem"/> as a delegate created once. Converting the
     /// method group at each call allocates, and Update runs every frame.
     /// </summary>
     internal Func<string, int> CountItemDelegate { get; }
-
-    /// <summary>Raised after the planning table's rooms change, once Version moved.</summary>
-    public event Action? FurnishingsChanged;
-
-    /// <summary>
-    /// Raised by <see cref="Update"/> once for all inventory changes since the
-    /// last tick. Looting or a trade changes several slots at once, and the
-    /// game reports some changes twice while the bag is open.
-    /// </summary>
-    public event Action? InventoryChanged;
-
-    /// <summary>A key joined or left the keyring, which can open or close door gates.</summary>
-    public event Action? KeyringChanged;
-
-    /// <summary>Supported account or character primitives changed after Version moved.</summary>
-    public event Action? PrimitiveStateChanged;
-
-    /// <summary>The game's quest lists changed without a call the patches see.</summary>
-    public event Action? QuestListsChanged;
 
     /// <summary>
     /// Zone crossings from the current zone to a scene, with locked ways far
@@ -77,7 +60,7 @@ public sealed class QuestStateTracker
     internal Func<string, int> RouteCost { get; set; } = _ => int.MaxValue;
 
     public QuestStateTracker(GuideData data)
-        : this(data, LiveQuestGameState.Instance) { }
+        : this(data, new LiveQuestGameState()) { }
 
     internal QuestStateTracker(GuideData data, IQuestGameState gameState)
     {
@@ -86,20 +69,15 @@ public sealed class QuestStateTracker
         _standings = data.Standings;
         Furnishings = new ReliquaryFurnishings();
         Gates = new GateConditions(data, new GameGateFacts(this));
-        _keyringCount = GameData.Keyring?.Count ?? 0;
-        CapturePrimitiveState();
-
         foreach (var quest in data.All)
         {
-            if (quest.Flags is { Repeatable: true })
-                _repeatableQuests.Add(quest.DBName);
             if (!quest.IsImplicit || quest.Steps is not { Count: > 0 })
                 continue;
             _implicitQuests.Add(new ImplicitQuest(quest.DBName, EndingScenes(quest, data)));
         }
+        Read();
+        _isWhole = true;
     }
-
-    public void OnCharacterLoaded() => SyncFromGameData();
 
     public void SetHistory(NavigationHistory history) => _history = history;
 
@@ -125,7 +103,6 @@ public sealed class QuestStateTracker
             return QuestRuntimeStatus.Completed;
         if (_activeQuests.Contains(quest.DBName))
             return QuestRuntimeStatus.Active;
-        EnsureCacheCurrent();
         return _implicitlyActiveQuests.Contains(quest.DBName)
             ? QuestRuntimeStatus.ImplicitlyActive
             : QuestRuntimeStatus.Available;
@@ -151,13 +128,6 @@ public sealed class QuestStateTracker
     public bool CanRepeat(QuestEntry quest) =>
         quest.Flags is { Repeatable: true } && IsCompleted(quest);
 
-    /// <summary>
-    /// Whether the game call that just finished a quest was another round of a
-    /// repeatable one, which leaves the game's lists as they were.
-    /// </summary>
-    internal bool IsAnotherRound(string dbName) =>
-        _completedQuests.Contains(dbName) && _repeatableQuests.Contains(dbName);
-
     /// <summary>Whether nothing is left to do in the quest, now or later.</summary>
     public bool IsFinished(QuestEntry quest) =>
         quest.Flags is not { Repeatable: true } && IsCompleted(quest);
@@ -166,135 +136,101 @@ public sealed class QuestStateTracker
 
     public bool IsGameQuestActive(string dbName) => _activeQuests.Contains(dbName);
 
-    public bool ReadAccountState(string key) => _gameState.ReadAccountState(key);
+    public bool IsOnKeyring(string gameId) => _keyring.Items.Contains(gameId);
 
-    public string? ReadCharacterZoneState(string key) => _gameState.ReadCharacterZoneState(key);
+    public bool ReadAccountState(string key) =>
+        key == EncounterStateKeys.ReliquaryClaimed
+            ? _accountClaimed
+            : throw new ArgumentException($"Unknown account state {key}", nameof(key));
+
+    public string? ReadCharacterZoneState(string key) =>
+        key == EncounterStateKeys.ReturnZone
+            ? _returnZone
+            : throw new ArgumentException($"Unknown character zone state {key}", nameof(key));
 
     public UnityEngine.Vector3? ReadCharacterPositionState(string key) =>
-        _gameState.ReadCharacterPositionState(key);
+        key == EncounterStateKeys.ReturnLanding
+            ? _returnLanding
+            : throw new ArgumentException($"Unknown character position state {key}", nameof(key));
 
-    public int PlayerLevel => _gameState.PlayerLevel;
+    public int PlayerLevel => _playerLevel;
 
     public int MaxLevel => _gameState.MaxLevel;
 
-    public string? PlayerClass => _gameState.PlayerClass;
+    public string? PlayerClass => _playerClass;
 
-    public void SyncFromGameData()
-    {
-        _activeQuests.Clear();
-        _completedQuests.Clear();
-        _gameState.CopyActiveQuestsTo(_activeQuests);
-        _gameState.CopyCompletedQuestsTo(_completedQuests);
-        _questListLengths = _gameState.QuestListLengths;
+    /// <summary>The guide has more quests than before, which the list has to show.</summary>
+    public void OnQuestsAdded() => Version++;
 
-        _dirty = true;
-        Version++;
-        if (CapturePrimitiveState())
-            PrimitiveStateChanged?.Invoke();
-    }
-
-    public void OnQuestAssigned(string dbName)
-    {
-        _activeQuests.Add(dbName);
-        _questListLengths = _gameState.QuestListLengths;
-        _dirty = true;
-        Version++;
-    }
-
-    public void OnQuestCompleted(string dbName)
-    {
-        _activeQuests.Remove(dbName);
-        _completedQuests.Add(dbName);
-        _questListLengths = _gameState.QuestListLengths;
-        _dirty = true;
-        Version++;
-    }
-
-    public void OnInventoryChanged()
-    {
-        _inventoryChanged = true;
-        _dirty = true;
-        Version++;
-    }
-
+    /// <summary>Read the game. Call once in each frame before anything asks.</summary>
     public void Update()
     {
-        if (_gameState.QuestListLengths != _questListLengths)
-        {
-            SyncFromGameData();
-            QuestListsChanged?.Invoke();
-        }
-        if (CapturePrimitiveState())
-        {
+        bool changed = !_isWhole;
+        _isWhole = false;
+        changed |= Read(everything: changed);
+        changed |= TreasureHunt.Poll(CurrentZone);
+        _isWhole = true;
+        if (changed)
             Version++;
-            PrimitiveStateChanged?.Invoke();
-        }
-        int keyringCount = GameData.Keyring?.Count ?? 0;
-        if (keyringCount != _keyringCount)
-        {
-            _keyringCount = keyringCount;
-            Version++;
-            KeyringChanged?.Invoke();
-        }
-        // A furnishing appears or vanishes with its room's set, which changes
-        // which sources, targets and markers exist.
-        if (Furnishings.Poll())
-        {
-            Version++;
-            FurnishingsChanged?.Invoke();
-        }
-        var huntChange = TreasureHunt.Poll(CurrentZone);
-        if (huntChange != TreasureHuntChange.None)
-        {
-            Version++;
-            TreasureHuntChanged?.Invoke(huntChange);
-        }
-        if (_inventoryChanged)
-        {
-            _inventoryChanged = false;
-            InventoryChanged?.Invoke();
-        }
     }
 
+    /// <summary>
+    /// A zone has loaded. That counts as a change even when it is the same zone again,
+    /// because everything in it is new.
+    /// </summary>
     public void OnSceneChanged(string sceneName)
     {
         CurrentZone = sceneName;
-        SyncFromGameData();
+        // First, because the zone is new even if the look at the rest fails.
+        Version++;
+        bool missed = !_isWhole;
+        _isWhole = false;
+        Read(everything: missed);
+        RebuildImplicitQuests();
+        _isWhole = true;
     }
 
-    public int CountItem(string itemStableKey)
+    private bool Read(bool everything = false)
     {
-        EnsureCacheCurrent();
-        return _inventoryCache.TryGetValue(itemStableKey, out int count) ? count : 0;
+        bool changed = _gameState.ReadQuests(_activeQuests, _completedQuests, everything);
+        if (changed)
+            RebuildImplicitQuests();
+        changed |= _gameState.ReadItems(_items, everything);
+        changed |= _keyring.Update(GameData.Keyring);
+        // A furnishing appears or vanishes with its room's set, which changes
+        // which sources, targets and markers exist.
+        changed |= Furnishings.Poll();
+        changed |= ReadCharacter();
+        return changed;
     }
+
+    public int CountItem(string itemStableKey) => _items.Count(itemStableKey);
 
     /// <summary>How many of the item are in the equipment slots, which <see cref="CountItem"/> includes.</summary>
-    public int CountEquipped(string itemStableKey)
-    {
-        EnsureCacheCurrent();
-        return _equippedCache.TryGetValue(itemStableKey, out int count) ? count : 0;
-    }
+    public int CountEquipped(string itemStableKey) => _items.CountEquipped(itemStableKey);
 
     /// <summary>Whether the player wears the item in any slot, such as a charm or a cosmetic.</summary>
-    public bool IsWorn(string itemStableKey) =>
-        CountEquipped(itemStableKey) > 0 || _otherWornItems.Contains(itemStableKey);
+    public bool IsWorn(string itemStableKey) => _items.IsWorn(itemStableKey);
 
-    private bool CapturePrimitiveState()
+    private bool ReadCharacter()
     {
-        bool claimed = ReadAccountState(EncounterStateKeys.ReliquaryClaimed);
-        string? zone = ReadCharacterZoneState(EncounterStateKeys.ReturnZone);
-        var landing = ReadCharacterPositionState(EncounterStateKeys.ReturnLanding);
-        int level = PlayerLevel;
+        bool claimed = _gameState.ReliquaryClaimed;
+        string? zone = _gameState.ReturnZone;
+        var landing = _gameState.ReturnLanding;
+        int level = _gameState.PlayerLevel;
+        string? playerClass = _gameState.PlayerClass;
         bool changed =
             _gameState.UpdateStandings(_standings)
             || claimed != _accountClaimed
             || level != _playerLevel
+            || playerClass != _playerClass
             || !string.Equals(zone, _returnZone, StringComparison.Ordinal)
             || !SamePosition(landing, _returnLanding);
         _accountClaimed = claimed;
         _returnZone = zone;
         _returnLanding = landing;
         _playerLevel = level;
+        _playerClass = playerClass;
         return changed;
     }
 
@@ -308,28 +244,6 @@ public sealed class QuestStateTracker
                 && left.Value.z.Equals(right.Value.z)
             )
         );
-
-    private void EnsureCacheCurrent()
-    {
-        if (!_dirty)
-            return;
-        RebuildInventoryCache();
-        RebuildImplicitQuests();
-    }
-
-    private void RebuildInventoryCache()
-    {
-        _inventoryCache.Clear();
-        _equippedCache.Clear();
-        _otherWornItems.Clear();
-        _dirty = false;
-        _gameState.CopyInventoryCountsTo(_inventoryCache);
-        _gameState.CopyEquippedCountsTo(_equippedCache);
-        _gameState.CopyOtherWornItemsTo(_otherWornItems);
-        foreach (var (key, count) in _equippedCache)
-            _inventoryCache[key] =
-                (_inventoryCache.TryGetValue(key, out int bagged) ? bagged : 0) + count;
-    }
 
     private void RebuildImplicitQuests()
     {

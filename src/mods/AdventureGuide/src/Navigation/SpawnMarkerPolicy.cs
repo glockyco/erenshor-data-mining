@@ -2,9 +2,6 @@ namespace AdventureGuide.Navigation;
 
 internal static class SpawnMarkerPolicy
 {
-    internal static bool ShowsPlacement(bool offeringSpawned, bool targetAlive) =>
-        !offeringSpawned || targetAlive;
-
     /// <summary>
     /// Whether a missing character stands there again after leaving and
     /// entering the zone. Only characters that the scene itself holds do.

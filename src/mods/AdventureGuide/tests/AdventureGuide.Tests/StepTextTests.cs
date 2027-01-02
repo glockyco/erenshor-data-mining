@@ -23,12 +23,12 @@ public sealed class StepTextTests
         Assert.Empty(StepText.Notes(quest, turnIn, state));
 
         _game.Equipped["item:ring"] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Equal(["You're wearing the item:ring."], StepText.Notes(quest, turnIn, state));
         Assert.Equal("Collect item:ring. (1/1)", StepText.Line(quest, quest.Steps[0], state));
 
         _game.Inventory["item:ring"] = 1;
-        state.OnInventoryChanged();
+        state.Update();
         Assert.Empty(StepText.Notes(quest, turnIn, state));
     }
 

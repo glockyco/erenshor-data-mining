@@ -1,5 +1,20 @@
 # Changelog
 
+## 2027.102.0
+
+- Fix many of the short freezes while you fight and loot.
+- Fix the arrow leading to the same enemies after you gain levels.
+- Fix the arrow leaving the way that you chose on the quest page.
+- Fix the arrow returning to a quest that you hand in during a treasure hunt.
+- Fix the arrow asking you to win a fight that you have already won.
+- Fix the distance showing 0 m after you click [NAV].
+- Fix the last quests in the tracker showing an old way while you loot.
+- Fix the quest page showing an old way after you walk somewhere else.
+- Fix markers staying on characters that have died or left.
+- Fix missing markers on bosses and chests that appear in fights or events.
+- Fix respawn times at places where nothing can respawn for now.
+- Fix the tracker not saying what to do after you dig up a treasure.
+
 ## 2027.101.0
 
 - Make the tracker, the guide window and the markers easier to read.

@@ -3,6 +3,8 @@ using AdventureGuide.State;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 [Collection("Game state")]
 public sealed class FurnishingTests
 {
@@ -12,7 +14,7 @@ public sealed class FurnishingTests
     public void Stored_slot_mirror_polls_all_rooms_planar_stones_and_runes_without_warm_allocation()
     {
         var table = new PlanningTableUI();
-        var inventory = new PlanningInventory();
+        var inventory = new Inventory();
         GameData.PlanningUI = table;
         GameData.PlayerInv = inventory;
         try

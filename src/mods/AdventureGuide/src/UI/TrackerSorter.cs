@@ -35,20 +35,10 @@ internal static class TrackerSorter
                 continue;
             }
 
-            // The arrow measures the quest that the player follows. Another tracked
-            // quest that it leads through still needs a plan of its own, which
-            // names its next action.
-            if (
-                navigationTarget != null
-                && string.Equals(
-                    navigationTarget.OriginQuestKey,
-                    questKey,
-                    System.StringComparison.OrdinalIgnoreCase
-                )
-            )
+            if (IsMeasuredByTheArrow(questKey, navigationTarget))
             {
                 // Zone targets (fishing) have no position to measure to.
-                output[questKey] = navigationTarget.IsCrossZone(currentScene)
+                output[questKey] = navigationTarget!.IsCrossZone(currentScene)
                     ? StepDistance.Elsewhere(navigationTarget.Scene)
                     : new StepDistance(
                         currentScene,
@@ -62,6 +52,19 @@ internal static class TrackerSorter
             output[questKey] = locate(quest);
         }
     }
+
+    /// <summary>
+    /// Whether the arrow measures the quest, because the player follows it. Another
+    /// tracked quest that it leads through still needs a plan of its own, which names
+    /// its next action.
+    /// </summary>
+    public static bool IsMeasuredByTheArrow(string questKey, NavigationTarget? target) =>
+        target != null
+        && string.Equals(
+            target.OriginQuestKey,
+            questKey,
+            System.StringComparison.OrdinalIgnoreCase
+        );
 
     /// <summary>
     /// Sort <paramref name="quests"/> in place. Proximity mode uses

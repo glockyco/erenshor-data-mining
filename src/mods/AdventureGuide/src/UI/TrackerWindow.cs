@@ -67,30 +67,7 @@ public sealed class TrackerWindow
         System.StringComparer.OrdinalIgnoreCase
     );
 
-    // Sorted working copy — includes both tracked and fading-out entries
-    private readonly List<string> _sorted = new();
-    private readonly Dictionary<QuestEntry, StepPlan> _plans = new();
-    private readonly Func<QuestEntry, StepDistance> _locate;
-    private readonly Dictionary<string, StepDistance> _distances = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
-    private int _lastStateVersion = -1;
-    private float _lastProximitySort;
-    private TrackerSortMode _lastSortMode;
-    private string? _lastNavigationQuestKey;
-    private int _lastNavigationStepOrder;
-
-    // Per-quest cached step index for detecting step advances
-    private readonly Dictionary<string, int> _cachedStepIndex = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
-
-    // What each row draws: resolved steps and formatted strings. Rebuilt
-    // with the sorted list (state version, tracker change, sort mode, or the
-    // 2 s distance refresh) instead of formatted on every frame.
-    private readonly Dictionary<string, TrackerRow> _rows = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
+    private readonly TrackerRows _rows;
 
     // Scratch lists for PruneAnimations, reused across frames.
     private readonly List<string> _toUntrack = new();
@@ -146,14 +123,7 @@ public sealed class TrackerWindow
         _tracker = tracker;
         _guide = guide;
         _config = config;
-        _locate = quest =>
-        {
-            if (StepProgress.GetCurrentStep(quest, _state, _data) is not { } step)
-                return StepDistance.Unknown;
-            var plan = _nav.Planner.PlanInRound(quest, step);
-            _plans[quest] = plan;
-            return plan.Where;
-        };
+        _rows = new TrackerRows(data, state, nav, tracker, _fadingOut);
 
         // Subscribe to TrackerState events for animation triggers
         _tracker.Tracked += OnQuestTracked;
@@ -209,7 +179,7 @@ public sealed class TrackerWindow
         if (quest?.Flags is { Repeatable: true })
         {
             _completionTimers.Remove(questKey);
-            _cachedStepIndex.Remove(questKey);
+            _rows.ForgetStep(questKey);
             return;
         }
 
@@ -252,9 +222,9 @@ public sealed class TrackerWindow
         )
             return;
 
-        RebuildSortedListIfNeeded();
+        _rows.RebuildIfNeeded();
 
-        if (_sorted.Count == 0 && _fadingOut.Count == 0)
+        if (_rows.Sorted.Count == 0 && _fadingOut.Count == 0)
             return;
 
         var generation = _config.LayoutResetGeneration;
@@ -420,11 +390,8 @@ public sealed class TrackerWindow
 
     private void DrawSortButton(string label, TrackerSortMode mode, string tooltip)
     {
-        if (!Controls.Choice(label, _tracker.SortMode == mode, tooltip))
-            return;
-        _tracker.SortMode = mode;
-        _lastSortMode = mode;
-        RebuildSortedList();
+        if (Controls.Choice(label, _tracker.SortMode == mode, tooltip))
+            _rows.SortBy(mode);
     }
 
     private string HiddenLabel()
@@ -452,9 +419,9 @@ public sealed class TrackerWindow
             bool isFirst = true;
             float gap = EntryGap * ImGui.GetFontSize();
 
-            for (int i = 0; i < _sorted.Count; i++)
+            for (int i = 0; i < _rows.Sorted.Count; i++)
             {
-                var questKey = _sorted[i];
+                var questKey = _rows.Sorted[i];
                 var quest = _data.GetByDBName(questKey);
                 float alpha = quest == null ? 0f : EntryAlpha(questKey);
                 if (alpha <= 0f)
@@ -513,7 +480,7 @@ public sealed class TrackerWindow
     private float EntryAlpha(string questKey)
     {
         float now = UnityEngine.Time.realtimeSinceStartup;
-        bool navigationOrigin = questKey == _lastNavigationQuestKey;
+        bool navigationOrigin = questKey == _rows.NavigationQuestKey;
         if (!navigationOrigin && _fadingOut.TryGetValue(questKey, out float fadeStart))
             return UnityEngine.Mathf.Clamp01(1f - (now - fadeStart) / FadeOutDuration);
         if (!navigationOrigin && !_tracker.IsTracked(questKey))
@@ -561,11 +528,7 @@ public sealed class TrackerWindow
         else if (anim.StepAdvancedAt > 0 && now - anim.StepAdvancedAt < StepAdvanceDuration)
             flash = Theme.TextPrimary;
 
-        if (!_rows.TryGetValue(questKey, out var row))
-        {
-            row = BuildRow(quest);
-            _rows[questKey] = row;
-        }
+        var row = _rows.RowOf(quest, questKey);
 
         // Lines of one quest stand closer together than the quests.
         ImGui.PushStyleVar(
@@ -756,97 +719,6 @@ public sealed class TrackerWindow
         Controls.EndTooltip();
     }
 
-    // ── Row cache ────────────────────────────────────────────────────
-
-    private TrackerRow BuildRow(QuestEntry quest)
-    {
-        var row = new TrackerRow();
-        var active = StepProgress.GetActiveStep(
-            quest,
-            _state,
-            _data,
-            _nav.OriginQuest?.DBName == quest.DBName ? _nav.OriginStep : null
-        );
-        row.RawStep = active.Raw;
-        row.DisplayStep = active.Step;
-
-        row.Name = quest.DisplayName;
-        row.Level = quest.LevelEstimate?.Recommended is int level ? $"Level {level}" : null;
-        string? travelScene = null;
-        if (_distances.TryGetValue(quest.DBName, out var dist))
-        {
-            travelScene = dist.InCurrentZone ? null : dist.Scene;
-            row.Distance =
-                dist.HasDistance ? $"{dist.Meters:0} m"
-                : dist.HasLabel ? dist.Label
-                : null;
-        }
-        row.ContextId = "##ctx" + quest.DBName;
-        FillStep(row, quest, active, travelScene);
-        return row;
-    }
-
-    private void FillStep(
-        TrackerRow row,
-        QuestEntry quest,
-        StepProgress.ActiveStep active,
-        string? travelScene
-    )
-    {
-        if (active.Step is not { } step)
-        {
-            bool completed = _state.IsCompleted(quest);
-            row.IsWarning = !completed && quest.CannotComplete;
-            row.StepLine =
-                completed ? "Completed"
-                : quest.CannotComplete ? QuestDetailPanel.CannotCompleteText
-                : "No guide data available.";
-            return;
-        }
-
-        string line = StepText.Line(active.Quest, step, _state);
-        row.Details.Add(line);
-        if (StepCountPolicy.ShowsInventoryCount(step))
-            row.Count = $"({_state.CountItem(step.TargetKey!)}/{step.Quantity!.Value})";
-        row.Details.AddRange(StepText.Notes(active.Quest, step, _state));
-        // Travel steps already say where to go.
-        row.Travels = travelScene != null && step.Action != "travel";
-        row.StepLine = line;
-        // The followed quest shows what the arrow really does.
-        if (_nav.OriginQuest?.DBName != quest.DBName && _plans.TryGetValue(quest, out var plan))
-            FillPlan(row, quest, active.Raw!, plan);
-    }
-
-    /// <summary>What a quest needs now that the player tracks without following it.</summary>
-    private void FillPlan(TrackerRow row, QuestEntry quest, QuestStep step, StepPlan plan)
-    {
-        var guidance = _nav.Explain(plan.Requirements, plan.Source, quest, step);
-        row.Task = guidance.Task;
-        row.Purpose = guidance.Purpose;
-        if (guidance.Action != null)
-        {
-            row.StepLine = guidance.WithCount(row.Count);
-            row.Details.Add(row.StepLine);
-            row.WhatFor = guidance.Purpose?.Text;
-            if (row.WhatFor != null)
-                row.Details.Add(row.WhatFor);
-        }
-        if (guidance.IsPeaceful)
-            row.Details.Add(SourceListText.NotHostile);
-        if (guidance.Notice != null)
-            row.Details.Add(guidance.Notice);
-        // Travel steps already say where to go.
-        if (
-            plan.Where.InCurrentZone
-            || plan.Where.Scene is not string scene
-            || plan.Requirements.Step.Action == "travel"
-        )
-            return;
-        string travel = $"Travel to {_data.GetZoneDisplayName(scene)}";
-        row.Purpose = guidance.PurposeOf(travel);
-        row.StepLine = row.Purpose == null ? travel + "." : travel;
-    }
-
     // ── Animation management ─────────────────────────────────────────
 
     /// <summary>
@@ -883,123 +755,8 @@ public sealed class TrackerWindow
         {
             _fadingOut.Remove(dbName);
             _animations.Remove(dbName);
-            _cachedStepIndex.Remove(dbName);
-            _rows.Remove(dbName);
+            _rows.Forget(dbName);
             _heights.Remove(dbName);
-        }
-    }
-
-    // ── Sort management ──────────────────────────────────────────────
-
-    private void RebuildSortedListIfNeeded()
-    {
-        bool trackerDirty = _tracker.IsDirty;
-        bool stateDirty = _state.Version != _lastStateVersion;
-        bool sortModeChanged = _tracker.SortMode != _lastSortMode;
-        string? navigationQuest = _nav.OriginQuest?.DBName;
-        int navigationStep = _nav.OriginStep?.Order ?? 0;
-        bool navigationChanged =
-            navigationQuest != _lastNavigationQuestKey
-            || navigationStep != _lastNavigationStepOrder;
-
-        // Distances are displayed in all sort modes, so refresh
-        // periodically to keep them current as the player moves.
-        // After a change, one quest at a time catches up with its new plan.
-        bool distancesStale =
-            UnityEngine.Time.realtimeSinceStartup - _lastProximitySort
-            > (_nav.Planner.IsBehind ? 0.1f : 2f);
-
-        if (trackerDirty || stateDirty || sortModeChanged || distancesStale || navigationChanged)
-        {
-            if (stateDirty)
-                _lastStateVersion = _state.Version;
-            _lastNavigationQuestKey = navigationQuest;
-            _lastNavigationStepOrder = navigationStep;
-            RebuildSortedList();
-        }
-    }
-
-    private void RebuildSortedList()
-    {
-        _sorted.Clear();
-        _sorted.AddRange(_tracker.TrackedQuests);
-        if (_lastNavigationQuestKey != null && !_sorted.Contains(_lastNavigationQuestKey))
-            _sorted.Add(_lastNavigationQuestKey);
-
-        // Append fading-out entries at their last position so they
-        // fade in place rather than jumping to the bottom
-        foreach (var dbName in _fadingOut.Keys)
-        {
-            if (!_sorted.Contains(dbName))
-                _sorted.Add(dbName);
-        }
-        _lastSortMode = _tracker.SortMode;
-        _lastProximitySort = UnityEngine.Time.realtimeSinceStartup;
-
-        // Compute distances once — used by proximity sort and by
-        // DrawQuestNameAndLevel to display distance for same-zone quests.
-        if (GameData.PlayerControl != null)
-        {
-            _plans.Clear();
-            _nav.Planner.BeginRound();
-            TrackerSorter.ComputeDistances(
-                _sorted,
-                _data,
-                _state.CurrentZone,
-                _locate,
-                _nav.Target,
-                _nav.Distance,
-                _distances
-            );
-        }
-        else
-        {
-            _distances.Clear();
-        }
-
-        TrackerSorter.Sort(
-            _sorted,
-            _tracker.SortMode,
-            _data,
-            _distances.Count > 0 ? _distances : null
-        );
-
-        // What the player follows comes first, whatever the order of the rest.
-        if (_lastNavigationQuestKey != null && _sorted.Remove(_lastNavigationQuestKey))
-            _sorted.Insert(0, _lastNavigationQuestKey);
-
-        DetectStepAdvances();
-
-        // Distances and state just changed; rebuild what every row draws.
-        _rows.Clear();
-        foreach (var questKey in _sorted)
-        {
-            var quest = _data.GetByDBName(questKey);
-            if (quest != null)
-                _rows[questKey] = BuildRow(quest);
-        }
-    }
-
-    // ── Step advance detection ───────────────────────────────────────
-
-    /// <summary>
-    /// Step progress derives from quest and inventory state, which bumps the
-    /// state version, so checking on every sorted-list rebuild catches each
-    /// advance on the frame it happens.
-    /// </summary>
-    private void DetectStepAdvances()
-    {
-        foreach (var questKey in _tracker.TrackedQuests)
-        {
-            var quest = _data.GetByDBName(questKey);
-            if (quest?.Steps == null)
-                continue;
-
-            int idx = StepProgress.GetCurrentStepIndex(quest, _state, _data);
-            // Losing an item or starting another round leads back to an earlier step.
-            if (_cachedStepIndex.TryGetValue(questKey, out int prev) && idx > prev)
-                _tracker.OnStepAdvanced(questKey);
-            _cachedStepIndex[questKey] = idx;
         }
     }
 
@@ -1015,38 +772,5 @@ public sealed class TrackerWindow
         public float AddedAt;
         public float CompletedAt;
         public float StepAdvancedAt;
-    }
-
-    /// <summary>What one tracker row draws, built by <see cref="BuildRow"/>.</summary>
-    private sealed class TrackerRow
-    {
-        public QuestStep? RawStep;
-        public QuestStep? DisplayStep;
-        public string Name = "";
-        public string? Level;
-        public string? Distance;
-        public float DistanceWidth;
-        public float FontSize;
-        public string ContextId = "";
-
-        /// <summary>What to do now, or where to travel first.</summary>
-        public string StepLine = "";
-        public bool Travels;
-
-        /// <summary>How many of the step's item the player has, such as "(0/1)".</summary>
-        public string? Count;
-        public bool IsWarning;
-
-        /// <summary>The step and everything that helps with it, for the tooltip.</summary>
-        public readonly List<string> Details = new();
-
-        /// <summary>The detail that says what the action is for, or null.</summary>
-        public string? WhatFor;
-
-        /// <summary>What the step line is for.</summary>
-        public Purpose? Purpose;
-
-        /// <summary>What the player has to do alone before the guide can lead on.</summary>
-        public string? Task;
     }
 }

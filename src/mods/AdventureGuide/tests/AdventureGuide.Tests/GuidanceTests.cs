@@ -25,7 +25,6 @@ public sealed class GuidanceTests
         {
             if (StepProgress.GetCurrentStep(quest, walk.State, Guide) is not { } step)
                 return;
-            planner.RebuildRoutes();
             var plan = planner.Plan(quest, step);
             read(plan, step, Guidance.For(plan.Requirements, plan.Source, quest, step, Guide));
         };

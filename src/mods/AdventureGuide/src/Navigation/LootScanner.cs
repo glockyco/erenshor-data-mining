@@ -1,3 +1,4 @@
+using AdventureGuide.Core;
 using AdventureGuide.Data;
 using AdventureGuide.State;
 using UnityEngine;
@@ -18,38 +19,47 @@ namespace AdventureGuide.Navigation;
 public sealed class LootScanner
 {
     /// <summary>A loot container in the scene with quest-relevant items.</summary>
-    public readonly struct LootContainer
+    public sealed class LootContainer
     {
-        public readonly Vector3 Position;
-        public readonly int InstanceId;
-
-        /// <summary>The source Component (NPC or RotChest) for per-frame null checks.</summary>
+        /// <summary>The body or the chest.</summary>
         public readonly Component Source;
         public readonly string DisplayName;
 
-        /// <summary>Subset of globally needed items found in this container.</summary>
-        public readonly HashSet<string> MatchingItems;
+        /// <summary>
+        /// The needed items in it, with how many of each a quest needs, and how many
+        /// of those the player has.
+        /// </summary>
+        public readonly Dictionary<string, (int Have, int Need)> Items;
 
         public LootContainer(
-            Vector3 position,
-            int instanceId,
             Component source,
             string displayName,
-            HashSet<string> matchingItems
+            Dictionary<string, (int Have, int Need)> items
         )
         {
-            Position = position;
-            InstanceId = instanceId;
             Source = source;
             DisplayName = displayName;
-            MatchingItems = matchingItems;
+            Items = items;
+        }
+
+        public Vector3 Position => Source.transform.position;
+
+        internal bool IsSame(LootContainer other)
+        {
+            if (!ReferenceEquals(Source, other.Source) || Items.Count != other.Items.Count)
+                return false;
+            foreach (var (name, progress) in Items)
+                if (!other.Items.TryGetValue(name, out var known) || known != progress)
+                    return false;
+            return true;
         }
     }
 
-    // Rebuilt when dirty (quest/inventory/scene/death change)
     private readonly LootNeeds _needs = new();
-    private readonly List<LootContainer> _containers = new();
+    private List<LootContainer> _containers = new();
+    private List<LootContainer> _found = new();
     private bool _dirty = true;
+    private int _stateVersion = -1;
 
     // RotChests cached after restoration — pruned when destroyed.
     private readonly List<RotChest> _rotChests = new();
@@ -57,21 +67,21 @@ public sealed class LootScanner
     /// <summary>All containers with quest-relevant loot in the current scene.</summary>
     public IReadOnlyList<LootContainer> Containers => _containers;
 
-    /// <summary>Changes each time <see cref="Containers"/> is rebuilt.</summary>
+    /// <summary>
+    /// Changes when <see cref="Containers"/> does. Each time costs a rebuild of all
+    /// markers, so a search that finds the same again doesn't count.
+    /// </summary>
     public int Version { get; private set; }
 
-    /// <summary>How many of an item a quest needs, and how many of those the player has.</summary>
-    internal (int Have, int Need) ProgressOf(string itemName) => _needs.ProgressOf(itemName);
-
-    /// <summary>Whether the scanner found any containers on last rebuild.</summary>
-    public bool HasContainers => _containers.Count > 0;
-
-    /// <summary>Signal that quest state, inventory, or scene changed.</summary>
+    /// <summary>
+    /// A creature died or appeared, or a loot window returned what is left. Nothing
+    /// else changes what corpses and chests hold.
+    /// </summary>
     public void MarkDirty() => _dirty = true;
 
     /// <summary>
     /// Call each frame before marker/nav queries. Prunes destroyed containers
-    /// and rebuilds the container list when dirty.
+    /// and searches again when something has changed.
     /// </summary>
     public void Update(
         GuideData data,
@@ -80,13 +90,33 @@ public sealed class LootScanner
         IReadOnlyList<string> tracked
     )
     {
-        _dirty |= PruneDestroyed();
-        _dirty |= _needs.Follow(navigated, tracked);
-
+        // What is needed rests on the current step of each quest, and that on
+        // everything that the state covers.
+        if (_needs.Follow(navigated, tracked) | state.Version != _stateVersion)
+        {
+            _stateVersion = state.Version;
+            _dirty = true;
+            _needs.Fill(data, state);
+        }
+        if (PruneDestroyed())
+            Version++;
         if (!_dirty)
             return;
         _dirty = false;
-        Rebuild(data, state);
+        Search();
+        if (!IsSame(_found, _containers))
+            Version++;
+        (_containers, _found) = (_found, _containers);
+    }
+
+    private static bool IsSame(List<LootContainer> left, List<LootContainer> right)
+    {
+        if (left.Count != right.Count)
+            return false;
+        for (int i = 0; i < left.Count; i++)
+            if (!left[i].IsSame(right[i]))
+                return false;
+        return true;
     }
 
     /// <summary>
@@ -98,6 +128,15 @@ public sealed class LootScanner
         _rotChests.Clear();
         _rotChests.AddRange(UnityEngine.Object.FindObjectsOfType<RotChest>());
         _dirty = true;
+    }
+
+    /// <summary>Whether a body or a chest holds the item, and a quest needs it.</summary>
+    public bool Holds(string itemName)
+    {
+        foreach (var container in _containers)
+            if (container.Items.ContainsKey(itemName))
+                return true;
+        return false;
     }
 
     /// <summary>
@@ -114,8 +153,11 @@ public sealed class LootScanner
 
         foreach (var c in _containers)
         {
+            // A click on [NAV] comes when this frame's destroyed objects are gone already.
+            if (c.Source == null)
+                continue;
             bool hasMatch = false;
-            foreach (var item in c.MatchingItems)
+            foreach (string item in c.Items.Keys)
             {
                 if (items.Contains(item))
                 {
@@ -137,70 +179,48 @@ public sealed class LootScanner
         return best;
     }
 
-    // ── Rebuild ──────────────────────────────────────────────────────
+    // ── Search ───────────────────────────────────────────────────────
 
-    private void Rebuild(GuideData data, QuestStateTracker state)
+    private void Search()
     {
-        Version++;
-        _containers.Clear();
-
-        // 1. The items that quests still need
-        _needs.Fill(data, state);
+        _found.Clear();
         if (_needs.Count == 0)
             return;
 
-        // 2. Scan dead NPCs via CorpseDataManager
+        // Dead NPCs via CorpseDataManager
         // AllCorpseData entries with non-null MyNPC are fresh kills in the
         // current scene — the NPC body is still present with its LootTable.
-        foreach (var cd in CorpseDataManager.AllCorpseData)
-        {
-            if (cd.MyNPC == null)
-                continue;
-            var loot = cd.MyNPC.GetComponent<LootTable>();
-            if (loot == null)
-                continue;
-            var matching = FindMatchingItems(loot);
-            if (matching != null)
-            {
-                _containers.Add(
-                    new LootContainer(
-                        cd.MyNPC.transform.position,
-                        cd.MyNPC.GetInstanceID(),
-                        cd.MyNPC,
-                        cd.MyNPC.NPCName,
-                        matching
-                    )
-                );
-            }
-        }
+        // One that can't be read is passed over until the next search.
+        foreach (var corpse in CorpseDataManager.AllCorpseData)
+            FailureGuard.Run("Reading a body", (this, corpse), body => body.Item1.Add(body.corpse));
 
-        // 3. Scan RotChests cached at scene load
+        // RotChests cached at scene load
         foreach (var chest in _rotChests)
-        {
-            if (chest == null)
-                continue;
-            var loot = chest.GetComponent<LootTable>();
-            if (loot == null)
-                continue;
-            var matching = FindMatchingItems(loot);
-            if (matching != null)
-            {
-                _containers.Add(
-                    new LootContainer(
-                        chest.transform.position,
-                        chest.GetInstanceID(),
-                        chest,
-                        "Loot Chest",
-                        matching
-                    )
-                );
-            }
-        }
+            FailureGuard.Run("Reading a chest", (this, chest), box => box.Item1.Add(box.chest));
     }
 
-    private HashSet<string>? FindMatchingItems(LootTable loot)
+    private void Add(CorpseData corpse)
     {
-        HashSet<string>? result = null;
+        if (corpse.MyNPC != null)
+            Add(corpse.MyNPC, corpse.MyNPC.NPCName);
+    }
+
+    private void Add(RotChest chest)
+    {
+        if (chest != null)
+            Add(chest, "Loot Chest");
+    }
+
+    private void Add(Component source, string name)
+    {
+        var loot = source.GetComponent<LootTable>();
+        if (loot != null && FindNeededItems(loot) is { } items)
+            _found.Add(new LootContainer(source, name, items));
+    }
+
+    private Dictionary<string, (int Have, int Need)>? FindNeededItems(LootTable loot)
+    {
+        Dictionary<string, (int Have, int Need)>? result = null;
         foreach (var item in loot.ActualDrops)
         {
             if (
@@ -209,8 +229,8 @@ public sealed class LootScanner
                 && _needs.Contains(item.ItemName)
             )
             {
-                result ??= new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
-                result.Add(item.ItemName);
+                result ??= new(StringComparer.OrdinalIgnoreCase);
+                result[item.ItemName] = _needs.ProgressOf(item.ItemName);
             }
         }
         return result;

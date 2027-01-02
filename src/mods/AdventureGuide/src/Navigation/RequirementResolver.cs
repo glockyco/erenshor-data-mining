@@ -108,6 +108,9 @@ public sealed class RequirementResolver
     private readonly Func<QuestEntry, string?, QuestStep?> _currentStep;
     private readonly Func<string, bool> _isLive;
 
+    // Whether a character, or what the step needs from it, is in the zone.
+    private readonly Func<string, string?, bool> _isThere;
+
     // The quest to follow in place of a needed one, see StepProgress.QuestThatAsksFor.
     private readonly Func<QuestEntry, QuestStep, QuestEntry?> _askedBy;
 
@@ -132,13 +135,21 @@ public sealed class RequirementResolver
     // what opens the way, because each still waits for this requirement.
     private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// How many searches have run, and how many ways they looked at. A search is
+    /// what costs the most, so the tests set limits for both.
+    /// </summary>
+    internal int Searches { get; private set; }
+    internal int WaysLookedAt { get; private set; }
+
     public RequirementResolver(
         GuideData data,
         GateConditions gates,
         ZoneGraph graph,
         Func<QuestEntry, string?, QuestStep?> currentStep,
         Func<string, bool>? isLive = null,
-        Func<QuestEntry, QuestStep, QuestEntry?>? askedBy = null
+        Func<QuestEntry, QuestStep, QuestEntry?>? askedBy = null,
+        Func<string, string?, bool>? isThere = null
     )
     {
         _data = data;
@@ -146,6 +157,7 @@ public sealed class RequirementResolver
         _graph = graph;
         _currentStep = currentStep;
         _isLive = isLive ?? (_ => false);
+        _isThere = isThere ?? ((_, _) => false);
         _askedBy = askedBy ?? ((_, _) => null);
     }
 
@@ -218,6 +230,7 @@ public sealed class RequirementResolver
         var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var routes = default(ZoneGraph.RouteLookup)!;
         bool requirement = false;
+        Searches++;
         _rememberedOwner = null;
         _pursued.Clear();
         while (true)
@@ -291,7 +304,7 @@ public sealed class RequirementResolver
                 : null;
             foreach (var candidate in Candidates(quest, step, routes, sourceChoice))
             {
-                Evaluate(candidate, quest, routes, requirement ? null : pinnedLine);
+                Evaluate(candidate, step, quest, routes, requirement ? null : pinnedLine);
                 if (
                     candidate.Missing == null
                     && candidate.Failure == null
@@ -300,6 +313,7 @@ public sealed class RequirementResolver
                     available?.Add(candidate);
                 gatedAlternative |= candidate.Missing != null || candidate.Failure != null;
                 _evaluated.Add(candidate);
+                WaysLookedAt++;
                 if (
                     candidate is { RewardQuest: not null, Failure: null, Source: { } reward }
                     && (
@@ -905,6 +919,7 @@ public sealed class RequirementResolver
 
     private void Evaluate(
         Candidate candidate,
+        QuestStep step,
         QuestEntry owner,
         ZoneGraph.RouteLookup routes,
         ZoneLineEntry? pinnedLine
@@ -966,6 +981,16 @@ public sealed class RequirementResolver
                 );
             }
         }
+        // The fight that brings the character is won when it is there.
+        if (
+            candidate.Advisories != null
+            && candidate.Spawn is { } awaited
+            && _data.IsAwaited(awaited)
+            && string.Equals(awaited.Scene, scene, StringComparison.OrdinalIgnoreCase)
+            && (candidate.Source == null ? step.TargetKey : candidate.Source.SourceKey) is { } there
+            && _isThere(there, step.TargetType == "item" ? step.TargetName : null)
+        )
+            candidate.Advisories = null;
         if (candidate.Scene.Length == 0)
         {
             candidate.Hops = int.MaxValue;

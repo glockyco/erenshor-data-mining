@@ -1,4 +1,5 @@
 using AdventureGuide.Config;
+using AdventureGuide.Core;
 using HarmonyLib;
 
 namespace AdventureGuide.Patches;
@@ -27,7 +28,7 @@ internal static class CharacterCreatePatch
             && slot.index == __state.Value
             && !string.IsNullOrEmpty(slot.CharName)
         )
-            PatchGuard.Run(nameof(CharacterCreatePatch), __state.Value, ResetSlot);
+            FailureGuard.Run(nameof(CharacterCreatePatch), __state.Value, ResetSlot);
     }
 
     private static void ResetSlot(int slot) => Config?.ResetCharacterSlot(slot);
@@ -47,7 +48,7 @@ internal static class CharacterDeletePatch
     private static void Postfix(int __state)
     {
         if (__state >= 0)
-            PatchGuard.Run(nameof(CharacterDeletePatch), __state, ResetSlot);
+            FailureGuard.Run(nameof(CharacterDeletePatch), __state, ResetSlot);
     }
 
     private static void ResetSlot(int slot) => Config?.ResetCharacterSlot(slot);

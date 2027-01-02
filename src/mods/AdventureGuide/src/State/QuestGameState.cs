@@ -6,55 +6,61 @@ namespace AdventureGuide.State;
 /// <summary>
 /// Narrow read boundary between quest logic and the game's static state.
 /// Production reads GameData; tests provide deterministic snapshots without
-/// loading Unity engine singletons.
+/// loading Unity engine singletons. Only <see cref="QuestStateTracker"/> reads
+/// it, once in each tick.
 /// </summary>
 internal interface IQuestGameState
 {
     /// <summary>
-    /// Entries in the game's active and completed lists. Some scripts write to
-    /// the lists directly, and a changed length is the only trace they leave.
+    /// Fill in the quests of the journal and the completed ones. Returns whether
+    /// they differ from the last call. "everything" fills them in even if they don't,
+    /// because the last call may have stopped halfway.
     /// </summary>
-    (int Active, int Completed) QuestListLengths { get; }
-
-    void CopyActiveQuestsTo(HashSet<string> destination);
-
-    void CopyCompletedQuestsTo(HashSet<string> destination);
-
-    /// <summary>Items in the bags.</summary>
-    void CopyInventoryCountsTo(Dictionary<string, int> destination);
+    bool ReadQuests(HashSet<string> active, HashSet<string> completed, bool everything);
 
     /// <summary>
-    /// Items in the equipment slots. The game's item checks count them like
-    /// items in the bags (Inventory.HasItem).
+    /// Count what the player holds and wears. Returns whether an item changed
+    /// that somebody asked for. "everything" counts also when no slot changed.
     /// </summary>
-    void CopyEquippedCountsTo(Dictionary<string, int> destination);
-
-    /// <summary>Items in the aura, charm and cosmetic slots, which those checks leave out.</summary>
-    void CopyOtherWornItemsTo(HashSet<string> destination);
+    bool ReadItems(HeldItems items, bool everything);
 
     /// <summary>Returns whether a faction began or ceased to attack the player.</summary>
     bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings);
 
-    bool ReadAccountState(string key);
+    /// <summary>Whether any character of the account has claimed the Reliquary.</summary>
+    bool ReliquaryClaimed { get; }
 
-    string? ReadCharacterZoneState(string key);
+    /// <summary>Where the way out of the Reliquary leads.</summary>
+    string? ReturnZone { get; }
 
-    Vector3? ReadCharacterPositionState(string key);
+    Vector3? ReturnLanding { get; }
 
     int PlayerLevel { get; }
 
-    /// <summary>The level at which the game's levels end.</summary>
+    /// <summary>The level at which the game's levels end. It never changes.</summary>
     int MaxLevel { get; }
 
     /// <summary>The class as the game's data names it, such as "Duelist" for a Windblade.</summary>
     string? PlayerClass { get; }
 }
 
+/// <summary>
+/// Reads the game. Scripts write to quest lists and slots without a call that a
+/// patch could observe, so it compares each entry with the last look. That only
+/// compares references and numbers, and runs in every frame.
+/// </summary>
 internal sealed class LiveQuestGameState : IQuestGameState
 {
-    public static readonly LiveQuestGameState Instance = new();
+    private readonly KeptList _active = new();
+    private readonly KeptList _completed = new();
+    private readonly KeptSlots _bags = new();
+    private readonly KeptSlots _equipment = new();
+    private readonly KeptSlots _cosmetics = new();
+    private readonly KeptSlots _aura = new();
+    private readonly KeptSlots _charm = new();
 
-    private LiveQuestGameState() { }
+    // Spelling out a key allocates, and a recount needs the key of every slot.
+    private readonly Dictionary<Item, string> _keys = new();
 
     public int PlayerLevel => GameData.PlayerStats != null ? GameData.PlayerStats.Level : 0;
 
@@ -72,8 +78,11 @@ internal sealed class LiveQuestGameState : IQuestGameState
         }
     }
 
-    public (int Active, int Completed) QuestListLengths =>
-        (GameData.HasQuest?.Count ?? 0, GameData.CompletedQuests?.Count ?? 0);
+    public bool ReliquaryClaimed => GameData.AccountClaimedReliquary;
+
+    public string? ReturnZone => GameData.ReliqDest;
+
+    public Vector3? ReturnLanding => GameData.ReliqLanding;
 
     public bool UpdateStandings(IReadOnlyDictionary<string, FactionStanding> standings)
     {
@@ -85,95 +94,97 @@ internal sealed class LiveQuestGameState : IQuestGameState
         return changed;
     }
 
-    public bool ReadAccountState(string key) =>
-        key switch
-        {
-            EncounterStateKeys.ReliquaryClaimed => GameData.AccountClaimedReliquary,
-            _ => throw new ArgumentException($"Unknown account state {key}", nameof(key)),
-        };
-
-    public string? ReadCharacterZoneState(string key) =>
-        key switch
-        {
-            EncounterStateKeys.ReturnZone => GameData.ReliqDest,
-            _ => throw new ArgumentException($"Unknown character zone state {key}", nameof(key)),
-        };
-
-    public Vector3? ReadCharacterPositionState(string key) =>
-        key switch
-        {
-            EncounterStateKeys.ReturnLanding => GameData.ReliqLanding,
-            _ => throw new ArgumentException(
-                $"Unknown character position state {key}",
-                nameof(key)
-            ),
-        };
-
-    public void CopyActiveQuestsTo(HashSet<string> destination)
+    public bool ReadQuests(HashSet<string> active, HashSet<string> completed, bool everything)
     {
-        if (GameData.HasQuest == null)
-            return;
-        foreach (var quest in GameData.HasQuest)
-            destination.Add(quest);
+        bool changed = _active.Update(GameData.HasQuest);
+        changed |= _completed.Update(GameData.CompletedQuests);
+        if (!changed && !everything)
+            return false;
+        active.Clear();
+        active.UnionWith(_active.Items);
+        completed.Clear();
+        completed.UnionWith(_completed.Items);
+        return true;
     }
 
-    public void CopyCompletedQuestsTo(HashSet<string> destination)
-    {
-        if (GameData.CompletedQuests == null)
-            return;
-        foreach (var quest in GameData.CompletedQuests)
-            destination.Add(quest);
-    }
-
-    public void CopyInventoryCountsTo(Dictionary<string, int> destination)
-    {
-        if (GameData.PlayerInv != null)
-            AddCounts(GameData.PlayerInv.StoredSlots, destination);
-    }
-
-    public void CopyEquippedCountsTo(Dictionary<string, int> destination)
-    {
-        if (GameData.PlayerInv != null)
-            AddCounts(GameData.PlayerInv.EquipmentSlots, destination);
-    }
-
-    public void CopyOtherWornItemsTo(HashSet<string> destination)
+    public bool ReadItems(HeldItems items, bool everything)
     {
         var inventory = GameData.PlayerInv;
-        if (inventory == null)
-            return;
-        Add(inventory.AuraSlot);
-        Add(inventory.CharmSlot);
-        if (inventory.CosmeticSlots != null)
-            foreach (var slot in inventory.CosmeticSlots)
-                Add(slot);
+        bool exists = inventory != null;
+        bool changed = _bags.Update(exists ? inventory!.StoredSlots : null);
+        changed |= _equipment.Update(exists ? inventory!.EquipmentSlots : null);
+        changed |= _cosmetics.Update(exists ? inventory!.CosmeticSlots : null);
+        changed |= _aura.Update(exists ? inventory!.AuraSlot : null);
+        changed |= _charm.Update(exists ? inventory!.CharmSlot : null);
+        if (!changed && !everything)
+            return false;
 
-        void Add(ItemIcon? slot)
+        items.BeginCount();
+        foreach (var (item, quantity) in _bags.Slots)
+            if (KeyOf(item) is { } key)
+                items.AddBagged(key, InventoryCountPolicy.CountOf(IsStackable(item!), quantity));
+        foreach (var (item, quantity) in _equipment.Slots)
+            if (KeyOf(item) is { } key)
+                items.AddEquipped(key, InventoryCountPolicy.CountOf(IsStackable(item!), quantity));
+        AddWornElsewhere(items, _cosmetics);
+        AddWornElsewhere(items, _aura);
+        AddWornElsewhere(items, _charm);
+        return items.EndCount();
+    }
+
+    private void AddWornElsewhere(HeldItems items, KeptSlots slots)
+    {
+        foreach (var (item, _) in slots.Slots)
+            if (KeyOf(item) is { } key)
+                items.AddWornElsewhere(key);
+    }
+
+    private static bool IsStackable(Item item) => item.RequiredSlot == Item.SlotType.General;
+
+    private string? KeyOf(Item? item)
+    {
+        if (item == null || item == GameData.PlayerInv!.Empty)
+            return null;
+        if (!_keys.TryGetValue(item, out string key))
+            _keys[item] = key = "item:" + item.name.Trim().ToLowerInvariant();
+        return key;
+    }
+
+    /// <summary>The items and amounts of some slots at the last look.</summary>
+    private sealed class KeptSlots
+    {
+        public readonly List<(Item? Item, int Quantity)> Slots = new();
+
+        /// <summary>Returns whether a slot holds something else than before.</summary>
+        public bool Update(List<ItemIcon>? slots)
         {
-            if (ItemIn(slot) is { } item)
-                destination.Add(KeyOf(item));
+            bool changed = Resize(slots?.Count ?? 0);
+            for (int i = 0; i < Slots.Count; i++)
+                changed |= Update(i, slots![i]);
+            return changed;
+        }
+
+        public bool Update(ItemIcon? slot) => Resize(1) | Update(0, slot);
+
+        private bool Update(int at, ItemIcon? slot)
+        {
+            var item = slot is null ? null : slot.MyItem;
+            int quantity = slot is null ? 0 : slot.Quantity;
+            var kept = Slots[at];
+            if (ReferenceEquals(item, kept.Item) && quantity == kept.Quantity)
+                return false;
+            Slots[at] = (item, quantity);
+            return true;
+        }
+
+        private bool Resize(int count)
+        {
+            if (Slots.Count == count)
+                return false;
+            Slots.Clear();
+            for (int i = 0; i < count; i++)
+                Slots.Add(default);
+            return true;
         }
     }
-
-    private static void AddCounts(
-        IReadOnlyList<ItemIcon>? slots,
-        Dictionary<string, int> destination
-    )
-    {
-        if (slots == null)
-            return;
-        for (int i = 0; i < slots.Count; i++)
-            if (ItemIn(slots[i]) is { } item)
-                InventoryCountPolicy.Add(
-                    destination,
-                    KeyOf(item),
-                    item.RequiredSlot == Item.SlotType.General,
-                    slots[i].Quantity
-                );
-    }
-
-    private static Item? ItemIn(ItemIcon? slot) =>
-        slot?.MyItem == null || slot.MyItem == GameData.PlayerInv!.Empty ? null : slot.MyItem;
-
-    private static string KeyOf(Item item) => "item:" + item.name.Trim().ToLowerInvariant();
 }

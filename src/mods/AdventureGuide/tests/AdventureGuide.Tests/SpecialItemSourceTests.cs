@@ -6,6 +6,8 @@ using Newtonsoft.Json;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 public sealed class SpecialItemSourceTests
 {
     private static ItemSource WorldDrop(double? chance = 0.1) =>

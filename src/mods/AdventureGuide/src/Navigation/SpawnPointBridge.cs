@@ -35,7 +35,8 @@ public sealed class SpawnPointBridge
 
         /// <summary>
         /// The SpawnPoint cannot spawn: a quest gate, an encounter script, or a
-        /// completed stop quest holds it.
+        /// completed stop quest holds it. Or a script has switched off a
+        /// directly-placed NPC and may bring it back at any time.
         /// </summary>
         Withheld,
 
@@ -97,6 +98,9 @@ public sealed class SpawnPointBridge
 
     private readonly Dictionary<PosKey, SpawnPoint> _index = new();
     private readonly List<SpawnPoint> _spawnPoints = new();
+
+    // Whether each of them could spawn when last looked at.
+    private readonly List<bool> _maySpawn = new();
     private int _indexedRegistrations = -1;
 
     // SpawnPoint IDs the game saved with a running respawn timer when the
@@ -125,8 +129,11 @@ public sealed class SpawnPointBridge
     // Directly-placed NPC cache: trimmed lowercase NPCName and scene object
     // name → NPC references. Built per Rebuild from FindObjectsOfType and
     // extended by NPCs that start later (scene objects switched on by events).
-    // Destroyed NPCs become Unity-null and are filtered at lookup time.
-    private readonly Dictionary<string, List<NPC>> _npcByName = new();
+    // Each keeps where it stood then, because a body that is gone can't say it.
+    private readonly Dictionary<string, List<(NPC Npc, Vector3 Place)>> _npcByName = new();
+
+    // Placed NPCs that a script has switched off, among those asked for.
+    private readonly List<NPC> _switchedOff = new();
 
     /// <summary>Live SpawnPoints of the indexed scene.</summary>
     public IReadOnlyList<SpawnPoint> SpawnPoints => _spawnPoints;
@@ -149,6 +156,7 @@ public sealed class SpawnPointBridge
     {
         _index.Clear();
         _spawnPoints.Clear();
+        _maySpawn.Clear();
         _restoredRespawns.Clear();
         _lastSpawnedNames.Clear();
         _spawnTableNames.Clear();
@@ -156,6 +164,7 @@ public sealed class SpawnPointBridge
         _targets.Clear();
         _prefabKeys.Clear();
         _npcByName.Clear();
+        _switchedOff.Clear();
         _indexedRegistrations = 0;
     }
 
@@ -175,6 +184,7 @@ public sealed class SpawnPointBridge
     {
         _index.Clear();
         _spawnPoints.Clear();
+        _maySpawn.Clear();
         _spawnTableNames.Clear();
         _spawnTiers.Clear();
         _targets.Clear();
@@ -204,7 +214,8 @@ public sealed class SpawnPointBridge
 
         _npcByName.Clear();
         // One FindObjectsOfType call per scene load, reused for all GetState calls.
-        foreach (var npc in UnityEngine.Object.FindObjectsOfType<NPC>())
+        // It also finds the ones that are switched off, which are not dead.
+        foreach (var npc in UnityEngine.Object.FindObjectsOfType<NPC>(true))
             AddDirectlyPlacedCandidate(npc);
     }
 
@@ -239,11 +250,11 @@ public sealed class SpawnPointBridge
         var nameKey = name.Trim().ToLowerInvariant();
         if (!_npcByName.TryGetValue(nameKey, out var list))
         {
-            list = new List<NPC>();
+            list = new List<(NPC, Vector3)>();
             _npcByName[nameKey] = list;
         }
-        if (!list.Contains(npc))
-            list.Add(npc);
+        if (!list.Exists(known => known.Npc == npc))
+            list.Add((npc, npc.transform.position));
     }
 
     /// <summary>Index SpawnPoints that registered since the last call.</summary>
@@ -269,8 +280,32 @@ public sealed class SpawnPointBridge
             return;
         var pos = sp.transform.position;
         // First SpawnPoint at a position wins (collisions not expected)
-        if (_index.TryAdd(new PosKey(pos.x, pos.y, pos.z), sp))
-            _spawnPoints.Add(sp);
+        if (!_index.TryAdd(new PosKey(pos.x, pos.y, pos.z), sp))
+            return;
+        _spawnPoints.Add(sp);
+        _maySpawn.Add(MaySpawn(sp));
+    }
+
+    // The game switches canSpawn of a point back and forth when one quest brings
+    // its character and another that ends it is done as well.
+    private static bool MaySpawn(SpawnPoint sp) => sp.canSpawn && !IsStopQuestCompleted(sp);
+
+    /// <summary>
+    /// Whether a script has stopped a spawn point or let it spawn again since the
+    /// last call, as FernallaFightEvent does for its fight. Nothing reports that.
+    /// </summary>
+    public bool ObservePermissions()
+    {
+        bool changed = false;
+        for (int i = 0; i < _spawnPoints.Count; i++)
+        {
+            bool maySpawn = MaySpawn(_spawnPoints[i]);
+            if (_maySpawn[i] == maySpawn)
+                continue;
+            _maySpawn[i] = maySpawn;
+            changed = true;
+        }
+        return changed;
     }
 
     /// <summary>
@@ -289,11 +324,16 @@ public sealed class SpawnPointBridge
         // often aren't in NPCTable.LiveNPCs and can drift from placed position.
         // The scene object name in the key identifies the NPC even when the
         // guide's display name differs from its NPCName.
+        bool switchedOff = false;
+        bool died = false;
         var npc = (
             Data.CharacterStableKey.TryParsePlaced(stableKey, out var placedKey)
-                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName)
+                ? FindDirectlyPlacedNPC(x, y, z, placedKey.ObjectName, ref switchedOff, ref died)
                 : null
-        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName);
+        ) ?? FindDirectlyPlacedNPC(x, y, z, expectedNPCName, ref switchedOff, ref died);
+        // A twin that waits for its quest doesn't bring back the one that died.
+        if (npc == null && switchedOff && !died)
+            return new SpawnInfo(SpawnState.Withheld);
         if (npc != null)
         {
             // Mining nodes stay "alive" when mined — the NPC persists with
@@ -388,7 +428,7 @@ public sealed class SpawnPointBridge
         foreach (var prefab in spawns)
         {
             if (prefab != null)
-                tiers |= data.EncounterTierOf(Data.CharacterStableKey.FromObjectName(prefab.name));
+                tiers |= data.EncounterTierOf(Data.CharacterStableKey.FromPrefabName(prefab.name));
         }
         return tiers;
     }
@@ -412,7 +452,7 @@ public sealed class SpawnPointBridge
         if (!_prefabKeys.TryGetValue(id, out var key))
         {
             var prefab = NpcOrigins.PrefabName(npc);
-            key = prefab == null ? null : Data.CharacterStableKey.FromObjectName(prefab);
+            key = prefab == null ? null : Data.CharacterStableKey.FromPrefabName(prefab);
             _prefabKeys[id] = key;
         }
         return key;
@@ -451,7 +491,7 @@ public sealed class SpawnPointBridge
         {
             if (prefab == null)
                 continue;
-            var prefabKey = Data.CharacterStableKey.FromObjectName(prefab.name);
+            var prefabKey = Data.CharacterStableKey.FromPrefabName(prefab.name);
             if (!string.Equals(prefabKey, stableKey, System.StringComparison.OrdinalIgnoreCase))
                 continue;
             var npc = prefab.GetComponent<NPC>();
@@ -549,27 +589,60 @@ public sealed class SpawnPointBridge
     /// <summary>
     /// Find a live NPC matching the expected name within proximity of the
     /// static spawn position. Uses the name cache built during Rebuild.
-    /// Destroyed NPCs (Unity-null) are skipped.
+    /// Destroyed NPCs (Unity-null) and bodies count as died. An ore node stays,
+    /// because it has its own state.
     /// </summary>
-    private NPC? FindDirectlyPlacedNPC(float x, float y, float z, string expectedName)
+    private NPC? FindDirectlyPlacedNPC(
+        float x,
+        float y,
+        float z,
+        string expectedName,
+        ref bool switchedOff,
+        ref bool died
+    )
     {
         if (!_npcByName.TryGetValue(expectedName.Trim().ToLowerInvariant(), out var candidates))
             return null;
 
         var target = new Vector3(x, y, z);
-        foreach (var npc in candidates)
+        foreach (var (npc, place) in candidates)
         {
             // Unity fake-null: destroyed since Rebuild
-            if (npc == null)
+            bool isGone = npc == null;
+            var position = isGone ? place : npc!.transform.position;
+            if (!DirectPlacementPolicy.IsSamePlacement((position - target).sqrMagnitude))
                 continue;
-            if (
-                DirectPlacementPolicy.IsSamePlacement(
-                    (npc.transform.position - target).sqrMagnitude
-                )
-            )
+            if (isGone || npc!.GetComponent<MiningNode>() == null && !IsAlive(npc))
+            {
+                died = true;
+                continue;
+            }
+            if (npc.gameObject.activeInHierarchy)
                 return npc;
+            switchedOff = true;
+            if (!_switchedOff.Contains(npc))
+                _switchedOff.Add(npc);
         }
         return null;
+    }
+
+    /// <summary>Whether a script has switched a character on again that was off when asked for.</summary>
+    public bool HasReturned()
+    {
+        for (int i = 0; i < _switchedOff.Count; i++)
+        {
+            if (_switchedOff[i] != null && !_switchedOff[i].gameObject.activeInHierarchy)
+                continue;
+            _switchedOff.RemoveAt(i);
+            return true;
+        }
+        return false;
+    }
+
+    private static bool IsAlive(NPC npc)
+    {
+        var character = npc.GetComponent<Character>();
+        return character == null || character.Alive;
     }
 
     // ── Mining node helpers ─────────────────────────────────────────

@@ -9,7 +9,11 @@ internal sealed class TreasureHunt
     private TreasureHunting? _hunting;
     public TreasureHuntState State { get; } = new();
 
-    public TreasureHuntChange Poll(string currentScene)
+    /// <summary>What the last look found.</summary>
+    public TreasureHuntChange Change { get; private set; }
+
+    /// <summary>Returns whether the hunt changed.</summary>
+    public bool Poll(string currentScene)
     {
         var manager = GameData.GM;
         if (manager != _manager)
@@ -18,9 +22,13 @@ internal sealed class TreasureHunt
             _hunting = manager != null ? manager.GetComponent<TreasureHunting>() : null;
         }
         if (currentScene is "Menu" or "LoadScene" || _hunting == null)
-            return State.Observe("", 0, 0, 0);
-        var loc = _hunting.TreasureLoc;
-        return State.Observe(_hunting.TreasureZone, loc.x, loc.y, loc.z);
+            Change = State.Observe("", 0, 0, 0);
+        else
+        {
+            var loc = _hunting.TreasureLoc;
+            Change = State.Observe(_hunting.TreasureZone, loc.x, loc.y, loc.z);
+        }
+        return Change != TreasureHuntChange.None;
     }
 
     public void Clear()

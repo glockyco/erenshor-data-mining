@@ -6,6 +6,8 @@ using AdventureGuide.UI;
 
 namespace AdventureGuide.Tests;
 
+using SpawnPoint = AdventureGuide.Data.SpawnPoint;
+
 /// <summary>
 /// The plan that navigation, the tracker and the quest page share. The tracker
 /// once chose places by rules of its own and sent the player elsewhere than [NAV].
@@ -21,6 +23,7 @@ public sealed class StepPlannerTests
     {
         var walk = new QuestWalk(Guide, Rewards);
         walk.Game.PlayerLevel = level;
+        walk.State.Update();
         var quest = Guide.GetByDBName(dbName)!;
         var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
         var plan = walk.Planner().Plan(quest, step);
@@ -67,9 +70,8 @@ public sealed class StepPlannerTests
         walk.Game.PlayerLevel = 1;
         walk.State.OnSceneChanged(scene);
         prepare(walk);
-        walk.State.SyncFromGameData();
+        walk.State.Update();
         var planner = walk.Planner();
-        planner.RebuildRoutes();
         var quest = Guide.GetByDBName("LEAVESTOWAWAY")!;
         var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
         var plan = planner.Plan(quest, step);
@@ -253,8 +255,7 @@ public sealed class StepPlannerTests
         var quest = Guide.GetByDBName("VithTokenMOB2")!;
         string? Source()
         {
-            planner.BeginRound();
-            return planner.PlanInRound(quest, quest.Steps![0]).Source?.Name;
+            return Round(planner, [(quest, quest.Steps![0])])[quest].Source?.Name;
         }
         bool Observe() => planner.ObserveScripted(key => walk.IsLive(key) ? 7 : 0);
 
@@ -279,48 +280,27 @@ public sealed class StepPlannerTests
         var planner = walk.Planner();
         Assert.True(planner.ObserveScripted(_ => 1));
         int before = planner.Revision;
-        Assert.True(planner.ObserveScripted(_ => 2));
+        // The arrow follows the nearest of two arena fighters without a search.
+        Assert.False(planner.ObserveScripted(_ => 2));
         Assert.Equal(before, planner.Revision);
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void A_key_that_is_picked_up_before_the_routes_are_rebuilt_counts(bool hadPlan)
+    [Fact]
+    public void A_key_opens_its_way_in_the_next_plan()
     {
         var walk = new QuestWalk(Guide, Rewards);
         var planner = walk.Planner();
         var quest = Guide.GetByDBName("BraxRune")!;
         // Without the Ancient Braxonian Key, the only way leads through the Reliquary.
-        bool NeedsKey()
-        {
-            planner.BeginRound();
-            return planner
-                .PlanInRound(quest, quest.Steps![0])
+        bool NeedsKey() =>
+            planner
+                .Plan(quest, quest.Steps![0])
                 .Requirements.Chain.Any(link => link.Label.Contains("Reliquary Key"));
-        }
-        planner.RebuildRoutes();
-        if (hadPlan)
-            Assert.True(NeedsKey());
+        Assert.True(NeedsKey());
 
         walk.Game.Inventory["item:key -  ancient braxonian key"] = 1;
-        walk.State.OnInventoryChanged();
-        NeedsKey();
-        Assert.True(planner.IsBehind);
-        planner.RebuildRoutes();
+        walk.State.Update();
         Assert.False(NeedsKey());
-        Assert.False(planner.IsBehind);
-    }
-
-    [Fact]
-    public void Rebuilt_routes_alone_keep_the_plans()
-    {
-        // Every death in the zone rebuilds them.
-        var walk = new QuestWalk(Guide, Rewards);
-        var planner = walk.Planner();
-        int before = planner.Revision;
-        planner.RebuildRoutes();
-        Assert.Equal(before, planner.Revision);
     }
 
     [Fact]
@@ -335,22 +315,80 @@ public sealed class StepPlannerTests
         {
             for (int round = 1; ; round++)
             {
-                planner.BeginRound();
-                foreach (var quest in quests)
-                    planner.PlanInRound(
-                        quest,
-                        StepProgress.GetCurrentStep(quest, walk.State, Guide)!
-                    );
+                Round(
+                    planner,
+                    [
+                        .. quests.Select(quest =>
+                            (quest, StepProgress.GetCurrentStep(quest, walk.State, Guide)!)
+                        ),
+                    ]
+                );
                 if (!planner.IsBehind)
                     return round;
             }
         }
         // Nothing can stand in for a plan that was never made.
         Assert.Equal(1, Rounds());
-        walk.Game.Inventory["item:unrelated"] = 1;
-        walk.State.OnInventoryChanged();
-        planner.RebuildRoutes();
+        walk.Game.PlayerLevel--;
+        walk.State.Update();
         Assert.Equal(3, Rounds());
         Assert.Equal(1, Rounds());
+    }
+
+    [Fact]
+    public void The_plan_that_has_waited_longest_is_next_whatever_changes_meanwhile()
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        (QuestEntry Quest, QuestStep)[] wanted =
+        [
+            .. new[] { "WoflMeat", "VithTokenMOB2", "ANGLERRING" }
+                .Select(name => Guide.GetByDBName(name)!)
+                .Select(quest => (quest, StepProgress.GetCurrentStep(quest, walk.State, Guide)!)),
+        ];
+        var before = Round(planner, wanted);
+        for (int turn = 0; turn < wanted.Length; turn++)
+        {
+            walk.Game.PlayerLevel--;
+            walk.State.Update();
+            var after = Round(planner, wanted);
+            Assert.All(wanted.Select((want, at) => (want.Quest, at)), row =>
+                Assert.Equal(
+                    row.at != turn,
+                    ReferenceEquals(before[row.Quest].Requirements, after[row.Quest].Requirements)
+                )
+            );
+            before = after;
+        }
+    }
+
+    [Fact]
+    public void A_round_waits_while_something_else_searches()
+    {
+        var walk = new QuestWalk(Guide, Rewards);
+        var planner = walk.Planner();
+        var quest = Guide.GetByDBName("WoflMeat")!;
+        var step = StepProgress.GetCurrentStep(quest, walk.State, Guide)!;
+        Round(planner, [(quest, step)]);
+        walk.Game.PlayerLevel--;
+        walk.State.Update();
+
+        UnityEngine.Time.frameCount++;
+        planner.Resolve(quest, step, "Azure", null, null, out _, out _);
+        planner.PlanRound([(quest, step)], []);
+        Assert.True(planner.IsBehind);
+        Round(planner, [(quest, step)]);
+        Assert.False(planner.IsBehind);
+    }
+
+    private static Dictionary<QuestEntry, StepPlan> Round(
+        StepPlanner planner,
+        IReadOnlyList<(QuestEntry, QuestStep)> wanted
+    )
+    {
+        UnityEngine.Time.frameCount++;
+        var plans = new Dictionary<QuestEntry, StepPlan>();
+        planner.PlanRound(wanted, plans);
+        return plans;
     }
 }

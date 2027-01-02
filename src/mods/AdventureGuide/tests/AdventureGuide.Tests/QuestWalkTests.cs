@@ -79,7 +79,7 @@ public sealed class QuestWalkTests : IDisposable
                     var slots = worn ? walk.Game.Equipped : walk.Game.Inventory;
                     slots[item.ItemStableKey] = item.Quantity;
                 }
-                walk.State.OnInventoryChanged();
+                walk.State.Update();
                 return walk.Finish(quest);
             })
         );
@@ -91,7 +91,7 @@ public sealed class QuestWalkTests : IDisposable
             {
                 var last = quest.RequiredItems![^1];
                 walk.Game.Inventory[last.ItemStableKey] = last.Quantity;
-                walk.State.OnInventoryChanged();
+                walk.State.Update();
                 return walk.Finish(quest);
             })
         );
@@ -161,7 +161,7 @@ public sealed class QuestWalkTests : IDisposable
         var quest = Guide.GetByStableKey("quest:shiver-torch")!;
         var walk = new QuestWalk(Guide, Rewards);
         walk.Game.Inventory["item:gen - shivering belt lamp"] = 1;
-        walk.State.OnInventoryChanged();
+        walk.State.Update();
         Assert.Contains("the game refuses this ending now", walk.Finish(quest));
     }
 

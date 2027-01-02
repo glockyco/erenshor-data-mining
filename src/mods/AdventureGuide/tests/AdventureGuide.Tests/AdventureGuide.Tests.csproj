@@ -81,6 +81,8 @@
             Link="State/EncounterProjection.cs"
         />
         <Compile Include="../../src/State/QuestGameState.cs" Link="State/QuestGameState.cs" />
+        <Compile Include="../../src/State/HeldItems.cs" Link="State/HeldItems.cs" />
+        <Compile Include="../../src/State/KeptList.cs" Link="State/KeptList.cs" />
         <Compile Include="../../src/State/QuestStateTracker.cs" Link="State/QuestStateTracker.cs" />
         <Compile Include="../../src/State/GameGateFacts.cs" Link="State/GameGateFacts.cs" />
         <Compile Include="../../src/State/TreasureHunt.cs" Link="State/TreasureHunt.cs" />
@@ -114,8 +116,7 @@
             Include="../../src/State/InventoryCountPolicy.cs"
             Link="State/InventoryCountPolicy.cs"
         />
-        <Compile Include="../../src/State/QuestMirrorPolicy.cs" Link="State/QuestMirrorPolicy.cs" />
-        <Compile Include="../../src/Patches/PatchGuard.cs" Link="Patches/PatchGuard.cs" />
+        <Compile Include="../../src/Core/FailureGuard.cs" Link="Core/FailureGuard.cs" />
         <Compile
             Include="../../src/Patches/DeathObservationPolicy.cs"
             Link="Patches/DeathObservationPolicy.cs"
@@ -242,10 +243,73 @@
             Include="../../src/UI/ZoneLineAlternativeLabels.cs"
             Link="UI/ZoneLineAlternativeLabels.cs"
         />
+        <Compile Include="../../src/UI/FilterState.cs" Link="UI/FilterState.cs" />
+        <Compile Include="../../src/UI/QuestList.cs" Link="UI/QuestList.cs" />
+        <Compile Include="../../src/UI/QuestPage.cs" Link="UI/QuestPage.cs" />
+        <Compile Include="../../src/UI/TrackerRows.cs" Link="UI/TrackerRows.cs" />
+    </ItemGroup>
+
+    <!-- These work with the game's own objects, which GameTestStubs.cs stands in for. -->
+    <ItemGroup>
+        <Compile Include="../../src/Data/GuideData.Game.cs" Link="Data/GuideData.Game.cs" />
+        <Compile Include="../../src/Core/GuideUpdates.cs" Link="Core/GuideUpdates.cs" />
+        <Compile Include="../../src/State/TrackerState.cs" Link="State/TrackerState.cs" />
+        <Compile Include="../../src/Navigation/CameraCache.cs" Link="Navigation/CameraCache.cs" />
+        <Compile
+            Include="../../src/Navigation/EntityRegistry.cs"
+            Link="Navigation/EntityRegistry.cs"
+        />
+        <Compile
+            Include="../../src/Navigation/GroundPickups.cs"
+            Link="Navigation/GroundPickups.cs"
+        />
+        <Compile Include="../../src/Navigation/LootScanner.cs" Link="Navigation/LootScanner.cs" />
+        <Compile
+            Include="../../src/Navigation/MiningNodeTracker.cs"
+            Link="Navigation/MiningNodeTracker.cs"
+        />
+        <Compile
+            Include="../../src/Navigation/NavigationController.cs"
+            Link="Navigation/NavigationController.cs"
+        />
+        <Compile Include="../../src/Navigation/NpcOrigins.cs" Link="Navigation/NpcOrigins.cs" />
+        <Compile
+            Include="../../src/Navigation/SpawnPointBridge.cs"
+            Link="Navigation/SpawnPointBridge.cs"
+        />
+        <Compile
+            Include="../../src/Navigation/SpawnTimerTracker.cs"
+            Link="Navigation/SpawnTimerTracker.cs"
+        />
+        <Compile
+            Include="../../src/Navigation/WorldMarkerSystem.cs"
+            Link="Navigation/WorldMarkerSystem.cs"
+        />
+        <Compile
+            Include="../../src/Patches/CorpseSpawnPatch.cs"
+            Link="Patches/CorpseSpawnPatch.cs"
+        />
+        <Compile Include="../../src/Patches/DeathPatch.cs" Link="Patches/DeathPatch.cs" />
+        <Compile
+            Include="../../src/Patches/LootReturnedPatch.cs"
+            Link="Patches/LootReturnedPatch.cs"
+        />
+        <Compile Include="../../src/Patches/NpcStartPatch.cs" Link="Patches/NpcStartPatch.cs" />
+        <Compile
+            Include="../../src/Patches/QuestAssignPatch.cs"
+            Link="Patches/QuestAssignPatch.cs"
+        />
+        <Compile
+            Include="../../src/Patches/QuestFinishPatch.cs"
+            Link="Patches/QuestFinishPatch.cs"
+        />
+        <Compile Include="../../src/Patches/SpawnPatch.cs" Link="Patches/SpawnPatch.cs" />
+        <Compile Include="../../src/Patches/SpawnResetPatch.cs" Link="Patches/SpawnResetPatch.cs" />
     </ItemGroup>
 
     <ItemGroup>
         <None Include="saved-by-2026.1231.1.cfg" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="scene-gates.txt" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>
