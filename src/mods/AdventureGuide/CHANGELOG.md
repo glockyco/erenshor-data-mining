@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fix most of the freezes after you loot an item that a quest needs.
+- Fix most of the freezes when you gain a level.
+- Fix a short freeze when you open the page of some quests.
+
+## Unreleased
+
 - Fix many of the short freezes while you fight and loot.
 - Fix the arrow leading to the same enemies after you gain levels.
 - Fix the arrow leaving the way that you chose on the quest page.
