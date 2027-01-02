@@ -1,8 +1,15 @@
 #!/bin/bash
 # compare-answers.sh [old revision]: does the guide still say the same as at the old revision, HEAD by default?
+# "No difference" means that no answer in today's guide data changed. It can't see
+#   - old answers, because each situation enters a zone and starts anew. GuideWalkTests looks for those.
+#   - names that the game or a settings file spells differently. SpellingTests has them.
+#   - rules that no case in today's data needs, such as circles of quests or a source with parts in another zone.
+#     A change to such a rule needs a test of its own.
+# Of the sources of a step it writes only the number. Their order shows in the spawn points.
+# SHARE=20 compares only a twentieth of the situations. That is a quick look and no proof, because a mistake can
+# show in a single line of all.
 # AnswerBook.cs says what it asks. The old revision needs that file too. Takes minutes, and about 1 GB.
-# SHARE=10 compares only a tenth of the situations, for a first look. The files stay in output/compare-answers,
-# which git ignores.
+# The files stay in output/compare-answers, which git ignores.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(git -C "$here" rev-parse --show-toplevel)
