@@ -73,6 +73,25 @@ public sealed class SpellingTests
         Assert.Equal(version, guide.State.Version);
     }
 
+    // The game never does this, but another mod can, and every look at the game reads the list.
+    [Fact]
+    public void A_journal_with_an_entry_without_a_name()
+    {
+        using var game = new TestGame(Guide, Player);
+        using var guide = new TestGuide(Guide, game, []);
+        guide.Connect();
+        QuestAssignPatch.Updates!.OnQuestAssigned(null!);
+        GameData.HasQuest!.Add(null!);
+        GameData.HasQuest.Add(Quest);
+        GameData.CompletedQuests!.Add(null!);
+        game.Loot("item:gen - luminstone");
+        guide.Tick();
+        Assert.True(guide.State.IsGameQuestActive(Quest));
+        Assert.Equal(1, guide.State.CountItem("item:gen - luminstone"));
+        // The mod can also start with such a journal.
+        Assert.True(new QuestStateTracker(Guide).IsGameQuestActive(Quest));
+    }
+
     [Fact]
     public void Quests_that_the_game_hands_out_and_ends()
     {

@@ -16,9 +16,12 @@ public sealed partial class GuideData
     public string SpellScene(string scene) =>
         _scenes.TryGetValue(scene, out var known) ? known : scene;
 
-    /// <summary>The same for the DB name of a quest.</summary>
+    /// <summary>
+    /// The same for the DB name of a quest. The journal is a list of the game to which other
+    /// mods can add, so an entry without a name stays as it is, too.
+    /// </summary>
     public string SpellQuest(string dbName) =>
-        _dbNames.TryGetValue(dbName, out var known) ? known : dbName;
+        dbName != null && _dbNames.TryGetValue(dbName, out var known) ? known : dbName!;
 
     /// <summary>The key of an item, from the name of its asset.</summary>
     internal static string ItemKey(string assetName) =>
