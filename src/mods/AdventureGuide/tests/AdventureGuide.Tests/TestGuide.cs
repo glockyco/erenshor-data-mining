@@ -28,7 +28,6 @@ internal sealed class TestGuide : IDisposable
     private readonly LootScanner _loot = new();
     private readonly GroundPickups _pickups = new();
     private readonly GuideUpdates _updates;
-    private readonly FilterState _filter = new();
     private readonly QuestList _list;
     private readonly Dictionary<QuestEntry, QuestPage> _pages = [];
 
@@ -37,6 +36,7 @@ internal sealed class TestGuide : IDisposable
     public WorldMarkerSystem Markers { get; }
     public TrackerState Tracker { get; } = new();
     public TrackerRows Rows { get; }
+    public FilterState Filter { get; } = new();
 
     /// <summary>How often a setting was written to the config file.</summary>
     public int Writes => _saved.Writes;
@@ -69,7 +69,7 @@ internal sealed class TestGuide : IDisposable
             Tracker
         );
         Rows = new TrackerRows(data, State, Nav, Tracker, []);
-        _list = new QuestList(data, State, _filter);
+        _list = new QuestList(data, State, Filter);
         foreach (var quest in pages)
             _pages[quest] = new QuestPage(data, State, Nav);
 
@@ -249,16 +249,16 @@ internal sealed class TestGuide : IDisposable
         return answers;
     }
 
-    private static string Show(ItemSource? source) =>
+    internal static string Show(ItemSource? source) =>
         source == null ? "-" : source.CanonicalSourceId ?? source.SourceKey ?? source.Name ?? "?";
 
-    private static string Show(StepDistance where) =>
+    internal static string Show(StepDistance where) =>
         Invariant($" in {where.Scene} {where.InCurrentZone} {where.Meters:0.0} {where.Label}");
 
     private static string Invariant(FormattableString text) =>
         text.ToString(CultureInfo.InvariantCulture);
 
-    private static string Show(RequirementResolution plan) =>
+    internal static string Show(RequirementResolution plan) =>
         string.Join(
             " | ",
             plan.Quest.DBName,
@@ -304,7 +304,7 @@ internal sealed class TestGuide : IDisposable
             string.Join(" / ", row.Details)
         );
 
-    private string ShowArrow()
+    public string ShowArrow()
     {
         var target = Nav.Target;
         var line = Nav.ZoneLineWaypoint;
