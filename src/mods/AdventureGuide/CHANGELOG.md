@@ -6,7 +6,7 @@
 - Fix most of the freezes when you gain a level.
 - Fix a short freeze when you open the page of some quests.
 
-## Unreleased
+## 2027.102.0
 
 - Fix many of the short freezes while you fight and loot.
 - Fix the arrow leading to the same enemies after you gain levels.

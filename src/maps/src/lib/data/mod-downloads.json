@@ -42,17 +42,17 @@
         }
     },
     "adventure-guide": {
-        "version": "2027.101.0",
-        "released": "2027-01-01",
+        "version": "2027.102.0",
+        "released": "2027-01-02",
         "bepinex": {
-            "file": "AdventureGuide-2027.101.0-BepInEx.zip",
-            "sha256": "b0bb167affedeb3765de6059f89af228669ba19c661cc2a660335fe8d3e44554",
-            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/adventure-guide-v2027.101.0/AdventureGuide-2027.101.0-BepInEx.zip"
+            "file": "AdventureGuide-2027.102.0-BepInEx.zip",
+            "sha256": "2e4b123409850badb8ce2acadc390da475a9b9e857480c9d9da5826687612cde",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/adventure-guide-v2027.102.0/AdventureGuide-2027.102.0-BepInEx.zip"
         },
         "lunaris": {
             "file": "AdventureGuide.dll",
-            "sha256": "0c5246d36266d857b6f545854102833d836c2cf253f71f2a2ea3a86c271e6e59",
-            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/adventure-guide-v2027.101.0/AdventureGuide.dll"
+            "sha256": "b98259dad9221308c5451ee7b8bd84c0d8b7ad99904c88c93f4b6af254511c15",
+            "url": "https://github.com/glockyco/erenshor-data-mining/releases/download/adventure-guide-v2027.102.0/AdventureGuide.dll"
         }
     }
 }

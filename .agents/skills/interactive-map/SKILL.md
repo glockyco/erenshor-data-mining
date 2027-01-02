@@ -50,12 +50,11 @@ unknown provider receipt requires reconciliation, not a blind redeploy.
 Provider recovery is a separately reviewed action using the recorded previous
 deployment/version IDs. It is not an automatic or cross-service rollback.
 
-Production analytics uses the tracked public configuration in `src/maps/.env.production`.
-Do not require a machine-local token to publish the normal site.
-Development leaves analytics off so local browsing does not count as site traffic.
+Cloudflare adds its visitor counter to every page of `compendiums.org` by itself.
+Do not add another one to the site, because then only one of the two reports.
 Prepared publication rejects private dotenv overrides and non-public dotenv
-assignments, so credentials never become approval fingerprints. Keep public
-production build inputs in the maintained production environment file.
+assignments, so credentials never become approval fingerprints. Public production
+build inputs belong in a tracked `.env.production`. The site has none now.
 
 Use the CLI rather than `pnpm dev` or `pnpm build`.
 It sets `ERENSHOR_MAPS_DATABASE_PATH` to the selected clean database.
