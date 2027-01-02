@@ -11,6 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 # Documents a contributor or agent reads to learn how the project works today.
 ACTIVE_DOCUMENTS = (
     "README.md",
+    "CONTRIBUTING.md",
     "ROADMAP.md",
     ".env.example",
     "config.toml",

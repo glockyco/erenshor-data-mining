@@ -157,13 +157,13 @@ def test_flake_builds_locked_python_and_bootstraps_mutable_tools() -> None:
     assert "dotnet tool restore" in flake
     assert "apps = forAllSystems" in flake
 
-    readme = Path("README.md").read_text(encoding="utf-8")
-    assert "nix run .#bootstrap" in readme
+    guide = Path("CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "nix run .#bootstrap" in guide
 
 
 def test_development_docs_point_to_lefthook_not_pre_commit() -> None:
-    readme = Path("README.md").read_text(encoding="utf-8")
+    guide = Path("CONTRIBUTING.md").read_text(encoding="utf-8")
 
-    assert "pnpm exec lefthook install" in readme
-    assert "uv run pre-commit install" not in readme
-    assert "pre-commit hooks" not in readme
+    assert "pnpm exec lefthook install" in guide
+    assert "uv run pre-commit install" not in guide
+    assert "pre-commit hooks" not in guide

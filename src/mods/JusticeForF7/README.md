@@ -13,7 +13,7 @@ Press F7 to hide the UI and press it again to show it. Choose which element cate
 
 ## Build and deploy
 
-Follow the [repository setup](../../../README.md#setup) first. From the repository root, with the game closed:
+Follow the [repository setup](../../../CONTRIBUTING.md#set-up) first. From the repository root, with the game closed:
 
 ```sh
 uv run erenshor mod build --mod justice-for-f7 --loader bepinex
@@ -26,7 +26,7 @@ Use `--loader lunaris` instead for the Lunaris build. Deployment installs the se
 
 [src/JusticeRuntime.cs](src/JusticeRuntime.cs) holds the shared lifecycle. [src/WorldUIHider.cs](src/WorldUIHider.cs) handles world-space visibility, and [src/Patches](src/Patches) suppresses transient elements while the UI is hidden.
 
-The [mod-development guide](../../../.agents/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agents/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [repository README](../../../README.md#working-on-it).
+The [mod-development guide](../../../.agents/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agents/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [contributing guide](../../../CONTRIBUTING.md#check-a-change).
 
 ## License
 

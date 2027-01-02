@@ -17,7 +17,7 @@ The guide reads quests, items and the world from the running game. If a step nee
 
 ## Build and deploy
 
-Follow the [repository setup](../../../README.md#setup) first. From the repository root, with the game closed:
+Follow the [repository setup](../../../CONTRIBUTING.md#set-up) first. From the repository root, with the game closed:
 
 ```sh
 uv run erenshor mod build --mod adventure-guide --loader bepinex
@@ -42,7 +42,7 @@ The guide restores shared strings, spawn references and public source place sets
 
 [src/Config/GuideConfig.cs](src/Config/GuideConfig.cs) defines settings. [src/Navigation](src/Navigation) handles routes and source selection. [src/State](src/State) reads live quest and tracking state.
 
-The [mod-development guide](../../../.agents/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agents/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [repository README](../../../README.md#working-on-it).
+The [mod-development guide](../../../.agents/skills/mod-development/SKILL.md) covers local development. The [mod-pipeline guide](../../../.agents/skills/mod-pipeline/SKILL.md) covers packaging and publishing. Run checks through the repository's `erenshor test` commands, as described in the [contributing guide](../../../CONTRIBUTING.md#check-a-change).
 
 ## License
 
