@@ -4,15 +4,14 @@ What the mods, the wiki, the map and the sheets still need, with the most useful
 
 ## 1. Make the Adventure Guide fast
 
-Every change makes the mod work out everything again, so looting one item with 12 tracked quests costs about a dozen slow frames. While a player loots about once a second, some tracked quests also keep an old step. Three releases fix this:
+The first release, 2027.102.0, works out its answers again only when a fact that they read has changed. Two are left:
 
-1. Correct 13 mistakes that the audit found, start over only if a fact that matters is different, and let all tracked quests take turns.
-2. Search kinds of places instead of every place, and let the markers check the zone first.
-3. Let tracker and quest page share their plans, with one piece of work per frame. Decide this after measuring the second release.
+1. Search kinds of places instead of every place, and let the markers check the zone first.
+2. Let tracker and quest page share their plans, with one piece of work per frame. Decide this after measuring the second release.
 
 Each release has to give the same answers as before for every quest, also after random events, and has to be faster when measured in the game. Change the plan if a finding warrants it.
 
-The new text for Thunderstore comes with the first of these releases.
+The guide also never shows how likely an enemy is to appear at a source, and two of those places use the wrong condition. This changes what players see, so correct it as its own step.
 
 ## 2. Correct what is wrong today
 
