@@ -313,17 +313,18 @@ public sealed partial class GuideData
         foreach (var use in ItemUses.Values)
             CompileSourceConditions(use.Conditions);
         var resolvedLists = new HashSet<List<ItemSource>>();
+        var owned = new HashSet<ItemSource>();
         foreach (var quest in All)
         {
             if (quest.RequiredItems != null)
                 foreach (var item in quest.RequiredItems)
-                    ResolveSources(item.Sources, resolvedLists);
+                    ResolveSources(item.Sources, resolvedLists, owned);
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
-                    ResolveSources(step.Sources, resolvedLists);
+                    ResolveSources(step.Sources, resolvedLists, owned);
         }
         foreach (var item in GateItems.Values)
-            ResolveSources(item.Sources, resolvedLists);
+            ResolveSources(item.Sources, resolvedLists, owned);
     }
 
     private void RestoreMarkerLocation(SourceLocation location, SpawnPoint spawn)
@@ -355,16 +356,25 @@ public sealed partial class GuideData
         location.ZoneStableKey ??= zone.StableKey;
     }
 
-    private void ResolveSources(List<ItemSource>? sources, HashSet<List<ItemSource>> resolvedLists)
+    /// <summary>
+    /// Give each source of the list its places. A list owns its sources, because the places
+    /// of a source and their kinds belong to the list they stand in. The guide's file stores
+    /// a source of two lists once, so the second list gets a copy.
+    /// </summary>
+    private void ResolveSources(
+        List<ItemSource>? sources,
+        HashSet<List<ItemSource>> resolvedLists,
+        HashSet<ItemSource> owned
+    )
     {
         if (sources == null || !resolvedLists.Add(sources))
             return;
         for (int index = 0; index < sources.Count; index++)
         {
             var source = sources[index];
-            // Shared objects can occur in different lists. Expand every list once
-            // so each path retains every place of its sources.
-            ResolveSources(source.Children, resolvedLists);
+            if (!owned.Add(source))
+                sources[index] = source = source.Copy();
+            ResolveSources(source.Children, resolvedLists, owned);
             if (source.UseKey != null)
             {
                 if (!ItemUses.TryGetValue(source.UseKey, out var use))

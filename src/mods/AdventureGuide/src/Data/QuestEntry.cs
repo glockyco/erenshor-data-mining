@@ -386,10 +386,15 @@ public class ItemSource
         set => _canonicalSourceId = value;
     }
 
+    /// <summary>The same source without its identity and its places, which each list has for itself.</summary>
     internal ItemSource Copy()
     {
         var copy = (ItemSource)MemberwiseClone();
         copy._canonicalSourceId = null;
+        copy.FirstPlace = null;
+        copy.PlaceIndex = 0;
+        copy.AlikePlaces = null;
+        copy.IsRepeatedPlace = false;
         return copy;
     }
 

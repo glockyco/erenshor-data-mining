@@ -389,6 +389,46 @@ public sealed class CanonicalSourceNavigationTests
         Assert.Equal([1, 2, 3, 4, 5], result.Step.Sources!.Select(source => source.X!.Value));
     }
 
+    // The writer stores equal sources of two lists once. Zone A is behind a closed line.
+    [Fact]
+    public void Two_lists_that_share_a_source_offer_only_their_own_places()
+    {
+        var wolf = Located("first", "A", 1);
+        var quest = Quest(wolf);
+        var wrapper = Wrapper(quest);
+        var other = Quest(wolf, Located("bear", "Home", 9));
+        (other.StableKey, other.DBName) = ("quest:other", "Other");
+        wrapper.Quests!.Add(other);
+        wrapper.Conditions =
+        [
+            [],
+        ];
+        wrapper.ZoneLines![0].Condition = 0;
+        AddFact(wrapper, other.Steps![0].Sources![1]);
+        var fact = AddPlacementPair(wrapper, wolf, Located("second", "A", 2));
+        foreach (int x in new[] { 3, 4 })
+            wrapper
+                .PlaceSets[fact.PlaceSetKey!]
+                .Add(
+                    new()
+                    {
+                        PlaceKey = "location:" + x,
+                        Relation = "fixed",
+                        Scene = "B",
+                        X = x,
+                        Y = 20,
+                        Z = 30,
+                    }
+                );
+        var (_, resolver, _) = Build(wrapper);
+
+        var result = resolver.Resolve(other, other.Steps[0], "Home");
+        Assert.Equal([3, 4, 9], result.AvailableSpawns!.Select(spawn => spawn.X));
+        result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.Equal([3, 4], result.AvailableSpawns!.Select(spawn => spawn.X));
+        Assert.Empty(quest.Steps[0].Sources!.Intersect(other.Steps[0].Sources!));
+    }
+
     [Theory]
     [InlineData("starting_class")]
     [InlineData("ui_grant")]
