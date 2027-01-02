@@ -221,6 +221,84 @@ public sealed class SpellingTests
     }
 
     [Fact]
+    public void A_quest_that_only_a_condition_names()
+    {
+        var data = GuideData.FromWrapper(
+            new GuideWrapper
+            {
+                Version = GuideData.SchemaVersion,
+                Encounters = TestData.EmptyEncounters(),
+                Quests = [],
+                Conditions =
+                [
+                    [
+                        [new GateAtom { Kind = GateAtomKind.QuestDone, Ref = "Hidden" }],
+                    ],
+                ],
+            }
+        );
+        var game = new GameSnapshot();
+        game.Completed.Add("HIDDEN");
+        Assert.True(new QuestStateTracker(data, game).Gates.IsAvailable(0));
+        // The guide still learns of the quest from the game.
+        Assert.True(data.ShouldStubUnknownQuest("HIDDEN"));
+    }
+
+    // Such a zone has no name in the guide, but what stands in it can still be found.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_zone_that_the_guide_does_not_list(bool hasSpawnPoint)
+    {
+        var quest = new QuestEntry
+        {
+            StableKey = "quest:dig",
+            DBName = "Dig",
+            DisplayName = "Dig",
+            Steps =
+            [
+                new()
+                {
+                    Order = 1,
+                    Action = "collect",
+                    Description = "Collect ore.",
+                    TargetType = "item",
+                    TargetKey = "item:ore",
+                    TargetName = "Ore",
+                    Sources =
+                    [
+                        new()
+                        {
+                            Type = "mining",
+                            Name = "Ore",
+                            SourceKey = "mining:newzone:1:2:3",
+                        },
+                    ],
+                },
+            ],
+        };
+        var wrapper = new GuideWrapper
+        {
+            Version = GuideData.SchemaVersion,
+            Encounters = TestData.EmptyEncounters(),
+            ZoneLookup = new() { ["Azure"] = new ZoneInfo { StableKey = "zone:azure" } },
+            Quests = [quest],
+        };
+        if (hasSpawnPoint)
+            wrapper.CharacterSpawns = new()
+            {
+                ["character:a"] = [new() { StableKey = "spawn:a", Scene = "NewZone" }],
+            };
+        var data = GuideData.FromWrapper(wrapper);
+        var walk = new QuestWalk(data, []);
+        walk.State.OnSceneChanged("NewZone");
+
+        var plan = walk.Planner().Plan(quest, quest.Steps[0]);
+        Assert.True(plan.Requirements.CanNavigate, plan.Requirements.Message);
+        Assert.True(plan.Where.InCurrentZone);
+    }
+
+    [Fact]
     public void A_guide_with_two_spellings_of_a_name_does_not_load()
     {
         GuideWrapper Wrapper() =>

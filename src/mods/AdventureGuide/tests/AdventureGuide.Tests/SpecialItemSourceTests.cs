@@ -324,7 +324,7 @@ public sealed class SpecialItemSourceTests
                 Quests = [quest],
             }
         );
-        Assert.Equal("reliquary", StepSceneResolver.ResolveScene(quest, quest.Steps![0], data));
+        Assert.Equal("Reliquary", StepSceneResolver.ResolveScene(quest, quest.Steps![0], data));
     }
 
     /// <summary>The character that the quest's first step leads to.</summary>

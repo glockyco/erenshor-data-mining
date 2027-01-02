@@ -43,39 +43,39 @@ public sealed partial class GuideData
     }
 
     /// <summary>
-    /// A second spelling in the guide itself would hide a place or a quest without a word.
-    /// The keys are checked where they are read, see <see cref="KeySpelling"/>.
+    /// Learn how the guide spells each scene and quest, also those that it doesn't list and
+    /// only names. A second spelling would hide a place or a quest without a word. The keys
+    /// are checked where they are read, see <see cref="KeySpelling"/>.
     /// </summary>
-    private static void ValidateSpelling(GuideWrapper wrapper)
+    private void ReadSpelling(GuideWrapper wrapper)
     {
-        var scenes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var inKeys = new HashSet<string>(StringComparer.Ordinal);
         foreach (string scene in wrapper.ZoneLookup?.Keys ?? Enumerable.Empty<string>())
-            Check(scenes, scene);
+            Check(_scenes, scene);
         foreach (var spawn in wrapper.CharacterSpawns?.Values.SelectMany(all => all) ?? [])
-            Check(scenes, spawn.Scene);
+            Check(_scenes, spawn.Scene);
         foreach (var line in wrapper.ZoneLines ?? [])
-            Check(scenes, line.Scene);
+            Check(_scenes, line.Scene);
         foreach (var route in wrapper.ItemRoutes ?? [])
-            Check(scenes, route.Scene);
+            Check(_scenes, route.Scene);
         foreach (
             var activation in wrapper.Activations?.Values ?? Enumerable.Empty<OfferingActivation>()
         )
-            Check(scenes, activation.Scene);
+            Check(_scenes, activation.Scene);
         foreach (var location in wrapper.PlaceSets.Values.SelectMany(places => places))
-            Check(scenes, location.Scene);
+            Check(_scenes, location.Scene);
         foreach (var source in wrapper.Sources.Values)
             CheckSources([source]);
         foreach (var item in wrapper.GateItems?.Values ?? Enumerable.Empty<GateItem>())
             CheckSources(item.Sources);
-        Check(scenes, wrapper.PlanningTable?.Scene);
+        Check(_scenes, wrapper.PlanningTable?.Scene);
 
-        var dbNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var quest in wrapper.Quests!)
         {
-            Check(dbNames, quest.DBName);
+            Check(_dbNames, quest.DBName);
             foreach (var step in quest.Steps ?? [])
             {
-                Check(scenes, step.Location?.Scene);
+                Check(_scenes, step.Location?.Scene);
                 CheckSources(step.Sources);
             }
             foreach (var item in quest.RequiredItems ?? [])
@@ -83,15 +83,23 @@ public sealed partial class GuideData
         }
         foreach (var atom in wrapper.Conditions?.SelectMany(or => or).SelectMany(and => and) ?? [])
             if (atom.Kind is GateAtomKind.QuestDone or GateAtomKind.QuestNotDone)
-                Check(dbNames, atom.Ref);
+                Check(_dbNames, atom.Ref);
         foreach (string dbName in wrapper.QuestStateKeys.Values)
-            Check(dbNames, dbName);
+            Check(_dbNames, dbName);
+
+        // The keys of ore, water and pickups have their scene in lower case. It counts only
+        // when nothing else in the guide names the scene.
+        foreach (string scene in inKeys)
+            if (!_scenes.ContainsKey(scene))
+                _scenes.Add(scene, scene);
 
         void CheckSources(List<ItemSource>? sources)
         {
             foreach (var source in sources ?? [])
             {
-                Check(scenes, source.Scene);
+                Check(_scenes, source.Scene);
+                if (Navigation.PositionedSource.TryParse(source.SourceKey, out var place))
+                    inKeys.Add(place.Scene);
                 CheckSources(source.Children);
             }
         }

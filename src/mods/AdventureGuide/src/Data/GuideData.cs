@@ -123,11 +123,11 @@ public sealed partial class GuideData
         ValidateWrapper(wrapper);
 
         var data = new GuideData();
+        data.ReadSpelling(wrapper);
         foreach (var entry in wrapper.Quests!)
         {
             data._all.Add(entry);
             data._byDBName.Add(entry.DBName, entry);
-            data._dbNames.Add(entry.DBName, entry.DBName);
             data._byStableKey.Add(entry.StableKey, entry);
         }
 
@@ -138,7 +138,6 @@ public sealed partial class GuideData
         foreach (var (scene, info) in data.ZoneLookup)
         {
             data._displayToScene[info.DisplayName] = scene;
-            data._scenes[scene] = scene;
         }
         data.CharacterSpawns = wrapper.CharacterSpawns
             ?? new Dictionary<string, List<SpawnPoint>>();
@@ -195,7 +194,7 @@ public sealed partial class GuideData
     /// guide (a quest a game update added) and not deliberately excluded.
     /// </summary>
     internal bool ShouldStubUnknownQuest(string dbName) =>
-        !_dbNames.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
+        !_byDBName.ContainsKey(SpellQuest(dbName)) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
     internal const int SchemaVersion = 14;
@@ -246,7 +245,6 @@ public sealed partial class GuideData
                     ValidateSources(item.Sources, item.ItemName, quest.StableKey);
         }
 
-        ValidateSpelling(wrapper);
         ValidateConditions(wrapper);
         if (wrapper.Encounters == null)
             throw new InvalidDataException("Quest guide has no encounter payload");

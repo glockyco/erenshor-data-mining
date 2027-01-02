@@ -27,7 +27,7 @@ public sealed partial class GuideData
 
             var stub = new QuestEntry
             {
-                DBName = quest.DBName,
+                DBName = SpellQuest(quest.DBName),
                 DisplayName = quest.QuestName ?? quest.DBName,
                 Description = quest.QuestDesc,
             };
