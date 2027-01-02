@@ -1,6 +1,5 @@
 <script lang="ts">
     import { beforeNavigate } from '$app/navigation';
-    import { PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN } from '$app/env/public';
     import '@fontsource/hanken-grotesk/400.css';
     import '@fontsource/hanken-grotesk/500.css';
     import '@fontsource/hanken-grotesk/600.css';
@@ -18,15 +17,5 @@
         }
     });
 </script>
-
-<svelte:head>
-    {#if PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN}
-        <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={`{"token": "${PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN}"}`}
-        ></script>
-    {/if}
-</svelte:head>
 
 <slot />

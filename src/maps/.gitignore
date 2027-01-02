@@ -186,12 +186,7 @@ Thumbs.db
 # Env
 .env
 .env.*
-!.env.example
 !.env.test
-# Track the public beacon configuration so production builds do not depend on
-# machine-local files. Development keeps analytics off.
-!.env
-!.env.production
 
 # Vite
 vite.config.js.timestamp-*
