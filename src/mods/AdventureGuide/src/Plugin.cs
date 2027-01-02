@@ -210,14 +210,8 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
             _harmony = new Harmony(PluginInfo.GUID);
             _harmony.PatchAll();
 
-            _state.OnSceneChanged(SceneManager.GetActiveScene().name);
-            _entities.SyncFromLiveNPCs();
-            _miningTracker.Rescan();
-            _lootScanner.OnSceneLoaded();
-            pickups.OnSceneLoaded();
-            _updates.LoadCharacterState(SceneManager.GetActiveScene().name);
-            var currentScene = SceneManager.GetActiveScene().name;
-            _inGameplay = GuideUpdates.IsZone(currentScene);
+            _updates.Start(SceneManager.GetActiveScene().name);
+            _inGameplay = GameScene.IsZone(_state.CurrentZone);
 
             int withSteps = 0;
             foreach (var q in _data.All)
@@ -356,11 +350,11 @@ public sealed class AdventureGuideRuntime : IRuntimeLifecycleEffects
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (_config!.UiScale.Value < 0f && GuideUpdates.IsZone(scene.name))
+        if (_config!.UiScale.Value < 0f && GameScene.IsZone(scene.name))
             OnUiScaleChanged(this, EventArgs.Empty);
         CameraCache.Invalidate();
         GameWindowOverlap.Reset();
-        _inGameplay = GuideUpdates.IsZone(scene.name);
+        _inGameplay = GameScene.IsZone(scene.name);
         if (!_inGameplay)
         {
             _window?.Hide();

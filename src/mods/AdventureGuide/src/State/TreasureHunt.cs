@@ -29,7 +29,7 @@ internal sealed class TreasureHunt
             _manager = manager;
             _hunting = manager != null ? manager.GetComponent<TreasureHunting>() : null;
         }
-        if (currentScene is "Menu" or "LoadScene" || _hunting == null)
+        if (!GameScene.IsZone(currentScene) || _hunting == null)
             Change = State.Observe("", 0, 0, 0);
         else
         {

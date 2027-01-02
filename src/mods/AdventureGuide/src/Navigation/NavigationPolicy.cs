@@ -1,4 +1,5 @@
 using AdventureGuide.Data;
+using AdventureGuide.State;
 
 namespace AdventureGuide.Navigation;
 
@@ -28,10 +29,7 @@ public static class NavigationPolicy
         !string.Equals(destinationScene, currentScene, StringComparison.Ordinal);
 
     public static bool ShouldLoadCharacter(string scene, int boundSlot, int? currentSlot) =>
-        scene != "Menu"
-        && scene != "LoadScene"
-        && currentSlot.HasValue
-        && currentSlot.Value != boundSlot;
+        GameScene.IsZone(scene) && currentSlot.HasValue && currentSlot.Value != boundSlot;
 
     /// <summary>
     /// Resolve a fixed-position step to its loader-neutral target description.

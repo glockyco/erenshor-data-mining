@@ -74,7 +74,7 @@ internal sealed class TestGuide : IDisposable
             _pages[quest] = new QuestPage(data, State, Nav);
 
         // As AdventureGuideRuntime.Start does, and then what the patches have seen so far.
-        State.OnSceneChanged(game.Scene);
+        _updates.Start(game.SceneName);
         foreach (var point in game.Points)
             if (point.SpawnedNPC != null)
             {
@@ -88,9 +88,6 @@ internal sealed class TestGuide : IDisposable
                 _entities.Register(npc);
         foreach (var npc in game.Dead)
             _timers.OnNPCDeath(npc);
-        _mining.Rescan();
-        _loot.OnSceneLoaded();
-        _pickups.OnSceneLoaded();
     }
 
     /// <summary>Let the game's changes reach this guide, as AdventureGuideRuntime.Start does.</summary>

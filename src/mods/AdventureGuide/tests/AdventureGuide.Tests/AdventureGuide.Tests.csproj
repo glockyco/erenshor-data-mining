@@ -85,6 +85,7 @@
         <Compile Include="../../src/State/KeptList.cs" Link="State/KeptList.cs" />
         <Compile Include="../../src/State/QuestStateTracker.cs" Link="State/QuestStateTracker.cs" />
         <Compile Include="../../src/State/GameGateFacts.cs" Link="State/GameGateFacts.cs" />
+        <Compile Include="../../src/State/GameScene.cs" Link="State/GameScene.cs" />
         <Compile Include="../../src/State/TreasureHunt.cs" Link="State/TreasureHunt.cs" />
         <Compile Include="../../src/State/NavigationHistory.cs" Link="State/NavigationHistory.cs" />
         <Compile Include="../../src/State/QuestStarts.cs" Link="State/QuestStarts.cs" />

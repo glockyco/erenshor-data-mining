@@ -58,8 +58,19 @@ internal sealed class GuideUpdates
         _trackerState = trackerState;
     }
 
-    /// <summary>Whether the scene is a zone and not the menu or the loading screen.</summary>
-    public static bool IsZone(string scene) => scene != "Menu" && scene != "LoadScene";
+    /// <summary>
+    /// Look at everything that the game already has. It can be in a zone, but BepInEx starts
+    /// the mod before the first scene exists, and then "scene" is null.
+    /// </summary>
+    public void Start(string? scene)
+    {
+        _state.OnSceneChanged(scene ?? GameScene.None);
+        _entities.SyncFromLiveNPCs();
+        _miningTracker.Rescan();
+        _lootScanner.OnSceneLoaded();
+        _pickups.OnSceneLoaded();
+        LoadCharacterState(_state.CurrentZone);
+    }
 
     // The game calls these in the middle of its own work, when it has changed only a
     // part of what it will change. So they wait for the next tick.
@@ -181,7 +192,7 @@ internal sealed class GuideUpdates
     {
         // They belong to the character that is leaving.
         FailureGuard.Run("Telling quest calls", this, updates => updates.TellQuestCalls());
-        if (!IsZone(scene))
+        if (!GameScene.IsZone(scene))
         {
             FailureGuard.Run("Leaving the arrow", _nav, nav => nav.SuspendForMenu());
             FailureGuard.Run("Leaving the tracker", _trackerState, list => list.SuspendForMenu());
@@ -207,9 +218,9 @@ internal sealed class GuideUpdates
         _pickups.OnSceneLoaded();
     }
 
-    public void LoadCharacterState(string scene)
+    private void LoadCharacterState(string scene)
     {
-        if (!IsZone(scene))
+        if (!GameScene.IsZone(scene))
             return;
         var slot = GameData.CurrentCharacterSlot;
         if (slot == null || string.IsNullOrEmpty(slot.CharName))
