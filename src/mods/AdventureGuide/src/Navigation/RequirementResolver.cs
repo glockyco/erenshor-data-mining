@@ -133,11 +133,11 @@ public sealed class RequirementResolver
 
     // The quests on the way to the current requirement. None of them can be
     // what opens the way, because each still waits for this requirement.
-    private readonly HashSet<string> _pursued = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _pursued = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// How many searches have run, and how many ways they looked at. A search is
-    /// what costs the most, so the tests set limits for both.
+    /// How many searches have run, and how many ways they looked at, also those to what
+    /// a way needs first. A search is what costs the most, so the tests set limits for both.
     /// </summary>
     internal int Searches { get; private set; }
     internal int WaysLookedAt { get; private set; }
@@ -227,9 +227,10 @@ public sealed class RequirementResolver
         var chain = new List<RequirementLink>();
         var advisories = new List<GateAtom>();
         List<string>? preparationWarnings = null;
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var visited = new HashSet<string>(StringComparer.Ordinal);
         var routes = default(ZoneGraph.RouteLookup)!;
         bool requirement = false;
+        bool isOwnWayHeld = false;
         Searches++;
         _rememberedOwner = null;
         _pursued.Clear();
@@ -246,7 +247,10 @@ public sealed class RequirementResolver
                 _sources.Clear();
                 _rememberedOwner = quest;
                 _pursued.Add(quest.DBName);
-                routes = _graph.BuildRouteLookup(scene, CanOpen);
+                isOwnWayHeld |= _graph.IsHeldBy(quest.DBName);
+                routes = isOwnWayHeld
+                    ? _graph.BuildRouteLookup(scene, CanOpen)
+                    : _graph.SharedRoutes(scene);
             }
             if (
                 requirement
@@ -313,7 +317,6 @@ public sealed class RequirementResolver
                     available?.Add(candidate);
                 gatedAlternative |= candidate.Missing != null || candidate.Failure != null;
                 _evaluated.Add(candidate);
-                WaysLookedAt++;
                 if (
                     candidate is { RewardQuest: not null, Failure: null, Source: { } reward }
                     && (
@@ -542,22 +545,13 @@ public sealed class RequirementResolver
             List<AdventureGuide.Data.SpawnPoint>? availableSpawns = null;
             if (constrainSource)
             {
-                var sources = new List<ItemSource>();
-                availableSpawns = new List<AdventureGuide.Data.SpawnPoint>();
-                var seen = new HashSet<object>();
-                foreach (var candidate in available!)
-                {
-                    if (candidate.Source != null && seen.Add(candidate.Source))
-                        sources.Add(candidate.Source);
-                    if (candidate.Spawn != null && seen.Add(candidate.Spawn))
-                        availableSpawns.Add(candidate.Spawn);
-                }
+                var sources = PlacesOf(available!, out availableSpawns);
                 step = SourceStep(step, sources);
             }
             bool selectPlacement =
                 step.TargetType != "item"
                 || best.Activation.HasValue
-                || (constrainSource && available!.Count == 1);
+                || (constrainSource && available!.Count == 1 && best.Source!.AlikePlaces == null);
             if (requirement)
                 chain.Add(
                     new RequirementLink(
@@ -683,6 +677,7 @@ public sealed class RequirementResolver
         {
             if (candidate.Spawn?.Activations == null)
             {
+                WaysLookedAt++;
                 yield return candidate;
                 continue;
             }
@@ -702,6 +697,7 @@ public sealed class RequirementResolver
                 };
                 offered.Conditions.AddRange(candidate.Conditions);
                 offered.SourceChain.AddRange(candidate.SourceChain);
+                WaysLookedAt++;
                 yield return offered;
             }
         }
@@ -761,10 +757,14 @@ public sealed class RequirementResolver
     )
     {
         bool gated = sources.Exists(source =>
-            !_gates.IsSourceAvailable(source) || HasEntryPlacement(source)
+            !source.IsRepeatedPlace
+            && (!_gates.IsSourceAvailable(source) || HasEntryPlacement(source))
         );
         foreach (var source in sources)
         {
+            // The first place of its kind stands for the others until the way is chosen.
+            if (source.IsRepeatedPlace)
+                continue;
             if (
                 selectedChoice != null
                 && !selectedChoice.Contains(source)
@@ -885,7 +885,7 @@ public sealed class RequirementResolver
                 continue;
             }
             string? sourceScene = source.Scene;
-            if (PositionedSource.TryParse(source.SourceKey, out var position))
+            if (_data.TryPlace(source.SourceKey, out var position))
                 sourceScene = position.Scene;
             sourceScene ??= source.Zone == null ? null : _data.GetSceneName(source.Zone);
             if (sourceScene != null)
@@ -903,6 +903,51 @@ public sealed class RequirementResolver
             }
         }
     }
+
+    /// <summary>
+    /// The sources and spawn points of the chosen ways, each with all places of its kind.
+    /// The places of a source follow each other in the guide's order, as if the search had
+    /// looked at each of them.
+    /// </summary>
+    private static List<ItemSource> PlacesOf(
+        List<Candidate> chosen,
+        out List<AdventureGuide.Data.SpawnPoint> spawns
+    )
+    {
+        var sources = new List<ItemSource>();
+        spawns = new List<AdventureGuide.Data.SpawnPoint>();
+        var seen = new HashSet<object>();
+        for (int i = 0; i < chosen.Count; )
+        {
+            int start = sources.Count;
+            var first = chosen[i].Source?.FirstPlace;
+            do
+            {
+                var (source, spawn) = (chosen[i].Source, chosen[i].Spawn);
+                if (source != null && seen.Add(source))
+                {
+                    if (source.AlikePlaces is { } alike)
+                        sources.AddRange(alike);
+                    else
+                        sources.Add(source);
+                }
+                if (first == null && spawn != null && seen.Add(spawn))
+                    spawns.Add(spawn);
+                i++;
+            } while (first != null && i < chosen.Count && chosen[i].Source?.FirstPlace == first);
+            if (first == null)
+                continue;
+            sources.Sort(start, sources.Count - start, ByPlace);
+            for (int at = start; at < sources.Count; at++)
+                if (sources[at].CanonicalSpawn is { } place && seen.Add(place))
+                    spawns.Add(place);
+        }
+        return sources;
+    }
+
+    private static readonly Comparer<ItemSource> ByPlace = Comparer<ItemSource>.Create(
+        (one, two) => one.PlaceIndex.CompareTo(two.PlaceIndex)
+    );
 
     private bool HasEntryPlacement(ItemSource source)
     {
@@ -943,9 +988,9 @@ public sealed class RequirementResolver
         if (
             candidate.Spawn?.Entries == null
             && pinnedLine?.Condition is int pinnedCondition
-            && string.Equals(scene, pinnedLine.Scene, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(scene, pinnedLine.Scene, StringComparison.Ordinal)
             && _graph.ResolveDestination(pinnedLine).HasValue
-            && !string.Equals(scene, candidate.Scene, StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(scene, candidate.Scene, StringComparison.Ordinal)
         )
             Apply(candidate, Select(pinnedCondition, owner, routes));
         foreach (int condition in candidate.Conditions)
@@ -986,7 +1031,7 @@ public sealed class RequirementResolver
             candidate.Advisories != null
             && candidate.Spawn is { } awaited
             && _data.IsAwaited(awaited)
-            && string.Equals(awaited.Scene, scene, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(awaited.Scene, scene, StringComparison.Ordinal)
             && (candidate.Source == null ? step.TargetKey : candidate.Source.SourceKey) is { } there
             && _isThere(there, step.TargetType == "item" ? step.TargetName : null)
         )
@@ -1004,7 +1049,7 @@ public sealed class RequirementResolver
             route == null
             && (
                 candidate.Spawn != null
-                || string.Equals(scene, candidate.Scene, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(scene, candidate.Scene, StringComparison.Ordinal)
             )
         )
             return;

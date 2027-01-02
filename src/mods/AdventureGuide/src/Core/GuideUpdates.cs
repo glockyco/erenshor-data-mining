@@ -28,7 +28,7 @@ internal sealed class GuideUpdates
     private bool _knowsGameQuests;
 
     /// <summary>The tracked quests of this zone that the tracker knows to be finished.</summary>
-    private readonly HashSet<string> _toldFinished = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _toldFinished = new(StringComparer.Ordinal);
     private int _toldVersion = -1;
 
     public GuideUpdates(
@@ -58,20 +58,31 @@ internal sealed class GuideUpdates
         _trackerState = trackerState;
     }
 
-    /// <summary>Whether the scene is a zone and not the menu or the loading screen.</summary>
-    public static bool IsZone(string scene) => scene != "Menu" && scene != "LoadScene";
+    /// <summary>
+    /// Look at everything that the game already has. It can be in a zone, but BepInEx starts
+    /// the mod before the first scene exists, and then "scene" is null.
+    /// </summary>
+    public void Start(string? scene)
+    {
+        _state.OnSceneChanged(scene ?? GameScene.None);
+        _entities.SyncFromLiveNPCs();
+        _miningTracker.Rescan();
+        _lootScanner.OnSceneLoaded();
+        _pickups.OnSceneLoaded();
+        LoadCharacterState(_state.CurrentZone);
+    }
 
     // The game calls these in the middle of its own work, when it has changed only a
     // part of what it will change. So they wait for the next tick.
-    public void OnQuestAssigned(string dbName) => _assigned.Add(dbName);
+    public void OnQuestAssigned(string dbName) => _assigned.Add(_data.SpellQuest(dbName));
 
-    public void OnQuestFinished(string dbName) => _finished.Add(dbName);
+    public void OnQuestFinished(string dbName) => _finished.Add(_data.SpellQuest(dbName));
 
     /// <summary>For a quest that was done before. Only a repeatable one has another round.</summary>
     public void OnQuestFinishedAgain(string dbName)
     {
-        if (_data.GetByDBName(dbName)?.Flags is { Repeatable: true })
-            _finished.Add(dbName);
+        if (_data.GetByDBName(_data.SpellQuest(dbName))?.Flags is { Repeatable: true })
+            OnQuestFinished(dbName);
     }
 
     // Each call leaves its list first. What follows it searches and plays animations, and
@@ -181,7 +192,7 @@ internal sealed class GuideUpdates
     {
         // They belong to the character that is leaving.
         FailureGuard.Run("Telling quest calls", this, updates => updates.TellQuestCalls());
-        if (!IsZone(scene))
+        if (!GameScene.IsZone(scene))
         {
             FailureGuard.Run("Leaving the arrow", _nav, nav => nav.SuspendForMenu());
             FailureGuard.Run("Leaving the tracker", _trackerState, list => list.SuspendForMenu());
@@ -207,16 +218,16 @@ internal sealed class GuideUpdates
         _pickups.OnSceneLoaded();
     }
 
-    public void LoadCharacterState(string scene)
+    private void LoadCharacterState(string scene)
     {
-        if (!IsZone(scene))
+        if (!GameScene.IsZone(scene))
             return;
         var slot = GameData.CurrentCharacterSlot;
         if (slot == null || string.IsNullOrEmpty(slot.CharName))
             return;
         _config.PrepareCharacter(slot.index, slot.CharName);
-        _trackerState.OnCharacterLoaded();
+        _trackerState.OnCharacterLoaded(_data);
         _trackerState.PruneCompleted(_state, _data);
-        _nav.LoadPerCharacter(_config, scene);
+        _nav.LoadPerCharacter(_config, _state.CurrentZone);
     }
 }

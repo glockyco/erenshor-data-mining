@@ -380,7 +380,7 @@ public sealed class PlacementRouteTests
             }
         }
 
-        var target = graph.BuildRouteLookup("A").FindRoute("t");
+        var target = graph.BuildRouteLookup("A").FindRoute("T");
         if (scenario is 3 or 4)
             Assert.Null(target);
         else

@@ -12,7 +12,6 @@ public sealed class UnroutableRouteTests
         memo.Remember("Hidden", "Azynthi");
         for (int frame = 0; frame < 1000; frame++)
             Assert.True(memo.Matches("Hidden", "Azynthi"));
-        Assert.True(memo.Matches("hidden", "azynthi"));
         Assert.False(memo.Matches("Stowaway", "Azynthi"));
         Assert.False(memo.Matches("Hidden", "Stowaway"));
         Assert.False(memo.Matches("Azynthi", "Hidden"));

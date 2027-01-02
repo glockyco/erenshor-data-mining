@@ -10,12 +10,8 @@ namespace AdventureGuide.Data;
 /// </summary>
 public sealed partial class GuideData
 {
-    private readonly Dictionary<string, QuestEntry> _byDBName = new(
-        StringComparer.OrdinalIgnoreCase
-    );
-    private readonly Dictionary<string, QuestEntry> _byStableKey = new(
-        StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, QuestEntry> _byDBName = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, QuestEntry> _byStableKey = new(StringComparer.Ordinal);
     private readonly List<QuestEntry> _all = new();
     private readonly Dictionary<string, string> _displayToScene = new(
         StringComparer.OrdinalIgnoreCase
@@ -127,6 +123,7 @@ public sealed partial class GuideData
         ValidateWrapper(wrapper);
 
         var data = new GuideData();
+        data.ReadSpelling(wrapper);
         foreach (var entry in wrapper.Quests!)
         {
             data._all.Add(entry);
@@ -134,14 +131,14 @@ public sealed partial class GuideData
             data._byStableKey.Add(entry.StableKey, entry);
         }
 
-        // Positioned source keys (mining:/water:/itembag:) carry lowercased
-        // scene names, and scene comparisons elsewhere ignore case.
         data.ZoneLookup = new Dictionary<string, ZoneInfo>(
             wrapper.ZoneLookup ?? new Dictionary<string, ZoneInfo>(),
-            StringComparer.OrdinalIgnoreCase
+            StringComparer.Ordinal
         );
         foreach (var (scene, info) in data.ZoneLookup)
+        {
             data._displayToScene[info.DisplayName] = scene;
+        }
         data.CharacterSpawns = wrapper.CharacterSpawns
             ?? new Dictionary<string, List<SpawnPoint>>();
         data.ZoneLines = wrapper.ZoneLines ?? new List<ZoneLineEntry>();
@@ -197,7 +194,7 @@ public sealed partial class GuideData
     /// guide (a quest a game update added) and not deliberately excluded.
     /// </summary>
     internal bool ShouldStubUnknownQuest(string dbName) =>
-        !_byDBName.ContainsKey(dbName) && !_excludedQuests.Contains(dbName);
+        !_byDBName.ContainsKey(SpellQuest(dbName)) && !_excludedQuests.Contains(dbName);
 
     /// <summary>The quest-guide.json schema version that this build reads.</summary>
     internal const int SchemaVersion = 14;
@@ -383,9 +380,7 @@ public sealed partial class GuideData
                 string? destinationKey = null;
                 if (wrapper.ZoneLookup != null)
                     foreach (var zone in wrapper.ZoneLookup)
-                        if (
-                            string.Equals(zone.Key, spawn.Scene, StringComparison.OrdinalIgnoreCase)
-                        )
+                        if (string.Equals(zone.Key, spawn.Scene, StringComparison.Ordinal))
                         {
                             destinationKey = zone.Value.StableKey;
                             break;
@@ -407,7 +402,7 @@ public sealed partial class GuideData
                         || !string.Equals(
                             wrapper.ZoneLines[entry].DestinationZoneKey,
                             destinationKey,
-                            StringComparison.OrdinalIgnoreCase
+                            StringComparison.Ordinal
                         )
                     )
                         throw new InvalidDataException(
@@ -751,6 +746,26 @@ public sealed class SpawnPoint
     /// <summary>Percent of the spawns here that are this character. Null means always.</summary>
     [JsonProperty("spawn_chance")]
     public float? SpawnChance { get; set; }
+
+    /// <summary>
+    /// The same as <see cref="SourceLocation.IsAlike"/>. Places where the player offers an
+    /// item have a role each, so none of them is like another.
+    /// </summary>
+    internal bool IsAlike(SpawnPoint other) =>
+        Scene == other.Scene
+        && NightSpawn == other.NightSpawn
+        && Condition == other.Condition
+        && (
+            Entries == null
+                ? other.Entries == null
+                : other.Entries != null && Entries.SequenceEqual(other.Entries)
+        )
+        && IsDirectlyPlaced == other.IsDirectlyPlaced
+        && SourceScript == other.SourceScript
+        && Activations == null
+        && other.Activations == null
+        && Appears == other.Appears
+        && Nullable.Equals(SpawnChance, other.SpawnChance);
 
     internal SpawnPoint Copy() => (SpawnPoint)MemberwiseClone();
 }

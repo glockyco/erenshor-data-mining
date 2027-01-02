@@ -88,6 +88,6 @@ internal sealed class LootNeeds
     }
 
     private bool IsFollowed(QuestEntry quest) =>
-        string.Equals(quest.DBName, _navigated, StringComparison.OrdinalIgnoreCase)
+        string.Equals(quest.DBName, _navigated, StringComparison.Ordinal)
         || _tracked.Contains(quest.DBName);
 }

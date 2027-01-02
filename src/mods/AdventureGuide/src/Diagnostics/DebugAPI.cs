@@ -188,7 +188,7 @@ public static class DebugAPI
                 foreach (var spawn in character.Value)
                 {
                     if (
-                        !string.Equals(spawn.Scene, scene, StringComparison.OrdinalIgnoreCase)
+                        spawn.Scene != Data.SpellScene(scene)
                         || Math.Abs(spawn.X - x) > 0.005f
                         || Math.Abs(spawn.Y - y) > 0.005f
                         || Math.Abs(spawn.Z - z) > 0.005f
@@ -208,7 +208,10 @@ public static class DebugAPI
         {
             scene = subject.Substring(0, separator).Trim();
             string destination = subject.Substring(separator + 1).Trim();
-            string? destinationKey = Data.ZoneLookup.TryGetValue(destination, out var zone)
+            string? destinationKey = Data.ZoneLookup.TryGetValue(
+                Data.SpellScene(destination),
+                out var zone
+            )
                 ? zone.StableKey
                 : null;
             foreach (var line in Data.ZoneLines)
@@ -216,7 +219,7 @@ public static class DebugAPI
                 var resolved = Nav?.ResolveDestination(line);
                 var display = Nav?.GetZoneLineDestinationDisplay(line);
                 if (
-                    !string.Equals(line.Scene, scene, StringComparison.OrdinalIgnoreCase)
+                    line.Scene != Data.SpellScene(scene)
                     || !(
                         string.Equals(
                             resolved?.ZoneKey,
@@ -420,7 +423,7 @@ public static class DebugAPI
     /// <summary>Test zone graph routing between two scenes.</summary>
     public static string TestRoute(string fromScene, string toScene)
     {
-        if (Nav == null)
+        if (Data == null || Nav == null)
             return "Not initialized";
         var graphField = typeof(NavigationController).GetField(
             "_zoneGraph",
@@ -429,7 +432,7 @@ public static class DebugAPI
         var graph = graphField?.GetValue(Nav) as ZoneGraph;
         if (graph == null)
             return "ZoneGraph not found";
-        var route = graph.FindRoute(fromScene, toScene);
+        var route = graph.FindRoute(Data.SpellScene(fromScene), Data.SpellScene(toScene));
         if (route == null)
             return $"No route from {fromScene} to {toScene}";
         return $"NextHop={route.NextHopZoneKey} IsLocked={route.IsLocked} Path={string.Join(" -> ", route.Path)}";
@@ -439,7 +442,8 @@ public static class DebugAPI
     {
         if (Data == null)
             return null;
-        var q = Data.GetByDBName(name) ?? Data.GetByStableKey(name);
+        var q = Data.GetByDBName(Data.SpellQuest(name))
+            ?? Data.GetByStableKey(name.ToLowerInvariant());
         if (q != null)
             return q;
         foreach (var entry in Data.All)

@@ -104,9 +104,75 @@ public sealed class QuestDependenciesTests
                 },
             ],
         };
-        Assert.True(dependencies.Waits(sold, quest));
-        Assert.True(dependencies.Waits(recipe, quest));
+        var open = new ItemSource { Type = "vendor", Name = "Other smith" };
+        var all = SourceChoice.ForSources([sold, recipe, open]);
+        Assert.Same(open, Assert.Single(dependencies.WithoutWaiting(all, quest)).Primary);
         var only = SourceChoice.ForSources([recipe]);
         Assert.Same(only, dependencies.WithoutWaiting(only, quest));
+    }
+
+    // No quest in the guide has such a circle today, so the comparison of two versions can't
+    // see it. First needs the relic too, and it asks the others while it waits for an answer.
+    [Theory]
+    [InlineData("First")]
+    [InlineData("Third")]
+    [InlineData("Third", "First")]
+    [InlineData("First", "Third")]
+    public void A_circle_that_another_way_met_first_hides_nothing(params string[] secondNeeds)
+    {
+        static QuestEntry Quest(string name, params string[] first) =>
+            new()
+            {
+                StableKey = "quest:" + name.ToLowerInvariant(),
+                DBName = name,
+                DisplayName = name,
+                Prerequisites =
+                [
+                    .. first.Select(other => new Prerequisite
+                    {
+                        QuestKey = "quest:" + other.ToLowerInvariant(),
+                    }),
+                ],
+            };
+        static List<List<GateAtom>> Done(string name) =>
+            [
+                [new GateAtom { Kind = GateAtomKind.QuestDone, Ref = name }],
+            ];
+        var relic = Quest("Relic");
+        var data = GuideData.FromWrapper(
+            new GuideWrapper
+            {
+                Version = GuideData.SchemaVersion,
+                Encounters = TestData.EmptyEncounters(),
+                Quests =
+                [
+                    relic,
+                    Quest("First", "Second", "Relic"),
+                    Quest("Second", secondNeeds),
+                    Quest("Third", "First", "Second"),
+                ],
+                Conditions = [Done("First"), Done("Second")],
+            }
+        );
+        ItemSource Sold(string by, int? condition) =>
+            new()
+            {
+                Type = "vendor",
+                Name = by,
+                Condition = condition,
+            };
+        var ways = SourceChoice.ForSources([
+            Sold("after First", 0),
+            Sold("after Second", 1),
+            Sold("now", null),
+        ]);
+        var state = new QuestStateTracker(data, _game);
+        var dependencies = new QuestDependencies(data, state);
+        Assert.Equal("now", Assert.Single(dependencies.WithoutWaiting(ways, relic)).Primary.Name);
+
+        // What it has learned ends with the question.
+        _game.Completed.Add("First");
+        state.Update();
+        Assert.Same(ways, dependencies.WithoutWaiting(ways, relic));
     }
 }

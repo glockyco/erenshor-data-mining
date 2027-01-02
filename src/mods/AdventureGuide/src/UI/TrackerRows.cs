@@ -24,7 +24,7 @@ internal sealed class TrackerRows
     private readonly Dictionary<QuestEntry, StepPlan> _plans = new();
     private readonly Func<QuestEntry, StepDistance> _locate;
     private readonly Dictionary<string, StepDistance> _distances = new(
-        System.StringComparer.OrdinalIgnoreCase
+        System.StringComparer.Ordinal
     );
     private int _lastStateVersion = -1;
     private float _lastProximitySort;
@@ -35,16 +35,12 @@ internal sealed class TrackerRows
 
     // Per-quest cached step index for detecting step advances of one character
     private int _character;
-    private readonly Dictionary<string, int> _cachedStepIndex = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, int> _cachedStepIndex = new(System.StringComparer.Ordinal);
 
     // What each row draws: resolved steps and formatted strings. Rebuilt
     // with the sorted list (state version, tracker change, sort mode, or the
     // 2 s distance refresh) instead of formatted on every frame.
-    private readonly Dictionary<string, TrackerRow> _rows = new(
-        System.StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, TrackerRow> _rows = new(System.StringComparer.Ordinal);
 
     public TrackerRows(
         GuideData data,

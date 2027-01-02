@@ -13,9 +13,17 @@ internal sealed class QuestDependencies
     private readonly GuideData _data;
     private readonly QuestStateTracker _state;
 
-    // Requirements on the way to the current one. A circle that doesn't lead
-    // through the quest itself proves nothing about the quest.
-    private readonly HashSet<string> _passed = new(StringComparer.OrdinalIgnoreCase);
+    // Requirements on the way to the current one, and how many are before each. A circle
+    // that doesn't lead through the quest itself proves nothing about the quest.
+    private readonly Dictionary<string, int> _path = new(StringComparer.Ordinal);
+
+    // What is known about requirements, for the one question that is asked now. The ways of
+    // a step share most of theirs.
+    private readonly Dictionary<string, bool> _settled = new(StringComparer.Ordinal);
+
+    /// <summary>The first requirement on the path that a later one led back to.</summary>
+    private int _circle = NoCircle;
+    private const int NoCircle = int.MaxValue;
 
     public QuestDependencies(GuideData data, QuestStateTracker state)
     {
@@ -32,12 +40,14 @@ internal sealed class QuestDependencies
         QuestEntry quest
     )
     {
+        _settled.Clear();
+        _path.Clear();
         List<SourceChoice>? open = null;
         for (int i = 0; i < choices.Count; i++)
         {
             bool waits = true;
             foreach (var member in choices[i].Members)
-                if (!Waits(member, quest))
+                if (!member.IsRepeatedPlace && !Waits(member, quest))
                 {
                     waits = false;
                     break;
@@ -55,7 +65,7 @@ internal sealed class QuestDependencies
     }
 
     /// <summary>Whether the way opens only after the quest is completed.</summary>
-    public bool Waits(ItemSource way, QuestEntry quest)
+    private bool Waits(ItemSource way, QuestEntry quest)
     {
         if (way.Children == null && way.QuestKey == null && _state.Gates.IsSourceAvailable(way))
             return false;
@@ -94,7 +104,7 @@ internal sealed class QuestDependencies
     }
 
     private bool AllWait(List<ItemSource>? ways, QuestEntry quest) =>
-        ways is { Count: > 0 } && ways.TrueForAll(way => Waits(way, quest));
+        ways is { Count: > 0 } && ways.TrueForAll(way => way.IsRepeatedPlace || Waits(way, quest));
 
     private bool WaitsAt(int? condition, QuestEntry quest) =>
         condition is int index && WaitsAt(_data.Conditions[index], quest);
@@ -118,11 +128,8 @@ internal sealed class QuestDependencies
             case GateAtomKind.KeyHeld:
             case GateAtomKind.RoomFurnished:
             case GateAtomKind.PlanningSlotItem:
-                if (!_data.GateItems.TryGetValue(atom.Ref, out var item) || !_passed.Add(atom.Ref))
-                    return false;
-                bool needs = AllWait(item.Sources, quest);
-                _passed.Remove(atom.Ref);
-                return needs;
+                return _data.GateItems.TryGetValue(atom.Ref, out var item)
+                    && Settle(atom.Ref, () => AllWait(item.Sources, quest));
             default:
                 return false;
         }
@@ -133,35 +140,61 @@ internal sealed class QuestDependencies
     {
         if (ReferenceEquals(other, quest))
             return !_state.IsCompleted(quest);
-        if (_state.IsCompleted(other) || !_passed.Add(other.DBName))
+        return !_state.IsCompleted(other) && Settle(other.DBName, () => StepsNeed(other, quest));
+    }
+
+    private bool StepsNeed(QuestEntry other, QuestEntry quest) =>
+        other.Prerequisites?.Exists(first =>
+            first.Alternative == null
+            && first.Item == null
+            && _data.GetByStableKey(first.QuestKey) is { } entry
+            && Needs(entry, quest)
+        ) == true
+        || other.Steps?.Exists(step =>
+            step.OrGroup == null
+            // Of several item sets, one is enough.
+            && !other.Steps.Exists(set =>
+                set.RequirementVariant != null
+                && step.RequirementVariant != null
+                && set.RequirementVariant != step.RequirementVariant
+            )
+            && (
+                step.Action == "complete_quest"
+                    ? step.TargetKey != null
+                        && _data.GetByStableKey(step.TargetKey) is { } inner
+                        && Needs(inner, quest)
+                    : step.TargetType == "item"
+                        && step.TargetKey != null
+                        && _state.CountItem(step.TargetKey) < (step.Quantity ?? 1)
+                        && AllWait(ItemSourcePolicy.SourcesFor(other, step), quest)
+            )
+        ) == true;
+
+    /// <summary>
+    /// Answer once for each requirement. One that leads back to a requirement before it gets
+    /// a "no" that holds only on this path, because the other one isn't answered yet. From
+    /// another way it can be a "yes". A "yes" holds everywhere.
+    /// </summary>
+    private bool Settle(string requirement, Func<bool> needs)
+    {
+        if (_settled.TryGetValue(requirement, out bool known))
+            return known;
+        if (_path.TryGetValue(requirement, out int earlier))
+        {
+            _circle = Math.Min(_circle, earlier);
             return false;
-        bool needs =
-            other.Prerequisites?.Exists(first =>
-                first.Alternative == null
-                && first.Item == null
-                && _data.GetByStableKey(first.QuestKey) is { } entry
-                && Needs(entry, quest)
-            ) == true
-            || other.Steps?.Exists(step =>
-                step.OrGroup == null
-                // Of several item sets, one is enough.
-                && !other.Steps.Exists(set =>
-                    set.RequirementVariant != null
-                    && step.RequirementVariant != null
-                    && set.RequirementVariant != step.RequirementVariant
-                )
-                && (
-                    step.Action == "complete_quest"
-                        ? step.TargetKey != null
-                            && _data.GetByStableKey(step.TargetKey) is { } inner
-                            && Needs(inner, quest)
-                        : step.TargetType == "item"
-                            && step.TargetKey != null
-                            && _state.CountItem(step.TargetKey) < (step.Quantity ?? 1)
-                            && AllWait(ItemSourcePolicy.SourcesFor(other, step), quest)
-                )
-            ) == true;
-        _passed.Remove(other.DBName);
-        return needs;
+        }
+        int depth = _path.Count;
+        int outer = _circle;
+        _circle = NoCircle;
+        _path.Add(requirement, depth);
+        bool answer = needs();
+        _path.Remove(requirement);
+        if (answer || _circle >= depth)
+            _settled.Add(requirement, answer);
+        else
+            outer = Math.Min(outer, _circle);
+        _circle = outer;
+        return answer;
     }
 }

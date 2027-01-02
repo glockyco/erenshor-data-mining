@@ -170,11 +170,7 @@ public static class NavigationResolutionPolicy
         && current.CanNavigate
         && SameStep(previous.Quest, previous.Step, current.Quest, current.Step)
         && ReferenceEquals(previous.Step.Location, current.Step.Location)
-        && string.Equals(
-            previous.SelectedScene,
-            current.SelectedScene,
-            StringComparison.OrdinalIgnoreCase
-        )
+        && string.Equals(previous.SelectedScene, current.SelectedScene, StringComparison.Ordinal)
         && ReferenceEquals(previous.SelectedSpawn, current.SelectedSpawn)
         && ReferenceEquals(previous.EntryLine, current.EntryLine)
         && SameReferences(previous.Advisories, current.Advisories)
@@ -205,9 +201,9 @@ public static class NavigationResolutionPolicy
         QuestEntry questB,
         QuestStep stepB
     ) =>
-        string.Equals(questA.DBName, questB.DBName, StringComparison.OrdinalIgnoreCase)
+        string.Equals(questA.DBName, questB.DBName, StringComparison.Ordinal)
         && stepA.Order == stepB.Order
-        && string.Equals(stepA.TargetKey, stepB.TargetKey, StringComparison.OrdinalIgnoreCase);
+        && string.Equals(stepA.TargetKey, stepB.TargetKey, StringComparison.Ordinal);
 
     /// <summary>Whether the plan may lead to this spawn point, which is open now.</summary>
     internal static bool IsSelectedSpawn(
@@ -227,11 +223,7 @@ public static class NavigationResolutionPolicy
             )
             && (
                 plan?.SelectedScene == null
-                || string.Equals(
-                    plan.SelectedScene,
-                    spawn.Scene,
-                    StringComparison.OrdinalIgnoreCase
-                )
+                || string.Equals(plan.SelectedScene, spawn.Scene, StringComparison.Ordinal)
             );
     }
 

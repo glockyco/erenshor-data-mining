@@ -27,12 +27,13 @@ public sealed partial class GuideData
 
             var stub = new QuestEntry
             {
-                DBName = quest.DBName,
+                DBName = SpellQuest(quest.DBName),
                 DisplayName = quest.QuestName ?? quest.DBName,
                 Description = quest.QuestDesc,
             };
             _all.Add(stub);
             _byDBName[stub.DBName] = stub;
+            _dbNames[stub.DBName] = stub.DBName;
             count++;
         }
         return count;

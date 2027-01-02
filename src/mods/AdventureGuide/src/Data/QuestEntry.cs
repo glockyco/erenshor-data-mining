@@ -386,15 +386,66 @@ public class ItemSource
         set => _canonicalSourceId = value;
     }
 
+    /// <summary>The same source without its identity and its places, which each list has for itself.</summary>
     internal ItemSource Copy()
     {
         var copy = (ItemSource)MemberwiseClone();
         copy._canonicalSourceId = null;
+        copy.FirstPlace = null;
+        copy.PlaceIndex = 0;
+        copy.AlikePlaces = null;
+        copy.IsRepeatedPlace = false;
         return copy;
     }
 
     [JsonIgnore]
     internal SpawnPoint? CanonicalSpawn => CanonicalLocation?.Spawn;
+
+    /// <summary>
+    /// The first place of the same source, and where this one comes after it. Null for a
+    /// source that the guide lists without its places.
+    /// </summary>
+    [JsonIgnore]
+    internal ItemSource? FirstPlace { get; private set; }
+
+    [JsonIgnore]
+    internal int PlaceIndex { get; private set; }
+
+    /// <summary>
+    /// All places of one kind, see <see cref="SourceLocation.IsAlike"/>, in the guide's
+    /// order. Only the first of them has the list, and null means that it is the only one.
+    /// </summary>
+    [JsonIgnore]
+    internal List<ItemSource>? AlikePlaces { get; private set; }
+
+    /// <summary>
+    /// Whether another place stands for this one in a search. Whoever counts places or
+    /// shows them has to look at this one too.
+    /// </summary>
+    [JsonIgnore]
+    internal bool IsRepeatedPlace { get; private set; }
+
+    /// <summary>Put the places of one source into kinds.</summary>
+    internal static void SortIntoKinds(IReadOnlyList<ItemSource> places)
+    {
+        var kinds = new List<ItemSource>();
+        for (int i = 0; i < places.Count; i++)
+        {
+            var place = places[i];
+            place.FirstPlace = places[0];
+            place.PlaceIndex = i;
+            var kind = place.CanonicalLocation is { } here
+                ? kinds.Find(kind => kind.CanonicalLocation!.IsAlike(here))
+                : null;
+            if (kind != null)
+            {
+                (kind.AlikePlaces ??= new() { kind }).Add(place);
+                place.IsRepeatedPlace = true;
+            }
+            else if (place.CanonicalLocation != null)
+                kinds.Add(place);
+        }
+    }
 
     internal void ApplyPresentation(ItemSource source)
     {

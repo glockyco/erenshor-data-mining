@@ -2,6 +2,7 @@ using AdventureGuide.Config;
 using AdventureGuide.Core;
 using AdventureGuide.Data;
 using AdventureGuide.Navigation;
+using AdventureGuide.State;
 using UnityEngine;
 
 namespace AdventureGuide.Tests;
@@ -40,7 +41,7 @@ internal sealed class TestGame : IDisposable
     private readonly Dictionary<string, GameObject> _prefabs = new();
     private readonly List<(PositionedSource Place, string Name, string Item)> _objects = [];
     private Inventory _inventory = new();
-    private readonly TreasureHunting _hunt;
+    private TreasureHunting _hunt = new();
     private int _deaths;
     private CorpseData? _zoneChest;
     private readonly List<RotChest> _chests = [];
@@ -56,6 +57,9 @@ internal sealed class TestGame : IDisposable
     private readonly Dictionary<string, bool> _newStandings;
 
     public string Scene { get; private set; } = "";
+
+    /// <summary>The name that Unity gives for the scene, which is null before the first one.</summary>
+    public string? SceneName => Scene.Length == 0 ? null : Scene;
 
     /// <summary>The dead whose places are still empty.</summary>
     public List<NPC> Dead { get; } = [];
@@ -82,7 +86,18 @@ internal sealed class TestGame : IDisposable
     /// <summary>Raised when a zone has loaded, before its characters appear.</summary>
     public event Action<string>? SceneLoaded;
 
+    /// <summary>A game in the zone of the player.</summary>
     public TestGame(GuideData data, TestPlayer player)
+        : this(data)
+    {
+        CreateManagers();
+        Become(player, slot: 0);
+        PlaceScene(player.Scene);
+        SpawnChests();
+    }
+
+    /// <summary>The game as BepInEx starts the mod, before the first scene.</summary>
+    public TestGame(GuideData data)
     {
         _data = data;
         FailureGuard.Reset();
@@ -107,11 +122,30 @@ internal sealed class TestGame : IDisposable
 
         // The same time for each game, so that no test depends on those before it.
         Time.realtimeSinceStartup = 100f;
+        DropManagers();
+        GameData.Time = null!;
+        GameData.CurrentCharacterSlot = null;
+        GameData.HasQuest = [];
+        GameData.CompletedQuests = [];
+        GameData.Keyring = [];
+        GameData.ReliqDest = null;
+        GameData.AccountClaimedReliquary = false;
+        GlobalFactionManager.AllFactions = [];
+    }
+
+    /// <summary>
+    /// The character selection brings the player's body, the bags and all managers. They
+    /// stay through all zones.
+    /// </summary>
+    private void CreateManagers()
+    {
         GameData.PlayerControl = new Component();
         GameData.GameCamPos = new GameObject().transform;
         GameData.GameCamPos.gameObject.Add(new Camera());
         GameData.PlayerStats = new Stats();
         GameData.Time = new GameClock();
+        GameData.PlayerInv = _inventory = new Inventory();
+        GameData.PlanningUI = new PlanningTableUI();
         var manager = new GameObject();
         GameData.GM = manager.Add(new GameManager());
         _hunt = manager.Add(new TreasureHunting());
@@ -119,9 +153,21 @@ internal sealed class TestGame : IDisposable
         [
             .. _newStandings.Select(faction => new NPCFaction { REFNAME = faction.Key }),
         ];
-        Become(player, slot: 0);
-        PlaceScene(player.Scene);
-        SpawnChests();
+        GameData.CurrentCharacterSlot = null;
+    }
+
+    /// <summary>
+    /// The menu destroys them. The quests and keys of the last character stay, and so do the
+    /// clock's numbers.
+    /// </summary>
+    private static void DropManagers()
+    {
+        GameData.PlayerControl = null;
+        GameData.GameCamPos = null;
+        GameData.PlayerStats = null;
+        GameData.PlayerInv = null;
+        GameData.PlanningUI = null;
+        GameData.GM = null;
     }
 
     /// <summary>What the character selection reads from the save of a slot.</summary>
@@ -155,12 +201,30 @@ internal sealed class TestGame : IDisposable
             Put(_inventory.EquipmentSlots, key, 1);
     }
 
-    public void LogOut() => Enter("Menu");
+    public void ShowMenu()
+    {
+        Enter("Menu");
+        DropManagers();
+    }
 
-    public void LogIn(TestPlayer player, int slot)
+    public void ShowCharacters()
+    {
+        Enter("LoadScene");
+        CreateManagers();
+    }
+
+    public void Choose(TestPlayer player, int slot)
     {
         Become(player, slot);
         Enter(player.Scene);
+    }
+
+    public void LogOut() => ShowMenu();
+
+    public void LogIn(TestPlayer player, int slot)
+    {
+        ShowCharacters();
+        Choose(player, slot);
     }
 
     /// <summary>
@@ -403,7 +467,7 @@ internal sealed class TestGame : IDisposable
         }
         if (_zoneChest != null)
             CorpseDataManager.AllCorpseData.Remove(_zoneChest);
-        if (GuideUpdates.IsZone(scene))
+        if (GameScene.IsZone(scene))
             CorpseDataManager.AllCorpseData.Add(
                 _zoneChest = new CorpseData
                 {

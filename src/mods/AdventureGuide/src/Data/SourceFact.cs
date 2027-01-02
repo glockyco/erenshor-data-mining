@@ -55,6 +55,25 @@ public sealed class SourceCondition
 
     [JsonIgnore]
     internal GateAtom? GuidanceAtom { get; set; }
+
+    /// <summary>
+    /// Whether the other condition asks for the same. Only the key differs, which names
+    /// the place that asks.
+    /// </summary>
+    internal bool IsAlike(SourceCondition other) =>
+        GateIndex == other.GateIndex
+        && AlternativeIndex == other.AlternativeIndex
+        && AtomIndex == other.AtomIndex
+        && Predicate == other.Predicate
+        && ReferenceStableKey == other.ReferenceStableKey
+        && ReferenceSlot == other.ReferenceSlot
+        && Actor == other.Actor
+        && Value == other.Value
+        && Minimum.Equals(other.Minimum)
+        && Maximum.Equals(other.Maximum)
+        && MinimumInclusive == other.MinimumInclusive
+        && MaximumInclusive == other.MaximumInclusive
+        && Phase == other.Phase;
 }
 
 internal sealed class SourceGate
@@ -114,6 +133,25 @@ public sealed class SourceLocation
 
     [JsonIgnore]
     internal SpawnPoint? Spawn { get; set; }
+
+    /// <summary>
+    /// Whether the two places differ in nothing but where in their zone they are and how
+    /// they are called. A search looks at one of them for all. A new property belongs in
+    /// here, unless it only says where the place is.
+    /// </summary>
+    internal bool IsAlike(SourceLocation other) =>
+        Relation == other.Relation
+        && Scene == other.Scene
+        && ZoneStableKey == other.ZoneStableKey
+        && Zone == other.Zone
+        && PlayerLevelMin == other.PlayerLevelMin
+        && PlayerLevelMax == other.PlayerLevelMax
+        && EntryZoneLineKeys.SequenceEqual(other.EntryZoneLineKeys)
+        && Conditions.Count == other.Conditions.Count
+        && Conditions.Zip(other.Conditions, (one, two) => one.IsAlike(two)).All(alike => alike)
+        && (
+            Spawn == null ? other.Spawn == null : other.Spawn != null && Spawn.IsAlike(other.Spawn)
+        );
 }
 
 public sealed class SourceFact : ItemSource

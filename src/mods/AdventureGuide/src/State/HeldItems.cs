@@ -14,7 +14,7 @@ internal sealed class HeldItems
         public bool Asked;
     }
 
-    private readonly Dictionary<string, Entry> _entries = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Entry> _entries = new(StringComparer.Ordinal);
 
     /// <summary>Bags and equipment slots together, as the game's own item checks count.</summary>
     public int Count(string itemKey) => Ask(itemKey).Now.Count;

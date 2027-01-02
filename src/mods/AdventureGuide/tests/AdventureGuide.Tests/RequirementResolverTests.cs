@@ -7,6 +7,7 @@ namespace AdventureGuide.Tests;
 
 using SpawnPoint = AdventureGuide.Data.SpawnPoint;
 
+[Collection("Game state")]
 public sealed class RequirementResolverTests
 {
     [Fact]

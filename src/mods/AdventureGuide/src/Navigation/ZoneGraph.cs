@@ -84,10 +84,8 @@ public sealed class ZoneGraph
 
         private readonly ZoneGraph _graph;
         private readonly Func<int?, bool>? _canOpen;
-        private readonly Dictionary<string, Node> _accessible = new(
-            StringComparer.OrdinalIgnoreCase
-        );
-        private readonly Dictionary<string, Node> _full = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Node> _accessible = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, Node> _full = new(StringComparer.Ordinal);
 
         public string Scene { get; }
 
@@ -184,6 +182,23 @@ public sealed class ZoneGraph
             Rebuild();
     }
 
+    private RouteLookup? _sharedRoutes;
+
+    /// <summary>
+    /// The routes of every search for which no way waits for one of its own quests, see
+    /// <see cref="IsHeldBy"/>. They last until the state changes.
+    /// </summary>
+    internal RouteLookup SharedRoutes(string scene)
+    {
+        Renew();
+        if (_sharedRoutes?.Scene != scene)
+            _sharedRoutes = new RouteLookup(this, scene, _gates.CanBecomeAvailable);
+        return _sharedRoutes!;
+    }
+
+    /// <summary>Whether a way between two zones asks for the quest to be done.</summary>
+    internal bool IsHeldBy(string dbName) => _holdingQuests.Contains(dbName);
+
     /// <summary>Added to the cost of a route that needs something first.</summary>
     internal const int LockedCost = 1000;
 
@@ -196,7 +211,7 @@ public sealed class ZoneGraph
     internal int RouteCost(string from, string to)
     {
         Renew();
-        if (!string.Equals(_currentRoutes?.Scene, from, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(_currentRoutes?.Scene, from, StringComparison.Ordinal))
             _currentRoutes = new RouteLookup(this, from);
         return _currentRoutes!.Cost(to);
     }
@@ -216,11 +231,11 @@ public sealed class ZoneGraph
     {
         foreach (var route in _data.ItemRoutes)
             if (
-                string.Equals(route.Scene, scene, StringComparison.OrdinalIgnoreCase)
+                string.Equals(route.Scene, scene, StringComparison.Ordinal)
                 && string.Equals(
                     route.DestinationZoneKey,
                     destinationZoneKey,
-                    StringComparison.OrdinalIgnoreCase
+                    StringComparison.Ordinal
                 )
             )
                 return route;
@@ -238,14 +253,13 @@ public sealed class ZoneGraph
 
     // scene -> what each single way out of it requires, closed ones included
     private readonly Dictionary<string, List<(string destScene, int? condition)>> _ways = new(
-        StringComparer.OrdinalIgnoreCase
+        StringComparer.Ordinal
     );
 
     // zone_key -> scene name
-    private readonly Dictionary<string, string> _zoneKeyToScene = new(
-        StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, string> _zoneKeyToScene = new(StringComparer.Ordinal);
 
+    private readonly HashSet<string> _holdingQuests = new(StringComparer.Ordinal);
     private readonly Func<int>? _version;
     private int _builtFor;
 
@@ -261,6 +275,15 @@ public sealed class ZoneGraph
 
         foreach (var kvp in data.ZoneLookup)
             _zoneKeyToScene[kvp.Value.StableKey] = kvp.Key;
+        foreach (
+            int? condition in data
+                .ZoneLines.Select(line => line.Condition)
+                .Concat(data.ItemRoutes.Select(route => route.Condition))
+        )
+            if (condition is { } index)
+                foreach (var atom in data.Conditions[index].SelectMany(group => group))
+                    if (atom.Kind == GateAtomKind.QuestDone)
+                        _holdingQuests.Add(atom.Ref);
 
         Rebuild();
     }
@@ -306,7 +329,7 @@ public sealed class ZoneGraph
     public void Rebuild()
     {
         _builtFor = _version?.Invoke() ?? 0;
-        _currentRoutes = null;
+        _currentRoutes = _sharedRoutes = null;
         foreach (var existing in _adj.Values)
             existing.Clear();
         foreach (var existing in _ways.Values)
@@ -364,7 +387,7 @@ public sealed class ZoneGraph
         // Several zone lines can lead to one zone. One open line opens the way.
         for (int i = 0; i < edges.Count; i++)
         {
-            if (!string.Equals(edges[i].destScene, destScene, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(edges[i].destScene, destScene, StringComparison.Ordinal))
                 continue;
             if (accessible && !edges[i].accessible)
                 edges[i] = (destScene, destZoneKey, true);
@@ -380,7 +403,7 @@ public sealed class ZoneGraph
     public Route? FindRoute(string currentScene, string targetScene)
     {
         Renew();
-        if (string.Equals(currentScene, targetScene, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(currentScene, targetScene, StringComparison.Ordinal))
             return null; // same zone, no routing needed
 
         // 1. Try accessible-only path
@@ -416,7 +439,7 @@ public sealed class ZoneGraph
         RouteLookup? routes
     )
     {
-        if (string.Equals(scene, spawn.Scene, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(scene, spawn.Scene, StringComparison.Ordinal))
             return new PlacementRoute(null, null);
         if (spawn.Entries == null)
         {
@@ -434,11 +457,7 @@ public sealed class ZoneGraph
             var destination = ResolveDestination(entry);
             if (
                 !destination.HasValue
-                || !string.Equals(
-                    destination.Value.Scene,
-                    spawn.Scene,
-                    StringComparison.OrdinalIgnoreCase
-                )
+                || !string.Equals(destination.Value.Scene, spawn.Scene, StringComparison.Ordinal)
             )
                 continue;
             if (
@@ -446,7 +465,7 @@ public sealed class ZoneGraph
                 || routes?.CanOpen(entry.Condition) == false
             )
                 continue;
-            bool sameScene = string.Equals(scene, entry.Scene, StringComparison.OrdinalIgnoreCase);
+            bool sameScene = string.Equals(scene, entry.Scene, StringComparison.Ordinal);
             var route = routes == null && !sameScene ? FindRoute(scene, entry.Scene) : null;
             int hops = sameScene
                 ? 0
@@ -471,14 +490,14 @@ public sealed class ZoneGraph
         if (!_ways.TryGetValue(fromScene, out var ways))
             yield break;
         foreach (var (destination, condition) in ways)
-            if (string.Equals(destination, toScene, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(destination, toScene, StringComparison.Ordinal))
                 yield return condition;
     }
 
     private List<string>? BFS(string start, string goal, bool accessibleOnly)
     {
         var queue = new Queue<(string scene, List<string> path)>();
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var visited = new HashSet<string>(StringComparer.Ordinal);
 
         queue.Enqueue((start, new List<string> { start }));
         visited.Add(start);
@@ -499,7 +518,7 @@ public sealed class ZoneGraph
 
                 var newPath = new List<string>(path) { destScene };
 
-                if (string.Equals(destScene, goal, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(destScene, goal, StringComparison.Ordinal))
                     return newPath;
 
                 visited.Add(destScene);
@@ -517,7 +536,7 @@ public sealed class ZoneGraph
 
         foreach (var (destScene, destZoneKey, accessible) in edges)
         {
-            if (string.Equals(destScene, toScene, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(destScene, toScene, StringComparison.Ordinal))
             {
                 if (!accessibleOnly || accessible)
                     return destZoneKey;
@@ -533,7 +552,7 @@ public sealed class ZoneGraph
 
         foreach (var (destScene, _, accessible) in edges)
         {
-            if (accessible && string.Equals(destScene, toScene, StringComparison.OrdinalIgnoreCase))
+            if (accessible && string.Equals(destScene, toScene, StringComparison.Ordinal))
                 return true;
         }
         return false;

@@ -389,7 +389,7 @@ public sealed class GuideContractTests
             }
         );
 
-        Assert.Same(quest, data.GetByDBName("knowndb"));
+        Assert.Same(quest, data.GetByDBName("KnownDB"));
         Assert.Null(data.GetByDBName(quest.StableKey));
         Assert.Null(data.GetByDBName("guide-quest:removed"));
         Assert.Same(quest, data.GetByStableKey(quest.StableKey));

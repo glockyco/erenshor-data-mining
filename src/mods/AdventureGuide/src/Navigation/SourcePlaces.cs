@@ -136,7 +136,7 @@ internal sealed class SourcePlaces
             source.SourceKey != null
             && _data.CharacterSpawns.TryGetValue(source.SourceKey, out var spawns)
             && spawns.Count > 0;
-        if (PositionedSource.TryCreate(source, out var positioned))
+        if (_data.TryPlace(source, out var positioned))
         {
             var spawn = source.CanonicalSpawn;
             if (spawn != null && !canUse(spawn))
@@ -210,7 +210,7 @@ internal sealed class SourcePlaces
         bool waits = false;
         foreach (var place in _all)
         {
-            if (!string.Equals(place.Scene, scene, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(place.Scene, scene, StringComparison.Ordinal))
                 continue;
             if (place.Kind == SourcePlaceKind.Zone)
             {

@@ -60,11 +60,7 @@ internal static class TrackerSorter
     /// </summary>
     public static bool IsMeasuredByTheArrow(string questKey, NavigationTarget? target) =>
         target != null
-        && string.Equals(
-            target.OriginQuestKey,
-            questKey,
-            System.StringComparison.OrdinalIgnoreCase
-        );
+        && string.Equals(target.OriginQuestKey, questKey, System.StringComparison.Ordinal);
 
     /// <summary>
     /// Sort <paramref name="quests"/> in place. Proximity mode uses

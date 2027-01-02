@@ -189,7 +189,7 @@ public sealed class SavedReturnRouteTests
     [Fact]
     public void Saved_scene_projects_to_zone_key_and_preserves_physical_line_identity()
     {
-        var facts = new Facts { ReturnScene = "a" };
+        var facts = new Facts { ReturnScene = "A" };
         var (data, graph) = Build(Wrapper(), facts);
         var line = data.ZoneLines[0];
         var destination = graph.ResolveDestination(line);

@@ -146,7 +146,7 @@ internal sealed class LiveQuestGameState : IQuestGameState
         if (item == null || item == GameData.PlayerInv!.Empty)
             return null;
         if (!_keys.TryGetValue(item, out string key))
-            _keys[item] = key = "item:" + item.name.Trim().ToLowerInvariant();
+            _keys[item] = key = GuideData.ItemKey(item.name);
         return key;
     }
 

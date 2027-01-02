@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027.102.1
+
+- Run more smoothly when you fight, loot quest items, level up or finish quests.
+
 ## 2027.102.0
 
 - Fix many of the short freezes while you fight and loot.

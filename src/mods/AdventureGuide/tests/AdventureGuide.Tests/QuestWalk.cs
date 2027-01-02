@@ -65,7 +65,8 @@ internal sealed class QuestWalk
                     variant
                 ),
             key => IsLive(key),
-            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, State, data)
+            (quest, step) => StepProgress.QuestThatAsksFor(quest, step, State, data),
+            (key, _) => IsLive(key)
         );
     }
 

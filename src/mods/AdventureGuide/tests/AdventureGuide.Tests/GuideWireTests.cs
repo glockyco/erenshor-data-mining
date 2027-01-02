@@ -151,7 +151,7 @@ public sealed class GuideWireTests
     }
 
     [Fact]
-    public void Shared_native_source_objects_and_condition_lists_keep_identity()
+    public void Each_list_has_its_own_copy_of_a_shared_source_and_conditions_stay_shared()
     {
         var payload = Payload();
         payload["_sources"] = JObject.Parse(
@@ -172,7 +172,12 @@ public sealed class GuideWireTests
             data.Sources["source:first"].Conditions,
             data.Sources["source:second"].Conditions
         );
-        Assert.Same(data.All[0].Steps![0].Sources![0], data.All[0].Steps![1].Sources![0]);
+        var (first, second) = (
+            data.All[0].Steps![0].Sources![0],
+            data.All[0].Steps![1].Sources![0]
+        );
+        Assert.NotSame(first, second);
+        Assert.Same(first.CanonicalFact, second.CanonicalFact);
     }
 
     [Fact]
@@ -195,7 +200,9 @@ public sealed class GuideWireTests
         foreach (var step in steps)
             Assert.Equal(new[] { "0", "1" }, step.Sources!.Select(source => source.LocationKey));
         Assert.Same(steps[0].Sources, steps[2].Sources);
-        Assert.Same(steps[0].Sources![0], steps[1].Sources![0]);
+        Assert.Empty(steps[0].Sources!.Intersect(steps[1].Sources!));
+        foreach (var step in steps)
+            Assert.Equal(step.Sources, step.Sources![0].AlikePlaces);
     }
 
     [Fact]

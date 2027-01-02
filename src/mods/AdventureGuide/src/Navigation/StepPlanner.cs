@@ -324,7 +324,7 @@ internal sealed class StepPlanner
     }
 
     private bool IsHere(string scene) =>
-        string.Equals(scene, _state.CurrentZone, StringComparison.OrdinalIgnoreCase);
+        string.Equals(scene, _state.CurrentZone, StringComparison.Ordinal);
 
     private StepDistance At(string scene, Vector3 position)
     {

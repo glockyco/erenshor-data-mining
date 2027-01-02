@@ -5,9 +5,7 @@ namespace AdventureGuide.State;
 /// <summary>Indexes positive initialization rules, never their live truth values.</summary>
 public sealed class EncounterProjection
 {
-    private readonly Dictionary<string, Source[]> _questSources = new(
-        StringComparer.OrdinalIgnoreCase
-    );
+    private readonly Dictionary<string, Source[]> _questSources = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Source[]> _accountSources = new(StringComparer.Ordinal);
 
     internal EncounterProjection(GuideData data, EncounterContext context)

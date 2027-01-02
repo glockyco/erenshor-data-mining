@@ -331,6 +331,209 @@ public sealed class CanonicalSourceNavigationTests
         Assert.Equal("The guide knows no open way there yet.", result.Message);
     }
 
+    // A search looks at one place for all of its kind, which would be the closed one here.
+    [Fact]
+    public void A_place_behind_an_open_entrance_counts_beside_one_behind_a_closed_entrance()
+    {
+        var closed = Located("closed", "A");
+        closed.EntryZoneLineKeys = ["zoneline:home:a"];
+        var open = Located("open", "A", 200);
+        open.EntryZoneLineKeys = ["zoneline:home:a-open"];
+        var quest = Quest(closed);
+        var wrapper = Wrapper(quest);
+        wrapper.Conditions =
+        [
+            [],
+        ];
+        wrapper.ZoneLines![0].Condition = 0;
+        wrapper.ZoneLines.Add(
+            new()
+            {
+                StableKey = "zoneline:home:a-open",
+                Scene = "Home",
+                DestinationZoneKey = "zone:a",
+            }
+        );
+        AddPlacementPair(wrapper, closed, open);
+        var (_, resolver, _) = Build(wrapper);
+        var result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(200, Assert.Single(result.AvailableSpawns!).X);
+    }
+
+    [Fact]
+    public void All_places_of_a_kind_are_offered_in_the_order_of_the_guide()
+    {
+        var first = Located("first", "A", 1);
+        var quest = Quest(first);
+        var wrapper = Wrapper(quest);
+        var fact = AddPlacementPair(wrapper, first, Located("second", "B", 2));
+        foreach (var (scene, x) in new[] { ("A", 3), ("B", 4), ("A", 5) })
+            wrapper
+                .PlaceSets[fact.PlaceSetKey!]
+                .Add(
+                    new()
+                    {
+                        PlaceKey = "location:" + x,
+                        Relation = "fixed",
+                        Scene = scene,
+                        X = x,
+                        Y = 20,
+                        Z = 30,
+                    }
+                );
+        var (_, resolver, _) = Build(wrapper);
+        var result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.Equal(2, resolver.WaysLookedAt);
+        Assert.Equal([1, 2, 3, 4, 5], result.AvailableSpawns!.Select(spawn => spawn.X));
+        Assert.Equal([1, 2, 3, 4, 5], result.Step.Sources!.Select(source => source.X!.Value));
+    }
+
+    [Fact]
+    public void Two_places_of_one_kind_leave_open_which_one_the_player_goes_to()
+    {
+        var first = Located("first", "A", 1);
+        var quest = Quest(first);
+        var wrapper = Wrapper(quest);
+        AddPlacementPair(wrapper, first, Located("second", "A", 2));
+        var (_, resolver, _) = Build(wrapper);
+        var result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.Null(result.SelectedSpawn);
+        Assert.Equal(2, result.AvailableSpawns!.Count);
+    }
+
+    // The short way to A opens with the quest itself, so only the long one can lead there.
+    // All routes know both, and a search must not take those that other searches share.
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public void A_way_that_waits_for_a_quest_of_the_chain_is_left_out(
+        bool isItemRoute,
+        bool isEarlierQuest
+    )
+    {
+        var source = Located("ore", "A");
+        var quest = Quest(source);
+        var wrapper = Wrapper(quest);
+        AddFact(wrapper, source);
+        static List<List<GateAtom>> Needs(GateAtomKind kind, string name) =>
+            [
+                [new GateAtom { Kind = kind, Ref = name }],
+            ];
+        wrapper.Conditions =
+        [
+            Needs(GateAtomKind.QuestDone, "Goal"),
+            Needs(GateAtomKind.KeyHeld, "item:door key"),
+            Needs(GateAtomKind.QuestDone, "Second"),
+        ];
+        wrapper.GateItems = new()
+        {
+            ["item:door key"] = new()
+            {
+                Name = "Door Key",
+                GameId = "door key",
+                Sources =
+                [
+                    new()
+                    {
+                        Type = "vendor",
+                        Name = "Vendor",
+                        SourceKey = "character:key vendor",
+                        Scene = "Home",
+                    },
+                ],
+            },
+        };
+        if (isItemRoute)
+        {
+            wrapper.ZoneLines!.RemoveAt(0);
+            wrapper.ItemRoutes =
+            [
+                new()
+                {
+                    Scene = "Home",
+                    DestinationZoneKey = "zone:a",
+                    Condition = 0,
+                },
+            ];
+        }
+        else
+            wrapper.ZoneLines![0].Condition = 0;
+        wrapper.ZoneLines.Add(
+            new()
+            {
+                StableKey = "zoneline:b:a",
+                Scene = "B",
+                DestinationZoneKey = "zone:a",
+                Condition = 1,
+            }
+        );
+        if (isEarlierQuest)
+        {
+            var second = Quest(source);
+            (second.StableKey, second.DBName) = ("quest:second", "Second");
+            wrapper.Quests!.Add(second);
+            // The quest itself needs only the other one, whose item is in A.
+            quest.Steps![0].Sources =
+            [
+                new()
+                {
+                    Type = "vendor",
+                    Name = "Vendor",
+                    SourceKey = "character:key vendor",
+                    Scene = "Home",
+                    Condition = 2,
+                },
+            ];
+        }
+        var (_, resolver, _) = Build(wrapper);
+        var result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal("item:door key", result.Step.TargetKey);
+    }
+
+    // The writer stores equal sources of two lists once. Zone A is behind a closed line.
+    [Fact]
+    public void Two_lists_that_share_a_source_offer_only_their_own_places()
+    {
+        var wolf = Located("first", "A", 1);
+        var quest = Quest(wolf);
+        var wrapper = Wrapper(quest);
+        var other = Quest(wolf, Located("bear", "Home", 9));
+        (other.StableKey, other.DBName) = ("quest:other", "Other");
+        wrapper.Quests!.Add(other);
+        wrapper.Conditions =
+        [
+            [],
+        ];
+        wrapper.ZoneLines![0].Condition = 0;
+        AddFact(wrapper, other.Steps![0].Sources![1]);
+        var fact = AddPlacementPair(wrapper, wolf, Located("second", "A", 2));
+        foreach (int x in new[] { 3, 4 })
+            wrapper
+                .PlaceSets[fact.PlaceSetKey!]
+                .Add(
+                    new()
+                    {
+                        PlaceKey = "location:" + x,
+                        Relation = "fixed",
+                        Scene = "B",
+                        X = x,
+                        Y = 20,
+                        Z = 30,
+                    }
+                );
+        var (_, resolver, _) = Build(wrapper);
+
+        var result = resolver.Resolve(other, other.Steps[0], "Home");
+        Assert.Equal([3, 4, 9], result.AvailableSpawns!.Select(spawn => spawn.X));
+        result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.Equal([3, 4], result.AvailableSpawns!.Select(spawn => spawn.X));
+        Assert.Empty(quest.Steps[0].Sources!.Intersect(other.Steps[0].Sources!));
+    }
+
     [Theory]
     [InlineData("starting_class")]
     [InlineData("ui_grant")]

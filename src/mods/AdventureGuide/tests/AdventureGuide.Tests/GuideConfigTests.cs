@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace AdventureGuide.Tests;
 
+[Collection("Game state")]
 public sealed class GuideConfigTests
 {
     [Fact]
