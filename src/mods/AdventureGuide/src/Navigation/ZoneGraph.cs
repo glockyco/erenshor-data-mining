@@ -182,6 +182,23 @@ public sealed class ZoneGraph
             Rebuild();
     }
 
+    private RouteLookup? _sharedRoutes;
+
+    /// <summary>
+    /// The routes of every search for which no way waits for one of its own quests, see
+    /// <see cref="IsHeldBy"/>. They last until the state changes.
+    /// </summary>
+    internal RouteLookup SharedRoutes(string scene)
+    {
+        Renew();
+        if (_sharedRoutes?.Scene != scene)
+            _sharedRoutes = new RouteLookup(this, scene, _gates.CanBecomeAvailable);
+        return _sharedRoutes!;
+    }
+
+    /// <summary>Whether a way between two zones asks for the quest to be done.</summary>
+    internal bool IsHeldBy(string dbName) => _holdingQuests.Contains(dbName);
+
     /// <summary>Added to the cost of a route that needs something first.</summary>
     internal const int LockedCost = 1000;
 
@@ -242,6 +259,7 @@ public sealed class ZoneGraph
     // zone_key -> scene name
     private readonly Dictionary<string, string> _zoneKeyToScene = new(StringComparer.Ordinal);
 
+    private readonly HashSet<string> _holdingQuests = new(StringComparer.Ordinal);
     private readonly Func<int>? _version;
     private int _builtFor;
 
@@ -257,6 +275,15 @@ public sealed class ZoneGraph
 
         foreach (var kvp in data.ZoneLookup)
             _zoneKeyToScene[kvp.Value.StableKey] = kvp.Key;
+        foreach (
+            int? condition in data
+                .ZoneLines.Select(line => line.Condition)
+                .Concat(data.ItemRoutes.Select(route => route.Condition))
+        )
+            if (condition is { } index)
+                foreach (var atom in data.Conditions[index].SelectMany(group => group))
+                    if (atom.Kind == GateAtomKind.QuestDone)
+                        _holdingQuests.Add(atom.Ref);
 
         Rebuild();
     }
@@ -302,7 +329,7 @@ public sealed class ZoneGraph
     public void Rebuild()
     {
         _builtFor = _version?.Invoke() ?? 0;
-        _currentRoutes = null;
+        _currentRoutes = _sharedRoutes = null;
         foreach (var existing in _adj.Values)
             existing.Clear();
         foreach (var existing in _ways.Values)

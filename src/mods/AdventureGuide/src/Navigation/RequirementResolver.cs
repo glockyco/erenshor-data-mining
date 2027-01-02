@@ -230,6 +230,7 @@ public sealed class RequirementResolver
         var visited = new HashSet<string>(StringComparer.Ordinal);
         var routes = default(ZoneGraph.RouteLookup)!;
         bool requirement = false;
+        bool isOwnWayHeld = false;
         Searches++;
         _rememberedOwner = null;
         _pursued.Clear();
@@ -246,7 +247,10 @@ public sealed class RequirementResolver
                 _sources.Clear();
                 _rememberedOwner = quest;
                 _pursued.Add(quest.DBName);
-                routes = _graph.BuildRouteLookup(scene, CanOpen);
+                isOwnWayHeld |= _graph.IsHeldBy(quest.DBName);
+                routes = isOwnWayHeld
+                    ? _graph.BuildRouteLookup(scene, CanOpen)
+                    : _graph.SharedRoutes(scene);
             }
             if (
                 requirement
