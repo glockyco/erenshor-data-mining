@@ -122,6 +122,9 @@ public sealed partial class GuideData
     internal IReadOnlyCollection<string> AwaitedCharacters { get; private set; } =
         Array.Empty<string>();
 
+    /// <summary>The names of the items that these characters leave.</summary>
+    internal IReadOnlyCollection<string> AwaitedItems { get; private set; } = Array.Empty<string>();
+
     /// <summary>Whether the spawn appears only after a won fight or a spoken word.</summary>
     internal bool IsAwaited(SpawnPoint spawn) =>
         spawn.Condition is { } condition
@@ -287,6 +290,28 @@ public sealed partial class GuideData
                 .Select(spawns => spawns.Key)
                 .Except(ActivationCharacters)
         );
+        var awaitedItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        void ReadAwaited(List<ItemSource>? sources, string? item)
+        {
+            if (sources == null)
+                return;
+            foreach (var source in sources)
+            {
+                if (
+                    item != null
+                    && source.SourceKey != null
+                    && AwaitedCharacters.Contains(source.SourceKey)
+                )
+                    awaitedItems.Add(item);
+                // What these yield is an item of its own.
+                ReadAwaited(
+                    source.Children,
+                    source.Type is "ingredient" or "item_use" ? source.Name : item
+                );
+            }
+        }
+        foreach (var item in GateItems.Values)
+            ReadAwaited(item.Sources, item.Name);
         void Prepare(List<ItemSource>? sources)
         {
             if (sources == null)
@@ -323,11 +348,18 @@ public sealed partial class GuideData
         {
             if (quest.RequiredItems != null)
                 foreach (var item in quest.RequiredItems)
+                {
                     Prepare(item.Sources);
+                    ReadAwaited(item.Sources, item.ItemName);
+                }
             if (quest.Steps != null)
                 foreach (var step in quest.Steps)
+                {
                     Prepare(step.Sources);
+                    ReadAwaited(step.Sources, step.TargetName);
+                }
         }
+        AwaitedItems = awaitedItems;
         foreach (var item in GateItems.Values)
             Prepare(item.Sources);
         foreach (var spawns in CharacterSpawns.Values)

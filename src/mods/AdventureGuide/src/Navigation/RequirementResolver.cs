@@ -107,7 +107,9 @@ public sealed class RequirementResolver
     // The step that brings a quest forward, given the item set that pays what is needed.
     private readonly Func<QuestEntry, string?, QuestStep?> _currentStep;
     private readonly Func<string, bool> _isLive;
-    private readonly Func<string, bool> _isThere;
+
+    // Whether a character, or what the step needs from it, is in the zone.
+    private readonly Func<string, string?, bool> _isThere;
 
     // The quest to follow in place of a needed one, see StepProgress.QuestThatAsksFor.
     private readonly Func<QuestEntry, QuestStep, QuestEntry?> _askedBy;
@@ -147,7 +149,7 @@ public sealed class RequirementResolver
         Func<QuestEntry, string?, QuestStep?> currentStep,
         Func<string, bool>? isLive = null,
         Func<QuestEntry, QuestStep, QuestEntry?>? askedBy = null,
-        Func<string, bool>? isThere = null
+        Func<string, string?, bool>? isThere = null
     )
     {
         _data = data;
@@ -155,7 +157,7 @@ public sealed class RequirementResolver
         _graph = graph;
         _currentStep = currentStep;
         _isLive = isLive ?? (_ => false);
-        _isThere = isThere ?? (_ => false);
+        _isThere = isThere ?? ((_, _) => false);
         _askedBy = askedBy ?? ((_, _) => null);
     }
 
@@ -986,7 +988,7 @@ public sealed class RequirementResolver
             && _data.IsAwaited(awaited)
             && string.Equals(awaited.Scene, scene, StringComparison.OrdinalIgnoreCase)
             && (candidate.Source == null ? step.TargetKey : candidate.Source.SourceKey) is { } there
-            && _isThere(there)
+            && _isThere(there, step.TargetType == "item" ? step.TargetName : null)
         )
             candidate.Advisories = null;
         if (candidate.Scene.Length == 0)

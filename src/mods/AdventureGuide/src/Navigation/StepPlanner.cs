@@ -50,7 +50,7 @@ internal sealed class StepPlanner
 
     private readonly string[] _observed;
 
-    // Which scripted characters and chests are in the zone.
+    // Which scripted characters, chests and items that they leave are in the zone.
     private readonly int[] _liveIds;
 
     /// <summary>Whether the last round still used a plan from before the last change.</summary>
@@ -74,7 +74,10 @@ internal sealed class StepPlanner
         _player = player;
         _places = new SourcePlaces(data, state.Gates, state.CountItemDelegate);
         _stateVersion = state.Version;
-        _observed = data.ActivationCharacters.Concat(data.AwaitedCharacters).ToArray();
+        _observed = data
+            .ActivationCharacters.Concat(data.AwaitedCharacters)
+            .Concat(data.AwaitedItems)
+            .ToArray();
         _liveIds = new int[_observed.Length];
     }
 
@@ -102,7 +105,7 @@ internal sealed class StepPlanner
 
     /// <summary>
     /// Look for characters and chests that a script brings or takes away, such
-    /// as the chest after an arena round. Nothing else in the state changes with
+    /// as the chest after an arena round, and for the items in their bodies. Nothing else in the state changes with
     /// them. "liveId" names the closest living one, or 0 without one. Returns
     /// whether one came or went. Which of several is the closest changes no plan.
     /// </summary>

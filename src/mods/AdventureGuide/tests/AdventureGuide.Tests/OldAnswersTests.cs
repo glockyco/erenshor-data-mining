@@ -739,8 +739,26 @@ public sealed class OldAnswersTests
             Assert.DoesNotContain(Fight, guide.Answers()["arrow"]);
             Assert.DoesNotContain(Fight, guide.Answers()["row of RavalWish"]);
 
-            // She comes back only after another fight.
-            game.Kill(astra);
+            // Her body has the heart, so there is still nobody to fight for.
+            game.Kill(astra, step.TargetKey!);
+            guide.Run(AWhile);
+            Assert.Equal(5f, guide.Nav.Distance, 0.1f);
+            Assert.DoesNotContain(Fight, guide.Answers()["arrow"]);
+            Assert.DoesNotContain(Fight, guide.Answers()["row of RavalWish"]);
+            guide.Follow("BearMeat");
+            guide.Run(AWhile);
+            Assert.DoesNotContain(Fight, guide.Answers()["row of RavalWish"]);
+
+            // After another visit, the body is a chest.
+            game.Enter("Stowaway");
+            game.Enter("Soluna");
+            guide.Nav.NavigateTo(step, quest, game.Scene);
+            guide.Run(AWhile);
+            Assert.DoesNotContain(Fight, guide.Answers()["arrow"]);
+
+            // Without it, she comes back only after another fight.
+            foreach (var chest in UnityEngine.Object.FindObjectsOfType<RotChest>())
+                chest.rotTimer = 1f;
             guide.Run(AWhile);
             Assert.Contains(Fight, guide.Answers()["arrow"]);
         });

@@ -33,8 +33,13 @@ public sealed class NavigationController
     /// </summary>
     private bool _hasScripted;
 
-    private bool IsThere(string key) =>
-        _entities.FindClosest(key, GetPlayerPosition() ?? Vector3.zero) != null;
+    /// <summary>
+    /// Whether the character lives in this zone, or the item that the step needs from it
+    /// lies here in a body or a chest. Nobody has to win a fight for it then.
+    /// </summary>
+    private bool IsThere(string character, string? item) =>
+        _entities.FindClosest(character, GetPlayerPosition() ?? Vector3.zero) != null
+        || item != null && _lootScanner.Holds(item);
 
     private bool IsOfferingCharacterLive(string key) =>
         _entities.FindClosestScripted(key, GetPlayerPosition() ?? Vector3.zero) != null;
@@ -306,6 +311,8 @@ public sealed class NavigationController
         );
         _scriptedLiveId = key =>
         {
+            if (data.AwaitedItems.Contains(key))
+                return lootScanner.Holds(key) ? 1 : 0;
             var at = GetPlayerPosition() ?? Vector3.zero;
             var npc = data.AwaitedCharacters.Contains(key)
                 ? _entities.FindClosest(key, at)
@@ -1550,7 +1557,11 @@ public sealed class NavigationController
         Target = MakeTarget(
             kind,
             bestPosition,
-            WithCharacterUnlockText(best.Source.Name ?? best.Id, best.CharacterKey),
+            WithCharacterUnlockText(
+                best.Source.Name ?? best.Id,
+                best.CharacterKey,
+                step.TargetName
+            ),
             best.Scene,
             quest.DBName,
             step.Order,
@@ -2064,13 +2075,17 @@ public sealed class NavigationController
     }
 
     /// <summary>Append gate requirements and advisory guidance to the target name.</summary>
-    private string WithCharacterUnlockText(string displayName, string? targetKey)
+    private string WithCharacterUnlockText(
+        string displayName,
+        string? targetKey,
+        string? item = null
+    )
     {
         if (targetKey == null)
             return displayName;
         var atoms = _state.Gates.ExplainCharacter(targetKey);
         // Nobody has to win the fight again that has brought the character.
-        if (atoms.Any(atom => atom.IsAdvisory) && IsThere(targetKey))
+        if (atoms.Any(atom => atom.IsAdvisory) && IsThere(targetKey, item))
         {
             atoms = atoms.Where(atom => !atom.IsAdvisory).ToList();
             if (atoms.Count == 0)

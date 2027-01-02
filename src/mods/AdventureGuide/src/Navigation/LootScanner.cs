@@ -130,6 +130,15 @@ public sealed class LootScanner
         _dirty = true;
     }
 
+    /// <summary>Whether a body or a chest holds the item, and a quest needs it.</summary>
+    public bool Holds(string itemName)
+    {
+        foreach (var container in _containers)
+            if (container.Items.ContainsKey(itemName))
+                return true;
+        return false;
+    }
+
     /// <summary>
     /// Find the closest container that has any item from the given set.
     /// Used by NavigationController for per-quest nav priority.
