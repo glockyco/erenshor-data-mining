@@ -30,7 +30,7 @@ answer() { # answer <old|new> <part>
 rm -f "$work"/{old,new}/*.txt
 for side in old new; do
     [ $side = old ] && from=$work/tree/$tests || from=$here
-    nice -n 15 dotnet build "$from" -c Release -v q --nologo -o "$work/$side/bin" >"$work/$side/build.log" ||
+    nice -n 15 dotnet build "$from" -c Release -v q --nologo -p:AnswerBook=true -o "$work/$side/bin" >"$work/$side/build.log" ||
         { grep error "$work/$side/build.log" | sort -u | head; exit 1; }
 done
 answer old states

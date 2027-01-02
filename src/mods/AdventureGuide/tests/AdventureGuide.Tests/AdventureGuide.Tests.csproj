@@ -319,4 +319,9 @@
             <LogicalName>AdventureGuide.quest-guide.json</LogicalName>
         </EmbeddedResource>
     </ItemGroup>
+
+    <!-- The suite runs every test it has. This one is a tool of compare-answers.sh. -->
+    <ItemGroup Condition="'$(AnswerBook)' != 'true'">
+        <Compile Remove="AnswerBookTests.cs" />
+    </ItemGroup>
 </Project>
