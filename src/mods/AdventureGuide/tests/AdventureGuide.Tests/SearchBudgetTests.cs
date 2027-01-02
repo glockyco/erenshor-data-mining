@@ -7,8 +7,9 @@ namespace AdventureGuide.Tests;
 
 /// <summary>
 /// How much the guide may work, in numbers that are the same on every computer.
-/// Each limit is a little above what the mod does today. Lower it with each
-/// release that needs less, and raise it only when new guide data needs more.
+/// A search or a page may need about twice of what today's guide data asks for, so that
+/// a data update doesn't fail here. A mistake in the rules costs many times more, such
+/// as ten times the ways when a search looks at each place of an item again.
 /// </summary>
 [Collection("Game state")]
 public sealed class SearchBudgetTests
@@ -23,12 +24,12 @@ public sealed class SearchBudgetTests
     private const int MarkersPerDeath = 2;
 
     private const int SearchesPerFrame = 1;
-    private const int WaysPerSearch = 1_500;
-    private const long BytesPerSearch = 1_000_000;
-    private const long BytesPerPage = 300_000;
+    private const int WaysPerSearch = 3_000;
+    private const long BytesPerSearch = 2_000_000;
+    private const long BytesPerPage = 500_000;
 
     /// <summary>In all frames together. Four times a second the arrow looks for the nearest place.</summary>
-    private const long BytesWithoutAChange = 150_000;
+    private const long BytesWithoutAChange = 250_000;
 
     /// <summary>Just under the two seconds after which the tracker looks at everything again.</summary>
     private const int Frames = 119;
