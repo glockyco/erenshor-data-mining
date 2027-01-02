@@ -331,6 +331,64 @@ public sealed class CanonicalSourceNavigationTests
         Assert.Equal("The guide knows no open way there yet.", result.Message);
     }
 
+    // A search looks at one place for all of its kind, which would be the closed one here.
+    [Fact]
+    public void A_place_behind_an_open_entrance_counts_beside_one_behind_a_closed_entrance()
+    {
+        var closed = Located("closed", "A");
+        closed.EntryZoneLineKeys = ["zoneline:home:a"];
+        var open = Located("open", "A", 200);
+        open.EntryZoneLineKeys = ["zoneline:home:a-open"];
+        var quest = Quest(closed);
+        var wrapper = Wrapper(quest);
+        wrapper.Conditions =
+        [
+            [],
+        ];
+        wrapper.ZoneLines![0].Condition = 0;
+        wrapper.ZoneLines.Add(
+            new()
+            {
+                StableKey = "zoneline:home:a-open",
+                Scene = "Home",
+                DestinationZoneKey = "zone:a",
+            }
+        );
+        AddPlacementPair(wrapper, closed, open);
+        var (_, resolver, _) = Build(wrapper);
+        var result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.True(result.CanNavigate, result.Message);
+        Assert.Equal(200, Assert.Single(result.AvailableSpawns!).X);
+    }
+
+    [Fact]
+    public void All_places_of_a_kind_are_offered_in_the_order_of_the_guide()
+    {
+        var first = Located("first", "A", 1);
+        var quest = Quest(first);
+        var wrapper = Wrapper(quest);
+        var fact = AddPlacementPair(wrapper, first, Located("second", "B", 2));
+        foreach (var (scene, x) in new[] { ("A", 3), ("B", 4), ("A", 5) })
+            wrapper
+                .PlaceSets[fact.PlaceSetKey!]
+                .Add(
+                    new()
+                    {
+                        PlaceKey = "location:" + x,
+                        Relation = "fixed",
+                        Scene = scene,
+                        X = x,
+                        Y = 20,
+                        Z = 30,
+                    }
+                );
+        var (_, resolver, _) = Build(wrapper);
+        var result = resolver.Resolve(quest, quest.Steps![0], "Home");
+        Assert.Equal(2, resolver.WaysLookedAt);
+        Assert.Equal([1, 2, 3, 4, 5], result.AvailableSpawns!.Select(spawn => spawn.X));
+        Assert.Equal([1, 2, 3, 4, 5], result.Step.Sources!.Select(source => source.X!.Value));
+    }
+
     [Theory]
     [InlineData("starting_class")]
     [InlineData("ui_grant")]

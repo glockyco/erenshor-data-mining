@@ -749,6 +749,26 @@ public sealed class SpawnPoint
     [JsonProperty("spawn_chance")]
     public float? SpawnChance { get; set; }
 
+    /// <summary>
+    /// The same as <see cref="SourceLocation.IsAlike"/>. Places where the player offers an
+    /// item have a role each, so none of them is like another.
+    /// </summary>
+    internal bool IsAlike(SpawnPoint other) =>
+        Scene == other.Scene
+        && NightSpawn == other.NightSpawn
+        && Condition == other.Condition
+        && (
+            Entries == null
+                ? other.Entries == null
+                : other.Entries != null && Entries.SequenceEqual(other.Entries)
+        )
+        && IsDirectlyPlaced == other.IsDirectlyPlaced
+        && SourceScript == other.SourceScript
+        && Activations == null
+        && other.Activations == null
+        && Appears == other.Appears
+        && Nullable.Equals(SpawnChance, other.SpawnChance);
+
     internal SpawnPoint Copy() => (SpawnPoint)MemberwiseClone();
 }
 

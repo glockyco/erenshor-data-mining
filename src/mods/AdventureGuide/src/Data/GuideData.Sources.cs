@@ -380,6 +380,7 @@ public sealed partial class GuideData
             source.Rank = fact.Rank;
             var template = source.Copy();
             int count = Math.Max(1, fact.Locations.Count);
+            var places = new List<ItemSource>(count);
             for (int place = 0; place < count; place++)
             {
                 var resolved = place == 0 ? source : template.Copy();
@@ -400,9 +401,11 @@ public sealed partial class GuideData
                     resolved.Level = location.PlayerLevelMin;
                     resolved.LevelMax = location.PlayerLevelMax;
                 }
-                if (place > 0)
-                    sources.Insert(++index, resolved);
+                places.Add(resolved);
             }
+            sources.InsertRange(index + 1, places.Skip(1));
+            index += count - 1;
+            ItemSource.SortIntoKinds(places);
         }
     }
 

@@ -541,22 +541,13 @@ public sealed class RequirementResolver
             List<AdventureGuide.Data.SpawnPoint>? availableSpawns = null;
             if (constrainSource)
             {
-                var sources = new List<ItemSource>();
-                availableSpawns = new List<AdventureGuide.Data.SpawnPoint>();
-                var seen = new HashSet<object>();
-                foreach (var candidate in available!)
-                {
-                    if (candidate.Source != null && seen.Add(candidate.Source))
-                        sources.Add(candidate.Source);
-                    if (candidate.Spawn != null && seen.Add(candidate.Spawn))
-                        availableSpawns.Add(candidate.Spawn);
-                }
+                var sources = PlacesOf(available!, out availableSpawns);
                 step = SourceStep(step, sources);
             }
             bool selectPlacement =
                 step.TargetType != "item"
                 || best.Activation.HasValue
-                || (constrainSource && available!.Count == 1);
+                || (constrainSource && available!.Count == 1 && best.Source!.AlikePlaces == null);
             if (requirement)
                 chain.Add(
                     new RequirementLink(
@@ -762,10 +753,14 @@ public sealed class RequirementResolver
     )
     {
         bool gated = sources.Exists(source =>
-            !_gates.IsSourceAvailable(source) || HasEntryPlacement(source)
+            !source.IsRepeatedPlace
+            && (!_gates.IsSourceAvailable(source) || HasEntryPlacement(source))
         );
         foreach (var source in sources)
         {
+            // The first place of its kind stands for the others until the way is chosen.
+            if (source.IsRepeatedPlace)
+                continue;
             if (
                 selectedChoice != null
                 && !selectedChoice.Contains(source)
@@ -904,6 +899,51 @@ public sealed class RequirementResolver
             }
         }
     }
+
+    /// <summary>
+    /// The sources and spawn points of the chosen ways, each with all places of its kind.
+    /// The places of a source follow each other in the guide's order, as if the search had
+    /// looked at each of them.
+    /// </summary>
+    private static List<ItemSource> PlacesOf(
+        List<Candidate> chosen,
+        out List<AdventureGuide.Data.SpawnPoint> spawns
+    )
+    {
+        var sources = new List<ItemSource>();
+        spawns = new List<AdventureGuide.Data.SpawnPoint>();
+        var seen = new HashSet<object>();
+        for (int i = 0; i < chosen.Count; )
+        {
+            int start = sources.Count;
+            var first = chosen[i].Source?.FirstPlace;
+            do
+            {
+                var (source, spawn) = (chosen[i].Source, chosen[i].Spawn);
+                if (source != null && seen.Add(source))
+                {
+                    if (source.AlikePlaces is { } alike)
+                        sources.AddRange(alike);
+                    else
+                        sources.Add(source);
+                }
+                if (first == null && spawn != null && seen.Add(spawn))
+                    spawns.Add(spawn);
+                i++;
+            } while (first != null && i < chosen.Count && chosen[i].Source?.FirstPlace == first);
+            if (first == null)
+                continue;
+            sources.Sort(start, sources.Count - start, ByPlace);
+            for (int at = start; at < sources.Count; at++)
+                if (sources[at].CanonicalSpawn is { } place && seen.Add(place))
+                    spawns.Add(place);
+        }
+        return sources;
+    }
+
+    private static readonly Comparer<ItemSource> ByPlace = Comparer<ItemSource>.Create(
+        (one, two) => one.PlaceIndex.CompareTo(two.PlaceIndex)
+    );
 
     private bool HasEntryPlacement(ItemSource source)
     {

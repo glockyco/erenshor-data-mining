@@ -37,7 +37,7 @@ internal sealed class QuestDependencies
         {
             bool waits = true;
             foreach (var member in choices[i].Members)
-                if (!Waits(member, quest))
+                if (!member.IsRepeatedPlace && !Waits(member, quest))
                 {
                     waits = false;
                     break;
@@ -94,7 +94,7 @@ internal sealed class QuestDependencies
     }
 
     private bool AllWait(List<ItemSource>? ways, QuestEntry quest) =>
-        ways is { Count: > 0 } && ways.TrueForAll(way => Waits(way, quest));
+        ways is { Count: > 0 } && ways.TrueForAll(way => way.IsRepeatedPlace || Waits(way, quest));
 
     private bool WaitsAt(int? condition, QuestEntry quest) =>
         condition is int index && WaitsAt(_data.Conditions[index], quest);
