@@ -24,18 +24,13 @@ public sealed partial class GuideData
     internal static string ItemKey(string assetName) =>
         "item:" + assetName.Trim().ToLowerInvariant();
 
-    /// <summary>
-    /// Where a source stands. The key of an ore node, water or pickup holds its scene in
-    /// lower case.
-    /// </summary>
-    internal bool TryPlace(ItemSource source, out Navigation.PositionedSource place)
-    {
-        if (!Navigation.PositionedSource.TryCreate(source, out place))
-            return false;
-        place = place.In(SpellScene(place.Scene));
-        return true;
-    }
+    /// <summary>Where a source stands. A source with places has the scene of its place.</summary>
+    internal bool TryPlace(ItemSource source, out Navigation.PositionedSource place) =>
+        source.AcquisitionKey == null
+            ? TryPlace(source.SourceKey, out place)
+            : Navigation.PositionedSource.TryCreate(source, out place);
 
+    /// <summary>The key of an ore node, water or pickup holds its scene in lower case.</summary>
     internal bool TryPlace(string? sourceKey, out Navigation.PositionedSource place)
     {
         if (!Navigation.PositionedSource.TryParse(sourceKey, out place))
